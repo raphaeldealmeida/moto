@@ -1,7 +1,7 @@
 # Simulador de Câmeras — Bajaj Dominar NS200
 
 Simulador em vista superior para planejar a posição de câmeras (dashcam / 360°) na moto.
-É um único arquivo HTML, sem build: abra `simulador_de_c_meras_ns200.html` no navegador.
+É um único arquivo HTML, sem build: abra `index.html` no navegador.
 
 ## Recursos
 
