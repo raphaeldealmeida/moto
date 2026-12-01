@@ -11,8 +11,15 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
 - **Oclusão** pela moto (pneus, chassi/tanque/banco, carenagem, guidão), pelo piloto e pelo garupa
 - **Vista 3D** (Three.js, baixado só quando a aba é aberta): moto, piloto e garupa como prismas, carro e
   pedestres de referência, campos de visão das câmeras e **prévia olho de peixe** do que a câmera selecionada vê
+- **Esterço do guidão** (±35°, slider "Guidão" ou `[` / `]`): pneu dianteiro, farol, guidão e braços do piloto giram;
+  câmeras marcadas como "presas no guidão / farol" acompanham
+- **Carro e pedestres de referência** arrastáveis nas duas vistas (`Shift`+arrastar gira o carro), com aviso de
+  quais câmeras enxergam cada um
+- **Presets**: os padrão e os seus — "Salvar configuração atual como preset…" guarda câmeras e quantidade no navegador
 - Exportar posições em JSON (reimportável), CSV (Excel pt-BR), PNG ou tabela copiada
-- Desfazer (`Ctrl+Z`), salvamento automático no navegador e atalhos de teclado
+- Desfazer (`Ctrl+Z`) e atalhos de teclado
+- **Tudo fica salvo no navegador** (F5 não reseta): câmeras, alvo, oclusão, opções de exibição, zoom, aba aberta,
+  ângulo da vista 3D, esterço e posição dos objetos
 
 ## Coordenadas
 
@@ -24,6 +31,7 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
 | `angle_deg` | 0 = frente, 90 = direita, 180 = trás, 270 = esquerda |
 | `tilt_deg` | inclinação vertical da lente: negativo = para baixo |
 | `vfov_deg` | campo de visão vertical |
+| `noGuidao` | `true` = gira com o esterço; x/y/angle são com o guidão reto |
 
 Origem: centro do tanque/banco do piloto, vista de cima.
 
@@ -40,7 +48,9 @@ um ponto conta como visto se alguma altura da faixa do alvo:
 3. é ligada à lente por uma reta que não atravessa nenhum prisma.
 
 Câmeras encostadas numa peça (até 6 cm) enxergam através dela, para não ficarem cegas pela
-própria peça onde estão presas. A prévia 3D usa um cubemap renderizado na posição da lente e projeção olho de peixe
+própria peça onde estão presas. O esterço gira cada peça em torno de um eixo de direção inclinado (o pivô avança conforme a altura
+diminui); a inclinação lateral da roda e o afundamento do garfo não são modelados. Carro e pedestres não bloqueiam
+a visão das câmeras. A prévia 3D usa um cubemap renderizado na posição da lente e projeção olho de peixe
 equidistante (r = f·θ). Ela é uma aproximação: a cobertura 2.5D trata o FOV como um retângulo
 azimute × elevação. Ainda não modela distorção exata da lente, rolagem (roll) nem
 vibração ou inclinação da moto nas curvas.

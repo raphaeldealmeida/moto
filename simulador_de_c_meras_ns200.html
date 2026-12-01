@@ -58,12 +58,12 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
-      <select id="presetSelect" class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-slate-200 border border-slate-700 focus:outline-none focus:border-sky-500">
-        <option value="" selected>Carregar preset…</option>
-        <option value="fourCarona">4 Câm (170° Carona)</option>
-        <option value="fourTanque">4 Câm (Aletas Tanque)</option>
-        <option value="twoStandard">2 Câm (Frente/Trás)</option>
-      </select>
+      <div class="relative">
+        <button id="btnPresetMenu" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Carregar ou salvar conjuntos de câmeras">
+          Presets ▾
+        </button>
+        <div id="presetMenu" class="hidden absolute left-0 mt-1 w-72 bg-slate-900 border border-slate-700 rounded-xl shadow-xl p-1 text-xs z-40"></div>
+      </div>
 
       <button id="btnUndo" disabled class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Desfazer (Ctrl+Z)">
         ↶ Desfazer
@@ -120,6 +120,11 @@
             </span>
             <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
           </div>
+          <div class="flex items-center gap-2" title="Gira guidão, farol e roda dianteira. Câmeras marcadas como “presas no guidão” acompanham.">
+            <span class="text-xs text-slate-400">Guidão</span>
+            <input type="range" id="rangeSteer" min="-35" max="35" step="1" value="0" class="w-24 cursor-pointer" />
+            <button id="valSteer" class="text-xs font-mono text-slate-300 hover:text-sky-300 w-12 text-left" title="Centralizar o guidão">0°</button>
+          </div>
           <div id="gapInfo" class="text-xs text-slate-400"></div>
           <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
             <span>Câmeras:</span>
@@ -140,6 +145,11 @@
             <input type="checkbox" id="toggleOverlap" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Realçar Sobreposição</span>
           </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300" title="Carro e pedestres de referência (arraste para mover; Shift+arrastar gira o carro)">
+            <input type="checkbox" id="refObjects" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Carro / pedestres</span>
+          </label>
+          <button id="btnResetRefs" class="text-slate-500 hover:text-sky-300" title="Voltar carro e pedestres às posições iniciais">↺</button>
           <span class="hidden sm:inline text-slate-700">|</span>
           <span class="text-slate-500" title="Partes da moto e das pessoas bloqueiam a visão das câmeras que estão na mesma faixa de altura">Oclusão:</span>
           <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
@@ -180,6 +190,10 @@
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500/50 border border-rose-500 inline-block"></span>
             <span>Ponto cego</span>
           </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+            <span>Carro/pedestre: arraste para mover (<kbd>Shift</kbd> gira o carro)</span>
+          </div>
         </div>
 
         <!-- Toast -->
@@ -194,10 +208,6 @@
         <div id="view3dMsg" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Carregando 3D…</div>
         <div class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
-            <input type="checkbox" id="refObjects" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
-            <span>Objetos de referência (carro e pedestres)</span>
-          </label>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="showFrustums" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Campos de visão</span>
           </label>
@@ -205,7 +215,7 @@
             <input type="checkbox" id="showPreview" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Prévia da câmera selecionada</span>
           </label>
-          <span class="text-slate-500">Arraste = girar • roda = zoom • botão direito = mover • clique numa câmera = selecionar</span>
+          <span class="text-slate-500">Arraste = girar • roda = zoom • botão direito = mover • clique numa câmera = selecionar • arraste carro/pedestre para mover</span>
         </div>
         <div id="pipFrame" class="hidden absolute pointer-events-none border-2 rounded-md"></div>
         <div id="pipBar" class="hidden absolute flex items-center justify-between gap-2 px-2 py-1 bg-slate-900/90 rounded-t-md text-[11px]">
@@ -340,6 +350,10 @@
               <span class="text-slate-500">cm</span>
             </div>
           </div>
+          <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer" title="A câmera acompanha o esterço do guidão (farol, garfo, guidão e retrovisores giram juntos na NS200)">
+            <input type="checkbox" id="camSteered" class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Presa no guidão / farol (gira com o esterço)<span id="steerNote" class="text-amber-300"></span></span>
+          </label>
           <div id="occInfo" class="text-[11px] text-slate-400 leading-snug"></div>
         </div>
 
@@ -352,7 +366,7 @@
           <strong class="text-slate-400">Atalhos:</strong>
           <kbd>Del</kbd> remover • <kbd>Ctrl+Z</kbd> desfazer • <kbd>Ctrl+D</kbd> duplicar •
           <kbd>←↑↓→</kbd> mover 1 cm (<kbd>Shift</kbd> 5 cm) • <kbd>Q</kbd>/<kbd>E</kbd> girar 5° •
-          <kbd>Tab</kbd> próxima câmera
+          <kbd>Tab</kbd> próxima câmera • <kbd>[</kbd>/<kbd>]</kbd> esterçar guidão
         </div>
       </div>
 
@@ -381,6 +395,8 @@
     const container = document.getElementById('canvasContainer');
 
     const STORAGE_KEY = 'simCamerasNS200:v1';
+    const USER_PRESETS_KEY = 'simCamerasNS200:presets:v1';
+    const STEER_LIMIT = 35;
     const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8], tilt: [-60, 30], vfov: [30, 180], target: [0, 250] };
     const BG_COLOR = '#020617';
 
@@ -399,25 +415,41 @@
     let testRadiusM = 2.2;
     let lastVisibility = new Map();
     let target = { hMin: 0, hMax: 150 }; // faixa de altura do alvo (cm) usada na cobertura
+    let steerDeg = 0; // esterço do guidão: positivo = para a direita
+    let viewCams = []; // câmeras na posição real (com o esterço aplicado às que estão presas no guidão)
+    let activePresetName = ''; // último preset carregado/salvo (sugestão de nome ao salvar)
+    let savedCam3d = null; // posição da câmera orbital 3D salva, aplicada quando a aba carrega
+
+    // Objetos de referência (cm, coordenadas da moto). rot = giro do carro em graus (horário)
+    const REFS_DEFAULT = {
+      car: { x: -240, y: 30, rot: 0 },
+      peds: [{ x: 0, y: -320 }, { x: 230, y: 60 }, { x: 0, y: 320 }, { x: -140, y: -260 }]
+    };
+    let refs = JSON.parse(JSON.stringify(REFS_DEFAULT));
+    const CAR_W = 180;
+    const CAR_L = 420;
+    const PED_R = 20;
 
     const PRESETS = {
       fourCarona: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#38bdf8' },
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#38bdf8', steered: true },
         { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#10b981' },
         { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, z: 75, angle: 265, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#f59e0b' },
         { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, z: 75, angle: 95, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#a855f7' }
       ],
       fourTanque: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#38bdf8' },
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#38bdf8', steered: true },
         { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#10b981' },
         { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, z: 70, angle: 255, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#f59e0b' },
         { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, z: 70, angle: 105, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#a855f7' }
       ],
       twoStandard: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#38bdf8' },
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#38bdf8', steered: true },
         { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#10b981' }
       ]
     };
+
+    const PRESET_LABELS = { fourCarona: '4 Câm (170° Carona)', fourTanque: '4 Câm (Aletas Tanque)', twoStandard: '2 Câm (Frente/Trás)' };
 
     // Referências UI
     const $ = (id) => document.getElementById(id);
@@ -451,6 +483,8 @@
     const toggleOverlap = $('toggleOverlap');
     const occToggles = { moto: $('occMoto'), piloto: $('occPiloto'), garupa: $('occGarupa') };
     const btnUndo = $('btnUndo');
+    const camSteered = $('camSteered');
+    const rangeSteer = $('rangeSteer');
 
     // ---------- Utilidades ----------
     const clamp = (v, [min, max]) => Math.max(min, Math.min(max, v));
@@ -493,7 +527,8 @@
         vfov: Math.round(clamp(num(raw.vfov ?? raw.vfov_deg, defaultVfov(num(raw.fov ?? raw.fov_deg, 160))), LIMITS.vfov)),
         tilt: Math.round(clamp(num(raw.tilt ?? raw.tilt_deg, 0), LIMITS.tilt)),
         range: Math.round(clamp(num(raw.range ?? raw.range_m, 4), LIMITS.range) * 10) / 10,
-        color
+        color,
+        steered: Boolean(raw.steered ?? raw.noGuidao ?? false)
       };
     }
 
@@ -503,7 +538,7 @@
     let lastCkTime = 0;
 
     function snapshot() {
-      return JSON.stringify({ cameras, selectedId });
+      return JSON.stringify({ cameras, selectedId, refs, steerDeg });
     }
 
     // Edições contínuas com a mesma chave (ex.: arrastar um slider) viram um único passo
@@ -525,6 +560,8 @@
       const s = JSON.parse(history.pop());
       cameras = s.cameras;
       selectedId = s.selectedId;
+      if (s.refs) refs = s.refs;
+      if (Number.isFinite(s.steerDeg)) setSteer(s.steerDeg, false);
       lastCkKey = null;
       btnUndo.disabled = history.length === 0;
       commit();
@@ -532,13 +569,59 @@
 
     // ---------- Persistência ----------
     let saveTimer = null;
+    function uiState() {
+      return {
+        grid: toggleGrid.checked,
+        blindspots: toggleBlindspots.checked,
+        overlap: toggleOverlap.checked,
+        refObjects: $('refObjects').checked,
+        showFrustums: $('showFrustums').checked,
+        showPreview: $('showPreview').checked,
+        tab3d: view3dActive,
+        zoom,
+        pipExpanded,
+        cam3d: three ? { p: three.camera.position.toArray(), t: three.controls.target.toArray() } : savedCam3d
+      };
+    }
+
+    function saveNow() {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cameras, selectedId, testRadiusM, target, occlusion: occlusionState(),
+          steerDeg, refs, activePresetName, ui: uiState()
+        }));
+      } catch (_) { /* armazenamento indisponível */ }
+    }
+
     function scheduleSave() {
       clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM, target, occlusion: occlusionState() }));
-        } catch (_) { /* armazenamento indisponível */ }
-      }, 300);
+      saveTimer = setTimeout(saveNow, 250);
+    }
+    // Garante que a última alteração seja gravada mesmo com F5 logo depois de mexer
+    window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
+    window.addEventListener('beforeunload', () => { if (saveTimer) saveNow(); });
+
+    function sanitizeRefs(r) {
+      const n = (v, d) => (Number.isFinite(Number(v)) ? clamp(Number(v), [-1500, 1500]) : d);
+      const out = JSON.parse(JSON.stringify(REFS_DEFAULT));
+      if (!r || typeof r !== 'object') return out;
+      if (r.car) out.car = { x: n(r.car.x, out.car.x), y: n(r.car.y, out.car.y), rot: Number.isFinite(Number(r.car.rot)) ? Number(r.car.rot) % 360 : 0 };
+      if (Array.isArray(r.peds)) out.peds = r.peds.slice(0, 12).map((p, i) => ({ x: n(p?.x, out.peds[i]?.x ?? 0), y: n(p?.y, out.peds[i]?.y ?? 300) }));
+      return out;
+    }
+
+    function applyUiState(ui) {
+      if (!ui || typeof ui !== 'object') return;
+      const boxes = { grid: toggleGrid, blindspots: toggleBlindspots, overlap: toggleOverlap, refObjects: $('refObjects'), showFrustums: $('showFrustums'), showPreview: $('showPreview') };
+      for (const [k, el] of Object.entries(boxes)) if (typeof ui[k] === 'boolean') el.checked = ui[k];
+      if (Number.isFinite(ui.zoom)) {
+        zoom = Math.max(0.5, Math.min(3, ui.zoom));
+        $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
+      }
+      if (typeof ui.pipExpanded === 'boolean') pipExpanded = ui.pipExpanded;
+      if (ui.cam3d && Array.isArray(ui.cam3d.p) && Array.isArray(ui.cam3d.t)) savedCam3d = ui.cam3d;
     }
 
     function loadSaved() {
@@ -550,6 +633,10 @@
         if (Number.isFinite(data.testRadiusM)) testRadiusM = clamp(data.testRadiusM, [1.5, 4]);
         applyOcclusionState(data.occlusion);
         applyTarget(data.target);
+        refs = sanitizeRefs(data.refs);
+        if (Number.isFinite(data.steerDeg)) setSteer(data.steerDeg, false);
+        if (typeof data.activePresetName === 'string') activePresetName = data.activePresetName;
+        applyUiState(data.ui);
         return true;
       } catch (_) {
         return false;
@@ -585,7 +672,131 @@
       checkpoint();
       cameras = JSON.parse(JSON.stringify(PRESETS[presetKey]));
       selectedId = cameras[0]?.id ?? null;
+      activePresetName = '';
       commit();
+    }
+
+    function getUserPresets() {
+      try {
+        const list = JSON.parse(localStorage.getItem(USER_PRESETS_KEY));
+        return Array.isArray(list) ? list.filter((p) => p && typeof p.name === 'string' && Array.isArray(p.cameras)) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function setUserPresets(list) {
+      try {
+        localStorage.setItem(USER_PRESETS_KEY, JSON.stringify(list));
+        return true;
+      } catch (_) {
+        toast('Não foi possível salvar no navegador (armazenamento indisponível)');
+        return false;
+      }
+    }
+
+    function loadUserPreset(name) {
+      const p = getUserPresets().find((x) => x.name === name);
+      if (!p) return;
+      checkpoint();
+      cameras = p.cameras.map((c, i) => sanitizeCamera(c, i + 1));
+      selectedId = cameras[0]?.id ?? null;
+      activePresetName = p.name;
+      commit();
+      toast(`Preset "${p.name}" carregado (${cameras.length} câmera${cameras.length === 1 ? '' : 's'})`, 'Desfazer', undo);
+    }
+
+    function saveUserPreset() {
+      if (!cameras.length) { toast('Não há câmeras para salvar'); return; }
+      const list = getUserPresets();
+      const suggestion = activePresetName || `Meu preset ${list.length + 1}`;
+      const name = (window.prompt(`Nome do preset (${cameras.length} câmera${cameras.length === 1 ? '' : 's'}):`, suggestion) || '').trim().slice(0, 40);
+      if (!name) return;
+      const idx = list.findIndex((p) => p.name === name);
+      if (idx >= 0 && name !== activePresetName && !window.confirm(`Já existe um preset "${name}". Substituir?`)) return;
+      const entry = { name, savedAt: new Date().toISOString(), cameras: JSON.parse(JSON.stringify(cameras)) };
+      if (idx >= 0) list[idx] = entry; else list.push(entry);
+      if (!setUserPresets(list)) return;
+      activePresetName = name;
+      scheduleSave();
+      renderPresetMenu();
+      toast(idx >= 0 ? `Preset "${name}" atualizado` : `Preset "${name}" salvo`);
+    }
+
+    function deleteUserPreset(name) {
+      const list = getUserPresets();
+      const idx = list.findIndex((p) => p.name === name);
+      if (idx < 0) return;
+      const [removed] = list.splice(idx, 1);
+      if (!setUserPresets(list)) return;
+      if (activePresetName === name) { activePresetName = ''; scheduleSave(); }
+      renderPresetMenu();
+      toast(`Preset "${name}" excluído`, 'Desfazer', () => {
+        const cur = getUserPresets();
+        cur.splice(Math.min(idx, cur.length), 0, removed);
+        setUserPresets(cur);
+        renderPresetMenu();
+      });
+    }
+
+    function renderPresetMenu() {
+      const menu = $('presetMenu');
+      menu.replaceChildren();
+      const heading = (txt) => {
+        const h = document.createElement('div');
+        h.className = 'px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-slate-500';
+        h.textContent = txt;
+        menu.appendChild(h);
+      };
+      const item = (label, sub, onClick) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'block w-full flex-1 min-w-0 text-left px-3 py-2 rounded-lg hover:bg-slate-800 truncate';
+        b.textContent = label;
+        if (sub) {
+          const s = document.createElement('span');
+          s.className = 'text-slate-500 ml-1';
+          s.textContent = sub;
+          b.appendChild(s);
+        }
+        b.addEventListener('click', () => { menu.classList.add('hidden'); onClick(); });
+        return b;
+      };
+
+      heading('Padrão');
+      for (const [key, label] of Object.entries(PRESET_LABELS)) {
+        menu.appendChild(item(label, '', () => { loadPreset(key); toast('Preset carregado', 'Desfazer', undo); }));
+      }
+
+      heading('Meus presets');
+      const list = getUserPresets();
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'px-3 py-1.5 text-slate-500';
+        empty.textContent = 'Nenhum salvo ainda';
+        menu.appendChild(empty);
+      }
+      for (const p of list) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center';
+        const n = p.cameras.length;
+        row.appendChild(item(p.name, `${n} câm${p.name === activePresetName ? ' • atual' : ''}`, () => loadUserPreset(p.name)));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.title = `Excluir "${p.name}"`;
+        del.className = 'shrink-0 w-7 h-7 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10';
+        del.textContent = '✕';
+        del.addEventListener('click', () => deleteUserPreset(p.name));
+        row.appendChild(del);
+        menu.appendChild(row);
+      }
+
+      const sep = document.createElement('div');
+      sep.className = 'border-t border-slate-800 my-1';
+      menu.appendChild(sep);
+      const saveBtn = item(activePresetName ? `Salvar em "${activePresetName}" / como novo…` : 'Salvar configuração atual como preset…', '', saveUserPreset);
+      saveBtn.classList.add('text-emerald-400', 'w-full');
+      menu.appendChild(saveBtn);
     }
 
     // ---------- Oclusão ----------
@@ -612,19 +823,19 @@
     const LEG_GARUPA = [[-11, 54], [-12, 36], [-21, 38], [-21, 52]];
 
     const OBSTACLES = [
-      { group: 'moto', name: 'Pneu dianteiro', z: [0, 62], pts: rectPts(-6.5, -103, 13, 36) },
+      { group: 'moto', name: 'Pneu dianteiro', steer: true, z: [0, 62], pts: rectPts(-6.5, -103, 13, 36) },
       { group: 'moto', name: 'Pneu traseiro', z: [0, 62], pts: rectPts(-9, 62, 18, 40) },
       {
         group: 'moto', name: 'Chassi / tanque / banco', z: [25, 90],
         pts: [[-13, -48], [-22, -32], [-19, -12], [-14, 15], [-16, 56], [-9, 86], [9, 86], [16, 56], [14, 15], [19, -12], [22, -32], [13, -48]]
       },
-      { group: 'moto', name: 'Carenagem do farol', z: [70, 112], pts: [[-11, -66], [-7, -86], [0, -90], [7, -86], [11, -66]] },
-      { group: 'moto', name: 'Guidão', z: [92, 108], pts: [[-38, -50], [-14, -56], [14, -56], [38, -50], [38, -54], [14, -60], [-14, -60], [-38, -54]] },
+      { group: 'moto', name: 'Carenagem do farol', steer: true, z: [70, 112], pts: [[-11, -66], [-7, -86], [0, -90], [7, -86], [11, -66]] },
+      { group: 'moto', name: 'Guidão', steer: true, z: [92, 108], pts: [[-38, -50], [-14, -56], [14, -56], [38, -50], [38, -54], [14, -60], [-14, -60], [-38, -54]] },
 
       { group: 'piloto', name: 'Tronco do piloto', z: [82, 150], pts: [[-21, -4], [21, -4], [16, 26], [-16, 26]] },
       { group: 'piloto', name: 'Capacete do piloto', z: [128, 165], pts: circlePts(0, -10, 13) },
-      { group: 'piloto', name: 'Braço esq. do piloto', z: [95, 128], pts: ARM_PILOTO },
-      { group: 'piloto', name: 'Braço dir. do piloto', z: [95, 128], pts: mirrorX(ARM_PILOTO) },
+      { group: 'piloto', name: 'Braço esq. do piloto', arm: -1, z: [95, 128], pts: ARM_PILOTO },
+      { group: 'piloto', name: 'Braço dir. do piloto', arm: 1, z: [95, 128], pts: mirrorX(ARM_PILOTO) },
       { group: 'piloto', name: 'Perna esq. do piloto', z: [25, 88], pts: LEG_PILOTO },
       { group: 'piloto', name: 'Perna dir. do piloto', z: [25, 88], pts: mirrorX(LEG_PILOTO) },
 
@@ -637,6 +848,54 @@
     // Câmeras encostadas numa superfície (até MOUNT_CLEARANCE cm) enxergam através dela,
     // senão toda câmera montada na carenagem ficaria "cega" pela própria peça onde está presa.
     const MOUNT_CLEARANCE = 6;
+
+    // ---------- Esterço ----------
+    // O eixo de direção é inclinado (caster): visto de cima, o pivô fica mais à frente quanto mais baixo.
+    // Aproximação: o eixo passa por y = −60 a 100 cm do solo e avança 0,4 cm a cada cm que desce
+    // (≈ centro da roda dianteira a 31 cm). Cada peça gira em torno do pivô na sua altura.
+    const steerPivotY = (z) => -60 - (100 - z) * 0.4;
+    function steerPoint(x, y, z, deg = steerDeg) {
+      const py = steerPivotY(z);
+      const r = (deg * Math.PI) / 180;
+      const c = Math.cos(r);
+      const sn = Math.sin(r);
+      const dy = y - py;
+      return [x * c - dy * sn, py + x * sn + dy * c];
+    }
+
+    // Câmera na posição real: as presas no guidão giram junto com o esterço
+    function placed(cam) {
+      if (!cam.steered || !steerDeg) return cam;
+      const [x, y] = steerPoint(cam.x, cam.y, cam.z);
+      return { ...cam, x, y, angle: (((cam.angle + steerDeg) % 360) + 360) % 360 };
+    }
+
+    OBSTACLES.forEach((o) => (o.pts0 = o.pts));
+    const GRIP = [33, -53]; // manopla direita (a esquerda é o espelho)
+    const SHOULDER = [19, -2];
+    let steerGeomFor = 0;
+    function updateSteerGeometry() {
+      if (steerGeomFor === steerDeg) return;
+      steerGeomFor = steerDeg;
+      for (const o of OBSTACLES) {
+        if (o.steer) {
+          const zm = (o.z[0] + o.z[1]) / 2;
+          o.pts = steerDeg ? o.pts0.map(([x, y]) => steerPoint(x, y, zm)) : o.pts0;
+        } else if (o.arm) {
+          // Braços do piloto acompanham as manoplas
+          if (!steerDeg) { o.pts = o.pts0; continue; }
+          const [gx, gy] = steerPoint(GRIP[0] * o.arm, GRIP[1], 100);
+          o.pts = segmentPts(SHOULDER[0] * o.arm, SHOULDER[1], gx, gy, 9);
+        }
+      }
+    }
+
+    function setSteer(deg, redraw = true) {
+      steerDeg = Math.round(clamp(Number(deg) || 0, [-STEER_LIMIT, STEER_LIMIT]));
+      rangeSteer.value = steerDeg;
+      $('valSteer').textContent = steerDeg === 0 ? '0°' : `${Math.abs(steerDeg)}° ${steerDeg > 0 ? 'D' : 'E'}`;
+      if (redraw) { syncUI(); draw(); scheduleSave(); }
+    }
     const RAY_STEP_DEG = 0.5;
 
     function occlusionState() {
@@ -803,7 +1062,7 @@
 
     function computeAllVisibility(fast = false) {
       const map = new Map();
-      for (const cam of cameras) map.set(cam.id, computeVisibility(cam, fast && cam.id !== selectedId));
+      for (const cam of viewCams) map.set(cam.id, computeVisibility(cam, fast && cam.id !== selectedId));
       return map;
     }
 
@@ -818,7 +1077,7 @@
         const px = Math.cos(rad) * testRadius;
         const py = Math.sin(rad) * testRadius;
 
-        for (const cam of cameras) {
+        for (const cam of viewCams) {
           const dx = px - cam.x;
           const dy = py - cam.y;
           const dist = Math.hypot(dx, dy);
@@ -890,6 +1149,7 @@
       scale = baseScale * zoom;
       $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
       draw();
+      scheduleSave();
     }
 
     function drawGrid(width, height) {
@@ -943,6 +1203,16 @@
       ctx.fill();
       ctx.restore();
 
+      // Peças que giram com o guidão: transforma em torno do pivô de direção na altura da peça
+      const steerTransform = (z) => {
+        const py = steerPivotY(z);
+        ctx.translate(0, py);
+        ctx.rotate((steerDeg * Math.PI) / 180);
+        ctx.translate(0, -py);
+      };
+      ctx.save();
+      steerTransform(31);
+
       // 1. Pneu Dianteiro (100/80-17) -> Y: -102 a -68
       ctx.fillStyle = '#1e293b';
       ctx.strokeStyle = '#475569';
@@ -966,6 +1236,8 @@
       ctx.roundRect(-8, -94, 16, 22, 5);
       ctx.fill();
       ctx.stroke();
+
+      ctx.restore();
 
       // 2. Pneu Traseiro (130/70-17) -> Y: +64 a +103
       ctx.fillStyle = '#1e293b';
@@ -1084,7 +1356,9 @@
       ctx.fillRect(-6, 84, 4.5, 2.5);
       ctx.fillRect(1.5, 84, 4.5, 2.5);
 
-      // 8. Conjunto Frontal: Carenagem do Farol, Painel, Guidão e Retrovisores
+      // 8. Conjunto Frontal: Carenagem do Farol, Painel, Guidão e Retrovisores (giram com o esterço)
+      ctx.save();
+      steerTransform(95);
       // Carenagem do farol ("cabeça de lobo")
       ctx.fillStyle = '#334155';
       ctx.strokeStyle = '#cbd5e1';
@@ -1157,6 +1431,7 @@
       ctx.ellipse(40, -66, 7, 3, 0.3, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.restore();
 
       ctx.restore();
     }
@@ -1189,7 +1464,7 @@
       }
 
       // 2. Cones
-      cameras.forEach((cam) => {
+      viewCams.forEach((cam) => {
         const cx = toCanvasX(cam.x);
         const cy = toCanvasY(cam.y);
         const radiusPx = cam.range * 100 * scale;
@@ -1278,6 +1553,117 @@
       });
     }
 
+    // A câmera (posição real) enxerga algum trecho da faixa de altura [hMin, hMax] no ponto (px, py)?
+    function camSeesPoint(cam, px, py, hMin, hMax, obstacles) {
+      const dx = px - cam.x;
+      const dy = py - cam.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 1 || d > cam.range * 100) return false;
+      const pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      const rel = ((((pointDeg - cam.angle) % 360) + 540) % 360) - 180;
+      if (Math.abs(rel) > cam.fov / 2) return false;
+      const { lo, hi } = verticalEdges(cam);
+      const hLow = Math.max(hMin, cam.z + d * Math.tan((lo * Math.PI) / 180));
+      const hHigh = Math.min(hMax, cam.z + d * Math.tan((hi * Math.PI) / 180));
+      if (hLow > hHigh) return false;
+      const intervals = prismIntervals(cam, dx / d, dy / d, obstacles);
+      const nH = Math.max(1, Math.ceil((hHigh - hLow) / 10) + 1);
+      for (let j = 0; j < nH; j++) {
+        const h = nH === 1 ? (hLow + hHigh) / 2 : hLow + ((hHigh - hLow) * j) / (nH - 1);
+        let blocked = false;
+        for (const [a, b, o] of intervals) {
+          if (a >= d) continue;
+          const tb = Math.min(b, d);
+          const za = cam.z + ((h - cam.z) * a) / d;
+          const zb = cam.z + ((h - cam.z) * tb) / d;
+          if (Math.max(za, zb) >= o.z[0] && Math.min(za, zb) <= o.z[1]) { blocked = true; break; }
+        }
+        if (!blocked) return true;
+      }
+      return false;
+    }
+
+    function carOutlinePoints() {
+      const r = (refs.car.rot * Math.PI) / 180;
+      const pts = [];
+      for (const [u, v] of [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]) {
+        const lx = (u * CAR_W) / 2;
+        const ly = (v * CAR_L) / 2;
+        pts.push([refs.car.x + lx * Math.cos(r) - ly * Math.sin(r), refs.car.y + lx * Math.sin(r) + ly * Math.cos(r)]);
+      }
+      return pts;
+    }
+
+    // Números (1, 2, …) das câmeras que enxergam o pedestre (0–175 cm) ou alguma parte do carro (0–150 cm)
+    function refSeenBy(kind, index) {
+      const obstacles = activeObstacles();
+      const pts = kind === 'car' ? carOutlinePoints() : [[refs.peds[index].x, refs.peds[index].y]];
+      const hMax = kind === 'car' ? 150 : 175;
+      const seen = [];
+      viewCams.forEach((cam, i) => {
+        if (pts.some(([x, y]) => camSeesPoint(cam, x, y, 0, hMax, obstacles))) seen.push(i + 1);
+      });
+      return seen;
+    }
+
+    function drawRefs() {
+      if (!$('refObjects').checked) return;
+      const label = (x, y, seen) => {
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const txt = seen.length ? `visto: ${seen.join(', ')}` : 'não visto';
+        const w = ctx.measureText(txt).width + 8;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - 7, w, 14, 4);
+        ctx.fill();
+        ctx.fillStyle = seen.length ? '#6ee7b7' : '#fda4af';
+        ctx.fillText(txt, x, y);
+      };
+
+      // Carro
+      const seenCar = refSeenBy('car');
+      ctx.save();
+      ctx.translate(toCanvasX(refs.car.x), toCanvasY(refs.car.y));
+      ctx.rotate((refs.car.rot * Math.PI) / 180);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = 'rgba(185, 28, 28, 0.55)';
+      ctx.strokeStyle = seenCar.length ? '#34d399' : '#fb7185';
+      ctx.lineWidth = 2 / scale;
+      ctx.beginPath();
+      ctx.roundRect(-CAR_W / 2, -CAR_L / 2, CAR_W, CAR_L, 22);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(127, 29, 29, 0.9)'; // cabine (mesma posição da vista 3D)
+      ctx.fillRect(-80, -90, 160, 220);
+      ctx.fillStyle = 'rgba(148, 197, 255, 0.35)'; // para-brisa
+      ctx.fillRect(-72, -90, 144, 30);
+      ctx.restore();
+      label(toCanvasX(refs.car.x), toCanvasY(refs.car.y), seenCar);
+
+      // Pedestres
+      refs.peds.forEach((p, i) => {
+        const seen = refSeenBy('ped', i);
+        const x = toCanvasX(p.x);
+        const y = toCanvasY(p.y);
+        ctx.save();
+        ctx.fillStyle = '#f97316';
+        ctx.strokeStyle = seen.length ? '#34d399' : '#fb7185';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(5, PED_R * scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fcd34d';
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(2.5, 11 * scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        label(x, y + Math.max(5, PED_R * scale) + 10, seen);
+      });
+    }
+
     function pathPolygon(pts) {
       ctx.beginPath();
       pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
@@ -1352,7 +1738,7 @@
 
     function drawCameraHandles() {
       // Selecionada por último, para ficar por cima
-      const ordered = cameras.map((c, i) => ({ c, i })).sort((a, b) => (a.c.id === selectedId) - (b.c.id === selectedId));
+      const ordered = viewCams.map((c, i) => ({ c, i })).sort((a, b) => (a.c.id === selectedId) - (b.c.id === selectedId));
 
       ordered.forEach(({ c: cam, i: index }) => {
         const cx = toCanvasX(cam.x);
@@ -1426,6 +1812,8 @@
       ctx.fillStyle = BG_COLOR;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
+      updateSteerGeometry();
+      viewCams = cameras.map(placed);
       const visibility = computeAllVisibility(!!draggingMode);
       lastVisibility = visibility;
       const coverageData = calculatePerimeterCoverage(visibility);
@@ -1446,6 +1834,7 @@
 
       drawGrid(rect.width, rect.height);
       drawCameraCones(coverageData, visibility);
+      drawRefs();
       drawNS200TopDown();
       drawPeopleAndBlockers();
       updateOcclusionInfo();
@@ -1531,6 +1920,8 @@
       setVal(numTilt, selected.tilt);
       setVal(rangeVfov, selected.vfov);
       setVal(numVfov, selected.vfov);
+      camSteered.checked = !!selected.steered;
+      $('steerNote').textContent = selected.steered && steerDeg ? ` — agora aponta para ${placed(selected).angle}°` : '';
     }
 
     function updateSelected(key, updater) {
@@ -1628,14 +2019,29 @@
     $('btnDeleteCam').addEventListener('click', () => selectedId !== null && deleteCamera(selectedId));
     btnUndo.addEventListener('click', undo);
 
-    $('presetSelect').addEventListener('change', (e) => {
-      if (!e.target.value) return;
-      loadPreset(e.target.value);
-      toast('Preset carregado', 'Desfazer', undo);
-      e.target.value = '';
+    $('btnPresetMenu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('exportMenu').classList.add('hidden');
+      const menu = $('presetMenu');
+      if (menu.classList.contains('hidden')) renderPresetMenu();
+      menu.classList.toggle('hidden');
+    });
+    $('presetMenu').addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => $('presetMenu').classList.add('hidden'));
+
+    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => el.addEventListener('change', () => { draw(); scheduleSave(); }));
+    $('refObjects').addEventListener('change', () => { draw(); scheduleSave(); });
+    $('btnResetRefs').addEventListener('click', () => {
+      checkpoint();
+      refs = JSON.parse(JSON.stringify(REFS_DEFAULT));
+      draw();
+      scheduleSave();
+      toast('Carro e pedestres nas posições iniciais', 'Desfazer', undo);
     });
 
-    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => el.addEventListener('change', draw));
+    rangeSteer.addEventListener('input', () => { checkpoint('steer'); setSteer(rangeSteer.value); });
+    $('valSteer').addEventListener('click', () => { if (steerDeg) { checkpoint(); setSteer(0); } });
+    camSteered.addEventListener('change', () => updateSelected(null, (c) => (c.steered = camSteered.checked)));
     Object.values(occToggles).forEach((el) => el.addEventListener('change', () => { draw(); scheduleSave(); }));
 
     $('rangeTestRadius').addEventListener('input', (e) => {
@@ -1690,7 +2096,7 @@
      * Os obstáculos aparecem como os trechos de prisma que o raio central atravessa.
      */
     function drawSideView() {
-      const cam = cameras.find((c) => c.id === selectedId);
+      const cam = viewCams.find((c) => c.id === selectedId);
       if (!cam || inspectorPanel.classList.contains('hidden')) return;
       const rect = sideCanvas.getBoundingClientRect();
       if (!rect.width) return;
@@ -1823,11 +2229,14 @@
           z_cm: 'altura do solo; define quais obstáculos (moto/piloto/garupa) bloqueiam a câmera',
           angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)',
           tilt_deg: 'inclinação vertical da lente: negativo = para baixo',
+          noGuidao: 'true = presa no guidão/farol; x/y/angle são com o guidão reto e giram com esterco_deg',
           vfov_deg: 'campo de visão vertical da lente'
         },
         cobertura: { raioDeTeste_m: testRadiusM, percentual: cov.percent, maiorPontoCego_deg: cov.gaps[0]?.size ?? 0 },
         oclusao: occlusionState(),
         alvo: { hMin_cm: target.hMin, hMax_cm: target.hMax },
+        esterco_deg: steerDeg,
+        objetosDeReferencia: refs,
         cameras: cameras.map((c, i) => ({
           numero: i + 1,
           name: c.name,
@@ -1839,6 +2248,7 @@
           vfov_deg: c.vfov,
           tilt_deg: c.tilt,
           range_m: c.range,
+          noGuidao: !!c.steered,
           campoBloqueado_pct: vis.get(c.id)?.blockedPct ?? 0,
           color: c.color
         }))
@@ -1867,8 +2277,8 @@
       const fmt = (n) => (decimalComma ? String(n).replace('.', ',') : String(n));
       const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
       const vis = computeAllVisibility();
-      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'Inclinação (°)', 'FOV (°)', 'FOV vertical (°)', 'Alcance (m)', 'Campo bloqueado (%)', 'Cor'];
-      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.tilt, c.fov, c.vfov, fmt(c.range), vis.get(c.id)?.blockedPct ?? 0, c.color]);
+      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'Inclinação (°)', 'FOV (°)', 'FOV vertical (°)', 'Alcance (m)', 'No guidão', 'Campo bloqueado (%)', 'Cor'];
+      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.tilt, c.fov, c.vfov, fmt(c.range), c.steered ? 'Sim' : 'Não', vis.get(c.id)?.blockedPct ?? 0, c.color]);
       return [header.join(sep), ...rows.map((r) => r.join(sep))].join('\r\n');
     }
 
@@ -1896,6 +2306,7 @@
 
     $('btnExportMenu').addEventListener('click', (e) => {
       e.stopPropagation();
+      $('presetMenu').classList.add('hidden');
       $('exportMenu').classList.toggle('hidden');
     });
     document.addEventListener('click', () => $('exportMenu').classList.add('hidden'));
@@ -1924,6 +2335,9 @@
         }
         applyOcclusionState(data.oclusao);
         if (data.alvo) applyTarget({ hMin: data.alvo.hMin_cm, hMax: data.alvo.hMax_cm });
+        if (Number.isFinite(data.esterco_deg)) setSteer(data.esterco_deg, false);
+        if (data.objetosDeReferencia) refs = sanitizeRefs(data.objetosDeReferencia);
+        activePresetName = '';
         commit();
         toast(`${cameras.length} câmera(s) importada(s)`, 'Desfazer', undo);
       } catch (_) {
@@ -1938,7 +2352,7 @@
     }
 
     function hitTest(pos) {
-      const selCam = cameras.find((c) => c.id === selectedId);
+      const selCam = viewCams.find((c) => c.id === selectedId);
       if (selCam) {
         const cx = toCanvasX(selCam.x);
         const cy = toCanvasY(selCam.y);
@@ -1948,17 +2362,43 @@
         }
         if (Math.hypot(pos.x - cx, pos.y - cy) <= 18) return { mode: 'move', cam: selCam };
       }
-      for (let i = cameras.length - 1; i >= 0; i--) {
-        const cam = cameras[i];
+      for (let i = viewCams.length - 1; i >= 0; i--) {
+        const cam = viewCams[i];
         if (Math.hypot(pos.x - toCanvasX(cam.x), pos.y - toCanvasY(cam.y)) <= 18) return { mode: 'move', cam };
+      }
+      if ($('refObjects').checked) {
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        const tol = Math.max(PED_R, 12 / scale);
+        for (let i = refs.peds.length - 1; i >= 0; i--) {
+          if (Math.hypot(mx - refs.peds[i].x, my - refs.peds[i].y) <= tol) return { mode: 'ref', kind: 'ped', index: i };
+        }
+        const r = (-refs.car.rot * Math.PI) / 180;
+        const lx = (mx - refs.car.x) * Math.cos(r) - (my - refs.car.y) * Math.sin(r);
+        const ly = (mx - refs.car.x) * Math.sin(r) + (my - refs.car.y) * Math.cos(r);
+        if (Math.abs(lx) <= CAR_W / 2 && Math.abs(ly) <= CAR_L / 2) return { mode: 'ref', kind: 'car' };
       }
       return null;
     }
 
+    let refDrag = null; // { kind, index, dx, dy } ou { kind: 'car', rotate: true, startAng, startRot }
     canvas.addEventListener('pointerdown', (evt) => {
-      const hit = hitTest(getPointerPos(evt));
+      const pos = getPointerPos(evt);
+      const hit = hitTest(pos);
       if (!hit) return;
       dragSnapshot = snapshot();
+      if (hit.mode === 'ref') {
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        const obj = hit.kind === 'car' ? refs.car : refs.peds[hit.index];
+        refDrag = hit.kind === 'car' && evt.shiftKey
+          ? { kind: 'car', rotate: true, startAng: Math.atan2(my - obj.y, mx - obj.x), startRot: obj.rot }
+          : { kind: hit.kind, index: hit.index, dx: obj.x - mx, dy: obj.y - my };
+        draggingMode = 'ref';
+        canvas.setPointerCapture(evt.pointerId);
+        evt.preventDefault();
+        return;
+      }
       if (selectedId !== hit.cam.id) {
         selectedId = hit.cam.id;
         syncUI();
@@ -1973,23 +2413,50 @@
       const pos = getPointerPos(evt);
       if (!draggingMode) {
         const hit = hitTest(pos);
-        canvas.style.cursor = hit ? (hit.mode === 'rotate' ? 'crosshair' : 'grab') : 'default';
+        canvas.style.cursor = hit ? (hit.mode === 'rotate' ? 'crosshair' : hit.mode === 'ref' && hit.kind === 'car' && evt.shiftKey ? 'alias' : 'grab') : 'default';
         return;
       }
-      const cam = cameras.find((c) => c.id === selectedId);
-      if (!cam) return;
 
       if (dragSnapshot) {
         checkpoint(null, dragSnapshot); // registra o estado anterior só quando o arraste realmente começa
         dragSnapshot = null;
       }
 
+      if (draggingMode === 'ref') {
+        canvas.style.cursor = 'grabbing';
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        if (refDrag.rotate) {
+          const ang = Math.atan2(my - refs.car.y, mx - refs.car.x);
+          let rot = refDrag.startRot + ((ang - refDrag.startAng) * 180) / Math.PI;
+          rot = Math.round(rot / 5) * 5;
+          refs.car.rot = ((rot % 360) + 360) % 360;
+        } else {
+          const obj = refDrag.kind === 'car' ? refs.car : refs.peds[refDrag.index];
+          obj.x = Math.round(clamp(mx + refDrag.dx, [-1500, 1500]));
+          obj.y = Math.round(clamp(my + refDrag.dy, [-1500, 1500]));
+        }
+        draw();
+        scheduleSave();
+        return;
+      }
+
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam) return;
+      // Câmeras presas no guidão: o ponteiro está na posição real; guarda a posição com o guidão reto
+      const steered = cam.steered && steerDeg !== 0;
+
       if (draggingMode === 'move') {
         canvas.style.cursor = 'grabbing';
-        cam.x = Math.round(clamp(toMotoX(pos.x), LIMITS.x));
-        cam.y = Math.round(clamp(toMotoY(pos.y), LIMITS.y));
+        let mx = toMotoX(pos.x);
+        let my = toMotoY(pos.y);
+        if (steered) [mx, my] = steerPoint(mx, my, cam.z, -steerDeg);
+        cam.x = Math.round(clamp(mx, LIMITS.x));
+        cam.y = Math.round(clamp(my, LIMITS.y));
       } else {
-        const deg = (Math.atan2(pos.y - toCanvasY(cam.y), pos.x - toCanvasX(cam.x)) * 180) / Math.PI + 90;
+        const real = placed(cam);
+        let deg = (Math.atan2(pos.y - toCanvasY(real.y), pos.x - toCanvasX(real.x)) * 180) / Math.PI + 90;
+        if (steered) deg -= steerDeg;
         cam.angle = evt.shiftKey ? normalizeAngle(Math.round(deg / 5) * 5) : normalizeAngle(deg);
       }
       commit();
@@ -1999,6 +2466,7 @@
       const wasDragging = !!draggingMode;
       draggingMode = null;
       dragSnapshot = null;
+      refDrag = null;
       if (wasDragging) draw(); // redesenha em resolução fina
     };
     canvas.addEventListener('pointerup', endDrag);
@@ -2021,7 +2489,13 @@
       if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
       if (typing) return;
       if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateCamera(); return; }
-      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); return; }
+      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); $('presetMenu').classList.add('hidden'); return; }
+      if (e.key === '[' || e.key === ']') {
+        e.preventDefault();
+        checkpoint('steer');
+        setSteer(steerDeg + (e.key === ']' ? 5 : -5));
+        return;
+      }
       if (e.key === 'Tab' && cameras.length && document.activeElement === document.body) {
         e.preventDefault();
         const idx = cameras.findIndex((c) => c.id === selectedId);
@@ -2084,6 +2558,7 @@
       view3dEl.classList.toggle('hidden', !is3d);
       if (is3d) init3D().then(schedule3D);
       else resizeCanvas();
+      scheduleSave();
     }
     $('tabTop').addEventListener('click', () => setTab(false));
     $('tab3d').addEventListener('click', () => setTab(true));
@@ -2126,20 +2601,18 @@
           // Obstáculos = prismas (mesmos polígonos e faixas z da simulação)
           const COLORS = { moto: 0x64748b, piloto: 0x3b4a63, garupa: 0x8b9bb4 };
           const obstacleMeshes = OBSTACLES.map((o) => {
-            const shape = new THREE.Shape(o.pts.map(([x, y]) => new THREE.Vector2(x / 100, y / 100)));
-            const depth = (o.z[1] - o.z[0]) / 100;
-            const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
-            geo.rotateX(Math.PI / 2); // (x, y, z) → (x, −z, y): extrusão passa a descer no eixo Y
+            const geo = obstacleGeometry(THREE, o);
             const color = o.name.startsWith('Pneu') ? 0x111827 : o.name.startsWith('Capacete') ? 0x1f2937 : COLORS[o.group];
             const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }));
             mesh.position.y = o.z[1] / 100;
             mesh.userData.obstacle = o;
+            mesh.userData.builtPts = o.pts;
             scene.add(mesh);
             return mesh;
           });
 
-          // Objetos de referência ao redor da moto
-          const refs = new THREE.Group();
+          // Objetos de referência ao redor da moto (posições vêm de `refs`, arrastáveis)
+          const refsGroup = new THREE.Group();
           const car = new THREE.Group();
           const carMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.6 });
           const carBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.75, 4.2), carMat);
@@ -2147,18 +2620,28 @@
           const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.6, 2.2), new THREE.MeshStandardMaterial({ color: 0x7f1d1d }));
           cabin.position.set(0, 1.2, 0.2);
           car.add(carBody, cabin);
-          car.position.set(-2.4, 0, 0.3); // carro no corredor à esquerda, a ~1,5 m da moto
-          refs.add(car);
+          car.userData.ref = { kind: 'car' };
+          refsGroup.add(car);
           const pedMat = new THREE.MeshStandardMaterial({ color: 0xf97316 });
           const headMat = new THREE.MeshStandardMaterial({ color: 0xfcd34d });
-          [[0, -3.2], [2.3, 0.6], [0, 3.2], [-1.4, -2.6]].forEach(([x, z]) => {
-            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.45, 16), pedMat);
-            body.position.set(x, 0.725, z);
-            const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), headMat);
-            head.position.set(x, 1.6, z);
-            refs.add(body, head);
-          });
-          scene.add(refs);
+          const pedGeo = new THREE.CylinderGeometry(0.2, 0.2, 1.45, 16);
+          const headGeo = new THREE.SphereGeometry(0.12, 16, 12);
+          const peds = [];
+          const syncPeds = () => {
+            while (peds.length < refs.peds.length) {
+              const g = new THREE.Group();
+              const body = new THREE.Mesh(pedGeo, pedMat);
+              body.position.y = 0.725;
+              const head = new THREE.Mesh(headGeo, headMat);
+              head.position.y = 1.6;
+              g.add(body, head);
+              g.userData.ref = { kind: 'ped', index: peds.length };
+              refsGroup.add(g);
+              peds.push(g);
+            }
+            peds.forEach((g, i) => (g.visible = i < refs.peds.length));
+          };
+          scene.add(refsGroup);
 
           const camerasGroup = new THREE.Group();
           scene.add(camerasGroup);
@@ -2169,7 +2652,13 @@
           controls.target.set(0, 0.6, 0);
           controls.enableDamping = false;
           controls.update();
+          if (savedCam3d) {
+            camera.position.fromArray(savedCam3d.p);
+            controls.target.fromArray(savedCam3d.t);
+            controls.update();
+          }
           controls.addEventListener('change', schedule3D);
+          controls.addEventListener('end', scheduleSave);
 
           // Prévia: cubemap na posição da câmera + shader olho de peixe equidistante (r = f·θ)
           const cubeRT = new THREE.WebGLCubeRenderTarget(512);
@@ -2202,14 +2691,60 @@
           pipScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pipMat));
           const pipCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
-          // Clique (sem arrastar) numa câmera seleciona
+          // Clique (sem arrastar) numa câmera seleciona; arrastar carro/pedestre move no chão
           const raycaster = new THREE.Raycaster();
-          let downAt = null;
-          canvas3d.addEventListener('pointerdown', (e) => (downAt = [e.clientX, e.clientY]));
-          canvas3d.addEventListener('pointerup', (e) => {
-            if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+          const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+          const setRay = (e) => {
             const r = canvas3d.getBoundingClientRect();
             raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+          };
+          const groundAt = (e) => {
+            setRay(e);
+            return raycaster.ray.intersectPlane(groundPlane, new THREE.Vector3());
+          };
+          let downAt = null;
+          let drag3d = null;
+          // Fase de captura: roda antes do OrbitControls, para que arrastar um objeto não gire a vista
+          canvas3d.addEventListener('pointerdown', (e) => {
+            downAt = [e.clientX, e.clientY];
+            if (e.button !== 0 || !$('refObjects').checked) return;
+            setRay(e);
+            const hit = raycaster.intersectObjects(refsGroup.children.filter((o) => o.visible), true)[0];
+            if (!hit) return;
+            let obj = hit.object;
+            while (obj && !obj.userData.ref) obj = obj.parent;
+            const g = groundAt(e);
+            if (!obj || !g) return;
+            const ref = obj.userData.ref;
+            const st = ref.kind === 'car' ? refs.car : refs.peds[ref.index];
+            drag3d = { ...ref, dx: st.x - g.x * 100, dy: st.y - g.z * 100, snap: snapshot(), moved: false };
+            e.stopImmediatePropagation();
+            canvas3d.setPointerCapture(e.pointerId);
+            canvas3d.style.cursor = 'grabbing';
+          }, { capture: true });
+          canvas3d.addEventListener('pointermove', (e) => {
+            if (!drag3d) return;
+            e.stopImmediatePropagation();
+            const g = groundAt(e);
+            if (!g) return;
+            if (!drag3d.moved) { checkpoint(null, drag3d.snap); drag3d.moved = true; }
+            const st = drag3d.kind === 'car' ? refs.car : refs.peds[drag3d.index];
+            st.x = Math.round(clamp(g.x * 100 + drag3d.dx, [-1500, 1500]));
+            st.y = Math.round(clamp(g.z * 100 + drag3d.dy, [-1500, 1500]));
+            schedule3D();
+            scheduleSave();
+          }, { capture: true });
+          canvas3d.addEventListener('pointerup', (e) => {
+            if (!drag3d) return;
+            e.stopImmediatePropagation();
+            drag3d = null;
+            downAt = null;
+            canvas3d.style.cursor = '';
+            draw();
+          }, { capture: true });
+          canvas3d.addEventListener('pointerup', (e) => {
+            if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+            setRay(e);
             const hit = raycaster.intersectObjects(camerasGroup.children.filter((o) => o.userData.pick), false)[0];
             if (hit) {
               selectedId = hit.object.userData.camId;
@@ -2221,7 +2756,7 @@
 
           new ResizeObserver(schedule3D).observe(view3dEl);
           $('view3dMsg').classList.add('hidden');
-          three = { THREE, renderer, scene, camera, controls, obstacleMeshes, refs, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
+          three = { THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
           return three;
         } catch (err) {
           console.error(err);
@@ -2231,6 +2766,14 @@
         }
       })();
       return three3dLoading;
+    }
+
+    // Prisma extrudado de um obstáculo (polígono atual, que muda com o esterço)
+    function obstacleGeometry(THREE, o) {
+      const shape = new THREE.Shape(o.pts.map(([x, y]) => new THREE.Vector2(x / 100, y / 100)));
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: (o.z[1] - o.z[0]) / 100, bevelEnabled: false });
+      geo.rotateX(Math.PI / 2); // (x, y, z) → (x, −z, y): extrusão passa a descer no eixo Y
+      return geo;
     }
 
     // Superfície do campo de visão: retalho esférico (azimute × elevação) a um raio fixo, mais as arestas
@@ -2280,7 +2823,7 @@
           o.material?.dispose();
         });
       });
-      for (const cam of cameras) {
+      for (const cam of viewCams) {
         const isSelected = cam.id === selectedId;
         const p = toV3(THREE, cam.x, cam.y, cam.z);
         const body = new THREE.Mesh(
@@ -2315,7 +2858,7 @@
 
     function render3D() {
       if (!three) return;
-      const { THREE, renderer, scene, camera, obstacleMeshes, refs, camerasGroup, cubeCam, pipMat, pipScene, pipCam } = three;
+      const { THREE, renderer, scene, camera, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam } = three;
       const rect = view3dEl.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const W = rect.width;
@@ -2324,15 +2867,28 @@
       camera.aspect = W / H;
       camera.updateProjectionMatrix();
 
-      obstacleMeshes.forEach((m) => (m.visible = occToggles[m.userData.obstacle.group].checked));
-      refs.visible = $('refObjects').checked;
+      updateSteerGeometry();
+      obstacleMeshes.forEach((m) => {
+        const o = m.userData.obstacle;
+        m.visible = occToggles[o.group].checked;
+        if (m.userData.builtPts !== o.pts) { // peça girou com o guidão
+          m.geometry.dispose();
+          m.geometry = obstacleGeometry(THREE, o);
+          m.userData.builtPts = o.pts;
+        }
+      });
+      refsGroup.visible = $('refObjects').checked;
+      car.position.set(refs.car.x / 100, 0, refs.car.y / 100);
+      car.rotation.y = (-refs.car.rot * Math.PI) / 180;
+      syncPeds();
+      refs.peds.forEach((p, i) => peds[i].position.set(p.x / 100, 0, p.y / 100));
       rebuildCameras3D();
 
       renderer.setScissorTest(false);
       renderer.setViewport(0, 0, W, H);
       renderer.render(scene, camera);
 
-      const sel = cameras.find((c) => c.id === selectedId);
+      const sel = viewCams.find((c) => c.id === selectedId);
       const showPip = sel && $('showPreview').checked;
       $('pipFrame').classList.toggle('hidden', !showPip);
       $('pipBar').classList.toggle('hidden', !showPip);
@@ -2370,19 +2926,25 @@
     $('pipExpand').addEventListener('click', () => {
       pipExpanded = !pipExpanded;
       schedule3D();
+      scheduleSave();
     });
-    ['refObjects', 'showFrustums', 'showPreview'].forEach((id) => $(id).addEventListener('change', schedule3D));
+    ['showFrustums', 'showPreview'].forEach((id) => $(id).addEventListener('change', () => { schedule3D(); scheduleSave(); }));
 
     // ---------- Boot ----------
+    let savedTab3d = false;
     if (!loadSaved()) {
       cameras = JSON.parse(JSON.stringify(PRESETS.fourCarona));
       selectedId = cameras[0].id;
+    } else {
+      try { savedTab3d = !!JSON.parse(localStorage.getItem(STORAGE_KEY))?.ui?.tab3d; } catch (_) { /* ignora */ }
     }
+    viewCams = cameras.map(placed);
     $('rangeTestRadius').value = testRadiusM;
     $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
     applyTarget(target);
     syncUI();
     resizeCanvas();
+    if (savedTab3d) setTab(true);
   </script>
 </body>
 </html>
