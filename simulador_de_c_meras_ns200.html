@@ -90,10 +90,21 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs text-slate-400">Cobertura 360° a</span>
             <input type="range" id="rangeTestRadius" min="1.5" max="4" step="0.1" value="2.2" class="w-20 cursor-pointer" title="Distância do centro da moto onde a cobertura é medida" />
             <span id="valTestRadius" class="text-xs font-mono text-slate-300 w-9">2.2m</span>
+            <span class="text-xs text-slate-400">• alvo</span>
+            <select id="targetSelect" class="bg-slate-800 border border-slate-700 rounded-md px-1.5 py-0.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500" title="Altura do que precisa aparecer na imagem para o ponto contar como coberto">
+              <option value="0-5">Chão (0–5 cm)</option>
+              <option value="30-70">Placa / para-choque (30–70 cm)</option>
+              <option value="0-150" selected>Carro (0–150 cm)</option>
+              <option value="0-180">Pessoa (0–180 cm)</option>
+              <option value="custom">Personalizado…</option>
+            </select>
+            <span id="targetCustom" class="hidden items-center gap-1 text-xs text-slate-400">
+              <input type="number" id="targetMin" min="0" max="250" step="5" class="w-12 bg-slate-900 border border-slate-700 rounded-md px-1 py-0.5 text-right text-slate-200 font-mono" />–<input type="number" id="targetMax" min="0" max="250" step="5" class="w-12 bg-slate-900 border border-slate-700 rounded-md px-1 py-0.5 text-right text-slate-200 font-mono" /> cm
+            </span>
             <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
           </div>
           <div id="gapInfo" class="text-xs text-slate-400"></div>
@@ -103,7 +114,7 @@
           </div>
         </div>
 
-        <div class="flex items-center gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
             <input type="checkbox" id="toggleGrid" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Grade / Régua</span>
@@ -227,6 +238,27 @@
           </div>
         </div>
 
+        <!-- Vertical: inclinação, FOV vertical e vista lateral -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300" for="numTilt" title="Negativo = apontada para baixo">Inclinação (pitch)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numTilt" min="-60" max="30" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeTilt" min="-60" max="30" step="1" class="w-full cursor-pointer" />
+          <div class="flex items-center justify-between pt-1">
+            <label class="text-xs font-medium text-slate-300" for="numVfov">FOV vertical</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numVfov" min="30" max="180" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeVfov" min="30" max="180" step="1" class="w-full cursor-pointer" />
+          <canvas id="sideCanvas" class="w-full h-28 rounded-lg bg-slate-950 border border-slate-800" title="Vista lateral da câmera selecionada (corte no plano da direção dela)"></canvas>
+        </div>
+
         <!-- Alcance -->
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
           <div class="flex items-center justify-between">
@@ -264,7 +296,7 @@
             </div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/50">
-            <label for="numPosZ" title="Define quais obstáculos bloqueiam esta câmera: só os que ocupam a mesma faixa de altura">Altura do solo (Z) <span class="text-slate-600">— afeta a oclusão</span></label>
+            <label for="numPosZ" title="Altura da lente; entra no cálculo 3D de chão visível e oclusão">Altura do solo (Z)</label>
             <div class="flex items-center gap-1">
               <input type="number" id="numPosZ" min="0" max="160" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
               <span class="text-slate-500">cm</span>
@@ -311,7 +343,7 @@
     const container = document.getElementById('canvasContainer');
 
     const STORAGE_KEY = 'simCamerasNS200:v1';
-    const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8] };
+    const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8], tilt: [-60, 30], vfov: [30, 180], target: [0, 250] };
     const BG_COLOR = '#020617';
 
     const CAMERA_COLORS = ['#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#6366f1'];
@@ -328,23 +360,24 @@
     let originY = 0;
     let testRadiusM = 2.2;
     let lastVisibility = new Map();
+    let target = { hMin: 0, hMax: 150 }; // faixa de altura do alvo (cm) usada na cobertura
 
     const PRESETS = {
       fourCarona: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, range: 4.5, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 160, range: 4.5, color: '#10b981' },
-        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, z: 75, angle: 265, fov: 170, range: 4.0, color: '#f59e0b' },
-        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, z: 75, angle: 95, fov: 170, range: 4.0, color: '#a855f7' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, z: 75, angle: 265, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, z: 75, angle: 95, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#a855f7' }
       ],
       fourTanque: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, range: 4.5, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 150, range: 4.5, color: '#10b981' },
-        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, z: 70, angle: 255, fov: 150, range: 3.8, color: '#f59e0b' },
-        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, z: 70, angle: 105, fov: 150, range: 3.8, color: '#a855f7' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, z: 70, angle: 255, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, z: 70, angle: 105, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#a855f7' }
       ],
       twoStandard: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, range: 5.0, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 165, range: 5.0, color: '#10b981' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#10b981' }
       ]
     };
 
@@ -369,6 +402,12 @@
     const numPosX = $('numPosX');
     const numPosY = $('numPosY');
     const numPosZ = $('numPosZ');
+    const rangeTilt = $('rangeTilt');
+    const numTilt = $('numTilt');
+    const rangeVfov = $('rangeVfov');
+    const numVfov = $('numVfov');
+    const sideCanvas = $('sideCanvas');
+    const sideCtx = sideCanvas.getContext('2d');
     const toggleGrid = $('toggleGrid');
     const toggleBlindspots = $('toggleBlindspots');
     const toggleOverlap = $('toggleOverlap');
@@ -399,6 +438,9 @@
       return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
     }
 
+    // FOV vertical típico quando não informado (sensor 16:9 ≈ 0,6 do horizontal em lentes grande-angulares)
+    const defaultVfov = (fov) => Math.round(Math.min(140, fov * 0.6));
+
     function sanitizeCamera(raw, fallbackId) {
       const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
       const color = /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : CAMERA_COLORS[(fallbackId - 1) % CAMERA_COLORS.length];
@@ -410,6 +452,8 @@
         z: Math.round(clamp(num(raw.z ?? raw.z_cm, 70), LIMITS.z)),
         angle: normalizeAngle(num(raw.angle ?? raw.angle_deg, 0)),
         fov: Math.round(clamp(num(raw.fov ?? raw.fov_deg, 160), LIMITS.fov)),
+        vfov: Math.round(clamp(num(raw.vfov ?? raw.vfov_deg, defaultVfov(num(raw.fov ?? raw.fov_deg, 160))), LIMITS.vfov)),
+        tilt: Math.round(clamp(num(raw.tilt ?? raw.tilt_deg, 0), LIMITS.tilt)),
         range: Math.round(clamp(num(raw.range ?? raw.range_m, 4), LIMITS.range) * 10) / 10,
         color
       };
@@ -454,7 +498,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM, occlusion: occlusionState() }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM, target, occlusion: occlusionState() }));
         } catch (_) { /* armazenamento indisponível */ }
       }, 300);
     }
@@ -467,6 +511,7 @@
         selectedId = cameras.some((c) => c.id === data.selectedId) ? data.selectedId : cameras[0]?.id ?? null;
         if (Number.isFinite(data.testRadiusM)) testRadiusM = clamp(data.testRadiusM, [1.5, 4]);
         applyOcclusionState(data.occlusion);
+        applyTarget(data.target);
         return true;
       } catch (_) {
         return false;
@@ -565,12 +610,22 @@
       for (const k of Object.keys(occToggles)) if (typeof state[k] === 'boolean') occToggles[k].checked = state[k];
     }
 
-    function blockersFor(cam) {
-      const z = cam.z ?? 70;
-      return OBSTACLES.filter((o) => occToggles[o.group].checked && z >= o.z[0] && z <= o.z[1]);
+    function activeObstacles() {
+      return OBSTACLES.filter((o) => occToggles[o.group].checked);
     }
 
-    // Distância t ao longo do raio (ox,oy)+t·(dx,dy) até o segmento AB; Infinity se não cruza
+    function pointInPolygon(x, y, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i];
+        const [xj, yj] = pts[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+
+    // Distância t ao longo do raio (ox,oy)+t·(dx,dy) até o segmento AB; Infinity se não cruza.
+    // Intervalo semiaberto em u para não contar duas vezes um vértice compartilhado.
     function raySegment(ox, oy, dx, dy, ax, ay, bx, by) {
       const ex = bx - ax;
       const ey = by - ay;
@@ -580,50 +635,142 @@
       const wy = ay - oy;
       const t = (wx * ey - wy * ex) / den;
       const u = (wx * dy - wy * dx) / den;
-      return t >= 0 && u >= 0 && u <= 1 ? t : Infinity;
+      return t >= 0 && u >= 0 && u < 1 ? t : Infinity;
     }
 
     /**
-     * Lança raios a cada RAY_STEP_DEG dentro do FOV e devolve a distância visível (cm) em cada direção,
-     * limitada pelo alcance da câmera ou pelo primeiro obstáculo.
+     * Trechos horizontais [a, b] (cm a partir da câmera) em que o raio projetado no chão passa por dentro
+     * de cada prisma (polígono × faixa z). Independe da elevação, então é calculado uma vez por azimute.
      */
-    function computeVisibility(cam) {
-      const maxD = cam.range * 100;
-      const n = Math.max(2, Math.ceil(cam.fov / RAY_STEP_DEG) + 1);
-      const step = cam.fov / (n - 1);
-      const start = cam.angle - cam.fov / 2;
-      const edges = [];
-      for (const o of blockersFor(cam)) {
-        for (let i = 0; i < o.pts.length; i++) edges.push([o.pts[i], o.pts[(i + 1) % o.pts.length], o]);
+    function prismIntervals(cam, dx, dy, obstacles) {
+      const out = [];
+      for (const o of obstacles) {
+        const ts = [];
+        const pts = o.pts;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const q = pts[(i + 1) % pts.length];
+          const t = raySegment(cam.x, cam.y, dx, dy, p[0], p[1], q[0], q[1]);
+          if (t !== Infinity) ts.push(t);
+        }
+        let inside = pointInPolygon(cam.x, cam.y, pts);
+        if (!ts.length && !inside) continue;
+        ts.sort((m, n) => m - n);
+        let start = inside ? 0 : null;
+        for (const t of ts) {
+          if (start === null) start = t;
+          else { out.push([start, t, o]); start = null; }
+        }
+        if (start !== null) out.push([start, Infinity, o]);
       }
+      // Câmeras encostadas numa peça (até MOUNT_CLEARANCE) enxergam através dela
+      return out
+        .filter(([, b]) => b > MOUNT_CLEARANCE)
+        .map(([a, b, o]) => [Math.max(a, MOUNT_CLEARANCE), b, o]);
+    }
 
-      const dists = new Float32Array(n);
-      let blocked = 0;
+    // Bordas inferior/superior do FOV vertical (graus, limitadas para o tan não explodir)
+    function verticalEdges(cam) {
+      return {
+        lo: Math.max(-89.5, cam.tilt - cam.vfov / 2),
+        hi: Math.min(89.5, cam.tilt + cam.vfov / 2)
+      };
+    }
+
+    // Distância horizontal (cm) a partir da qual a câmera enxerga o chão, e até onde (dentro do alcance)
+    function groundFootprint(cam) {
+      const { lo, hi } = verticalEdges(cam);
+      const maxD = cam.range * 100;
+      const z = Math.max(cam.z, 1);
+      if (lo >= 0) return null; // lente não aponta para o chão
+      const near = z / Math.tan((-lo * Math.PI) / 180);
+      const far = hi >= 0 ? maxD : Math.min(maxD, z / Math.tan((-hi * Math.PI) / 180));
+      return near > maxD ? null : { near, far };
+    }
+
+    /**
+     * Visibilidade 2.5D. Para cada azimute dentro do FOV horizontal e cada distância horizontal D,
+     * verifica se alguma altura da faixa do alvo [hMin, hMax] é vista: a elevação precisa caber no
+     * FOV vertical (com a inclinação) e a reta câmera → alvo não pode atravessar nenhum prisma.
+     * Resultado: grade azimute × distância (1 = visto), usada no desenho e na cobertura.
+     */
+    function computeVisibility(cam, fast = false) {
+      const azStepTarget = fast ? 1 : RAY_STEP_DEG;
+      const dStep = fast ? 20 : 10;
+      const hStep = 10;
+      const maxD = cam.range * 100;
+      const nAz = Math.max(2, Math.ceil(cam.fov / azStepTarget) + 1);
+      const step = cam.fov / (nAz - 1);
+      const start = cam.angle - cam.fov / 2;
+      const nD = Math.floor(maxD / dStep);
+      const grid = new Uint8Array(nAz * nD);
+      const near = new Float32Array(nAz).fill(-1);
+      const far = new Float32Array(nAz).fill(-1);
+      const { lo, hi } = verticalEdges(cam);
+      const tanLo = Math.tan((lo * Math.PI) / 180);
+      const tanHi = Math.tan((hi * Math.PI) / 180);
+      const obstacles = activeObstacles();
       const hitBy = new Set();
-      for (let i = 0; i < n; i++) {
+      let inView = 0;
+      let blocked = 0;
+
+      for (let i = 0; i < nAz; i++) {
         const rad = degToCanvasRad(start + i * step);
         const dx = Math.cos(rad);
         const dy = Math.sin(rad);
-        let d = maxD;
-        let hit = null;
-        for (const [a, b, o] of edges) {
-          const t = raySegment(cam.x, cam.y, dx, dy, a[0], a[1], b[0], b[1]);
-          if (t > MOUNT_CLEARANCE && t < d) { d = t; hit = o; }
+        const intervals = prismIntervals(cam, dx, dy, obstacles);
+
+        for (let k = 0; k < nD; k++) {
+          const d = (k + 1) * dStep;
+          // Alturas que cabem no FOV vertical nesta distância, recortadas pela faixa do alvo
+          const hLow = Math.max(target.hMin, cam.z + d * tanLo);
+          const hHigh = Math.min(target.hMax, cam.z + d * tanHi);
+          if (hLow > hHigh) continue;
+          inView++;
+
+          let seen = false;
+          let blocker = null;
+          const nH = Math.max(1, Math.ceil((hHigh - hLow) / hStep) + 1);
+          for (let j = 0; j < nH && !seen; j++) {
+            const h = nH === 1 ? (hLow + hHigh) / 2 : hLow + ((hHigh - hLow) * j) / (nH - 1);
+            let hit = null;
+            for (const [a, b, o] of intervals) {
+              if (a >= d) continue;
+              const tb = Math.min(b, d);
+              const za = cam.z + ((h - cam.z) * a) / d;
+              const zb = cam.z + ((h - cam.z) * tb) / d;
+              if (Math.max(za, zb) >= o.z[0] && Math.min(za, zb) <= o.z[1]) { hit = o; break; }
+            }
+            if (hit) blocker = blocker || hit;
+            else seen = true;
+          }
+
+          if (seen) {
+            grid[i * nD + k] = 1;
+            if (near[i] < 0) near[i] = d;
+            far[i] = d;
+          } else if (blocker) {
+            blocked++;
+            hitBy.add(blocker);
+          }
         }
-        if (hit) { blocked++; hitBy.add(hit); }
-        dists[i] = d;
       }
-      return { start, step, dists, hitBy, blockedPct: Math.round((blocked / n) * 100) };
+
+      return {
+        start, step, nAz, nD, dStep, grid, near, far, hitBy,
+        blockedPct: inView ? Math.round((blocked / inView) * 100) : 0,
+        ground: groundFootprint(cam)
+      };
     }
 
-    function computeAllVisibility() {
+    function computeAllVisibility(fast = false) {
       const map = new Map();
-      for (const cam of cameras) map.set(cam.id, computeVisibility(cam));
+      for (const cam of cameras) map.set(cam.id, computeVisibility(cam, fast && cam.id !== selectedId));
       return map;
     }
 
     // ---------- Cobertura ----------
-    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera os enxerga (com oclusão)
+    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera enxerga o alvo ali (2.5D, com oclusão)
     function calculatePerimeterCoverage(visibility = computeAllVisibility()) {
       const covered = new Array(360).fill(false);
       const testRadius = testRadiusM * 100;
@@ -644,8 +791,9 @@
           if (Math.abs(rel) > cam.fov / 2) continue;
 
           const vis = visibility.get(cam.id);
-          const idx = Math.round((rel + cam.fov / 2) / vis.step);
-          if (dist <= vis.dists[Math.max(0, Math.min(vis.dists.length - 1, idx))]) {
+          const ia = Math.max(0, Math.min(vis.nAz - 1, Math.round((rel + cam.fov / 2) / vis.step)));
+          const id = Math.max(0, Math.min(vis.nD - 1, Math.round(dist / vis.dStep) - 1));
+          if (vis.nD > 0 && vis.grid[ia * vis.nD + id]) {
             covered[deg] = true;
             break;
           }
@@ -1021,26 +1169,63 @@
         grad.addColorStop(0.75, hexToRgba(cam.color, alphaBase * 0.65));
         grad.addColorStop(1, hexToRgba(cam.color, 0.02));
 
-        // Polígono de visibilidade (cone recortado pelos obstáculos)
+        // Região onde o alvo é visto: para cada azimute, os trechos contíguos de distância marcados na grade
         const vis = visibility.get(cam.id);
+        const maxD = cam.range * 100;
+        const half = vis.step / 2;
+        const fovStart = vis.start;
+        const fovEnd = vis.start + (vis.nAz - 1) * vis.step;
+        const pt = (deg, d) => {
+          const r = degToCanvasRad(deg);
+          return [cx + Math.cos(r) * d * scale, cy + Math.sin(r) * d * scale];
+        };
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        for (let i = 0; i < vis.dists.length; i++) {
-          const r = degToCanvasRad(vis.start + i * vis.step);
-          ctx.lineTo(cx + Math.cos(r) * vis.dists[i] * scale, cy + Math.sin(r) * vis.dists[i] * scale);
+        for (let i = 0; i < vis.nAz; i++) {
+          const az = vis.start + i * vis.step;
+          const a0 = Math.max(fovStart, az - half);
+          const a1 = Math.min(fovEnd, az + half);
+          let k = 0;
+          while (k < vis.nD) {
+            if (!vis.grid[i * vis.nD + k]) { k++; continue; }
+            const k0 = k;
+            while (k < vis.nD && vis.grid[i * vis.nD + k]) k++;
+            const r0 = Math.max(0, (k0 + 0.5) * vis.dStep);
+            const r1 = Math.min(maxD, (k + 0.5) * vis.dStep);
+            const p1 = pt(a0, r0), p2 = pt(a0, r1), p3 = pt(a1, r1), p4 = pt(a1, r0);
+            ctx.moveTo(p1[0], p1[1]);
+            ctx.lineTo(p2[0], p2[1]);
+            ctx.lineTo(p3[0], p3[1]);
+            ctx.lineTo(p4[0], p4[1]);
+            ctx.closePath();
+          }
         }
-        ctx.closePath();
         ctx.fill();
 
+        // Contorno: borda distante (sólida) e borda próxima (tracejada, mostra o "buraco" perto da moto)
         ctx.globalCompositeOperation = 'source-over';
         ctx.strokeStyle = hexToRgba(cam.color, isSelected ? 0.85 : 0.45);
         ctx.lineWidth = isSelected ? 1.8 : 1;
+        const strokeEdge = (arr, offset) => {
+          ctx.beginPath();
+          let pen = false;
+          for (let i = 0; i < vis.nAz; i++) {
+            if (arr[i] < 0) { pen = false; continue; }
+            const [px, py] = pt(vis.start + i * vis.step, Math.min(maxD, arr[i] + offset));
+            if (pen) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+            pen = true;
+          }
+          ctx.stroke();
+        };
         ctx.setLineDash(isSelected ? [] : [4, 4]);
-        ctx.stroke();
+        strokeEdge(vis.far, vis.dStep / 2);
+        if (isSelected) {
+          ctx.setLineDash([3, 3]);
+          strokeEdge(vis.near, -vis.dStep / 2);
+        }
 
-        // Cone nominal (sem oclusão) em tracejado fino, para ver o que foi perdido
-        if (isSelected && vis.blockedPct > 0) {
+        // Cone nominal (FOV horizontal × alcance) em tracejado fino, para comparar com o que é visto
+        if (isSelected) {
           ctx.strokeStyle = hexToRgba(cam.color, 0.35);
           ctx.lineWidth = 1;
           ctx.setLineDash([2, 4]);
@@ -1095,15 +1280,12 @@
       const vis = sel && lastVisibility.get(sel.id);
       if (sel && vis) {
         ctx.setLineDash([3, 2]);
-        for (const o of blockersFor(sel)) {
-          const hits = vis.hitBy.has(o);
+        for (const o of vis.hitBy) {
           pathPolygon(o.pts);
-          if (hits) {
-            ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
-            ctx.fill();
-          }
-          ctx.strokeStyle = hits ? 'rgba(251, 191, 36, 0.95)' : 'rgba(251, 191, 36, 0.3)';
-          ctx.lineWidth = hits ? 1.4 : 0.8;
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.95)';
+          ctx.lineWidth = 1.4;
           ctx.stroke();
         }
       }
@@ -1115,12 +1297,18 @@
       const sel = cameras.find((c) => c.id === selectedId);
       const vis = sel && lastVisibility.get(sel.id);
       if (!vis) { el.textContent = ''; return; }
+      const m = (cm) => (cm / 100).toFixed(2).replace('.', ',');
+      const g = vis.ground;
+      const groundTxt = g
+        ? `Chão visível de <strong class="text-slate-200">${m(g.near)} m</strong> até ${m(g.far)} m.`
+        : '<span class="text-rose-400">A lente não enxerga o chão</span> (inclinação alta demais).';
+      const label = `Alvo ${target.hMin}–${target.hMax} cm:`;
       if (vis.blockedPct === 0) {
-        el.innerHTML = '<span class="text-emerald-400">Campo de visão livre</span> nesta altura.';
+        el.innerHTML = `${groundTxt}<br>${label} <span class="text-emerald-400">sem bloqueios</span>.`;
         return;
       }
       const names = [...vis.hitBy].map((o) => o.name).join(', ');
-      el.innerHTML = `<strong class="text-amber-400">${vis.blockedPct}%</strong> dos raios bloqueados por: `;
+      el.innerHTML = `${groundTxt}<br>${label} <strong class="text-amber-400">${vis.blockedPct}%</strong> do campo bloqueado por: `;
       el.appendChild(document.createTextNode(names));
     }
 
@@ -1200,7 +1388,7 @@
       ctx.fillStyle = BG_COLOR;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      const visibility = computeAllVisibility();
+      const visibility = computeAllVisibility(!!draggingMode);
       lastVisibility = visibility;
       const coverageData = calculatePerimeterCoverage(visibility);
       coverageBadge.textContent = `${coverageData.percent}%`;
@@ -1223,6 +1411,7 @@
       drawNS200TopDown();
       drawPeopleAndBlockers();
       updateOcclusionInfo();
+      drawSideView();
       drawCameraHandles();
     }
 
@@ -1299,6 +1488,10 @@
       setVal(numPosX, selected.x);
       setVal(numPosY, selected.y);
       setVal(numPosZ, selected.z ?? 70);
+      setVal(rangeTilt, selected.tilt);
+      setVal(numTilt, selected.tilt);
+      setVal(rangeVfov, selected.vfov);
+      setVal(numVfov, selected.vfov);
     }
 
     function updateSelected(key, updater) {
@@ -1333,6 +1526,10 @@
     bindNumber(rangePosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
     bindNumber(numPosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
     bindNumber(numPosZ, 'z', (c, v) => (c.z = Math.round(clamp(v, LIMITS.z))));
+    bindNumber(rangeTilt, 'tilt', (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))));
+    bindNumber(numTilt, 'tilt', (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))));
+    bindNumber(rangeVfov, 'vfov', (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))));
+    bindNumber(numVfov, 'vfov', (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))));
 
     document.querySelectorAll('.quick-angle').forEach((btn) => {
       btn.addEventListener('click', () => updateSelected(null, (c) => (c.angle = Number(btn.dataset.angle))));
@@ -1356,7 +1553,7 @@
     function addNewCamera() {
       checkpoint();
       const id = nextId();
-      const cam = { id, name: `Câmera ${id}`, x: 0, y: 0, z: 70, angle: 0, fov: 160, range: 4.0, color: CAMERA_COLORS[(id - 1) % CAMERA_COLORS.length] };
+      const cam = { id, name: `Câmera ${id}`, x: 0, y: 0, z: 70, angle: 0, fov: 160, vfov: 96, tilt: -10, range: 4.0, color: CAMERA_COLORS[(id - 1) % CAMERA_COLORS.length] };
       cameras.push(cam);
       selectedId = id;
       commit();
@@ -1409,6 +1606,169 @@
       scheduleSave();
     });
 
+    // ---------- Alvo (faixa de altura) ----------
+    function applyTarget(t) {
+      if (!t || !Number.isFinite(t.hMin) || !Number.isFinite(t.hMax)) return;
+      const a = Math.round(clamp(Math.min(t.hMin, t.hMax), LIMITS.target));
+      const b = Math.round(clamp(Math.max(t.hMin, t.hMax), LIMITS.target));
+      target = { hMin: a, hMax: b };
+      const key = `${a}-${b}`;
+      const sel = $('targetSelect');
+      const isPreset = [...sel.options].some((o) => o.value === key);
+      sel.value = isPreset ? key : 'custom';
+      $('targetCustom').classList.toggle('hidden', isPreset);
+      $('targetCustom').classList.toggle('inline-flex', !isPreset);
+      $('targetMin').value = a;
+      $('targetMax').value = b;
+    }
+
+    $('targetSelect').addEventListener('change', (e) => {
+      if (e.target.value === 'custom') {
+        $('targetCustom').classList.remove('hidden');
+        $('targetCustom').classList.add('inline-flex');
+        return;
+      }
+      const [a, b] = e.target.value.split('-').map(Number);
+      applyTarget({ hMin: a, hMax: b });
+      draw();
+      scheduleSave();
+    });
+    ['targetMin', 'targetMax'].forEach((id) => {
+      $(id).addEventListener('change', () => {
+        const a = parseFloat($('targetMin').value);
+        const b = parseFloat($('targetMax').value);
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return;
+        target = { hMin: Math.round(clamp(Math.min(a, b), LIMITS.target)), hMax: Math.round(clamp(Math.max(a, b), LIMITS.target)) };
+        draw();
+        scheduleSave();
+      });
+    });
+
+    // ---------- Vista lateral ----------
+    /**
+     * Corte vertical no plano da direção central da câmera selecionada:
+     * eixo horizontal = distância ao longo da direção, vertical = altura do solo.
+     * Os obstáculos aparecem como os trechos de prisma que o raio central atravessa.
+     */
+    function drawSideView() {
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam || inspectorPanel.classList.contains('hidden')) return;
+      const rect = sideCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = window.devicePixelRatio || 1;
+      if (sideCanvas.width !== Math.round(rect.width * dpr) || sideCanvas.height !== Math.round(rect.height * dpr)) {
+        sideCanvas.width = Math.round(rect.width * dpr);
+        sideCanvas.height = Math.round(rect.height * dpr);
+      }
+      const c = sideCtx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = rect.height;
+      c.clearRect(0, 0, W, H);
+
+      const maxD = cam.range * 100;
+      const behind = 40;
+      const topZ = Math.max(170, target.hMax, cam.z) + 20;
+      const pad = 6;
+      const s = Math.min((W - 2 * pad) / (maxD + behind), (H - 2 * pad - 10) / topZ);
+      const X = (d) => pad + (d + behind) * s;
+      const Y = (z) => H - pad - 10 - z * s;
+
+      // Faixa do alvo
+      c.fillStyle = 'rgba(16, 185, 129, 0.08)';
+      c.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+      c.setLineDash([2, 3]);
+      c.fillRect(X(0), Y(target.hMax), X(maxD) - X(0), (target.hMax - target.hMin) * s);
+      c.strokeRect(X(0), Y(target.hMax), X(maxD) - X(0), (target.hMax - target.hMin) * s);
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(110, 231, 183, 0.7)';
+      c.font = '9px Inter, sans-serif';
+      c.fillText('alvo', X(maxD) - 20, Y(target.hMax) + 10);
+
+      // Obstáculos cortados pelo raio central
+      const rad = degToCanvasRad(cam.angle);
+      const intervals = prismIntervals(cam, Math.cos(rad), Math.sin(rad), activeObstacles());
+      for (const [a, b, o] of intervals) {
+        const bb = Math.min(b, maxD);
+        if (a >= bb) continue;
+        c.fillStyle = o.group === 'moto' ? 'rgba(100, 116, 139, 0.55)' : 'rgba(148, 163, 184, 0.45)';
+        c.strokeStyle = 'rgba(203, 213, 225, 0.6)';
+        c.lineWidth = 1;
+        c.fillRect(X(a), Y(o.z[1]), (bb - a) * s, (o.z[1] - o.z[0]) * s);
+        c.strokeRect(X(a), Y(o.z[1]), (bb - a) * s, (o.z[1] - o.z[0]) * s);
+      }
+
+      // Cunha do FOV vertical
+      const { lo, hi } = verticalEdges(cam);
+      const ox = X(0);
+      const oy = Y(cam.z);
+      const edgePoint = (deg) => {
+        const r = (deg * Math.PI) / 180;
+        let d = maxD;
+        if (r < 0) d = Math.min(d, cam.z / Math.tan(-r)); // corta no chão
+        return [X(d), Y(cam.z + d * Math.tan(r))];
+      };
+      c.fillStyle = hexToRgba(cam.color, 0.22);
+      c.strokeStyle = hexToRgba(cam.color, 0.9);
+      c.beginPath();
+      c.moveTo(ox, oy);
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) {
+        const [px, py] = edgePoint(lo + ((hi - lo) * i) / steps);
+        c.lineTo(px, Math.max(Y(topZ), py));
+      }
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(ox, oy); c.lineTo(...edgePoint(lo));
+      c.moveTo(ox, oy); c.lineTo(...edgePoint(hi));
+      c.stroke();
+      // Eixo óptico
+      c.setLineDash([3, 3]);
+      c.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+      c.beginPath();
+      c.moveTo(ox, oy);
+      c.lineTo(...edgePoint(cam.tilt));
+      c.stroke();
+      c.setLineDash([]);
+
+      // Chão
+      c.strokeStyle = '#64748b';
+      c.beginPath();
+      c.moveTo(pad, Y(0));
+      c.lineTo(W - pad, Y(0));
+      c.stroke();
+
+      // Câmera
+      c.fillStyle = cam.color;
+      c.strokeStyle = '#0f172a';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(ox, oy, 4.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // Ponto cego no chão e legendas
+      c.font = '10px Inter, sans-serif';
+      c.fillStyle = '#94a3b8';
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      const g = groundFootprint(cam);
+      if (g) {
+        c.fillStyle = 'rgba(244, 63, 94, 0.8)';
+        c.fillRect(X(0), Y(0) - 1, (g.near) * s, 3);
+        c.fillStyle = '#fda4af';
+        c.fillText(`cego no chão: ${(g.near / 100).toFixed(2).replace('.', ',')} m`, X(0), H - 2);
+      } else {
+        c.fillStyle = '#fda4af';
+        c.fillText('não vê o chão', X(0), H - 2);
+      }
+      c.fillStyle = '#64748b';
+      c.textAlign = 'right';
+      c.fillText(`${cam.range} m →`, W - pad, H - 2);
+      c.fillText(`Z ${cam.z} cm • ${cam.tilt}° • V ${cam.vfov}°`, W - pad, 12);
+    }
+
     // ---------- Exportar / Importar ----------
     function buildExport() {
       const vis = computeAllVisibility();
@@ -1422,10 +1782,13 @@
           x_cm: 'lateral: negativo = esquerda, positivo = direita',
           y_cm: 'longitudinal: negativo = frente (farol ≈ -95), positivo = traseira (placa ≈ +102)',
           z_cm: 'altura do solo; define quais obstáculos (moto/piloto/garupa) bloqueiam a câmera',
-          angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)'
+          angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)',
+          tilt_deg: 'inclinação vertical da lente: negativo = para baixo',
+          vfov_deg: 'campo de visão vertical da lente'
         },
         cobertura: { raioDeTeste_m: testRadiusM, percentual: cov.percent, maiorPontoCego_deg: cov.gaps[0]?.size ?? 0 },
         oclusao: occlusionState(),
+        alvo: { hMin_cm: target.hMin, hMax_cm: target.hMax },
         cameras: cameras.map((c, i) => ({
           numero: i + 1,
           name: c.name,
@@ -1434,6 +1797,8 @@
           z_cm: c.z ?? 70,
           angle_deg: c.angle,
           fov_deg: c.fov,
+          vfov_deg: c.vfov,
+          tilt_deg: c.tilt,
           range_m: c.range,
           campoBloqueado_pct: vis.get(c.id)?.blockedPct ?? 0,
           color: c.color
@@ -1463,8 +1828,8 @@
       const fmt = (n) => (decimalComma ? String(n).replace('.', ',') : String(n));
       const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
       const vis = computeAllVisibility();
-      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'FOV (°)', 'Alcance (m)', 'Campo bloqueado (%)', 'Cor'];
-      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.fov, fmt(c.range), vis.get(c.id)?.blockedPct ?? 0, c.color]);
+      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'Inclinação (°)', 'FOV (°)', 'FOV vertical (°)', 'Alcance (m)', 'Campo bloqueado (%)', 'Cor'];
+      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.tilt, c.fov, c.vfov, fmt(c.range), vis.get(c.id)?.blockedPct ?? 0, c.color]);
       return [header.join(sep), ...rows.map((r) => r.join(sep))].join('\r\n');
     }
 
@@ -1519,6 +1884,7 @@
           $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
         }
         applyOcclusionState(data.oclusao);
+        if (data.alvo) applyTarget({ hMin: data.alvo.hMin_cm, hMax: data.alvo.hMax_cm });
         commit();
         toast(`${cameras.length} câmera(s) importada(s)`, 'Desfazer', undo);
       } catch (_) {
@@ -1591,8 +1957,10 @@
     });
 
     const endDrag = () => {
+      const wasDragging = !!draggingMode;
       draggingMode = null;
       dragSnapshot = null;
+      if (wasDragging) draw(); // redesenha em resolução fina
     };
     canvas.addEventListener('pointerup', endDrag);
     canvas.addEventListener('pointercancel', endDrag);
@@ -1652,6 +2020,7 @@
     }
     $('rangeTestRadius').value = testRadiusM;
     $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+    applyTarget(target);
     syncUI();
     resizeCanvas();
   </script>

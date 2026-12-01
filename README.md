@@ -5,8 +5,9 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
 
 ## Recursos
 
-- Arrastar câmeras na moto, girar pela ponta da seta, ajustar FOV, alcance e altura
-- Cobertura perimetral (360°) num raio de teste ajustável, com destaque dos pontos cegos
+- Arrastar câmeras na moto, girar pela ponta da seta, ajustar FOV horizontal/vertical, inclinação, alcance e altura
+- Cobertura perimetral (360°) num raio de teste ajustável para um **alvo com altura** (chão, placa, carro, pessoa ou personalizado)
+- Vista lateral da câmera selecionada com a cunha do FOV vertical e o ponto cego no chão
 - **Oclusão** pela moto (pneus, chassi/tanque/banco, carenagem, guidão), pelo piloto e pelo garupa
 - Exportar posições em JSON (reimportável), CSV (Excel pt-BR), PNG ou tabela copiada
 - Desfazer (`Ctrl+Z`), salvamento automático no navegador e atalhos de teclado
@@ -19,18 +20,26 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
 | `y_cm` | longitudinal: negativo = frente (farol ≈ −95), positivo = traseira (placa ≈ +102) |
 | `z_cm` | altura do solo |
 | `angle_deg` | 0 = frente, 90 = direita, 180 = trás, 270 = esquerda |
+| `tilt_deg` | inclinação vertical da lente: negativo = para baixo |
+| `vfov_deg` | campo de visão vertical |
 
 Origem: centro do tanque/banco do piloto, vista de cima.
 
-## Modelo de oclusão
+## Modelo de visibilidade (2.5D)
 
-A simulação é 2D. Cada obstáculo é um polígono em vista superior com uma faixa de altura
-(`z` mín–máx). Ele só bloqueia uma câmera cuja altura de montagem esteja dentro dessa faixa,
-ou seja, os raios da câmera são tratados como horizontais. Câmeras encostadas numa peça
-(até 6 cm) enxergam através dela, para não ficarem cegas pela própria peça onde estão presas.
+Cada obstáculo é um prisma: um polígono em vista superior com uma faixa de altura (`z` mín–máx),
+na constante `OBSTACLES` do script. As medidas são aproximadas, para piloto/garupa de ~1,75 m.
 
-Medidas aproximadas, para piloto/garupa de ~1,75 m. Os obstáculos ficam na constante
-`OBSTACLES` no script, se quiser ajustar.
+Para cada direção dentro do FOV horizontal (passo de 0,5°) e cada distância (passo de 10 cm),
+um ponto conta como visto se alguma altura da faixa do alvo:
+
+1. cabe no FOV vertical da câmera, já com a inclinação aplicada;
+2. está dentro do alcance;
+3. é ligada à lente por uma reta que não atravessa nenhum prisma.
+
+Câmeras encostadas numa peça (até 6 cm) enxergam através dela, para não ficarem cegas pela
+própria peça onde estão presas. Ainda não modela distorção da lente, rolagem (roll) nem
+vibração ou inclinação da moto nas curvas.
 
 ## Desenvolvimento
 
