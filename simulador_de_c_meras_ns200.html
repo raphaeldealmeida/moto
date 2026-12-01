@@ -13,30 +13,28 @@
       color: #f8fafc;
       user-select: none;
     }
-    /* Custom scrollbar for sidebar */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1e293b; }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    input[type="range"] { accent-color: #38bdf8; }
+    input[type="text"], input[type="number"] { user-select: text; }
+    #simCanvas { touch-action: none; }
+    kbd {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
       background: #1e293b;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #475569;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #64748b;
-    }
-    input[type="range"] {
-      accent-color: #38bdf8;
+      border: 1px solid #334155;
+      color: #cbd5e1;
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
 
   <!-- Cabeçalho -->
-  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -50,41 +48,58 @@
       </div>
     </div>
 
-    <!-- Presets rápidos e ações -->
     <div class="flex flex-wrap items-center gap-2">
-      <button id="btnPreset4Carona" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition shadow-sm">
-        Preset: 4 Câm (170° Carona)
+      <select id="presetSelect" class="px-2 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-slate-200 border border-slate-700 focus:outline-none focus:border-sky-500">
+        <option value="" selected>Carregar preset…</option>
+        <option value="fourCarona">4 Câm (170° Carona)</option>
+        <option value="fourTanque">4 Câm (Aletas Tanque)</option>
+        <option value="twoStandard">2 Câm (Frente/Trás)</option>
+      </select>
+
+      <button id="btnUndo" disabled class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Desfazer (Ctrl+Z)">
+        ↶ Desfazer
       </button>
-      <button id="btnPreset4Tanque" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-        4 Câm (Aletas Tanque)
-      </button>
-      <button id="btnPreset2" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
-        2 Câm (Frente/Trás)
-      </button>
+
+      <!-- Menu Exportar / Importar -->
+      <div class="relative">
+        <button id="btnExportMenu" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar / Importar ▾
+        </button>
+        <div id="exportMenu" class="hidden absolute right-0 mt-1 w-60 bg-slate-900 border border-slate-700 rounded-xl shadow-xl p-1 text-xs z-40">
+          <button data-export="json" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar JSON <span class="text-slate-500">(reimportável)</span></button>
+          <button data-export="csv" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar CSV <span class="text-slate-500">(Excel / planilha)</span></button>
+          <button data-export="png" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar imagem PNG</button>
+          <button data-export="copy" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Copiar tabela de posições</button>
+          <div class="border-t border-slate-800 my-1"></div>
+          <button data-export="import" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Importar JSON…</button>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+      </div>
+
       <button id="btnAddCamera" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-sm">
         <span>+ Nova Câmera</span>
       </button>
     </div>
   </header>
 
-  <!-- Conteúdo Principal -->
   <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
-    <!-- Área do Canvas (Vista Superior) -->
+    <!-- Área do Canvas -->
     <section class="relative flex-1 flex flex-col bg-slate-950 min-h-[460px] lg:min-h-[calc(100vh-65px)]">
-      
-      <!-- Barra superior de métricas e opções visuais -->
+
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
-        <div class="flex items-center gap-4">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <div class="flex items-center gap-2">
-            <span class="text-xs text-slate-400">Cobertura Perimetral (360°):</span>
-            <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
-              100%
-            </span>
+            <span class="text-xs text-slate-400">Cobertura 360° a</span>
+            <input type="range" id="rangeTestRadius" min="1.5" max="4" step="0.1" value="2.2" class="w-20 cursor-pointer" title="Distância do centro da moto onde a cobertura é medida" />
+            <span id="valTestRadius" class="text-xs font-mono text-slate-300 w-9">2.2m</span>
+            <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
           </div>
+          <div id="gapInfo" class="text-xs text-slate-400"></div>
           <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
-            <span>Câmeras ativas:</span>
-            <strong id="activeCount" class="text-slate-200">4</strong>
+            <span>Câmeras:</span>
+            <strong id="activeCount" class="text-slate-200">0</strong>
           </div>
         </div>
 
@@ -95,59 +110,67 @@
           </label>
           <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
             <input type="checkbox" id="toggleBlindspots" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
-            <span>Destacar Pontos Cegos</span>
+            <span>Pontos Cegos</span>
           </label>
-          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300" title="Realça áreas vistas por mais de uma câmera">
             <input type="checkbox" id="toggleOverlap" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
-            <span>Sobreposição</span>
+            <span>Realçar Sobreposição</span>
           </label>
         </div>
       </div>
 
-      <!-- Container do Canvas Responsivo -->
-      <div id="canvasContainer" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden cursor-crosshair">
+      <div id="canvasContainer" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
         <canvas id="simCanvas" class="block w-full h-full"></canvas>
 
-        <!-- Legenda Flutuante -->
-        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg">
+        <!-- Zoom -->
+        <div class="absolute top-3 right-3 flex flex-col bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden shadow-lg text-sm">
+          <button id="btnZoomIn" class="w-8 h-8 hover:bg-slate-800" title="Aproximar (roda do mouse)">+</button>
+          <button id="btnZoomReset" class="w-8 h-8 hover:bg-slate-800 text-[10px] text-slate-400 border-y border-slate-800" title="Zoom padrão">1×</button>
+          <button id="btnZoomOut" class="w-8 h-8 hover:bg-slate-800" title="Afastar (roda do mouse)">−</button>
+        </div>
+
+        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg max-w-[calc(100%-24px)]">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
-            <span>Arraste o ícone da câmera para mover</span>
+            <span>Arraste a câmera para mover</span>
           </div>
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
-            <span>Arraste a ponta da seta para girar</span>
+            <span>Arraste a ponta da seta para girar (<kbd>Shift</kbd> = passos de 5°)</span>
           </div>
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-rose-500/50 border border-rose-500 inline-block"></span>
-            <span>Zona sem cobertura (Ponto Cego)</span>
+            <span>Ponto cego</span>
           </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-xs text-slate-100 shadow-xl flex items-center gap-3 z-20">
+          <span id="toastMsg"></span>
+          <button id="toastAction" class="hidden font-semibold text-sky-400 hover:text-sky-300"></button>
         </div>
       </div>
     </section>
 
-    <!-- Painel Lateral de Controles -->
-    <aside class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[60vh] lg:max-h-[calc(100vh-65px)]">
-      
-      <!-- Lista de Câmeras -->
+    <!-- Painel Lateral -->
+    <aside class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[70vh] lg:max-h-[calc(100vh-65px)]">
+
       <div class="p-4 border-b border-slate-800">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Câmeras Instaladas</h2>
-          <span class="text-[11px] text-slate-500">Clique para editar</span>
+          <span class="text-[11px] text-slate-500">Clique para editar • ✕ remove</span>
         </div>
-        <div id="cameraList" class="grid grid-cols-2 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1">
-          <!-- Preenchido via JS -->
-        </div>
+        <div id="cameraList" class="grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1"></div>
       </div>
 
-      <!-- Controles Individuais da Câmera Selecionada -->
       <div id="inspectorPanel" class="p-4 flex-1 overflow-y-auto space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2 flex-1">
-            <input type="color" id="camColor" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0 p-0" title="Cor da câmera" />
-            <input type="text" id="camName" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold text-white w-full focus:outline-none focus:border-sky-500" placeholder="Nome da câmera" />
-          </div>
-          <button id="btnDeleteCam" class="ml-2 p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Remover câmera">
+        <div class="flex items-center gap-2">
+          <input type="color" id="camColor" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" title="Cor da câmera" />
+          <input type="text" id="camName" maxlength="40" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold text-white w-full focus:outline-none focus:border-sky-500" placeholder="Nome da câmera" />
+          <button id="btnDuplicateCam" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition shrink-0" title="Duplicar câmera (Ctrl+D)">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="btnDeleteCam" class="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition shrink-0" title="Remover câmera (Delete)">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <polyline points="3 6 5 6 21 6"></polyline>
               <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
@@ -155,28 +178,28 @@
           </button>
         </div>
 
-        <!-- Ângulo de Direção (Rotação) -->
+        <!-- Direção -->
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-medium text-slate-300">Direção / Apontamento (°)</label>
+            <label class="text-xs font-medium text-slate-300" for="numAngle">Direção / Apontamento</label>
             <div class="flex items-center gap-1">
-              <input type="number" id="numAngle" min="0" max="360" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <input type="number" id="numAngle" min="0" max="359" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
               <span class="text-xs text-slate-500">°</span>
             </div>
           </div>
-          <input type="range" id="rangeAngle" min="0" max="360" step="1" class="w-full cursor-pointer" />
+          <input type="range" id="rangeAngle" min="0" max="359" step="1" class="w-full cursor-pointer" />
           <div class="flex justify-between text-[10px] text-slate-500">
-            <button type="button" class="quick-angle hover:text-sky-400" data-angle="0">Frente (0°)</button>
-            <button type="button" class="quick-angle hover:text-sky-400" data-angle="90">Direita (90°)</button>
-            <button type="button" class="quick-angle hover:text-sky-400" data-angle="180">Trás (180°)</button>
-            <button type="button" class="quick-angle hover:text-sky-400" data-angle="270">Esquerda (270°)</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="0">Frente 0°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="90">Direita 90°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="180">Trás 180°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="270">Esquerda 270°</button>
           </div>
         </div>
 
-        <!-- Campo de Visão (FOV) -->
+        <!-- FOV -->
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-medium text-slate-300">Abertura da Lente (FOV)</label>
+            <label class="text-xs font-medium text-slate-300" for="numFov">Abertura da Lente (FOV horizontal)</label>
             <div class="flex items-center gap-1">
               <input type="number" id="numFov" min="40" max="185" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
               <span class="text-xs text-slate-500">°</span>
@@ -184,16 +207,16 @@
           </div>
           <input type="range" id="rangeFov" min="40" max="185" step="1" class="w-full cursor-pointer" />
           <div class="flex justify-between text-[10px] text-slate-500">
-            <button type="button" class="quick-fov hover:text-sky-400" data-fov="90">90° (Padrão)</button>
-            <button type="button" class="quick-fov hover:text-sky-400" data-fov="140">140° (Ampla)</button>
-            <button type="button" class="quick-fov hover:text-sky-400" data-fov="170">170° (Olho de Peixe)</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="90">90° Padrão</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="140">140° Ampla</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="170">170° Olho de peixe</button>
           </div>
         </div>
 
-        <!-- Alcance Visual -->
+        <!-- Alcance -->
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
           <div class="flex items-center justify-between">
-            <label class="text-xs font-medium text-slate-300">Alcance de Visualização</label>
+            <label class="text-xs font-medium text-slate-300" for="numRange">Alcance útil de visualização</label>
             <div class="flex items-center gap-1">
               <input type="number" id="numRange" min="1.5" max="8" step="0.1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
               <span class="text-xs text-slate-500">m</span>
@@ -202,38 +225,52 @@
           <input type="range" id="rangeDist" min="1.5" max="8" step="0.1" class="w-full cursor-pointer" />
         </div>
 
-        <!-- Posição X e Y relativa à moto -->
+        <!-- Posição -->
         <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-medium text-slate-300">Posição na Moto (cm do centro)</span>
-            <button id="btnMirrorCam" class="text-[11px] text-sky-400 hover:underline">Espelhar Lado</button>
+            <button id="btnMirrorCam" class="text-[11px] text-sky-400 hover:underline" title="Espelha X e o ângulo (esquerda ↔ direita)">Espelhar Lado</button>
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>Lateral (X)</span>
-                <span id="valPosX" class="font-mono text-slate-200">0 cm</span>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <label for="numPosX">Lateral (X)</label>
+                <input type="number" id="numPosX" min="-60" max="60" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
               </div>
               <input type="range" id="rangePosX" min="-60" max="60" step="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[9px] text-slate-600"><span>esq</span><span>dir</span></div>
             </div>
             <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>Longitudinal (Y)</span>
-                <span id="valPosY" class="font-mono text-slate-200">0 cm</span>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <label for="numPosY">Longitudinal (Y)</label>
+                <input type="number" id="numPosY" min="-120" max="120" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
               </div>
               <input type="range" id="rangePosY" min="-120" max="120" step="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[9px] text-slate-600"><span>frente</span><span>trás</span></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/50">
+            <label for="numPosZ" title="Não afeta a simulação 2D; é incluída na exportação para referência de instalação">Altura do solo (Z) <span class="text-slate-600">— só p/ exportação</span></label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numPosZ" min="0" max="160" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
+              <span class="text-slate-500">cm</span>
             </div>
           </div>
         </div>
 
-        <!-- Dica técnica contextual -->
         <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-xs text-sky-200/90 leading-relaxed">
           <strong class="text-sky-400 block mb-0.5">Dica de Instalação na NS200:</strong>
           Com lentes de <strong>170°</strong> recuadas sob o banco do carona (Y ≈ +48 cm), os cones laterais se cruzam com a frontal (sob o farol) e a traseira (sob a lanterna), eliminando pontos cegos no corredor sem precisar de hastes expostas.
         </div>
+
+        <div class="text-[11px] text-slate-500 leading-relaxed">
+          <strong class="text-slate-400">Atalhos:</strong>
+          <kbd>Del</kbd> remover • <kbd>Ctrl+Z</kbd> desfazer • <kbd>Ctrl+D</kbd> duplicar •
+          <kbd>←↑↓→</kbd> mover 1 cm (<kbd>Shift</kbd> 5 cm) • <kbd>Q</kbd>/<kbd>E</kbd> girar 5° •
+          <kbd>Tab</kbd> próxima câmera
+        </div>
       </div>
 
-      <!-- Estado vazio quando nenhuma câmera está selecionada -->
       <div id="emptyPanel" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center text-slate-400">
         <p class="text-sm mb-3">Nenhuma câmera selecionada.</p>
         <button id="btnAddEmpty" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
@@ -251,113 +288,261 @@
      * Y negativo = Frente (Farol ≈ -95 cm)
      * Y positivo = Traseira (Rabeta/Placa ≈ +102 cm)
      * X negativo = Esquerda (-X) | X positivo = Direita (+X)
+     * Ângulo: 0° = frente, sentido horário (90° = direita, 180° = trás, 270° = esquerda)
      */
 
     const canvas = document.getElementById('simCanvas');
     const ctx = canvas.getContext('2d');
     const container = document.getElementById('canvasContainer');
 
-    // Paleta de cores para novas câmeras
-    const CAMERA_COLORS = [
-      '#38bdf8', // Sky Blue
-      '#10b981', // Emerald
-      '#f59e0b', // Amber
-      '#a855f7', // Purple
-      '#ec4899', // Pink
-      '#14b8a6', // Teal
-      '#f97316', // Orange
-      '#6366f1'  // Indigo
-    ];
+    const STORAGE_KEY = 'simCamerasNS200:v1';
+    const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8] };
+    const BG_COLOR = '#020617';
 
-    // Estado da aplicação
+    const CAMERA_COLORS = ['#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#6366f1'];
+
+    // Estado
     let cameras = [];
     let selectedId = null;
     let draggingMode = null; // 'move' | 'rotate' | null
-    let scale = 1.6; // pixels por cm (ajustado dinamicamente no resize)
+    let dragSnapshot = null; // estado antes do arraste (para desfazer)
+    let baseScale = 1;
+    let zoom = 1;
+    let scale = 1; // px por cm
     let originX = 0;
     let originY = 0;
+    let testRadiusM = 2.2;
 
-    // Presets configurados
     const PRESETS = {
       fourCarona: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 160, range: 4.5, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 160, range: 4.5, color: '#10b981' },
-        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, angle: 265, fov: 170, range: 4.0, color: '#f59e0b' },
-        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, angle: 95, fov: 170, range: 4.0, color: '#a855f7' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 160, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, z: 75, angle: 265, fov: 170, range: 4.0, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, z: 75, angle: 95, fov: 170, range: 4.0, color: '#a855f7' }
       ],
       fourTanque: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 150, range: 4.5, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 150, range: 4.5, color: '#10b981' },
-        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, angle: 255, fov: 150, range: 3.8, color: '#f59e0b' },
-        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, angle: 105, fov: 150, range: 3.8, color: '#a855f7' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 150, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, z: 70, angle: 255, fov: 150, range: 3.8, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, z: 70, angle: 105, fov: 150, range: 3.8, color: '#a855f7' }
       ],
       twoStandard: [
-        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 165, range: 5.0, color: '#38bdf8' },
-        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 165, range: 5.0, color: '#10b981' }
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, range: 5.0, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 165, range: 5.0, color: '#10b981' }
       ]
     };
 
     // Referências UI
-    const cameraListEl = document.getElementById('cameraList');
-    const inspectorPanel = document.getElementById('inspectorPanel');
-    const emptyPanel = document.getElementById('emptyPanel');
-    const coverageBadge = document.getElementById('coverageBadge');
-    const activeCountEl = document.getElementById('activeCount');
+    const $ = (id) => document.getElementById(id);
+    const cameraListEl = $('cameraList');
+    const inspectorPanel = $('inspectorPanel');
+    const emptyPanel = $('emptyPanel');
+    const coverageBadge = $('coverageBadge');
+    const gapInfo = $('gapInfo');
+    const activeCountEl = $('activeCount');
+    const camNameInput = $('camName');
+    const camColorInput = $('camColor');
+    const rangeAngle = $('rangeAngle');
+    const numAngle = $('numAngle');
+    const rangeFov = $('rangeFov');
+    const numFov = $('numFov');
+    const rangeDist = $('rangeDist');
+    const numRange = $('numRange');
+    const rangePosX = $('rangePosX');
+    const rangePosY = $('rangePosY');
+    const numPosX = $('numPosX');
+    const numPosY = $('numPosY');
+    const numPosZ = $('numPosZ');
+    const toggleGrid = $('toggleGrid');
+    const toggleBlindspots = $('toggleBlindspots');
+    const toggleOverlap = $('toggleOverlap');
+    const btnUndo = $('btnUndo');
 
-    // Inputs do inspetor
-    const camNameInput = document.getElementById('camName');
-    const camColorInput = document.getElementById('camColor');
-    const rangeAngle = document.getElementById('rangeAngle');
-    const numAngle = document.getElementById('numAngle');
-    const rangeFov = document.getElementById('rangeFov');
-    const numFov = document.getElementById('numFov');
-    const rangeDist = document.getElementById('rangeDist');
-    const numRange = document.getElementById('numRange');
-    const rangePosX = document.getElementById('rangePosX');
-    const rangePosY = document.getElementById('rangePosY');
-    const valPosX = document.getElementById('valPosX');
-    const valPosY = document.getElementById('valPosY');
+    // ---------- Utilidades ----------
+    const clamp = (v, [min, max]) => Math.max(min, Math.min(max, v));
 
-    // Toggles visuais
-    const toggleGrid = document.getElementById('toggleGrid');
-    const toggleBlindspots = document.getElementById('toggleBlindspots');
-    const toggleOverlap = document.getElementById('toggleOverlap');
-
-    // Inicializa com o preset de 4 câmeras sob o banco do carona
-    function loadPreset(presetKey) {
-      cameras = JSON.parse(JSON.stringify(PRESETS[presetKey]));
-      selectedId = cameras.length > 0 ? cameras[0].id : null;
-      syncUI();
-      draw();
-    }
-
-    // Conversões de coordenadas: Moto (cm) <-> Canvas (px)
-    function toCanvasX(cmX) {
-      return originX + cmX * scale;
-    }
-    function toCanvasY(cmY) {
-      return originY + cmY * scale;
-    }
-    function toMotoX(pxX) {
-      return (pxX - originX) / scale;
-    }
-    function toMotoY(pxY) {
-      return (pxY - originY) / scale;
-    }
-
-    // Normaliza ângulo entre 0 e 360 (0° = Frente/Cima, 90° = Direita, 180° = Trás, 270° = Esquerda)
     function normalizeAngle(deg) {
-      let a = deg % 360;
+      let a = Math.round(deg) % 360;
       if (a < 0) a += 360;
-      return Math.round(a);
+      return a;
     }
 
-    // Converte ângulo náutico/moto (0° = cima/-Y, sentido horário) para radianos padrão do Canvas (0 = direita/+X)
+    // 0° = cima/-Y, horário -> radianos do Canvas (0 = direita/+X)
     function degToCanvasRad(deg) {
       return ((deg - 90) * Math.PI) / 180;
     }
 
-    // Redimensiona canvas responsivamente
+    function toCanvasX(cmX) { return originX + cmX * scale; }
+    function toCanvasY(cmY) { return originY + cmY * scale; }
+    function toMotoX(pxX) { return (pxX - originX) / scale; }
+    function toMotoY(pxY) { return (pxY - originY) / scale; }
+
+    function hexToRgba(hex, alpha) {
+      const n = parseInt(hex.replace('#', ''), 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+
+    function sanitizeCamera(raw, fallbackId) {
+      const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
+      const color = /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : CAMERA_COLORS[(fallbackId - 1) % CAMERA_COLORS.length];
+      return {
+        id: fallbackId,
+        name: String(raw.name ?? `Câmera ${fallbackId}`).slice(0, 40),
+        x: Math.round(clamp(num(raw.x ?? raw.x_cm, 0), LIMITS.x)),
+        y: Math.round(clamp(num(raw.y ?? raw.y_cm, 0), LIMITS.y)),
+        z: Math.round(clamp(num(raw.z ?? raw.z_cm, 70), LIMITS.z)),
+        angle: normalizeAngle(num(raw.angle ?? raw.angle_deg, 0)),
+        fov: Math.round(clamp(num(raw.fov ?? raw.fov_deg, 160), LIMITS.fov)),
+        range: Math.round(clamp(num(raw.range ?? raw.range_m, 4), LIMITS.range) * 10) / 10,
+        color
+      };
+    }
+
+    // ---------- Histórico (desfazer) ----------
+    const history = [];
+    let lastCkKey = null;
+    let lastCkTime = 0;
+
+    function snapshot() {
+      return JSON.stringify({ cameras, selectedId });
+    }
+
+    // Edições contínuas com a mesma chave (ex.: arrastar um slider) viram um único passo
+    function checkpoint(key = null, snap = snapshot()) {
+      const now = Date.now();
+      if (key && key === lastCkKey && now - lastCkTime < 1200) {
+        lastCkTime = now;
+        return;
+      }
+      history.push(snap);
+      if (history.length > 100) history.shift();
+      lastCkKey = key;
+      lastCkTime = now;
+      btnUndo.disabled = false;
+    }
+
+    function undo() {
+      if (!history.length) return;
+      const s = JSON.parse(history.pop());
+      cameras = s.cameras;
+      selectedId = s.selectedId;
+      lastCkKey = null;
+      btnUndo.disabled = history.length === 0;
+      commit();
+    }
+
+    // ---------- Persistência ----------
+    let saveTimer = null;
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM }));
+        } catch (_) { /* armazenamento indisponível */ }
+      }, 300);
+    }
+
+    function loadSaved() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!data || !Array.isArray(data.cameras)) return false;
+        cameras = data.cameras.map((c, i) => sanitizeCamera(c, i + 1));
+        selectedId = cameras.some((c) => c.id === data.selectedId) ? data.selectedId : cameras[0]?.id ?? null;
+        if (Number.isFinite(data.testRadiusM)) testRadiusM = clamp(data.testRadiusM, [1.5, 4]);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function commit() {
+      syncUI();
+      draw();
+      scheduleSave();
+    }
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function toast(msg, actionLabel, action) {
+      const el = $('toast');
+      const btn = $('toastAction');
+      $('toastMsg').textContent = msg;
+      if (actionLabel) {
+        btn.textContent = actionLabel;
+        btn.classList.remove('hidden');
+        btn.onclick = () => { action(); el.classList.add('hidden'); };
+      } else {
+        btn.classList.add('hidden');
+      }
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), actionLabel ? 6000 : 2500);
+    }
+
+    // ---------- Presets ----------
+    function loadPreset(presetKey) {
+      checkpoint();
+      cameras = JSON.parse(JSON.stringify(PRESETS[presetKey]));
+      selectedId = cameras[0]?.id ?? null;
+      commit();
+    }
+
+    // ---------- Cobertura ----------
+    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera os enxerga
+    function calculatePerimeterCoverage() {
+      const covered = new Array(360).fill(false);
+      const testRadius = testRadiusM * 100;
+
+      for (let deg = 0; deg < 360; deg++) {
+        const rad = degToCanvasRad(deg);
+        const px = Math.cos(rad) * testRadius;
+        const py = Math.sin(rad) * testRadius;
+
+        for (const cam of cameras) {
+          const dx = px - cam.x;
+          const dy = py - cam.y;
+          if (Math.hypot(dx, dy) > cam.range * 100) continue;
+
+          const pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+          let diff = Math.abs((((pointDeg - cam.angle) % 360) + 360) % 360);
+          if (diff > 180) diff = 360 - diff;
+          if (diff <= cam.fov / 2) {
+            covered[deg] = true;
+            break;
+          }
+        }
+      }
+
+      // Localiza trechos contíguos sem cobertura (circular)
+      const gaps = [];
+      const total = covered.filter(Boolean).length;
+      if (total === 0) {
+        gaps.push({ start: 0, size: 360 });
+      } else if (total < 360) {
+        const startIdx = covered.indexOf(true);
+        let run = null;
+        for (let k = 1; k <= 360; k++) {
+          const d = (startIdx + k) % 360;
+          if (!covered[d]) {
+            if (!run) run = { start: d, size: 0 };
+            run.size++;
+          } else if (run) {
+            gaps.push(run);
+            run = null;
+          }
+        }
+      }
+      gaps.sort((a, b) => b.size - a.size);
+
+      return { percent: Math.round((total / 360) * 100), covered, gaps };
+    }
+
+    function directionName(deg) {
+      const names = ['frente', 'frente-direita', 'direita', 'trás-direita', 'trás', 'trás-esquerda', 'esquerda', 'frente-esquerda'];
+      return names[Math.round(normalizeAngle(deg) / 45) % 8];
+    }
+
+    // ---------- Desenho ----------
     function resizeCanvas() {
       const rect = container.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
@@ -368,93 +553,48 @@
       originX = rect.width / 2;
       originY = rect.height / 2;
 
-      // Ajusta escala para caber os cones de ~4.5m confortavelmente na tela
       const minDim = Math.min(rect.width, rect.height);
-      scale = Math.max(0.45, Math.min(1.15, minDim / 920));
+      baseScale = Math.max(0.45, Math.min(1.15, minDim / 920));
+      scale = baseScale * zoom;
 
       draw();
     }
 
-    // Calcula cobertura angular perimetral aproximada (0° a 359°)
-    function calculatePerimeterCoverage() {
-      if (cameras.length === 0) return { percent: 0, covered: new Array(360).fill(false) };
-      const covered = new Array(360).fill(false);
-
-      // Amostra 360 raios ao redor do centro da moto a uma distância de 220 cm (2.2m)
-      const testRadius = 220;
-      for (let deg = 0; deg < 360; deg++) {
-        const rad = degToCanvasRad(deg);
-        const px = Math.cos(rad) * testRadius;
-        const py = Math.sin(rad) * testRadius;
-
-        for (const cam of cameras) {
-          const dx = px - cam.x;
-          const dy = py - cam.y;
-          const dist = Math.hypot(dx, dy);
-          const maxDistCm = cam.range * 100;
-
-          if (dist <= maxDistCm) {
-            // Ângulo do ponto em relação à câmera (0° = cima)
-            let pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-            pointDeg = normalizeAngle(pointDeg);
-
-            let diff = Math.abs(pointDeg - cam.angle);
-            if (diff > 180) diff = 360 - diff;
-
-            if (diff <= cam.fov / 2) {
-              covered[deg] = true;
-              break;
-            }
-          }
-        }
-      }
-
-      const count = covered.filter(Boolean).length;
-      return {
-        percent: Math.round((count / 360) * 100),
-        covered
-      };
+    function setZoom(z) {
+      zoom = Math.max(0.5, Math.min(3, z));
+      scale = baseScale * zoom;
+      $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
+      draw();
     }
 
-    // Desenha a grade métrica e anéis de distância
     function drawGrid(width, height) {
       if (!toggleGrid.checked) return;
 
       ctx.save();
-      const stepCm = 50; // grade a cada 50 cm (0.5m)
-      const stepPx = stepCm * scale;
+      const stepPx = 50 * scale;
 
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
       ctx.lineWidth = 1;
-
       for (let x = originX % stepPx; x < width; x += stepPx) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
       }
       for (let y = originY % stepPx; y < height; y += stepPx) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-        ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
       }
 
-      // Círculos concêntricos de distância (1m, 2m, 3m, 4m)
       ctx.setLineDash([4, 4]);
       ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
       ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
       ctx.font = '10px Inter, sans-serif';
-
-      for (let m = 1; m <= 5; m++) {
+      for (let m = 1; m <= 8; m++) {
         const r = m * 100 * scale;
+        if (r > Math.hypot(width, height)) break;
         ctx.beginPath();
         ctx.arc(originX, originY, r, 0, Math.PI * 2);
         ctx.stroke();
         ctx.fillText(`${m}m`, originX + 4, originY - r + 12);
       }
 
-      // Indicadores cardeais da moto
       ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
       ctx.font = '600 11px Inter, sans-serif';
@@ -696,29 +836,34 @@
       ctx.restore();
     }
 
-    // Desenha os cones de visão e pontos cegos
     function drawCameraCones(coverageData) {
-      // 1. Destaque de pontos cegos no perímetro (se ativado)
+      // 1. Pontos cegos: setores do centro da moto até o raio de teste
       if (toggleBlindspots.checked) {
         ctx.save();
-        const innerR = 135 * scale;
-        const outerR = 250 * scale;
-        for (let deg = 0; deg < 360; deg += 2) {
-          if (!coverageData.covered[deg]) {
-            const rad1 = degToCanvasRad(deg - 1);
-            const rad2 = degToCanvasRad(deg + 1);
-            ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
-            ctx.beginPath();
-            ctx.arc(originX, originY, outerR, rad1, rad2);
-            ctx.arc(originX, originY, innerR, rad2, rad1, true);
-            ctx.closePath();
-            ctx.fill();
-          }
+        const outerR = testRadiusM * 100 * scale;
+        const innerR = Math.min(110, testRadiusM * 60) * scale;
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+        for (let deg = 0; deg < 360; deg++) {
+          if (coverageData.covered[deg]) continue;
+          const rad1 = degToCanvasRad(deg - 0.5);
+          const rad2 = degToCanvasRad(deg + 0.5);
+          ctx.beginPath();
+          ctx.arc(originX, originY, outerR, rad1, rad2);
+          ctx.arc(originX, originY, innerR, rad2, rad1, true);
+          ctx.closePath();
+          ctx.fill();
         }
+        // Círculo de medição
+        ctx.setLineDash([2, 5]);
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(originX, originY, outerR, 0, Math.PI * 2);
+        ctx.stroke();
         ctx.restore();
       }
 
-      // 2. Desenha cada cone de câmera
+      // 2. Cones
       cameras.forEach((cam) => {
         const cx = toCanvasX(cam.x);
         const cy = toCanvasY(cam.y);
@@ -728,10 +873,11 @@
         const isSelected = cam.id === selectedId;
 
         ctx.save();
+        // "lighter" soma as cores: áreas vistas por 2+ câmeras ficam mais claras
+        if (toggleOverlap.checked) ctx.globalCompositeOperation = 'lighter';
 
-        // Gradiente radial do feixe da câmera
         const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radiusPx);
-        const alphaBase = toggleOverlap.checked ? (isSelected ? 0.34 : 0.22) : (isSelected ? 0.30 : 0.18);
+        const alphaBase = toggleOverlap.checked ? (isSelected ? 0.22 : 0.14) : (isSelected ? 0.30 : 0.18);
         grad.addColorStop(0, hexToRgba(cam.color, alphaBase + 0.12));
         grad.addColorStop(0.75, hexToRgba(cam.color, alphaBase * 0.65));
         grad.addColorStop(1, hexToRgba(cam.color, 0.02));
@@ -743,23 +889,21 @@
         ctx.closePath();
         ctx.fill();
 
-        // Bordas do cone
+        ctx.globalCompositeOperation = 'source-over';
         ctx.strokeStyle = hexToRgba(cam.color, isSelected ? 0.85 : 0.45);
         ctx.lineWidth = isSelected ? 1.8 : 1;
         ctx.setLineDash(isSelected ? [] : [4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radiusPx, startRad, endRad);
-        ctx.closePath();
         ctx.stroke();
 
         ctx.restore();
       });
     }
 
-    // Desenha os ícones das câmeras e alças de rotação
     function drawCameraHandles() {
-      cameras.forEach((cam, index) => {
+      // Selecionada por último, para ficar por cima
+      const ordered = cameras.map((c, i) => ({ c, i })).sort((a, b) => (a.c.id === selectedId) - (b.c.id === selectedId));
+
+      ordered.forEach(({ c: cam, i: index }) => {
         const cx = toCanvasX(cam.x);
         const cy = toCanvasY(cam.y);
         const isSelected = cam.id === selectedId;
@@ -767,7 +911,6 @@
 
         ctx.save();
 
-        // Linha e alça de rotação (ponta da seta)
         const handleDist = isSelected ? 46 : 30;
         const hx = cx + Math.cos(dirRad) * handleDist;
         const hy = cy + Math.sin(dirRad) * handleDist;
@@ -779,7 +922,6 @@
         ctx.lineTo(hx, hy);
         ctx.stroke();
 
-        // Círculo da alça de rotação
         if (isSelected) {
           ctx.fillStyle = '#fbbf24';
           ctx.strokeStyle = '#0f172a';
@@ -788,10 +930,7 @@
           ctx.arc(hx, hy, 6.5, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
-        }
 
-        // Anel externo se selecionada
-        if (isSelected) {
           ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 2;
           ctx.beginPath();
@@ -799,7 +938,6 @@
           ctx.stroke();
         }
 
-        // Corpo da câmera
         ctx.fillStyle = cam.color;
         ctx.strokeStyle = '#0f172a';
         ctx.lineWidth = 2;
@@ -808,44 +946,49 @@
         ctx.fill();
         ctx.stroke();
 
-        // Número da câmera
         ctx.fillStyle = '#0f172a';
         ctx.font = '700 10px Inter, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText(String(index + 1), cx, cy + 0.5);
 
-        // Etiqueta com nome e FOV
-        ctx.font = '600 10px Inter, sans-serif';
-        const label = `${cam.name} (${cam.fov}°)`;
-        const textWidth = ctx.measureText(label).width;
-        const labelY = cy - 19;
-
-        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
-        ctx.beginPath();
-        ctx.roundRect(cx - textWidth / 2 - 5, labelY - 7, textWidth + 10, 14, 4);
-        ctx.fill();
-
-        ctx.fillStyle = isSelected ? '#ffffff' : '#cbd5e1';
-        ctx.fillText(label, cx, labelY);
+        // Etiqueta: só a selecionada mostra o nome completo; as demais, só se houver espaço (zoom)
+        if (isSelected || zoom >= 1.3) {
+          ctx.font = '600 10px Inter, sans-serif';
+          const label = isSelected ? `${cam.name} (${cam.fov}° • ${cam.angle}°)` : `${cam.name}`;
+          const textWidth = ctx.measureText(label).width;
+          const labelY = cy - 21;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(cx - textWidth / 2 - 5, labelY - 7, textWidth + 10, 14, 4);
+          ctx.fill();
+          ctx.fillStyle = isSelected ? '#ffffff' : '#cbd5e1';
+          ctx.fillText(label, cx, labelY);
+        }
 
         ctx.restore();
       });
     }
 
-    // Renderização principal
     function draw() {
       const rect = container.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
+      ctx.fillStyle = BG_COLOR;
+      ctx.fillRect(0, 0, rect.width, rect.height);
 
       const coverageData = calculatePerimeterCoverage();
       coverageBadge.textContent = `${coverageData.percent}%`;
-      if (coverageData.percent >= 92) {
-        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
-      } else if (coverageData.percent >= 70) {
-        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      const tone = coverageData.percent >= 92 ? 'emerald' : coverageData.percent >= 70 ? 'amber' : 'rose';
+      coverageBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
+
+      const g = coverageData.gaps[0];
+      if (!g) {
+        gapInfo.textContent = 'Sem pontos cegos';
+      } else if (g.size >= 360) {
+        gapInfo.textContent = 'Nenhuma câmera cobre o perímetro';
       } else {
-        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        const center = normalizeAngle(g.start + (g.size - 1) / 2);
+        const extra = coverageData.gaps.length > 1 ? ` (+${coverageData.gaps.length - 1})` : '';
+        gapInfo.innerHTML = `Maior ponto cego: <strong class="text-rose-400">${g.size}°</strong> em ${center}° (${directionName(center)})${extra}`;
       }
 
       drawGrid(rect.width, rect.height);
@@ -854,249 +997,428 @@
       drawCameraHandles();
     }
 
-    // Helper de cor Hex -> RGBA
-    function hexToRgba(hex, alpha) {
-      const clean = hex.replace('#', '');
-      const bigint = parseInt(clean, 16);
-      const r = (bigint >> 16) & 255;
-      const g = (bigint >> 8) & 255;
-      const b = bigint & 255;
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    // ---------- Painel ----------
+    // Não sobrescreve o campo que o usuário está digitando
+    function setVal(el, v) {
+      if (document.activeElement !== el) el.value = v;
     }
 
-    // Sincroniza lista lateral e painel de controle
-    function syncUI() {
+    function renderList() {
       activeCountEl.textContent = cameras.length;
-      cameraListEl.innerHTML = '';
+      cameraListEl.replaceChildren();
 
       cameras.forEach((cam, idx) => {
         const isSel = cam.id === selectedId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `flex items-center gap-2 p-2 rounded-xl border text-left transition ${
-          isSel
-            ? 'bg-slate-800 border-sky-500 shadow-sm'
-            : 'bg-slate-800/40 border-slate-800 hover:border-slate-700'
+        const item = document.createElement('div');
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
+        item.className = `group relative flex items-center gap-2 p-2 pr-6 rounded-xl border text-left transition cursor-pointer ${
+          isSel ? 'bg-slate-800 border-sky-500 shadow-sm' : 'bg-slate-800/40 border-slate-800 hover:border-slate-700'
         }`;
-        btn.innerHTML = `
-          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-slate-950 shrink-0" style="background:${cam.color}">
-            ${idx + 1}
-          </span>
-          <div class="min-w-0 flex-1">
-            <div class="text-xs font-semibold text-white truncate">${cam.name}</div>
-            <div class="text-[10px] text-slate-400">${cam.angle}° • FOV ${cam.fov}°</div>
-          </div>
-        `;
-        btn.addEventListener('click', () => {
-          selectedId = cam.id;
-          syncUI();
-          draw();
+
+        const badge = document.createElement('span');
+        badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-slate-950 shrink-0';
+        badge.style.background = cam.color;
+        badge.textContent = idx + 1;
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const title = document.createElement('div');
+        title.className = 'text-xs font-semibold text-white truncate';
+        title.textContent = cam.name || '(sem nome)';
+        const sub = document.createElement('div');
+        sub.className = 'text-[10px] text-slate-400';
+        sub.textContent = `${cam.angle}° • FOV ${cam.fov}° • ${cam.x},${cam.y}`;
+        info.append(title, sub);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.title = `Remover ${cam.name}`;
+        del.className = 'absolute top-1 right-1 w-5 h-5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 text-xs leading-none';
+        del.textContent = '✕';
+        del.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteCamera(cam.id);
         });
-        cameraListEl.appendChild(btn);
+
+        item.append(badge, info, del);
+        const select = () => { selectedId = cam.id; syncUI(); draw(); scheduleSave(); };
+        item.addEventListener('click', select);
+        item.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+        cameraListEl.appendChild(item);
       });
+    }
+
+    function syncUI() {
+      renderList();
 
       const selected = cameras.find((c) => c.id === selectedId);
-      if (!selected) {
-        inspectorPanel.classList.add('hidden');
-        emptyPanel.classList.remove('hidden');
-        return;
-      }
+      inspectorPanel.classList.toggle('hidden', !selected);
+      emptyPanel.classList.toggle('hidden', !!selected);
+      if (!selected) return;
 
-      inspectorPanel.classList.remove('hidden');
-      emptyPanel.classList.add('hidden');
-
-      camNameInput.value = selected.name;
-      camColorInput.value = selected.color;
-      rangeAngle.value = selected.angle;
-      numAngle.value = selected.angle;
-      rangeFov.value = selected.fov;
-      numFov.value = selected.fov;
-      rangeDist.value = selected.range;
-      numRange.value = selected.range;
-      rangePosX.value = Math.round(selected.x);
-      rangePosY.value = Math.round(selected.y);
-      valPosX.textContent = `${Math.round(selected.x)} cm`;
-      valPosY.textContent = `${Math.round(selected.y)} cm`;
+      setVal(camNameInput, selected.name);
+      setVal(camColorInput, selected.color);
+      setVal(rangeAngle, selected.angle);
+      setVal(numAngle, selected.angle);
+      setVal(rangeFov, selected.fov);
+      setVal(numFov, selected.fov);
+      setVal(rangeDist, selected.range);
+      setVal(numRange, selected.range);
+      setVal(rangePosX, selected.x);
+      setVal(rangePosY, selected.y);
+      setVal(numPosX, selected.x);
+      setVal(numPosY, selected.y);
+      setVal(numPosZ, selected.z ?? 70);
     }
 
-    // Atualiza propriedade da câmera selecionada
-    function updateSelected(updater) {
+    function updateSelected(key, updater) {
       const cam = cameras.find((c) => c.id === selectedId);
       if (!cam) return;
+      checkpoint(key ? `${key}:${cam.id}` : null);
       updater(cam);
-      syncUI();
-      draw();
+      commit();
     }
 
-    // Eventos dos controles do painel lateral
-    camNameInput.addEventListener('input', (e) => updateSelected((c) => (c.name = e.target.value)));
-    camColorInput.addEventListener('input', (e) => updateSelected((c) => (c.color = e.target.value)));
+    // Liga um campo numérico: ignora valores vazios/inválidos durante a digitação
+    function bindNumber(el, key, apply) {
+      el.addEventListener('input', () => {
+        const v = parseFloat(String(el.value).replace(',', '.'));
+        if (!Number.isFinite(v)) return;
+        updateSelected(key, (c) => apply(c, v));
+      });
+      el.addEventListener('blur', syncUI); // ao sair, mostra o valor efetivamente aplicado
+    }
 
-    rangeAngle.addEventListener('input', (e) => updateSelected((c) => (c.angle = normalizeAngle(Number(e.target.value)))));
-    numAngle.addEventListener('input', (e) => updateSelected((c) => (c.angle = normalizeAngle(Number(e.target.value)))));
+    camNameInput.addEventListener('input', (e) => updateSelected('name', (c) => (c.name = e.target.value.slice(0, 40))));
+    camColorInput.addEventListener('input', (e) => updateSelected('color', (c) => (c.color = e.target.value)));
 
-    rangeFov.addEventListener('input', (e) => updateSelected((c) => (c.fov = Math.max(40, Math.min(185, Number(e.target.value))))));
-    numFov.addEventListener('input', (e) => updateSelected((c) => (c.fov = Math.max(40, Math.min(185, Number(e.target.value))))));
-
-    rangeDist.addEventListener('input', (e) => updateSelected((c) => (c.range = Number(e.target.value))));
-    numRange.addEventListener('input', (e) => updateSelected((c) => (c.range = Math.max(1.5, Math.min(8, Number(e.target.value))))));
-
-    rangePosX.addEventListener('input', (e) => updateSelected((c) => (c.x = Number(e.target.value))));
-    rangePosY.addEventListener('input', (e) => updateSelected((c) => (c.y = Number(e.target.value))));
+    bindNumber(rangeAngle, 'angle', (c, v) => (c.angle = normalizeAngle(v)));
+    bindNumber(numAngle, 'angle', (c, v) => (c.angle = normalizeAngle(v)));
+    bindNumber(rangeFov, 'fov', (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))));
+    bindNumber(numFov, 'fov', (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))));
+    bindNumber(rangeDist, 'range', (c, v) => (c.range = clamp(v, LIMITS.range)));
+    bindNumber(numRange, 'range', (c, v) => (c.range = Math.round(clamp(v, LIMITS.range) * 10) / 10));
+    bindNumber(rangePosX, 'x', (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))));
+    bindNumber(numPosX, 'x', (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))));
+    bindNumber(rangePosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
+    bindNumber(numPosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
+    bindNumber(numPosZ, 'z', (c, v) => (c.z = Math.round(clamp(v, LIMITS.z))));
 
     document.querySelectorAll('.quick-angle').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const ang = Number(btn.dataset.angle);
-        updateSelected((c) => (c.angle = ang));
-      });
+      btn.addEventListener('click', () => updateSelected(null, (c) => (c.angle = Number(btn.dataset.angle))));
     });
-
     document.querySelectorAll('.quick-fov').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const fov = Number(btn.dataset.fov);
-        updateSelected((c) => (c.fov = fov));
-      });
+      btn.addEventListener('click', () => updateSelected(null, (c) => (c.fov = Number(btn.dataset.fov))));
     });
 
-    // Espelhar câmera selecionada de lado (ex: Esquerda <-> Direita)
-    document.getElementById('btnMirrorCam').addEventListener('click', () => {
-      updateSelected((c) => {
+    $('btnMirrorCam').addEventListener('click', () => {
+      updateSelected(null, (c) => {
         c.x = -c.x;
         c.angle = normalizeAngle(360 - c.angle);
       });
     });
 
-    // Adicionar nova câmera
-    function addNewCamera() {
-      const nextId = cameras.length > 0 ? Math.max(...cameras.map((c) => c.id)) + 1 : 1;
-      const color = CAMERA_COLORS[(nextId - 1) % CAMERA_COLORS.length];
-      const newCam = {
-        id: nextId,
-        name: `Câmera ${nextId}`,
-        x: 0,
-        y: 0,
-        angle: 0,
-        fov: 160,
-        range: 4.0,
-        color
-      };
-      cameras.push(newCam);
-      selectedId = newCam.id;
-      syncUI();
-      draw();
+    // ---------- Adicionar / duplicar / remover ----------
+    function nextId() {
+      return cameras.length > 0 ? Math.max(...cameras.map((c) => c.id)) + 1 : 1;
     }
 
-    document.getElementById('btnAddCamera').addEventListener('click', addNewCamera);
-    document.getElementById('btnAddEmpty').addEventListener('click', addNewCamera);
+    function addNewCamera() {
+      checkpoint();
+      const id = nextId();
+      const cam = { id, name: `Câmera ${id}`, x: 0, y: 0, z: 70, angle: 0, fov: 160, range: 4.0, color: CAMERA_COLORS[(id - 1) % CAMERA_COLORS.length] };
+      cameras.push(cam);
+      selectedId = id;
+      commit();
+    }
 
-    // Remover câmera selecionada
-    document.getElementById('btnDeleteCam').addEventListener('click', () => {
-      if (selectedId === null) return;
-      cameras = cameras.filter((c) => c.id !== selectedId);
-      selectedId = cameras.length > 0 ? cameras[0].id : null;
-      syncUI();
+    function duplicateCamera() {
+      const src = cameras.find((c) => c.id === selectedId);
+      if (!src) return;
+      checkpoint();
+      const id = nextId();
+      const copy = { ...src, id, name: `${src.name} (cópia)`.slice(0, 40), x: clamp(src.x + 8, LIMITS.x), y: clamp(src.y + 8, LIMITS.y) };
+      cameras.push(copy);
+      selectedId = id;
+      commit();
+    }
+
+    function deleteCamera(id) {
+      const idx = cameras.findIndex((c) => c.id === id);
+      if (idx < 0) return;
+      checkpoint();
+      const [removed] = cameras.splice(idx, 1);
+      if (selectedId === id) {
+        const neighbor = cameras[Math.min(idx, cameras.length - 1)];
+        selectedId = neighbor ? neighbor.id : null;
+      }
+      commit();
+      toast(`"${removed.name}" removida`, 'Desfazer', undo);
+    }
+
+    $('btnAddCamera').addEventListener('click', addNewCamera);
+    $('btnAddEmpty').addEventListener('click', addNewCamera);
+    $('btnDuplicateCam').addEventListener('click', duplicateCamera);
+    $('btnDeleteCam').addEventListener('click', () => selectedId !== null && deleteCamera(selectedId));
+    btnUndo.addEventListener('click', undo);
+
+    $('presetSelect').addEventListener('change', (e) => {
+      if (!e.target.value) return;
+      loadPreset(e.target.value);
+      toast('Preset carregado', 'Desfazer', undo);
+      e.target.value = '';
+    });
+
+    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => el.addEventListener('change', draw));
+
+    $('rangeTestRadius').addEventListener('input', (e) => {
+      testRadiusM = Number(e.target.value);
+      $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
       draw();
+      scheduleSave();
     });
 
-    // Botões de Presets
-    document.getElementById('btnPreset4Carona').addEventListener('click', () => loadPreset('fourCarona'));
-    document.getElementById('btnPreset4Tanque').addEventListener('click', () => loadPreset('fourTanque'));
-    document.getElementById('btnPreset2').addEventListener('click', () => loadPreset('twoStandard'));
+    // ---------- Exportar / Importar ----------
+    function buildExport() {
+      const cov = calculatePerimeterCoverage();
+      return {
+        app: 'simulador-cameras-ns200',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        sistemaDeCoordenadas: {
+          origem: 'centro geométrico do tanque/banco do piloto, vista de cima',
+          x_cm: 'lateral: negativo = esquerda, positivo = direita',
+          y_cm: 'longitudinal: negativo = frente (farol ≈ -95), positivo = traseira (placa ≈ +102)',
+          z_cm: 'altura aproximada do solo (informativa)',
+          angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)'
+        },
+        cobertura: { raioDeTeste_m: testRadiusM, percentual: cov.percent, maiorPontoCego_deg: cov.gaps[0]?.size ?? 0 },
+        cameras: cameras.map((c, i) => ({
+          numero: i + 1,
+          name: c.name,
+          x_cm: c.x,
+          y_cm: c.y,
+          z_cm: c.z ?? 70,
+          angle_deg: c.angle,
+          fov_deg: c.fov,
+          range_m: c.range,
+          color: c.color
+        }))
+      };
+    }
 
-    // Checkboxes visuais
-    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => {
-      el.addEventListener('change', draw);
+    function fileStamp() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // CSV com ; e vírgula decimal (abre direto no Excel em pt-BR)
+    function buildCSV(sep = ';', decimalComma = true) {
+      const fmt = (n) => (decimalComma ? String(n).replace('.', ',') : String(n));
+      const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
+      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'FOV (°)', 'Alcance (m)', 'Cor'];
+      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.fov, fmt(c.range), c.color]);
+      return [header.join(sep), ...rows.map((r) => r.join(sep))].join('\r\n');
+    }
+
+    function exportAction(kind) {
+      if (kind !== 'import' && cameras.length === 0) {
+        toast('Não há câmeras para exportar');
+        return;
+      }
+      if (kind === 'json') {
+        downloadBlob(new Blob([JSON.stringify(buildExport(), null, 2)], { type: 'application/json' }), `cameras-ns200-${fileStamp()}.json`);
+      } else if (kind === 'csv') {
+        downloadBlob(new Blob(['﻿' + buildCSV()], { type: 'text/csv;charset=utf-8' }), `cameras-ns200-${fileStamp()}.csv`);
+      } else if (kind === 'png') {
+        canvas.toBlob((blob) => downloadBlob(blob, `cameras-ns200-${fileStamp()}.png`), 'image/png');
+      } else if (kind === 'copy') {
+        const text = buildCSV('\t', true); // tabulado: cola direto em planilhas
+        navigator.clipboard.writeText(text).then(
+          () => toast('Tabela copiada — cole numa planilha'),
+          () => toast('Não foi possível acessar a área de transferência')
+        );
+      } else if (kind === 'import') {
+        $('importFile').click();
+      }
+    }
+
+    $('btnExportMenu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('exportMenu').classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => $('exportMenu').classList.add('hidden'));
+    $('exportMenu').querySelectorAll('[data-export]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('exportMenu').classList.add('hidden');
+        exportAction(btn.dataset.export);
+      });
     });
 
-    // Interação de Mouse e Touch no Canvas (Selecionar, Mover e Rotacionar)
+    $('importFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const list = Array.isArray(data) ? data : data.cameras;
+        if (!Array.isArray(list)) throw new Error('formato');
+        checkpoint();
+        cameras = list.map((c, i) => sanitizeCamera(c, i + 1));
+        selectedId = cameras[0]?.id ?? null;
+        if (Number.isFinite(data.cobertura?.raioDeTeste_m)) {
+          testRadiusM = clamp(data.cobertura.raioDeTeste_m, [1.5, 4]);
+          $('rangeTestRadius').value = testRadiusM;
+          $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+        }
+        commit();
+        toast(`${cameras.length} câmera(s) importada(s)`, 'Desfazer', undo);
+      } catch (_) {
+        toast('Arquivo inválido: esperado um JSON exportado por este simulador');
+      }
+    });
+
+    // ---------- Interação no canvas (Pointer Events: mouse, toque e caneta) ----------
     function getPointerPos(evt) {
       const rect = canvas.getBoundingClientRect();
-      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
-      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
-      return {
-        x: clientX - rect.left,
-        y: clientY - rect.top
-      };
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
     }
 
-    function handlePointerDown(evt) {
-      const pos = getPointerPos(evt);
-
-      // 1. Verifica se clicou na alça de rotação da câmera já selecionada
+    function hitTest(pos) {
       const selCam = cameras.find((c) => c.id === selectedId);
       if (selCam) {
         const cx = toCanvasX(selCam.x);
         const cy = toCanvasY(selCam.y);
         const dirRad = degToCanvasRad(selCam.angle);
-        const hx = cx + Math.cos(dirRad) * 46;
-        const hy = cy + Math.sin(dirRad) * 46;
-
-        if (Math.hypot(pos.x - hx, pos.y - hy) <= 14) {
-          draggingMode = 'rotate';
-          evt.preventDefault();
-          return;
+        if (Math.hypot(pos.x - (cx + Math.cos(dirRad) * 46), pos.y - (cy + Math.sin(dirRad) * 46)) <= 14) {
+          return { mode: 'rotate', cam: selCam };
         }
+        if (Math.hypot(pos.x - cx, pos.y - cy) <= 18) return { mode: 'move', cam: selCam };
       }
-
-      // 2. Verifica se clicou no corpo de alguma câmera (de cima para baixo)
       for (let i = cameras.length - 1; i >= 0; i--) {
         const cam = cameras[i];
-        const cx = toCanvasX(cam.x);
-        const cy = toCanvasY(cam.y);
-        if (Math.hypot(pos.x - cx, pos.y - cy) <= 18) {
-          selectedId = cam.id;
-          draggingMode = 'move';
-          syncUI();
-          draw();
-          evt.preventDefault();
-          return;
-        }
+        if (Math.hypot(pos.x - toCanvasX(cam.x), pos.y - toCanvasY(cam.y)) <= 18) return { mode: 'move', cam };
       }
+      return null;
     }
 
-    function handlePointerMove(evt) {
-      if (!draggingMode || selectedId === null) return;
+    canvas.addEventListener('pointerdown', (evt) => {
+      const hit = hitTest(getPointerPos(evt));
+      if (!hit) return;
+      dragSnapshot = snapshot();
+      if (selectedId !== hit.cam.id) {
+        selectedId = hit.cam.id;
+        syncUI();
+        draw();
+      }
+      draggingMode = hit.mode;
+      canvas.setPointerCapture(evt.pointerId);
+      evt.preventDefault();
+    });
+
+    canvas.addEventListener('pointermove', (evt) => {
+      const pos = getPointerPos(evt);
+      if (!draggingMode) {
+        const hit = hitTest(pos);
+        canvas.style.cursor = hit ? (hit.mode === 'rotate' ? 'crosshair' : 'grab') : 'default';
+        return;
+      }
       const cam = cameras.find((c) => c.id === selectedId);
       if (!cam) return;
 
-      const pos = getPointerPos(evt);
-
-      if (draggingMode === 'move') {
-        const newX = Math.max(-60, Math.min(60, toMotoX(pos.x)));
-        const newY = Math.max(-120, Math.min(120, toMotoY(pos.y)));
-        cam.x = Math.round(newX);
-        cam.y = Math.round(newY);
-      } else if (draggingMode === 'rotate') {
-        const cx = toCanvasX(cam.x);
-        const cy = toCanvasY(cam.y);
-        const deg = (Math.atan2(pos.y - cy, pos.x - cx) * 180) / Math.PI + 90;
-        cam.angle = normalizeAngle(deg);
+      if (dragSnapshot) {
+        checkpoint(null, dragSnapshot); // registra o estado anterior só quando o arraste realmente começa
+        dragSnapshot = null;
       }
 
-      syncUI();
-      draw();
-      evt.preventDefault();
-    }
+      if (draggingMode === 'move') {
+        canvas.style.cursor = 'grabbing';
+        cam.x = Math.round(clamp(toMotoX(pos.x), LIMITS.x));
+        cam.y = Math.round(clamp(toMotoY(pos.y), LIMITS.y));
+      } else {
+        const deg = (Math.atan2(pos.y - toCanvasY(cam.y), pos.x - toCanvasX(cam.x)) * 180) / Math.PI + 90;
+        cam.angle = evt.shiftKey ? normalizeAngle(Math.round(deg / 5) * 5) : normalizeAngle(deg);
+      }
+      commit();
+    });
 
-    function handlePointerUp() {
+    const endDrag = () => {
       draggingMode = null;
-    }
-
-    canvas.addEventListener('mousedown', handlePointerDown);
-    window.addEventListener('mousemove', handlePointerMove);
-    window.addEventListener('mouseup', handlePointerUp);
-
-    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
-    window.addEventListener('touchmove', handlePointerMove, { passive: false });
-    window.addEventListener('touchend', handlePointerUp);
-
-    window.addEventListener('resize', resizeCanvas);
-
-    // Boot inicial
-    window.onload = function () {
-      loadPreset('fourCarona');
-      resizeCanvas();
+      dragSnapshot = null;
     };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    canvas.addEventListener('wheel', (evt) => {
+      evt.preventDefault();
+      setZoom(zoom * (evt.deltaY < 0 ? 1.1 : 1 / 1.1));
+    }, { passive: false });
+    $('btnZoomIn').addEventListener('click', () => setZoom(zoom * 1.2));
+    $('btnZoomOut').addEventListener('click', () => setZoom(zoom / 1.2));
+    $('btnZoomReset').addEventListener('click', () => setZoom(1));
+
+    // ---------- Teclado ----------
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const typing = (tag === 'INPUT' && !['range', 'checkbox', 'color'].includes(document.activeElement.type)) || tag === 'TEXTAREA' || tag === 'SELECT';
+      const mod = e.ctrlKey || e.metaKey;
+
+      if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
+      if (typing) return;
+      if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateCamera(); return; }
+      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); return; }
+      if (e.key === 'Tab' && cameras.length && document.activeElement === document.body) {
+        e.preventDefault();
+        const idx = cameras.findIndex((c) => c.id === selectedId);
+        const next = cameras[(idx + (e.shiftKey ? -1 : 1) + cameras.length) % cameras.length];
+        selectedId = next.id;
+        commit();
+        return;
+      }
+      if (selectedId === null || tag === 'INPUT') return; // sliders usam as setas por conta própria
+
+      const step = e.shiftKey ? 5 : 1;
+      const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        deleteCamera(selectedId);
+      } else if (moves[e.key]) {
+        e.preventDefault();
+        const [dx, dy] = moves[e.key];
+        updateSelected('nudge', (c) => {
+          c.x = clamp(c.x + dx, LIMITS.x);
+          c.y = clamp(c.y + dy, LIMITS.y);
+        });
+      } else if (e.key.toLowerCase() === 'q' || e.key.toLowerCase() === 'e') {
+        const d = e.key.toLowerCase() === 'q' ? -5 : 5;
+        updateSelected('rotate', (c) => (c.angle = normalizeAngle(c.angle + d)));
+      }
+    });
+
+    new ResizeObserver(resizeCanvas).observe(container);
+
+    // ---------- Boot ----------
+    if (!loadSaved()) {
+      cameras = JSON.parse(JSON.stringify(PRESETS.fourCarona));
+      selectedId = cameras[0].id;
+    }
+    $('rangeTestRadius').value = testRadiusM;
+    $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+    syncUI();
+    resizeCanvas();
   </script>
 </body>
 </html>
