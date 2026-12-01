@@ -9,6 +9,8 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
 - Cobertura perimetral (360°) num raio de teste ajustável para um **alvo com altura** (chão, placa, carro, pessoa ou personalizado)
 - Vista lateral da câmera selecionada com a cunha do FOV vertical e o ponto cego no chão
 - **Oclusão** pela moto (pneus, chassi/tanque/banco, carenagem, guidão), pelo piloto e pelo garupa
+- **Vista 3D** (Three.js, baixado só quando a aba é aberta): moto, piloto e garupa como prismas, carro e
+  pedestres de referência, campos de visão das câmeras e **prévia olho de peixe** do que a câmera selecionada vê
 - Exportar posições em JSON (reimportável), CSV (Excel pt-BR), PNG ou tabela copiada
 - Desfazer (`Ctrl+Z`), salvamento automático no navegador e atalhos de teclado
 
@@ -38,7 +40,9 @@ um ponto conta como visto se alguma altura da faixa do alvo:
 3. é ligada à lente por uma reta que não atravessa nenhum prisma.
 
 Câmeras encostadas numa peça (até 6 cm) enxergam através dela, para não ficarem cegas pela
-própria peça onde estão presas. Ainda não modela distorção da lente, rolagem (roll) nem
+própria peça onde estão presas. A prévia 3D usa um cubemap renderizado na posição da lente e projeção olho de peixe
+equidistante (r = f·θ). Ela é uma aproximação: a cobertura 2.5D trata o FOV como um retângulo
+azimute × elevação. Ainda não modela distorção exata da lente, rolagem (roll) nem
 vibração ou inclinação da moto nas curvas.
 
 ## Desenvolvimento

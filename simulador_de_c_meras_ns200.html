@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Simulador de Câmeras — Bajaj Dominar NS200</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js só é baixado quando a aba "Vista 3D" é aberta (import dinâmico) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     body {
@@ -90,6 +99,10 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs" role="tablist">
+            <button id="tabTop" role="tab" aria-selected="true" class="px-2.5 py-1 bg-sky-600 text-white">Vista de cima</button>
+            <button id="tab3d" role="tab" aria-selected="false" class="px-2.5 py-1 bg-slate-800 text-slate-300 hover:bg-slate-700">Vista 3D</button>
+          </div>
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs text-slate-400">Cobertura 360° a</span>
             <input type="range" id="rangeTestRadius" min="1.5" max="4" step="0.1" value="2.2" class="w-20 cursor-pointer" title="Distância do centro da moto onde a cobertura é medida" />
@@ -173,6 +186,31 @@
         <div id="toast" class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-xs text-slate-100 shadow-xl flex items-center gap-3 z-20">
           <span id="toastMsg"></span>
           <button id="toastAction" class="hidden font-semibold text-sky-400 hover:text-sky-300"></button>
+        </div>
+      </div>
+      <!-- Vista 3D (Three.js) -->
+      <div id="view3d" class="hidden relative flex-1 w-full h-full overflow-hidden">
+        <canvas id="canvas3d" class="block w-full h-full"></canvas>
+        <div id="view3dMsg" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Carregando 3D…</div>
+        <div class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="refObjects" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Objetos de referência (carro e pedestres)</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="showFrustums" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Campos de visão</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="showPreview" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Prévia da câmera selecionada</span>
+          </label>
+          <span class="text-slate-500">Arraste = girar • roda = zoom • botão direito = mover • clique numa câmera = selecionar</span>
+        </div>
+        <div id="pipFrame" class="hidden absolute pointer-events-none border-2 rounded-md"></div>
+        <div id="pipBar" class="hidden absolute flex items-center justify-between gap-2 px-2 py-1 bg-slate-900/90 rounded-t-md text-[11px]">
+          <span id="pipLabel" class="truncate text-slate-200"></span>
+          <button id="pipExpand" class="shrink-0 text-sky-400 hover:text-sky-300">Ampliar</button>
         </div>
       </div>
     </section>
@@ -1413,6 +1451,7 @@
       updateOcclusionInfo();
       drawSideView();
       drawCameraHandles();
+      schedule3D();
     }
 
     // ---------- Painel ----------
@@ -2012,6 +2051,327 @@
     });
 
     new ResizeObserver(resizeCanvas).observe(container);
+
+    // ---------- Vista 3D (Three.js) ----------
+    /**
+     * Usa os mesmos dados da vista de cima: OBSTACLES vira prismas extrudados e as câmeras usam o
+     * mesmo modelo de FOV (azimute × elevação). Conversão moto (cm) → Three.js (m, Y para cima):
+     * (x, y, z) → (x/100, z/100, y/100). Frente da moto = −Z.
+     */
+    const view3dEl = $('view3d');
+    const canvas3d = $('canvas3d');
+    let view3dActive = false;
+    let three = null; // { THREE, renderer, scene, camera, controls, ... } depois de carregado
+    let three3dLoading = null;
+    let render3dQueued = false;
+    let pipExpanded = false;
+
+    const toV3 = (THREE, x, y, z) => new THREE.Vector3(x / 100, z / 100, y / 100);
+    // Direção (vetor unitário) para azimute/elevação em graus, no padrão do simulador
+    function dir3(THREE, azDeg, elDeg) {
+      const az = (azDeg * Math.PI) / 180;
+      const el = (elDeg * Math.PI) / 180;
+      return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    }
+
+    function setTab(is3d) {
+      view3dActive = is3d;
+      $('tabTop').className = `px-2.5 py-1 ${is3d ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-sky-600 text-white'}`;
+      $('tab3d').className = `px-2.5 py-1 ${is3d ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      $('tabTop').setAttribute('aria-selected', String(!is3d));
+      $('tab3d').setAttribute('aria-selected', String(is3d));
+      container.classList.toggle('hidden', is3d);
+      view3dEl.classList.toggle('hidden', !is3d);
+      if (is3d) init3D().then(schedule3D);
+      else resizeCanvas();
+    }
+    $('tabTop').addEventListener('click', () => setTab(false));
+    $('tab3d').addEventListener('click', () => setTab(true));
+
+    function schedule3D() {
+      if (!view3dActive || !three || render3dQueued) return;
+      render3dQueued = true;
+      requestAnimationFrame(() => {
+        render3dQueued = false;
+        render3D();
+      });
+    }
+
+    async function init3D() {
+      if (three) return three;
+      if (three3dLoading) return three3dLoading;
+      three3dLoading = (async () => {
+        try {
+          const THREE = await import('three');
+          const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, preserveDrawingBuffer: true });
+          renderer.setPixelRatio(window.devicePixelRatio || 1);
+          renderer.setClearColor(BG_COLOR);
+
+          const scene = new THREE.Scene();
+          scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x0f172a, 1.6));
+          const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+          sun.position.set(3, 6, 2);
+          scene.add(sun);
+
+          // Chão e grade (a grade ajuda a perceber distâncias na prévia)
+          const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+          ground.rotation.x = -Math.PI / 2;
+          scene.add(ground);
+          const grid = new THREE.GridHelper(20, 40, 0x475569, 0x334155);
+          grid.position.y = 0.002;
+          scene.add(grid);
+
+          // Obstáculos = prismas (mesmos polígonos e faixas z da simulação)
+          const COLORS = { moto: 0x64748b, piloto: 0x3b4a63, garupa: 0x8b9bb4 };
+          const obstacleMeshes = OBSTACLES.map((o) => {
+            const shape = new THREE.Shape(o.pts.map(([x, y]) => new THREE.Vector2(x / 100, y / 100)));
+            const depth = (o.z[1] - o.z[0]) / 100;
+            const geo = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: false });
+            geo.rotateX(Math.PI / 2); // (x, y, z) → (x, −z, y): extrusão passa a descer no eixo Y
+            const color = o.name.startsWith('Pneu') ? 0x111827 : o.name.startsWith('Capacete') ? 0x1f2937 : COLORS[o.group];
+            const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }));
+            mesh.position.y = o.z[1] / 100;
+            mesh.userData.obstacle = o;
+            scene.add(mesh);
+            return mesh;
+          });
+
+          // Objetos de referência ao redor da moto
+          const refs = new THREE.Group();
+          const car = new THREE.Group();
+          const carMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.6 });
+          const carBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.75, 4.2), carMat);
+          carBody.position.y = 0.55;
+          const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.6, 2.2), new THREE.MeshStandardMaterial({ color: 0x7f1d1d }));
+          cabin.position.set(0, 1.2, 0.2);
+          car.add(carBody, cabin);
+          car.position.set(-2.4, 0, 0.3); // carro no corredor à esquerda, a ~1,5 m da moto
+          refs.add(car);
+          const pedMat = new THREE.MeshStandardMaterial({ color: 0xf97316 });
+          const headMat = new THREE.MeshStandardMaterial({ color: 0xfcd34d });
+          [[0, -3.2], [2.3, 0.6], [0, 3.2], [-1.4, -2.6]].forEach(([x, z]) => {
+            const body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 1.45, 16), pedMat);
+            body.position.set(x, 0.725, z);
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 12), headMat);
+            head.position.set(x, 1.6, z);
+            refs.add(body, head);
+          });
+          scene.add(refs);
+
+          const camerasGroup = new THREE.Group();
+          scene.add(camerasGroup);
+
+          const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
+          camera.position.set(5.2, 4.6, 7.2);
+          const controls = new OrbitControls(camera, canvas3d);
+          controls.target.set(0, 0.6, 0);
+          controls.enableDamping = false;
+          controls.update();
+          controls.addEventListener('change', schedule3D);
+
+          // Prévia: cubemap na posição da câmera + shader olho de peixe equidistante (r = f·θ)
+          const cubeRT = new THREE.WebGLCubeRenderTarget(512);
+          const cubeCam = new THREE.CubeCamera(0.03, 100, cubeRT);
+          scene.add(cubeCam);
+          const pipMat = new THREE.ShaderMaterial({
+            uniforms: {
+              env: { value: cubeRT.texture },
+              fwd: { value: new THREE.Vector3() },
+              right: { value: new THREE.Vector3() },
+              up: { value: new THREE.Vector3() },
+              halfFov: { value: new THREE.Vector2() }
+            },
+            vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+            fragmentShader: `
+              uniform samplerCube env; uniform vec3 fwd; uniform vec3 right; uniform vec3 up; uniform vec2 halfFov;
+              varying vec2 vUv;
+              void main() {
+                vec2 a = (vUv * 2.0 - 1.0) * halfFov;   // ângulo fora do eixo, por eixo da imagem
+                float th = length(a);
+                vec3 d = fwd;
+                if (th > 1e-5) { vec2 n = a / th; d = normalize(sin(th) * (n.x * right + n.y * up) + cos(th) * fwd); }
+                gl_FragColor = textureCube(env, d);
+                #include <colorspace_fragment>
+              }`,
+            depthTest: false,
+            depthWrite: false
+          });
+          const pipScene = new THREE.Scene();
+          pipScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pipMat));
+          const pipCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+          // Clique (sem arrastar) numa câmera seleciona
+          const raycaster = new THREE.Raycaster();
+          let downAt = null;
+          canvas3d.addEventListener('pointerdown', (e) => (downAt = [e.clientX, e.clientY]));
+          canvas3d.addEventListener('pointerup', (e) => {
+            if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+            const r = canvas3d.getBoundingClientRect();
+            raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+            const hit = raycaster.intersectObjects(camerasGroup.children.filter((o) => o.userData.pick), false)[0];
+            if (hit) {
+              selectedId = hit.object.userData.camId;
+              syncUI();
+              draw();
+              scheduleSave();
+            }
+          });
+
+          new ResizeObserver(schedule3D).observe(view3dEl);
+          $('view3dMsg').classList.add('hidden');
+          three = { THREE, renderer, scene, camera, controls, obstacleMeshes, refs, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
+          return three;
+        } catch (err) {
+          console.error(err);
+          $('view3dMsg').textContent = 'Não foi possível carregar o Three.js (sem internet?). A vista de cima continua funcionando.';
+          three3dLoading = null;
+          return null;
+        }
+      })();
+      return three3dLoading;
+    }
+
+    // Superfície do campo de visão: retalho esférico (azimute × elevação) a um raio fixo, mais as arestas
+    function buildFrustum(THREE, cam, isSelected) {
+      const group = new THREE.Group();
+      const origin = toV3(THREE, cam.x, cam.y, cam.z);
+      const R = Math.min(cam.range, isSelected ? 1.6 : 1.0);
+      const { lo, hi } = verticalEdges(cam);
+      const nA = 24;
+      const nE = 12;
+      const point = (i, j) => {
+        const az = cam.angle - cam.fov / 2 + (cam.fov * i) / nA;
+        const el = lo + ((hi - lo) * j) / nE;
+        return dir3(THREE, az, el).multiplyScalar(R).add(origin);
+      };
+      const pos = [];
+      for (let i = 0; i < nA; i++) {
+        for (let j = 0; j < nE; j++) {
+          const a = point(i, j), b = point(i + 1, j), c = point(i + 1, j + 1), d = point(i, j + 1);
+          pos.push(...a.toArray(), ...b.toArray(), ...c.toArray(), ...a.toArray(), ...c.toArray(), ...d.toArray());
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: cam.color, transparent: true, opacity: isSelected ? 0.22 : 0.1, side: THREE.DoubleSide, depthWrite: false
+      })));
+
+      const lines = [];
+      const corners = [point(0, 0), point(nA, 0), point(nA, nE), point(0, nE)];
+      corners.forEach((c) => lines.push(origin, c));
+      for (let i = 0; i < nA; i++) lines.push(point(i, 0), point(i + 1, 0), point(i, nE), point(i + 1, nE));
+      for (let j = 0; j < nE; j++) lines.push(point(0, j), point(0, j + 1), point(nA, j), point(nA, j + 1));
+      group.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setFromPoints(lines),
+        new THREE.LineBasicMaterial({ color: cam.color, transparent: true, opacity: isSelected ? 0.95 : 0.5 })
+      ));
+      return group;
+    }
+
+    function rebuildCameras3D() {
+      const { THREE, camerasGroup } = three;
+      camerasGroup.children.slice().forEach((child) => {
+        camerasGroup.remove(child);
+        child.traverse((o) => {
+          o.geometry?.dispose();
+          o.material?.dispose();
+        });
+      });
+      for (const cam of cameras) {
+        const isSelected = cam.id === selectedId;
+        const p = toV3(THREE, cam.x, cam.y, cam.z);
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.07, 0.05, 0.06),
+          new THREE.MeshStandardMaterial({ color: cam.color, emissive: isSelected ? 0x333333 : 0x000000 })
+        );
+        body.position.copy(p);
+        body.lookAt(p.clone().add(dir3(THREE, cam.angle, cam.tilt)));
+        body.userData = { pick: true, camId: cam.id, isCamBody: true };
+        camerasGroup.add(body);
+        // Esfera invisível maior para facilitar o clique
+        const picker = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+        picker.position.copy(p);
+        picker.userData = { pick: true, camId: cam.id };
+        camerasGroup.add(picker);
+        if ($('showFrustums').checked) {
+          const f = buildFrustum(THREE, cam, isSelected);
+          f.userData.isFrustum = true;
+          camerasGroup.add(f);
+        }
+      }
+    }
+
+    function pipRect(W, H, cam) {
+      const aspect = clamp(cam.fov / cam.vfov, [1, 2.4]);
+      let w = pipExpanded ? W - 24 : Math.min(480, W * 0.42);
+      let h = w / aspect;
+      const maxH = pipExpanded ? H - 48 : H * 0.45;
+      if (h > maxH) { h = maxH; w = h * aspect; }
+      return { x: W - w - 12, y: H - h - 12, w, h };
+    }
+
+    function render3D() {
+      if (!three) return;
+      const { THREE, renderer, scene, camera, obstacleMeshes, refs, camerasGroup, cubeCam, pipMat, pipScene, pipCam } = three;
+      const rect = view3dEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const W = rect.width;
+      const H = rect.height;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+
+      obstacleMeshes.forEach((m) => (m.visible = occToggles[m.userData.obstacle.group].checked));
+      refs.visible = $('refObjects').checked;
+      rebuildCameras3D();
+
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+      renderer.render(scene, camera);
+
+      const sel = cameras.find((c) => c.id === selectedId);
+      const showPip = sel && $('showPreview').checked;
+      $('pipFrame').classList.toggle('hidden', !showPip);
+      $('pipBar').classList.toggle('hidden', !showPip);
+      if (!showPip) return;
+
+      // Cubemap a partir da lente, sem os corpos e campos de visão das câmeras
+      camerasGroup.visible = false;
+      cubeCam.position.copy(toV3(THREE, sel.x, sel.y, sel.z));
+      cubeCam.update(renderer, scene);
+      camerasGroup.visible = true;
+
+      const f = dir3(THREE, sel.angle, sel.tilt);
+      const right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
+      const up = new THREE.Vector3().crossVectors(right, f).normalize();
+      pipMat.uniforms.fwd.value.copy(f);
+      pipMat.uniforms.right.value.copy(right);
+      pipMat.uniforms.up.value.copy(up);
+      pipMat.uniforms.halfFov.value.set((sel.fov / 2) * (Math.PI / 180), (sel.vfov / 2) * (Math.PI / 180));
+
+      const r = pipRect(W, H, sel);
+      renderer.setScissorTest(true);
+      renderer.setScissor(r.x, H - r.y - r.h, r.w, r.h);
+      renderer.setViewport(r.x, H - r.y - r.h, r.w, r.h);
+      renderer.render(pipScene, pipCam);
+      renderer.setScissorTest(false);
+
+      const frame = $('pipFrame');
+      Object.assign(frame.style, { left: `${r.x - 2}px`, top: `${r.y - 2}px`, width: `${r.w + 4}px`, height: `${r.h + 4}px`, borderColor: sel.color });
+      const bar = $('pipBar');
+      Object.assign(bar.style, { left: `${r.x - 2}px`, top: `${r.y - 26}px`, width: `${r.w + 4}px` });
+      $('pipLabel').textContent = `${sel.name} — olho de peixe ${sel.fov}° × ${sel.vfov}°, inclinação ${sel.tilt}°`;
+      $('pipExpand').textContent = pipExpanded ? 'Reduzir' : 'Ampliar';
+    }
+
+    $('pipExpand').addEventListener('click', () => {
+      pipExpanded = !pipExpanded;
+      schedule3D();
+    });
+    ['refObjects', 'showFrustums', 'showPreview'].forEach((id) => $(id).addEventListener('change', schedule3D));
 
     // ---------- Boot ----------
     if (!loadSaved()) {
