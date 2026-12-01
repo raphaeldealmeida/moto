@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Câmeras — Bajaj Dominar NS200</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      user-select: none;
+    }
+    /* Custom scrollbar for sidebar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    input[type="range"] {
+      accent-color: #38bdf8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+
+  <!-- Cabeçalho -->
+  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-20">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Simulador de Câmeras — Bajaj Dominar NS200</h1>
+        <p class="text-xs text-slate-400">Vista superior (Top-Down) • Arraste as câmeras na moto ou ajuste os ângulos</p>
+      </div>
+    </div>
+
+    <!-- Presets rápidos e ações -->
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="btnPreset4Carona" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition shadow-sm">
+        Preset: 4 Câm (170° Carona)
+      </button>
+      <button id="btnPreset4Tanque" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        4 Câm (Aletas Tanque)
+      </button>
+      <button id="btnPreset2" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        2 Câm (Frente/Trás)
+      </button>
+      <button id="btnAddCamera" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-sm">
+        <span>+ Nova Câmera</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- Área do Canvas (Vista Superior) -->
+    <section class="relative flex-1 flex flex-col bg-slate-950 min-h-[460px] lg:min-h-[calc(100vh-65px)]">
+      
+      <!-- Barra superior de métricas e opções visuais -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
+        <div class="flex items-center gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-400">Cobertura Perimetral (360°):</span>
+            <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              100%
+            </span>
+          </div>
+          <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+            <span>Câmeras ativas:</span>
+            <strong id="activeCount" class="text-slate-200">4</strong>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="toggleGrid" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Grade / Régua</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="toggleBlindspots" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Destacar Pontos Cegos</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="toggleOverlap" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Sobreposição</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Container do Canvas Responsivo -->
+      <div id="canvasContainer" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden cursor-crosshair">
+        <canvas id="simCanvas" class="block w-full h-full"></canvas>
+
+        <!-- Legenda Flutuante -->
+        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+            <span>Arraste o ícone da câmera para mover</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span>Arraste a ponta da seta para girar</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/50 border border-rose-500 inline-block"></span>
+            <span>Zona sem cobertura (Ponto Cego)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel Lateral de Controles -->
+    <aside class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[60vh] lg:max-h-[calc(100vh-65px)]">
+      
+      <!-- Lista de Câmeras -->
+      <div class="p-4 border-b border-slate-800">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Câmeras Instaladas</h2>
+          <span class="text-[11px] text-slate-500">Clique para editar</span>
+        </div>
+        <div id="cameraList" class="grid grid-cols-2 sm:grid-cols-2 gap-2 max-h-36 overflow-y-auto pr-1">
+          <!-- Preenchido via JS -->
+        </div>
+      </div>
+
+      <!-- Controles Individuais da Câmera Selecionada -->
+      <div id="inspectorPanel" class="p-4 flex-1 overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 flex-1">
+            <input type="color" id="camColor" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0 p-0" title="Cor da câmera" />
+            <input type="text" id="camName" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold text-white w-full focus:outline-none focus:border-sky-500" placeholder="Nome da câmera" />
+          </div>
+          <button id="btnDeleteCam" class="ml-2 p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition" title="Remover câmera">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Ângulo de Direção (Rotação) -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300">Direção / Apontamento (°)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numAngle" min="0" max="360" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeAngle" min="0" max="360" step="1" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-[10px] text-slate-500">
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="0">Frente (0°)</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="90">Direita (90°)</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="180">Trás (180°)</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="270">Esquerda (270°)</button>
+          </div>
+        </div>
+
+        <!-- Campo de Visão (FOV) -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300">Abertura da Lente (FOV)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numFov" min="40" max="185" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeFov" min="40" max="185" step="1" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-[10px] text-slate-500">
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="90">90° (Padrão)</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="140">140° (Ampla)</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="170">170° (Olho de Peixe)</button>
+          </div>
+        </div>
+
+        <!-- Alcance Visual -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300">Alcance de Visualização</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numRange" min="1.5" max="8" step="0.1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">m</span>
+            </div>
+          </div>
+          <input type="range" id="rangeDist" min="1.5" max="8" step="0.1" class="w-full cursor-pointer" />
+        </div>
+
+        <!-- Posição X e Y relativa à moto -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-300">Posição na Moto (cm do centro)</span>
+            <button id="btnMirrorCam" class="text-[11px] text-sky-400 hover:underline">Espelhar Lado</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Lateral (X)</span>
+                <span id="valPosX" class="font-mono text-slate-200">0 cm</span>
+              </div>
+              <input type="range" id="rangePosX" min="-60" max="60" step="1" class="w-full cursor-pointer" />
+            </div>
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>Longitudinal (Y)</span>
+                <span id="valPosY" class="font-mono text-slate-200">0 cm</span>
+              </div>
+              <input type="range" id="rangePosY" min="-120" max="120" step="1" class="w-full cursor-pointer" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Dica técnica contextual -->
+        <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-xs text-sky-200/90 leading-relaxed">
+          <strong class="text-sky-400 block mb-0.5">Dica de Instalação na NS200:</strong>
+          Com lentes de <strong>170°</strong> recuadas sob o banco do carona (Y ≈ +48 cm), os cones laterais se cruzam com a frontal (sob o farol) e a traseira (sob a lanterna), eliminando pontos cegos no corredor sem precisar de hastes expostas.
+        </div>
+      </div>
+
+      <!-- Estado vazio quando nenhuma câmera está selecionada -->
+      <div id="emptyPanel" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center text-slate-400">
+        <p class="text-sm mb-3">Nenhuma câmera selecionada.</p>
+        <button id="btnAddEmpty" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          + Adicionar Câmera
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /**
+     * Simulador Interativo Top-Down para Bajaj Dominar NS200
+     * Coordenadas da moto em centímetros reais (aprox. 201 cm de comprimento total):
+     * Origem (0, 0) = centro geométrico do tanque/banco do piloto
+     * Y negativo = Frente (Farol ≈ -95 cm)
+     * Y positivo = Traseira (Rabeta/Placa ≈ +102 cm)
+     * X negativo = Esquerda (-X) | X positivo = Direita (+X)
+     */
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('canvasContainer');
+
+    // Paleta de cores para novas câmeras
+    const CAMERA_COLORS = [
+      '#38bdf8', // Sky Blue
+      '#10b981', // Emerald
+      '#f59e0b', // Amber
+      '#a855f7', // Purple
+      '#ec4899', // Pink
+      '#14b8a6', // Teal
+      '#f97316', // Orange
+      '#6366f1'  // Indigo
+    ];
+
+    // Estado da aplicação
+    let cameras = [];
+    let selectedId = null;
+    let draggingMode = null; // 'move' | 'rotate' | null
+    let scale = 1.6; // pixels por cm (ajustado dinamicamente no resize)
+    let originX = 0;
+    let originY = 0;
+
+    // Presets configurados
+    const PRESETS = {
+      fourCarona: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 160, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 160, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, angle: 265, fov: 170, range: 4.0, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, angle: 95, fov: 170, range: 4.0, color: '#a855f7' }
+      ],
+      fourTanque: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 150, range: 4.5, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 150, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, angle: 255, fov: 150, range: 3.8, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, angle: 105, fov: 150, range: 3.8, color: '#a855f7' }
+      ],
+      twoStandard: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, angle: 0, fov: 165, range: 5.0, color: '#38bdf8' },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, angle: 180, fov: 165, range: 5.0, color: '#10b981' }
+      ]
+    };
+
+    // Referências UI
+    const cameraListEl = document.getElementById('cameraList');
+    const inspectorPanel = document.getElementById('inspectorPanel');
+    const emptyPanel = document.getElementById('emptyPanel');
+    const coverageBadge = document.getElementById('coverageBadge');
+    const activeCountEl = document.getElementById('activeCount');
+
+    // Inputs do inspetor
+    const camNameInput = document.getElementById('camName');
+    const camColorInput = document.getElementById('camColor');
+    const rangeAngle = document.getElementById('rangeAngle');
+    const numAngle = document.getElementById('numAngle');
+    const rangeFov = document.getElementById('rangeFov');
+    const numFov = document.getElementById('numFov');
+    const rangeDist = document.getElementById('rangeDist');
+    const numRange = document.getElementById('numRange');
+    const rangePosX = document.getElementById('rangePosX');
+    const rangePosY = document.getElementById('rangePosY');
+    const valPosX = document.getElementById('valPosX');
+    const valPosY = document.getElementById('valPosY');
+
+    // Toggles visuais
+    const toggleGrid = document.getElementById('toggleGrid');
+    const toggleBlindspots = document.getElementById('toggleBlindspots');
+    const toggleOverlap = document.getElementById('toggleOverlap');
+
+    // Inicializa com o preset de 4 câmeras sob o banco do carona
+    function loadPreset(presetKey) {
+      cameras = JSON.parse(JSON.stringify(PRESETS[presetKey]));
+      selectedId = cameras.length > 0 ? cameras[0].id : null;
+      syncUI();
+      draw();
+    }
+
+    // Conversões de coordenadas: Moto (cm) <-> Canvas (px)
+    function toCanvasX(cmX) {
+      return originX + cmX * scale;
+    }
+    function toCanvasY(cmY) {
+      return originY + cmY * scale;
+    }
+    function toMotoX(pxX) {
+      return (pxX - originX) / scale;
+    }
+    function toMotoY(pxY) {
+      return (pxY - originY) / scale;
+    }
+
+    // Normaliza ângulo entre 0 e 360 (0° = Frente/Cima, 90° = Direita, 180° = Trás, 270° = Esquerda)
+    function normalizeAngle(deg) {
+      let a = deg % 360;
+      if (a < 0) a += 360;
+      return Math.round(a);
+    }
+
+    // Converte ângulo náutico/moto (0° = cima/-Y, sentido horário) para radianos padrão do Canvas (0 = direita/+X)
+    function degToCanvasRad(deg) {
+      return ((deg - 90) * Math.PI) / 180;
+    }
+
+    // Redimensiona canvas responsivamente
+    function resizeCanvas() {
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      originX = rect.width / 2;
+      originY = rect.height / 2;
+
+      // Ajusta escala para caber os cones de ~4.5m confortavelmente na tela
+      const minDim = Math.min(rect.width, rect.height);
+      scale = Math.max(0.45, Math.min(1.15, minDim / 920));
+
+      draw();
+    }
+
+    // Calcula cobertura angular perimetral aproximada (0° a 359°)
+    function calculatePerimeterCoverage() {
+      if (cameras.length === 0) return { percent: 0, covered: new Array(360).fill(false) };
+      const covered = new Array(360).fill(false);
+
+      // Amostra 360 raios ao redor do centro da moto a uma distância de 220 cm (2.2m)
+      const testRadius = 220;
+      for (let deg = 0; deg < 360; deg++) {
+        const rad = degToCanvasRad(deg);
+        const px = Math.cos(rad) * testRadius;
+        const py = Math.sin(rad) * testRadius;
+
+        for (const cam of cameras) {
+          const dx = px - cam.x;
+          const dy = py - cam.y;
+          const dist = Math.hypot(dx, dy);
+          const maxDistCm = cam.range * 100;
+
+          if (dist <= maxDistCm) {
+            // Ângulo do ponto em relação à câmera (0° = cima)
+            let pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+            pointDeg = normalizeAngle(pointDeg);
+
+            let diff = Math.abs(pointDeg - cam.angle);
+            if (diff > 180) diff = 360 - diff;
+
+            if (diff <= cam.fov / 2) {
+              covered[deg] = true;
+              break;
+            }
+          }
+        }
+      }
+
+      const count = covered.filter(Boolean).length;
+      return {
+        percent: Math.round((count / 360) * 100),
+        covered
+      };
+    }
+
+    // Desenha a grade métrica e anéis de distância
+    function drawGrid(width, height) {
+      if (!toggleGrid.checked) return;
+
+      ctx.save();
+      const stepCm = 50; // grade a cada 50 cm (0.5m)
+      const stepPx = stepCm * scale;
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+
+      for (let x = originX % stepPx; x < width; x += stepPx) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = originY % stepPx; y < height; y += stepPx) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Círculos concêntricos de distância (1m, 2m, 3m, 4m)
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.font = '10px Inter, sans-serif';
+
+      for (let m = 1; m <= 5; m++) {
+        const r = m * 100 * scale;
+        ctx.beginPath();
+        ctx.arc(originX, originY, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillText(`${m}m`, originX + 4, originY - r + 12);
+      }
+
+      // Indicadores cardeais da moto
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('▲ FRENTE', originX, 22);
+      ctx.fillText('▼ TRASEIRA', originX, height - 12);
+      ctx.restore();
+    }
+
+    // Desenho vetorial detalhado em vista superior da Bajaj Dominar NS200
+    function drawNS200TopDown() {
+      ctx.save();
+      ctx.translate(originX, originY);
+      ctx.scale(scale, scale);
+
+      // Sombra projetada no chão
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 28, 104, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // 1. Pneu Dianteiro (100/80-17) -> Y: -102 a -68
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-6.5, -103, 13, 36, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sulcos do pneu dianteiro
+      ctx.strokeStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(-4, -95); ctx.lineTo(0, -90); ctx.lineTo(4, -95);
+      ctx.moveTo(-4, -82); ctx.lineTo(0, -77); ctx.lineTo(4, -82);
+      ctx.stroke();
+
+      // Para-lama dianteiro
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath();
+      ctx.roundRect(-8, -94, 16, 22, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      // 2. Pneu Traseiro (130/70-17) -> Y: +64 a +103
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.beginPath();
+      ctx.roundRect(-9, 62, 18, 40, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      // Suporte de placa / rabeta estendida
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath();
+      ctx.roundRect(-7, 94, 14, 11, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 3. Balança traseira e escapamento curto (underbelly)
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-11, 45, 3.5, 36);
+      ctx.fillRect(7.5, 45, 3.5, 36);
+
+      // 4. Bloco do motor / Pedaleiras piloto e garupa
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#64748b';
+      // Pedaleiras piloto
+      ctx.fillRect(-22, 8, 9, 3.5);
+      ctx.fillRect(13, 8, 9, 3.5);
+      // Pedaleiras garupa
+      ctx.fillRect(-19, 44, 7, 3);
+      ctx.fillRect(12, 44, 7, 3);
+
+      // 5. Chassi perimetral e Aletas laterais do tanque (característica da NS200)
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-13, -48);
+      ctx.lineTo(-22, -32); // ponta da aleta esquerda
+      ctx.lineTo(-19, -12);
+      ctx.lineTo(-14, 15);
+      ctx.lineTo(-16, 56);
+      ctx.lineTo(-9, 86);
+      ctx.lineTo(9, 86);
+      ctx.lineTo(16, 56);
+      ctx.lineTo(14, 15);
+      ctx.lineTo(19, -12);
+      ctx.lineTo(22, -32); // ponta da aleta direita
+      ctx.lineTo(13, -48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 6. Tanque de combustível esculpido (12L)
+      const tankGrad = ctx.createLinearGradient(-16, -42, 16, -42);
+      tankGrad.addColorStop(0, '#334155');
+      tankGrad.addColorStop(0.5, '#64748b');
+      tankGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = tankGrad;
+      ctx.beginPath();
+      ctx.moveTo(-11, -44);
+      ctx.quadraticCurveTo(-18, -26, -12, -4);
+      ctx.lineTo(12, -4);
+      ctx.quadraticCurveTo(18, -26, 11, -44);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Tampa do tanque
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(0, -26, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.stroke();
+
+      // 7. Banco Bipartido (Piloto + Carona)
+      // Banco do Piloto
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-11, -3);
+      ctx.quadraticCurveTo(-15, 16, -13, 33);
+      ctx.lineTo(13, 33);
+      ctx.quadraticCurveTo(15, 16, 11, -3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Banco do Carona (elevado)
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(-11, 35);
+      ctx.lineTo(-9, 68);
+      ctx.quadraticCurveTo(0, 72, 9, 68);
+      ctx.lineTo(11, 35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Alças do garupa (laterais da rabeta)
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-12, 42);
+      ctx.quadraticCurveTo(-16, 56, -11, 70);
+      ctx.moveTo(12, 42);
+      ctx.quadraticCurveTo(16, 56, 11, 70);
+      ctx.stroke();
+
+      // Lanterna traseira bipartida em LED
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-6, 84, 4.5, 2.5);
+      ctx.fillRect(1.5, 84, 4.5, 2.5);
+
+      // 8. Conjunto Frontal: Carenagem do Farol, Painel, Guidão e Retrovisores
+      // Carenagem do farol ("cabeça de lobo")
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-11, -66);
+      ctx.lineTo(-7, -86);
+      ctx.quadraticCurveTo(0, -90, 7, -86);
+      ctx.lineTo(11, -66);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Feixe sutil do farol dianteiro
+      const headGrad = ctx.createLinearGradient(0, -88, 0, -115);
+      headGrad.addColorStop(0, 'rgba(254, 249, 195, 0.35)');
+      headGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.moveTo(-6, -88);
+      ctx.lineTo(-16, -115);
+      ctx.lineTo(16, -115);
+      ctx.lineTo(6, -88);
+      ctx.closePath();
+      ctx.fill();
+
+      // Painel Digital
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(-6, -68, 12, 6);
+
+      // Guidão / Semi-guidões (largura ~80 cm -> -40 a +40)
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-38, -52);
+      ctx.lineTo(-14, -58);
+      ctx.lineTo(14, -58);
+      ctx.lineTo(38, -52);
+      ctx.stroke();
+
+      // Manoplas
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-39, -51.8);
+      ctx.lineTo(-29, -54.2);
+      ctx.moveTo(29, -54.2);
+      ctx.lineTo(39, -51.8);
+      ctx.stroke();
+
+      // Retrovisores
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-27, -55);
+      ctx.lineTo(-36, -65);
+      ctx.moveTo(27, -55);
+      ctx.lineTo(36, -65);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(-40, -66, 7, 3, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(40, -66, 7, 3, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // Desenha os cones de visão e pontos cegos
+    function drawCameraCones(coverageData) {
+      // 1. Destaque de pontos cegos no perímetro (se ativado)
+      if (toggleBlindspots.checked) {
+        ctx.save();
+        const innerR = 135 * scale;
+        const outerR = 250 * scale;
+        for (let deg = 0; deg < 360; deg += 2) {
+          if (!coverageData.covered[deg]) {
+            const rad1 = degToCanvasRad(deg - 1);
+            const rad2 = degToCanvasRad(deg + 1);
+            ctx.fillStyle = 'rgba(244, 63, 94, 0.16)';
+            ctx.beginPath();
+            ctx.arc(originX, originY, outerR, rad1, rad2);
+            ctx.arc(originX, originY, innerR, rad2, rad1, true);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+      }
+
+      // 2. Desenha cada cone de câmera
+      cameras.forEach((cam) => {
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        const radiusPx = cam.range * 100 * scale;
+        const startRad = degToCanvasRad(cam.angle - cam.fov / 2);
+        const endRad = degToCanvasRad(cam.angle + cam.fov / 2);
+        const isSelected = cam.id === selectedId;
+
+        ctx.save();
+
+        // Gradiente radial do feixe da câmera
+        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radiusPx);
+        const alphaBase = toggleOverlap.checked ? (isSelected ? 0.34 : 0.22) : (isSelected ? 0.30 : 0.18);
+        grad.addColorStop(0, hexToRgba(cam.color, alphaBase + 0.12));
+        grad.addColorStop(0.75, hexToRgba(cam.color, alphaBase * 0.65));
+        grad.addColorStop(1, hexToRgba(cam.color, 0.02));
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radiusPx, startRad, endRad);
+        ctx.closePath();
+        ctx.fill();
+
+        // Bordas do cone
+        ctx.strokeStyle = hexToRgba(cam.color, isSelected ? 0.85 : 0.45);
+        ctx.lineWidth = isSelected ? 1.8 : 1;
+        ctx.setLineDash(isSelected ? [] : [4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radiusPx, startRad, endRad);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.restore();
+      });
+    }
+
+    // Desenha os ícones das câmeras e alças de rotação
+    function drawCameraHandles() {
+      cameras.forEach((cam, index) => {
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        const isSelected = cam.id === selectedId;
+        const dirRad = degToCanvasRad(cam.angle);
+
+        ctx.save();
+
+        // Linha e alça de rotação (ponta da seta)
+        const handleDist = isSelected ? 46 : 30;
+        const hx = cx + Math.cos(dirRad) * handleDist;
+        const hy = cy + Math.sin(dirRad) * handleDist;
+
+        ctx.strokeStyle = isSelected ? '#fbbf24' : hexToRgba(cam.color, 0.9);
+        ctx.lineWidth = isSelected ? 2.5 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+
+        // Círculo da alça de rotação
+        if (isSelected) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+
+        // Anel externo se selecionada
+        if (isSelected) {
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        // Corpo da câmera
+        ctx.fillStyle = cam.color;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Número da câmera
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(index + 1), cx, cy + 0.5);
+
+        // Etiqueta com nome e FOV
+        ctx.font = '600 10px Inter, sans-serif';
+        const label = `${cam.name} (${cam.fov}°)`;
+        const textWidth = ctx.measureText(label).width;
+        const labelY = cy - 19;
+
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(cx - textWidth / 2 - 5, labelY - 7, textWidth + 10, 14, 4);
+        ctx.fill();
+
+        ctx.fillStyle = isSelected ? '#ffffff' : '#cbd5e1';
+        ctx.fillText(label, cx, labelY);
+
+        ctx.restore();
+      });
+    }
+
+    // Renderização principal
+    function draw() {
+      const rect = container.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+
+      const coverageData = calculatePerimeterCoverage();
+      coverageBadge.textContent = `${coverageData.percent}%`;
+      if (coverageData.percent >= 92) {
+        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+      } else if (coverageData.percent >= 70) {
+        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+      } else {
+        coverageBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+      }
+
+      drawGrid(rect.width, rect.height);
+      drawCameraCones(coverageData);
+      drawNS200TopDown();
+      drawCameraHandles();
+    }
+
+    // Helper de cor Hex -> RGBA
+    function hexToRgba(hex, alpha) {
+      const clean = hex.replace('#', '');
+      const bigint = parseInt(clean, 16);
+      const r = (bigint >> 16) & 255;
+      const g = (bigint >> 8) & 255;
+      const b = bigint & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    // Sincroniza lista lateral e painel de controle
+    function syncUI() {
+      activeCountEl.textContent = cameras.length;
+      cameraListEl.innerHTML = '';
+
+      cameras.forEach((cam, idx) => {
+        const isSel = cam.id === selectedId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `flex items-center gap-2 p-2 rounded-xl border text-left transition ${
+          isSel
+            ? 'bg-slate-800 border-sky-500 shadow-sm'
+            : 'bg-slate-800/40 border-slate-800 hover:border-slate-700'
+        }`;
+        btn.innerHTML = `
+          <span class="w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-slate-950 shrink-0" style="background:${cam.color}">
+            ${idx + 1}
+          </span>
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-semibold text-white truncate">${cam.name}</div>
+            <div class="text-[10px] text-slate-400">${cam.angle}° • FOV ${cam.fov}°</div>
+          </div>
+        `;
+        btn.addEventListener('click', () => {
+          selectedId = cam.id;
+          syncUI();
+          draw();
+        });
+        cameraListEl.appendChild(btn);
+      });
+
+      const selected = cameras.find((c) => c.id === selectedId);
+      if (!selected) {
+        inspectorPanel.classList.add('hidden');
+        emptyPanel.classList.remove('hidden');
+        return;
+      }
+
+      inspectorPanel.classList.remove('hidden');
+      emptyPanel.classList.add('hidden');
+
+      camNameInput.value = selected.name;
+      camColorInput.value = selected.color;
+      rangeAngle.value = selected.angle;
+      numAngle.value = selected.angle;
+      rangeFov.value = selected.fov;
+      numFov.value = selected.fov;
+      rangeDist.value = selected.range;
+      numRange.value = selected.range;
+      rangePosX.value = Math.round(selected.x);
+      rangePosY.value = Math.round(selected.y);
+      valPosX.textContent = `${Math.round(selected.x)} cm`;
+      valPosY.textContent = `${Math.round(selected.y)} cm`;
+    }
+
+    // Atualiza propriedade da câmera selecionada
+    function updateSelected(updater) {
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam) return;
+      updater(cam);
+      syncUI();
+      draw();
+    }
+
+    // Eventos dos controles do painel lateral
+    camNameInput.addEventListener('input', (e) => updateSelected((c) => (c.name = e.target.value)));
+    camColorInput.addEventListener('input', (e) => updateSelected((c) => (c.color = e.target.value)));
+
+    rangeAngle.addEventListener('input', (e) => updateSelected((c) => (c.angle = normalizeAngle(Number(e.target.value)))));
+    numAngle.addEventListener('input', (e) => updateSelected((c) => (c.angle = normalizeAngle(Number(e.target.value)))));
+
+    rangeFov.addEventListener('input', (e) => updateSelected((c) => (c.fov = Math.max(40, Math.min(185, Number(e.target.value))))));
+    numFov.addEventListener('input', (e) => updateSelected((c) => (c.fov = Math.max(40, Math.min(185, Number(e.target.value))))));
+
+    rangeDist.addEventListener('input', (e) => updateSelected((c) => (c.range = Number(e.target.value))));
+    numRange.addEventListener('input', (e) => updateSelected((c) => (c.range = Math.max(1.5, Math.min(8, Number(e.target.value))))));
+
+    rangePosX.addEventListener('input', (e) => updateSelected((c) => (c.x = Number(e.target.value))));
+    rangePosY.addEventListener('input', (e) => updateSelected((c) => (c.y = Number(e.target.value))));
+
+    document.querySelectorAll('.quick-angle').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const ang = Number(btn.dataset.angle);
+        updateSelected((c) => (c.angle = ang));
+      });
+    });
+
+    document.querySelectorAll('.quick-fov').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fov = Number(btn.dataset.fov);
+        updateSelected((c) => (c.fov = fov));
+      });
+    });
+
+    // Espelhar câmera selecionada de lado (ex: Esquerda <-> Direita)
+    document.getElementById('btnMirrorCam').addEventListener('click', () => {
+      updateSelected((c) => {
+        c.x = -c.x;
+        c.angle = normalizeAngle(360 - c.angle);
+      });
+    });
+
+    // Adicionar nova câmera
+    function addNewCamera() {
+      const nextId = cameras.length > 0 ? Math.max(...cameras.map((c) => c.id)) + 1 : 1;
+      const color = CAMERA_COLORS[(nextId - 1) % CAMERA_COLORS.length];
+      const newCam = {
+        id: nextId,
+        name: `Câmera ${nextId}`,
+        x: 0,
+        y: 0,
+        angle: 0,
+        fov: 160,
+        range: 4.0,
+        color
+      };
+      cameras.push(newCam);
+      selectedId = newCam.id;
+      syncUI();
+      draw();
+    }
+
+    document.getElementById('btnAddCamera').addEventListener('click', addNewCamera);
+    document.getElementById('btnAddEmpty').addEventListener('click', addNewCamera);
+
+    // Remover câmera selecionada
+    document.getElementById('btnDeleteCam').addEventListener('click', () => {
+      if (selectedId === null) return;
+      cameras = cameras.filter((c) => c.id !== selectedId);
+      selectedId = cameras.length > 0 ? cameras[0].id : null;
+      syncUI();
+      draw();
+    });
+
+    // Botões de Presets
+    document.getElementById('btnPreset4Carona').addEventListener('click', () => loadPreset('fourCarona'));
+    document.getElementById('btnPreset4Tanque').addEventListener('click', () => loadPreset('fourTanque'));
+    document.getElementById('btnPreset2').addEventListener('click', () => loadPreset('twoStandard'));
+
+    // Checkboxes visuais
+    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => {
+      el.addEventListener('change', draw);
+    });
+
+    // Interação de Mouse e Touch no Canvas (Selecionar, Mover e Rotacionar)
+    function getPointerPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function handlePointerDown(evt) {
+      const pos = getPointerPos(evt);
+
+      // 1. Verifica se clicou na alça de rotação da câmera já selecionada
+      const selCam = cameras.find((c) => c.id === selectedId);
+      if (selCam) {
+        const cx = toCanvasX(selCam.x);
+        const cy = toCanvasY(selCam.y);
+        const dirRad = degToCanvasRad(selCam.angle);
+        const hx = cx + Math.cos(dirRad) * 46;
+        const hy = cy + Math.sin(dirRad) * 46;
+
+        if (Math.hypot(pos.x - hx, pos.y - hy) <= 14) {
+          draggingMode = 'rotate';
+          evt.preventDefault();
+          return;
+        }
+      }
+
+      // 2. Verifica se clicou no corpo de alguma câmera (de cima para baixo)
+      for (let i = cameras.length - 1; i >= 0; i--) {
+        const cam = cameras[i];
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        if (Math.hypot(pos.x - cx, pos.y - cy) <= 18) {
+          selectedId = cam.id;
+          draggingMode = 'move';
+          syncUI();
+          draw();
+          evt.preventDefault();
+          return;
+        }
+      }
+    }
+
+    function handlePointerMove(evt) {
+      if (!draggingMode || selectedId === null) return;
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam) return;
+
+      const pos = getPointerPos(evt);
+
+      if (draggingMode === 'move') {
+        const newX = Math.max(-60, Math.min(60, toMotoX(pos.x)));
+        const newY = Math.max(-120, Math.min(120, toMotoY(pos.y)));
+        cam.x = Math.round(newX);
+        cam.y = Math.round(newY);
+      } else if (draggingMode === 'rotate') {
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        const deg = (Math.atan2(pos.y - cy, pos.x - cx) * 180) / Math.PI + 90;
+        cam.angle = normalizeAngle(deg);
+      }
+
+      syncUI();
+      draw();
+      evt.preventDefault();
+    }
+
+    function handlePointerUp() {
+      draggingMode = null;
+    }
+
+    canvas.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+
+    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+    window.addEventListener('touchmove', handlePointerMove, { passive: false });
+    window.addEventListener('touchend', handlePointerUp);
+
+    window.addEventListener('resize', resizeCanvas);
+
+    // Boot inicial
+    window.onload = function () {
+      loadPreset('fourCarona');
+      resizeCanvas();
+    };
+  </script>
+</body>
+</html>
