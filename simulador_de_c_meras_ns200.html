@@ -116,6 +116,20 @@
             <input type="checkbox" id="toggleOverlap" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Realçar Sobreposição</span>
           </label>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <span class="text-slate-500" title="Partes da moto e das pessoas bloqueiam a visão das câmeras que estão na mesma faixa de altura">Oclusão:</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occMoto" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Moto</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occPiloto" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Piloto</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occGarupa" class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Garupa</span>
+          </label>
         </div>
       </div>
 
@@ -250,12 +264,13 @@
             </div>
           </div>
           <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/50">
-            <label for="numPosZ" title="Não afeta a simulação 2D; é incluída na exportação para referência de instalação">Altura do solo (Z) <span class="text-slate-600">— só p/ exportação</span></label>
+            <label for="numPosZ" title="Define quais obstáculos bloqueiam esta câmera: só os que ocupam a mesma faixa de altura">Altura do solo (Z) <span class="text-slate-600">— afeta a oclusão</span></label>
             <div class="flex items-center gap-1">
               <input type="number" id="numPosZ" min="0" max="160" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
               <span class="text-slate-500">cm</span>
             </div>
           </div>
+          <div id="occInfo" class="text-[11px] text-slate-400 leading-snug"></div>
         </div>
 
         <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-xs text-sky-200/90 leading-relaxed">
@@ -312,6 +327,7 @@
     let originX = 0;
     let originY = 0;
     let testRadiusM = 2.2;
+    let lastVisibility = new Map();
 
     const PRESETS = {
       fourCarona: [
@@ -356,6 +372,7 @@
     const toggleGrid = $('toggleGrid');
     const toggleBlindspots = $('toggleBlindspots');
     const toggleOverlap = $('toggleOverlap');
+    const occToggles = { moto: $('occMoto'), piloto: $('occPiloto'), garupa: $('occGarupa') };
     const btnUndo = $('btnUndo');
 
     // ---------- Utilidades ----------
@@ -437,7 +454,7 @@
       clearTimeout(saveTimer);
       saveTimer = setTimeout(() => {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ cameras, selectedId, testRadiusM, occlusion: occlusionState() }));
         } catch (_) { /* armazenamento indisponível */ }
       }, 300);
     }
@@ -449,6 +466,7 @@
         cameras = data.cameras.map((c, i) => sanitizeCamera(c, i + 1));
         selectedId = cameras.some((c) => c.id === data.selectedId) ? data.selectedId : cameras[0]?.id ?? null;
         if (Number.isFinite(data.testRadiusM)) testRadiusM = clamp(data.testRadiusM, [1.5, 4]);
+        applyOcclusionState(data.occlusion);
         return true;
       } catch (_) {
         return false;
@@ -487,9 +505,126 @@
       commit();
     }
 
+    // ---------- Oclusão ----------
+    /**
+     * Obstáculos em vista superior (cm, mesmas coordenadas da moto) com a faixa de altura que ocupam (z, cm do solo).
+     * Um obstáculo só bloqueia uma câmera se a altura dela (cam.z) estiver dentro da faixa z do obstáculo:
+     * a simulação é 2D, então tratamos os raios da câmera como horizontais na altura de montagem.
+     * Medidas aproximadas da NS200 com piloto/garupa de ~1,75 m sentados.
+     */
+    const rectPts = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    const circlePts = (cx, cy, r, n = 10) =>
+      Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * 2 * Math.PI) * r, cy + Math.sin((i / n) * 2 * Math.PI) * r]);
+    // Faixa (braço) entre dois pontos com largura w
+    function segmentPts(x1, y1, x2, y2, w) {
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const nx = (-(y2 - y1) / len) * (w / 2);
+      const ny = ((x2 - x1) / len) * (w / 2);
+      return [[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]];
+    }
+    const mirrorX = (pts) => pts.map(([x, y]) => [-x, y]).reverse();
+
+    const LEG_PILOTO = [[-12, 22], [-14, -16], [-23, -13], [-23, 12]];
+    const ARM_PILOTO = segmentPts(-19, -2, -33, -53, 9);
+    const LEG_GARUPA = [[-11, 54], [-12, 36], [-21, 38], [-21, 52]];
+
+    const OBSTACLES = [
+      { group: 'moto', name: 'Pneu dianteiro', z: [0, 62], pts: rectPts(-6.5, -103, 13, 36) },
+      { group: 'moto', name: 'Pneu traseiro', z: [0, 62], pts: rectPts(-9, 62, 18, 40) },
+      {
+        group: 'moto', name: 'Chassi / tanque / banco', z: [25, 90],
+        pts: [[-13, -48], [-22, -32], [-19, -12], [-14, 15], [-16, 56], [-9, 86], [9, 86], [16, 56], [14, 15], [19, -12], [22, -32], [13, -48]]
+      },
+      { group: 'moto', name: 'Carenagem do farol', z: [70, 112], pts: [[-11, -66], [-7, -86], [0, -90], [7, -86], [11, -66]] },
+      { group: 'moto', name: 'Guidão', z: [92, 108], pts: [[-38, -50], [-14, -56], [14, -56], [38, -50], [38, -54], [14, -60], [-14, -60], [-38, -54]] },
+
+      { group: 'piloto', name: 'Tronco do piloto', z: [82, 150], pts: [[-21, -4], [21, -4], [16, 26], [-16, 26]] },
+      { group: 'piloto', name: 'Capacete do piloto', z: [128, 165], pts: circlePts(0, -10, 13) },
+      { group: 'piloto', name: 'Braço esq. do piloto', z: [95, 128], pts: ARM_PILOTO },
+      { group: 'piloto', name: 'Braço dir. do piloto', z: [95, 128], pts: mirrorX(ARM_PILOTO) },
+      { group: 'piloto', name: 'Perna esq. do piloto', z: [25, 88], pts: LEG_PILOTO },
+      { group: 'piloto', name: 'Perna dir. do piloto', z: [25, 88], pts: mirrorX(LEG_PILOTO) },
+
+      { group: 'garupa', name: 'Tronco do garupa', z: [88, 155], pts: [[-18, 38], [18, 38], [15, 62], [-15, 62]] },
+      { group: 'garupa', name: 'Capacete do garupa', z: [132, 170], pts: circlePts(0, 40, 12) },
+      { group: 'garupa', name: 'Perna esq. do garupa', z: [35, 92], pts: LEG_GARUPA },
+      { group: 'garupa', name: 'Perna dir. do garupa', z: [35, 92], pts: mirrorX(LEG_GARUPA) }
+    ];
+
+    // Câmeras encostadas numa superfície (até MOUNT_CLEARANCE cm) enxergam através dela,
+    // senão toda câmera montada na carenagem ficaria "cega" pela própria peça onde está presa.
+    const MOUNT_CLEARANCE = 6;
+    const RAY_STEP_DEG = 0.5;
+
+    function occlusionState() {
+      return { moto: occToggles.moto.checked, piloto: occToggles.piloto.checked, garupa: occToggles.garupa.checked };
+    }
+
+    function applyOcclusionState(state) {
+      if (!state) return;
+      for (const k of Object.keys(occToggles)) if (typeof state[k] === 'boolean') occToggles[k].checked = state[k];
+    }
+
+    function blockersFor(cam) {
+      const z = cam.z ?? 70;
+      return OBSTACLES.filter((o) => occToggles[o.group].checked && z >= o.z[0] && z <= o.z[1]);
+    }
+
+    // Distância t ao longo do raio (ox,oy)+t·(dx,dy) até o segmento AB; Infinity se não cruza
+    function raySegment(ox, oy, dx, dy, ax, ay, bx, by) {
+      const ex = bx - ax;
+      const ey = by - ay;
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) return Infinity;
+      const wx = ax - ox;
+      const wy = ay - oy;
+      const t = (wx * ey - wy * ex) / den;
+      const u = (wx * dy - wy * dx) / den;
+      return t >= 0 && u >= 0 && u <= 1 ? t : Infinity;
+    }
+
+    /**
+     * Lança raios a cada RAY_STEP_DEG dentro do FOV e devolve a distância visível (cm) em cada direção,
+     * limitada pelo alcance da câmera ou pelo primeiro obstáculo.
+     */
+    function computeVisibility(cam) {
+      const maxD = cam.range * 100;
+      const n = Math.max(2, Math.ceil(cam.fov / RAY_STEP_DEG) + 1);
+      const step = cam.fov / (n - 1);
+      const start = cam.angle - cam.fov / 2;
+      const edges = [];
+      for (const o of blockersFor(cam)) {
+        for (let i = 0; i < o.pts.length; i++) edges.push([o.pts[i], o.pts[(i + 1) % o.pts.length], o]);
+      }
+
+      const dists = new Float32Array(n);
+      let blocked = 0;
+      const hitBy = new Set();
+      for (let i = 0; i < n; i++) {
+        const rad = degToCanvasRad(start + i * step);
+        const dx = Math.cos(rad);
+        const dy = Math.sin(rad);
+        let d = maxD;
+        let hit = null;
+        for (const [a, b, o] of edges) {
+          const t = raySegment(cam.x, cam.y, dx, dy, a[0], a[1], b[0], b[1]);
+          if (t > MOUNT_CLEARANCE && t < d) { d = t; hit = o; }
+        }
+        if (hit) { blocked++; hitBy.add(hit); }
+        dists[i] = d;
+      }
+      return { start, step, dists, hitBy, blockedPct: Math.round((blocked / n) * 100) };
+    }
+
+    function computeAllVisibility() {
+      const map = new Map();
+      for (const cam of cameras) map.set(cam.id, computeVisibility(cam));
+      return map;
+    }
+
     // ---------- Cobertura ----------
-    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera os enxerga
-    function calculatePerimeterCoverage() {
+    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera os enxerga (com oclusão)
+    function calculatePerimeterCoverage(visibility = computeAllVisibility()) {
       const covered = new Array(360).fill(false);
       const testRadius = testRadiusM * 100;
 
@@ -501,12 +636,16 @@
         for (const cam of cameras) {
           const dx = px - cam.x;
           const dy = py - cam.y;
-          if (Math.hypot(dx, dy) > cam.range * 100) continue;
+          const dist = Math.hypot(dx, dy);
+          if (dist > cam.range * 100) continue;
 
           const pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
-          let diff = Math.abs((((pointDeg - cam.angle) % 360) + 360) % 360);
-          if (diff > 180) diff = 360 - diff;
-          if (diff <= cam.fov / 2) {
+          const rel = ((((pointDeg - cam.angle) % 360) + 540) % 360) - 180; // -180..180
+          if (Math.abs(rel) > cam.fov / 2) continue;
+
+          const vis = visibility.get(cam.id);
+          const idx = Math.round((rel + cam.fov / 2) / vis.step);
+          if (dist <= vis.dists[Math.max(0, Math.min(vis.dists.length - 1, idx))]) {
             covered[deg] = true;
             break;
           }
@@ -836,7 +975,7 @@
       ctx.restore();
     }
 
-    function drawCameraCones(coverageData) {
+    function drawCameraCones(coverageData, visibility) {
       // 1. Pontos cegos: setores do centro da moto até o raio de teste
       if (toggleBlindspots.checked) {
         ctx.save();
@@ -882,10 +1021,15 @@
         grad.addColorStop(0.75, hexToRgba(cam.color, alphaBase * 0.65));
         grad.addColorStop(1, hexToRgba(cam.color, 0.02));
 
+        // Polígono de visibilidade (cone recortado pelos obstáculos)
+        const vis = visibility.get(cam.id);
         ctx.fillStyle = grad;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
-        ctx.arc(cx, cy, radiusPx, startRad, endRad);
+        for (let i = 0; i < vis.dists.length; i++) {
+          const r = degToCanvasRad(vis.start + i * vis.step);
+          ctx.lineTo(cx + Math.cos(r) * vis.dists[i] * scale, cy + Math.sin(r) * vis.dists[i] * scale);
+        }
         ctx.closePath();
         ctx.fill();
 
@@ -895,8 +1039,89 @@
         ctx.setLineDash(isSelected ? [] : [4, 4]);
         ctx.stroke();
 
+        // Cone nominal (sem oclusão) em tracejado fino, para ver o que foi perdido
+        if (isSelected && vis.blockedPct > 0) {
+          ctx.strokeStyle = hexToRgba(cam.color, 0.35);
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 4]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radiusPx, startRad, endRad);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
         ctx.restore();
       });
+    }
+
+    function pathPolygon(pts) {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+    }
+
+    // Desenha piloto/garupa (quando ativos) e destaca os obstáculos que afetam a câmera selecionada
+    function drawPeopleAndBlockers() {
+      ctx.save();
+      ctx.translate(originX, originY);
+      ctx.scale(scale, scale);
+      ctx.lineJoin = 'round';
+
+      const STYLE = {
+        piloto: { body: 'rgba(71, 85, 105, 0.92)', helmet: '#1e293b', stroke: '#94a3b8' },
+        garupa: { body: 'rgba(100, 116, 139, 0.85)', helmet: '#334155', stroke: '#cbd5e1' }
+      };
+      // Ordem: pernas, tronco, braços, capacete
+      const order = (o) => (o.name.startsWith('Perna') ? 0 : o.name.startsWith('Tronco') ? 1 : o.name.startsWith('Braço') ? 2 : 3);
+      OBSTACLES.filter((o) => o.group !== 'moto' && occToggles[o.group].checked)
+        .sort((a, b) => order(a) - order(b))
+        .forEach((o) => {
+          const st = STYLE[o.group];
+          pathPolygon(o.pts);
+          ctx.fillStyle = o.name.startsWith('Capacete') ? st.helmet : st.body;
+          ctx.strokeStyle = st.stroke;
+          ctx.lineWidth = 1;
+          ctx.fill();
+          ctx.stroke();
+        });
+
+      // Viseiras para indicar para onde as pessoas olham
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      if (occToggles.piloto.checked) ctx.fillRect(-6, -22, 12, 3);
+      if (occToggles.garupa.checked) ctx.fillRect(-5, 29, 10, 2.5);
+
+      const sel = cameras.find((c) => c.id === selectedId);
+      const vis = sel && lastVisibility.get(sel.id);
+      if (sel && vis) {
+        ctx.setLineDash([3, 2]);
+        for (const o of blockersFor(sel)) {
+          const hits = vis.hitBy.has(o);
+          pathPolygon(o.pts);
+          if (hits) {
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+            ctx.fill();
+          }
+          ctx.strokeStyle = hits ? 'rgba(251, 191, 36, 0.95)' : 'rgba(251, 191, 36, 0.3)';
+          ctx.lineWidth = hits ? 1.4 : 0.8;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function updateOcclusionInfo() {
+      const el = $('occInfo');
+      const sel = cameras.find((c) => c.id === selectedId);
+      const vis = sel && lastVisibility.get(sel.id);
+      if (!vis) { el.textContent = ''; return; }
+      if (vis.blockedPct === 0) {
+        el.innerHTML = '<span class="text-emerald-400">Campo de visão livre</span> nesta altura.';
+        return;
+      }
+      const names = [...vis.hitBy].map((o) => o.name).join(', ');
+      el.innerHTML = `<strong class="text-amber-400">${vis.blockedPct}%</strong> dos raios bloqueados por: `;
+      el.appendChild(document.createTextNode(names));
     }
 
     function drawCameraHandles() {
@@ -975,7 +1200,9 @@
       ctx.fillStyle = BG_COLOR;
       ctx.fillRect(0, 0, rect.width, rect.height);
 
-      const coverageData = calculatePerimeterCoverage();
+      const visibility = computeAllVisibility();
+      lastVisibility = visibility;
+      const coverageData = calculatePerimeterCoverage(visibility);
       coverageBadge.textContent = `${coverageData.percent}%`;
       const tone = coverageData.percent >= 92 ? 'emerald' : coverageData.percent >= 70 ? 'amber' : 'rose';
       coverageBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
@@ -992,8 +1219,10 @@
       }
 
       drawGrid(rect.width, rect.height);
-      drawCameraCones(coverageData);
+      drawCameraCones(coverageData, visibility);
       drawNS200TopDown();
+      drawPeopleAndBlockers();
+      updateOcclusionInfo();
       drawCameraHandles();
     }
 
@@ -1171,6 +1400,7 @@
     });
 
     [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => el.addEventListener('change', draw));
+    Object.values(occToggles).forEach((el) => el.addEventListener('change', () => { draw(); scheduleSave(); }));
 
     $('rangeTestRadius').addEventListener('input', (e) => {
       testRadiusM = Number(e.target.value);
@@ -1181,7 +1411,8 @@
 
     // ---------- Exportar / Importar ----------
     function buildExport() {
-      const cov = calculatePerimeterCoverage();
+      const vis = computeAllVisibility();
+      const cov = calculatePerimeterCoverage(vis);
       return {
         app: 'simulador-cameras-ns200',
         version: 1,
@@ -1190,10 +1421,11 @@
           origem: 'centro geométrico do tanque/banco do piloto, vista de cima',
           x_cm: 'lateral: negativo = esquerda, positivo = direita',
           y_cm: 'longitudinal: negativo = frente (farol ≈ -95), positivo = traseira (placa ≈ +102)',
-          z_cm: 'altura aproximada do solo (informativa)',
+          z_cm: 'altura do solo; define quais obstáculos (moto/piloto/garupa) bloqueiam a câmera',
           angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)'
         },
         cobertura: { raioDeTeste_m: testRadiusM, percentual: cov.percent, maiorPontoCego_deg: cov.gaps[0]?.size ?? 0 },
+        oclusao: occlusionState(),
         cameras: cameras.map((c, i) => ({
           numero: i + 1,
           name: c.name,
@@ -1203,6 +1435,7 @@
           angle_deg: c.angle,
           fov_deg: c.fov,
           range_m: c.range,
+          campoBloqueado_pct: vis.get(c.id)?.blockedPct ?? 0,
           color: c.color
         }))
       };
@@ -1229,8 +1462,9 @@
     function buildCSV(sep = ';', decimalComma = true) {
       const fmt = (n) => (decimalComma ? String(n).replace('.', ',') : String(n));
       const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
-      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'FOV (°)', 'Alcance (m)', 'Cor'];
-      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.fov, fmt(c.range), c.color]);
+      const vis = computeAllVisibility();
+      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'FOV (°)', 'Alcance (m)', 'Campo bloqueado (%)', 'Cor'];
+      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.fov, fmt(c.range), vis.get(c.id)?.blockedPct ?? 0, c.color]);
       return [header.join(sep), ...rows.map((r) => r.join(sep))].join('\r\n');
     }
 
@@ -1284,6 +1518,7 @@
           $('rangeTestRadius').value = testRadiusM;
           $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
         }
+        applyOcclusionState(data.oclusao);
         commit();
         toast(`${cameras.length} câmera(s) importada(s)`, 'Desfazer', undo);
       } catch (_) {
