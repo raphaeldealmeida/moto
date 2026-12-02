@@ -269,6 +269,7 @@
       <div id="view3d" class="hidden relative flex-1 w-full h-full overflow-hidden">
         <canvas id="canvas3d" class="block w-full h-full"></canvas>
         <div id="view3dMsg" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Carregando 3D…</div>
+        <button id="btn3dReset" class="absolute top-3 right-3 z-10 px-2.5 py-1 text-xs rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200" title="Voltar ao enquadramento inicial da vista 3D">⌖ Enquadrar</button>
         <button id="btn3dOpts" class="lg:hidden absolute top-3 left-3 z-10 px-2.5 py-1 text-xs rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200">Camadas</button>
         <div id="panel3d" class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
@@ -2910,15 +2911,46 @@
           const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
           camera.position.set(5.2, 4.6, 7.2);
           const controls = new OrbitControls(camera, canvas3d);
-          controls.target.set(0, 0.6, 0);
           controls.enableDamping = false;
-          controls.update();
-          if (savedCam3d) {
+          // Limites para não "entrar" na cena nem se perder (comum com gestos de dois dedos)
+          controls.minDistance = 2;
+          controls.maxDistance = 18;
+          controls.maxPolarAngle = Math.PI / 2 - 0.03;
+          // Enquadra a moto e os objetos ao redor conforme o formato da área (deitado ou em pé)
+          const resetView = () => {
+            const r = view3dEl.getBoundingClientRect();
+            const aspect = r.width && r.height ? r.width / r.height : 1.6;
+            camera.aspect = aspect;
+            const vHalf = (camera.fov / 2) * (Math.PI / 180);
+            const hHalf = Math.atan(Math.tan(vHalf) * aspect);
+            const dist = Math.min(controls.maxDistance, 4.2 / Math.sin(Math.min(vHalf, hHalf)));
+            const dir = new THREE.Vector3(0.5, 0.5, 0.7).normalize();
+            controls.target.set(0, 0.5, 0);
+            camera.position.copy(dir.multiplyScalar(dist).add(controls.target));
+            controls.update();
+            schedule3D();
+            scheduleSave();
+          };
+          const v3ok = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+          if (savedCam3d && v3ok(savedCam3d.p) && v3ok(savedCam3d.t)) {
             camera.position.fromArray(savedCam3d.p);
             controls.target.fromArray(savedCam3d.t);
             controls.update();
+            const d = camera.position.distanceTo(controls.target);
+            if (d < 1.9 || d > 18.5 || Math.hypot(controls.target.x, controls.target.z) > 8) resetView(); // estado salvo inválido
+          } else {
+            resetView();
           }
-          controls.addEventListener('change', schedule3D);
+          controls.addEventListener('change', () => {
+            // Mantém o ponto de foco perto da moto (o deslocamento com o botão direito/dois dedos não pode fugir)
+            const t = controls.target;
+            const cx = Math.max(-6, Math.min(6, t.x)), cz = Math.max(-6, Math.min(6, t.z)), cy = Math.max(0, Math.min(3, t.y));
+            if (cx !== t.x || cz !== t.z || cy !== t.y) {
+              camera.position.add(new THREE.Vector3(cx - t.x, cy - t.y, cz - t.z));
+              t.set(cx, cy, cz);
+            }
+            schedule3D();
+          });
           controls.addEventListener('end', scheduleSave);
 
           // Prévia: cubemap na posição da câmera + shader olho de peixe equidistante (r = f·θ)
@@ -3017,7 +3049,7 @@
 
           new ResizeObserver(schedule3D).observe(view3dEl);
           $('view3dMsg').classList.add('hidden');
-          three = { THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
+          three = { resetView, THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
           return three;
         } catch (err) {
           console.error(err);
@@ -3185,6 +3217,7 @@
       $('pipExpand').textContent = pipExpanded ? 'Reduzir' : 'Ampliar';
     }
 
+    $('btn3dReset').addEventListener('click', () => three && three.resetView());
     $('pipExpand').addEventListener('click', () => {
       pipExpanded = !pipExpanded;
       schedule3D();
