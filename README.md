@@ -17,6 +17,9 @@ Simulador em vista superior para planejar a posição de câmeras (dashcam / 360
   quais câmeras enxergam cada um
 - **Presets**: os padrão e os seus — "Salvar configuração atual como preset…" guarda câmeras e quantidade no navegador
 - Exportar posições em JSON (reimportável), CSV (Excel pt-BR), PNG ou tabela copiada
+- **Celular**: o canvas ocupa quase toda a tela. Uma dock inferior troca de câmera e mostra **um controle por vez**
+  (slider, −/+ e valor) para ajustar vendo o efeito ao vivo; "Mais ⋯" abre os detalhes da câmera, "⚙ Opções" os filtros,
+  e a dock pode ser recolhida. Zoom por pinça com dois dedos
 - Desfazer (`Ctrl+Z`) e atalhos de teclado
 - **Tudo fica salvo no navegador** (F5 não reseta): câmeras, alvo, oclusão, opções de exibição, zoom, aba aberta,
   ângulo da vista 3D, esterço e posição dos objetos

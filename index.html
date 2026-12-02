@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Simulador de Câmeras — Bajaj Dominar NS200</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Three.js só é baixado quando a aba "Vista 3D" é aberta (import dinâmico) -->
@@ -29,6 +29,31 @@
     input[type="range"] { accent-color: #38bdf8; }
     input[type="text"], input[type="number"] { user-select: text; }
     #simCanvas { touch-action: none; }
+    /* Celular: o canvas ocupa toda a área; controles ficam na dock inferior e em folhas/menus sob demanda */
+    #mobileDock { touch-action: manipulation; }
+    #dockCams::-webkit-scrollbar, #dockControls::-webkit-scrollbar { display: none; }
+    @media (max-width: 1023px) {
+      body.min-h-screen { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+      main { min-height: 0; }
+      #viewSection { min-height: 0; }
+      #canvasContainer, #view3d { min-height: 0; }
+      #metricsBar { display: none; }
+      #metricsBar.opts-open {
+        display: flex; position: absolute; left: 0; right: 0; top: 44px; z-index: 30;
+        max-height: 60vh; overflow-y: auto; padding: 12px; background: #0f172a;
+        border-bottom: 1px solid #334155; box-shadow: 0 14px 28px rgba(0, 0, 0, .55);
+      }
+      #metricsBar [role="tablist"] { display: none; }
+      #sheet {
+        display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-height: 58vh;
+        border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .55);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      #sheet.open { display: flex; }
+      #camListBlock, #legend { display: none; }
+      #panel3d { display: none; }
+      #panel3d.open { display: flex; top: 48px; }
+    }
     kbd {
       font-family: ui-monospace, monospace;
       font-size: 10px;
@@ -43,7 +68,7 @@
 <body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
 
   <!-- Cabeçalho -->
-  <header class="bg-slate-900 border-b border-slate-800 px-4 py-3 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30">
+  <header class="bg-slate-900 border-b border-slate-800 px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30">
     <div class="flex items-center gap-3">
       <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -51,7 +76,7 @@
           <circle cx="12" cy="13" r="3"/>
         </svg>
       </div>
-      <div>
+      <div class="hidden sm:block">
         <h1 class="text-base sm:text-lg font-bold text-white leading-tight">Simulador de Câmeras — Bajaj Dominar NS200</h1>
         <p class="text-xs text-slate-400">Vista superior (Top-Down) • Arraste as câmeras na moto ou ajuste os ângulos</p>
       </div>
@@ -66,14 +91,14 @@
       </div>
 
       <button id="btnUndo" disabled class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Desfazer (Ctrl+Z)">
-        ↶ Desfazer
+        ↶<span class="hidden sm:inline"> Desfazer</span>
       </button>
 
       <!-- Menu Exportar / Importar -->
       <div class="relative">
         <button id="btnExportMenu" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Exportar / Importar ▾
+          <svg xmlns="http://www.w3.org/2000/svg" class="hidden sm:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar<span class="hidden sm:inline"> / Importar</span> ▾
         </button>
         <div id="exportMenu" class="hidden absolute right-0 mt-1 w-60 bg-slate-900 border border-slate-700 rounded-xl shadow-xl p-1 text-xs z-40">
           <button data-export="json" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar JSON <span class="text-slate-500">(reimportável)</span></button>
@@ -87,7 +112,7 @@
       </div>
 
       <button id="btnAddCamera" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-sm">
-        <span>+ Nova Câmera</span>
+        <span class="sm:hidden">+ Câmera</span><span class="hidden sm:inline">+ Nova Câmera</span>
       </button>
     </div>
   </header>
@@ -95,9 +120,20 @@
   <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
 
     <!-- Área do Canvas -->
-    <section class="relative flex-1 flex flex-col bg-slate-950 min-h-[460px] lg:min-h-[calc(100vh-65px)]">
+    <section id="viewSection" class="relative flex-1 flex flex-col bg-slate-950 min-h-[460px] lg:min-h-[calc(100vh-65px)]">
 
-      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
+      <!-- Barra compacta (celular): abas, cobertura e acesso às opções -->
+      <div id="mobileBar" class="lg:hidden flex items-center gap-2 px-3 h-11 shrink-0 bg-slate-900/80 border-b border-slate-800">
+        <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs shrink-0" role="group">
+          <button id="tabTopM" class="px-2.5 py-1 bg-sky-600 text-white">Cima</button>
+          <button id="tab3dM" class="px-2.5 py-1 bg-slate-800 text-slate-300">3D</button>
+        </div>
+        <span id="coverageBadgeM" class="shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
+        <span id="gapInfoM" class="min-w-0 flex-1 truncate text-[11px] text-slate-400"></span>
+        <button id="btnOpts" class="shrink-0 px-2.5 py-1 text-xs rounded-lg bg-slate-800 border border-slate-700 text-slate-200" aria-expanded="false">⚙ Opções</button>
+      </div>
+
+      <div id="metricsBar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs" role="tablist">
             <button id="tabTop" role="tab" aria-selected="true" class="px-2.5 py-1 bg-sky-600 text-white">Vista de cima</button>
@@ -177,7 +213,7 @@
           <button id="btnZoomOut" class="w-8 h-8 hover:bg-slate-800" title="Afastar (roda do mouse)">−</button>
         </div>
 
-        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg max-w-[calc(100%-24px)]">
+        <div id="legend" class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg max-w-[calc(100%-24px)]">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
             <span>Arraste a câmera para mover</span>
@@ -206,7 +242,8 @@
       <div id="view3d" class="hidden relative flex-1 w-full h-full overflow-hidden">
         <canvas id="canvas3d" class="block w-full h-full"></canvas>
         <div id="view3dMsg" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Carregando 3D…</div>
-        <div class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
+        <button id="btn3dOpts" class="lg:hidden absolute top-3 left-3 z-10 px-2.5 py-1 text-xs rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200">Camadas</button>
+        <div id="panel3d" class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
           <label class="inline-flex items-center gap-1.5 cursor-pointer">
             <input type="checkbox" id="showFrustums" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
             <span>Campos de visão</span>
@@ -223,12 +260,38 @@
           <button id="pipExpand" class="shrink-0 text-sky-400 hover:text-sky-300">Ampliar</button>
         </div>
       </div>
+
+      <!-- Dock (celular): câmeras, um controle por vez e acesso aos detalhes -->
+      <div id="mobileDock" class="lg:hidden shrink-0 bg-slate-900 border-t border-slate-800" style="padding-bottom: env(safe-area-inset-bottom)">
+        <div class="flex items-center gap-1 pl-2 pr-1 py-1.5">
+          <div id="dockCams" class="flex-1 min-w-0 flex gap-1.5 overflow-x-auto"></div>
+          <button id="dockToggle" class="shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-white" title="Recolher / expandir controles" aria-expanded="true">⌄</button>
+        </div>
+        <div id="dockBody">
+          <div class="flex items-center gap-1.5 px-2 pb-1.5">
+            <div id="dockControls" class="flex-1 min-w-0 flex gap-1.5 overflow-x-auto"></div>
+            <button id="dockMore" class="shrink-0 px-2.5 py-1.5 text-xs rounded-lg bg-slate-800 border border-slate-700 text-sky-300">Mais ⋯</button>
+          </div>
+          <div id="dockStrip" class="flex items-center gap-2 px-3 pb-2">
+            <span id="dockLabel" class="text-[11px] font-medium text-slate-300 w-[68px] shrink-0 leading-tight"></span>
+            <button id="dockMinus" class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-lg leading-none text-slate-200 active:bg-slate-700" aria-label="Diminuir">−</button>
+            <input type="range" id="dockRange" class="flex-1 min-w-0 h-9 cursor-pointer" />
+            <button id="dockPlus" class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-lg leading-none text-slate-200 active:bg-slate-700" aria-label="Aumentar">+</button>
+            <input type="number" id="dockNum" inputmode="decimal" class="w-14 shrink-0 bg-slate-950 border border-slate-700 rounded-md px-1.5 py-1 text-xs text-right text-sky-400 font-mono" />
+            <span id="dockUnit" class="text-[11px] text-slate-500 w-5 shrink-0"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Painel Lateral -->
-    <aside class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[70vh] lg:max-h-[calc(100vh-65px)]">
+    <!-- Painel Lateral (celular: folha inferior aberta por "Mais ⋯") -->
+    <aside id="sheet" class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[70vh] lg:max-h-[calc(100vh-65px)]">
+      <div class="lg:hidden flex items-center justify-between px-4 py-2 border-b border-slate-800 shrink-0">
+        <span class="text-xs font-semibold text-slate-300">Detalhes da câmera</span>
+        <button id="sheetClose" class="px-2 py-1 text-xs text-sky-400">Fechar ✕</button>
+      </div>
 
-      <div class="p-4 border-b border-slate-800">
+      <div id="camListBlock" class="p-4 border-b border-slate-800">
         <div class="flex items-center justify-between mb-2.5">
           <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Câmeras Instaladas</h2>
           <span class="text-[11px] text-slate-500">Clique para editar • ✕ remove</span>
@@ -415,6 +478,8 @@
     let testRadiusM = 2.2;
     let lastVisibility = new Map();
     let target = { hMin: 0, hMax: 150 }; // faixa de altura do alvo (cm) usada na cobertura
+    let dockKey = 'angle'; // controle ativo na dock do celular
+    let dockOpen = true; // dock expandida (controles visíveis)
     let steerDeg = 0; // esterço do guidão: positivo = para a direita
     let viewCams = []; // câmeras na posição real (com o esterço aplicado às que estão presas no guidão)
     let activePresetName = ''; // último preset carregado/salvo (sugestão de nome ao salvar)
@@ -580,6 +645,8 @@
         tab3d: view3dActive,
         zoom,
         pipExpanded,
+        dockKey,
+        dockOpen,
         cam3d: three ? { p: three.camera.position.toArray(), t: three.controls.target.toArray() } : savedCam3d
       };
     }
@@ -621,6 +688,8 @@
         $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
       }
       if (typeof ui.pipExpanded === 'boolean') pipExpanded = ui.pipExpanded;
+      if (typeof ui.dockKey === 'string') dockKey = ui.dockKey;
+      if (typeof ui.dockOpen === 'boolean') dockOpen = ui.dockOpen;
       if (ui.cam3d && Array.isArray(ui.cam3d.p) && Array.isArray(ui.cam3d.t)) savedCam3d = ui.cam3d;
     }
 
@@ -1138,7 +1207,7 @@
       originY = rect.height / 2;
 
       const minDim = Math.min(rect.width, rect.height);
-      baseScale = Math.max(0.45, Math.min(1.15, minDim / 920));
+      baseScale = Math.max(0.3, Math.min(1.15, minDim / (rect.width < 640 ? 560 : 920)));
       scale = baseScale * zoom;
 
       draw();
@@ -1820,6 +1889,8 @@
       coverageBadge.textContent = `${coverageData.percent}%`;
       const tone = coverageData.percent >= 92 ? 'emerald' : coverageData.percent >= 70 ? 'amber' : 'rose';
       coverageBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
+      $('coverageBadgeM').textContent = coverageBadge.textContent;
+      $('coverageBadgeM').className = `shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
 
       const g = coverageData.gaps[0];
       if (!g) {
@@ -1832,6 +1903,7 @@
         gapInfo.innerHTML = `Maior ponto cego: <strong class="text-rose-400">${g.size}°</strong> em ${center}° (${directionName(center)})${extra}`;
       }
 
+      $('gapInfoM').textContent = gapInfo.textContent;
       drawGrid(rect.width, rect.height);
       drawCameraCones(coverageData, visibility);
       drawRefs();
@@ -1897,6 +1969,7 @@
 
     function syncUI() {
       renderList();
+      renderDock();
 
       const selected = cameras.find((c) => c.id === selectedId);
       inspectorPanel.classList.toggle('hidden', !selected);
@@ -2382,8 +2455,21 @@
     }
 
     let refDrag = null; // { kind, index, dx, dy } ou { kind: 'car', rotate: true, startAng, startRot }
+    const activePtrs = new Map(); // ponteiros ativos no canvas (pinça com dois dedos)
+    let pinch = null;
     canvas.addEventListener('pointerdown', (evt) => {
+      closeMobileOverlays();
       const pos = getPointerPos(evt);
+      activePtrs.set(evt.pointerId, pos);
+      if (activePtrs.size === 2) {
+        const [a, b] = [...activePtrs.values()];
+        pinch = { d0: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), zoom0: zoom };
+        draggingMode = null;
+        dragSnapshot = null;
+        refDrag = null;
+        return;
+      }
+      if (activePtrs.size > 2) return;
       const hit = hitTest(pos);
       if (!hit) return;
       dragSnapshot = snapshot();
@@ -2411,6 +2497,12 @@
 
     canvas.addEventListener('pointermove', (evt) => {
       const pos = getPointerPos(evt);
+      if (activePtrs.has(evt.pointerId)) activePtrs.set(evt.pointerId, pos);
+      if (pinch && activePtrs.size >= 2) {
+        const [a, b] = [...activePtrs.values()];
+        setZoom(pinch.zoom0 * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0));
+        return;
+      }
       if (!draggingMode) {
         const hit = hitTest(pos);
         canvas.style.cursor = hit ? (hit.mode === 'rotate' ? 'crosshair' : hit.mode === 'ref' && hit.kind === 'car' && evt.shiftKey ? 'alias' : 'grab') : 'default';
@@ -2462,7 +2554,11 @@
       commit();
     });
 
-    const endDrag = () => {
+    const endDrag = (evt) => {
+      if (evt && evt.pointerId !== undefined) {
+        activePtrs.delete(evt.pointerId);
+        if (activePtrs.size < 2) pinch = null;
+      }
       const wasDragging = !!draggingMode;
       draggingMode = null;
       dragSnapshot = null;
@@ -2489,7 +2585,7 @@
       if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
       if (typing) return;
       if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateCamera(); return; }
-      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); $('presetMenu').classList.add('hidden'); return; }
+      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); $('presetMenu').classList.add('hidden'); closeMobileOverlays(); return; }
       if (e.key === '[' || e.key === ']') {
         e.preventDefault();
         checkpoint('steer');
@@ -2526,6 +2622,139 @@
 
     new ResizeObserver(resizeCanvas).observe(container);
 
+    // ---------- Celular: dock, opções e folha de detalhes ----------
+    function closeMobileOverlays() {
+      $('metricsBar').classList.remove('opts-open');
+      $('btnOpts').setAttribute('aria-expanded', 'false');
+      $('panel3d').classList.remove('open');
+    }
+    $('btnOpts').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !$('metricsBar').classList.contains('opts-open');
+      closeMobileOverlays();
+      $('metricsBar').classList.toggle('opts-open', open);
+      $('btnOpts').setAttribute('aria-expanded', String(open));
+    });
+    $('btn3dOpts').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('panel3d').classList.toggle('open');
+    });
+    $('dockMore').addEventListener('click', () => { closeMobileOverlays(); $('sheet').classList.add('open'); drawSideView(); });
+    $('sheetClose').addEventListener('click', () => $('sheet').classList.remove('open'));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) { $('sheet').classList.remove('open'); closeMobileOverlays(); } });
+
+    // Um controle por vez: o controle ativo aparece como slider na dock, o canvas fica livre para ver o efeito
+    const DOCK_CONTROLS = [
+      { key: 'angle', label: 'Direção', unit: '°', min: 0, max: 359, step: 1, cam: true, get: (c) => c.angle, set: (c, v) => (c.angle = normalizeAngle(v)) },
+      { key: 'fov', label: 'FOV horiz.', unit: '°', min: LIMITS.fov[0], max: LIMITS.fov[1], step: 1, cam: true, get: (c) => c.fov, set: (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))) },
+      { key: 'tilt', label: 'Inclinação', unit: '°', min: LIMITS.tilt[0], max: LIMITS.tilt[1], step: 1, cam: true, get: (c) => c.tilt, set: (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))) },
+      { key: 'vfov', label: 'FOV vert.', unit: '°', min: LIMITS.vfov[0], max: LIMITS.vfov[1], step: 1, cam: true, get: (c) => c.vfov, set: (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))) },
+      { key: 'range', label: 'Alcance', unit: 'm', min: LIMITS.range[0], max: LIMITS.range[1], step: 0.1, cam: true, get: (c) => c.range, set: (c, v) => (c.range = Math.round(clamp(v, LIMITS.range) * 10) / 10) },
+      { key: 'x', label: 'Lateral X', unit: 'cm', min: LIMITS.x[0], max: LIMITS.x[1], step: 1, cam: true, get: (c) => c.x, set: (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))) },
+      { key: 'y', label: 'Long. Y', unit: 'cm', min: LIMITS.y[0], max: LIMITS.y[1], step: 1, cam: true, get: (c) => c.y, set: (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))) },
+      { key: 'z', label: 'Altura Z', unit: 'cm', min: LIMITS.z[0], max: LIMITS.z[1], step: 1, cam: true, get: (c) => c.z ?? 70, set: (c, v) => (c.z = Math.round(clamp(v, LIMITS.z))) },
+      { key: 'steer', label: 'Guidão', unit: '°', min: -STEER_LIMIT, max: STEER_LIMIT, step: 1, get: () => steerDeg, apply: (v) => { rangeSteer.value = v; rangeSteer.dispatchEvent(new Event('input')); } },
+      { key: 'radius', label: 'Raio teste', unit: 'm', min: 1.5, max: 4, step: 0.1, get: () => testRadiusM, apply: (v) => { $('rangeTestRadius').value = v; $('rangeTestRadius').dispatchEvent(new Event('input')); } }
+    ];
+    const selectedCam = () => cameras.find((c) => c.id === selectedId);
+    function dockCtl() {
+      const has = !!selectedCam();
+      const found = DOCK_CONTROLS.find((c) => c.key === dockKey && (has || !c.cam));
+      return found || DOCK_CONTROLS.find((c) => !c.cam);
+    }
+    const dockValue = (ctl) => (ctl.cam ? ctl.get(selectedCam()) : ctl.get());
+    function dockApply(v) {
+      const ctl = dockCtl();
+      if (!Number.isFinite(v)) return;
+      v = Math.min(ctl.max, Math.max(ctl.min, v));
+      if (ctl.cam) updateSelected(ctl.key, (c) => ctl.set(c, v));
+      else ctl.apply(v);
+      syncDockStrip();
+    }
+    function syncDockStrip() {
+      const ctl = dockCtl();
+      const v = dockValue(ctl);
+      const range = $('dockRange');
+      const num = $('dockNum');
+      $('dockLabel').textContent = ctl.label;
+      $('dockUnit').textContent = ctl.unit;
+      for (const el of [range, num]) { el.min = ctl.min; el.max = ctl.max; el.step = ctl.step; }
+      if (document.activeElement !== range) range.value = v;
+      if (document.activeElement !== num) num.value = v;
+    }
+
+    let dockSig = '';
+    function renderDock() {
+      const has = !!selectedCam();
+      const sig = JSON.stringify([cameras.map((c) => [c.id, c.name, c.color]), selectedId, dockKey, dockOpen]);
+      if (sig !== dockSig) {
+        dockSig = sig;
+        const chip = (selected) => `shrink-0 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap ${selected ? 'bg-sky-600 border-sky-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+
+        const cams = $('dockCams');
+        cams.replaceChildren();
+        cameras.forEach((cam, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `${chip(cam.id === selectedId)} flex items-center gap-1.5 max-w-[150px]`;
+          const dot = document.createElement('span');
+          dot.className = 'w-4 h-4 rounded-full text-[10px] font-bold text-slate-950 flex items-center justify-center shrink-0';
+          dot.style.background = cam.color;
+          dot.textContent = i + 1;
+          const name = document.createElement('span');
+          name.className = 'truncate';
+          name.textContent = cam.name || '(sem nome)';
+          b.append(dot, name);
+          b.addEventListener('click', () => { selectedId = cam.id; syncUI(); draw(); scheduleSave(); });
+          cams.appendChild(b);
+        });
+        const add = document.createElement('button');
+        add.type = 'button';
+        add.className = `${chip(false)} text-emerald-400`;
+        add.textContent = '+ Câmera';
+        add.addEventListener('click', addNewCamera);
+        cams.appendChild(add);
+
+        const ctlRow = $('dockControls');
+        ctlRow.replaceChildren();
+        const active = dockCtl().key;
+        for (const ctl of DOCK_CONTROLS) {
+          if (ctl.cam && !has) continue;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = chip(ctl.key === active);
+          b.textContent = ctl.label;
+          b.addEventListener('click', () => { dockKey = ctl.key; dockSig = ''; syncUI(); scheduleSave(); });
+          ctlRow.appendChild(b);
+        }
+        ctlRow.querySelector('.bg-sky-600')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+        $('dockBody').classList.toggle('hidden', !dockOpen);
+        $('dockToggle').textContent = dockOpen ? '⌄' : '⌃';
+        $('dockToggle').setAttribute('aria-expanded', String(dockOpen));
+        $('dockMore').classList.toggle('hidden', !has);
+      }
+      syncDockStrip();
+    }
+    $('dockToggle').addEventListener('click', () => { dockOpen = !dockOpen; dockSig = ''; renderDock(); scheduleSave(); });
+    $('dockRange').addEventListener('input', (e) => dockApply(parseFloat(e.target.value)));
+    $('dockNum').addEventListener('input', (e) => dockApply(parseFloat(String(e.target.value).replace(',', '.'))));
+    $('dockNum').addEventListener('blur', syncDockStrip);
+    // + / −: um passo por toque; segurando, repete
+    for (const [id, dir] of [['dockMinus', -1], ['dockPlus', 1]]) {
+      const btn = $(id);
+      let delay = null;
+      let timer = null;
+      const stop = () => { clearTimeout(delay); clearInterval(timer); };
+      const stepOnce = () => {
+        const ctl = dockCtl();
+        const next = Math.round((dockValue(ctl) + dir * ctl.step) * 100) / 100;
+        dockApply(ctl.key === 'angle' ? (next + 360) % 360 : next);
+      };
+      btn.addEventListener('pointerdown', (e) => { e.preventDefault(); stop(); stepOnce(); delay = setTimeout(() => { timer = setInterval(stepOnce, 80); }, 400); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, stop));
+    }
+
     // ---------- Vista 3D (Three.js) ----------
     /**
      * Usa os mesmos dados da vista de cima: OBSTACLES vira prismas extrudados e as câmeras usam o
@@ -2552,6 +2781,8 @@
       view3dActive = is3d;
       $('tabTop').className = `px-2.5 py-1 ${is3d ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-sky-600 text-white'}`;
       $('tab3d').className = `px-2.5 py-1 ${is3d ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      $('tabTopM').className = `px-2.5 py-1 ${is3d ? 'bg-slate-800 text-slate-300' : 'bg-sky-600 text-white'}`;
+      $('tab3dM').className = `px-2.5 py-1 ${is3d ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'}`;
       $('tabTop').setAttribute('aria-selected', String(!is3d));
       $('tab3d').setAttribute('aria-selected', String(is3d));
       container.classList.toggle('hidden', is3d);
@@ -2562,6 +2793,8 @@
     }
     $('tabTop').addEventListener('click', () => setTab(false));
     $('tab3d').addEventListener('click', () => setTab(true));
+    $('tabTopM').addEventListener('click', () => setTab(false));
+    $('tab3dM').addEventListener('click', () => setTab(true));
 
     function schedule3D() {
       if (!view3dActive || !three || render3dQueued) return;
