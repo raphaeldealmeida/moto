@@ -74,6 +74,11 @@
       #dockMinus { order: 4; }
       #dockRange { order: 5; flex: 1 1 100px; min-width: 100px; }
       #dockPlus { order: 6; }
+      /* Dock recolhida vira um trilho fino: só o botão de expandir */
+      #viewSection.dock-min { grid-template-columns: minmax(0, 1fr) 40px; }
+      #viewSection.dock-min #dockCams { display: none; }
+      #viewSection.dock-min #mobileDock > div:first-child { justify-content: center; padding: 6px 0; }
+      #dockToggle { transform: rotate(-90deg); }
       #sheet { left: auto; right: 0; top: 0; bottom: 0; width: 340px; max-height: none; border-radius: 0; box-shadow: -10px 0 30px rgba(0, 0, 0, .55); }
     }
     kbd {
@@ -2752,6 +2757,7 @@
         ctlRow.querySelector('.bg-sky-600')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
         $('dockBody').classList.toggle('hidden', !dockOpen);
+        $('viewSection').classList.toggle('dock-min', !dockOpen);
         $('dockToggle').textContent = dockOpen ? '⌄' : '⌃';
         $('dockToggle').setAttribute('aria-expanded', String(dockOpen));
         $('dockMore').classList.toggle('hidden', !has);
@@ -3104,9 +3110,10 @@
 
     function pipRect(W, H, cam) {
       const aspect = clamp(cam.fov / cam.vfov, [1, 2.4]);
-      let w = pipExpanded ? W - 24 : Math.min(480, W * 0.42);
+      const compact = H < 450; // celular deitado: prévia menor para não cobrir a moto
+      let w = pipExpanded ? W - 24 : Math.min(480, W * (compact ? 0.3 : 0.42));
       let h = w / aspect;
-      const maxH = pipExpanded ? H - 48 : H * 0.45;
+      const maxH = pipExpanded ? H - 48 : H * (compact ? 0.36 : 0.45);
       if (h > maxH) { h = maxH; w = h * aspect; }
       return { x: W - w - 12, y: H - h - 12, w, h };
     }
