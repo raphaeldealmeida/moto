@@ -121,9 +121,16 @@ mountLesson({
       <p>O som aqui é uma simulação simples, só para perceber o <b>ritmo</b> (regular ou irregular); não é o som real do escape.</p>
       <p class="try">Experimente: ouça o mono e o crossplane a 3.000 rpm e compare o ritmo.</p>` }
   ],
-  quiz: { q: 'Qual a principal característica do motor monocilíndrico de 4 tempos?',
-    opts: [['Uma explosão a cada duas voltas do virabrequim, com torque pulsante', 1], ['Uma explosão por volta, bem regular', 0], ['Duas explosões por volta', 0]],
-    good: 'Certo! Um cilindro de 4 tempos explode uma vez a cada 720°, e por isso o torque pulsa mais do que em motores com mais cilindros.', bad: 'Não é isso. Cada cilindro de 4 tempos explode uma vez a cada duas voltas (720°).' },
+  quiz: { questions: [
+    { q: "Qual a principal característica do motor monocilíndrico de 4 tempos?", opts: [["Uma explosão a cada duas voltas do virabrequim, com torque pulsante",1],["Uma explosão por volta, bem regular",0],["Duas explosões por volta",0]],
+      why: "Cada cilindro de 4 tempos explode uma vez a cada 720°; por isso o torque pulsa mais que em motores com mais cilindros." },
+    { q: "Qual configuração tem explosões desiguais, com intervalos de 270° e 450°?", opts: [["Dois cilindros a 270° (e o V-twin de 90°)",1],["Boxer",0],["Quatro em linha de virabrequim plano",0]],
+      why: "Os dois arranjos explodem de forma desencontrada; já o boxer e o quatro em linha plano são regulares." },
+    { q: "Por que o boxer é bem equilibrado?", opts: [["Os dois cilindros são opostos e as forças de um cancelam as do outro",1],["Porque tem quatro cilindros",0],["Porque gira devagar",0]],
+      why: "As massas se movem em sentidos contrários ao longo da mesma linha." },
+    { q: "O que mede a \"irregularidade\" mostrada ao lado do gráfico de torque?", opts: [["Quanto o torque oscila em torno da média ao longo do ciclo",1],["A cilindrada total",0],["A rotação máxima",0]],
+      why: "Quanto menor, mais suave: o quatro em linha tem valor bem menor que o monocilíndrico." }
+  ] },
   notes: '<b>Do manual:</b> a NS200 é monocilíndrica de 4 tempos (72 × 49 mm, 199,5 cc).<br><b>Observação:</b> os ângulos de virabrequim e as ordens de ignição das outras configurações são os valores gerais de cada arranjo, simplificados; os exemplos de motos são ilustrativos. O som é uma síntese simples. A cilindrada total multiplica a de um cilindro da moto aberta no cartão "Motor".',
   frame: (S, M, dts, svg, $) => {
     S.c = mod(S.c + dts * 120, 720);

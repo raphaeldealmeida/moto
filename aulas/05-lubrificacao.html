@@ -12,7 +12,7 @@ import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
 
 // ---- Modelo (didático; valores de bomba, alívio e resistência são estimativas) ----
 const visc = T => 150 * Math.exp(-(T - 40) / 29.9);             // cSt, 20W50: ~150 a 40 °C e ~20 a 100 °C
-const RELIEF = 4.5, LED = 0.5, BYPASS = 1.0;
+const RELIEF = 4.5, LED = 0.15, BYPASS = 1.0;      // alívio e limite da luz: estimativas
 function model(S) {
   const v = visc(S.temp);
   const qIdeal = 2.2e-3 * S.rpm * 0.7;                           // L/min (≈2,2 cc por volta, bomba a 0,7× do giro)
@@ -25,7 +25,7 @@ function model(S) {
   const dpF = 0.04 * q * vk * (1 + S.clog / 100 * 14);           // queda de pressão no filtro (bar)
   const bypass = dpF > BYPASS;
   const dpEff = Math.min(dpF, BYPASS);
-  const pFree = 0.48 * q * vk + dpEff;                           // pressão na bomba sem alívio
+  const pFree = 0.112 * q * vk + dpEff;                          // calibrado: ~0,8 bar a 1.500 rpm e 50 °C (manual: 0,6–1,0 bar)                           // pressão na bomba sem alívio
   const relief = pFree > RELIEF;
   const pPump = Math.min(pFree, RELIEF);
   const pGal = Math.max(0, pPump - dpEff);
@@ -111,12 +111,12 @@ mountLesson({
     gears: { name: 'Câmbio e embreagem', desc: 'As engrenagens são lubrificadas por respingo e pelo óleo da galeria. A NS200 usa o mesmo óleo no motor e no câmbio, por isso a especificação traz JASO MA (para embreagem em banho de óleo).' }
   },
   model,
-  tiles: (S, M) => [['Pressão (galeria)', `${fmt(M.pGal, 1)} bar`], ['Vazão da bomba', `${fmt(M.q, 1)} L/min`], ['Viscosidade', `${fmt(M.v, 0)} cSt`],
+  tiles: (S, M) => [['Pressão (galeria)', `${fmt(M.pGal, 2)} bar`], ['Vazão da bomba', `${fmt(M.q, 1)} L/min`], ['Viscosidade', `${fmt(M.v, 0)} cSt`],
     ['Queda no filtro', `${fmt(M.dpF, 2)} bar`], ['Ao cabeçote', `${fmt(M.head, 1)} L/min`], ['Alívio', M.relief ? 'aberto' : 'fechado']],
   status: (S, M) => {
     const cls = M.led ? 'bad' : (M.relief || M.bypass || S.level < 55) ? 'warn' : 'ok';
     const txt = M.led ? 'Luz vermelha ACESA: pressão baixa' : M.starve < 1 ? 'Nível baixo: a bomba aspira ar' : M.bypass ? 'Filtro entupido: bypass aberto (óleo sem filtrar)' : M.relief ? 'Válvula de alívio aberta (óleo frio e grosso)' : 'Pressão normal';
-    return `<span class="pill ${cls}">${txt}</span><br>Limite de alívio (estimado): <b>${RELIEF} bar</b> · luz acende abaixo de <b>${LED} bar</b>`;
+    return `<span class="pill ${cls}">${txt}</span><br>Medida do manual: <b>0,6–1,0 bar</b> a 1.500 rpm e 50 °C · alívio (estimado): <b>${RELIEF} bar</b> · luz acende abaixo de <b>${LED} bar</b> (estimado)`;
   },
   charts: [
     { id: 'pr', title: 'Pressão × rotação (na temperatura atual)', cap: 'Linha tracejada: abertura do alívio. Vermelho: limite da luz de pressão. A curva é um modelo simplificado.',
@@ -143,7 +143,7 @@ mountLesson({
   steps: [
     { title: 'Para que serve o óleo', text: (S, M) => `
       <p>Dentro do motor, peças de aço deslizam umas sobre as outras a milhares de voltas por minuto. Sem óleo elas se soldariam em segundos. O óleo faz quatro trabalhos: <b>lubrifica</b> (forma uma película), <b>resfria</b> (leva calor do pistão e dos mancais), <b>limpa</b> (carrega partículas até o filtro) e <b>veda</b> (ajuda os anéis a fecharem contra o cilindro).</p>
-      <p>Hoje o circuito está com <code>${fmt(M.pGal, 1)} bar</code> na galeria e <code>${fmt(M.q, 1)} L/min</code> saindo da bomba.</p>
+      <p>Hoje o circuito está com <code>${fmt(M.pGal, 2)} bar</code> na galeria e <code>${fmt(M.q, 1)} L/min</code> saindo da bomba.</p>
       <p class="try">Experimente: toque nas peças do esquema e veja onde o óleo passa.</p>` },
     { title: 'Cárter, tela e bomba', text: (S, M) => `
       <p>O óleo mora no <b>cárter</b>. A <b>tela</b> peneira a sucção e a <b>bomba de engrenagens</b> o empurra pelo circuito. Ela é ligada ao motor: com ${S.rpm} rpm entrega ${fmt(M.q, 1)} L/min.</p>
@@ -152,14 +152,14 @@ mountLesson({
     { title: 'Filtro e válvula de alívio', text: (S, M) => `
       <p>Do bomba o óleo vai ao <b>filtro</b> (queda de pressão agora: ${fmt(M.dpF, 2)} bar). Se o papel entupir e a queda passar de ${BYPASS} bar, o <b>bypass</b> abre e o óleo passa sem filtro.</p>
       <p>A <b>válvula de alívio</b> protege contra excesso de pressão: ${M.relief ? '<b>está aberta agora</b>, devolvendo ' + fmt(M.qRelief, 1) + ' L/min ao cárter' : 'está fechada neste momento'}.</p>
-      <p class="try">Experimente: coloque a temperatura em 20 °C com 5.000 rpm e o alívio abrirá. Depois suba o entupimento do filtro para 90%.</p>` },
+      <p class="try">Experimente: coloque a temperatura em 20 °C com 5.000 rpm e veja a pressão disparar até o alívio. Depois suba o entupimento do filtro para 90%.</p>` },
     { title: 'Para onde vai o óleo', text: (S, M) => `
       <p>Da galeria principal o óleo se divide: <b>virabrequim</b> (${fmt(M.crank, 1)} L/min), <b>cabeçote</b> (${fmt(M.head, 1)}), <b>pistão e cilindro</b> (${fmt(M.pist, 1)}) e <b>câmbio</b> (${fmt(M.gears, 1)}). Depois de lubrificar, tudo cai por gravidade de volta ao cárter.</p>
       <p>As proporções são estimativas didáticas, mas a ideia vale: a maior parte vai para os mancais do virabrequim e da biela, que sofrem as maiores cargas.</p>
       <p class="try">Experimente: aumente a rotação e veja os pontos fluírem mais rápido.</p>` },
     { title: 'Viscosidade e temperatura', text: (S, M) => `
       <p><b>20W50</b> quer dizer: comporta-se como um óleo grosso 20W a frio (o W é de <i>winter</i>) e como um 50 em temperatura de trabalho. Agora, a ${S.temp} °C, a viscosidade é de cerca de <code>${fmt(M.v, 0)} cSt</code>.</p>
-      <p>A frio o óleo é espesso: a pressão sobe, o alívio abre e o óleo demora para chegar às peças mais altas. Por isso a partida a frio é a fase de maior desgaste do motor. Quente demais, o óleo fica fino e a película pode romper.</p>
+      <p>A frio o óleo é espesso: a pressão sobe, o alívio pode abrir e o óleo demora para chegar às peças mais altas. Por isso a partida a frio é a fase de maior desgaste do motor. Quente demais, o óleo fica fino e a película pode romper.</p>
       <p class="try">Experimente: varie a temperatura entre 20 e 140 °C e acompanhe o ponto nos dois gráficos.</p>` },
     { title: 'Sinais de problema', text: (S, M) => `
       <p>A <b>luz vermelha de pressão</b> acende ao ligar a ignição e deve apagar na partida. Se acender em movimento, pare com segurança e desligue o motor. O manual manda levar imediatamente à concessionária.</p>
@@ -167,10 +167,17 @@ mountLesson({
       <p>Hoje: ${M.led ? '<b style="color:#f87171">a luz está acesa</b>' : 'a luz está apagada'}.</p>
       <p class="try">Experimente: use o atalho "Óleo baixo" e veja o que acontece.</p>` }
   ],
-  quiz: { q: 'A luz vermelha de pressão do óleo acende com a moto em movimento. O que fazer?',
-    opts: [['Continuar até chegar em casa e ver depois', 0], ['Parar com segurança, desligar o motor e verificar o nível; se o problema persistir, não ligar de novo', 1], ['Acelerar mais para a bomba girar mais rápido', 0]],
-    good: 'Isso! Sem pressão, as peças passam a se tocar e o motor pode fundir em minutos. Verifique o nível e chame assistência.', bad: 'Não é isso. Sem pressão do óleo o motor se destrói rápido; acelerar piora. O certo é parar e desligar.' },
-  notes: '<b>Do manual:</b> óleo 20W50 API SL JASO MA, 1.200 ml na troca, troca a cada 5.000 km, filtro de papel na tampa da embreagem, tela de dreno, luz vermelha de pressão, janela de nível no lado direito.<br><b>Estimativas:</b> vazão da bomba (≈2,2 cc/volta), pressão de alívio (4,5 bar), limite da luz (0,5 bar), resistência das galerias e a divisão do fluxo. O manual não informa pressões de óleo.',
+  quiz: { questions: [
+    { q: "A luz vermelha de pressão do óleo acende com a moto em movimento. O que fazer?", opts: [["Continuar até chegar em casa e ver depois",0],["Parar com segurança, desligar o motor e verificar o nível; se o problema persistir, não ligar de novo",1],["Acelerar mais para a bomba girar mais rápido",0]],
+      why: "Sem pressão as peças passam a se tocar e o motor pode fundir em minutos. O manual manda levar a moto à concessionária." },
+    { q: "Por que, com o motor frio, a pressão do óleo sobe tanto e a válvula de alívio abre?", opts: [["O óleo está grosso (viscosidade alta) e resiste a passar pelas folgas",1],["A bomba gira mais rápido a frio",0],["O filtro esquenta e dilata",0]],
+      why: "A frio o 20W50 tem viscosidade muito maior; a bomba empurra o mesmo volume contra mais resistência, e o alívio devolve o excesso ao cárter." },
+    { q: "Para que serve o bypass do filtro de óleo?", opts: [["Deixar passar óleo mesmo se o papel entupir, para o motor não ficar sem lubrificação",1],["Aumentar a pressão da galeria",0],["Resfriar o óleo",0]],
+      why: "Óleo sem filtrar é melhor que motor sem óleo; por isso o filtro deve ser trocado a cada 5.000 km." },
+    { q: "O que significa 20W50 na embalagem do óleo?", opts: [["Comporta-se como um óleo 20W a frio e como um SAE 50 na temperatura de trabalho",1],["O óleo dura 20.000 km e serve até 50 °C",0],["É a proporção de aditivo (20%) e água (50%)",0]],
+      why: "A letra W vem de winter (inverno): o primeiro número é a viscosidade a frio e o segundo, a quente." }
+  ] },
+  notes: '<b>Do manual:</b> óleo 20W50 API SL JASO MA, 1.200 ml na troca, troca a cada 5.000 km, filtro de papel na tampa da embreagem, tela de dreno, luz vermelha de pressão, janela de nível no lado direito.<br><b>Do manual de serviço (versão carburada):</b> pressão de óleo medida de 0,6 a 1,0 bar (60–100 kPa) a 1.300–1.500 rpm e 50 °C; lubrificação forçada com cárter úmido; 20W50. O modelo é calibrado nesse ponto.<br><b>Estimativas:</b> vazão da bomba (≈2,2 cc/volta), pressão de alívio (4,5 bar), limite da luz de pressão (0,15 bar), a variação com a rotação e a divisão do fluxo.',
   frame: (S, M, dts, svg, $) => {
     const f = M.q > 0.05 ? clamp(M.q / 8, 0.1, 2) : 0;
     for (const k in PATHS) {
@@ -188,7 +195,7 @@ mountLesson({
     $('led').setAttribute('fill', M.led ? '#ef4444' : '#3a1414');
     $('oil').setAttribute('y', 440 - (S.level - 50) * 0.6); $('oil').setAttribute('height', 480 - (440 - (S.level - 50) * 0.6) - 2);
     $('fcl').setAttribute('height', 68 * S.clog / 100);
-    $('vP').textContent = `${fmt(M.pGal, 1)} bar`; $('vQ').textContent = `${fmt(M.q, 1)} L/min`;
+    $('vP').textContent = `${fmt(M.pGal, 2)} bar`; $('vQ').textContent = `${fmt(M.q, 1)} L/min`;
     return false;
   }
 });

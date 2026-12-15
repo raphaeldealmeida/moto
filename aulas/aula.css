@@ -97,3 +97,27 @@
     .phase small { color: var(--mut); font-weight: 500; }
     svg.seek { cursor: ew-resize; touch-action: none; }
     .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* Celular / tela estreita */
+@media (max-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+  #left, #stage { min-width: 0; max-width: 100vw; }
+  header { flex-wrap: wrap; gap: 4px 12px; padding: 8px 12px; }
+  header a { white-space: nowrap; font-size: 12.5px; padding: 2px 0; }
+  header h1 { order: 5; flex: 1 0 100%; font-size: 15px; }
+  /* aulas com cena em SVG: cena com largura mínima legível, rolagem horizontal com o dedo */
+  #left:has(#stage > svg#sys) { height: auto; }
+  #stage:has(> svg#sys) { flex: none; height: 430px; max-height: 70dvh; overflow: auto; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
+  #stage > svg#sys { position: static; display: block; width: 640px; height: auto; }
+  #stage > .hint { display: none; }
+  #controls { gap: 8px; padding: 8px 10px; }
+  #controls button { padding: 5px 9px; font-size: 13px; }
+  .seg { flex-wrap: wrap; gap: 6px; }
+  .seg button, .seg button:first-child, .seg button:last-child { border-radius: 8px; margin-left: 0; padding: 5px 9px; }
+  #side { padding: 12px; }
+  .tiles3 { grid-template-columns: repeat(2, 1fr); }
+  #stepTitle { font-size: 18px; }
+}
+@media (max-width: 420px) {
+  .rngs, .cfg-grid { grid-template-columns: 1fr; }
+}

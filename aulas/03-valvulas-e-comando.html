@@ -92,9 +92,9 @@
 
       <div class="card" id="quiz" hidden>
         <h3>Teste rápido</h3>
-        <div id="quizQ"></div>
-        <div class="opts" id="quizOpts"></div>
-        <div id="quizMsg"></div>
+        <div id="quizQ" style="display:none"></div>
+        <div class="opts" id="quizOpts" style="display:none"></div>
+        <div id="quizMsg" style="display:none"></div><div id="qz"></div>
       </div>
 
       <div class="card" id="camCard">
@@ -116,7 +116,7 @@
           <div class="tile"><small>Cruzamento</small><strong id="dX"></strong></div>
         </div>
         <div class="cfg-row"><button id="resetT" style="margin-left:auto">Restaurar perfil</button></div>
-        <p class="src" style="margin:8px 0 0">Duração = tempo com a válvula aberta, em graus do virabrequim. As folgas padrão (0,05 e 0,08 mm) são do manual da NS200; os tempos de válvula e o levantamento <b>não constam no manual</b> e são estimados. Edite se souber os valores reais.</p>
+        <p class="src" style="margin:8px 0 0">Duração = tempo com a válvula aberta, em graus do virabrequim. As folgas padrão (0,05 e 0,08 mm) são do manual da NS200; os tempos do perfil \"NS200\" (admissão abre 0° depois do PMS e fecha 30° depois do PMI; escape abre 35° antes do PMI e fecha 0° depois do PMS; durações 210° e 215°) são do manual de serviço. O levantamento e os outros perfis são estimativas.<b>não constam no manual</b> e são estimados. Edite se souber os valores reais.</p>
       </div>
 
       <div id="cfgCard"></div>
@@ -124,6 +124,7 @@
   </main>
 
   <script type="module">
+    import { mountQuiz } from './quiz.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const RAD = Math.PI / 180;
     const E = createEngine();
@@ -134,13 +135,14 @@
 
     // ---------- Tempos de válvula (editáveis). 0° = PMS no início da admissão, ciclo de 720° ----------
     const PROFILES = [
+      { id: 'ns200', name: 'NS200 (manual de serviço: ADM 0°/30°, ESC 35°/0°)', ivo: 0, ivc: 30, evo: 35, evc: 0, lift: 8, gapI: 0.05, gapE: 0.08 },
       { id: 'ideal', name: 'Ideal da aula 2 (abre e fecha nos pontos mortos)', ivo: 0, ivc: 0, evo: 0, evc: 0, lift: 8, gapI: 0.05, gapE: 0.08 },
       { id: 'calmo', name: 'Calmo / urbano (estimado)', ivo: 10, ivc: 40, evo: 40, evc: 10, lift: 6.5, gapI: 0.05, gapE: 0.08 },
       { id: 'rua', name: 'Moto de rua esportiva (estimado, NS200)', ivo: 20, ivc: 55, evo: 50, evc: 15, lift: 8, gapI: 0.05, gapE: 0.08 },
       { id: 'sport', name: 'Esportivo (estimado)', ivo: 30, ivc: 70, evo: 65, evc: 25, lift: 9.5, gapI: 0.05, gapE: 0.08 }
     ];
-    const TKEY = 'aula-comando-v1';
-    const T = { prof: 'rua', ivo: 20, ivc: 55, evo: 50, evc: 15, lift: 8, gapI: 0.05, gapE: 0.08 };
+    const TKEY = 'aula-comando-v2';
+    const T = { prof: 'ns200', ivo: 0, ivc: 30, evo: 35, evc: 0, lift: 8, gapI: 0.05, gapE: 0.08 };
     const winI = () => ({ start: mod(-T.ivo, 720), dur: 180 + T.ivo + T.ivc });
     const winE = () => ({ start: mod(540 - T.evo, 720), dur: 180 + T.evo + T.evc });
     const shape = u => (u <= 0 || u >= 1 ? 0 : (1 - Math.cos(2 * Math.PI * u)) / 2);   // 0..1
@@ -181,7 +183,7 @@
         <p>No modelo ideal as válvulas abririam e fechariam exatamente nos pontos mortos, mas o gás tem inércia. Por isso o comando real <b>abre antes</b> e <b>fecha depois</b>.</p>
         <p>No perfil atual: admissão abre ${nf(T.ivo)}° antes do PMS e fecha ${nf(T.ivc)}° depois do PMI; escape abre ${nf(T.evo)}° antes do PMI e fecha ${nf(T.evc)}° depois do PMS.</p>
         <p>Perto do PMS as duas ficam abertas juntas por <b>${nf(T.ivo + T.evc)}°</b>: é o <b>cruzamento</b>. Em alta rotação ele ajuda a “lavar” o cilindro; em baixa, deixa a marcha lenta irregular.</p>
-        <p class="try">Experimente: troque o perfil no cartão “Comando” e veja a faixa amarela e o diagrama circular mudarem. Os tempos reais da NS200 não constam no manual.</p>` },
+        <p class="try">Experimente: troque o perfil no cartão “Comando” e veja a faixa amarela e o diagrama circular mudarem. Os tempos da NS200 (admissão 0°/30°, escape 35°/0°) vêm do manual de serviço da versão carburada; o levantamento é estimado.</p>` },
       { title: 'A folga de válvula', focus: [4, 5, 7], text: () => `
         <p>Entre o balancim e a válvula existe uma pequena <b>folga</b>: <code>0,05 mm</code> na admissão e <code>0,08 mm</code> no escape (manual). Ela garante que a válvula <b>feche por completo</b> mesmo quando as peças dilatam com o calor.</p>
         <p><b>Apertada demais</b>: a válvula fica entreaberta com o motor quente, perde compressão e queima. <b>Larga demais</b>: o motor faz barulho de “tic-tic” e a válvula abre menos e por menos tempo.</p>
@@ -570,7 +572,7 @@
     }
     selP.addEventListener('change', () => { if (selP.value === 'custom') { T.prof = 'custom'; applyT(); } else loadProf(selP.value); });
     function loadProf(id) { const p = PROFILES.find(x => x.id === id); if (!p) return; Object.assign(T, p, { prof: id }); delete T.name; delete T.id; fillT(); applyT(); }
-    $('resetT').addEventListener('click', () => loadProf(T.prof === 'custom' ? 'rua' : T.prof));
+    $('resetT').addEventListener('click', () => loadProf(T.prof === 'custom' ? 'ns200' : T.prof));
     for (const k in ti) ti[k].addEventListener('input', () => {
       const v = parseFloat(ti[k].value.replace(',', '.')), [lo, hi] = LIMT[k], ok = Number.isFinite(v) && v >= lo && v <= hi;
       ti[k].classList.toggle('bad', !ok); if (!ok) return;
@@ -615,6 +617,12 @@
     sync(); fillT(); setStep(0); apply({ refit: true });
     setPlaying(true); resize();
     requestAnimationFrame(frame);
+    mountQuiz($('qz'), { id: 'aula3', questions: [
+      { q: "A folga de uma válvula está apertada demais, menor que o valor do manual. O que pode acontecer com o motor quente?", opts: [["A válvula pode não fechar por completo, perder compressão e queimar a sede",1],["A válvula abre mais e o motor fica mais forte",0],["Nada, a folga só importa a frio",0]], why: "As peças dilatam com o calor: sem folga suficiente a válvula fica sempre levemente aberta." },
+      { q: "Por que o comando gira à metade da velocidade do virabrequim?", opts: [["Cada válvula abre uma vez por ciclo, e o ciclo tem 2 voltas",1],["Para economizar combustível",0],["Porque a corrente é mais fraca",0]], why: "Por isso a coroa do comando tem o dobro dos dentes do pinhão do virabrequim (2:1)." },
+      { q: "Um balancim com razão 1,63 faz a válvula subir...", opts: [["1,63 vezes o que o came levanta",1],["1,63 mm, sempre",0],["1,63 vezes mais devagar",0]], why: "É uma alavanca: o lado do came é menor que o lado da válvula." },
+      { q: "O que é o cruzamento (overlap)?", opts: [["O trecho em que as duas válvulas estão abertas ao mesmo tempo",1],["O momento em que o came cruza o balancim",0],["O ponto em que o pistão cruza o PMS",0]], why: "No perfil da NS200 do manual de serviço o cruzamento é de 0°; comandos esportivos têm cruzamento maior." }
+    ] });
   </script>
 </body>
 </html>

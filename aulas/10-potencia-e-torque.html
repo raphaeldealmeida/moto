@@ -133,10 +133,17 @@ mountLesson({
       <p>Resumo do curso: o motor transforma <b>combustível em calor</b> (aula 2), controlado por <b>válvulas</b> (3), <b>injeção e ignição</b> (4), sustentado por <b>óleo</b> (5) e <b>arrefecimento</b> (6), com a força levada pela <b>embreagem e câmbio</b> (7) e <b>corrente</b> (8), em configurações variadas (9). Tudo isso aparece aqui como <b>torque e potência</b>.</p>
       <p class="try">Experimente: repasse as aulas anteriores pelo menu "Aulas".</p>` }
   ],
-  quiz: { q: 'Por que o pico de potência acontece numa rotação maior que o pico de torque?',
-    opts: [['Porque potência é torque × rotação, e a rotação ainda cresce mais do que o torque cai', 1], ['Porque o motor produz mais força quando gira mais devagar', 0], ['Porque a ECU aumenta o torque acima de 8.000 rpm', 0]],
-    good: 'Isso! P = T × ω. Logo depois do pico de torque, ω sobe mais rápido do que T cai, então P continua subindo até um ponto mais alto.', bad: 'Não é isso. A potência é o produto de torque e rotação; é isso que a leva a um pico mais alto no giro.' },
-  notes: '<b>Do manual:</b> 24 CV a 9.750 rpm; 18,6 N·m a 8.000 rpm; luz de troca acima de 9.000 rpm; aviso a 9.000–9.500 rpm; corte a 10.500 rpm; 158 kg em ordem de marcha.<br><b>Estimativas:</b> a forma da curva entre esses pontos, a escala para outras cilindradas e cursos (mesma pressão média; rotação inversamente proporcional ao curso), as relações de transmissão (aulas 7 e 8), peso do piloto (75 kg), arrasto (CdA = 0,5 m²), resistência do pneu e a eficiência da transmissão (90%). Não use estes números para dimensionar nada.',
+  quiz: { questions: [
+    { q: "Por que o pico de potência acontece numa rotação maior que o pico de torque?", opts: [["Porque potência é torque × rotação, e a rotação ainda cresce mais do que o torque cai",1],["Porque o motor produz mais força quando gira mais devagar",0],["Porque a ECU aumenta o torque acima de 8.000 rpm",0]],
+      why: "P = T × ω: depois do pico de torque, ω sobe mais rápido do que T cai, e P continua subindo." },
+    { q: "Qual a relação entre potência, torque e rotação?", opts: [["Potência = torque × velocidade angular",1],["Potência = torque ÷ rotação",0],["Potência = torque + rotação",0]],
+      why: "Em unidades do SI, P (W) = T (N·m) × ω (rad/s)." },
+    { q: "Quais são o torque e a rotação do pico de torque da NS200 segundo o manual?", opts: [["18,6 N·m a 8.000 rpm",1],["24 N·m a 9.750 rpm",0],["10 N·m a 4.000 rpm",0]],
+      why: "24 é a potência em CV, a 9.750 rpm; o torque máximo fica antes, em 8.000 rpm." },
+    { q: "A resistência do ar sobre a moto cresce com...", opts: [["o quadrado da velocidade",1],["a raiz da velocidade",0],["a velocidade, na mesma proporção",0]],
+      why: "Dobrar a velocidade quadruplica o arrasto; é por isso que o último pedaço da velocidade máxima custa tanta potência." }
+  ] },
+  notes: '<b>Do manual:</b> relações de transmissão (aulas 7 e 8), pneu 130/70-17, 24 CV a 9.750 rpm; 18,6 N·m a 8.000 rpm; luz de troca acima de 9.000 rpm; aviso a 9.000–9.500 rpm; corte a 10.500 rpm; 158 kg em ordem de marcha.<br><b>Estimativas:</b> a forma da curva entre esses pontos, a escala para outras cilindradas e cursos (mesma pressão média; rotação inversamente proporcional ao curso), peso do piloto (75 kg), arrasto (CdA = 0,5 m²), resistência do pneu e a eficiência da transmissão (90%). Não use estes números para dimensionar nada.',
   after: (S, M, svg, $) => {
     const E = S.E, x0 = 60, x1 = 720, y0 = 40, y1 = 380, rmax = 15000, X = r => x0 + r / rmax * (x1 - x0);
     const tmax = Math.max(10, Math.ceil(M.pk.pt[1] * 1.25 / 5) * 5), pmax = Math.max(10, Math.ceil(M.pk.pp[1] * 1000 / CV * 1.25 / 5) * 5);

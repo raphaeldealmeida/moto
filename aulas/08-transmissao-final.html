@@ -42,13 +42,13 @@ mountLesson({
     { id: 'rpm', label: 'Rotação do motor', min: 1500, max: 10500, step: 50, val: 6000, unit: 'rpm' }
   ],
   presets: [
-    { label: 'Original (14/45)', set: { front: 14, rear: 45 } },
-    { label: 'Curta (14/50)', set: { front: 14, rear: 50 } },
-    { label: 'Longa (15/42)', set: { front: 15, rear: 42 } }
+    { label: 'Original (14/40)', set: { front: 14, rear: 40 } },
+    { label: 'Curta (14/45)', set: { front: 14, rear: 45 } },
+    { label: 'Longa (15/40)', set: { front: 15, rear: 40 } }
   ],
   scene: () => `
-    <path id="chn" d="${chainPath(14, 45)}" fill="none" stroke="#3b4a68" stroke-width="9" stroke-linejoin="round"/>
-    <path id="chn2" d="${chainPath(14, 45)}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round"/>
+    <path id="chn" d="${chainPath(14, 40)}" fill="none" stroke="#3b4a68" stroke-width="9" stroke-linejoin="round"/>
+    <path id="chn2" d="${chainPath(14, 40)}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round"/>
     <g data-part="rear"><g id="rg"></g><text class="t1" id="rl" x="${RX - 40}" y="${CY - 10}">Coroa</text></g>
     <g data-part="front"><g id="fg"></g><text class="t1" id="fl" x="${FX - 50}" y="${CY + 90}">Pinhão</text></g>
     <g data-part="chain"><text class="t1" x="300" y="130">Corrente (anel de vedação, O-ring)</text></g>
@@ -106,7 +106,7 @@ mountLesson({
       <p class="try">Experimente: mude os dentes e veja o desenho e a corrente se ajustarem.</p>` },
     { title: 'A relação final', text: (S, M) => `
       <p>Relação final = <b>dentes da coroa ÷ dentes do pinhão</b> = ${S.rear} ÷ ${S.front} = <code>${fmt(M.fin, 2)}:1</code>. Isso significa que o pinhão dá ${fmt(M.fin, 2)} voltas para cada volta da roda.</p>
-      <p>Multiplicando por todas as relações antes dela: primária (${PRIMARY.toString().replace('.', ',')}:1, estimada), marcha (${S.gear}ª: ${fmt(GEARS[S.gear - 1], 2)}:1) e final, dá a <b>relação total</b>: <code>${fmt(M.tot, 1)}:1</code>. A cada ${fmt(M.tot, 1)} voltas do motor, a roda dá uma.</p>
+      <p>Multiplicando por todas as relações antes dela: primária (${PRIMARY.toString().replace('.', ',')}:1, do manual de serviço), marcha (${S.gear}ª: ${fmt(GEARS[S.gear - 1], 2)}:1) e final, dá a <b>relação total</b>: <code>${fmt(M.tot, 1)}:1</code>. A cada ${fmt(M.tot, 1)} voltas do motor, a roda dá uma.</p>
       <p class="try">Experimente: com 6.000 rpm em 6ª a roda gira ${fmt(6000 / totalRatio(6, dOf(S)), 0)} rpm.</p>` },
     { title: 'Curta ou longa', text: (S, M) => `
       <p>Mais dentes na coroa (ou menos no pinhão) = relação <b>mais curta</b>: a moto arranca e retoma melhor, mas a velocidade máxima na marcha cai e o motor gira mais alto na estrada. Menos dentes na coroa = relação <b>mais longa</b>: o inverso.</p>
@@ -123,11 +123,18 @@ mountLesson({
       <p>Corrente seca faz barulho e gasta o conjunto; corrente frouxa pode sair do pinhão, e a muito esticada força os rolamentos.</p>
       <p class="try">Experimente: toque na corrente para ver as notas completas.</p>` }
   ],
-  quiz: { q: 'Você troca a coroa de 45 para 50 dentes, mantendo o pinhão. O que muda?',
-    opts: [['A moto arranca e retoma melhor, mas a velocidade máxima em cada marcha cai', 1], ['A velocidade máxima aumenta, mas a retomada piora', 0], ['Nada muda, porque o câmbio compensa', 0]],
-    good: 'Isso! A relação final fica mais curta (50/14 = 3,57 contra 3,21): mais força na roda e menos velocidade em cada marcha.', bad: 'Não é isso. Mais dentes na coroa encurta a relação: mais força e menos velocidade em cada marcha.' },
+  quiz: { questions: [
+    { q: "Você troca a coroa de 40 para 45 dentes, mantendo o pinhão de 14. O que muda?", opts: [["A moto arranca e retoma melhor, mas a velocidade máxima em cada marcha cai",1],["A velocidade máxima aumenta, mas a retomada piora",0],["Nada muda, porque o câmbio compensa",0]],
+      why: "A relação final fica mais curta (45/14 = 3,21 contra 40/14 = 2,86): mais força e menos velocidade." },
+    { q: "Qual é a relação final de um conjunto com pinhão de 14 dentes e coroa de 40?", opts: [["2,86:1",1],["3,57:1",0],["0,35:1",0]],
+      why: "Dentes da coroa ÷ dentes do pinhão: 40 ÷ 14 ≈ 2,86." },
+    { q: "Com que frequência o manual manda lubrificar a corrente?", opts: [["A cada 500 km",1],["A cada 5.000 km",0],["Só na revisão anual",0]],
+      why: "Com spray próprio para corrente com O-ring, borrifando atrás da coroa; a limpeza é a cada 2.500–3.000 km." },
+    { q: "Na mesma rotação, trocar o pinhão de 14 para 15 dentes deixa a moto...", opts: [["Mais longa: maior velocidade, menos retomada",1],["Mais curta: menor velocidade, mais retomada",0],["Igual, porque a coroa segue a mesma",0]],
+      why: "Menos redução final significa mais velocidade por rotação e menos força na roda." }
+  ] },
   calib: { title: 'Pneu e conjunto (estimativa, editável)', fields: [{ id: 'wheelR', label: 'Raio do pneu traseiro (m)', min: 0.25, max: 0.4, step: 0.001, val: D0.wheelR }], onChange: () => {} },
-  notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m, 6 marchas.<br><b>Estimativas:</b> número de dentes de fábrica (14/45), relações primária e de cada marcha (aula 7), raio do pneu (130/70-17 ≈ 0,307 m), eficiência de 90%. O manual não informa dentes, passo da corrente nem relações.',
+  notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m, 6 marchas.<br><b>Do manual de serviço:</b> relação primária 3,273, marchas 2,833 a 0,917 e relação final 40/14 na versão FI ABS (outras versões do mesmo modelo trazem 39/14 e 39/15; confira a da sua moto). Pneu traseiro 130/70-17 (raio de rolagem ≈ 0,307 m, calculado pela medida nominal).<br><b>Estimativas:</b> eficiência de 90%. O manual não informa o passo da corrente.',
   after: (S) => saveDrive(dOf(S)),
   frame: (S, M, dts, svg, $) => {
     if (!svg.dataset.k || svg.dataset.k !== `${S.front}-${S.rear}`) {

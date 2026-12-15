@@ -31,7 +31,6 @@
     .stat b { color: var(--txt); }
     .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; }
     .pill.ok { background: #0f2e1d; color: var(--ok); } .pill.warn { background: #3b2f08; color: var(--acc2); } .pill.bad { background: #3a1414; color: var(--bad); }
-    @media (max-width: 900px) { #left { height: 78vh; height: 78dvh; } }
   </style>
 </head>
 <body>
@@ -100,7 +99,7 @@
       <div class="card">
         <h3>Avanço da ignição × rotação</h3>
         <svg id="adv" viewBox="0 0 320 132" width="100%" role="img" aria-label="Gráfico do avanço de ignição em função da rotação"></svg>
-        <div class="src">Curvas estimadas (o mapa real da ECU não consta no manual): marcha lenta/carga leve em cima, plena carga embaixo.</div>
+        <div class="src">Base do manual de serviço (versão carburada, CDI): 5° antes do PMS a 1.500 rpm até 36° a 10.000 rpm. A redução com a carga é estimada.</div>
       </div>
 
       <div class="card">
@@ -110,9 +109,9 @@
 
       <div class="card" id="quiz" hidden>
         <h3>Teste rápido</h3>
-        <div id="quizQ"></div>
-        <div class="opts" id="quizOpts"></div>
-        <div id="quizMsg"></div>
+        <div id="quizQ" style="display:none"></div>
+        <div class="opts" id="quizOpts" style="display:none"></div>
+        <div id="quizMsg" style="display:none"></div><div id="qz"></div>
       </div>
 
       <div class="card" id="calCard">
@@ -123,7 +122,7 @@
           <label>Tempo de carga da bobina (ms)<input type="number" id="cDwell" min="1" max="6" step="0.1" inputmode="decimal" /></label>
           <label>Fim da injeção (° do ciclo)<input type="number" id="cEoi" min="0" max="719" step="5" inputmode="decimal" /></label>
         </div>
-        <p class="src" style="margin:8px 0 0">O manual não informa vazão, tempo morto, dwell nem o mapa de injeção e avanço; estes são valores típicos para uma moto de 200 cc, só para o desenho funcionar. Dados <b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.</p>
+        <p class="src" style="margin:8px 0 0">O manual não informa vazão, tempo morto, dwell nem o mapa de injeção; estes são valores típicos para uma moto de 200 cc, só para o desenho funcionar. O avanço da ignição segue o manual de serviço (5° a 1.500 rpm até 36° a 10.000 rpm); só a correção pela carga é estimada. Dados <b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.<b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.</p>
       </div>
 
       <div id="cfgCard"></div>
@@ -131,6 +130,7 @@
   </main>
 
   <script type="module">
+    import { mountQuiz } from './quiz.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const E = createEngine();
     let BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC;
@@ -173,7 +173,7 @@
       const pulse = fuelMg > 0 ? fuelMg / 1000 / fuel.rho / (CAL.q / 60) * 1000 + CAL.dead : 0;   // ms
       const cyclesS = rpm / 120;
       const lph = fuelMg * cyclesS * 3600 / 1000 / (fuel.rho * 1000);
-      const adv = clamp(8 + 22 * Math.pow(Math.min(1, rpm / 9000), 0.85) - 8 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);
+      const adv = clamp(5 + 31 * clamp((rpm - 1500) / 8500, 0, 1) - 4 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);   // manual: 5° a 1.500 rpm até 36° a 10.000 rpm; a correção por carga é estimada
       const degPerMs = rpm * 0.006;
       const dwellDeg = CAL.dwell * degPerMs, pulseDeg = Math.min(720, pulse * degPerMs);
       const spark = mod(360 - adv, 720), charge = mod(spark - dwellDeg, 720);
@@ -362,7 +362,7 @@
     }
     const AV = { x0: 34, x1: 312, y0: 8, y1: 100 };
     const ax = r => AV.x0 + r / 11000 * (AV.x1 - AV.x0), ay = a => AV.y1 - a / 40 * (AV.y1 - AV.y0);
-    const advAt = (rpm, thr) => clamp(8 + 22 * Math.pow(Math.min(1, rpm / 9000), 0.85) - 8 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);
+    const advAt = (rpm, thr) => clamp(5 + 31 * clamp((rpm - 1500) / 8500, 0, 1) - 4 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);
     function drawAdv() {
       const path = thr => { let d = ''; for (let r = 800; r <= 11000; r += 200) d += `${r > 800 ? 'L' : 'M'}${ax(r).toFixed(1)} ${ay(advAt(r, thr)).toFixed(1)}`; return d; };
       let h = `<rect x="${AV.x0}" y="${AV.y0}" width="${AV.x1 - AV.x0}" height="${AV.y1 - AV.y0}" fill="#0b1322" stroke="#243049"/>
@@ -508,6 +508,12 @@
     sync(); build(); fillInputs(); M = model(); setStep(0); apply();
     setPlaying(true);
     requestAnimationFrame(frame);
+    mountQuiz($('qz'), { id: 'aula4', questions: [
+      { q: "Entrou ar falso no coletor, e a sonda lambda está funcionando em malha fechada com o motor quente. O que a ECU faz?", opts: [["Aumenta o pulso do injetor para trazer a mistura de volta perto de λ = 1",1],["Nada: ela não percebe a mistura mais pobre",0],["Desliga o motor imediatamente",0]], why: "A sonda vê a sobra de oxigênio e a ECU compensa dentro de um limite; se o vazamento for grande, aparece um código como P0507." },
+      { q: "O que a ECU controla no injetor para dosar o combustível?", opts: [["Por quanto tempo ele fica aberto (o pulso)",1],["A pressão do combustível, em cada ciclo",0],["A temperatura do bico",0]], why: "A bomba mantém a pressão; mais tempo aberto significa mais combustível." },
+      { q: "Com o motor frio, o que a ECU faz com a mistura?", opts: [["Enriquece: injeta mais combustível",1],["Empobrece, para economizar",0],["Mantém igual, porque a sonda ainda está fria",0]], why: "O combustível evapora mal a frio; o enriquecimento compensa até o motor e a sonda esquentarem." },
+      { q: "O que acontece quando o sensor de queda detecta inclinação acima de 60°?", opts: [["A ECU corta a ignição e a bomba de combustível",1],["A ECU acelera o motor",0],["A ECU liga a ventoinha",0]], why: "Para o motor não ficar funcionando e vazando combustível com a moto caída." }
+    ] });
   </script>
 </body>
 </html>

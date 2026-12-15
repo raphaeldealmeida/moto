@@ -155,9 +155,16 @@ mountLesson({
       <p>Na prática: se uma moto 2T e outra 4T tiverem o mesmo cilindro, a de 2T tende a render mais potência de pico, mas a de 4T é mais fácil de usar, mais econômica e mais limpa.</p>
       <p class="try">Experimente: compare as duas curvas de torque na rotação de cruzeiro e na faixa do 2T.</p>` }
   ],
-  quiz: { q: 'Na mesma rotação, quantas explosões o motor 2 tempos faz em comparação com o 4 tempos (mesmo número de cilindros)?',
-    opts: [['O dobro: uma por volta, contra uma a cada duas voltas', 1], ['A metade', 0], ['O mesmo número, porque a rotação é a mesma', 0]],
-    good: 'Isso! O 2T explode a cada volta; o 4T, a cada duas. Na prática o ganho de potência fica abaixo de 2×, por causa da lavagem imperfeita.', bad: 'Não é isso. O 2T explode uma vez por volta e o 4T uma vez a cada duas voltas.' },
+  quiz: { questions: [
+    { q: "Na mesma rotação, quantas explosões o motor 2 tempos faz em comparação com o 4 tempos (mesmo número de cilindros)?", opts: [["O dobro: uma por volta, contra uma a cada duas voltas",1],["A metade",0],["O mesmo número, porque a rotação é a mesma",0]],
+      why: "Na prática o ganho de potência fica abaixo de 2×, por causa da lavagem imperfeita." },
+    { q: "Qual dos dois motores não tem válvulas?", opts: [["O 2 tempos: o pistão abre e fecha as janelas",1],["O 4 tempos",0],["Nenhum dos dois",0]],
+      why: "No 2T as janelas de escape e transferência são descobertas pelo próprio pistão." },
+    { q: "Por que o 2 tempos consome mais combustível e polui mais?", opts: [["Parte da mistura nova escapa sem queimar durante a lavagem, e o óleo é queimado junto",1],["Porque tem mais cilindros",0],["Porque usa velas maiores",0]],
+      why: "Escape e transferência ficam abertos ao mesmo tempo, e o óleo lubrificante vai misturado ao combustível." },
+    { q: "Onde fica o óleo de lubrificação num 2 tempos?", opts: [["Misturado ao combustível (ou injetado), porque o cárter está ocupado pela mistura",1],["No fundo do cárter, como no 4 tempos",0],["Não usa óleo",0]],
+      why: "O cárter é selado e funciona como bomba; óleo no fundo seria aspirado e queimado." }
+  ] },
   notes: '<b>Do manual:</b> a NS200 é um 4 tempos de ciclo completo (4 válvulas, 3 velas, injeção com sonda lambda) e atende às normas de emissão brasileiras.<br><b>Estimativas:</b> o ângulo de abertura das janelas do 2T (escape a 105°, transferência a 120° depois do PMS), a forma das curvas de torque, a proporção de combustível perdido na lavagem (12–35%) e a centelha de 15° antes do PMS nos dois. O desenho é didático: um 2T real tem várias janelas de transferência e escape sintonizado.',
   frame: (S, M, dts, svg, $) => {
     S.c = mod(S.c + dts * 120, 720);

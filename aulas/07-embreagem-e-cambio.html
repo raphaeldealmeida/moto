@@ -77,13 +77,13 @@ mountLesson({
     ['pairs', 'fork', 'sprocket'], ['lever', 'pairs', 'fork', 'plates'], ['plates', 'spring', 'basket', 'lever']
   ],
   parts: {
-    crank: { name: 'Pinhão do virabrequim (transmissão primária)', desc: 'Engrenagem pequena na ponta do virabrequim. Ela engrena na engrenagem do cesto da embreagem (a "primária"), reduzindo o giro de ~10.000 rpm. A relação primária da NS200 não consta no manual; usamos ' + PRIMARY.toString().replace('.', ',') + ':1 como estimativa.' },
+    crank: { name: 'Pinhão do virabrequim (transmissão primária)', desc: 'Engrenagem pequena na ponta do virabrequim. Ela engrena na engrenagem do cesto da embreagem (a "primária"), reduzindo o giro de ~10.000 rpm. Pelo manual de serviço, a relação primária da NS200 é 3,273:1 (72/22 dentes).' },
     basket: { name: 'Cesto da embreagem (engrenagem primária)', desc: 'Peça grande que recebe a força do motor e gira solta no eixo primário. Tem ranhuras que seguram os discos de fricção.' },
     plates: { name: 'Discos da embreagem', desc: 'Pilha de discos de fricção (presos ao cesto) alternados com discos de aço (presos ao eixo). Comprimidos, transmitem a força por atrito; afastados, soltam o eixo. Espessura do disco de fricção: 2,92–3,08 mm novo, limite de desgaste 2,72 mm (manual). A embreagem trabalha em banho de óleo, por isso o óleo precisa ser JASO MA.' },
     spring: { name: 'Mola(s) e prato de pressão', desc: 'Comprimem a pilha de discos. Comprimento livre da mola: 44,6 mm novo; 43,6 mm é o limite. Mola vencida faz a embreagem patinar sob carga. A porca central leva 7,0–7,1 kgf·m.' },
     lever: { name: 'Manete e cabo', desc: 'Ao puxar, o cabo afasta o prato de pressão da mola e os discos se soltam. O manual pede folga na ponta da alavanca de 2–3 mm; sem folga a embreagem pode patinar.' },
     input: { name: 'Eixo primário', desc: 'Recebe a força dos discos de aço e a leva às engrenagens do câmbio.' },
-    pairs: { name: 'Engrenagens do câmbio (6 marchas)', desc: (S, M) => `O câmbio é de <b>engrenamento constante</b>: todos os pares estão sempre engrenados; só um deles fica preso ao eixo e transmite a força, e os outros giram soltos. Na marcha atual (${gname(S.gear)}), a relação é ${S.gear ? fmt(GEARS[S.gear - 1], 2) : '—'}:1. As relações da NS200 não constam no manual; os valores usados são estimativas.` },
+    pairs: { name: 'Engrenagens do câmbio (6 marchas)', desc: (S, M) => `O câmbio é de <b>engrenamento constante</b>: todos os pares estão sempre engrenados; só um deles fica preso ao eixo e transmite a força, e os outros giram soltos. Na marcha atual (${gname(S.gear)}), a relação é ${S.gear ? fmt(GEARS[S.gear - 1], 2) : '—'}:1. As relações do manual de serviço da NS200 são 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917.` },
     fork: { name: 'Garfos e tambor seletor', desc: 'Cada troca de marcha desloca um garfo, que empurra uma engrenagem para prender (por dentes frontais) ao eixo. O pedal gira o tambor seletor, que escolhe qual garfo se move. O neutro é uma posição em que nenhum par fica preso.' },
     sprocket: { name: 'Pinhão de saída', desc: 'Ponta do eixo secundário. Daqui a corrente leva a força à coroa na roda traseira (aula 8). A velocidade final da moto depende de todas as relações multiplicadas.' }
   },
@@ -96,7 +96,7 @@ mountLesson({
     return `<span class="pill ${cls}">${t}</span><br>Rotação do eixo secundário: <b>${M.g ? fmt(M.spd, 0) : '0'} rpm</b>`;
   },
   charts: [
-    { id: 'spd', title: 'Velocidade × rotação em cada marcha', cap: 'Relações e pneu estimados; o limitador corta a 10.500 rpm. A linha destacada é a marcha atual.',
+    { id: 'spd', title: 'Velocidade × rotação em cada marcha', cap: 'Relações do manual de serviço, pneu 130/70-17; o limitador corta a 10.500 rpm. A linha destacada é a marcha atual.',
       draw: (S, M) => {
         const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + r / 11000 * (x1 - x0), Y = v => y1 - v / 160 * (y1 - y0);
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${X(10500)}" x2="${X(10500)}" y1="${y0}" y2="${y1}" stroke="#f87171" stroke-dasharray="3 3"/>`;
@@ -124,7 +124,7 @@ mountLesson({
       <p>A <b>embreagem</b> liga e desliga o motor da transmissão. O <b>câmbio</b> escolhe uma de seis relações, multiplicando a força nas marchas baixas e deixando a rotação mais baixa nas altas. Hoje: marcha <b>${gname(S.gear)}</b>, embreagem ${clutchWord(M.eng)}.</p>
       <p class="try">Experimente: mude a marcha e a rotação e veja a velocidade e o torque na roda.</p>` },
     { title: 'Transmissão primária', text: (S, M) => `
-      <p>A força sai do virabrequim por uma <b>engrenagem pequena</b> que engrena numa grande, a do <b>cesto da embreagem</b>. É a transmissão primária: reduz o giro (aqui, de ${PRIMARY.toString().replace('.', ',')}:1, estimado) e aumenta o torque antes de qualquer marcha.</p>
+      <p>A força sai do virabrequim por uma <b>engrenagem pequena</b> que engrena numa grande, a do <b>cesto da embreagem</b>. É a transmissão primária: reduz o giro (na NS200, de 3,273:1: 72 dentes na engrenagem grande e 22 no pinhão, segundo o manual de serviço) e aumenta o torque antes de qualquer marcha.</p>
       <p>Com ${S.rpm} rpm no motor, o cesto gira a <code>${fmt(S.rpm / PRIMARY, 0)} rpm</code>.</p>
       <p class="try">Experimente: aumente a rotação e veja o fluxo nas engrenagens acelerar.</p>` },
     { title: 'Discos, mola e manete', text: (S, M) => `
@@ -147,10 +147,17 @@ mountLesson({
       <p>Cuidados: óleo JASO MA, folga da manete (2–3 mm), discos e molas dentro do limite. Disco gasto ou mola vencida fazem a embreagem patinar com carga total: a rotação sobe mas a moto não acompanha.</p>
       <p class="try">Experimente: com 8.000 rpm em 3ª, puxe a alavanca a 50%: o torque na roda cai e a embreagem patina.</p>` }
   ],
-  quiz: { q: 'Subindo de 2ª para 3ª com o motor a 7.000 rpm, o que acontece com a rotação logo depois da troca (mesma velocidade)?',
-    opts: [['Ela cai, porque a relação da 3ª é menor', 1], ['Ela sobe, porque a marcha é maior', 0], ['Fica igual, porque a velocidade não mudou', 0]],
-    good: 'Isso! Na marcha seguinte a relação é menor, então a mesma velocidade da roda pede menos giro do motor (aqui, perto de 4.700 rpm).', bad: 'Não é isso. A mesma velocidade da roda numa marcha mais alta pede menos rotação do motor: ela cai.' },
-  notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (versão BR: assistida e deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Estimativas:</b> relação primária (2,9), relações das marchas (2,85 · 1,87 · 1,38 · 1,11 · 0,93 · 0,82), pinhão/coroa (14/45) e raio do pneu: o manual não os informa. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
+  quiz: { questions: [
+    { q: "Subindo de 2ª para 3ª com o motor a 7.000 rpm, o que acontece com a rotação logo depois da troca (mesma velocidade)?", opts: [["Ela cai, porque a relação da 3ª é menor",1],["Ela sobe, porque a marcha é maior",0],["Fica igual, porque a velocidade não mudou",0]],
+      why: "Na marcha seguinte a mesma velocidade da roda pede menos giro do motor (aqui, perto de 5.300 rpm)." },
+    { q: "Com a manete da embreagem puxada, o que acontece com os discos?", opts: [["Se afastam e o eixo primário fica solto do motor",1],["Se apertam mais",0],["O óleo é bombeado para dentro",0]],
+      why: "Puxar o cabo afasta o prato de pressão da mola; sem pressão, os discos deslizam." },
+    { q: "Em neutro, por que a moto não anda mesmo com o motor girando e a embreagem solta?", opts: [["Nenhum par de engrenagens do câmbio fica preso ao eixo secundário",1],["Porque o motor gira devagar demais",0],["Porque a corrente sai da coroa",0]],
+      why: "No câmbio de engrenamento constante todos os pares giram, mas só um transmite, preso pelo garfo; em neutro, nenhum." },
+    { q: "O que uma marcha baixa (1ª) dá em relação a uma alta (6ª)?", opts: [["Mais força na roda e menos velocidade",1],["Mais velocidade e menos força",0],["A mesma coisa, só muda o barulho",0]],
+      why: "A relação 2,83:1 multiplica o torque e reduz a velocidade em relação à 6ª (0,92:1)." }
+  ] },
+  notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (versão BR: assistida e deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Do manual de serviço (versão carburada):</b> relação primária 3,273 (72/22), marchas 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 (34/12, 31/15, 28/18, 26/21, 23/22, 22/24), final 40/14 (na versão FI ABS) e pneu traseiro 130/70-17.<br><b>Estimativas:</b> eficiência da transmissão. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
   frame: (S, M, dts, svg, $) => {
     off.a -= dts * S.rpm / 120; off.b -= dts * (M.g ? S.rpm / (PRIMARY * GEARS[M.g - 1]) : 0) / 120 * (M.eng > 0.05 ? 1 : 0);
     $('shI').setAttribute('stroke-dashoffset', off.a % 24); $('shO').setAttribute('stroke-dashoffset', off.b % 24);

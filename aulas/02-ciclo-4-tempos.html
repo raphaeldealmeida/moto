@@ -83,9 +83,9 @@
 
       <div class="card" id="quiz" hidden>
         <h3>Teste rápido</h3>
-        <div id="quizQ"></div>
-        <div class="opts" id="quizOpts"></div>
-        <div id="quizMsg"></div>
+        <div id="quizQ" style="display:none"></div>
+        <div class="opts" id="quizOpts" style="display:none"></div>
+        <div id="quizMsg" style="display:none"></div><div id="qz"></div>
       </div>
 
       <div id="cfgCard"></div>
@@ -93,6 +93,7 @@
   </main>
 
   <script type="module">
+    import { mountQuiz } from './quiz.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const RAD = Math.PI / 180;
     const E = createEngine();
@@ -549,6 +550,12 @@
     sync(); setStep(0); apply({ refit: true });
     setPlaying(true); resize();
     requestAnimationFrame(frame);
+    mountQuiz($('qz'), { id: 'aula2', questions: [
+      { q: "Em um motor de 4 tempos, quantas voltas do virabrequim acontecem para cada explosão (cada ciclo completo)?", opts: [["2 voltas (720°)",1],["1 volta (360°)",0],["4 voltas",0]], why: "São 4 cursos do pistão, e cada curso é meia volta." },
+      { q: "Qual dos tempos produz o trabalho que move a moto?", opts: [["Explosão (expansão)",1],["Admissão",0],["Escape",0]], why: "Só na expansão os gases empurram o pistão; os outros três tempos consomem energia do volante." },
+      { q: "Quais válvulas estão abertas durante a admissão?", opts: [["A de admissão",1],["A de escape",0],["As duas",0]], why: "Perto do fim do escape e do começo da admissão pode haver um breve cruzamento, mas na admissão só a de admissão fica aberta." },
+      { q: "Por que a centelha salta um pouco antes do PMS?", opts: [["A queima leva tempo; assim a pressão máxima chega logo depois do PMS",1],["Para esfriar a vela",0],["Porque o pistão está parado e a mistura não se move",0]], why: "Faísca no PMS faria a pressão máxima chegar tarde demais, com o pistão já descendo." }
+    ] });
   </script>
 </body>
 </html>

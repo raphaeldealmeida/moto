@@ -1,17 +1,18 @@
 // Estrutura comum das aulas 5 em diante: monta a página (cena SVG, etapas, controles,
 // leituras, gráficos, peças, teste rápido) a partir de uma descrição da aula.
 import { fmt, createEngine, mountConfig } from './comum.js';
+import { mountQuiz } from './quiz.js';
 export { fmt };
 
 export const mod = (a, m) => ((a % m) + m) % m;
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export const RAD = Math.PI / 180;
 
-// ---- Transmissão (estimativas, o manual não traz as relações) ----
-export const GEARS = [2.85, 1.87, 1.38, 1.11, 0.93, 0.82];
-export const PRIMARY = 2.9;
-export const DRIVE_DEF = { front: 14, rear: 45, wheelR: 0.307 };
-const DK = 'aula-transmissao-v1';
+// ---- Transmissão: relações dos manuais de serviço da NS200 (pasta manuais/) ----
+export const GEARS = [2.833, 2.067, 1.556, 1.238, 1.045, 0.917];   // manual de serviço (34/12, 31/15, 28/18, 26/21, 23/22, 22/24)
+export const PRIMARY = 3.273;                                         // manual de serviço (72/22)
+export const DRIVE_DEF = { front: 14, rear: 40, wheelR: 0.307 };      // 40/14 no manual FI ABS; pneu 130/70-17
+const DK = 'aula-transmissao-v2';
 export function loadDrive() {
   try { const s = JSON.parse(localStorage.getItem(DK) || 'null'); if (s && s.front > 0 && s.rear > 0 && s.wheelR > 0) return { ...DRIVE_DEF, ...s }; } catch (e) { /* sem armazenamento */ }
   return { ...DRIVE_DEF };
@@ -64,7 +65,6 @@ const CSS = `
   .opts button.wrong { border-color: var(--bad); background: #3a1414; }
   #quizMsg { font-size: 13.5px; }
   .sm { width: 100%; font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
-  @media (max-width: 900px) { #left { height: 78vh; height: 78dvh; } }
 `;
 
 export function mountLesson(o) {
@@ -99,7 +99,7 @@ export function mountLesson(o) {
       <div class="card"><h3>${o.tilesTitle || 'Agora'}</h3><div class="tiles3" id="tiles"></div><div class="stat" id="stat"></div></div>
       ${(o.charts || []).map(c => `<div class="card"><h3>${c.title}</h3><svg class="chart" id="ch_${c.id}" viewBox="${c.vb || '0 0 320 132'}" width="100%" role="img" aria-label="${c.title}"></svg>${c.cap ? `<div class="src">${c.cap}</div>` : ''}</div>`).join('')}
       <div class="card"><h3>Peça selecionada</h3><div id="partInfo"><em>Toque numa peça do esquema.</em></div></div>
-      <div class="card" id="quiz" hidden><h3>Teste rápido</h3><div id="quizQ"></div><div class="opts" id="quizOpts"></div><div id="quizMsg"></div></div>
+      <div class="card" id="quiz" hidden><h3>Teste rápido</h3><div id="quizBody"></div></div>
       ${o.notes ? `<div class="card"><h3>O que é do manual e o que é estimativa</h3><div class="src" style="font-size:12.5px">${o.notes}</div></div>` : ''}
       ${o.calib ? `<div class="card"><h3>${o.calib.title}</h3><div class="cfg-grid">${o.calib.fields.map(f => `<label>${f.label}<input type="number" id="ca_${f.id}" min="${f.min}" max="${f.max}" step="${f.step}" inputmode="decimal" value="${f.val}" /></label>`).join('')}</div></div>` : ''}
       <div id="cfgCard"></div>
@@ -165,18 +165,8 @@ export function mountLesson(o) {
   }
   $('prev').addEventListener('click', () => setStep(S.step - 1)); $('next').addEventListener('click', () => setStep(S.step + 1));
 
-  // teste rápido
-  if (o.quiz) {
-    $('quizQ').textContent = o.quiz.q;
-    o.quiz.opts.forEach(([t, ok]) => {
-      const b = document.createElement('button'); b.textContent = t;
-      b.addEventListener('click', () => {
-        $('quizOpts').querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong')); b.classList.add(ok ? 'right' : 'wrong');
-        $('quizMsg').textContent = ok ? o.quiz.good : o.quiz.bad;
-      });
-      $('quizOpts').appendChild(b);
-    });
-  }
+  // teste rápido (várias perguntas, alternativas embaralhadas, pontuação salva)
+  if (o.quiz) mountQuiz($('quizBody'), { id: `aula${o.num}`, questions: o.quiz.questions });
 
   // entradas
   inputs.forEach(i => $('in_' + i.id).addEventListener('input', e => { S[i.id] = +e.target.value; paint(); }));

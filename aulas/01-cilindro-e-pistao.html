@@ -77,14 +77,15 @@
 
       <div class="card" id="quiz" hidden>
         <h3>Teste rápido</h3>
-        <div id="quizQ"></div>
-        <div class="opts" id="quizOpts"></div>
-        <div id="quizMsg"></div>
+        <div id="quizQ" style="display:none"></div>
+        <div class="opts" id="quizOpts" style="display:none"></div>
+        <div id="quizMsg" style="display:none"></div><div id="qz"></div>
       </div>
     </aside>
   </main>
 
   <script type="module">
+    import { mountQuiz } from './quiz.js';
     import { byId, fmt, nf, createEngine, mountConfig } from './comum.js';
     const RAD = Math.PI / 180;
     const E = createEngine(), cfg = E.cfg;
@@ -449,6 +450,12 @@
     setPlaying(true);
     resize();
     requestAnimationFrame(frame);
+    mountQuiz($('qz'), { id: 'aula1', questions: [
+      { q: () => `O curso do pistão é ${nf(STROKE)} mm. Qual é o raio da manivela (distância do eixo do virabrequim ao pino da biela)?`, opts: () => [[`${nf(2 * STROKE)} mm`,0],[`${nf(R)} mm`,1],[`${nf(STROKE)} mm`,0]], why: () => `O pino da biela percorre um círculo, e o curso é o diâmetro dele: 2 × ${nf(R)} = ${nf(STROKE)} mm.` },
+      { q: "A cilindrada de um cilindro depende de...", opts: [["diâmetro e curso: V = π/4 × diâmetro² × curso",1],["só do diâmetro do pistão",0],["só do volume da câmara de combustão",0]], why: "O volume varrido pelo pistão é a área do cilindro vezes o curso." },
+      { q: "Uma taxa de compressão de 10:1 significa que...", opts: [["o volume total (cilindro + câmara) é 10 vezes o volume da câmara no PMS",1],["a pressão final é 10 bar",0],["o cilindro tem 10 vezes o volume do pistão",0]], why: "É a razão entre o volume com o pistão embaixo (PMI) e o volume com o pistão em cima (PMS)." },
+      { q: "No PMS (ponto morto superior), o pistão está...", opts: [["no ponto mais alto, parado por um instante para trocar de sentido",1],["no ponto mais baixo",0],["no meio do curso, na velocidade máxima",0]], why: "A velocidade do pistão é zero nos pontos mortos e máxima perto da metade do curso." }
+    ] });
   </script>
 </body>
 </html>

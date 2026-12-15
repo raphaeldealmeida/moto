@@ -11,7 +11,7 @@
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
 
 // ---- Modelo térmico (didático). Do manual: ventoinha liga 98 °C / desliga 92 °C; luz acende acima de 110 °C; P0217 desliga o motor a 120 °C.
-const T_OPEN = 82, T_FULL = 92, C_TH = 20;          // início/fim da abertura do termostato (estimativa) e capacidade térmica (kJ/K)
+const T_OPEN = 88, T_FULL = 96, C_TH = 20;          // termostato (manual de serviço): começa a abrir em 86–90 °C e abre por completo em 94–98 °C; capacidade térmica (kJ/K) estimada
 const thermo = (T, S) => S.stuckC ? 0 : S.stuckO ? 1 : clamp((T - T_OPEN) / (T_FULL - T_OPEN), 0, 1);
 const pmech = S => 17.6 * (S.rpm / 9750) * Math.pow(S.thr / 100, 0.9) + 0.25 * (S.rpm / 1500);   // kW (estimado)
 const qIn = S => S.cut ? 0 : 0.8 * pmech(S) + 0.5;
@@ -79,7 +79,7 @@ mountLesson({
   parts: {
     engine: { name: 'Camisa d’água (cilindro e cabeçote)', desc: 'O bloco e o cabeçote têm canais por onde o líquido passa rente às paredes quentes do cilindro e das válvulas. A NS200 é refrigerada a líquido (o "A óleo" que aparece numa tabela do manual brasileiro é erro: o próprio manual descreve radiador, bomba d’água e ventoinha).' },
     pump: { name: 'Bomba d’água', desc: 'Uma pequena hélice acionada pelo motor que faz o líquido circular. Se a vedação vaza, sai líquido pelo furo de drenagem da carcaça. O manual manda trocar as vedações da bomba a cada 40.000 km.' },
-    thermo: { name: 'Termostato', desc: (S, M) => `Válvula que abre com o calor. Fria, desvia o líquido direto de volta ao motor e o motor esquenta rápido; quente, abre o caminho do radiador. Agora está ${fmt(M.phi * 100, 0)}% aberta. A temperatura de abertura não consta no manual: usamos ${T_OPEN}–${T_FULL} °C como estimativa.` },
+    thermo: { name: 'Termostato', desc: (S, M) => `Válvula que abre com o calor. Fria, desvia o líquido direto de volta ao motor e o motor esquenta rápido; quente, abre o caminho do radiador. Agora está ${fmt(M.phi * 100, 0)}% aberta. Pelo manual de serviço, ele começa a abrir em 86–90 °C e abre por completo em 94–98 °C (usamos ${T_OPEN}–${T_FULL} °C).` },
     cts: { name: 'Sensor de temperatura (CTS)', desc: 'Termistor no cabeçote. Informa à ECU e ao painel. A ECU liga a ventoinha a 98 °C e desliga a 92 °C. Se a temperatura passar de 120 °C, registra P0217 e desliga o motor. Resistência do manual: 5,3–6,1 kΩ a 0 °C, 0,75–0,86 kΩ a 50 °C.' },
     radiator: { name: 'Radiador', desc: 'Colmeia de tubos finos e aletas de alumínio que passa o calor do líquido para o ar. Aletas amassadas ou entupidas reduzem a troca: o manual manda trocar o radiador se mais de 30% das aletas estiverem danificadas.' },
     fan: { name: 'Ventoinha elétrica', desc: 'Puxa ar pelo radiador quando a moto está parada ou lenta e o vento não basta. Liga a 98 °C e desliga a 92 °C (comando da ECU por relé). Se ela falhar, o motor esquenta no trânsito parado.' },
@@ -105,7 +105,7 @@ mountLesson({
         if (hist.length > 1) { const n = 160; let d = ''; hist.forEach((v, i) => { d += `${i ? 'L' : 'M'}${(x0 + i / (n - 1) * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`; }); h += `<path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`; }
         return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 20}" text-anchor="middle">tempo (mais antigo → agora) · °C</text>`;
       } },
-    { id: 'thm', title: 'Abertura do termostato × temperatura', cap: 'Abre devagar entre ~82 e ~92 °C (estimativa). A ventoinha só entra a 98 °C, quando o radiador não dá conta.',
+    { id: 'thm', title: 'Abertura do termostato × temperatura', cap: 'Abre devagar entre ~88 e ~96 °C (manual de serviço). A ventoinha só entra a 98 °C, quando o radiador não dá conta.',
       draw: S => {
         const x0 = 32, x1 = 312, y0 = 8, y1 = 100, X = t => x0 + (t - 50) / 80 * (x1 - x0), Y = u => y1 - u * (y1 - y0);
         let d = ''; for (let t = 50; t <= 130; t += 2) d += `${t > 50 ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(thermo(t, { stuckC: S.stuckC, stuckO: S.stuckO })).toFixed(1)}`;
@@ -125,7 +125,7 @@ mountLesson({
       <p class="try">Experimente: aperte "Motor frio" e acompanhe os pontos azuis circularem só pelo motor.</p>` },
     { title: 'O termostato', text: (S, M) => `
       <p>Um motor frio desgasta mais e polui mais. O <b>termostato</b> mantém o líquido em torno da temperatura ideal: fechado até ~${T_OPEN} °C (o líquido só circula no motor, pelo desvio), vai abrindo até ${T_FULL} °C, quando todo o fluxo passa pelo radiador.</p>
-      <p>Agora ele está <b>${fmt(M.phi * 100, 0)}%</b> aberto. Os números da abertura não constam no manual: são estimativas.</p>
+      <p>Agora ele está <b>${fmt(M.phi * 100, 0)}%</b> aberto. A faixa de abertura (86–90 °C começa, 94–98 °C totalmente aberto) é do manual de serviço.</p>
       <p class="try">Experimente: marque "Termostato travado fechado" e veja a temperatura disparar. Depois "travado aberto": o motor demora a esquentar.</p>` },
     { title: 'Radiador e ventoinha', text: (S, M) => `
       <p>O <b>radiador</b> troca calor com o ar. Em movimento, o vento faz o serviço; parado, é a <b>ventoinha</b> que puxa o ar. A ECU a liga a <b>98 °C</b> e desliga a <b>92 °C</b>.</p>
@@ -141,10 +141,17 @@ mountLesson({
       <p>Se a luz acender: pare em local seguro, desligue o motor, espere esfriar e só então confira o nível.</p>
       <p class="try">Experimente: ligue "Ventoinha desligada" com "Pé embaixo" e veja a luz e depois o corte.</p>` }
   ],
-  quiz: { q: 'A luz de temperatura acendeu e há vapor saindo do radiador. O que fazer?',
-    opts: [['Abrir a tampa do radiador na hora para ver o nível', 0], ['Parar com segurança, desligar o motor, esperar esfriar e só depois verificar o nível pelo tanque', 1], ['Acelerar para o vento resfriar mais rápido', 0]],
-    good: 'Certo! O sistema está pressurizado e o líquido pode esguichar a mais de 100 °C. Espere esfriar e complete sempre pelo tanque de expansão.', bad: 'Não é isso. Com o motor quente, abrir a tampa pode causar queimadura grave; acelerar só gera mais calor.' },
-  notes: '<b>Do manual:</b> arrefecimento a líquido, 1.000 ml (750–780 radiador + 220–230 tanque), mistura pronta 50:50, ventoinha liga a 98 °C e desliga a 92 °C, luz acima de 110 °C, P0217 a 120 °C, troca a cada 30.000 km/3 anos, vedações da bomba a 40.000 km, aletas danificadas &gt; 30%.<br><b>Estimativas:</b> abertura do termostato (82–92 °C), capacidade térmica do motor, calor gerado pelo motor em cada carga e a troca de calor do radiador.',
+  quiz: { questions: [
+    { q: "A luz de temperatura acendeu e há vapor saindo do radiador. O que fazer?", opts: [["Abrir a tampa do radiador na hora para ver o nível",0],["Parar com segurança, desligar o motor, esperar esfriar e só depois verificar o nível pelo tanque",1],["Acelerar para o vento resfriar mais rápido",0]],
+      why: "O sistema está pressurizado: o líquido pode esguichar a mais de 100 °C. Complete sempre pelo tanque de expansão." },
+    { q: "Qual é a função do termostato?", opts: [["Manter o líquido na temperatura de trabalho, abrindo o caminho do radiador só quando esquenta",1],["Ligar a ventoinha",0],["Pressurizar o sistema",0]],
+      why: "Fechado, o líquido circula só no motor e ele aquece rápido; aberto, o líquido passa pelo radiador." },
+    { q: "A que temperatura a ECU liga a ventoinha da NS200?", opts: [["98 °C (e desliga a 92 °C)",1],["70 °C",0],["120 °C",0]],
+      why: "Valores do manual. A 120 °C a ECU já desliga o motor (código P0217)." },
+    { q: "O termostato fica travado fechado. O que acontece?", opts: [["O líquido não vai ao radiador e o motor superaquece",1],["O motor demora a esquentar",0],["Nada, a ventoinha compensa",0]],
+      why: "Sem a circulação pelo radiador o calor não sai; a ventoinha só ajuda o radiador, que nem recebe o líquido." }
+  ] },
+  notes: '<b>Do manual:</b> arrefecimento a líquido, 1.000 ml (750–780 radiador + 220–230 tanque), mistura pronta 50:50, ventoinha liga a 98 °C e desliga a 92 °C, luz acima de 110 °C, P0217 a 120 °C, troca a cada 30.000 km/3 anos, vedações da bomba a 40.000 km, aletas danificadas &gt; 30%.<br><b>Do manual de serviço:</b> termostato abre a 86–90 °C e fica totalmente aberto a 94–98 °C.<br><b>Estimativas:</b> capacidade térmica do motor, calor gerado pelo motor em cada carga e a troca de calor do radiador.',
   frame: (S, M, dts, svg, $, dt) => {
     S.fanOn = !S.noFan && (S.T >= 98 || (S.fanOn && S.T > 92));
     if (S.noFan) S.fanOn = false;

@@ -65,7 +65,7 @@ vibração ou inclinação da moto nas curvas.
 ## Aulas do motor
 
 Onze lições interativas sobre como funciona o motor de uma moto (a Dominar NS200 é o exemplo), no estilo do Learn ESP32:
-cena animada, etapas numeradas, peças clicáveis, leituras ao vivo, gráficos e um teste rápido no fim. Não precisam de build.
+cena animada, etapas numeradas, peças clicáveis, leituras ao vivo, gráficos e um teste rápido de 4 perguntas no fim (alternativas embaralhadas; a melhor nota fica salva e aparece no índice). Não precisam de build.
 As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro.
 
 **Como abrir:** com o servidor do projeto no ar, clique em **📚 Aulas do motor** no cabeçalho do simulador, ou abra
@@ -89,6 +89,7 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 
 - `aulas/comum.js`: medidas do motor (diâmetro, curso, biela, taxa de compressão), 12 modelos prontos e o cartão "Motor" (aulas 1 a 3, 9 a 11).
 - `aulas/lesson.js`: montagem comum das aulas 5 a 11 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
+- `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
 
 ### Recursos comuns
@@ -103,15 +104,16 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 Dados da NS200 vindos do manual: 72 × 49 mm, 199,5 cc, taxa 11:1, 24 CV a 9.750 rpm, 18,6 N·m a 8.000 rpm, folgas de válvula,
 TPS 0,49–4,48 V, injetor 12 Ω, bomba 3,5 bar, velas (0,8–0,9 mm), óleo 20W50 JASO MA e 1.200 ml, arrefecimento (1.000 ml; ventoinha 98/92 °C; luz acima de 110 °C; P0217 a 120 °C),
 folgas e limites da embreagem, velocidades de redução, aviso a 9.000 rpm e corte a 10.500 rpm.
+Do manual de serviço (versão carburada e ABS): relação primária 3,273 e das 6 marchas (2,833 a 0,917), pneu 130/70-17, tempos de válvula (adm. 0°/30°, esc. 35°/0°), avanço de ignição de 5° a 1.500 rpm até 36° a 10.000 rpm, pressão de óleo 0,6–1,0 bar e termostato (abre a 86–90 °C, totalmente a 94–98 °C). A relação final varia entre versões (39/14, 39/15, 40/14); as aulas usam 40/14.
 
 **São estimativas** (e vêm indicadas na tela de cada aula):
 
 - Aula 1: comprimento da biela (2 × curso; 110 mm na NS200).
-- Aula 2: tempos de válvula ideais e centelha 15° antes do PMS; pressões teóricas.
-- Aula 3: tempos e levantamento das válvulas (editáveis); a cena mostra uma válvula de admissão e uma de escape, e a NS200 tem 4.
-- Aula 4: vazão e tempo morto do injetor, dwell, fim da injeção, mapa de injeção e curva de avanço.
-- Aulas 5 e 6: pressões de óleo, alívio e luz, divisão do fluxo, abertura do termostato e capacidade térmica.
-- Aulas 7 a 8: relações primária (2,9), de cada marcha e final (14/45), raio do pneu (130/70-17).
+- Aula 2: tempos de válvula ideais (didáticos) e centelha 15° antes do PMS; pressões teóricas.
+- Aula 3: levantamento das válvulas (8 mm; os tempos são do manual; ambos editáveis); a cena mostra uma válvula de admissão e uma de escape, e a NS200 tem 4.
+- Aula 4: vazão e tempo morto do injetor, dwell, fim da injeção, mapa de injeção e correção de avanço por carga (a curva por rotação é do manual).
+- Aulas 5 e 6: vazão da bomba, pressão do alívio, divisão do fluxo e capacidade térmica (pressão em marcha lenta e termostato são do manual).
+- Aula 10: forma da curva de torque entre os pontos conhecidos, arrasto e peso do piloto.
 - Aula 9: exemplos de motos e ordens de ignição simplificados; som sintetizado.
 - Aula 10: forma da curva entre os pontos conhecidos, arrasto, peso do piloto e eficiência da transmissão.
 - Aula 11: ângulos das janelas do 2 tempos, curvas de torque e perda de combustível na lavagem.
