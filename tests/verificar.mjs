@@ -85,6 +85,7 @@ const ROTEIRO = `(async () => {
     }
     if (!/Você acertou/.test(qz.textContent)) falhas.push('teste não terminou com pontuação');
   }
+  if (document.getElementById('side') && !document.getElementById('calculos') && !/12-diagnostico/.test(location.pathname)) falhas.push('sem bloco "Como o cálculo funciona"');
   const tiles = q('#tiles .tile'); if (document.getElementById('tiles') && !tiles.length) falhas.push('sem leituras (tiles)');
   if (/NaN|undefined|Infinity/.test(document.body.innerText)) falhas.push('texto com NaN/undefined/Infinity: ' + (document.body.innerText.match(/.{0,30}(NaN|undefined|Infinity).{0,30}/) || [''])[0]);
   return { r, falhas };

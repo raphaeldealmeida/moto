@@ -90,7 +90,7 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 
 - `aulas/comum.js`: medidas do motor (diâmetro, curso, biela, taxa de compressão), 12 modelos prontos e o cartão "Motor" (aulas 1 a 3, 9 a 11).
 - `aulas/lesson.js`: montagem comum das aulas 5 a 11 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
-- `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula.
+- `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula e o quadro recolhível "Como o cálculo funciona" (fórmulas e origem de cada número).
 - `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
 
