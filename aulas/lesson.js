@@ -57,6 +57,7 @@ const CSS = `
   .stat { font-size: 12.5px; margin-top: 8px; color: var(--mut); }
   .stat b { color: var(--txt); }
   .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 650; }
+  .pill.ok::before { content: '✓ '; } .pill.warn::before { content: '⚠ '; } .pill.bad::before { content: '✕ '; }
   .pill.ok { background: #0f2e1d; color: var(--ok); } .pill.warn { background: #3b2f08; color: var(--acc2); } .pill.bad { background: #3a1414; color: var(--bad); }
   .phase[hidden] { display: none; }
   .chart text { fill: #93a3bd; font: 9.5px system-ui; }
@@ -128,12 +129,21 @@ export function mountLesson(o) {
       const id = el.dataset.part;
       const dim = S.sel ? S.sel !== id : (focus && focus.length ? !focus.includes(id) : false);
       el.style.opacity = dim ? 0.28 : 1; el.classList.toggle('sel', S.sel === id);
+      // acessível pelo teclado: Tab chega na peça; Enter ou espaço seleciona
+      if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); }
+      const nome = o.parts[id] && o.parts[id].name; if (nome) el.setAttribute('aria-label', nome);
+      el.setAttribute('aria-pressed', S.sel === id ? 'true' : 'false');
     });
   }
   function partInfo() {
     const p = S.sel && o.parts[S.sel];
     $('partInfo').innerHTML = p ? `<b>${p.name}</b><br>${typeof p.desc === 'function' ? p.desc(S, S.M) : p.desc}` : '<em>Toque numa peça do esquema.</em>';
   }
+  svg.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const el = e.target.closest && e.target.closest('[data-part]'); if (!el) return;
+    e.preventDefault(); el.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+  });
   svg.addEventListener('click', e => {
     const el = e.target.closest('[data-part]'); if (!el) { return; }
     S.sel = S.sel === el.dataset.part ? null : el.dataset.part; partInfo(); highlights();

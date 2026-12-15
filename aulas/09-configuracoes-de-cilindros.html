@@ -50,7 +50,7 @@ const LIC = mountLesson({
   model,
   tiles: (S, M) => [['Cilindros', `${M.c.n}`], ['Intervalos', M.iv.map(v => v + '°').join(' · ')], ['Explosões', M.regular ? 'regulares' : 'irregulares'],
     ['Cilindrada', `${fmt(M.disp, 0)} cc`], ['Explosões/s', `${fmt(M.hz, 0)} Hz`], ['Irregularidade', fmt(M.irr, 1)]],
-  status: (S, M) => `<span class="pill ${M.regular ? 'ok' : 'warn'}">${M.c.name}</span><br>${M.c.note}<br><b>Exemplos:</b> ${M.c.ex}${S.msg ? '<br>' + S.msg : ''}`,
+  status: (S, M) => `<span class="pill ${M.regular ? 'ok' : 'warn'}">${M.c.name} · explosões ${M.regular ? 'regulares' : 'irregulares'}</span><br>${M.c.note}<br><b>Exemplos:</b> ${M.c.ex}${S.msg ? '<br>' + S.msg : ''}`,
   charts: [
     { id: 'fire', title: 'Ordem das explosões nos 720° do ciclo', cap: 'Cada barra é o tempo de expansão (180°) de um cilindro. O traço branco é a posição atual do virabrequim.',
       draw: (S, M) => {
@@ -123,7 +123,7 @@ const LIC = mountLesson({
         <rect id="bg${i}" x="-34" y="-158" width="68" height="${158 - 52}" fill="#0b1322"/><rect id="gs${i}" x="-32" y="-150" width="64" height="40" fill="#38bdf8" opacity=".35"/>
         <path d="M-36 -168 V-58 M36 -168 V-58 M-36 -168 H36" stroke="#3b4a68" stroke-width="4" fill="none"/><rect id="hd${i}" x="-36" y="-176" width="72" height="9" fill="#1b2740" stroke="#3b4a68"/>
         <rect id="pt${i}" x="-30" y="-110" width="60" height="26" rx="3" fill="#cbd5e1"/><line id="rd${i}" x1="0" y1="-100" x2="0" y2="-24" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${i}" cx="0" cy="${-R}" r="6" fill="#f87171"/><text class="t1" x="-5" y="-186">${i + 1}</text></g>`).join('');
+        <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${i}" cx="0" cy="${-R}" r="6" fill="#f87171"/><text class="t1" x="-5" y="-186">${i + 1}</text><text id="ph${i}" class="t3" x="-28" y="-122" fill="#0b1322" style="font-weight:700"></text></g>`).join('');
       $('vN').textContent = M.c.name;
     }
     $('vS').textContent = `virabrequim ${fmt(S.c % 360, 0)}° · ciclo ${fmt(S.c, 0)}°`;
@@ -132,7 +132,7 @@ const LIC = mountLesson({
       const py = -(R * Math.cos(th) + Math.sqrt(L * L - R * R * Math.sin(th) ** 2));
       $('pt' + i).setAttribute('y', py - 22 - 2); $('rd' + i).setAttribute('y1', py); $('rd' + i).setAttribute('x2', R * Math.sin(th)); $('rd' + i).setAttribute('y2', -R * Math.cos(th));
       $('cp' + i).setAttribute('cx', R * Math.sin(th)); $('cp' + i).setAttribute('cy', -R * Math.cos(th));
-      const top = -150; $('gs' + i).setAttribute('height', Math.max(2, py - 24 - top)); $('gs' + i).setAttribute('fill', gasCol(a));
+      const top = -150; $('gs' + i).setAttribute('height', Math.max(2, py - 24 - top)); $('gs' + i).setAttribute('fill', gasCol(a)); $('ph' + i).textContent = a < 180 ? 'ADM' : a < 360 ? 'COMP' : a < 540 ? 'EXP' : 'ESC';
       const fire = a >= 360 && a < 392; $('hd' + i).setAttribute('fill', fire ? '#fb923c' : '#1b2740');
     });
     const fm = $('fm'); if (fm) { const x0 = 28, x1 = 312; fm.setAttribute('x1', x0 + S.c / 720 * (x1 - x0)); fm.setAttribute('x2', x0 + S.c / 720 * (x1 - x0)); }

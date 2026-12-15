@@ -101,6 +101,12 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 - **Controles**: pausa, velocidade (0,25×, 0,5×, 1×), atalhos de condição, setas do teclado para trocar de etapa e espaço para pausar.
 - A relação de transmissão editada na aula 8 vale também para as aulas 7 e 10.
 
+### Acessibilidade e uso offline
+
+- As peças dos esquemas (aulas 4 a 11) recebem foco com **Tab** e são selecionadas com **Enter** ou **espaço**, com nome para leitores de tela; nas aulas 1 a 3 as peças já são botões.
+- Estados em cores também aparecem em texto ou símbolo (✓ ⚠ ✕ nos avisos; ADM, COMP, EXP e ESC sobre cada cilindro na aula 9).
+- O Three.js (aulas 1 a 3, versão 0.160.0, licença MIT) fica em `aulas/vendor/three/`: as aulas funcionam sem internet. O simulador da raiz ainda usa Tailwind e fontes por CDN.
+
 ### Testes automáticos
 
 `node tests/verificar.mjs` abre cada aula, o índice e o glossário num Chrome/Chromium sem janela (Node 22+, sem instalar nada) e confere: erros de console, texto de cada etapa e de cada peça, o teste rápido até a pontuação, valores `NaN`/`undefined` na tela, links quebrados e rolagem lateral em tela de celular (375 px). Use `--chrome /caminho` se o navegador não for achado.

@@ -44,17 +44,19 @@ async function alvo() {
 const t = await alvo();
 const ws = new WebSocket(t.webSocketDebuggerUrl);
 await new Promise(r => ws.addEventListener('open', r));
+let permitirExterno = false;
 let id = 0; const pend = new Map(); let erros = [];
 ws.addEventListener('message', ev => {
   const m = JSON.parse(ev.data);
   if (m.id && pend.has(m.id)) { pend.get(m.id)(m); pend.delete(m.id); return; }
   if (m.method === 'Runtime.exceptionThrown') erros.push('exceção: ' + (m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text).split('\n')[0]);
   if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') erros.push('console.error: ' + m.params.args.map(a => a.value ?? a.description).join(' ').slice(0, 200));
+  if (m.method === 'Network.requestWillBeSent' && !permitirExterno && /^https?:/.test(m.params.request.url) && !m.params.request.url.startsWith(base)) erros.push('pedido externo (a página deve funcionar offline): ' + m.params.request.url);
   if (m.method === 'Log.entryAdded' && m.params.entry.level === 'error' && !/favicon/.test(m.params.entry.url || '')) erros.push('log: ' + m.params.entry.text + ' ' + (m.params.entry.url || ''));
 });
 const cdp = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
 const avalia = async expr => { const r = await cdp('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true }); if (r.result?.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description || 'erro na avaliação'); return r.result.result.value; };
-await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable');
+await cdp('Runtime.enable'); await cdp('Log.enable'); await cdp('Page.enable'); await cdp('Network.enable');
 await cdp('Emulation.setDeviceMetricsOverride', { width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
 
 async function abrir(url, espera = 1500) {
@@ -104,6 +106,7 @@ for (const f of aulas) {
 }
 for (const f of outras) {
   try {
+    permitirExterno = f === 'index.html'; // o simulador usa Tailwind e fontes por CDN
     await abrir(`${base}/${f}`, 1200);
     const links = await avalia(`[...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href')).filter(h => h && !h.startsWith('http') && !h.startsWith('#') && !h.startsWith('mailto'))`);
     const quebrados = [];

@@ -121,3 +121,7 @@
 @media (max-width: 420px) {
   .rngs, .cfg-grid { grid-template-columns: 1fr; }
 }
+
+/* foco visível nas peças das cenas SVG */
+svg [data-part]:focus-visible, svg .node:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+svg [data-part].sel, svg .node.sel { filter: drop-shadow(0 0 3px rgba(251,191,36,.9)); }

@@ -307,7 +307,12 @@
         <g id="dots"></g>
         <text class="t3" x="94" y="14" text-anchor="middle">SENSORES</text><text class="t3" x="664" y="14" text-anchor="middle">ATUADORES</text>`;
       svg.innerHTML = h;
-      svg.querySelectorAll('.node').forEach(g => g.addEventListener('click', () => select(g.dataset.id)));
+      svg.querySelectorAll('.node').forEach(g => {
+        g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+        const tx = g.querySelector('text'); if (tx) g.setAttribute('aria-label', tx.textContent);
+        g.addEventListener('click', () => select(g.dataset.id));
+        g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.dataset.id); } });
+      });
       const dg = $('dots'); let d = '';
       for (let i = 0; i < 26; i++) d += `<circle r="${i < 10 ? 3 : i < 16 ? 2.4 : 3}" fill="${i < 10 ? '#7dd3fc' : i < 16 ? '#4ade80' : '#94a3b8'}" id="d${i}"/>`;
       dg.innerHTML = d;
