@@ -26,9 +26,10 @@
 
   <main>
     <section id="left">
-      <div id="stage" aria-label="Corte 3D do cilindro, pistão, biela e virabrequim">
+      <div id="stage" aria-label="Corte do cilindro, pistão, biela e virabrequim">
+        <svg id="cut" role="img" aria-label="Corte técnico do cilindro: cabeçote, cilindro, pistão com anéis, pino, biela e virabrequim, com detalhe ampliado dos anéis"></svg>
         <div id="labels"></div>
-        <div class="hint">Arraste para girar · role para aproximar · toque nos números</div>
+        <div class="hint" id="hint">Toque nos números ou nas peças do corte</div>
         <div id="err" role="alert">Não foi possível carregar o Three.js (precisa de internet).</div>
       </div>
       <div id="controls">
@@ -41,7 +42,8 @@
           <button data-speed="0.5">0,5×</button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button>
         </span>
         <label class="chk"><input type="checkbox" id="vol" /> Mostrar volume</label>
-        <button id="resetCam">Recentrar</button>
+        <span class="seg" role="group" aria-label="Vista"><button data-vista="corte" class="on">Corte técnico</button><button data-vista="3d">3D</button></span>
+        <button id="resetCam" hidden>Recentrar</button>
       </div>
     </section>
 
@@ -89,6 +91,7 @@
     import { mountQuiz } from './quiz.js';
     import { mountContexto } from './contexto.js';
     import { byId, fmt, nf, createEngine, mountConfig } from './comum.js';
+    import { montarCorteCilindro } from './corte-cilindro.js';
     const RAD = Math.PI / 180;
     const E = createEngine(), cfg = E.cfg;
     let BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY;
@@ -102,8 +105,8 @@
       1: { name: 'Cabeçote', text: () => 'Tampa do cilindro. Fecha o topo e forma, junto com o pistão, a câmara de combustão. Abriga válvulas e velas.' },
       2: { name: 'Cilindro', text: () => `Tubo liso e de medida exata (${nf(BORE)} mm) por onde o pistão corre. O desgaste da parede reduz a vedação. Aqui está cortado para você enxergar dentro.` },
       3: { name: 'Pistão', text: () => `Recebe a pressão da explosão e a empurra para baixo. Sobe e desce ${nf(STROKE)} mm a cada meia volta do virabrequim.` },
-      4: { name: 'Anéis de compressão', text: () => 'Os dois anéis de cima (amarelos) vedam a folga entre pistão e cilindro para a pressão não vazar. Se gastam, a compressão cai' + (isNs() ? ' (manual da NS200: 11–13 kgf/cm², limite 9,5).' : ' e a moto perde força e fica difícil de pegar.') },
-      5: { name: 'Anel de óleo', text: () => 'O anel de baixo (laranja) raspa o excesso de óleo da parede e o devolve ao cárter, deixando só uma película para lubrificar.' },
+      4: { name: 'Anéis de compressão', text: () => 'Os dois anéis de cima vedam a folga entre pistão e cilindro para a pressão não vazar. Se gastam, a compressão cai' + (isNs() ? ' (manual da NS200: 11–13 kgf/cm², limite 9,5).' : ' e a moto perde força e fica difícil de pegar.') },
+      5: { name: 'Anel de óleo', text: () => 'O anel de baixo raspa o excesso de óleo da parede e o devolve ao cárter, deixando só uma película para lubrificar.' },
       6: { name: 'Pino do pistão', text: () => 'Eixo curto que articula o pistão na biela, para a biela poder inclinar enquanto o pistão segue reto.' },
       7: { name: 'Biela', text: () => `Braço que liga o pino do pistão ao virabrequim (aqui ${nf(ROD)} mm entre os centros). Sofre compressão e tração a cada ciclo.` },
       8: { name: 'Virabrequim', text: () => `Eixo com uma “manivela”: o pino da biela dá voltas num círculo de ${nf(R)} mm de raio e o movimento de vai e vem vira giro. Os contrapesos (parte grossa) equilibram a massa do pistão.` }
@@ -116,10 +119,10 @@
         <p class="try">Experimente: troque o modelo ou as medidas no cartão “Motor” e veja o cilindro mudar de tamanho.</p>` },
       { title: 'O pistão e os anéis', focus: [3, 4, 5, 6], dims: false, vol: false, text: () => `
         <p>O pistão é uma “tampa” móvel: a explosão o empurra para baixo e ele transmite a força à biela.</p>
-        <p>Como não pode haver atrito metal com metal nem vazamento, ele usa <b>dois anéis de compressão</b> (amarelos), que vedam, e <b>um anel de óleo</b> (laranja), que raspa a parede. O <b>pino</b> (verde) prende o pistão à biela.</p>
+        <p>Como não pode haver atrito metal com metal nem vazamento, ele usa <b>dois anéis de compressão</b>, que vedam, e <b>um anel de óleo</b>, que raspa a parede (veja o detalhe B). O <b>pino</b> prende o pistão à biela.</p>
         <p class="try">Experimente: toque nos números 4 e 5 e veja como os anéis acompanham o pistão.</p>` },
       { title: 'Da biela ao giro', focus: [3, 6, 7, 8], dims: false, vol: false, text: () => `
-        <p>O pistão só vai e volta, mas a roda precisa de giro. A <b>biela</b> (roxa) liga o pino do pistão ao pino da manivela do <b>virabrequim</b> (vermelho), que anda em círculo.</p>
+        <p>O pistão só vai e volta, mas a roda precisa de giro. A <b>biela</b> liga o pino do pistão ao pino da manivela (moente) do <b>virabrequim</b>, que anda em círculo (tracejado no corte).</p>
         <p>O raio da manivela é metade do curso: <code>${nf(STROKE)} ÷ 2 = ${nf(R)} mm</code>. Uma volta completa = o pistão sobe uma vez e desce uma vez.</p>
         <p>Nos extremos (<b>PMS</b>, ponto morto superior, e <b>PMI</b>, inferior) o pistão para por um instante e inverte o sentido.</p>
         <p class="try">Experimente: encurte a biela (de ${nf(ROD)} mm para, digamos, ${nf(Math.round(STROKE * 1.6))} mm) e veja a curva do esquema ficar mais assimétrica.</p>` },
@@ -128,8 +131,13 @@
         <p><span class="frm">π × ${nf(BORE / 2)}² × ${nf(STROKE)} ≈ ${Math.round(AREA * STROKE).toLocaleString('pt-BR')} mm³ ≈ ${fmt(VD)} cc</span></p>
         <p>A <b>taxa de compressão</b> é quanto esse volume é espremido: <span class="frm">(cilindrada + câmara) ÷ câmara = ${nf(CR)}</span>. Logo a câmara tem cerca de <code>${fmt(VC)} cc</code> (parte dela fica dentro do cabeçote).</p>
         <p>Este motor é <b>${kind()}</b>: curso ÷ diâmetro = ${fmt(STROKE / BORE, 2)}.</p>
-        <p class="try">Experimente: o volume em ciano vai de ~${fmt(VC, 0)} cc no PMS a ~${fmt(VC + VD, 0)} cc no PMI.</p>` }
+        <p class="try">Experimente: o volume em azul vai de ~${fmt(VC, 0)} cc no PMS a ~${fmt(VC + VD, 0)} cc no PMI.</p>` }
     ];
+
+    // ---------- Corte técnico (vista padrão) ----------
+    const corteM = montarCorteCilindro(document.getElementById('cut'), E, { nomes: Object.fromEntries(Object.entries(PARTS).map(([k, v]) => [k, v.name])), onSelect: id => select(id) });
+    let vista = 'corte';
+    try { vista = localStorage.getItem('aula1-vista') === '3d' ? '3d' : 'corte'; } catch (e) { /* sem armazenamento */ }
 
     // ---------- Three.js ----------
     let THREE, OrbitControls;
@@ -351,6 +359,7 @@
         dots[id].classList.toggle('dim', dim); dots[id].classList.toggle('sel', sel);
         chips[id].classList.toggle('dim', dim); chips[id].classList.toggle('sel', sel);
       }
+      corteM.focus(focus, state.sel);
       if (dims) dims.visible = STEPS[state.step].dims;
       tags.forEach(t => t.el.style.display = STEPS[state.step].dims ? '' : 'none');
     }
@@ -379,6 +388,7 @@
 
     // ---------- Pose e laço ----------
     function pose() {
+      corteM.pose(state.angle, { vol: $('vol').checked, dims: STEPS[state.step].dims });
       if (!piston) return;
       const th = state.angle * RAD, y = pinY(th), s = PIN_TDC - y;
       piston.position.y = y;
@@ -406,10 +416,13 @@
     function frame(now) {
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
       if (state.playing) { state.angle = (state.angle + SPEED * state.speed * dt) % 360; $('angle').value = state.angle; }
-      pose(); controls.update(); renderer.render(scene, camera);
-      const w = stage.clientWidth, h = stage.clientHeight;
-      for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
-      if (dims && dims.visible) tags.forEach(t => { v3.copy(t.fn()); placeEl(t.el, w, h); });
+      pose();
+      if (vista === '3d') {
+        controls.update(); renderer.render(scene, camera);
+        const w = stage.clientWidth, h = stage.clientHeight;
+        for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+        if (dims && dims.visible) tags.forEach(t => { v3.copy(t.fn()); placeEl(t.el, w, h); });
+      }
       requestAnimationFrame(frame);
     }
 
@@ -420,7 +433,7 @@
       document.title = `Aula 1 — Cilindro e pistão · ${E.name()}`;
     }
     function apply({ refit = false } = {}) {
-      sync(); drawPlot(); build(); fitCamera(refit); pose(); refreshInfo(); renderText();
+      sync(); drawPlot(); corteM.build(); build(); fitCamera(refit); pose(); refreshInfo(); renderText();
     }
     const cfgUi = mountConfig(E, $('cfgCard'), apply);
 
@@ -437,6 +450,19 @@
     }));
     $('vol').addEventListener('change', () => { if (gas) gas.visible = $('vol').checked; });
     $('resetCam').addEventListener('click', () => fitCamera(true));
+    function setVista(v) {
+      vista = v;
+      try { localStorage.setItem('aula1-vista', v); } catch (e) { /* sem armazenamento */ }
+      document.querySelectorAll('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === v); b.setAttribute('aria-pressed', String(b.dataset.vista === v)); });
+      renderer.domElement.style.display = v === '3d' ? '' : 'none';
+      $('labels').style.display = v === '3d' ? '' : 'none';
+      $('cut').style.display = v === 'corte' ? '' : 'none';
+      $('resetCam').hidden = v !== '3d';
+      $('hint').textContent = v === '3d' ? 'Arraste para girar · role para aproximar · toque nos números' : 'Toque nos números ou nas peças do corte';
+      if (v === '3d') resize();
+    }
+    document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => setVista(b.dataset.vista)));
+    setVista(vista);
     $('prev').addEventListener('click', () => setStep(state.step - 1));
     $('next').addEventListener('click', () => setStep(state.step + 1));
     document.addEventListener('keydown', e => {
