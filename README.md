@@ -84,18 +84,20 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 | 9 | [Configurações de cilindros](aulas/09-configuracoes-de-cilindros.html) | 9 arranjos (mono, 2 cilindros a 360/270/180°, V90, boxer, 3 e 4 em linha), ordem das explosões e som simples |
 | 10 | [Potência e torque](aulas/10-potencia-e-torque.html) | Curvas de torque e potência ancoradas no manual, força na roda, 0–100 km/h e velocidade máxima estimadas |
 | 11 | [2 tempos × 4 tempos](aulas/11-dois-e-quatro-tempos.html) | Motor com válvulas e motor com janelas e cárter selado lado a lado, fluxo de gases e curvas de torque estimadas |
+| 12 | [Diagnóstico com códigos de falha](aulas/12-diagnostico.html) | Tabela de códigos de falha da ECU da NS200 FI (P0301, P0217, P0335…), filtro, causa, sintomas, o que verificar e 6 casos |
 
 ### Estrutura
 
 - `aulas/comum.js`: medidas do motor (diâmetro, curso, biela, taxa de compressão), 12 modelos prontos e o cartão "Motor" (aulas 1 a 3, 9 a 11).
 - `aulas/lesson.js`: montagem comum das aulas 5 a 11 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
+- `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula.
 - `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
 
 ### Recursos comuns
 
 - **Medidas editáveis**: diâmetro, curso, comprimento da biela e taxa de compressão; cena, textos e gráficos se recalculam. A escolha fica salva no navegador.
-- **Modelos prontos** (Bajaj, Honda, Yamaha), cada um com etiqueta de confiança: *manual* (NS200, do manual desta pasta), *ficha* (fichas técnicas públicas) ou *conferir* (catálogo, ainda não verificado). Confirme no manual da sua moto.
+- **Modelos prontos** (Bajaj, Honda, Yamaha), cada um com etiqueta de confiança: *manual* (NS200, do manual desta pasta), *ficha* (fichas técnicas públicas, conferidas em várias fontes) ou *conferir* (ainda não verificado; hoje nenhum modelo está assim). Confirme no manual da sua moto.
 - **Controles**: pausa, velocidade (0,25×, 0,5×, 1×), atalhos de condição, setas do teclado para trocar de etapa e espaço para pausar.
 - A relação de transmissão editada na aula 8 vale também para as aulas 7 e 10.
 

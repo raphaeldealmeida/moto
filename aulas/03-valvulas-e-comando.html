@@ -125,6 +125,7 @@
 
   <script type="module">
     import { mountQuiz } from './quiz.js';
+    import { mountContexto } from './contexto.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const RAD = Math.PI / 180;
     const E = createEngine();
@@ -617,6 +618,7 @@
     sync(); fillT(); setStep(0); apply({ refit: true });
     setPlaying(true); resize();
     requestAnimationFrame(frame);
+    mountContexto(3, $('side'));
     mountQuiz($('qz'), { id: 'aula3', questions: [
       { q: "A folga de uma válvula está apertada demais, menor que o valor do manual. O que pode acontecer com o motor quente?", opts: [["A válvula pode não fechar por completo, perder compressão e queimar a sede",1],["A válvula abre mais e o motor fica mais forte",0],["Nada, a folga só importa a frio",0]], why: "As peças dilatam com o calor: sem folga suficiente a válvula fica sempre levemente aberta." },
       { q: "Por que o comando gira à metade da velocidade do virabrequim?", opts: [["Cada válvula abre uma vez por ciclo, e o ciclo tem 2 voltas",1],["Para economizar combustível",0],["Porque a corrente é mais fraca",0]], why: "Por isso a coroa do comando tem o dobro dos dentes do pinhão do virabrequim (2:1)." },

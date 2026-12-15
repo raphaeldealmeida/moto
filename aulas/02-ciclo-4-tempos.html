@@ -94,6 +94,7 @@
 
   <script type="module">
     import { mountQuiz } from './quiz.js';
+    import { mountContexto } from './contexto.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const RAD = Math.PI / 180;
     const E = createEngine();
@@ -550,6 +551,7 @@
     sync(); setStep(0); apply({ refit: true });
     setPlaying(true); resize();
     requestAnimationFrame(frame);
+    mountContexto(2, $('side'));
     mountQuiz($('qz'), { id: 'aula2', questions: [
       { q: "Em um motor de 4 tempos, quantas voltas do virabrequim acontecem para cada explosão (cada ciclo completo)?", opts: [["2 voltas (720°)",1],["1 volta (360°)",0],["4 voltas",0]], why: "São 4 cursos do pistão, e cada curso é meia volta." },
       { q: "Qual dos tempos produz o trabalho que move a moto?", opts: [["Explosão (expansão)",1],["Admissão",0],["Escape",0]], why: "Só na expansão os gases empurram o pistão; os outros três tempos consomem energia do volante." },

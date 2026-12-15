@@ -2,6 +2,7 @@
 // leituras, gráficos, peças, teste rápido) a partir de uma descrição da aula.
 import { fmt, createEngine, mountConfig } from './comum.js';
 import { mountQuiz } from './quiz.js';
+import { mountContexto } from './contexto.js';
 export { fmt };
 
 export const mod = (a, m) => ((a % m) + m) % m;
@@ -165,6 +166,7 @@ export function mountLesson(o) {
   }
   $('prev').addEventListener('click', () => setStep(S.step - 1)); $('next').addEventListener('click', () => setStep(S.step + 1));
 
+  mountContexto(o.num, $('side'));
   // teste rápido (várias perguntas, alternativas embaralhadas, pontuação salva)
   if (o.quiz) mountQuiz($('quizBody'), { id: `aula${o.num}`, questions: o.quiz.questions });
 

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aula 12 — Diagnóstico com códigos de falha</title>
+  <link rel="stylesheet" href="aula.css" />
+  <style>
+    body { overflow-y: auto; height: auto; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 18px 16px 60px; display: flex; flex-direction: column; gap: 14px; }
+    h2 { font-size: 19px; margin: 6px 0 0; }
+    p { margin: 4px 0; }
+    #f { width: 100%; font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--mut); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    tbody tr { cursor: pointer; } tbody tr:hover, tbody tr:focus-visible { background: #16233b; outline: none; }
+    tbody tr.sel { background: #0c2a44; }
+    #det h3 { margin: 0 0 6px; font-size: 17px; color: var(--acc2); }
+    #det dt { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-top: 8px; }
+    #det dd { margin: 2px 0 0; }
+    .opts button { text-align: left; }
+    .opts button.right { border-color: var(--ok); background: #0f2e1d; } .opts button.wrong { border-color: var(--bad); background: #3a1414; }
+    .tw { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <header><a href="../index.html">← Simulador</a><a href="index.html">Aulas</a><a href="11-dois-e-quatro-tempos.html">‹ Aula 11</a><h1>Aula 12 · Diagnóstico com códigos de falha</h1></header>
+  <div class="wrap">
+    <div class="card" id="fio-host"></div>
+    <div class="card">
+      <h2>Do sintoma ao código</h2>
+      <p>A ECU da NS200 FI guarda um <b>código de falha</b> (DTC, começa com P) quando um sensor ou atuador sai do normal. O código diz <i>onde olhar</i>; quase nunca diz “troque esta peça”. O roteiro é sempre o mesmo: <b>sintoma → código → conexões e chicote → só então a peça</b>.</p>
+      <p class="src">Lista do material de treinamento Bajaj da NS200 FI ABS (as 71 linhas da tabela estão agrupadas aqui nas famílias mais comuns). Em caso de dúvida, vale o manual do seu modelo.</p>
+    </div>
+    <div class="card">
+      <h2>Tabela de códigos</h2>
+      <input id="f" type="search" placeholder="Filtrar por código, sistema ou nome (ex.: ventoinha, P0301, bobina)" aria-label="Filtrar códigos" />
+      <div class="tw"><table><thead><tr><th>Código</th><th>Sistema</th><th>Significado</th></tr></thead><tbody id="tb">
+    <tr data-t="p0122 / p0123 acelerador sensor de posição da borboleta (tps): circuito baixo / alto curto ao terra ou circuito aberto (p0122); curto à bateria ou à alimentação de 5 v (p0123) marcha lenta afetada, sem corte em desaceleração, dirigibilidade ruim; a ecu estima a carga pelo sensor map conexões e chicote do tps; trocar o tps ou o corpo de borboleta"><td><b>P0122 / P0123</b></td><td>Acelerador</td><td>Sensor de posição da borboleta (TPS): circuito baixo / alto</td></tr>
+    <tr data-t="p0507 marcha lenta rotação de marcha lenta acima do esperado vazamento no coletor de admissão (ar falso) marcha lenta alta vazamento no coletor de admissão"><td><b>P0507</b></td><td>Marcha lenta</td><td>Rotação de marcha lenta acima do esperado</td></tr>
+    <tr data-t="p0506 marcha lenta rotação de marcha lenta abaixo do esperado perda de torque do motor muito alta rotação limitada danos internos: válvula, pistão, virabrequim"><td><b>P0506</b></td><td>Marcha lenta</td><td>Rotação de marcha lenta abaixo do esperado</td></tr>
+    <tr data-t="p0107 / p0108 pressão no coletor sensor map: circuito baixo / alto curto ao terra (p0107); curto à bateria, à alimentação ou circuito aberto (p0108) partida a frio e logo depois afetada; sem adaptação de altitude; injeção em grupo (2 por ciclo) conexões e chicote do tmap; trocar o tmap ou o corpo de borboleta"><td><b>P0107 / P0108</b></td><td>Pressão no coletor</td><td>Sensor MAP: circuito baixo / alto</td></tr>
+    <tr data-t="p0627 / p0628 / p0629 combustível bomba de combustível: circuito aberto / baixo / alto circuito aberto, curto ao terra ou curto à bateria a ecu desliga o estágio de potência: a bomba não funciona e a moto não pega conexões e chicote da bomba; trocar a bomba"><td><b>P0627 / P0628 / P0629</b></td><td>Combustível</td><td>Bomba de combustível: circuito aberto / baixo / alto</td></tr>
+    <tr data-t="p0335 / p0336 ignição sensor de rotação do virabrequim (captador) conexão solta, interferência elétrica, dente quebrado na roda fônica pode falhar de forma irregular, ressincroniza, o motor pode não pegar ou morrer conexões do captador; trocar o captador"><td><b>P0335 / P0336</b></td><td>Ignição</td><td>Sensor de rotação do virabrequim (captador)</td></tr>
+    <tr data-t="p0339 ignição sensor de rotação: sinal intermitente conexão solta, interferência, dente danificado funcionamento irregular e ressincronização; pode morrer conexões do captador; trocar o captador"><td><b>P0339</b></td><td>Ignição</td><td>Sensor de rotação: sinal intermitente</td></tr>
+    <tr data-t="p0351 / p0352 ignição bobina de ignição: circuito de comando circuito aberto ou curto ao terra corte de ignição e injeção; o motor não pega conexões da bobina; trocar a bobina"><td><b>P0351 / P0352</b></td><td>Ignição</td><td>Bobina de ignição: circuito de comando</td></tr>
+    <tr data-t="p0301 ignição falha de ignição (misfire) no cilindro 1 aceleração angular do virabrequim acima do limite trancos ao dirigir e perda de torque circuito de combustível, qualidade da gasolina, circuito de ignição, vela e pressão de compressão"><td><b>P0301</b></td><td>Ignição</td><td>Falha de ignição (misfire) no cilindro 1</td></tr>
+    <tr data-t="p0117 / p0118 arrefecimento sensor de temperatura do líquido: circuito baixo / alto curto ao terra (p0117) ou curto à bateria (p0118) a ecu estima a temperatura; partida afetada; no p0118 a ventoinha fica ligada o tempo todo; consumo pode subir conexões do sensor (cts); trocar o sensor"><td><b>P0117 / P0118</b></td><td>Arrefecimento</td><td>Sensor de temperatura do líquido: circuito baixo / alto</td></tr>
+    <tr data-t="p0217 arrefecimento superaquecimento do motor (modo de emergência) temperatura do líquido muito alta rotação limitada; a 120 °c a ignição e a injeção são cortadas; o código some ao voltar a 110 °c nível do líquido, nível do óleo e funcionamento da ventoinha"><td><b>P0217</b></td><td>Arrefecimento</td><td>Superaquecimento do motor (modo de emergência)</td></tr>
+    <tr data-t="p0130 / p0131 / p0132 escape sonda lambda: circuito do sensor, baixo, alto fios soltos ou em curto; aquecedor encostando no cabo do sensor controle de lambda desativado; dirigibilidade e emissões afetadas conexões da sonda; trocar a sonda"><td><b>P0130 / P0131 / P0132</b></td><td>Escape</td><td>Sonda lambda: circuito do sensor, baixo, alto</td></tr>
+    <tr data-t="p0508 / p0509 / p0511 marcha lenta atuador de ar de marcha lenta (iacv) curto ao terra, curto à bateria ou circuito aberto partida afetada, marcha lenta instável, dificuldade com a moto em andamento lento conexões do iacv; trocar o iacv"><td><b>P0508 / P0509 / P0511</b></td><td>Marcha lenta</td><td>Atuador de ar de marcha lenta (IACV)</td></tr>
+    <tr data-t="p0562 / p0563 elétrica tensão do sistema baixa / alta curto ao terra (p0562); curto à bateria (p0563) tensão alta por muito tempo pode danificar a ecu; bateria descarregada faz o motor falhar ou parar conexões do retificador/regulador (rr); trocar o rr"><td><b>P0562 / P0563</b></td><td>Elétrica</td><td>Tensão do sistema baixa / alta</td></tr>
+    <tr data-t="p0501 / p1512 velocidade sensor de velocidade do veículo circuito aberto a velocidade não aparece no painel conexões do sensor; trocar o sensor"><td><b>P0501 / P1512</b></td><td>Velocidade</td><td>Sensor de velocidade do veículo</td></tr>
+      </tbody></table></div>
+      <p id="vazio" class="src" hidden>Nenhum código encontrado.</p>
+    </div>
+    <div class="card" id="det" aria-live="polite"><em style="color:var(--mut)">Toque numa linha da tabela para ver a causa, os sintomas e o que verificar.</em></div>
+    <div class="card"><h2>Exercício: qual é o código?</h2><div id="qz"></div></div>
+    <div class="card">
+      <h2>Regras de ouro</h2>
+      <p>1. <b>Anote o código e apague só depois de consertar.</b> Se voltar, o defeito continua lá.</p>
+      <p>2. <b>Conexões primeiro.</b> A maioria dos códigos de “circuito” é fio solto, oxidado ou em curto, não sensor queimado.</p>
+      <p>3. <b>Pense no sistema.</b> P0217 é arrefecimento (aula 6), P0507 é ar falso (aula 4), P0301 pode ser vela, gasolina ou compressão (aulas 2 e 4).</p>
+      <p>4. <b>Código de tensão alta</b> (P0563) pode estragar a ECU: não ignore.</p>
+    </div>
+  </div>
+  <script type="module">
+    import { mountQuiz } from './quiz.js';
+    import { mountContexto } from './contexto.js';
+    const C = [["P0122 / P0123", "Acelerador", "Sensor de posição da borboleta (TPS): circuito baixo / alto", "Curto ao terra ou circuito aberto (P0122); curto à bateria ou à alimentação de 5 V (P0123)", "Marcha lenta afetada, sem corte em desaceleração, dirigibilidade ruim; a ECU estima a carga pelo sensor MAP", "Conexões e chicote do TPS; trocar o TPS ou o corpo de borboleta"], ["P0507", "Marcha lenta", "Rotação de marcha lenta acima do esperado", "Vazamento no coletor de admissão (ar falso)", "Marcha lenta alta", "Vazamento no coletor de admissão"], ["P0506", "Marcha lenta", "Rotação de marcha lenta abaixo do esperado", "Perda de torque do motor muito alta", "Rotação limitada", "Danos internos: válvula, pistão, virabrequim"], ["P0107 / P0108", "Pressão no coletor", "Sensor MAP: circuito baixo / alto", "Curto ao terra (P0107); curto à bateria, à alimentação ou circuito aberto (P0108)", "Partida a frio e logo depois afetada; sem adaptação de altitude; injeção em grupo (2 por ciclo)", "Conexões e chicote do TMAP; trocar o TMAP ou o corpo de borboleta"], ["P0627 / P0628 / P0629", "Combustível", "Bomba de combustível: circuito aberto / baixo / alto", "Circuito aberto, curto ao terra ou curto à bateria", "A ECU desliga o estágio de potência: a bomba não funciona e a moto não pega", "Conexões e chicote da bomba; trocar a bomba"], ["P0335 / P0336", "Ignição", "Sensor de rotação do virabrequim (captador)", "Conexão solta, interferência elétrica, dente quebrado na roda fônica", "Pode falhar de forma irregular, ressincroniza, o motor pode não pegar ou morrer", "Conexões do captador; trocar o captador"], ["P0339", "Ignição", "Sensor de rotação: sinal intermitente", "Conexão solta, interferência, dente danificado", "Funcionamento irregular e ressincronização; pode morrer", "Conexões do captador; trocar o captador"], ["P0351 / P0352", "Ignição", "Bobina de ignição: circuito de comando", "Circuito aberto ou curto ao terra", "Corte de ignição e injeção; o motor não pega", "Conexões da bobina; trocar a bobina"], ["P0301", "Ignição", "Falha de ignição (misfire) no cilindro 1", "Aceleração angular do virabrequim acima do limite", "Trancos ao dirigir e perda de torque", "Circuito de combustível, qualidade da gasolina, circuito de ignição, vela e pressão de compressão"], ["P0117 / P0118", "Arrefecimento", "Sensor de temperatura do líquido: circuito baixo / alto", "Curto ao terra (P0117) ou curto à bateria (P0118)", "A ECU estima a temperatura; partida afetada; no P0118 a ventoinha fica ligada o tempo todo; consumo pode subir", "Conexões do sensor (CTS); trocar o sensor"], ["P0217", "Arrefecimento", "Superaquecimento do motor (modo de emergência)", "Temperatura do líquido muito alta", "Rotação limitada; a 120 °C a ignição e a injeção são cortadas; o código some ao voltar a 110 °C", "Nível do líquido, nível do óleo e funcionamento da ventoinha"], ["P0130 / P0131 / P0132", "Escape", "Sonda lambda: circuito do sensor, baixo, alto", "Fios soltos ou em curto; aquecedor encostando no cabo do sensor", "Controle de lambda desativado; dirigibilidade e emissões afetadas", "Conexões da sonda; trocar a sonda"], ["P0508 / P0509 / P0511", "Marcha lenta", "Atuador de ar de marcha lenta (IACV)", "Curto ao terra, curto à bateria ou circuito aberto", "Partida afetada, marcha lenta instável, dificuldade com a moto em andamento lento", "Conexões do IACV; trocar o IACV"], ["P0562 / P0563", "Elétrica", "Tensão do sistema baixa / alta", "Curto ao terra (P0562); curto à bateria (P0563)", "Tensão alta por muito tempo pode danificar a ECU; bateria descarregada faz o motor falhar ou parar", "Conexões do retificador/regulador (RR); trocar o RR"], ["P0501 / P1512", "Velocidade", "Sensor de velocidade do veículo", "Circuito aberto", "A velocidade não aparece no painel", "Conexões do sensor; trocar o sensor"]], CASES = [["A moto morre no meio do trânsito e não pega mais. A luz de injeção acende. Você mede e vê que o motor gira normalmente no motor de partida, mas não há centelha nem injeção. Qual código é o mais provável?", "P0351 / P0352", ["P0351 / P0352", "P0501 / P1512", "P0562 / P0563"], "Sem ignição nem injeção, com o motor de partida bom, aponta para a bobina (a ECU corta as duas quando o circuito da bobina falha). Cheque a conexão da bobina antes de trocar."], ["Depois de uma subida em dia quente a moto perdeu força e o giro ficou limitado. O painel mostra aviso de temperatura. Qual código a ECU registrou?", "P0217", ["P0217", "P0301", "P0507"], "É o modo de emergência por superaquecimento: giro limitado e, a 120 °C, corte de ignição e injeção. Veja o nível do líquido, o do óleo e se a ventoinha liga."], ["A ventoinha do radiador não desliga mais, mesmo com o motor frio e o ponteiro de temperatura em ordem. Qual código combina?", "P0117 / P0118", ["P0117 / P0118", "P0627 / P0628 / P0629", "P0335 / P0336"], "No P0118 (curto à bateria no sensor), a ECU não confia na leitura e deixa a ventoinha ligada. Verifique a conexão e troque o sensor se for o caso."], ["A moto não pega e você não ouve a bomba de combustível ligar ao girar a chave. Qual grupo de códigos você consulta primeiro?", "P0627 / P0628 / P0629", ["P0627 / P0628 / P0629", "P0122 / P0123", "P0130 / P0131 / P0132"], "Esses códigos desligam a alimentação da bomba. Cheque a conexão e o chicote antes de trocá-la."], ["Em marcha lenta a rotação fica mais alta do que deveria, e você achou um tubo do coletor mal encaixado. Qual código se alinha com isso?", "P0507", ["P0507", "P0506", "P0301"], "Ar falso no coletor dá rotação acima do esperado (P0507). O contrário (P0506) é perda de torque do motor."], ["A moto dá trancos e perde força, mas liga. O código é de falha de ignição no cilindro 1. Qual é a ordem mais sensata de verificação?", "P0301", ["P0301", "P0108", "P0562 / P0563"], "O manual lista combustível (qualidade e circuito), ignição (vela e bobina) e compressão, nessa linha. Comece pelo mais barato: gasolina e vela."]];
+    const tb = document.getElementById('tb'), det = document.getElementById('det');
+    const rows = [...tb.querySelectorAll('tr')];
+    rows.forEach((r, i) => {
+      r.tabIndex = 0;
+      const show = () => {
+        rows.forEach(x => x.classList.remove('sel')); r.classList.add('sel');
+        const c = C[i];
+        det.innerHTML = `<h3>${c[0]} · ${c[2]}</h3><dl style="margin:0"><dt>Causa</dt><dd>${c[3]}</dd><dt>Sintomas</dt><dd>${c[4]}</dd><dt>O que verificar</dt><dd>${c[5]}</dd></dl>`;
+      };
+      r.addEventListener('click', show);
+      r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(); } });
+    });
+    document.getElementById('f').addEventListener('input', e => {
+      const q = e.target.value.trim().toLowerCase(); let n = 0;
+      rows.forEach(r => { const ok = !q || r.dataset.t.includes(q); r.hidden = !ok; if (ok) n++; });
+      document.getElementById('vazio').hidden = n > 0;
+    });
+    mountQuiz(document.getElementById('qz'), { id: 'aula12', questions: CASES.map(([q, ok, opts, why]) => ({ q, opts: opts.map(o => [o, o === ok ? 1 : 0]), why })) });
+    const host = document.getElementById('fio-host'); mountContexto(12, host); const fio = host.querySelector('#fio'); if (fio) { host.replaceWith(fio); } else host.remove();
+  </script>
+</body>
+</html>

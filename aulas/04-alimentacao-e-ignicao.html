@@ -131,6 +131,7 @@
 
   <script type="module">
     import { mountQuiz } from './quiz.js';
+    import { mountContexto } from './contexto.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
     const E = createEngine();
     let BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC;
@@ -508,6 +509,7 @@
     sync(); build(); fillInputs(); M = model(); setStep(0); apply();
     setPlaying(true);
     requestAnimationFrame(frame);
+    mountContexto(4, $('side'));
     mountQuiz($('qz'), { id: 'aula4', questions: [
       { q: "Entrou ar falso no coletor, e a sonda lambda está funcionando em malha fechada com o motor quente. O que a ECU faz?", opts: [["Aumenta o pulso do injetor para trazer a mistura de volta perto de λ = 1",1],["Nada: ela não percebe a mistura mais pobre",0],["Desliga o motor imediatamente",0]], why: "A sonda vê a sobra de oxigênio e a ECU compensa dentro de um limite; se o vazamento for grande, aparece um código como P0507." },
       { q: "O que a ECU controla no injetor para dosar o combustível?", opts: [["Por quanto tempo ele fica aberto (o pulso)",1],["A pressão do combustível, em cada ciclo",0],["A temperatura do bico",0]], why: "A bomba mantém a pressão; mais tempo aberto significa mais combustível." },

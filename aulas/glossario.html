@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glossário do motor</title>
+  <link rel="stylesheet" href="aula.css" />
+  <style>
+    body { overflow-y: auto; height: auto; }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 18px 16px 60px; }
+    #f { width: 100%; font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; margin: 10px 0 14px; }
+    .g { border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .g h3 { margin: 0; font-size: 16px; color: var(--acc2); }
+    .g p { margin: 3px 0 0; }
+    .g a { color: var(--acc); font-size: 12.5px; text-decoration: none; margin-left: 4px; }
+  </style>
+</head>
+<body>
+  <header><a href="../index.html">← Simulador</a><a href="index.html">Aulas</a><h1>Glossário</h1></header>
+  <div class="wrap">
+    <p style="color:var(--mut)">Os termos que aparecem nas aulas, em ordem alfabética. Digite para filtrar.</p>
+    <input id="f" type="search" placeholder="Buscar termo (ex.: lambda, dwell, cSt)" aria-label="Buscar termo" />
+    <div class="g" data-t="20w50 óleo que se comporta como 20w a frio (w de winter) e como sae 50 na temperatura de trabalho."><h3>20W50</h3><p>Óleo que se comporta como 20W a frio (W de winter) e como SAE 50 na temperatura de trabalho. <a href="05-lubrificacao.html">Aula 5</a></p></div>
+    <div class="g" data-t="avanço de ignição quantos graus antes do pms a centelha salta. a queima leva tempo, então a faísca vem antes."><h3>Avanço de ignição</h3><p>Quantos graus antes do PMS a centelha salta. A queima leva tempo, então a faísca vem antes. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="biela e manivela a biela liga o pistão ao pino da manivela do virabrequim. o curso é o dobro do raio da manivela."><h3>Biela e manivela</h3><p>A biela liga o pistão ao pino da manivela do virabrequim. O curso é o dobro do raio da manivela. <a href="01-cilindro-e-pistao.html">Aula 1</a></p></div>
+    <div class="g" data-t="ciclo de 4 tempos admissão, compressão, explosão e escape: 720° do virabrequim (2 voltas) por explosão."><h3>Ciclo de 4 tempos</h3><p>Admissão, compressão, explosão e escape: 720° do virabrequim (2 voltas) por explosão. <a href="02-ciclo-4-tempos.html">Aula 2</a></p></div>
+    <div class="g" data-t="cilindrada volume varrido pelo pistão, em cm³ (cc): π/4 × diâmetro² × curso, vezes o número de cilindros."><h3>Cilindrada</h3><p>Volume varrido pelo pistão, em cm³ (cc): π/4 × diâmetro² × curso, vezes o número de cilindros. <a href="01-cilindro-e-pistao.html">Aula 1</a></p></div>
+    <div class="g" data-t="cruzamento (overlap) intervalo em que as válvulas de admissão e escape estão abertas ao mesmo tempo."><h3>Cruzamento (overlap)</h3><p>Intervalo em que as válvulas de admissão e escape estão abertas ao mesmo tempo. <a href="03-valvulas-e-comando.html">Aula 3</a></p></div>
+    <div class="g" data-t="cst (viscosidade) centistokes: medida de quão grosso é o óleo. a frio é muito mais alta que a quente."><h3>cSt (viscosidade)</h3><p>Centistokes: medida de quão grosso é o óleo. A frio é muito mais alta que a quente. <a href="05-lubrificacao.html">Aula 5</a></p></div>
+    <div class="g" data-t="curso e diâmetro curso: distância que o pistão percorre (pms ao pmi). diâmetro: largura do cilindro. juntos definem a cilindrada."><h3>Curso e diâmetro</h3><p>Curso: distância que o pistão percorre (PMS ao PMI). Diâmetro: largura do cilindro. Juntos definem a cilindrada. <a href="01-cilindro-e-pistao.html">Aula 1</a></p></div>
+    <div class="g" data-t="cárter reservatório de óleo na parte de baixo do motor."><h3>Cárter</h3><p>Reservatório de óleo na parte de baixo do motor. <a href="05-lubrificacao.html">Aula 5</a></p></div>
+    <div class="g" data-t="dtc / código p código de falha da ecu, como p0301 (falha de ignição no cilindro 1)."><h3>DTC / código P</h3><p>Código de falha da ECU, como P0301 (falha de ignição no cilindro 1). <a href="12-diagnostico.html">Aula 12</a></p></div>
+    <div class="g" data-t="dwell tempo em que a bobina de ignição fica carregando antes da centelha."><h3>Dwell</h3><p>Tempo em que a bobina de ignição fica carregando antes da centelha. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="ecu unidade de controle eletrônico: lê os sensores e comanda injetor, bobina, ventoinha e bomba."><h3>ECU</h3><p>Unidade de controle eletrônico: lê os sensores e comanda injetor, bobina, ventoinha e bomba. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="embreagem conjunto de discos que liga e desliga o motor da transmissão, controlado pela manete."><h3>Embreagem</h3><p>Conjunto de discos que liga e desliga o motor da transmissão, controlado pela manete. <a href="07-embreagem-e-cambio.html">Aula 7</a></p></div>
+    <div class="g" data-t="folga de válvula espaço entre balancim e válvula (ns200: 0,05 mm adm. e 0,08 mm esc., a frio). compensa a dilatação do calor."><h3>Folga de válvula</h3><p>Espaço entre balancim e válvula (NS200: 0,05 mm adm. e 0,08 mm esc., a frio). Compensa a dilatação do calor. <a href="03-valvulas-e-comando.html">Aula 3</a></p></div>
+    <div class="g" data-t="irregularidade quanto o torque oscila durante o ciclo. menos cilindros e explosões desiguais dão valor maior."><h3>Irregularidade</h3><p>Quanto o torque oscila durante o ciclo. Menos cilindros e explosões desiguais dão valor maior. <a href="09-configuracoes-de-cilindros.html">Aula 9</a></p></div>
+    <div class="g" data-t="lavagem (2t) entrada da mistura nova empurrando os gases queimados para fora, no motor de 2 tempos."><h3>Lavagem (2T)</h3><p>Entrada da mistura nova empurrando os gases queimados para fora, no motor de 2 tempos. <a href="11-dois-e-quatro-tempos.html">Aula 11</a></p></div>
+    <div class="g" data-t="malha fechada a ecu usa a sonda lambda para corrigir o pulso do injetor e manter λ perto de 1. malha aberta: segue só o mapa."><h3>Malha fechada</h3><p>A ECU usa a sonda lambda para corrigir o pulso do injetor e manter λ perto de 1. Malha aberta: segue só o mapa. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="map / tmap sensor de pressão (e temperatura) no coletor de admissão. a ecu estima a carga do motor por ele."><h3>MAP / TMAP</h3><p>Sensor de pressão (e temperatura) no coletor de admissão. A ECU estima a carga do motor por ele. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="pms / pmi ponto morto superior / inferior: os dois extremos do curso do pistão, onde ele para por um instante e inverte o sentido."><h3>PMS / PMI</h3><p>Ponto morto superior / inferior: os dois extremos do curso do pistão, onde ele para por um instante e inverte o sentido. <a href="01-cilindro-e-pistao.html">Aula 1</a></p></div>
+    <div class="g" data-t="pulso do injetor tempo, em milissegundos, que o injetor fica aberto. mais tempo, mais combustível."><h3>Pulso do injetor</h3><p>Tempo, em milissegundos, que o injetor fica aberto. Mais tempo, mais combustível. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="relação de transmissão voltas da entrada por volta da saída (dentes da movida ÷ dentes da motora). maior relação: mais força, menos velocidade."><h3>Relação de transmissão</h3><p>Voltas da entrada por volta da saída (dentes da movida ÷ dentes da motora). Maior relação: mais força, menos velocidade. <a href="07-embreagem-e-cambio.html">Aula 7</a></p></div>
+    <div class="g" data-t="relação final coroa ÷ pinhão, entre o câmbio e a roda (por exemplo, 40 ÷ 14 ≈ 2,86)."><h3>Relação final</h3><p>Coroa ÷ pinhão, entre o câmbio e a roda (por exemplo, 40 ÷ 14 ≈ 2,86). <a href="08-transmissao-final.html">Aula 8</a></p></div>
+    <div class="g" data-t="sohc comando de válvulas simples no cabeçote; na ns200 ele gira à metade da rotação do virabrequim (2:1)."><h3>SOHC</h3><p>Comando de válvulas simples no cabeçote; na NS200 ele gira à metade da rotação do virabrequim (2:1). <a href="03-valvulas-e-comando.html">Aula 3</a></p></div>
+    <div class="g" data-t="taxa de compressão razão entre o volume com o pistão no pmi e no pms. quanto maior, mais a mistura é comprimida antes da centelha."><h3>Taxa de compressão</h3><p>Razão entre o volume com o pistão no PMI e no PMS. Quanto maior, mais a mistura é comprimida antes da centelha. <a href="01-cilindro-e-pistao.html">Aula 1</a></p></div>
+    <div class="g" data-t="tempos de válvula (adm/esc) abertura e fechamento das válvulas, em graus em relação aos pontos mortos (na ns200: admissão 0° e 30°; escape 35° e 0°)."><h3>Tempos de válvula (ADM/ESC)</h3><p>Abertura e fechamento das válvulas, em graus em relação aos pontos mortos (na NS200: admissão 0° e 30°; escape 35° e 0°). <a href="03-valvulas-e-comando.html">Aula 3</a></p></div>
+    <div class="g" data-t="termostato válvula que só abre o caminho do radiador quando o líquido esquenta (ns200: abre perto de 88 °c)."><h3>Termostato</h3><p>Válvula que só abre o caminho do radiador quando o líquido esquenta (NS200: abre perto de 88 °C). <a href="06-arrefecimento.html">Aula 6</a></p></div>
+    <div class="g" data-t="torque e potência torque é a força de giro (n·m); potência é torque × rotação (kw ou cv). um motor pode ter muito torque sem muita potência."><h3>Torque e potência</h3><p>Torque é a força de giro (N·m); potência é torque × rotação (kW ou cv). Um motor pode ter muito torque sem muita potência. <a href="10-potencia-e-torque.html">Aula 10</a></p></div>
+    <div class="g" data-t="tps sensor de posição da borboleta: diz a abertura do acelerador."><h3>TPS</h3><p>Sensor de posição da borboleta: diz a abertura do acelerador. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <div class="g" data-t="transmissão primária par de engrenagens entre o virabrequim e a embreagem (3,273:1 na ns200)."><h3>Transmissão primária</h3><p>Par de engrenagens entre o virabrequim e a embreagem (3,273:1 na NS200). <a href="07-embreagem-e-cambio.html">Aula 7</a></p></div>
+    <div class="g" data-t="válvula de alívio abre quando a pressão do óleo passa do limite e devolve o excesso ao cárter."><h3>Válvula de alívio</h3><p>Abre quando a pressão do óleo passa do limite e devolve o excesso ao cárter. <a href="05-lubrificacao.html">Aula 5</a></p></div>
+    <div class="g" data-t="λ (lambda) relação ar/combustível dividida pela ideal (≈ 14,7:1 na gasolina). λ = 1 é mistura ideal; < 1 rica; > 1 pobre."><h3>λ (lambda)</h3><p>Relação ar/combustível dividida pela ideal (≈ 14,7:1 na gasolina). λ = 1 é mistura ideal; < 1 rica; > 1 pobre. <a href="04-alimentacao-e-ignicao.html">Aula 4</a></p></div>
+    <p id="vazio" class="src" hidden>Nenhum termo encontrado.</p>
+  </div>
+  <script>
+    const f = document.getElementById('f'), gs = [...document.querySelectorAll('.g')];
+    f.addEventListener('input', () => {
+      const q = f.value.trim().toLowerCase(); let n = 0;
+      gs.forEach(g => { const ok = !q || g.dataset.t.includes(q); g.hidden = !ok; if (ok) n++; });
+      document.getElementById('vazio').hidden = n > 0;
+    });
+  </script>
+</body>
+</html>

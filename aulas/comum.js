@@ -2,16 +2,16 @@
 // conf: manual = manual de serviço desta pasta · ficha = fichas técnicas públicas · conferir = ainda não conferido.
 export const PRESETS = [
   { id: 'ns200', brand: 'Bajaj', name: 'Dominar NS200 / Pulsar NS200', bore: 72.0, stroke: 49.0, cr: 11.0, rod: 110, conf: 'manual' },
-  { id: 'p150', brand: 'Bajaj', name: 'Pulsar 150', bore: 57.0, stroke: 58.6, cr: 9.8, conf: 'conferir' },
+  { id: 'p150', brand: 'Bajaj', name: 'Pulsar 150', bore: 56.0, stroke: 60.7, cr: 9.8, conf: 'ficha' },
   { id: 'ns160', brand: 'Bajaj', name: 'Pulsar NS160', bore: 58.0, stroke: 60.7, cr: 9.8, conf: 'ficha' },
-  { id: 'p220', brand: 'Bajaj', name: 'Pulsar 220F', bore: 67.0, stroke: 62.4, cr: 9.5, conf: 'conferir' },
+  { id: 'p220', brand: 'Bajaj', name: 'Pulsar 220F', bore: 67.0, stroke: 62.4, cr: 9.5, conf: 'ficha' },
   { id: 'd400', brand: 'Bajaj', name: 'Dominar 400', bore: 89.0, stroke: 60.4, cr: 12.0, conf: 'ficha' },
-  { id: 'cg125', brand: 'Honda', name: 'CG 125', bore: 52.4, stroke: 57.8, cr: 9.0, conf: 'conferir' },
-  { id: 'pop110', brand: 'Honda', name: 'Pop 110i / Biz 110i', bore: 50.0, stroke: 55.6, cr: 9.3, conf: 'conferir' },
+  { id: 'cg125', brand: 'Honda', name: 'CG 125', bore: 52.4, stroke: 57.8, cr: 9.0, conf: 'ficha' },
+  { id: 'pop110', brand: 'Honda', name: 'Pop 110i / Biz 110i', bore: 50.0, stroke: 55.6, cr: 9.3, conf: 'ficha' },
   { id: 'cg160', brand: 'Honda', name: 'CG 160 Fan / Titan', bore: 57.3, stroke: 63.0, cr: 9.5, conf: 'ficha' },
-  { id: 'cbr250', brand: 'Honda', name: 'CBR 250R', bore: 76.0, stroke: 55.0, cr: 10.7, conf: 'conferir' },
+  { id: 'cbr250', brand: 'Honda', name: 'CBR 250R', bore: 76.0, stroke: 55.0, cr: 10.7, conf: 'ficha' },
   { id: 'ybr125', brand: 'Yamaha', name: 'YBR 125 / Factor 125', bore: 54.0, stroke: 54.0, cr: 10.0, conf: 'ficha' },
-  { id: 'mt15', brand: 'Yamaha', name: 'MT-15 / R15', bore: 58.0, stroke: 58.7, cr: 11.6, conf: 'conferir' },
+  { id: 'mt15', brand: 'Yamaha', name: 'MT-15 / R15', bore: 58.0, stroke: 58.7, cr: 11.6, conf: 'ficha' },
   { id: 'fazer250', brand: 'Yamaha', name: 'Fazer 250 (YS 250)', bore: 74.0, stroke: 58.0, cr: 9.8, conf: 'ficha' }
 ];
 PRESETS.forEach(p => { if (p.rod == null) p.rod = Math.round(p.stroke * 2); });
