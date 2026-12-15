@@ -142,7 +142,9 @@ const CASOS = [
   { pag: '15-freios-e-abs', obs: 'pânico no seco a 60 km/h: parada total ~ 17 m + ~ 17 m de reação', set: { v0: 60, lever: 100 }, tiles: { 'Desaceleração': [8.6, 0.3], 'Distância total (reação + freio)': [33, 2] } },
   { pag: '15-freios-e-abs', obs: 'sem ABS no molhado: roda trava e a distância aumenta', set: { v0: 60, lever: 100, abs: false, surf: 'molhado' }, texto: { '#stat': /Roda travada/ } },
   { pag: '16-suspensao', obs: 'padrão: piloto de 75 kg, sag de 31% na frente e 29% atrás', tiles: { 'Sag dianteiro': [41, 1.5], 'Sag traseiro': [35, 1.5], 'Mergulho na frenagem': [23, 1.5], 'Trail (parado → frenando)': [111, 3] } },
-  { pag: '16-suspensao', obs: 'mole demais, lomba de 90 mm: bate no fim do curso', set: { notch: 1, clicks: 1, h: 100 }, texto: { '#stat': /Bateu no fim/ } },
+  { pag: '16-suspensao', obs: 'lomba baixa e devagar: traseira chega 245 ms depois e nenhum pneu fica sem carga', set: { v: 20, h: 40 }, tiles: { 'Atraso frente → trás': [245, 2] }, tilesMax: { 'Pneu sem carga (D / T)': 0 } },
+  { pag: '16-suspensao', obs: 'freando na lomba: a roda de trás, aliviada, sai do chão', set: { brk: true, v: 30, h: 60 }, texto: { '#stat': /de trás sai|a de trás saem/ } },
+  { pag: '16-suspensao', obs: 'mole demais, lomba de 100 mm a 60 km/h: bate no fim do curso', set: { notch: 1, clicks: 1, h: 100, v: 60 }, texto: { '#stat': /Bateu no fim/ } },
   { pag: '10-potencia-e-torque', obs: 'manual: 18,6 N·m a 8.000 rpm', set: { rpm: 8000 }, tiles: { 'Torque': [18.6, 0.05] } },
   { pag: '10-potencia-e-torque', obs: 'manual: 24 cv a 9.750 rpm', set: { rpm: 9750 }, tiles: { 'Potência': [24, 0.4] } },
   { pag: '10-potencia-e-torque', obs: 'velocidade máxima e 0–100 plausíveis', tilesMin: { 'Vel. máx. estimada': 110 }, tilesMax: { 'Vel. máx. estimada': 170 } }

@@ -18,11 +18,12 @@ import { corte, mola, parafuso, cota } from './desenho.js';
 // óleo, retentor e guarda-pó do garfo trocados juntos a cada 30.000 km; torques da mesa superior/inferior 1,4–1,6 / 1,8–2,2 kgf·m;
 // o manual do ABS proíbe alterar o curso da suspensão. Curso de 130 mm (diant.) e 120 mm (tras.): ficha do manual antigo (garfo convencional).
 // ---- Estimativas: massa (158 kg em ordem de marcha + piloto), massa não suspensa (25 kg), taxa das molas, amortecimento, pré-carga por muesca,
-// altura do centro de gravidade (0,62 m), caster (26°) e offset da mesa (30 mm), forma da lomba, faixa de sag recomendada (25–35%).
+// altura do centro de gravidade (0,62 m), caster (26°) e offset da mesa (30 mm), forma da lomba, faixa de sag recomendada (25–35%),
+// raio de giração em arfagem, massas não suspensas por eixo e rigidez dos pneus.
 const G = 9.81, MK = 158, MUN = 25, L = 1.363, H = 0.62, TF = 130, TR = 120;
 const KF = 28000, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.03;
 const KMH = 1 / 3.6;
-const DT = 0.0005, TT = 1.2, NS = 240;
+const TT = 1.2, NS = 240;
 
 function params(S) {
   const mt = MK + S.rider + (S.pax ? PAS : 0), sh = S.pax ? 0.46 : 0.5;
@@ -33,33 +34,55 @@ function params(S) {
   return { mt, Wf, Wr, pre, msF, msR, sagF, sagR, zF, zR, fF: Math.sqrt(KF / msF) / 2 / Math.PI, fR: Math.sqrt(KR / msR) / 2 / Math.PI };
 }
 
+// ---- Lomba: modelo de meia-moto (plano lateral). O corpo suspenso sobe e arfa (gira) em torno do CG; cada roda tem massa
+// própria e um pneu que é mola e pode sair do chão. A lomba chega primeiro na roda da frente e, entre-eixos ÷ velocidade
+// depois, na de trás. Freando, o peso já está na frente antes da lomba: o garfo começa afundado e o pneu traseiro, aliviado.
+const MUF = 11, MUR = 14;                     // massa não suspensa: frente / trás (kg, estimado; soma 25)
+const KTF = 160000, KTR = 190000;             // rigidez dos pneus (N/m, estimado)
+const RG = 0.5;                               // raio de giração do corpo em arfagem (m, estimado: ~52 kg·m² com o piloto)
+const LB = 1.5;                               // comprimento da lomba (m): lombada tipo A do CONTRAN (até 8 cm de altura, 1,5 m)
+const SUB = 10;                               // passos de integração por amostra (NS + 1 amostras em TT)
 const cache = {};
-function simAxle(k, ms, zr, sag, trav, h, T) {
-  const key = [k, ms, zr, sag, trav, h, T].join('|');
+function simMoto(S, P, dF) {
+  const key = [S.v, S.h, S.rider, S.pax, S.notch, S.clicks, dF.toFixed(1)].join('|');
   if (cache[key]) return cache[key];
-  const cr = zr * 2 * Math.sqrt(k * ms), cc = 0.55 * cr;
-  let y = 0, v = 0, t = 0, mx = 0, comp = 0, bot = false, settle = 0, peakW = 0;
-  const ys = [], ws = [], ds = [];
-  const wf = t => (t >= 0 && t <= T ? h * Math.pow(Math.sin(Math.PI * t / T), 2) : 0);
-  let w0 = 0;
-  for (let i = 0; i <= TT / DT; i++) {
-    t = i * DT; const w = wf(t), wv = (wf(t + 1e-4) - w) / 1e-4;
-    const d = w - y, dv = wv - v, total = sag + d * 1000;
-    let F = k * d + (dv > 0 ? cc : cr) * dv;
-    if (total > trav) { F += KSTOP * (total - trav) / 1000; bot = true; }
-    if (total < 0) F += KSTOP * total / 1000;
-    v += F / ms * DT; y += v * DT;
-    mx = Math.max(mx, y * 1000); comp = Math.max(comp, total);
-    if (Math.abs(y) * 1000 > 2 && t > T) settle = t;
-    if (i % 5 === 0) { ys.push(y * 1000); ws.push(w * 1000); ds.push(total); }
+  const vel = S.v * KMH, T = LB / vel, h = S.h / 1000, dl = L / vel;  // tempo sobre a lomba; atraso frente → trás
+  const ms = P.mt - MUN, b = (S.pax ? 0.46 : 0.5) * L, a = L - b, Iy = ms * RG * RG;
+  const eixo = (k, msA, z, sag0, trav, Ft0, kt, mu) => ({ k, cr: z * 2 * Math.sqrt(k * msA), sag0, trav, Ft0, kt, mu, ct: 2 * 0.04 * Math.sqrt(kt * mu),
+    ys: [], ws: [], us: [], ds: [], mx: 0, comp: 0, bot: false, fmin: Infinity, ar: 0, salto: 0 });
+  const A = [eixo(KF, P.msF, P.zF, P.sagF + dF / KF * 1000, TF, P.Wf + dF, KTF, MUF),
+             eixo(KR, P.msR, P.zR, Math.max(0, P.sagR - dF / KR * 1000), TR, Math.max(1, P.Wr - dF), KTR, MUR)];
+  const lomba = t => (t >= 0 && t <= T ? h * Math.sin(Math.PI * t / T) ** 2 : 0);
+  let zb = 0, vb = 0, th = 0, wt = 0;                                  // corpo: subida no CG e arfagem (rad, nariz para cima +)
+  const u = [0, 0], vu = [0, 0];                                       // rodas: deslocamento vertical
+  const ths = []; let thx = 0;
+  const n = NS * SUB, dt = TT / n;
+  for (let i = 0; i <= n; i++) {
+    const t = i * dt, w = [lomba(t), lomba(t - dl)], wv = [(lomba(t + 1e-4) - w[0]) / 1e-4, (lomba(t - dl + 1e-4) - w[1]) / 1e-4];
+    const lev = [a, -b], Fs = [0, 0], Ft = [0, 0];
+    for (let j = 0; j < 2; j++) {
+      const E = A[j], z = zb + lev[j] * th, vz = vb + lev[j] * wt;
+      const x = u[j] - z, dx = vu[j] - vz, C = E.sag0 + x * 1000;          // compressão total da suspensão (mm)
+      let F = E.k * x + (dx > 0 ? 0.55 * E.cr : E.cr) * dx;               // compressão amortece menos que o retorno
+      if (C > E.trav) { F += KSTOP * (C - E.trav) / 1000; E.bot = true; }
+      if (C < 0) F += KSTOP * C / 1000;                                  // fim do curso de extensão
+      const Ftot = Math.max(0, E.Ft0 + E.kt * (w[j] - u[j]) - E.ct * (vu[j] - wv[j]));   // pneu só empurra: 0 = roda no ar
+      Fs[j] = F; Ft[j] = Ftot - E.Ft0;
+      E.mx = Math.max(E.mx, z * 1000); E.comp = Math.max(E.comp, C);
+      if (t > 0.01) { E.fmin = Math.min(E.fmin, Ftot); if (Ftot <= 0) E.ar += dt; E.salto = Math.max(E.salto, (u[j] - w[j]) * 1000 - E.Ft0 / E.kt * 1000); }
+      if (i % SUB === 0) { E.ys.push(z * 1000); E.ws.push(w[j] * 1000); E.us.push(u[j] * 1000); E.ds.push(C); }
+    }
+    vb += (Fs[0] + Fs[1]) / ms * dt; wt += (a * Fs[0] - b * Fs[1]) / Iy * dt;
+    for (let j = 0; j < 2; j++) { vu[j] += (Ft[j] - Fs[j]) / A[j].mu * dt; u[j] += vu[j] * dt; }
+    zb += vb * dt; th += wt * dt;
+    thx = Math.max(thx, Math.abs(th));
+    if (i % SUB === 0) ths.push(th * 180 / Math.PI);
   }
-  return (cache[key] = { ys, ws, ds, mx, comp, bot, settle, cr, cc });
+  return (cache[key] = { f: A[0], r: A[1], ths, thx: thx * 180 / Math.PI, dl, T });
 }
 
 function model(S) {
-  const P = params(S), T = 1 / (S.v * KMH);        // lomba de 1 m de comprimento
-  const h = S.h / 1000;
-  const f = simAxle(KF, P.msF, P.zF, P.sagF, TF, h, T), r = simAxle(KR, P.msR, P.zR, P.sagR, TR, h, T);
+  const P = params(S);
   // frenagem (aula 15): transferência de peso
   const a = S.a, dF = P.mt * a * H / L, dive = dF / KF * 1000, rise = dF / KR * 1000;
   const lift = P.mt * G * (1 - (S.pax ? 0.46 : 0.5)) * L / H / P.mt;       // desacel. em que a traseira sai do chão
@@ -67,7 +90,8 @@ function model(S) {
   const eps = S.caster, rake = eps - pitch;
   const trail = (RW * Math.sin(eps / 57.2958) - OFFS) / Math.cos(eps / 57.2958) * 1000;
   const trail2 = (RW * Math.sin(rake / 57.2958) - OFFS) / Math.cos(rake / 57.2958) * 1000;
-  return { P, f, r, T, dF, dive, rise, lift, pitch, rake, trail, trail2, totD: P.sagF + dive };
+  const sim = simMoto(S, P, S.brk ? dF : 0);
+  return { P, f: sim.f, r: sim.r, ths: sim.ths, thx: sim.thx, dl: sim.dl, T: sim.T, dF, dive, rise, lift, pitch, rake, trail, trail2, totD: P.sagF + dive };
 }
 
 // ---- Desenho técnico (prancha): moto de perfil em escala (1 mm = 0,26 px), virada para a esquerda, e corte da perna do garfo.
@@ -254,23 +278,23 @@ function cena(S) {
 
 let frkCas = null, frkG = null;
 function quadro(S, M, svg, $, i, play) {
-  const P = M.P, frear = !play && S.step === 4;
-  const ax = (a, sag, trav, yb) => {                                   // deslocamentos (mm) de um eixo
-    const y = play ? a.ys[i] : yb, w = play ? a.ws[i] : 0, tot = play ? a.ds[i] : Math.max(0, sag - yb);
-    return { y, w, tot, bot: tot >= trav };
+  const P = M.P, frear = play ? !!S.brk : S.step === 4;
+  const ax = (a, sag, trav, yb) => {                                   // deslocamentos (mm) de um eixo: corpo, lomba, roda
+    const y = play ? a.ys[i] + yb : yb, w = play ? a.ws[i] : 0, uw = play ? a.us[i] : 0, tot = play ? a.ds[i] : Math.max(0, sag - yb);
+    return { y, w, u: uw, tot, bot: tot >= trav, ar: play && uw - w > 5 };
   };
   const F = ax(M.f, P.sagF, TF, frear ? -M.dive : 0), R = ax(M.r, P.sagR, TR, frear ? M.rise : 0);
   const B = corpo(F.y - (P.sagF - SAG0F), R.y - (P.sagR - SAG0R));
   svg.querySelectorAll('.sus').forEach(g => g.setAttribute('transform', B.str));
   // garfo (refeito quando o caster muda)
   if (frkCas !== S.caster) { frkCas = S.caster; frkG = garfo(S.caster); $('frkIn').innerHTML = frkG.inn; $('frkOut').innerHTML = frkG.out; }
-  const e = frkG.e, A1 = B.T(frkG.axle0), wy = YAF - F.w * DS, d = (A1[1] - wy) / Math.cos(e), Wf = [A1[0] + d * Math.sin(e), wy];
+  const e = frkG.e, A1 = B.T(frkG.axle0), wy = YAF - F.u * DS, d = (A1[1] - wy) / Math.cos(e), Wf = [A1[0] + d * Math.sin(e), wy];
   const rotG = `translate(${f1(HC[0])} ${f1(HC[1])}) rotate(${S.caster})`;
   $('frkOut').setAttribute('transform', `${B.str} ${rotG}`);
   $('frkIn').setAttribute('transform', `translate(${(Wf[0] - frkG.axle0[0]).toFixed(2)} ${(Wf[1] - frkG.axle0[1]).toFixed(2)}) ${rotG}`);
   $('whf').setAttribute('transform', `translate(${f1(Wf[0])} ${f1(Wf[1])})`);
   // traseira: balança gira no pivô; amortecedor entre o quadro e a orelha da balança
-  const Pa = B.T(PV0), wyr = YAR - R.w * DS, dx = Math.sqrt(Math.max(1, LS * LS - (wyr - Pa[1]) ** 2)), Wr = [Pa[0] + dx, wyr], al = Math.atan2(wyr - Pa[1], dx);
+  const Pa = B.T(PV0), wyr = YAR - R.u * DS, dx = Math.sqrt(Math.max(1, LS * LS - (wyr - Pa[1]) ** 2)), Wr = [Pa[0] + dx, wyr], al = Math.atan2(wyr - Pa[1], dx);
   $('whr').setAttribute('transform', `translate(${f1(Wr[0])} ${f1(Wr[1])})`);
   $('bal').setAttribute('transform', `translate(${f1(Pa[0])} ${f1(Pa[1])}) rotate(${(al * 180 / Math.PI).toFixed(2)})`);
   const lx = LS * FLUG, ly = -14, Lm = [Pa[0] + lx * Math.cos(al) - ly * Math.sin(al), Pa[1] + lx * Math.sin(al) + ly * Math.cos(al)], U = B.T(U0);
@@ -300,8 +324,9 @@ function quadro(S, M, svg, $, i, play) {
   $('spf').style.stroke = F.bot ? '#dc2626' : '#c9ced5';
   const yi = YFOOT0 + sh; $('ind').setAttribute('d', `M622 ${f1(yi - 4)} L629 ${f1(yi)} L622 ${f1(yi + 4)} Z`);
   $('blf').textContent = `frente: ${fmt(F.tot, 0)} de ${TF} mm${frear ? ' (frenando)' : ''}`;
-  $('blr').textContent = `trás: ${fmt(R.tot, 0)} de ${TR} mm · muesca ${S.notch}`;
-  $('blf').style.fill = F.bot ? '#dc2626' : ''; $('blr').style.fill = R.bot ? '#dc2626' : '';
+  $('blr').textContent = `trás: ${fmt(R.tot, 0)} de ${TR} mm · muesca ${S.notch}${R.ar ? ' · RODA NO AR' : ''}`;
+  if (F.ar) $('blf').textContent += ' · RODA NO AR';
+  $('blf').style.fill = F.bot || F.ar ? '#dc2626' : ''; $('blr').style.fill = R.bot || R.ar ? '#dc2626' : '';
   $('vSag').textContent = `massa total: ${S.pax ? 'com passageiro · ' : ''}${fmt(P.mt, 0)} kg`;
   // geometria: eixo de direção (gira com o corpo), trail no chão e ângulo de caster
   const u = [Math.sin(e), -Math.cos(e)], u2 = [u[0] * B.c - u[1] * B.sn, u[0] * B.sn + u[1] * B.c], H2 = B.T(HC);
@@ -333,12 +358,13 @@ mountLesson({
     { id: 'caster', label: 'Ângulo do garfo (caster)', min: 22, max: 30, step: 0.5, val: 26, unit: '°' }
   ],
   selects: [{ id: 'warp', label: 'Câmera', options: [['1', 'Tempo real'], ['0.25', '0,25× (câmera lenta)'], ['0.1', '0,1× (muito lenta)']] }],
-  toggles: [{ id: 'pax', label: 'Com passageiro (70 kg)', val: false }],
+  toggles: [{ id: 'pax', label: 'Com passageiro (70 kg)', val: false }, { id: 'brk', label: 'Freando na lomba (usa a desaceleração)', val: false }],
   presets: [
     { label: 'Padrão de fábrica', set: { rider: 75, notch: 2, clicks: 5, pax: false, h: 60 } },
     { label: 'Mole demais', set: { notch: 1, clicks: 1, h: 90 } },
     { label: 'Duro e amortecido', set: { notch: 5, clicks: 9 } },
-    { label: 'Com garupa', set: { pax: true } }
+    { label: 'Com garupa', set: { pax: true } },
+    { label: 'Freando na lomba', set: { brk: true, a: 6, v: 30 } }
   ],
   buttons: [{ label: '⬆ Passar na lomba', run: () => { tb = 0; } }, { label: '↺ Parar', run: () => { tb = -1; } }],
   scene: S => cena(S),
@@ -362,20 +388,24 @@ mountLesson({
   tiles: (S, M) => [['Sag dianteiro', `${fmt(M.P.sagF, 0)} mm (${fmt(M.P.sagF / TF * 100, 0)}%)`], ['Sag traseiro', `${fmt(M.P.sagR, 0)} mm (${fmt(M.P.sagR / TR * 100, 0)}%)`],
     ['Frequência (diant. / tras.)', `${fmt(M.P.fF, 1)} / ${fmt(M.P.fR, 1)} Hz`], ['Amortecimento ζ (diant. / tras.)', `${fmt(M.P.zF, 2)} / ${fmt(M.P.zR, 2)}`],
     ['Pico da carroceria (D / T)', `${fmt(M.f.mx, 0)} / ${fmt(M.r.mx, 0)} mm`], ['Curso usado na lomba (D / T)', `${fmt(M.f.comp, 0)} / ${fmt(M.r.comp, 0)} mm`],
+    ['Atraso frente → trás', `${fmt(M.dl * 1000, 0)} ms`], ['Arfagem máxima', `${fmt(M.thx, 1)}°`], ['Pneu sem carga (D / T)', `${fmt(M.f.ar * 1000, 0)} / ${fmt(M.r.ar * 1000, 0)} ms`],
     ['Mergulho na frenagem', `${fmt(M.dive, 0)} mm`], ['Trail (parado → frenando)', `${fmt(M.trail, 0)} → ${fmt(M.trail2, 0)} mm`], ['Caster frenando', `${fmt(M.rake, 1)}°`]],
   status: (S, M) => {
     const bot = M.f.bot || M.r.bot, sg = [M.P.sagF / TF, M.P.sagR / TR], out = sg.some(x => x < 0.2 || x > 0.4);
-    const cls = bot ? 'bad' : out || M.totD > TF * 0.85 ? 'warn' : 'ok';
-    const txt = bot ? `Bateu no fim do curso (${M.f.bot ? 'garfo' : ''}${M.f.bot && M.r.bot ? ' e ' : ''}${M.r.bot ? 'amortecedor' : ''})` : out ? 'Sag fora da faixa de 25–35% (estimativa)' : M.totD > TF * 0.85 ? 'Frenagem quase esgota o curso do garfo' : 'Ajuste equilibrado';
+    const sal = [M.f.salto > 5, M.r.salto > 5], voa = sal[0] || sal[1];
+    const cls = bot ? 'bad' : voa || out || M.totD > TF * 0.85 ? 'warn' : 'ok';
+    const txt = bot ? `Bateu no fim do curso (${M.f.bot ? 'garfo' : ''}${M.f.bot && M.r.bot ? ' e ' : ''}${M.r.bot ? 'amortecedor' : ''})` : voa ? `Na lomba, a roda ${sal[0] && sal[1] ? 'da frente e a de trás saem' : sal[0] ? 'da frente sai' : 'de trás sai'} do chão: sem aderência por um instante` : out ? 'Sag fora da faixa de 25–35% (estimativa)' : M.totD > TF * 0.85 ? 'Frenagem quase esgota o curso do garfo' : 'Ajuste equilibrado';
     return `<span class="pill ${cls}">${txt}</span><br>Frenando a ${fmt(S.a, 1)} m/s², a traseira só descolaria do chão a partir de ${fmt(M.lift, 1)} m/s².`;
   },
   charts: [
-    { id: 'r', title: 'Resposta à lomba: altura da carroceria no tempo', cap: 'Azul: garfo. Laranja: traseira. Cinza: o perfil da lomba. Pouco amortecimento = balança várias vezes; muito = fica "duro" e transmite o impacto.',
+    { id: 'r', title: 'Resposta à lomba: altura da carroceria no tempo', cap: 'A lomba chega primeiro na frente (cinza contínuo) e depois na traseira (cinza tracejado). Azul: corpo sobre o garfo. Laranja: corpo sobre o amortecedor. Marcas vermelhas embaixo: roda fora do chão (frente em cima, trás embaixo).',
       draw: (S, M) => {
         const x0 = 32, x1 = 312, y0 = 8, y1 = 108, hm = Math.max(S.h, M.f.mx, M.r.mx, 40) * 1.1, X = i => x0 + i / (NS) * (x1 - x0), Y = v => y1 - 20 - v / hm * (y1 - y0 - 24);
         const path = (a, c, wd = 2.2) => { let d = ''; a.forEach((v, i) => d += `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${wd}"/>`; };
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="3 3"/>`;
-        h += path(M.f.ws, '#475569', 1.5) + path(M.f.ys, '#38bdf8') + path(M.r.ys, '#fb923c');
+        h += path(M.f.ws, '#475569', 1.5) + path(M.r.ws, '#475569', 1.5).replace('<path', '<path stroke-dasharray="4 3"') + path(M.f.ys, '#38bdf8') + path(M.r.ys, '#fb923c');
+        [[M.f, y1 - 9], [M.r, y1 - 4]].forEach(([A, yy]) => A.us.forEach((uu, i) => { if (uu - A.ws[i] > 5 && i < NS) h += `<rect x="${X(i).toFixed(1)}" y="${yy - 2}" width="${(X(1) - X(0) + 0.3).toFixed(2)}" height="3" fill="#dc2626"/>`; }));
+        if (M.f.ar || M.r.ar) h += `<text x="${x0 + 3}" y="${y1 - 7.5}" style="fill:#dc2626;font-size:6px">D</text><text x="${x0 + 3}" y="${y1 - 1.5}" style="fill:#dc2626;font-size:6px">T</text>`;
         [0, 0.5, 1].forEach(t => h += `<text x="${X(t / TT * NS)}" y="${y1 + 12}" text-anchor="middle">${t}</text>`);
         return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">tempo (s) · altura da carroceria (mm)</text>`;
       } },
@@ -404,8 +434,10 @@ mountLesson({
       <p>Agora: ζ ${fmt(M.P.zF, 2)} na frente e ${fmt(M.P.zR, 2)} atrás (estimado, as molas oscilam a ${fmt(M.P.fF, 1)} e ${fmt(M.P.fR, 1)} Hz). O <b>retorno</b> (extensão) é mais amortecido que a compressão, para a roda voltar ao chão sem pular.</p>
       <p class="try">Experimente: leve o retorno traseiro a 0 e depois a 10, e veja a curva laranja.</p>` },
     { title: 'Passando por uma lomba', text: (S, M) => `
-      <p>A lomba (1 m de comprimento) sobe a roda ${S.h} mm em ${fmt(M.T * 1000, 0)} ms. A mola e o amortecedor decidem quanto disso chega ao quadro: pico de <b>${fmt(M.f.mx, 0)} mm</b> na frente e <b>${fmt(M.r.mx, 0)} mm</b> atrás. A suspensão usou ${fmt(M.f.comp, 0)} mm (garfo) e ${fmt(M.r.comp, 0)} mm (amortecedor) do curso${M.f.bot || M.r.bot ? ' e <b>bateu no fim</b>: o impacto vai inteiro para o piloto' : ''}.</p>
-      <p class="try">Experimente: aperte "Passar na lomba" com "Mole demais" e depois com "Duro e amortecido", e compare o fundo de curso e a oscilação.</p>` },
+      <p>A lomba (${S.h} mm de altura e 1,5 m de comprimento, como a lombada tipo A) passa primeiro pela <b>roda da frente</b> e, <b>${fmt(M.dl * 1000, 0)} ms</b> depois (entre-eixos de 1,363 m ÷ ${S.v} km/h), pela <b>de trás</b>. A frente sobe primeiro e a moto <b>empina</b>: o corpo gira em torno do centro de gravidade e a traseira afunda antes mesmo de chegar à lomba. Quando a roda de trás sobe, a frente já está descendo: a moto <b>arfa</b> (balança de frente para trás) até ${fmt(M.thx, 1)}°.</p>
+      <p>A mola e o amortecedor decidem quanto chega ao quadro: pico de <b>${fmt(M.f.mx, 0)} mm</b> na frente e <b>${fmt(M.r.mx, 0)} mm</b> atrás, usando ${fmt(M.f.comp, 0)} mm do garfo e ${fmt(M.r.comp, 0)} mm do amortecedor${M.f.bot || M.r.bot ? ' e <b>batendo no fim do curso</b>: o impacto vai inteiro para o piloto' : ''}. Depois do topo, a roda precisa descer tão rápido quanto a lomba: se o corpo ainda está subindo, a suspensão estende até o fim e o pneu fica <b>sem carga</b> (${fmt(M.f.ar * 1000, 0)} ms na frente e ${fmt(M.r.ar * 1000, 0)} ms atrás). Sem carga não há aderência: nem freio, nem curva.</p>
+      <p>${S.brk ? `<b>Freando a ${fmt(S.a, 1)} m/s²</b>: o peso já foi para a frente antes da lomba (${fmt(M.dF, 0)} N). O garfo chega afundado e sobra menos curso; a traseira chega aliviada e o pneu de trás perde o contato com mais facilidade. Por isso se freia <b>antes</b> da lomba e se passa por ela solto.` : 'Freando, o peso vai para a frente antes da lomba: o garfo chega afundado e a traseira aliviada.'}</p>
+      <p class="try">Experimente: aperte "Passar na lomba" em 20 e em 60 km/h. Depois ligue "Freando na lomba" e compare o tempo sem carga no pneu traseiro.</p>` },
     { title: 'Mergulho na frenagem', text: (S, M) => `
       <p>Na aula 15, o peso foi para a frente ao frear. Aqui ele aparece na suspensão: com ${fmt(S.a, 1)} m/s², a carga extra no garfo é de <code>${fmt(M.dF, 0)} N</code> e ele <b>mergulha ${fmt(M.dive, 0)} mm</b> além do sag, enquanto a traseira sobe ${fmt(M.rise, 0)} mm. Total no garfo: ${fmt(M.totD, 0)} de 130 mm.</p>
       <p>A moto se inclina ${fmt(M.pitch, 1)}°: o garfo fica mais vertical e o trail diminui, o que torna a direção mais leve na frenagem. Esse movimento também vai para o ABS: o manual proíbe alterar o curso da suspensão.</p>
@@ -425,7 +457,7 @@ mountLesson({
     { q: "Por que o manual da NS200 proíbe alterar o curso da suspensão em uma moto com ABS?", opts: [["Porque o ABS foi calibrado para o comportamento original da moto",1],["Porque a suspensão perde a garantia",0],["Porque o curso não tem efeito algum",0]],
       why: "O manual do ABS cita expressamente: alterações no curso da suspensão prejudicam a função do ABS." }
   ] },
-  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica e curso de 130/120 mm (manual antigo, garfo convencional).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), caster (26°) e offset (30 mm), faixa de sag de 25–35% e o formato da lomba.',
+  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica e curso de 130/120 mm (manual antigo, garfo convencional).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), caster (26°) e offset (30 mm), faixa de sag de 25–35% raio de giração em arfagem (0,5 m), massas não suspensas (11 kg na frente, 14 kg atrás), rigidez dos pneus (160 e 190 N/mm) e o formato da lomba (senoidal, 1,5 m de comprimento como a lombada tipo A do CONTRAN).',
   frame: (S, M, dts, svg, $, dt) => {
     const m = model(S);
     let i = 0; const play = tb >= 0;
