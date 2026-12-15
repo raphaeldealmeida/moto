@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 13 — Sistema elétrico</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+
+// ---- Dados do manual de serviço da NS200: bateria selada 12 V 8 Ah (ETZ-9-BS), 12,6 V ou mais carregada; alternador trifásico,
+// saída máxima 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm, resistência do estator 0,8 Ω; tensão de carga 14,4 ± 0,3 V a 1.500 rpm;
+// fusível principal 20 A; farol 12 V 55 W (baixo); lanterna/freio em LED; partida elétrica com trava (neutro ou embreagem).
+// ---- Estimativas: curva de corrente do alternador entre os pontos do manual, consumo da ECU/bomba/injeção (5 A),
+// ventoinha (5 A), motor de partida (90 A por 1,5 s), resistência interna da bateria e limite da luz de tensão (12 V).
+const CAP = 8, VCARGA = 14.4, ILAMP = 55 / 12, IBASE = 5, IFAN = 5, IST = 90, TST = 1.5, VMINST = 9.5, VLUZ = 12.0;
+const ialt = rpm => 14.5 * (1 - Math.exp(-Math.pow(rpm / 2500, 1.5)));
+
+function model(S) {
+  const run = S.run, health = S.hp / 100, Ceff = CAP * health;
+  const Vrest = 11.8 + 0.8 * S.soc - 0.12 * (1 - health);
+  const Rint = 0.015 + 0.05 * (1 - S.soc) + 0.05 * (1 - health);
+  const Iload = (S.lamp ? ILAMP : 0) + (run ? IBASE : 0) + (run && S.fan ? IFAN : 0);
+  const rpmE = run ? S.rpm : 0;
+  const Ia = run && !S.rrOff ? ialt(rpmE) : 0;
+  const net = Ia - Iload;
+  let Vbus;
+  if (run && !S.rrOff && Ia >= Iload) Vbus = S.rrHigh ? 16.4 : VCARGA;
+  else Vbus = Vrest - Math.max(0, Iload - Ia) * Rint;
+  if (S.cr > 0) Vbus = Vrest - IST * Rint;
+  const dis = Math.max(0, -net);
+  return { run, health, Ceff, Vrest, Rint, Iload, Ia, net, Vbus, dis, aut: dis > 0.05 ? S.soc * Ceff / dis : Infinity, led: Vbus < VLUZ, Vst: Vrest - IST * Rint, ok: Vrest - IST * Rint >= VMINST };
+}
+const busAt = (S, rpm) => { const m = model({ ...S, rpm, run: true, cr: 0 }); return m.Vbus; };
+
+const PATHS = {
+  ac: { pts: [[212, 196], [262, 196], [262, 180], [288, 180]], n: 4 },
+  chg: { pts: [[350, 224], [350, 326]], n: 4 },
+  dis: { pts: [[350, 326], [350, 224]], n: 4 },
+  bus: { pts: [[410, 180], [520, 180]], n: 4 },
+  st: { pts: [[292, 380], [192, 380]], n: 5 }
+};
+const ph = {};
+let cranking = 0;
+
+mountLesson({
+  num: 13, title: 'Sistema elétrico', prev: '12-diagnostico.html', next: '14-escape.html',
+  aria: 'Sistema elétrico: alternador, retificador e regulador, bateria, motor de partida e cargas',
+  state: { soc: 0.85, run: false, cr: 0, msg: '' },
+  inputs: [
+    { id: 'rpm', label: 'Rotação (motor ligado)', min: 1300, max: 10500, step: 50, val: 3000, unit: 'rpm' },
+    { id: 'hp', label: 'Saúde da bateria', min: 30, max: 100, step: 5, val: 100, unit: '%' }
+  ],
+  selects: [{ id: 'warp', label: 'Tempo acelerado', options: [['60', '60× (1 min por segundo)'], ['600', '600× (muito rápido)'], ['1', '1× (tempo real)']] }],
+  toggles: [
+    { id: 'lamp', label: 'Farol ligado (55 W)', val: true }, { id: 'fan', label: 'Ventoinha ligada', val: false },
+    { id: 'neu', label: 'Neutro ou embreagem puxada', val: true },
+    { id: 'rrOff', label: 'Falha: regulador sem carga', val: false }, { id: 'rrHigh', label: 'Falha: tensão alta', val: false }
+  ],
+  presets: [
+    { label: 'Marcha lenta + farol', set: { rpm: 1500, lamp: true, fan: true } },
+    { label: 'Estrada', set: { rpm: 6000, lamp: true, fan: false } },
+    { label: 'Bateria fraca', set: { hp: 40 } }
+  ],
+  buttons: [
+    { label: '🔑 Dar partida', run: (S) => {
+      if (S.run) { S.msg = 'O motor já está ligado.'; return; }
+      if (!S.neu) { S.msg = 'Trava de partida: ponha em neutro ou puxe a embreagem.'; return; }
+      S.cr = TST; cranking = 1; S.msg = '';
+    } },
+    { label: '⏹ Desligar motor', run: (S) => { S.run = false; S.cr = 0; S.msg = ''; } },
+    { label: 'Recarregar bateria', run: (S) => { S.soc = 1; S.msg = ''; } },
+    { label: 'Bateria a 25%', run: (S) => { S.soc = 0.25; S.msg = ''; } }
+  ],
+  scene: () => `
+    <g data-part="alt"><rect x="50" y="130" width="162" height="132" rx="12" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
+      <circle cx="131" cy="196" r="46" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/>
+      <g id="rot"><circle cx="131" cy="196" r="30" fill="#172238" stroke="#a78bfa" stroke-width="2"/><rect x="127" y="168" width="8" height="14" fill="#f87171"/><rect x="127" y="210" width="8" height="14" fill="#38bdf8"/></g>
+      ${[0, 120, 240].map(a => `<circle cx="${131 + 40 * Math.cos((a - 90) * Math.PI / 180)}" cy="${196 + 40 * Math.sin((a - 90) * Math.PI / 180)}" r="7" fill="#fbbf24" opacity=".8"/>`).join('')}
+      <text class="t1" x="52" y="122">Alternador trifásico</text><text class="t2" id="vAC" x="60" y="282">—</text></g>
+    <g data-part="rr"><rect x="290" y="130" width="120" height="94" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
+      <path d="M300 160 q10 -16 20 0 t20 0 t20 0" stroke="#a78bfa" fill="none" stroke-width="2"/><path d="M300 190 H400" stroke="#fbbf24" stroke-width="2.5"/>
+      <text class="t1" x="292" y="122">Retificador / regulador</text><text class="t2" id="vRR" x="300" y="214">—</text></g>
+    <g data-part="fuse"><rect x="420" y="165" width="48" height="30" rx="5" fill="#172238" stroke="#fbbf24" stroke-width="2.5"/><path d="M428 180 H460" stroke="#fbbf24" stroke-width="2.5"/><text class="t1" x="416" y="158">Fusível 20 A</text></g>
+    <g data-part="bat"><rect x="290" y="330" width="140" height="92" rx="10" fill="#101a2e" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect id="soc" x="296" y="336" width="128" height="80" rx="6" fill="#38bdf8" opacity=".35"/><rect x="310" y="322" width="22" height="8" fill="#f87171"/><rect x="388" y="322" width="22" height="8" fill="#93a3bd"/>
+      <text class="t1" x="292" y="446">Bateria 12 V 8 Ah (selada)</text><text class="t2" id="vBat" x="300" y="372">—</text><text class="t3" id="vSoc" x="300" y="392">—</text></g>
+    <g data-part="starter"><rect x="56" y="346" width="136" height="70" rx="10" fill="#101a2e" stroke="#fb923c" stroke-width="2.5"/><circle id="stm" cx="92" cy="381" r="18" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="8 5"/>
+      <text class="t1" x="58" y="338">Motor de partida</text><text class="t2" id="vSt" x="120" y="386">—</text></g>
+    <g data-part="lamp"><rect x="530" y="150" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="lampc" cx="558" cy="173" r="12" fill="#3b4a68"/><text class="t1" x="578" y="168">Farol</text><text class="t3" x="578" y="184">55 W (baixo)</text></g>
+    <g data-part="ecu"><rect x="530" y="210" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="ecuc" cx="558" cy="233" r="12" fill="#3b4a68"/><text class="t1" x="578" y="228">ECU, injeção, bomba</text><text class="t3" x="578" y="244">ignição e painel</text></g>
+    <g data-part="fan"><rect x="530" y="270" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="fanc" cx="558" cy="293" r="12" fill="#3b4a68"/><text class="t1" x="578" y="288">Ventoinha</text><text class="t3" x="578" y="304">liga a 98 °C</text></g>
+    <g data-part="led"><circle id="led" cx="44" cy="56" r="14" fill="#3a1414" stroke="#f87171" stroke-width="3"/><text class="t3" x="16" y="88">tensão da bateria</text></g>
+    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('e' + k, p.n, '#fbbf24')).join('')}
+    <text class="t2" id="vBus" x="425" y="214">—</text><text class="t3" x="520" y="360" id="vMsg"></text>`,
+  focus: [
+    ['alt', 'rr', 'bat', 'starter', 'lamp', 'ecu'],
+    ['alt', 'rr'],
+    ['rr', 'bat', 'fuse', 'led'],
+    ['bat', 'led', 'starter'],
+    ['starter', 'bat', 'led'],
+    ['alt', 'rr', 'bat', 'lamp', 'ecu', 'fan', 'led']
+  ],
+  parts: {
+    alt: { name: 'Alternador (estator e rotor)', desc: 'O rotor tem ímãs e gira preso ao virabrequim; o estator tem as bobinas, onde nasce a corrente alternada trifásica (fios amarelos Y). Manual: saída máxima de 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm (medindo entre dois fios Y) e resistência do estator de 0,8 ± 0,1 Ω a 25 °C. Estator em curto ou aberto dá pouca ou nenhuma carga; ímãs fracos (queda, calor, idade) também.' },
+    rr: { name: 'Retificador / regulador', desc: (S, M) => `Duas funções numa caixa: <b>retificar</b> (virar a corrente alternada em contínua) e <b>regular</b> (limitar a tensão). Manual: 14,4 ± 0,3 V a 1.500 rpm. Agora o barramento está em ${fmt(M.Vbus, 1)} V. Se a tensão ficar muito acima, o regulador está com defeito ou mal ligado; se não subir com a rotação, o defeito é nele ou no alternador. Tensão alta por muito tempo pode danificar a ECU (código P0563).` },
+    fuse: { name: 'Fusível principal 20 A', desc: 'Protege os fios e a ECU contra curto. O manual manda nunca trocar por um de maior capacidade e nunca ligar direto ("jumper"): um fio que passa da conta esquenta e pode pegar fogo antes de o fusível queimar.' },
+    bat: { name: 'Bateria selada 12 V 8 Ah', desc: (S, M) => `Modelo ETZ-9-BS, selada: não precisa completar água e nunca se abre a tampa. Cheia, mede 12,6 V ou mais (com a moto desligada e depois de 30 min de repouso). Agora: ${fmt(M.Vrest, 2)} V em repouso, ${fmt(S.soc * 100, 0)}% de carga, saúde ${S.hp}%. Se não chega a 12,6 V depois de recarregar, o manual manda considerar a bateria defeituosa.` },
+    starter: { name: 'Motor de partida', desc: (S, M) => `Motor elétrico que gira o virabrequim para o motor pegar. Consome muita corrente por poucos segundos (aqui, estimativa de ${IST} A por ${TST} s), então a tensão da bateria cai bastante. Cálculo da aula: ${fmt(M.Vst, 1)} V durante a partida; abaixo de ${fmt(VMINST, 1)} V a moto não pega. Há uma trava: só gira em neutro ou com a embreagem puxada.` },
+    lamp: { name: 'Farol', desc: 'Lâmpada de 55 W no facho baixo (60 W no alto). 55 W ÷ 12 V ≈ 4,6 A. Ligado sempre com a moto funcionando, é a carga mais pesada do dia a dia; lanterna e luz de freio são LED e gastam pouco.' },
+    ecu: { name: 'ECU, injeção, bomba e ignição', desc: `A injeção eletrônica precisa de energia para comandar injetor, bomba de combustível, bobina e sensores. É um consumo de base sempre presente com o motor ligado (aqui estimado em ${IBASE} A).` },
+    fan: { name: 'Ventoinha do radiador', desc: `Liga a 98 °C e desliga a 92 °C, comandada pela ECU. Em marcha lenta no trânsito é o que mais pesa no balanço elétrico (estimado em ${IFAN} A).` },
+    led: { name: 'Luz de tensão da bateria', desc: `LED vermelho no painel. Acende por alguns segundos ao ligar a chave (autoteste) e deve apagar com o motor funcionando. O manual não dá o limite de acendimento; esta aula usa ${VLUZ} V (estimativa).` }
+  },
+  model,
+  tiles: (S, M) => [['Tensão no barramento', `${fmt(M.Vbus, 1)} V`], ['Corrente do alternador', `${fmt(M.Ia, 1)} A`], ['Consumo', `${fmt(M.Iload, 1)} A`],
+    ['Saldo (carga + / descarga −)', `${M.net >= 0 ? '+' : '−'}${fmt(Math.abs(M.net), 1)} A`], ['Carga da bateria', `${fmt(S.soc * 100, 0)}%`], ['Autonomia no déficit', isFinite(M.aut) ? `${fmt(M.aut * 60, 0)} min` : '—']],
+  status: (S, M) => {
+    const cls = S.cr > 0 ? 'warn' : !M.run ? (M.led ? 'bad' : 'warn') : S.rrHigh ? 'bad' : M.net < 0 || S.rrOff ? 'bad' : 'ok';
+    const txt = S.cr > 0 ? 'Dando partida…' : !M.run ? 'Motor desligado: a bateria alimenta tudo' : S.rrHigh ? 'Tensão alta: regulador em falha (P0563)' : S.rrOff ? 'Sem carga: o alternador não alimenta nada' : M.net < 0 ? 'Descarregando: consumo maior que a geração' : S.soc >= 1 ? 'Bateria cheia: o regulador limita a 14,4 V' : 'Carregando';
+    return `<span class="pill ${cls}">${txt}</span><br>Luz de tensão: <b>${M.led ? 'ACESA' : 'apagada'}</b>${S.msg ? '<br>' + S.msg : ''}`;
+  },
+  charts: [
+    { id: 'v', title: 'Tensão no barramento × rotação (cargas atuais)', cap: 'Faixa verde: tensão de carga do manual (14,4 ± 0,3 V a 1.500 rpm). Abaixo de ~12 V a luz acende. Sem geração suficiente a tensão cai para a da bateria.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = v => y1 - (v - 10) / 7.5 * (y1 - y0);
+        let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(busAt(S, r)).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
+          <rect x="${x0}" y="${Y(14.7)}" width="${x1 - x0}" height="${Y(14.1) - Y(14.7)}" fill="#4ade80" opacity=".3"/>
+          <line x1="${x0}" x2="${x1}" y1="${Y(VLUZ)}" y2="${Y(VLUZ)}" stroke="#f87171" stroke-dasharray="4 3"/>
+          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.rpm)}" cy="${Y(M.Vbus)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [10, 12, 14, 16].forEach(v => h += `<text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+        [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · tensão (V)</text>`;
+      } },
+    { id: 'i', title: 'Corrente do alternador × consumo', cap: 'Azul: o que o alternador gera. Amarelo: o que as cargas pedem. Onde a azul cruza a amarela, a bateria para de descarregar e começa a carregar. Ponto do manual: 14,5 A a 8.000 rpm.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = a => y1 - a / 16 * (y1 - y0);
+        let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(S.rrOff ? 0 : ialt(r)).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
+          <line x1="${x0}" x2="${x1}" y1="${Y(M.Iload)}" y2="${Y(M.Iload)}" stroke="#fbbf24" stroke-width="2"/>
+          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(8000)}" cy="${Y(14.5)}" r="4" fill="#4ade80"/><circle cx="${X(S.rpm)}" cy="${Y(M.Ia)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 5, 10, 15].forEach(a => h += `<text x="${x0 - 4}" y="${Y(a) + 3}" text-anchor="end">${a}</text>`);
+        [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · corrente (A)</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'De onde vem a energia', text: (S, M) => `
+      <p>A moto não depende só da bateria: com o motor funcionando, um <b>alternador</b> preso ao virabrequim gera a eletricidade que alimenta a ECU, o farol e a ventoinha e ainda recarrega a <b>bateria</b>. A bateria cobre o que o alternador não dá conta e, principalmente, a <b>partida</b>.</p>
+      <p>Hoje o consumo é de <code>${fmt(M.Iload, 1)} A</code> e o alternador entrega <code>${fmt(M.Ia, 1)} A</code>.</p>
+      <p class="try">Experimente: toque nas peças do esquema e ligue e desligue o farol.</p>` },
+    { title: 'O alternador trifásico', text: (S, M) => `
+      <p>Os ímãs do rotor passam pelas três bobinas do estator e criam <b>tensão alternada</b>. Quanto mais rápido gira, mais tensão e mais corrente: o manual cita <b>55 V CA ou mais a 4.000 rpm</b> e <b>14,5 A a 8.000 rpm</b>.</p>
+      <p>Por isso em <b>marcha lenta</b> o alternador gera pouco: agora ${fmt(ialt(1500), 1)} A a 1.500 rpm contra ${fmt(ialt(8000), 1)} A a 8.000 rpm (a curva entre esses pontos é estimada).</p>
+      <p class="try">Experimente: ligue o motor, use "Marcha lenta + farol" e olhe o gráfico de corrente.</p>` },
+    { title: 'Retificador e regulador', text: (S, M) => `
+      <p>A bateria só aceita corrente contínua e uma tensão fixa. O <b>retificador</b> converte a alternada em contínua; o <b>regulador</b> limita a tensão em <b>14,4 V</b> (14,4 ± 0,3 V a 1.500 rpm, pelo manual), descartando o excesso em calor.</p>
+      <p>Se o regulador falha para cima, a tensão passa de 16 V e pode danificar a ECU e as lâmpadas; se falha para baixo ("sem carga"), a bateria descarrega e a moto morre.</p>
+      <p class="try">Experimente: marque "Falha: tensão alta" e depois "Falha: regulador sem carga" com a moto ligada.</p>` },
+    { title: 'A bateria', text: (S, M) => `
+      <p>É uma bateria <b>selada de 12 V 8 Ah</b>: não se abre nem se completa com água. Cheia, mede <b>12,6 V ou mais</b>. Em repouso, a tensão cai conforme descarrega: agora ${fmt(S.soc * 100, 0)}% → ${fmt(M.Vrest, 2)} V.</p>
+      <p>Com saldo negativo a carga cai: hoje o déficit é de <code>${fmt(M.dis, 1)} A</code>${isFinite(M.aut) ? `, ou ${fmt(M.aut * 60, 0)} min até esvaziar` : ''}. Uma bateria velha (saúde menor) guarda menos e tem mais resistência interna.</p>
+      <p class="try">Experimente: faça "Marcha lenta + farol" com a ventoinha ligada e acelere o tempo para ver a carga cair.</p>` },
+    { title: 'A partida', text: (S, M) => `
+      <p>O <b>motor de partida</b> gira o virabrequim com muita corrente (nesta aula, estimada em ${IST} A por ${TST} s). Essa corrente derruba a tensão: agora seriam <b>${fmt(M.Vst, 1)} V</b> na partida${M.ok ? ', o suficiente' : ', pouco demais'}. Abaixo de ${fmt(VMINST, 1)} V a ECU reinicia e a moto não pega: só se ouve o "clique".</p>
+      <p>Por segurança há uma <b>trava de partida</b>: só liga em neutro ou com a embreagem puxada.</p>
+      <p class="try">Experimente: desmarque "Neutro ou embreagem puxada" e aperte Dar partida. Depois use "Bateria a 25%" e tente de novo.</p>` },
+    { title: 'Balanço e diagnóstico', text: (S, M) => `
+      <p>O que decide se a bateria carrega é o <b>balanço</b>: geração do alternador − consumo. Agora é <b>${M.net >= 0 ? '+' : '−'}${fmt(Math.abs(M.net), 1)} A</b>. Moto sempre em marcha lenta, com farol e ventoinha, descarrega aos poucos; em estrada, carrega.</p>
+      <p>Como testar (manual): com um multímetro na bateria e a moto a 1.500 rpm, a leitura deve ficar em <b>14,4 ± 0,3 V</b> e subir pouco com a rotação. Códigos ligados a isso: <b>P0562</b> (tensão baixa) e <b>P0563</b> (tensão alta).</p>
+      <p class="try">Experimente: com a bateria a 25% e farol ligado, veja a luz acender; depois acelere e espere ela apagar.</p>` }
+  ],
+  quiz: { questions: [
+    { q: "A 1.500 rpm, com o multímetro na bateria, a tensão com a moto funcionando deve estar em torno de...", opts: [["14,4 V (± 0,3 V)",1],["12,0 V",0],["55 V",0]],
+      why: "É a tensão do regulador, do manual. 12 V seria só a bateria sem geração, e 55 V CA é a saída do alternador a 4.000 rpm, medida entre dois fios amarelos." },
+    { q: "Por que uma moto que fica muito em marcha lenta, com farol e ventoinha ligados, pode ir descarregando a bateria?", opts: [["O alternador gera pouca corrente em baixa rotação e o consumo passa disso",1],["O farol aquece a bateria",0],["O regulador desliga em marcha lenta",0]],
+      why: "A corrente do alternador cresce com a rotação; em marcha lenta o saldo pode ficar negativo e a bateria cobre a diferença." },
+    { q: "O fusível principal de 20 A queimou duas vezes seguidas. O que fazer?", opts: [["Descobrir o curto ou o excesso de carga; nunca trocar por um fusível maior",1],["Trocar por um de 30 A",0],["Ligar um fio direto no lugar do fusível",0]],
+      why: "O fusível é o ponto fraco de propósito. Um maior deixa os fios passarem da conta e esquentarem." },
+    { q: "A moto só faz \"clique\" ao dar a partida e a bateria foi recarregada a 12,6 V. Qual é uma causa provável?", opts: [["Bateria velha, que não sustenta a corrente alta da partida",1],["Regulador de tensão com defeito",0],["Pouco óleo no cárter",0]],
+      why: "Com resistência interna alta, a tensão cai demais quando o motor de partida puxa dezenas de ampères. O manual recomenda teste de carga e, se a tensão não voltar a 12,6 V, bateria defeituosa." }
+  ] },
+  notes: '<b>Do manual:</b> bateria selada 12 V 8 Ah (ETZ-9-BS), 12,6 V ou mais; alternador trifásico, 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm, estator 0,8 ± 0,1 Ω; tensão de carga 14,4 ± 0,3 V a 1.500 rpm; fusível principal 20 A; farol 55 W (baixo) e 60 W (alto); lanterna e freio em LED; trava de partida (neutro ou embreagem); códigos P0562 e P0563.<br><b>Estimativas:</b> curva de corrente do alternador entre os pontos do manual, consumo da ECU (5 A) e da ventoinha (5 A), corrente e duração da partida (90 A por 1,5 s), resistência interna da bateria, tensão mínima de partida (9,5 V) e limite da luz de tensão (12 V).',
+  frame: (S, M, dts, svg, $, dt) => {
+    // partida
+    if (S.cr > 0) {
+      S.cr -= dt;
+      if (S.cr <= 0) {
+        S.cr = 0; const m = model(S);
+        if (m.ok) { S.run = true; S.soc = Math.max(0, S.soc - IST * TST / 3600 / m.Ceff); S.msg = 'A moto pegou.'; }
+        else { S.msg = `Só o "clique": a tensão caiu para ${fmt(m.Vst, 1)} V (mínimo ${fmt(VMINST, 1)} V).`; }
+        cranking = 0;
+      }
+    }
+    const sim = dts * (+S.warp), m = model(S);
+    if (S.run || S.lamp) {
+      const dI = m.net * sim / 3600 / m.Ceff;
+      S.soc = clamp(S.soc + (m.net < 0 || S.soc < 1 ? dI : 0), 0, 1);
+      if (S.soc <= 0 && S.run && m.net < 0) { S.run = false; S.msg = 'A bateria esvaziou e o motor parou.'; }
+    }
+    const mm = model(S);
+    $('soc').setAttribute('height', 80 * S.soc); $('soc').setAttribute('y', 336 + 80 * (1 - S.soc));
+    $('soc').setAttribute('fill', S.soc < 0.3 ? '#f87171' : S.soc < 0.6 ? '#fbbf24' : '#38bdf8');
+    $('vBat').textContent = `${fmt(mm.Vrest, 2)} V`; $('vSoc').textContent = `${fmt(S.soc * 100, 0)}% de carga`;
+    $('vBus').textContent = `${fmt(mm.Vbus, 1)} V`; $('vAC').textContent = S.run ? `${fmt(mm.Ia, 1)} A · ${fmt(clamp(55 * S.rpm / 4000, 0, 99), 0)} V CA` : 'parado';
+    $('vRR').textContent = S.rrOff ? 'sem carga' : S.rrHigh ? 'tensão alta' : S.run ? 'regulando' : 'inativo';
+    $('vSt').textContent = S.cr > 0 ? `${IST} A` : '—'; $('vMsg').textContent = '';
+    $('led').setAttribute('fill', mm.led || (S.cr > 0 && false) ? '#ef4444' : '#3a1414');
+    $('lampc').setAttribute('fill', S.lamp ? '#fde047' : '#3b4a68'); $('ecuc').setAttribute('fill', S.run ? '#4ade80' : '#3b4a68'); $('fanc').setAttribute('fill', S.run && S.fan ? '#38bdf8' : '#3b4a68');
+    $('rot').style.transformOrigin = '131px 196px'; $('rot').style.transform = `rotate(${S.run ? (S.t * 300 * (S.rpm / 3000)) % 360 : S.cr > 0 ? (S.t * 120) % 360 : 0}deg)`;
+    $('stm').style.transformOrigin = '92px 381px'; $('stm').style.transform = `rotate(${S.cr > 0 ? (S.t * 500) % 360 : 0}deg)`;
+    const spd = clamp(0.1 + Math.abs(mm.net) / 12, 0.1, 1);
+    const flows = { ac: S.run && !S.rrOff, chg: S.run && mm.net > 0.05 && S.soc < 1, dis: (!S.run || mm.net < -0.05) && mm.Iload > 0.05 && S.cr === 0, bus: mm.Iload > 0.05 && S.cr === 0, st: S.cr > 0 };
+    for (const k in PATHS) { ph[k] = (ph[k] || 0) + dts * 0.4 * (k === 'st' ? 1.4 : spd + 0.2); moveDots('e' + k, PATHS[k].n, PATHS[k].pts, ph[k], !!flows[k]); }
+    return S.cr > 0 || S.warp > 1;
+  },
+  liveText: false
+});
+</script>
+</body>
+</html>

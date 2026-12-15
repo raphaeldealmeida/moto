@@ -85,6 +85,9 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 | 10 | [Potência e torque](aulas/10-potencia-e-torque.html) | Curvas de torque e potência ancoradas no manual, força na roda, 0–100 km/h e velocidade máxima estimadas |
 | 11 | [2 tempos × 4 tempos](aulas/11-dois-e-quatro-tempos.html) | Motor com válvulas e motor com janelas e cárter selado lado a lado, fluxo de gases e curvas de torque estimadas |
 | 12 | [Diagnóstico com códigos de falha](aulas/12-diagnostico.html) | Tabela de códigos de falha da ECU da NS200 FI (P0301, P0217, P0335…), filtro, causa, sintomas, o que verificar e 6 casos |
+| 13 | [Sistema elétrico](aulas/13-sistema-eletrico.html) | Alternador (14,5 A a 8.000 rpm), regulador (14,4 V), bateria selada 12 V 8 Ah, motor de partida e trava, fusível de 20 A, balanço de carga; corrente e queda de tensão na partida são estimativas. |
+| 14 | [Escape](aulas/14-escape.html) | Onda de pressão e comprimento do coletor, silenciador e contrapressão, sonda lambda, catalisador (só quente) e índices de CO, HC e NOx; as curvas são estimativas. |
+| 15 | [Freios e ABS](aulas/15-freios-e-abs.html) | Hidráulica, discos de 280/230 mm, pastilhas (6,35 mm, limite 1 mm), DOT 3/4, ciclo do ABS e distância de parada; atrito e pressões são estimativas. |
 
 ### Estrutura
 

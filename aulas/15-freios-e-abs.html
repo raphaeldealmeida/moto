@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 15 — Freios e ABS</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+
+// ---- Do manual (NS200 FI ABS): discos de 280 mm (diant.) e 230 mm (tras.); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos;
+// pastilha com 6,35 mm (diant.) e 6,0 mm (tras.) novas, limite de serviço 1 mm; luz de freio acende com a alavanca e após ~11,5 mm de pedal;
+// ABS de dois canais: sensores de velocidade de roda (efeito Hall) nas duas rodas, válvulas solenoides de admissão (abertas) e de escape
+// (fechadas), bomba e ECU sob o tanque; a luz do ABS fica acesa até 10 km/h e pisca em falha; com o ABS em pane o freio segue hidráulico normal.
+// ---- Estimativas: coeficiente de atrito (seco 0,9, molhado 0,5, cascalho 0,35), tempo de reação (1 s), massa com piloto (~170 kg),
+// altura do centro de gravidade, entre-eixos, pressão máxima no pinça (8 MPa), ciclo do ABS (8 Hz) e o ganho da válvula de escape.
+const G = 9.81, MASS = 170, H = 0.62, WB = 1.36, BF = 0.5;     // BF: fração do peso estática na dianteira (estimativa)
+const MU = { seco: 0.9, molhado: 0.5, cascalho: 0.35 };
+const PMAX = 8;                                                // MPa no pinça com a alavanca a fundo (estimativa)
+const KMH = 1 / 3.6;
+const PAD0 = 6.35, PADLIM = 1;
+
+function model(S) {
+  const mu = MU[S.surf], p = S.lever / 100, vk = (S.run || S.tT > 0) ? S.v : S.v0, v = vk * KMH;
+  const aDem = Math.max(0, 12 * p) * (S.pad < 2 ? 0.6 : 1) * (S.fade ? 0.7 : 1);       // desaceleração pedida (m/s²)
+  const aMax = Math.min(mu * G * 1.05, 11);                                              // pneu e levantamento da traseira
+  const lock = aDem > aMax * 0.98;
+  let a, abs = false;
+  if (lock) {
+    if (S.abs) { a = aMax * 0.93; abs = true; } else a = mu * G * 0.7;                  // roda travada desliza e freia menos
+  } else a = aDem;
+  const frontDrive = lock && !S.abs;
+  const pCal = PMAX * p;
+  const braking = vk > 0.1 && p > 0;
+  const stop = v > 0 && a > 0.01 ? v * v / (2 * a) : Infinity;
+  const react = v * 1.0;
+  return { mu, aDem, aMax, a, lock, abs, frontDrive, pCal, braking, stop, react, total: stop + react, fell: frontDrive && vk > 15 };
+}
+
+const PATHS = { fl: { pts: [[190, 160], [190, 232], [250, 232], [250, 330]], n: 8 }, out: { pts: [[300, 232], [340, 232], [340, 190]], n: 3 } };
+const ph = {};
+let wheelA = 0, absT = 0;
+
+mountLesson({
+  num: 15, title: 'Freios e ABS', prev: '14-escape.html',
+  aria: 'Freio dianteiro hidráulico com ABS: manete, cilindro mestre, unidade hidráulica, pinça, disco e sensor de roda',
+  state: { v: 60, run: false, d: 0, tT: 0, hist: [], msg: '', lock: false },
+  inputs: [
+    { id: 'v0', label: 'Velocidade inicial', min: 20, max: 130, step: 5, val: 60, unit: 'km/h' },
+    { id: 'lever', label: 'Força na manete', min: 0, max: 100, step: 5, val: 70, unit: '%' },
+    { id: 'pad', label: 'Pastilha dianteira', min: 0.5, max: 6.35, step: 0.05, val: 6.35, unit: 'mm', show: v => `${fmt(v, 2)} mm` }
+  ],
+  selects: [
+    { id: 'surf', label: 'Piso', options: [['seco', 'Asfalto seco'], ['molhado', 'Asfalto molhado'], ['cascalho', 'Cascalho / areia']] },
+    { id: 'warp', label: 'Câmera', options: [['1', 'Tempo real'], ['0.25', '0,25× (câmera lenta)'], ['0.1', '0,1× (muito lenta)']] }
+  ],
+  toggles: [{ id: 'abs', label: 'ABS ligado', val: true }, { id: 'fade', label: 'Fluido velho (ferveu)', val: false }],
+  presets: [
+    { label: 'Frenagem suave', set: { lever: 35 } },
+    { label: 'Pânico no seco', set: { lever: 100, surf: 'seco' } },
+    { label: 'Pânico no molhado', set: { lever: 100, surf: 'molhado' } },
+    { label: 'Pastilha no limite', set: { pad: 1 } }
+  ],
+  buttons: [
+    { label: '🛑 Frear!', run: (S) => { S.v = S.v0; S.d = 0; S.tT = 0; S.run = true; S.hist = []; S.msg = ''; S.lock = false; absT = 0; } },
+    { label: '↺ Reiniciar', run: (S) => { S.run = false; S.v = S.v0; S.d = 0; S.tT = 0; S.hist = []; S.msg = ''; } }
+  ],
+  scene: () => `
+    <g data-part="lever"><rect x="60" y="100" width="130" height="16" rx="8" fill="#172238" stroke="#fbbf24" stroke-width="2.5" id="lvr" style="transform-origin:60px 108px"/><text class="t1" x="60" y="90">Manete do freio</text></g>
+    <g data-part="master"><rect x="150" y="130" width="90" height="34" rx="8" fill="#101a2e" stroke="#38bdf8" stroke-width="2.5"/><rect id="mpis" x="156" y="140" width="30" height="14" rx="3" fill="#38bdf8" opacity=".5"/><text class="t1" x="150" y="122">Cilindro mestre + reservatório</text></g>
+    <g data-part="hyd"><rect x="260" y="190" width="100" height="84" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
+      <text class="t1" x="262" y="182">Unidade hidráulica ABS</text>
+      <circle id="vin" cx="285" cy="232" r="11" fill="#4ade80" stroke="#0b1220" stroke-width="2"/><text class="t3" x="272" y="258">IN</text>
+      <circle id="vout" cx="330" cy="232" r="11" fill="#3a1414" stroke="#0b1220" stroke-width="2"/><text class="t3" x="311" y="258">OUT</text><text class="t3" x="268" y="206">bomba + ECU (sob o tanque)</text></g>
+    <g data-part="line"><path d="M190 160 V232 H250 V330" stroke="#3b4a68" stroke-width="7" fill="none" opacity=".7" stroke-linejoin="round"/><path d="M250 232 H260" stroke="#3b4a68" stroke-width="7"/><path d="M360 232 H400" stroke="#3b4a68" stroke-width="7" fill="none"/></g>
+    <g data-part="disc"><circle cx="470" cy="330" r="92" fill="#0e1626" stroke="#93a3bd" stroke-width="4"/><circle cx="470" cy="330" r="64" fill="none" stroke="#2a3a5c" stroke-width="2" stroke-dasharray="4 7"/>
+      <g id="whl">${Array.from({ length: 20 }, (_, i) => `<rect x="467" y="${330 - 100}" width="6" height="10" fill="#cbd5e1" transform="rotate(${i * 18} 470 330)"/>`).join('')}<circle cx="470" cy="330" r="10" fill="#172238" stroke="#93a3bd" stroke-width="2"/><path d="M470 330 V270" stroke="#fbbf24" stroke-width="3"/></g>
+      <text class="t1" x="380" y="445">Disco dianteiro Ø 280 mm</text></g>
+    <g data-part="caliper"><path d="M400 230 q70 -42 140 0 v26 h-30 q-40 -22 -80 0 h-30z" fill="#172238" stroke="#f87171" stroke-width="2.5" id="cal"/><rect id="padr" x="440" y="236" width="16" height="22" fill="#fb923c"/><text class="t1" x="402" y="222">Pinça + pastilhas</text><text class="t2" id="vPad" x="476" y="270">—</text></g>
+    <g data-part="sensor"><rect x="554" y="238" width="30" height="18" rx="4" fill="#101a2e" stroke="#a78bfa" stroke-width="2.5"/><path d="M554 247 H540" stroke="#a78bfa" stroke-width="2.5"/><text class="t1" x="530" y="230">Sensor de roda</text><text class="t3" x="580" y="274">anel dentado</text></g>
+    <g data-part="lamp"><circle id="lamp" cx="44" cy="300" r="14" fill="#3a1414" stroke="#fbbf24" stroke-width="3"/><text class="t3" x="22" y="332">ABS</text></g>
+    <g data-part="bike"><text class="t2" id="vInfo" x="40" y="440">—</text></g>
+    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('h' + k, p.n, '#38bdf8')).join('')}
+    <text class="t2" id="vPr" x="270" y="296">—</text>`,
+  focus: [
+    ['lever', 'master', 'line', 'hyd', 'caliper', 'disc'],
+    ['lever', 'master', 'line'],
+    ['disc', 'caliper', 'sensor'],
+    ['sensor', 'hyd', 'lamp', 'disc'],
+    ['hyd', 'lamp', 'disc', 'caliper'],
+    ['caliper', 'line', 'bike']
+  ],
+  parts: {
+    lever: { name: 'Manete', desc: 'A alavanca multiplica a força da mão: um êmbolo empurra o fluido no cilindro mestre. A luz de freio acende logo que a manete é puxada (no pedal traseiro, depois de cerca de 11,5 mm de curso, segundo o manual).' },
+    master: { name: 'Cilindro mestre e reservatório', desc: 'Converte o movimento da manete em pressão. O fluido é <b>DOT 3 ou DOT 4</b> e se troca a cada 20.000 km ou 2 anos, porque absorve água do ar, e a água ferve a uma temperatura mais baixa do que o fluido novo (vapor se comprime: manete "mole").' },
+    line: { name: 'Mangueira e fluido', desc: 'Fluido não se comprime, então a pressão chega inteira ao pinça (Lei de Pascal): força = pressão × área. Bolhas de ar se comprimem e deixam o freio esponjoso: por isso se faz a sangria.' },
+    hyd: { name: 'Unidade hidráulica do ABS', desc: (S, M) => `Fica sob o tanque. Tem a ECU, a bomba e duas válvulas solenoides por canal: <b>IN</b> (aberta em frenagem normal, deixa a pressão passar) e <b>OUT</b> (fechada, abre para aliviar a pressão do pinça). Agora: ${S.abs && M.abs ? 'ABS atuando' : 'em espera, frenagem normal'}.` },
+    caliper: { name: 'Pinça e pastilhas', desc: (S, M) => `A pressão empurra as pastilhas contra o disco. Pastilha nova: 6,35 mm na frente e 6,0 mm atrás; <b>limite de serviço: 1 mm</b>. Agora a pastilha dianteira está com ${fmt(S.pad, 2)} mm${S.pad <= PADLIM + 0.01 ? ', no limite: troque!' : ''}. Pressão estimada no pinça: ${fmt(M.pCal, 1)} MPa.` },
+    disc: { name: 'Disco', desc: 'Dianteiro de 280 mm e traseiro de 230 mm (material de treinamento). A energia cinética da moto vira calor nos discos; frenagens longas e repetidas esquentam disco e fluido, e o freio perde força (fade).' },
+    sensor: { name: 'Sensor de roda e anel dentado', desc: 'Um sensor de efeito Hall lê o anel dentado preso à roda (um pulso por dente) nas <b>duas rodas</b>. A ECU compara a velocidade das rodas: se uma cai depressa demais em relação à outra e à moto, está começando a travar.' },
+    lamp: { name: 'Luz do ABS', desc: 'Fica acesa ao ligar e só apaga depois que a moto passa de 10 km/h (autoteste). Se acender ou piscar em andamento, o ABS está com falha: o freio continua funcionando como freio hidráulico comum, só sem a proteção contra travamento.' },
+    bike: { name: 'A moto', desc: `Estimativas desta aula: massa com piloto ${MASS} kg, entre-eixos ${WB} m e centro de gravidade a ${H} m do chão. Na frenagem o peso vai para a frente: a roda dianteira faz a maior parte do trabalho e a traseira aliviada trava mais fácil.` }
+  },
+  model,
+  tiles: (S, M) => [['Velocidade', `${fmt(S.v, 0)} km/h`], ['Desaceleração', `${fmt(M.braking ? M.a : 0, 1)} m/s²`], ['Pedido pela mão', `${fmt(M.aDem, 1)} m/s²`],
+    ['Limite do pneu', `${fmt(M.aMax, 1)} m/s²`], ['Pressão no pinça', `${fmt(M.pCal, 1)} MPa`], ['Distância total (reação + freio)', `${fmt(M.total, 0)} m`]],
+  status: (S, M) => {
+    const cls = M.fell ? 'bad' : M.abs && S.v > 5 ? 'warn' : M.lock ? 'warn' : 'ok';
+    const txt = M.frontDrive && S.surf !== undefined && M.lock ? 'Roda travada: o pneu desliza, a moto perde estabilidade' : M.abs ? 'ABS atuando: pulsação na manete, a roda segue girando' : M.lock ? 'No limite do pneu' : 'Frenagem normal';
+    return `<span class="pill ${cls}">${txt}</span><br>${S.msg || `Parada de ${fmt(S.v0, 0)} km/h: ${fmt(M.react, 0)} m de reação + ${fmt(M.stop, 0)} m de freio.`}`;
+  },
+  charts: [
+    { id: 'v', title: 'Velocidade × tempo na frenagem', cap: 'Clique em "Frear!". Com ABS a curva é reta; sem ABS e com travamento a desaceleração cai (roda deslizando).',
+      draw: (S) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, T = 8, Y = v => y1 - v / 130 * (y1 - y0), X = t => x0 + t / T * (x1 - x0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        if (S.hist.length > 1) { let d = ''; S.hist.forEach((p, i) => d += `${i ? 'L' : 'M'}${X(Math.min(p[0], T)).toFixed(1)} ${Y(p[1]).toFixed(1)}`); h += `<path d="${d}" fill="none" stroke="${S.lock ? '#f87171' : '#38bdf8'}" stroke-width="2.4"/>`; }
+        [0, 50, 100].forEach(v => h += `<text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+        [0, 2, 4, 6, 8].forEach(t => h += `<text x="${X(t)}" y="${y1 + 12}" text-anchor="middle">${t}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">tempo (s) · velocidade (km/h)</text>`;
+      } },
+    { id: 'd', title: 'Distância de parada × velocidade', cap: 'Distância = reação (1 s, estimado) + v² ÷ (2 × a). Dobrar a velocidade quase quadruplica a distância de frenagem. Azul: piso seco; vermelho: molhado.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, Y = d => y1 - d / 120 * (y1 - y0), X = v => x0 + (v - 20) / 110 * (x1 - x0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        [['seco', '#38bdf8'], ['molhado', '#f87171']].forEach(([s, c]) => {
+          let d = ''; for (let v = 20; v <= 130; v += 5) { const m = model({ ...S, surf: s, v0: v, run: false, tT: 0, lever: 100, pad: S.pad }); d += `${v > 20 ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(Math.min(m.total, 120)).toFixed(1)}`; }
+          h += `<path d="${d}" fill="none" stroke="${c}" stroke-width="2.2"/>`;
+        });
+        h += `<circle cx="${X(clamp(S.v0, 20, 130))}" cy="${Y(Math.min(model({ ...S, run: false, tT: 0 }).total, 120))}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 60, 120].forEach(d => h += `<text x="${x0 - 4}" y="${Y(d) + 3}" text-anchor="end">${d}</text>`);
+        [40, 80, 120].forEach(v => h += `<text x="${X(v)}" y="${y1 + 12}" text-anchor="middle">${v}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">velocidade (km/h) · distância (m), ABS ligado, mão a 100%</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Freio hidráulico', text: (S, M) => `
+      <p>Puxar a manete empurra um êmbolo no <b>cilindro mestre</b>; o fluido, que não se comprime, leva a pressão pela mangueira até o <b>pinça</b>, que aperta as <b>pastilhas</b> contra o <b>disco</b>. O atrito transforma o movimento da moto em calor.</p>
+      <p>Com a mão a ${S.lever}% a pressão no pinça seria de ${fmt(M.pCal, 1)} MPa (valor estimado).</p>
+      <p class="try">Experimente: toque nas peças do esquema, do manete ao disco.</p>` },
+    { title: 'Fluido, pastilha e disco', text: (S, M) => `
+      <p>Fluido <b>DOT 3 ou DOT 4</b>, trocado a cada <b>20.000 km ou 2 anos</b> (ele absorve umidade, e fluido velho ferve mais cedo, deixando a manete mole). Pastilha nova: <b>6,35 mm</b> na frente e <b>6,0 mm</b> atrás, com limite de <b>1 mm</b>. Discos de 280 mm (frente) e 230 mm (trás).</p>
+      <p>Agora a pastilha dianteira tem ${fmt(S.pad, 2)} mm${S.pad < 2 ? ' e o freio já rende menos nesta simulação' : ''}.</p>
+      <p class="try">Experimente: leve a pastilha a 1 mm e use "Fluido velho (ferveu)", depois aperte "Frear!".</p>` },
+    { title: 'A frenagem e o limite do pneu', text: (S, M) => `
+      <p>Quem freia, no fim das contas, é o <b>pneu no asfalto</b>. O limite é a aderência: desaceleração máxima ≈ μ × g. Aqui, com ${S.surf === 'seco' ? 'piso seco' : S.surf === 'molhado' ? 'piso molhado' : 'cascalho'} (μ ≈ ${fmt(M.mu, 2)}, estimativa), o limite é <code>${fmt(M.aMax, 1)} m/s²</code>.</p>
+      <p>Na frenagem o peso vai para a frente: a roda dianteira faz a maior parte do trabalho, e uma frenagem muito forte levanta a traseira.</p>
+      <p class="try">Experimente: "Frear!" com a mão a 100% no seco, depois no molhado, e compare a distância total.</p>` },
+    { title: 'Como o ABS enxerga a roda', text: (S, M) => `
+      <p>Um <b>sensor Hall</b> em cada roda lê um anel dentado. A ECU compara a velocidade das duas rodas e a desaceleração da moto. Se uma roda <b>desacelera depressa demais</b>, está travando.</p>
+      <p>A luz do ABS fica acesa até a moto passar de <b>10 km/h</b>. Se acender ou piscar andando, o ABS está com falha e o freio continua funcionando como sempre, mas sem a proteção.</p>
+      <p class="try">Experimente: clique no sensor e no anel dentado do disco.</p>` },
+    { title: 'As válvulas e o ciclo do ABS', text: (S, M) => `
+      <p>Quando a roda começa a travar, a ECU manda <b>fechar a válvula IN</b> (a pressão deixa de subir) e <b>abrir a válvula OUT</b>, aliviando o pinça. A roda volta a girar; a ECU fecha OUT, abre IN e a pressão sobe de novo. O ciclo se repete várias vezes por segundo (estimativa: 8 por segundo) e você sente uma <b>pulsação na manete</b>.</p>
+      <p>${S.abs ? 'ABS ligado.' : 'ABS desligado nesta simulação.'} Agora: ${M.abs && S.v > 5 ? 'atuando' : 'em espera'}.</p>
+      <p class="try">Experimente: "Pânico no molhado" com ABS ligado, observe IN e OUT alternarem; depois desligue o ABS e compare.</p>` },
+    { title: 'ABS não é mágica', text: (S, M) => `
+      <p>O ABS mantém a roda girando e a moto estável, mas <b>não aumenta a aderência</b>. Em piso solto (cascalho, areia) pode até alongar a frenagem, e o manual orienta a usar <b>os dois freios</b>. Em curva, com a moto inclinada, o freio deve ser aplicado com muito mais cuidado.</p>
+      <p>Distância hoje: ${fmt(M.react, 0)} m de reação + ${fmt(M.stop, 0)} m de frenagem = <b>${fmt(M.total, 0)} m</b> a ${fmt(S.v0, 0)} km/h.</p>
+      <p class="try">Experimente: dobre a velocidade inicial e veja a distância crescer mais que o dobro.</p>` }
+  ],
+  quiz: { questions: [
+    { q: "A pastilha dianteira da NS200 chegou a 1 mm. O que fazer?", opts: [["Trocar as pastilhas: é o limite de serviço do manual",1],["Rodar mais um pouco, ainda freia",0],["Só completar o fluido",0]],
+      why: "Novas têm 6,35 mm (frente); com 1 mm o metal da pastilha pode tocar o disco e danificá-lo, e a frenagem piora." },
+    { q: "Qual é a função da válvula de escape (OUT) da unidade hidráulica do ABS?", opts: [["Aliviar a pressão do pinça quando a roda começa a travar",1],["Encher o reservatório de fluido",0],["Acender a luz do ABS",0]],
+      why: "Com a roda quase travando, a ECU fecha a válvula IN e abre a OUT para reduzir a pressão; depois restabelece a pressão." },
+    { q: "A luz do ABS acende e fica piscando durante o trajeto. O que significa?", opts: [["O ABS tem uma falha; o freio hidráulico normal continua funcionando, sem a proteção contra travamento",1],["Os freios deixaram de funcionar",0],["É normal, indica que o ABS está atuando",0]],
+      why: "Segundo o manual, em falha do ABS o freio funciona como um freio hidráulico comum. Ele deve ser revisado." },
+    { q: "Por que trocar o fluido de freio de tempos em tempos?", opts: [["Ele absorve umidade, ferve mais cedo e deixa a manete mole",1],["Ele evapora com o tempo",0],["Porque desgasta o disco",0]],
+      why: "O manual manda trocar a cada 20.000 km ou 2 anos (DOT 3 ou DOT 4)." }
+  ] },
+  notes: '<b>Do manual:</b> discos de 280 mm (diant.) e 230 mm (tras.); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos; pastilhas de 6,35 mm (diant.) e 6,0 mm (tras.), limite de 1 mm; luz de freio com a manete e após ~11,5 mm do pedal; ABS de dois canais com sensores Hall, válvulas de admissão e de escape, bomba e ECU sob o tanque; luz do ABS acesa até 10 km/h e piscando em falha; freio hidráulico normal em caso de falha.<br><b>Estimativas:</b> coeficientes de atrito (seco 0,9, molhado 0,5, cascalho 0,35), massa com piloto (170 kg), entre-eixos (1,36 m), altura do centro de gravidade (0,62 m), pressão máxima no pinça (8 MPa), ciclo do ABS (8 por segundo), 1 s de reação, perdas por pastilha gasta e fluido velho.',
+  frame: (S, M, dts, svg, $, dt) => {
+    const m0 = model(S), p = S.lever / 100;
+    if (S.run) {
+      const sim = dts * (+S.warp);
+      const m = model(S);
+      S.tT += sim; S.d += S.v * KMH * sim;
+      S.v = Math.max(0, S.v - m.a / KMH * sim);
+      S.lock = m.frontDrive;
+      if (S.v <= 0.1) { S.run = false; S.v = 0; S.msg = `Parou em ${fmt(S.d, 0)} m de freio (+ ${fmt(S.v0 * KMH, 0)} m de reação).`; }
+      S.hist.push([S.tT, S.v]); if (S.hist.length > 400) S.hist.shift();
+    }
+    const m = model(S);
+    wheelA += (S.run ? S.v * KMH : 0) / 0.31 * dts * (+S.warp) * 57.3 * (m.frontDrive && S.v > 5 ? 0 : 1);
+    if (S.run && m.abs) absT += dts * (+S.warp) * 8;
+    const abPh = m.abs && S.run ? Math.floor((absT % 1) * 3) : -1;     // 0 = reduz (OUT), 1 = mantém, 2 = aumenta (IN)
+    $('whl').style.transformOrigin = '470px 330px'; $('whl').style.transform = `rotate(${wheelA % 360}deg)`;
+    $('vin').setAttribute('fill', abPh === 0 || abPh === 1 ? '#3a1414' : '#4ade80');
+    $('vout').setAttribute('fill', abPh === 0 ? '#4ade80' : '#3a1414');
+    $('lvr').style.transform = `rotate(${-p * 18}deg)`; $('mpis').setAttribute('width', 30 + p * 40);
+    $('padr').setAttribute('x', 440 + (S.run || p > 0 ? 0 : -4) + 8 * (1 - S.pad / PAD0) ); $('padr').setAttribute('width', 6 + 10 * S.pad / PAD0);
+    $('vPad').textContent = `${fmt(S.pad, 2)} mm`;
+    $('cal').setAttribute('stroke', p > 0.7 ? '#ef4444' : '#f87171');
+    $('lamp').setAttribute('fill', S.v < 10 && !S.run && S.tT === 0 ? '#fbbf24' : m.abs && S.run ? '#fbbf24' : '#3a1414');
+    $('vPr').textContent = `${fmt(m.pCal * (abPh === 0 ? 0.5 : 1), 1)} MPa`;
+    $('vInfo').textContent = `${fmt(S.v, 0)} km/h · ${S.run ? fmt(S.d, 0) + ' m percorridos' : 'parado/pronto'}`;
+    const fl = S.run || p > 0 ? 0.25 + p * 0.5 : 0;
+    for (const k in PATHS) { ph[k] = (ph[k] || 0) + dts * fl * 0.5; moveDots('h' + k, PATHS[k].n, PATHS[k].pts, ph[k], p > 0 && !(k === 'out' && abPh !== 0)); }
+    return S.run;
+  },
+  liveText: false
+});
+</script>
+</body>
+</html>

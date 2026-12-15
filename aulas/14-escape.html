@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 14 — Escape</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+
+// ---- Do manual: o escape abre 35° antes do PMI e fecha em 0° depois do PMS (duração 215°, aula 3); sonda lambda presente
+// (códigos P0130–P0134); catalisador citado nos códigos (P0314); norma de emissões Euro 4 (material de treinamento) e Euro III
+// (manual do usuário da Colômbia); escape com "barriga" (silenciador sob o motor); parafusos: porcas do flange 23 N·m (2,3 kgf·m),
+// abraçadeira do silenciador 15 N·m (1,5 kgf·m); juntas sempre novas; o monóxido de carbono é tóxico.
+// ---- Estimativas: temperatura dos gases, comprimento "ideal" do coletor, perda por contrapressão, nível sonoro, temperatura de
+// ativação do catalisador (280 °C), janela de λ e os índices relativos de CO, HC e NOx.
+const THETA = 215, TLO = 280, TAMB = 25, TAU = 60;
+const tgas = (rpm, load) => 450 + 380 * load * Math.pow(rpm / 10000, 0.7) + 150 * load;           // °C no cabeçote
+const csom = T => 20.05 * Math.sqrt(T + 273.15);                                                 // m/s
+const sig = x => 1 / (1 + Math.exp(-x));
+
+function model(S) {
+  const load = S.thr / 100, rpm = S.rpm, Tg = tgas(rpm, load), c = csom(Tg), L = S.len;
+  const rpmT = THETA * c / (12 * L);
+  const back = (0.02 * S.restr + (S.cat ? 1.2 : 0)) * Math.pow(rpm / 10000, 2) * (0.4 + 0.6 * load);        // kPa
+  const gain = 0.07 * Math.exp(-Math.pow((rpm - rpmT) / 1800, 2));
+  const loss = 0.18 * (S.restr / 100) * Math.pow(rpm / 10000, 1.5) + (S.cat ? 0.015 : 0);
+  const eff = gain - loss;
+  const lam = S.lam, rich = lam < 1;
+  const CO0 = rich ? 100 + 900 * (1 - lam) : 100 * Math.exp(-(lam - 1) * 40);
+  const HC0 = 100 * (1 + (rich ? 4 * (1 - lam) : 3 * (lam - 1)));
+  const NOx0 = 10 + 100 * Math.exp(-Math.pow((lam - 1.05) / 0.09, 2));
+  const etaT = S.cat ? 0.95 * sig((S.Tc - TLO) / 35) : 0;
+  const win = lam <= 1.02 ? 1 : Math.max(0.1, 1 - (lam - 1.02) * 20), winO = lam >= 0.98 ? 1 : Math.max(0.35, 1 - (0.98 - lam) * 6);
+  const eCO = etaT * winO, eHC = etaT * winO, eNOx = etaT * win;
+  const noise = 82 + 9 * (rpm / 10000) + 4 * load - 12 * (S.restr / 100) - (S.cat ? 2 : 0);
+  const tround = 2 * L / c, angBack = rpm * 6 * tround;
+  return { Tg, c, rpmT, back, eff, loss, gain, etaT, CO0, HC0, NOx0, CO: CO0 * (1 - eCO), HC: HC0 * (1 - eHC), NOx: NOx0 * (1 - eNOx), eCO, eNOx, noise, tround, angBack, rich };
+}
+const effAt = (S, rpm) => model({ ...S, rpm }).eff;
+
+const ph = {};
+const hx = S => 205 + (S.len - 0.4) * 105;           // fim do coletor em pixels
+const pathPts = S => [[172, 250], [hx(S), 250], [hx(S), 340], [735, 340]];
+let wph = 0;
+
+mountLesson({
+  num: 14, title: 'Escape', prev: '13-sistema-eletrico.html', next: '15-freios-e-abs.html',
+  aria: 'Sistema de escape: coletor, sonda lambda, catalisador e silenciador, com a onda de pressão no coletor',
+  state: { Tc: 90 },
+  inputs: [
+    { id: 'rpm', label: 'Rotação', min: 1300, max: 10500, step: 50, val: 6000, unit: 'rpm' },
+    { id: 'thr', label: 'Acelerador', min: 0, max: 100, step: 1, val: 60, unit: '%' },
+    { id: 'len', label: 'Comprimento do coletor', min: 0.4, max: 1.6, step: 0.05, val: 1.3, unit: 'm', show: v => `${fmt(v, 2)} m` },
+    { id: 'restr', label: 'Restrição do silenciador', min: 0, max: 100, step: 5, val: 35, unit: '%' },
+    { id: 'lam', label: 'Mistura (λ)', min: 0.85, max: 1.15, step: 0.01, val: 1, show: v => fmt(v, 2) }
+  ],
+  selects: [{ id: 'warp', label: 'Tempo (aquecimento)', options: [['10', '10× (rápido)'], ['30', '30× (muito rápido)'], ['1', '1× (tempo real)']] }],
+  toggles: [{ id: 'cat', label: 'Com catalisador', val: true }],
+  presets: [
+    { label: 'Marcha lenta', set: { rpm: 1500, thr: 5 } },
+    { label: 'Cruzeiro', set: { rpm: 6000, thr: 60 } },
+    { label: 'Rotação sintonizada', set: { rpm: 8500, thr: 100 } },
+    { label: 'Mistura rica', set: { lam: 0.9 } },
+    { label: 'Mistura pobre', set: { lam: 1.1 } }
+  ],
+  buttons: [{ label: 'Partida a frio', run: (S) => { S.Tc = TAMB; } }, { label: 'Catalisador já quente', run: (S) => { S.Tc = 450; } }],
+  scene: () => `
+    <g data-part="eng"><rect x="40" y="170" width="132" height="190" rx="12" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
+      <rect x="62" y="196" width="62" height="130" rx="4" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/><rect id="pst" x="66" y="270" width="54" height="26" rx="3" fill="#cbd5e1"/>
+      <rect id="port" x="150" y="238" width="22" height="24" fill="#f87171" opacity=".5"/><text class="t1" x="42" y="162">Cabeçote e cilindro</text><text class="t2" id="vTg" x="62" y="350">—</text></g>
+    <g data-part="hdr"><path id="hdr" d="" fill="none" stroke="#3b4a68" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path id="hdrg" d="" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
+      <text class="t1" id="hlab" x="180" y="232">Coletor</text></g>
+    <g data-part="wave"><circle id="wo" r="9" fill="#f87171" opacity="0" stroke="#0b1220" stroke-width="2"/><circle id="wr" r="9" fill="#38bdf8" opacity="0" stroke="#0b1220" stroke-width="2"/></g>
+    <g data-part="lam"><circle id="lamc" cx="470" cy="310" r="11" fill="#0e1626" stroke="#e2e8f0" stroke-width="2"/><path d="M470 299 V280" stroke="#e2e8f0" stroke-width="2"/><text class="t1" x="440" y="272">Sonda λ</text></g>
+    <g data-part="cat"><rect x="500" y="315" width="86" height="50" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
+      <rect id="catf" x="504" y="319" width="78" height="42" rx="7" fill="#f97316" opacity=".3"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${512 + i * 12}" x2="${512 + i * 12}" y1="321" y2="359" stroke="#4ade80" stroke-width="1.2" opacity=".6"/>`).join('')}
+      <text class="t1" x="500" y="388">Catalisador</text><text class="t2" id="vCat" x="504" y="306">—</text></g>
+    <g data-part="sil"><rect x="600" y="310" width="120" height="60" rx="24" fill="#101a2e" stroke="#93a3bd" stroke-width="2.5"/>
+      <rect x="616" y="320" width="88" height="40" rx="10" fill="none" stroke="#3b4a68" stroke-dasharray="3 3"/><text class="t1" x="606" y="394">Silenciador</text><text class="t2" id="vDb" x="612" y="344">—</text></g>
+    <g data-part="belly"><text class="t3" x="256" y="388">escapamento com “barriga”: silenciador sob o motor</text></g>
+    <g data-part="co"><text class="t2" id="vEm" x="40" y="440">—</text><text class="t3" x="40" y="462">índices relativos de gases (100 = mistura ideal sem catalisador)</text></g>
+    ${dotsMarkup('x', 16, '#fb923c')}`,
+  focus: [
+    ['eng', 'hdr', 'cat', 'sil'],
+    ['hdr', 'wave', 'eng'],
+    ['sil', 'belly'],
+    ['lam', 'cat', 'co'],
+    ['cat', 'co'],
+    ['hdr', 'sil', 'co', 'belly']
+  ],
+  parts: {
+    eng: { name: 'Cabeçote e válvula de escape', desc: 'Quando a válvula de escape abre (35° antes do PMI, segundo o manual de serviço), o gás queimado ainda tem pressão alta e sai com um "pulo", gerando uma onda de pressão que corre pelo coletor. A válvula fica aberta 215° de virabrequim.' },
+    hdr: { name: 'Coletor de escape', desc: (S, M) => `Primeiro trecho do tubo, preso ao cabeçote por um flange (porcas de 23 N·m, com junta nova). O gás está a cerca de ${fmt(M.Tg, 0)} °C e o som se propaga a ${fmt(M.c, 0)} m/s. Com ${fmt(S.len, 2)} m, o comprimento "sintoniza" perto de ${fmt(M.rpmT, 0)} rpm (modelo da aula).` },
+    wave: { name: 'Onda de pressão', desc: (S, M) => `O pulso (ponto vermelho) corre até o fim do coletor, onde o tubo alarga, e volta como onda de baixa pressão (ponto azul). Se ela chegar de volta ao cabeçote justo quando a válvula está terminando de fechar, <b>ajuda a puxar</b> o gás queimado e a chamar mistura nova. Agora a volta leva ${fmt(M.angBack, 0)}° de virabrequim; o ideal do modelo é ${THETA}° (duração do escape).` },
+    lam: { name: 'Sonda lambda', desc: 'Mede o oxigênio que sobrou nos gases e diz à ECU se a mistura está rica ou pobre (aula 4). Fica antes do catalisador e só funciona depois de aquecida por uma resistência interna. Falhas dão os códigos P0130 a P0134.' },
+    cat: { name: 'Catalisador', desc: (S, M) => `Colmeia com metais nobres que transforma CO, hidrocarbonetos e óxidos de nitrogênio em CO₂, água e N₂. Só funciona quente (ativa acima de cerca de ${TLO} °C, estimativa) e com a mistura perto de λ = 1. Agora: ${S.cat ? `${fmt(S.Tc, 0)} °C, eficiência ${fmt(M.etaT * 100, 0)}%` : 'removido'}. A norma de emissões da NS200 FI é Euro 4 (material de treinamento).` },
+    sil: { name: 'Silenciador', desc: (S, M) => `Câmaras e chicanas que apagam as pulsações e reduzem o ruído, ao custo de uma <b>contrapressão</b> (agora ${fmt(M.back, 1)} kPa estimados). Silenciador mais aberto: mais barulho e, em geral, mais potência em alta rotação; mais restritivo: mais silencioso e com perda de potência. Abraçadeira de 15 N·m, junta nova na troca.` },
+    belly: { name: 'Escapamento com “barriga”', desc: 'O silenciador fica embaixo do motor, o que, segundo o manual do fabricante, concentra a massa perto do centro de gravidade e permite inclinar mais a moto sem raspar. Também esquenta a parte de baixo da moto: não toque no escapamento depois de rodar.' },
+    co: { name: 'Gases do escape', desc: 'Sem catalisador, o escape tem CO (monóxido de carbono), hidrocarbonetos (HC, gasolina não queimada) e NOx (óxidos de nitrogênio, formados em alta temperatura). O CO é incolor, sem cheiro e venenoso: <b>nunca ligue a moto em garagem fechada</b>.' }
+  },
+  model,
+  tiles: (S, M) => [['Temperatura dos gases', `${fmt(M.Tg, 0)} °C`], ['Velocidade do som', `${fmt(M.c, 0)} m/s`], ['Rotação sintonizada', `${fmt(M.rpmT, 0)} rpm`],
+    ['Volta da onda', `${fmt(M.angBack, 0)}°`], ['Efeito na potência', `${M.eff >= 0 ? '+' : '−'}${fmt(Math.abs(M.eff) * 100, 1)}%`], ['Contrapressão', `${fmt(M.back, 1)} kPa`],
+    ['Ruído relativo', `${fmt(M.noise, 0)} dB`], ['Catalisador', S.cat ? `${fmt(M.etaT * 100, 0)}% (${fmt(S.Tc, 0)} °C)` : 'sem'], ['CO · HC · NOx', `${fmt(M.CO, 0)} · ${fmt(M.HC, 0)} · ${fmt(M.NOx, 0)}`]],
+  status: (S, M) => {
+    const cls = S.cat && S.Tc < TLO ? 'warn' : M.eff < -0.03 ? 'warn' : 'ok';
+    const txt = S.cat && S.Tc < TLO ? `Catalisador frio (${fmt(S.Tc, 0)} °C): ainda não limpa os gases` : !S.cat ? 'Sem catalisador: gases sem tratamento' : M.eff > 0.03 ? 'Perto da sintonia do coletor: o escape ajuda' : M.eff < -0.03 ? 'Contrapressão alta: o escape atrapalha' : 'Faixa neutra';
+    return `<span class="pill ${cls}">${txt}</span><br>Mistura ${M.rich ? 'rica (sobra combustível: mais CO e HC)' : S.lam > 1.02 ? 'pobre (sobra oxigênio: mais NOx, e o catalisador reduz pior o NOx)' : 'perto do ideal (janela do catalisador)'}.`;
+  },
+  charts: [
+    { id: 'e', title: 'Efeito do escape na potência × rotação', cap: 'Pico de ganho: onde a onda refletida chega na hora certa (muda com o comprimento do coletor). A queda cresce com a restrição do silenciador e com a rotação. Modelo estimado.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = e => y1 - (e + 0.20) / 0.30 * (y1 - y0);
+        let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(effAt(S, r)).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="3 3"/>
+          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.rpm)}" cy="${Y(M.eff)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [-0.2, -0.1, 0, 0.1].forEach(e => h += `<text x="${x0 - 4}" y="${Y(e) + 3}" text-anchor="end">${e >= 0 ? '+' : '−'}${Math.round(Math.abs(e) * 100)}%</text>`);
+        [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · efeito na potência</text>`;
+      } },
+    { id: 'c', title: 'Eficiência do catalisador × temperatura', cap: `Só passa de metade perto de ${TLO} °C (estimativa). Por isso, nos primeiros minutos de uma partida a frio, quase tudo sai sem tratamento.`,
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = t => x0 + (t - 0) / 700 * (x1 - x0), Y = u => y1 - u * (y1 - y0);
+        let d = ''; for (let t = 0; t <= 700; t += 10) d += `${t ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(0.95 * sig((t - TLO) / 35)).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><path d="${d}" fill="none" stroke="#4ade80" stroke-width="2.4"/>
+          <circle cx="${X(clamp(S.Tc, 0, 700))}" cy="${Y(S.cat ? M.etaT : 0)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 0.5, 1].forEach(u => h += `<text x="${x0 - 4}" y="${Y(u) + 3}" text-anchor="end">${u * 100}%</text>`);
+        [100, 300, 500, 700].forEach(t => h += `<text x="${X(t)}" y="${y1 + 12}" text-anchor="middle">${t}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">temperatura do catalisador (°C) · eficiência</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Para que serve o escape', text: (S, M) => `
+      <p>O escape faz três coisas: <b>leva os gases queimados</b> para longe do piloto, <b>reduz o barulho</b> e <b>limpa</b> os gases antes de soltá-los. E, bem projetado, ainda <b>ajuda o motor a respirar</b>.</p>
+      <p>Agora os gases saem do cabeçote a <code>${fmt(M.Tg, 0)} °C</code>, e a moto está com o catalisador ${S.cat ? 'instalado' : 'removido'}.</p>
+      <p class="try">Experimente: toque nas peças do esquema (coletor, sonda, catalisador, silenciador).</p>` },
+    { title: 'O coletor e a onda de pressão', text: (S, M) => `
+      <p>Cada vez que a válvula abre, o gás quente solta um pulso que corre pelo coletor. No fim ele reflete e volta como onda de <b>baixa pressão</b>. Se chegar ao cabeçote na hora em que o escape está acabando (a válvula do manual fica aberta <b>${THETA}°</b>), ela <b>suga</b> os gases e melhora o enchimento.</p>
+      <p>O tempo de ida e volta é 2 × comprimento ÷ velocidade do som. Com ${fmt(S.len, 2)} m e ${fmt(M.c, 0)} m/s a onda volta em ${fmt(M.tround * 1000, 2)} ms, ou <b>${fmt(M.angBack, 0)}°</b> de virabrequim a ${S.rpm} rpm. A sintonia ideal do modelo fica em <b>${fmt(M.rpmT, 0)} rpm</b>.</p>
+      <p class="try">Experimente: encurte e alongue o coletor e veja o pico do gráfico andar. Coletor longo sintoniza em rotação baixa; curto, em rotação alta.</p>` },
+    { title: 'Silenciador e contrapressão', text: (S, M) => `
+      <p>O silenciador tem câmaras e chicanas que apagam o pulso. Todo obstáculo cria <b>contrapressão</b>, que atrapalha a saída dos gases. Por isso um escape "aberto" soa mais e costuma ganhar potência em rotação alta, mas fica ruidoso e ilegal.</p>
+      <p>Com restrição de ${S.restr}%, a contrapressão estimada é <code>${fmt(M.back, 1)} kPa</code> e o ruído relativo é de ${fmt(M.noise, 0)} dB.</p>
+      <p class="try">Experimente: leve a restrição de 0 a 100% e acompanhe o ruído e a potência em rotação alta.</p>` },
+    { title: 'Sonda lambda e catalisador', text: (S, M) => `
+      <p>A <b>sonda lambda</b> informa o oxigênio que sobrou e a ECU ajusta a mistura (aula 4). O <b>catalisador</b> trabalha melhor numa janela estreita em torno de λ = 1: pobre demais, ele reduz mal o NOx; rica demais, sobra CO e HC.</p>
+      <p>Agora λ = ${fmt(S.lam, 2)}. Sem tratamento: CO ${fmt(M.CO0, 0)}, HC ${fmt(M.HC0, 0)}, NOx ${fmt(M.NOx0, 0)} (índices relativos). Depois do catalisador: ${fmt(M.CO, 0)}, ${fmt(M.HC, 0)}, ${fmt(M.NOx, 0)}.</p>
+      <p class="try">Experimente: use "Mistura rica" e "Mistura pobre" e veja quais gases sobem.</p>` },
+    { title: 'Esquentar para limpar', text: (S, M) => `
+      <p>O catalisador só trabalha <b>quente</b>: abaixo de ~${TLO} °C ele quase não reage. A cada partida a frio ele leva alguns minutos para chegar lá, e é nesse tempo que sai a maior parte da poluição de trajetos curtos.</p>
+      <p>Agora ele está a ${fmt(S.Tc, 0)} °C (${fmt(M.etaT * 100, 0)}% de eficiência). Aceleração e rotação altas o aquecem mais rápido.</p>
+      <p class="try">Experimente: "Partida a frio" e acelere o tempo; compare com o catalisador já quente.</p>` },
+    { title: 'Cuidados e normas', text: (S, M) => `
+      <p>O <b>monóxido de carbono</b> é incolor, sem cheiro e perigoso: nunca ligue a moto em garagem fechada. O escape esquenta muito; não toque depois de rodar.</p>
+      <p>Manutenção do manual: porcas do flange do coletor com <b>23 N·m</b> e abraçadeira do silenciador com <b>15 N·m</b>; <b>juntas novas</b> sempre que desmontar; ruído anormal do silenciador é item de revisão. Remover o catalisador ou furar o silenciador muda a mistura, a potência e as emissões, e reprova na inspeção.</p>
+      <p class="try">Experimente: desmarque "Com catalisador" e compare os índices de gases.</p>` }
+  ],
+  quiz: { questions: [
+    { q: "Por que o catalisador não limpa quase nada logo depois de uma partida a frio?", opts: [["Ele só reage quando está quente (acima de umas centenas de graus)",1],["Porque a gasolina ainda não chegou ao escape",0],["Porque a sonda lambda está desligada",0]],
+      why: "A reação química do catalisador depende da temperatura; por isso trajetos muito curtos poluem proporcionalmente mais." },
+    { q: "Um coletor de escape mais longo tende a \"sintonizar\" em...", opts: [["rotação mais baixa",1],["rotação mais alta",0],["a mesma rotação, só muda o som",0]],
+      why: "A onda leva mais tempo para ir e voltar, então precisa de menos rotação para chegar na hora certa. Rotação sintonizada ≈ 215° × velocidade do som ÷ (12 × comprimento)." },
+    { q: "Um silenciador mais restritivo geralmente...", opts: [["reduz o ruído, mas aumenta a contrapressão e pode tirar potência em alta rotação",1],["aumenta a potência e o ruído",0],["não muda nada além da aparência",0]],
+      why: "É um compromisso: o silenciador apaga os pulsos, e tudo que atrapalha a saída dos gases cria contrapressão." },
+    { q: "Ligar a moto numa garagem fechada é perigoso principalmente por causa de...", opts: [["monóxido de carbono, incolor, sem cheiro e tóxico",1],["o calor do escapamento",0],["o ruído",0]],
+      why: "O CO se acumula sem aviso e causa perda de consciência. O manual do fabricante alerta contra ligar a moto em recinto fechado." }
+  ] },
+  notes: '<b>Do manual:</b> válvula de escape abre 35° antes do PMI e fecha em 0° depois do PMS (215°); sonda lambda e catalisador no sistema (códigos P0130–P0134 e P0314); norma de emissões Euro 4 (material de treinamento do fabricante) e Euro III (manual da Colômbia); escapamento com barriga; porcas do flange 23 N·m, abraçadeira do silenciador 15 N·m; juntas novas; CO é tóxico.<br><b>Estimativas:</b> temperatura dos gases, comprimento "ideal" do coletor (modelo de uma onda refletida), ganho e perda de potência, contrapressão, ruído relativo, temperatura de ativação do catalisador (280 °C), janela de λ e os índices de CO, HC e NOx (não são g/km).',
+  frame: (S, M, dts, svg, $, dt) => {
+    const sim = dts * (+S.warp), m = model(S);
+    if (sim > 0) {
+      const target = S.cat ? m.Tg - 130 : TAMB;
+      S.Tc += (Math.max(TAMB, target) - S.Tc) * (1 - Math.exp(-sim / TAU));
+    }
+    const pts = pathPts(S);
+    $('hdr').setAttribute('d', `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]}`); $('hdrg').setAttribute('d', `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]}`);
+    $('hdrg').setAttribute('opacity', 0.15 + 0.5 * clamp((m.Tg - 400) / 600, 0, 1));
+    $('hlab').setAttribute('x', 176); $('hlab').textContent = `Coletor · ${fmt(S.len, 2)} m`;
+    const fr = clamp(S.rpm / 6000, 0.15, 1.5);
+    ph.x = (ph.x || 0) + dts * 0.35 * fr;
+    moveDots('x', 16, pts, ph.x, true);
+    // onda: ida e volta no coletor
+    wph = (wph + dts * 0.5) % 2;
+    const hl = (hx(S) - 172) + 90, along = u => { const x = 172 + (hx(S) - 172) * u; return [x, 250]; };
+    const u = wph < 1 ? wph : 2 - wph, p = along(u);
+    const out = wph < 1;
+    $('wo').setAttribute('cx', p[0]); $('wo').setAttribute('cy', p[1]); $('wo').setAttribute('opacity', out ? 0.95 : 0);
+    $('wr').setAttribute('cx', p[0]); $('wr').setAttribute('cy', p[1]); $('wr').setAttribute('opacity', out ? 0 : 0.95);
+    $('catf').setAttribute('opacity', 0.15 + 0.55 * clamp((S.Tc - 100) / 500, 0, 1)); $('catf').setAttribute('fill', S.cat ? '#f97316' : '#0b1322');
+    $('vCat').textContent = S.cat ? `${fmt(S.Tc, 0)} °C · ${fmt(m.etaT * 100, 0)}%` : 'removido';
+    $('vDb').textContent = `${fmt(m.noise, 0)} dB`; $('vTg').textContent = `gás ${fmt(m.Tg, 0)} °C`;
+    $('vEm').textContent = `CO ${fmt(m.CO, 0)}  ·  HC ${fmt(m.HC, 0)}  ·  NOx ${fmt(m.NOx, 0)}`;
+    $('pst').setAttribute('y', 270 + 14 * Math.sin(S.t * 10 * (S.rpm / 3000)));
+    $('lamc').setAttribute('fill', m.rich ? '#3a1414' : S.lam > 1.02 ? '#0c2a44' : '#0f2e1d');
+    return S.warp > 1;
+  },
+  liveText: false
+});
+</script>
+</body>
+</html>

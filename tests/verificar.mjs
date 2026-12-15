@@ -133,6 +133,12 @@ const CASOS = [
   { pag: '08-transmissao-final', obs: 'pinhão de 14 e coroa de 45: 3,21', set: { front: 14, rear: 45 }, tiles: { 'Relação final': [3.21, 0.01] } },
   { pag: '09-configuracoes-de-cilindros', obs: 'monocilíndrico: 25 explosões/s a 3.000 rpm (a rotação viva leva ~2 s para chegar)', espera: 3000, set: { rpm: 3000 }, tiles: { 'Explosões/s': [25, 0.5], 'Cilindros': [1, 0] } },
   { pag: '09-configuracoes-de-cilindros', obs: '4 em linha: 100 explosões/s a 3.000 rpm', espera: 3000, set: { rpm: 3000 }, preset: '4 em linha', tiles: { 'Explosões/s': [100, 1], 'Cilindros': [4, 0], 'Irregularidade': [1.6, 0.3] } },
+  { pag: '13-sistema-eletrico', obs: 'partida com bateria boa: a moto pega', clicar: ['Dar partida'], espera: 2600, texto: { '#stat': /A moto pegou/ } },
+  { pag: '13-sistema-eletrico', obs: 'a 8.000 rpm o alternador dá 14,5 A (manual) e o regulador segura 14,4 V', clicar: ['Dar partida'], set: { rpm: 8000 }, espera: 2600, tiles: { 'Corrente do alternador': [14.5, 0.2], 'Tensão no barramento': [14.4, 0.05] } },
+  { pag: '13-sistema-eletrico', obs: 'bateria a 25%: só o clique, não pega', clicar: ['Bateria a 25%', 'Dar partida'], espera: 2600, texto: { '#stat': /clique/ } },
+  { pag: '14-escape', obs: 'com o catalisador já quente, o CO cai a poucos % do valor sem tratamento', clicar: ['Catalisador já quente'], set: { rpm: 6000, thr: 60, lam: 1 }, espera: 600, tiles: { 'Catalisador': [95, 1.5] } },
+  { pag: '15-freios-e-abs', obs: 'pânico no seco a 60 km/h: parada total ~ 17 m + ~ 17 m de reação', set: { v0: 60, lever: 100 }, tiles: { 'Desaceleração': [8.6, 0.3], 'Distância total (reação + freio)': [33, 2] } },
+  { pag: '15-freios-e-abs', obs: 'sem ABS no molhado: roda trava e a distância aumenta', set: { v0: 60, lever: 100, abs: false, surf: 'molhado' }, texto: { '#stat': /Roda travada/ } },
   { pag: '10-potencia-e-torque', obs: 'manual: 18,6 N·m a 8.000 rpm', set: { rpm: 8000 }, tiles: { 'Torque': [18.6, 0.05] } },
   { pag: '10-potencia-e-torque', obs: 'manual: 24 cv a 9.750 rpm', set: { rpm: 9750 }, tiles: { 'Potência': [24, 0.4] } },
   { pag: '10-potencia-e-torque', obs: 'velocidade máxima e 0–100 plausíveis', tilesMin: { 'Vel. máx. estimada': 110 }, tilesMax: { 'Vel. máx. estimada': 170 } }
@@ -147,9 +153,10 @@ for (const c of CASOS) {
     await abrir(`${base}/aulas/${c.pag}.html`, 1400);
     await avalia(`(async () => {
       const esp = ms => new Promise(r => setTimeout(r, ms));
-      const set = (id, v) => { const e = document.getElementById('in_' + id) || document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+      const set = (id, v) => { const tg = document.getElementById('tg_' + id), se = document.getElementById('se_' + id); if (tg) { tg.checked = !!v; tg.dispatchEvent(new Event('change', { bubbles: true })); return; } if (se) { se.value = v; se.dispatchEvent(new Event('change', { bubbles: true })); return; } const e = document.getElementById('in_' + id) || document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
       ${c.preset ? `[...document.querySelectorAll('[data-preset]')].find(b => b.textContent.trim() === ${JSON.stringify(c.preset)}).click(); await esp(100);` : ''}
-      ${Object.entries(c.set || {}).map(([k, v]) => `set(${JSON.stringify(k)}, ${v});`).join(' ')}
+      ${Object.entries(c.set || {}).map(([k, v]) => `set(${JSON.stringify(k)}, ${JSON.stringify(v)});`).join(' ')}
+      ${(c.clicar || []).map(t => `[...document.querySelectorAll('[data-btn]')].find(b => b.textContent.includes(${JSON.stringify(t)})).click(); await esp(150);`).join(' ')}
       await esp(${c.espera || 300}); })()`);
     const falhas = [];
     const tiles = await avalia(LER);

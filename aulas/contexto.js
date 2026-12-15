@@ -11,7 +11,10 @@ const FIO = {
   9: ['Até aqui o motor era monocilíndrico; e se houver mais cilindros?', 'Configurações de cilindros, ordem de ignição, equilíbrio e som.', 'Como medir o resultado: curvas de potência e torque.'],
   10: ['A configuração do motor e a relação de transmissão definem a força que chega à roda.', 'Curvas de torque e potência, força na roda, 0–100 km/h e velocidade máxima.', 'Uma comparação final: 2 tempos × 4 tempos.'],
   11: ['Você já viu o 4 tempos inteiro, da admissão à roda.', 'O que muda sem válvulas, com lavagem e óleo misturado.', 'Quando algo falha: diagnóstico com os códigos da ECU.'],
-  12: ['Todos os sistemas das aulas anteriores têm sensores e códigos de falha.', 'Do sintoma ao código e à peça a verificar.', '']
+  12: ['Todos os sistemas das aulas anteriores têm sensores e códigos de falha.', 'Do sintoma ao código e à peça a verificar.', 'Um sistema que aparece nos códigos de tensão: a parte elétrica.'],
+  13: ['Os códigos P0562 e P0563 da aula 12 falam de tensão; aqui se vê de onde ela vem.', 'Alternador, regulador, bateria, partida e o balanço de carga.', 'Para o motor soltar o que queimou: o escape.'],
+  14: ['A aula 3 mostrou quando a válvula de escape abre; a 4 explicou a sonda lambda.', 'O caminho dos gases: onda de pressão, silenciador, catalisador e emissões.', 'Parar a moto: freios e ABS.'],
+  15: ['Das aulas 13 e 14 sabemos como a moto anda e como respira; falta ver como ela para.', 'Hidráulica do freio, limite do pneu, ABS e distância de parada.', '']
 };
 export function mountContexto(num, side) {
   const f = FIO[num]; if (!f || !side) return;
@@ -86,6 +89,27 @@ const CALC = {
     ['Explosões por segundo', '4T: rpm ÷ 120 · 2T: rpm ÷ 60', 'O 2 tempos explode a cada volta; o 4 tempos, a cada duas.'],
     ['Torque do 4T', 'torque do manual ÷ 18,6 × 100', 'É o mesmo modelo da aula 10, em percentual do pico.'],
     ['Torque do 2T', 'curva estimada com pico perto de 8.000 rpm', 'O 2T rende mais na faixa da "expansão" do escape e menos fora dela. A curva e a perda por lavagem (10–35%) são estimadas.']
+  ],
+  15: [
+    ['Desaceleração pedida', 'a = 12 m/s² × força na manete (reduzida com pastilha gasta ou fluido velho)', 'Estimativa: a mão a 100% pede 12 m/s², mais do que o pneu aguenta no seco.'],
+    ['Limite do pneu', 'a_máx = μ × g (cerca de 1,05 × μ × g, máx. 11 m/s²)', 'Seco 0,9 · molhado 0,5 · cascalho 0,35 (estimativas). Passou disso, a roda trava.'],
+    ['Frenagem com e sem ABS', 'com ABS: 93% do limite · sem ABS e travada: 70% de μ × g', 'A roda deslizando freia menos do que uma roda no limite de aderência; o ABS evita o deslize.'],
+    ['Distância de parada', 'd = v × 1 s (reação) + v² ÷ (2 × a)', 'Velocidade em m/s. O 1 s de reação é uma estimativa; a parcela v² cresce ao quadrado da velocidade.'],
+    ['Pressão no pinça', 'p = 8 MPa × força na manete', 'Estimativa do valor máximo; no ciclo do ABS a válvula OUT alivia metade dela.']
+  ],
+  14: [
+    ['Temperatura dos gases', 'T = 450 + 380 × carga × (rpm ÷ 10000)^0,7 + 150 × carga', 'Estimativa: gases mais quentes com mais carga e rotação. Daí vem a velocidade do som: c = 20,05 × √(T + 273).'],
+    ['Rotação sintonizada', 'rpm = 215° × c ÷ (12 × comprimento)', 'A onda precisa ir e voltar durante a abertura da válvula de escape (215°, manual). Coletor mais longo, rotação menor.'],
+    ['Volta da onda', 'ângulo = rpm × 6 × (2 × comprimento ÷ c)', '6° por rotação por segundo de virabrequim; é o ângulo que o motor gira enquanto a onda vai e volta.'],
+    ['Efeito na potência', 'ganho (pico na rotação sintonizada) − perda (restrição × rpm^1,5)', 'Modelo didático estimado, não é curva medida de dinamômetro.'],
+    ['Catalisador', 'eficiência = 95% × 1 ÷ (1 + e^−((T − 280) ÷ 35)) × janela de λ', 'Ativa por volta de 280 °C (estimativa) e trabalha melhor com λ perto de 1. Os índices de CO, HC e NOx são relativos, não g/km.']
+  ],
+  13: [
+    ['Corrente do alternador', 'I = 14,5 × (1 − e^−(rpm ÷ 2500)^1,5) A', 'Ancorada no manual (14,5 A a 8.000 rpm). A forma da curva entre a marcha lenta e esse ponto é estimada: o alternador gera pouco em baixa rotação.'],
+    ['Consumo', 'I_carga = farol 4,6 A + ECU 5 A + ventoinha 5 A', 'Farol: 55 W ÷ 12 V. ECU/injeção e ventoinha são estimativas.'],
+    ['Tensão no barramento', 'com geração suficiente: 14,4 V · sem: V_bateria − déficit × R', 'O regulador segura 14,4 V (manual) enquanto o alternador cobre o consumo; se não cobre, a bateria sustenta e a tensão cai.'],
+    ['Carga da bateria', 'ΔSoC = (I_gerada − I_consumo) × t ÷ capacidade', 'Capacidade de 8 Ah (manual) vezes a saúde da bateria. Em repouso: V = 11,8 + 0,8 × carga (12,6 V cheia).'],
+    ['Partida', 'V_partida = V_repouso − I_partida × R_interna', 'Com 90 A (estimativa) a tensão cai; abaixo de 9,5 V a ECU reinicia e a moto não pega. R_interna sobe com bateria descarregada ou velha.']
   ],
   12: [
     ['Códigos de falha', 'não há cálculo: tabela do fabricante', 'A ECU compara cada sensor com uma faixa esperada e grava o código quando sai dela. A tabela vem do material de treinamento da NS200 FI.']
