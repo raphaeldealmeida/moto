@@ -109,7 +109,7 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 
 ### Testes automáticos
 
-`node tests/verificar.mjs` abre cada aula, o índice e o glossário num Chrome/Chromium sem janela (Node 22+, sem instalar nada) e confere: erros de console, texto de cada etapa e de cada peça, o teste rápido até a pontuação, valores `NaN`/`undefined` na tela, links quebrados e rolagem lateral em tela de celular (375 px). Use `--chrome /caminho` se o navegador não for achado.
+`node tests/verificar.mjs` abre cada aula, o índice e o glossário num Chrome/Chromium sem janela (Node 22+, sem instalar nada) e confere: erros de console, texto de cada etapa e de cada peça, o teste rápido até a pontuação, valores `NaN`/`undefined` na tela, links quebrados rolagem lateral em tela de celular (375 px) e **valores-chave**: 18,6 N·m a 8.000 rpm e 24 cv a 9.750 rpm (aula 10), 0,6–1,0 bar de óleo a 1.500 rpm e 50 °C (aula 5), relações 2,86:1 e 8,57:1 (aula 8), tempos de válvula da NS200 (aula 3), explosões por segundo (aula 9) e outros. Para adicionar um caso, edite a lista `CASOS` em `tests/verificar.mjs`. Use `--chrome /caminho` se o navegador não for achado.
 
 ### O que é do manual e o que é estimativa
 

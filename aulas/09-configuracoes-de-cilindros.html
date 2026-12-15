@@ -152,7 +152,7 @@ LIC.$('controls').insertAdjacentHTML('beforeend', `
   <b id="tacho" aria-live="off" style="font-variant-numeric:tabular-nums;min-width:84px">1.500 rpm</b>
   <span id="somMsg" style="color:var(--bad);font-size:12.5px"></span>`);
 const IDLE = 1300, LIM = 10500;
-let hold = 0, rpmV = LIC.S.rpm, ultimoCfg = '', tPaint = 0, ult = performance.now();
+let rpmPint = 0, hold = 0, rpmV = LIC.S.rpm, ultimoCfg = '', tPaint = 0, ult = performance.now();
 LIC.S.rpmVivo = rpmV;
 const $c = id => document.getElementById(id);
 function ligaBtn(id, dir) {
@@ -188,7 +188,8 @@ function laco(now) {
     if (ultimoCfg !== LIC.S.cfg) { ultimoCfg = LIC.S.cfg; som.configurar(modeloDeCilindros(CFG[LIC.S.cfg].cyl, { ccPorCilindro: 199.5 })); }
     som.rotacao(rpmV, hold > 0 ? 0.95 : hold < 0 || alvo < rpmV - 50 ? 0.12 : 0.55);
   }
-  if (hold && now - tPaint > 120) { tPaint = now; LIC.paint(false); }
+  // atualiza as leituras enquanto a rotação viva ainda está andando (inclusive sem som)
+  if ((hold || Math.abs(rpmV - rpmPint) > 5) && now - tPaint > 120) { tPaint = now; rpmPint = rpmV; LIC.paint(false); }
   requestAnimationFrame(laco);
 }
 requestAnimationFrame(laco);

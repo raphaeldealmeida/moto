@@ -119,6 +119,51 @@ for (const f of outras) {
   } catch (e) { linha(false, f, e.message); }
 }
 
+
+// Valores: confere números-chave de cada modelo contra o manual (ou contra valores já validados).
+// Cada caso: página, ajustes (inputs por id, atalho por rótulo) e o que esperar (número ± tolerância).
+const CASOS = [
+  { pag: '01-cilindro-e-pistao', obs: 'cilindrada da NS200 no cabeçalho', texto: { '#subtitle': /199,5 cc/ } },
+  { pag: '02-ciclo-4-tempos', obs: 'cilindrada da NS200 no cabeçalho', texto: { '#subtitle': /199,5 cc/ } },
+  { pag: '03-valvulas-e-comando', obs: 'perfil NS200: tempos de válvula do manual', campos: { tIvo: 0, tIvc: 30, tEvo: 35, tEvc: 0 } },
+  { pag: '04-alimentacao-e-ignicao', obs: 'carga e rotação padrão', tiles: { 'Pressão MAP': [63, 2], 'Ar por ciclo': [104, 4], 'Pulso do injetor': [6.3, 0.4], 'Lambda (λ)': [1.0, 0.03], 'Avanço': [17, 1.5] } },
+  { pag: '05-lubrificacao', obs: 'manual: 0,6–1,0 bar a 1.500 rpm e 50 °C', set: { rpm: 1500, temp: 50 }, tiles: { 'Pressão (galeria)': [0.8, 0.2] } },
+  { pag: '05-lubrificacao', obs: 'óleo quente em marcha lenta: pressão baixa, mas acima do limite da luz', set: { rpm: 1500, temp: 100 }, tilesMin: { 'Pressão (galeria)': 0.15 } },
+  { pag: '08-transmissao-final', obs: '14/40: relação final 2,86 e total 8,57 na 6ª', tiles: { 'Relação final': [2.86, 0.01], 'Relação total': [8.6, 0.1], '6ª no limitador': [142, 3] } },
+  { pag: '08-transmissao-final', obs: 'pinhão de 14 e coroa de 45: 3,21', set: { front: 14, rear: 45 }, tiles: { 'Relação final': [3.21, 0.01] } },
+  { pag: '09-configuracoes-de-cilindros', obs: 'monocilíndrico: 25 explosões/s a 3.000 rpm (a rotação viva leva ~2 s para chegar)', espera: 3000, set: { rpm: 3000 }, tiles: { 'Explosões/s': [25, 0.5], 'Cilindros': [1, 0] } },
+  { pag: '09-configuracoes-de-cilindros', obs: '4 em linha: 100 explosões/s a 3.000 rpm', espera: 3000, set: { rpm: 3000 }, preset: '4 em linha', tiles: { 'Explosões/s': [100, 1], 'Cilindros': [4, 0], 'Irregularidade': [1.6, 0.3] } },
+  { pag: '10-potencia-e-torque', obs: 'manual: 18,6 N·m a 8.000 rpm', set: { rpm: 8000 }, tiles: { 'Torque': [18.6, 0.05] } },
+  { pag: '10-potencia-e-torque', obs: 'manual: 24 cv a 9.750 rpm', set: { rpm: 9750 }, tiles: { 'Potência': [24, 0.4] } },
+  { pag: '10-potencia-e-torque', obs: 'velocidade máxima e 0–100 plausíveis', tilesMin: { 'Vel. máx. estimada': 110 }, tilesMax: { 'Vel. máx. estimada': 170 } }
+];
+const num = t => parseFloat(String(t).replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/)?.[0]);
+const LER = `(() => {
+  const tiles = {}; document.querySelectorAll('#tiles .tile').forEach(t => { const k = t.querySelector('small')?.textContent.trim(); tiles[k] = t.querySelector('strong')?.textContent.trim(); });
+  return tiles; })()`;
+for (const c of CASOS) {
+  const nome = `valores · ${c.pag} · ${c.obs}`;
+  try {
+    await abrir(`${base}/aulas/${c.pag}.html`, 1400);
+    await avalia(`(async () => {
+      const esp = ms => new Promise(r => setTimeout(r, ms));
+      const set = (id, v) => { const e = document.getElementById('in_' + id) || document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+      ${c.preset ? `[...document.querySelectorAll('[data-preset]')].find(b => b.textContent.trim() === ${JSON.stringify(c.preset)}).click(); await esp(100);` : ''}
+      ${Object.entries(c.set || {}).map(([k, v]) => `set(${JSON.stringify(k)}, ${v});`).join(' ')}
+      await esp(${c.espera || 300}); })()`);
+    const falhas = [];
+    const tiles = await avalia(LER);
+    for (const [k, [v, tol]] of Object.entries(c.tiles || {})) {
+      const real = num(tiles[k]); if (!(Math.abs(real - v) <= tol)) falhas.push(`${k}: esperado ${v} ± ${tol}, veio "${tiles[k]}"`);
+    }
+    for (const [k, min] of Object.entries(c.tilesMin || {})) { const real = num(tiles[k]); if (!(real >= min)) falhas.push(`${k}: esperado ≥ ${min}, veio "${tiles[k]}"`); }
+    for (const [k, max] of Object.entries(c.tilesMax || {})) { const real = num(tiles[k]); if (!(real <= max)) falhas.push(`${k}: esperado ≤ ${max}, veio "${tiles[k]}"`); }
+    for (const [sel, re] of Object.entries(c.texto || {})) { const t = await avalia(`document.querySelector(${JSON.stringify(sel)})?.textContent || ''`); if (!re.test(t)) falhas.push(`${sel}: "${t}" não casa com ${re}`); }
+    for (const [id, v] of Object.entries(c.campos || {})) { const real = await avalia(`+document.getElementById(${JSON.stringify(id)}).value`); if (real !== v) falhas.push(`${id}: esperado ${v}, veio ${real}`); }
+    linha(falhas.length === 0 && erros.length === 0, nome, [...erros, ...falhas].join(' | '));
+  } catch (e) { linha(false, nome, e.message); }
+}
+
 // Celular: nenhuma aula deve ter rolagem lateral da página.
 await cdp('Emulation.setDeviceMetricsOverride', { width: 375, height: 812, deviceScaleFactor: 1, mobile: true });
 for (const f of aulas) {

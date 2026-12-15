@@ -119,14 +119,17 @@ mountLesson({
     return `<span class="pill ${cls}">${txt}</span><br>Medida do manual: <b>0,6–1,0 bar</b> a 1.500 rpm e 50 °C · alívio (estimado): <b>${RELIEF} bar</b> · luz acende abaixo de <b>${LED} bar</b> (estimado)`;
   },
   charts: [
-    { id: 'pr', title: 'Pressão × rotação (na temperatura atual)', cap: 'Linha tracejada: abertura do alívio. Vermelho: limite da luz de pressão. A curva é um modelo simplificado.',
+    { id: 'pr', title: 'Pressão × rotação (na temperatura atual)', cap: 'A escala se ajusta: com óleo quente a curva cabe em poucos bar. Tracejado amarelo: abertura do alívio (aparece quando cabe na escala). Vermelho: limite da luz. Faixa verde: medida do manual (0,6–1,0 bar a 1.500 rpm e 50 °C). A curva é um modelo simplificado.',
       draw: (S, M) => {
-        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = p => y1 - p / 6 * (y1 - y0);
-        let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(pAt(S, r)).toFixed(1)}`;
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0);
+        const rs = []; for (let r = 800; r <= 10500; r += 200) rs.push([r, pAt(S, r)]);
+        const pmax = Math.max(M.pGal, ...rs.map(v => v[1])), ymax = pmax <= 1.5 ? 1.5 : pmax <= 3 ? 3 : 6, Y = p => y1 - p / ymax * (y1 - y0);
+        let d = ''; rs.forEach(([r, p], i) => { d += `${i ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(p).toFixed(1)}`; });
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
-          <line x1="${x0}" x2="${x1}" y1="${Y(RELIEF)}" y2="${Y(RELIEF)}" stroke="#fbbf24" stroke-dasharray="4 3"/><line x1="${x0}" x2="${x1}" y1="${Y(LED)}" y2="${Y(LED)}" stroke="#f87171" stroke-dasharray="4 3"/>
+          <rect x="${X(1300)}" y="${Y(1.0)}" width="${X(1700) - X(1300)}" height="${Y(0.6) - Y(1.0)}" fill="#4ade80" opacity=".55"/>
+          ${RELIEF <= ymax ? `<line x1="${x0}" x2="${x1}" y1="${Y(RELIEF)}" y2="${Y(RELIEF)}" stroke="#fbbf24" stroke-dasharray="4 3"/>` : ''}<line x1="${x0}" x2="${x1}" y1="${Y(LED)}" y2="${Y(LED)}" stroke="#f87171" stroke-dasharray="4 3"/>
           <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.rpm)}" cy="${Y(M.pGal)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
-        [0, 2, 4, 6].forEach(p => h += `<text x="${x0 - 4}" y="${Y(p) + 3}" text-anchor="end">${p}</text>`);
+        [0, 1, 2, 3].forEach(k => { const p = ymax * k / 3; h += `<text x="${x0 - 4}" y="${Y(p) + 3}" text-anchor="end">${fmt(p, ymax === 1.5 ? 1 : 0)}</text>`; });
         [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
         return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · pressão (bar)</text>`;
       } },
