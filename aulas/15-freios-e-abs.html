@@ -10,8 +10,8 @@
 <script type="module">
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
 
-// ---- Do manual (NS200 FI ABS): discos de 280 mm (diant.) e 230 mm (tras.); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos;
-// pastilha com 6,35 mm (diant.) e 6,0 mm (tras.) novas, limite de serviço 1 mm; luz de freio acende com a alavanca e após ~11,5 mm de pedal;
+// ---- Do manual (NS200 FI ABS): discos de 300 mm (diant.) e 230 mm (tras.) na versão com ABS (as fichas mais antigas, sem ABS, citam 280 mm na frente); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos;
+// pastilha nova de 9,35 mm (diant.) e 9,0 mm (tras.), limite de serviço 4–4,5 mm (manual de serviço da versão USD com ABS; o manual antigo da BR200 citava 6,35/6,0 mm e 1 mm); luz de freio acende com a alavanca e após ~11,5 mm de pedal;
 // ABS de dois canais: sensores de velocidade de roda (efeito Hall) nas duas rodas, válvulas solenoides de admissão (abertas) e de escape
 // (fechadas), bomba e ECU sob o tanque; a luz do ABS fica acesa até 10 km/h e pisca em falha; com o ABS em pane o freio segue hidráulico normal.
 // ---- Estimativas: coeficiente de atrito (seco 0,9, molhado 0,5, cascalho 0,35), tempo de reação (1 s), massa com piloto (~170 kg),
@@ -20,11 +20,11 @@ const G = 9.81, MASS = 170, H = 0.62, WB = 1.36, BF = 0.5;     // BF: fração d
 const MU = { seco: 0.9, molhado: 0.5, cascalho: 0.35 };
 const PMAX = 8;                                                // MPa no pinça com a alavanca a fundo (estimativa)
 const KMH = 1 / 3.6;
-const PAD0 = 6.35, PADLIM = 1;
+const PAD0 = 9.35, PADLIM = 4.5;
 
 function model(S) {
   const mu = MU[S.surf], p = S.lever / 100, vk = (S.run || S.tT > 0) ? S.v : S.v0, v = vk * KMH;
-  const aDem = Math.max(0, 12 * p) * (S.pad < 2 ? 0.6 : 1) * (S.fade ? 0.7 : 1);       // desaceleração pedida (m/s²)
+  const aDem = Math.max(0, 12 * p) * (S.pad < PADLIM + 0.5 ? 0.6 : 1) * (S.fade ? 0.7 : 1);       // desaceleração pedida (m/s²)
   const aMax = Math.min(mu * G * 1.05, 11);                                              // pneu e levantamento da traseira
   const lock = aDem > aMax * 0.98;
   let a, abs = false;
@@ -44,13 +44,13 @@ const ph = {};
 let wheelA = 0, absT = 0;
 
 mountLesson({
-  num: 15, title: 'Freios e ABS', prev: '14-escape.html',
+  num: 15, title: 'Freios e ABS', prev: '14-escape.html', next: '16-suspensao.html',
   aria: 'Freio dianteiro hidráulico com ABS: manete, cilindro mestre, unidade hidráulica, pinça, disco e sensor de roda',
   state: { v: 60, run: false, d: 0, tT: 0, hist: [], msg: '', lock: false },
   inputs: [
     { id: 'v0', label: 'Velocidade inicial', min: 20, max: 130, step: 5, val: 60, unit: 'km/h' },
     { id: 'lever', label: 'Força na manete', min: 0, max: 100, step: 5, val: 70, unit: '%' },
-    { id: 'pad', label: 'Pastilha dianteira', min: 0.5, max: 6.35, step: 0.05, val: 6.35, unit: 'mm', show: v => `${fmt(v, 2)} mm` }
+    { id: 'pad', label: 'Pastilha dianteira', min: 3.5, max: 9.35, step: 0.05, val: 9.35, unit: 'mm', show: v => `${fmt(v, 2)} mm` }
   ],
   selects: [
     { id: 'surf', label: 'Piso', options: [['seco', 'Asfalto seco'], ['molhado', 'Asfalto molhado'], ['cascalho', 'Cascalho / areia']] },
@@ -61,7 +61,7 @@ mountLesson({
     { label: 'Frenagem suave', set: { lever: 35 } },
     { label: 'Pânico no seco', set: { lever: 100, surf: 'seco' } },
     { label: 'Pânico no molhado', set: { lever: 100, surf: 'molhado' } },
-    { label: 'Pastilha no limite', set: { pad: 1 } }
+    { label: 'Pastilha no limite', set: { pad: 4.5 } }
   ],
   buttons: [
     { label: '🛑 Frear!', run: (S) => { S.v = S.v0; S.d = 0; S.tT = 0; S.run = true; S.hist = []; S.msg = ''; S.lock = false; absT = 0; } },
@@ -77,7 +77,7 @@ mountLesson({
     <g data-part="line"><path d="M190 160 V232 H250 V330" stroke="#3b4a68" stroke-width="7" fill="none" opacity=".7" stroke-linejoin="round"/><path d="M250 232 H260" stroke="#3b4a68" stroke-width="7"/><path d="M360 232 H400" stroke="#3b4a68" stroke-width="7" fill="none"/></g>
     <g data-part="disc"><circle cx="470" cy="330" r="92" fill="#0e1626" stroke="#93a3bd" stroke-width="4"/><circle cx="470" cy="330" r="64" fill="none" stroke="#2a3a5c" stroke-width="2" stroke-dasharray="4 7"/>
       <g id="whl">${Array.from({ length: 20 }, (_, i) => `<rect x="467" y="${330 - 100}" width="6" height="10" fill="#cbd5e1" transform="rotate(${i * 18} 470 330)"/>`).join('')}<circle cx="470" cy="330" r="10" fill="#172238" stroke="#93a3bd" stroke-width="2"/><path d="M470 330 V270" stroke="#fbbf24" stroke-width="3"/></g>
-      <text class="t1" x="380" y="445">Disco dianteiro Ø 280 mm</text></g>
+      <text class="t1" x="380" y="445">Disco dianteiro Ø 300 mm</text></g>
     <g data-part="caliper"><path d="M400 230 q70 -42 140 0 v26 h-30 q-40 -22 -80 0 h-30z" fill="#172238" stroke="#f87171" stroke-width="2.5" id="cal"/><rect id="padr" x="440" y="236" width="16" height="22" fill="#fb923c"/><text class="t1" x="402" y="222">Pinça + pastilhas</text><text class="t2" id="vPad" x="476" y="270">—</text></g>
     <g data-part="sensor"><rect x="554" y="238" width="30" height="18" rx="4" fill="#101a2e" stroke="#a78bfa" stroke-width="2.5"/><path d="M554 247 H540" stroke="#a78bfa" stroke-width="2.5"/><text class="t1" x="530" y="230">Sensor de roda</text><text class="t3" x="580" y="274">anel dentado</text></g>
     <g data-part="lamp"><circle id="lamp" cx="44" cy="300" r="14" fill="#3a1414" stroke="#fbbf24" stroke-width="3"/><text class="t3" x="22" y="332">ABS</text></g>
@@ -97,8 +97,8 @@ mountLesson({
     master: { name: 'Cilindro mestre e reservatório', desc: 'Converte o movimento da manete em pressão. O fluido é <b>DOT 3 ou DOT 4</b> e se troca a cada 20.000 km ou 2 anos, porque absorve água do ar, e a água ferve a uma temperatura mais baixa do que o fluido novo (vapor se comprime: manete "mole").' },
     line: { name: 'Mangueira e fluido', desc: 'Fluido não se comprime, então a pressão chega inteira ao pinça (Lei de Pascal): força = pressão × área. Bolhas de ar se comprimem e deixam o freio esponjoso: por isso se faz a sangria.' },
     hyd: { name: 'Unidade hidráulica do ABS', desc: (S, M) => `Fica sob o tanque. Tem a ECU, a bomba e duas válvulas solenoides por canal: <b>IN</b> (aberta em frenagem normal, deixa a pressão passar) e <b>OUT</b> (fechada, abre para aliviar a pressão do pinça). Agora: ${S.abs && M.abs ? 'ABS atuando' : 'em espera, frenagem normal'}.` },
-    caliper: { name: 'Pinça e pastilhas', desc: (S, M) => `A pressão empurra as pastilhas contra o disco. Pastilha nova: 6,35 mm na frente e 6,0 mm atrás; <b>limite de serviço: 1 mm</b>. Agora a pastilha dianteira está com ${fmt(S.pad, 2)} mm${S.pad <= PADLIM + 0.01 ? ', no limite: troque!' : ''}. Pressão estimada no pinça: ${fmt(M.pCal, 1)} MPa.` },
-    disc: { name: 'Disco', desc: 'Dianteiro de 280 mm e traseiro de 230 mm (material de treinamento). A energia cinética da moto vira calor nos discos; frenagens longas e repetidas esquentam disco e fluido, e o freio perde força (fade).' },
+    caliper: { name: 'Pinça e pastilhas', desc: (S, M) => `A pressão empurra as pastilhas contra o disco. Pastilha nova: 9,35 mm na frente e 9,0 mm atrás; <b>limite de serviço: cerca de 4–4,5 mm</b>. Agora a pastilha dianteira está com ${fmt(S.pad, 2)} mm${S.pad <= PADLIM + 0.01 ? ', no limite: troque!' : ''}. Pressão estimada no pinça: ${fmt(M.pCal, 1)} MPa.` },
+    disc: { name: 'Disco', desc: 'Dianteiro de 300 mm e traseiro de 230 mm na versão com ABS (ficha da Bajaj e material de treinamento; os manuais de serviço antigos, sem ABS, citam 280 mm na frente). A energia cinética da moto vira calor nos discos; frenagens longas e repetidas esquentam disco e fluido, e o freio perde força (fade).' },
     sensor: { name: 'Sensor de roda e anel dentado', desc: 'Um sensor de efeito Hall lê o anel dentado preso à roda (um pulso por dente) nas <b>duas rodas</b>. A ECU compara a velocidade das rodas: se uma cai depressa demais em relação à outra e à moto, está começando a travar.' },
     lamp: { name: 'Luz do ABS', desc: 'Fica acesa ao ligar e só apaga depois que a moto passa de 10 km/h (autoteste). Se acender ou piscar em andamento, o ABS está com falha: o freio continua funcionando como freio hidráulico comum, só sem a proteção contra travamento.' },
     bike: { name: 'A moto', desc: `Estimativas desta aula: massa com piloto ${MASS} kg, entre-eixos ${WB} m e centro de gravidade a ${H} m do chão. Na frenagem o peso vai para a frente: a roda dianteira faz a maior parte do trabalho e a traseira aliviada trava mais fácil.` }
@@ -141,9 +141,9 @@ mountLesson({
       <p>Com a mão a ${S.lever}% a pressão no pinça seria de ${fmt(M.pCal, 1)} MPa (valor estimado).</p>
       <p class="try">Experimente: toque nas peças do esquema, do manete ao disco.</p>` },
     { title: 'Fluido, pastilha e disco', text: (S, M) => `
-      <p>Fluido <b>DOT 3 ou DOT 4</b>, trocado a cada <b>20.000 km ou 2 anos</b> (ele absorve umidade, e fluido velho ferve mais cedo, deixando a manete mole). Pastilha nova: <b>6,35 mm</b> na frente e <b>6,0 mm</b> atrás, com limite de <b>1 mm</b>. Discos de 280 mm (frente) e 230 mm (trás).</p>
-      <p>Agora a pastilha dianteira tem ${fmt(S.pad, 2)} mm${S.pad < 2 ? ' e o freio já rende menos nesta simulação' : ''}.</p>
-      <p class="try">Experimente: leve a pastilha a 1 mm e use "Fluido velho (ferveu)", depois aperte "Frear!".</p>` },
+      <p>Fluido <b>DOT 3 ou DOT 4</b>, trocado a cada <b>20.000 km ou 2 anos</b> (ele absorve umidade, e fluido velho ferve mais cedo, deixando a manete mole). Pastilha nova: <b>9,35 mm</b> na frente e <b>9,0 mm</b> atrás, com limite de <b>4–4,5 mm</b>. Discos de 300 mm (frente) e 230 mm (trás).</p>
+      <p>Agora a pastilha dianteira tem ${fmt(S.pad, 2)} mm${S.pad < PADLIM + 0.5 ? ' e o freio já rende menos nesta simulação' : ''}.</p>
+      <p class="try">Experimente: leve a pastilha a 4,5 mm e use "Fluido velho (ferveu)", depois aperte "Frear!".</p>` },
     { title: 'A frenagem e o limite do pneu', text: (S, M) => `
       <p>Quem freia, no fim das contas, é o <b>pneu no asfalto</b>. O limite é a aderência: desaceleração máxima ≈ μ × g. Aqui, com ${S.surf === 'seco' ? 'piso seco' : S.surf === 'molhado' ? 'piso molhado' : 'cascalho'} (μ ≈ ${fmt(M.mu, 2)}, estimativa), o limite é <code>${fmt(M.aMax, 1)} m/s²</code>.</p>
       <p>Na frenagem o peso vai para a frente: a roda dianteira faz a maior parte do trabalho, e uma frenagem muito forte levanta a traseira.</p>
@@ -162,8 +162,8 @@ mountLesson({
       <p class="try">Experimente: dobre a velocidade inicial e veja a distância crescer mais que o dobro.</p>` }
   ],
   quiz: { questions: [
-    { q: "A pastilha dianteira da NS200 chegou a 1 mm. O que fazer?", opts: [["Trocar as pastilhas: é o limite de serviço do manual",1],["Rodar mais um pouco, ainda freia",0],["Só completar o fluido",0]],
-      why: "Novas têm 6,35 mm (frente); com 1 mm o metal da pastilha pode tocar o disco e danificá-lo, e a frenagem piora." },
+    { q: "A pastilha dianteira da NS200 chegou ao limite de desgaste (cerca de 4,5 mm de espessura medida, segundo o manual de serviço da versão com ABS). O que fazer?", opts: [["Trocar as pastilhas: é o limite de serviço do manual",1],["Rodar mais um pouco, ainda freia",0],["Só completar o fluido",0]],
+      why: "Novas têm 9,35 mm (frente) e 9,0 mm (trás); no limite o material de atrito está acabando, pode raspar o metal no disco e a frenagem piora." },
     { q: "Qual é a função da válvula de escape (OUT) da unidade hidráulica do ABS?", opts: [["Aliviar a pressão do pinça quando a roda começa a travar",1],["Encher o reservatório de fluido",0],["Acender a luz do ABS",0]],
       why: "Com a roda quase travando, a ECU fecha a válvula IN e abre a OUT para reduzir a pressão; depois restabelece a pressão." },
     { q: "A luz do ABS acende e fica piscando durante o trajeto. O que significa?", opts: [["O ABS tem uma falha; o freio hidráulico normal continua funcionando, sem a proteção contra travamento",1],["Os freios deixaram de funcionar",0],["É normal, indica que o ABS está atuando",0]],
@@ -171,7 +171,7 @@ mountLesson({
     { q: "Por que trocar o fluido de freio de tempos em tempos?", opts: [["Ele absorve umidade, ferve mais cedo e deixa a manete mole",1],["Ele evapora com o tempo",0],["Porque desgasta o disco",0]],
       why: "O manual manda trocar a cada 20.000 km ou 2 anos (DOT 3 ou DOT 4)." }
   ] },
-  notes: '<b>Do manual:</b> discos de 280 mm (diant.) e 230 mm (tras.); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos; pastilhas de 6,35 mm (diant.) e 6,0 mm (tras.), limite de 1 mm; luz de freio com a manete e após ~11,5 mm do pedal; ABS de dois canais com sensores Hall, válvulas de admissão e de escape, bomba e ECU sob o tanque; luz do ABS acesa até 10 km/h e piscando em falha; freio hidráulico normal em caso de falha.<br><b>Estimativas:</b> coeficientes de atrito (seco 0,9, molhado 0,5, cascalho 0,35), massa com piloto (170 kg), entre-eixos (1,36 m), altura do centro de gravidade (0,62 m), pressão máxima no pinça (8 MPa), ciclo do ABS (8 por segundo), 1 s de reação, perdas por pastilha gasta e fluido velho.',
+  notes: '<b>Do manual:</b> discos de 300 mm (diant.) e 230 mm (tras.); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos; pastilhas de 9,35 mm (diant.) e 9,0 mm (tras.), limite de 4–4,5 mm (o manual antigo da BR200, sem ABS, citava 6,35/6,0 e 1 mm); luz de freio com a manete e após ~11,5 mm do pedal; ABS de dois canais com sensores Hall, válvulas de admissão e de escape, bomba e ECU sob o tanque; luz do ABS acesa até 10 km/h e piscando em falha; freio hidráulico normal em caso de falha.<br><b>Estimativas:</b> coeficientes de atrito (seco 0,9, molhado 0,5, cascalho 0,35), massa com piloto (170 kg), entre-eixos (1,36 m), altura do centro de gravidade (0,62 m), pressão máxima no pinça (8 MPa), ciclo do ABS (8 por segundo), 1 s de reação, perdas por pastilha gasta e fluido velho.',
   frame: (S, M, dts, svg, $, dt) => {
     const m0 = model(S), p = S.lever / 100;
     if (S.run) {

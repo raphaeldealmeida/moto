@@ -14,7 +14,8 @@ const FIO = {
   12: ['Todos os sistemas das aulas anteriores têm sensores e códigos de falha.', 'Do sintoma ao código e à peça a verificar.', 'Um sistema que aparece nos códigos de tensão: a parte elétrica.'],
   13: ['Os códigos P0562 e P0563 da aula 12 falam de tensão; aqui se vê de onde ela vem.', 'Alternador, regulador, bateria, partida e o balanço de carga.', 'Para o motor soltar o que queimou: o escape.'],
   14: ['A aula 3 mostrou quando a válvula de escape abre; a 4 explicou a sonda lambda.', 'O caminho dos gases: onda de pressão, silenciador, catalisador e emissões.', 'Parar a moto: freios e ABS.'],
-  15: ['Das aulas 13 e 14 sabemos como a moto anda e como respira; falta ver como ela para.', 'Hidráulica do freio, limite do pneu, ABS e distância de parada.', '']
+  15: ['Das aulas 13 e 14 sabemos como a moto anda e como respira; falta ver como ela para.', 'Hidráulica do freio, limite do pneu, ABS e distância de parada.', 'O que sustenta tudo isso e muda no mergulho da frenagem: a suspensão.'],
+  16: ['Na aula 15 o peso foi para a frente ao frear; aqui se vê o garfo e o amortecedor reagindo.', 'Mola, sag, amortecimento, resposta à lomba, mergulho na frenagem e geometria da direção.', '']
 };
 export function mountContexto(num, side) {
   const f = FIO[num]; if (!f || !side) return;
@@ -89,6 +90,13 @@ const CALC = {
     ['Explosões por segundo', '4T: rpm ÷ 120 · 2T: rpm ÷ 60', 'O 2 tempos explode a cada volta; o 4 tempos, a cada duas.'],
     ['Torque do 4T', 'torque do manual ÷ 18,6 × 100', 'É o mesmo modelo da aula 10, em percentual do pico.'],
     ['Torque do 2T', 'curva estimada com pico perto de 8.000 rpm', 'O 2T rende mais na faixa da "expansão" do escape e menos fora dela. A curva e a perda por lavagem (10–35%) são estimadas.']
+  ],
+  16: [
+    ['Sag', 'sag = carga no eixo ÷ rigidez da mola (traseiro: (carga − pré-carga) ÷ rigidez)', 'Carga = massa × g × fração no eixo (50/50, ou 46/54 com passageiro). Molas de 28 N/mm (frente) e 30 N/mm (trás) e pré-carga de 100 N por muesca são estimativas.'],
+    ['Frequência', 'f = √(k ÷ m) ÷ 2π', 'Massa suspensa do eixo (massa total − ~25 kg não suspensos, dividida por eixo). É a frequência com que a moto balançaria sem amortecedor.'],
+    ['Amortecimento', 'c = ζ × 2 × √(k × m); compressão = 55% do retorno', 'ζ da frente 0,45 e da traseira 0,2 + 0,06 × cliques (estimativas). O retorno amortece mais para a roda voltar sem pular.'],
+    ['Resposta à lomba', 'm·y″ = k·(w − y) + c·(w′ − y′)', 'A lomba é um meio seno de 1 m de comprimento. A equação é integrada a cada 0,5 ms. No fim do curso entra uma mola de batente (300 N/mm).'],
+    ['Mergulho na frenagem', 'ΔF = massa × a × h ÷ entre-eixos; mergulho = ΔF ÷ k', 'Altura do centro de gravidade h = 0,62 m (estimativa) e entre-eixos de 1,363 m (manual). O trail = (R·sen(caster) − offset) ÷ cos(caster), com R = 296 mm do pneu 100/80-17.']
   ],
   15: [
     ['Desaceleração pedida', 'a = 12 m/s² × força na manete (reduzida com pastilha gasta ou fluido velho)', 'Estimativa: a mão a 100% pede 12 m/s², mais do que o pneu aguenta no seco.'],

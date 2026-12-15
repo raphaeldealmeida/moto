@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 16 — Suspensão e geometria</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp } from './lesson.js';
+
+// ---- Do manual (NS200): garfo invertido (USD) Ø33 mm com 210 ml de óleo PRF-001 por perna (versão brasileira); mola do garfo com 370 mm livres;
+// monoamortecedor traseiro com Nitrox, regulagem de pré-carga por "muescas" (padrão: 2ª posição, manual antigo); entre-eixos 1.363 mm;
+// altura livre do solo 168 mm; pneus 100/80-17 e 130/70-17; pressões 25 psi (diant.), 28 psi (tras. só piloto) e 32 psi (com passageiro);
+// óleo, retentor e guarda-pó do garfo trocados juntos a cada 30.000 km; torques da mesa superior/inferior 1,4–1,6 / 1,8–2,2 kgf·m;
+// o manual do ABS proíbe alterar o curso da suspensão. Curso de 130 mm (diant.) e 120 mm (tras.): ficha do manual antigo (garfo convencional).
+// ---- Estimativas: massa (158 kg em ordem de marcha + piloto), massa não suspensa (25 kg), taxa das molas, amortecimento, pré-carga por muesca,
+// altura do centro de gravidade (0,62 m), caster (26°) e offset da mesa (30 mm), forma da lomba, faixa de sag recomendada (25–35%).
+const G = 9.81, MK = 158, MUN = 25, L = 1.363, H = 0.62, TF = 130, TR = 120;
+const KF = 28000, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.03;
+const KMH = 1 / 3.6;
+const DT = 0.0005, TT = 1.2, NS = 240;
+
+function params(S) {
+  const mt = MK + S.rider + (S.pax ? PAS : 0), sh = S.pax ? 0.46 : 0.5;
+  const Wf = sh * mt * G, Wr = (1 - sh) * mt * G, pre = 100 * (S.notch - 1);
+  const msF = Math.max(30, Wf / G - MUN / 2), msR = Math.max(30, Wr / G - MUN / 2);
+  const sagF = Wf / KF * 1000, sagR = Math.max(0, (Wr - pre) / KR * 1000);
+  const zF = 0.45, zR = 0.2 + 0.06 * S.clicks;
+  return { mt, Wf, Wr, pre, msF, msR, sagF, sagR, zF, zR, fF: Math.sqrt(KF / msF) / 2 / Math.PI, fR: Math.sqrt(KR / msR) / 2 / Math.PI };
+}
+
+const cache = {};
+function simAxle(k, ms, zr, sag, trav, h, T) {
+  const key = [k, ms, zr, sag, trav, h, T].join('|');
+  if (cache[key]) return cache[key];
+  const cr = zr * 2 * Math.sqrt(k * ms), cc = 0.55 * cr;
+  let y = 0, v = 0, t = 0, mx = 0, comp = 0, bot = false, settle = 0, peakW = 0;
+  const ys = [], ws = [], ds = [];
+  const wf = t => (t >= 0 && t <= T ? h * Math.pow(Math.sin(Math.PI * t / T), 2) : 0);
+  let w0 = 0;
+  for (let i = 0; i <= TT / DT; i++) {
+    t = i * DT; const w = wf(t), wv = (wf(t + 1e-4) - w) / 1e-4;
+    const d = w - y, dv = wv - v, total = sag + d * 1000;
+    let F = k * d + (dv > 0 ? cc : cr) * dv;
+    if (total > trav) { F += KSTOP * (total - trav) / 1000; bot = true; }
+    if (total < 0) F += KSTOP * total / 1000;
+    v += F / ms * DT; y += v * DT;
+    mx = Math.max(mx, y * 1000); comp = Math.max(comp, total);
+    if (Math.abs(y) * 1000 > 2 && t > T) settle = t;
+    if (i % 5 === 0) { ys.push(y * 1000); ws.push(w * 1000); ds.push(total); }
+  }
+  return (cache[key] = { ys, ws, ds, mx, comp, bot, settle, cr, cc });
+}
+
+function model(S) {
+  const P = params(S), T = 1 / (S.v * KMH);        // lomba de 1 m de comprimento
+  const h = S.h / 1000;
+  const f = simAxle(KF, P.msF, P.zF, P.sagF, TF, h, T), r = simAxle(KR, P.msR, P.zR, P.sagR, TR, h, T);
+  // frenagem (aula 15): transferência de peso
+  const a = S.a, dF = P.mt * a * H / L, dive = dF / KF * 1000, rise = dF / KR * 1000;
+  const lift = P.mt * G * (1 - (S.pax ? 0.46 : 0.5)) * L / H / P.mt;       // desacel. em que a traseira sai do chão
+  const pitch = (dive + rise) / 1000 / L * 57.2958;
+  const eps = S.caster, rake = eps - pitch;
+  const trail = (RW * Math.sin(eps / 57.2958) - OFFS) / Math.cos(eps / 57.2958) * 1000;
+  const trail2 = (RW * Math.sin(rake / 57.2958) - OFFS) / Math.cos(rake / 57.2958) * 1000;
+  return { P, f, r, T, dF, dive, rise, lift, pitch, rake, trail, trail2, totD: P.sagF + dive };
+}
+
+let tb = -1;
+
+mountLesson({
+  num: 16, title: 'Suspensão e geometria', prev: '15-freios-e-abs.html',
+  aria: 'Suspensão dianteira (garfo invertido) e traseira (monoamortecedor) respondendo a uma lomba, e geometria da direção',
+  state: {},
+  inputs: [
+    { id: 'rider', label: 'Piloto (com equipamento)', min: 50, max: 120, step: 5, val: 75, unit: 'kg' },
+    { id: 'notch', label: 'Pré-carga traseira (muesca)', min: 1, max: 5, step: 1, val: 2, unit: '' },
+    { id: 'clicks', label: 'Retorno traseiro (cliques)', min: 0, max: 10, step: 1, val: 5, unit: '' },
+    { id: 'h', label: 'Altura da lomba', min: 20, max: 100, step: 5, val: 60, unit: 'mm' },
+    { id: 'v', label: 'Velocidade na lomba', min: 20, max: 80, step: 5, val: 40, unit: 'km/h' },
+    { id: 'a', label: 'Desaceleração (frenagem)', min: 0, max: 9, step: 0.5, val: 6, unit: 'm/s²' },
+    { id: 'caster', label: 'Ângulo do garfo (caster)', min: 22, max: 30, step: 0.5, val: 26, unit: '°' }
+  ],
+  selects: [{ id: 'warp', label: 'Câmera', options: [['1', 'Tempo real'], ['0.25', '0,25× (câmera lenta)'], ['0.1', '0,1× (muito lenta)']] }],
+  toggles: [{ id: 'pax', label: 'Com passageiro (70 kg)', val: false }],
+  presets: [
+    { label: 'Padrão de fábrica', set: { rider: 75, notch: 2, clicks: 5, pax: false, h: 60 } },
+    { label: 'Mole demais', set: { notch: 1, clicks: 1, h: 90 } },
+    { label: 'Duro e amortecido', set: { notch: 5, clicks: 9 } },
+    { label: 'Com garupa', set: { pax: true } }
+  ],
+  buttons: [{ label: '⬆ Passar na lomba', run: () => { tb = 0; } }, { label: '↺ Parar', run: () => { tb = -1; } }],
+  scene: () => `
+    <text class="t1" x="70" y="36">Garfo (dianteira)</text><text class="t1" x="450" y="36">Monoamortecedor (traseira)</text>
+    ${[['f', 160], ['r', 540]].map(([k, cx]) => `
+    <g data-part="${k === 'f' ? 'fork' : 'shock'}">
+      <path id="sp${k}" d="" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
+      <rect id="tb${k}" x="${cx + 18}" y="0" width="14" height="60" rx="3" fill="#172238" stroke="#38bdf8" stroke-width="2"/><rect id="rd${k}" x="${cx + 23}" y="0" width="4" height="60" fill="#cbd5e1"/>
+    </g>
+    <g data-part="body"><rect id="bd${k}" x="${cx - 80}" y="0" width="160" height="46" rx="10" fill="#101a2e" stroke="#93a3bd" stroke-width="2"/><text class="t3" id="bl${k}" x="${cx - 70}" y="0">—</text></g>
+    <g data-part="tyre"><circle id="wh${k}" cx="${cx}" cy="0" r="44" fill="#0e1626" stroke="#e2e8f0" stroke-width="5"/><circle id="hb${k}" cx="${cx}" cy="0" r="8" fill="#fbbf24"/></g>
+    <path id="rd2${k}" d="" fill="none" stroke="#2a3a5c" stroke-width="3"/>`).join('')}
+    <line x1="30" y1="372" x2="730" y2="372" stroke="#2a3a5c" stroke-width="3"/>
+    <g data-part="geo"><line id="ax" x1="0" y1="0" x2="0" y2="0" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 4"/>
+      <circle id="gw" cx="150" cy="448" r="40" fill="none" stroke="#93a3bd" stroke-width="4"/><line id="gv" x1="150" y1="488" x2="150" y2="468" stroke="#475569"/>
+      <line id="gtr" x1="0" y1="488" x2="0" y2="488" stroke="#f87171" stroke-width="5"/><text class="t1" x="40" y="414">Geometria da direção</text><text class="t2" id="gTx" x="224" y="450">—</text></g>
+    <g data-part="sag"><text class="t2" id="vSag" x="300" y="410">—</text></g>`,
+  focus: [
+    ['fork', 'shock', 'body', 'tyre'],
+    ['fork', 'shock', 'sag'],
+    ['fork', 'shock'],
+    ['fork', 'shock', 'body', 'sag'],
+    ['fork', 'geo', 'body'],
+    ['geo', 'fork', 'tyre']
+  ],
+  parts: {
+    fork: { name: 'Garfo invertido (USD)', desc: (S, M) => `Na NS200 brasileira o garfo é invertido, Ø33 mm, com 210 ml de óleo PRF-001 por perna (manual de serviço da versão USD). Cada perna tem uma mola (370 mm livres) e um amortecedor hidráulico. Com a carga atual ele afunda ${fmt(M.P.sagF, 0)} mm só com o peso da moto parada (sag). O manual manda trocar óleo, retentor e guarda-pó juntos, a cada 30.000 km. Torques: mesa superior 1,4–1,6 kgf·m e inferior 1,8–2,2 kgf·m.` },
+    shock: { name: 'Monoamortecedor com Nitrox', desc: (S, M) => `Uma única unidade atrás, com gás (nitrogênio) para evitar espuma no óleo e manter o amortecimento estável em uso intenso. A pré-carga se regula em muescas (padrão de fábrica: 2ª posição, segundo o manual antigo). Agora, muesca ${S.notch}: sag de ${fmt(M.P.sagR, 0)} mm. Torque da fixação: 3,2–3,8 kgf·m.` },
+    body: { name: 'Massa suspensa', desc: (S, M) => `Quadro, motor, piloto e tudo o que a mola sustenta: ${fmt(M.P.mt - MUN, 0)} kg aproximadamente (158 kg em ordem de marcha + piloto${S.pax ? ' + passageiro' : ''} − ~25 kg de massa não suspensa). A distribuição é próxima de 50/50 (manual do fabricante); o passageiro desloca peso para trás.` },
+    tyre: { name: 'Pneu e roda (massa não suspensa)', desc: 'Dianteiro 100/80-17 e traseiro 130/70-17, sem câmara. Calibragem do manual: 25 psi na frente, 28 psi atrás só com o piloto e 32 psi com passageiro. Pneu mole ou duro demais muda a aderência e a resposta da suspensão, além de afetar o ABS (o manual manda manter a calibragem).' },
+    sag: { name: 'Sag (afundamento estático)', desc: (S, M) => `É quanto a suspensão afunda só com o peso da moto e do piloto. Regra prática (estimativa): entre 25% e 35% do curso. Aqui: frente ${fmt(M.P.sagF, 0)} mm (${fmt(M.P.sagF / TF * 100, 0)}%) e traseira ${fmt(M.P.sagR, 0)} mm (${fmt(M.P.sagR / TR * 100, 0)}%). Sag pequeno: moto dura e perde contato com o piso; sag grande: sobra pouco curso e bate no fim.` },
+    geo: { name: 'Geometria: caster e trail', desc: (S, M) => `<b>Caster</b>: inclinação do eixo de direção em relação à vertical (valor estimado de ${S.caster}°). <b>Trail</b>: distância entre onde o eixo toca o chão e onde o pneu toca, aqui ${fmt(M.trail, 0)} mm. Mais trail dá estabilidade em reta e direção "pesada"; menos trail deixa a moto ágil, porém mais nervosa. Entre-eixos de 1.363 mm e altura livre de 168 mm (manual).` }
+  },
+  model,
+  tiles: (S, M) => [['Sag dianteiro', `${fmt(M.P.sagF, 0)} mm (${fmt(M.P.sagF / TF * 100, 0)}%)`], ['Sag traseiro', `${fmt(M.P.sagR, 0)} mm (${fmt(M.P.sagR / TR * 100, 0)}%)`],
+    ['Frequência (diant. / tras.)', `${fmt(M.P.fF, 1)} / ${fmt(M.P.fR, 1)} Hz`], ['Amortecimento ζ (diant. / tras.)', `${fmt(M.P.zF, 2)} / ${fmt(M.P.zR, 2)}`],
+    ['Pico da carroceria (D / T)', `${fmt(M.f.mx, 0)} / ${fmt(M.r.mx, 0)} mm`], ['Curso usado na lomba (D / T)', `${fmt(M.f.comp, 0)} / ${fmt(M.r.comp, 0)} mm`],
+    ['Mergulho na frenagem', `${fmt(M.dive, 0)} mm`], ['Trail (parado → frenando)', `${fmt(M.trail, 0)} → ${fmt(M.trail2, 0)} mm`], ['Caster frenando', `${fmt(M.rake, 1)}°`]],
+  status: (S, M) => {
+    const bot = M.f.bot || M.r.bot, sg = [M.P.sagF / TF, M.P.sagR / TR], out = sg.some(x => x < 0.2 || x > 0.4);
+    const cls = bot ? 'bad' : out || M.totD > TF * 0.85 ? 'warn' : 'ok';
+    const txt = bot ? `Bateu no fim do curso (${M.f.bot ? 'garfo' : ''}${M.f.bot && M.r.bot ? ' e ' : ''}${M.r.bot ? 'amortecedor' : ''})` : out ? 'Sag fora da faixa de 25–35% (estimativa)' : M.totD > TF * 0.85 ? 'Frenagem quase esgota o curso do garfo' : 'Ajuste equilibrado';
+    return `<span class="pill ${cls}">${txt}</span><br>Frenando a ${fmt(S.a, 1)} m/s², a traseira só descolaria do chão a partir de ${fmt(M.lift, 1)} m/s².`;
+  },
+  charts: [
+    { id: 'r', title: 'Resposta à lomba: altura da carroceria no tempo', cap: 'Azul: garfo. Laranja: traseira. Cinza: o perfil da lomba. Pouco amortecimento = balança várias vezes; muito = fica "duro" e transmite o impacto.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, hm = Math.max(S.h, M.f.mx, M.r.mx, 40) * 1.1, X = i => x0 + i / (NS) * (x1 - x0), Y = v => y1 - 20 - v / hm * (y1 - y0 - 24);
+        const path = (a, c, wd = 2.2) => { let d = ''; a.forEach((v, i) => d += `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`); return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${wd}"/>`; };
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="#475569" stroke-dasharray="3 3"/>`;
+        h += path(M.f.ws, '#475569', 1.5) + path(M.f.ys, '#38bdf8') + path(M.r.ys, '#fb923c');
+        [0, 0.5, 1].forEach(t => h += `<text x="${X(t / TT * NS)}" y="${y1 + 12}" text-anchor="middle">${t}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">tempo (s) · altura da carroceria (mm)</text>`;
+      } },
+    { id: 'b', title: 'Mergulho do garfo × desaceleração', cap: 'Frear transfere peso para a frente: carga extra = massa × a × h ÷ entre-eixos. Ponto: valor atual. Linha tracejada: fim do curso (130 mm).',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = a => x0 + a / 10 * (x1 - x0), Y = d => y1 - d / 140 * (y1 - y0);
+        let d = ''; for (let a = 0; a <= 10; a += 0.5) d += `${a ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(M.P.sagF + M.P.mt * a * H / L / KF * 1000).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${x0}" x2="${x1}" y1="${Y(TF)}" y2="${Y(TF)}" stroke="#f87171" stroke-dasharray="4 3"/>
+          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.a)}" cy="${Y(M.totD)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 50, 100].forEach(v => h += `<text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+        [0, 5, 10].forEach(a => h += `<text x="${X(a)}" y="${y1 + 12}" text-anchor="middle">${a}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">desaceleração (m/s²) · compressão do garfo (mm)</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Para que serve a suspensão', text: (S, M) => `
+      <p>A suspensão faz duas coisas: <b>mantém o pneu no chão</b> (um pneu no ar não freia, não faz curva nem acelera) e <b>isola o piloto e o quadro</b> das irregularidades. Ela tem três partes: a <b>mola</b> (sustenta o peso), o <b>amortecedor</b> (gasta a energia do movimento) e o <b>pneu</b> (também é uma mola).</p>
+      <p>Na NS200 a frente usa <b>garfo invertido</b> e a traseira um <b>monoamortecedor com Nitrox</b>. A moto tem hoje <code>${fmt(M.P.mt, 0)} kg</code> com o piloto.</p>
+      <p class="try">Experimente: toque no garfo, no amortecedor, no pneu e na massa suspensa.</p>` },
+    { title: 'Mola, carga e sag', text: (S, M) => `
+      <p>Só com a moto parada e o piloto sentado, a mola já cede: é o <b>sag</b>. Aqui: frente <code>${fmt(M.P.sagF, 0)} mm</code> e traseira <code>${fmt(M.P.sagR, 0)} mm</code>, que são ${fmt(M.P.sagF / TF * 100, 0)}% e ${fmt(M.P.sagR / TR * 100, 0)}% do curso (130 e 120 mm do manual antigo). A regra prática de 25–35% deixa curso para subir e para descer.</p>
+      <p>A <b>pré-carga</b> traseira (muescas) desloca esse ponto sem mudar a rigidez da mola. Com passageiro o peso na traseira aumenta e o sag cresce.</p>
+      <p class="try">Experimente: ligue "Com passageiro" e depois suba a muesca para compensar.</p>` },
+    { title: 'O amortecedor', text: (S, M) => `
+      <p>A mola sozinha ficaria balançando: o <b>amortecedor</b> força o óleo por orifícios finos e transforma o movimento em calor. Medimos o quanto ele amortece pelo <b>fator ζ</b>: abaixo de 0,3 a moto balança; entre 0,4 e 0,7 fica controlada; acima disso, "seca".</p>
+      <p>Agora: ζ ${fmt(M.P.zF, 2)} na frente e ${fmt(M.P.zR, 2)} atrás (estimado, as molas oscilam a ${fmt(M.P.fF, 1)} e ${fmt(M.P.fR, 1)} Hz). O <b>retorno</b> (extensão) é mais amortecido que a compressão, para a roda voltar ao chão sem pular.</p>
+      <p class="try">Experimente: leve o retorno traseiro a 0 e depois a 10, e veja a curva laranja.</p>` },
+    { title: 'Passando por uma lomba', text: (S, M) => `
+      <p>A lomba (1 m de comprimento) sobe a roda ${S.h} mm em ${fmt(M.T * 1000, 0)} ms. A mola e o amortecedor decidem quanto disso chega ao quadro: pico de <b>${fmt(M.f.mx, 0)} mm</b> na frente e <b>${fmt(M.r.mx, 0)} mm</b> atrás. A suspensão usou ${fmt(M.f.comp, 0)} mm (garfo) e ${fmt(M.r.comp, 0)} mm (amortecedor) do curso${M.f.bot || M.r.bot ? ' e <b>bateu no fim</b>: o impacto vai inteiro para o piloto' : ''}.</p>
+      <p class="try">Experimente: aperte "Passar na lomba" com "Mole demais" e depois com "Duro e amortecido", e compare o fundo de curso e a oscilação.</p>` },
+    { title: 'Mergulho na frenagem', text: (S, M) => `
+      <p>Na aula 15, o peso foi para a frente ao frear. Aqui ele aparece na suspensão: com ${fmt(S.a, 1)} m/s², a carga extra no garfo é de <code>${fmt(M.dF, 0)} N</code> e ele <b>mergulha ${fmt(M.dive, 0)} mm</b> além do sag, enquanto a traseira sobe ${fmt(M.rise, 0)} mm. Total no garfo: ${fmt(M.totD, 0)} de 130 mm.</p>
+      <p>A moto se inclina ${fmt(M.pitch, 1)}°: o garfo fica mais vertical e o trail diminui, o que torna a direção mais leve na frenagem. Esse movimento também vai para o ABS: o manual proíbe alterar o curso da suspensão.</p>
+      <p class="try">Experimente: leve a desaceleração a 9 m/s² e veja o garfo chegar perto do fim.</p>` },
+    { title: 'Geometria e manutenção', text: (S, M) => `
+      <p>O <b>caster</b> (${S.caster}°, estimado) e o <b>offset</b> da mesa definem o <b>trail</b>: aqui ${fmt(M.trail, 0)} mm parado e ${fmt(M.trail2, 0)} mm frenando. Mais trail estabiliza em reta; menos trail deixa a moto mais ágil. O entre-eixos do manual é de 1.363 mm.</p>
+      <p>Manutenção do manual: <b>óleo, retentor e guarda-pó do garfo juntos a cada 30.000 km</b>, com 210 ml de óleo PRF-001 por perna (garfo USD); limpar as hastes; calibragem de 25 psi (frente) e 28 psi (trás, só piloto) ou 32 psi com passageiro; monoamortecedor na 2ª muesca de fábrica.</p>
+      <p class="try">Experimente: mude o caster de 22° a 30° e veja o trail variar.</p>` }
+  ],
+  quiz: { questions: [
+    { q: "A cada quantos km o manual manda trocar o óleo, o retentor e o guarda-pó do garfo da NS200?", opts: [["30.000 km, os três juntos",1],["Só quando vaza óleo",0],["5.000 km",0]],
+      why: "É o intervalo do manual consolidado para a versão com garfo invertido: óleo, retentor e guarda-pó são trocados em conjunto." },
+    { q: "O que é o sag?", opts: [["O quanto a suspensão afunda só com o peso da moto e do piloto",1],["O curso máximo da suspensão",0],["A altura da moto em relação ao solo",0]],
+      why: "Mede-se parado, com o piloto sentado. Uma regra prática é 25% a 35% do curso (estimativa), para sobrar curso para os dois lados." },
+    { q: "Ao frear forte, a frente da moto afunda porque...", opts: [["o peso é transferido para a frente (massa × desaceleração × altura do centro de gravidade ÷ entre-eixos)",1],["o freio puxa o garfo para baixo",0],["a mola do garfo fica mais mole",0]],
+      why: "A transferência de peso carrega o garfo e alivia a traseira; por isso a roda dianteira faz a maior parte da frenagem." },
+    { q: "Por que o manual da NS200 proíbe alterar o curso da suspensão em uma moto com ABS?", opts: [["Porque o ABS foi calibrado para o comportamento original da moto",1],["Porque a suspensão perde a garantia",0],["Porque o curso não tem efeito algum",0]],
+      why: "O manual do ABS cita expressamente: alterações no curso da suspensão prejudicam a função do ABS." }
+  ] },
+  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica e curso de 130/120 mm (manual antigo, garfo convencional).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), caster (26°) e offset (30 mm), faixa de sag de 25–35% e o formato da lomba.',
+  frame: (S, M, dts, svg, $, dt) => {
+    const m = model(S), P = m.P, sc = 1;
+    let i = 0, play = tb >= 0;
+    if (play) { tb += dts * (+S.warp); i = Math.min(NS, Math.floor(tb / TT * NS)); if (tb >= TT) tb = -1; }
+    [['f', 160, m.f, P.sagF, TF], ['r', 540, m.r, P.sagR, TR]].forEach(([k, cx, a, sag, trav]) => {
+      const y = play ? a.ys[i] : 0, w = play ? a.ws[i] : 0, tot = play ? a.ds[i] : sag;
+      const wy = 300 - w * sc, by = 170 - y * sc;                  // centro da roda e base da carroceria
+      $('bd' + k).setAttribute('y', by - 46); $('bl' + k).setAttribute('y', by - 24); $('bl' + k).textContent = k === 'f' ? `frente ${fmt(tot, 0)} mm` : `trás ${fmt(tot, 0)} mm`;
+      $('wh' + k).setAttribute('cy', wy); $('hb' + k).setAttribute('cy', wy);
+      const top = by, bot = wy; let d = `M${cx - 20} ${top}`; const n = 9, len = bot - top;
+      for (let j = 1; j <= n; j++) d += ` L${cx + (j % 2 ? -16 : 16) - 20 + 20 * 0} ${top + len * j / (n + 1)}`;
+      $('sp' + k).setAttribute('d', d + ` L${cx - 20} ${bot}`);
+      $('tb' + k).setAttribute('y', bot - 70); $('tb' + k).setAttribute('height', 60);
+      $('rd' + k).setAttribute('y', top); $('rd' + k).setAttribute('height', Math.max(4, bot - 70 - top + 20));
+      $('rd2' + k).setAttribute('d', `M${cx - 120} 344 H${cx + 120}`);
+      $('sp' + k).setAttribute('stroke', tot >= trav ? '#ef4444' : '#fbbf24');
+    });
+    $('vSag').textContent = `${S.pax ? 'com passageiro · ' : ''}${fmt(P.mt, 0)} kg`;
+    const e = S.caster / 57.2958, xi = 150 + m.trail * 0.5;
+    $('ax').setAttribute('x1', xi); $('ax').setAttribute('y1', 488); $('ax').setAttribute('x2', xi - Math.tan(e) * 96); $('ax').setAttribute('y2', 392);
+    $('gtr').setAttribute('x1', 150); $('gtr').setAttribute('x2', xi); $('gtr').setAttribute('y1', 488); $('gtr').setAttribute('y2', 488);
+    $('gTx').textContent = `caster ${S.caster}° · trail ${fmt(m.trail, 0)} mm`;
+    return play;
+  },
+  liveText: false
+});
+</script>
+</body>
+</html>
