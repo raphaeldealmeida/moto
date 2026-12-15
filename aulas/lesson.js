@@ -3,6 +3,7 @@
 import { fmt, createEngine, mountConfig } from './comum.js';
 import { mountQuiz } from './quiz.js';
 import { mountContexto } from './contexto.js';
+import { kitCss, defs } from './desenho.js';
 export { fmt };
 
 export const mod = (a, m) => ((a % m) + m) % m;
@@ -44,29 +45,29 @@ const CSS = `
   #sys { position: absolute; inset: 0; width: 100%; height: 100%; }
   #sys [data-part] { cursor: pointer; transition: opacity .15s; }
   #sys [data-part].sel { filter: drop-shadow(0 0 5px #fbbf24); }
-  #sys .t1 { fill: #e6edf7; font: 600 11.5px system-ui; }
-  #sys .t2 { fill: #38bdf8; font: 600 11px ui-monospace, Menlo, monospace; }
-  #sys .t3 { fill: #93a3bd; font: 10.5px system-ui; }
+  #sys .t1 { fill: var(--ink); font: 600 11.5px system-ui; }
+  #sys .t2 { fill: var(--ink2); font: 600 11px ui-monospace, Menlo, monospace; }
+  #sys .t3 { fill: var(--ink3); font: 10.5px system-ui; }
   #sys text { pointer-events: none; }
   .rngs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .rngs label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--mut); }
   .rngs label b { color: var(--txt); font-variant-numeric: tabular-nums; }
   .rngs input[type=range], .rngs select { width: 100%; accent-color: var(--acc); }
-  .rngs select { font: inherit; color: var(--txt); background: #1b2740; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  .rngs select { font: inherit; color: var(--txt); background: var(--btn); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
   .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .stat { font-size: 12.5px; margin-top: 8px; color: var(--mut); }
   .stat b { color: var(--txt); }
   .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 650; }
   .pill.ok::before { content: '✓ '; } .pill.warn::before { content: '⚠ '; } .pill.bad::before { content: '✕ '; }
-  .pill.ok { background: #0f2e1d; color: var(--ok); } .pill.warn { background: #3b2f08; color: var(--acc2); } .pill.bad { background: #3a1414; color: var(--bad); }
+  .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--acc2); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
   .phase[hidden] { display: none; }
-  .chart text { fill: #93a3bd; font: 9.5px system-ui; }
+  .chart text { fill: var(--ink3); font: 9.5px system-ui; }
   .opts { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
   .opts button { text-align: left; }
-  .opts button.right { border-color: var(--ok); background: #0f2e1d; }
-  .opts button.wrong { border-color: var(--bad); background: #3a1414; }
+  .opts button.right { border-color: var(--ok); background: var(--ok-bg); }
+  .opts button.wrong { border-color: var(--bad); background: var(--bad-bg); }
   #quizMsg { font-size: 13.5px; }
-  .sm { width: 100%; font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
+  .sm { width: 100%; font: inherit; color: var(--txt); background: var(--tile); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; }
 `;
 
 export function mountLesson(o) {
@@ -119,7 +120,9 @@ export function mountLesson(o) {
   let E = null;
   if (o.engine) { E = createEngine(); S.E = E; }
 
-  svg.innerHTML = o.scene(S);
+  // kit: true → cena no estilo de desenho técnico (desenho.js): materiais, hachuras e cores que seguem o tema
+  if (o.kit) { kitCss(); svg.classList.add('kit'); }
+  svg.innerHTML = (o.kit ? defs('k') : '') + o.scene(S);
   if (o.init) o.init(S, svg, $);
 
   const parts = () => svg.querySelectorAll('[data-part]');

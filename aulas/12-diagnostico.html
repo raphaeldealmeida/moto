@@ -5,22 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aula 12 — Diagnóstico com códigos de falha</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
   <style>
     body { overflow-y: auto; height: auto; }
     .wrap { max-width: 900px; margin: 0 auto; padding: 18px 16px 60px; display: flex; flex-direction: column; gap: 14px; }
     h2 { font-size: 19px; margin: 6px 0 0; }
     p { margin: 4px 0; }
-    #f { width: 100%; font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
+    #f { width: 100%; font: inherit; color: var(--txt); background: var(--tile); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; }
     table { width: 100%; border-collapse: collapse; font-size: 14px; }
     th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
     th { color: var(--mut); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
-    tbody tr { cursor: pointer; } tbody tr:hover, tbody tr:focus-visible { background: #16233b; outline: none; }
-    tbody tr.sel { background: #0c2a44; }
+    tbody tr { cursor: pointer; } tbody tr:hover, tbody tr:focus-visible { background: var(--btn-h); outline: none; }
+    tbody tr.sel { background: var(--info-bg); }
     #det h3 { margin: 0 0 6px; font-size: 17px; color: var(--acc2); }
     #det dt { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; margin-top: 8px; }
     #det dd { margin: 2px 0 0; }
     .opts button { text-align: left; }
-    .opts button.right { border-color: var(--ok); background: #0f2e1d; } .opts button.wrong { border-color: var(--bad); background: #3a1414; }
+    .opts button.right { border-color: var(--ok); background: var(--ok-bg); } .opts button.wrong { border-color: var(--bad); background: var(--bad-bg); }
     .tw { overflow-x: auto; }
   </style>
 </head>

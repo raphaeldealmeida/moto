@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 13 — Sistema elétrico</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
-import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { mountLesson, fmt, clamp, moveDots } from './lesson.js';
+import { corte, parafuso } from './desenho.js';
 
 // ---- Dados do manual de serviço da NS200: bateria selada 12 V 8 Ah (ETZ-9-BS), 12,6 V ou mais carregada; alternador trifásico,
 // saída máxima 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm, resistência do estator 0,8 Ω; tensão de carga 14,4 ± 0,3 V a 1.500 rpm;
@@ -35,12 +37,187 @@ function model(S) {
 }
 const busAt = (S, rpm) => { const m = model({ ...S, rpm, run: true, cr: 0 }); return m.Vbus; };
 
+// ---- Desenho da cena (estilo prancha, kit desenho.js) ----
+const RAD = Math.PI / 180, f1 = v => v.toFixed(1);
+const ACX = 131, ACY = 196;                                  // centro do alternador
+const STX = 40, STY = 382;                                   // eixo do motor de partida
+const FANX = 562, FANY = 300;                                // centro da ventoinha
+// fio do chicote: contorno a nanquim + cor da capa (+ listra opcional)
+const fio = (d, cor, w = 3, listra = '') => `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w + 1.8}" stroke-linecap="round" stroke-linejoin="round"/>` +
+  `<path d="${d}" fill="none" stroke="${cor}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>` +
+  (listra ? `<path d="${d}" fill="none" stroke="${listra}" stroke-width="${w * 0.4}" stroke-dasharray="5 5"/>` : '');
+// superfície cortada com furo (fill-rule evenodd também na hachura)
+const corteEO = (d, mat) => `<path d="${d}" fill="${mat}" fill-rule="evenodd" class="ink" stroke-width="1.2"/><path d="${d}" fill="url(#k-corte)" fill-rule="evenodd" pointer-events="none"/>`;
+const circ = (cx, cy, r) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
+const arco = (r1, r2, a1, a2) => {                           // setor de coroa circular em volta do alternador
+  const p = (r, a) => `${f1(ACX + r * Math.cos(a * RAD))} ${f1(ACY + r * Math.sin(a * RAD))}`;
+  return `M${p(r2, a1)} A${r2} ${r2} 0 0 1 ${p(r2, a2)} L${p(r1, a2)} A${r1} ${r1} 0 0 0 ${p(r1, a1)} Z`;
+};
+const COR = { y: '#eab308', r: '#dc2626', p: '#1f2937', w: '#f8fafc' };
+const N = '#c2410c', SUL = '#1d4ed8';                         // polos dos ímãs
+
+function cena() {
+  // alternador: tampa cortada, rotor de ímãs (gira) e estator com 12 bobinas
+  const bossA = [30, 90, 150, 210, 270, 330];
+  const tampa = circ(ACX, ACY, 68) + ' ' + circ(ACX, ACY, 60);
+  const imas = Array.from({ length: 12 }, (_, i) => `<path d="${arco(42, 49, i * 30 + 2, i * 30 + 28)}" fill="${i % 2 ? SUL : N}" class="ink" stroke-width=".7"/>`).join('');
+  const dente = a => `<g transform="rotate(${a} ${ACX} ${ACY})">
+      <rect x="${ACX - 3}" y="${ACY - 39}" width="6" height="22" fill="url(#k-ferro)" class="ink" stroke-width=".7"/>
+      <path d="M${ACX - 7} ${ACY - 40.5} H${ACX + 7} L${ACX + 5} ${ACY - 37} H${ACX - 5} Z" fill="url(#k-ferro)" class="ink" stroke-width=".7"/>
+      <rect x="${ACX - 5.5}" y="${ACY - 35}" width="11" height="14" rx="2" fill="url(#a13-cobre)" class="ink" stroke-width=".7"/>
+      <path d="M${ACX - 5.5} ${ACY - 31.5} h11 M${ACX - 5.5} ${ACY - 28} h11 M${ACX - 5.5} ${ACY - 24.5} h11" class="fino" style="stroke:#7c2d12"/></g>`;
+  const alt = `<g data-part="alt">
+      <text class="t1" x="40" y="120">Alternador trifásico</text>
+      ${bossA.map(a => `<circle cx="${f1(ACX + 66 * Math.cos(a * RAD))}" cy="${f1(ACY + 66 * Math.sin(a * RAD))}" r="7" fill="url(#k-alu)" class="ink" stroke-width="1"/>`).join('')}
+      <g filter="url(#k-sombra)">${corteEO(tampa, 'url(#k-alu)')}</g>
+      ${bossA.map(a => parafuso(+f1(ACX + 66 * Math.cos(a * RAD)), +f1(ACY + 66 * Math.sin(a * RAD)), 4, a)).join('')}
+      <path d="${circ(ACX, ACY, 60)}" class="cav"/>
+      <g id="rot">
+        <path d="${circ(ACX, ACY, 57)} ${circ(ACX, ACY, 49)}" fill="url(#k-ferro)" fill-rule="evenodd" class="ink" stroke-width="1"/>
+        <rect x="${ACX - 4}" y="${ACY - 61}" width="8" height="5" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>
+        ${imas}</g>
+      ${Array.from({ length: 12 }, (_, i) => dente(i * 30 + 15)).join('')}
+      <circle cx="${ACX}" cy="${ACY}" r="20" fill="url(#k-ferro)" class="ink" stroke-width="1"/>
+      <circle cx="${ACX}" cy="${ACY}" r="11" fill="url(#k-aco)" class="ink" stroke-width="1"/>${parafuso(ACX, ACY, 6)}
+      <rect x="197" y="186" width="10" height="20" rx="3" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+      <text class="t3" x="40" y="${ACY + 84}">ímãs N/S giram; bobinas fixas</text>
+      <text class="t2" id="vAC" x="40" y="${ACY + 100}">—</text></g>`;
+
+  // retificador/regulador: placa de alumínio com aletas, conectores de entrada (3 Y) e saída
+  const aletasV = Array.from({ length: 8 }, (_, i) => `<rect x="${316 + i * 9.4}" y="136" width="4.2" height="48" rx="1" fill="url(#k-alu)" class="ink" stroke-width=".7"/>`).join('');
+  const rr = `<g data-part="rr">
+      <text class="t1" x="292" y="120">Retificador / regulador</text>
+      <rect x="300" y="132" width="104" height="88" rx="6" fill="url(#k-alu-v)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      ${aletasV}${parafuso(307, 143, 4)}${parafuso(397, 143, 4)}${parafuso(307, 210, 4)}${parafuso(397, 210, 4)}
+      <rect x="315" y="190" width="76" height="24" rx="3" class="cav ink" stroke-width=".9"/>
+      <text class="t2" id="vRR" x="322" y="206">—</text>
+      <rect x="284" y="168" width="16" height="28" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+      ${[175, 182, 189].map(y => `<rect x="288" y="${y - 1.5}" width="8" height="3" fill="url(#k-latao)"/>`).join('')}
+      <rect x="404" y="176" width="12" height="24" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+      <rect x="340" y="220" width="20" height="10" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/></g>`;
+
+  // fusível de lâmina 20 A (amarelo) no porta-fusível
+  const fuse = `<g data-part="fuse">
+      <text class="t1" x="418" y="150">Fusível 20 A</text>
+      <rect x="424" y="176" width="44" height="22" rx="3" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+      <rect x="428" y="157" width="36" height="9" rx="2" fill="#ca8a04" class="ink" stroke-width="1"/>
+      <rect x="431" y="165" width="30" height="21" fill="#facc15" fill-opacity=".8" class="ink" stroke-width="1"/>
+      <rect x="434" y="168" width="8" height="18" fill="url(#k-latao)" class="ink" stroke-width=".6"/><rect x="450" y="168" width="8" height="18" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
+      <path d="M442 172 C445 165 447 179 450 172" fill="none" stroke="#a16207" stroke-width="1.6"/>
+      <text x="446" y="164" text-anchor="middle" style="fill:#1f2937;font:700 7px system-ui">20</text></g>`;
+
+  // cargas: farol (corte do refletor), ECU (caixa com conector) e ventoinha (vista de frente, gira)
+  const lamp = `<g data-part="lamp">
+      <path d="M590 120 Q506 150 590 180 Z" fill="url(#k-borr)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      <path d="M586 125 Q520 150 586 175 Z" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+      <path d="M586 125 Q597 150 586 175" fill="#bfdbfe" fill-opacity=".45" class="ink" stroke-width="1.2"/>
+      <path d="M587 132 q4 18 0 36" class="fino"/>
+      <rect x="538" y="145" width="10" height="10" fill="url(#k-latao)" class="ink" stroke-width=".8"/>
+      <g id="lampb" opacity="0">${[-14, 0, 14].map(d => `<path d="M594 ${150 + d * 0.6} l12 ${d * 0.45}" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>
+      <ellipse id="lampc" cx="557" cy="150" rx="9.5" ry="6.5" style="fill:var(--k-cav)" class="ink" stroke-width="1"/>
+      <path d="M551 150 l2 -2.5 l2 5 l2 -5 l2 5 l2 -5 l2 2.5" fill="none" stroke="#92400e" stroke-width=".9"/>
+      <text class="t1" x="614" y="146">Farol</text><text class="t3" x="614" y="162">55 W (baixo)</text></g>`;
+  const ecu = `<g data-part="ecu">
+      <rect x="532" y="208" width="66" height="40" rx="4" fill="url(#k-alu-v)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      <path d="M538 216 H592 M538 240 H592" class="fino"/>
+      <rect x="524" y="214" width="10" height="28" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+      ${[219, 225, 231, 237].map(y => `<rect x="526" y="${y - 1}" width="6" height="2" fill="url(#k-latao)"/>`).join('')}
+      <text x="548" y="232" style="fill:#334155;font:700 9px ui-monospace,monospace">ECU</text>
+      <circle id="ecuc" cx="586" cy="228" r="4" style="fill:var(--k-cav)" class="ink" stroke-width=".9"/>
+      <text class="t1" x="614" y="224">ECU, injeção, bomba</text><text class="t3" x="614" y="240">ignição e painel</text></g>`;
+  const pa = a => { const P = (r, t) => `${f1(FANX + r * Math.cos((a + t) * RAD))} ${f1(FANY + r * Math.sin((a + t) * RAD))}`; return `M${P(7, -14)} C${P(16, -30)} ${P(22, -24)} ${P(23, -6)} L${P(22, 14)} C${P(16, 18)} ${P(10, 16)} ${P(7, 14)} Z`; };
+  const fan = `<g data-part="fan">
+      <circle cx="${FANX}" cy="${FANY}" r="28" fill="url(#k-borr)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      <circle cx="${FANX}" cy="${FANY}" r="24" class="cav ink" stroke-width=".8"/>
+      <g id="fanr">${[0, 72, 144, 216, 288].map(a => `<path d="${pa(a)}" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>`).join('')}</g>
+      <circle id="fanc" cx="${FANX}" cy="${FANY}" r="7" style="fill:var(--k-cav)" class="ink" stroke-width="1"/>
+      <path d="M${FANX - 24} ${FANY} H${FANX + 24} M${FANX} ${FANY - 24} V${FANY + 24}" class="fino" opacity=".5"/>
+      <text class="t1" x="614" y="296">Ventoinha</text><text class="t3" x="614" y="312">liga a 98 °C</text></g>`;
+
+  // luz de tensão no painel
+  const led = `<g data-part="led">
+      <rect x="20" y="32" width="48" height="48" rx="9" fill="url(#k-borr)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      <circle id="led" cx="44" cy="56" r="14" style="fill:var(--bad-bg)" class="ink" stroke-width="1.2"/>
+      <path d="M37 52 h14 v9 h-14 z M39.5 52 v-2 h2.5 v2 M46 52 v-2 h2.5 v2 M39 56.5 h3 M46 56.5 h3 M47.5 55 v3" fill="none" style="stroke:var(--k-ink)" stroke-width="1.1"/>
+      <text class="t3" x="76" y="52">luz de tensão</text><text class="t3" x="76" y="66">da bateria (painel)</text></g>`;
+
+  // bateria selada em corte: 6 células com placas + e −, tiras de ligação, bornes; régua de carga ao lado
+  const celulas = Array.from({ length: 6 }, (_, c) => {
+    const x0 = 307 + c * 17.6; let h = '';
+    for (let k = 0; k < 5; k++) h += `<rect x="${f1(x0 + 2 + k * 3)}" y="360" width="1.8" height="54" fill="${k % 2 ? '#7c3f1d' : 'url(#k-ferro-v)'}"/>`;
+    h += `<rect x="${f1(x0 + 1.5)}" y="355" width="14" height="4" fill="url(#k-aco)" class="ink" stroke-width=".5"/>`;
+    return h + (c < 5 ? `<rect x="${f1(x0 + 16.2)}" y="352" width="1.6" height="64" fill="url(#k-ferro)" class="ink" stroke-width=".4"/>` : '');
+  }).join('');
+  const caixa = `M300 346 H420 V424 H300 Z M306 352 V418 H414 V352 Z`;
+  const borne = (x, mais) => `<rect x="${x - 8}" y="322" width="16" height="12" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width="1"/>${parafuso(x, 327, 3.6)}` +
+    (mais ? `<path d="M${x - 10} 334 v-6 q0 -9 10 -9 q10 0 10 9 v6 z" fill="#dc2626" fill-opacity=".35" class="ink" stroke-width=".7"/>` : '');
+  const bat = `<g data-part="bat">
+      <g filter="url(#k-sombra)"><rect x="296" y="334" width="128" height="13" rx="3" fill="url(#k-ferro-v)" class="ink" stroke-width="1.2"/>${corteEO(caixa, 'url(#k-ferro-v)')}</g>
+      <rect x="306" y="352" width="108" height="66" class="cav"/>${celulas}
+      ${borne(318, true)}${borne(402, false)}
+      <text x="336" y="344" style="fill:#f8fafc;font:700 9px system-ui">+</text><text x="380" y="344" style="fill:#f8fafc;font:700 9px system-ui">−</text>
+      <text x="348" y="344" style="fill:#e5e7eb;font:600 7px system-ui">ETZ-9-BS</text>
+      <rect x="430" y="334" width="12" height="84" rx="2" class="cav ink" stroke-width="1"/>
+      <rect id="soc" x="432" y="336" width="8" height="80" style="fill:#22c55e"/>
+      <path d="M430 355 h4 M430 376 h4 M430 397 h4" class="fino"/>
+      <text class="t1" x="292" y="446">Bateria 12 V 8 Ah (selada)</text>
+      <text class="t2" id="vBat" x="450" y="374">—</text><text class="t3" id="vSoc" x="450" y="392">—</text></g>`;
+
+  // motor de partida em corte (carcaça, ímãs, induzido, coletor e escovas, pinhão) + relé de partida
+  const listras = Array.from({ length: 16 }, (_, i) => `M88 ${330 + i * 6} L166 ${342 + i * 6}`).join(' ');
+  const starter = `<g data-part="starter">
+      <text class="t1" x="40" y="338">Motor de partida</text>
+      <g filter="url(#k-sombra)">
+        ${corte('M52 366 H74 V398 H52 Z', 'url(#k-alu-v)')}
+        ${corteEO('M72 356 H188 V408 H72 Z M76 362 V402 H186 V362 Z', 'url(#k-ferro-v)')}
+        ${corte('M186 360 H204 V404 H186 Z', 'url(#k-alu-v)')}</g>
+      <rect x="76" y="362" width="110" height="40" class="cav"/>
+      <rect x="${STX}" y="${STY - 3}" width="150" height="6" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+      <rect x="34" y="369" width="16" height="26" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+      <path d="M38 369 v26 M42 369 v26 M46 369 v26" class="fino"/>
+      <rect x="92" y="362" width="68" height="6" fill="${N}" class="ink" stroke-width=".7"/><rect x="92" y="396" width="68" height="6" fill="${SUL}" class="ink" stroke-width=".7"/>
+      <clipPath id="a13-arm"><rect x="94" y="370" width="64" height="24"/></clipPath>
+      <rect x="94" y="370" width="64" height="24" fill="url(#k-ferro-v)" class="ink" stroke-width="1"/>
+      <g clip-path="url(#a13-arm)"><path id="stm" d="${listras}" stroke="#d97706" stroke-width="2.4"/></g>
+      <rect x="94" y="370" width="64" height="24" fill="none" class="ink" stroke-width="1"/>
+      <rect x="162" y="372" width="14" height="20" fill="url(#k-latao)" class="ink" stroke-width=".8"/>
+      <path d="M162 377 h14 M162 382 h14 M162 387 h14" class="fino"/>
+      <rect x="165" y="363" width="8" height="9" fill="#374151" class="ink" stroke-width=".7"/><rect x="165" y="392" width="8" height="9" fill="#374151" class="ink" stroke-width=".7"/>
+      <rect x="192" y="345" width="8" height="15" fill="url(#k-aco)" class="ink" stroke-width=".8"/>${parafuso(196, 352, 4.5)}
+      <text class="t3" x="34" y="424">pinhão · ímãs · induzido · coletor e escovas</text>
+      <text class="t2" id="vSt" x="148" y="338">—</text>
+      <rect x="226" y="306" width="42" height="42" rx="3" class="cav ink" stroke-width="1.4"/>
+      <rect x="231" y="311" width="18" height="22" rx="2" fill="url(#a13-cobre)" class="ink" stroke-width=".8"/>
+      <path d="M231 315 h18 M231 319 h18 M231 323 h18 M231 327 h18" class="fino" style="stroke:#7c2d12"/>
+      <rect x="237" y="333" width="6" height="7" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      <rect x="230" y="340" width="34" height="3" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
+      <rect x="254" y="313" width="10" height="22" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
+      <text class="t3" x="226" y="300">relé</text></g>`;
+
+  // chicote: Y (CA, amarelo), saída + (vermelho), barramento após o fusível (vermelho/branco), massa (preto)
+  const fios = [-5, 0, 5].map(d => fio(`M207 ${196 + d} H${248 + d} L${262 + d} ${182 + d} H286`, COR.y, 2.2)).join('') +
+    fio('M416 188 H424', COR.r) + fio('M350 230 V304 H318 V322', COR.r) +
+    fio('M468 188 H512 M512 150 V300 M512 150 H538 M512 228 H524 M512 300 H534', COR.r, 3, COR.w) +
+    fio('M310 328 H268 M226 328 H196 V345', COR.r, 5) +
+    fio('M402 322 V312 H478 V322', COR.p) +
+    `<circle cx="512" cy="188" r="3" style="fill:var(--k-ink)"/><circle cx="512" cy="228" r="3" style="fill:var(--k-ink)"/>
+     <path d="M468 322 h20 M472 326 h12 M476 330 h4" style="stroke:var(--k-ink)" stroke-width="1.6"/><text class="t3" x="492" y="330">massa</text>
+     <text class="t3" x="214" y="218">3 fios Y (CA)</text>`;
+
+  const dots = (k, n, cor) => Array.from({ length: n }, (_, i) => `<circle id="e${k}${i}" r="3.3" fill="${cor}" style="stroke:var(--k-paper)" stroke-width="1.2" opacity="0"/>`).join('');
+  return `<defs><linearGradient id="a13-cobre" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c2d12"/><stop offset=".45" stop-color="#f59e0b"/><stop offset="1" stop-color="#9a3412"/></linearGradient></defs>
+    <style>#sys .t1, #sys .t2, #sys .t3 { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }</style>
+    ${fios}${alt}${rr}${fuse}${lamp}${ecu}${fan}${led}${bat}${starter}
+    ${dots('ac', 4, '#38bdf8')}${dots('chg', 4, '#22c55e')}${dots('dis', 4, '#ef4444')}${dots('bus', 4, '#38bdf8')}${dots('st', 5, '#f97316')}
+    <text class="t2" id="vBus" x="425" y="216">—</text><text class="t3" x="520" y="360" id="vMsg"></text>`;
+}
+
 const PATHS = {
-  ac: { pts: [[212, 196], [262, 196], [262, 180], [288, 180]], n: 4 },
-  chg: { pts: [[350, 224], [350, 326]], n: 4 },
-  dis: { pts: [[350, 326], [350, 224]], n: 4 },
-  bus: { pts: [[410, 180], [520, 180]], n: 4 },
-  st: { pts: [[292, 380], [192, 380]], n: 5 }
+  ac: { pts: [[207, 196], [248, 196], [262, 182], [286, 182]], n: 4 },
+  chg: { pts: [[350, 230], [350, 304], [318, 304], [318, 322]], n: 4 },
+  dis: { pts: [[318, 322], [318, 304], [350, 304], [350, 230]], n: 4 },
+  bus: { pts: [[468, 188], [512, 188], [512, 150], [538, 150]], n: 4 },
+  st: { pts: [[310, 328], [196, 328], [196, 345]], n: 5 }
 };
 const ph = {};
 let cranking = 0;
@@ -74,27 +251,8 @@ mountLesson({
     { label: 'Recarregar bateria', run: (S) => { S.soc = 1; S.msg = ''; } },
     { label: 'Bateria a 25%', run: (S) => { S.soc = 0.25; S.msg = ''; } }
   ],
-  scene: () => `
-    <g data-part="alt"><rect x="50" y="130" width="162" height="132" rx="12" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
-      <circle cx="131" cy="196" r="46" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/>
-      <g id="rot"><circle cx="131" cy="196" r="30" fill="#172238" stroke="#a78bfa" stroke-width="2"/><rect x="127" y="168" width="8" height="14" fill="#f87171"/><rect x="127" y="210" width="8" height="14" fill="#38bdf8"/></g>
-      ${[0, 120, 240].map(a => `<circle cx="${131 + 40 * Math.cos((a - 90) * Math.PI / 180)}" cy="${196 + 40 * Math.sin((a - 90) * Math.PI / 180)}" r="7" fill="#fbbf24" opacity=".8"/>`).join('')}
-      <text class="t1" x="52" y="122">Alternador trifásico</text><text class="t2" id="vAC" x="60" y="282">—</text></g>
-    <g data-part="rr"><rect x="290" y="130" width="120" height="94" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
-      <path d="M300 160 q10 -16 20 0 t20 0 t20 0" stroke="#a78bfa" fill="none" stroke-width="2"/><path d="M300 190 H400" stroke="#fbbf24" stroke-width="2.5"/>
-      <text class="t1" x="292" y="122">Retificador / regulador</text><text class="t2" id="vRR" x="300" y="214">—</text></g>
-    <g data-part="fuse"><rect x="420" y="165" width="48" height="30" rx="5" fill="#172238" stroke="#fbbf24" stroke-width="2.5"/><path d="M428 180 H460" stroke="#fbbf24" stroke-width="2.5"/><text class="t1" x="416" y="158">Fusível 20 A</text></g>
-    <g data-part="bat"><rect x="290" y="330" width="140" height="92" rx="10" fill="#101a2e" stroke="#38bdf8" stroke-width="2.5"/>
-      <rect id="soc" x="296" y="336" width="128" height="80" rx="6" fill="#38bdf8" opacity=".35"/><rect x="310" y="322" width="22" height="8" fill="#f87171"/><rect x="388" y="322" width="22" height="8" fill="#93a3bd"/>
-      <text class="t1" x="292" y="446">Bateria 12 V 8 Ah (selada)</text><text class="t2" id="vBat" x="300" y="372">—</text><text class="t3" id="vSoc" x="300" y="392">—</text></g>
-    <g data-part="starter"><rect x="56" y="346" width="136" height="70" rx="10" fill="#101a2e" stroke="#fb923c" stroke-width="2.5"/><circle id="stm" cx="92" cy="381" r="18" fill="none" stroke="#fb923c" stroke-width="3" stroke-dasharray="8 5"/>
-      <text class="t1" x="58" y="338">Motor de partida</text><text class="t2" id="vSt" x="120" y="386">—</text></g>
-    <g data-part="lamp"><rect x="530" y="150" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="lampc" cx="558" cy="173" r="12" fill="#3b4a68"/><text class="t1" x="578" y="168">Farol</text><text class="t3" x="578" y="184">55 W (baixo)</text></g>
-    <g data-part="ecu"><rect x="530" y="210" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="ecuc" cx="558" cy="233" r="12" fill="#3b4a68"/><text class="t1" x="578" y="228">ECU, injeção, bomba</text><text class="t3" x="578" y="244">ignição e painel</text></g>
-    <g data-part="fan"><rect x="530" y="270" width="150" height="46" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><circle id="fanc" cx="558" cy="293" r="12" fill="#3b4a68"/><text class="t1" x="578" y="288">Ventoinha</text><text class="t3" x="578" y="304">liga a 98 °C</text></g>
-    <g data-part="led"><circle id="led" cx="44" cy="56" r="14" fill="#3a1414" stroke="#f87171" stroke-width="3"/><text class="t3" x="16" y="88">tensão da bateria</text></g>
-    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('e' + k, p.n, '#fbbf24')).join('')}
-    <text class="t2" id="vBus" x="425" y="214">—</text><text class="t3" x="520" y="360" id="vMsg"></text>`,
+  kit: true, viewBox: '0 14 760 456',
+  scene: cena,
   focus: [
     ['alt', 'rr', 'bat', 'starter', 'lamp', 'ecu'],
     ['alt', 'rr'],
@@ -203,15 +361,17 @@ mountLesson({
     }
     const mm = model(S);
     $('soc').setAttribute('height', 80 * S.soc); $('soc').setAttribute('y', 336 + 80 * (1 - S.soc));
-    $('soc').setAttribute('fill', S.soc < 0.3 ? '#f87171' : S.soc < 0.6 ? '#fbbf24' : '#38bdf8');
+    $('soc').style.fill = S.soc < 0.3 ? '#ef4444' : S.soc < 0.6 ? '#f59e0b' : '#22c55e';
     $('vBat').textContent = `${fmt(mm.Vrest, 2)} V`; $('vSoc').textContent = `${fmt(S.soc * 100, 0)}% de carga`;
     $('vBus').textContent = `${fmt(mm.Vbus, 1)} V`; $('vAC').textContent = S.run ? `${fmt(mm.Ia, 1)} A · ${fmt(clamp(55 * S.rpm / 4000, 0, 99), 0)} V CA` : 'parado';
     $('vRR').textContent = S.rrOff ? 'sem carga' : S.rrHigh ? 'tensão alta' : S.run ? 'regulando' : 'inativo';
     $('vSt').textContent = S.cr > 0 ? `${IST} A` : '—'; $('vMsg').textContent = '';
-    $('led').setAttribute('fill', mm.led || (S.cr > 0 && false) ? '#ef4444' : '#3a1414');
-    $('lampc').setAttribute('fill', S.lamp ? '#fde047' : '#3b4a68'); $('ecuc').setAttribute('fill', S.run ? '#4ade80' : '#3b4a68'); $('fanc').setAttribute('fill', S.run && S.fan ? '#38bdf8' : '#3b4a68');
-    $('rot').style.transformOrigin = '131px 196px'; $('rot').style.transform = `rotate(${S.run ? (S.t * 300 * (S.rpm / 3000)) % 360 : S.cr > 0 ? (S.t * 120) % 360 : 0}deg)`;
-    $('stm').style.transformOrigin = '92px 381px'; $('stm').style.transform = `rotate(${S.cr > 0 ? (S.t * 500) % 360 : 0}deg)`;
+    $('led').style.fill = mm.led ? '#ef4444' : 'var(--bad-bg)'; $('led').style.filter = mm.led ? 'drop-shadow(0 0 5px #ef4444)' : '';
+    $('lampc').style.fill = S.lamp ? '#fde047' : 'var(--k-cav)'; $('lampb').setAttribute('opacity', S.lamp ? 1 : 0);
+    $('ecuc').style.fill = S.run ? '#22c55e' : 'var(--k-cav)'; $('fanc').style.fill = S.run && S.fan ? '#38bdf8' : 'var(--k-cav)';
+    $('rot').style.transformOrigin = `${ACX}px ${ACY}px`; $('rot').style.transform = `rotate(${S.run ? (S.t * 300 * (S.rpm / 3000)) % 360 : S.cr > 0 ? (S.t * 120) % 360 : 0}deg)`;
+    $('fanr').style.transformOrigin = `${FANX}px ${FANY}px`; $('fanr').style.transform = `rotate(${S.run && S.fan ? (S.t * 900) % 360 : 0}deg)`;
+    $('stm').style.transform = `translateY(${S.cr > 0 ? -((S.t * 120) % 6) : 0}px)`;
     const spd = clamp(0.1 + Math.abs(mm.net) / 12, 0.1, 1);
     const flows = { ac: S.run && !S.rrOff, chg: S.run && mm.net > 0.05 && S.soc < 1, dis: (!S.run || mm.net < -0.05) && mm.Iload > 0.05 && S.cr === 0, bus: mm.Iload > 0.05 && S.cr === 0, st: S.cr > 0 };
     for (const k in PATHS) { ph[k] = (ph[k] || 0) + dts * 0.4 * (k === 'st' ? 1.4 : spd + 0.2); moveDots('e' + k, PATHS[k].n, PATHS[k].pts, ph[k], !!flows[k]); }

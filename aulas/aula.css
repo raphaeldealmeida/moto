@@ -1,7 +1,26 @@
 /* Estilo compartilhado das aulas */
     :root {
+      /* Tema padrão: creme (prancha técnica). O modo escuro fica em html[data-tema="escuro"]. */
+      --bg: #f3ecdc; --panel: #faf6ec; --line: #d6cbb2; --txt: #1f2933; --mut: #5b6470;
+      --acc: #0369a1; --acc2: #b45309; --ok: #15803d; --bad: #b91c1c; --on-acc: #ffffff;
+      --card: #fffdf7; --tile: #f6f0e2; --btn: #ece3cf; --btn-h: #e2d6bb; --btn-on: #d3e6f3; --code: #ebe2cd;
+      --ok-bg: #dcf0e2; --warn-bg: #f8e9c4; --bad-bg: #f6dcd8; --info-bg: #d9e8f4; --violet-bg: #ebe1f7; --violet: #6d28d9;
+      --ink: #1f2933; --ink2: #0369a1; --ink3: #5b6470;
+      --stage: #f7f1e3; --grid: rgba(120, 100, 60, .09); --phase-bg: rgba(250, 246, 236, .92); --shadow: rgba(60, 45, 20, .25);
+      --k-ink: #2b2a26; --k-hatch: rgba(43, 42, 38, .5); --k-cav: #fdfaf2; --k-paper: #f7f1e3;
+      --k-water: #cfe7f5; --k-water-line: #3b8cc2; --k-oil: #f4d98f; --k-oil-line: #b7841c;
+      color-scheme: light;
+    }
+    html[data-tema="escuro"] {
       --bg: #0b1220; --panel: #111a2e; --line: #243049; --txt: #e6edf7; --mut: #93a3bd;
-      --acc: #38bdf8; --acc2: #fbbf24; --ok: #4ade80; --bad: #f87171;
+      --acc: #38bdf8; --acc2: #fbbf24; --ok: #4ade80; --bad: #f87171; --on-acc: #04121f;
+      --card: #0e1626; --tile: #0b1322; --btn: #1b2740; --btn-h: #22304f; --btn-on: #0c4a6e; --code: #172238;
+      --ok-bg: #0f2e1d; --warn-bg: #3b2f08; --bad-bg: #3a1414; --info-bg: #0c2a44; --violet-bg: #2a1f3d; --violet: #c4b5fd;
+      --ink: #e6edf7; --ink2: #38bdf8; --ink3: #93a3bd;
+      --stage: #0b1220; --grid: rgba(148, 163, 189, .06); --phase-bg: rgba(11, 18, 32, .85); --shadow: rgba(0, 0, 0, .5);
+      --k-ink: #d3dae5; --k-hatch: rgba(211, 218, 229, .35); --k-cav: #0f1a2c; --k-paper: #0b1220;
+      --k-water: #10324f; --k-water-line: #3b8cc2; --k-oil: #4a3a12; --k-oil-line: #b7841c;
+      color-scheme: dark;
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt);
@@ -13,13 +32,15 @@
     header .sub { color: var(--mut); font-size: 13px; margin-left: auto; text-align: right; }
     main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: calc(100% - 49px); }
     #left { display: flex; flex-direction: column; min-height: 0; }
-    #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; }
+    #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; background-color: var(--stage);
+      background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
     #stage canvas { display: block; width: 100%; height: 100%; }
+    #stage > svg.kit { position: absolute; inset: 0; width: 100%; height: 100%; }
     #labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .dot, .tag { position: absolute; left: 0; top: 0; will-change: transform; }
     .dot { pointer-events: auto; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px; cursor: pointer;
-      border: 2px solid #0b1220; background: var(--acc); color: #04121f; font: 700 12px/20px system-ui; white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(0,0,0,.5); transition: opacity .2s, background .2s; }
+      border: 2px solid var(--bg); background: var(--acc); color: var(--on-acc); font: 700 12px/20px system-ui; white-space: nowrap;
+      box-shadow: 0 2px 8px var(--shadow); transition: opacity .2s, background .2s; }
     .dot.dim { opacity: .3; }
     .dot.sel { background: var(--acc2); z-index: 5; }
     .dot .nm { display: none; margin-left: 6px; font-weight: 600; }
@@ -27,10 +48,10 @@
     .tag { padding: 2px 8px; border-radius: 6px; background: rgba(251,191,36,.95); color: #1c1300; font: 700 12px/16px system-ui; white-space: nowrap; }
     .hint { position: absolute; left: 12px; bottom: 10px; color: var(--mut); font-size: 12px; pointer-events: none; }
     #controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 14px; border-top: 1px solid var(--line); background: var(--panel); }
-    button { font: inherit; color: var(--txt); background: #1b2740; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
-    button:hover { background: #22304f; }
+    button { font: inherit; color: var(--txt); background: var(--btn); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+    button:hover { background: var(--btn-h); }
     button:focus-visible, input:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-    button.on { background: #0c4a6e; border-color: var(--acc); }
+    button.on { background: var(--btn-on); border-color: var(--acc); }
     #angle { flex: 1 1 220px; min-width: 140px; accent-color: var(--acc); }
     .seg { display: inline-flex; }
     .seg button { border-radius: 0; margin-left: -1px; padding: 6px 10px; }
@@ -38,36 +59,36 @@
     .seg button:last-child { border-radius: 0 8px 8px 0; }
     label.chk { display: inline-flex; align-items: center; gap: 6px; color: var(--mut); font-size: 13px; cursor: pointer; }
     #side { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
-    .card { background: #0e1626; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
     .card h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--mut); font-weight: 650; }
     #steps { display: flex; gap: 6px; }
     #steps button { flex: 1; padding: 5px 0; font-size: 13px; }
     #stepTitle { margin: 0; font-size: 20px; line-height: 1.25; }
     #stepText p { margin: 8px 0; }
     #stepText .try { color: var(--acc2); font-size: 13.5px; }
-    #stepText code, .frm { background: #172238; border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+    #stepText code, .frm { background: var(--code); border-radius: 5px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
     .nav { display: flex; justify-content: space-between; gap: 8px; }
     #chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 4px; border-radius: 999px; font-size: 13px; }
-    .chip b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--acc); color: #04121f; font-size: 11px; }
+    .chip b { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--acc); color: var(--on-acc); font-size: 11px; }
     .chip.dim { opacity: .45; }
-    .chip.sel { background: #3b2f08; border-color: var(--acc2); }
+    .chip.sel { background: var(--warn-bg); border-color: var(--acc2); }
     .chip.sel b { background: var(--acc2); }
     #partInfo { min-height: 3.2em; color: var(--txt); font-size: 14px; }
     #partInfo em { color: var(--mut); font-style: normal; }
     .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .tile { background: #0b1322; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+    .tile { background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
     .tile small { display: block; color: var(--mut); font-size: 11px; }
     .tile strong { font-size: 18px; font-variant-numeric: tabular-nums; }
     .spec { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
-    .spec div { background: #0b1322; border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; }
+    .spec div { background: var(--tile); border: 1px solid var(--line); border-radius: 10px; padding: 6px 4px; }
     .spec small { display: block; color: var(--mut); font-size: 11px; }
     .spec strong { font-size: 14px; }
     svg text { fill: var(--mut); font: 10px system-ui; }
     #quiz .opts { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
     #quiz .opts button { text-align: left; }
-    #quiz .opts button.right { border-color: var(--ok); background: #0f2e1d; }
-    #quiz .opts button.wrong { border-color: var(--bad); background: #3a1414; }
+    #quiz .opts button.right { border-color: var(--ok); background: var(--ok-bg); }
+    #quiz .opts button.wrong { border-color: var(--bad); background: var(--bad-bg); }
     #quizMsg { margin-top: 8px; font-size: 14px; min-height: 1.4em; }
     .src { color: var(--mut); font-size: 12px; }
     #err { display: none; position: absolute; inset: 0; place-items: center; text-align: center; padding: 24px; color: var(--bad); background: var(--bg); }
@@ -81,18 +102,18 @@
   
     .cfg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
     .cfg-grid label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--mut); }
-    input[type=number], select { font: inherit; color: var(--txt); background: #0b1322; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 100%; }
+    input[type=number], select { font: inherit; color: var(--txt); background: var(--tile); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; width: 100%; }
     input[type=number]:focus-visible, select:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
     input[type=number].bad { border-color: var(--bad); }
     .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 650; }
-    .badge.manual { background: #0f2e1d; color: var(--ok); }
-    .badge.ficha { background: #0c2a44; color: var(--acc); }
-    .badge.conferir { background: #3b2f08; color: var(--acc2); }
-    .badge.custom { background: #2a1f3d; color: #c4b5fd; }
+    .badge.manual { background: var(--ok-bg); color: var(--ok); }
+    .badge.ficha { background: var(--info-bg); color: var(--acc); }
+    .badge.conferir { background: var(--warn-bg); color: var(--acc2); }
+    .badge.custom { background: var(--violet-bg); color: var(--violet); }
     .cfg-row { display: flex; gap: 8px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
   
     .phase { position: absolute; left: 12px; top: 10px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
-      background: rgba(11,18,32,.85); border: 1px solid var(--line); font-weight: 650; font-size: 13px; pointer-events: none; }
+      background: var(--phase-bg); border: 1px solid var(--line); font-weight: 650; font-size: 13px; pointer-events: none; }
     .phase i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .phase small { color: var(--mut); font-weight: 500; }
     svg.seek { cursor: ew-resize; touch-action: none; }
@@ -125,3 +146,117 @@
 /* foco visível nas peças das cenas SVG */
 svg [data-part]:focus-visible, svg .node:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 svg [data-part].sel, svg .node.sel { filter: drop-shadow(0 0 3px rgba(251,191,36,.9)); }
+
+/* Tema creme: troca as cores fixas dos desenhos antigos (escritas para o fundo escuro) por equivalentes legíveis no papel.
+   As aulas redesenhadas com o kit (desenho.js) usam variáveis e não dependem desta tabela. */
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0b1322" i] { fill: #f6f0e2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0b1322" i] { stroke: #f6f0e2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0b1322"] { fill: #f6f0e2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0e1626" i] { fill: #efe7d5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0e1626" i] { stroke: #efe7d5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0e1626"] { fill: #efe7d5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#101a2e" i] { fill: #e8dfc9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#101a2e" i] { stroke: #e8dfc9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#101a2e"] { fill: #e8dfc9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#172238" i] { fill: #ddd2b7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#172238" i] { stroke: #ddd2b7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#172238"] { fill: #ddd2b7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#111a2e" i] { fill: #e4dac2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#111a2e" i] { stroke: #e4dac2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#111a2e"] { fill: #e4dac2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#16233b" i] { fill: #e2d8c0 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#16233b" i] { stroke: #e2d8c0 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#16233b"] { fill: #e2d8c0 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#1b2740" i] { fill: #d9cdb1 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#1b2740" i] { stroke: #d9cdb1 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#1b2740"] { fill: #d9cdb1 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#3a1414" i] { fill: #ecccc6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#3a1414" i] { stroke: #ecccc6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#3a1414"] { fill: #ecccc6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0f2e1d" i] { fill: #cfe7d6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0f2e1d" i] { stroke: #cfe7d6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0f2e1d"] { fill: #cfe7d6 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0c2a44" i] { fill: #cfe0ef !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0c2a44" i] { stroke: #cfe0ef !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0c2a44"] { fill: #cfe0ef !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#3b2f08" i] { fill: #f3e2b5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#3b2f08" i] { stroke: #f3e2b5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#3b2f08"] { fill: #f3e2b5 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#3b4a68" i] { fill: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#3b4a68" i] { stroke: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#3b4a68"] { fill: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#243049" i] { fill: #c9bda2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#243049" i] { stroke: #c9bda2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#243049"] { fill: #c9bda2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#2a3a5c" i] { fill: #b3a78c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#2a3a5c" i] { stroke: #b3a78c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#2a3a5c"] { fill: #b3a78c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#475569" i] { fill: #7a7263 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#475569" i] { stroke: #7a7263 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#475569"] { fill: #7a7263 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#4b5f86" i] { fill: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#4b5f86" i] { stroke: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#4b5f86"] { fill: #8c8169 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#7c8aa5" i] { fill: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#7c8aa5" i] { stroke: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#7c8aa5"] { fill: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#93a3bd" i] { fill: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#93a3bd" i] { stroke: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#93a3bd"] { fill: #6b6458 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#e2e8f0" i] { fill: #4b5563 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#e2e8f0" i] { stroke: #4b5563 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#e2e8f0"] { fill: #4b5563 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#cbd5e1" i] { fill: #9aa3ae !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#cbd5e1" i] { stroke: #9aa3ae !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#cbd5e1"] { fill: #9aa3ae !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#e6edf7" i] { fill: #1f2933 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#e6edf7" i] { stroke: #1f2933 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#e6edf7"] { fill: #1f2933 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#38bdf8" i] { fill: #0284c7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#38bdf8" i] { stroke: #0284c7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#38bdf8"] { fill: #0284c7 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#7dd3fc" i] { fill: #0ea5e9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#7dd3fc" i] { stroke: #0ea5e9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#7dd3fc"] { fill: #0ea5e9 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#fbbf24" i] { fill: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fbbf24" i] { stroke: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#fbbf24"] { fill: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#fde047" i] { fill: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fde047" i] { stroke: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#fde047"] { fill: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#facc15" i] { fill: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#facc15" i] { stroke: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#facc15"] { fill: #ca8a04 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#f87171" i] { fill: #dc2626 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#f87171" i] { stroke: #dc2626 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#f87171"] { fill: #dc2626 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#4ade80" i] { fill: #16a34a !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#4ade80" i] { stroke: #16a34a !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#4ade80"] { fill: #16a34a !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#fb923c" i] { fill: #ea580c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fb923c" i] { stroke: #ea580c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#fb923c"] { fill: #ea580c !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#fdba74" i] { fill: #f97316 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fdba74" i] { stroke: #f97316 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#fdba74"] { fill: #f97316 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#a78bfa" i] { fill: #7c3aed !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#a78bfa" i] { stroke: #7c3aed !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#a78bfa"] { fill: #7c3aed !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#22d3ee" i] { fill: #0891b2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#22d3ee" i] { stroke: #0891b2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#22d3ee"] { fill: #0891b2 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#fff59d" i] { fill: #facc15 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fff59d" i] { stroke: #facc15 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#fff59d"] { fill: #facc15 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#f59e0b" i] { fill: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#f59e0b" i] { stroke: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#f59e0b"] { fill: #d97706 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#fff"], html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#ffffff"] { stroke: #1f2933 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0b1220"] { stroke: #1f2933 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0b1220"] { fill: #f6f0e1 !important; }
+html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0b1220"] { fill: #1f2933 !important; }
+
+/* Botão de tema no cabeçalho */
+header .tema { margin-left: auto; padding: 3px 10px; font-size: 12.5px; border-radius: 999px; white-space: nowrap; }
+header .sub + .tema { margin-left: 10px; }
+@media (max-width: 900px) { header .tema { margin-left: auto; } }

@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 6 — Arrefecimento</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { corte, molaSvg, parafuso, parafusoLado } from './desenho.js';
 
 // ---- Modelo térmico (didático). Do manual: ventoinha liga 98 °C / desliga 92 °C; luz acende acima de 110 °C; P0217 desliga o motor a 120 °C.
 const T_OPEN = 88, T_FULL = 96, C_TH = 20;          // termostato (manual de serviço): começa a abrir em 86–90 °C e abre por completo em 94–98 °C; capacidade térmica (kJ/K) estimada
@@ -24,11 +26,147 @@ function model(S) {
 const col = T => { const u = clamp((T - 30) / 90, 0, 1); return `rgb(${Math.round(60 + 190 * u)},${Math.round(170 - 110 * u)},${Math.round(240 - 190 * u)})`; };
 
 const PATHS = {
-  up: { pts: [[314, 235], [520, 235]], n: 7 }, rad: { pts: [[565, 195], [565, 430]], n: 8 },
-  low: { pts: [[565, 430], [565, 480], [120, 480], [120, 455]], n: 12 }, byp: { pts: [[297, 258], [297, 430], [142, 430]], n: 6 },
-  inj: { pts: [[120, 405], [120, 380], [150, 380]], n: 3 }
+  up: { pts: [[334, 193], [500, 193]], n: 7 }, rad: { pts: [[550, 190], [550, 414]], n: 8 },
+  low: { pts: [[575, 438], [575, 486], [130, 486], [130, 474]], n: 12 }, byp: { pts: [[296, 256], [296, 448], [160, 448]], n: 6 },
+  inj: { pts: [[130, 426], [130, 398], [122, 390], [122, 200]], n: 5 }
 };
+// ---- Desenho da cena (estilo prancha, kit desenho.js)
+// mangueira em corte: parede de borracha com o líquido visível por dentro
+const hose = (d, w = 14) => `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w + 2.4}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#30343b" stroke-width="${w}" stroke-linejoin="round"/><path d="${d}" fill="none" style="stroke:var(--k-water)" stroke-width="${(w * 0.55).toFixed(1)}" stroke-linejoin="round"/>`;
+// braçadeira sobre a mangueira (vert = mangueira vertical)
+const abr = (x, y, vert = false, w = 14) => {
+  const h = w / 2 + 3;
+  return vert
+    ? `<rect x="${x - h}" y="${y - 3}" width="${2 * h}" height="6" rx="1.5" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/><rect x="${x + h - 1}" y="${y - 4}" width="5" height="8" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".7"/>`
+    : `<rect x="${x - 3}" y="${y - h}" width="6" height="${2 * h}" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="${x - 4}" y="${y - h - 4}" width="8" height="5" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".7"/>`;
+};
+// zigue-zague das aletas entre dois tubos do radiador
+const zig = (x0, x1, y0, y1, p = 4) => { let d = `M${x0} ${y0}`; for (let y = y0, k = 0; y < y1; y += p, k++) d += ` L${k % 2 ? x0 : x1} ${Math.min(y + p, y1)}`; return d; };
+function radiador() {
+  let h = `<rect x="494" y="200" width="6" height="200" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="600" y="200" width="6" height="200" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <rect x="500" y="206" width="100" height="192" class="cav ink" stroke-width="1"/>`;
+  const xs = Array.from({ length: 9 }, (_, i) => 503 + i * 11.3);
+  xs.forEach((x, i) => { if (i < xs.length - 1) h += `<path d="${zig(x + 4, xs[i + 1], 208, 396)}" class="fino" style="stroke-width:.55"/>`; });
+  xs.forEach(x => { h += `<rect x="${x}" y="206" width="4" height="192" fill="url(#k-alu)" class="ink" stroke-width=".6"/>`; });
+  // tanque superior e inferior em corte (líquido por dentro)
+  h += corte('M496 208 L496 182 Q496 168 510 168 L590 168 Q604 168 604 182 L604 208 Z', 'url(#k-alu)', 'url(#k-corte-f)');
+  h += `<path d="M501 206 L501 184 Q501 174 511 174 L589 174 Q599 174 599 184 L599 206 Z" fill="url(#k-agua)" class="ink" stroke-width=".7"/>`;
+  h += corte('M496 396 L604 396 L604 414 Q604 428 590 428 L510 428 Q496 428 496 414 Z', 'url(#k-alu)', 'url(#k-corte-f)');
+  h += `<path d="M501 398 L599 398 L599 412 Q599 422 589 422 L511 422 Q501 422 501 412 Z" fill="url(#k-agua)" class="ink" stroke-width=".7"/>`;
+  // bocal de entrada (esquerda, em cima) e saída (embaixo)
+  h += `<rect x="484" y="186" width="14" height="14" fill="url(#k-alu-v)" class="ink" stroke-width=".9"/><rect x="569" y="426" width="12" height="12" fill="url(#k-alu)" class="ink" stroke-width=".9"/>`;
+  // coxins de borracha
+  h += `<rect x="488" y="226" width="6" height="12" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".6"/><rect x="488" y="366" width="6" height="12" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".6"/>`;
+  return h;
+}
+function ventoinha() {
+  const cx = 680, cy = 300;
+  const pa = `M5 -5 C14 -26 34 -34 44 -22 C40 -10 24 0 7 4 Z`;
+  let pas = ''; for (let k = 0; k < 5; k++) pas += `<path transform="translate(${cx} ${cy}) rotate(${k * 72})" d="${pa}" fill="url(#k-borr)" class="ink" stroke-width=".9"/>`;
+  let br = ''; for (let k = 0; k < 3; k++) br += `<rect transform="translate(${cx} ${cy}) rotate(${30 + k * 120})" x="0" y="-2.2" width="50" height="4.4" fill="url(#k-aco-v)" class="ink" stroke-width=".7"/>`;
+  return `<rect x="624" y="244" width="112" height="112" rx="16" fill="url(#k-ferro)" class="ink" stroke-width="1.3" filter="url(#k-sombra)"/>
+    ${[[632, 252], [728, 252], [632, 348], [728, 348]].map(([x, y]) => parafuso(x, y, 3.6)).join('')}
+    <circle cx="${cx}" cy="${cy}" r="51" class="cav ink" stroke-width="1.2"/>
+    <g id="fanb">${pas}</g>${br}
+    <circle cx="${cx}" cy="${cy}" r="17" fill="url(#k-aco)" class="ink" stroke-width="1.1"/><circle cx="${cx}" cy="${cy}" r="11" fill="url(#k-alu)" class="ink" stroke-width=".8"/>
+    <circle cx="${cx}" cy="${cy}" r="3" style="fill:var(--k-ink)"/>
+`;
+}
+function termostato() {
+  // carcaça em duas partes (tampa-cotovelo em cima, corpo embaixo) com a flange do termostato presa entre elas
+  return corte('M270 205 L270 186 Q270 178 278 178 L314 178 Q322 178 322 186 L322 184 L334 184 L334 202 L322 202 L322 205 Z', 'url(#k-alu)', 'url(#k-corte-b)')
+    + `<path d="M278 205 L278 190 Q278 184 284 184 L314 184 L334 186 L334 200 L314 200 L314 205 Z" fill="url(#k-agua)" class="ink" stroke-width=".7"/>`
+    + corte('M270 207 L322 207 L322 262 L303 262 L303 252 L314 252 L314 207 L278 207 L278 252 L289 252 L289 262 L270 262 Z', 'url(#k-alu)', 'url(#k-corte-b)')
+    + `<rect x="278" y="207" width="36" height="45" fill="url(#k-agua)"/><rect x="289" y="252" width="14" height="10" fill="url(#k-agua)"/>
+    <rect x="268" y="212" width="12" height="18" fill="url(#k-agua)"/>
+    <path d="M268 203 L286 203 M306 203 L324 203" style="stroke:var(--k-ink)" stroke-width="4.4"/><path d="M269 203 L286 203 M306 203 L323 203" stroke="#c9ced5" stroke-width="2.6"/>
+    <path d="M281 205 L281 240 L311 240 L311 205" fill="none" style="stroke:var(--k-ink)" stroke-width="2.6"/><path d="M281 205 L281 240 L311 240 L311 205" fill="none" stroke="#c9ced5" stroke-width="1.3"/>
+    <g id="thsp">${molaSvg(296, 211, 238, 10, 4, 1.3)}</g>
+    <g id="vlv"><rect x="284" y="205.5" width="24" height="4.5" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+      <rect x="291" y="210" width="10" height="21" rx="3" fill="url(#k-latao)" class="ink" stroke-width=".8"/>
+      <rect x="294.5" y="231" width="3" height="13" fill="url(#k-aco)" class="ink" stroke-width=".5"/><rect x="287" y="242" width="18" height="3.5" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+    ${parafusoLado(274, 172, 14, 4)}${parafusoLado(318, 172, 14, 4)}`;
+}
+function bomba() {
+  const cx = 130, cy = 448;
+  let pas = ''; for (let k = 0; k < 6; k++) pas += `<path transform="rotate(${k * 60} ${cx} ${cy})" d="M${cx + 4} ${cy - 3} Q ${cx + 12} ${cy - 10} ${cx + 15} ${cy - 3}" fill="none" style="stroke:var(--k-ink)" stroke-width="2.6" stroke-linecap="round"/>`;
+  return `<rect x="121" y="398" width="18" height="30" fill="url(#k-alu)" class="ink" stroke-width="1"/><rect x="125" y="398" width="10" height="30" fill="url(#k-agua)"/>
+    <rect x="150" y="441" width="10" height="14" fill="url(#k-alu-v)" class="ink" stroke-width="1"/><rect x="123" y="468" width="14" height="10" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <path d="M${cx} ${cy - 26} A26 26 0 1 1 ${cx - 25} ${cy - 7} L${cx - 9} ${cy - 26} Z" fill="url(#k-alu)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+    ${[[cx - 20, cy + 16], [cx + 22, cy + 13], [cx + 18, cy - 18]].map(([x, y]) => parafuso(x, y, 3)).join('')}
+    <circle cx="${cx}" cy="${cy}" r="18" fill="url(#k-agua)" class="ink" stroke-width="1"/>
+    <g id="imp">${pas}<circle cx="${cx}" cy="${cy}" r="5.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g>
+    <circle cx="${cx - 9}" cy="${cy + 24}" r="1.8" style="fill:var(--k-ink)"/>`;
+}
+function motor() {
+  let h = '';
+  // cilindro (bloco de alumínio em corte) e cabeçote
+  h += corte('M100 240 L260 240 L260 400 L100 400 Z', 'url(#k-alu)', 'url(#k-corte)', 'filter="url(#k-sombra)"');
+  h += corte('M92 240 L92 186 Q92 178 100 178 L260 178 Q268 178 268 186 L268 240 Z', 'url(#k-alu)', 'url(#k-corte-b)');
+  h += corte('M118 178 L118 160 Q118 146 132 146 L228 146 Q242 146 242 160 L242 178 Z', 'url(#k-alu)', 'url(#k-corte-f)');
+  h += `<rect x="130" y="156" width="100" height="50" rx="6" class="cav ink" stroke-width=".9"/>`;
+  h += parafusoLado(124, 146, 12, 4) + parafusoLado(236, 146, 12, 4);
+  h += `<line x1="92" y1="240" x2="268" y2="240" style="stroke:var(--k-ink)" stroke-width="2.4"/>`;
+  // camisa do cilindro (ferro) e câmara
+  h += corte('M138 240 L145 240 L145 400 L138 400 Z', 'url(#k-ferro-v)', 'url(#k-corte-f)') + corte('M215 240 L222 240 L222 400 L215 400 Z', 'url(#k-ferro-v)', 'url(#k-corte-f)');
+  h += `<rect x="145" y="240" width="70" height="160" class="cav"/><path d="M145 241 Q145 226 160 225 L200 225 Q215 226 215 241 Z" class="cav ink" stroke-width="1"/>`;
+  // camisas d'água (canais) com o líquido; jk = tinta da temperatura por cima
+  const agua = 'M110 196 H134 V392 H110 Z M226 196 H262 V212 H280 V230 H250 V392 H226 Z';
+  h += `<path d="${agua}" fill="url(#k-agua)" class="ink" stroke-width=".9"/><path id="jk" d="${agua}" style="fill:#38bdf8" opacity=".3" pointer-events="none"/>`;
+  // pistão com biela (recortados pelo cilindro)
+  h += `<clipPath id="a06-cil"><rect x="145" y="226" width="70" height="174"/></clipPath><g clip-path="url(#a06-cil)"><g id="pst">
+      <g id="bie"><path d="M175 302 L171 420 L189 420 L185 302 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/></g>
+      <path d="M147 284 Q147 280 151 280 L209 280 Q213 280 213 284 L213 320 L147 320 Z" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+      ${[285, 290, 295].map(y => `<rect x="146" y="${y}" width="5" height="2" style="fill:var(--k-ink)"/><rect x="209" y="${y}" width="5" height="2" style="fill:var(--k-ink)"/>`).join('')}
+      <circle cx="180" cy="302" r="7.5" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle cx="180" cy="302" r="3" class="cav"/></g></g>`;
+  // válvulas, molas, balancins e comando
+  [158, 202].forEach(x => {
+    h += `<rect x="${x - 2}" y="188" width="4" height="38" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M${x - 10} 229 L${x + 10} 229 L${x + 3} 225 L${x - 3} 225 Z" fill="url(#k-aco)" class="ink" stroke-width=".8"/>`;
+    h += molaSvg(x, 191, 205, 6, 4, 1.2) + `<rect x="${x - 7}" y="188" width="14" height="3" fill="url(#k-aco)" class="ink" stroke-width=".6"/>`;
+  });
+  h += `<path d="M158 187 L172 172 M202 187 L188 172" style="stroke:var(--k-ink)" stroke-width="5" stroke-linecap="round"/><path d="M158 187 L172 172 M202 187 L188 172" stroke="#c9ced5" stroke-width="3" stroke-linecap="round"/>`;
+  h += `<path d="M180 160 C190 160 192 172 186 178 C182 182 178 182 174 178 C168 172 170 160 180 160 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle cx="180" cy="168" r="3" class="cav ink" stroke-width=".6"/>`;
+  // vela
+  h += `<rect x="175" y="194" width="10" height="13" rx="2" fill="url(#k-ceram)" class="ink" stroke-width=".8"/><rect x="173" y="207" width="14" height="5" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="176" y="212" width="8" height="12" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M180 224 V228 h3" fill="none" style="stroke:var(--k-ink)" stroke-width="1.2"/>`;
+  return h;
+}
+function sensor() {
+  const x = 252; let r = '';
+  for (let y = 184; y < 202; y += 2.4) r += `M${x - 4} ${y} L${x + 4} ${y + 1.2} `;
+  return `<rect x="${x - 4}" y="180" width="8" height="24" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="${r}" class="fino"/>
+    <path d="M${x - 3} 204 L${x + 3} 204 L${x + 2} 211 Q${x} 213 ${x - 2} 211 Z" fill="url(#k-latao)" class="ink" stroke-width=".7"/>
+    <rect x="${x - 8}" y="172" width="16" height="8" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <rect x="${x - 7}" y="153" width="14" height="19" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".8"/><rect x="${x + 6}" y="158" width="3" height="8" fill="url(#k-borr)" class="ink" stroke-width=".5"/>
+    <path d="M${x} 153 q0 -8 10 -10" fill="none" stroke="#30343b" stroke-width="2.4"/>`;
+}
+function tanque() {
+  return `<rect x="368" y="82" width="14" height="12" rx="2" fill="url(#k-ferro)" class="ink" stroke-width=".8"/><circle cx="374" cy="88" r="2.2" class="cav"/>
+    <rect x="409" y="149" width="12" height="9" fill="url(#k-ceram)" class="ink" stroke-width=".8"/>
+    <rect x="380" y="66" width="70" height="84" rx="9" class="cav ink" stroke-width="1.3" filter="url(#k-sombra)"/>
+    <path d="M383.5 106 H446.5 V138 Q446.5 146.5 438 146.5 H392 Q383.5 146.5 383.5 138 Z" fill="url(#k-agua)"/>
+    <path id="tkl" d="M383.5 106 H446.5 V138 Q446.5 146.5 438 146.5 H392 Q383.5 146.5 383.5 138 Z" style="fill:#38bdf8" opacity=".35"/>
+    <path d="M384 106 H446" style="stroke:var(--k-water-line)" stroke-width="1.2"/>
+    <rect x="380" y="66" width="70" height="84" rx="9" fill="none" class="ink" stroke-width="1.3"/>
+    <path d="M380 92 h12 M380 126 h12" class="ink" stroke-width="1.2"/>
+    <text x="395" y="95" class="mut" style="font-size:8.5px">MAX</text><text x="395" y="129" class="mut" style="font-size:8.5px">MIN</text>
+    <rect x="404" y="60" width="22" height="7" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".8"/><rect x="408" y="55" width="14" height="6" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".8"/>`;
+}
+function tampa() {
+  return `<rect x="571" y="150" width="18" height="19" fill="url(#k-alu)" class="ink" stroke-width=".9"/><rect x="574" y="150" width="12" height="18" class="cav"/>
+    <rect x="557" y="157" width="14" height="5" fill="url(#k-alu-v)" class="ink" stroke-width=".7"/>
+    ${molaSvg(580, 146, 162, 4.5, 4, 1)}<rect x="573" y="162" width="14" height="3" rx="1" fill="url(#k-borr)" class="ink" stroke-width=".5"/>
+    <path d="M564 146 L564 140 Q564 136 568 136 L592 136 Q596 136 596 140 L596 146 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <path d="M568 139 v6 M572 139 v6 M576 139 v6 M584 139 v6 M588 139 v6 M592 139 v6" class="fino"/>`;
+}
+function painel() {
+  return `<rect x="14" y="14" width="92" height="62" rx="12" fill="url(#k-borr)" class="ink" stroke-width="1.2"/>
+    <circle id="ledg" cx="42" cy="45" r="20" fill="#ef4444" opacity="0"/>
+    <circle id="led" cx="42" cy="45" r="12" style="fill:#4a1d1d" stroke="#f87171" stroke-width="2"/>
+    <g fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round"><path d="M78 30 V50"/><circle cx="78" cy="55" r="4.5"/><path d="M81 35 h4 M81 41 h4 M81 47 h4 M68 62 q3 -3 6 0 t6 0 t6 0"/></g>`;
+}
+
 const ph = {};
+let impAng = 0;
 const hist = [];
 let acc = 0;
 
@@ -51,23 +189,24 @@ mountLesson({
     { label: 'Pé embaixo', set: { rpm: 9000, thr: 100, speed: 20 } }
   ],
   buttons: [{ label: 'Motor frio', run: (S) => { S.T = S.amb; S.cut = false; hist.length = 0; } }],
+  kit: true,
   scene: () => `
-    <g data-part="engine"><rect x="70" y="190" width="200" height="215" rx="14" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
-      <rect id="jk" x="84" y="204" width="172" height="187" rx="10" fill="#38bdf8" opacity=".25"/>
-      <rect x="112" y="226" width="72" height="150" rx="4" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/><rect id="pst" x="116" y="300" width="64" height="26" rx="3" fill="#cbd5e1"/>
-      <text class="t1" x="84" y="182">Cilindro e cabeçote (camisa d'água)</text><text class="t2" id="vT" x="196" y="300">—</text></g>
-    <g data-part="pump"><circle cx="120" cy="430" r="23" fill="#172238" stroke="#fbbf24" stroke-width="3"/><path id="imp" d="M120 415 V445 M105 430 H135" stroke="#fbbf24" stroke-width="3"/><text class="t1" x="88" y="468">Bomba d'água</text></g>
-    <g data-part="thermo"><rect x="280" y="215" width="34" height="43" rx="6" fill="#172238" stroke="#4ade80" stroke-width="3"/><path id="vlv" d="M286 236 L308 236" stroke="#4ade80" stroke-width="4"/><text class="t1" x="262" y="208">Termostato</text></g>
-    <g data-part="cts"><circle cx="236" cy="214" r="8" fill="#0e1626" stroke="#e2e8f0" stroke-width="2"/><text class="t3" x="212" y="202">sensor</text></g>
-    <g data-part="hoses"><path d="M314 235 H520" stroke="#3b4a68" stroke-width="9" fill="none" opacity=".6"/><path d="M565 430 V480 H120 V455" stroke="#3b4a68" stroke-width="9" fill="none" opacity=".6"/><path d="M297 258 V430 H143" stroke="#3b4a68" stroke-width="6" fill="none" opacity=".5" stroke-dasharray="5 4"/><path d="M545 180 V120 H450" stroke="#3b4a68" stroke-width="5" fill="none" opacity=".5"/><text class="t3" x="400" y="228">mangueira superior</text><text class="t3" x="300" y="500">mangueira inferior (retorno)</text></g>
-    <g data-part="radiator"><rect x="520" y="180" width="90" height="250" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
-      ${Array.from({ length: 12 }, (_, i) => `<line x1="524" x2="606" y1="${192 + i * 19.5}" y2="${192 + i * 19.5}" stroke="#2a3a5c" stroke-width="2"/>`).join('')}<text class="t1" x="526" y="172">Radiador</text></g>
-    <g data-part="fan"><circle cx="655" cy="305" r="42" fill="#0e1626" stroke="#93a3bd" stroke-width="2"/><g id="fanb"><path d="M655 305 L655 266 Q682 283 655 305 M655 305 L694 305 Q677 332 655 305 M655 305 L655 344 Q628 327 655 305 M655 305 L616 305 Q633 278 655 305" fill="#93a3bd" opacity=".75"/></g><text class="t1" x="630" y="364">Ventoinha</text></g>
-    <g data-part="tank"><rect x="380" y="90" width="70" height="66" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><rect id="tkl" x="382" y="120" width="66" height="34" rx="6" fill="#38bdf8" opacity=".35"/><text class="t1" x="370" y="82">Tanque de expansão</text></g>
-    <g data-part="cap"><rect x="545" y="152" width="30" height="16" rx="4" fill="#172238" stroke="#f87171" stroke-width="2"/><text class="t3" x="580" y="164">tampa</text></g>
-    <g data-part="led"><circle id="led" cx="40" cy="60" r="14" fill="#3a1414" stroke="#f87171" stroke-width="3"/><text class="t3" x="14" y="92">temperatura</text></g>
+    <g data-part="hoses">
+      ${hose('M296 262 V448 H160', 10)}${hose('M575 438 V486 H130 V478')}${hose('M334 193 H484')}
+      <path d="M557 160 H432 Q415 160 415 158" fill="none" style="stroke:var(--k-ink)" stroke-width="6.4"/><path d="M557 160 H432 Q415 160 415 158" fill="none" stroke="#30343b" stroke-width="4"/>
+      ${abr(344, 193)}${abr(474, 193)}${abr(575, 446, true)}${abr(130, 476, true)}${abr(296, 270, true, 10)}${abr(168, 448, false, 10)}
+      <text class="t3" x="380" y="219">mangueira superior</text><text class="t3" x="304" y="356">desvio</text><text class="t3" x="300" y="506">mangueira inferior (retorno)</text></g>
+    <g data-part="engine">${motor()}<text class="t1" x="40" y="132">Cilindro e cabeçote (camisa d'água)</text></g>
+    <g data-part="thermo">${termostato()}<text class="t1" x="330" y="244">Termostato</text></g>
+    <g data-part="cts">${sensor()}<text class="t3" x="268" y="150">sensor (CTS)</text><text class="t2" id="vT" x="268" y="166">—</text></g>
+    <g data-part="pump">${bomba()}<text class="t1" x="98" y="452" text-anchor="end">Bomba d'água</text></g>
+    <g data-part="radiator">${radiador()}<text class="t1" x="494" y="448">Radiador</text></g>
+    <g data-part="fan">${ventoinha()}<text class="t1" x="634" y="378">Ventoinha</text></g>
+    <g data-part="tank">${tanque()}<text class="t1" x="362" y="48">Tanque de expansão</text></g>
+    <g data-part="cap">${tampa()}<text class="t3" x="602" y="146">tampa</text></g>
+    <g data-part="led">${painel()}<text class="t3" x="14" y="92">luz de temperatura</text></g>
     ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('c' + k, p.n, '#38bdf8')).join('')}
-    <text class="t2" id="vFan" x="632" y="380">—</text>`,
+    <text class="t2" id="vFan" x="634" y="394">—</text>`,
   focus: [
     ['engine', 'radiator', 'pump', 'thermo', 'fan'],
     ['engine', 'pump', 'thermo', 'radiator', 'hoses', 'tank'],
@@ -169,14 +308,17 @@ mountLesson({
     }
     acc += sim; if (acc > 3) { acc = 0; hist.push(S.T); if (hist.length > 160) hist.shift(); }
     const m = model(S), c = col(S.T);
-    $('jk').setAttribute('fill', c); $('jk').setAttribute('opacity', 0.28 + 0.2 * clamp((S.T - 30) / 90, 0, 1));
+    $('jk').style.fill = c; $('jk').setAttribute('opacity', 0.28 + 0.2 * clamp((S.T - 30) / 90, 0, 1));
     $('vT').textContent = `${fmt(S.T, 0)} °C`; $('vFan').textContent = S.fanOn ? 'LIGADA' : 'desligada';
-    $('led').setAttribute('fill', S.T > 110 ? '#ef4444' : '#3a1414');
-    $('fanb').style.transformOrigin = '655px 305px'; $('fanb').style.transform = `rotate(${S.t * 600 * (S.fanOn ? 1 : 0.02) % 360}deg)`;
-    $('vlv').setAttribute('d', `M286 236 L${308 - 6 * (1 - m.phi)} ${236 - 14 * m.phi}`);
-    $('tkl').setAttribute('fill', c);
-    $('pst').setAttribute('y', 300 + 14 * Math.sin(S.t * 8 * (S.rpm / 3000)));
+    $('led').style.fill = S.T > 110 ? '#ef4444' : '#4a1d1d'; $('ledg').setAttribute('opacity', S.T > 110 ? 0.35 : 0);
+    $('fanb').style.transformOrigin = '680px 300px'; $('fanb').style.transform = `rotate(${S.t * 600 * (S.fanOn ? 1 : 0.02) % 360}deg)`;
+    $('vlv').setAttribute('transform', `translate(0 ${(8 * m.phi).toFixed(2)})`);
+    $('thsp').setAttribute('transform', `translate(0 238) scale(1 ${((27 - 8 * m.phi) / 27).toFixed(3)}) translate(0 -238)`);
+    $('tkl').style.fill = c;
+    const th = S.t * 8 * (S.rpm / 3000);
+    $('pst').setAttribute('transform', `translate(0 ${(14 * Math.sin(th) - 12).toFixed(2)})`); $('bie').setAttribute('transform', `rotate(${(8 * Math.cos(th)).toFixed(2)} 180 302)`);
     const f = S.cut ? 0 : clamp(S.rpm / 4000, 0.15, 1.6);
+    impAng = (impAng + dts * 360 * f) % 360; $('imp').setAttribute('transform', `rotate(${impAng.toFixed(1)} 130 448)`);
     for (const k in PATHS) {
       ph[k] = (ph[k] || 0) + dts * 0.3 * f;
       const big = k === 'up' || k === 'rad' || k === 'low';

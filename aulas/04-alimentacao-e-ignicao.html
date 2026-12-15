@@ -5,22 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 4 — Alimentação e ignição</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
   <style>
-    #stage { background: #0b1220; }
     #sys { position: absolute; inset: 0; width: 100%; height: 100%; }
-    #sys .node { cursor: pointer; }
-    #sys .node rect.bx { fill: #111a2e; stroke: #243049; stroke-width: 1.5; transition: stroke .15s; }
-    #sys .node:hover rect.bx { stroke: #4b5f86; }
-    #sys .node.sel rect.bx { stroke: #fbbf24; stroke-width: 2.5; }
-    #sys .node.dim { opacity: .35; }
-    #sys .t1 { fill: #e6edf7; font: 600 11.5px system-ui; }
-    #sys .t2 { fill: #38bdf8; font: 600 11px ui-monospace, Menlo, monospace; }
-    #sys .t3 { fill: #93a3bd; font: 10px system-ui; }
-    #sys .zone { fill: none; stroke: #1b2740; stroke-dasharray: 4 4; }
-    #sys .zt { fill: #4b5f86; font: 700 10px system-ui; letter-spacing: .08em; }
-    #sys .wire { fill: none; stroke: #3b4a68; stroke-width: 1.6; stroke-dasharray: 5 4; }
-    #sys .wire.on { stroke: #fbbf24; stroke-width: 2.4; }
+    /* esquema em estilo prancha (kit desenho.js): só cores do kit e variáveis do tema */
+    #sys .node, #sys .fis { cursor: pointer; transition: opacity .2s; }
+    #sys .node rect.bx { fill: var(--k-cav); stroke: var(--k-ink); stroke-width: 1; transition: stroke .15s; }
+    #sys .node:hover rect.bx { stroke: var(--acc); stroke-width: 1.6; }
+    #sys .node:focus-visible { outline: none; }
+    #sys .node:focus-visible rect.bx { stroke: var(--acc); stroke-width: 2.4; }
+    #sys .node.sel rect.bx { stroke: var(--acc2); stroke-width: 2.4; }
+    #sys .sel { filter: drop-shadow(0 0 3px var(--acc2)); }
+    #sys .dim { opacity: .28; }
+    #sys .t1 { fill: var(--ink); font: 650 10.5px system-ui, sans-serif; }
+    #sys .t2 { fill: var(--ink2); font: 600 10.5px ui-monospace, Menlo, monospace; }
+    #sys .t3 { fill: var(--ink3); font: 600 9.5px system-ui, sans-serif; letter-spacing: .05em; }
+    #sys .lb { fill: var(--k-ink); font: 650 10.5px system-ui, sans-serif; paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }
+    #sys .t2.lb2 { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }
+    #sys .wire { fill: none; stroke: var(--ink3); stroke-width: 1.3; stroke-dasharray: 5 4; }
+    #sys .wire.on { stroke: var(--acc2); stroke-width: 2.2; }
     #sys .wire.dimw { opacity: .25; }
+    #sys .hose { fill: none; stroke-linecap: round; }
     .rowc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
     .rngs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
     .rngs label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--mut); }
@@ -30,7 +35,7 @@
     .stat { font-size: 12px; margin-top: 8px; color: var(--mut); }
     .stat b { color: var(--txt); }
     .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; }
-    .pill.ok { background: #0f2e1d; color: var(--ok); } .pill.warn { background: #3b2f08; color: var(--acc2); } .pill.bad { background: #3a1414; color: var(--bad); }
+    .pill.ok { background: var(--ok-bg); color: var(--ok); } .pill.warn { background: var(--warn-bg); color: var(--acc2); } .pill.bad { background: var(--bad-bg); color: var(--bad); }
   </style>
 </head>
 <body>
@@ -46,7 +51,7 @@
   <main>
     <section id="left">
       <div id="stage" aria-label="Esquema do sistema de injeção e ignição da moto">
-        <svg id="sys" viewBox="0 0 760 510" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sensores, ECU e atuadores, com os caminhos do ar, do combustível e do escape"></svg>
+        <svg id="sys" class="kit" viewBox="0 0 760 600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sensores, ECU e atuadores, com os caminhos do ar, do combustível e do escape"></svg>
         <div class="phase" id="phase"></div>
         <div class="hint">Toque numa peça para ver o que ela faz e quais fios usa</div>
       </div>
@@ -133,6 +138,7 @@
     import { mountQuiz } from './quiz.js';
     import { mountContexto } from './contexto.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
+    import { kitCss, defs, corte, solido, molaSvg } from './desenho.js';
     const E = createEngine();
     let BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC;
     const sync = () => ({ BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC } = E);
@@ -184,7 +190,6 @@
     }
     const tpsV = thr => 0.49 + (4.48 - 0.49) * thr;
     const ctsK = t => 2.0 * Math.exp(3411 * (1 / (t + 273.15) - 1 / 298.15));        // modelo NTC ajustado à tabela do manual
-    const shaft = th => { const Rr = 18, L = 52; return Math.sqrt(L * L - (Rr * Math.sin(th)) ** 2) + Rr * Math.cos(th); };
 
     // ---------- Conteúdo ----------
     const NODES = {
@@ -265,62 +270,235 @@
         <p class="try">Experimente: marque “Moto caída” e veja a ECU cortar a ignição e a bomba.</p>` }
     ];
 
-    // ---------- Esquema SVG ----------
+    // ---------- Esquema SVG (prancha técnica, kit desenho.js) ----------
+    // Em cima: sensores (esquerda) → ECU → atuadores (direita), cada um com o desenho da peça.
+    // Embaixo: corte do caminho físico — caixa do filtro, corpo de borboleta, coletor, cabeçote e cilindro, escape e silencioso;
+    // o tanque com a bomba fica acima do motor. Sensores e atuadores que existem fisicamente aparecem também no lugar onde ficam (.fis).
     const svg = $('sys');
-    const ECUY = [30, 38, 46, 54, 62, 70], ECUO = [30, 40, 50, 60, 70];
+    kitCss();
+    const CARD = { w: 188, h: 38, y0: 50, dy: 44, xl: 6, xr: 566 };
+    const ECU = { x0: 300, x1: 460, y0: 46, y1: 138, cl: 286, cr: 474 };
+    const wyIn = n => 66 + 8 * n, wyOut = n => 66 + 10 * n;
+    const ROT = { ckp: 'Sensor do virabrequim', tps: 'Sensor da borboleta (TPS)', tmap: 'Pressão/temp. ar (TMAP)', cts: 'Temp. do líquido (CTS)',
+      o2: 'Sonda lambda (O₂)', tilt: 'Sensor de queda', coil: 'Bobina e 3 velas', inj: 'Injetor', pump: 'Bomba de combustível',
+      iac: 'Motor de passo (lenta)', fan: 'Ventoinha do radiador' };
+    const COR = { ar: '#0ea5e9', comb: '#22c55e', gas: '#8b95a5', hose: '#34363a', tubo: '#9aa1ab' };
+    // retângulo com contorno a nanquim (cores do tema via style)
+    const rc = (x, y, w, h, f, ex = '') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" ${f.startsWith('var(') ? `style="fill:${f}"` : `fill="${f}"`} class="ink" stroke-width=".8" ${ex}/>`;
+    const rr = (x, y, w, h, r) => `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`;
+    const mangueira = (d, w = 4.5) => `<path class="hose" d="${d}" style="stroke:var(--k-ink)" stroke-width="${w + 2}"/><path class="hose" d="${d}" stroke="${COR.hose}" stroke-width="${w}"/>`;
+    const tubo = (d, w) => `<path class="hose" d="${d}" style="stroke:var(--k-ink)" stroke-width="${w + 2}"/><path class="hose" d="${d}" stroke="${COR.tubo}" stroke-width="${w}"/><path class="hose" d="${d}" style="stroke:var(--k-cav)" stroke-width="${w - 6}"/>`;
+    const roscas = (x0, x1, y0, y1, p = 2.2) => { let d = ''; for (let y = y0 + 1; y < y1 - .5; y += p) d += `M${x0} ${y.toFixed(1)} L${x1} ${(y + 1).toFixed(1)} `; return `<path d="${d}" class="fino"/>`; };
+
+    // Desenhos pequenos das peças nos cartões (caixa local 32 × 32)
+    const ICON = {
+      ckp: `<path d="M0 32 V27 Q16 20 32 27 V32 Z" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>
+        ${rc(13.5, 20, 5, 3.6, 'url(#k-ferro)')}${rc(3.5, 24, 4, 3, 'url(#k-ferro)', 'transform="rotate(-18 5.5 25.5)"')}${rc(24.5, 24, 4, 3, 'url(#k-ferro)', 'transform="rotate(18 26.5 25.5)"')}
+        ${rc(4, 8, 24, 3.4, 'url(#k-aco)')}<circle cx="7" cy="9.7" r="1" class="cav"/><circle cx="25" cy="9.7" r="1" class="cav"/>
+        ${rc(11, 2, 10, 14, 'url(#k-borr)', 'rx="1.5"')}${rc(13, 16, 6, 2.5, 'url(#k-aco)')}
+        <path d="M16 2 Q16 -1 23 -.5" fill="none" stroke="${COR.hose}" stroke-width="2"/>`,
+      tps: `${rc(3, 5, 22, 22, 'url(#k-borr)', 'rx="4"')}<circle cx="14" cy="16" r="6" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+        <path d="M10.5 16 H17.5" class="ink" stroke-width="1.8"/>${rc(25, 10, 6, 12, 'url(#k-borr)', 'rx="1"')}
+        <path d="M27 13 H31 M27 16 H31 M27 19 H31" stroke="#c9ced5" stroke-width=".8"/><circle cx="6.5" cy="8.5" r="1.4" fill="url(#k-aco)" class="ink" stroke-width=".5"/><circle cx="21.5" cy="23.5" r="1.4" fill="url(#k-aco)" class="ink" stroke-width=".5"/>`,
+      tmap: `${rc(4, 6, 24, 12, 'url(#k-borr)', 'rx="3"')}${rc(1, 17, 30, 3.2, 'url(#k-aco)')}${rc(13, 20, 6, 10, 'url(#k-aco)')}
+        <rect x="12" y="23.5" width="8" height="2.4" rx="1" fill="#1c1c1c"/>${rc(20, 1, 9, 5.5, 'url(#k-borr)', 'rx="1"')}
+        <circle cx="4" cy="18.6" r="1" class="cav"/><circle cx="28" cy="18.6" r="1" class="cav"/>`,
+      cts: `${rc(10, 1, 12, 10, 'url(#k-borr)', 'rx="2"')}${rc(7, 11, 18, 7, 'url(#k-latao)')}<path d="M12.5 11 V18 M19.5 11 V18" class="fino"/>
+        ${rc(11, 18, 10, 9, 'url(#k-latao)')}${roscas(11, 21, 18, 27)}${rc(13, 27, 6, 4, 'url(#k-latao)', 'rx="1"')}`,
+      o2: `<path d="M16 -1 V4" stroke="${COR.hose}" stroke-width="3"/>${rc(12.5, 3, 7, 6, 'url(#k-borr)', 'rx="1"')}${rc(11, 9, 10, 4, 'url(#k-aco)')}
+        ${rc(7, 13, 18, 6, 'url(#k-aco)')}<path d="M12.5 13 V19 M19.5 13 V19" class="fino"/>${rc(11, 19, 10, 5, 'url(#k-aco)')}${roscas(11, 21, 19, 24)}
+        ${rc(12, 24, 8, 7.5, 'url(#k-aco)', 'rx="1"')}<rect x="14" y="26" width="1.4" height="3.5" class="cav"/><rect x="16.8" y="26" width="1.4" height="3.5" class="cav"/>`,
+      tilt: `<g id="tiltIc">${rc(4, 4, 24, 26, 'url(#k-borr)', 'rx="3"')}${rc(8, 7, 16, 19, 'var(--k-cav)', 'rx="2"')}
+        <path d="M16 9.5 V20" class="ink" stroke-width="1.2"/><circle cx="16" cy="21.5" r="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/><circle cx="16" cy="9.5" r="1.3" style="fill:var(--k-ink)"/>
+        ${rc(12, 30, 8, 2.5, 'url(#k-borr)')}</g>`,
+      coil: `${rc(2, 3, 26, 4, 'url(#k-ferro)')}${rc(2, 27, 26, 4, 'url(#k-ferro)')}${rc(4, 7, 22, 20, 'url(#k-borr)', 'rx="3"')}
+        <path d="M7 11 H23 M7 14 H23 M7 17 H23 M7 20 H23 M7 23 H23" stroke="#6b6f76" stroke-width=".9"/>${rc(26, 11, 6, 12, 'url(#k-borr)', 'rx="2"')}
+        ${rc(8, 0, 4, 3, 'url(#k-latao)')}${rc(17, 0, 4, 3, 'url(#k-latao)')}`,
+      inj: `${rc(9, 1, 14, 8, 'url(#k-borr)', 'rx="2"')}${rc(23, 2.5, 7, 5, 'url(#k-borr)', 'rx="1"')}${rc(11, 9, 10, 15, 'url(#k-aco)')}
+        <rect x="9.6" y="9" width="12.8" height="2.4" rx="1" fill="#1c1c1c"/><rect x="9.6" y="22" width="12.8" height="2.4" rx="1" fill="#1c1c1c"/>
+        ${rc(13, 24, 6, 6, 'url(#k-aco)')}<path d="M16 30 L12 33 M16 30 L16 33.5 M16 30 L20 33" stroke="${COR.comb}" stroke-width="1"/>`,
+      pump: `${rc(14, 0, 4, 4, 'url(#k-latao)')}${rc(9, 4, 14, 4, 'url(#k-aco)', 'rx="1"')}${rc(10, 8, 12, 17, 'url(#k-aco)')}
+        <path d="M10 13 H22 M10 20 H22" class="fino"/>${rc(13, 25, 6, 3, 'url(#k-aco)')}${rc(6, 28, 20, 4.5, 'var(--k-cav)', 'rx="2"')}<rect x="6" y="28" width="20" height="4.5" fill="url(#k-corte-f)"/>`,
+      iac: `${rc(0, 11, 6, 12, 'url(#k-borr)', 'rx="1"')}${rc(6, 8, 16, 18, 'url(#k-aco-v)', 'rx="2"')}<path d="M10 8 V26 M18 8 V26" class="fino"/>
+        ${rc(22, 6, 2.5, 22, 'url(#k-aco)')}${rc(24.5, 14, 5, 6, 'url(#k-aco)')}<path d="M29.5 14 L32 17 L29.5 20 Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/>`,
+      fan: `<circle cx="16" cy="17" r="15" class="cav ink" stroke-width="1"/><g id="fanIc">${[0, 1, 2, 3, 4].map(k => `<path d="M16 17 C12 13 12 6 16 3.5 C19 6 19 12 16 17 Z" fill="url(#k-borr)" class="ink" stroke-width=".5" transform="rotate(${k * 72} 16 17)"/>`).join('')}</g>
+        <circle cx="16" cy="17" r="3.6" fill="url(#k-aco)" class="ink" stroke-width=".8"/>`
+    };
+
     function build() {
-      let h = `<rect class="zone" x="8" y="8" width="176" height="322" rx="10"/><text class="zt" x="16" y="20" style="display:none">SENSORES</text>
-        <rect class="zone" x="578" y="8" width="174" height="272" rx="10"/>
-        <text class="zt" x="96" y="326" text-anchor="middle" style="display:none">.</text>`;
-      // fios
+      svg.classList.add('kit');
+      let h = defs('k');
+      // títulos das colunas (fora do alcance do selo de fase)
+      h += `<text class="t3" x="206" y="40">SENSORES →</text><text class="t3" x="556" y="40" text-anchor="end">→ ATUADORES</text>`;
+      // fios (sinais entram pela esquerda da ECU, comandos saem pela direita)
       for (const [id, n] of Object.entries(NODES)) {
-        if (n.kind === 'in') { const yc = n.y + n.h / 2, ty = ECUY[n.line], xm = 200 + n.line * 6; h += `<path class="wire" id="w_${id}" d="M${n.x + n.w} ${yc} H${xm} V${ty + 20} H300"/>`; }
-        if (n.kind === 'out') { const yc = n.y + n.h / 2, ty = ECUO[n.line], xm = 540 - n.line * 6; h += `<path class="wire" id="w_${id}" d="M460 ${ty + 20} H${xm} V${yc} H${n.x}"/>`; }
+        if (n.kind === 'in') { const yc = CARD.y0 + n.line * CARD.dy + CARD.h / 2, xm = 204 + n.line * 7; h += `<path class="wire" id="w_${id}" d="M${CARD.xl + CARD.w} ${yc} H${xm} V${wyIn(n.line)} H${ECU.cl}"/>`; }
+        if (n.kind === 'out') { const yc = CARD.y0 + n.line * CARD.dy + CARD.h / 2, xm = 556 - n.line * 7; h += `<path class="wire" id="w_${id}" d="M${ECU.cr} ${wyOut(n.line)} H${xm} V${yc} H${CARD.xr}"/>`; }
       }
-      // tubulações
-      h += `<g stroke="#2a3a5c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
-        <path d="M106 432 H126 M236 432 H256 M356 432 H380 V346 H442"/><path d="M488 346 H540 V432 H566 M650 432 H666"/></g>
-        <g stroke="#14532d" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"><path d="M126 355 H146 M246 355 H380"/></g>`;
-      // cilindro (desenho interno)
-      h += `<g id="cylg">
-        <rect x="420" y="366" width="90" height="86" fill="#0e1626" stroke="#3b4a68" stroke-width="2"/>
-        <rect x="412" y="340" width="106" height="26" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-        <rect id="gas" x="421" y="367" width="88" height="14" fill="#22d3ee" opacity=".3"/>
-        <rect id="pist" x="421" y="380" width="88" height="26" rx="3" fill="#cbd5e1"/>
-        <line id="rodl" x1="465" y1="400" x2="465" y2="470" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="465" cy="470" r="18" fill="none" stroke="#f87171" stroke-width="3"/><circle id="crp" cx="465" cy="452" r="5" fill="#f87171"/>
-        <g id="vi"><rect x="440" y="340" width="4" height="28" fill="#7dd3fc"/><rect x="433" y="364" width="18" height="4" rx="2" fill="#7dd3fc"/></g>
-        <g id="ve"><rect x="486" y="340" width="4" height="28" fill="#fdba74"/><rect x="479" y="364" width="18" height="4" rx="2" fill="#fdba74"/></g>
-        <rect x="462" y="326" width="6" height="40" fill="#e2e8f0"/><circle id="spk" cx="465" cy="368" r="9" fill="#fff59d" opacity="0"/>
-        <polygon id="spray" points="384,360 440,366 440,378" fill="#4ade80" opacity="0"/><rect x="376" y="354" width="14" height="12" rx="3" fill="#4ade80"/>
-      </g>`;
-      // nós
+
+      // ---- caixa do filtro de ar (plástico) com elemento plissado e bocal de entrada
+      let pl = ''; for (let y = 319; y < 397; y += 4) pl += `${y === 319 ? 'M' : 'L'}151 ${y} L169 ${y + 2} `;
+      h += `<g class="node" id="n_afil" data-id="afil" data-part="afil">
+        ${rc(30, 376, 72, 6, 'url(#k-borr)')}${rc(30, 396, 72, 6, 'url(#k-borr)')}<rect x="30" y="382" width="72" height="14" class="cav"/>
+        <path d="M30 376 Q24 376 21 369 M30 402 Q24 402 21 409" fill="none" class="ink" stroke-width="2.2"/>
+        ${corte(rr(100, 312, 122, 92, 9), 'url(#k-borr)', 'none')}<path d="${rr(105, 317, 112, 82, 6)}" class="cav ink" stroke-width=".6"/>
+        <rect x="98" y="382" width="9" height="14" class="cav"/><rect x="215" y="322" width="16" height="24" class="cav"/>
+        ${rc(222, 316, 8, 6, 'url(#k-borr)')}${rc(222, 346, 8, 6, 'url(#k-borr)')}
+        <rect x="150" y="318" width="20" height="80" fill="#e3cf8f" class="ink" stroke-width=".7"/><path d="${pl}" fill="none" stroke="#8a6d1f" stroke-width=".7"/>
+        ${rc(147, 314, 26, 5, 'url(#k-borr)')}${rc(147, 397, 26, 5, 'url(#k-borr)')}
+        <text class="t3" x="128" y="333" text-anchor="middle">sujo</text><text class="t3" x="194" y="392" text-anchor="middle">limpo</text>
+        <text class="lb" x="161" y="422" text-anchor="middle">Filtro de ar</text></g>`;
+
+      // ---- corpo de borboleta (alumínio cortado), borboleta, eixo e desvio de ar da marcha lenta
+      h += `<g class="node" id="n_tb" data-id="tb" data-part="tb">
+        ${corte('M230 300 H236 V306 H306 V300 H312 V368 H306 V362 H236 V368 H230 Z', 'url(#k-alu)')}
+        <rect x="229.5" y="322" width="83" height="24" class="cav"/><path d="M230 322 H312 M230 346 H312" class="ink" stroke-width=".9"/>
+        <path d="M246 323 V313 H296 V323" fill="none" style="stroke:var(--k-ink)" stroke-width="5.4" stroke-linejoin="round"/><path d="M246 324 V313 H296 V324" fill="none" style="stroke:var(--k-cav)" stroke-width="3.6"/>
+        <line id="bfly" x1="271" y1="322.5" x2="271" y2="345.5" style="stroke:var(--k-ink)" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="271" cy="334" r="3.4" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+        <text class="lb" x="271" y="422" text-anchor="middle">Corpo de borboleta</text></g>`;
+
+      // ---- coletor (manguito de borracha com braçadeiras) até o cabeçote
+      h += `<g class="node" id="n_mani" data-id="mani" data-part="mani">
+        <rect x="311.5" y="322" width="71" height="24" class="cav"/>${rc(312, 315, 70, 7, 'url(#k-borr)')}${rc(312, 346, 70, 7, 'url(#k-borr)')}
+        ${rc(314, 311, 5, 12, 'url(#k-aco)')}${rc(314, 345, 5, 12, 'url(#k-aco)')}${rc(376, 311, 5, 12, 'url(#k-aco)')}${rc(376, 345, 5, 12, 'url(#k-aco)')}
+        <path d="M348 357 V436" class="fino"/><circle cx="348" cy="357" r="1.8" style="fill:var(--k-ink)"/>
+        <text class="lb" x="378" y="447" text-anchor="end">Coletor de admissão</text></g>`;
+
+      // ---- tanque (acima do motor) com combustível
+      h += `<g class="node" id="n_tank" data-id="tank" data-part="tank">
+        ${rc(296, 143, 28, 7, 'url(#k-aco)', 'rx="2"')}${rc(302, 139, 16, 4, 'url(#k-aco)', 'rx="1"')}
+        ${corte('M252 216 V174 Q252 150 280 150 H368 Q396 150 396 174 V216 Z', 'url(#k-aco-v)', 'url(#k-corte-f)')}
+        <path d="M256 212 V175 Q256 154 281 154 H367 Q392 154 392 175 V212 Z" class="cav ink" stroke-width=".6"/>
+        <path d="M256 184 H392 V212 H256 Z" fill="${COR.comb}" fill-opacity=".22"/>
+        <path d="M256 184 q8 -2.5 17 0 t17 0 t17 0 t17 0 t17 0 t17 0 t17 0 t17 0" fill="none" stroke="#16a34a" stroke-width="1"/>
+        <text class="lb" x="262" y="172">Tanque e bomba</text></g>`;
+
+      // ---- filtro de combustível e mangueiras até o injetor
+      h += `<g class="node" id="n_ffil" data-id="ffil" data-part="ffil">
+        ${mangueira('M368 216 V227')}${mangueira('M368 254 C368 270 352 266 347 281')}
+        ${rc(365, 223, 6, 4, 'url(#k-latao)')}${rc(365, 254, 6, 4, 'url(#k-latao)')}
+        ${rc(360, 227, 16, 28, 'url(#k-alu)', 'rx="3"')}<path d="M360 232 H376 M360 250 H376" class="fino"/><path d="M368 235 V246 M365 243 L368 247 L371 243" fill="none" class="ink" stroke-width=".9"/>
+        <text class="lb" x="355" y="245" text-anchor="end">Filtro e mangueira</text></g>`;
+
+      // ---- motor: cabeçote, cilindro com camisa d'água, pistão, biela e virabrequim (com roda fônica)
+      const vlv = (id, x, ang) => `<g id="${id}"><g transform="translate(${x} 372) rotate(${ang})">
+          <rect x="-1.7" y="-84" width="3.4" height="74" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+          ${molaSvg(0, -80, -63, 6.5, 5, 1.3)}<rect x="-7.5" y="-84" width="15" height="3.5" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+          <path d="M-12 0 L12 0 L10 -3 Q4 -5 1.7 -12 L-1.7 -12 Q-4 -5 -10 -3 Z" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g></g>`;
+      let dentes = ''; for (let k = 1; k < 12; k++) dentes += `<rect x="448.5" y="472.5" width="3" height="4.5" fill="url(#k-ferro)" class="ink" stroke-width=".5" transform="rotate(${k * 30} 450 512)"/>`;
+      h += `<g class="node" id="n_cyl" data-id="cyl" data-part="cyl">
+        ${solido('M390 276 V264 Q390 254 402 254 H498 Q510 254 510 264 V276 Z', 'url(#k-alu-v)')}${rc(399, 249, 10, 5, 'url(#k-aco)', 'rx="1"')}${rc(491, 249, 10, 5, 'url(#k-aco)', 'rx="1"')}
+        ${corte('M382 274 H518 V372 H382 Z', 'url(#k-alu)')}
+        <path d="M394 282 H506 V312 H394 Z" class="cav ink" stroke-width=".8"/>
+        <path d="M382 322 C410 322 434 340 440 372 L416 372 C410 356 398 346 382 346 Z" class="cav"/><path d="M382 322 C410 322 434 340 440 372 M416 372 C410 356 398 346 382 346" fill="none" class="ink" stroke-width=".9"/>
+        <path d="M518 322 C490 322 466 340 460 372 L484 372 C490 356 502 346 518 346 Z" class="cav"/><path d="M518 322 C490 322 466 340 460 372 M484 372 C490 356 502 346 518 346" fill="none" class="ink" stroke-width=".9"/>
+        <path d="M408 372 Q450 357 492 372 Z" class="cav"/><path d="M408 372 Q450 357 492 372" fill="none" class="ink" stroke-width=".9"/>
+        <rect x="441" y="312" width="18" height="36" class="cav ink" stroke-width=".7"/>
+        ${rc(437, 282, 4, 30, 'url(#k-alu)')}${rc(459, 282, 4, 30, 'url(#k-alu)')}
+        ${rc(382, 372, 136, 3, 'url(#k-ferro)')}
+        ${corte('M382 375 H518 V472 H382 Z', 'url(#k-alu)')}
+        <rect x="387" y="382" width="15" height="84" fill="url(#k-agua)" class="ink" stroke-width=".6"/><rect x="498" y="382" width="15" height="84" fill="url(#k-agua)" class="ink" stroke-width=".6"/>
+        ${corte('M404 375 H410 V472 H404 Z', 'url(#k-ferro)', 'url(#k-corte-b)')}${corte('M490 375 H496 V472 H490 Z', 'url(#k-ferro)', 'url(#k-corte-b)')}
+        <rect x="410" y="375" width="80" height="97.5" class="cav"/>
+        ${corte('M382 472 H518 V552 Q518 578 492 578 H408 Q382 578 382 552 Z', 'url(#k-alu)')}
+        <path d="M394 471.5 H506 V546 Q506 566 486 566 H414 Q394 566 394 546 Z" class="cav"/><path d="M394 472 V546 Q394 566 414 566 H486 Q506 566 506 546 V472 M404 472 H394 M496 472 H506" fill="none" class="ink" stroke-width=".9"/>
+        <path d="M395.5 550 H504.5 Q502 565 486 565 H414 Q398 565 395.5 550 Z" fill="url(#k-oleo)"/>
+        <rect id="gas" x="410" y="375" width="80" height="8" fill="#38bdf8" opacity=".35"/>
+        <g id="web"><circle cx="450" cy="512" r="36" fill="url(#k-ferro)" class="ink" stroke-width="1"/>${dentes}
+          <path d="M418 518 A32 32 0 0 0 482 518 Q466 530 450 530 Q434 530 418 518 Z" fill="#000" fill-opacity=".18"/>
+          <circle cx="450" cy="512" r="9" fill="url(#k-aco)" class="ink" stroke-width=".8"/><circle cx="450" cy="512" r="2.6" class="cav"/>
+          <circle id="crp" cx="450" cy="486" r="7" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+        <g id="pist" transform="translate(0 382)"><rect x="410.5" y="0" width="79" height="32" rx="2" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+          <path d="M410.5 5 H416 M410.5 9.5 H416 M410.5 14 H416 M484 5 H489.5 M484 9.5 H489.5 M484 14 H489.5" class="ink" stroke-width="1.8"/>
+          <circle cx="450" cy="16" r="8" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+        <g id="rodl" transform="translate(450 398)"><path d="M-4.5 6 L-7.5 78 L7.5 78 L4.5 6 Z" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+          <circle r="7" fill="url(#k-aco)" class="ink" stroke-width=".8"/><circle r="3.2" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
+          <circle cy="88" r="12.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle cy="88" r="8.5" fill="url(#k-latao)" class="ink" stroke-width=".6"/><circle cy="88" r="6.5" fill="url(#k-aco)" class="ink" stroke-width=".6"/></g>
+        ${vlv('vi', 428, -13)}${vlv('ve', 472, 13)}
+        ${rc(444, 290, 12, 48, 'url(#k-ceram)', 'rx="2"')}<path d="M444 300 H456 M444 306 H456 M444 312 H456 M444 318 H456" class="fino"/>
+        ${rc(441, 338, 18, 10, 'url(#k-aco)')}<path d="M446 338 V348 M454 338 V348" class="fino"/>${rc(444, 348, 12, 22, 'url(#k-aco)')}${roscas(444, 456, 348, 370)}
+        <path d="M450 370 V375.5 M445 370 V377 H451" fill="none" class="ink" stroke-width="1.4"/>
+        <circle id="spk" cx="450" cy="378" r="13" fill="url(#k-chama)" opacity="0"/>
+        <text class="lb" x="364" y="494" text-anchor="end">Cilindro e câmara</text><text class="t2 lb2" id="v_cyl" x="364" y="510" text-anchor="end"></text></g>`;
+
+      // ---- escape: flange, coletor de escape (tubo de aço) e silencioso
+      const PEXH = 'M526 334 H572 Q600 334 600 362 V440 Q600 466 626 466';
+      h += `<g class="node" id="n_exh" data-id="exh" data-part="exh">
+        ${tubo(PEXH, 25)}${rc(518, 312, 8, 10, 'url(#k-aco)')}${rc(518, 346, 8, 10, 'url(#k-aco)')}<rect x="517" y="322" width="10" height="24" class="cav"/>
+        ${rc(526, 312, 6, 7, 'url(#k-aco)', 'rx="1"')}${rc(526, 349, 6, 7, 'url(#k-aco)', 'rx="1"')}
+        <text class="lb" x="621" y="372">Escape e sonda</text></g>`;
+      h += `<g class="node" id="n_sil" data-id="sil" data-part="sil">
+        ${rc(626, 438, 118, 58, 'url(#k-aco-v)', 'rx="12"')}${rc(626, 441, 9, 52, 'url(#k-alu-v)', 'rx="4"')}${rc(735, 441, 9, 52, 'url(#k-alu-v)', 'rx="4"')}
+        <path d="M635 458 H735 M635 476 H735 M668 444 V458 M668 476 V490 M702 444 V458 M702 476 V490" class="oculto"/>
+        <path d="M645 467 h0 M655 467 h0 M680 467 h0 M690 467 h0 M715 467 h0 M725 467 h0" style="stroke:var(--k-ink)" stroke-width="2" stroke-linecap="round" opacity=".45"/>
+        ${rc(744, 463, 12, 14, 'url(#k-aco-v)', 'rx="2"')}
+        <text class="lb" x="685" y="516" text-anchor="middle">Silencioso</text></g>`;
+
+      // ---- sensores e atuadores no lugar físico (mesma peça do cartão; tocar aqui também seleciona)
+      const fis = (id, s) => `<g class="fis" data-of="${id}" data-part="${id}">${s}</g>`;
+      h += fis('pump', `${rc(352, 210, 32, 6, 'url(#k-aco)')}${rc(358, 164, 20, 6, 'url(#k-aco)', 'rx="1.5"')}${rc(360, 170, 16, 40, 'url(#k-aco)')}<path d="M360 178 H376 M360 200 H376" class="fino"/>
+          <path d="M339 200 H360 V210 H339 Z" class="cav ink" stroke-width=".7"/><path d="M339 200 H360 V210 H339 Z" fill="url(#k-corte-f)"/>${rc(376, 216, 7, 5, 'url(#k-borr)')}`);
+      h += fis('tps', `<path d="M271 338 V366" class="oculto"/>${rc(258, 366, 26, 16, 'url(#k-borr)', 'rx="3"')}<circle cx="271" cy="374" r="4" fill="url(#k-aco)" class="ink" stroke-width=".7"/>${rc(284, 370, 6, 8, 'url(#k-borr)', 'rx="1"')}`);
+      h += fis('iac', `${rc(252, 289, 6, 10, 'url(#k-borr)', 'rx="1"')}${rc(258, 286, 26, 16, 'url(#k-aco-v)', 'rx="2"')}<path d="M264 286 V302 M278 286 V302" class="fino"/>${rc(256, 302, 30, 4, 'url(#k-aco)')}${rc(268, 306, 6, 5, 'url(#k-aco)')}`);
+      h += fis('tmap', `${rc(326, 306, 6, 10, 'url(#k-aco)')}${rc(320, 294, 18, 13, 'url(#k-borr)', 'rx="2"')}${rc(318, 305, 22, 3, 'url(#k-aco)')}${rc(314, 297, 6, 7, 'url(#k-borr)', 'rx="1"')}`);
+      h += fis('inj', `<g transform="translate(346 280) rotate(-27.8)">${rc(-6, -1, 12, 11, 'url(#k-borr)', 'rx="2"')}${rc(6, 1, 6, 6, 'url(#k-borr)', 'rx="1"')}${rc(-5, 10, 10, 20, 'url(#k-aco)')}
+          <rect x="-6" y="10" width="12" height="2.4" rx="1" fill="#1c1c1c"/><rect x="-6" y="28.5" width="12" height="2.6" rx="1" fill="#1c1c1c"/>${rc(-3, 31, 6, 12, 'url(#k-aco)')}</g>`);
+      h += fis('coil', `${rc(474, 246, 6, 8, 'url(#k-aco)')}${rc(466, 214, 34, 4, 'url(#k-ferro)')}${rc(466, 218, 34, 28, 'url(#k-borr)', 'rx="3"')}
+          <path d="M470 223 H496 M470 228 H496 M470 233 H496 M470 238 H496" stroke="#6b6f76" stroke-width=".9"/>${rc(486, 209, 9, 5, 'url(#k-borr)')}
+          ${rc(459, 226, 7, 12, 'url(#k-borr)', 'rx="2"')}<path d="M459 232 Q450 231 450 240" fill="none" stroke="${COR.hose}" stroke-width="4"/>
+          ${rc(442, 238, 16, 58, 'url(#k-borr)', 'rx="4"')}<path d="M442 250 H458 M442 256 H458" stroke="#6b6f76" stroke-width=".8"/>`);
+      h += fis('ckp', `<path d="M366 530 Q354 530 350 542" fill="none" stroke="${COR.hose}" stroke-width="2.5"/>${rc(366, 525, 16, 10, 'url(#k-borr)', 'rx="2"')}${rc(381, 520, 4, 20, 'url(#k-aco)')}${rc(385, 526.5, 23, 7, 'url(#k-aco)')}`);
+      h += fis('cts', `${rc(364, 405, 12, 10, 'url(#k-borr)', 'rx="2"')}${rc(376, 403, 6, 14, 'url(#k-latao)')}${rc(382, 406, 12, 8, 'url(#k-latao)')}`);
+      h += fis('o2', `<path d="M556 288 Q556 276 574 272" fill="none" stroke="${COR.hose}" stroke-width="2.5"/>${rc(552, 287, 8, 9, 'url(#k-borr)', 'rx="1"')}${rc(551, 296, 10, 10, 'url(#k-aco)')}
+          ${rc(548, 306, 16, 8, 'url(#k-aco)')}<path d="M552 306 V314 M560 306 V314" class="fino"/>${rc(552, 314, 8, 8, 'url(#k-aco)')}${rc(553, 322, 6, 8, 'url(#k-aco)', 'rx="1"')}`);
+
+      // ---- ECU: caixa de alumínio com aletas e dois conectores
+      let al = ''; for (let x = 308; x < 452; x += 9) al += `<rect x="${x}" y="38" width="4.5" height="9" fill="url(#k-alu-v)" class="ink" stroke-width=".6"/>`;
+      let pinos = ''; for (let n = 0; n < 6; n++) pinos += `<rect x="${ECU.cl}" y="${wyIn(n) - 1.2}" width="5" height="2.4" fill="url(#k-latao)"/>`;
+      for (let n = 0; n < 5; n++) pinos += `<rect x="${ECU.cr - 5}" y="${wyOut(n) - 1.2}" width="5" height="2.4" fill="url(#k-latao)"/>`;
+      h += `<g class="node" id="n_ecu" data-id="ecu" data-part="ecu">${al}
+        ${rc(ECU.x0, ECU.y0, ECU.x1 - ECU.x0, ECU.y1 - ECU.y0, 'url(#k-alu-v)', 'rx="6" filter="url(#k-sombra)"')}
+        ${rc(ECU.cl, 58, 14, 54, 'url(#k-borr)', 'rx="2"')}${rc(ECU.cr - 14, 58, 14, 54, 'url(#k-borr)', 'rx="2"')}${pinos}
+        <circle cx="308" cy="54" r="3" fill="url(#k-aco)" class="ink" stroke-width=".6"/><circle cx="452" cy="54" r="3" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+        <circle cx="308" cy="130" r="3" fill="url(#k-aco)" class="ink" stroke-width=".6"/><circle cx="452" cy="130" r="3" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+        <rect class="bx" x="318" y="58" width="124" height="68" rx="4"/>
+        <text class="t1" x="380" y="80" text-anchor="middle" style="font-size:15px">ECU</text><text class="t3" x="380" y="95" text-anchor="middle">módulo de injeção</text>
+        <text class="t2" id="v_ecu" x="380" y="116" text-anchor="middle"></text></g>`;
+
+      // ---- cartões dos sensores e atuadores
       for (const [id, n] of Object.entries(NODES)) {
-        if (id === 'cyl') { h += `<g class="node" id="n_cyl" data-id="cyl"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="none"/><text class="t1" x="${n.x + 8}" y="${n.y + 16}">${n.name}</text><text class="t2" id="v_cyl" x="${n.x + 8}" y="${n.y + n.h - 6}"></text></g>`; continue; }
-        h += `<g class="node" id="n_${id}" data-id="${id}"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
-          <text class="t1" x="${n.x + 8}" y="${n.y + 15}">${n.name.length > 27 && n.w < 170 ? n.name.slice(0, 26) + '…' : n.name}</text>
-          <text class="t2" id="v_${id}" x="${n.x + 8}" y="${n.y + n.h - 7}"></text></g>`;
+        if (n.kind !== 'in' && n.kind !== 'out') continue;
+        const x = n.kind === 'in' ? CARD.xl : CARD.xr, y = CARD.y0 + n.line * CARD.dy;
+        h += `<g class="node" id="n_${id}" data-id="${id}" data-part="${id}"><rect class="bx" x="${x}" y="${y}" width="${CARD.w}" height="${CARD.h}" rx="6"/>
+          <g transform="translate(${x + 4} ${y + 3})">${ICON[id]}</g>
+          <text class="t1" x="${x + 42}" y="${y + 15}">${ROT[id]}</text><text class="t2" id="v_${id}" x="${x + 42}" y="${y + 31}"></text></g>`;
       }
-      // borboleta desenhada em cima do nó
-      h += `<line id="bfly" x1="181" y1="418" x2="181" y2="446" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-        <text class="t3" x="300" y="498" text-anchor="middle">AR</text><text class="t3" x="190" y="391" text-anchor="middle">COMBUSTÍVEL</text><text class="t3" x="650" y="398" text-anchor="middle">GASES</text>
+
+      // ---- jato do injetor, fluxos e legenda
+      h += `<polygon id="spray" points="366,320 420,350 407,364" fill="${COR.comb}" opacity="0"/>
         <g id="dots"></g>
-        <text class="t3" x="94" y="14" text-anchor="middle">SENSORES</text><text class="t3" x="664" y="14" text-anchor="middle">ATUADORES</text>`;
+        <text class="t3" x="22" y="366">AR →</text>
+        <g transform="translate(560 560)"><circle cx="4" cy="0" r="3.5" fill="${COR.ar}"/><text class="t3" x="12" y="3.5">ar</text>
+          <circle cx="40" cy="0" r="3" fill="${COR.comb}"/><text class="t3" x="48" y="3.5">combustível</text>
+          <circle cx="126" cy="0" r="3.5" fill="${COR.gas}"/><text class="t3" x="134" y="3.5">gases</text>
+          <path d="M0 20 H26" class="wire"/><text class="t3" x="34" y="23.5">fio de sinal / comando da ECU</text></g>`;
       svg.innerHTML = h;
       svg.querySelectorAll('.node').forEach(g => {
         g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
-        const tx = g.querySelector('text'); if (tx) g.setAttribute('aria-label', tx.textContent);
+        g.setAttribute('aria-label', NODES[g.dataset.id].name);
         g.addEventListener('click', () => select(g.dataset.id));
         g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(g.dataset.id); } });
       });
+      svg.querySelectorAll('.fis').forEach(g => g.addEventListener('click', () => select(g.dataset.of)));
       const dg = $('dots'); let d = '';
-      for (let i = 0; i < 26; i++) d += `<circle r="${i < 10 ? 3 : i < 16 ? 2.4 : 3}" fill="${i < 10 ? '#7dd3fc' : i < 16 ? '#4ade80' : '#94a3b8'}" id="d${i}"/>`;
+      for (let i = 0; i < 26; i++) d += `<circle r="${i < 10 ? 3 : i < 16 ? 2.4 : 3}" fill="${i < 10 ? COR.ar : i < 16 ? COR.comb : COR.gas}" stroke="rgba(0,0,0,.35)" stroke-width=".6" id="d${i}"/>`;
       dg.innerHTML = d;
     }
     const PATHS = {
-      air: [[16, 432], [356, 432], [380, 432], [380, 346], [442, 346], [442, 372]],
-      fuel: [[126, 355], [380, 355]],
-      exh: [[488, 372], [488, 346], [540, 346], [540, 432], [744, 432]]
+      air: [[24, 389], [120, 389], [160, 372], [200, 342], [222, 334], [382, 334], [408, 340], [426, 362], [438, 382]],
+      fuel: [[368, 176], [368, 214], [368, 256], [360, 268], [348, 281], [366, 318]],
+      exh: [[472, 374], [494, 344], [518, 334], [572, 334], [594, 342], [600, 362], [600, 440], [606, 458], [626, 466], [700, 467], [754, 470]]
     };
     function along(path, t) {
       const L = []; let tot = 0;
@@ -346,6 +524,7 @@
           w.classList.toggle('on', lit); w.classList.toggle('dimw', !lit);
         }
       }
+      svg.querySelectorAll('.fis').forEach(g => { const id = g.dataset.of; g.classList.toggle('sel', S.sel === id); g.classList.toggle('dim', S.sel === null && !focus.has(id)); });
     }
 
     // ---------- Gráficos ----------
@@ -398,26 +577,31 @@
     }
     function live(dt) {
       S.t += dt;
-      const th = (S.c % 360) * RAD, ps = shaft(th);
-      const crownTDC = 380;
-      const py = 470 - ps - 20;                               // topo do pistão (px)
-      $('pist').setAttribute('y', py); $('pist').setAttribute('height', 26);
-      $('gas').setAttribute('height', Math.max(1, py - 367));
-      $('rodl').setAttribute('y1', py + 20); $('rodl').setAttribute('y2', 470);
-      const px = 465 + 18 * Math.sin(th), pyy = 470 - 18 * Math.cos(th);
-      $('crp').setAttribute('cx', px); $('crp').setAttribute('cy', pyy);
-      $('rodl').setAttribute('x1', 465); $('rodl').setAttribute('x2', px); $('rodl').setAttribute('y2', pyy);
+      // pistão, biela e virabrequim do desenho (raio 26 px, biela 88 px, centro do virabrequim em 450, 512)
+      const th = (S.c % 360) * RAD, Rr = 26, Lb = 88, CXv = 450, CYv = 512;
+      const ps = Math.sqrt(Lb * Lb - (Rr * Math.sin(th)) ** 2) + Rr * Math.cos(th);
+      const pinY = CYv - ps, crown = pinY - 16;
+      $('pist').setAttribute('transform', `translate(0 ${crown.toFixed(1)})`);
+      $('gas').setAttribute('height', Math.max(1, crown - 375).toFixed(1));
+      const px = CXv + Rr * Math.sin(th), pyy = CYv - Rr * Math.cos(th);
+      $('web').setAttribute('transform', `rotate(${(S.c % 360).toFixed(1)} ${CXv} ${CYv})`);
+      $('rodl').setAttribute('transform', `translate(${CXv} ${pinY.toFixed(1)}) rotate(${(-Math.atan2(px - CXv, pyy - pinY) / RAD).toFixed(2)})`);
       const gcol = S.c < 180 ? '#38bdf8' : S.c < 360 ? '#facc15' : S.c < 540 ? '#f87171' : '#94a3b8';
       $('gas').setAttribute('fill', gcol);
-      // válvulas
+      // válvulas (abrem 6 px ao longo da haste, inclinada 13°)
       const wI = mod(S.c + ivo, 720) < 180 + ivo + ivc, wE = mod(S.c - (540 - 50), 720) < 180 + 50 + 15;
-      $('vi').setAttribute('transform', `translate(0 ${wI ? 7 : 0})`); $('ve').setAttribute('transform', `translate(0 ${wE ? 7 : 0})`);
+      const s13 = Math.sin(13 * RAD) * 6, c13 = Math.cos(13 * RAD) * 6;
+      $('vi').setAttribute('transform', wI ? `translate(${s13.toFixed(2)} ${c13.toFixed(2)})` : '');
+      $('ve').setAttribute('transform', wE ? `translate(${(-s13).toFixed(2)} ${c13.toFixed(2)})` : '');
       // faísca e spray
-      const sp = !M.cut && mod(S.c - M.spark, 720) < 18; $('spk').setAttribute('opacity', sp ? 0.9 : 0);
-      const inj = M.pulse > 0 && mod(S.c - M.soi, 720) < M.pulseDeg; $('spray').setAttribute('opacity', inj ? 0.75 : 0);
-      // borboleta
-      const a = (90 - S.thr * 0.9) * RAD, bx = 181, by = 432;
-      $('bfly').setAttribute('x1', bx - 14 * Math.sin(a)); $('bfly').setAttribute('y1', by - 14 * Math.cos(a)); $('bfly').setAttribute('x2', bx + 14 * Math.sin(a)); $('bfly').setAttribute('y2', by + 14 * Math.cos(a));
+      const sp = !M.cut && mod(S.c - M.spark, 720) < 18; $('spk').setAttribute('opacity', sp ? 0.95 : 0);
+      const inj = M.pulse > 0 && mod(S.c - M.soi, 720) < M.pulseDeg; $('spray').setAttribute('opacity', inj ? 0.7 : 0);
+      // borboleta: quase em pé (fechada) com 0%, deitada (aberta) com 100%
+      const a = (8 + S.thr * 0.82) * RAD, bx = 271, by = 334, rb = 11.4;
+      $('bfly').setAttribute('x1', (bx + rb * Math.sin(a)).toFixed(1)); $('bfly').setAttribute('y1', (by - rb * Math.cos(a)).toFixed(1)); $('bfly').setAttribute('x2', (bx - rb * Math.sin(a)).toFixed(1)); $('bfly').setAttribute('y2', (by + rb * Math.cos(a)).toFixed(1));
+      // ícones: sensor de queda inclina, ventoinha gira quando ligada
+      $('tiltIc').setAttribute('transform', S.fall ? 'translate(16 17) rotate(62) scale(.86) translate(-16 -17)' : '');
+      if (S.tmp >= 98) $('fanIc').setAttribute('transform', `rotate(${(S.t * 720 % 360).toFixed(1)} 16 17)`);
       // textos ao vivo
       const T = (id, s) => { const e = $('v_' + id); if (e) e.textContent = s; };
       T('ckp', `${Math.round(S.rpm)} rpm`); T('tps', `${fmt(tpsV(S.thr / 100), 2)} V · ${S.thr}%`); T('tmap', `${fmt(M.mapK, 0)} kPa · 30 °C`);

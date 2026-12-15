@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 14 — Escape</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { corte, molaSvg } from './desenho.js';
 
 // ---- Do manual: o escape abre 35° antes do PMI e fecha em 0° depois do PMS (duração 215°, aula 3); sonda lambda presente
 // (códigos P0130–P0134); catalisador citado nos códigos (P0314); norma de emissões Euro 4 (material de treinamento) e Euro III
@@ -42,9 +44,49 @@ function model(S) {
 const effAt = (S, rpm) => model({ ...S, rpm }).eff;
 
 const ph = {};
-const hx = S => 205 + (S.len - 0.4) * 105;           // fim do coletor em pixels
-const pathPts = S => [[172, 250], [hx(S), 250], [hx(S), 340], [735, 340]];
-let wph = 0;
+// ---- Geometria do desenho (pixels do viewBox 760×510)
+const PY = 150, MY = 360, R = 14;                    // eixo do coletor, eixo do tubo principal, raio das curvas
+const hx = S => 232 + (S.len - 0.4) * 110;           // fim do trecho horizontal do coletor
+const arco = (cx, cy, a0, a1, n = 4) => Array.from({ length: n - 1 }, (_, i) => { const a = (a0 + (a1 - a0) * (i + 1) / n) * Math.PI / 180; return [cx + R * Math.cos(a), cy + R * Math.sin(a)]; });
+const PORTO = [[116, 197], [123, 179], [139, 164], [160, 154], [190, PY]];   // eixo do duto de escape no cabeçote
+const hdrPts = S => { const x = hx(S); return [...PORTO, [x - R, PY], ...arco(x - R, PY + R, -90, 0), [x, PY + R], [x, 298]]; };
+const pathPts = S => { const x = hx(S); return [...hdrPts(S).slice(0, -1), [x, MY - R], ...arco(x + R, MY - R, 180, 90), [x + R, MY],
+  [686, MY], [686, 336], [722, 336], [722, 384], [758, 384]]; };   // atravessa o catalisador e as câmaras do silenciador
+function along(P, u) {
+  const L = []; let T = 0;
+  for (let i = 1; i < P.length; i++) { const l = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); L.push(l); T += l; }
+  let d = clamp(u, 0, 1) * T;
+  for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const k = L[i] ? d / L[i] : 0; return [P[i][0] + (P[i + 1][0] - P[i][0]) * k, P[i][1] + (P[i + 1][1] - P[i][1]) * k]; } d -= L[i]; }
+  return P[P.length - 1];
+}
+let wph = 0, lenDes = null;
+
+// ---- Auxiliares de desenho desta aula
+const rr = (x, y, w, h, r) => `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`;
+// tubo em corte: parede hachurada (diâmetro externo D, parede w) e o vão interno
+const tubo = (d, D, w, id = '') => `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${D + 0.8}"/><path ${id ? `id="${id}"` : ''} d="${d}" fill="none" stroke="#8a919b" stroke-width="${D - 0.8}"/>
+  <path d="${d}" fill="none" stroke="url(#k-corte)" stroke-width="${D - 0.8}"/><path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${D - 2 * w + 0.8}"/><path d="${d}" fill="none" style="stroke:var(--k-cav)" stroke-width="${D - 2 * w - 0.6}"/>`;
+// linha de ruptura (fim do corte do cilindro)
+const ruptura = (x0, x1) => { let s = ''; for (let x = x1; x > x0; x -= 4) s += ` L${x} ${(341 + 2.5 * Math.sin(x / 6)).toFixed(1)}`; return s + ` L${x0} ${(341 + 2.5 * Math.sin(x0 / 6)).toFixed(1)}`; };
+// válvula vista de lado, sede em (0,0) e haste para cima; tucho no topo
+const valvula = (id = '') => `<g ${id ? `id="${id}"` : ''}><path d="M-12 0 L12 0 L10.5 -3 Q2.4 -6 1.7 -15 L1.7 -88 L-1.7 -88 L-1.7 -15 Q-2.4 -6 -10.5 -3 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+  <rect x="-6" y="-88" width="12" height="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/><rect x="-6.5" y="-96" width="13" height="8" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g>`;
+const came = (id, ang) => `<g ${id ? `id="${id}"` : ''} transform="translate(0 -104) rotate(${ang})"><path d="M-8 0 A8 8 0 1 1 8 0 L3.6 11 Q0 12.6 -3.6 11 Z" fill="url(#k-ferro)" class="ink" stroke-width="1"/>
+  <circle r="3.2" style="fill:var(--k-cav)" class="ink" stroke-width=".7"/></g>`;
+const conjValvula = (x, ang, idV, idC, angC) => `<g transform="translate(${x} 199) rotate(${ang})">${valvula(idV)}${molaSvg(0, -84, -66, 6, 5, 1.5)}
+  <rect x="-3.9" y="-66" width="2" height="30" fill="url(#k-latao)" class="ink" stroke-width=".5"/><rect x="1.9" y="-66" width="2" height="30" fill="url(#k-latao)" class="ink" stroke-width=".5"/>${came(idC, angC)}</g>`;
+// tubos que mudam com o comprimento do coletor
+function tubos(S) {
+  const x = hx(S), f = v => v.toFixed(1);
+  const hd = `M193 ${PY} L${f(x - R)} ${PY} Q${f(x)} ${PY} ${f(x)} ${PY + R} L${f(x)} 300`;
+  const dp = `M${f(x)} 304 L${f(x)} ${MY - R} Q${f(x)} ${MY} ${f(x + R)} ${MY} L478 ${MY}`;
+  const cone = (a, b, y0, y1) => `M${f(x - a)} ${y0} L${f(x + a)} ${y0} L${f(x + b)} ${y1} L${f(x - b)} ${y1} Z`;
+  return {
+    h: tubo(hd, 19.6, 3.6, 'hdr') + `<path id="hdrg" d="M190 ${PY} L${f(x - R)} ${PY} Q${f(x)} ${PY} ${f(x)} ${PY + R} L${f(x)} 298" fill="none" stroke="#f97316" stroke-width="7" opacity=".35"/>`,
+    d: tubo(dp, 24.6, 4.2) + corte(cone(9.8, 12.3, 298, 306), '#8a919b') + `<path d="${cone(6.6, 8.1, 296.5, 307.5)}" style="fill:var(--k-cav)"/>
+      <path d="M${f(x - 6.6)} 298 L${f(x - 8.1)} 306 M${f(x + 6.6)} 298 L${f(x + 8.1)} 306" style="stroke:var(--k-ink)" stroke-width=".8"/>`
+  };
+}
 
 mountLesson({
   num: 14, title: 'Escape', prev: '13-sistema-eletrico.html', next: '15-freios-e-abs.html',
@@ -67,22 +109,129 @@ mountLesson({
     { label: 'Mistura pobre', set: { lam: 1.1 } }
   ],
   buttons: [{ label: 'Partida a frio', run: (S) => { S.Tc = TAMB; } }, { label: 'Catalisador já quente', run: (S) => { S.Tc = 450; } }],
+  kit: true,
   scene: () => `
-    <g data-part="eng"><rect x="40" y="170" width="132" height="190" rx="12" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
-      <rect x="62" y="196" width="62" height="130" rx="4" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/><rect id="pst" x="66" y="270" width="54" height="26" rx="3" fill="#cbd5e1"/>
-      <rect id="port" x="150" y="238" width="22" height="24" fill="#f87171" opacity=".5"/><text class="t1" x="42" y="162">Cabeçote e cilindro</text><text class="t2" id="vTg" x="62" y="350">—</text></g>
-    <g data-part="hdr"><path id="hdr" d="" fill="none" stroke="#3b4a68" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/><path id="hdrg" d="" fill="none" stroke="#f97316" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity=".35"/>
-      <text class="t1" id="hlab" x="180" y="232">Coletor</text></g>
-    <g data-part="wave"><circle id="wo" r="9" fill="#f87171" opacity="0" stroke="#0b1220" stroke-width="2"/><circle id="wr" r="9" fill="#38bdf8" opacity="0" stroke="#0b1220" stroke-width="2"/></g>
-    <g data-part="lam"><circle id="lamc" cx="470" cy="310" r="11" fill="#0e1626" stroke="#e2e8f0" stroke-width="2"/><path d="M470 299 V280" stroke="#e2e8f0" stroke-width="2"/><text class="t1" x="440" y="272">Sonda λ</text></g>
-    <g data-part="cat"><rect x="500" y="315" width="86" height="50" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
-      <rect id="catf" x="504" y="319" width="78" height="42" rx="7" fill="#f97316" opacity=".3"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="${512 + i * 12}" x2="${512 + i * 12}" y1="321" y2="359" stroke="#4ade80" stroke-width="1.2" opacity=".6"/>`).join('')}
-      <text class="t1" x="500" y="388">Catalisador</text><text class="t2" id="vCat" x="504" y="306">—</text></g>
-    <g data-part="sil"><rect x="600" y="310" width="120" height="60" rx="24" fill="#101a2e" stroke="#93a3bd" stroke-width="2.5"/>
-      <rect x="616" y="320" width="88" height="40" rx="10" fill="none" stroke="#3b4a68" stroke-dasharray="3 3"/><text class="t1" x="606" y="394">Silenciador</text><text class="t2" id="vDb" x="612" y="344">—</text></g>
-    <g data-part="belly"><text class="t3" x="256" y="388">escapamento com “barriga”: silenciador sob o motor</text></g>
-    <g data-part="co"><text class="t2" id="vEm" x="40" y="440">—</text><text class="t3" x="40" y="462">índices relativos de gases (100 = mistura ideal sem catalisador)</text></g>
-    ${dotsMarkup('x', 16, '#fb923c')}`,
+    <defs><pattern id="a14-la" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" style="fill:var(--k-cav)"/>
+      <path d="M0 4 q2 -3 4 0 t4 0 M-1 1.2 q2.5 -1.8 5 0" fill="none" style="stroke:var(--k-hatch)" stroke-width=".7"/></pattern>
+      <clipPath id="a14-cil"><path d="M69 210 L131 210${ruptura(69, 131)} Z"/></clipPath></defs>
+    <g data-part="eng">
+      <text class="t1" x="34" y="70">Cabeçote e cilindro</text>
+      <!-- cilindro em corte: bloco de alumínio, camisa, camisas d'água e linha de ruptura -->
+      ${corte(`M44 210 L156 210${ruptura(44, 156)} Z`, 'url(#k-alu)')}
+      <rect x="50" y="216" width="10" height="108" rx="2" fill="url(#k-agua)" class="ink" stroke-width=".8"/><rect x="140" y="216" width="10" height="108" rx="2" fill="url(#k-agua)" class="ink" stroke-width=".8"/>
+      ${corte('M64 210 H69 V340 H64 Z', 'url(#k-ferro)', 'url(#k-corte-f)')}${corte('M131 210 H136 V340 H131 Z', 'url(#k-ferro)', 'url(#k-corte-f)')}
+      <path d="M69 210 L131 210${ruptura(69, 131)} Z" class="cav ink" stroke-width=".9"/>
+      <g clip-path="url(#a14-cil)"><g id="pstR"><path d="M95 250 L105 250 L107 372 L93 372 Z" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g></g>
+      <rect id="pst" x="70" y="228" width="60" height="34" rx="2" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+      <g id="pstg"><path d="M70 228 H130 V262 H124 V237 H76 V262 H70 Z" fill="url(#k-corte)" pointer-events="none"/><path d="M76 237 H124 V262 H76 Z" class="cav ink" stroke-width=".8"/>
+        ${[233, 238, 243].map(y => `<rect x="69.6" y="${y}" width="3" height="2" fill="url(#k-ferro)"/><rect x="127.4" y="${y}" width="3" height="2" fill="url(#k-ferro)"/>`).join('')}
+        <circle cx="100" cy="250" r="6" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle cx="100" cy="250" r="2.6" class="cav ink" stroke-width=".6"/></g>
+      <path d="M156 220 V336" class="fino"/>
+      <!-- cabeçote em corte: comando, válvulas, vela, câmara e dutos -->
+      ${corte('M34 210 L34 120 L42 120 L42 84 Q42 78 48 78 L166 78 Q172 78 172 84 L172 120 L190 120 L190 210 Z', 'url(#k-alu)')}
+      <path d="M48 86 H166 V142 H122 V126 H78 V142 H48 Z" class="cav ink" stroke-width=".9"/>
+      <path d="M69 210 L69 205 L100 193 L131 205 L131 210 Z" class="cav ink" stroke-width=".9"/>
+      <path d="M92 197 C84 172 60 150 34 140 L34 160 C42 162 66 178 75 203 Z" class="cav ink" stroke-width=".9"/>
+      <path d="M108 197 C116 172 140 150 190 140 L190 160 C158 162 134 178 125 203 Z" class="cav ink" stroke-width=".9"/>
+      <path id="port" d="M108 197 C116 172 140 150 190 140 L190 160 C158 162 134 178 125 203 Z" fill="#f97316" opacity=".28"/>
+      ${corte('M88 86 H112 V128 H88 Z', 'url(#k-alu)')}<rect x="92" y="86" width="16" height="98" class="cav"/><rect x="95" y="182" width="10" height="13" class="cav"/>
+      <rect x="44" y="209" width="112" height="2.2" fill="url(#k-ferro)"/>
+      ${conjValvula(84, -15, '', '', 180)}${conjValvula(116, 15, 'vesc', 'camE', 0)}
+      <g><rect x="95.5" y="178" width="9" height="17" fill="url(#k-aco)" class="ink" stroke-width=".8"/><path d="M95.5 181 l9 1.5 M95.5 184.5 l9 1.5 M95.5 188 l9 1.5 M95.5 191.5 l9 1.5" class="fino"/>
+        <rect x="91.5" y="166" width="17" height="12" fill="url(#k-aco)" class="ink" stroke-width=".9"/><path d="M96 166 V178 M104 166 V178" class="fino"/>
+        <rect x="95.5" y="112" width="9" height="54" rx="2" fill="url(#k-ceram)" class="ink" stroke-width=".9"/><rect x="98" y="103" width="4" height="9" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+        <path d="M98.5 195 V197.5 H102" fill="none" class="ink" stroke-width="1.2"/></g>
+      <!-- junta e flange do coletor, com prisioneiros e porcas -->
+      <path d="M172 127 H190 M172 133 H190 M172 167 H190 M172 173 H190" class="oculto"/>
+      <text class="t2" id="vTg" x="40" y="368">—</text></g>
+    <g data-part="hdr"><g id="tubH"></g>
+      <rect x="190" y="124" width="3" height="52" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
+      ${corte('M193 122 H203 V140.2 H193 Z', 'url(#k-aco-v)')}${corte('M193 159.8 H203 V178 H193 Z', 'url(#k-aco-v)')}
+      ${[130, 170].map(y => `<rect x="186" y="${y - 3}" width="30" height="6" fill="url(#k-aco-v)" class="ink" stroke-width=".7"/><path d="M206 ${y - 3} l1.2 6 M209 ${y - 3} l1.2 6 M212 ${y - 3} l1.2 6" class="fino"/>
+        <rect x="203" y="${y - 8}" width="8" height="16" rx="1" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/><path d="M203 ${y - 4} H211 M203 ${y + 4} H211" class="fino"/>`).join('')}
+      <text class="t3" x="198" y="108">porcas do flange 23 N·m · junta nova</text>
+      <text class="t1" id="hlab" x="222" y="134">Coletor</text></g>
+    <g id="tubD"></g>
+    <!-- tubo do catalisador ao silenciador, com abraçadeira -->
+    ${tubo(`M598 ${MY} L626 ${MY}`, 24.6, 4.2)}
+    <g data-part="cat">
+      ${corte('M474 347.5 L496 326 L578 326 L600 347.5 L600 372.5 L578 394 L496 394 L474 372.5 Z', 'url(#k-aco-v)')}
+      <path d="M474 351.5 L497.5 329.5 L576.5 329.5 L600 351.5 L600 368.5 L576.5 390.5 L497.5 390.5 L474 368.5 Z" class="cav ink" stroke-width=".8"/>
+      <rect x="500" y="329.5" width="74" height="61" fill="url(#a14-la)" class="ink" stroke-width=".6"/>
+      <rect x="503" y="335" width="68" height="50" fill="url(#k-ceram)" class="ink" stroke-width=".9"/>
+      <path d="${Array.from({ length: 15 }, (_, i) => `M503 ${(338 + i * 3.2).toFixed(1)} H571`).join(' ')}" style="stroke:var(--k-hatch)" stroke-width=".55"/>
+      <rect id="catf" x="503" y="335" width="68" height="50" fill="#f97316" opacity=".3"/>
+      <path d="M503 335 H571 V385 H503 Z" fill="none" class="ink" stroke-width=".9"/>
+      <text class="t1" x="500" y="428">Catalisador</text><text class="t2" id="vCat" x="498" y="318">—</text></g>
+    <g data-part="lam">
+      <rect x="438" y="339" width="16" height="10" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+      <rect x="442" y="349" width="8" height="9" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M444.5 351 V356 M447.5 351 V356" style="stroke:var(--k-cav)" stroke-width="1.1"/>
+      <rect x="437" y="326" width="18" height="13" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".9"/><path d="M441.5 326 V339 M450.5 326 V339" class="fino"/>
+      <rect x="441" y="308" width="10" height="18" fill="url(#k-aco)" class="ink" stroke-width=".9"/><path d="M441 312 H451 M441 316 H451" class="fino"/>
+      <rect x="442.5" y="298" width="7" height="10" rx="1.5" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
+      <path d="M446 298 C446 282 440 272 426 272" fill="none" style="stroke:var(--k-ink)" stroke-width="4.4"/><path d="M446 298 C446 282 440 272 426 272" fill="none" stroke="#3a3a3a" stroke-width="2.8"/>
+      <rect x="404" y="265" width="22" height="14" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".8"/>
+      <circle id="lamc" cx="397" cy="272" r="5" style="fill:#16a34a" class="ink" stroke-width="1"/>
+      <text class="t1" x="404" y="259">Sonda λ</text><text class="t3" x="404" y="292">→ ECU</text></g>
+    <g data-part="sil">
+      <rect x="604" y="345.5" width="12" height="29" rx="1.5" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/><rect x="607" y="337" width="6" height="9" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+      <path d="M610 336 V306" class="fino"/><text class="t3" x="590" y="301">abraçadeira 15 N·m</text>
+      ${corte(rr(622, 312, 122, 96, 18), 'url(#k-aco-v)')}
+      <path d="${rr(625.5, 315.5, 115, 89, 14.5)}" fill="url(#a14-la)" class="ink" stroke-width=".6"/>
+      <path d="${rr(631, 321, 104, 78, 8)}" style="fill:var(--k-cav)" class="ink" stroke-width="1" stroke-dasharray="2.2 1.6"/>
+      ${corte('M664 321 H667 V399 H664 Z', 'url(#k-aco-v)', 'url(#k-corte-f)')}${corte('M702 321 H705 V399 H702 Z', 'url(#k-aco-v)', 'url(#k-corte-f)')}
+      ${[[`M616 ${MY} L682 ${MY}`, [[633, 662], [669, 680]], MY], ['M690 336 L716 336', [[707, 714]], 336], ['M727 384 L758 384', [], 384]].map(([d, furos, y]) =>
+        `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="12.8"/><path d="${d}" fill="none" stroke="#8a919b" stroke-width="11.2"/><path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="8.4"/><path d="${d}" fill="none" style="stroke:var(--k-cav)" stroke-width="7"/>
+        ${furos.map(([a, b]) => `<path d="M${a} ${y - 4.8} H${b} M${a} ${y + 4.8} H${b}" style="stroke:var(--k-cav)" stroke-width="1.6" stroke-dasharray="1.6 2.4"/>`).join('')}`).join('')}
+      <rect x="750" y="376.6" width="8" height="14.8" rx="1" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+      <text class="t1" x="626" y="428">Silenciador</text><text class="t2" id="vDb" x="704" y="428">—</text></g>
+    <g data-part="wave"><circle id="wo" r="5.5" fill="#ef4444" opacity="0" style="stroke:var(--k-ink)" stroke-width="1.2"/><circle id="wr" r="5.5" fill="#3b82f6" opacity="0" style="stroke:var(--k-ink)" stroke-width="1.2"/>
+      <circle cx="44" cy="442" r="4.5" fill="#ef4444" style="stroke:var(--k-ink)" stroke-width="1"/><text class="t3" x="53" y="446">pulso de pressão</text>
+      <circle cx="152" cy="442" r="4.5" fill="#3b82f6" style="stroke:var(--k-ink)" stroke-width="1"/><text class="t3" x="161" y="446">onda refletida (baixa pressão)</text></g>
+    <g><circle cx="324" cy="442" r="2.6" fill="#fb923c"/><text class="t3" x="332" y="446">gás de escape</text></g>
+    <g data-part="belly">
+      <path d="${rr(446, 28, 300, 220, 8)}" style="fill:var(--k-paper);stroke:var(--k-ink)" stroke-width=".8" opacity=".92"/>
+      <text class="t3" x="456" y="46">escapamento com “barriga”: silenciador sob o motor</text>
+      <path d="M456 237 H736" class="fino"/>
+      ${[[528, 0], [684, 1]].map(([cx, fr]) => `<circle cx="${cx}" cy="206" r="30" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+        <circle cx="${cx}" cy="206" r="22.5" fill="none" style="stroke:var(--k-ink)" stroke-width="4.4"/><circle cx="${cx}" cy="206" r="22.5" fill="none" stroke="#c9ced5" stroke-width="2.6"/>
+        <circle cx="${cx}" cy="206" r="21" style="fill:var(--k-cav)"/>
+        ${fr ? `<circle cx="${cx}" cy="206" r="15" fill="url(#k-aco)" class="ink" stroke-width=".8"/><circle cx="${cx}" cy="206" r="11" fill="none" class="fino" stroke-dasharray="1.5 2.2"/>` : `<circle cx="${cx}" cy="206" r="10" fill="none" class="ink" stroke-width="1.1" stroke-dasharray="1.6 1.2"/>`}
+        <path d="${[0, 1, 2].map(k => { const a = (k * 120 - 90) * Math.PI / 180, d = 0.22; return `M${cx} 206 L${(cx + 21 * Math.cos(a - d)).toFixed(1)} ${(206 + 21 * Math.sin(a - d)).toFixed(1)} M${cx} 206 L${(cx + 21 * Math.cos(a + d)).toFixed(1)} ${(206 + 21 * Math.sin(a + d)).toFixed(1)}`; }).join(' ')}" style="stroke:var(--k-ink)" stroke-width="3"/>
+        <path d="${[0, 1, 2].map(k => { const a = (k * 120 - 90) * Math.PI / 180, d = 0.22; return `M${cx} 206 L${(cx + 21 * Math.cos(a - d)).toFixed(1)} ${(206 + 21 * Math.sin(a - d)).toFixed(1)} M${cx} 206 L${(cx + 21 * Math.cos(a + d)).toFixed(1)} ${(206 + 21 * Math.sin(a + d)).toFixed(1)}`; }).join(' ')}" stroke="#c9ced5" stroke-width="1.6"/>
+        <circle cx="${cx}" cy="206" r="4.5" fill="url(#k-aco)" class="ink" stroke-width=".8"/>`).join('')}
+      <rect x="664" y="186" width="9" height="12" rx="2" fill="url(#k-ferro)" class="ink" stroke-width=".8" transform="rotate(-25 668 192)"/>
+      <!-- balança, corrente e amortecedor -->
+      <path d="M528 196 L572 187 M528 216 L572 197" fill="none" style="stroke:var(--k-ink)" stroke-width="1.3" stroke-dasharray="1.6 1"/><circle cx="572" cy="192" r="5" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+      <path d="M565 180 L571 190 L531 211 L525 201 Z" fill="url(#k-alu)" class="ink" stroke-width="1"/><circle cx="566" cy="185" r="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      <path d="M552 196 L566 150" style="stroke:var(--k-ink)" stroke-width="5"/><path d="M552 196 L566 150" stroke="#e9b949" stroke-width="3"/>
+      <!-- motor: cárter, cilindro inclinado à frente, radiador -->
+      <path d="M554 166 L604 160 L628 172 L630 198 L618 210 L568 210 L554 196 Z" fill="url(#k-alu-v)" class="ink" stroke-width="1"/>
+      <circle cx="590" cy="186" r="12" fill="url(#k-alu)" class="ink" stroke-width=".8"/><circle cx="590" cy="186" r="7" fill="none" class="fino"/><circle cx="614" cy="194" r="5" fill="url(#k-alu)" class="ink" stroke-width=".7"/>
+      <g transform="translate(598 170) rotate(35)"><rect x="-13" y="-26" width="26" height="27" fill="url(#k-alu)" class="ink" stroke-width="1"/><path d="M-13 -20 H13 M-13 -14 H13 M-13 -8 H13" class="fino"/>
+        <rect x="-15" y="-38" width="30" height="12" rx="1.5" fill="url(#k-alu)" class="ink" stroke-width="1"/><rect x="-13" y="-43" width="26" height="5" rx="1.5" fill="url(#k-ferro)" class="ink" stroke-width=".9"/></g>
+      <path d="M634 112 L650 116 L656 150 L640 152 Z" fill="url(#k-ferro)" class="ink" stroke-width="1"/><path d="M637 120 L652 123 M638 127 L653 130 M639 134 L654 137 M640 141 L655 144" class="fino"/>
+      <!-- caminho do escape (gás quente): coletor pela frente do motor até o silenciador sob o motor -->
+      <path d="M630 151 C650 160 654 200 626 218 M562 222 L548 228" fill="none" stroke="#f97316" stroke-width="11" stroke-linecap="round" opacity=".25"/>
+      <path d="M630 151 C650 160 654 200 626 218" fill="none" style="stroke:var(--k-ink)" stroke-width="6.4"/><path d="M630 151 C650 160 654 200 626 218" fill="none" stroke="#f97316" stroke-width="4.2"/>
+      <path d="M563 220 L548 225 L548 231 L563 228 Z" fill="#f97316" class="ink" stroke-width=".9"/>
+      <path d="${rr(562, 210, 66, 18, 6)}" fill="#fb923c" class="ink" stroke-width="1.2"/><path d="M570 219 H620" fill="none" style="stroke:var(--k-ink)" stroke-width=".8" stroke-dasharray="3 2.5" marker-end="url(#k-seta)"/>
+      <!-- quadro perimetral (reto do pescoço ao pivô), subchassi, rabeta, banco e tanque -->
+      <path d="M560 150 L512 104" style="stroke:var(--k-ink)" stroke-width="3.6"/><path d="M560 150 L512 104" stroke="#6b7280" stroke-width="2"/>
+      <path d="M636 96 L647 106 L578 162 L574 192 L558 192 L560 152 Z" fill="url(#k-ferro)" class="ink" stroke-width="1.1"/><circle cx="566" cy="185" r="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      <path d="M482 84 L524 94 L556 108 L562 126 L534 118 L500 100 Z" fill="url(#k-ferro)" class="ink" stroke-width="1"/><path d="M482 84 L488 86 L492 93 L484 91 Z" fill="#dc2626" class="ink" stroke-width=".6"/>
+      <path d="M512 96 L548 98 L550 106 L516 104 Z" fill="url(#k-borr)" class="ink" stroke-width=".8"/><path d="M548 104 L584 104 L588 112 L552 114 Z" fill="url(#k-borr)" class="ink" stroke-width=".8"/>
+      <path d="M584 104 L598 86 L628 80 L646 90 L648 104 L630 114 L590 114 Z" fill="url(#k-alu)" class="ink" stroke-width="1.1"/><path d="M600 92 L628 86 L640 96" class="fino"/>
+      <path d="M628 104 L654 106 L664 132 L646 140 L632 120 Z" fill="url(#k-ferro)" class="ink" stroke-width="1"/><path d="M640 110 L656 116" class="fino"/>
+      <!-- frente: para-lama, garfo, farol e guidão -->
+      <path d="M662 178 Q684 166 708 180 L704 184 Q684 172 666 182 Z" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>
+      <path d="M640 94 L668 160" style="stroke:var(--k-ink)" stroke-width="5.2"/><path d="M640 94 L668 160" stroke="#e9b949" stroke-width="3.4"/>
+      <path d="M666 156 L684 206" style="stroke:var(--k-ink)" stroke-width="6.6"/><path d="M666 156 L684 206" stroke="#6b7280" stroke-width="4.6"/>
+      <path d="M656 110 L670 112 L676 128 L664 132 L656 122 Z" fill="url(#k-ceram)" class="ink" stroke-width=".9"/>
+      <path d="M638 92 L634 84 M622 82 L640 82" fill="none" style="stroke:var(--k-ink)" stroke-width="2.4"/>
+    </g>
+    <g data-part="co"><text class="t2" id="vEm" x="40" y="472">—</text><text class="t3" x="40" y="490">índices relativos de gases (100 = mistura ideal sem catalisador)</text></g>
+    ${dotsMarkup('x', 16, '#fb923c', 2.5)}`,
   focus: [
     ['eng', 'hdr', 'cat', 'sil'],
     ['hdr', 'wave', 'eng'],
@@ -176,25 +325,28 @@ mountLesson({
       S.Tc += (Math.max(TAMB, target) - S.Tc) * (1 - Math.exp(-sim / TAU));
     }
     const pts = pathPts(S);
-    $('hdr').setAttribute('d', `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]}`); $('hdrg').setAttribute('d', `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]}`);
+    if (S.len !== lenDes) { lenDes = S.len; const t = tubos(S); $('tubH').innerHTML = t.h; $('tubD').innerHTML = t.d; }   // o desenho do coletor muda com o comprimento
     $('hdrg').setAttribute('opacity', 0.15 + 0.5 * clamp((m.Tg - 400) / 600, 0, 1));
-    $('hlab').setAttribute('x', 176); $('hlab').textContent = `Coletor · ${fmt(S.len, 2)} m`;
+    $('hlab').textContent = `Coletor · ${fmt(S.len, 2)} m`;
     const fr = clamp(S.rpm / 6000, 0.15, 1.5);
     ph.x = (ph.x || 0) + dts * 0.35 * fr;
     moveDots('x', 16, pts, ph.x, true);
     // onda: ida e volta no coletor
     wph = (wph + dts * 0.5) % 2;
-    const hl = (hx(S) - 172) + 90, along = u => { const x = 172 + (hx(S) - 172) * u; return [x, 250]; };
-    const u = wph < 1 ? wph : 2 - wph, p = along(u);
+    const u = wph < 1 ? wph : 2 - wph, p = along(hdrPts(S), u);
     const out = wph < 1;
     $('wo').setAttribute('cx', p[0]); $('wo').setAttribute('cy', p[1]); $('wo').setAttribute('opacity', out ? 0.95 : 0);
     $('wr').setAttribute('cx', p[0]); $('wr').setAttribute('cy', p[1]); $('wr').setAttribute('opacity', out ? 0 : 0.95);
-    $('catf').setAttribute('opacity', 0.15 + 0.55 * clamp((S.Tc - 100) / 500, 0, 1)); $('catf').setAttribute('fill', S.cat ? '#f97316' : '#0b1322');
+    // came de escape gira e abre a válvula logo antes de o pulso sair
+    const ca = (wph * 180 + 340) % 360, lift = 3.6 * clamp((Math.cos(ca * Math.PI / 180) - 0.5) / 0.5, 0, 1);
+    $('camE').setAttribute('transform', `translate(0 -104) rotate(${ca.toFixed(1)})`); $('vesc').setAttribute('transform', `translate(0 ${lift.toFixed(2)})`);
+    $('catf').setAttribute('opacity', S.cat ? 0.12 + 0.55 * clamp((S.Tc - 100) / 500, 0, 1) : 1); $('catf').style.fill = S.cat ? '#f97316' : 'var(--k-cav)';
     $('vCat').textContent = S.cat ? `${fmt(S.Tc, 0)} °C · ${fmt(m.etaT * 100, 0)}%` : 'removido';
     $('vDb').textContent = `${fmt(m.noise, 0)} dB`; $('vTg').textContent = `gás ${fmt(m.Tg, 0)} °C`;
     $('vEm').textContent = `CO ${fmt(m.CO, 0)}  ·  HC ${fmt(m.HC, 0)}  ·  NOx ${fmt(m.NOx, 0)}`;
-    $('pst').setAttribute('y', 270 + 14 * Math.sin(S.t * 10 * (S.rpm / 3000)));
-    $('lamc').setAttribute('fill', m.rich ? '#3a1414' : S.lam > 1.02 ? '#0c2a44' : '#0f2e1d');
+    const yp = 228 + 14 * Math.sin(S.t * 10 * (S.rpm / 3000)), tr = `translate(0 ${(yp - 228).toFixed(1)})`;
+    $('pst').setAttribute('y', yp.toFixed(1)); $('pstg').setAttribute('transform', tr); $('pstR').setAttribute('transform', tr);
+    $('lamc').style.fill = m.rich ? '#dc2626' : S.lam > 1.02 ? '#2563eb' : '#16a34a';   // rica · pobre · perto de λ = 1
     return S.warp > 1;
   },
   liveText: false

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 2 — O ciclo de 4 tempos</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
   <script type="importmap">
     {
       "imports": {
@@ -26,13 +27,15 @@
 
   <main>
     <section id="left">
-      <div id="stage" aria-label="Corte 3D do motor mostrando válvulas, pistão e vela">
+      <div id="stage" aria-label="Corte do motor mostrando válvulas, pistão, biela, virabrequim e vela">
+        <svg id="cut" role="img" aria-label="Corte técnico do motor de 4 tempos: cabeçote com comando e balancins, válvulas, vela, pistão, biela e virabrequim"></svg>
         <div id="labels"></div>
         <div class="phase" id="phase"></div>
-        <div class="hint">Arraste para girar · role para aproximar · toque nos números</div>
+        <div class="hint" id="hint">Toque nos números ou nas peças</div>
         <div id="err" role="alert">Não foi possível carregar o Three.js (precisa de internet).</div>
       </div>
       <div id="controls">
+        <span class="seg" role="group" aria-label="Vista"><button data-vista="corte" class="on">Corte técnico</button><button data-vista="3d">3D</button></span>
         <button id="play" aria-label="Pausar ou continuar a animação">❚❚ Pausar</button>
         <input id="angle" type="range" min="0" max="719" step="1" value="0" aria-label="Ângulo do ciclo (0 a 720 graus)" />
         <span id="angleTxt" style="min-width:3.4em;font-variant-numeric:tabular-nums">0°</span>
@@ -96,6 +99,7 @@
     import { mountQuiz } from './quiz.js';
     import { mountContexto } from './contexto.js';
     import { fmt, nf, createEngine, mountConfig } from './comum.js';
+    import { montarCorte } from './corte-motor.js';
     const RAD = Math.PI / 180;
     const E = createEngine();
     let BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY;
@@ -176,11 +180,14 @@
     }
     const $ = id => document.getElementById(id);
     const stage = $('stage');
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    // Corte técnico 2D (padrão) e cena 3D (opcional)
+    const corteM = montarCorte($('cut'), E, { nomes: Object.fromEntries(Object.entries(PARTS).map(([k, v]) => [k, v.name])), onSelect: id => select(id) });
+    let vista = 'corte';
+    try { vista = localStorage.getItem('aula2-vista') === '3d' ? '3d' : 'corte'; } catch (e) { /* sem armazenamento */ }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });   // fundo transparente: aparece o papel (ou o escuro) do tema
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     stage.insertBefore(renderer.domElement, stage.firstChild);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1220);
     const camera = new THREE.PerspectiveCamera(40, 1, 5, 4000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.enablePan = false;
@@ -404,6 +411,7 @@
         dots[id].classList.toggle('dim', dim); dots[id].classList.toggle('sel', sel);
         chips[id].classList.toggle('dim', dim); chips[id].classList.toggle('sel', sel);
       }
+      corteM.focus(focus, state.sel);
     }
 
     // ---------- Linha do tempo e diagrama P-V ----------
@@ -487,6 +495,7 @@
         const on = showFlow && le > 0.12; m.visible = on;
         if (on) { const p = along(paths.e, ((c / 80) + i / flowE.length) % 1); m.position.set(p[0], p[1], 0); }
       });
+      corteM.pose(c, [li, le], { gas: $('gasChk').checked, flow: showFlow });
       // painel
       const ph = PH[phaseOf(c)];
       $('rAng').textContent = `${Math.round(c)}°`; $('angleTxt').textContent = `${Math.round(c)}°`;
@@ -510,15 +519,18 @@
         if (p !== null && $('loopChk').checked) { const { a: lo, b: hi } = PH[p]; if (a >= hi || a < lo) a = lo + (a >= hi ? a - hi : 0); }
         state.angle = ((a % 720) + 720) % 720; $('angle').value = state.angle;
       }
-      pose(); controls.update(); renderer.render(scene, camera);
-      const w = stage.clientWidth, h = stage.clientHeight;
-      for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+      pose();
+      if (vista === '3d') {
+        controls.update(); renderer.render(scene, camera);
+        const w = stage.clientWidth, h = stage.clientHeight;
+        for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+      }
       requestAnimationFrame(frame);
     }
 
     // ---------- Configuração (cartão compartilhado) ----------
     function apply({ refit = false } = {}) {
-      sync(); drawTimeline(); drawPV(); build(); fitCamera(refit); pose(); renderText();
+      sync(); drawTimeline(); drawPV(); corteM.build(); build(); fitCamera(refit); pose(); renderText(); applyVisuals();
       $('subtitle').textContent = `${E.name()} · ${fmt(VD)} cc · compressão ${nf(CR)}:1`;
       document.title = `Aula 2 — O ciclo de 4 tempos · ${E.name()}`;
     }
@@ -539,6 +551,19 @@
       document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
     }));
     $('resetCam').addEventListener('click', () => fitCamera(true));
+    function setVista(v) {
+      vista = v;
+      try { localStorage.setItem('aula2-vista', v); } catch (e) { /* sem armazenamento */ }
+      document.querySelectorAll('[data-vista]').forEach(b => { b.classList.toggle('on', b.dataset.vista === v); b.setAttribute('aria-pressed', String(b.dataset.vista === v)); });
+      renderer.domElement.style.display = v === '3d' ? '' : 'none';
+      $('labels').style.display = v === '3d' ? '' : 'none';
+      $('cut').style.display = v === 'corte' ? '' : 'none';
+      $('resetCam').hidden = v !== '3d';
+      $('hint').textContent = v === '3d' ? 'Arraste para girar · role para aproximar · toque nos números' : 'Toque nos números ou nas peças do corte';
+      if (v === '3d') resize();
+    }
+    document.querySelectorAll('[data-vista]').forEach(b => b.addEventListener('click', () => setVista(b.dataset.vista)));
+    setVista(vista);
     $('prev').addEventListener('click', () => setStep(state.step - 1));
     $('next').addEventListener('click', () => setStep(state.step + 1));
     document.addEventListener('keydown', e => {

@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 3 — Válvulas e comando</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
   <script type="importmap">
     {
       "imports": {
@@ -207,11 +208,10 @@
     }
     const $ = id => document.getElementById(id);
     const stage = $('stage');
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });   // fundo transparente: aparece o papel (ou o escuro) do tema
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     stage.insertBefore(renderer.domElement, stage.firstChild);
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x0b1220);
     const camera = new THREE.PerspectiveCamera(40, 1, 5, 4000);
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.enablePan = false;

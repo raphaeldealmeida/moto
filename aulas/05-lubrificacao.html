@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 5 — Lubrificação</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { corte, molaSvg, parafuso } from './desenho.js';
 
 // ---- Modelo (didático; valores de bomba, alívio e resistência são estimativas) ----
 const visc = T => 150 * Math.exp(-(T - 40) / 29.9);             // cSt, 20W50: ~150 a 40 °C e ~20 a 100 °C
@@ -35,23 +37,41 @@ function model(S) {
 }
 const pAt = (S, rpm) => model({ ...S, rpm }).pGal;
 
+// Caminhos do óleo: os mesmos pontos desenham os dutos e guiam os pontos animados (ficam sempre dentro dos dutos).
 const PATHS = {
-  suc: { pts: [[400, 445], [272, 445]], n: 5 },
-  pf: { pts: [[250, 423], [250, 412], [120, 412], [120, 402]], n: 6 },
-  fg: { pts: [[120, 330], [120, 300], [200, 300]], n: 4 },
-  gal: { pts: [[200, 300], [200, 100]], n: 7 },
-  crank: { pts: [[200, 300], [346, 300]], n: 5 },
-  pist: { pts: [[200, 215], [318, 215]], n: 4 },
-  head: { pts: [[200, 100], [300, 100]], n: 4 },
-  r1: { pts: [[560, 100], [590, 100], [590, 425]], n: 6 },
-  r2: { pts: [[380, 336], [380, 412]], n: 3 },
-  r3: { pts: [[440, 215], [440, 412]], n: 4 },
-  rel: { pts: [[292, 396], [292, 430]], n: 2 }
+  suc: { pts: [[392, 448], [316, 448]], n: 5 },
+  pf: { pts: [[290, 428], [290, 404], [158, 404], [158, 386]], n: 6 },
+  fg: { pts: [[127, 298], [127, 286], [237, 286]], n: 4 },
+  gal: { pts: [[237, 286], [237, 124]], n: 7 },
+  crank: { pts: [[237, 286], [237, 340], [378, 340]], n: 5 },
+  pist: { pts: [[237, 276], [322, 276], [342, 256]], n: 4 },
+  head: { pts: [[237, 124], [282, 124], [282, 98], [370, 98]], n: 4 },
+  r1: { pts: [[420, 130], [489, 130], [489, 426]], n: 6 },
+  r2: { pts: [[390, 392], [390, 430]], n: 3 },
+  r3: { pts: [[440, 298], [458, 322], [458, 430]], n: 4 },
+  rel: { pts: [[290, 416], [334, 416], [334, 440]], n: 2 }
 };
+// geometria do pistão e da biela (esquema, sem escala)
+const CX = 390, CY = 340, RK = 38, LB = 110, PIN0 = 230;
+const pts = a => a.map(p => p.join(',')).join(' ');
+/** Duto de óleo com parede: contorno a nanquim e miolo de óleo. `oculto` = passagem por trás do plano de corte (tracejada). */
+const duto = (a, oculto = false, w = 8) => `<polyline points="${pts(a)}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w}" stroke-linejoin="round" ${oculto ? 'stroke-dasharray="4 3"' : ''}/>
+  <polyline points="${pts(a)}" fill="none" style="stroke:var(--k-oil)" stroke-width="${w - 2.6}" stroke-linejoin="round"/>`;
+/** Engrenagem de dentes retos: centro, raio primitivo, número de dentes, altura do dente. */
+function engr(cx, cy, r, n, h = 3.2) {
+  let d = '';
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 2 * Math.PI, s = Math.PI / n;
+    const P = (rr, ang) => `${(cx + rr * Math.cos(ang)).toFixed(1)} ${(cy + rr * Math.sin(ang)).toFixed(1)}`;
+    d += `${i ? 'L' : 'M'}${P(r - h / 2, a - s * 0.5)} L${P(r + h / 2, a - s * 0.25)} L${P(r + h / 2, a + s * 0.25)} L${P(r - h / 2, a + s * 0.5)} `;
+  }
+  return d + 'Z';
+}
+const CAVIDADE = 'M263 292 H334 V160 Q390 140 446 160 V292 H476 V140 H308 Q296 140 296 128 V86 Q296 74 308 74 H491 Q503 74 503 86 V292 H614 Q626 292 626 304 V430 Q626 468 588 468 H293 Q255 468 255 430 V300 Q255 292 263 292 Z';
 const ph = {};
 
 mountLesson({
-  num: 5, title: 'Lubrificação', prev: '04-alimentacao-e-ignicao.html', next: '06-arrefecimento.html',
+  num: 5, title: 'Lubrificação', kit: true, prev: '04-alimentacao-e-ignicao.html', next: '06-arrefecimento.html',
   aria: 'Circuito de óleo do motor: cárter, bomba, filtro, galerias, virabrequim, cabeçote e câmbio',
   inputs: [
     { id: 'rpm', label: 'Rotação', min: 800, max: 10500, step: 50, val: 5000, unit: 'rpm' },
@@ -66,28 +86,142 @@ mountLesson({
     { label: 'Óleo baixo', set: { level: 30, temp: 95 } }
   ],
   scene: () => `
-    <rect x="150" y="40" width="470" height="450" rx="18" fill="#0e1626" stroke="#243049" stroke-width="2"/>
-    <g data-part="head"><rect x="300" y="64" width="260" height="76" rx="8" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-      <circle id="cam" cx="400" cy="100" r="22" fill="none" stroke="#7dd3fc" stroke-width="3"/><circle cx="400" cy="100" r="5" fill="#7dd3fc"/>
-      <text class="t1" x="312" y="82">Cabeçote · comando</text></g>
-    <g data-part="piston"><rect x="318" y="148" width="130" height="100" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-      <rect id="pst" x="326" y="182" width="114" height="26" rx="3" fill="#cbd5e1"/><text class="t1" x="326" y="166">Cilindro e pistão</text></g>
-    <g data-part="crank"><circle cx="380" cy="300" r="34" fill="#172238" stroke="#a78bfa" stroke-width="3"/><circle id="crp" cx="380" cy="284" r="7" fill="#a78bfa"/>
-      <text class="t1" x="340" y="352">Virabrequim</text></g>
-    <g data-part="gears"><rect x="470" y="262" width="100" height="110" rx="8" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-      <circle id="g1" cx="505" cy="315" r="20" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 3"/><circle id="g2" cx="545" cy="330" r="14" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 3"/>
-      <text class="t1" x="478" y="282">Câmbio e embreagem</text></g>
-    <g data-part="sump"><rect x="170" y="410" width="440" height="70" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
-      <rect id="oil" x="172" y="440" width="436" height="38" rx="6" fill="#b45309" opacity=".75"/><text class="t1" x="440" y="428">Cárter (reservatório)</text></g>
-    <g data-part="strainer"><rect x="335" y="432" width="34" height="26" rx="4" fill="#3b4a68" stroke="#93a3bd"/><text class="t3" x="331" y="472">tela</text></g>
-    <g data-part="pump"><circle cx="250" cy="445" r="24" fill="#172238" stroke="#fbbf24" stroke-width="3"/><circle id="pmp" cx="250" cy="445" r="9" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/><text class="t1" x="222" y="486">Bomba</text></g>
-    <g data-part="relief"><rect x="280" y="380" width="24" height="18" rx="3" fill="#172238" stroke="#f87171" stroke-width="2"/><text class="t3" x="268" y="374">alívio</text></g>
-    <g data-part="filter"><rect x="90" y="330" width="60" height="72" rx="10" fill="#172238" stroke="#4ade80" stroke-width="3"/><rect id="fcl" x="92" y="332" width="56" height="0" fill="#7c2d12"/><text class="t1" x="94" y="322">Filtro</text><text class="t3" x="94" y="418">(tampa embr.)</text></g>
-    <g data-part="gallery"><path d="M200 300 V100" stroke="#3b4a68" stroke-width="9" fill="none" stroke-linecap="round" opacity=".7"/><text class="t3" x="206" y="190">galeria</text></g>
-    <g data-part="sensor"><circle cx="200" cy="215" r="8" fill="#0e1626" stroke="#e2e8f0" stroke-width="2"/><text class="t3" x="150" y="219">sensor</text></g>
-    <g data-part="led"><circle id="led" cx="40" cy="60" r="14" fill="#3a1414" stroke="#f87171" stroke-width="3"/><text class="t3" x="16" y="92">pressão</text><text class="t3" x="22" y="104">do óleo</text></g>
-    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('o' + k, p.n, '#f59e0b')).join('')}
-    <text class="t2" id="vP" x="60" y="140">—</text><text class="t2" id="vQ" x="300" y="500">—</text>`,
+    <style>#sys .halo { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }</style>
+    <clipPath id="cvClip"><path d="${CAVIDADE}"/></clipPath>
+    <!-- carcaça em corte: cabeçote, cilindro e cárter (alumínio hachurado) -->
+    <g filter="url(#k-sombra)">
+      ${corte('M215 128 Q215 112 231 112 H268 V74 Q268 62 280 62 H503 Q515 62 515 74 V280 H628 Q640 280 640 292 V440 Q640 482 598 482 H257 Q215 482 215 440 Z')}
+      ${corte('M272 62 V54 Q272 46 282 46 H501 Q511 46 511 54 V62 Z', 'url(#k-alu-v)', 'url(#k-corte-b)')}
+    </g>
+    ${parafuso(286, 54, 4)}${parafuso(497, 54, 4)}
+    <path d="${CAVIDADE}" class="ink" stroke-width="1.2" style="fill:var(--k-cav)"/>
+    <rect x="298" y="170" width="20" height="98" rx="3" fill="url(#k-agua)" class="ink" stroke-width=".9"/>
+    <rect x="454" y="170" width="14" height="98" rx="3" fill="url(#k-agua)" class="ink" stroke-width=".9"/>
+    <rect x="330" y="160" width="4" height="132" fill="url(#k-ferro)" class="ink" stroke-width=".7"/>
+    <rect x="446" y="160" width="4" height="132" fill="url(#k-ferro)" class="ink" stroke-width=".7"/>
+    <text class="t3 halo" x="308" y="166" text-anchor="middle">água</text>
+
+    <g data-part="sump">
+      <rect id="oil" x="250" y="410" width="380" height="58" fill="url(#k-oleo)" clip-path="url(#cvClip)" style="stroke:var(--k-oil-line)" stroke-width="1.2"/>
+      <rect x="627" y="408" width="12" height="40" rx="3" class="ink" stroke-width="1" style="fill:var(--k-water)" opacity=".85"/>
+      <line x1="629" y1="414" x2="637" y2="414" class="fino"/><line x1="629" y1="442" x2="637" y2="442" class="fino"/>
+      <text class="t3" x="646" y="425">janela</text><text class="t3" x="646" y="438">de nível</text>
+      <rect x="421" y="482" width="18" height="7" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <text class="t1" x="470" y="501">Cárter (reservatório)</text></g>
+
+    <g data-part="head">
+      <g id="cam"><path d="M377 98 A13 13 0 0 0 403 98 C403 88 396 79 390 78 C384 79 377 88 377 98 Z" fill="url(#k-aco)" class="ink" stroke-width="1.1"/>
+        <circle cx="390" cy="98" r="6" fill="url(#k-ferro)" class="ink" stroke-width=".8"/><rect x="388.5" y="91" width="3" height="3" style="fill:var(--k-cav)"/></g>
+      ${[[356, 1], [424, -1]].map(([x, s]) => `
+        <line x1="${x}" y1="120" x2="${x}" y2="150" class="ink" stroke-width="3.2"/><line x1="${x}" y1="120" x2="${x}" y2="150" stroke="#c9ced5" stroke-width="1.8"/>
+        ${molaSvg(x, 126, 140, 6, 4, 1.3)}
+        <rect x="${x - 7}" y="123" width="14" height="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+        <path d="M${x - 10} 155 L${x + 10} 155 L${x + 3} 150 L${x - 3} 150 Z" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+        <path d="M${x + 22 * s} 111 L${x} 120" class="ink" stroke-width="5.5"/><path d="M${x + 22 * s} 111 L${x} 120" stroke="#c9ced5" stroke-width="3.4"/>
+        <circle cx="${x + 11 * s}" cy="115.5" r="2.6" fill="url(#k-ferro)" class="ink" stroke-width=".7"/>
+        <circle cx="${x + 22 * s}" cy="111" r="3.2" fill="url(#k-latao)" class="ink" stroke-width=".7"/>`).join('')}
+      <text class="t1" x="524" y="94">Cabeçote · comando</text>
+      <polyline points="521,90 470,90 404,96" class="fino"/><circle cx="404" cy="96" r="1.8" style="fill:var(--k-ink)"/></g>
+
+    <g data-part="piston">
+      <g id="pst">
+        <path d="M336 212 Q336 208 340 208 H440 Q444 208 444 212 V258 H336 Z" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+        <path d="M336 214 H444 M336 219 H444 M336 224 H444" class="ink" stroke-width="1.3"/>
+        <path d="M352 258 V244 Q352 236 362 236 H418 Q428 236 428 244 V258" class="fino"/>
+      </g>
+      <text class="t1" x="524" y="206">Cilindro e pistão</text>
+      <polyline points="521,202 472,202 450,214" class="fino"/><circle cx="450" cy="214" r="1.8" style="fill:var(--k-ink)"/></g>
+
+    <g data-part="crank">
+      <g id="cw">
+        <circle cx="${CX}" cy="${CY}" r="46" fill="url(#k-aco)" class="ink" stroke-width="1.2"/>
+        <path d="M${CX - 44} ${CY + 12} A46 46 0 0 0 ${CX + 44} ${CY + 12} Q${CX} ${CY + 24} ${CX - 44} ${CY + 12} Z" fill="url(#k-ferro)" opacity=".55"/>
+        <circle cx="${CX}" cy="${CY - RK}" r="13" fill="none" class="fino"/>
+      </g>
+      <circle cx="${CX}" cy="${CY}" r="14" fill="url(#k-latao)" class="ink" stroke-width=".9"/>
+      <circle cx="${CX}" cy="${CY}" r="10.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle cx="${CX}" cy="${CY}" r="2.4" style="fill:var(--k-cav)" class="ink" stroke-width=".6"/>
+      <line id="rod1" x1="${CX}" y1="${CY - RK}" x2="${CX}" y2="${PIN0}" style="stroke:var(--k-ink)" stroke-width="15" stroke-linecap="round"/>
+      <line id="rod2" x1="${CX}" y1="${CY - RK}" x2="${CX}" y2="${PIN0}" stroke="#b9c0c8" stroke-width="12" stroke-linecap="round"/>
+      <g id="bigE"><circle r="15" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="11" fill="url(#k-latao)" class="ink" stroke-width=".8"/></g>
+      <circle id="crp" cx="${CX}" cy="${CY - RK}" r="8" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <g id="pino"><circle cx="${CX}" cy="${PIN0}" r="9" fill="url(#k-latao)" class="ink" stroke-width=".9"/><circle cx="${CX}" cy="${PIN0}" r="5" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+      <text class="t1 halo" x="262" y="318">Virabrequim</text></g>
+
+    <g data-part="gears">
+      <path id="g1" d="${engr(552, 336, 26, 18)}" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+      <circle cx="552" cy="336" r="15" fill="none" class="fino"/><circle cx="552" cy="336" r="6" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>
+      <path id="g2" d="${engr(592, 354, 18, 12)}" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+      <circle cx="592" cy="354" r="5" fill="url(#k-ferro)" class="ink" stroke-width=".8"/>
+      <text class="t1" x="524" y="272">Câmbio e embreagem</text></g>
+
+    <g data-part="filter">
+      ${corte('M215 282 H100 Q82 282 82 300 V394 Q82 412 100 412 H215 Z', 'url(#k-alu)', 'url(#k-corte-b)')}
+      <rect x="92" y="292" width="70" height="108" rx="6" class="ink" stroke-width="1" style="fill:var(--k-cav)"/>
+      <rect x="100" y="300" width="54" height="90" fill="url(#k-ceram)" class="ink" stroke-width=".9"/>
+      <path d="${Array.from({ length: 8 }, (_, i) => `M${103 + i * 2.6} 302 V388`).join(' ')} ${Array.from({ length: 8 }, (_, i) => `M${133 + i * 2.6} 302 V388`).join(' ')}" class="fino" opacity=".7"/>
+      <rect id="fcl" x="100" y="300" width="54" height="0" style="fill:#7c2d12" opacity=".6"/>
+      <rect x="122" y="298" width="10" height="94" style="fill:var(--k-cav)" class="ink" stroke-width=".8"/>
+      <path d="${Array.from({ length: 9 }, (_, i) => `M125 ${306 + i * 9} h4`).join(' ')}" class="ink" stroke-width="1.4"/>
+      <rect x="98" y="296" width="58" height="4" fill="url(#k-aco)" class="ink" stroke-width=".7"/><rect x="98" y="390" width="58" height="4" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      ${duto(PATHS.fg.pts)}
+      <text class="t1" x="92" y="276">Filtro</text><text class="t3" x="88" y="426">(tampa embr.)</text></g>
+
+    <g data-part="gallery">
+      ${duto([[237, 340], [237, 124]])}
+      ${duto([[237, 340], [255, 340]])}${duto([[255, 340], [376, 340]], true)}
+      ${duto(PATHS.pist.pts.slice(0, 2))}<path d="M322 276 L336 262" class="ink" stroke-width="3"/>
+      ${duto([[237, 124], [282, 124], [282, 98], [296, 98]])}${duto([[296, 98], [368, 98]], true, 6)}
+      <text class="t3 halo" transform="translate(262 222) rotate(-90)" text-anchor="middle">galeria</text></g>
+
+    <!-- manômetro de oficina ligado à galeria (lê a pressão do modelo) -->
+    ${duto([[237, 150], [148, 150]], false, 6)}
+    <circle cx="118" cy="150" r="31" fill="url(#k-aco)" class="ink" stroke-width="1.1"/>
+    <circle cx="118" cy="150" r="26" class="ink" stroke-width=".8" style="fill:var(--k-cav)"/>
+    ${Array.from({ length: 7 }, (_, i) => { const t = (-135 + 45 * i) * Math.PI / 180, x = 118 + Math.sin(t) * 22, y = 150 - Math.cos(t) * 22, X = 118 + Math.sin(t) * 26, Y = 150 - Math.cos(t) * 26;
+      return `<line x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${X.toFixed(1)}" y2="${Y.toFixed(1)}" class="ink" stroke-width="1"/>` + (i % 2 === 0 ? `<text x="${(118 + Math.sin(t) * 15).toFixed(1)}" y="${(153 - Math.cos(t) * 15).toFixed(1)}" text-anchor="middle" style="font:600 7px system-ui">${i}</text>` : ''); }).join('')}
+    <g id="agu"><path d="M116.5 150 L118 128 L119.5 150 Z" fill="#dc2626"/></g><circle cx="118" cy="150" r="3" fill="url(#k-ferro)" class="ink" stroke-width=".6"/>
+    <text class="t3" x="118" y="112" text-anchor="middle">manômetro (bar)</text>
+    <text class="t2" id="vP" x="118" y="198" text-anchor="middle">—</text>
+
+    <g data-part="sensor">
+      ${duto([[237, 232], [214, 232]], false, 6)}
+      <rect x="203" y="225" width="12" height="14" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+      <rect x="192" y="228" width="11" height="8" rx="2" fill="url(#k-borr)" class="ink" stroke-width=".8"/>
+      <polyline points="192,232 72,232 72,60 58,60" fill="none" style="stroke:var(--k-ink)" stroke-width="1.1" stroke-dasharray="5 2"/>
+      <text class="t3" x="150" y="224">sensor</text></g>
+
+    <g data-part="led">
+      <circle cx="40" cy="60" r="18" fill="url(#k-ferro)" class="ink" stroke-width="1"/>
+      <circle id="led" cx="40" cy="60" r="14" style="fill:var(--k-cav);stroke:#dc2626" stroke-width="2.5"/>
+      <path d="M29 66 H44 L52 60 M33 66 V61 H41 V66 M36 61 V58 M34 58 H38 M29 66 L27 61" fill="none" class="ink" stroke-width="1.5"/>
+      <text class="t3" x="16" y="92">pressão</text><text class="t3" x="20" y="104">do óleo</text></g>
+
+    <g data-part="strainer">
+      <rect x="358" y="438" width="44" height="20" rx="3" class="ink" stroke-width="1" style="fill:var(--k-cav)" fill-opacity=".35"/>
+      <path d="${Array.from({ length: 10 }, (_, i) => `M${362 + i * 4} 440 V456`).join(' ')} M360 444 H400 M360 452 H400" class="fino"/>
+      <rect x="358" y="438" width="44" height="20" rx="3" fill="none" class="ink" stroke-width="1.6"/>
+      <text class="t3 halo" x="406" y="452">tela</text></g>
+
+    <g data-part="pump">
+      ${duto([[358, 448], [314, 448]])}
+      ${duto([[290, 426], [290, 404], [158, 404], [158, 392]])}
+      <rect x="264" y="424" width="52" height="32" rx="10" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+      <path d="M280 427.5 A12.5 12.5 0 1 0 280 452.5 H300 A12.5 12.5 0 1 0 300 427.5 Z" class="ink" stroke-width=".9" style="fill:var(--k-oil)"/>
+      <path id="pmp" d="${engr(280, 440, 9, 9, 3.4)}" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <path id="pmp2" d="${engr(300, 440, 9, 9, 3.4)}" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <circle cx="280" cy="440" r="2.5" fill="url(#k-ferro)" class="ink" stroke-width=".6"/><circle cx="300" cy="440" r="2.5" fill="url(#k-ferro)" class="ink" stroke-width=".6"/>
+      <text class="t1" x="228" y="501">Bomba de óleo</text></g>
+
+    <g data-part="relief">
+      ${duto([[290, 416], [306, 416]], false, 7)}${duto([[334, 422], [334, 438]], false, 7)}
+      <rect x="304" y="408" width="38" height="16" rx="3" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+      <rect x="308" y="411" width="31" height="10" class="ink" stroke-width=".7" style="fill:var(--k-oil)"/>
+      <path id="molaAl" d="M318 416 l2 -4 l2 8 l2 -8 l2 8 l2 -8 l2 8 l2 -8 l2 8 l2 -4" fill="none" class="ink" stroke-width="1.1"/>
+      <circle id="bola" cx="313" cy="416" r="4.5" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+      <text class="t3 halo" x="312" y="402">alívio</text></g>
+
+    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('o' + k, p.n, '#f59e0b', 2.6)).join('')}
+    <text class="t2" id="vQ" x="318" y="501">—</text>`,
   focus: [
     ['sump', 'pump', 'filter', 'gallery', 'crank', 'head', 'piston', 'gears'],
     ['sump', 'strainer', 'pump', 'relief'],
@@ -190,14 +324,22 @@ mountLesson({
       if (k === 'crank' || k === 'r2') vis = vis && M.pGal > 0.15;
       moveDots('o' + k, PATHS[k].n, PATHS[k].pts, ph[k], vis, (M.bypass && (k === 'fg' || k === 'gal')) ? '#92400e' : '#f59e0b');
     }
-    const a = S.t * 6 * (S.rpm / 5000);
-    $('crp').setAttribute('cx', 380 + 16 * Math.sin(a)); $('crp').setAttribute('cy', 300 - 16 * Math.cos(a));
-    $('pst').setAttribute('y', 188 + 16 * Math.cos(a * 1.0));
-    $('pmp').style.transform = `rotate(${a * 40}deg)`; $('pmp').style.transformOrigin = '250px 445px';
-    $('cam').style.transform = `rotate(${a * 12}deg)`; $('cam').style.transformOrigin = '400px 100px';
-    $('led').setAttribute('fill', M.led ? '#ef4444' : '#3a1414');
-    $('oil').setAttribute('y', 440 - (S.level - 50) * 0.6); $('oil').setAttribute('height', 480 - (440 - (S.level - 50) * 0.6) - 2);
-    $('fcl').setAttribute('height', 68 * S.clog / 100);
+    const a = S.t * 6 * (S.rpm / 5000), deg = a * 180 / Math.PI;
+    const px = CX + RK * Math.sin(a), py = CY - RK * Math.cos(a);
+    const pin = CY - (RK * Math.cos(a) + Math.sqrt(LB * LB - (RK * Math.sin(a)) ** 2));
+    $('crp').setAttribute('cx', px); $('crp').setAttribute('cy', py);
+    $('bigE').setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)})`);
+    for (const id of ['rod1', 'rod2']) { const l = $(id); l.setAttribute('x1', px); l.setAttribute('y1', py); l.setAttribute('y2', pin); }
+    $('cw').setAttribute('transform', `rotate(${deg.toFixed(1)} ${CX} ${CY})`);
+    $('pst').setAttribute('transform', `translate(0 ${(pin - PIN0).toFixed(1)})`); $('pino').setAttribute('transform', `translate(0 ${(pin - PIN0).toFixed(1)})`);
+    $('pmp').setAttribute('transform', `rotate(${(deg * 0.7).toFixed(1)} 280 440)`); $('pmp2').setAttribute('transform', `rotate(${(-deg * 0.7 + 20).toFixed(1)} 300 440)`);
+    $('cam').setAttribute('transform', `rotate(${(deg / 2).toFixed(1)} 390 98)`);
+    $('g1').setAttribute('transform', `rotate(${(-deg * 0.3).toFixed(1)} 552 336)`); $('g2').setAttribute('transform', `rotate(${(deg * 0.3 * 26 / 18).toFixed(1)} 592 354)`);
+    $('led').style.fill = M.led ? '#ef4444' : 'var(--k-cav)';
+    $('oil').setAttribute('y', 440 - (S.level - 50) * 0.6); $('oil').setAttribute('height', 468 - (440 - (S.level - 50) * 0.6));
+    $('fcl').setAttribute('height', 90 * S.clog / 100);
+    $('bola').setAttribute('cx', M.relief ? 317 : 313);
+    $('agu').setAttribute('transform', `rotate(${(-135 + 270 * Math.min(M.pGal, 6) / 6).toFixed(1)} 118 150)`);
     $('vP').textContent = `${fmt(M.pGal, 2)} bar`; $('vQ').textContent = `${fmt(M.q, 1)} L/min`;
     return false;
   }

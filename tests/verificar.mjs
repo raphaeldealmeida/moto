@@ -91,8 +91,10 @@ const ROTEIRO = `(async () => {
   return { r, falhas };
 })()`;
 
-const aulas = fs.readdirSync(path.join(raiz, 'aulas')).filter(f => /^\d\d-.*\.html$/.test(f)).sort();
-const outras = ['aulas/index.html', 'aulas/glossario.html', 'index.html'];
+// --so 06 (ou --so 06,13): testa só essas aulas, sem índice, glossário e simulador
+const so = process.argv.indexOf('--so') > 0 ? process.argv[process.argv.indexOf('--so') + 1].split(',') : null;
+const aulas = fs.readdirSync(path.join(raiz, 'aulas')).filter(f => /^\d\d-.*\.html$/.test(f) && (!so || so.some(n => f.startsWith(n)))).sort();
+const outras = so ? [] : ['aulas/index.html', 'aulas/glossario.html', 'index.html'];
 let ruins = 0;
 const linha = (ok, nome, det) => { if (!ok) ruins++; console.log(`${ok ? '✓' : '✗'} ${nome}${det ? '  ' + det : ''}`); };
 
@@ -149,7 +151,7 @@ const num = t => parseFloat(String(t).replace(/\./g, '').replace(',', '.').match
 const LER = `(() => {
   const tiles = {}; document.querySelectorAll('#tiles .tile').forEach(t => { const k = t.querySelector('small')?.textContent.trim(); tiles[k] = t.querySelector('strong')?.textContent.trim(); });
   return tiles; })()`;
-for (const c of CASOS) {
+for (const c of CASOS.filter(c => !so || so.some(n => c.pag.startsWith(n)))) {
   const nome = `valores · ${c.pag} · ${c.obs}`;
   try {
     await abrir(`${base}/aulas/${c.pag}.html`, 1400);

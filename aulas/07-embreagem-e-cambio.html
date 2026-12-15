@@ -5,14 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 7 — Embreagem e câmbio</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, GEARS, PRIMARY, loadDrive, speedKmh, totalRatio, torqueNm } from './lesson.js';
 
+import { corte, solido } from './desenho.js';
+
 const D = loadDrive();
-const XP = i => 292 + i * 56;               // posição de cada par de engrenagens (vista lateral do câmbio)
-const YI = 205, YO = 345, CD = 140;          // eixos primário e secundário
+const XP = i => 312 + i * 50;               // posição de cada par de engrenagens (corte pelos dois eixos)
+const YI = 180, YO = 290, CD = 110;          // eixos primário e secundário (distância entre eixos no desenho)
+const RP1 = 78, RP2 = RP1 * 22 / 72;         // primária 72/22 (manual de serviço): raio primitivo da coroa do cesto e do pinhão do virabrequim
+const YC = YI - RP1 - RP2;                   // eixo do virabrequim (desenhado acima do cesto)
+const XG = 241;                              // plano da transmissão primária
+const TEETH = [[12, 34], [15, 31], [18, 28], [21, 26], [22, 23], [24, 22]];   // dentes (primário × secundário) das notas do manual
+const PW0 = 618;                             // pinhão de saída (x)
 const gname = g => g === 0 ? 'N' : `${g}ª`;
 const engage = pull => pull <= 15 ? 1 : pull >= 85 ? 0 : 1 - (pull - 15) / 70;
 
@@ -29,21 +37,177 @@ function model(S) {
 const clutchWord = e => e >= 0.99 ? 'engatada' : e <= 0.01 ? 'solta (puxada)' : `patinando (${Math.round(e * 100)}%)`;
 let off = { a: 0, b: 0, c: 0 };
 
-const gearRects = () => {
+// ---------- auxiliares do desenho (prancha em corte) ----------
+const n1 = v => (+v).toFixed(1);
+const rc = (x0, y0, x1, y1) => `M${n1(x0)} ${n1(y0)}H${n1(x1)}V${n1(y1)}H${n1(x0)}Z`;
+// faixa de raio r0..r1 nas duas metades do corte (acima e abaixo do eixo yc)
+const H2 = (x0, x1, r0, r1, yc) => rc(x0, yc - r1, x1, yc - r0) + rc(x0, yc + r0, x1, yc + r1);
+const tinta = (d, w = 1, extra = '') => `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w}" ${extra}/>`;
+// engrenagem em corte: corpo hachurado, faixa dos dentes sem hachura e linha primitiva traço-ponto
+function engCorte(x, yc, rp, rs, hw, hach = 'url(#k-corte-b)', alma = true) {
+  const rt = rp + 2.8, rr = rp - 3.2, rh = rs + 6;
+  let corpo = H2(x - hw, x + hw, rs, rr, yc);
+  if (alma && rr - rh > 12) {                 // cubo e aro largos, alma (disco do meio) mais fina
+    const e = Math.min(4, hw * 0.4), meia = sg => 'M' + [[x - hw, rs], [x - hw, rh], [x - hw + e, rh + 3], [x - hw + e, rr - 7], [x - hw, rr - 4], [x - hw, rr], [x + hw, rr], [x + hw, rr - 4], [x + hw - e, rr - 7], [x + hw - e, rh + 3], [x + hw, rh], [x + hw, rs]].map(([a, r]) => `${n1(a)} ${n1(yc + sg * r)}`).join('L') + 'Z';
+    corpo = meia(-1) + meia(1);
+  }
+  return corte(corpo, 'url(#k-aco)', hach)
+    + `<path d="${H2(x - hw, x + hw, rr, rt, yc)}" fill="url(#k-aco)" class="ink" stroke-width=".9"/>`
+    + `<path d="M${x - hw - 3} ${n1(yc - rp)}H${x + hw + 3}M${x - hw - 3} ${n1(yc + rp)}H${x + hw + 3}" class="fino" stroke-dasharray="5 2 1 2"/>`;
+}
+// rolamento de esferas em corte (anéis e esferas, nas duas metades)
+function rolamento(x, yc, ri, ro, w = 14) {
+  const rm = (ri + ro) / 2, rb = (ro - ri) / 2 - 1.2;
+  return solido(H2(x - w / 2, x + w / 2, ri, ri + 2.6, yc)) + solido(H2(x - w / 2, x + w / 2, ro - 2.6, ro, yc))
+    + `<path d="${H2(x - w / 2, x + w / 2, ri + 2.6, ro - 2.6, yc)}" class="cav"/>`
+    + [-1, 1].map(s => `<circle cx="${x}" cy="${n1(yc + s * rm)}" r="${n1(rb)}" fill="url(#k-aco)" class="ink" stroke-width=".7"/>`).join('');
+}
+// mola helicoidal deitada (de x1 a x2, centro yc, raio r)
+function molaH(x1, x2, yc, r, n = 6) {
+  const p = (x2 - x1) / n; let fu = '', fr = '';
+  for (let i = 0; i < n; i++) {
+    const a = x1 + i * p, m = a + p / 2, b = a + p;
+    fr += `M${n1(a)} ${n1(yc - r)}L${n1(m)} ${n1(yc + r)}`; fu += `M${n1(m)} ${n1(yc + r)}L${n1(b)} ${n1(yc - r)}`;
+  }
+  return `<path d="${fu}" fill="none" stroke="#4b5563" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="${fr}" fill="none" style="stroke:var(--k-ink)" stroke-width="3" stroke-linecap="round"/><path d="${fr}" fill="none" stroke="#c9ced5" stroke-width="1.7" stroke-linecap="round"/>`;
+}
+// engrenagem vista de lado (dentes desenhados), centrada na origem
+function engPerfil(z, rp) {
+  const m = 2 * rp / z, ra = rp + m, rf = rp - 1.25 * m, h = Math.PI / (2 * z), P = (a, r) => `${n1(r * Math.cos(a))} ${n1(r * Math.sin(a))}`;
+  let d = '';
+  for (let k = 0; k < z; k++) {
+    const a = k * 4 * h;
+    d += `${k ? 'L' : 'M'}${P(a - 1.3 * h, rf)} L${P(a - 0.55 * h, ra)} A${n1(ra)} ${n1(ra)} 0 0 1 ${P(a + 0.55 * h, ra)} L${P(a + 1.3 * h, rf)} A${n1(rf)} ${n1(rf)} 0 0 1 ${P(a + 2.7 * h, rf)} `;
+  }
+  const rh = Math.max(4.5, rp * 0.32);
+  let furos = '';
+  if (rp > 18) for (let k = 0; k < 4; k++) { const a = Math.PI / 4 + k * Math.PI / 2, rr = (rh + rf) / 2; furos += `<circle cx="${n1(rr * Math.cos(a))}" cy="${n1(rr * Math.sin(a))}" r="${n1((rf - rh) * 0.28)}" class="cav ink" stroke-width=".7"/>`; }
+  return `<path d="${d}Z" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle r="${n1(rp)}" class="fino" stroke-dasharray="4 2 1 2"/>
+    <circle r="${n1(rh)}" fill="url(#k-aco)" class="ink" stroke-width=".8"/>${furos}<circle r="3" class="cav ink" stroke-width=".8"/>
+    <path d="M0 0L${n1(rf * 0.92)} 0" style="stroke:var(--k-ink)" stroke-width="1.2" opacity=".55"/>`;
+}
+// discos da embreagem (6 de fricção, presos ao cesto, alternados com 5 de aço, presos ao cubo), empilhados a partir do fundo do cesto
+function discos(p) {
   let h = '';
-  for (let i = 0; i < 6; i++) {
-    const g = GEARS[i], rin = CD / (1 + g), rout = CD * g / (1 + g), x = XP(i);
-    h += `<g data-part="pairs"><rect class="gi" data-i="${i}" x="${x - 11}" y="${YI - rin}" width="22" height="${2 * rin}" rx="3" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-      <rect class="go" data-i="${i}" x="${x - 11}" y="${YO - rout}" width="22" height="${2 * rout}" rx="3" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
-      <text class="t3" x="${x}" y="${i % 2 ? 128 : 116}" text-anchor="middle">${i + 1}ª</text></g>`;
+  for (let i = 0; i < 11; i++) {
+    const x1 = 225 - i * (5 + p), x0 = x1 - 5;
+    if (i % 2 === 0) h += `<path d="${H2(x0, x1, 44, 66, YI)}" fill="#9a6b3e" class="ink" stroke-width=".7"/><path d="${H2(x0 + 1, x1 - 1, 66, 71, YI)}" fill="#9a6b3e" class="ink" stroke-width=".6"/><path d="M${n1(x0 + 2.5)} ${YI - 70}V${YI - 45}M${n1(x0 + 2.5)} ${YI + 45}V${YI + 70}" stroke="#d6d9de" stroke-width="1"/>`;
+    else h += `<path d="${H2(x0, x1, 30, 62, YI)}" fill="url(#k-aco)" class="ink" stroke-width=".7"/>`;
   }
   return h;
-};
+}
+const molas = sh => molaH(112, 160 - sh, YI - 22, 5.5) + molaH(112, 160 - sh, YI + 22, 5.5);
+
+function cena() {
+  let h = `<style>#sys.kit .hl { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }</style>`;
+  // ---------- carcaça (corte) com as duas câmaras e o óleo ----------
+  const CO = 'M84 36H270V88H603V432H84Z', CI = 'M92 44H262V424H92Z M270 96H595V424H270Z';
+  h += `<path d="${CO} ${CI}" fill-rule="evenodd" fill="url(#k-alu)" class="ink" stroke-width="1.2"/><path d="${CO} ${CI}" fill-rule="evenodd" fill="url(#k-corte)" pointer-events="none"/>`;
+  h += `<path d="${CI}" class="cav"/><clipPath id="c7cav"><path d="${CI}"/></clipPath>`;
+  h += `<rect x="92" y="250" width="503" height="174" fill="url(#k-oleo)" clip-path="url(#c7cav)" opacity=".75"/><path d="M92 250H262M270 250H595" class="fino"/>`;
+  h += `<text class="mut" x="100" y="417">óleo (banho da embreagem)</text>`;
+  // ---------- eixos ----------
+  h += `<rect x="166" y="${YI - 8}" width="438" height="16" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>`;
+  h += `<rect x="262" y="${YO - 9}" width="378" height="18" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>`;
+  h += `<line id="shI" x1="166" x2="595" y1="${YI - 5}" y2="${YI - 5}" stroke="#374151" stroke-width="2.4" stroke-dasharray="14 10" opacity=".45"/>`;
+  h += `<line id="shO" x1="262" x2="640" y1="${YO - 5}" y2="${YO - 5}" stroke="#374151" stroke-width="2.4" stroke-dasharray="14 10" opacity=".45"/>`;
+  h += `<g data-part="input"><text class="t1" x="470" y="${YI - 100}" style="display:none">Eixo primário</text></g>`;
+  // ---------- virabrequim e pinhão da primária (22 dentes) ----------
+  h += `<g data-part="crank"><rect x="226" y="${n1(YC - 10)}" width="32" height="20" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+    <path d="M258 ${n1(YC - 10)}q3 5 0 10q-3 5 0 10" style="fill:var(--k-cav);stroke:var(--k-ink)" stroke-width="1"/>
+    ${engCorte(XG, YC, RP2, 10, 8, 'url(#k-corte)')}
+    <polyline class="fino" points="252,${n1(YC - 4)} 232,22 228,22"/><circle cx="252" cy="${n1(YC - 4)}" r="2" style="fill:var(--k-ink)"/>
+    <text class="t1 hl" x="226" y="26" text-anchor="end">Virabrequim</text></g>`;
+  // ---------- cesto + engrenagem primária (72 dentes) ----------
+  h += `<g data-part="basket">${corte(H2(158, 233, 68, 74, YI), 'url(#k-alu)')}${corte(H2(225, 233, 12, 68, YI), 'url(#k-alu)')}
+    ${engCorte(XG, YI, RP1, 12, 8, 'url(#k-corte-b)', false)}
+    <path d="${H2(225, 249, 8, 12, YI)}" fill="url(#k-latao)" class="ink" stroke-width=".8"/>
+    ${[-1, 1].map(s => `<rect x="235" y="${n1(YI + s * 52 - 6)}" width="12" height="12" class="cav ink" stroke-width=".8"/><path d="M237 ${n1(YI + s * 52 - 5)}l2 10l2 -10l2 10l2 -10l2 10" fill="none" style="stroke:var(--k-ink)" stroke-width="1"/>`).join('')}
+    <polyline class="fino" points="236,375 241,${YI + 83}"/><circle cx="241" cy="${YI + 83}" r="2" style="fill:var(--k-ink)"/>
+    <text class="t1 hl" x="252" y="388" text-anchor="end">Engrenagem</text><text class="t1 hl" x="252" y="401" text-anchor="end">primária (cesto)</text></g>`;
+  // ---------- cubo, discos (redesenhados no frame) ----------
+  h += `<g data-part="plates">${corte(H2(176, 225, 8, 30, YI), 'url(#k-aco)', 'url(#k-corte-b)')}
+    <path d="M176 ${YI - 30}H225M176 ${YI + 30}H225" style="stroke:var(--k-ink)" stroke-width="2" stroke-dasharray="2 2"/>
+    <g id="plt">${discos(0)}</g>
+    <polyline class="fino" points="170,333 196,${YI + 66}"/><circle cx="196" cy="${YI + 66}" r="2" style="fill:var(--k-ink)"/>
+    <text class="t1 hl" x="152" y="346">Discos</text><text class="mut" x="152" y="359">fricção 2,92–3,08 mm</text></g>`;
+  // ---------- molas, parafusos e prato de pressão (com o levantador) ----------
+  h += `<g data-part="spring">${[-1, 1].map(s => `<path d="${rc(110, YI + s * 22 - 2.2, 176, YI + s * 22 + 2.2)}" fill="url(#k-aco-v)" class="ink" stroke-width=".7"/>
+      <rect x="102" y="${YI + s * 22 - 8}" width="7" height="16" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="109" y="${YI + s * 22 - 7}" width="3" height="14" fill="url(#k-aco)" class="ink" stroke-width=".6"/>`).join('')}
+    <g id="sprw">${molas(0)}</g>
+    <g id="spr">${corte(H2(160, 170, 25, 64, YI), 'url(#k-aco)', 'url(#k-corte-b)')}${corte(H2(156, 170, 16, 19, YI), 'url(#k-aco)', 'url(#k-corte-b)')}
+      <path d="${H2(156, 164, 10, 16, YI)}" class="cav ink" stroke-width=".7"/>${[-1, 1].map(s => `<circle cx="160" cy="${YI + s * 13}" r="2.3" fill="url(#k-aco)" class="ink" stroke-width=".6"/>`).join('')}
+      <rect x="150" y="${YI - 10}" width="6" height="20" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+    <polyline class="fino" points="116,286 124,${YI + 28}"/><circle cx="124" cy="${YI + 28}" r="2" style="fill:var(--k-ink)"/>
+    <text class="t1 hl" x="100" y="299">Mola</text><text class="mut" x="100" y="312">livre 44,6 mm</text></g>`;
+  // porca central do cubo
+  h += `<path d="${H2(166, 176, 8, 15, YI)}" fill="url(#k-aco)" class="ink" stroke-width=".8"/>`;
+  // ---------- rolamentos nas paredes ----------
+  h += rolamento(266, YI, 8, 20) + rolamento(599, YI, 8, 20) + rolamento(266, YO, 9, 22) + rolamento(599, YO, 9, 22);
+  // ---------- câmbio: 6 pares sempre engrenados ----------
+  for (let i = 0; i < 6; i++) {
+    const g = GEARS[i], rin = CD / (1 + g), rout = CD * g / (1 + g), x = XP(i);
+    h += `<g data-part="pairs">${engCorte(x, YI, rin, 8, 10)}${engCorte(x, YO, rout, 9, 10)}
+      <path d="${H2(x - 13, x - 10, 11, 17, YO)}" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+      <rect class="gi" data-i="${i}" x="${x - 11}" y="${n1(YI - rin - 3.5)}" width="22" height="${n1(2 * rin + 7)}" rx="2" style="fill:transparent;stroke:none"/>
+      <rect class="go" data-i="${i}" x="${x - 11}" y="${n1(YO - rout - 3.5)}" width="22" height="${n1(2 * rout + 7)}" rx="2" style="fill:transparent;stroke:none"/>
+      <text class="t3 hl" x="${x}" y="112" text-anchor="middle">${i + 1}ª</text></g>`;
+  }
+  // ---------- garfo e tambor seletor ----------
+  let trilhas = '';
+  for (let k = 0; k < 3; k++) trilhas += `<path d="M292 ${392 + k * 7} C330 ${388 + k * 7} 360 ${398 + k * 7} 400 ${392 + k * 7} S470 ${386 + k * 7} 500 ${394 + k * 7} S560 ${396 + k * 7} 584 ${392 + k * 7}" class="fino"/>`;
+  h += `<g data-part="fork"><rect x="288" y="388" width="298" height="24" rx="4" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>${trilhas}
+    <circle cx="281" cy="400" r="8" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle cx="281" cy="400" r="3" class="cav ink" stroke-width=".7"/>
+    <g id="frk" transform="translate(${XP(0)} 0)"><path d="M8 ${YO + 11}H17V${YO + 22}H17.5V392H11V${YO + 22}H8Z" fill="url(#k-latao)" class="ink" stroke-width=".9"/>
+      <rect x="9" y="389" width="11" height="8" rx="2" fill="url(#k-latao)" class="ink" stroke-width=".8"/><circle cx="14.5" cy="399" r="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/></g>
+    <polyline class="fino" points="304,441 316,412"/><circle cx="316" cy="410" r="2" style="fill:var(--k-ink)"/>
+    <text class="t1 hl" x="296" y="455">garfo e tambor seletor</text></g>`;
+  // ---------- pinhão de saída e corrente ----------
+  h += `<g data-part="sprocket">${engCorte(PW0, YO, 38, 9, 5)}<path d="${H2(608, 628, 9, 16, YO)}" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    ${[-1, 1].map(s => `<rect x="606" y="${YO + s * 39 - 6}" width="4" height="12" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".7"/><rect x="626" y="${YO + s * 39 - 6}" width="4" height="12" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".7"/><rect x="610" y="${YO + s * 39 - 3.5}" width="16" height="7" fill="#4b5563" class="ink" stroke-width=".6"/>`).join('')}
+    <path d="${H2(628, 638, 9, 14, YO)}" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <text class="t1 hl" x="606" y="356">Pinhão</text><text class="t3 hl" x="606" y="372">→ corrente → roda traseira</text></g>`;
+  h += `<text class="t3 hl" x="646" y="${YO + 4}">eixo secundário</text>`;
+  // ---------- manete, cabo, braço de acionamento e haste dentro do eixo primário ----------
+  h += `<g data-part="lever"><g id="rod">${tinta(`M166 ${YI - 2.5}H612M166 ${YI + 2.5}H612`, .9, 'stroke-dasharray="4 3"')}
+      <rect x="610" y="${YI - 5}" width="8" height="10" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".7"/></g>
+    ${corte(`M603 ${YI - 18}H634V${YI + 18}H603Z`, 'url(#k-alu)', 'url(#k-corte-b)')}<rect x="618" y="${YI - 6}" width="10" height="12" class="cav ink" stroke-width=".6"/>
+    <g id="arm"><path d="M616 ${YI - 22}L630 ${YI - 62}L636 ${YI - 60}L624 ${YI - 20}Z" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g>
+    <circle cx="620" cy="${YI - 22}" r="5" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle cx="620" cy="${YI - 22}" r="1.6" style="fill:var(--k-ink)"/>
+    <path id="cab" d="" fill="none" style="stroke:var(--k-ink)" stroke-width="3.2" stroke-linecap="round"/>
+    <rect x="632" y="23" width="124" height="10" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+    <rect x="694" y="19" width="62" height="18" rx="5" fill="url(#k-borr)" class="ink" stroke-width=".9"/>
+    ${[0, 1, 2, 3, 4, 5, 6].map(k => `<line x1="${700 + k * 8}" x2="${700 + k * 8}" y1="21" y2="35" stroke="#555" stroke-width="1"/>`).join('')}
+    <path d="M640 16H668Q674 16 674 22V46Q674 50 668 50H646L640 44Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <rect x="636" y="42" width="10" height="10" rx="2" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <path id="lvr" d="M660 38L750 52Q756 55 750 60L662 48Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <circle cx="664" cy="43" r="3.4" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <text class="t1 hl" x="690" y="80">Manete</text><text class="mut" x="690" y="93">folga 2–3 mm</text></g>`;
+  h += `<text class="t3 hl" x="642" y="${YI + 4}">eixo primário</text>`;
+  // ---------- detalhe: par engatado visto de lado (dentes reais) ----------
+  h += `<g data-part="pairs"><rect x="312" y="4" width="124" height="80" rx="6" class="fino" style="fill:var(--k-cav)"/><g id="ins"></g>
+    <text class="mut" x="444" y="22">par engatado, visto de lado</text><text class="t3" id="vZ" x="444" y="66"></text></g>`;
+  // ---------- caminho da força ----------
+  h += `<polyline id="pw" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0" points="" style="filter:drop-shadow(0 0 3px #f59e0b)"/>`;
+  h += `<g id="flx">${Array.from({ length: 9 }, () => '<circle r="3.2" fill="#fde68a" stroke="#b45309" stroke-width="1.2"/>').join('')}</g>`;
+  h += `<text class="t2" id="vG" x="444" y="48">—</text><text class="t2" id="vC" x="92" y="455">—</text>`;
+  return h;
+}
+const caminho = g => [[XG, YC], [XG, YI - 58], [197, YI - 58], [197, YI], [XP(g - 1), YI], [XP(g - 1), YO], [PW0, YO]];
+function ao(pts, t) {
+  const L = []; let tot = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); L.push(l); tot += l; }
+  let d = t * tot;
+  for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const u = d / L[i]; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * u, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * u]; } d -= L[i]; }
+  return pts[pts.length - 1];
+}
+const ult = { sh: -1, g: -1 };
 
 mountLesson({
   num: 7, title: 'Embreagem e câmbio', prev: '06-arrefecimento.html', next: '08-transmissao-final.html',
   aria: 'Corte lateral da embreagem e do câmbio de 6 marchas, com o caminho da força até o pinhão',
-  viewBox: '0 0 760 510',
+  viewBox: '76 0 686 472',
   inputs: [
     { id: 'rpm', label: 'Rotação do motor', min: 1000, max: 10500, step: 50, val: 4000, unit: 'rpm' },
     { id: 'pull', label: 'Alavanca da embreagem', min: 0, max: 100, step: 1, val: 0, show: v => `${v}% puxada` },
@@ -55,23 +219,8 @@ mountLesson({
     { label: 'Cruzeiro 6ª', set: { gear: 6, pull: 0, rpm: 6000 } },
     { label: 'Puxar e trocar', set: { gear: 2, pull: 100, rpm: 7000 } }
   ],
-  scene: () => `
-    <rect x="30" y="90" width="700" height="390" rx="16" fill="#0e1626" stroke="#243049" stroke-width="2"/>
-    <g data-part="lever"><path id="lvr" d="M52 60 L120 40" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/><circle cx="52" cy="60" r="8" fill="#0e1626" stroke="#fbbf24" stroke-width="3"/><text class="t1" x="60" y="82">Manete</text><path d="M120 44 C150 52 170 90 180 168" stroke="#fbbf24" stroke-width="2" fill="none" stroke-dasharray="3 3" opacity=".7"/></g>
-    <line id="shI" x1="170" x2="640" y1="${YI}" y2="${YI}" stroke="#7dd3fc" stroke-width="6" stroke-dasharray="14 10"/>
-    <line id="shO" x1="270" x2="680" y1="${YO}" y2="${YO}" stroke="#a78bfa" stroke-width="6" stroke-dasharray="14 10"/>
-    <g data-part="crank"><rect x="70" y="${YI + 109 - 28}" width="22" height="56" rx="3" fill="#1b2740" stroke="#f87171" stroke-width="2"/><text class="t1" x="40" y="${YI + 109 + 48}">Virabrequim</text></g>
-    <g data-part="basket"><rect x="70" y="${YI - 81}" width="22" height="162" rx="3" fill="#1b2740" stroke="#38bdf8" stroke-width="2"/><text class="t1" x="40" y="${YI - 94}">Engrenagem primária</text><text class="t3" x="40" y="${YI - 106}"></text></g>
-    <g data-part="plates"><g id="plt"></g><text class="t1" x="108" y="${YI + 84}">Discos</text></g>
-    <g data-part="spring"><rect id="spr" x="222" y="${YI - 40}" width="14" height="80" rx="3" fill="#172238" stroke="#4ade80" stroke-width="2"/><path id="sprw" d="M240 ${YI - 36} l10 10 l-20 12 l20 12 l-20 12 l20 12 l-10 8" stroke="#4ade80" stroke-width="2" fill="none"/><text class="t1" x="224" y="${YI + 62}">Mola</text></g>
-    <g data-part="input"><text class="t1" x="470" y="${YI - 100}" style="display:none">Eixo primário</text></g>
-    ${gearRects()}
-    <text class="t3" x="640" y="${YI - 10}">eixo primário</text><text class="t3" x="560" y="${YO + 20}">eixo secundário</text>
-    <g data-part="fork"><rect id="frk" x="${XP(0) - 4}" y="${YI + 70}" width="8" height="22" rx="2" fill="#4ade80"/><text class="t3" x="${XP(0) - 22}" y="${YI + 104}">garfo</text></g>
-    <g data-part="sprocket"><circle cx="690" cy="${YO}" r="26" fill="#172238" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/><circle cx="690" cy="${YO}" r="6" fill="#fbbf24"/><text class="t1" x="656" y="${YO + 46}">Pinhão</text></g>
-    <polyline id="pw" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0" points="" style="filter:drop-shadow(0 0 4px #fbbf24)"/>
-    <text class="t2" id="vG" x="260" y="448">—</text><text class="t2" id="vC" x="40" y="440">—</text>
-    <text class="t3" x="520" y="448">→ corrente → roda traseira</text>`,
+  kit: true,
+  scene: () => cena(),
   focus: [
     ['crank', 'basket', 'plates', 'pairs', 'sprocket'], ['crank', 'basket'], ['plates', 'spring', 'lever', 'basket'],
     ['pairs', 'fork', 'sprocket'], ['lever', 'pairs', 'fork', 'plates'], ['plates', 'spring', 'basket', 'lever']
@@ -161,19 +310,44 @@ mountLesson({
   frame: (S, M, dts, svg, $) => {
     off.a -= dts * S.rpm / 120; off.b -= dts * (M.g ? S.rpm / (PRIMARY * GEARS[M.g - 1]) : 0) / 120 * (M.eng > 0.05 ? 1 : 0);
     $('shI').setAttribute('stroke-dashoffset', off.a % 24); $('shO').setAttribute('stroke-dashoffset', off.b % 24);
-    const gap = M.eng >= 1 ? 0 : (1 - M.eng) * 10 + (S.pull > 0 ? 2 : 0);
-    let ph = ''; const x0 = 112;
-    for (let i = 0; i < 11; i++) { const x = x0 + i * (5 + gap * 0.55); ph += `<rect x="${x}" y="${YI - (i % 2 ? 44 : 62)}" width="4" height="${i % 2 ? 88 : 124}" fill="${i % 2 ? '#94a3b8' : '#38bdf8'}" opacity=".9"/>`; }
-    $('plt').innerHTML = ph;
-    const sx = x0 + 10 * (5 + gap * 0.55) + 8; $('spr').setAttribute('x', sx); $('sprw').setAttribute('transform', `translate(${sx - 222} 0)`);
-    $('lvr').setAttribute('d', `M52 60 L${120 - S.pull * 0.2} ${40 + S.pull * 0.5}`);
+    // embreagem: a haste empurra o prato de pressão para fora, as molas encolhem e os discos se afastam
+    const gap = M.eng >= 1 ? 0 : (1 - M.eng) * 10 + (S.pull > 0 ? 2 : 0), p = gap * 0.15, sh = 11 * p;
+    if (Math.abs(sh - ult.sh) > 0.04) {
+      ult.sh = sh; $('plt').innerHTML = discos(p); $('sprw').innerHTML = molas(sh);
+      $('spr').setAttribute('transform', `translate(${(-sh).toFixed(2)} 0)`); $('rod').setAttribute('transform', `translate(${(-sh).toFixed(2)} 0)`);
+    }
+    $('lvr').setAttribute('transform', `rotate(${(-S.pull * 0.12).toFixed(2)} 664 43)`);
+    const aA = S.pull * 0.16 * Math.PI / 180, ax = 620 + 13 * Math.cos(aA) + 39 * Math.sin(aA), ay = YI - 22 + 13 * Math.sin(aA) - 39 * Math.cos(aA);   // ponta do braço, girada em torno do pino
+    $('arm').setAttribute('transform', `rotate(${(S.pull * 0.16).toFixed(2)} 620 ${YI - 22})`);
+    $('cab').setAttribute('d', `M641 52C641 90 ${n1(ax + 6)} ${n1(ay - 40)} ${n1(ax)} ${n1(ay)}`);
     for (let i = 0; i < 6; i++) {
       const on = M.g === i + 1;
-      svg.querySelectorAll(`rect[data-i="${i}"]`).forEach(r => { r.setAttribute('fill', on ? '#78350f' : '#1b2740'); r.setAttribute('stroke', on ? '#fbbf24' : '#3b4a68'); });
+      svg.querySelectorAll(`rect[data-i="${i}"]`).forEach(r => { r.style.fill = on ? 'rgba(245,158,11,.38)' : 'transparent'; r.style.stroke = on ? '#d97706' : 'none'; r.style.strokeWidth = '1.8'; });
     }
-    if (M.g) $('frk').setAttribute('x', XP(M.g - 1) - 4);
-    const pts = M.g ? [[81, YI + 109 - 28], [81, YI], [XP(M.g - 1), YI], [XP(M.g - 1), YO], [690, YO]] : [];
-    $('pw').setAttribute('points', pts.map(p => p.join(',')).join(' ')); $('pw').setAttribute('opacity', M.g ? 0.15 + 0.85 * M.trans : 0);
+    if (M.g) $('frk').setAttribute('transform', `translate(${XP(M.g - 1)} 0)`);
+    // detalhe do par engatado, girando com o eixo
+    if (M.g !== ult.g) {
+      ult.g = M.g;
+      if (M.g) {
+        const [za, zb] = TEETH[M.g - 1], ra = 46 * za / (za + zb), rb = 46 - ra;
+        $('ins').innerHTML = `<g transform="translate(344 44)"><g id="insA">${engPerfil(za, ra)}</g></g><g transform="translate(390 44)"><g id="insB">${engPerfil(zb, rb)}</g></g>`;
+        $('vZ').textContent = `${za} × ${zb} dentes`;
+      } else { $('ins').innerHTML = `<text class="t3" x="374" y="48" text-anchor="middle">nenhum par preso</text>`; $('vZ').textContent = ''; }
+    }
+    if (M.g) {
+      const [za, zb] = TEETH[M.g - 1];
+      off.ga = ((off.ga || 0) + dts * S.rpm / PRIMARY * 0.3 * (M.eng > 0.05 ? 1 : 0)) % 360;
+      $('insA').setAttribute('transform', `rotate(${off.ga.toFixed(2)})`);
+      $('insB').setAttribute('transform', `rotate(${(180 + 180 / zb - off.ga * za / zb).toFixed(2)})`);
+    }
+    // caminho da força e pontos de fluxo
+    const pts = M.g ? caminho(M.g) : [];
+    $('pw').setAttribute('points', pts.map(q => q.join(',')).join(' ')); $('pw').setAttribute('opacity', M.g ? 0.12 + 0.6 * M.trans : 0);
+    off.f = ((off.f || 0) + dts * (0.08 + S.rpm / 25000) * M.trans) % 1;
+    [...$('flx').children].forEach((c, k) => {
+      if (!M.g || M.trans < 0.02) { c.setAttribute('opacity', 0); return; }
+      const [x, y] = ao(pts, (off.f + k / 9) % 1); c.setAttribute('cx', n1(x)); c.setAttribute('cy', n1(y)); c.setAttribute('opacity', 0.35 + 0.65 * M.trans);
+    });
     $('vG').textContent = M.g ? `${gname(M.g)} · ${fmt(M.ratio, 2)}:1` : 'neutro'; $('vC').textContent = `embreagem ${clutchWord(M.eng)}`;
     return false;
   }

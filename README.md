@@ -97,6 +97,10 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 - `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula e o quadro recolhível "Como o cálculo funciona" (fórmulas e origem de cada número).
 - `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
+- `aulas/tema.js`: tema **creme** (padrão, fundo de prancha) ou **escuro**, no botão do cabeçalho; a escolha fica salva no navegador.
+- `aulas/desenho.js`: kit de desenho técnico para os esquemas SVG (traço de nanquim, gradientes de aço, alumínio, ferro, latão e cerâmica, hachura de corte, água e óleo, molas, parafusos, cotas e rótulos numerados com linha-guia).
+- `aulas/corte-motor.js`: corte técnico animado do motor (cabeçote com comando e balancins, válvulas, vela, injetor, borboleta, pistão com anéis, biela, virabrequim, cárter, cotas de curso e diâmetro). É a vista padrão da aula 2; a cena 3D continua no botão **3D**.
+- `tests/capturar.mjs`: captura de tela de uma aula (`node tests/capturar.mjs aulas/02-ciclo-4-tempos.html foto.png --tema escuro --largura 375`).
 
 ### Recursos comuns
 

@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 16 — Suspensão e geometria</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp } from './lesson.js';
+import { corte, mola, parafuso, cota } from './desenho.js';
 
 // ---- Do manual (NS200): garfo invertido (USD) Ø33 mm com 210 ml de óleo PRF-001 por perna (versão brasileira); mola do garfo com 370 mm livres;
 // monoamortecedor traseiro com Nitrox, regulagem de pré-carga por "muescas" (padrão: 2ª posição, manual antigo); entre-eixos 1.363 mm;
@@ -68,10 +70,257 @@ function model(S) {
   return { P, f, r, T, dF, dive, rise, lift, pitch, rake, trail, trail2, totD: P.sagF + dive };
 }
 
+// ---- Desenho técnico (prancha): moto de perfil em escala (1 mm = 0,26 px), virada para a esquerda, e corte da perna do garfo.
+// Coordenadas da moto em mm: x a partir do eixo dianteiro (para trás), h acima do chão. Pose de referência = sag de projeto.
+const DS = 0.26, XF = 105, GY = 392, RFm = 296, RRm = 307;          // raios dos pneus: 100/80-17 ≈ 296 mm (RW) e 130/70-17 ≈ 307 mm
+const XR = XF + 1363 * DS, YAF = GY - RFm * DS, YAR = GY - RRm * DS;
+const DX = x => XF + x * DS, DY = h => GY - h * DS, f1 = v => (+v).toFixed(1);
+const HC = [DX(289), DY(820)], OFP = OFFS * 1000 * DS;               // centro da coluna de direção e offset da mesa (px)
+const PV0 = [DX(850), DY(440)], U0 = [DX(930), DY(712)], FS0 = [DX(800), DY(400)];
+const LS = Math.hypot(XR - PV0[0], YAR - PV0[1]), FLUG = 0.36;      // balança e posição da orelha do amortecedor
+const SAG0F = 40, SAG0R = 35;                                        // sag da pose desenhada
+const CXI = 650, SI = 0.5, YFOOT0 = 378;                             // corte do garfo: centro, escala, eixo em extensão total
+const dPts = arr => arr.map(([x, h]) => [DX(x), DY(h)]);
+function suave(arr, fechado = true) {                                // curva suave (Catmull-Rom) por pontos em mm
+  const p = dPts(arr), n = p.length, at = i => fechado ? p[(i + n) % n] : p[Math.max(0, Math.min(n - 1, i))];
+  let d = `M${f1(p[0][0])} ${f1(p[0][1])}`;
+  for (let i = 0; i < (fechado ? n : n - 1); i++) {
+    const a = at(i - 1), b = at(i), c = at(i + 1), e = at(i + 2);
+    d += ` C${f1(b[0] + (c[0] - a[0]) / 6)} ${f1(b[1] + (c[1] - a[1]) / 6)} ${f1(c[0] - (e[0] - b[0]) / 6)} ${f1(c[1] - (e[1] - b[1]) / 6)} ${f1(c[0])} ${f1(c[1])}`;
+  }
+  return d + (fechado ? ' Z' : '');
+}
+const polyD = arr => 'M' + dPts(arr).map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L') + ' Z';
+const tubo = (arr, w) => { const d = suave(arr, false);
+  return `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w + 2.2}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#8d949e" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#dfe2e6" stroke-width="${f1(w * 0.28)}" stroke-linecap="round" opacity=".8"/>`; };
+const anel = (r1, r2) => `M${r1} 0 A${r1} ${r1} 0 1 0 ${-r1} 0 A${r1} ${r1} 0 1 0 ${r1} 0 Z M${r2} 0 A${r2} ${r2} 0 1 0 ${-r2} 0 A${r2} ${r2} 0 1 0 ${r2} 0 Z`;
+const nota = (ax, ay, lx, ly, txt, anc = 'start', y2 = '') => `<line x1="${f1(ax)}" y1="${f1(ay)}" x2="${f1(lx)}" y2="${f1(ly)}" class="fino"/><circle cx="${f1(ax)}" cy="${f1(ay)}" r="1.7" style="fill:var(--k-ink)"/>`
+  + `<text class="mut" x="${f1(lx + (anc === 'start' ? 3 : -3))}" y="${f1(ly + 3.5)}" text-anchor="${anc}">${txt}</text>` + (y2 ? `<text class="mut" x="${f1(lx + (anc === 'start' ? 3 : -3))}" y="${f1(ly + 15)}" text-anchor="${anc}">${y2}</text>` : '');
+
+function roda(R, rim, frente, k) {                                    // roda centrada em (0, 0)
+  let h = `<path d="${anel(R, rim + 2.5)}" fill="#24272b" fill-rule="evenodd" class="ink" stroke-width="1.2"/>
+    <circle r="${f1(R - 2.4)}" fill="none" stroke="#50555d" stroke-width="3.2" stroke-dasharray="2.6 2.2"/><circle r="${f1(rim + 9)}" fill="none" stroke="#454a52" stroke-width=".8"/>
+    <path d="${anel(rim + 2.5, rim - 3)}" fill="url(#k-alu)" fill-rule="evenodd" class="ink" stroke-width="1"/>`;
+  for (let i = 0; i < 6; i++) {                                       // raios da roda de liga
+    const a = (i * 60 + (frente ? 15 : 45)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), r0 = 9, r1 = rim - 2.5;
+    h += `<path d="M${f1(r0 * c - 3 * s)} ${f1(r0 * s + 3 * c)} L${f1(r1 * c - 2 * s)} ${f1(r1 * s + 2 * c)} L${f1(r1 * c + 2 * s)} ${f1(r1 * s - 2 * c)} L${f1(r0 * c + 3 * s)} ${f1(r0 * s - 3 * c)} Z" fill="url(#k-alu)" class="ink" stroke-width=".8"/>`;
+  }
+  if (frente) {                                                        // disco de 300 mm (aula 15)
+    const rd = 150 * DS;
+    h += `<path d="${anel(rd, rd * 0.66)}" fill="#a7adb5" fill-rule="evenodd" class="ink" stroke-width=".9"/>`;
+    for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7; h += `<circle cx="${f1(rd * 0.83 * Math.cos(a))}" cy="${f1(rd * 0.83 * Math.sin(a))}" r="1.3" style="fill:var(--k-cav)" class="ink" stroke-width=".4"/>`; }
+    for (let i = 0; i < 5; i++) { const a = i * 1.2566 + 0.3; h += `<circle cx="${f1(rd * 0.62 * Math.cos(a))}" cy="${f1(rd * 0.62 * Math.sin(a))}" r="1.6" fill="url(#k-aco)" class="ink" stroke-width=".5"/>`; }
+  } else {                                                             // coroa da corrente
+    h += `<circle r="24" fill="#7d8490" class="ink" stroke-width="1"/><circle r="23" fill="none" style="stroke:var(--k-ink)" stroke-width="3" stroke-dasharray="1.5 1.6"/>`;
+    for (let i = 0; i < 5; i++) { const a = i * 1.2566; h += `<circle cx="${f1(14 * Math.cos(a))}" cy="${f1(14 * Math.sin(a))}" r="4" style="fill:var(--k-cav)" class="ink" stroke-width=".6"/>`; }
+  }
+  return h + `<circle id="hb${k}" r="9" fill="url(#k-alu)" class="ink" stroke-width="1"/>${parafuso(0, 0, 4.5)}`;
+}
+function para(R) {                                                     // paralama dianteiro (preso nos pés do garfo)
+  const a0 = -168 * Math.PI / 180, a1 = -42 * Math.PI / 180, r1 = R + 3, r2 = R + 8.5;
+  return `<path d="M${f1(r1 * Math.cos(a0))} ${f1(r1 * Math.sin(a0))} A${r1} ${r1} 0 0 1 ${f1(r1 * Math.cos(a1))} ${f1(r1 * Math.sin(a1))} L${f1(r2 * Math.cos(a1 + 0.05))} ${f1(r2 * Math.sin(a1 + 0.05))} A${r2} ${r2} 0 0 0 ${f1(r2 * Math.cos(a0))} ${f1(r2 * Math.sin(a0))} Z" fill="url(#k16-tinta)" class="ink" stroke-width="1"/>`;
+}
+// garfo, em coordenadas locais (eixo de direção = linha x = 0, para cima = −y); depende do caster
+function garfo(eps) {
+  const e = eps * Math.PI / 180, yAx = (YAF - HC[1] + OFP * Math.sin(e)) / Math.cos(e), xo = -OFP;
+  const axle0 = [HC[0] - OFP * Math.cos(e) - yAx * Math.sin(e), YAF];
+  const out = `<rect x="-6.5" y="-18" width="13" height="32" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <rect x="${f1(xo - 6.75)}" y="-34" width="13.5" height="114" rx="2" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+    <line x1="${f1(xo + 3.5)}" y1="-30" x2="${f1(xo + 3.5)}" y2="74" stroke="#fff" stroke-width="1" opacity=".5"/>
+    <rect x="${f1(xo - 5)}" y="-39" width="10" height="5.5" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+    <path d="M${f1(xo - 10)} -27 H8 Q11 -27 11 -23 V-21 Q11 -17 8 -17 H${f1(xo - 10)} Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <path d="M${f1(xo - 10)} 13 H8 Q11 13 11 17 V21 Q11 25 8 25 H${f1(xo - 10)} Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    ${parafuso(xo - 6, -22, 2.4)}${parafuso(xo - 6, 19, 2.4)}
+    <path d="M${f1(xo - 7.6)} 76 H${f1(xo + 7.6)} L${f1(xo + 5.6)} 84 H${f1(xo - 5.6)} Z" fill="#1f2328" class="ink" stroke-width=".8"/>`;
+  const ca = -76 * Math.PI / 180, cr = 36;
+  const inn = `<rect x="${f1(xo - 4.3)}" y="60" width="8.6" height="${f1(yAx - 72)}" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+    <path d="M${f1(xo - 6.5)} ${f1(yAx - 22)} H${f1(xo + 6.5)} V${f1(yAx + 4)} Q${f1(xo + 6.5)} ${f1(yAx + 9)} ${f1(xo)} ${f1(yAx + 9)} Q${f1(xo - 6.5)} ${f1(yAx + 9)} ${f1(xo - 6.5)} ${f1(yAx + 4)} Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <g transform="translate(${f1(xo + cr * Math.cos(ca))} ${f1(yAx + cr * Math.sin(ca))}) rotate(14)"><rect x="-5.5" y="-11" width="11" height="22" rx="3" fill="url(#k-ferro)" class="ink" stroke-width=".9"/>${parafuso(0, -6, 1.8)}${parafuso(0, 6, 1.8)}</g>
+    ${parafuso(xo, yAx, 3.6)}`;
+  return { out, inn, axle0, e };
+}
+function corpo(yF, yR) {                                               // corpo suspenso: deslocamentos (mm, para cima) nos eixos
+  const th = Math.atan2((yF - yR) * DS, XR - XF), c = Math.cos(th), sn = Math.sin(th), cx = XR, cy = GY - 150, ty = -yR * DS;
+  const T = ([x, y]) => [cx + (x - cx) * c - (y - cy) * sn, cy + (x - cx) * sn + (y - cy) * c + ty];
+  return { th, c, sn, T, str: `translate(0 ${ty.toFixed(2)}) rotate(${(th * 180 / Math.PI).toFixed(3)} ${cx} ${f1(cy)})` };
+}
+const lomba = (x, hpx) => { let d = `M${f1(x - 44)} ${GY}`; for (let i = 0; i <= 16; i++) { const t = i / 16; d += ` L${f1(x - 40 + 80 * t)} ${f1(GY - hpx * Math.sin(Math.PI * t) ** 2)}`; } return d + ` L${f1(x + 44)} ${GY} Z`; };
+
+function cena(S) {
+  const tinta = `<defs><linearGradient id="k16-tinta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#787d86"/><stop offset=".45" stop-color="#454a52"/><stop offset="1" stop-color="#25292f"/></linearGradient>
+    <linearGradient id="k16-aba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4b9c0"/><stop offset=".5" stop-color="#7c828b"/><stop offset="1" stop-color="#4b5058"/></linearGradient></defs>`;
+  const reto = (arr, w) => { const d = 'M' + dPts(arr).map(([x, y]) => `${f1(x)} ${f1(y)}`).join(' L');      // tubo reto (treliça)
+    return `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="${w + 2}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#8d949e" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`; };
+  // ---- corpo, parte de trás (quadro perimetral com treliça, motor, escape)
+  let traz = `<path d="${polyD([[250, 885], [335, 885], [800, 805], [895, 560], [818, 560], [748, 735], [330, 760], [262, 770]])}" fill="url(#k-aco-v)" class="ink" stroke-width="1.2"/>`
+    + reto([[340, 870], [420, 770], [500, 850], [580, 755], [660, 832], [740, 742], [790, 800], [830, 650]], 2.2)
+    + reto([[272, 762], [345, 600], [420, 470], [480, 330]], 5)
+    + reto([[790, 800], [1040, 845], [1320, 925], [1440, 960]], 4.5) + reto([[870, 575], [1080, 700], [1320, 920]], 4) + reto([[780, 680], [935, 712], [1010, 840]], 4) + reto([[1080, 700], [1040, 845]], 3)
+    + `<path d="${polyD([[380, 450], [432, 448], [478, 700], [424, 706]])}" fill="url(#k-alu)" class="ink" stroke-width="1"/><path d="${polyD([[392, 462], [424, 460], [464, 688], [432, 692]])}" fill="url(#k-corte-f)" class="ink" stroke-width=".6"/>`
+    + `<path d="${suave([[470, 330], [540, 232], [700, 214], [820, 250], [862, 360], [832, 470], [720, 522], [560, 522], [482, 452]])}" fill="url(#k-alu)" class="ink" stroke-width="1.2"/>`
+    + `<path d="${polyD([[535, 505], [685, 505], [628, 700], [478, 680]])}" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>`
+    + `<path d="${polyD([[470, 682], [640, 702], [622, 772], [456, 752]])}" fill="url(#k-alu)" class="ink" stroke-width="1.1"/><path d="${suave([[452, 752], [540, 790], [626, 772], [600, 760], [460, 744]])}" fill="url(#k-ferro)" class="ink" stroke-width=".9"/>`;
+  for (let k = 0; k < 3; k++) traz += `<path d="${polyD([[512 - k * 9, 560 + k * 38], [662 - k * 9, 575 + k * 38], [660 - k * 9, 580 + k * 38], [510 - k * 9, 565 + k * 38]])}" class="fino"/>`;
+  traz += `<circle cx="${f1(DX(712))}" cy="${f1(DY(372))}" r="24" fill="url(#k-alu)" class="ink" stroke-width="1.1"/><circle cx="${f1(DX(712))}" cy="${f1(DY(372))}" r="15" fill="none" class="fino"/>`;
+  for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; traz += parafuso(DX(712) + 20 * Math.cos(a), DY(372) + 20 * Math.sin(a), 1.8); }
+  traz += `<circle cx="${f1(FS0[0])}" cy="${f1(FS0[1])}" r="9" fill="#7d8490" class="ink" stroke-width=".9"/>${parafuso(FS0[0], FS0[1], 3)}`
+    + tubo([[505, 702], [440, 640], [404, 500], [432, 320], [520, 236], [612, 224]], 8)
+    + `<path d="${suave([[592, 248], [606, 190], [650, 168], [930, 168], [968, 205], [964, 254], [925, 270], [630, 268]])}" fill="url(#k-ferro)" class="ink" stroke-width="1.1"/><path d="${suave([[700, 250], [900, 250], [905, 190], [700, 190]])}" fill="none" class="fino"/>`
+    + `<path d="${polyD([[790, 600], [900, 600], [915, 430], [870, 380], [800, 400]])}" fill="url(#k-alu)" class="ink" stroke-width="1"/>${parafuso(PV0[0], PV0[1], 4)}`
+    + `<rect x="${f1(DX(880))}" y="${f1(DY(345))}" width="16" height="5" rx="2.5" fill="#24272b" class="ink" stroke-width=".8"/>`;
+  // ---- corpo, parte da frente (tanque anguloso com abas, banco em dois níveis, rabeta alta)
+  const frente = `<path d="${polyD([[1400, 945], [1505, 805], [1490, 795], [1385, 930]])}" fill="#3d424a" class="ink" stroke-width=".8"/><rect x="${f1(DX(1470))}" y="${f1(DY(840))}" width="11" height="13" rx="1" fill="url(#k-alu)" class="ink" stroke-width=".8"/>
+    <path d="${polyD([[975, 845], [1190, 880], [1250, 815], [1090, 770]])}" fill="url(#k16-tinta)" class="ink" stroke-width="1"/><path d="${polyD([[1010, 832], [1170, 860], [1205, 822]])}" class="fino"/>
+    <path d="${polyD([[1030, 870], [1300, 945], [1585, 1045], [1595, 1022], [1360, 925], [1130, 835], [1030, 828]])}" fill="url(#k16-tinta)" class="ink" stroke-width="1.1"/>
+    <path d="${polyD([[1560, 1036], [1592, 1046], [1597, 1028], [1566, 1020]])}" fill="#dc2626" class="ink" stroke-width=".8"/>
+    <path d="${polyD([[770, 935], [860, 905], [1000, 885], [1075, 892], [1085, 870], [1000, 858], [800, 880]])}" fill="#202429" class="ink" stroke-width="1.1"/>
+    <path d="${polyD([[1080, 885], [1095, 948], [1240, 982], [1345, 1005], [1350, 961], [1250, 931], [1110, 892]])}" fill="#202429" class="ink" stroke-width="1.1"/>
+    <path d="${polyD([[335, 955], [450, 1050], [640, 1050], [780, 945], [770, 880], [690, 850], [440, 845], [360, 880]])}" fill="url(#k16-tinta)" class="ink" stroke-width="1.2"/>
+    <path d="${polyD([[460, 1030], [630, 1032], [740, 950]])}" fill="none" stroke="#fff" stroke-width="1.3" opacity=".3"/>
+    <path d="${polyD([[300, 960], [470, 975], [575, 875], [540, 780], [470, 650], [415, 600], [370, 640], [330, 790]])}" fill="url(#k16-aba)" class="ink" stroke-width="1.1"/>
+    <path d="${polyD([[350, 930], [455, 940], [530, 865], [505, 790], [450, 690], [410, 660], [372, 760]])}" class="fino"/>
+    ${parafuso(DX(500), DY(860), 2.2)}`;
+  // ---- carenagem do farol (pequena e angulosa), guidão tubular baixo e espelho
+  const topo = `<path d="${polyD([[175, 905], [200, 990], [265, 1030], [330, 985], [318, 880], [255, 815], [205, 830]])}" fill="url(#k16-tinta)" class="ink" stroke-width="1.1"/>
+    <path d="${polyD([[200, 905], [220, 960], [270, 935], [245, 868]])}" fill="url(#k-ceram)" class="ink" stroke-width=".9"/><path d="${polyD([[265, 1030], [300, 1068], [318, 1060], [330, 985]])}" fill="#2b3036" class="ink" stroke-width=".8"/>
+    ${reto([[326, 900], [352, 935], [455, 948]], 4)}<rect x="${f1(DX(440))}" y="${f1(DY(962))}" width="16" height="7" rx="3" fill="#202429" class="ink" stroke-width=".8"/>
+    <path d="M${f1(DX(430))} ${f1(DY(950))} L${f1(DX(410))} ${f1(DY(1085))}" style="stroke:var(--k-ink)" stroke-width="1.6"/><path d="${polyD([[380, 1085], [450, 1110], [445, 1080], [390, 1068]])}" fill="#202429" class="ink" stroke-width=".9"/>`;
+  const G = garfo(S.caster);
+  // ---- corte da perna do garfo (detalhe A)
+  const C = CXI;
+  let det = `<rect x="566" y="38" width="188" height="362" rx="8" style="fill:var(--k-paper)" class="fino"/>
+    <text x="576" y="54">Corte A · perna do garfo</text>
+    <rect x="${C - 10}" y="72" width="20" height="178" style="fill:var(--k-cav)"/><rect x="${C - 10}" y="200" width="20" height="50" fill="url(#k-oleo)"/>
+    ${corte(`M${C - 13} 72 H${C - 10} V250 H${C - 13} Z`, 'url(#k-alu-v)')}${corte(`M${C + 10} 72 H${C + 13} V250 H${C + 10} Z`, 'url(#k-alu-v)')}
+    <rect x="${C - 12}" y="62" width="24" height="10" rx="1.5" fill="url(#k-alu)" class="ink" stroke-width="1"/><rect x="${C - 5}" y="57" width="10" height="5" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <rect id="rdf" x="${C - 1.6}" y="72" width="3.2" height="162" fill="url(#k-aco)" class="ink" stroke-width=".6"/><rect x="${C - 6.4}" y="231" width="12.8" height="6" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
+    <g id="tbf">
+      <rect x="${C - 6.6}" y="194" width="13.2" height="${YFOOT0 - 26 - 194}" fill="url(#k-oleo)"/>
+      ${corte(`M${C - 8.25} 190 H${C - 6.6} V${YFOOT0 - 24} H${C - 8.25} Z`, 'url(#k-aco-v)', 'url(#k-corte-f)')}${corte(`M${C + 6.6} 190 H${C + 8.25} V${YFOOT0 - 24} H${C + 6.6} Z`, 'url(#k-aco-v)', 'url(#k-corte-f)')}
+      <rect x="${C - 9.6}" y="190" width="19.2" height="5" fill="url(#k-latao)" class="ink" stroke-width=".6"/><rect x="${C - 6.6}" y="186" width="13.2" height="4" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+      ${corte(`M${C - 12} ${YFOOT0 - 26} H${C + 12} V${YFOOT0 + 8} Q${C + 12} ${YFOOT0 + 14} ${C + 6} ${YFOOT0 + 14} H${C - 6} Q${C - 12} ${YFOOT0 + 14} ${C - 12} ${YFOOT0 + 8} Z`, 'url(#k-alu)')}
+      <circle cx="${C}" cy="${YFOOT0}" r="6" style="fill:var(--k-cav)" class="ink" stroke-width=".9"/><circle cx="${C}" cy="${YFOOT0}" r="4.2" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+    </g>
+    <rect x="${C - 10}" y="236" width="1.75" height="6" fill="url(#k-latao)"/><rect x="${C + 8.25}" y="236" width="1.75" height="6" fill="url(#k-latao)"/>
+    <rect x="${C - 10}" y="242" width="1.75" height="8" fill="#1f2328"/><rect x="${C + 8.25}" y="242" width="1.75" height="8" fill="#1f2328"/>
+    <path d="M${C - 13} 250 H${C - 8.25} V258 L${C - 10.5} 258 Z M${C + 13} 250 H${C + 8.25} V258 L${C + 10.5} 258 Z" fill="#1f2328" class="ink" stroke-width=".7"/>
+    <path id="spfb" d="" fill="none" stroke="#6b7280" stroke-width="1.6"/><path id="spfo" d="" fill="none" style="stroke:var(--k-ink)" stroke-width="3.4" stroke-linecap="round"/><path id="spf" d="" fill="none" stroke="#c9ced5" stroke-width="2.2" stroke-linecap="round"/>
+    ${nota(C + 12, 66, 684, 69, 'tampa')}${nota(C + 7, 100, 684, 96, 'mola', 'start', '370 mm livre')}${nota(C + 1.6, 215, 684, 196, 'haste')}
+    ${nota(C + 9.2, 239, 684, 212, 'bucha')}${nota(C + 9.2, 246, 684, 228, 'retentor')}${nota(C + 12, 254, 684, 244, 'guarda-pó')}
+    ${nota(C + 4, 262, 684, 262, 'óleo', 'start', '210 ml/perna')}${nota(C + 8.25, 282, 684, 292, 'tubo Ø33')}${nota(C - 13, 150, 630, 150, 'tubo ext.', 'end')}`;
+  const sag = `<line x1="618" y1="${YFOOT0 - TF * SI}" x2="${C - 13}" y2="${YFOOT0 - TF * SI}" class="fino" stroke-dasharray="3 2"/><line x1="618" y1="${YFOOT0}" x2="${C - 13}" y2="${YFOOT0}" class="fino" stroke-dasharray="3 2"/>
+    ${cota(618, YFOOT0 - TF * SI, 618, YFOOT0, `${TF} mm`, -6)}<text class="mut" x="612" y="${YFOOT0 - TF * SI - 8}" text-anchor="end">curso</text>
+    <path id="ind" d="" style="fill:var(--acc)"/>`;
+  // ---- cotas e geometria
+  return `${tinta}
+    <text class="t1" x="16" y="26">Dianteira: garfo invertido (USD) Ø33</text><text class="t1" x="292" y="26">Traseira: monoamortecedor (Nitrox)</text>
+    <line x1="10" y1="${GY}" x2="556" y2="${GY}" style="stroke:var(--k-ink)" stroke-width="1.6"/><rect x="10" y="${GY}" width="546" height="7" fill="url(#k-corte-b)"/>
+    <path id="rd2f" d="" fill="url(#k-corte)" class="ink" stroke-width="1"/><path id="rd2r" d="" fill="url(#k-corte)" class="ink" stroke-width="1"/>
+    <g data-part="tyre"><g id="whr">${roda(RRm * DS, 215.9 * DS, false, 'r')}</g></g>
+    <g data-part="body"><path id="corrA" d="" fill="none" style="stroke:var(--k-ink)" stroke-width="3.2"/><path id="corrB" d="" fill="none" stroke="#a7adb5" stroke-width="1.6" stroke-dasharray="2.4 1.4"/></g>
+    <g data-part="shock"><g id="bal"><path d="M-9 -10 L${f1(LS * FLUG - 8)} -9 L${f1(LS * FLUG)} -19 L${f1(LS * FLUG + 8)} -8 L${f1(LS + 6)} -6 Q${f1(LS + 10)} 0 ${f1(LS + 6)} 6 L-9 10 Q-15 0 -9 -10 Z" fill="url(#k-aco-v)" class="ink" stroke-width="1.1"/>
+      <path d="M4 0 H${f1(LS - 16)}" class="fino"/><rect x="${f1(LS - 14)}" y="-4.5" width="12" height="9" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/>${parafuso(LS * FLUG, -14, 2.6)}</g></g>
+    <g data-part="body" class="sus" id="bdf">${traz}</g>
+    <g data-part="shock"><g id="shk">
+      <rect id="rdr" x="-1.8" y="30" width="3.6" height="40" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      <g id="tbr"><rect x="-6" y="3" width="12" height="44" rx="2" fill="url(#k-aco)" class="ink" stroke-width="1"/><rect x="-4.3" y="17" width="8.6" height="28" fill="url(#k-oleo)"/><rect x="-4.3" y="6" width="8.6" height="9" style="fill:var(--k-cav)"/><rect x="-4.3" y="14.5" width="8.6" height="2.5" fill="#3f4652"/>
+        <path d="M-6 6 H-4.3 V45 H-6 Z M4.3 6 H6 V45 H4.3 Z" fill="url(#k-corte-f)"/></g>
+      <circle r="4.5" fill="url(#k-alu)" class="ink" stroke-width="1"/><circle r="1.8" style="fill:var(--k-cav)"/>
+      <path id="shc" d="" fill="url(#k-latao)" class="ink" stroke-width=".8"/>
+      <path id="sprb" d="" fill="none" stroke="#6b7280" stroke-width="1.6"/><path id="spro" d="" fill="none" style="stroke:var(--k-ink)" stroke-width="3.6" stroke-linecap="round"/><path id="spr" d="" fill="none" stroke="#c9ced5" stroke-width="2.3" stroke-linecap="round"/>
+      <rect id="shs" x="-10" y="0" width="20" height="3" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+      <g id="shl"><circle r="4.5" fill="url(#k-alu)" class="ink" stroke-width="1"/><circle r="1.8" style="fill:var(--k-cav)"/></g></g></g>
+    <g data-part="body" class="sus">${frente}</g>
+    <g data-part="tyre"><g id="whf">${roda(RFm * DS, 215.9 * DS, true, 'f')}${para(RFm * DS)}</g></g>
+    <g data-part="fork"><g id="frkIn">${G.inn}</g><g id="frkOut">${G.out}</g></g>
+    <g data-part="body" class="sus">${topo}</g>
+    <g data-part="body" id="bdr"><circle r="6" style="fill:var(--k-paper)" class="ink" stroke-width="1.2"/><path d="M0 0 V-6 A6 6 0 0 1 6 0 Z M0 0 V6 A6 6 0 0 1 -6 0 Z" style="fill:var(--k-ink)"/>
+      <text class="cota" x="9" y="-6">CG</text></g>
+    <g data-part="geo">
+      <line id="gvt" x1="0" y1="0" x2="0" y2="0" class="fino" stroke-dasharray="3 2"/><path id="garc" d="" class="fino"/><text class="cota" id="gcas" x="0" y="0" text-anchor="end">—</text>
+      <line id="ax" x1="0" y1="0" x2="0" y2="0" style="stroke:var(--ok)" stroke-width="1.6" stroke-dasharray="7 3 2 3"/>
+      <line id="gv" x1="0" y1="0" x2="0" y2="0" class="fino" stroke-dasharray="2 2"/>
+      <line id="gtr" x1="0" y1="${GY}" x2="0" y2="${GY}" style="stroke:var(--bad)" stroke-width="4"/>
+      <text class="cota" id="gTx" x="16" y="424">—</text>
+      <line x1="${f1(XF)}" y1="458" x2="${f1(XF)}" y2="478" class="fino"/><line x1="${f1(XR)}" y1="458" x2="${f1(XR)}" y2="478" class="fino"/>
+      ${cota(XF, 470, XR, 470, 'entre-eixos 1.363 mm', -6)}
+      <line x1="${f1(DX(780) - 12)}" y1="${f1(DY(168))}" x2="${f1(DX(780) + 5)}" y2="${f1(DY(168))}" class="fino"/>${cota(DX(780), DY(168), DX(780), GY, '168 mm', 6)}</g>
+    <g data-part="tyre"><text class="mut" x="${f1(XF)}" y="447" text-anchor="middle">pneu 100/80-17</text><text class="mut" x="${f1(XR)}" y="447" text-anchor="middle">pneu 130/70-17</text></g>
+    <g data-part="fork">${nota(HC[0] - 60, HC[1] + 92, 24, 66, '')}${det}</g>
+    <g data-part="shock">${nota(U0[0] + 8, U0[1] + 24, 300, 66, '')}</g>
+    <g data-part="sag"><text class="t2" id="blf" x="16" y="58">—</text><text class="t2" id="blr" x="292" y="58">—</text>${sag}
+      <text class="t2" id="vSag" x="566" y="424">—</text></g>`;
+}
+
+let frkCas = null, frkG = null;
+function quadro(S, M, svg, $, i, play) {
+  const P = M.P, frear = !play && S.step === 4;
+  const ax = (a, sag, trav, yb) => {                                   // deslocamentos (mm) de um eixo
+    const y = play ? a.ys[i] : yb, w = play ? a.ws[i] : 0, tot = play ? a.ds[i] : Math.max(0, sag - yb);
+    return { y, w, tot, bot: tot >= trav };
+  };
+  const F = ax(M.f, P.sagF, TF, frear ? -M.dive : 0), R = ax(M.r, P.sagR, TR, frear ? M.rise : 0);
+  const B = corpo(F.y - (P.sagF - SAG0F), R.y - (P.sagR - SAG0R));
+  svg.querySelectorAll('.sus').forEach(g => g.setAttribute('transform', B.str));
+  // garfo (refeito quando o caster muda)
+  if (frkCas !== S.caster) { frkCas = S.caster; frkG = garfo(S.caster); $('frkIn').innerHTML = frkG.inn; $('frkOut').innerHTML = frkG.out; }
+  const e = frkG.e, A1 = B.T(frkG.axle0), wy = YAF - F.w * DS, d = (A1[1] - wy) / Math.cos(e), Wf = [A1[0] + d * Math.sin(e), wy];
+  const rotG = `translate(${f1(HC[0])} ${f1(HC[1])}) rotate(${S.caster})`;
+  $('frkOut').setAttribute('transform', `${B.str} ${rotG}`);
+  $('frkIn').setAttribute('transform', `translate(${(Wf[0] - frkG.axle0[0]).toFixed(2)} ${(Wf[1] - frkG.axle0[1]).toFixed(2)}) ${rotG}`);
+  $('whf').setAttribute('transform', `translate(${f1(Wf[0])} ${f1(Wf[1])})`);
+  // traseira: balança gira no pivô; amortecedor entre o quadro e a orelha da balança
+  const Pa = B.T(PV0), wyr = YAR - R.w * DS, dx = Math.sqrt(Math.max(1, LS * LS - (wyr - Pa[1]) ** 2)), Wr = [Pa[0] + dx, wyr], al = Math.atan2(wyr - Pa[1], dx);
+  $('whr').setAttribute('transform', `translate(${f1(Wr[0])} ${f1(Wr[1])})`);
+  $('bal').setAttribute('transform', `translate(${f1(Pa[0])} ${f1(Pa[1])}) rotate(${(al * 180 / Math.PI).toFixed(2)})`);
+  const lx = LS * FLUG, ly = -14, Lm = [Pa[0] + lx * Math.cos(al) - ly * Math.sin(al), Pa[1] + lx * Math.sin(al) + ly * Math.cos(al)], U = B.T(U0);
+  const vx = Lm[0] - U[0], vy = Lm[1] - U[1], len = Math.hypot(vx, vy), phi = Math.atan2(-vx, vy) * 180 / Math.PI;
+  $('shk').setAttribute('transform', `translate(${f1(U[0])} ${f1(U[1])}) rotate(${phi.toFixed(2)})`);
+  const pc = 9 + (S.notch - 1) * 1.6;                                  // anel de pré-carga (muescas)
+  $('shc').setAttribute('d', `M-9 ${f1(pc - 3.5)} H9 V${f1(pc)} H-9 Z M-9 ${f1(pc)} l2 2.2 l2 -2.2 l2 2.2 l2 -2.2 l2 2.2 l2 -2.2 l2 2.2 l2 -2.2 l2 2.2`);
+  $('rdr').setAttribute('y', f1(len - 44)); $('rdr').setAttribute('height', 40);
+  $('shs').setAttribute('y', f1(len - 12)); $('shl').setAttribute('transform', `translate(0 ${f1(len)})`);
+  const mr = mola(0, pc + 0.5, len - 12, 9, 6);
+  ['sprb', 'spro', 'spr'].forEach((id, j) => $(id).setAttribute('d', j ? mr.frente : mr.fundo));
+  $('spr').style.stroke = R.bot ? '#dc2626' : '#c9ced5';
+  // corrente: pinhão (no motor, suspenso) → coroa (na roda)
+  const Fs = B.T(FS0), cd = `M${f1(Fs[0])} ${f1(Fs[1] - 9)} L${f1(Wr[0])} ${f1(Wr[1] - 24)} M${f1(Fs[0])} ${f1(Fs[1] + 9)} L${f1(Wr[0])} ${f1(Wr[1] + 24)}`;
+  $('corrA').setAttribute('d', cd); $('corrB').setAttribute('d', cd);
+  // centro de gravidade
+  const cg = B.T([DX((1 - (S.pax ? 0.46 : 0.5)) * 1363), DY(H * 1000)]);
+  $('bdr').setAttribute('transform', `translate(${f1(cg[0])} ${f1(cg[1])})`);
+  // lombas sob as rodas
+  $('rd2f').setAttribute('d', lomba(Wf[0], F.w * DS)); $('rd2r').setAttribute('d', lomba(Wr[0], R.w * DS));
+  $('rd2f').style.visibility = F.w > 0.5 ? 'visible' : 'hidden'; $('rd2r').style.visibility = R.w > 0.5 ? 'visible' : 'hidden';
+  // corte do garfo: tubo interno sobe com a compressão; mola entre a tampa e o topo do tubo interno
+  const sh = -Math.min(F.tot, TF + 12) * SI, yIn = 190 + sh;
+  $('tbf').setAttribute('transform', `translate(0 ${f1(sh)})`);
+  const mf = mola(CXI, 74, yIn - 4, 7, 7);
+  $('spfb').setAttribute('d', mf.fundo); $('spfo').setAttribute('d', mf.frente); $('spf').setAttribute('d', mf.frente);
+  $('spf').style.stroke = F.bot ? '#dc2626' : '#c9ced5';
+  const yi = YFOOT0 + sh; $('ind').setAttribute('d', `M622 ${f1(yi - 4)} L629 ${f1(yi)} L622 ${f1(yi + 4)} Z`);
+  $('blf').textContent = `frente: ${fmt(F.tot, 0)} de ${TF} mm${frear ? ' (frenando)' : ''}`;
+  $('blr').textContent = `trás: ${fmt(R.tot, 0)} de ${TR} mm · muesca ${S.notch}`;
+  $('blf').style.fill = F.bot ? '#dc2626' : ''; $('blr').style.fill = R.bot ? '#dc2626' : '';
+  $('vSag').textContent = `massa total: ${S.pax ? 'com passageiro · ' : ''}${fmt(P.mt, 0)} kg`;
+  // geometria: eixo de direção (gira com o corpo), trail no chão e ângulo de caster
+  const u = [Math.sin(e), -Math.cos(e)], u2 = [u[0] * B.c - u[1] * B.sn, u[0] * B.sn + u[1] * B.c], H2 = B.T(HC);
+  const tg = (GY - H2[1]) / u2[1], Gx = H2[0] + tg * u2[0], top = [H2[0] + 96 * u2[0], H2[1] + 96 * u2[1]];
+  $('ax').setAttribute('x1', f1(Gx)); $('ax').setAttribute('y1', GY); $('ax').setAttribute('x2', f1(top[0])); $('ax').setAttribute('y2', f1(top[1]));
+  $('gtr').setAttribute('x1', f1(Gx)); $('gtr').setAttribute('x2', f1(Wf[0])); $('gtr').setAttribute('y1', GY + 1); $('gtr').setAttribute('y2', GY + 1);
+  $('gv').setAttribute('x1', f1(Wf[0])); $('gv').setAttribute('y1', f1(Wf[1])); $('gv').setAttribute('x2', f1(Wf[0])); $('gv').setAttribute('y2', GY);
+  $('gvt').setAttribute('x1', f1(H2[0])); $('gvt').setAttribute('y1', f1(H2[1])); $('gvt').setAttribute('x2', f1(H2[0])); $('gvt').setAttribute('y2', f1(H2[1] - 92));
+  const ra = 76, a0 = [H2[0], H2[1] - ra], a1 = [H2[0] + ra * u2[0], H2[1] + ra * u2[1]];
+  $('garc').setAttribute('d', `M${f1(a0[0])} ${f1(a0[1])} A${ra} ${ra} 0 0 1 ${f1(a1[0])} ${f1(a1[1])}`);
+  const cas = frear ? M.rake : S.caster, tr = frear ? M.trail2 : M.trail;
+  $('gcas').setAttribute('x', f1(H2[0] - 4)); $('gcas').setAttribute('y', f1(H2[1] - 80)); $('gcas').textContent = `${fmt(cas, 1)}°`;
+  $('gTx').textContent = `caster ${fmt(cas, 1)}° · trail ${fmt(tr, 0)} mm${frear ? ' (frenando)' : ''}`;
+}
+
 let tb = -1;
 
 mountLesson({
-  num: 16, title: 'Suspensão e geometria', prev: '15-freios-e-abs.html',
+  num: 16, title: 'Suspensão e geometria', prev: '15-freios-e-abs.html', kit: true,
   aria: 'Suspensão dianteira (garfo invertido) e traseira (monoamortecedor) respondendo a uma lomba, e geometria da direção',
   state: {},
   inputs: [
@@ -92,21 +341,7 @@ mountLesson({
     { label: 'Com garupa', set: { pax: true } }
   ],
   buttons: [{ label: '⬆ Passar na lomba', run: () => { tb = 0; } }, { label: '↺ Parar', run: () => { tb = -1; } }],
-  scene: () => `
-    <text class="t1" x="70" y="36">Garfo (dianteira)</text><text class="t1" x="450" y="36">Monoamortecedor (traseira)</text>
-    ${[['f', 160], ['r', 540]].map(([k, cx]) => `
-    <g data-part="${k === 'f' ? 'fork' : 'shock'}">
-      <path id="sp${k}" d="" fill="none" stroke="#fbbf24" stroke-width="3" stroke-linejoin="round"/>
-      <rect id="tb${k}" x="${cx + 18}" y="0" width="14" height="60" rx="3" fill="#172238" stroke="#38bdf8" stroke-width="2"/><rect id="rd${k}" x="${cx + 23}" y="0" width="4" height="60" fill="#cbd5e1"/>
-    </g>
-    <g data-part="body"><rect id="bd${k}" x="${cx - 80}" y="0" width="160" height="46" rx="10" fill="#101a2e" stroke="#93a3bd" stroke-width="2"/><text class="t3" id="bl${k}" x="${cx - 70}" y="0">—</text></g>
-    <g data-part="tyre"><circle id="wh${k}" cx="${cx}" cy="0" r="44" fill="#0e1626" stroke="#e2e8f0" stroke-width="5"/><circle id="hb${k}" cx="${cx}" cy="0" r="8" fill="#fbbf24"/></g>
-    <path id="rd2${k}" d="" fill="none" stroke="#2a3a5c" stroke-width="3"/>`).join('')}
-    <line x1="30" y1="372" x2="730" y2="372" stroke="#2a3a5c" stroke-width="3"/>
-    <g data-part="geo"><line id="ax" x1="0" y1="0" x2="0" y2="0" stroke="#4ade80" stroke-width="3" stroke-dasharray="6 4"/>
-      <circle id="gw" cx="150" cy="448" r="40" fill="none" stroke="#93a3bd" stroke-width="4"/><line id="gv" x1="150" y1="488" x2="150" y2="468" stroke="#475569"/>
-      <line id="gtr" x1="0" y1="488" x2="0" y2="488" stroke="#f87171" stroke-width="5"/><text class="t1" x="40" y="414">Geometria da direção</text><text class="t2" id="gTx" x="224" y="450">—</text></g>
-    <g data-part="sag"><text class="t2" id="vSag" x="300" y="410">—</text></g>`,
+  scene: S => cena(S),
   focus: [
     ['fork', 'shock', 'body', 'tyre'],
     ['fork', 'shock', 'sag'],
@@ -192,27 +427,10 @@ mountLesson({
   ] },
   notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica e curso de 130/120 mm (manual antigo, garfo convencional).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), caster (26°) e offset (30 mm), faixa de sag de 25–35% e o formato da lomba.',
   frame: (S, M, dts, svg, $, dt) => {
-    const m = model(S), P = m.P, sc = 1;
-    let i = 0, play = tb >= 0;
+    const m = model(S);
+    let i = 0; const play = tb >= 0;
     if (play) { tb += dts * (+S.warp); i = Math.min(NS, Math.floor(tb / TT * NS)); if (tb >= TT) tb = -1; }
-    [['f', 160, m.f, P.sagF, TF], ['r', 540, m.r, P.sagR, TR]].forEach(([k, cx, a, sag, trav]) => {
-      const y = play ? a.ys[i] : 0, w = play ? a.ws[i] : 0, tot = play ? a.ds[i] : sag;
-      const wy = 300 - w * sc, by = 170 - y * sc;                  // centro da roda e base da carroceria
-      $('bd' + k).setAttribute('y', by - 46); $('bl' + k).setAttribute('y', by - 24); $('bl' + k).textContent = k === 'f' ? `frente ${fmt(tot, 0)} mm` : `trás ${fmt(tot, 0)} mm`;
-      $('wh' + k).setAttribute('cy', wy); $('hb' + k).setAttribute('cy', wy);
-      const top = by, bot = wy; let d = `M${cx - 20} ${top}`; const n = 9, len = bot - top;
-      for (let j = 1; j <= n; j++) d += ` L${cx + (j % 2 ? -16 : 16) - 20 + 20 * 0} ${top + len * j / (n + 1)}`;
-      $('sp' + k).setAttribute('d', d + ` L${cx - 20} ${bot}`);
-      $('tb' + k).setAttribute('y', bot - 70); $('tb' + k).setAttribute('height', 60);
-      $('rd' + k).setAttribute('y', top); $('rd' + k).setAttribute('height', Math.max(4, bot - 70 - top + 20));
-      $('rd2' + k).setAttribute('d', `M${cx - 120} 344 H${cx + 120}`);
-      $('sp' + k).setAttribute('stroke', tot >= trav ? '#ef4444' : '#fbbf24');
-    });
-    $('vSag').textContent = `${S.pax ? 'com passageiro · ' : ''}${fmt(P.mt, 0)} kg`;
-    const e = S.caster / 57.2958, xi = 150 + m.trail * 0.5;
-    $('ax').setAttribute('x1', xi); $('ax').setAttribute('y1', 488); $('ax').setAttribute('x2', xi - Math.tan(e) * 96); $('ax').setAttribute('y2', 392);
-    $('gtr').setAttribute('x1', 150); $('gtr').setAttribute('x2', xi); $('gtr').setAttribute('y1', 488); $('gtr').setAttribute('y2', 488);
-    $('gTx').textContent = `caster ${S.caster}° · trail ${fmt(m.trail, 0)} mm`;
+    quadro(S, m, svg, $, i, play);
     return play;
   },
   liveText: false

@@ -5,24 +5,119 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 8 — Transmissão final</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, GEARS, PRIMARY, loadDrive, saveDrive, DRIVE_DEF, speedKmh, totalRatio, torqueNm } from './lesson.js';
 
+import { parafuso } from './desenho.js';
+
 const D0 = loadDrive();
 const dOf = S => ({ front: S.front, rear: S.rear, wheelR: S.wheelR });
-const FX = 150, RX = 560, CY = 260, KR = 3.3;                  // centros e escala (px por dente)
-function chainPath(front, rear) {
-  const r = front * KR, R = rear * KR, C = RX - FX, a = Math.asin((R - r) / C), s = Math.sin(a), c = Math.cos(a);
-  const t1 = [FX + r * s, CY - r * c], t2 = [RX + R * s, CY - R * c], b2 = [RX + R * s, CY + R * c], b1 = [FX + r * s, CY + r * c];
-  return `M${t1} L${t2} A${R} ${R} 0 1 1 ${b2} L${b1} A${r} ${r} 0 0 1 ${t1} Z`;
+
+// ——— Desenho (vista lateral esquerda, lado da corrente; a frente da moto fica à esquerda) ———
+// Escala: um passo de corrente = P px. As rodas dentadas têm raio primitivo N·P/2π, então o tamanho é proporcional aos dentes.
+// O pneu usa a mesma escala (passo de 15,875 mm, só para dar proporção; o manual não informa o passo da corrente).
+const P = 10, SC = P / 15.875, TAU = Math.PI * 2, FX = 150, CY = 250, C0 = 352;
+const ARO = 17 * 25.4 / 2 * SC;                                   // raio do aro de 17" (130/70-17)
+const f1 = v => (+v).toFixed(1), pt = (x, y) => `${f1(x)} ${f1(y)}`;
+const halo = 'paint-order:stroke;stroke:var(--k-paper);stroke-width:3.5px;stroke-linejoin:round;';
+const T1 = `style="${halo}font-size:14px"`, T3 = `style="${halo}font-size:12.5px"`;
+
+/** Geometria do conjunto: raios primitivos e a distância entre eixos ajustada (pelo esticador) para a corrente ter um número par de elos. */
+function geo(front, rear) {
+  const r = front * P / TAU, R = rear * P / TAU;
+  const L = C => { const a = Math.asin((R - r) / C); return 2 * Math.sqrt(C * C - (R - r) ** 2) + R * (Math.PI + 2 * a) + r * (Math.PI - 2 * a); };
+  const n = 2 * Math.round(L(C0) / (2 * P));
+  let lo = C0 - 40, hi = C0 + 40;
+  for (let i = 0; i < 50; i++) { const m = (lo + hi) / 2; if (L(m) < n * P) lo = m; else hi = m; }
+  const C = (lo + hi) / 2, a = Math.asin((R - r) / C), T = Math.sqrt(C * C - (R - r) ** 2);
+  return { r, R, C, a, T, n, RX: FX + C };
 }
-const toothRing = (cx, rr, teeth, id) => {
-  const circ = 2 * Math.PI * rr, d = circ / teeth;
-  return `<circle id="${id}" cx="${cx}" cy="${CY}" r="${rr + 5}" fill="none" stroke="#fbbf24" stroke-width="9" stroke-dasharray="${d / 2} ${d / 2}" style="transform-origin:${cx}px ${CY}px"/>
-    <circle cx="${cx}" cy="${CY}" r="${rr - 1}" fill="#172238" stroke="#fbbf24" stroke-width="3"/>`;
-};
+function chainPath(g) {
+  const s = Math.sin(g.a), c = Math.cos(g.a), { r, R, RX } = g;
+  return `M${pt(FX - r * s, CY - r * c)} L${pt(RX - R * s, CY - R * c)} A${f1(R)} ${f1(R)} 0 1 1 ${pt(RX - R * s, CY + R * c)} L${pt(FX - r * s, CY + r * c)} A${f1(r)} ${f1(r)} 0 0 1 ${pt(FX - r * s, CY - r * c)} Z`;
+}
+/** Perfil de roda dentada para corrente (centro na origem): vales redondos para os roletes, a partir do ângulo phi0. */
+function dentes(N, phi0) {
+  const R = N * P / TAU, rho = 0.31 * P, Rt = R + 0.34 * P, tp = TAU / N, tau = 0.11 * P / Rt, b = 78 * Math.PI / 180;
+  let d = '';
+  for (let k = 0; k < N; k++) {
+    const ph = phi0 + k * tp, ux = Math.cos(ph), uy = Math.sin(ph), cx = R * ux, cy = R * uy;
+    for (let i = -3; i <= 3; i++) { const q = i / 3 * b; d += (d ? 'L' : 'M') + pt(cx + rho * (-Math.cos(q) * ux - Math.sin(q) * uy), cy + rho * (-Math.cos(q) * uy + Math.sin(q) * ux)); }
+    for (const e of [-tau, tau]) d += 'L' + pt(Rt * Math.cos(ph + tp / 2 + e), Rt * Math.sin(ph + tp / 2 + e));
+  }
+  return d + 'Z';
+}
+const setor = (r1, r2, a1, a2) => { const p = (r, a) => pt(r * Math.cos(a), r * Math.sin(a)); return `M${p(r2, a1)} A${f1(r2)} ${f1(r2)} 0 0 1 ${p(r2, a2)} L${p(r1, a2)} A${f1(r1)} ${f1(r1)} 0 0 0 ${p(r1, a1)} Z`; };
+
+function pinhao(N, g) {
+  const R = g.r, phi0 = -Math.PI / 2 - g.a;
+  let h = '';
+  for (let k = 0; k < 16; k++) { const a = k * TAU / 16, a2 = a + TAU / 32; h += `${k ? 'L' : 'M'}${pt(6.8 * Math.cos(a), 6.8 * Math.sin(a))} L${pt(6.8 * Math.cos(a2), 6.8 * Math.sin(a2))} L${pt(5.6 * Math.cos(a2), 5.6 * Math.sin(a2))} L${pt(5.6 * Math.cos(a2 + TAU / 32), 5.6 * Math.sin(a2 + TAU / 32))}`; }
+  return `<g id="fr"><path d="${dentes(N, phi0)}" fill="url(#k-aco)" class="ink" stroke-width="1" filter="url(#k-sombra)"/>
+    <circle r="${f1(R - 0.62 * P)}" class="fino"/><circle r="${f1(Math.min(R - 0.9 * P, 11))}" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+    <path d="${h}Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+    <rect x="-13.5" y="-4.2" width="27" height="8.4" rx="4.2" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+    ${parafuso(-9, 0, 2.7)}${parafuso(9, 0, 2.7, 30)}<circle r="2" style="fill:var(--k-cav)" class="ink" stroke-width=".6"/></g>`;
+}
+function coroa(N, g) {
+  const R = g.R, d0 = Math.ceil(g.T / P) * P - g.T, phi0 = -Math.PI / 2 - g.a + d0 / R;
+  const rw1 = 38, rw2 = R - 0.31 * P - 8;
+  let jan = '', por = '';
+  for (let k = 0; k < 5; k++) {
+    const a = k * TAU / 5;
+    por += parafuso(31 * Math.cos(a), 31 * Math.sin(a), 3.8, k * 72);
+    if (rw2 - rw1 > 6) { const m = a + TAU / 10, h = Math.min(0.42, 15 / rw1); jan += `<path d="${setor(rw1, rw2, m - h, m + h)}" style="fill:var(--k-cav)" class="ink" stroke-width=".9"/>`; }
+  }
+  return `<g id="rr"><path d="${dentes(N, phi0)}" fill="url(#k-aco)" class="ink" stroke-width="1" filter="url(#k-sombra)"/>
+    <circle r="${f1(R - 0.62 * P)}" class="fino"/>${jan}
+    <circle r="24" fill="url(#k-alu)" class="ink" stroke-width="1"/><circle r="17" class="fino"/>${por}</g>`;
+}
+function roda(Rw) {
+  let sulcos = '';
+  const n = 2 * Math.round(TAU * Rw / 18);                         // sulcos da banda de rodagem, em duas fileiras alternadas
+  for (let k = 0; k < n; k++) {
+    const a = k * TAU / n, [r1, r2] = k % 2 ? [Rw - 1.2, Rw - 7] : [Rw - 5, Rw - 11], a2 = a + 0.05;
+    sulcos += `M${pt(r1 * Math.cos(a), r1 * Math.sin(a))} L${pt(r2 * Math.cos(a2), r2 * Math.sin(a2))} `;
+  }
+  let raios = '';
+  for (let k = 0; k < 6; k++) {
+    const a = k * TAU / 6 + 0.26, c = Math.cos(a), s = Math.sin(a), r1 = 26, r2 = ARO - 6, w1 = 8, w2 = 4.5;
+    const q = (r, w) => pt(r * c - w * s, r * s + w * c);
+    raios += `<path d="M${q(r1, -w1)} L${q(r2, -w2)} Q${q(r2 + 4, 0)} ${q(r2, w2)} L${q(r1, w1)} Z" fill="url(#k-alu)" class="ink" stroke-width=".9"/>`;
+  }
+  return `<path d="M${Rw} 0 A${f1(Rw)} ${f1(Rw)} 0 1 0 ${-Rw} 0 A${f1(Rw)} ${f1(Rw)} 0 1 0 ${Rw} 0 Z M${f1(ARO - 2)} 0 A${f1(ARO - 2)} ${f1(ARO - 2)} 0 1 1 ${f1(-ARO + 2)} 0 A${f1(ARO - 2)} ${f1(ARO - 2)} 0 1 1 ${f1(ARO - 2)} 0 Z"
+      fill-rule="evenodd" style="fill:#2e3136" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+    <path d="${sulcos}" fill="none" stroke="#15171a" stroke-width="2.6" stroke-linecap="round"/>
+    <circle r="${f1(ARO + (Rw - ARO) * 0.45)}" fill="none" stroke="#585d66" stroke-width="1"/>
+    <path d="M${f1(ARO + 2.5)} 0 A${f1(ARO + 2.5)} ${f1(ARO + 2.5)} 0 1 0 ${f1(-ARO - 2.5)} 0 A${f1(ARO + 2.5)} ${f1(ARO + 2.5)} 0 1 0 ${f1(ARO + 2.5)} 0 Z M${f1(ARO - 8)} 0 A${f1(ARO - 8)} ${f1(ARO - 8)} 0 1 1 ${f1(-ARO + 8)} 0 A${f1(ARO - 8)} ${f1(ARO - 8)} 0 1 1 ${f1(ARO - 8)} 0 Z"
+      fill-rule="evenodd" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+    <circle r="${f1(ARO - 3)}" class="fino"/>${raios}<circle r="30" fill="url(#k-alu-v)" class="ink" stroke-width="1"/>`;
+}
+/** Balança (em traço-ponto, por fora da coroa), articulação e esticador com o eixo da roda. */
+function balanca(RX) {
+  const px = FX + 48, py = CY + 2, x = RX;
+  let rosca = ''; for (let k = x + 22; k < x + 46; k += 2.4) rosca += `M${f1(k)} ${CY - 2.6} L${f1(k + 1.2)} ${CY + 2.6} `;
+  return `<path d="M${px} ${CY - 15} L${f1(x + 36)} ${CY - 11} Q${f1(x + 44)} ${CY - 11} ${f1(x + 44)} ${CY - 3} L${f1(x + 44)} ${CY + 3} Q${f1(x + 44)} ${CY + 11} ${f1(x + 36)} ${CY + 11} L${px} ${CY + 19} A17 17 0 0 1 ${px} ${CY - 15} Z"
+      fill="none" class="ink" stroke-width="1.1" stroke-dasharray="12 3 2 3"/>
+    <rect x="${f1(x - 9)}" y="${CY - 4}" width="38" height="8" rx="4" class="oculto"/>
+    <circle cx="${px}" cy="${py}" r="9" fill="url(#k-aco)" class="ink" stroke-width=".9"/>${parafuso(px, py, 6)}
+    <rect x="${f1(x + 19)}" y="${CY - 2.6}" width="31" height="5.2" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/><path d="${rosca}" class="fino"/>
+    <rect x="${f1(x + 39)}" y="${CY - 9}" width="5" height="18" rx="1" fill="url(#k-alu)" class="ink" stroke-width=".9"/>
+    <rect x="${f1(x + 47)}" y="${CY - 5}" width="5" height="10" rx="1" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+    <rect x="${f1(x - 12)}" y="${CY - 10}" width="32" height="20" rx="4" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+    <circle cx="${f1(x)}" cy="${CY}" r="10.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/>${parafuso(x, CY, 7.5)}`;
+}
+const guia = (id, ext = '') => `<g id="${id}" ${ext}><path class="gh" fill="none" style="stroke:var(--k-paper)" stroke-width="3.2" stroke-linecap="round"/><path class="gl" fill="none" style="stroke:var(--k-ink)" stroke-width=".9"/><circle class="gp" r="2.2" style="fill:var(--k-ink)"/></g>`;
+function setGuia(svg, id, x1, y1, x2, y2) {
+  const g = svg.querySelector('#' + id); if (!g) return;
+  const d = `M${pt(x1, y1)} L${pt(x2, y2)}`;
+  g.querySelector('.gh').setAttribute('d', d); g.querySelector('.gl').setAttribute('d', d);
+  g.querySelector('.gp').setAttribute('cx', f1(x2)); g.querySelector('.gp').setAttribute('cy', f1(y2));
+}
+let G = geo(D0.front, D0.rear);
 
 function model(S) {
   const d = dOf(S), g = S.gear, fin = S.rear / S.front, tot = totalRatio(g, d), tq = torqueNm(S.rpm);
@@ -31,9 +126,9 @@ function model(S) {
   return { d, fin, tot, wheelRpm, v, tq, tw, force: tw / d.wheelR, vmax: speedKmh(10500, g, d), v9: speedKmh(9000, g, d), v6: speedKmh(10500, 6, d), v1: speedKmh(10500, 1, d), def: DRIVE_DEF.rear / DRIVE_DEF.front };
 }
 
-let rot = 0, cOff = 0;
+let cOff = 0;
 mountLesson({
-  num: 8, title: 'Transmissão final', prev: '07-embreagem-e-cambio.html', next: '09-configuracoes-de-cilindros.html',
+  num: 8, title: 'Transmissão final', prev: '07-embreagem-e-cambio.html', next: '09-configuracoes-de-cilindros.html', kit: true,
   aria: 'Pinhão, corrente e coroa em escala proporcional ao número de dentes',
   inputs: [
     { id: 'front', label: 'Dentes do pinhão', min: 11, max: 20, step: 1, val: D0.front, unit: 'dentes' },
@@ -46,15 +141,33 @@ mountLesson({
     { label: 'Curta (14/45)', set: { front: 14, rear: 45 } },
     { label: 'Longa (15/40)', set: { front: 15, rear: 40 } }
   ],
-  scene: () => `
-    <path id="chn" d="${chainPath(14, 40)}" fill="none" stroke="#3b4a68" stroke-width="9" stroke-linejoin="round"/>
-    <path id="chn2" d="${chainPath(14, 40)}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round"/>
-    <g data-part="rear"><g id="rg"></g><text class="t1" id="rl" x="${RX - 40}" y="${CY - 10}">Coroa</text></g>
-    <g data-part="front"><g id="fg"></g><text class="t1" id="fl" x="${FX - 50}" y="${CY + 90}">Pinhão</text></g>
-    <g data-part="chain"><text class="t1" x="300" y="130">Corrente (anel de vedação, O-ring)</text></g>
-    <g data-part="wheel"><text class="t1" x="${RX - 70}" y="${CY + 4}" style="display:none"></text><circle cx="${RX}" cy="${CY}" r="14" fill="#0b1322" stroke="#93a3bd" stroke-width="3"/><text class="t3" x="${RX - 30}" y="${CY + 30}">eixo da roda</text></g>
-    <g data-part="gbx"><rect x="${FX - 20}" y="${CY - 20}" width="40" height="40" rx="6" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3" opacity=".6"/><text class="t3" x="${FX - 40}" y="${CY - 30}">eixo do câmbio</text></g>
-    <text class="t2" id="vR" x="40" y="480">—</text>`,
+  scene: () => {
+    const cad = (id, est) => `<path id="${id}" class="cad" d="${chainPath(G)}" fill="none" stroke-linejoin="round" ${est}/>`;
+    return `
+    <g data-part="wheel"><g class="atR" transform="translate(${f1(G.RX)} ${CY})"><g id="wh"></g></g><g id="chao"></g></g>
+    <g data-part="gbx">
+      <path d="M22 140 L150 140 Q212 140 214 200 L214 300 Q212 372 146 372 L22 372 L30 345 L16 318 L30 291 L16 264 L30 237 L16 210 L30 183 L16 156 Z" fill="url(#k-alu-v)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
+      <path d="M22 160 L140 160 Q196 160 197 205 M22 352 L138 352 Q196 352 197 300" class="fino"/>
+      <circle cx="${FX}" cy="${CY}" r="46" style="fill:var(--k-cav)" class="ink" stroke-width="1.1"/>
+      <circle cx="${FX}" cy="${CY}" r="14" class="oculto"/>
+      ${parafuso(44, 172, 4.5)}${parafuso(184, 178, 4.5, 15)}${parafuso(44, 340, 4.5, 10)}${parafuso(184, 334, 4.5, 20)}${parafuso(FX - 58, CY, 3.6)}
+      <text class="mut" x="38" y="208" style="stroke:none">motor</text>
+      <text class="t3" x="24" y="122" ${T3}>eixo de saída do câmbio</text>${guia('lg')}</g>
+    <g data-part="rear"><g class="atR" transform="translate(${f1(G.RX)} ${CY})"><g id="rg"></g></g>
+      ${guia('lr')}<text class="t1" id="rl" x="240" y="34" ${T1}>Coroa</text></g>
+    <g data-part="wheel"><g id="bal"></g><text class="mut" x="226" y="${CY + 4}">balança</text>
+      <text class="t3" x="744" y="30" text-anchor="end" ${T3}>eixo da roda e esticador</text>${guia('lw')}
+      <g id="cw"></g><text class="t3" id="wl" text-anchor="middle" ${T3}>roda traseira · pneu 130/70-17</text></g>
+    <g data-part="front"><g transform="translate(${FX} ${CY})"><g id="fg"></g></g>${guia('lf')}<text class="t1" id="fl" x="24" y="402" ${T1}>Pinhão</text></g>
+    <g data-part="chain">
+      ${cad('chn', 'style="stroke:var(--k-ink)" stroke-width="8.6"')}${cad('chn3', 'stroke="#6b7280" stroke-width="6.8"')}
+      ${cad('chn4', `style="stroke:var(--k-ink)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${P - 4} ${P + 4}"`)}
+      ${cad('chn5', `stroke="#c9ced5" stroke-width="8.2" stroke-linecap="round" stroke-dasharray="${P - 4} ${P + 4}"`)}
+      ${cad('chn2', `stroke="#3a3f46" stroke-width="4.6" stroke-linecap="round" stroke-dasharray="0.01 ${P - 0.01}"`)}
+      ${cad('chn6', `stroke="#e5e7eb" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.01 ${P - 0.01}"`)}
+      <text class="t1" x="226" y="78" ${T1}>Corrente</text><text class="t3" x="226" y="94" ${T3}>anel de vedação (O-ring)</text>${guia('lc')}</g>
+    <text class="t2" id="vR" x="24" y="494" style="font-size:13px">—</text>`;
+  },
   focus: [['front', 'chain', 'rear', 'wheel'], ['front', 'rear'], ['front', 'rear'], ['front', 'rear', 'wheel'], ['chain', 'front', 'rear']],
   parts: {
     front: { name: 'Pinhão (engrenagem pequena)', desc: (S) => `Fica na ponta do eixo secundário do câmbio. Aqui tem ${S.front} dentes. Dá voltas rápidas e puxa a corrente. Trocar o pinhão por um com um dente a mais deixa a moto "mais longa" (maior velocidade, menos retomada).` },
@@ -137,17 +250,35 @@ mountLesson({
   notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m, 6 marchas.<br><b>Do manual de serviço:</b> relação primária 3,273, marchas 2,833 a 0,917 e relação final 40/14 na versão FI ABS (outras versões do mesmo modelo trazem 39/14 e 39/15; confira a da sua moto). Pneu traseiro 130/70-17 (raio de rolagem ≈ 0,307 m, calculado pela medida nominal).<br><b>Estimativas:</b> eficiência de 90%. O manual não informa o passo da corrente.',
   after: (S) => saveDrive(dOf(S)),
   frame: (S, M, dts, svg, $) => {
-    if (!svg.dataset.k || svg.dataset.k !== `${S.front}-${S.rear}`) {
-      svg.dataset.k = `${S.front}-${S.rear}`;
-      const p = chainPath(S.front, S.rear); $('chn').setAttribute('d', p); $('chn2').setAttribute('d', p);
-      $('fg').innerHTML = toothRing(FX, S.front * KR, S.front, 'fr'); $('rg').innerHTML = toothRing(RX, S.rear * KR, S.rear, 'rr');
-      $('fl').setAttribute('x', FX - 24); $('fl').setAttribute('y', CY + S.front * KR + 26); $('rl').setAttribute('x', RX - 24); $('rl').setAttribute('y', CY - S.rear * KR - 12);
+    const k = `${S.front}-${S.rear}-${S.wheelR}`;
+    if (svg.dataset.k !== k) {
+      svg.dataset.k = k; G = geo(S.front, S.rear);
+      const Rw = S.wheelR * 1000 * SC, RX = G.RX, chao = CY + Rw, p = chainPath(G);
+      svg.querySelectorAll('.cad').forEach(e => e.setAttribute('d', p));
+      svg.querySelectorAll('.atR').forEach(e => e.setAttribute('transform', `translate(${f1(RX)} ${CY})`));
+      $('fg').innerHTML = pinhao(S.front, G); $('rg').innerHTML = coroa(S.rear, G); $('wh').innerHTML = roda(Rw); $('bal').innerHTML = balanca(RX);
+      $('chao').innerHTML = `<rect x="${f1(RX - Rw - 30)}" y="${f1(chao)}" width="${f1(2 * Rw + 60)}" height="7" fill="url(#k-corte)"/><line x1="${f1(RX - Rw - 30)}" x2="${f1(RX + Rw + 30)}" y1="${f1(chao)}" y2="${f1(chao)}" class="ink" stroke-width="1.2"/>`;
+      // cota do raio do pneu (do eixo ao chão), à direita da roda
+      const xc = Math.min(RX + Rw + 16, 748), aperto = chao + 24 > 503, yt = aperto ? chao - 7 : chao + 24;   // pneu muito grande: textos acima do chão
+      $('cw').innerHTML = `<line x1="${f1(RX + Rw + 4)}" x2="${f1(xc + 6)}" y1="${CY}" y2="${CY}" class="fino" stroke-dasharray="5 3"/>
+        <line x1="${f1(xc)}" x2="${f1(xc)}" y1="${CY}" y2="${f1(chao)}" class="fino" marker-start="url(#k-seta)" marker-end="url(#k-seta)"/>
+        <text class="cota" x="${f1(aperto ? xc - 5 : Math.min(xc + 6, 752))}" y="${f1(yt)}" text-anchor="end">r ${fmt(S.wheelR, 3)} m</text>`;
+      $('wl').setAttribute('x', f1(aperto ? RX - Rw * 0.62 : RX - 40)); $('wl').setAttribute('y', f1(aperto ? chao - 30 : yt)); $('wl').setAttribute('text-anchor', aperto ? 'end' : 'middle');
+      const ang = 1.25 * Math.PI;                                    // pontas das linhas-guia
+      setGuia(svg, 'lr', 300, 40, RX + (G.R + 2) * Math.cos(ang), CY + (G.R + 2) * Math.sin(ang));
+      setGuia(svg, 'lf', 70, 388, FX - 0.5 * (G.r + 3), CY + 0.87 * (G.r + 3));
+      const xs = 300, ys = CY - G.r * Math.cos(G.a) - (xs - FX + G.r * Math.sin(G.a)) * Math.tan(G.a);
+      setGuia(svg, 'lc', 262, 100, xs, ys);
+      setGuia(svg, 'lg', 70, 127, FX - 3, CY - 3);
+      setGuia(svg, 'lw', 690, 36, RX + 8, CY - 8);
       $('fl').textContent = `Pinhão · ${S.front}T`; $('rl').textContent = `Coroa · ${S.rear}T`;
     }
-    rot += dts * S.rpm / 25 / (PRIMARY * GEARS[S.gear - 1]) * 360 / 60;      // graus (visual)
-    const fr = $('fr'), rr = $('rr');
-    if (fr) { fr.style.transform = `rotate(${rot}deg)`; rr.style.transform = `rotate(${rot / M.fin}deg)`; }
-    cOff -= dts * (S.rpm / (PRIMARY * GEARS[S.gear - 1])) / 40; $('chn2').setAttribute('stroke-dashoffset', cOff);
+    // corrente anda para trás no ramo de cima (puxada pelo pinhão); pinhão, coroa e roda giram no sentido anti-horário (moto indo para a esquerda)
+    const wf = S.rpm / 25 / (PRIMARY * GEARS[S.gear - 1]) * TAU / 60;   // rad/s do pinhão (visual, 25× mais lento)
+    cOff += dts * wf * G.r;
+    const fr = $('fr'), rr = $('rr'), wh = $('wh'), deg = 180 / Math.PI;
+    if (fr) { fr.setAttribute('transform', `rotate(${f1(-cOff / G.r * deg)})`); rr.setAttribute('transform', `rotate(${f1(-cOff / G.R * deg)})`); wh.setAttribute('transform', `rotate(${f1(-cOff / G.R * deg)})`); }
+    svg.querySelectorAll('.cad').forEach(e => e.setAttribute('stroke-dashoffset', f1((e.id === 'chn4' || e.id === 'chn5' ? P - 2 : 0) + cOff % (2 * P))));
     $('vR').textContent = `${fmt(M.v, 0)} km/h · roda ${fmt(M.wheelRpm, 0)} rpm`;
     return false;
   }

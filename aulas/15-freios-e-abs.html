@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Aula 15 — Freios e ABS</title>
   <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
 </head>
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { corte, parafuso, cota } from './desenho.js';
 
 // ---- Do manual (NS200 FI ABS): discos de 300 mm (diant.) e 230 mm (tras.) na versão com ABS (as fichas mais antigas, sem ABS, citam 280 mm na frente); fluido DOT 3 ou DOT 4, troca a cada 20.000 km ou 2 anos;
 // pastilha nova de 9,35 mm (diant.) e 9,0 mm (tras.), limite de serviço 4–4,5 mm (manual de serviço da versão USD com ABS; o manual antigo da BR200 citava 6,35/6,0 mm e 1 mm); luz de freio acende com a alavanca e após ~11,5 mm de pedal;
@@ -39,12 +41,218 @@ function model(S) {
   return { mu, aDem, aMax, a, lock, abs, frontDrive, pCal, braking, stop, react, total: stop + react, fell: frontDrive && vk > 15 };
 }
 
-const PATHS = { fl: { pts: [[190, 160], [190, 232], [250, 232], [250, 330]], n: 8 }, out: { pts: [[300, 232], [340, 232], [340, 190]], n: 3 } };
+// ---- Desenho da cena (estilo prancha, kit desenho.js). Coordenadas no viewBox 760 × 510.
+// fl: fluido do cilindro mestre, pela unidade ABS (válvula IN), até a pinça. out: alívio pela válvula OUT, acumulador e bomba de volta.
+const PATHS = {
+  fl: { pts: [[232, 100], [244, 100], [244, 244], [444, 244], [494, 244], [494, 314]], n: 9 },
+  out: { pts: [[444, 244], [372, 244], [372, 282], [424, 282], [424, 290], [400, 290], [400, 306], [290, 306], [290, 244]], n: 5 }
+};
 const ph = {};
 let wheelA = 0, absT = 0;
+const DC = [605, 368], DR = 100;                    // disco na vista de frente: centro e raio (Ø 300 mm)
+const SX = 640, KP = 3, PLATE = 9, T0 = PAD0 * KP;  // corte A-A: eixo do disco, px por mm da pastilha, placa (desenho)
+const MP0 = 112;                                    // pistão do cilindro mestre em repouso (x)
+const f1 = v => v.toFixed(1);
+const ang = (a, r, c = DC) => [c[0] + r * Math.cos(a * Math.PI / 180), c[1] + r * Math.sin(a * Math.PI / 180)];
+function molaH(x1, x2, y, r, n) {                   // mola vista de lado, na horizontal
+  const s = (x2 - x1) / n; let d = `M${f1(x1)} ${y}`;
+  for (let i = 0; i < n; i++) d += ` L${f1(x1 + s * (i + 0.25))} ${y - r} L${f1(x1 + s * (i + 0.75))} ${y + r}`;
+  return d + ` L${f1(x2)} ${y}`;
+}
+const canal = (d, w = 7) => `<path d="${d}" fill="none" class="ink" stroke-width="${w + 2.4}"/><path d="${d}" fill="none" style="stroke:var(--k-oil)" stroke-width="${w}" stroke-linejoin="round"/>`;
+const mangueira = d => `<path d="${d}" fill="none" class="ink" stroke-width="9" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#2b2b2b" stroke-width="6" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#6b6b6b" stroke-width="1" stroke-dasharray="3 4" stroke-linejoin="round"/>`;
+const fio = d => `<path d="${d}" fill="none" class="ink" stroke-width="3.4" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#7c5cc4" stroke-width="1.8" stroke-linejoin="round"/>`;
+const setor = (a1, a2, r1, r2) => { const [x1, y1] = ang(a1, r2), [x2, y2] = ang(a2, r2), [x3, y3] = ang(a2, r1), [x4, y4] = ang(a1, r1);
+  return `M${f1(x1)} ${f1(y1)} A${r2} ${r2} 0 0 1 ${f1(x2)} ${f1(y2)} L${f1(x3)} ${f1(y3)} A${r1} ${r1} 0 0 0 ${f1(x4)} ${f1(y4)} Z`; };
+
+function cenaManete() {
+  // guidão (tubo de aço) com manopla; o desenho para numa linha de quebra
+  const gom = Array.from({ length: 9 }, (_, i) => `<line x1="${22 + i * 8}" y1="125" x2="${22 + i * 8}" y2="145" stroke="#555" stroke-width="1"/>`).join('');
+  return `
+  <g data-part="lever">
+    <rect x="86" y="128" width="150" height="14" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+    <path d="M236 126 l-3 5 l4 4 l-3 5 l3 4" class="fino" style="fill:var(--k-paper)"/>
+    <rect x="14" y="123" width="76" height="24" rx="5" fill="url(#k-borr)" class="ink" stroke-width="1.1"/>${gom}
+    <rect x="10" y="125" width="7" height="20" rx="2" fill="url(#k-aco-v)" class="ink" stroke-width=".9"/>
+    <g id="lvr" style="transform-origin:98px 80px">
+      <rect x="95" y="78" width="8" height="25" rx="3" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <polygon points="99.5,84.8 27.2,105.8 24.8,98.2 96.5,75.2" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+      <circle cx="26" cy="102" r="5.5" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+      ${parafuso(98, 80, 5.5)}
+    </g>
+    <text class="t1" x="20" y="50">Manete do freio</text>
+  </g>`;
+}
+
+function cenaMestre() {
+  return `
+  <g data-part="master">
+    <!-- abraçadeira no guidão -->
+    <path d="M166 116 H208 V154 Q208 158 204 158 H170 Q166 158 166 154 Z" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+    <line x1="166" y1="135" x2="208" y2="135" class="fino"/>
+    <rect x="170" y="150" width="8" height="10" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="196" y="150" width="8" height="10" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".8"/>
+    <!-- corpo em corte, com orelha do pivô da manete -->
+    ${corte('M104 82 H222 V118 H104 Z M86 70 Q86 62 96 62 H104 V96 H92 Q86 96 86 88 Z')}
+    <!-- reservatório em corte: tampa, diafragma e fluido -->
+    ${corte('M120 44 H168 V82 H120 Z')}
+    <rect x="124" y="50" width="40" height="32" class="cav"/>
+    <rect x="124" y="63" width="40" height="19" fill="url(#k-oleo)"/>
+    <path d="M124 54 q5 5 10 0 t10 0 t10 0 t10 0" fill="none" stroke="#333" stroke-width="3"/>
+    <rect x="116" y="38" width="56" height="8" rx="2" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+    <circle cx="124" cy="42" r="2.2" class="fino" fill="url(#k-aco)"/><circle cx="164" cy="42" r="2.2" class="fino" fill="url(#k-aco)"/>
+    <line x1="160" y1="74" x2="168" y2="74" class="fino"/><text class="mut" x="128" y="78" style="font-size:8px">MIN</text>
+    <!-- furos de compensação -->
+    <rect x="136" y="82" width="4" height="8" fill="url(#k-oleo)"/><rect x="149" y="82" width="2" height="8" fill="url(#k-oleo)"/>
+    <!-- cilindro (furo), fluido à frente do pistão, mola de retorno -->
+    <rect x="106" y="90" width="112" height="20" class="cav"/>
+    <rect id="mfl" x="142" y="90" width="76" height="20" fill="url(#k-oleo)"/>
+    <path d="M106 90 H218 V110 H106" fill="none" class="ink" stroke-width="1"/>
+    <path id="msp1" d="" fill="none" class="ink" stroke-width="3.2"/><path id="msp2" d="" fill="none" stroke="#c9ced5" stroke-width="1.6"/>
+    <rect id="prod" x="100" y="98" width="12" height="4" fill="url(#k-aco-v)" class="ink" stroke-width=".7"/>
+    <g id="mpis">
+      <rect x="${MP0}" y="91" width="30" height="18" rx="2" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>
+      <rect x="${MP0 + 1}" y="90" width="4" height="20" fill="url(#k-borr)"/><rect x="${MP0 + 25}" y="90" width="4" height="20" fill="url(#k-borr)"/>
+    </g>
+    <!-- saída: parafuso banjo -->
+    <rect x="218" y="92" width="14" height="16" rx="2" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <line x1="221" y1="92" x2="221" y2="108" class="fino"/><line x1="229" y1="92" x2="229" y2="108" class="fino"/>
+    <text class="t1" x="178" y="54">Cilindro mestre</text><text class="t3" x="178" y="68">e reservatório</text>
+  </g>`;
+}
+
+function cenaABS() {
+  const valv = (x, y, id) => `<circle cx="${x}" cy="${y}" r="15" fill="url(#k-latao)" class="ink" stroke-width="1.1"/>
+    <circle cx="${x}" cy="${y}" r="12" fill="none" stroke="#6b4a10" stroke-width=".7" stroke-dasharray="1.5 1.5"/>
+    <circle cx="${x}" cy="${y}" r="9" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <circle id="${id}" cx="${x}" cy="${y}" r="5.5" class="ink" stroke-width="1.2" style="fill:#22c55e"/>`;
+  return `
+  <g data-part="hyd">
+    <rect x="274" y="196" width="166" height="20" rx="3" fill="url(#k-ferro-v)" class="ink" stroke-width="1"/>
+    <text x="282" y="210" style="fill:#e5e7eb;font-size:10px">ECU</text>
+    ${Array.from({ length: 7 }, (_, i) => `<line x1="${330 + i * 14}" y1="199" x2="${330 + i * 14}" y2="213" stroke="#9aa1ab" stroke-width=".8"/>`).join('')}
+    ${corte('M262 214 H444 V322 H262 Z')}
+    ${canal('M262 244 H444')}
+    ${canal('M372 244 V282 H424')}
+    ${canal('M424 290 H400 V306 H290 V244', 5)}
+    <!-- acumulador: pistão e mola -->
+    <rect x="416" y="282" width="16" height="34" class="cav"/><rect x="416" y="282" width="16" height="10" fill="url(#k-oleo)"/>
+    <path d="M416 282 V316 H432 V282" fill="none" class="ink" stroke-width="1"/>
+    <rect x="417" y="292" width="14" height="6" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+    <path d="M424 298 L419 300 L429 303 L419 306 L429 309 L419 312 L424 315" fill="none" class="ink" stroke-width="1.6"/>
+    <!-- bomba de retorno e motor elétrico -->
+    <rect x="312" y="300" width="12" height="22" class="cav"/><rect x="313" y="304" width="10" height="20" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+    <rect x="298" y="322" width="40" height="30" rx="4" fill="url(#k-aco-v)" class="ink" stroke-width="1.1"/>
+    <circle cx="318" cy="330" r="5" fill="url(#k-ferro)" class="ink" stroke-width=".8"/><circle cx="320" cy="328" r="1.6" class="ink" fill="none" stroke-width=".8"/>
+    <text class="mut" x="294" y="345" text-anchor="end">motor</text>
+    <!-- válvulas solenoides vistas pelo eixo da bobina -->
+    ${valv(318, 244, 'vin')}${valv(372, 282, 'vout')}
+    <text class="mut" x="318" y="232" text-anchor="middle" style="font-weight:700">IN</text>
+    <text class="mut" x="352" y="302" text-anchor="middle" style="font-weight:700">OUT</text>
+    <!-- conector -->
+    <rect x="340" y="322" width="32" height="12" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
+    <text class="t1" x="262" y="174">Unidade hidráulica ABS</text>
+    <text class="t3" x="262" y="188">bomba, válvulas e ECU · sob o tanque</text>
+  </g>`;
+}
+
+function cenaDisco() {
+  const furos = Array.from({ length: 24 }, (_, i) => { const [x, y] = ang(i * 15 + 4, i % 2 ? 77 : 89); return `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.2" class="cav ink" stroke-width=".8"/>`; }).join('');
+  const janelas = Array.from({ length: 6 }, (_, i) => `<path d="${setor(i * 60 + 12, i * 60 + 48, 44, 59)}" class="cav ink" stroke-width="1"/>`).join('');
+  const parafs = Array.from({ length: 6 }, (_, i) => { const [x, y] = ang(i * 60, 37); return parafuso(+f1(x), +f1(y), 4, i * 60); }).join('');
+  const dentes = Array.from({ length: 20 }, (_, i) => `<rect x="${DC[0] - 1.8}" y="${DC[1] - 28}" width="3.6" height="8" class="cav ink" stroke-width=".6" transform="rotate(${i * 18} ${DC[0]} ${DC[1]})"/>`).join('');
+  return `
+  <g data-part="disc">
+    <g id="whl" filter="url(#k-sombra)">
+      <circle cx="${DC[0]}" cy="${DC[1]}" r="${DR}" fill="url(#k-aco)" class="ink" stroke-width="1.4"/>
+      <circle cx="${DC[0]}" cy="${DC[1]}" r="66" class="fino"/>
+      ${furos}${janelas}${parafs}
+      <circle cx="${DC[0]}" cy="${DC[1]}" r="30" fill="url(#k-aco-v)" class="ink" stroke-width="1"/>${dentes}
+      <circle cx="${DC[0]}" cy="${DC[1]}" r="16" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+      ${parafuso(DC[0], DC[1], 8)}
+    </g>
+    ${cota(DC[0] - DR, 490, DC[0] + DR, 490, 'Ø 300 mm', -6)}
+    <line x1="${DC[0] - DR}" y1="${DC[1] + 8}" x2="${DC[0] - DR}" y2="496" class="fino" stroke-dasharray="2 2"/><line x1="${DC[0] + DR}" y1="${DC[1]}" x2="${DC[0] + DR}" y2="496" class="fino" stroke-dasharray="2 2"/>
+    <text class="t1" x="${DC[0] - DR - 8}" y="494" text-anchor="end">Disco dianteiro</text>
+    <!-- disco no corte A-A -->
+    ${corte(`M${SX - 6} 78 H${SX + 6} V184 q-3 4 -6 0 t-6 0 Z`, 'url(#k-aco)', 'url(#k-corte-f)')}
+    <text class="mut" x="${SX + 10}" y="196">disco</text>
+  </g>`;
+}
+
+function cenaPinca() {
+  const g0 = 3;   // folga das pastilhas em repouso (desenho)
+  return `
+  <defs><pattern id="atr" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#8a6a4a"/><circle cx="1" cy="1" r=".7" fill="#4e3a28"/><circle cx="3" cy="2.8" r=".6" fill="#c2a07a"/></pattern></defs>
+  <g data-part="caliper">
+    <!-- vista de frente, sobre o disco -->
+    <path id="cal" d="M486 326 Q476 368 486 410 Q490 424 506 422 L524 418 Q542 368 524 318 L506 314 Q490 312 486 326 Z" fill="url(#k-alu)" class="ink" stroke-width="1.3" filter="url(#k-sombra)"/>
+    <path d="M500 330 Q494 368 500 406" class="oculto"/><path d="M520 330 Q528 368 520 406" class="oculto"/>
+    ${parafuso(512, 330, 4.5)}${parafuso(512, 406, 4.5)}
+    <rect x="488" y="310" width="12" height="8" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+    <!-- linha do corte A-A -->
+    <line x1="468" y1="368" x2="556" y2="368" class="fino" stroke-dasharray="10 3 2 3"/>
+    <line x1="468" y1="368" x2="468" y2="352" class="fino" marker-end="url(#k-seta)"/><line x1="556" y1="368" x2="556" y2="352" class="fino" marker-end="url(#k-seta)"/>
+    <text class="mut" x="462" y="364" text-anchor="end">A</text><text class="mut" x="561" y="364">A</text>
+    <text class="t1 halo" x="472" y="440" text-anchor="end">Pinça + pastilhas</text>
+    <!-- detalhe: corte A-A -->
+    <g id="calb">
+      ${corte('M520 40 H714 V182 H674 V72 H590 V182 H520 Z')}
+      <rect x="530" y="90" width="60" height="74" class="cav"/><path d="M590 90 H530 V164 H590" fill="none" class="ink" stroke-width="1"/>
+      <rect x="552" y="40" width="4" height="50" fill="url(#k-oleo)"/>
+      <rect id="fluL" x="530" y="90" width="16" height="74" fill="url(#k-oleo)"/>
+      <rect x="576" y="86" width="6" height="4" fill="url(#k-borr)"/><rect x="576" y="164" width="6" height="4" fill="url(#k-borr)"/>
+      <rect x="532" y="30" width="10" height="10" rx="1.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+      <text class="mut" x="524" y="196">pistão</text>
+    </g>
+    <g id="pistL">
+      <rect x="546" y="92" width="60" height="70" rx="2" fill="url(#k-aco-v)" class="ink" stroke-width="1.1"/>
+      <path d="M606 102 H586 V152 H606" class="cav ink" stroke-width="1"/>
+    </g>
+    <rect id="padLp" x="${SX - 6 - g0 - T0}" y="80" width="${PLATE}" height="94" rx="1" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <rect id="padr" x="${SX - 6 - g0 - T0 + PLATE}" y="84" width="${T0 - PLATE}" height="86" fill="url(#atr)" class="ink" stroke-width="1"/>
+    <rect id="padRf" x="${SX + 6 + g0}" y="84" width="${T0 - PLATE}" height="86" fill="url(#atr)" class="ink" stroke-width="1"/>
+    <rect id="padRp" x="${SX + 6 + g0 + T0 - PLATE}" y="80" width="${PLATE}" height="94" rx="1" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+    <line id="padLim" x1="0" y1="80" x2="0" y2="212" class="fino" stroke-dasharray="3 2" style="stroke:var(--bad)"/>
+    <text id="padLimT" class="mut" x="0" y="222" text-anchor="middle">lim. 4,5</text>
+    <line id="padE1" y1="176" y2="198" class="fino"/><line id="padE2" y1="176" y2="198" class="fino"/>
+    <line id="padC" y1="192" y2="192" class="fino" marker-start="url(#k-seta)" marker-end="url(#k-seta)"/>
+    <text class="cota" id="vPad" x="0" y="207" text-anchor="middle">—</text>
+  </g>`;
+}
+
+function cenaSensor() {
+  const [hx, hy] = ang(135, 24);
+  return `
+  <g data-part="sensor">
+    ${fio(`M545.6 427.4 L520 453 H362 V334`)}
+    <g transform="translate(${f1(hx)} ${f1(hy)}) rotate(135)">
+      <rect x="0" y="-6" width="30" height="12" rx="2" fill="url(#k-ferro-v)" class="ink" stroke-width="1"/>
+      <rect x="-2" y="-4" width="4" height="8" fill="url(#k-latao)" class="ink" stroke-width=".7"/>
+      <path d="M30 -10 H44 Q48 -10 48 -6 V6 Q48 10 44 10 H30 Z" fill="url(#k-alu)" class="ink" stroke-width="1"/>
+      <circle cx="40" cy="0" r="3" fill="url(#k-aco)" class="ink" stroke-width=".7"/>
+      <rect x="48" y="-3" width="12" height="6" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
+    </g>
+    <line x1="${f1(ang(-50, 26)[0])}" y1="${f1(ang(-50, 26)[1])}" x2="700" y2="262" class="fino"/><circle cx="${f1(ang(-50, 26)[0])}" cy="${f1(ang(-50, 26)[1])}" r="2" style="fill:var(--k-ink)"/>
+    <text class="t3 halo" x="748" y="258" text-anchor="end">anel dentado</text>
+    <text class="t1" x="372" y="474">Sensor de roda (Hall)</text>
+  </g>`;
+}
+
+function cenaPainel() {
+  return `
+  <rect x="20" y="300" width="236" height="44" rx="8" style="fill:var(--k-cav)" class="ink" stroke-width="1.1"/>
+  <text class="t3" x="20" y="292">Painel</text>
+  ${fio('M348 334 V364 H126 V344')}
+  <g data-part="lamp">
+    <circle id="lamp" cx="44" cy="322" r="14" class="ink" stroke-width="1.4" style="fill:#7c7364"/>
+    <path d="M33 314 q-4 8 0 16 M55 314 q4 8 0 16" fill="none" stroke="#2b2416" stroke-width="1.4"/>
+    <text x="44" y="325.5" text-anchor="middle" style="fill:#2b2416;font:800 8px system-ui">ABS</text>
+  </g>
+  <g data-part="bike"><text class="t2" id="vInfo" x="66" y="326" style="font-size:10.5px">—</text></g>`;
+}
 
 mountLesson({
-  num: 15, title: 'Freios e ABS', prev: '14-escape.html', next: '16-suspensao.html',
+  num: 15, title: 'Freios e ABS', kit: true, prev: '14-escape.html', next: '16-suspensao.html',
   aria: 'Freio dianteiro hidráulico com ABS: manete, cilindro mestre, unidade hidráulica, pinça, disco e sensor de roda',
   state: { v: 60, run: false, d: 0, tT: 0, hist: [], msg: '', lock: false },
   inputs: [
@@ -68,22 +276,14 @@ mountLesson({
     { label: '↺ Reiniciar', run: (S) => { S.run = false; S.v = S.v0; S.d = 0; S.tT = 0; S.hist = []; S.msg = ''; } }
   ],
   scene: () => `
-    <g data-part="lever"><rect x="60" y="100" width="130" height="16" rx="8" fill="#172238" stroke="#fbbf24" stroke-width="2.5" id="lvr" style="transform-origin:60px 108px"/><text class="t1" x="60" y="90">Manete do freio</text></g>
-    <g data-part="master"><rect x="150" y="130" width="90" height="34" rx="8" fill="#101a2e" stroke="#38bdf8" stroke-width="2.5"/><rect id="mpis" x="156" y="140" width="30" height="14" rx="3" fill="#38bdf8" opacity=".5"/><text class="t1" x="150" y="122">Cilindro mestre + reservatório</text></g>
-    <g data-part="hyd"><rect x="260" y="190" width="100" height="84" rx="10" fill="#101a2e" stroke="#4ade80" stroke-width="2.5"/>
-      <text class="t1" x="262" y="182">Unidade hidráulica ABS</text>
-      <circle id="vin" cx="285" cy="232" r="11" fill="#4ade80" stroke="#0b1220" stroke-width="2"/><text class="t3" x="272" y="258">IN</text>
-      <circle id="vout" cx="330" cy="232" r="11" fill="#3a1414" stroke="#0b1220" stroke-width="2"/><text class="t3" x="311" y="258">OUT</text><text class="t3" x="268" y="206">bomba + ECU (sob o tanque)</text></g>
-    <g data-part="line"><path d="M190 160 V232 H250 V330" stroke="#3b4a68" stroke-width="7" fill="none" opacity=".7" stroke-linejoin="round"/><path d="M250 232 H260" stroke="#3b4a68" stroke-width="7"/><path d="M360 232 H400" stroke="#3b4a68" stroke-width="7" fill="none"/></g>
-    <g data-part="disc"><circle cx="470" cy="330" r="92" fill="#0e1626" stroke="#93a3bd" stroke-width="4"/><circle cx="470" cy="330" r="64" fill="none" stroke="#2a3a5c" stroke-width="2" stroke-dasharray="4 7"/>
-      <g id="whl">${Array.from({ length: 20 }, (_, i) => `<rect x="467" y="${330 - 100}" width="6" height="10" fill="#cbd5e1" transform="rotate(${i * 18} 470 330)"/>`).join('')}<circle cx="470" cy="330" r="10" fill="#172238" stroke="#93a3bd" stroke-width="2"/><path d="M470 330 V270" stroke="#fbbf24" stroke-width="3"/></g>
-      <text class="t1" x="380" y="445">Disco dianteiro Ø 300 mm</text></g>
-    <g data-part="caliper"><path d="M400 230 q70 -42 140 0 v26 h-30 q-40 -22 -80 0 h-30z" fill="#172238" stroke="#f87171" stroke-width="2.5" id="cal"/><rect id="padr" x="440" y="236" width="16" height="22" fill="#fb923c"/><text class="t1" x="402" y="222">Pinça + pastilhas</text><text class="t2" id="vPad" x="476" y="270">—</text></g>
-    <g data-part="sensor"><rect x="554" y="238" width="30" height="18" rx="4" fill="#101a2e" stroke="#a78bfa" stroke-width="2.5"/><path d="M554 247 H540" stroke="#a78bfa" stroke-width="2.5"/><text class="t1" x="530" y="230">Sensor de roda</text><text class="t3" x="580" y="274">anel dentado</text></g>
-    <g data-part="lamp"><circle id="lamp" cx="44" cy="300" r="14" fill="#3a1414" stroke="#fbbf24" stroke-width="3"/><text class="t3" x="22" y="332">ABS</text></g>
-    <g data-part="bike"><text class="t2" id="vInfo" x="40" y="440">—</text></g>
-    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('h' + k, p.n, '#38bdf8')).join('')}
-    <text class="t2" id="vPr" x="270" y="296">—</text>`,
+    <style>#sys.kit .halo { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }</style>
+    ${cenaPainel()}
+    <rect x="482" y="8" width="270" height="224" rx="6" style="fill:var(--k-paper)" class="ink" stroke-width=".9"/>
+    <text class="mut" x="492" y="26">Corte A-A · pinça e pastilhas</text>
+    <g data-part="line">${mangueira('M232 100 H244 V244 H262')}${mangueira('M444 244 H494 V312')}</g>
+    ${cenaABS()}${cenaManete()}${cenaMestre()}${cenaDisco()}${cenaSensor()}${cenaPinca()}
+    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('h' + k, p.n, '#0ea5e9', 2.6)).join('')}
+    <text class="t2 halo" id="vPr" x="500" y="262">—</text>`,
   focus: [
     ['lever', 'master', 'line', 'hyd', 'caliper', 'disc'],
     ['lever', 'master', 'line'],
@@ -187,14 +387,30 @@ mountLesson({
     wheelA += (S.run ? S.v * KMH : 0) / 0.31 * dts * (+S.warp) * 57.3 * (m.frontDrive && S.v > 5 ? 0 : 1);
     if (S.run && m.abs) absT += dts * (+S.warp) * 8;
     const abPh = m.abs && S.run ? Math.floor((absT % 1) * 3) : -1;     // 0 = reduz (OUT), 1 = mantém, 2 = aumenta (IN)
-    $('whl').style.transformOrigin = '470px 330px'; $('whl').style.transform = `rotate(${wheelA % 360}deg)`;
-    $('vin').setAttribute('fill', abPh === 0 || abPh === 1 ? '#3a1414' : '#4ade80');
-    $('vout').setAttribute('fill', abPh === 0 ? '#4ade80' : '#3a1414');
-    $('lvr').style.transform = `rotate(${-p * 18}deg)`; $('mpis').setAttribute('width', 30 + p * 40);
-    $('padr').setAttribute('x', 440 + (S.run || p > 0 ? 0 : -4) + 8 * (1 - S.pad / PAD0) ); $('padr').setAttribute('width', 6 + 10 * S.pad / PAD0);
+    $('whl').style.transformOrigin = `${DC[0]}px ${DC[1]}px`; $('whl').style.transform = `rotate(${wheelA % 360}deg)`;
+    const ON = '#22c55e', OFF = '#b91c1c';
+    $('vin').style.fill = abPh === 0 || abPh === 1 ? OFF : ON;
+    $('vout').style.fill = abPh === 0 ? ON : OFF;
+    // manete e cilindro mestre: a manete gira no pivô, a haste empurra o pistão e comprime a mola
+    $('lvr').style.transform = `rotate(${-p * 12}deg)`;
+    const mx = p * 12, pr = MP0 + mx + 30;
+    $('mpis').setAttribute('transform', `translate(${f1(mx)} 0)`); $('prod').setAttribute('width', f1(12 + mx));
+    $('mfl').setAttribute('x', f1(pr)); $('mfl').setAttribute('width', f1(218 - pr));
+    const sp = molaH(pr, 216, 100, 6, 6); $('msp1').setAttribute('d', sp); $('msp2').setAttribute('d', sp);
+    // corte A-A: espessura da pastilha (editável), folga em repouso e no alívio do ABS; pinça flutuante acompanha o desgaste
+    const T = S.pad * KP, gap = S.run || p > 0 ? (abPh === 0 ? 1.5 : 0) : 3;
+    const off = gap + T - T0, shift = T0 - T - gap, front = SX - 6 - gap, back = front - T;
+    $('calb').setAttribute('transform', `translate(${f1(off)} 0)`); $('pistL').setAttribute('transform', `translate(${f1(shift)} 0)`);
+    $('fluL').setAttribute('x', f1(530 + off)); $('fluL').setAttribute('width', f1(16 + shift - off));
+    $('padLp').setAttribute('x', f1(back)); $('padr').setAttribute('x', f1(back + PLATE)); $('padr').setAttribute('width', f1(Math.max(0.5, T - PLATE)));
+    $('padRf').setAttribute('x', f1(SX + 6 + gap)); $('padRf').setAttribute('width', f1(Math.max(0.5, T - PLATE))); $('padRp').setAttribute('x', f1(SX + 6 + gap + T - PLATE));
+    [['padE1', back], ['padE2', front]].forEach(([id, x]) => { $(id).setAttribute('x1', f1(x)); $(id).setAttribute('x2', f1(x)); });
+    $('padC').setAttribute('x1', f1(back)); $('padC').setAttribute('x2', f1(front));
+    const xl = front - PADLIM * KP; $('padLim').setAttribute('x1', f1(xl)); $('padLim').setAttribute('x2', f1(xl)); $('padLimT').setAttribute('x', f1(xl));
+    $('vPad').setAttribute('x', f1(front - T / 2));
     $('vPad').textContent = `${fmt(S.pad, 2)} mm`;
-    $('cal').setAttribute('stroke', p > 0.7 ? '#ef4444' : '#f87171');
-    $('lamp').setAttribute('fill', S.v < 10 && !S.run && S.tT === 0 ? '#fbbf24' : m.abs && S.run ? '#fbbf24' : '#3a1414');
+    $('cal').style.stroke = p > 0.7 ? '#dc2626' : '';
+    $('lamp').style.fill = S.v < 10 && !S.run && S.tT === 0 ? '#f59e0b' : m.abs && S.run ? '#f59e0b' : '#7c7364';
     $('vPr').textContent = `${fmt(m.pCal * (abPh === 0 ? 0.5 : 1), 1)} MPa`;
     $('vInfo').textContent = `${fmt(S.v, 0)} km/h · ${S.run ? fmt(S.d, 0) + ' m percorridos' : 'parado/pronto'}`;
     const fl = S.run || p > 0 ? 0.25 + p * 0.5 : 0;
