@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 11 — 2 tempos × 4 tempos</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, mod, dotsMarkup, moveDots, torqueNm } from './lesson.js';
+
+const R = 24, L = 84, CY = 420, X4 = 190, X2 = 570;
+const HEAD = -142;
+const pinY = th => { const t = th * Math.PI / 180; return -(R * Math.cos(t) + Math.sqrt(L * L - R * R * Math.sin(t) ** 2)); };
+const crown = th => pinY(th) - 24;
+const Y_EXH = crown(105), Y_TR = crown(120);            // janelas do 2 tempos: escape abre a 105° e transferência a 120° depois do PMS (estimativa)
+const SPARK = 345;                                       // centelha 15° antes do PMS, nos dois
+const gasCol = a => a < 180 ? '#38bdf8' : a < 360 ? '#facc15' : a < 540 ? '#f87171' : '#64748b';
+const name4 = a => ['Admissão', 'Compressão', 'Explosão', 'Escape'][Math.min(3, Math.floor(a / 180))];
+function phase2(a) {
+  if (a < 105) return ['Expansão (explosão)', '#f87171'];
+  if (a < 120) return ['Escape abre (descarga)', '#94a3b8'];
+  if (a < 240) return ['Transferência: mistura nova entra', '#38bdf8'];
+  if (a < 255) return ['Janelas fechando', '#7dd3fc'];
+  return ['Compressão', '#facc15'];
+}
+
+// ---- Modelo (curvas e perdas são estimativas didáticas) ----
+const rel4 = rpm => torqueNm(rpm) / 18.6 * 100;
+const rel2 = rpm => rpm <= 0 || rpm > 11500 ? 0 : 20 * (rpm / 8000) + 112 * Math.exp(-(((rpm - 8000) / 1700) ** 2));
+const loss2 = rpm => clamp(0.12 + 0.18 * Math.abs(rpm - 8000) / 8000, 0.1, 0.35);
+function model(S) {
+  const VD = S.E && S.E.VD ? S.E.VD : 199.5;
+  return { VD, f4: S.rpm / 120, f2: S.rpm / 60, r4: rel4(S.rpm), r2: rel2(S.rpm), loss2: loss2(S.rpm), loss4: 0.02 };
+}
+
+const P = {
+  in4: [[X4 - 70, CY - 210], [X4 - 18, CY - 210], [X4 - 18, CY - 150]], ex4: [[X4 + 18, CY - 150], [X4 + 18, CY - 210], [X4 + 80, CY - 210]],
+  tr: [[X2 - 50, CY + 10], [X2 - 56, CY + 10], [X2 - 56, CY + Y_TR + 10], [X2 - 36, CY + Y_TR + 10], [X2 - 10, CY + Y_TR - 8]],
+  ex2: [[X2 + 30, CY + Y_EXH + 14], [X2 + 90, CY + Y_EXH + 14]], in2: [[X2 - 110, CY + 14], [X2 - 66, CY + 14]]
+};
+const ph = {};
+
+function engine(x, id, label, sub, withValves) {
+  const walls = withValves
+    ? `<path d="M-36 ${HEAD} V-40 M36 ${HEAD} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/>`
+    : `<path d="M-36 ${HEAD} V${Y_TR} M-36 ${Y_TR + 26} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/><path d="M36 ${HEAD} V${Y_EXH} M36 ${Y_EXH + 30} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/>`;
+  return `<g transform="translate(${x} ${CY})" id="eng${id}">
+    <rect id="gs${id}" x="-33" y="${HEAD}" width="66" height="40" fill="#38bdf8" opacity=".38"/>
+    <rect x="-36" y="${HEAD - 12}" width="72" height="12" fill="#1b2740" id="hd${id}" stroke="#3b4a68"/>
+    ${walls}
+    <g data-part="p${id}"><rect id="pt${id}" x="-31" y="-110" width="62" height="36" rx="3" fill="#cbd5e1"/></g>
+    <line id="rd${id}" x1="0" y1="-90" x2="0" y2="-24" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${id}" cx="0" cy="${-R}" r="6" fill="#f87171"/>
+    <text class="t1" x="0" y="${HEAD - 54}" text-anchor="middle" style="font-size:15px">${label}</text>
+    <text class="t3" x="0" y="${HEAD - 38}" text-anchor="middle">${sub}</text><text class="t2" id="ph${id}" x="0" y="${HEAD - 22}" text-anchor="middle">—</text>
+  </g>`;
+}
+
+mountLesson({
+  num: 11, title: '2 tempos × 4 tempos', prev: '10-potencia-e-torque.html', engine: true,
+  aria: 'Dois motores lado a lado, um de 4 tempos com válvulas e um de 2 tempos com janelas, no mesmo ângulo de virabrequim',
+  state: { c: 0 },
+  inputs: [{ id: 'rpm', label: 'Rotação (nos dois)', min: 1000, max: 11000, step: 50, val: 5000, unit: 'rpm' }],
+  presets: [{ label: 'Lenta', set: { rpm: 1500 } }, { label: 'Cruzeiro', set: { rpm: 5000 } }, { label: 'Faixa do 2T', set: { rpm: 8000 } }],
+  toggles: [{ id: 'flow', label: 'Mostrar fluxo de gases', val: true }],
+  scene: () => `
+    <line x1="380" x2="380" y1="40" y2="500" stroke="#243049" stroke-dasharray="4 4"/>
+    ${engine(X4, '4', '4 TEMPOS', 'válvulas + comando', true)}
+    <g data-part="v4"><g id="vi"><rect x="${X4 - 22}" y="${CY - 192}" width="4" height="50" fill="#7dd3fc"/><rect x="${X4 - 30}" y="${CY - 146}" width="20" height="5" rx="2" fill="#7dd3fc"/></g>
+      <g id="ve"><rect x="${X4 + 18}" y="${CY - 192}" width="4" height="50" fill="#fdba74"/><rect x="${X4 + 10}" y="${CY - 146}" width="20" height="5" rx="2" fill="#fdba74"/></g></g>
+    <g data-part="pl4"><rect x="${X4 - 3}" y="${CY - 188}" width="6" height="46" fill="#e2e8f0"/><circle id="sp4" cx="${X4}" cy="${CY + HEAD + 2}" r="9" fill="#fff59d" opacity="0"/></g>
+    <path d="M${X4 - 70} ${CY - 210} H${X4 - 18} V${CY - 150}" stroke="#2a3a5c" stroke-width="12" fill="none" opacity=".6"/><path d="M${X4 + 18} ${CY - 150} V${CY - 210} H${X4 + 80}" stroke="#2a3a5c" stroke-width="12" fill="none" opacity=".6"/>
+    <g data-part="cc4"><rect x="${X4 - 52}" y="${CY - 38}" width="104" height="90" rx="12" fill="none" stroke="#3b4a68" stroke-width="2" stroke-dasharray="5 4"/><text class="t3" x="${X4}" y="${CY + 74}" text-anchor="middle">cárter aberto (óleo no fundo)</text></g>
+
+    ${engine(X2, '2', '2 TEMPOS', 'janelas (sem válvulas)', false)}
+    <g data-part="exh2"><rect x="${X2 + 36}" y="${CY + Y_EXH}" width="8" height="30" fill="#fb923c" opacity=".7"/><path d="M${X2 + 44} ${CY + Y_EXH + 14} h46" stroke="#2a3a5c" stroke-width="14" opacity=".6"/><text class="t3" x="${X2 + 52}" y="${CY + Y_EXH - 4}">escape</text></g>
+    <g data-part="tr2"><rect x="${X2 - 44}" y="${CY + Y_TR}" width="8" height="26" fill="#38bdf8" opacity=".8"/><path d="M${X2 - 40} ${CY + Y_TR + 13} H${X2 - 56} V${CY + 12} H${X2 - 48}" stroke="#2a3a5c" stroke-width="10" fill="none" opacity=".6"/><text class="t3" x="${X2 - 112}" y="${CY + Y_TR + 6}">transferência</text></g>
+    <g data-part="cc2"><rect id="cc2" x="${X2 - 48}" y="${CY - 38}" width="96" height="90" rx="12" fill="#38bdf8" opacity=".2" stroke="#3b4a68" stroke-width="2"/><text class="t3" x="${X2}" y="${CY + 74}" text-anchor="middle">cárter selado (pré-compressão)</text></g>
+    <g data-part="reed"><path id="rv" d="M${X2 - 62} ${CY + 6} l12 4" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M${X2 - 110} ${CY + 14} H${X2 - 62}" stroke="#2a3a5c" stroke-width="10" opacity=".6"/><text class="t3" x="${X2 - 112}" y="${CY + 2}">palheta</text></g>
+    <g data-part="pl2"><rect x="${X2 - 3}" y="${CY - 188}" width="6" height="46" fill="#e2e8f0"/><circle id="sp2" cx="${X2}" cy="${CY + HEAD + 2}" r="9" fill="#fff59d" opacity="0"/></g>
+    <g data-part="oil2"><text class="t3" x="${X2 + 50}" y="${CY + 30}" style="fill:#f59e0b">óleo misturado</text><text class="t3" x="${X2 + 50}" y="${CY + 42}" style="fill:#f59e0b">à gasolina</text></g>
+    ${dotsMarkup('a', 6, '#38bdf8')}${dotsMarkup('b', 6, '#94a3b8')}${dotsMarkup('c', 6, '#38bdf8')}${dotsMarkup('d', 6, '#94a3b8')}${dotsMarkup('e', 4, '#38bdf8')}`,
+  focus: [['p4', 'p2'], ['p4', 'v4', 'pl4', 'cc4'], ['p2', 'exh2', 'tr2', 'cc2', 'reed', 'pl2'], ['exh2', 'tr2', 'p2', 'cc2'], ['oil2', 'cc2', 'cc4'], null],
+  parts: {
+    p4: { name: 'Cilindro de 4 tempos', desc: 'Um ciclo completo leva 4 cursos do pistão (admissão, compressão, explosão, escape) e 2 voltas do virabrequim, com uma explosão por ciclo. É o motor da NS200.' },
+    p2: { name: 'Cilindro de 2 tempos', desc: 'O ciclo completo leva só 2 cursos e uma volta: uma explosão a cada volta. Em cada volta o pistão sobe comprimindo e sobe de novo já aspirando.' },
+    v4: { name: 'Válvulas do 4 tempos', desc: 'Duas válvulas (a NS200 tem quatro) abrem e fecham as entradas e saídas, comandadas pelo comando de válvulas a meia rotação (aula 3). Permitem separar bem a troca de gases da compressão e da queima.' },
+    pl4: { name: 'Vela (4 tempos)', desc: 'Dá a centelha uma vez a cada duas voltas (aqui, 15° antes do PMS). A NS200 tem 3 velas.' },
+    cc4: { name: 'Cárter do 4 tempos', desc: 'Fica aberto para o movimento do pistão: o óleo mora no fundo, lubrifica por circulação (aula 5) e dura milhares de quilômetros.' },
+    exh2: { name: 'Janela de escape', desc: 'Abertura na parede do cilindro, descoberta pelo pistão ao descer (aqui, aos ~105° depois do PMS; estimativa). Os gases queimados saem por ela, sem válvula.' },
+    tr2: { name: 'Janela de transferência', desc: 'Logo depois que o escape abre, o pistão descobre outra janela por onde a mistura nova, pré-comprimida no cárter, sobe pelo canal e entra no cilindro empurrando o que sobrou queimado. É a "lavagem" do cilindro.' },
+    cc2: { name: 'Cárter selado', desc: 'No 2 tempos o cárter é uma bomba: ao subir, o pistão cria vácuo e aspira mistura nova; ao descer, comprime essa mistura para mandá-la ao cilindro. Por isso ele não pode guardar óleo no fundo.' },
+    reed: { name: 'Válvula de palheta', desc: 'Lâminas flexíveis que só abrem para dentro do cárter quando há vácuo, e fecham quando o pistão comprime. Em muitas motos o pistão faz esse serviço (admissão por janela).' },
+    pl2: { name: 'Vela (2 tempos)', desc: 'Dá uma centelha a cada volta (aqui também 15° antes do PMS), o dobro da frequência do 4 tempos na mesma rotação.' },
+    oil2: { name: 'Óleo misturado', desc: 'O óleo precisa ir junto com a mistura (pré-mistura na gasolina ou injeção de óleo separada), lubrifica no caminho e queima junto: por isso a fumaça azulada e o cheiro típicos.' }
+  },
+  model,
+  tiles: (S, M) => [['Explosões/s (4T)', fmt(M.f4, 0)], ['Explosões/s (2T)', fmt(M.f2, 0)], ['Cilindrada (cada)', `${fmt(M.VD, 0)} cc`],
+    ['Torque 4T (rel.)', fmt(M.r4, 0)], ['Torque 2T (rel.)', fmt(M.r2, 0)], ['Combustível perdido', `4T ${fmt(M.loss4 * 100, 0)}% · 2T ${fmt(M.loss2 * 100, 0)}%`]],
+  status: (S, M) => `<span class="pill ${M.r2 > M.r4 ? 'warn' : 'ok'}">${M.r2 > M.r4 ? 'Nesta rotação o 2T rende mais (faixa da expansão)' : 'Nesta rotação o 4T rende mais (e com menos perda)'}</span><br>Torque relativo (4T no pico = 100). Valores estimados para a mesma cilindrada.`,
+  charts: [
+    { id: 'tl', title: 'Linha do tempo: 720° de virabrequim', cap: 'Em 720° o 4T faz um ciclo (1 explosão) e o 2T faz dois (2 explosões). Barras do 2T: expansão (vermelho), descarga (cinza), lavagem (azul), compressão (amarelo).',
+      draw: S => {
+        const x0 = 38, x1 = 312, X = a => x0 + a / 720 * (x1 - x0);
+        let h = `<rect x="${x0}" y="10" width="${x1 - x0}" height="86" fill="#0b1322" stroke="#243049"/>`;
+        [180, 360, 540].forEach(a => h += `<line x1="${X(a)}" x2="${X(a)}" y1="10" y2="96" stroke="#1b2740"/>`);
+        [['ADM', 0, 180, '#38bdf8'], ['COMP', 180, 360, '#facc15'], ['EXPL', 360, 540, '#f87171'], ['ESC', 540, 720, '#64748b']].forEach(([t, a, b, c]) => h += `<rect x="${X(a) + 1}" y="16" width="${X(b) - X(a) - 2}" height="22" fill="${c}" opacity=".85"/><text x="${(X(a) + X(b)) / 2}" y="31" text-anchor="middle" style="fill:#0b1322;font-weight:700">${t}</text>`);
+        [0, 360].forEach(o => [[0, 105, '#f87171'], [105, 120, '#94a3b8'], [120, 240, '#38bdf8'], [240, 255, '#7dd3fc'], [255, 360, '#facc15']].forEach(([a, b, c]) => h += `<rect x="${X(o + a)}" y="54" width="${X(o + b) - X(o + a)}" height="22" fill="${c}" opacity=".9"/>`));
+        h += `<text x="${x0 - 4}" y="31" text-anchor="end">4T</text><text x="${x0 - 4}" y="69" text-anchor="end">2T</text>`;
+        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="108" text-anchor="middle">${a}°</text>`);
+        const bolt = (a, y) => `<text x="${X(a)}" y="${y}" text-anchor="middle" style="fill:#fde047">⚡</text>`;
+        h += bolt(345, 48) + bolt(345, 88) + bolt(705, 88);
+        h += `<line id="tm" x1="${X(S.c)}" x2="${X(S.c)}" y1="10" y2="96" stroke="#fff" stroke-width="1.8"/>`;
+        return h;
+      } },
+    { id: 'cv', title: 'Torque × rotação (mesma cilindrada)', cap: 'Forma típica estimada: o 4T entrega torque em faixa larga; o 2T é forte numa faixa estreita (perto do tubo de escape sintonizado) e fraco fora dela.',
+      draw: (S, M) => {
+        const x0 = 36, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 1000) / 10500 * (x1 - x0), Y = v => y1 - v / 150 * (y1 - y0);
+        let a = '', b = '';
+        for (let r = 1000; r <= 11000; r += 250) { a += `${r > 1000 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(rel4(r)).toFixed(1)}`; b += `${r > 1000 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(rel2(r)).toFixed(1)}`; }
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><path d="${a}" fill="none" stroke="#38bdf8" stroke-width="2.6"/><path d="${b}" fill="none" stroke="#fb923c" stroke-width="2.6"/>
+          <line x1="${X(S.rpm)}" x2="${X(S.rpm)}" y1="${y0}" y2="${y1}" stroke="#fff" stroke-width="1.4"/><circle cx="${X(S.rpm)}" cy="${Y(M.r4)}" r="4.5" fill="#38bdf8" stroke="#fff"/><circle cx="${X(S.rpm)}" cy="${Y(M.r2)}" r="4.5" fill="#fb923c" stroke="#fff"/>
+          <text x="${x0 + 6}" y="${y0 + 12}" style="fill:#38bdf8">4T</text><text x="${x0 + 26}" y="${y0 + 12}" style="fill:#fb923c">2T</text>`;
+        [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · torque relativo</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Uma explosão por volta, ou por duas', text: (S, M) => `
+      <p>Os dois motores têm cilindro, pistão, biela e virabrequim iguais. A diferença está no <b>ciclo</b>. O de <b>4 tempos</b> (como a NS200) usa quatro cursos do pistão, ou duas voltas, para uma explosão. O de <b>2 tempos</b> faz tudo em dois cursos, uma volta.</p>
+      <p>Na mesma rotação (${S.rpm} rpm): <code>${fmt(M.f4, 0)}</code> explosões por segundo no 4T e <code>${fmt(M.f2, 0)}</code> no 2T: o dobro. Por isso, em teoria, o 2T tem muito mais potência para a mesma cilindrada.</p>
+      <p class="try">Experimente: pause (0,25×) e compare quantas vezes a vela dispara em cada motor ao longo dos 720°.</p>` },
+    { title: 'O 4 tempos: cada coisa a seu tempo', text: (S, M) => `
+      <p>No 4T cada fase tem seu curso: <b>admissão</b>, <b>compressão</b>, <b>explosão</b> e <b>escape</b>, com <b>válvulas</b> que abrem e fecham no momento certo (aulas 2 e 3). O cárter fica aberto, só guarda o óleo.</p>
+      <p>Isso dá controle e eficiência: a mistura fresca fica separada da queimada, e as válvulas só abrem o que é necessário. O custo é mais peças: comando, balancins, molas, corrente.</p>
+      <p class="try">Experimente: acompanhe o motor da esquerda e veja as válvulas se movendo em cada tempo.</p>` },
+    { title: 'O 2 tempos: o pistão faz de válvula', text: (S, M) => `
+      <p>No 2T <b>não há válvulas</b>: o próprio pistão abre e fecha as <b>janelas</b> (lumbreiras) na parede do cilindro. Em baixo, o <b>cárter é selado</b> e age como uma bomba:</p>
+      <p>• Subindo, o pistão <b>aspira</b> mistura nova para o cárter (pela palheta) e <b>comprime</b> a de cima.<br>• Descendo depois da explosão, o pistão descobre o <b>escape</b> e depois a <b>transferência</b>, e a mistura nova, comprimida no cárter, sobe e empurra os gases queimados para fora.</p>
+      <p>Resultado: expansão, escape, admissão e compressão acontecem juntas em uma volta só.</p>
+      <p class="try">Experimente: ligue "Mostrar fluxo de gases" e veja os pontos azuis (mistura nova) e cinza (gás queimado).</p>` },
+    { title: 'Lavagem e perdas', text: (S, M) => `
+      <p>A troca de gases do 2T se chama <b>lavagem</b> (<i>scavenging</i>). Como o escape e a transferência ficam abertos ao mesmo tempo, parte da mistura nova <b>escapa sem queimar</b> pelo escape: neste modelo, cerca de <code>${fmt(M.loss2 * 100, 0)}%</code> do combustível na rotação atual (no 4T, pouco, cerca de ${fmt(M.loss4 * 100, 0)}%).</p>
+      <p>Um escapamento <b>sintonizado</b> usa ondas de pressão para "devolver" mistura para o cilindro, mas só numa faixa estreita de rotação: por isso o 2T "acorda" de repente e é fraco fora dela (veja o gráfico).</p>
+      <p class="try">Experimente: varie a rotação de 2.000 a 11.000 e veja onde o torque do 2T supera o do 4T.</p>` },
+    { title: 'Lubrificação e emissões', text: (S, M) => `
+      <p>O cárter do 2T está ocupado pela mistura de ar e combustível, e <b>não pode ter óleo no fundo</b>. Por isso o óleo vai <b>misturado ao combustível</b> (ou injetado) e é queimado junto. O 4T lubrifica por circulação (aula 5) e o óleo dura milhares de quilômetros.</p>
+      <p>Combustível não queimado e óleo queimado explicam a <b>fumaça azulada</b> e a emissão alta do 2T. É por isso que as normas de emissão (a NS200 atende às do mercado brasileiro, segundo o manual) empurraram as motos de rua para o 4T com injeção e sonda lambda (aula 4).</p>
+      <p class="try">Experimente: toque em "óleo misturado" e no cárter dos dois motores.</p>` },
+    { title: 'Quando cada um faz sentido', text: (S, M) => `
+      <p><b>2 tempos:</b> simples, leve, muita potência para a cilindrada, resposta nervosa. Mas consome mais, polui, exige mistura de óleo e tem faixa útil estreita. Foi comum em motos pequenas, de trilha e de competição.</p>
+      <p><b>4 tempos:</b> mais pesado e complexo, mas com torque em faixa larga, economia, durabilidade e limpeza. É o padrão das motos de rua atuais, inclusive a NS200.</p>
+      <p>Na prática: se uma moto 2T e outra 4T tiverem o mesmo cilindro, a de 2T tende a render mais potência de pico, mas a de 4T é mais fácil de usar, mais econômica e mais limpa.</p>
+      <p class="try">Experimente: compare as duas curvas de torque na rotação de cruzeiro e na faixa do 2T.</p>` }
+  ],
+  quiz: { q: 'Na mesma rotação, quantas explosões o motor 2 tempos faz em comparação com o 4 tempos (mesmo número de cilindros)?',
+    opts: [['O dobro: uma por volta, contra uma a cada duas voltas', 1], ['A metade', 0], ['O mesmo número, porque a rotação é a mesma', 0]],
+    good: 'Isso! O 2T explode a cada volta; o 4T, a cada duas. Na prática o ganho de potência fica abaixo de 2×, por causa da lavagem imperfeita.', bad: 'Não é isso. O 2T explode uma vez por volta e o 4T uma vez a cada duas voltas.' },
+  notes: '<b>Do manual:</b> a NS200 é um 4 tempos de ciclo completo (4 válvulas, 3 velas, injeção com sonda lambda) e atende às normas de emissão brasileiras.<br><b>Estimativas:</b> o ângulo de abertura das janelas do 2T (escape a 105°, transferência a 120° depois do PMS), a forma das curvas de torque, a proporção de combustível perdido na lavagem (12–35%) e a centelha de 15° antes do PMS nos dois. O desenho é didático: um 2T real tem várias janelas de transferência e escape sintonizado.',
+  frame: (S, M, dts, svg, $) => {
+    S.c = mod(S.c + dts * 120, 720);
+    const th4 = S.c, a2 = mod(S.c, 360);
+    const upd = (id, th) => {
+      const y = pinY(th), t = th * Math.PI / 180;
+      $('pt' + id).setAttribute('y', y - 24); $('rd' + id).setAttribute('y1', y); $('rd' + id).setAttribute('x2', R * Math.sin(t)); $('rd' + id).setAttribute('y2', -R * Math.cos(t));
+      $('cp' + id).setAttribute('cx', R * Math.sin(t)); $('cp' + id).setAttribute('cy', -R * Math.cos(t));
+      $('gs' + id).setAttribute('height', Math.max(2, y - 24 - HEAD));
+    };
+    upd('4', mod(th4, 360)); upd('2', a2);
+    // 4 tempos
+    const a = th4;
+    $('gs4').setAttribute('fill', gasCol(a)); $('hd4').setAttribute('fill', a >= 360 && a < 392 ? '#fb923c' : '#1b2740');
+    const iO = mod(a + 20, 720) < 255, eO = mod(a - 490, 720) < 245;
+    $('vi').setAttribute('transform', `translate(0 ${iO ? 8 : 0})`); $('ve').setAttribute('transform', `translate(0 ${eO ? 8 : 0})`);
+    $('sp4').setAttribute('opacity', mod(a - SPARK, 720) < 14 ? 0.9 : 0);
+    $('ph4').textContent = `${name4(a)} · ${Math.round(a)}°`; $('ph4').style.fill = gasCol(a);
+    // 2 tempos
+    const cr = crown(a2), exO = cr > Y_EXH, trO = cr > Y_TR;
+    const [pn, pc] = phase2(a2);
+    $('gs2').setAttribute('fill', pc); $('hd2').setAttribute('fill', a2 < 32 ? '#fb923c' : '#1b2740');
+    $('sp2').setAttribute('opacity', mod(a2 - SPARK, 360) < 14 ? 0.9 : 0);
+    $('ph2').textContent = `${pn} · ${Math.round(a2)}°`; $('ph2').style.fill = pc;
+    const falling = a2 < 180, v = clamp((cr - crown(0)) / (crown(180) - crown(0)), 0, 1);
+    $('cc2').setAttribute('opacity', falling ? 0.15 + 0.55 * v : 0.12);
+    $('rv').setAttribute('d', falling ? `M${X2 - 62} ${CY + 6} l12 4` : `M${X2 - 62} ${CY + 6} l12 -4`);
+    // fluxos
+    const on = S.flow, f = clamp(S.rpm / 4000, 0.2, 1.5);
+    ['a', 'b', 'c', 'd', 'e'].forEach(k => { ph[k] = (ph[k] || 0) + dts * 0.35 * f; });
+    moveDots('a', 6, P.in4, ph.a, on && iO, '#38bdf8'); moveDots('b', 6, P.ex4, ph.b, on && eO, '#94a3b8');
+    moveDots('c', 6, P.tr, ph.c, on && trO && falling, '#38bdf8'); moveDots('d', 6, P.ex2, ph.d, on && exO, '#94a3b8'); moveDots('e', 4, P.in2, ph.e, on && !falling, '#38bdf8');
+    const tm = $('tm'); if (tm) { const x = 38 + S.c / 720 * (312 - 38); tm.setAttribute('x1', x); tm.setAttribute('x2', x); }
+    return false;
+  }
+});
+</script>
+</body>
+</html>

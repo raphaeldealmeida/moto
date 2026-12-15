@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 6 — Arrefecimento</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+
+// ---- Modelo térmico (didático). Do manual: ventoinha liga 98 °C / desliga 92 °C; luz acende acima de 110 °C; P0217 desliga o motor a 120 °C.
+const T_OPEN = 82, T_FULL = 92, C_TH = 20;          // início/fim da abertura do termostato (estimativa) e capacidade térmica (kJ/K)
+const thermo = (T, S) => S.stuckC ? 0 : S.stuckO ? 1 : clamp((T - T_OPEN) / (T_FULL - T_OPEN), 0, 1);
+const pmech = S => 17.6 * (S.rpm / 9750) * Math.pow(S.thr / 100, 0.9) + 0.25 * (S.rpm / 1500);   // kW (estimado)
+const qIn = S => S.cut ? 0 : 0.8 * pmech(S) + 0.5;
+function ua(S) { return 0.04 + 0.016 * Math.sqrt(S.speed) + (S.fanOn ? 0.10 : 0); }
+function model(S) {
+  const phi = thermo(S.T, S);
+  const q = qIn(S), qr = ua(S) * phi * Math.max(0, S.T - S.amb);
+  return { phi, q, qr, ua: ua(S), p: pmech(S), cut: S.cut, hot: S.T > 110 };
+}
+const col = T => { const u = clamp((T - 30) / 90, 0, 1); return `rgb(${Math.round(60 + 190 * u)},${Math.round(170 - 110 * u)},${Math.round(240 - 190 * u)})`; };
+
+const PATHS = {
+  up: { pts: [[314, 235], [520, 235]], n: 7 }, rad: { pts: [[565, 195], [565, 430]], n: 8 },
+  low: { pts: [[565, 430], [565, 480], [120, 480], [120, 455]], n: 12 }, byp: { pts: [[297, 258], [297, 430], [142, 430]], n: 6 },
+  inj: { pts: [[120, 405], [120, 380], [150, 380]], n: 3 }
+};
+const ph = {};
+const hist = [];
+let acc = 0;
+
+mountLesson({
+  num: 6, title: 'Arrefecimento', prev: '05-lubrificacao.html', next: '07-embreagem-e-cambio.html',
+  aria: 'Circuito de arrefecimento líquido: bomba, camisa d’água, termostato, radiador, ventoinha e tanque de expansão',
+  state: { T: 30, cut: false, fanOn: false },
+  inputs: [
+    { id: 'rpm', label: 'Rotação', min: 800, max: 10500, step: 50, val: 3500, unit: 'rpm' },
+    { id: 'thr', label: 'Acelerador', min: 0, max: 100, step: 1, val: 25, unit: '%' },
+    { id: 'speed', label: 'Velocidade (ar no radiador)', min: 0, max: 120, step: 1, val: 40, unit: 'km/h' },
+    { id: 'amb', label: 'Temp. ambiente', min: 0, max: 45, step: 1, val: 28, unit: '°C' }
+  ],
+  selects: [{ id: 'warp', label: 'Tempo acelerado', options: [['10', '10× (rápido)'], ['30', '30× (muito rápido)'], ['3', '3× (devagar)']] }],
+  toggles: [{ id: 'stuckC', label: 'Termostato travado fechado', val: false }, { id: 'stuckO', label: 'Travado aberto', val: false }, { id: 'noFan', label: 'Ventoinha desligada (falha)', val: false }],
+  presets: [
+    { label: 'Trânsito parado', set: { rpm: 1500, thr: 0, speed: 0 } },
+    { label: 'Cidade', set: { rpm: 3500, thr: 25, speed: 40 } },
+    { label: 'Estrada', set: { rpm: 6000, thr: 45, speed: 100 } },
+    { label: 'Pé embaixo', set: { rpm: 9000, thr: 100, speed: 20 } }
+  ],
+  buttons: [{ label: 'Motor frio', run: (S) => { S.T = S.amb; S.cut = false; hist.length = 0; } }],
+  scene: () => `
+    <g data-part="engine"><rect x="70" y="190" width="200" height="215" rx="14" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
+      <rect id="jk" x="84" y="204" width="172" height="187" rx="10" fill="#38bdf8" opacity=".25"/>
+      <rect x="112" y="226" width="72" height="150" rx="4" fill="#0b1322" stroke="#3b4a68" stroke-width="2"/><rect id="pst" x="116" y="300" width="64" height="26" rx="3" fill="#cbd5e1"/>
+      <text class="t1" x="84" y="182">Cilindro e cabeçote (camisa d'água)</text><text class="t2" id="vT" x="196" y="300">—</text></g>
+    <g data-part="pump"><circle cx="120" cy="430" r="23" fill="#172238" stroke="#fbbf24" stroke-width="3"/><path id="imp" d="M120 415 V445 M105 430 H135" stroke="#fbbf24" stroke-width="3"/><text class="t1" x="88" y="468">Bomba d'água</text></g>
+    <g data-part="thermo"><rect x="280" y="215" width="34" height="43" rx="6" fill="#172238" stroke="#4ade80" stroke-width="3"/><path id="vlv" d="M286 236 L308 236" stroke="#4ade80" stroke-width="4"/><text class="t1" x="262" y="208">Termostato</text></g>
+    <g data-part="cts"><circle cx="236" cy="214" r="8" fill="#0e1626" stroke="#e2e8f0" stroke-width="2"/><text class="t3" x="212" y="202">sensor</text></g>
+    <g data-part="hoses"><path d="M314 235 H520" stroke="#3b4a68" stroke-width="9" fill="none" opacity=".6"/><path d="M565 430 V480 H120 V455" stroke="#3b4a68" stroke-width="9" fill="none" opacity=".6"/><path d="M297 258 V430 H143" stroke="#3b4a68" stroke-width="6" fill="none" opacity=".5" stroke-dasharray="5 4"/><path d="M545 180 V120 H450" stroke="#3b4a68" stroke-width="5" fill="none" opacity=".5"/><text class="t3" x="400" y="228">mangueira superior</text><text class="t3" x="300" y="500">mangueira inferior (retorno)</text></g>
+    <g data-part="radiator"><rect x="520" y="180" width="90" height="250" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/>
+      ${Array.from({ length: 12 }, (_, i) => `<line x1="524" x2="606" y1="${192 + i * 19.5}" y2="${192 + i * 19.5}" stroke="#2a3a5c" stroke-width="2"/>`).join('')}<text class="t1" x="526" y="172">Radiador</text></g>
+    <g data-part="fan"><circle cx="655" cy="305" r="42" fill="#0e1626" stroke="#93a3bd" stroke-width="2"/><g id="fanb"><path d="M655 305 L655 266 Q682 283 655 305 M655 305 L694 305 Q677 332 655 305 M655 305 L655 344 Q628 327 655 305 M655 305 L616 305 Q633 278 655 305" fill="#93a3bd" opacity=".75"/></g><text class="t1" x="630" y="364">Ventoinha</text></g>
+    <g data-part="tank"><rect x="380" y="90" width="70" height="66" rx="8" fill="#101a2e" stroke="#3b4a68" stroke-width="2"/><rect id="tkl" x="382" y="120" width="66" height="34" rx="6" fill="#38bdf8" opacity=".35"/><text class="t1" x="370" y="82">Tanque de expansão</text></g>
+    <g data-part="cap"><rect x="545" y="152" width="30" height="16" rx="4" fill="#172238" stroke="#f87171" stroke-width="2"/><text class="t3" x="580" y="164">tampa</text></g>
+    <g data-part="led"><circle id="led" cx="40" cy="60" r="14" fill="#3a1414" stroke="#f87171" stroke-width="3"/><text class="t3" x="14" y="92">temperatura</text></g>
+    ${Object.entries(PATHS).map(([k, p]) => dotsMarkup('c' + k, p.n, '#38bdf8')).join('')}
+    <text class="t2" id="vFan" x="632" y="380">—</text>`,
+  focus: [
+    ['engine', 'radiator', 'pump', 'thermo', 'fan'],
+    ['engine', 'pump', 'thermo', 'radiator', 'hoses', 'tank'],
+    ['thermo', 'engine', 'cts', 'pump'],
+    ['radiator', 'fan', 'cts', 'led'],
+    ['cap', 'tank', 'radiator', 'led'],
+    ['led', 'cts', 'thermo', 'fan']
+  ],
+  parts: {
+    engine: { name: 'Camisa d’água (cilindro e cabeçote)', desc: 'O bloco e o cabeçote têm canais por onde o líquido passa rente às paredes quentes do cilindro e das válvulas. A NS200 é refrigerada a líquido (o "A óleo" que aparece numa tabela do manual brasileiro é erro: o próprio manual descreve radiador, bomba d’água e ventoinha).' },
+    pump: { name: 'Bomba d’água', desc: 'Uma pequena hélice acionada pelo motor que faz o líquido circular. Se a vedação vaza, sai líquido pelo furo de drenagem da carcaça. O manual manda trocar as vedações da bomba a cada 40.000 km.' },
+    thermo: { name: 'Termostato', desc: (S, M) => `Válvula que abre com o calor. Fria, desvia o líquido direto de volta ao motor e o motor esquenta rápido; quente, abre o caminho do radiador. Agora está ${fmt(M.phi * 100, 0)}% aberta. A temperatura de abertura não consta no manual: usamos ${T_OPEN}–${T_FULL} °C como estimativa.` },
+    cts: { name: 'Sensor de temperatura (CTS)', desc: 'Termistor no cabeçote. Informa à ECU e ao painel. A ECU liga a ventoinha a 98 °C e desliga a 92 °C. Se a temperatura passar de 120 °C, registra P0217 e desliga o motor. Resistência do manual: 5,3–6,1 kΩ a 0 °C, 0,75–0,86 kΩ a 50 °C.' },
+    radiator: { name: 'Radiador', desc: 'Colmeia de tubos finos e aletas de alumínio que passa o calor do líquido para o ar. Aletas amassadas ou entupidas reduzem a troca: o manual manda trocar o radiador se mais de 30% das aletas estiverem danificadas.' },
+    fan: { name: 'Ventoinha elétrica', desc: 'Puxa ar pelo radiador quando a moto está parada ou lenta e o vento não basta. Liga a 98 °C e desliga a 92 °C (comando da ECU por relé). Se ela falhar, o motor esquenta no trânsito parado.' },
+    tank: { name: 'Tanque de expansão', desc: 'O líquido se dilata ao esquentar e volta ao esfriar; o tanque absorve essa variação. Capacidade total do sistema: 1.000 ml (750–780 ml no radiador e 220–230 ml no tanque). Verifique o nível com o motor frio, entre MIN e MAX, e complete sempre pelo tanque.' },
+    cap: { name: 'Tampa do radiador', desc: 'Tem uma válvula de pressão: o sistema fica levemente pressurizado, o que eleva o ponto de ebulição do líquido. Nunca abra com o motor quente: o líquido pode esguichar fervendo.' },
+    hoses: { name: 'Mangueiras', desc: 'Levam o líquido quente do motor ao radiador (superior) e de volta (inferior). Mangueiras ressecadas ou com vazamento são verificadas na revisão; o líquido pronto 50:50 (Mobil Permazone) se troca a cada 30.000 km ou 3 anos.' },
+    led: { name: 'Luz de temperatura', desc: 'LED vermelho no painel: acende acima de 110 °C. Se acender, pare com segurança, desligue o motor e espere esfriar.' }
+  },
+  model,
+  tiles: (S, M) => [['Líquido', `${fmt(S.T, 0)} °C`], ['Calor gerado', `${fmt(M.q, 1)} kW`], ['Calor retirado', `${fmt(M.qr, 1)} kW`],
+    ['Termostato', `${fmt(M.phi * 100, 0)}% aberto`], ['Ventoinha', S.fanOn ? 'ligada' : 'desligada'], ['Potência mec.', `${fmt(M.p, 1)} kW`]],
+  status: (S, M) => {
+    const cls = S.cut ? 'bad' : S.T > 110 ? 'bad' : S.T > 98 ? 'warn' : 'ok';
+    const txt = S.cut ? 'P0217: a ECU desligou o motor (120 °C)' : S.T > 110 ? 'Luz de temperatura ACESA (>110 °C)' : S.T > 98 ? 'Quente: ventoinha ligada' : S.T < 70 ? 'Motor frio, aquecendo' : 'Temperatura de trabalho';
+    return `<span class="pill ${cls}">${txt}</span><br>Saldo: <b>${fmt(M.q - M.qr, 1)} kW</b> · ${M.q - M.qr > 0.05 ? 'esquentando' : M.q - M.qr < -0.05 ? 'esfriando' : 'em equilíbrio'}`;
+  },
+  charts: [
+    { id: 'tmp', title: 'Temperatura do líquido ao longo do tempo', cap: 'Linhas: ventoinha desliga (92), liga (98), luz (110) e corte da ECU (120). O tempo é acelerado.',
+      draw: S => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, Y = t => y1 - (t - 20) / 110 * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        [[92, '#475569'], [98, '#fbbf24'], [110, '#f87171'], [120, '#ef4444']].forEach(([t, c]) => { h += `<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="${c}" stroke-dasharray="3 3"/><text x="${x0 - 4}" y="${Y(t) + 3}" text-anchor="end">${t}</text>`; });
+        if (hist.length > 1) { const n = 160; let d = ''; hist.forEach((v, i) => { d += `${i ? 'L' : 'M'}${(x0 + i / (n - 1) * (x1 - x0)).toFixed(1)} ${Y(v).toFixed(1)}`; }); h += `<path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`; }
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 20}" text-anchor="middle">tempo (mais antigo → agora) · °C</text>`;
+      } },
+    { id: 'thm', title: 'Abertura do termostato × temperatura', cap: 'Abre devagar entre ~82 e ~92 °C (estimativa). A ventoinha só entra a 98 °C, quando o radiador não dá conta.',
+      draw: S => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 100, X = t => x0 + (t - 50) / 80 * (x1 - x0), Y = u => y1 - u * (y1 - y0);
+        let d = ''; for (let t = 50; t <= 130; t += 2) d += `${t > 50 ? 'L' : 'M'}${X(t).toFixed(1)} ${Y(thermo(t, { stuckC: S.stuckC, stuckO: S.stuckO })).toFixed(1)}`;
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><path d="${d}" fill="none" stroke="#4ade80" stroke-width="2.4"/><circle cx="${X(clamp(S.T, 50, 130))}" cy="${Y(thermo(S.T, S))}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [60, 80, 100, 120].forEach(t => h += `<text x="${X(t)}" y="${y1 + 12}" text-anchor="middle">${t}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">temperatura (°C) · abertura (0–100%)</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Por que esfriar o motor', text: (S, M) => `
+      <p>Só uma parte da energia do combustível vira movimento. Boa parte vira <b>calor</b>: na câmara a chama passa de 2.000 °C. Parte desse calor sai pelo escape, parte vai para o óleo e o resto precisa ser retirado das paredes do cilindro e do cabeçote, senão o pistão trava e as válvulas empenam.</p>
+      <p>Na NS200 o motor é <b>refrigerado a líquido</b>: uma bomba faz circular uma mistura de água e aditivo por dentro do bloco, até o radiador. Agora o motor gera ${fmt(M.q, 1)} kW de calor para o líquido.</p>
+      <p class="try">Experimente: toque nas peças do esquema para ver o que cada uma faz.</p>` },
+    { title: 'O circuito do líquido', text: (S, M) => `
+      <p>A <b>bomba d’água</b> empurra o líquido pela <b>camisa</b> do cilindro e do cabeçote, onde ele recolhe calor. Dali sai pelo <b>termostato</b>. Quente, vai pela mangueira superior ao <b>radiador</b>, esfria e volta pela inferior ao motor.</p>
+      <p>O <b>tanque de expansão</b> absorve a dilatação do líquido. Hoje o líquido está a <code>${fmt(S.T, 0)} °C</code>.</p>
+      <p class="try">Experimente: aperte "Motor frio" e acompanhe os pontos azuis circularem só pelo motor.</p>` },
+    { title: 'O termostato', text: (S, M) => `
+      <p>Um motor frio desgasta mais e polui mais. O <b>termostato</b> mantém o líquido em torno da temperatura ideal: fechado até ~${T_OPEN} °C (o líquido só circula no motor, pelo desvio), vai abrindo até ${T_FULL} °C, quando todo o fluxo passa pelo radiador.</p>
+      <p>Agora ele está <b>${fmt(M.phi * 100, 0)}%</b> aberto. Os números da abertura não constam no manual: são estimativas.</p>
+      <p class="try">Experimente: marque "Termostato travado fechado" e veja a temperatura disparar. Depois "travado aberto": o motor demora a esquentar.</p>` },
+    { title: 'Radiador e ventoinha', text: (S, M) => `
+      <p>O <b>radiador</b> troca calor com o ar. Em movimento, o vento faz o serviço; parado, é a <b>ventoinha</b> que puxa o ar. A ECU a liga a <b>98 °C</b> e desliga a <b>92 °C</b>.</p>
+      <p>Retirada agora: <code>${fmt(M.qr, 1)} kW</code> para <code>${fmt(M.q, 1)} kW</code> gerados.</p>
+      <p class="try">Experimente: use "Trânsito parado" (sem vento) e depois "Pé embaixo" com a ventoinha desligada. O calor passa do que o radiador retira e a temperatura sobe sem parar.</p>` },
+    { title: 'Pressão, tampa e nível', text: (S, M) => `
+      <p>O sistema é <b>pressurizado</b> pela tampa, e o ponto de ebulição sobe acima de 100 °C. Por isso <b>nunca se abre a tampa com o motor quente</b>.</p>
+      <p>Cuidados do manual: líquido pronto 50:50 (Mobil Permazone); total de <b>1.000 ml</b> (750–780 no radiador e 220–230 no tanque); conferir o nível com o motor frio, entre MIN e MAX; completar <b>pelo tanque</b>; trocar a cada <b>30.000 km ou 3 anos</b>.</p>
+      <p class="try">Experimente: toque na tampa e no tanque para ler as notas.</p>` },
+    { title: 'Superaquecimento', text: (S, M) => `
+      <p>A <b>luz de temperatura</b> acende acima de 110 °C. A ECU registra <b>P0217</b> e <b>desliga o motor a 120 °C</b>. Causas comuns: pouco líquido, ventoinha parada, termostato travado, radiador sujo, aletas danificadas.</p>
+      <p>Hoje o líquido está a ${fmt(S.T, 0)} °C${S.cut ? ' e <b>a ECU desligou o motor</b>' : ''}.</p>
+      <p>Se a luz acender: pare em local seguro, desligue o motor, espere esfriar e só então confira o nível.</p>
+      <p class="try">Experimente: ligue "Ventoinha desligada" com "Pé embaixo" e veja a luz e depois o corte.</p>` }
+  ],
+  quiz: { q: 'A luz de temperatura acendeu e há vapor saindo do radiador. O que fazer?',
+    opts: [['Abrir a tampa do radiador na hora para ver o nível', 0], ['Parar com segurança, desligar o motor, esperar esfriar e só depois verificar o nível pelo tanque', 1], ['Acelerar para o vento resfriar mais rápido', 0]],
+    good: 'Certo! O sistema está pressurizado e o líquido pode esguichar a mais de 100 °C. Espere esfriar e complete sempre pelo tanque de expansão.', bad: 'Não é isso. Com o motor quente, abrir a tampa pode causar queimadura grave; acelerar só gera mais calor.' },
+  notes: '<b>Do manual:</b> arrefecimento a líquido, 1.000 ml (750–780 radiador + 220–230 tanque), mistura pronta 50:50, ventoinha liga a 98 °C e desliga a 92 °C, luz acima de 110 °C, P0217 a 120 °C, troca a cada 30.000 km/3 anos, vedações da bomba a 40.000 km, aletas danificadas &gt; 30%.<br><b>Estimativas:</b> abertura do termostato (82–92 °C), capacidade térmica do motor, calor gerado pelo motor em cada carga e a troca de calor do radiador.',
+  frame: (S, M, dts, svg, $, dt) => {
+    S.fanOn = !S.noFan && (S.T >= 98 || (S.fanOn && S.T > 92));
+    if (S.noFan) S.fanOn = false;
+    const sim = dts * (+S.warp);
+    // integra em passos de até 0,5 s simulados
+    let left = sim, ch = false;
+    while (left > 0) {
+      const h = Math.min(0.5, left); left -= h;
+      const m = model(S);
+      S.T += (m.q - m.qr) / C_TH * h;
+      S.T = clamp(S.T, S.amb - 0.0, 160);
+      if (S.T >= 120) S.cut = true;
+      if (S.cut && S.T < 100) S.cut = false;
+      ch = true;
+    }
+    acc += sim; if (acc > 3) { acc = 0; hist.push(S.T); if (hist.length > 160) hist.shift(); }
+    const m = model(S), c = col(S.T);
+    $('jk').setAttribute('fill', c); $('jk').setAttribute('opacity', 0.28 + 0.2 * clamp((S.T - 30) / 90, 0, 1));
+    $('vT').textContent = `${fmt(S.T, 0)} °C`; $('vFan').textContent = S.fanOn ? 'LIGADA' : 'desligada';
+    $('led').setAttribute('fill', S.T > 110 ? '#ef4444' : '#3a1414');
+    $('fanb').style.transformOrigin = '655px 305px'; $('fanb').style.transform = `rotate(${S.t * 600 * (S.fanOn ? 1 : 0.02) % 360}deg)`;
+    $('vlv').setAttribute('d', `M286 236 L${308 - 6 * (1 - m.phi)} ${236 - 14 * m.phi}`);
+    $('tkl').setAttribute('fill', c);
+    $('pst').setAttribute('y', 300 + 14 * Math.sin(S.t * 8 * (S.rpm / 3000)));
+    const f = S.cut ? 0 : clamp(S.rpm / 4000, 0.15, 1.6);
+    for (const k in PATHS) {
+      ph[k] = (ph[k] || 0) + dts * 0.3 * f;
+      const big = k === 'up' || k === 'rad' || k === 'low';
+      const vis = f > 0 && (big ? m.phi > 0.03 : k === 'byp' ? m.phi < 0.97 : true);
+      moveDots('c' + k, PATHS[k].n, PATHS[k].pts, ph[k], vis, c);
+    }
+    return ch;
+  },
+  liveText: false
+});
+</script>
+</body>
+</html>

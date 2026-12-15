@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 4 — Alimentação e ignição</title>
+  <link rel="stylesheet" href="aula.css" />
+  <style>
+    #stage { background: #0b1220; }
+    #sys { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #sys .node { cursor: pointer; }
+    #sys .node rect.bx { fill: #111a2e; stroke: #243049; stroke-width: 1.5; transition: stroke .15s; }
+    #sys .node:hover rect.bx { stroke: #4b5f86; }
+    #sys .node.sel rect.bx { stroke: #fbbf24; stroke-width: 2.5; }
+    #sys .node.dim { opacity: .35; }
+    #sys .t1 { fill: #e6edf7; font: 600 11.5px system-ui; }
+    #sys .t2 { fill: #38bdf8; font: 600 11px ui-monospace, Menlo, monospace; }
+    #sys .t3 { fill: #93a3bd; font: 10px system-ui; }
+    #sys .zone { fill: none; stroke: #1b2740; stroke-dasharray: 4 4; }
+    #sys .zt { fill: #4b5f86; font: 700 10px system-ui; letter-spacing: .08em; }
+    #sys .wire { fill: none; stroke: #3b4a68; stroke-width: 1.6; stroke-dasharray: 5 4; }
+    #sys .wire.on { stroke: #fbbf24; stroke-width: 2.4; }
+    #sys .wire.dimw { opacity: .25; }
+    .rowc { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+    .rngs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+    .rngs label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--mut); }
+    .rngs label b { color: var(--txt); font-variant-numeric: tabular-nums; }
+    .rngs input[type=range] { width: 100%; accent-color: var(--acc); }
+    .tiles3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat { font-size: 12px; margin-top: 8px; color: var(--mut); }
+    .stat b { color: var(--txt); }
+    .pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; }
+    .pill.ok { background: #0f2e1d; color: var(--ok); } .pill.warn { background: #3b2f08; color: var(--acc2); } .pill.bad { background: #3a1414; color: var(--bad); }
+    @media (max-width: 900px) { #left { height: 78vh; height: 78dvh; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Simulador</a>
+    <a href="index.html">Aulas</a>
+    <a href="03-valvulas-e-comando.html">‹ Aula 3</a>
+    <a href="05-lubrificacao.html">Aula 5 ›</a>
+    <h1>Aula 4 · Alimentação e ignição</h1>
+    <span class="sub" id="subtitle"></span>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="stage" aria-label="Esquema do sistema de injeção e ignição da moto">
+        <svg id="sys" viewBox="0 0 760 510" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Sensores, ECU e atuadores, com os caminhos do ar, do combustível e do escape"></svg>
+        <div class="phase" id="phase"></div>
+        <div class="hint">Toque numa peça para ver o que ela faz e quais fios usa</div>
+      </div>
+      <div id="controls">
+        <button id="play" aria-label="Pausar ou continuar a animação">❚❚ Pausar</button>
+        <span class="seg" role="group" aria-label="Velocidade da animação">
+          <button data-speed="0.25">0,25×</button><button data-speed="0.5" class="on">0,5×</button><button data-speed="1">1×</button>
+        </span>
+        <span class="seg" role="group" aria-label="Atalhos de rotação">
+          <button data-rpm="1500">Lenta</button><button data-rpm="5000">Cruzeiro</button><button data-rpm="8000">Torque máx.</button><button data-rpm="10800">Limitador</button>
+        </span>
+        <label class="chk"><input type="checkbox" id="loopChk" checked /> Malha fechada (sonda lambda)</label>
+        <label class="chk"><input type="checkbox" id="fallChk" /> Moto caída (&gt; 60°)</label>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="steps" role="tablist" aria-label="Etapas da aula"></div>
+      <div class="card">
+        <h2 id="stepTitle"></h2>
+        <div id="stepText"></div>
+        <div class="nav"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Condições · mexa e veja a ECU reagir</h3>
+        <div class="rngs">
+          <label>Rotação <b id="vRpm"></b><input type="range" id="rRpm" min="800" max="11000" step="50" /></label>
+          <label>Acelerador <b id="vThr"></b><input type="range" id="rThr" min="0" max="100" step="1" /></label>
+          <label>Temp. do líquido <b id="vTmp"></b><input type="range" id="rTmp" min="20" max="100" step="1" /></label>
+          <label>Entrada falsa de ar <b id="vLeak"></b><input type="range" id="rLeak" min="0" max="20" step="1" /></label>
+        </div>
+        <div class="rowc" style="margin-top:10px">
+          <select id="selFuel" aria-label="Combustível" style="flex:1;min-width:180px"></select>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Agora · calculado pela ECU</h3>
+        <div class="tiles3" id="tiles"></div>
+        <div class="stat" id="stat"></div>
+      </div>
+
+      <div class="card">
+        <h3>Um ciclo (720°) · válvula, injeção e centelha</h3>
+        <svg id="cyc" viewBox="0 0 320 112" width="100%" role="img" aria-label="Linha do tempo do ciclo com janela da válvula de admissão, pulso do injetor e centelha"></svg>
+        <div class="src"><span style="color:#38bdf8">■</span> válvula de admissão · <span style="color:#4ade80">■</span> injetor · <span style="color:#fde047">■</span> carga da bobina · ⚡ centelha (a escala é a do ciclo, não do tempo real)</div>
+      </div>
+
+      <div class="card">
+        <h3>Avanço da ignição × rotação</h3>
+        <svg id="adv" viewBox="0 0 320 132" width="100%" role="img" aria-label="Gráfico do avanço de ignição em função da rotação"></svg>
+        <div class="src">Curvas estimadas (o mapa real da ECU não consta no manual): marcha lenta/carga leve em cima, plena carga embaixo.</div>
+      </div>
+
+      <div class="card">
+        <h3>Peça selecionada</h3>
+        <div id="partInfo"><em>Toque numa peça do esquema.</em></div>
+      </div>
+
+      <div class="card" id="quiz" hidden>
+        <h3>Teste rápido</h3>
+        <div id="quizQ"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div id="quizMsg"></div>
+      </div>
+
+      <div class="card" id="calCard">
+        <h3>Calibração estimada (editável)</h3>
+        <div class="cfg-grid">
+          <label>Vazão do injetor (cc/min)<input type="number" id="cQ" min="30" max="400" step="1" inputmode="decimal" /></label>
+          <label>Tempo morto do injetor (ms)<input type="number" id="cDead" min="0" max="3" step="0.05" inputmode="decimal" /></label>
+          <label>Tempo de carga da bobina (ms)<input type="number" id="cDwell" min="1" max="6" step="0.1" inputmode="decimal" /></label>
+          <label>Fim da injeção (° do ciclo)<input type="number" id="cEoi" min="0" max="719" step="5" inputmode="decimal" /></label>
+        </div>
+        <p class="src" style="margin:8px 0 0">O manual não informa vazão, tempo morto, dwell nem o mapa de injeção e avanço; estes são valores típicos para uma moto de 200 cc, só para o desenho funcionar. Dados <b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.</p>
+      </div>
+
+      <div id="cfgCard"></div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { fmt, nf, createEngine, mountConfig } from './comum.js';
+    const E = createEngine();
+    let BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC;
+    const sync = () => ({ BORE, STROKE, ROD, CR, R, VD, VC, PIN_TDC } = E);
+    const mod = (a, m) => ((a % m) + m) % m;
+    const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+    const $ = id => document.getElementById(id);
+    const RAD = Math.PI / 180;
+
+    // ---------- Combustíveis: razão estequiométrica ar/combustível ----------
+    const FUELS = [
+      { id: 'e27', name: 'Gasolina brasileira (E27 · 27% etanol)', afr: 13.2, rho: 0.75 },
+      { id: 'e0', name: 'Gasolina pura (E0)', afr: 14.7, rho: 0.74 },
+      { id: 'e100', name: 'Etanol hidratado (E100)', afr: 9.0, rho: 0.79 }
+    ];
+    const S = { rpm: 5000, thr: 35, tmp: 85, leak: 0, fuel: 'e27', closed: true, fall: false, step: 0, sel: null, playing: true, speed: 0.5, c: 0, t: 0 };
+    const CAL = { q: 120, dead: 1.0, dwell: 3.0, eoi: 690 };
+    const CKEY = 'aula-calibracao-v1';
+
+    // ---------- Modelo (didático e simplificado) ----------
+    const ivo = 20, ivc = 55;                     // janela de admissão (padrão da aula 3)
+    function model() {
+      const thr = S.thr / 100, rpm = S.rpm, fuel = FUELS.find(f => f.id === S.fuel);
+      const mapK = 28 + 70 * Math.pow(thr, 0.65);                                       // kPa
+      const tAir = 303;                                                                  // K
+      const ve = 0.55 + 0.35 * Math.exp(-Math.pow((rpm - 8000) / 3500, 2));
+      const rho = mapK * 1000 / (287 * tAir);                                           // kg/m³
+      const airMeas = VD * 1e-6 * ve * rho * 1e6;                                       // mg/ciclo (que a ECU “enxerga”)
+      const f = S.leak / 100, airReal = airMeas * (1 + f);
+      const wot = thr > 0.85 && rpm > 5000, warm = S.tmp >= 60;
+      const lamT = wot ? 0.9 : 1.0;
+      const enr = 1 + 0.6 * Math.pow(1 - clamp((S.tmp - 20) / 60, 0, 1), 1.5);        // enriquecimento a frio
+      const loopOn = S.closed && warm && !wot && !S.fall;
+      let trim = 1;
+      if (loopOn) trim = clamp(1 + f, 0.75, 1.25);                                      // a sonda “enxerga” o erro e corrige
+      let fuelMg = airMeas / (fuel.afr * lamT) * enr * trim;
+      const cut = rpm > 10500 || S.fall;
+      if (cut) fuelMg = 0;
+      const lamReal = fuelMg > 0 ? airReal / (fuelMg * fuel.afr) : Infinity;
+      const pulse = fuelMg > 0 ? fuelMg / 1000 / fuel.rho / (CAL.q / 60) * 1000 + CAL.dead : 0;   // ms
+      const cyclesS = rpm / 120;
+      const lph = fuelMg * cyclesS * 3600 / 1000 / (fuel.rho * 1000);
+      const adv = clamp(8 + 22 * Math.pow(Math.min(1, rpm / 9000), 0.85) - 8 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);
+      const degPerMs = rpm * 0.006;
+      const dwellDeg = CAL.dwell * degPerMs, pulseDeg = Math.min(720, pulse * degPerMs);
+      const spark = mod(360 - adv, 720), charge = mod(spark - dwellDeg, 720);
+      const eoi = CAL.eoi, soi = mod(eoi - pulseDeg, 720);
+      const mode = S.fall ? 'Moto caída: ECU cortou ignição e bomba' : cut ? 'Limitador de rotação: corte de combustível' : loopOn ? 'Malha fechada: a sonda ajusta o combustível' : !S.closed ? 'Malha aberta (desligada por você)' : wot ? 'Malha aberta: enriquecimento de potência' : 'Malha aberta: motor frio';
+      return { thr, mapK, ve, airMeas, airReal, lamT, lamReal, enr, trim, fuelMg, pulse, pulseDeg, lph, adv, dwellDeg, spark, charge, soi, eoi, loopOn, cut, mode, duty: pulse / (120000 / rpm) };
+    }
+    const tpsV = thr => 0.49 + (4.48 - 0.49) * thr;
+    const ctsK = t => 2.0 * Math.exp(3411 * (1 / (t + 273.15) - 1 / 298.15));        // modelo NTC ajustado à tabela do manual
+    const shaft = th => { const Rr = 18, L = 52; return Math.sqrt(L * L - (Rr * Math.sin(th)) ** 2) + Rr * Math.cos(th); };
+
+    // ---------- Conteúdo ----------
+    const NODES = {
+      ckp: { x: 16, y: 20, w: 158, h: 40, name: 'Sensor do virabrequim (pick-up)', kind: 'in', line: 0,
+        desc: () => 'Lê dentes de uma roda fônica no rotor e diz à ECU a rotação e a posição exata do virabrequim. Sem ele não há injeção nem centelha: a ECU não sabe quando agir. Resistência da bobina de pulso: 390 Ω (manual). Falha gera P0335/P0336.' },
+      tps: { x: 16, y: 72, w: 158, h: 40, name: 'Sensor da borboleta (TPS)', kind: 'in', line: 1,
+        desc: () => 'Mede o ângulo da borboleta, ou seja, o quanto você acelera. Manual: 0,49 V com a borboleta fechada e 4,48 V toda aberta. Falha (P0122/P0123) afeta a marcha lenta e o corte em desaceleração.' },
+      tmap: { x: 16, y: 124, w: 158, h: 40, name: 'Pressão e temp. do ar (TMAP)', kind: 'in', line: 2,
+        desc: () => 'Mede a pressão (MAP) no coletor, que mostra quanta carga o motor tem, e a temperatura do ar, que diz se ele está mais ou menos denso. Com ele a ECU estima o ar por ciclo. Manual: 2 kΩ a 25 °C. Se falhar, a injeção passa a usar só o TPS (2 injeções por ciclo).' },
+      cts: { x: 16, y: 176, w: 158, h: 40, name: 'Temp. do líquido (CTS)', kind: 'in', line: 3,
+        desc: () => 'Termistor que mede a temperatura do motor. Frio: a ECU enriquece a mistura e avança a ignição. Quente: ventoinha liga a 98 °C e desliga a 92 °C; a 120 °C a ECU desliga o motor (P0217). Resistência do manual: de 5,3–6,1 kΩ a 0 °C até 0,75–0,86 kΩ a 50 °C.' },
+      o2: { x: 16, y: 228, w: 158, h: 40, name: 'Sonda lambda (O₂)', kind: 'in', line: 4,
+        desc: () => 'Fica no escape e compara o oxigênio dos gases com o do ar: diz se a mistura está rica (sobra combustível) ou pobre (sobra ar). A ECU corrige o tempo do injetor por ela. Tem aquecedor próprio; quatro fios (2 de sinal e 2 do aquecedor).' },
+      tilt: { x: 16, y: 280, w: 158, h: 40, name: 'Sensor de queda', kind: 'in', line: 5,
+        desc: () => 'Se a moto inclinar mais de 60° (caiu), a ECU corta a ignição e a bomba, para o motor não ficar vivo no chão. Manual: 3,51–3,71 V em pé; 0,14–0,54 V inclinada.' },
+      coil: { x: 586, y: 20, w: 158, h: 40, name: 'Bobina e 3 velas', kind: 'out', line: 0,
+        desc: () => 'A ECU carrega a bobina por alguns milissegundos (dwell) e a descarrega na hora exata, gerando alta tensão para a faísca. A NS200 tem 3 velas por cilindro (Triple Spark), que acendem a mistura em mais de um ponto e queimam mais rápido. Folga das velas: 0,8–0,9 mm; troca a cada 30.000 km (manual).' },
+      inj: { x: 586, y: 72, w: 158, h: 40, name: 'Injetor', kind: 'out', line: 1,
+        desc: () => 'Válvula eletromagnética que borrifa combustível no duto de admissão. A ECU controla só por quanto tempo ele fica aberto (pulso, em ms): mais tempo = mais combustível. Resistência: 12 ± 0,6 Ω a 20 °C (manual).' },
+      pump: { x: 586, y: 124, w: 158, h: 40, name: 'Bomba de combustível', kind: 'out', line: 2,
+        desc: () => 'Dentro do tanque, mantém o combustível pressurizado até o injetor. Teste do manual: 3,5 bar e 110 ml em 10 s (Anexo C); em outro anexo, 2,5–2,9 bar e 180 ml em 10 s. A ECU a liga ao girar a chave e a corta se a moto cair.' },
+      iac: { x: 586, y: 176, w: 158, h: 40, name: 'Motor de passo (marcha lenta)', kind: 'out', line: 3,
+        desc: () => 'Abre ou fecha um desvio de ar ao lado da borboleta para manter a marcha lenta (1.500 ± 100 rpm), que não é ajustável: quem controla é a ECU. Resistência: 51 Ω (manual). Entrada falsa de ar no coletor dá o código P0507.' },
+      fan: { x: 586, y: 228, w: 158, h: 40, name: 'Ventoinha do radiador', kind: 'out', line: 4,
+        desc: () => 'Liga a 98 °C e desliga a 92 °C, comandada pela ECU por um relé. Sem ela o motor superaquece parado no trânsito.' },
+      ecu: { x: 300, y: 20, w: 160, h: 76, name: 'ECU (módulo de injeção)', kind: 'ecu',
+        desc: () => 'É o “cérebro”. Lê os sensores, calcula quanto ar entra, decide quanto combustível injetar e quando dar a faísca, e protege o motor: aviso de rotação a 9.000 rpm e corte a 10.500 rpm. Guarda códigos de falha (71 na ECU Bosch do manual) e impede a partida com descanso lateral abaixado e marcha engatada.' },
+      tank: { x: 16, y: 336, w: 110, h: 38, name: 'Tanque e bomba', kind: 'mech',
+        desc: () => 'O combustível sai do tanque pela bomba elétrica, que o empurra pressurizado. Um filtro de sucção protege a bomba; o do manual só se troca quando a vazão cai abaixo do especificado.' },
+      ffil: { x: 146, y: 336, w: 100, h: 38, name: 'Filtro e mangueira', kind: 'mech',
+        desc: () => 'Segura a sujeira antes do injetor, cujo bico é muito fino. Combustível sujo entope o injetor e empobrece a mistura.' },
+      afil: { x: 16, y: 410, w: 90, h: 44, name: 'Filtro de ar', kind: 'mech',
+        desc: () => 'Impede que poeira entre no motor. Filtro entupido deixa a mistura rica; o manual pede revisão periódica.' },
+      tb: { x: 126, y: 410, w: 110, h: 44, name: 'Corpo de borboleta', kind: 'mech',
+        desc: () => 'A borboleta é uma plaina que gira no duto: fechada, deixa passar pouco ar; aberta, muito. O acelerador do punho a comanda por cabo, e o TPS mede o ângulo. É ela que “regula” a carga do motor.' },
+      mani: { x: 256, y: 410, w: 100, h: 44, name: 'Coletor de admissão', kind: 'mech',
+        desc: () => 'Trecho do duto depois da borboleta, onde mora o TMAP e onde o injetor borrifa. Com a borboleta quase fechada a pressão aqui cai muito (vácuo): é a medida de carga. Uma entrada falsa de ar após a borboleta empobrece a mistura.' },
+      cyl: { x: 392, y: 330, w: 148, h: 158, name: 'Cilindro e câmara', kind: 'mech',
+        desc: () => `O ar e o combustível entram pela válvula de admissão, são comprimidos e queimados. A cada ciclo entram cerca de ${fmt(M.airMeas, 0)} mg de ar neste motor (${fmt(VD)} cc).` },
+      exh: { x: 566, y: 410, w: 84, h: 44, name: 'Escape e sonda', kind: 'mech',
+        desc: () => 'Os gases queimados saem pela válvula de escape. A sonda lambda, nesse tubo, mede o oxigênio que sobrou e avisa a ECU se a mistura está rica ou pobre.' },
+      sil: { x: 666, y: 410, w: 78, h: 44, name: 'Silencioso', kind: 'mech',
+        desc: () => 'Reduz o ruído (a NS200 tem “barriga” Exhaust-TEC sob o motor) e ajuda a moldar a resposta do motor em cada faixa de giro.' }
+    };
+    let M = {};
+    const LINKS = {   // peças destacadas por etapa
+      0: ['ecu', 'ckp', 'tps', 'tmap', 'cts', 'o2', 'tilt', 'coil', 'inj', 'pump', 'iac', 'fan'], 1: ['afil', 'tb', 'tps', 'tmap', 'mani', 'iac', 'cyl'], 2: ['tank', 'ffil', 'pump', 'inj', 'cts', 'ecu'],
+      3: ['o2', 'exh', 'ecu', 'inj', 'tmap'], 4: ['ckp', 'coil', 'ecu', 'cts', 'cyl'], 5: Object.keys(NODES)
+    };
+    const STEPS = [
+      { title: 'A ECU no comando', text: () => `
+        <p>Antes havia carburador, que dosava o combustível só pelo vácuo do ar. Na moto injetada, uma <b>ECU</b> (computador) lê <b>sensores</b> à esquerda e comanda <b>atuadores</b> à direita.</p>
+        <p>Ela decide três coisas a cada ciclo: <b>quanto ar</b> entrou, <b>quanto combustível</b> injetar e <b>quando dar a faísca</b>.</p>
+        <p class="try">Experimente: toque na ECU e nos sensores para ver os fios acenderem; depois mova o acelerador e veja os números mudarem.</p>` },
+      { title: 'O caminho do ar', text: () => `
+        <p>O ar passa pelo <b>filtro</b>, pela <b>borboleta</b> (que o acelerador abre) e pelo <b>coletor</b> até a válvula de admissão. O <b>TPS</b> mede o ângulo da borboleta (hoje ${fmt(tpsV(S.thr / 100), 2)} V; de 0,49 V fechada a 4,48 V aberta) e o <b>TMAP</b> mede a pressão no coletor (${fmt(M.mapK, 0)} kPa).</p>
+        <p>Com a pressão, a rotação e o tamanho do motor, a ECU estima o ar por ciclo: agora <code>${fmt(M.airMeas, 0)} mg</code> neste motor de ${fmt(VD)} cc. Quanto mais fechada a borboleta, menos ar e menos força.</p>
+        <p class="try">Experimente: leve o acelerador de 0 a 100% e veja a borboleta girar e o ar por ciclo mais que triplicar.</p>` },
+      { title: 'O caminho do combustível', text: () => `
+        <p>A <b>bomba</b> pressuriza o combustível (3,5 bar no teste do manual) e o <b>injetor</b> o borrifa no duto. A ECU controla só o <b>tempo</b> em que ele fica aberto, o <b>pulso</b>.</p>
+        <p>Para o ar de agora, com ${FUELS.find(f => f.id === S.fuel).afr.toString().replace('.', ',')}:1 de proporção ideal, ela injeta <code>${fmt(M.fuelMg, 1)} mg</code> por ciclo, num pulso de <code>${fmt(M.pulse, 1)} ms</code> (consumo ≈ ${fmt(M.lph, 1)} L/h).</p>
+        <p>Com o motor <b>frio</b> o combustível não evapora bem, e a ECU injeta mais (hoje ×${fmt(M.enr, 2)}). Quando o motor passa do limite de 10.500 rpm, o pulso vai a zero.</p>
+        <p class="try">Experimente: baixe a temperatura para 20 °C e veja o pulso crescer; suba a rotação acima de 10.500 rpm.</p>` },
+      { title: 'Sonda lambda e malha fechada', text: () => `
+        <p><b>Lambda (λ)</b> é a relação entre o ar que entrou e o que seria ideal para queimar todo o combustível: λ = 1 é a mistura “perfeita”; λ &lt; 1, rica; λ &gt; 1, pobre.</p>
+        <p>Em <b>malha fechada</b> a ECU olha a sonda e <b>corrige</b> o pulso para manter λ perto de 1. Em <b>malha aberta</b> (motor frio, plena carga ou sonda desligada) ela segue só o mapa interno, sem conferir.</p>
+        <p>Agora: λ real <code>${isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—'}</code> (alvo ${fmt(M.lamT, 2)}). ${M.mode}.</p>
+        <p class="try">Experimente: suba “Entrada falsa de ar” para 12%. Em malha aberta a mistura empobrece (λ sobe); ligue a malha fechada e a ECU compensa.</p>` },
+      { title: 'A ignição', text: () => `
+        <p>O sensor do virabrequim informa a posição; a ECU carrega a <b>bobina</b> por ~${fmt(CAL.dwell, 1)} ms (dwell) e a descarrega no ponto certo, dando a faísca nas <b>3 velas</b> (Triple Spark, folga 0,8–0,9 mm).</p>
+        <p>A faísca vem <b>antes do PMS</b>, porque a queima leva tempo para se espalhar. O <b>avanço</b> muda com a rotação e a carga: agora <code>${fmt(M.adv, 0)}° antes do PMS</code>, e a carga da bobina começa ${fmt(M.dwellDeg, 0)}° antes disso.</p>
+        <p>Em alta rotação o avanço cresce, pois o tempo disponível em graus encolhe; com carga alta ele diminui, para evitar a detonação (“batida de pino”).</p>
+        <p class="try">Experimente: varie a rotação e o acelerador e acompanhe o ⚡ no ciclo e o ponto no gráfico de avanço.</p>` },
+      { title: 'Proteções e resumo', text: () => `
+        <p>A ECU também protege: <b>aviso</b> de troca de marcha a 9.000 rpm, <b>corte</b> a 10.500 rpm, <b>sensor de queda</b> (corta a ignição e a bomba acima de 60°), partida inibida com descanso lateral abaixado e marcha engatada, e desliga o motor a 120 °C.</p>
+        <p>Resumo do ciclo de decisão: <b>sensores</b> → <b>ar por ciclo</b> → <b>combustível (pulso)</b> + <b>avanço</b> → <b>injetor</b> e <b>bobina</b> → <b>sonda</b> confere e corrige.</p>
+        <p>Códigos de falha ajudam a diagnosticar: por exemplo, P0507 (marcha lenta alta) aponta <b>entrada falsa de ar</b> e P0335 aponta o <b>sensor do virabrequim</b>.</p>
+        <p class="try">Experimente: marque “Moto caída” e veja a ECU cortar a ignição e a bomba.</p>` }
+    ];
+
+    // ---------- Esquema SVG ----------
+    const svg = $('sys');
+    const ECUY = [30, 38, 46, 54, 62, 70], ECUO = [30, 40, 50, 60, 70];
+    function build() {
+      let h = `<rect class="zone" x="8" y="8" width="176" height="322" rx="10"/><text class="zt" x="16" y="20" style="display:none">SENSORES</text>
+        <rect class="zone" x="578" y="8" width="174" height="272" rx="10"/>
+        <text class="zt" x="96" y="326" text-anchor="middle" style="display:none">.</text>`;
+      // fios
+      for (const [id, n] of Object.entries(NODES)) {
+        if (n.kind === 'in') { const yc = n.y + n.h / 2, ty = ECUY[n.line], xm = 200 + n.line * 6; h += `<path class="wire" id="w_${id}" d="M${n.x + n.w} ${yc} H${xm} V${ty + 20} H300"/>`; }
+        if (n.kind === 'out') { const yc = n.y + n.h / 2, ty = ECUO[n.line], xm = 540 - n.line * 6; h += `<path class="wire" id="w_${id}" d="M460 ${ty + 20} H${xm} V${yc} H${n.x}"/>`; }
+      }
+      // tubulações
+      h += `<g stroke="#2a3a5c" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".55">
+        <path d="M106 432 H126 M236 432 H256 M356 432 H380 V346 H442"/><path d="M488 346 H540 V432 H566 M650 432 H666"/></g>
+        <g stroke="#14532d" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"><path d="M126 355 H146 M246 355 H380"/></g>`;
+      // cilindro (desenho interno)
+      h += `<g id="cylg">
+        <rect x="420" y="366" width="90" height="86" fill="#0e1626" stroke="#3b4a68" stroke-width="2"/>
+        <rect x="412" y="340" width="106" height="26" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
+        <rect id="gas" x="421" y="367" width="88" height="14" fill="#22d3ee" opacity=".3"/>
+        <rect id="pist" x="421" y="380" width="88" height="26" rx="3" fill="#cbd5e1"/>
+        <line id="rodl" x1="465" y1="400" x2="465" y2="470" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="465" cy="470" r="18" fill="none" stroke="#f87171" stroke-width="3"/><circle id="crp" cx="465" cy="452" r="5" fill="#f87171"/>
+        <g id="vi"><rect x="440" y="340" width="4" height="28" fill="#7dd3fc"/><rect x="433" y="364" width="18" height="4" rx="2" fill="#7dd3fc"/></g>
+        <g id="ve"><rect x="486" y="340" width="4" height="28" fill="#fdba74"/><rect x="479" y="364" width="18" height="4" rx="2" fill="#fdba74"/></g>
+        <rect x="462" y="326" width="6" height="40" fill="#e2e8f0"/><circle id="spk" cx="465" cy="368" r="9" fill="#fff59d" opacity="0"/>
+        <polygon id="spray" points="384,360 440,366 440,378" fill="#4ade80" opacity="0"/><rect x="376" y="354" width="14" height="12" rx="3" fill="#4ade80"/>
+      </g>`;
+      // nós
+      for (const [id, n] of Object.entries(NODES)) {
+        if (id === 'cyl') { h += `<g class="node" id="n_cyl" data-id="cyl"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" fill="none"/><text class="t1" x="${n.x + 8}" y="${n.y + 16}">${n.name}</text><text class="t2" id="v_cyl" x="${n.x + 8}" y="${n.y + n.h - 6}"></text></g>`; continue; }
+        h += `<g class="node" id="n_${id}" data-id="${id}"><rect class="bx" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="8"/>
+          <text class="t1" x="${n.x + 8}" y="${n.y + 15}">${n.name.length > 27 && n.w < 170 ? n.name.slice(0, 26) + '…' : n.name}</text>
+          <text class="t2" id="v_${id}" x="${n.x + 8}" y="${n.y + n.h - 7}"></text></g>`;
+      }
+      // borboleta desenhada em cima do nó
+      h += `<line id="bfly" x1="181" y1="418" x2="181" y2="446" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+        <text class="t3" x="300" y="498" text-anchor="middle">AR</text><text class="t3" x="190" y="391" text-anchor="middle">COMBUSTÍVEL</text><text class="t3" x="650" y="398" text-anchor="middle">GASES</text>
+        <g id="dots"></g>
+        <text class="t3" x="94" y="14" text-anchor="middle">SENSORES</text><text class="t3" x="664" y="14" text-anchor="middle">ATUADORES</text>`;
+      svg.innerHTML = h;
+      svg.querySelectorAll('.node').forEach(g => g.addEventListener('click', () => select(g.dataset.id)));
+      const dg = $('dots'); let d = '';
+      for (let i = 0; i < 26; i++) d += `<circle r="${i < 10 ? 3 : i < 16 ? 2.4 : 3}" fill="${i < 10 ? '#7dd3fc' : i < 16 ? '#4ade80' : '#94a3b8'}" id="d${i}"/>`;
+      dg.innerHTML = d;
+    }
+    const PATHS = {
+      air: [[16, 432], [356, 432], [380, 432], [380, 346], [442, 346], [442, 372]],
+      fuel: [[126, 355], [380, 355]],
+      exh: [[488, 372], [488, 346], [540, 346], [540, 432], [744, 432]]
+    };
+    function along(path, t) {
+      const L = []; let tot = 0;
+      for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); L.push(l); tot += l; }
+      let d = mod(t, 1) * tot;
+      for (let i = 0; i < L.length; i++) { if (d <= L[i]) { const u = d / L[i]; return [path[i][0] + (path[i + 1][0] - path[i][0]) * u, path[i][1] + (path[i + 1][1] - path[i][1]) * u]; } d -= L[i]; }
+      return path[path.length - 1];
+    }
+    function select(id) {
+      S.sel = S.sel === id ? null : id; renderPartInfo(); applyHighlights();
+    }
+    function renderPartInfo() {
+      $('partInfo').innerHTML = S.sel ? `<b>${NODES[S.sel].name}</b><br>${NODES[S.sel].desc()}` : '<em>Toque numa peça do esquema.</em>';
+    }
+    function applyHighlights() {
+      const focus = new Set(LINKS[S.step] || []);
+      for (const id in NODES) {
+        const g = $('n_' + id), on = S.sel === id;
+        g.classList.toggle('sel', on); g.classList.toggle('dim', S.sel === null && !focus.has(id));
+        const w = $('w_' + id);
+        if (w) {
+          const lit = S.sel !== null ? (S.sel === id || S.sel === 'ecu') : focus.has(id);
+          w.classList.toggle('on', lit); w.classList.toggle('dimw', !lit);
+        }
+      }
+    }
+
+    // ---------- Gráficos ----------
+    const CY = { x0: 10, x1: 310 }, cx = c => CY.x0 + c / 720 * (CY.x1 - CY.x0);
+    function bar(a, w, y, h, col) {            // retângulo no ciclo, com volta (wrap)
+      const e = a + w; let s = '';
+      if (e <= 720) s += `<rect x="${cx(a)}" y="${y}" width="${Math.max(1, cx(e) - cx(a))}" height="${h}" fill="${col}"/>`;
+      else s += `<rect x="${cx(a)}" y="${y}" width="${cx(720) - cx(a)}" height="${h}" fill="${col}"/><rect x="${cx(0)}" y="${y}" width="${cx(e - 720) - cx(0)}" height="${h}" fill="${col}"/>`;
+      return s;
+    }
+    function drawCycle() {
+      let h = `<rect x="${CY.x0}" y="6" width="300" height="82" fill="#0b1322" stroke="#243049"/>`;
+      [['ADM', 90, '#38bdf8'], ['COMP', 270, '#facc15'], ['EXPL', 450, '#f87171'], ['ESC', 630, '#94a3b8']].forEach(([t, a, col]) => { h += `<text x="${cx(a)}" y="102" text-anchor="middle" style="fill:${col}">${t}</text>`; });
+      [180, 360, 540].forEach(a => { h += `<line x1="${cx(a)}" x2="${cx(a)}" y1="6" y2="88" stroke="#1b2740"/>`; });
+      h += bar(mod(-ivo, 720), 180 + ivo + ivc, 14, 12, '#38bdf8');
+      if (M.pulse > 0) h += bar(M.soi, M.pulseDeg, 36, 12, '#4ade80');
+      if (!M.cut) h += bar(M.charge, Math.max(1, M.dwellDeg), 58, 12, '#fde047') + `<line x1="${cx(M.spark)}" x2="${cx(M.spark)}" y1="54" y2="88" stroke="#fde047" stroke-width="1.6"/><text x="${cx(M.spark)}" y="84" text-anchor="middle" style="fill:#fde047">⚡</text>`;
+      h += `<line id="cMark" x1="${cx(S.c)}" x2="${cx(S.c)}" y1="6" y2="88" stroke="#fff" stroke-width="1.8"/>`;
+      $('cyc').innerHTML = h;
+    }
+    const AV = { x0: 34, x1: 312, y0: 8, y1: 100 };
+    const ax = r => AV.x0 + r / 11000 * (AV.x1 - AV.x0), ay = a => AV.y1 - a / 40 * (AV.y1 - AV.y0);
+    const advAt = (rpm, thr) => clamp(8 + 22 * Math.pow(Math.min(1, rpm / 9000), 0.85) - 8 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);
+    function drawAdv() {
+      const path = thr => { let d = ''; for (let r = 800; r <= 11000; r += 200) d += `${r > 800 ? 'L' : 'M'}${ax(r).toFixed(1)} ${ay(advAt(r, thr)).toFixed(1)}`; return d; };
+      let h = `<rect x="${AV.x0}" y="${AV.y0}" width="${AV.x1 - AV.x0}" height="${AV.y1 - AV.y0}" fill="#0b1322" stroke="#243049"/>
+        <path d="${path(0)}" fill="none" stroke="#475569" stroke-width="1.6"/><path d="${path(1)}" fill="none" stroke="#475569" stroke-width="1.6"/>
+        <path d="${path(S.thr / 100)}" fill="none" stroke="#fde047" stroke-width="2.4"/>
+        <line x1="${ax(10500)}" x2="${ax(10500)}" y1="${AV.y0}" y2="${AV.y1}" stroke="#f87171" stroke-dasharray="3 3"/><text x="${ax(10500) - 3}" y="${AV.y0 + 9}" text-anchor="end" style="fill:#f87171">corte</text>
+        <circle id="aDot" r="5" fill="#fff" stroke="#0b1220" stroke-width="2" cx="${ax(S.rpm)}" cy="${ay(M.adv)}"/>
+        <text x="${AV.x0 - 4}" y="${AV.y0 + 8}" text-anchor="end">40°</text><text x="${AV.x0 - 4}" y="${AV.y1 + 3}" text-anchor="end">0°</text>`;
+      [0, 2500, 5000, 7500, 10000].forEach(r => { h += `<text x="${ax(r)}" y="${AV.y1 + 12}" text-anchor="middle">${r}</text>`; });
+      h += `<text x="${(AV.x0 + AV.x1) / 2}" y="${AV.y1 + 25}" text-anchor="middle">rotação (rpm) · avanço antes do PMS (°)</text>`;
+      $('adv').innerHTML = h;
+    }
+
+    // ---------- Painel ----------
+    const TILES = [['rpm', 'Rotação'], ['map', 'Pressão MAP'], ['air', 'Ar por ciclo'], ['fuel', 'Combustível'], ['pulse', 'Pulso do injetor'], ['lam', 'Lambda (λ)'], ['adv', 'Avanço'], ['lph', 'Consumo'], ['duty', 'Injetor aberto']];
+    $('tiles').innerHTML = TILES.map(([k, t]) => `<div class="tile"><small>${t}</small><strong id="t_${k}" style="font-size:15px">—</strong></div>`).join('');
+    function paint() {
+      M = model();
+      $('vRpm').textContent = `${Math.round(S.rpm)} rpm`; $('vThr').textContent = `${S.thr}%`; $('vTmp').textContent = `${S.tmp} °C`; $('vLeak').textContent = `${S.leak}%`;
+      const set = (k, v) => { $('t_' + k).textContent = v; };
+      set('rpm', Math.round(S.rpm)); set('map', `${fmt(M.mapK, 0)} kPa`); set('air', `${fmt(M.airMeas, 0)} mg`); set('fuel', `${fmt(M.fuelMg, 1)} mg`);
+      set('pulse', M.pulse > 0 ? `${fmt(M.pulse, 1)} ms` : 'corte'); set('lam', isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—');
+      set('adv', M.cut ? 'sem faísca' : `${fmt(M.adv, 0)}°`); set('lph', `${fmt(M.lph, 1)} L/h`); set('duty', `${fmt(Math.min(100, M.duty * 100), 0)}%`);
+      const cls = M.fall || M.cut ? 'bad' : M.loopOn ? 'ok' : 'warn';
+      $('stat').innerHTML = `<span class="pill ${cls}">${M.mode}</span><br>Correção da sonda: <b>${M.loopOn ? (M.trim >= 1 ? '+' : '') + fmt((M.trim - 1) * 100, 0) + '%' : '—'}</b> · enriquecimento a frio: <b>×${fmt(M.enr, 2)}</b>${M.duty > 0.9 && M.pulse > 0 ? ' · <b style="color:#f87171">injetor quase no limite</b>' : ''}`;
+      drawCycle(); drawAdv();
+    }
+    function live(dt) {
+      S.t += dt;
+      const th = (S.c % 360) * RAD, ps = shaft(th);
+      const crownTDC = 380;
+      const py = 470 - ps - 20;                               // topo do pistão (px)
+      $('pist').setAttribute('y', py); $('pist').setAttribute('height', 26);
+      $('gas').setAttribute('height', Math.max(1, py - 367));
+      $('rodl').setAttribute('y1', py + 20); $('rodl').setAttribute('y2', 470);
+      const px = 465 + 18 * Math.sin(th), pyy = 470 - 18 * Math.cos(th);
+      $('crp').setAttribute('cx', px); $('crp').setAttribute('cy', pyy);
+      $('rodl').setAttribute('x1', 465); $('rodl').setAttribute('x2', px); $('rodl').setAttribute('y2', pyy);
+      const gcol = S.c < 180 ? '#38bdf8' : S.c < 360 ? '#facc15' : S.c < 540 ? '#f87171' : '#94a3b8';
+      $('gas').setAttribute('fill', gcol);
+      // válvulas
+      const wI = mod(S.c + ivo, 720) < 180 + ivo + ivc, wE = mod(S.c - (540 - 50), 720) < 180 + 50 + 15;
+      $('vi').setAttribute('transform', `translate(0 ${wI ? 7 : 0})`); $('ve').setAttribute('transform', `translate(0 ${wE ? 7 : 0})`);
+      // faísca e spray
+      const sp = !M.cut && mod(S.c - M.spark, 720) < 18; $('spk').setAttribute('opacity', sp ? 0.9 : 0);
+      const inj = M.pulse > 0 && mod(S.c - M.soi, 720) < M.pulseDeg; $('spray').setAttribute('opacity', inj ? 0.75 : 0);
+      // borboleta
+      const a = (90 - S.thr * 0.9) * RAD, bx = 181, by = 432;
+      $('bfly').setAttribute('x1', bx - 14 * Math.sin(a)); $('bfly').setAttribute('y1', by - 14 * Math.cos(a)); $('bfly').setAttribute('x2', bx + 14 * Math.sin(a)); $('bfly').setAttribute('y2', by + 14 * Math.cos(a));
+      // textos ao vivo
+      const T = (id, s) => { const e = $('v_' + id); if (e) e.textContent = s; };
+      T('ckp', `${Math.round(S.rpm)} rpm`); T('tps', `${fmt(tpsV(S.thr / 100), 2)} V · ${S.thr}%`); T('tmap', `${fmt(M.mapK, 0)} kPa · 30 °C`);
+      T('cts', `${S.tmp} °C · ${S.tmp <= 50 ? '' : '~'}${fmt(ctsK(S.tmp), 2)} kΩ`);
+      const vO = M.cut ? 0 : M.loopOn ? 0.45 + 0.35 * Math.sin(S.t * 7) : (isFinite(M.lamReal) ? (M.lamReal < 1 ? 0.8 : 0.1) : 0.1);
+      T('o2', `${fmt(vO, 2)} V · λ ${isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—'}`); T('tilt', S.fall ? '0,3 V · CAÍDA' : '3,6 V · em pé');
+      T('coil', M.cut ? 'sem faísca' : `${fmt(M.adv, 0)}° APMS · ${fmt(CAL.dwell, 1)} ms`); T('inj', M.pulse > 0 ? `pulso ${fmt(M.pulse, 1)} ms` : 'fechado');
+      T('pump', S.fall ? 'desligada' : '3,5 bar'); T('iac', S.thr < 6 && S.rpm < 2000 ? 'abre p/ manter 1.500' : 'quase fechado'); T('fan', S.tmp >= 98 ? 'LIGADA' : S.tmp <= 92 ? 'desligada' : 'histerese');
+      T('ecu', `${M.fuelMg > 0 ? fmt(M.fuelMg, 1) + ' mg · ' + fmt(M.pulse, 1) + ' ms' : 'sem injeção'}`);
+      T('cyl', `${fmt(M.airMeas, 0)} mg ar/ciclo`);
+      $('cMark') && ($('cMark').setAttribute('x1', cx(S.c)), $('cMark').setAttribute('x2', cx(S.c)));
+      $('phase').innerHTML = `<i style="background:${gcol}"></i>${['Admissão', 'Compressão', 'Explosão', 'Escape'][Math.min(3, Math.floor(S.c / 180))]} <small>${Math.round(S.c)}°</small>`;
+      // fluxos
+      const air = clamp(M.airMeas / 200, 0.05, 1), ful = M.fuelMg > 0 ? clamp(M.fuelMg / 15, 0.1, 1) : 0, gas = clamp(M.airMeas / 200, 0.05, 1);
+      for (let i = 0; i < 26; i++) {
+        const el = $('d' + i); let p, vis = true;
+        if (i < 10) { p = along(PATHS.air, i / 10 + S.t * 0.12 * air); }
+        else if (i < 16) { vis = ful > 0; p = along(PATHS.fuel, (i - 10) / 6 + S.t * 0.2 * ful); }
+        else { p = along(PATHS.exh, (i - 16) / 10 + S.t * 0.12 * gas); }
+        el.setAttribute('cx', p[0]); el.setAttribute('cy', p[1]); el.setAttribute('opacity', vis ? 0.9 : 0);
+      }
+      svg.querySelectorAll('.wire').forEach(w => w.style.strokeDashoffset = -S.t * 18);
+    }
+
+    // ---------- Etapas e quiz ----------
+    const stepsEl = $('steps');
+    STEPS.forEach((s, i) => { const b = document.createElement('button'); b.textContent = i + 1; b.title = s.title; b.setAttribute('role', 'tab'); b.addEventListener('click', () => setStep(i)); stepsEl.appendChild(b); });
+    function renderText() {
+      const s = STEPS[S.step];
+      $('stepTitle').textContent = `${S.step + 1}. ${s.title}`; $('stepText').innerHTML = s.text();
+      $('quizQ').textContent = 'Entrou ar falso no coletor, e a sonda lambda está funcionando em malha fechada com o motor quente. O que a ECU faz?';
+      const q = $('quizOpts'); q.innerHTML = ''; $('quizMsg').textContent = '';
+      [['Nada: ela não percebe a mistura mais pobre', 0], ['Aumenta o pulso do injetor para trazer a mistura de volta perto de λ = 1', 1], ['Desliga o motor imediatamente', 0]].forEach(([t, ok]) => {
+        const b = document.createElement('button'); b.textContent = t;
+        b.addEventListener('click', () => {
+          q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong')); b.classList.add(ok ? 'right' : 'wrong');
+          $('quizMsg').textContent = ok ? 'Isso! A sonda “vê” a sobra de oxigênio e a ECU compensa dentro de um limite. Se o vazamento for grande, a correção não basta e aparece um código como P0507.'
+            : 'Não é isso. Em malha fechada a sonda detecta a mistura pobre e a ECU adiciona combustível para compensar, até certo limite.';
+        });
+        q.appendChild(b);
+      });
+    }
+    function setStep(i) {
+      S.step = clamp(i, 0, STEPS.length - 1);
+      [...stepsEl.children].forEach((b, k) => { b.classList.toggle('on', k === S.step); b.setAttribute('aria-selected', k === S.step); });
+      $('prev').disabled = S.step === 0; $('next').disabled = S.step === STEPS.length - 1; $('quiz').hidden = S.step !== STEPS.length - 1;
+      M = model(); renderText(); applyHighlights();
+    }
+
+    // ---------- Entradas ----------
+    const sl = { rpm: $('rRpm'), thr: $('rThr'), tmp: $('rTmp'), leak: $('rLeak') };
+    FUELS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = `${f.name} · λ=1 a ${String(f.afr).replace('.', ',')}:1`; $('selFuel').appendChild(o); });
+    for (const k in sl) sl[k].addEventListener('input', () => { S[k] = +sl[k].value; paint(); renderText(); renderPartInfo(); });
+    $('selFuel').addEventListener('change', e => { S.fuel = e.target.value; paint(); renderText(); });
+    $('loopChk').addEventListener('change', e => { S.closed = e.target.checked; paint(); renderText(); });
+    $('fallChk').addEventListener('change', e => { S.fall = e.target.checked; paint(); renderText(); });
+    document.querySelectorAll('[data-rpm]').forEach(b => b.addEventListener('click', () => { S.rpm = +b.dataset.rpm; sl.rpm.value = S.rpm; paint(); renderText(); }));
+    function fillInputs() { for (const k in sl) sl[k].value = S[k]; $('selFuel').value = S.fuel; $('cQ').value = CAL.q; $('cDead').value = CAL.dead; $('cDwell').value = CAL.dwell; $('cEoi').value = CAL.eoi; }
+    const cal = { q: $('cQ'), dead: $('cDead'), dwell: $('cDwell'), eoi: $('cEoi') };
+    const CLIM = { q: [30, 400], dead: [0, 3], dwell: [1, 6], eoi: [0, 719] };
+    for (const k in cal) cal[k].addEventListener('input', () => {
+      const v = parseFloat(cal[k].value.replace(',', '.')), [lo, hi] = CLIM[k], ok = Number.isFinite(v) && v >= lo && v <= hi;
+      cal[k].classList.toggle('bad', !ok); if (!ok) return;
+      CAL[k] = v; try { localStorage.setItem(CKEY, JSON.stringify(CAL)); } catch (e) { /* sem armazenamento */ } paint(); renderText();
+    });
+    try { const s = JSON.parse(localStorage.getItem(CKEY) || 'null'); if (s && typeof s.q === 'number') Object.assign(CAL, s); } catch (e) { /* ignora */ }
+
+    const playBtn = $('play');
+    const setPlaying = p => { S.playing = p; playBtn.textContent = p ? '❚❚ Pausar' : '▶ Continuar'; };
+    playBtn.addEventListener('click', () => setPlaying(!S.playing));
+    document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => { S.speed = +b.dataset.speed; document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b)); }));
+    $('prev').addEventListener('click', () => setStep(S.step - 1)); $('next').addEventListener('click', () => setStep(S.step + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target !== document.body) return;
+      if (e.key === 'ArrowRight') setStep(S.step + 1); else if (e.key === 'ArrowLeft') setStep(S.step - 1); else if (e.key === ' ') { e.preventDefault(); setPlaying(!S.playing); }
+    });
+
+    let last = performance.now(), acc = 0;
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (S.playing) { S.c = mod(S.c + 60 * S.speed * dt, 720); }
+      live(S.playing ? dt * S.speed : 0);
+      requestAnimationFrame(frame);
+    }
+
+    // ---------- Configuração do motor (cartão compartilhado) ----------
+    function apply() {
+      sync(); paint(); renderText();
+      $('subtitle').textContent = `${E.name()} · ${fmt(VD)} cc`;
+      document.title = `Aula 4 — Alimentação e ignição · ${E.name()}`;
+    }
+    mountConfig(E, $('cfgCard'), apply);
+
+    sync(); build(); fillInputs(); M = model(); setStep(0); apply();
+    setPlaying(true);
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

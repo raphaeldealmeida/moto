@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 10 — Potência e torque</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, GEARS, loadDrive, speedKmh, totalRatio, torqueNm, powerKw } from './lesson.js';
+
+const D = loadDrive();
+const CV = 735.5;                                   // W por cv
+const MASS = 233, CDA = 0.5, CRR = 0.02, G = 9.81;  // moto + piloto (estimativa)
+const sc = E => ({ s: E && E.VD ? E.VD / 199.5 : 1, r: E && E.STROKE ? 49 / E.STROKE : 1 });
+const T = (rpm, E) => { const k = sc(E); return torqueNm(rpm, k.s, k.r); };
+const limiter = E => 10500 * sc(E).r;
+const drag = v => 0.5 * 1.2 * CDA * v * v + CRR * MASS * G;   // N, v em m/s
+function peaks(E) {
+  let pt = [0, 0], pp = [0, 0];
+  for (let r = 500; r <= 15000; r += 50) { const t = T(r, E), p = powerKw(r, t); if (t > pt[1]) pt = [r, t]; if (p > pp[1]) pp = [r, p]; }
+  return { pt, pp };
+}
+function accel0100(E) {
+  let v = 0, t = 0, g = 1, lock = 0; const lim = limiter(E) * 0.95;
+  while (t < 40) {
+    const kph = v * 3.6;
+    if (kph >= 100) return t;
+    const rpm = Math.max(4500, kph / speedKmh(1, g, D));
+    if (rpm >= lim && g < 6) { g++; lock = 0.25; }
+    let F = 0;
+    if (lock > 0) lock -= 0.02;
+    else if (rpm <= limiter(E)) F = Math.min(1300, T(rpm, E) * totalRatio(g, D) * 0.9 / D.wheelR);
+    const a = (F - drag(v)) / MASS; v = Math.max(0, v + a * 0.02); t += 0.02;
+    if (F > 0 && a < 0.02 && g === 6) return null;
+  }
+  return null;
+}
+function topSpeed(E) {
+  let best = 0;
+  for (let kph = 20; kph <= 260; kph += 1) {
+    const v = kph / 3.6;
+    for (let g = 1; g <= 6; g++) {
+      const rpm = kph / speedKmh(1, g, D);
+      if (rpm < 1500 || rpm > limiter(E)) continue;
+      if (T(rpm, E) * totalRatio(g, D) * 0.9 / D.wheelR >= drag(v)) best = kph;
+    }
+  }
+  return best;
+}
+let cache = { key: '', a: null, top: 0 };
+
+function model(S) {
+  const E = S.E, t = T(S.rpm, E), p = powerKw(S.rpm, t), g = S.gear, tot = totalRatio(g, D), v = speedKmh(S.rpm, g, D);
+  const pk = peaks(E), force = t * tot * 0.9 / D.wheelR, acc = (force - drag(v / 3.6)) / MASS;
+  const key = `${E.VD}-${E.STROKE}`;
+  if (cache.key !== key) cache = { key, a: accel0100(E), top: topSpeed(E) };
+  return { t, p, cv: p * 1000 / CV, v, force, acc, pk, tot, lim: limiter(E), cut: S.rpm > limiter(E), a100: cache.a, top: cache.top };
+}
+
+mountLesson({
+  num: 10, title: 'Potência e torque', prev: '09-configuracoes-de-cilindros.html', next: '11-dois-e-quatro-tempos.html', engine: true,
+  aria: 'Curvas de torque e potência do motor em função da rotação, com a rotação atual marcada',
+  inputs: [
+    { id: 'rpm', label: 'Rotação', min: 1000, max: 15000, step: 50, val: 8000, unit: 'rpm' },
+    { id: 'gear', label: 'Marcha', min: 1, max: 6, step: 1, val: 3, show: v => `${v}ª` }
+  ],
+  presets: [{ label: 'Torque máx.', set: { rpm: 8000 } }, { label: 'Potência máx.', set: { rpm: 9750 } }, { label: 'Limitador', set: { rpm: 10500 } }, { label: 'Baixa', set: { rpm: 3000 } }],
+  scene: () => `
+    <rect x="60" y="40" width="660" height="340" fill="#0b1322" stroke="#243049"/>
+    <g id="grid"></g>
+    <rect id="zG" x="60" y="380" width="0" height="10" fill="#4ade80" opacity=".8"/><rect id="zY" x="60" y="380" width="0" height="10" fill="#fbbf24" opacity=".9"/><rect id="zR" x="60" y="380" width="0" height="10" fill="#f87171" opacity=".9"/>
+    <g data-part="tq"><path id="pT" fill="none" stroke="#38bdf8" stroke-width="3.5"/><text class="t1" x="70" y="34" style="fill:#38bdf8">Torque (N·m)</text></g>
+    <g data-part="pw"><path id="pP" fill="none" stroke="#fb923c" stroke-width="3.5"/><text class="t1" x="640" y="34" style="fill:#fb923c" text-anchor="end">Potência (cv)</text></g>
+    <g id="man"></g>
+    <line id="mk" x1="0" x2="0" y1="40" y2="380" stroke="#fff" stroke-width="1.6"/><circle id="dT" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle id="dP" r="7" fill="#fb923c" stroke="#fff" stroke-width="2"/>
+    <g data-part="zones"><text class="t3" x="60" y="428">verde: uso normal · amarelo: aviso de troca (9.000 rpm) · vermelho: corte do limitador (10.500 rpm)</text></g>
+    <text class="t2" id="rd1" x="70" y="456">—</text><text class="t2" id="rd2" x="70" y="480">—</text><text class="t3" x="400" y="456" id="rd3"></text>`,
+  focus: [['tq', 'pw'], ['tq'], ['pw'], ['tq', 'pw'], ['pw', 'tq'], ['zones', 'tq', 'pw']],
+  parts: {
+    tq: { name: 'Curva de torque', desc: 'Mostra a força de giro (N·m) que o motor entrega em cada rotação. Aqui ela está ancorada no valor do manual: 18,6 N·m a 8.000 rpm; o resto da curva é uma estimativa suave.' },
+    pw: { name: 'Curva de potência', desc: 'Potência = torque × velocidade angular. Mesmo com o torque caindo, a potência continua subindo enquanto a rotação cresce mais do que o torque cai. O manual dá 24 CV a 9.750 rpm.' },
+    zones: { name: 'Faixas de rotação', desc: 'Do manual: o painel mostra luz de troca acima de 9.000 rpm, aviso entre 9.000 e 9.500 rpm e o corte do limitador a 10.500 rpm. Acima disso a ECU corta o combustível e a potência vai a zero.' }
+  },
+  model,
+  tiles: (S, M) => [['Torque', `${fmt(M.t, 1)} N·m`], ['Potência', `${fmt(M.cv, 1)} cv · ${fmt(M.p, 1)} kW`], ['Na roda (marcha)', `${fmt(M.force, 0)} N`],
+    ['Velocidade', `${fmt(M.v, 0)} km/h`], ['Aceleração', `${fmt(M.acc, 1)} m/s²`], ['Vel. máx. estimada', `${fmt(M.top, 0)} km/h`]],
+  status: (S, M) => `<span class="pill ${M.cut ? 'bad' : S.rpm > 9000 ? 'warn' : 'ok'}">${M.cut ? 'Limitador: sem potência' : S.rpm > 9000 ? 'Zona de aviso de troca' : 'Faixa normal'}</span><br>Pico de torque: <b>${fmt(M.pk.pt[1], 1)} N·m</b> a ${fmt(M.pk.pt[0], 0)} rpm · pico de potência: <b>${fmt(M.pk.pp[1] * 1000 / CV, 1)} cv</b> a ${fmt(M.pk.pp[0], 0)} rpm<br>0–100 km/h estimado: <b>${M.a100 ? fmt(M.a100, 1) + ' s' : 'não chega'}</b>`,
+  charts: [
+    { id: 'f', title: 'Força na roda × velocidade (marchas)', cap: 'Curvas coloridas: força de cada marcha até o limitador. Linha cinza: resistência (ar + pneu). Onde cruzam, a moto para de acelerar.',
+      draw: (S, M) => {
+        const E = S.E, x0 = 36, x1 = 312, y0 = 8, y1 = 108, vmax = 180, fmx = 2000, X = v => x0 + v / vmax * (x1 - x0), Y = f => y1 - clamp(f, 0, fmx) / fmx * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        let dd = ''; for (let v = 0; v <= vmax; v += 5) dd += `${v ? 'L' : 'M'}${X(v).toFixed(1)} ${Y(drag(v / 3.6)).toFixed(1)}`; h += `<path d="${dd}" fill="none" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="1.6"/>`;
+        for (let g = 1; g <= 6; g++) {
+          let p = '', first = true;
+          for (let r = 2000; r <= limiter(E); r += 200) { const v = speedKmh(r, g, D), f = T(r, E) * totalRatio(g, D) * 0.9 / D.wheelR; p += `${first ? 'M' : 'L'}${X(v).toFixed(1)} ${Y(f).toFixed(1)}`; first = false; }
+          h += `<path d="${p}" fill="none" stroke="${g === S.gear ? '#fbbf24' : '#38bdf8'}" stroke-width="${g === S.gear ? 3 : 1.6}"/>`;
+        }
+        h += `<circle cx="${X(M.v)}" cy="${Y(M.force)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 500, 1000, 1500, 2000].forEach(f => h += `<text x="${x0 - 4}" y="${Y(f) + 3}" text-anchor="end">${f}</text>`);
+        [0, 60, 120, 180].forEach(v => h += `<text x="${X(v)}" y="${y1 + 12}" text-anchor="middle">${v}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">velocidade (km/h) · força (N)</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Torque e potência', text: (S, M) => `
+      <p><b>Torque</b> é a <i>força de giro</i> do motor, medida em N·m: é a "pegada" que empurra a moto. <b>Potência</b> é o <i>ritmo</i> em que o motor realiza trabalho: é torque vezes rotação. Em fórmula: <code>P = T × ω</code>.</p>
+      <p>Neste ponto (${fmt(S.rpm, 0)} rpm): torque <code>${fmt(M.t, 1)} N·m</code> e potência <code>${fmt(M.cv, 1)} cv</code> (${fmt(M.p, 1)} kW).</p>
+      <p class="try">Experimente: arraste a rotação e acompanhe os dois pontos nas curvas.</p>` },
+    { title: 'A curva de torque', text: (S, M) => `
+      <p>O torque não é igual em todas as rotações: o motor respira melhor em certa faixa (as válvulas, o coletor e o escape são calculados para ela). Para a NS200 o manual informa <b>18,6 N·m a 8.000 rpm</b>.</p>
+      <p>Pico de torque deste motor: <code>${fmt(M.pk.pt[1], 1)} N·m</code> a ${fmt(M.pk.pt[0], 0)} rpm. Abaixo e acima desse ponto ele cai.</p>
+      <p>A curva inteira é uma <b>estimativa</b> que passa pelos dados do manual; a forma real depende do mapa da ECU.</p>
+      <p class="try">Experimente: clique em "Torque máx." e depois em "Baixa".</p>` },
+    { title: 'A curva de potência', text: (S, M) => `
+      <p>Como a potência é torque × rotação, ela continua subindo mesmo depois que o torque começa a cair: a rotação cresce mais do que o torque diminui. O pico de potência fica numa rotação <b>maior</b> que a do pico de torque.</p>
+      <p>O manual informa <b>24 CV a 9.750 rpm</b>. Neste modelo: <code>${fmt(M.pk.pp[1] * 1000 / CV, 1)} cv</code> a ${fmt(M.pk.pp[0], 0)} rpm.</p>
+      <p>Acima do limitador (${fmt(M.lim, 0)} rpm) a ECU corta o combustível e a potência cai a zero.</p>
+      <p class="try">Experimente: passe por 9.750 rpm e depois por 10.500 rpm.</p>` },
+    { title: 'Do motor à roda', text: (S, M) => `
+      <p>A força que empurra a moto depende do torque <b>vezes todas as relações</b> (aulas 7 e 8). Em ${S.gear}ª, com relação total de ${fmt(M.tot, 1)}:1, o motor entrega <code>${fmt(M.force, 0)} N</code> na roda a ${fmt(M.v, 0)} km/h.</p>
+      <p>No gráfico, cada marcha forma uma curva. Trocar de marcha move a força de volta para a curva da marcha seguinte, em rotação menor: por isso as arrancadas rápidas trocam perto do pico de potência.</p>
+      <p class="try">Experimente: varie a marcha com a rotação fixa e veja a força na roda.</p>` },
+    { title: 'Aceleração e velocidade máxima', text: (S, M) => `
+      <p>A moto acelera enquanto a força na roda supera a <b>resistência</b> (ar e pneu). A resistência do ar cresce com o <b>quadrado</b> da velocidade, e onde a curva da força cruza a da resistência está a <b>velocidade máxima</b>: aqui, cerca de <code>${fmt(M.top, 0)} km/h</code>.</p>
+      <p>Estimativa de 0–100 km/h: <code>${M.a100 ? fmt(M.a100, 1) + ' s' : 'não chega'}</code>, com piloto (233 kg no total), trocando perto de 10.000 rpm.</p>
+      <p>Esses números são <b>didáticos</b>: coeficiente de arrasto, peso e traction limitada foram estimados.</p>
+      <p class="try">Experimente: aumente a cilindrada no cartão "Motor" (por exemplo, com outro modelo) e veja potência e aceleração mudarem.</p>` },
+    { title: 'Usando o motor', text: (S, M) => `
+      <p>Para andar economizando, use a faixa do <b>torque</b> (perto de 6.000–8.000 rpm). Para acelerar ao máximo, use a faixa da <b>potência</b> (8.000 até o limitador). A luz de troca acende acima de <b>9.000 rpm</b> e o limitador corta em <b>10.500 rpm</b>.</p>
+      <p>Resumo do curso: o motor transforma <b>combustível em calor</b> (aula 2), controlado por <b>válvulas</b> (3), <b>injeção e ignição</b> (4), sustentado por <b>óleo</b> (5) e <b>arrefecimento</b> (6), com a força levada pela <b>embreagem e câmbio</b> (7) e <b>corrente</b> (8), em configurações variadas (9). Tudo isso aparece aqui como <b>torque e potência</b>.</p>
+      <p class="try">Experimente: repasse as aulas anteriores pelo menu "Aulas".</p>` }
+  ],
+  quiz: { q: 'Por que o pico de potência acontece numa rotação maior que o pico de torque?',
+    opts: [['Porque potência é torque × rotação, e a rotação ainda cresce mais do que o torque cai', 1], ['Porque o motor produz mais força quando gira mais devagar', 0], ['Porque a ECU aumenta o torque acima de 8.000 rpm', 0]],
+    good: 'Isso! P = T × ω. Logo depois do pico de torque, ω sobe mais rápido do que T cai, então P continua subindo até um ponto mais alto.', bad: 'Não é isso. A potência é o produto de torque e rotação; é isso que a leva a um pico mais alto no giro.' },
+  notes: '<b>Do manual:</b> 24 CV a 9.750 rpm; 18,6 N·m a 8.000 rpm; luz de troca acima de 9.000 rpm; aviso a 9.000–9.500 rpm; corte a 10.500 rpm; 158 kg em ordem de marcha.<br><b>Estimativas:</b> a forma da curva entre esses pontos, a escala para outras cilindradas e cursos (mesma pressão média; rotação inversamente proporcional ao curso), as relações de transmissão (aulas 7 e 8), peso do piloto (75 kg), arrasto (CdA = 0,5 m²), resistência do pneu e a eficiência da transmissão (90%). Não use estes números para dimensionar nada.',
+  after: (S, M, svg, $) => {
+    const E = S.E, x0 = 60, x1 = 720, y0 = 40, y1 = 380, rmax = 15000, X = r => x0 + r / rmax * (x1 - x0);
+    const tmax = Math.max(10, Math.ceil(M.pk.pt[1] * 1.25 / 5) * 5), pmax = Math.max(10, Math.ceil(M.pk.pp[1] * 1000 / CV * 1.25 / 5) * 5);
+    const YT = t => y1 - t / tmax * (y1 - y0), YP = c => y1 - c / pmax * (y1 - y0);
+    let dT = '', dP = '';
+    for (let r = 500; r <= rmax; r += 100) { const t = T(r, E), c = powerKw(r, t) * 1000 / CV; dT += `${r > 500 ? 'L' : 'M'}${X(r).toFixed(1)} ${YT(t).toFixed(1)}`; dP += `${r > 500 ? 'L' : 'M'}${X(r).toFixed(1)} ${YP(c).toFixed(1)}`; }
+    $('pT').setAttribute('d', dT); $('pP').setAttribute('d', dP);
+    let g = ''; for (let r = 0; r <= rmax; r += 2500) g += `<line x1="${X(r)}" x2="${X(r)}" y1="${y0}" y2="${y1}" stroke="#1b2740"/><text class="t3" x="${X(r)}" y="${y1 + 28 + 0}" text-anchor="middle">${r}</text>`;
+    for (let k = 0; k <= 4; k++) g += `<text class="t3" x="${x0 - 6}" y="${y1 - k / 4 * (y1 - y0) + 3}" text-anchor="end" style="fill:#38bdf8">${fmt(tmax * k / 4, 0)}</text><text class="t3" x="${x1 + 6}" y="${y1 - k / 4 * (y1 - y0) + 3}" style="fill:#fb923c">${fmt(pmax * k / 4, 0)}</text>`;
+    $('grid').innerHTML = g;
+    const zw = r => X(Math.min(r, rmax)) - x0;
+    $('zG').setAttribute('width', zw(9000)); $('zY').setAttribute('x', X(9000)); $('zY').setAttribute('width', X(M.lim) - X(9000) < 0 ? 0 : zw(M.lim) - zw(9000)); $('zR').setAttribute('x', X(M.lim)); $('zR').setAttribute('width', x1 - X(M.lim));
+    $('mk').setAttribute('x1', X(S.rpm)); $('mk').setAttribute('x2', X(S.rpm));
+    $('dT').setAttribute('cx', X(S.rpm)); $('dT').setAttribute('cy', YT(M.t)); $('dP').setAttribute('cx', X(S.rpm)); $('dP').setAttribute('cy', YP(M.cv));
+    $('man').innerHTML = E.isNs && E.isNs() ? `<circle cx="${X(8000)}" cy="${YT(18.6)}" r="9" fill="none" stroke="#4ade80" stroke-width="2"/><text class="t3" x="${X(8000) - 6}" y="${YT(18.6) - 14}" text-anchor="end" style="fill:#4ade80">manual: 18,6 N·m a 8.000</text>
+      <circle cx="${X(9750)}" cy="${YP(24)}" r="9" fill="none" stroke="#4ade80" stroke-width="2"/><text class="t3" x="${X(9750) + 12}" y="${YP(24) - 8}" style="fill:#4ade80">manual: 24 cv a 9.750</text>` : '';
+    $('rd1').textContent = `${fmt(S.rpm, 0)} rpm · torque ${fmt(M.t, 1)} N·m · ${fmt(M.cv, 1)} cv`;
+    $('rd2').textContent = `${S.gear}ª · ${fmt(M.v, 0)} km/h · força na roda ${fmt(M.force, 0)} N`;
+    $('rd3').textContent = 'eixo esquerdo: N·m · eixo direito: cv · eixo inferior: rpm';
+  }
+});
+</script>
+</body>
+</html>

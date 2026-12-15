@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 8 — Transmissão final</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, GEARS, PRIMARY, loadDrive, saveDrive, DRIVE_DEF, speedKmh, totalRatio, torqueNm } from './lesson.js';
+
+const D0 = loadDrive();
+const dOf = S => ({ front: S.front, rear: S.rear, wheelR: S.wheelR });
+const FX = 150, RX = 560, CY = 260, KR = 3.3;                  // centros e escala (px por dente)
+function chainPath(front, rear) {
+  const r = front * KR, R = rear * KR, C = RX - FX, a = Math.asin((R - r) / C), s = Math.sin(a), c = Math.cos(a);
+  const t1 = [FX + r * s, CY - r * c], t2 = [RX + R * s, CY - R * c], b2 = [RX + R * s, CY + R * c], b1 = [FX + r * s, CY + r * c];
+  return `M${t1} L${t2} A${R} ${R} 0 1 1 ${b2} L${b1} A${r} ${r} 0 0 1 ${t1} Z`;
+}
+const toothRing = (cx, rr, teeth, id) => {
+  const circ = 2 * Math.PI * rr, d = circ / teeth;
+  return `<circle id="${id}" cx="${cx}" cy="${CY}" r="${rr + 5}" fill="none" stroke="#fbbf24" stroke-width="9" stroke-dasharray="${d / 2} ${d / 2}" style="transform-origin:${cx}px ${CY}px"/>
+    <circle cx="${cx}" cy="${CY}" r="${rr - 1}" fill="#172238" stroke="#fbbf24" stroke-width="3"/>`;
+};
+
+function model(S) {
+  const d = dOf(S), g = S.gear, fin = S.rear / S.front, tot = totalRatio(g, d), tq = torqueNm(S.rpm);
+  const wheelRpm = S.rpm / tot, v = speedKmh(S.rpm, g, d);
+  const tw = tq * tot * 0.9;
+  return { d, fin, tot, wheelRpm, v, tq, tw, force: tw / d.wheelR, vmax: speedKmh(10500, g, d), v9: speedKmh(9000, g, d), v6: speedKmh(10500, 6, d), v1: speedKmh(10500, 1, d), def: DRIVE_DEF.rear / DRIVE_DEF.front };
+}
+
+let rot = 0, cOff = 0;
+mountLesson({
+  num: 8, title: 'Transmissão final', prev: '07-embreagem-e-cambio.html', next: '09-configuracoes-de-cilindros.html',
+  aria: 'Pinhão, corrente e coroa em escala proporcional ao número de dentes',
+  inputs: [
+    { id: 'front', label: 'Dentes do pinhão', min: 11, max: 20, step: 1, val: D0.front, unit: 'dentes' },
+    { id: 'rear', label: 'Dentes da coroa', min: 30, max: 60, step: 1, val: D0.rear, unit: 'dentes' },
+    { id: 'gear', label: 'Marcha', min: 1, max: 6, step: 1, val: 6, show: v => `${v}ª` },
+    { id: 'rpm', label: 'Rotação do motor', min: 1500, max: 10500, step: 50, val: 6000, unit: 'rpm' }
+  ],
+  presets: [
+    { label: 'Original (14/45)', set: { front: 14, rear: 45 } },
+    { label: 'Curta (14/50)', set: { front: 14, rear: 50 } },
+    { label: 'Longa (15/42)', set: { front: 15, rear: 42 } }
+  ],
+  scene: () => `
+    <path id="chn" d="${chainPath(14, 45)}" fill="none" stroke="#3b4a68" stroke-width="9" stroke-linejoin="round"/>
+    <path id="chn2" d="${chainPath(14, 45)}" fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="6 6" stroke-linejoin="round"/>
+    <g data-part="rear"><g id="rg"></g><text class="t1" id="rl" x="${RX - 40}" y="${CY - 10}">Coroa</text></g>
+    <g data-part="front"><g id="fg"></g><text class="t1" id="fl" x="${FX - 50}" y="${CY + 90}">Pinhão</text></g>
+    <g data-part="chain"><text class="t1" x="300" y="130">Corrente (anel de vedação, O-ring)</text></g>
+    <g data-part="wheel"><text class="t1" x="${RX - 70}" y="${CY + 4}" style="display:none"></text><circle cx="${RX}" cy="${CY}" r="14" fill="#0b1322" stroke="#93a3bd" stroke-width="3"/><text class="t3" x="${RX - 30}" y="${CY + 30}">eixo da roda</text></g>
+    <g data-part="gbx"><rect x="${FX - 20}" y="${CY - 20}" width="40" height="40" rx="6" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 3" opacity=".6"/><text class="t3" x="${FX - 40}" y="${CY - 30}">eixo do câmbio</text></g>
+    <text class="t2" id="vR" x="40" y="480">—</text>`,
+  focus: [['front', 'chain', 'rear', 'wheel'], ['front', 'rear'], ['front', 'rear'], ['front', 'rear', 'wheel'], ['chain', 'front', 'rear']],
+  parts: {
+    front: { name: 'Pinhão (engrenagem pequena)', desc: (S) => `Fica na ponta do eixo secundário do câmbio. Aqui tem ${S.front} dentes. Dá voltas rápidas e puxa a corrente. Trocar o pinhão por um com um dente a mais deixa a moto "mais longa" (maior velocidade, menos retomada).` },
+    rear: { name: 'Coroa (engrenagem grande)', desc: (S) => `Presa à roda traseira. Aqui tem ${S.rear} dentes. Gira devagar e com muita força. Os parafusos/porcas da coroa levam 3,5–3,8 kgf·m (manual). Dente "bicudo" ou gasto pede troca do conjunto: pinhão, corrente e coroa se gastam juntos.` },
+    chain: { name: 'Corrente com O-ring', desc: 'Cada elo tem anéis de borracha que prendem a graxa interna. A lubrificação do manual: a cada 500 km com spray próprio para corrente (bico a 5–10 cm atrás da coroa, girando a roda para trás), e limpeza com óleo SAE 90 ou limpador recomendado a cada 2.500–3.000 km. Nunca use solvente que ataque os anéis.' },
+    wheel: { name: 'Eixo da roda traseira', desc: 'O movimento da coroa passa direto à roda. O tamanho do pneu entra na conta da velocidade: um pneu de raio maior roda mais distância por volta.' },
+    gbx: { name: 'Eixo de saída do câmbio', desc: 'É a mesma ponta que vimos na aula 7: o que sai do câmbio já está reduzido pelas relações primária e da marcha.' }
+  },
+  model,
+  tiles: (S, M) => [['Relação final', `${fmt(M.fin, 2)}:1`], ['Relação total', `${fmt(M.tot, 1)}:1`], ['Velocidade', `${fmt(M.v, 0)} km/h`],
+    ['Rotação da roda', `${fmt(M.wheelRpm, 0)} rpm`], ['Força na roda', `${fmt(M.force, 0)} N`], [`${S.gear}ª no limitador`, `${fmt(M.vmax, 0)} km/h`]],
+  status: (S, M) => {
+    const diff = (M.fin / M.def - 1) * 100;
+    return `<span class="pill ${Math.abs(diff) < 1 ? 'ok' : 'warn'}">${Math.abs(diff) < 1 ? 'Relação original' : diff > 0 ? `Mais curta (${fmt(diff, 0)}%): mais força, menos velocidade` : `Mais longa (${fmt(-diff, 0)}%): menos força, mais velocidade`}</span><br>6ª no limitador: <b>${fmt(M.v6, 0)} km/h</b> · 1ª: <b>${fmt(M.v1, 0)} km/h</b> · aviso de troca a 9.000 rpm na ${S.gear}ª: <b>${fmt(M.v9, 0)} km/h</b>`;
+  },
+  charts: [
+    { id: 'f', title: 'Força na roda × velocidade (cada marcha)', cap: 'Cada dente da curva é uma marcha, do limite inferior de 2.000 rpm ao limitador. A cinza é a relação original.',
+      draw: (S, M) => {
+        const d = dOf(S), x0 = 36, x1 = 312, y0 = 8, y1 = 108;
+        const force = (rpm, g, dd) => torqueNm(rpm) * totalRatio(g, dd) * 0.9 / dd.wheelR;
+        let ymax = 0, vmax = 0;
+        for (let g = 1; g <= 6; g++) for (const dd of [d, DRIVE_DEF]) { ymax = Math.max(ymax, force(5000, g, { ...dd, wheelR: d.wheelR }), force(8000, g, { ...dd, wheelR: d.wheelR })); vmax = Math.max(vmax, speedKmh(10500, g, dd)); }
+        ymax = Math.ceil(ymax * 1.1 / 500) * 500; vmax = Math.ceil(vmax / 20) * 20;
+        const X = v => x0 + v / vmax * (x1 - x0), Y = f => y1 - f / ymax * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        const line = (dd, col, w, g) => { let p = ''; for (let r = 2000; r <= 10500; r += 250) { const dr = { ...dd, wheelR: d.wheelR }; p += `${r > 2000 ? 'L' : 'M'}${X(speedKmh(r, g, dr)).toFixed(1)} ${Y(force(r, g, dr)).toFixed(1)}`; } return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}"/>`; };
+        for (let g = 1; g <= 6; g++) h += line(DRIVE_DEF, '#475569', 1.2, g);
+        for (let g = 1; g <= 6; g++) h += line(d, g === S.gear ? '#fbbf24' : '#38bdf8', g === S.gear ? 3 : 1.8, g);
+        h += `<circle cx="${X(M.v)}" cy="${Y(M.force)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        for (let k = 0; k <= ymax; k += ymax / 4) h += `<text x="${x0 - 4}" y="${Y(k) + 3}" text-anchor="end">${fmt(k, 0)}</text>`;
+        for (let v = 0; v <= vmax; v += 40) h += `<text x="${X(v)}" y="${y1 + 12}" text-anchor="middle">${v}</text>`;
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">velocidade (km/h) · força na roda (N)</text>`;
+      } },
+    { id: 'b', title: 'Velocidade no limitador (10.500 rpm) por marcha', cap: 'Barras: relação atual. Traço branco: relação original.',
+      draw: (S, M) => {
+        const d = dOf(S), x0 = 36, x1 = 312, y0 = 8, y1 = 100, vmax = 180, Y = v => y1 - v / vmax * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        for (let g = 1; g <= 6; g++) {
+          const x = x0 + 14 + (g - 1) * 43, v = speedKmh(10500, g, d), vd = speedKmh(10500, g, DRIVE_DEF);
+          h += `<rect x="${x}" y="${Y(v)}" width="26" height="${y1 - Y(v)}" fill="${g === S.gear ? '#fbbf24' : '#38bdf8'}" opacity=".85"/><line x1="${x - 3}" x2="${x + 29}" y1="${Y(vd)}" y2="${Y(vd)}" stroke="#fff" stroke-width="1.6"/><text x="${x + 13}" y="${Y(v) - 3}" text-anchor="middle">${fmt(v, 0)}</text><text x="${x + 13}" y="${y1 + 12}" text-anchor="middle">${g}ª</text>`;
+        }
+        return h;
+      } }
+  ],
+  steps: [
+    { title: 'Corrente, pinhão e coroa', text: (S, M) => `
+      <p>Depois do câmbio, o movimento ainda precisa chegar à roda. Na NS200 isso é feito por uma <b>corrente</b>: o <b>pinhão</b> (pequeno) no câmbio puxa a corrente e a <b>coroa</b> (grande) na roda traseira gira junto.</p>
+      <p>Aqui: pinhão de <code>${S.front}</code> dentes, coroa de <code>${S.rear}</code>. Os tamanhos no desenho são proporcionais aos dentes.</p>
+      <p class="try">Experimente: mude os dentes e veja o desenho e a corrente se ajustarem.</p>` },
+    { title: 'A relação final', text: (S, M) => `
+      <p>Relação final = <b>dentes da coroa ÷ dentes do pinhão</b> = ${S.rear} ÷ ${S.front} = <code>${fmt(M.fin, 2)}:1</code>. Isso significa que o pinhão dá ${fmt(M.fin, 2)} voltas para cada volta da roda.</p>
+      <p>Multiplicando por todas as relações antes dela: primária (${PRIMARY.toString().replace('.', ',')}:1, estimada), marcha (${S.gear}ª: ${fmt(GEARS[S.gear - 1], 2)}:1) e final, dá a <b>relação total</b>: <code>${fmt(M.tot, 1)}:1</code>. A cada ${fmt(M.tot, 1)} voltas do motor, a roda dá uma.</p>
+      <p class="try">Experimente: com 6.000 rpm em 6ª a roda gira ${fmt(6000 / totalRatio(6, dOf(S)), 0)} rpm.</p>` },
+    { title: 'Curta ou longa', text: (S, M) => `
+      <p>Mais dentes na coroa (ou menos no pinhão) = relação <b>mais curta</b>: a moto arranca e retoma melhor, mas a velocidade máxima na marcha cai e o motor gira mais alto na estrada. Menos dentes na coroa = relação <b>mais longa</b>: o inverso.</p>
+      <p>Com a relação atual (${S.front}/${S.rear}), a 6ª no limitador chega a <code>${fmt(M.v6, 0)} km/h</code> (a original chegaria a ${fmt(speedKmh(10500, 6, DRIVE_DEF), 0)} km/h).</p>
+      <p>Na prática, a velocidade final real é limitada pela resistência do ar antes do limitador; este simulador não calcula isso.</p>
+      <p class="try">Experimente: use "Curta (14/50)" e "Longa (15/42)" e compare as barras do gráfico.</p>` },
+    { title: 'Força e velocidade', text: (S, M) => `
+      <p>A relação troca <b>velocidade por força</b>: o que se ganha de um lado se perde do outro. Agora, em ${S.gear}ª a ${S.rpm} rpm, a roda recebe <code>${fmt(M.tw, 0)} N·m</code> e empurra a moto com <code>${fmt(M.force, 0)} N</code>.</p>
+      <p>O gráfico mostra o "dente de serra" clássico: em cada marcha a força cai enquanto a velocidade sobe, e a troca para a seguinte recomeça de um patamar mais baixo.</p>
+      <p class="try">Experimente: compare as curvas cinza (original) e coloridas ao trocar a coroa.</p>` },
+    { title: 'Cuidados com a corrente', text: (S, M) => `
+      <p>A corrente é peça de desgaste: gasta-se junto com o pinhão e a coroa, e deve ser trocada em conjunto.</p>
+      <p>Do manual: <b>lubrificar a cada 500 km</b> com spray de corrente (agitar até ouvir a esfera, bico a 5–10 cm atrás da coroa, borrifando no meio da corrente com a roda girando para trás); <b>limpar a cada 2.500–3.000 km</b> com óleo SAE 90 ou limpador recomendado; torque das porcas da coroa: 3,5–3,8 kgf·m.</p>
+      <p>Corrente seca faz barulho e gasta o conjunto; corrente frouxa pode sair do pinhão, e a muito esticada força os rolamentos.</p>
+      <p class="try">Experimente: toque na corrente para ver as notas completas.</p>` }
+  ],
+  quiz: { q: 'Você troca a coroa de 45 para 50 dentes, mantendo o pinhão. O que muda?',
+    opts: [['A moto arranca e retoma melhor, mas a velocidade máxima em cada marcha cai', 1], ['A velocidade máxima aumenta, mas a retomada piora', 0], ['Nada muda, porque o câmbio compensa', 0]],
+    good: 'Isso! A relação final fica mais curta (50/14 = 3,57 contra 3,21): mais força na roda e menos velocidade em cada marcha.', bad: 'Não é isso. Mais dentes na coroa encurta a relação: mais força e menos velocidade em cada marcha.' },
+  calib: { title: 'Pneu e conjunto (estimativa, editável)', fields: [{ id: 'wheelR', label: 'Raio do pneu traseiro (m)', min: 0.25, max: 0.4, step: 0.001, val: D0.wheelR }], onChange: () => {} },
+  notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m, 6 marchas.<br><b>Estimativas:</b> número de dentes de fábrica (14/45), relações primária e de cada marcha (aula 7), raio do pneu (130/70-17 ≈ 0,307 m), eficiência de 90%. O manual não informa dentes, passo da corrente nem relações.',
+  after: (S) => saveDrive(dOf(S)),
+  frame: (S, M, dts, svg, $) => {
+    if (!svg.dataset.k || svg.dataset.k !== `${S.front}-${S.rear}`) {
+      svg.dataset.k = `${S.front}-${S.rear}`;
+      const p = chainPath(S.front, S.rear); $('chn').setAttribute('d', p); $('chn2').setAttribute('d', p);
+      $('fg').innerHTML = toothRing(FX, S.front * KR, S.front, 'fr'); $('rg').innerHTML = toothRing(RX, S.rear * KR, S.rear, 'rr');
+      $('fl').setAttribute('x', FX - 24); $('fl').setAttribute('y', CY + S.front * KR + 26); $('rl').setAttribute('x', RX - 24); $('rl').setAttribute('y', CY - S.rear * KR - 12);
+      $('fl').textContent = `Pinhão · ${S.front}T`; $('rl').textContent = `Coroa · ${S.rear}T`;
+    }
+    rot += dts * S.rpm / 25 / (PRIMARY * GEARS[S.gear - 1]) * 360 / 60;      // graus (visual)
+    const fr = $('fr'), rr = $('rr');
+    if (fr) { fr.style.transform = `rotate(${rot}deg)`; rr.style.transform = `rotate(${rot / M.fin}deg)`; }
+    cOff -= dts * (S.rpm / (PRIMARY * GEARS[S.gear - 1])) / 40; $('chn2').setAttribute('stroke-dashoffset', cOff);
+    $('vR').textContent = `${fmt(M.v, 0)} km/h · roda ${fmt(M.wheelRpm, 0)} rpm`;
+    return false;
+  }
+});
+</script>
+</body>
+</html>

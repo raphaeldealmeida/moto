@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 1 — Cilindro e pistão</title>
+  <link rel="stylesheet" href="aula.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Simulador</a>
+    <a href="index.html">Aulas</a>
+    <h1>Aula 1 · Cilindro e pistão</h1>
+    <a href="02-ciclo-4-tempos.html">Aula 2 ›</a>
+    <span class="sub" id="subtitle"></span>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="stage" aria-label="Corte 3D do cilindro, pistão, biela e virabrequim">
+        <div id="labels"></div>
+        <div class="hint">Arraste para girar · role para aproximar · toque nos números</div>
+        <div id="err" role="alert">Não foi possível carregar o Three.js (precisa de internet).</div>
+      </div>
+      <div id="controls">
+        <button id="play" aria-label="Pausar ou continuar a animação">❚❚ Pausar</button>
+        <input id="angle" type="range" min="0" max="360" step="1" value="40" aria-label="Ângulo do virabrequim" />
+        <span id="angleTxt" style="min-width:3.2em;font-variant-numeric:tabular-nums">40°</span>
+        <button id="gotoTdc" title="Pistão no ponto mais alto">PMS</button>
+        <button id="gotoBdc" title="Pistão no ponto mais baixo">PMI</button>
+        <span class="seg" role="group" aria-label="Velocidade">
+          <button data-speed="0.5">0,5×</button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button>
+        </span>
+        <label class="chk"><input type="checkbox" id="vol" /> Mostrar volume</label>
+        <button id="resetCam">Recentrar</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="cfgCard"></div>
+
+      <div id="steps" role="tablist" aria-label="Etapas da aula"></div>
+      <div class="card">
+        <h2 id="stepTitle"></h2>
+        <div id="stepText"></div>
+        <div class="nav"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Peças · toque para saber mais</h3>
+        <div id="chips"></div>
+        <div id="partInfo"><em>Escolha uma peça na lista ou toque num número na cena.</em></div>
+      </div>
+
+      <div class="card">
+        <h3>Agora</h3>
+        <div class="tiles">
+          <div class="tile"><small>Ângulo</small><strong id="rAng">0°</strong></div>
+          <div class="tile"><small>Pistão desceu</small><strong id="rS">0 mm</strong></div>
+          <div class="tile"><small>Volume acima</small><strong id="rV">0 cc</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Esquema · posição do pistão em uma volta</h3>
+        <svg id="plot" viewBox="0 0 320 150" width="100%" role="img" aria-label="Gráfico da posição do pistão em função do ângulo do virabrequim"></svg>
+        <div class="src">O pistão passa da metade do curso antes dos 90°: a biela inclinada deixa a metade de cima mais rápida. Quanto mais curta a biela, maior o efeito.</div>
+      </div>
+
+      <div class="card" id="quiz" hidden>
+        <h3>Teste rápido</h3>
+        <div id="quizQ"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div id="quizMsg"></div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { byId, fmt, nf, createEngine, mountConfig } from './comum.js';
+    const RAD = Math.PI / 180;
+    const E = createEngine(), cfg = E.cfg;
+    let BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY;
+    const sync = () => ({ BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY } = E);
+    const pinY = th => E.pinY(th);
+
+    // ---------- Conteúdo (depende da configuração) ----------
+    const isNs = () => E.isNs();
+    const MOTO = () => E.moto();
+    const PARTS = {
+      1: { name: 'Cabeçote', text: () => 'Tampa do cilindro. Fecha o topo e forma, junto com o pistão, a câmara de combustão. Abriga válvulas e velas.' },
+      2: { name: 'Cilindro', text: () => `Tubo liso e de medida exata (${nf(BORE)} mm) por onde o pistão corre. O desgaste da parede reduz a vedação. Aqui está cortado para você enxergar dentro.` },
+      3: { name: 'Pistão', text: () => `Recebe a pressão da explosão e a empurra para baixo. Sobe e desce ${nf(STROKE)} mm a cada meia volta do virabrequim.` },
+      4: { name: 'Anéis de compressão', text: () => 'Os dois anéis de cima (amarelos) vedam a folga entre pistão e cilindro para a pressão não vazar. Se gastam, a compressão cai' + (isNs() ? ' (manual da NS200: 11–13 kgf/cm², limite 9,5).' : ' e a moto perde força e fica difícil de pegar.') },
+      5: { name: 'Anel de óleo', text: () => 'O anel de baixo (laranja) raspa o excesso de óleo da parede e o devolve ao cárter, deixando só uma película para lubrificar.' },
+      6: { name: 'Pino do pistão', text: () => 'Eixo curto que articula o pistão na biela, para a biela poder inclinar enquanto o pistão segue reto.' },
+      7: { name: 'Biela', text: () => `Braço que liga o pino do pistão ao virabrequim (aqui ${nf(ROD)} mm entre os centros). Sofre compressão e tração a cada ciclo.` },
+      8: { name: 'Virabrequim', text: () => `Eixo com uma “manivela”: o pino da biela dá voltas num círculo de ${nf(R)} mm de raio e o movimento de vai e vem vira giro. Os contrapesos (parte grossa) equilibram a massa do pistão.` }
+    };
+    const kind = () => { const q = STROKE / BORE; return q > 1.03 ? 'subquadrado (curso maior que o diâmetro)' : q < 0.97 ? 'superquadrado (diâmetro maior que o curso)' : 'quadrado (curso ≈ diâmetro)'; };
+    const STEPS = [
+      { title: 'O cilindro', focus: [1, 2], dims: false, vol: false, text: () => `
+        <p>O cilindro é um tubo liso onde o pistão corre. O <b>cabeçote</b> fecha o topo, e o espaço entre ele e o pistão é a <b>câmara de combustão</b>.</p>
+        <p>${MOTO()} tem um único cilindro de <code>${nf(BORE)} mm</code> de diâmetro. Aqui ele está cortado para você ver o pistão por dentro.</p>
+        <p class="try">Experimente: troque o modelo ou as medidas no cartão “Motor” e veja o cilindro mudar de tamanho.</p>` },
+      { title: 'O pistão e os anéis', focus: [3, 4, 5, 6], dims: false, vol: false, text: () => `
+        <p>O pistão é uma “tampa” móvel: a explosão o empurra para baixo e ele transmite a força à biela.</p>
+        <p>Como não pode haver atrito metal com metal nem vazamento, ele usa <b>dois anéis de compressão</b> (amarelos), que vedam, e <b>um anel de óleo</b> (laranja), que raspa a parede. O <b>pino</b> (verde) prende o pistão à biela.</p>
+        <p class="try">Experimente: toque nos números 4 e 5 e veja como os anéis acompanham o pistão.</p>` },
+      { title: 'Da biela ao giro', focus: [3, 6, 7, 8], dims: false, vol: false, text: () => `
+        <p>O pistão só vai e volta, mas a roda precisa de giro. A <b>biela</b> (roxa) liga o pino do pistão ao pino da manivela do <b>virabrequim</b> (vermelho), que anda em círculo.</p>
+        <p>O raio da manivela é metade do curso: <code>${nf(STROKE)} ÷ 2 = ${nf(R)} mm</code>. Uma volta completa = o pistão sobe uma vez e desce uma vez.</p>
+        <p>Nos extremos (<b>PMS</b>, ponto morto superior, e <b>PMI</b>, inferior) o pistão para por um instante e inverte o sentido.</p>
+        <p class="try">Experimente: encurte a biela (de ${nf(ROD)} mm para, digamos, ${nf(Math.round(STROKE * 1.6))} mm) e veja a curva do esquema ficar mais assimétrica.</p>` },
+      { title: 'Diâmetro, curso e cilindrada', focus: [2, 3], dims: true, vol: true, text: () => `
+        <p><b>Cilindrada</b> é o volume que o pistão “varre” entre o PMI e o PMS: área do círculo × curso.</p>
+        <p><span class="frm">π × ${nf(BORE / 2)}² × ${nf(STROKE)} ≈ ${Math.round(AREA * STROKE).toLocaleString('pt-BR')} mm³ ≈ ${fmt(VD)} cc</span></p>
+        <p>A <b>taxa de compressão</b> é quanto esse volume é espremido: <span class="frm">(cilindrada + câmara) ÷ câmara = ${nf(CR)}</span>. Logo a câmara tem cerca de <code>${fmt(VC)} cc</code> (parte dela fica dentro do cabeçote).</p>
+        <p>Este motor é <b>${kind()}</b>: curso ÷ diâmetro = ${fmt(STROKE / BORE, 2)}.</p>
+        <p class="try">Experimente: o volume em ciano vai de ~${fmt(VC, 0)} cc no PMS a ~${fmt(VC + VD, 0)} cc no PMI.</p>` }
+    ];
+
+    // ---------- Three.js ----------
+    let THREE, OrbitControls;
+    try {
+      THREE = await import('three');
+      ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    } catch (e) {
+      document.getElementById('err').style.display = 'grid';
+      throw e;
+    }
+
+    const $ = id => document.getElementById(id);
+    const stage = $('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220);
+    const camera = new THREE.PerspectiveCamera(40, 1, 5, 4000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.enablePan = false;
+    let camTouched = false;
+    controls.addEventListener('start', () => { camTouched = true; });
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(200, 300, 250); scene.add(key);
+    const back = new THREE.DirectionalLight(0x88aaff, 0.8); back.position.set(-250, 100, -200); scene.add(back);
+
+    function fitCamera(force) {
+      if (!force && camTouched) return;
+      const yMin = -(R + 22), yMax = HEAD_Y + 42 * K, h = yMax - yMin, w = 2 * Math.max(BORE / 2 + 12, R + 24);
+      const t = Math.tan(camera.fov * RAD / 2);
+      const d = Math.max(h / 2 / t * 1.18, w / 2 / (t * camera.aspect) * 1.25) * 1.12;
+      const dir = new THREE.Vector3(0.35, 0.31, 0.88).normalize();
+      controls.target.set(0, (yMin + yMax) / 2 - 4, 0);
+      camera.position.copy(controls.target).addScaledVector(dir, d);
+      controls.minDistance = d * 0.4; controls.maxDistance = d * 2.4;
+      controls.update();
+      if (force) camTouched = false;
+    }
+
+    // Peças, recriadas quando a configuração muda
+    let parts = {}, groups = [], piston, rod, crank, gas, dims;
+    const M = (color, base = 1, extra = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color, metalness: 0.35, roughness: 0.5, ...extra });
+      m.userData.base = base; m.opacity = base; m.transparent = base < 1; return m;
+    };
+    const axisZ = g => { g.rotateX(Math.PI / 2); return g; };
+
+    function disposeAll() {
+      for (const g of groups) {
+        scene.remove(g);
+        g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); });
+      }
+      groups = [];
+    }
+
+    function build() {
+      disposeAll();
+      parts = {}; for (const id in PARTS) parts[id] = [];
+      const mk = () => { const g = new THREE.Group(); scene.add(g); groups.push(g); return g; };
+      const add = (id, parent, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.userData.part = id; parts[id].push(m); parent.add(m); return m; };
+      const r = BORE / 2;
+
+      // Cabeçote (1)
+      const headG = mk();
+      add(1, headG, new THREE.CylinderGeometry(r + 6, r + 6, 18 * K, 48), M(0x64748b)).position.y = HEAD_Y + 9 * K;
+      for (const dy of [5, 12]) add(1, headG, new THREE.CylinderGeometry(r + 10, r + 10, 2.2 * K, 48), M(0x64748b)).position.y = HEAD_Y + dy * K;
+      add(1, headG, new THREE.CylinderGeometry(4.5 * K, 4.5 * K, 24 * K, 16), M(0xcbd5e1)).position.y = HEAD_Y + 30 * K;
+
+      // Cilindro (2), cortado com abertura de 120° voltada para a câmera (+Z)
+      const GAP = Math.PI / 3, rin = r + 0.6, rout = r + 8;
+      const cylG = mk();
+      add(2, cylG, new THREE.CylinderGeometry(rin, rin, LH, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP),
+        M(0x38bdf8, 0.22, { side: THREE.DoubleSide, depthWrite: false })).position.y = LY;
+      add(2, cylG, new THREE.CylinderGeometry(rout, rout, LH, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP),
+        M(0x475569, 1, { side: THREE.DoubleSide })).position.y = LY;
+      for (const s of [-1, 1]) {
+        const th = s * GAP, rm = (rin + rout) / 2;
+        const p = add(2, cylG, new THREE.PlaneGeometry(rout - rin, LH), M(0x64748b, 1, { side: THREE.DoubleSide }));
+        p.position.set(rm * Math.sin(th), LY, rm * Math.cos(th)); p.rotation.y = th - Math.PI / 2;
+      }
+
+      // Volume de gás (auxiliar)
+      gas = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.2, r + 0.2, 1, 48),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.3, depthWrite: false }));
+      const gasG = mk(); gasG.add(gas);
+
+      // Pistão (3, 4, 5, 6)
+      piston = mk();
+      const pr = r - 0.5;
+      add(3, piston, new THREE.CylinderGeometry(pr, pr, 44 * K, 48), M(0xcbd5e1)).position.y = 4 * K;
+      for (const dy of [21, 15]) { const t = add(4, piston, new THREE.TorusGeometry(pr, 1.1 * K, 8, 64), M(0xfacc15)); t.position.y = dy * K; t.rotation.x = Math.PI / 2; }
+      const oil = add(5, piston, new THREE.TorusGeometry(pr, 1.5 * K, 8, 64), M(0xf97316)); oil.position.y = 9 * K; oil.rotation.x = Math.PI / 2;
+      add(6, piston, axisZ(new THREE.CylinderGeometry(7 * K, 7 * K, 58 * K, 24)), M(0x4ade80));
+
+      // Biela (7)
+      rod = mk();
+      add(7, rod, new THREE.BoxGeometry(9 * K, ROD - 14 * K, 6 * K), M(0xa78bfa));
+      add(7, rod, axisZ(new THREE.CylinderGeometry(11 * K, 11 * K, 8 * K, 28)), M(0xa78bfa)).position.y = ROD / 2;
+      add(7, rod, axisZ(new THREE.CylinderGeometry(15 * K, 15 * K, 8 * K, 32)), M(0xa78bfa)).position.y = -ROD / 2;
+
+      // Virabrequim (8)
+      crank = mk();
+      add(8, crank, axisZ(new THREE.CylinderGeometry(12 * K, 12 * K, 96 * K, 24)), M(0xf87171));
+      add(8, crank, axisZ(new THREE.CylinderGeometry(9 * K, 9 * K, 34 * K, 24)), M(0xfca5a5)).position.y = R;
+      const half = new THREE.Shape(); half.moveTo(-(R + 20), 0); half.absarc(0, 0, R + 20, Math.PI, 2 * Math.PI, false); half.closePath();
+      for (const s of [-1, 1]) {
+        add(8, crank, axisZ(new THREE.CylinderGeometry(R + 6, R + 6, 8 * K, 40)), M(0xf87171)).position.z = s * 19 * K;
+        add(8, crank, new THREE.ExtrudeGeometry(half, { depth: 8 * K, bevelEnabled: false }), M(0xb91c1c)).position.z = s * 19 * K - 4 * K;
+      }
+
+      // Cotas
+      dims = mk();
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xfbbf24, depthTest: false });
+      const poly = pts => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts.map(p => new THREE.Vector3(...p))), lineMat); l.renderOrder = 20; dims.add(l); };
+      const xs = r + 18, yb = yB - 12 * K, zb = r + 10;
+      poly([[xs, yB, 0], [xs, yT, 0]]); poly([[r + 2, yT, 0], [xs + 4, yT, 0]]); poly([[r + 2, yB, 0], [xs + 4, yB, 0]]);
+      poly([[-r, yb, zb], [r, yb, zb]]); poly([[-r, yb - 6, zb], [-r, yb + 6, zb]]); poly([[r, yb - 6, zb], [r, yb + 6, zb]]);
+
+      applyVisuals(); pose();
+    }
+
+    // ---------- Rótulos HTML ----------
+    const layer = $('labels');
+    const state = { angle: 40, playing: true, speed: 1, step: 0, sel: null };
+    const py = () => pinY(state.angle * RAD);
+    const anchors = {
+      1: () => new THREE.Vector3(BORE / 2 + 4, HEAD_Y + 9 * K, 10),
+      2: () => new THREE.Vector3(-(BORE / 2 + 5), LY + LH * 0.2, 14),
+      3: () => new THREE.Vector3(0.55 * BORE / 2, py() - 12 * K, 0.85 * BORE / 2),
+      4: () => new THREE.Vector3(0.75 * BORE / 2, py() + 19 * K, 0.6 * BORE / 2),
+      5: () => new THREE.Vector3(-0.75 * BORE / 2, py() + 9 * K, 0.65 * BORE / 2),
+      6: () => new THREE.Vector3(0, py(), 0.86 * BORE / 2),
+      7: () => { const th = state.angle * RAD; return new THREE.Vector3(R * Math.sin(th) / 2, (R * Math.cos(th) + py()) / 2, 6 * K); },
+      8: () => new THREE.Vector3(-(R + 2), -(R + 2), 23 * K)
+    };
+    const dots = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button');
+      b.className = 'dot'; b.title = PARTS[id].name; b.setAttribute('aria-label', PARTS[id].name);
+      b.innerHTML = `${id}<span class="nm">${PARTS[id].name}</span>`;
+      b.addEventListener('click', () => select(+id));
+      layer.appendChild(b); dots[id] = b;
+    }
+    const mkTag = (txt, fn) => { const d = document.createElement('div'); d.className = 'tag'; d.textContent = txt; layer.appendChild(d); return { el: d, fn, set: t => { d.textContent = t; } }; };
+    const tags = [
+      mkTag('curso', () => new THREE.Vector3(BORE / 2 + 18, (yT + yB) / 2, 0)),
+      mkTag('PMS', () => new THREE.Vector3(BORE / 2 + 26, yT, 0)),
+      mkTag('PMI', () => new THREE.Vector3(BORE / 2 + 26, yB, 0)),
+      mkTag('Ø', () => new THREE.Vector3(0, yB - 12 * K, BORE / 2 + 10))
+    ];
+    const v3 = new THREE.Vector3();
+    function placeEl(el, w, h) {
+      v3.project(camera);
+      if (v3.z > 1) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible';
+      el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * w}px, ${(-v3.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+    }
+
+    // ---------- Painel de aula ----------
+    const stepsEl = $('steps'), chipsEl = $('chips');
+    STEPS.forEach((s, i) => {
+      const b = document.createElement('button'); b.textContent = i + 1; b.title = s.title; b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => setStep(i)); stepsEl.appendChild(b);
+    });
+    const chips = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button'); b.className = 'chip';
+      b.innerHTML = `<b>${id}</b>${PARTS[id].name}`;
+      b.addEventListener('click', () => select(+id)); chipsEl.appendChild(b); chips[id] = b;
+    }
+
+    function renderText() {
+      const s = STEPS[state.step];
+      $('stepTitle').textContent = `${state.step + 1}. ${s.title}`;
+      $('stepText').innerHTML = s.text();
+      $('partInfo').innerHTML = state.sel
+        ? `<b>${state.sel}. ${PARTS[state.sel].name}</b><br>${PARTS[state.sel].text()}`
+        : '<em>Escolha uma peça na lista ou toque num número na cena.</em>';
+      const q = $('quizOpts');
+      $('quizQ').textContent = `O curso do pistão é ${nf(STROKE)} mm. Qual é o raio da manivela (distância do eixo do virabrequim ao pino da biela)?`;
+      q.innerHTML = ''; $('quizMsg').textContent = '';
+      [[2 * STROKE, 0], [R, 1], [STROKE, 0]].forEach(([v, ok]) => {
+        const b = document.createElement('button'); b.textContent = `${nf(v)} mm`; b.dataset.ok = ok;
+        b.addEventListener('click', () => {
+          q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+          b.classList.add(ok ? 'right' : 'wrong');
+          $('quizMsg').textContent = ok
+            ? `Isso! O pino da biela vai de um lado ao outro do círculo, então o curso é o dobro do raio: 2 × ${nf(R)} = ${nf(STROKE)} mm.`
+            : `Quase. O pino percorre o diâmetro do círculo (de cima a baixo) = ${nf(STROKE)} mm; o raio é a metade disso.`;
+        });
+        q.appendChild(b);
+      });
+    }
+    function setStep(i) {
+      state.step = Math.max(0, Math.min(STEPS.length - 1, i));
+      const s = STEPS[state.step];
+      [...stepsEl.children].forEach((b, k) => { b.classList.toggle('on', k === state.step); b.setAttribute('aria-selected', k === state.step); });
+      $('prev').disabled = state.step === 0; $('next').disabled = state.step === STEPS.length - 1;
+      $('vol').checked = s.vol;
+      $('quiz').hidden = state.step !== STEPS.length - 1;
+      if (state.sel && !s.focus.includes(state.sel)) state.sel = null;
+      renderText(); applyVisuals();
+    }
+    function select(id) {
+      state.sel = state.sel === id ? null : id;
+      renderText(); applyVisuals();
+    }
+    function applyVisuals() {
+      const focus = new Set(STEPS[state.step].focus);
+      for (const id in parts) {
+        const dim = !focus.has(+id), sel = state.sel === +id;
+        for (const m of parts[id]) {
+          const mt = m.material, base = mt.userData.base;
+          mt.opacity = dim ? base * 0.18 : base;
+          mt.transparent = mt.opacity < 1; mt.depthWrite = mt.opacity >= 1;
+          mt.emissive.setHex(sel ? 0x1d4ed8 : 0x000000); mt.emissiveIntensity = sel ? 1 : 0; mt.needsUpdate = true;
+        }
+        dots[id].classList.toggle('dim', dim); dots[id].classList.toggle('sel', sel);
+        chips[id].classList.toggle('dim', dim); chips[id].classList.toggle('sel', sel);
+      }
+      if (dims) dims.visible = STEPS[state.step].dims;
+      tags.forEach(t => t.el.style.display = STEPS[state.step].dims ? '' : 'none');
+    }
+
+    // ---------- Gráfico ----------
+    const plot = $('plot'), PX0 = 38, PX1 = 306, PY0 = 14, PY1 = 118;
+    const gx = deg => PX0 + deg / 360 * (PX1 - PX0), gy = s => PY0 + s / STROKE * (PY1 - PY0);
+    let pDot, pLine;
+    function drawPlot() {
+      let d = '';
+      for (let a = 0; a <= 360; a += 3) d += `${a ? 'L' : 'M'}${gx(a).toFixed(1)} ${gy(PIN_TDC - pinY(a * RAD)).toFixed(1)}`;
+      plot.innerHTML = `
+        <rect x="${PX0}" y="${PY0}" width="${PX1 - PX0}" height="${PY1 - PY0}" fill="#0b1322" stroke="#243049"/>
+        <line x1="${PX0}" x2="${PX1}" y1="${gy(R)}" y2="${gy(R)}" stroke="#3b4a68" stroke-dasharray="3 3"/>
+        <line x1="${gx(90)}" x2="${gx(90)}" y1="${PY0}" y2="${PY1}" stroke="#3b4a68" stroke-dasharray="3 3"/>
+        <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2"/>
+        <line id="pLine" x1="0" x2="0" y1="${PY0}" y2="${PY1}" stroke="#fbbf24" stroke-dasharray="2 3"/>
+        <circle id="pDot" r="5" fill="#fbbf24" stroke="#0b1220" stroke-width="2"/>
+        <text x="${PX0 - 4}" y="${PY0 + 4}" text-anchor="end">PMS</text>
+        <text x="${PX0 - 4}" y="${PY1 + 3}" text-anchor="end">PMI</text>
+        <text x="${PX0 - 4}" y="${gy(R) + 3}" text-anchor="end">½</text>
+        ${[0, 90, 180, 270, 360].map(a => `<text x="${gx(a)}" y="${PY1 + 14}" text-anchor="middle">${a}°</text>`).join('')}
+        <text x="${(PX0 + PX1) / 2}" y="${PY1 + 27}" text-anchor="middle">ângulo do virabrequim</text>`;
+      pDot = $('pDot'); pLine = $('pLine');
+    }
+
+    // ---------- Pose e laço ----------
+    function pose() {
+      if (!piston) return;
+      const th = state.angle * RAD, y = pinY(th), s = PIN_TDC - y;
+      piston.position.y = y;
+      crank.rotation.z = -th;
+      const cx = R * Math.sin(th), cy = R * Math.cos(th);
+      rod.position.set(cx / 2, (cy + y) / 2, 0);
+      rod.rotation.z = Math.atan2(R * Math.sin(th), y - cy);
+      const crown = y + CROWN, h = Math.max(0.3, HEAD_Y - crown);
+      gas.scale.y = h; gas.position.y = crown + h / 2; gas.visible = $('vol').checked;
+      $('rAng').textContent = `${Math.round(state.angle)}°`;
+      $('rS').textContent = `${fmt(s)} mm`;
+      $('rV').textContent = `${fmt(VC + AREA * s / 1000)} cc`;
+      $('angleTxt').textContent = `${Math.round(state.angle)}°`;
+      pDot.setAttribute('cx', gx(state.angle)); pDot.setAttribute('cy', gy(s));
+      pLine.setAttribute('x1', gx(state.angle)); pLine.setAttribute('x2', gx(state.angle));
+    }
+    function resize() {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+      fitCamera(false);
+    }
+    new ResizeObserver(resize).observe(stage);
+    const SPEED = 45;
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (state.playing) { state.angle = (state.angle + SPEED * state.speed * dt) % 360; $('angle').value = state.angle; }
+      pose(); controls.update(); renderer.render(scene, camera);
+      const w = stage.clientWidth, h = stage.clientHeight;
+      for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+      if (dims && dims.visible) tags.forEach(t => { v3.copy(t.fn()); placeEl(t.el, w, h); });
+      requestAnimationFrame(frame);
+    }
+
+    // ---------- Configuração (cartão compartilhado) ----------
+    function refreshInfo() {
+      $('subtitle').textContent = `${E.name()} · monocilíndrico de ${fmt(VD)} cc`;
+      tags[0].set(`curso ${nf(STROKE)} mm`); tags[3].set(`Ø ${nf(BORE)} mm`);
+      document.title = `Aula 1 — Cilindro e pistão · ${E.name()}`;
+    }
+    function apply({ refit = false } = {}) {
+      sync(); drawPlot(); build(); fitCamera(refit); pose(); refreshInfo(); renderText();
+    }
+    const cfgUi = mountConfig(E, $('cfgCard'), apply);
+
+    // ---------- Eventos ----------
+    const playBtn = $('play');
+    const setPlaying = p => { state.playing = p; playBtn.textContent = p ? '❚❚ Pausar' : '▶ Continuar'; };
+    playBtn.addEventListener('click', () => setPlaying(!state.playing));
+    $('angle').addEventListener('input', e => { setPlaying(false); state.angle = +e.target.value; });
+    $('gotoTdc').addEventListener('click', () => { setPlaying(false); state.angle = 0; $('angle').value = 0; });
+    $('gotoBdc').addEventListener('click', () => { setPlaying(false); state.angle = 180; $('angle').value = 180; });
+    document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+      state.speed = +b.dataset.speed;
+      document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
+    }));
+    $('vol').addEventListener('change', () => { if (gas) gas.visible = $('vol').checked; });
+    $('resetCam').addEventListener('click', () => fitCamera(true));
+    $('prev').addEventListener('click', () => setStep(state.step - 1));
+    $('next').addEventListener('click', () => setStep(state.step + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target !== document.body) return;
+      if (e.key === 'ArrowRight') setStep(state.step + 1);
+      else if (e.key === 'ArrowLeft') setStep(state.step - 1);
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(!state.playing); }
+    });
+
+    // ---------- Início ----------
+    sync(); setStep(0); apply({ refit: true });
+    setPlaying(true);
+    resize();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

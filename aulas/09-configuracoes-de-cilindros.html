@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 9 — Configurações de cilindros</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, mod } from './lesson.js';
+
+const CFG = {
+  mono: { name: 'Monocilíndrico (como a NS200)', n: 1, cyl: [{ off: 0, bank: 0, x: 380 }], ex: 'Bajaj NS200, Honda CG 160 e a maioria das motos pequenas e de trilha.', note: 'Uma explosão a cada duas voltas. O motor é simples, leve e tem muito torque em baixa, mas pulsa e vibra mais.' },
+  t360: { name: 'Dois cilindros em linha, 360°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 360, bank: 0, x: 460 }], ex: 'Motos clássicas inglesas e a Kawasaki W800.', note: 'Os dois pistões sobem e descem juntos; explodem a cada volta, de forma regular. Som e vibração de "monocilíndrico duplo".' },
+  t270: { name: 'Dois cilindros em linha, 270°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 270, bank: 0, x: 460 }], ex: 'Yamaha MT-07 e Royal Enfield 650.', note: 'Intervalos de 270° e 450°. O desencontro imita o jeito de um V90 e dá um torque mais "pegajoso" ao sair de curva.' },
+  t180: { name: 'Dois cilindros em linha, 180°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 180, bank: 0, x: 460 }], ex: 'Honda CB 500 (modelos antigos).', note: 'Intervalos iguais de 180° e 540°: sensação de funcionamento mais suave, mas um pistão sempre sobe enquanto o outro desce, o que gera um balanço lateral.' },
+  v90: { name: 'V-twin 90°', n: 2, cyl: [{ off: 0, bank: -45, x: 380 }, { off: 270, bank: 45, x: 380 }], ex: 'Ducati bicilíndricas (Monster, Panigale antigas).', note: 'Cilindros em V a 90° dividem o mesmo munhão. Intervalos de 270° e 450°; o equilíbrio é bom e o motor é estreito.' },
+  box: { name: 'Boxer (cilindros opostos)', n: 2, cyl: [{ off: 0, bank: -90, x: 380 }, { off: 360, bank: 90, x: 380 }], ex: 'BMW R 1250 GS e demais BMW boxer.', note: 'Os cilindros ficam deitados e opostos; as forças se cancelam em boa parte. Intervalo regular de 360°. Baixo centro de gravidade.' },
+  tri: { name: 'Três cilindros (120°)', n: 3, cyl: [{ off: 0, bank: 0, x: 260 }, { off: 240, bank: 0, x: 380 }, { off: 480, bank: 0, x: 500 }], ex: 'Triumph Street Triple e Yamaha MT-09.', note: 'Uma explosão a cada 240°: fica entre a vivacidade de um dois-cilindros e a suavidade de um quatro. Som próprio, rouco.' },
+  i4: { name: 'Quatro em linha (virabrequim plano)', n: 4, cyl: [{ off: 0, bank: 0, x: 200 }, { off: 180, bank: 0, x: 320 }, { off: 360, bank: 0, x: 440 }, { off: 540, bank: 0, x: 560 }], ex: 'Kawasaki Ninja ZX-6R, Honda CB 1000R.', note: 'Uma explosão a cada 180°: torque muito contínuo, gira bem alto. É o clássico som agudo de moto esportiva.' },
+  cp4: { name: 'Quatro em linha, crossplane (270-180-90-180)', n: 4, cyl: [{ off: 0, bank: 0, x: 200 }, { off: 270, bank: 0, x: 320 }, { off: 450, bank: 0, x: 440 }, { off: 540, bank: 0, x: 560 }], ex: 'Yamaha YZF-R1.', note: 'Intervalos desiguais (270/180/90/180) que lembram um V4: som irregular, mais tração em baixa e menos forças desequilibradas.' }
+};
+const OPTS = Object.entries(CFG).map(([k, c]) => [k, c.name]);
+const R = 24, L = 84, CYY = 400;
+const gasCol = a => a < 180 ? '#38bdf8' : a < 360 ? '#facc15' : a < 540 ? '#f87171' : '#64748b';
+
+function model(S) {
+  const c = CFG[S.cfg], offs = c.cyl.map(y => y.off).sort((a, b) => a - b), iv = offs.map((o, i) => mod((offs[(i + 1) % offs.length] ?? o + 720) - o - (offs.length === 1 ? 0 : 0), 720) || 720);
+  const regular = iv.every(v => Math.abs(v - iv[0]) < 1);
+  const t = Array.from({ length: 721 }, (_, a) => c.cyl.reduce((s, y) => { const p = mod(a - y.off, 720); return s + (p < 180 ? Math.sin(Math.PI * p / 180) : 0); }, 0));
+  const avg = t.reduce((a, b) => a + b, 0) / t.length, mx = Math.max(...t), mn = Math.min(...t);
+  const VD = S.E && S.E.VD ? S.E.VD : 199.5;
+  return { c, offs, iv, regular, t, avg, mx, mn, irr: avg ? (mx - mn) / avg : 0, disp: VD * c.n, hz: c.n * S.rpm / 120, VD };
+}
+
+let ctx = null, buf = null;
+function playReal(S, M) {
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
+  if (!ctx) ctx = new AC();
+  if (ctx.state === 'suspended') ctx.resume();
+  if (!buf) {
+    const n = Math.floor(ctx.sampleRate * 0.05); buf = ctx.createBuffer(1, n, ctx.sampleRate); const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; d[i] = (Math.sin(2 * Math.PI * 95 * t) * Math.exp(-t * 60) + 0.5 * (Math.random() * 2 - 1) * Math.exp(-t * 110)) * 0.9; }
+  }
+  const cyc = 120 / S.rpm, t0 = ctx.currentTime + 0.05, dur = 2.5;
+  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; const g = ctx.createGain(); g.gain.value = 0.55; lp.connect(g); g.connect(ctx.destination);
+  for (let k = 0; k * cyc < dur; k++) for (const y of M.c.cyl) {
+    const tt = t0 + k * cyc + y.off / 720 * cyc; if (tt > t0 + dur) continue;
+    const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = 0.85 + 0.2 * (y.x - 380) / 300;
+    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(y.bank / 90 + (y.x - 380) / 400, -1, 1); src.connect(p); p.connect(lp); } else src.connect(lp);
+    src.start(tt);
+  }
+  return true;
+}
+
+let built = '';
+mountLesson({
+  num: 9, title: 'Configurações de cilindros', prev: '08-transmissao-final.html', next: '10-potencia-e-torque.html', engine: true,
+  aria: 'Pistões, bielas e virabrequim de diferentes configurações de motor, com a ordem das explosões',
+  state: { c: 0 },
+  inputs: [{ id: 'rpm', label: 'Rotação (para o som)', min: 800, max: 11000, step: 50, val: 3000, unit: 'rpm' }],
+  selects: [{ id: 'cfg', label: 'Configuração', options: OPTS }],
+  buttons: [{ label: '🔊 Ouvir 2,5 s', run: (S) => { const M = model(S); S.msg = playReal(S, M) ? '' : 'Sem áudio neste navegador.'; } }],
+  presets: [{ label: 'Mono', set: { cfg: 'mono' } }, { label: 'V-twin', set: { cfg: 'v90' } }, { label: 'Triple', set: { cfg: 'tri' } }, { label: '4 em linha', set: { cfg: 'i4' } }],
+  scene: () => `<g id="cyls"></g><text class="t2" id="vN" x="40" y="40">—</text><text class="t3" id="vS" x="40" y="58"></text>`,
+  focus: [['cyls'], ['cyls'], ['cyls'], ['cyls'], ['cyls'], null],
+  parts: { cyls: { name: 'Cilindro, pistão, biela e virabrequim', desc: (S, M) => `Cada cilindro mostra o gás por cor: azul (admissão), amarelo (compressão), vermelho (expansão) e cinza (escape). A cabeça fica laranja no instante da centelha. Configuração: ${M.c.name}.` } },
+  model,
+  tiles: (S, M) => [['Cilindros', `${M.c.n}`], ['Intervalos', M.iv.map(v => v + '°').join(' · ')], ['Explosões', M.regular ? 'regulares' : 'irregulares'],
+    ['Cilindrada', `${fmt(M.disp, 0)} cc`], ['Explosões/s', `${fmt(M.hz, 0)} Hz`], ['Irregularidade', fmt(M.irr, 1)]],
+  status: (S, M) => `<span class="pill ${M.regular ? 'ok' : 'warn'}">${M.c.name}</span><br>${M.c.note}<br><b>Exemplos:</b> ${M.c.ex}${S.msg ? '<br>' + S.msg : ''}`,
+  charts: [
+    { id: 'fire', title: 'Ordem das explosões nos 720° do ciclo', cap: 'Cada barra é o tempo de expansão (180°) de um cilindro. O traço branco é a posição atual do virabrequim.',
+      draw: (S, M) => {
+        const x0 = 28, x1 = 312, X = a => x0 + a / 720 * (x1 - x0), rows = M.c.cyl.length, rh = Math.min(20, 96 / rows), y1 = 8 + rows * rh;
+        let h = `<rect x="${x0}" y="8" width="${x1 - x0}" height="${rows * rh}" fill="#0b1322" stroke="#243049"/>`;
+        [180, 360, 540].forEach(a => h += `<line x1="${X(a)}" x2="${X(a)}" y1="8" y2="${y1}" stroke="#1b2740"/>`);
+        M.c.cyl.forEach((y, i) => {
+          const e = y.off + 180; const bar = (a, w) => `<rect x="${X(a)}" y="${8 + i * rh + 2}" width="${X(a + w) - X(a)}" height="${rh - 4}" rx="2" fill="#f87171" opacity=".9"/>`;
+          h += e <= 720 ? bar(y.off, 180) : bar(y.off, 720 - y.off) + bar(0, e - 720);
+          h += `<text x="${x0 - 4}" y="${8 + i * rh + rh / 2 + 3}" text-anchor="end">${i + 1}</text>`;
+        });
+        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="${y1 + 12}" text-anchor="middle">${a}°</text>`);
+        h += `<line id="fm" x1="${X(S.c)}" x2="${X(S.c)}" y1="8" y2="${y1}" stroke="#fff" stroke-width="1.8"/>`;
+        return h;
+      } },
+    { id: 'tq', title: 'Pulsos de torque ao longo do ciclo', cap: 'Soma das forças de expansão de todos os cilindros. A linha tracejada é a média: quanto mais o gráfico oscila ao redor dela, mais o motor "pulsa".',
+      draw: (S, M) => {
+        const x0 = 28, x1 = 312, y0 = 8, y1 = 100, X = a => x0 + a / 720 * (x1 - x0), ymax = Math.max(1.2, M.mx * 1.1), Y = v => y1 - v / ymax * (y1 - y0);
+        let d = ''; M.t.forEach((v, a) => { if (a % 6 === 0) d += `${a ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(v).toFixed(1)}`; });
+        return `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><path d="${d}" fill="none" stroke="#fbbf24" stroke-width="2.2"/><line x1="${x0}" x2="${x1}" y1="${Y(M.avg)}" y2="${Y(M.avg)}" stroke="#38bdf8" stroke-dasharray="4 3"/>
+          <text x="${(x0 + x1) / 2}" y="${y1 + 20}" text-anchor="middle">ângulo do ciclo (°) · torque relativo</text>`;
+      } }
+  ],
+  steps: [
+    { title: 'Mais cilindros, por quê?', text: (S, M) => `
+      <p>Um motor de moto pode ter de 1 a 6 cilindros. Dividir a cilindrada em vários cilindros menores deixa cada pistão mais leve (gira mais alto), espalha as explosões e suaviza o funcionamento.</p>
+      <p>Mas cada cilindro a mais custa mais peças, peso e largura. A escolha define o <b>caráter</b> da moto: som, vibração, entrega de força e espaço.</p>
+      <p>Configuração atual: <code>${M.c.name}</code>, cilindrada de ${fmt(M.disp, 0)} cc se cada cilindro fosse como o da moto aberta nesta aula.</p>
+      <p class="try">Experimente: troque a configuração na lista ou nos atalhos e veja os pistões.</p>` },
+    { title: 'Um cilindro: a NS200', text: (S, M) => `
+      <p>No monocilíndrico há uma única explosão a cada <b>720°</b>, ou seja, a cada duas voltas do virabrequim. Entre uma e outra, o volante de inércia leva o motor (como vimos na aula 2).</p>
+      <p>Resultado: torque forte em baixa, motor simples e leve, mas com <b>pulsos</b> grandes e vibração. O gráfico de torque mostra um único "morro" por ciclo.</p>
+      <p class="try">Experimente: selecione "Mono" e veja o gráfico de torque vazio por mais da metade do tempo.</p>` },
+    { title: 'Dois cilindros', text: (S, M) => `
+      <p>Com dois cilindros as explosões podem se espaçar de várias formas, só mudando o ângulo entre os braços do virabrequim: <b>360°</b> (juntos, explosões regulares a cada volta), <b>180°</b> (alternados) e <b>270°</b> (desencontrados), além do <b>V90</b> e do <b>boxer</b>.</p>
+      <p>Intervalo entre explosões agora: <code>${M.iv.map(v => v + '°').join(' · ')}</code>. Quando eles diferem, o motor soa "irregular" de propósito.</p>
+      <p class="try">Experimente: compare 360°, 270° e 180° no gráfico de ordem das explosões.</p>` },
+    { title: 'V e boxer', text: (S, M) => `
+      <p>No <b>V-twin</b> os cilindros formam um ângulo (aqui 90°) e compartilham o mesmo ponto do virabrequim: é estreito e bem equilibrado. No <b>boxer</b> os dois cilindros ficam deitados e opostos, e as forças de um cancelam as do outro.</p>
+      <p>O desenho mostra a inclinação real de cada cilindro (±45° no V; ±90° no boxer).</p>
+      <p class="try">Experimente: selecione V-twin e Boxer e compare como os pistões se movem.</p>` },
+    { title: 'Três e quatro cilindros', text: (S, M) => `
+      <p>Com três cilindros a 120° as explosões ficam a cada <b>240°</b>. Com quatro em linha e virabrequim plano, a cada <b>180°</b>: o torque é muito contínuo e o motor gira bem alto.</p>
+      <p>O quatro-em-linha <b>crossplane</b> usa intervalos desiguais (270/180/90/180), que se parecem com um V4 e mudam som e tração.</p>
+      <p>Irregularidade do torque agora: <code>${fmt(M.irr, 1)}</code> (menor = mais suave).</p>
+      <p class="try">Experimente: compare "Mono" e "4 em linha" na irregularidade.</p>` },
+    { title: 'Ouça a diferença', text: (S, M) => `
+      <p>O som de uma moto é, em boa parte, a sequência das explosões. Use o botão <b>🔊 Ouvir</b> para tocar 2,5 segundos na rotação escolhida (${S.rpm} rpm): ${fmt(M.hz, 0)} explosões por segundo nesta configuração.</p>
+      <p>O som aqui é uma simulação simples, só para perceber o <b>ritmo</b> (regular ou irregular); não é o som real do escape.</p>
+      <p class="try">Experimente: ouça o mono e o crossplane a 3.000 rpm e compare o ritmo.</p>` }
+  ],
+  quiz: { q: 'Qual a principal característica do motor monocilíndrico de 4 tempos?',
+    opts: [['Uma explosão a cada duas voltas do virabrequim, com torque pulsante', 1], ['Uma explosão por volta, bem regular', 0], ['Duas explosões por volta', 0]],
+    good: 'Certo! Um cilindro de 4 tempos explode uma vez a cada 720°, e por isso o torque pulsa mais do que em motores com mais cilindros.', bad: 'Não é isso. Cada cilindro de 4 tempos explode uma vez a cada duas voltas (720°).' },
+  notes: '<b>Do manual:</b> a NS200 é monocilíndrica de 4 tempos (72 × 49 mm, 199,5 cc).<br><b>Observação:</b> os ângulos de virabrequim e as ordens de ignição das outras configurações são os valores gerais de cada arranjo, simplificados; os exemplos de motos são ilustrativos. O som é uma síntese simples. A cilindrada total multiplica a de um cilindro da moto aberta no cartão "Motor".',
+  frame: (S, M, dts, svg, $) => {
+    S.c = mod(S.c + dts * 120, 720);
+    if (built !== S.cfg) {
+      built = S.cfg;
+      $('cyls').innerHTML = M.c.cyl.map((y, i) => `<g data-part="cyls" id="cy${i}" transform="translate(${y.x} ${CYY}) rotate(${y.bank})">
+        <rect id="bg${i}" x="-34" y="-158" width="68" height="${158 - 52}" fill="#0b1322"/><rect id="gs${i}" x="-32" y="-150" width="64" height="40" fill="#38bdf8" opacity=".35"/>
+        <path d="M-36 -168 V-58 M36 -168 V-58 M-36 -168 H36" stroke="#3b4a68" stroke-width="4" fill="none"/><rect id="hd${i}" x="-36" y="-176" width="72" height="9" fill="#1b2740" stroke="#3b4a68"/>
+        <rect id="pt${i}" x="-30" y="-110" width="60" height="26" rx="3" fill="#cbd5e1"/><line id="rd${i}" x1="0" y1="-100" x2="0" y2="-24" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
+        <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${i}" cx="0" cy="${-R}" r="6" fill="#f87171"/><text class="t1" x="-5" y="-186">${i + 1}</text></g>`).join('');
+      $('vN').textContent = M.c.name;
+    }
+    $('vS').textContent = `virabrequim ${fmt(S.c % 360, 0)}° · ciclo ${fmt(S.c, 0)}°`;
+    M.c.cyl.forEach((y, i) => {
+      const a = mod(S.c - y.off + 360, 720), th = (a % 360) * Math.PI / 180;
+      const py = -(R * Math.cos(th) + Math.sqrt(L * L - R * R * Math.sin(th) ** 2));
+      $('pt' + i).setAttribute('y', py - 22 - 2); $('rd' + i).setAttribute('y1', py); $('rd' + i).setAttribute('x2', R * Math.sin(th)); $('rd' + i).setAttribute('y2', -R * Math.cos(th));
+      $('cp' + i).setAttribute('cx', R * Math.sin(th)); $('cp' + i).setAttribute('cy', -R * Math.cos(th));
+      const top = -150; $('gs' + i).setAttribute('height', Math.max(2, py - 24 - top)); $('gs' + i).setAttribute('fill', gasCol(a));
+      const fire = a >= 360 && a < 392; $('hd' + i).setAttribute('fill', fire ? '#fb923c' : '#1b2740');
+    });
+    const fm = $('fm'); if (fm) { const x0 = 28, x1 = 312; fm.setAttribute('x1', x0 + S.c / 720 * (x1 - x0)); fm.setAttribute('x2', x0 + S.c / 720 * (x1 - x0)); }
+    return false;
+  }
+});
+</script>
+</body>
+</html>

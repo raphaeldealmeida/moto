@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 3 — Válvulas e comando</title>
+  <link rel="stylesheet" href="aula.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Simulador</a>
+    <a href="index.html">Aulas</a>
+    <a href="02-ciclo-4-tempos.html">‹ Aula 2</a>
+    <a href="04-alimentacao-e-ignicao.html">Aula 4 ›</a>
+    <h1>Aula 3 · Válvulas e comando</h1>
+    <span class="sub" id="subtitle"></span>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="stage" aria-label="Corte 3D do cabeçote com comando, balancins, molas e válvulas">
+        <div id="labels"></div>
+        <div class="phase" id="phase"></div>
+        <div class="hint">Arraste para girar · role para aproximar · toque nos números</div>
+        <div id="err" role="alert">Não foi possível carregar o Three.js (precisa de internet).</div>
+      </div>
+      <div id="controls">
+        <button id="play" aria-label="Pausar ou continuar a animação">❚❚ Pausar</button>
+        <input id="angle" type="range" min="0" max="719" step="1" value="0" aria-label="Ângulo do ciclo (0 a 720 graus)" />
+        <span id="angleTxt" style="min-width:3.4em;font-variant-numeric:tabular-nums">0°</span>
+        <span class="seg" role="group" aria-label="Velocidade">
+          <button data-speed="0.25">0,25×</button><button data-speed="0.5" class="on">0,5×</button><button data-speed="1">1×</button>
+        </span>
+        <button id="gotoTdc" title="PMS no fim do escape / início da admissão (0°)">PMS 0°</button>
+        <button id="gotoComp" title="PMS de compressão (360°), posição para medir a folga">PMS comp.</button>
+        <button id="resetCam">Recentrar</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="steps" role="tablist" aria-label="Etapas da aula"></div>
+      <div class="card">
+        <h2 id="stepTitle"></h2>
+        <div id="stepText"></div>
+        <div class="nav"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Agora</h3>
+        <div class="tiles">
+          <div class="tile"><small>Ciclo</small><strong id="rAng">0°</strong></div>
+          <div class="tile"><small>Válv. admissão</small><strong id="rLI">0 mm</strong></div>
+          <div class="tile"><small>Válv. escape</small><strong id="rLE">0 mm</strong></div>
+        </div>
+        <div class="tiles" style="margin-top:8px">
+          <div class="tile"><small>Folga adm.</small><strong id="rGI">0,05 mm</strong></div>
+          <div class="tile"><small>Folga esc.</small><strong id="rGE">0,08 mm</strong></div>
+          <div class="tile"><small>Cames</small><strong id="rCam" style="font-size:15px">½ volta</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Levantamento das válvulas · 720° · toque para ir a um ponto</h3>
+        <svg id="lift" class="seek" viewBox="0 0 320 136" width="100%" role="img" aria-label="Curva de levantamento das válvulas ao longo de 720 graus"></svg>
+        <div class="src"><span style="color:#38bdf8">■</span> admissão · <span style="color:#fb923c">■</span> escape · tracejado cinza: sem folga · faixa amarela: cruzamento</div>
+      </div>
+
+      <div class="card">
+        <h3>Diagrama de distribuição</h3>
+        <svg id="dia" viewBox="0 0 320 176" width="100%" role="img" aria-label="Diagrama circular com abertura e fechamento das válvulas"></svg>
+      </div>
+
+      <div class="card">
+        <h3>Sincronismo · virabrequim × comando (2 : 1)</h3>
+        <svg id="sync" viewBox="0 0 320 150" width="100%" role="img" aria-label="Engrenagens do virabrequim e do comando ligadas por corrente"></svg>
+        <div class="src">O comando gira à metade da velocidade: uma volta dele a cada duas do virabrequim. Convenção didática: em 360° (PMS de compressão) a marca do comando fica voltada para baixo.</div>
+      </div>
+
+      <div class="card">
+        <h3>Peças · toque para saber mais</h3>
+        <div id="chips"></div>
+        <div id="partInfo"><em>Escolha uma peça na lista ou toque num número na cena.</em></div>
+      </div>
+
+      <div class="card" id="quiz" hidden>
+        <h3>Teste rápido</h3>
+        <div id="quizQ"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div id="quizMsg"></div>
+      </div>
+
+      <div class="card" id="camCard">
+        <h3>Comando · edite os tempos de válvula</h3>
+        <select id="selProf" aria-label="Perfil de comando"></select>
+        <div class="cfg-grid">
+          <label>Adm. abre (° antes do PMS)<input type="number" id="tIvo" min="0" max="60" step="1" inputmode="decimal" /></label>
+          <label>Adm. fecha (° depois do PMI)<input type="number" id="tIvc" min="0" max="90" step="1" inputmode="decimal" /></label>
+          <label>Esc. abre (° antes do PMI)<input type="number" id="tEvo" min="0" max="90" step="1" inputmode="decimal" /></label>
+          <label>Esc. fecha (° depois do PMS)<input type="number" id="tEvc" min="0" max="60" step="1" inputmode="decimal" /></label>
+          <label>Levantamento máx. (mm)<input type="number" id="tLift" min="3" max="14" step="0.1" inputmode="decimal" /></label>
+          <label>Razão do balancim (calculada)<input type="text" id="tRatio" disabled /></label>
+          <label>Folga adm. (mm)<input type="number" id="tGapI" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+          <label>Folga esc. (mm)<input type="number" id="tGapE" min="0" max="1" step="0.01" inputmode="decimal" /></label>
+        </div>
+        <div class="tiles" style="margin-top:10px">
+          <div class="tile"><small>Duração adm.</small><strong id="dI"></strong></div>
+          <div class="tile"><small>Duração esc.</small><strong id="dE"></strong></div>
+          <div class="tile"><small>Cruzamento</small><strong id="dX"></strong></div>
+        </div>
+        <div class="cfg-row"><button id="resetT" style="margin-left:auto">Restaurar perfil</button></div>
+        <p class="src" style="margin:8px 0 0">Duração = tempo com a válvula aberta, em graus do virabrequim. As folgas padrão (0,05 e 0,08 mm) são do manual da NS200; os tempos de válvula e o levantamento <b>não constam no manual</b> e são estimados. Edite se souber os valores reais.</p>
+      </div>
+
+      <div id="cfgCard"></div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { fmt, nf, createEngine, mountConfig } from './comum.js';
+    const RAD = Math.PI / 180;
+    const E = createEngine();
+    let BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY;
+    const sync = () => ({ BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY } = E);
+    const pinY = th => E.pinY(th);
+    const mod = (a, m) => ((a % m) + m) % m;
+
+    // ---------- Tempos de válvula (editáveis). 0° = PMS no início da admissão, ciclo de 720° ----------
+    const PROFILES = [
+      { id: 'ideal', name: 'Ideal da aula 2 (abre e fecha nos pontos mortos)', ivo: 0, ivc: 0, evo: 0, evc: 0, lift: 8, gapI: 0.05, gapE: 0.08 },
+      { id: 'calmo', name: 'Calmo / urbano (estimado)', ivo: 10, ivc: 40, evo: 40, evc: 10, lift: 6.5, gapI: 0.05, gapE: 0.08 },
+      { id: 'rua', name: 'Moto de rua esportiva (estimado, NS200)', ivo: 20, ivc: 55, evo: 50, evc: 15, lift: 8, gapI: 0.05, gapE: 0.08 },
+      { id: 'sport', name: 'Esportivo (estimado)', ivo: 30, ivc: 70, evo: 65, evc: 25, lift: 9.5, gapI: 0.05, gapE: 0.08 }
+    ];
+    const TKEY = 'aula-comando-v1';
+    const T = { prof: 'rua', ivo: 20, ivc: 55, evo: 50, evc: 15, lift: 8, gapI: 0.05, gapE: 0.08 };
+    const winI = () => ({ start: mod(-T.ivo, 720), dur: 180 + T.ivo + T.ivc });
+    const winE = () => ({ start: mod(540 - T.evo, 720), dur: 180 + T.evo + T.evc });
+    const shape = u => (u <= 0 || u >= 1 ? 0 : (1 - Math.cos(2 * Math.PI * u)) / 2);   // 0..1
+    const norm = (c, w) => { const u = mod(c - w.start, 720) / w.dur; return u < 1 ? shape(u) : 0; };
+    const lvI = (c, gap = T.gapI) => Math.max(0, norm(c, winI()) * T.lift - gap);
+    const lvE = (c, gap = T.gapE) => Math.max(0, norm(c, winE()) * T.lift - gap);
+    const effDur = (f) => { let n = 0; for (let c = 0; c < 720; c += 0.5) if (f(c) > 0.002) n += 0.5; return n; };
+    const centerOf = w => mod(w.start + w.dur / 2, 720);
+
+    // ---------- Conteúdo ----------
+    const PARTS = {
+      1: { name: 'Cabeçote', text: () => 'Aqui cortado ao meio para mostrar o que há dentro: válvulas, molas, balancins e o comando. A NS200 é SOHC (um comando só no cabeçote) e tem 4 válvulas por cilindro.' },
+      2: { name: 'Cilindro', text: () => 'O pistão corre aqui dentro. A posição dele define quando cada válvula precisa abrir; por isso o comando é ligado ao virabrequim.' },
+      3: { name: 'Pistão e biela', text: () => 'Neste modelo o pistão passa pelo PMS em 0° e 360°. Perto desses pontos acontece o cruzamento: as duas válvulas ficam abertas ao mesmo tempo por alguns graus.' },
+      4: { name: 'Válvula de admissão', text: () => `Abre para a mistura entrar e fecha para vedar a câmara. A NS200 tem duas por cilindro; aqui se vê uma. Folga: ${fmt(T.gapI, 2)} mm (manual: 0,05 mm).` },
+      5: { name: 'Válvula de escape', text: () => `Abre para os gases queimados saírem. É a que mais esquenta. Folga: ${fmt(T.gapE, 2)} mm (manual: 0,08 mm), maior que a da admissão porque dilata mais.` },
+      6: { name: 'Molas das válvulas', text: () => 'Fecham a válvula com força e mantêm o balancim colado ao came em alta rotação. Comprimento livre no manual: 38,9 mm (limite 37,9 mm). Aqui são desenhadas em fio, com tamanho reduzido.' },
+      7: { name: 'Balancins', text: () => `Alavancas que transmitem o movimento do came para a válvula. Como a ponta que empurra a válvula é mais longa, o balancim amplia o movimento: razão de ${fmt(ratio, 2)} aqui. Na ponta fica o parafuso de ajuste da folga.` },
+      8: { name: 'Comando de válvulas', text: () => 'Eixo com “cames”, lóbulos em forma de ovo. Cada volta do came empurra uma vez o balancim. Gira à metade da velocidade do virabrequim. Altura do came no manual: 30,33 mm (admissão) e 30,29 mm (escape); o limite de desgaste é 30,28 e 30,24 mm.' },
+      9: { name: 'Virabrequim', text: () => 'Dá o ritmo de tudo: o comando é movido por ele, por uma corrente, e fica sincronizado para as válvulas abrirem na hora certa.' }
+    };
+    const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const STEPS = [
+      { title: 'Por que existem válvulas', focus: [1, 3, 4, 5, 8], text: () => `
+        <p>A câmara precisa ficar <b>fechada</b> na compressão e na explosão e <b>aberta</b> para respirar na admissão e no escape. Quem faz isso são as <b>válvulas</b>: uma de admissão (azul) e uma de escape (laranja).</p>
+        <p>A NS200 tem <b>4 válvulas por cilindro</b> (2 + 2): várias válvulas pequenas deixam passar mais ar do que uma grande. Aqui você vê uma de cada para o desenho não ficar poluído.</p>
+        <p class="try">Experimente: deixe rodar devagar e veja cada válvula descer, abrir a passagem e subir.</p>` },
+      { title: 'Do came à válvula', focus: [4, 5, 6, 7, 8], text: () => `
+        <p>O <b>came</b> (parte saliente do comando) empurra o <b>balancim</b>, que empurra a <b>válvula</b> para baixo e comprime a <b>mola</b>. Quando o came passa, a mola fecha a válvula.</p>
+        <p>O balancim é uma alavanca: a válvula sobe ${fmt(ratio, 2)}× o que o came levanta. Com levantamento máximo de <code>${fmt(T.lift, 1)} mm</code> na válvula, o came só sobe ${fmt(T.lift / ratio, 1)} mm.</p>
+        <p>O desgaste do came tira altura: no manual o limite é só 0,05 mm abaixo do novo (30,33 → 30,28 mm), pois cada décimo perdido vira perda de abertura.</p>
+        <p class="try">Experimente: ponha em 0,25× e acompanhe o came, o balancim e a mola ao mesmo tempo.</p>` },
+      { title: 'O comando gira à metade', focus: [8, 9, 3], text: () => `
+        <p>Cada válvula abre <b>uma vez</b> por ciclo, e o ciclo tem <b>duas</b> voltas do virabrequim. Por isso o comando gira <b>1 volta para cada 2</b> do virabrequim: a engrenagem do comando tem o dobro de dentes.</p>
+        <p>Uma <b>corrente</b>, mantida esticada pelo tensor, liga as duas engrenagens. Se ela pular um dente, as válvulas abrem fora de hora; por isso há marcas de sincronismo para montar tudo certo.</p>
+        <p class="try">Experimente: observe o cartão “Sincronismo” e compare as voltas de cada marca.</p>` },
+      { title: 'Abre antes, fecha depois', focus: [4, 5, 3, 8], text: () => `
+        <p>No modelo ideal as válvulas abririam e fechariam exatamente nos pontos mortos, mas o gás tem inércia. Por isso o comando real <b>abre antes</b> e <b>fecha depois</b>.</p>
+        <p>No perfil atual: admissão abre ${nf(T.ivo)}° antes do PMS e fecha ${nf(T.ivc)}° depois do PMI; escape abre ${nf(T.evo)}° antes do PMI e fecha ${nf(T.evc)}° depois do PMS.</p>
+        <p>Perto do PMS as duas ficam abertas juntas por <b>${nf(T.ivo + T.evc)}°</b>: é o <b>cruzamento</b>. Em alta rotação ele ajuda a “lavar” o cilindro; em baixa, deixa a marcha lenta irregular.</p>
+        <p class="try">Experimente: troque o perfil no cartão “Comando” e veja a faixa amarela e o diagrama circular mudarem. Os tempos reais da NS200 não constam no manual.</p>` },
+      { title: 'A folga de válvula', focus: [4, 5, 7], text: () => `
+        <p>Entre o balancim e a válvula existe uma pequena <b>folga</b>: <code>0,05 mm</code> na admissão e <code>0,08 mm</code> no escape (manual). Ela garante que a válvula <b>feche por completo</b> mesmo quando as peças dilatam com o calor.</p>
+        <p><b>Apertada demais</b>: a válvula fica entreaberta com o motor quente, perde compressão e queima. <b>Larga demais</b>: o motor faz barulho de “tic-tic” e a válvula abre menos e por menos tempo.</p>
+        <p>Medição (manual): motor <b>frio</b>, pistão no <b>PMS de compressão</b> (os dois balancins folgados), com lâmina; depois gire o virabrequim uma volta e confira de novo.</p>
+        <p class="try">Experimente: coloque a folga adm. em 0,5 mm no cartão “Comando” e veja a duração efetiva encurtar. O botão “PMS comp.” leva à posição de medição.</p>` },
+      { title: 'Resumo', focus: ALL, text: () => `
+        <p><b>Virabrequim</b> → corrente → <b>comando</b> (metade da velocidade) → <b>came</b> → <b>balancim</b> (alavanca) → <b>válvula</b> (mola fecha).</p>
+        <p>O perfil do came define quando a válvula abre, quanto abre e por quanto tempo, e é isso que dá “personalidade” ao motor: comandos de moto esportiva respiram melhor em alta rotação; os de uso urbano, em baixa.</p>
+        <p>A folga de válvula é uma manutenção periódica da NS200: a cada 20.000 km, com o motor frio.</p>` }
+    ];
+
+    // ---------- Three.js ----------
+    let THREE, OrbitControls;
+    try {
+      THREE = await import('three');
+      ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    } catch (e) {
+      document.getElementById('err').style.display = 'grid';
+      throw e;
+    }
+    const $ = id => document.getElementById(id);
+    const stage = $('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220);
+    const camera = new THREE.PerspectiveCamera(40, 1, 5, 4000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.enablePan = false;
+    let camTouched = false;
+    controls.addEventListener('start', () => { camTouched = true; });
+    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(200, 300, 250); scene.add(key);
+    const back = new THREE.DirectionalLight(0x88aaff, 0.8); back.position.set(-250, 100, -200); scene.add(back);
+
+    const ZO = () => 10 * K;                 // afastamento axial das duas válvulas (z)
+    const VX = () => 0.42 * BORE / 2;        // posição x das válvulas
+    const DC = () => 24 * K;                 // pivô → came
+    let ratio = 1.6;                         // razão do balancim
+    function fitCamera(force) {
+      if (!force && camTouched) return;
+      const yMin = HEAD_Y - 46 * K, yMax = HEAD_Y + 72 * K, h = yMax - yMin, w = 2 * (BORE / 2 + 34 * K);
+      const t = Math.tan(camera.fov * RAD / 2);
+      const d = Math.max(h / 2 / t * 1.15, w / 2 / (t * camera.aspect) * 1.15) * 1.1;
+      const dir = new THREE.Vector3(0.28, 0.2, 0.94).normalize();
+      controls.target.set(0, (yMin + yMax) / 2, 0);
+      camera.position.copy(controls.target).addScaledVector(dir, d);
+      controls.minDistance = d * 0.35; controls.maxDistance = d * 2.4;
+      controls.update();
+      if (force) camTouched = false;
+    }
+
+    let parts = {}, groups = [], piston, rod, crank, valveI, valveE, rockI, rockE, springI, springE, camI, camE, sprocket;
+    let seatY = 0, retY = 0;
+    const M = (color, base = 1, extra = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color, metalness: 0.35, roughness: 0.5, ...extra });
+      m.userData.base = base; m.opacity = base; m.transparent = base < 1; return m;
+    };
+    const axisZ = g => { g.rotateX(Math.PI / 2); return g; };
+    function disposeAll() {
+      for (const g of groups) { scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+      groups = [];
+    }
+
+    function lobeGeometry(w, liftCam, rb, depth) {
+      const sh = new THREE.Shape(), pts = [];
+      for (let a = -180; a < 180; a += 2) {                 // a: ângulo do came a partir da ponta do lóbulo (+Y)
+        const half = w.dur / 4, u = (a + half) / (w.dur / 2);
+        const r = rb + liftCam * (Math.abs(a) <= half ? shape(u) : 0);
+        pts.push([r * Math.sin(a * RAD), r * Math.cos(a * RAD)]);
+      }
+      sh.moveTo(...pts[0]); pts.slice(1).forEach(p => sh.lineTo(...p)); sh.closePath();
+      return new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false });
+    }
+
+    function build() {
+      disposeAll();
+      parts = {}; for (const id in PARTS) parts[id] = [];
+      const mk = () => { const g = new THREE.Group(); scene.add(g); groups.push(g); return g; };
+      const add = (id, parent, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.userData.part = id; parts[id].push(m); parent.add(m); return m; };
+      const r = BORE / 2, GAP = Math.PI / 3, vx = VX(), hr = 0.2 * r, zo = ZO(), y0 = HEAD_Y, HH = 68 * K;
+      const cutWall = (id, g, y, h, rin, rout, color, inner) => {
+        if (inner) add(id, g, new THREE.CylinderGeometry(rin, rin, h, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP), inner).position.y = y;
+        add(id, g, new THREE.CylinderGeometry(rout, rout, h, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP), M(color, 1, { side: THREE.DoubleSide })).position.y = y;
+        for (const s of [-1, 1]) {
+          const th = s * GAP, rm = (rin + rout) / 2;
+          const p = add(id, g, new THREE.PlaneGeometry(rout - rin, h), M(0x64748b, 1, { side: THREE.DoubleSide }));
+          p.position.set(rm * Math.sin(th), y, rm * Math.cos(th)); p.rotation.y = th - Math.PI / 2;
+        }
+      };
+      ratio = (DC() + vx) / DC();
+
+      // Cilindro (2)
+      cutWall(2, mk(), LY, LH, r + 0.6, r + 8, 0x475569, M(0x38bdf8, 0.22, { side: THREE.DoubleSide, depthWrite: false }));
+
+      // Cabeçote (1): paredes cortadas e teto com furos (adm. em z=+zo, esc. em z=−zo)
+      const headG = mk();
+      cutWall(1, headG, y0 + 3 * K + HH / 2, HH, r + 0.6, r + 8, 0x64748b);
+      const sh = new THREE.Shape(); sh.absarc(0, 0, r + 8, 0, 2 * Math.PI, false);
+      for (const [sx, z] of [[-1, zo], [1, -zo]]) { const h = new THREE.Path(); h.absarc(sx * vx, -z, hr, 0, 2 * Math.PI, true); sh.holes.push(h); }
+      const roofG = new THREE.ExtrudeGeometry(sh, { depth: 3 * K, bevelEnabled: false, curveSegments: 32 }); roofG.rotateX(-Math.PI / 2);
+      add(1, headG, roofG, M(0x64748b, 1, { side: THREE.DoubleSide })).position.y = y0;
+
+      // Dutos (parte do cabeçote, só para contexto)
+      const ph = y0 + 10 * K, pr = hr + 1.4 * K, xEnd = r + 30 * K;
+      for (const [sx, z, col] of [[-1, zo, 0x38bdf8], [1, -zo, 0xf97316]]) {
+        const mat = () => M(col, 0.28, { depthWrite: false }), vlen = ph - (y0 + 3 * K);
+        add(1, headG, new THREE.CylinderGeometry(pr, pr, vlen, 20, 1, true), mat()).position.set(sx * vx, y0 + 3 * K + vlen / 2, z);
+        add(1, headG, new THREE.SphereGeometry(pr, 16, 12), mat()).position.set(sx * vx, ph, z);
+        const hl = xEnd - vx, hm = add(1, headG, new THREE.CylinderGeometry(pr, pr, hl, 20, 1, true), mat());
+        hm.rotation.z = Math.PI / 2; hm.position.set(sx * (vx + hl / 2), ph, z);
+      }
+
+      // Válvulas (4, 5), molas (6), balancins (7), comando (8)
+      const stemTop = 30 * K, seat = y0 + 12 * K;     // topo da haste (local), base da mola
+      seatY = seat;
+      const mkValve = (id, sx, z, col) => {
+        const g = mk();
+        add(id, g, new THREE.CylinderGeometry(hr + 1.1 * K, hr + 1.1 * K, 2 * K, 32), M(col)).position.y = 0;
+        add(id, g, new THREE.CylinderGeometry(1.8 * K, 1.8 * K, stemTop, 12), M(col)).position.y = stemTop / 2;
+        add(id, g, new THREE.CylinderGeometry(4.4 * K, 4.4 * K, 1.6 * K, 16), M(0xcbd5e1)).position.y = 25 * K;
+        g.position.set(sx * vx, y0 - K, z); return g;
+      };
+      valveI = mkValve(4, -1, zo, 0x7dd3fc); valveE = mkValve(5, 1, -zo, 0xfdba74);
+      retY = y0 - K + 25 * K;
+      const mkSpring = (sx, z) => {
+        const m = add(6, mk(), new THREE.CylinderGeometry(4 * K, 4 * K, 1, 10, 12, true), M(0xfacc15, 1, { wireframe: true }));
+        m.position.set(sx * vx, 0, z); return m;
+      };
+      springI = mkSpring(-1, zo); springE = mkSpring(1, -zo);
+
+      const armLen = DC() * ratio + 3 * K, yP = y0 + 35 * K;
+      const mkRocker = (id, sdir, z, col, gap) => {
+        const g = mk(); g.position.set(-sdir * DC(), yP, z);          // pivô do lado oposto à válvula
+        const arm = add(id, g, new THREE.BoxGeometry(armLen + 4 * K, 4 * K, 5 * K), M(col));
+        arm.position.x = sdir * (armLen - 4 * K) / 2;
+        add(id, g, axisZ(new THREE.CylinderGeometry(3 * K, 3 * K, 7 * K, 16)), M(0xcbd5e1));
+        const sl = Math.max(0.5, 4 * K - gap), sc = add(id, g, new THREE.CylinderGeometry(1.5 * K, 1.5 * K, sl, 12), M(0xe2e8f0));
+        sc.position.set(sdir * DC() * ratio, -2 * K - sl / 2, 0);
+        return g;
+      };
+      rockI = mkRocker(7, -1, zo, 0xa78bfa, T.gapI); rockE = mkRocker(7, 1, -zo, 0xc4b5fd, T.gapE);
+
+      const rb = 11 * K, Yc = y0 + 37 * K + rb, liftCam = T.lift / ratio;
+      const shaft = mk(); shaft.position.set(0, Yc, 0);
+      add(8, shaft, axisZ(new THREE.CylinderGeometry(5.5 * K, 5.5 * K, 58 * K, 20)), M(0x94a3b8));
+      const lobe = (w, z, col) => {
+        const g = new THREE.Group(); g.position.set(0, Yc, z); scene.add(g); groups.push(g);
+        const m = add(8, g, lobeGeometry(w, liftCam, rb, 8 * K), M(col)); m.position.z = -4 * K; return g;
+      };
+      camI = lobe(winI(), zo, 0x38bdf8); camE = lobe(winE(), -zo, 0xfb923c);
+      sprocket = new THREE.Group(); sprocket.position.set(0, Yc, -36 * K); scene.add(sprocket); groups.push(sprocket);
+      add(8, sprocket, axisZ(new THREE.CylinderGeometry(16 * K, 16 * K, 4 * K, 40)), M(0x64748b));
+      add(8, sprocket, new THREE.BoxGeometry(3 * K, 9 * K, 5 * K), M(0xfde047)).position.y = 12 * K;
+
+      // Pistão e biela (3), virabrequim (9)
+      piston = mk();
+      const pc = r - 0.5;
+      add(3, piston, new THREE.CylinderGeometry(pc, pc, 44 * K, 48), M(0xcbd5e1)).position.y = 4 * K;
+      for (const dy of [21, 15]) { const t = add(3, piston, new THREE.TorusGeometry(pc, 1.1 * K, 8, 64), M(0xfacc15)); t.position.y = dy * K; t.rotation.x = Math.PI / 2; }
+      add(3, piston, axisZ(new THREE.CylinderGeometry(7 * K, 7 * K, 58 * K, 24)), M(0x4ade80));
+      rod = mk();
+      add(3, rod, new THREE.BoxGeometry(9 * K, ROD - 14 * K, 6 * K), M(0xa78bfa));
+      add(3, rod, axisZ(new THREE.CylinderGeometry(11 * K, 11 * K, 8 * K, 28)), M(0xa78bfa)).position.y = ROD / 2;
+      add(3, rod, axisZ(new THREE.CylinderGeometry(15 * K, 15 * K, 8 * K, 32)), M(0xa78bfa)).position.y = -ROD / 2;
+      crank = mk();
+      add(9, crank, axisZ(new THREE.CylinderGeometry(12 * K, 12 * K, 96 * K, 24)), M(0xf87171));
+      add(9, crank, axisZ(new THREE.CylinderGeometry(9 * K, 9 * K, 34 * K, 24)), M(0xfca5a5)).position.y = R;
+      const half = new THREE.Shape(); half.moveTo(-(R + 20), 0); half.absarc(0, 0, R + 20, Math.PI, 2 * Math.PI, false); half.closePath();
+      for (const s of [-1, 1]) {
+        add(9, crank, axisZ(new THREE.CylinderGeometry(R + 6, R + 6, 8 * K, 40)), M(0xf87171)).position.z = s * 19 * K;
+        add(9, crank, new THREE.ExtrudeGeometry(half, { depth: 8 * K, bevelEnabled: false }), M(0xb91c1c)).position.z = s * 19 * K - 4 * K;
+      }
+      $('tRatio').value = fmt(ratio, 2);
+      applyVisuals(); pose();
+    }
+
+    // ---------- Rótulos ----------
+    const layer = $('labels');
+    const state = { angle: 0, playing: true, speed: 0.5, step: 0, sel: null };
+    const py = () => pinY((state.angle % 360) * RAD);
+    const anchors = {
+      1: () => new THREE.Vector3(BORE / 2 + 8, HEAD_Y + 52 * K, 8),
+      2: () => new THREE.Vector3(-(BORE / 2 + 5), LY + LH * 0.15, 14),
+      3: () => new THREE.Vector3(0.55 * BORE / 2, py() - 12 * K, 0.85 * BORE / 2),
+      4: () => new THREE.Vector3(-VX(), HEAD_Y + 27 * K, ZO() + 4 * K),
+      5: () => new THREE.Vector3(VX(), HEAD_Y + 27 * K, -ZO() + 4 * K),
+      6: () => new THREE.Vector3(-VX() - 7 * K, HEAD_Y + 16 * K, ZO() + 4 * K),
+      7: () => new THREE.Vector3(-DC() * 0.2, HEAD_Y + 38 * K, ZO() + 4 * K),
+      8: () => new THREE.Vector3(14 * K, HEAD_Y + 62 * K, 14 * K),
+      9: () => { const th = (state.angle % 360) * RAD; return new THREE.Vector3(R * Math.sin(th) / 2, (R * Math.cos(th) + py()) / 2, 6 * K); }
+    };
+    const dots = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button');
+      b.className = 'dot'; b.title = PARTS[id].name; b.setAttribute('aria-label', PARTS[id].name);
+      b.innerHTML = `${id}<span class="nm">${PARTS[id].name}</span>`;
+      b.addEventListener('click', () => select(+id));
+      layer.appendChild(b); dots[id] = b;
+    }
+    const v3 = new THREE.Vector3();
+    function placeEl(el, w, h) {
+      v3.project(camera);
+      if (v3.z > 1) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible';
+      el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * w}px, ${(-v3.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+    }
+
+    // ---------- Painel de aula ----------
+    const stepsEl = $('steps'), chipsEl = $('chips');
+    STEPS.forEach((s, i) => {
+      const b = document.createElement('button'); b.textContent = i + 1; b.title = s.title; b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => setStep(i)); stepsEl.appendChild(b);
+    });
+    const chips = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button'); b.className = 'chip';
+      b.innerHTML = `<b>${id}</b>${PARTS[id].name}`;
+      b.addEventListener('click', () => select(+id)); chipsEl.appendChild(b); chips[id] = b;
+    }
+    function renderText() {
+      const s = STEPS[state.step];
+      $('stepTitle').textContent = `${state.step + 1}. ${s.title}`;
+      $('stepText').innerHTML = s.text();
+      $('partInfo').innerHTML = state.sel
+        ? `<b>${state.sel}. ${PARTS[state.sel].name}</b><br>${PARTS[state.sel].text()}`
+        : '<em>Escolha uma peça na lista ou toque num número na cena.</em>';
+      $('quizQ').textContent = 'A folga de uma válvula está apertada demais, menor que o valor do manual. O que pode acontecer com o motor quente?';
+      const q = $('quizOpts'); q.innerHTML = ''; $('quizMsg').textContent = '';
+      [['Barulho de “tic-tic” no cabeçote', 0], ['A válvula não fecha por completo, perde compressão e pode queimar', 1], ['Nada: a folga é só uma tolerância de fábrica', 0]].forEach(([t, ok]) => {
+        const b = document.createElement('button'); b.textContent = t;
+        b.addEventListener('click', () => {
+          q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+          b.classList.add(ok ? 'right' : 'wrong');
+          $('quizMsg').textContent = ok
+            ? 'Isso! Com o calor as peças dilatam; sem folga a válvula fica entreaberta e o calor da câmara a queima. O barulho aparece quando a folga é larga demais.'
+            : 'Não é esse. Folga larga faz barulho; folga apertada impede o fechamento total da válvula quando as peças dilatam, e ela pode queimar.';
+        });
+        q.appendChild(b);
+      });
+    }
+    function setStep(i) {
+      state.step = Math.max(0, Math.min(STEPS.length - 1, i));
+      const s = STEPS[state.step];
+      [...stepsEl.children].forEach((b, k) => { b.classList.toggle('on', k === state.step); b.setAttribute('aria-selected', k === state.step); });
+      $('prev').disabled = state.step === 0; $('next').disabled = state.step === STEPS.length - 1;
+      $('quiz').hidden = state.step !== STEPS.length - 1;
+      if (state.sel && !s.focus.includes(state.sel)) state.sel = null;
+      renderText(); applyVisuals();
+    }
+    function select(id) { state.sel = state.sel === id ? null : id; renderText(); applyVisuals(); }
+    function applyVisuals() {
+      const focus = new Set(STEPS[state.step].focus);
+      for (const id in parts) {
+        const dim = !focus.has(+id), sel = state.sel === +id;
+        for (const m of parts[id]) {
+          const mt = m.material, base = mt.userData.base;
+          mt.opacity = dim ? base * 0.18 : base;
+          mt.transparent = mt.opacity < 1; mt.depthWrite = mt.opacity >= 1 && base >= 1;
+          mt.emissive.setHex(sel ? 0x1d4ed8 : 0x000000); mt.emissiveIntensity = sel ? 1 : 0; mt.needsUpdate = true;
+        }
+        dots[id].classList.toggle('dim', dim); dots[id].classList.toggle('sel', sel);
+        chips[id].classList.toggle('dim', dim); chips[id].classList.toggle('sel', sel);
+      }
+    }
+
+    // ---------- Gráficos ----------
+    const LB = { x0: 34, x1: 312, y0: 10, y1: 100 };
+    const lx = c => LB.x0 + c / 720 * (LB.x1 - LB.x0);
+    let ly = v => LB.y1;
+    function drawLift() {
+      const top = Math.max(T.lift, 6) * 1.12; ly = v => LB.y1 - v / top * (LB.y1 - LB.y0);
+      const path = (f, step = 4) => { let d = ''; for (let c = 0; c <= 720; c += step) d += `${c ? 'L' : 'M'}${lx(c).toFixed(1)} ${ly(f(Math.min(c, 719.99))).toFixed(1)}`; return d; };
+      const x0 = lx(0), x1 = lx(720), ov = T.ivo + T.evc;
+      let h = `<rect x="${LB.x0}" y="${LB.y0}" width="${LB.x1 - LB.x0}" height="${LB.y1 - LB.y0}" fill="#0b1322" stroke="#243049"/>`;
+      if (ov > 0) {
+        h += `<rect x="${lx(720 - T.ivo)}" y="${LB.y0}" width="${lx(720) - lx(720 - T.ivo)}" height="${LB.y1 - LB.y0}" fill="#fde047" opacity=".18"/>
+          <rect x="${lx(0)}" y="${LB.y0}" width="${lx(T.evc) - lx(0)}" height="${LB.y1 - LB.y0}" fill="#fde047" opacity=".18"/>`;
+      }
+      if (T.gapI > 0 || T.gapE > 0) {
+        h += `<path d="${path(c => norm(c, winI()) * T.lift)}" fill="none" stroke="#7c8aa5" stroke-dasharray="3 3"/>
+              <path d="${path(c => norm(c, winE()) * T.lift)}" fill="none" stroke="#7c8aa5" stroke-dasharray="3 3"/>`;
+      }
+      h += `<path d="${path(c => lvI(c))}" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+        <path d="${path(c => lvE(c))}" fill="none" stroke="#fb923c" stroke-width="2.2"/>
+        <line id="lMark" x1="0" x2="0" y1="${LB.y0}" y2="${LB.y1}" stroke="#fff" stroke-width="1.6"/>
+        <text x="${LB.x0 - 4}" y="${LB.y0 + 8}" text-anchor="end">${fmt(top / 1.12, 1)}</text><text x="${LB.x0 - 4}" y="${LB.y1 + 3}" text-anchor="end">0</text>
+        <text transform="translate(8 ${(LB.y0 + LB.y1) / 2}) rotate(-90)" text-anchor="middle">levantamento (mm)</text>`;
+      [0, 180, 360, 540, 720].forEach(a => { h += `<text x="${lx(a)}" y="${LB.y1 + 12}" text-anchor="${a === 0 ? 'start' : a === 720 ? 'end' : 'middle'}">${a}°</text>`; });
+      [['ADM', 90, '#38bdf8'], ['COMP', 270, '#facc15'], ['EXPL', 450, '#f87171'], ['ESC', 630, '#94a3b8']].forEach(([t, a, col]) => { h += `<text x="${lx(a)}" y="${LB.y1 + 25}" text-anchor="middle" style="fill:${col}">${t}</text>`; });
+      $('lift').innerHTML = h;
+    }
+    function drawDiagram() {
+      const cx = 88, cy = 88, pt = (r, a) => [cx + r * Math.sin(a * RAD), cy - r * Math.cos(a * RAD)];
+      const arc = (r, a0, a1, col, w, op = 1) => {
+        const [x0, y0] = pt(r, a0), [x1, y1] = pt(r, a1), large = (a1 - a0) > 180 ? 1 : 0;
+        return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${large} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${op}"/>`;
+      };
+      const ov = T.ivo + T.evc;
+      let h = `<circle cx="${cx}" cy="${cy}" r="58" fill="none" stroke="#243049"/><circle cx="${cx}" cy="${cy}" r="34" fill="#0b1322" stroke="#243049"/>
+        <text x="${cx}" y="${cy - 80}" text-anchor="middle">PMS</text><text x="${cx}" y="${cy + 91}" text-anchor="middle">PMI</text>`;
+      h += arc(72, -T.ivo, 180 + T.ivc, '#38bdf8', 9) + arc(58, 180 - T.evo, 360 + T.evc, '#fb923c', 9);
+      if (ov > 0) h += arc(65, -T.ivo, T.evc, '#fde047', 26, 0.4);
+      h += `<line id="dMark" x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy - 78}" stroke="#fff" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="3" fill="#fff"/>`;
+      const tx = 188, rows = [['#38bdf8', `Adm. abre ${nf(T.ivo)}° antes do PMS`], ['#38bdf8', `Adm. fecha ${nf(T.ivc)}° depois do PMI`], ['#fb923c', `Esc. abre ${nf(T.evo)}° antes do PMI`], ['#fb923c', `Esc. fecha ${nf(T.evc)}° depois do PMS`], ['#fde047', `Cruzamento: ${nf(ov)}°`]];
+      rows.forEach(([c, t], i) => { h += `<rect x="${tx}" y="${22 + i * 24}" width="10" height="10" fill="${c}"/><text x="${tx + 16}" y="${31 + i * 24}" style="fill:#e6edf7;font-size:11px">${t}</text>`; });
+      h += `<text x="${tx}" y="${22 + 5 * 24 + 6}" style="font-size:10px">Mostra uma volta (360°) do virabrequim</text>`;
+      $('dia').innerHTML = h;
+    }
+    function drawSync() {
+      const cC = [160, 38, 32], cK = [160, 118, 16];
+      const g = (c, r, id, label) => `<g id="${id}"><circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#111a2e" stroke="#64748b" stroke-width="3" stroke-dasharray="2.2 2"/>
+        <circle cx="${c[0]}" cy="${c[1]}" r="${r - 7}" fill="none" stroke="#243049"/><line x1="${c[0]}" y1="${c[1]}" x2="${c[0]}" y2="${c[1] - r + 2}" stroke="#fde047" stroke-width="2.5"/><circle cx="${c[0]}" cy="${c[1] - r + 4}" r="2.8" fill="#fde047"/></g>`;
+      $('sync').innerHTML = `
+        <line x1="${cC[0] - cC[2]}" y1="${cC[1]}" x2="${cK[0] - cK[2]}" y2="${cK[1]}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+        <line x1="${cC[0] + cC[2]}" y1="${cC[1]}" x2="${cK[0] + cK[2]}" y2="${cK[1]}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 2"/>
+        ${g(cC, cC[2], 'sCam')}${g(cK, cK[2], 'sCrk')}
+        <text x="${cC[0] + 40}" y="${cC[1] - 4}" style="fill:#e6edf7">Comando</text><text x="${cC[0] + 40}" y="${cC[1] + 8}" id="sCamT">0,00 volta</text>
+        <text x="${cK[0] + 26}" y="${cK[1] - 2}" style="fill:#e6edf7">Virabrequim</text><text x="${cK[0] + 26}" y="${cK[1] + 10}" id="sCrkT">0,00 volta</text>
+        <text x="20" y="${cC[1] + 4}" style="fill:#fde047">corrente</text><text x="20" y="${cC[1] + 16}">+ tensor</text>`;
+    }
+
+    // ---------- Pose ----------
+    function pose() {
+      if (!piston || !state) return;
+      const c = state.angle, th = (c % 360) * RAD, y = pinY(th);
+      piston.position.y = y; crank.rotation.z = -th;
+      const cx = R * Math.sin(th), cy = R * Math.cos(th);
+      rod.position.set(cx / 2, (cy + y) / 2, 0); rod.rotation.z = Math.atan2(R * Math.sin(th), y - cy);
+
+      const wI = winI(), wE = winE(), nI = norm(c, wI), nE = norm(c, wE);
+      const lcI = nI * T.lift / ratio, lcE = nE * T.lift / ratio;        // levantamento do came (mm)
+      const vI = Math.max(0, nI * T.lift - T.gapI), vE = Math.max(0, nE * T.lift - T.gapE);
+      valveI.position.y = HEAD_Y - K - vI; valveE.position.y = HEAD_Y - K - vE;
+      rockI.rotation.z = lcI / DC(); rockE.rotation.z = -lcE / DC();
+      for (const [sp, v] of [[springI, vI], [springE, vE]]) {
+        const len = Math.max(2 * K, retY - seatY - v); sp.scale.y = len; sp.position.y = seatY + len / 2;
+      }
+      camI.rotation.z = Math.PI + (c - centerOf(wI)) / 2 * RAD;
+      camE.rotation.z = Math.PI + (c - centerOf(wE)) / 2 * RAD;
+      sprocket.rotation.z = -(c / 2) * RAD;
+
+      // painel
+      const gapI = Math.max(0, T.gapI - nI * T.lift), gapE = Math.max(0, T.gapE - nE * T.lift);
+      $('rAng').textContent = `${Math.round(c)}°`; $('angleTxt').textContent = `${Math.round(c)}°`;
+      $('rLI').textContent = `${fmt(vI, 1)} mm`; $('rLE').textContent = `${fmt(vE, 1)} mm`;
+      $('rGI').textContent = `${fmt(gapI, 2)} mm`; $('rGE').textContent = `${fmt(gapE, 2)} mm`;
+      $('rCam').textContent = `${fmt(c / 720, 2)} volta`;
+      const ia = vI > 0.01, ea = vE > 0.01;
+      const nm = ['Admissão', 'Compressão', 'Explosão', 'Escape'][Math.min(3, Math.floor(c / 180))];
+      $('phase').innerHTML = `<i style="background:${ia && ea ? '#fde047' : ia ? '#38bdf8' : ea ? '#fb923c' : '#475569'}"></i>${nm} <small>${ia && ea ? 'adm. e esc. abertas · cruzamento' : ia ? 'adm. aberta' : ea ? 'esc. aberta' : 'válvulas fechadas'}</small>`;
+      const lm = $('lMark'); if (lm) { lm.setAttribute('x1', lx(c)); lm.setAttribute('x2', lx(c)); }
+      const dm = $('dMark'); if (dm) { const a = (c % 360) * RAD; dm.setAttribute('x2', 88 + 78 * Math.sin(a)); dm.setAttribute('y2', 88 - 78 * Math.cos(a)); }
+      const sk = $('sCrk'), sc = $('sCam');
+      if (sk) { sk.setAttribute('transform', `rotate(${c % 360} 160 118)`); sc.setAttribute('transform', `rotate(${c / 2} 160 38)`); $('sCrkT').textContent = `${fmt(c / 360, 2)} volta`; $('sCamT').textContent = `${fmt(c / 720, 2)} volta`; }
+    }
+    function resize() {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fitCamera(false);
+    }
+    new ResizeObserver(resize).observe(stage);
+    const SPEED = 60;
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (state.playing) { state.angle = mod(state.angle + SPEED * state.speed * dt, 720); $('angle').value = state.angle; }
+      pose(); controls.update(); renderer.render(scene, camera);
+      const w = stage.clientWidth, h = stage.clientHeight;
+      for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+      requestAnimationFrame(frame);
+    }
+
+    // ---------- Editor de tempos de válvula ----------
+    const selP = $('selProf'), ti = { ivo: $('tIvo'), ivc: $('tIvc'), evo: $('tEvo'), evc: $('tEvc'), lift: $('tLift'), gapI: $('tGapI'), gapE: $('tGapE') };
+    PROFILES.forEach(p => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; selP.appendChild(o); });
+    const oc = document.createElement('option'); oc.value = 'custom'; oc.textContent = 'Personalizado'; selP.appendChild(oc);
+    const LIMT = { ivo: [0, 60], ivc: [0, 90], evo: [0, 90], evc: [0, 60], lift: [3, 14], gapI: [0, 1], gapE: [0, 1] };
+    const fillT = () => { for (const k in ti) ti[k].value = T[k]; selP.value = T.prof; };
+    function infoT() {
+      $('dI').textContent = `${nf(effDur(c => lvI(c)))}°`; $('dE').textContent = `${nf(effDur(c => lvE(c)))}°`; $('dX').textContent = `${nf(T.ivo + T.evc)}°`;
+    }
+    function applyT() {
+      try { localStorage.setItem(TKEY, JSON.stringify(T)); } catch (e) { /* sem armazenamento */ }
+      drawLift(); drawDiagram(); build(); infoT(); renderText(); pose();
+    }
+    selP.addEventListener('change', () => { if (selP.value === 'custom') { T.prof = 'custom'; applyT(); } else loadProf(selP.value); });
+    function loadProf(id) { const p = PROFILES.find(x => x.id === id); if (!p) return; Object.assign(T, p, { prof: id }); delete T.name; delete T.id; fillT(); applyT(); }
+    $('resetT').addEventListener('click', () => loadProf(T.prof === 'custom' ? 'rua' : T.prof));
+    for (const k in ti) ti[k].addEventListener('input', () => {
+      const v = parseFloat(ti[k].value.replace(',', '.')), [lo, hi] = LIMT[k], ok = Number.isFinite(v) && v >= lo && v <= hi;
+      ti[k].classList.toggle('bad', !ok); if (!ok) return;
+      T[k] = v; T.prof = 'custom'; selP.value = 'custom'; applyT();
+    });
+    try { const s = JSON.parse(localStorage.getItem(TKEY) || 'null'); if (s && typeof s.ivo === 'number') Object.assign(T, s); } catch (e) { /* ignora */ }
+
+    // ---------- Configuração do motor (cartão compartilhado) ----------
+    function apply({ refit = false } = {}) {
+      sync(); drawLift(); drawDiagram(); drawSync(); build(); fitCamera(refit); infoT(); renderText(); pose();
+      $('subtitle').textContent = `${E.name()} · ${fmt(VD)} cc`;
+      document.title = `Aula 3 — Válvulas e comando · ${E.name()}`;
+    }
+    mountConfig(E, $('cfgCard'), apply);
+
+    // ---------- Eventos ----------
+    const playBtn = $('play');
+    function setPlaying(p) { state.playing = p; playBtn.textContent = p ? '❚❚ Pausar' : '▶ Continuar'; }
+    playBtn.addEventListener('click', () => setPlaying(!state.playing));
+    $('angle').addEventListener('input', e => { setPlaying(false); state.angle = +e.target.value; });
+    $('gotoTdc').addEventListener('click', () => { setPlaying(false); state.angle = 0; $('angle').value = 0; });
+    $('gotoComp').addEventListener('click', () => { setPlaying(false); state.angle = 360; $('angle').value = 360; });
+    const seek = e => { const r = $('lift').getBoundingClientRect(); const c = Math.max(0, Math.min(719, ((e.clientX - r.left) / r.width * 320 - LB.x0) / (LB.x1 - LB.x0) * 720)); setPlaying(false); state.angle = c; $('angle').value = c; };
+    let seeking = false;
+    $('lift').addEventListener('pointerdown', e => { seeking = true; $('lift').setPointerCapture(e.pointerId); seek(e); });
+    $('lift').addEventListener('pointermove', e => { if (seeking) seek(e); });
+    $('lift').addEventListener('pointerup', () => { seeking = false; });
+    document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+      state.speed = +b.dataset.speed;
+      document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
+    }));
+    $('resetCam').addEventListener('click', () => fitCamera(true));
+    $('prev').addEventListener('click', () => setStep(state.step - 1));
+    $('next').addEventListener('click', () => setStep(state.step + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target !== document.body) return;
+      if (e.key === 'ArrowRight') setStep(state.step + 1);
+      else if (e.key === 'ArrowLeft') setStep(state.step - 1);
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(!state.playing); }
+    });
+
+    sync(); fillT(); setStep(0); apply({ refit: true });
+    setPlaying(true); resize();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 7 — Embreagem e câmbio</title>
+  <link rel="stylesheet" href="aula.css" />
+</head>
+<body>
+<script type="module">
+import { mountLesson, fmt, clamp, GEARS, PRIMARY, loadDrive, speedKmh, totalRatio, torqueNm } from './lesson.js';
+
+const D = loadDrive();
+const XP = i => 292 + i * 56;               // posição de cada par de engrenagens (vista lateral do câmbio)
+const YI = 205, YO = 345, CD = 140;          // eixos primário e secundário
+const gname = g => g === 0 ? 'N' : `${g}ª`;
+const engage = pull => pull <= 15 ? 1 : pull >= 85 ? 0 : 1 - (pull - 15) / 70;
+
+function model(S) {
+  const g = S.gear, eng = engage(S.pull), tq = torqueNm(S.rpm);
+  const rIn = g ? PRIMARY * GEARS[g - 1] : 0;
+  const trans = g ? eng : 0;
+  const tTrans = tq * trans;
+  const tWheel = g ? tTrans * totalRatio(g, D) * 0.9 : 0;
+  const v = g ? speedKmh(S.rpm, g, D) : 0;
+  const spd = g ? S.rpm / PRIMARY / GEARS[g - 1] : 0;
+  return { g, eng, tq, trans, tTrans, tWheel, force: tWheel / D.wheelR, v, spd, ratio: g ? GEARS[g - 1] : 0, slip: g && eng > 0 && eng < 1 };
+}
+const clutchWord = e => e >= 0.99 ? 'engatada' : e <= 0.01 ? 'solta (puxada)' : `patinando (${Math.round(e * 100)}%)`;
+let off = { a: 0, b: 0, c: 0 };
+
+const gearRects = () => {
+  let h = '';
+  for (let i = 0; i < 6; i++) {
+    const g = GEARS[i], rin = CD / (1 + g), rout = CD * g / (1 + g), x = XP(i);
+    h += `<g data-part="pairs"><rect class="gi" data-i="${i}" x="${x - 11}" y="${YI - rin}" width="22" height="${2 * rin}" rx="3" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
+      <rect class="go" data-i="${i}" x="${x - 11}" y="${YO - rout}" width="22" height="${2 * rout}" rx="3" fill="#1b2740" stroke="#3b4a68" stroke-width="2"/>
+      <text class="t3" x="${x}" y="${i % 2 ? 128 : 116}" text-anchor="middle">${i + 1}ª</text></g>`;
+  }
+  return h;
+};
+
+mountLesson({
+  num: 7, title: 'Embreagem e câmbio', prev: '06-arrefecimento.html', next: '08-transmissao-final.html',
+  aria: 'Corte lateral da embreagem e do câmbio de 6 marchas, com o caminho da força até o pinhão',
+  viewBox: '0 0 760 510',
+  inputs: [
+    { id: 'rpm', label: 'Rotação do motor', min: 1000, max: 10500, step: 50, val: 4000, unit: 'rpm' },
+    { id: 'pull', label: 'Alavanca da embreagem', min: 0, max: 100, step: 1, val: 0, show: v => `${v}% puxada` },
+    { id: 'gear', label: 'Marcha', min: 0, max: 6, step: 1, val: 1, show: v => gname(v) }
+  ],
+  presets: [
+    { label: 'Neutro', set: { gear: 0, pull: 0, rpm: 1500 } },
+    { label: 'Arrancada em 1ª', set: { gear: 1, pull: 40, rpm: 4000 } },
+    { label: 'Cruzeiro 6ª', set: { gear: 6, pull: 0, rpm: 6000 } },
+    { label: 'Puxar e trocar', set: { gear: 2, pull: 100, rpm: 7000 } }
+  ],
+  scene: () => `
+    <rect x="30" y="90" width="700" height="390" rx="16" fill="#0e1626" stroke="#243049" stroke-width="2"/>
+    <g data-part="lever"><path id="lvr" d="M52 60 L120 40" stroke="#fbbf24" stroke-width="8" stroke-linecap="round"/><circle cx="52" cy="60" r="8" fill="#0e1626" stroke="#fbbf24" stroke-width="3"/><text class="t1" x="60" y="82">Manete</text><path d="M120 44 C150 52 170 90 180 168" stroke="#fbbf24" stroke-width="2" fill="none" stroke-dasharray="3 3" opacity=".7"/></g>
+    <line id="shI" x1="170" x2="640" y1="${YI}" y2="${YI}" stroke="#7dd3fc" stroke-width="6" stroke-dasharray="14 10"/>
+    <line id="shO" x1="270" x2="680" y1="${YO}" y2="${YO}" stroke="#a78bfa" stroke-width="6" stroke-dasharray="14 10"/>
+    <g data-part="crank"><rect x="70" y="${YI + 109 - 28}" width="22" height="56" rx="3" fill="#1b2740" stroke="#f87171" stroke-width="2"/><text class="t1" x="40" y="${YI + 109 + 48}">Virabrequim</text></g>
+    <g data-part="basket"><rect x="70" y="${YI - 81}" width="22" height="162" rx="3" fill="#1b2740" stroke="#38bdf8" stroke-width="2"/><text class="t1" x="40" y="${YI - 94}">Engrenagem primária</text><text class="t3" x="40" y="${YI - 106}"></text></g>
+    <g data-part="plates"><g id="plt"></g><text class="t1" x="108" y="${YI + 84}">Discos</text></g>
+    <g data-part="spring"><rect id="spr" x="222" y="${YI - 40}" width="14" height="80" rx="3" fill="#172238" stroke="#4ade80" stroke-width="2"/><path id="sprw" d="M240 ${YI - 36} l10 10 l-20 12 l20 12 l-20 12 l20 12 l-10 8" stroke="#4ade80" stroke-width="2" fill="none"/><text class="t1" x="224" y="${YI + 62}">Mola</text></g>
+    <g data-part="input"><text class="t1" x="470" y="${YI - 100}" style="display:none">Eixo primário</text></g>
+    ${gearRects()}
+    <text class="t3" x="640" y="${YI - 10}">eixo primário</text><text class="t3" x="560" y="${YO + 20}">eixo secundário</text>
+    <g data-part="fork"><rect id="frk" x="${XP(0) - 4}" y="${YI + 70}" width="8" height="22" rx="2" fill="#4ade80"/><text class="t3" x="${XP(0) - 22}" y="${YI + 104}">garfo</text></g>
+    <g data-part="sprocket"><circle cx="690" cy="${YO}" r="26" fill="#172238" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 4"/><circle cx="690" cy="${YO}" r="6" fill="#fbbf24"/><text class="t1" x="656" y="${YO + 46}">Pinhão</text></g>
+    <polyline id="pw" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0" points="" style="filter:drop-shadow(0 0 4px #fbbf24)"/>
+    <text class="t2" id="vG" x="260" y="448">—</text><text class="t2" id="vC" x="40" y="440">—</text>
+    <text class="t3" x="520" y="448">→ corrente → roda traseira</text>`,
+  focus: [
+    ['crank', 'basket', 'plates', 'pairs', 'sprocket'], ['crank', 'basket'], ['plates', 'spring', 'lever', 'basket'],
+    ['pairs', 'fork', 'sprocket'], ['lever', 'pairs', 'fork', 'plates'], ['plates', 'spring', 'basket', 'lever']
+  ],
+  parts: {
+    crank: { name: 'Pinhão do virabrequim (transmissão primária)', desc: 'Engrenagem pequena na ponta do virabrequim. Ela engrena na engrenagem do cesto da embreagem (a "primária"), reduzindo o giro de ~10.000 rpm. A relação primária da NS200 não consta no manual; usamos ' + PRIMARY.toString().replace('.', ',') + ':1 como estimativa.' },
+    basket: { name: 'Cesto da embreagem (engrenagem primária)', desc: 'Peça grande que recebe a força do motor e gira solta no eixo primário. Tem ranhuras que seguram os discos de fricção.' },
+    plates: { name: 'Discos da embreagem', desc: 'Pilha de discos de fricção (presos ao cesto) alternados com discos de aço (presos ao eixo). Comprimidos, transmitem a força por atrito; afastados, soltam o eixo. Espessura do disco de fricção: 2,92–3,08 mm novo, limite de desgaste 2,72 mm (manual). A embreagem trabalha em banho de óleo, por isso o óleo precisa ser JASO MA.' },
+    spring: { name: 'Mola(s) e prato de pressão', desc: 'Comprimem a pilha de discos. Comprimento livre da mola: 44,6 mm novo; 43,6 mm é o limite. Mola vencida faz a embreagem patinar sob carga. A porca central leva 7,0–7,1 kgf·m.' },
+    lever: { name: 'Manete e cabo', desc: 'Ao puxar, o cabo afasta o prato de pressão da mola e os discos se soltam. O manual pede folga na ponta da alavanca de 2–3 mm; sem folga a embreagem pode patinar.' },
+    input: { name: 'Eixo primário', desc: 'Recebe a força dos discos de aço e a leva às engrenagens do câmbio.' },
+    pairs: { name: 'Engrenagens do câmbio (6 marchas)', desc: (S, M) => `O câmbio é de <b>engrenamento constante</b>: todos os pares estão sempre engrenados; só um deles fica preso ao eixo e transmite a força, e os outros giram soltos. Na marcha atual (${gname(S.gear)}), a relação é ${S.gear ? fmt(GEARS[S.gear - 1], 2) : '—'}:1. As relações da NS200 não constam no manual; os valores usados são estimativas.` },
+    fork: { name: 'Garfos e tambor seletor', desc: 'Cada troca de marcha desloca um garfo, que empurra uma engrenagem para prender (por dentes frontais) ao eixo. O pedal gira o tambor seletor, que escolhe qual garfo se move. O neutro é uma posição em que nenhum par fica preso.' },
+    sprocket: { name: 'Pinhão de saída', desc: 'Ponta do eixo secundário. Daqui a corrente leva a força à coroa na roda traseira (aula 8). A velocidade final da moto depende de todas as relações multiplicadas.' }
+  },
+  model,
+  tiles: (S, M) => [['Marcha', gname(S.gear)], ['Embreagem', clutchWord(M.eng)], ['Relação da marcha', M.g ? `${fmt(M.ratio, 2)}:1` : '—'],
+    ['Torque do motor', `${fmt(M.tq, 1)} N·m`], ['Na roda', M.g ? `${fmt(M.tWheel, 0)} N·m` : '—'], ['Velocidade', M.g ? `${fmt(M.v, 0)} km/h` : '0 km/h']],
+  status: (S, M) => {
+    const cls = M.slip ? 'warn' : !M.g ? 'warn' : M.eng < 0.01 ? 'warn' : 'ok';
+    const t = !M.g ? 'Neutro: nenhum par preso ao eixo, a roda não recebe força' : M.slip ? 'Embreagem patinando: calor e desgaste dos discos' : M.eng < 0.01 ? 'Embreagem solta: o motor gira livre, sem mover a moto' : 'Força chegando à roda';
+    return `<span class="pill ${cls}">${t}</span><br>Rotação do eixo secundário: <b>${M.g ? fmt(M.spd, 0) : '0'} rpm</b>`;
+  },
+  charts: [
+    { id: 'spd', title: 'Velocidade × rotação em cada marcha', cap: 'Relações e pneu estimados; o limitador corta a 10.500 rpm. A linha destacada é a marcha atual.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + r / 11000 * (x1 - x0), Y = v => y1 - v / 160 * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${X(10500)}" x2="${X(10500)}" y1="${y0}" y2="${y1}" stroke="#f87171" stroke-dasharray="3 3"/>`;
+        for (let g = 1; g <= 6; g++) { h += `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(10500)}" y2="${Y(speedKmh(10500, g, D))}" stroke="${g === S.gear ? '#fbbf24' : '#3b4a68'}" stroke-width="${g === S.gear ? 3 : 1.6}"/><text x="${X(10500) + 3}" y="${Y(speedKmh(10500, g, D)) + 3}">${g}</text>`; }
+        if (M.g) h += `<circle cx="${X(S.rpm)}" cy="${Y(M.v)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 40, 80, 120, 160].forEach(v => h += `<text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
+        [0, 3000, 6000, 9000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
+        return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · velocidade (km/h)</text>`;
+      } },
+    { id: 'drop', title: 'Rotação depois de subir uma marcha', cap: 'Barra azul: rotação atual. Barra amarela: rotação logo depois da troca para a marcha seguinte, na mesma velocidade.',
+      draw: (S, M) => {
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 100, Y = r => y1 - r / 11000 * (y1 - y0);
+        let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>`;
+        for (let g = 1; g <= 5; g++) {
+          const x = x0 + 18 + (g - 1) * 54, after = S.rpm * GEARS[g] / GEARS[g - 1];
+          h += `<rect x="${x}" y="${Y(S.rpm)}" width="20" height="${y1 - Y(S.rpm)}" fill="#38bdf8" opacity=".7"/><rect x="${x + 22}" y="${Y(after)}" width="20" height="${y1 - Y(after)}" fill="#fbbf24" opacity=".9"/>
+            <text x="${x + 21}" y="${y1 + 12}" text-anchor="middle">${g}→${g + 1}</text><text x="${x + 32}" y="${Y(after) - 3}" text-anchor="middle">${fmt(after, 0)}</text>`;
+        }
+        return h;
+      } }
+  ],
+  steps: [
+    { title: 'Por que existem embreagem e câmbio', text: (S, M) => `
+      <p>O motor só entrega força de forma útil dentro de uma faixa de rotação (a NS200 passa do melhor torque perto de 8.000 rpm), enquanto a roda precisa girar de zero a mais de 100 km/h. Além disso, ele não pode ficar travado quando a moto para.</p>
+      <p>A <b>embreagem</b> liga e desliga o motor da transmissão. O <b>câmbio</b> escolhe uma de seis relações, multiplicando a força nas marchas baixas e deixando a rotação mais baixa nas altas. Hoje: marcha <b>${gname(S.gear)}</b>, embreagem ${clutchWord(M.eng)}.</p>
+      <p class="try">Experimente: mude a marcha e a rotação e veja a velocidade e o torque na roda.</p>` },
+    { title: 'Transmissão primária', text: (S, M) => `
+      <p>A força sai do virabrequim por uma <b>engrenagem pequena</b> que engrena numa grande, a do <b>cesto da embreagem</b>. É a transmissão primária: reduz o giro (aqui, de ${PRIMARY.toString().replace('.', ',')}:1, estimado) e aumenta o torque antes de qualquer marcha.</p>
+      <p>Com ${S.rpm} rpm no motor, o cesto gira a <code>${fmt(S.rpm / PRIMARY, 0)} rpm</code>.</p>
+      <p class="try">Experimente: aumente a rotação e veja o fluxo nas engrenagens acelerar.</p>` },
+    { title: 'Discos, mola e manete', text: (S, M) => `
+      <p>Dentro do cesto, discos de <b>fricção</b> e discos de <b>aço</b> são pressionados por uma <b>mola</b>. Apertados, giram juntos; ao puxar a manete, os discos se afastam.</p>
+      <p>Alavanca em ${S.pull}%: embreagem <b>${clutchWord(M.eng)}</b>, transmitindo <code>${fmt(M.trans * 100, 0)}%</code> do torque do motor (${fmt(M.tTrans, 1)} N·m).</p>
+      <p>Valores do manual: folga da alavanca 2–3 mm; disco de fricção 2,92–3,08 mm (limite 2,72); mola 44,6 mm (limite 43,6).</p>
+      <p class="try">Experimente: puxe a alavanca até o meio. Os discos patinam: é o que se faz ao arrancar, mas em excesso aquece e gasta.</p>` },
+    { title: 'O câmbio de 6 marchas', text: (S, M) => `
+      <p>Dois eixos paralelos: o <b>primário</b> (que recebe a força dos discos) e o <b>secundário</b> (que leva ao pinhão). Seis pares de engrenagens ficam sempre engrenados (<b>engrenamento constante</b>); um <b>garfo</b> prende um par ao eixo para transmitir.</p>
+      <p>Marcha baixa: engrenagem pequena no primário e grande no secundário, o que multiplica a força e reduz o giro. Marcha alta: o oposto. Agora, em ${gname(S.gear)}: <code>${M.g ? fmt(M.ratio, 2) + ':1' : 'neutro'}</code>, ${M.g ? 'torque na roda ' + fmt(M.tWheel, 0) + ' N·m, ' + fmt(M.v, 0) + ' km/h' : 'sem transmissão'}.</p>
+      <p class="try">Experimente: passe de 1ª a 6ª com 6.000 rpm e compare o torque na roda com a velocidade.</p>` },
+    { title: 'Trocando de marcha', text: (S, M) => `
+      <p>Para trocar: <b>puxar a embreagem</b> (aliviando o contato dos dentes), mover o pedal e soltar. Subindo uma marcha, a rotação cai na mesma velocidade (veja o gráfico).</p>
+      <p>Velocidades de redução recomendadas pelo manual: <b>6ª→5ª a 54 km/h, 5ª→4ª a 45, 4ª→3ª a 35, 3ª→2ª a 25, 2ª→1ª a 15 km/h</b>.</p>
+      <p>Partida: neutro <b>ou</b> embreagem puxada. Com o descanso lateral abaixado, engatar a 1ª desliga o motor.</p>
+      <p class="try">Experimente: coloque 7.000 rpm em 2ª, alavanca puxada, e veja no gráfico a rotação logo depois da troca de cada marcha.</p>` },
+    { title: 'Embreagem deslizante (slipper)', text: (S, M) => `
+      <p>A versão brasileira (UG2) tem <b>embreagem deslizante</b> (<i>slipper</i>) e assistida. Numa redução brusca, o motor "freia" a roda traseira e pode travá-la. O mecanismo (rampas no cubo) alivia a pressão dos discos e deixa um pouco de patinação, evitando o trancão.</p>
+      <p>Também deixa a manete mais leve (assistida).</p>
+      <p>Cuidados: óleo JASO MA, folga da manete (2–3 mm), discos e molas dentro do limite. Disco gasto ou mola vencida fazem a embreagem patinar com carga total: a rotação sobe mas a moto não acompanha.</p>
+      <p class="try">Experimente: com 8.000 rpm em 3ª, puxe a alavanca a 50%: o torque na roda cai e a embreagem patina.</p>` }
+  ],
+  quiz: { q: 'Subindo de 2ª para 3ª com o motor a 7.000 rpm, o que acontece com a rotação logo depois da troca (mesma velocidade)?',
+    opts: [['Ela cai, porque a relação da 3ª é menor', 1], ['Ela sobe, porque a marcha é maior', 0], ['Fica igual, porque a velocidade não mudou', 0]],
+    good: 'Isso! Na marcha seguinte a relação é menor, então a mesma velocidade da roda pede menos giro do motor (aqui, perto de 4.700 rpm).', bad: 'Não é isso. A mesma velocidade da roda numa marcha mais alta pede menos rotação do motor: ela cai.' },
+  notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (versão BR: assistida e deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Estimativas:</b> relação primária (2,9), relações das marchas (2,85 · 1,87 · 1,38 · 1,11 · 0,93 · 0,82), pinhão/coroa (14/45) e raio do pneu: o manual não os informa. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
+  frame: (S, M, dts, svg, $) => {
+    off.a -= dts * S.rpm / 120; off.b -= dts * (M.g ? S.rpm / (PRIMARY * GEARS[M.g - 1]) : 0) / 120 * (M.eng > 0.05 ? 1 : 0);
+    $('shI').setAttribute('stroke-dashoffset', off.a % 24); $('shO').setAttribute('stroke-dashoffset', off.b % 24);
+    const gap = M.eng >= 1 ? 0 : (1 - M.eng) * 10 + (S.pull > 0 ? 2 : 0);
+    let ph = ''; const x0 = 112;
+    for (let i = 0; i < 11; i++) { const x = x0 + i * (5 + gap * 0.55); ph += `<rect x="${x}" y="${YI - (i % 2 ? 44 : 62)}" width="4" height="${i % 2 ? 88 : 124}" fill="${i % 2 ? '#94a3b8' : '#38bdf8'}" opacity=".9"/>`; }
+    $('plt').innerHTML = ph;
+    const sx = x0 + 10 * (5 + gap * 0.55) + 8; $('spr').setAttribute('x', sx); $('sprw').setAttribute('transform', `translate(${sx - 222} 0)`);
+    $('lvr').setAttribute('d', `M52 60 L${120 - S.pull * 0.2} ${40 + S.pull * 0.5}`);
+    for (let i = 0; i < 6; i++) {
+      const on = M.g === i + 1;
+      svg.querySelectorAll(`rect[data-i="${i}"]`).forEach(r => { r.setAttribute('fill', on ? '#78350f' : '#1b2740'); r.setAttribute('stroke', on ? '#fbbf24' : '#3b4a68'); });
+    }
+    if (M.g) $('frk').setAttribute('x', XP(M.g - 1) - 4);
+    const pts = M.g ? [[81, YI + 109 - 28], [81, YI], [XP(M.g - 1), YI], [XP(M.g - 1), YO], [690, YO]] : [];
+    $('pw').setAttribute('points', pts.map(p => p.join(',')).join(' ')); $('pw').setAttribute('opacity', M.g ? 0.15 + 0.85 * M.trans : 0);
+    $('vG').textContent = M.g ? `${gname(M.g)} · ${fmt(M.ratio, 2)}:1` : 'neutro'; $('vC').textContent = `embreagem ${clutchWord(M.eng)}`;
+    return false;
+  }
+});
+</script>
+</body>
+</html>

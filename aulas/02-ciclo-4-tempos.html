@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 2 — O ciclo de 4 tempos</title>
+  <link rel="stylesheet" href="aula.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <a href="../index.html">← Simulador</a>
+    <a href="index.html">Aulas</a>
+    <a href="01-cilindro-e-pistao.html">‹ Aula 1</a>
+    <h1>Aula 2 · O ciclo de 4 tempos</h1>
+    <a href="03-valvulas-e-comando.html">Aula 3 ›</a>
+    <span class="sub" id="subtitle"></span>
+  </header>
+
+  <main>
+    <section id="left">
+      <div id="stage" aria-label="Corte 3D do motor mostrando válvulas, pistão e vela">
+        <div id="labels"></div>
+        <div class="phase" id="phase"></div>
+        <div class="hint">Arraste para girar · role para aproximar · toque nos números</div>
+        <div id="err" role="alert">Não foi possível carregar o Three.js (precisa de internet).</div>
+      </div>
+      <div id="controls">
+        <button id="play" aria-label="Pausar ou continuar a animação">❚❚ Pausar</button>
+        <input id="angle" type="range" min="0" max="719" step="1" value="0" aria-label="Ângulo do ciclo (0 a 720 graus)" />
+        <span id="angleTxt" style="min-width:3.4em;font-variant-numeric:tabular-nums">0°</span>
+        <span class="seg" role="group" aria-label="Velocidade">
+          <button data-speed="0.5">0,5×</button><button data-speed="1" class="on">1×</button><button data-speed="2">2×</button>
+        </span>
+        <label class="chk"><input type="checkbox" id="gasChk" checked /> Gás</label>
+        <label class="chk"><input type="checkbox" id="flowChk" checked /> Fluxo</label>
+        <label class="chk" title="Em cada tempo, repete só ele"><input type="checkbox" id="loopChk" checked /> Repetir só este tempo</label>
+        <button id="resetCam">Recentrar</button>
+      </div>
+    </section>
+
+    <aside id="side">
+      <div id="steps" role="tablist" aria-label="Etapas da aula"></div>
+      <div class="card">
+        <h2 id="stepTitle"></h2>
+        <div id="stepText"></div>
+        <div class="nav"><button id="prev">← Anterior</button><button id="next">Próxima →</button></div>
+      </div>
+
+      <div class="card">
+        <h3>Agora</h3>
+        <div class="tiles">
+          <div class="tile"><small>Ciclo</small><strong id="rAng">0°</strong></div>
+          <div class="tile"><small>Tempo</small><strong id="rPh" style="font-size:15px">—</strong></div>
+          <div class="tile"><small>Pressão (ideal)</small><strong id="rP">0 bar</strong></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Linha do tempo · 2 voltas = 720° · toque para ir a um ponto</h3>
+        <svg id="tl" class="seek" viewBox="0 0 320 112" width="100%" role="img" aria-label="Linha do tempo do ciclo de 720 graus com as válvulas"></svg>
+        <div class="src"><span style="color:#38bdf8">■</span> válvula de admissão · <span style="color:#fb923c">■</span> válvula de escape · ⚡ centelha</div>
+      </div>
+
+      <div class="card">
+        <h3>Esquema · pressão × volume (um ciclo)</h3>
+        <svg id="pv" viewBox="0 0 320 170" width="100%" role="img" aria-label="Diagrama de pressão por volume do ciclo"></svg>
+        <div class="src">Curva teórica simplificada (compressão e expansão adiabáticas). A área dentro do laço é o trabalho útil por ciclo.</div>
+      </div>
+
+      <div class="card">
+        <h3>Peças · toque para saber mais</h3>
+        <div id="chips"></div>
+        <div id="partInfo"><em>Escolha uma peça na lista ou toque num número na cena.</em></div>
+      </div>
+
+      <div class="card" id="quiz" hidden>
+        <h3>Teste rápido</h3>
+        <div id="quizQ"></div>
+        <div class="opts" id="quizOpts"></div>
+        <div id="quizMsg"></div>
+      </div>
+
+      <div id="cfgCard"></div>
+    </aside>
+  </main>
+
+  <script type="module">
+    import { fmt, nf, createEngine, mountConfig } from './comum.js';
+    const RAD = Math.PI / 180;
+    const E = createEngine();
+    let BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY;
+    const sync = () => ({ BORE, STROKE, ROD, CR, R, K, AREA, VD, VC, PIN_TDC, PIN_BDC, CROWN, HEAD_Y, yT, yB, LH, LY } = E);
+    const pinY = th => E.pinY(th);
+
+    // ---------- Ciclo ideal de 4 tempos: 0° = PMS no início da admissão ----------
+    const PH = [
+      { name: 'Admissão', a: 0, b: 180, color: '#38bdf8' },
+      { name: 'Compressão', a: 180, b: 360, color: '#facc15' },
+      { name: 'Explosão', a: 360, b: 540, color: '#f87171' },
+      { name: 'Escape', a: 540, b: 720, color: '#94a3b8' }
+    ];
+    const SPARK = 345;                       // centelha 15° antes do PMS (simplificado)
+    const KP = 1.3, RISE = 2.6, P1 = 0.95, PEXH = 1.1, PINT = 0.9;   // bar, curva teórica
+    const smooth = t => { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); };
+    const phaseOf = c => Math.min(3, Math.floor(c / 180));
+    const volumeAt = c => VC + AREA * (PIN_TDC - pinY((c % 360) * RAD)) / 1000;
+    function pressure(c) {
+      const Pc = P1 * Math.pow((VC + VD) / volumeAt(c), KP);
+      if (c < 180) return PINT;
+      if (c < 360) return Pc;
+      if (c < 540) return Pc * (1 + (RISE - 1) * smooth((c - 360) / 20));
+      if (c < 555) return RISE * P1 + (PEXH - RISE * P1) * smooth((c - 540) / 15);
+      return PEXH;
+    }
+    const lifts = c => [c < 180 ? Math.sin(Math.PI * c / 180) : 0, c >= 540 ? Math.sin(Math.PI * (c - 540) / 180) : 0];
+
+    // ---------- Conteúdo ----------
+    const PARTS = {
+      1: { name: 'Cabeçote', text: () => 'Tampa do cilindro. Aqui está cortado para mostrar as válvulas, a vela e os dutos. O teto da câmara de combustão fica na parte de baixo dele.' },
+      2: { name: 'Cilindro', text: () => `Tubo por onde o pistão corre (${nf(BORE)} mm de diâmetro). Junto com o pistão e o cabeçote forma a câmara onde a mistura é comprimida e queimada.` },
+      3: { name: 'Pistão', text: () => `Em cada tempo ele faz um curso inteiro (${nf(STROKE)} mm): desce na admissão, sobe na compressão, desce empurrado pela explosão e sobe no escape.` },
+      4: { name: 'Válvula de admissão', text: () => 'Abre para deixar entrar a mistura de ar e combustível e fecha para vedar a câmara. Em azul no esquema. Seu movimento é comandado pelo comando de válvulas (aula 3).' },
+      5: { name: 'Válvula de escape', text: () => 'Abre no fim da explosão para os gases queimados saírem. Em laranja no esquema. Trabalha bem mais quente que a de admissão.' },
+      6: { name: 'Vela', text: () => 'Solta uma faísca entre seus eletrodos para acender a mistura comprimida. Ela dispara um pouco antes do PMS, porque a queima leva um instante para se espalhar.' },
+      7: { name: 'Duto de admissão', text: () => 'Caminho do ar (e do combustível) até a válvula de admissão. Passa pelo filtro e pelo corpo de borboleta; nas motos injetadas o injetor borrifa combustível nele.' },
+      8: { name: 'Duto de escape', text: () => 'Leva os gases queimados da válvula de escape até o silencioso. O formato e o comprimento do escapamento influenciam a força do motor em cada faixa de giro.' },
+      9: { name: 'Biela e virabrequim', text: () => `Transformam o vai e vem do pistão em giro. Cada tempo corresponde a meia volta (180°) do virabrequim: um ciclo completo são 2 voltas (720°).` }
+    };
+    const ALL = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+    const pk = () => P1 * Math.pow(CR, KP) * RISE;
+    const STEPS = [
+      { title: 'Quatro tempos, duas voltas', phase: null, focus: ALL, text: () => `
+        <p>Um motor de <b>4 tempos</b> repete quatro etapas, cada uma com um curso do pistão: <b>admissão, compressão, explosão e escape</b>.</p>
+        <p>Como cada curso é meia volta do virabrequim, o ciclo todo leva <code>2 voltas = 720°</code>. Só uma das quatro etapas, a explosão, produz força; as outras três consomem energia que o virabrequim e o volante guardaram.</p>
+        <p class="try">Experimente: deixe rodar e acompanhe o rótulo colorido no alto da cena e o marcador na linha do tempo.</p>` },
+      { title: '1º tempo · Admissão', phase: 0, focus: [2, 3, 4, 7, 9], text: () => `
+        <p>A <b>válvula de admissão</b> (azul) abre e o pistão <b>desce</b>. O volume do cilindro cresce de ~${fmt(VC, 0)} cc para ~${fmt(VC + VD, 0)} cc e a pressão interna cai um pouco abaixo da do ar de fora.</p>
+        <p>Essa diferença empurra a mistura de ar e combustível pelo duto para dentro do cilindro. Os pontinhos azuis mostram esse fluxo.</p>
+        <p class="try">Experimente: arraste o controle de ângulo entre 0° e 180° e veja a válvula abrir e fechar.</p>` },
+      { title: '2º tempo · Compressão', phase: 1, focus: [2, 3, 4, 5, 6, 9], text: () => `
+        <p>As <b>duas válvulas fecham</b> e o pistão <b>sobe</b>, espremendo a mistura até <code>1/${nf(CR)}</code> do volume (taxa de compressão ${nf(CR)}:1).</p>
+        <p>Comprimir esquenta a mistura e deixa a queima mais forte e eficiente. No modelo teórico da página, a pressão sobe de ~1 bar para ~${fmt(P1 * Math.pow(CR, KP), 0)} bar. Perto do PMS a vela dispara (⚡ na linha do tempo).</p>
+        <p class="try">Experimente: ligue "Gás" e veja a cor passar de azul para amarelo e laranja.</p>` },
+      { title: '3º tempo · Explosão', phase: 2, focus: [2, 3, 6, 9], text: () => `
+        <p>A faísca acende a mistura comprimida. Ela queima rápido e a pressão salta para um pico teórico de ~${fmt(pk(), 0)} bar, <b>empurrando o pistão para baixo</b> com muita força.</p>
+        <p>É o <b>único tempo que realiza trabalho</b> e o virabrequim ganha velocidade. No esquema pressão × volume, é o topo do laço.</p>
+        <p class="try">Experimente: ponha a velocidade em 0,5× e observe o brilho da centelha logo antes do PMS.</p>` },
+      { title: '4º tempo · Escape', phase: 3, focus: [2, 3, 5, 8, 9], text: () => `
+        <p>Perto do PMI a <b>válvula de escape</b> (laranja) abre. A pressão restante já empurra boa parte dos gases para fora, e o pistão <b>sobe</b> expulsando o resto pelo duto de escape.</p>
+        <p>Ao chegar ao PMS a admissão abre de novo e o ciclo recomeça. Neste modelo ideal as válvulas abrem e fecham exatamente nos pontos mortos; num motor real elas abrem antes e fecham depois, e por um instante as duas ficam abertas (a aula do comando explica).</p>
+        <p class="try">Experimente: desmarque "Repetir só este tempo" para ver o ciclo completo seguido.</p>` },
+      { title: 'Juntando tudo', phase: null, focus: ALL, text: () => `
+        <p>Cada <b>explosão</b> acontece uma vez a cada duas voltas. A 6.000 rpm são 100 voltas por segundo e <code>50 explosões por segundo</code>; a 10.000 rpm, cerca de 83.</p>
+        <p>Nas motos de um cilindro a força é entregue em “pancadas” separadas; o volante, um disco pesado preso ao virabrequim, guarda energia da explosão para fazer o motor passar pelos outros três tempos.</p>
+        <p>Resumo: <b>A</b>dmissão (aspira), <b>C</b>ompressão (espreme), <b>E</b>xplosão (empurra), <b>E</b>scape (expulsa).</p>` }
+    ];
+
+    // ---------- Three.js ----------
+    let THREE, OrbitControls;
+    try {
+      THREE = await import('three');
+      ({ OrbitControls } = await import('three/addons/controls/OrbitControls.js'));
+    } catch (e) {
+      document.getElementById('err').style.display = 'grid';
+      throw e;
+    }
+    const $ = id => document.getElementById(id);
+    const stage = $('stage');
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b1220);
+    const camera = new THREE.PerspectiveCamera(40, 1, 5, 4000);
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true; controls.enablePan = false;
+    let camTouched = false;
+    controls.addEventListener('start', () => { camTouched = true; });
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(200, 300, 250); scene.add(key);
+    const back = new THREE.DirectionalLight(0x88aaff, 0.8); back.position.set(-250, 100, -200); scene.add(back);
+
+    function fitCamera(force) {
+      if (!force && camTouched) return;
+      const yMin = -(R + 22), yMax = HEAD_Y + 40 * K, h = yMax - yMin, w = 2 * (BORE / 2 + 38 * K);
+      const t = Math.tan(camera.fov * RAD / 2);
+      const d = Math.max(h / 2 / t * 1.18, w / 2 / (t * camera.aspect) * 1.2) * 1.12;
+      const dir = new THREE.Vector3(0.32, 0.28, 0.9).normalize();
+      controls.target.set(0, (yMin + yMax) / 2 - 4, 0);
+      camera.position.copy(controls.target).addScaledVector(dir, d);
+      controls.minDistance = d * 0.4; controls.maxDistance = d * 2.4;
+      controls.update();
+      if (force) camTouched = false;
+    }
+
+    let parts = {}, groups = [], piston, rod, crank, gas, valveI, valveE, spark, flowI = [], flowE = [], paths = {};
+    const M = (color, base = 1, extra = {}) => {
+      const m = new THREE.MeshStandardMaterial({ color, metalness: 0.35, roughness: 0.5, ...extra });
+      m.userData.base = base; m.opacity = base; m.transparent = base < 1; return m;
+    };
+    const axisZ = g => { g.rotateX(Math.PI / 2); return g; };
+    function disposeAll() {
+      for (const g of groups) { scene.remove(g); g.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }); }
+      groups = [];
+    }
+
+    function build() {
+      disposeAll();
+      parts = {}; for (const id in PARTS) parts[id] = [];
+      const mk = () => { const g = new THREE.Group(); scene.add(g); groups.push(g); return g; };
+      const add = (id, parent, geo, mat) => { const m = new THREE.Mesh(geo, mat); m.userData.part = id; parts[id].push(m); parent.add(m); return m; };
+      const r = BORE / 2, GAP = Math.PI / 3, vx = 0.42 * r, hr = 0.2 * r, HH = 26 * K, py0 = HEAD_Y;
+      const cutWall = (id, g, y, h, rin, rout, color, inner) => {
+        if (inner) add(id, g, new THREE.CylinderGeometry(rin, rin, h, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP), inner).position.y = y;
+        add(id, g, new THREE.CylinderGeometry(rout, rout, h, 64, 1, true, GAP, 2 * Math.PI - 2 * GAP), M(color, 1, { side: THREE.DoubleSide })).position.y = y;
+        for (const s of [-1, 1]) {
+          const th = s * GAP, rm = (rin + rout) / 2;
+          const p = add(id, g, new THREE.PlaneGeometry(rout - rin, h), M(0x64748b, 1, { side: THREE.DoubleSide }));
+          p.position.set(rm * Math.sin(th), y, rm * Math.cos(th)); p.rotation.y = th - Math.PI / 2;
+        }
+      };
+
+      // Cilindro (2)
+      const cylG = mk();
+      cutWall(2, cylG, LY, LH, r + 0.6, r + 8, 0x475569, M(0x38bdf8, 0.22, { side: THREE.DoubleSide, depthWrite: false }));
+
+      // Cabeçote (1): paredes cortadas, teto da câmara com furos para as válvulas e tampa
+      const headG = mk();
+      cutWall(1, headG, py0 + 3 * K + HH / 2, HH, r + 0.6, r + 8, 0x64748b);
+      const sh = new THREE.Shape(); sh.absarc(0, 0, r + 8, 0, 2 * Math.PI, false);
+      for (const sx of [-1, 1]) { const h = new THREE.Path(); h.absarc(sx * vx, 0, hr, 0, 2 * Math.PI, true); sh.holes.push(h); }
+      const roofG = new THREE.ExtrudeGeometry(sh, { depth: 3 * K, bevelEnabled: false, curveSegments: 32 }); roofG.rotateX(-Math.PI / 2);
+      add(1, headG, roofG, M(0x64748b, 1, { side: THREE.DoubleSide })).position.y = py0;
+      add(1, headG, new THREE.CylinderGeometry(r + 8, r + 8, 3 * K, 48), M(0x64748b)).position.y = py0 + 3 * K + HH + 1.5 * K;
+
+      // Dutos (7 admissão, 8 escape): tubo vertical, cotovelo e trecho horizontal
+      const ph = py0 + 16 * K, pr = hr + 1.4 * K, xEnd = r + 34 * K;
+      for (const [id, sx, col] of [[7, -1, 0x38bdf8], [8, 1, 0xf97316]]) {
+        const g = mk(), mat = () => M(col, 0.3, { depthWrite: false });
+        const vlen = ph - (py0 + 3 * K);
+        add(id, g, new THREE.CylinderGeometry(pr, pr, vlen, 24, 1, true), mat()).position.set(sx * vx, py0 + 3 * K + vlen / 2, 0);
+        add(id, g, new THREE.SphereGeometry(pr, 20, 14), mat()).position.set(sx * vx, ph, 0);
+        const hl = xEnd - vx;
+        const hm = add(id, g, new THREE.CylinderGeometry(pr, pr, hl, 24, 1, true), mat());
+        hm.rotation.z = Math.PI / 2; hm.position.set(sx * (vx + hl / 2), ph, 0);
+        const fl = add(id, g, new THREE.CylinderGeometry(pr + 2 * K, pr + 2 * K, 2 * K, 24), M(col === 0x38bdf8 ? 0x0ea5e9 : 0xea580c));
+        fl.rotation.z = Math.PI / 2; fl.position.set(sx * xEnd, ph, 0);
+      }
+      paths = {
+        i: [[-xEnd, ph], [-vx, ph], [-vx, py0 - 10 * K]],
+        e: [[vx, py0 - 10 * K], [vx, ph], [xEnd, ph]]
+      };
+
+      // Válvulas (4 admissão, 5 escape): disco, haste e mola
+      const mkValve = (id, sx, col) => {
+        const g = mk();
+        add(id, g, new THREE.CylinderGeometry(hr + 1.1 * K, hr + 1.1 * K, 2 * K, 32), M(col)).position.y = 0;
+        add(id, g, new THREE.CylinderGeometry(1.8 * K, 1.8 * K, 28 * K, 12), M(col)).position.y = 14 * K;
+        const sp = add(id, g, new THREE.CylinderGeometry(4 * K, 4 * K, 7 * K, 16), M(0xcbd5e1)); sp.position.y = 23 * K;
+        g.position.x = sx * vx; g.userData.base = py0 - 1 * K;
+        return g;
+      };
+      valveI = mkValve(4, -1, 0x7dd3fc); valveE = mkValve(5, 1, 0xfdba74);
+
+      // Vela (6)
+      const plugG = mk();
+      add(6, plugG, new THREE.CylinderGeometry(3.2 * K, 3.2 * K, 12 * K, 16), M(0x94a3b8)).position.y = py0 - 1 * K;
+      add(6, plugG, new THREE.CylinderGeometry(2 * K, 2 * K, 26 * K, 16), M(0xe2e8f0)).position.y = py0 + 18 * K;
+      add(6, plugG, new THREE.CylinderGeometry(0.9 * K, 0.9 * K, 5 * K, 10), M(0xfde68a)).position.y = py0 - 7 * K;
+      spark = new THREE.Mesh(new THREE.SphereGeometry(4 * K, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff59d, transparent: true, opacity: 0.95, depthWrite: false }));
+      spark.position.set(0, py0 - 9 * K, 0); spark.visible = false; plugG.add(spark);
+
+      // Gás na câmara + partículas de fluxo (auxiliares)
+      gas = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.2, r + 0.2, 1, 48),
+        new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.3, depthWrite: false }));
+      mk().add(gas);
+      const fg = mk(); flowI = []; flowE = [];
+      for (let i = 0; i < 9; i++) {
+        for (const [arr, col] of [[flowI, 0x7dd3fc], [flowE, 0xcbd5e1]]) {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(1.7 * K, 10, 8), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95 }));
+          m.visible = false; fg.add(m); arr.push(m);
+        }
+      }
+
+      // Pistão (3)
+      piston = mk();
+      const pc = r - 0.5;
+      add(3, piston, new THREE.CylinderGeometry(pc, pc, 44 * K, 48), M(0xcbd5e1)).position.y = 4 * K;
+      for (const dy of [21, 15]) { const t = add(3, piston, new THREE.TorusGeometry(pc, 1.1 * K, 8, 64), M(0xfacc15)); t.position.y = dy * K; t.rotation.x = Math.PI / 2; }
+      const oil = add(3, piston, new THREE.TorusGeometry(pc, 1.5 * K, 8, 64), M(0xf97316)); oil.position.y = 9 * K; oil.rotation.x = Math.PI / 2;
+      add(3, piston, axisZ(new THREE.CylinderGeometry(7 * K, 7 * K, 58 * K, 24)), M(0x4ade80));
+
+      // Biela e virabrequim (9)
+      rod = mk();
+      add(9, rod, new THREE.BoxGeometry(9 * K, ROD - 14 * K, 6 * K), M(0xa78bfa));
+      add(9, rod, axisZ(new THREE.CylinderGeometry(11 * K, 11 * K, 8 * K, 28)), M(0xa78bfa)).position.y = ROD / 2;
+      add(9, rod, axisZ(new THREE.CylinderGeometry(15 * K, 15 * K, 8 * K, 32)), M(0xa78bfa)).position.y = -ROD / 2;
+      crank = mk();
+      add(9, crank, axisZ(new THREE.CylinderGeometry(12 * K, 12 * K, 96 * K, 24)), M(0xf87171));
+      add(9, crank, axisZ(new THREE.CylinderGeometry(9 * K, 9 * K, 34 * K, 24)), M(0xfca5a5)).position.y = R;
+      const half = new THREE.Shape(); half.moveTo(-(R + 20), 0); half.absarc(0, 0, R + 20, Math.PI, 2 * Math.PI, false); half.closePath();
+      for (const s of [-1, 1]) {
+        add(9, crank, axisZ(new THREE.CylinderGeometry(R + 6, R + 6, 8 * K, 40)), M(0xf87171)).position.z = s * 19 * K;
+        add(9, crank, new THREE.ExtrudeGeometry(half, { depth: 8 * K, bevelEnabled: false }), M(0xb91c1c)).position.z = s * 19 * K - 4 * K;
+      }
+      applyVisuals(); pose();
+    }
+
+    // ---------- Rótulos ----------
+    const layer = $('labels');
+    const state = { angle: 0, playing: true, speed: 1, step: 0, sel: null };
+    const py = () => pinY((state.angle % 360) * RAD);
+    const anchors = {
+      1: () => new THREE.Vector3(BORE / 2 + 7, HEAD_Y + 22 * K, 10),
+      2: () => new THREE.Vector3(-(BORE / 2 + 5), LY + LH * 0.15, 14),
+      3: () => new THREE.Vector3(0.55 * BORE / 2, py() - 12 * K, 0.85 * BORE / 2),
+      4: () => new THREE.Vector3(-0.42 * BORE / 2, HEAD_Y + 24 * K, 3),
+      5: () => new THREE.Vector3(0.42 * BORE / 2, HEAD_Y + 24 * K, 3),
+      6: () => new THREE.Vector3(0, HEAD_Y + 33 * K, 4),
+      7: () => new THREE.Vector3(-(BORE / 2 + 28 * K), HEAD_Y + 22 * K, 0),
+      8: () => new THREE.Vector3(BORE / 2 + 28 * K, HEAD_Y + 22 * K, 0),
+      9: () => { const th = (state.angle % 360) * RAD; return new THREE.Vector3(R * Math.sin(th) / 2, (R * Math.cos(th) + py()) / 2, 6 * K); }
+    };
+    const dots = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button');
+      b.className = 'dot'; b.title = PARTS[id].name; b.setAttribute('aria-label', PARTS[id].name);
+      b.innerHTML = `${id}<span class="nm">${PARTS[id].name}</span>`;
+      b.addEventListener('click', () => select(+id));
+      layer.appendChild(b); dots[id] = b;
+    }
+    const v3 = new THREE.Vector3();
+    function placeEl(el, w, h) {
+      v3.project(camera);
+      if (v3.z > 1) { el.style.visibility = 'hidden'; return; }
+      el.style.visibility = 'visible';
+      el.style.transform = `translate(${(v3.x * 0.5 + 0.5) * w}px, ${(-v3.y * 0.5 + 0.5) * h}px) translate(-50%, -50%)`;
+    }
+
+    // ---------- Painel ----------
+    const stepsEl = $('steps'), chipsEl = $('chips');
+    STEPS.forEach((s, i) => {
+      const b = document.createElement('button'); b.textContent = i + 1; b.title = s.title; b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => setStep(i)); stepsEl.appendChild(b);
+    });
+    const chips = {};
+    for (const id in PARTS) {
+      const b = document.createElement('button'); b.className = 'chip';
+      b.innerHTML = `<b>${id}</b>${PARTS[id].name}`;
+      b.addEventListener('click', () => select(+id)); chipsEl.appendChild(b); chips[id] = b;
+    }
+    function renderText() {
+      const s = STEPS[state.step];
+      $('stepTitle').textContent = `${state.step + 1}. ${s.title}`;
+      $('stepText').innerHTML = s.text();
+      $('partInfo').innerHTML = state.sel
+        ? `<b>${state.sel}. ${PARTS[state.sel].name}</b><br>${PARTS[state.sel].text()}`
+        : '<em>Escolha uma peça na lista ou toque num número na cena.</em>';
+      $('quizQ').textContent = 'Em um motor de 4 tempos, quantas voltas do virabrequim acontecem para cada explosão (cada ciclo completo)?';
+      const q = $('quizOpts'); q.innerHTML = ''; $('quizMsg').textContent = '';
+      [['1 volta (360°)', 0], ['2 voltas (720°)', 1], ['4 voltas (1.440°)', 0]].forEach(([t, ok]) => {
+        const b = document.createElement('button'); b.textContent = t;
+        b.addEventListener('click', () => {
+          q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong'));
+          b.classList.add(ok ? 'right' : 'wrong');
+          $('quizMsg').textContent = ok
+            ? 'Isso! São 4 tempos de meia volta cada: 4 × 180° = 720°, ou 2 voltas. Por isso a 6.000 rpm só há 50 explosões por segundo.'
+            : 'Quase. Cada tempo é um curso do pistão, ou meia volta (180°); 4 tempos somam 720°.';
+        });
+        q.appendChild(b);
+      });
+    }
+    function setStep(i) {
+      state.step = Math.max(0, Math.min(STEPS.length - 1, i));
+      const s = STEPS[state.step];
+      [...stepsEl.children].forEach((b, k) => { b.classList.toggle('on', k === state.step); b.setAttribute('aria-selected', k === state.step); });
+      $('prev').disabled = state.step === 0; $('next').disabled = state.step === STEPS.length - 1;
+      $('quiz').hidden = state.step !== STEPS.length - 1;
+      if (state.sel && !s.focus.includes(state.sel)) state.sel = null;
+      if (s.phase !== null) { state.angle = PH[s.phase].a; $('angle').value = state.angle; setPlaying(true); }
+      renderText(); applyVisuals();
+    }
+    function select(id) { state.sel = state.sel === id ? null : id; renderText(); applyVisuals(); }
+    function applyVisuals() {
+      const focus = new Set(STEPS[state.step].focus);
+      for (const id in parts) {
+        const dim = !focus.has(+id), sel = state.sel === +id;
+        for (const m of parts[id]) {
+          const mt = m.material, base = mt.userData.base;
+          mt.opacity = dim ? base * 0.18 : base;
+          mt.transparent = mt.opacity < 1; mt.depthWrite = mt.opacity >= 1 && base >= 1;
+          mt.emissive.setHex(sel ? 0x1d4ed8 : 0x000000); mt.emissiveIntensity = sel ? 1 : 0; mt.needsUpdate = true;
+        }
+        dots[id].classList.toggle('dim', dim); dots[id].classList.toggle('sel', sel);
+        chips[id].classList.toggle('dim', dim); chips[id].classList.toggle('sel', sel);
+      }
+    }
+
+    // ---------- Linha do tempo e diagrama P-V ----------
+    const TL = { x0: 10, x1: 310, yb: 20, hb: 18 };
+    const tx = c => TL.x0 + c / 720 * (TL.x1 - TL.x0);
+    function drawTimeline() {
+      let h = '';
+      PH.forEach(p => { h += `<rect x="${tx(p.a)}" y="${TL.yb}" width="${tx(p.b) - tx(p.a)}" height="${TL.hb}" fill="${p.color}" opacity=".85"/>
+        <text x="${(tx(p.a) + tx(p.b)) / 2}" y="${TL.yb + 12.5}" text-anchor="middle" style="fill:#0b1220;font-weight:700">${p.name.toUpperCase()}</text>`; });
+      [0, 180, 360, 540, 720].forEach(a => { h += `<text x="${tx(a)}" y="${TL.yb + TL.hb + 11}" text-anchor="${a === 0 ? 'start' : a === 720 ? 'end' : 'middle'}">${a}°</text>`; });
+      const y0 = 78, amp = 28; let pi = '', pe = '';
+      for (let c = 0; c <= 180; c += 5) { pi += `${c ? 'L' : 'M'}${tx(c).toFixed(1)} ${(y0 - amp * Math.sin(Math.PI * c / 180)).toFixed(1)}`; pe += `${c ? 'L' : 'M'}${tx(540 + c).toFixed(1)} ${(y0 - amp * Math.sin(Math.PI * c / 180)).toFixed(1)}`; }
+      h += `<line x1="${TL.x0}" x2="${TL.x1}" y1="${y0}" y2="${y0}" stroke="#3b4a68"/>
+        <path d="${pi}" fill="none" stroke="#38bdf8" stroke-width="2"/><path d="${pe}" fill="none" stroke="#fb923c" stroke-width="2"/>
+        <text x="${tx(90)}" y="${y0 + 12}" text-anchor="middle">admissão</text><text x="${tx(630)}" y="${y0 + 12}" text-anchor="middle">escape</text>
+        <line x1="${tx(SPARK)}" x2="${tx(SPARK)}" y1="${TL.yb - 2}" y2="${y0}" stroke="#fde047" stroke-dasharray="2 2"/>
+        <text x="${tx(SPARK)}" y="${TL.yb - 5}" text-anchor="middle" style="fill:#fde047">⚡</text>
+        <line id="tlMark" x1="0" x2="0" y1="${TL.yb - 4}" y2="${y0 + 4}" stroke="#fff" stroke-width="2"/>`;
+      $('tl').innerHTML = h;
+    }
+    const PVB = { x0: 40, x1: 306, y0: 12, y1: 140 };
+    let pvVmax, pvPmax;
+    const pvx = v => PVB.x0 + v / pvVmax * (PVB.x1 - PVB.x0), pvy = p => PVB.y1 - p / pvPmax * (PVB.y1 - PVB.y0);
+    function drawPV() {
+      pvVmax = (VC + VD) * 1.06; pvPmax = pk() * 1.08;
+      let h = `<rect x="${PVB.x0}" y="${PVB.y0}" width="${PVB.x1 - PVB.x0}" height="${PVB.y1 - PVB.y0}" fill="#0b1322" stroke="#243049"/>`;
+      PH.forEach(p => {
+        let d = '';
+        for (let c = p.a; c <= p.b; c += 2) d += `${c > p.a ? 'L' : 'M'}${pvx(volumeAt(Math.min(c, 719.9))).toFixed(1)} ${pvy(pressure(Math.min(c, 719.9))).toFixed(1)}`;
+        h += `<path d="${d}" fill="none" stroke="${p.color}" stroke-width="2.2"/>`;
+      });
+      h += `<circle id="pvDot" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>
+        <text x="${PVB.x0 - 4}" y="${PVB.y0 + 4}" text-anchor="end">${fmt(pk(), 0)}</text>
+        <text x="${PVB.x0 - 4}" y="${PVB.y1 + 3}" text-anchor="end">0</text>
+        <text x="${pvx(VC)}" y="${PVB.y1 + 13}" text-anchor="middle">${fmt(VC, 0)}</text>
+        <text x="${pvx(VC + VD)}" y="${PVB.y1 + 13}" text-anchor="middle">${fmt(VC + VD, 0)}</text>
+        <text x="${(PVB.x0 + PVB.x1) / 2}" y="${PVB.y1 + 26}" text-anchor="middle">volume (cc) · PMS à esquerda, PMI à direita</text>
+        <text transform="translate(9 ${(PVB.y0 + PVB.y1) / 2}) rotate(-90)" text-anchor="middle">bar</text>`;
+      $('pv').innerHTML = h;
+    }
+
+    // ---------- Pose ----------
+    const COL = { cyan: new THREE.Color(0x38bdf8), yel: new THREE.Color(0xfacc15), ora: new THREE.Color(0xfb923c), wht: new THREE.Color(0xfff3b0), red: new THREE.Color(0xdc2626), gry: new THREE.Color(0x94a3b8) };
+    const tmp = new THREE.Color();
+    function gasLook(c) {
+      if (c < 180) { tmp.copy(COL.cyan); return [tmp, 0.18 + 0.16 * c / 180]; }
+      if (c < 360) { const t = (c - 180) / 180; tmp.copy(COL.cyan).lerp(COL.yel, Math.min(1, t * 1.6)).lerp(COL.ora, Math.max(0, (t - 0.7) / 0.3)); return [tmp, 0.34 + 0.34 * t]; }
+      if (c < 540) { const t = (c - 360) / 180; tmp.copy(COL.wht).lerp(COL.ora, Math.min(1, t * 5)).lerp(COL.red, Math.max(0, (t - 0.3) / 0.7)); return [tmp, 0.8 - 0.5 * t]; }
+      const t = (c - 540) / 180; tmp.copy(COL.gry); return [tmp, 0.38 - 0.28 * t];
+    }
+    function along(path, t) {
+      const L = []; let tot = 0;
+      for (let i = 1; i < path.length; i++) { const l = Math.hypot(path[i][0] - path[i - 1][0], path[i][1] - path[i - 1][1]); L.push(l); tot += l; }
+      let d = t * tot;
+      for (let i = 0; i < L.length; i++) {
+        if (d <= L[i] || i === L.length - 1) { const u = Math.min(1, d / L[i]); return [path[i][0] + (path[i + 1][0] - path[i][0]) * u, path[i][1] + (path[i + 1][1] - path[i][1]) * u]; }
+        d -= L[i];
+      }
+    }
+    function pose() {
+      if (!piston || !state) return;
+      const c = state.angle, th = (c % 360) * RAD, y = pinY(th), s = PIN_TDC - y;
+      piston.position.y = y; crank.rotation.z = -th;
+      const cx = R * Math.sin(th), cy = R * Math.cos(th);
+      rod.position.set(cx / 2, (cy + y) / 2, 0); rod.rotation.z = Math.atan2(R * Math.sin(th), y - cy);
+      const [li, le] = lifts(c), L = 9 * K;
+      valveI.position.y = valveI.userData.base - li * L; valveE.position.y = valveE.userData.base - le * L;
+      const crown = y + CROWN, h = Math.max(0.3, HEAD_Y - crown);
+      gas.scale.y = h; gas.position.y = crown + h / 2; gas.visible = $('gasChk').checked;
+      const [col, op] = gasLook(c);
+      gas.material.color.copy(col); gas.material.opacity = op;
+      const sp = c >= SPARK && c < SPARK + 25;
+      spark.visible = sp; if (sp) { const f = 1 - (c - SPARK) / 25; spark.scale.setScalar(0.5 + f); spark.material.opacity = 0.3 + 0.7 * f; }
+      // fluxo
+      const showFlow = $('flowChk').checked;
+      flowI.forEach((m, i) => {
+        const on = showFlow && li > 0.12; m.visible = on;
+        if (on) { const p = along(paths.i, ((c / 80) + i / flowI.length) % 1); m.position.set(p[0], p[1], 0); }
+      });
+      flowE.forEach((m, i) => {
+        const on = showFlow && le > 0.12; m.visible = on;
+        if (on) { const p = along(paths.e, ((c / 80) + i / flowE.length) % 1); m.position.set(p[0], p[1], 0); }
+      });
+      // painel
+      const ph = PH[phaseOf(c)];
+      $('rAng').textContent = `${Math.round(c)}°`; $('angleTxt').textContent = `${Math.round(c)}°`;
+      $('rPh').textContent = ph.name; $('rP').textContent = `${fmt(pressure(c), 1)} bar`;
+      $('phase').innerHTML = `<i style="background:${ph.color}"></i>${ph.name} <small>${ph.a}°–${ph.b}°</small>`;
+      const mk = $('tlMark'); if (mk) { mk.setAttribute('x1', tx(c)); mk.setAttribute('x2', tx(c)); }
+      const dot = $('pvDot'); if (dot) { dot.setAttribute('cx', pvx(volumeAt(c))); dot.setAttribute('cy', pvy(pressure(c))); }
+    }
+    function resize() {
+      const w = stage.clientWidth, h = stage.clientHeight; if (!w || !h) return;
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); fitCamera(false);
+    }
+    new ResizeObserver(resize).observe(stage);
+    const SPEED = 60;
+    let last = performance.now();
+    function frame(now) {
+      const dt = Math.min(0.05, (now - last) / 1000); last = now;
+      if (state.playing) {
+        const p = STEPS[state.step].phase;
+        let a = state.angle + SPEED * state.speed * dt;
+        if (p !== null && $('loopChk').checked) { const { a: lo, b: hi } = PH[p]; if (a >= hi || a < lo) a = lo + (a >= hi ? a - hi : 0); }
+        state.angle = ((a % 720) + 720) % 720; $('angle').value = state.angle;
+      }
+      pose(); controls.update(); renderer.render(scene, camera);
+      const w = stage.clientWidth, h = stage.clientHeight;
+      for (const id in dots) { v3.copy(anchors[id]()); placeEl(dots[id], w, h); }
+      requestAnimationFrame(frame);
+    }
+
+    // ---------- Configuração (cartão compartilhado) ----------
+    function apply({ refit = false } = {}) {
+      sync(); drawTimeline(); drawPV(); build(); fitCamera(refit); pose(); renderText();
+      $('subtitle').textContent = `${E.name()} · ${fmt(VD)} cc · compressão ${nf(CR)}:1`;
+      document.title = `Aula 2 — O ciclo de 4 tempos · ${E.name()}`;
+    }
+    mountConfig(E, $('cfgCard'), apply);
+
+    // ---------- Eventos ----------
+    const playBtn = $('play');
+    function setPlaying(p) { state.playing = p; playBtn.textContent = p ? '❚❚ Pausar' : '▶ Continuar'; }
+    playBtn.addEventListener('click', () => setPlaying(!state.playing));
+    $('angle').addEventListener('input', e => { setPlaying(false); state.angle = +e.target.value; });
+    const seek = e => { const r = $('tl').getBoundingClientRect(); const c = Math.max(0, Math.min(719, ((e.clientX - r.left) / r.width * 320 - TL.x0) / (TL.x1 - TL.x0) * 720)); setPlaying(false); state.angle = c; $('angle').value = c; };
+    let seeking = false;
+    $('tl').addEventListener('pointerdown', e => { seeking = true; $('tl').setPointerCapture(e.pointerId); seek(e); });
+    $('tl').addEventListener('pointermove', e => { if (seeking) seek(e); });
+    $('tl').addEventListener('pointerup', () => { seeking = false; });
+    document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => {
+      state.speed = +b.dataset.speed;
+      document.querySelectorAll('[data-speed]').forEach(x => x.classList.toggle('on', x === b));
+    }));
+    $('resetCam').addEventListener('click', () => fitCamera(true));
+    $('prev').addEventListener('click', () => setStep(state.step - 1));
+    $('next').addEventListener('click', () => setStep(state.step + 1));
+    document.addEventListener('keydown', e => {
+      if (e.target !== document.body) return;
+      if (e.key === 'ArrowRight') setStep(state.step + 1);
+      else if (e.key === 'ArrowLeft') setStep(state.step - 1);
+      else if (e.key === ' ') { e.preventDefault(); setPlaying(!state.playing); }
+    });
+
+    sync(); setStep(0); apply({ refit: true });
+    setPlaying(true); resize();
+    requestAnimationFrame(frame);
+  </script>
+</body>
+</html>

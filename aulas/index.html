@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aulas do motor — visão geral</title>
+  <link rel="stylesheet" href="aula.css" />
+  <style>
+    body { overflow-y: auto; height: auto; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 60px; }
+    h2 { font-size: 22px; margin: 28px 0 8px; }
+    .lead { color: var(--mut); max-width: 70ch; }
+    .chain { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 16px 0; }
+    .step { background: #0e1626; border: 1px solid var(--line); border-radius: 12px; padding: 12px; position: relative; }
+    .step b { display: block; font-size: 14px; }
+    .step span { color: var(--mut); font-size: 12.5px; }
+    .step a { display: inline-block; margin-top: 6px; font-size: 12.5px; color: var(--acc); text-decoration: none; }
+    .step.arrow::after { content: "→"; position: absolute; right: -9px; top: 40%; color: var(--acc2); font-size: 16px; background: var(--bg); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+    .lesson { display: block; background: #0e1626; border: 1px solid var(--line); border-radius: 12px; padding: 14px; color: inherit; text-decoration: none; }
+    .lesson:hover { border-color: var(--acc); }
+    .lesson small { color: var(--acc2); font-weight: 650; letter-spacing: .06em; text-transform: uppercase; font-size: 11px; }
+    .lesson h3 { margin: 4px 0; font-size: 16px; }
+    .lesson p { margin: 4px 0 0; color: var(--mut); font-size: 13.5px; }
+    .mod { color: var(--mut); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; margin: 22px 0 8px; }
+  </style>
+</head>
+<body>
+  <header><a href="../index.html">← Simulador</a><h1>Aulas do motor</h1><span class="sub">Dominar NS200 e outras motos</span></header>
+  <div class="wrap">
+    <h2>Visão geral: da gasolina à roda</h2>
+    <p class="lead">Todo motor de moto faz a mesma coisa: transforma o calor da queima do combustível em movimento de rotação e leva esse movimento até a roda. As aulas seguem essa cadeia, e cada uma pode ser vista sozinha.</p>
+    <div class="chain">
+      <div class="step arrow"><b>1. Combustível e ar</b><span>Mistura certa, injeção e sensores.</span><br><a href="04-alimentacao-e-ignicao.html">Aula 4 →</a></div>
+      <div class="step arrow"><b>2. Queima</b><span>Compressão e centelha no momento exato.</span><br><a href="02-ciclo-4-tempos.html">Aula 2 →</a></div>
+      <div class="step arrow"><b>3. Pistão e biela</b><span>A pressão empurra o pistão; a biela gira o virabrequim.</span><br><a href="01-cilindro-e-pistao.html">Aula 1 →</a></div>
+      <div class="step arrow"><b>4. Respiração</b><span>Válvulas e comando abrem e fecham.</span><br><a href="03-valvulas-e-comando.html">Aula 3 →</a></div>
+      <div class="step arrow"><b>5. Proteção</b><span>Óleo lubrifica; o líquido tira o calor.</span><br><a href="05-lubrificacao.html">Aulas 5 e 6 →</a></div>
+      <div class="step arrow"><b>6. Embreagem e câmbio</b><span>Liga, desliga e escolhe a relação.</span><br><a href="07-embreagem-e-cambio.html">Aula 7 →</a></div>
+      <div class="step"><b>7. Corrente e roda</b><span>A relação final entrega a força ao chão.</span><br><a href="08-transmissao-final.html">Aula 8 →</a></div>
+    </div>
+
+    <h2>As aulas</h2>
+    <div class="mod">Módulo 1 · O motor por dentro</div>
+    <div class="grid">
+      <a class="lesson" href="01-cilindro-e-pistao.html"><small>Aula 1</small><h3>Cilindro e pistão</h3><p>Diâmetro, curso, cilindrada e taxa de compressão, com medidas editáveis e 12 modelos prontos.</p></a>
+      <a class="lesson" href="02-ciclo-4-tempos.html"><small>Aula 2</small><h3>O ciclo de 4 tempos</h3><p>Admissão, compressão, explosão e escape nos 720°, com diagrama pressão × volume.</p></a>
+      <a class="lesson" href="03-valvulas-e-comando.html"><small>Aula 3</small><h3>Válvulas e comando</h3><p>Molas, balancins, cames, cruzamento e folga de válvula.</p></a>
+      <a class="lesson" href="04-alimentacao-e-ignicao.html"><small>Aula 4</small><h3>Alimentação e ignição</h3><p>ECU, sensores, injetor, malha fechada com sonda lambda e avanço da faísca.</p></a>
+    </div>
+    <div class="mod">Módulo 2 · Sustentar o motor</div>
+    <div class="grid">
+      <a class="lesson" href="05-lubrificacao.html"><small>Aula 5</small><h3>Lubrificação</h3><p>Cárter, bomba, filtro, válvula de alívio, galerias e a luz de pressão.</p></a>
+      <a class="lesson" href="06-arrefecimento.html"><small>Aula 6</small><h3>Arrefecimento</h3><p>Circuito do líquido, termostato, radiador, ventoinha e superaquecimento.</p></a>
+    </div>
+    <div class="mod">Módulo 3 · Da explosão à roda</div>
+    <div class="grid">
+      <a class="lesson" href="07-embreagem-e-cambio.html"><small>Aula 7</small><h3>Embreagem e câmbio</h3><p>Discos, mola, 6 marchas e a embreagem deslizante.</p></a>
+      <a class="lesson" href="08-transmissao-final.html"><small>Aula 8</small><h3>Transmissão final</h3><p>Pinhão, corrente e coroa; efeito da relação na força e na velocidade.</p></a>
+    </div>
+    <div class="mod">Módulo 4 · Personalidade do motor</div>
+    <div class="grid">
+      <a class="lesson" href="09-configuracoes-de-cilindros.html"><small>Aula 9</small><h3>Configurações de cilindros</h3><p>Mono, dois cilindros, V, boxer, três e quatro: ordem das explosões e som.</p></a>
+      <a class="lesson" href="11-dois-e-quatro-tempos.html"><small>Aula 11</small><h3>2 tempos × 4 tempos</h3><p>Dois motores lado a lado: válvulas contra janelas, lavagem, óleo misturado e curvas de torque.</p></a>
+      <a class="lesson" href="10-potencia-e-torque.html"><small>Aula 10</small><h3>Potência e torque</h3><p>Curvas, forças na roda, aceleração e velocidade máxima estimadas.</p></a>
+    </div>
+    <p class="lead" style="margin-top:28px">Dados com a etiqueta "manual" vêm do manual da NS200 desta pasta; o restante, como relações de câmbio, pressões e curvas, são estimativas didáticas indicadas em cada aula.</p>
+  </div>
+</body>
+</html>

@@ -61,3 +61,39 @@ vibração ou inclinação da moto nas curvas.
 ## Desenvolvimento
 
 `.claude/launch.json` serve a pasta em `http://localhost:8765` (`python3 -m http.server 8765`).
+
+## Aulas do motor (protótipo)
+
+Lições interativas de como funciona o motor de uma moto, com cena 3D em corte, peças numeradas, esquemas
+e teste rápido. Com o servidor do projeto no ar, abra:
+
+- `http://localhost:8765/aulas/01-cilindro-e-pistao.html` — cilindro, pistão, anéis, biela, virabrequim, cilindrada e taxa de compressão
+- `http://localhost:8765/aulas/02-ciclo-4-tempos.html` — admissão, compressão, explosão e escape, com válvulas, vela, fluxo de gases,
+  linha do tempo de 720° e diagrama pressão × volume (curva teórica simplificada)
+
+- `http://localhost:8765/aulas/03-valvulas-e-comando.html` — válvulas, molas, balancins e comando (SOHC, 4 válvulas na NS200), razão 2:1 do comando, tempos reais de válvula
+  (abre antes / fecha depois, cruzamento), diagrama de distribuição e folga de válvula (0,05 mm adm. / 0,08 mm esc., do manual)
+
+- `http://localhost:8765/aulas/04-alimentacao-e-ignicao.html` — ECU, sensores (TPS, TMAP, CTS, virabrequim, lambda, queda) e atuadores, caminho do ar e do combustível,
+  pulso do injetor, malha fechada com sonda lambda, ignição com avanço e 3 velas, proteções (corte a 10.500 rpm)
+
+- `http://localhost:8765/aulas/05-lubrificacao.html` — cárter, bomba, filtro, válvula de alívio, galerias, viscosidade 20W50 e luz de pressão
+- `http://localhost:8765/aulas/06-arrefecimento.html` — circuito do líquido, termostato, radiador, ventoinha (98/92 °C), luz (110 °C) e corte da ECU (120 °C), com simulação térmica acelerada
+- `http://localhost:8765/aulas/07-embreagem-e-cambio.html` — discos, mola, manete, câmbio de 6 marchas, velocidades de redução do manual e embreagem deslizante
+- `http://localhost:8765/aulas/08-transmissao-final.html` — pinhão, corrente e coroa em escala, relação final, força × velocidade e cuidados com a corrente
+- `http://localhost:8765/aulas/09-configuracoes-de-cilindros.html` — 9 configurações (mono, 2 cil. 360/270/180°, V90, boxer, 3 e 4 em linha), ordem das explosões e som simples
+- `http://localhost:8765/aulas/10-potencia-e-torque.html` — curvas de torque e potência ancoradas nos dados do manual, força na roda, 0–100 km/h e velocidade máxima estimadas
+- `http://localhost:8765/aulas/11-dois-e-quatro-tempos.html` — motor 4 tempos (válvulas) e 2 tempos (janelas, cárter selado) lado a lado no mesmo virabrequim, com fluxo de gases e curvas de torque estimadas
+- `http://localhost:8765/aulas/index.html` — visão geral e índice das aulas
+
+Recursos comuns (`aulas/comum.js` e `aulas/aula.css`):
+
+- **Medidas editáveis**: diâmetro, curso, comprimento da biela e taxa de compressão. Cena, textos, gráficos e teste se recalculam;
+  a escolha fica salva no navegador e vale para todas as aulas.
+- **Modelos prontos** (Bajaj, Honda, Yamaha): cada um traz uma etiqueta de confiança — *manual* (NS200, do manual desta pasta),
+  *ficha* (fichas técnicas públicas) ou *conferir* (valores de catálogo ainda não verificados). Confirme no manual da sua moto.
+- O comprimento da biela é **estimado** (2 × curso; 110 mm na NS200), porque as fichas públicas quase nunca o informam.
+- A aula 2 usa tempos de válvula ideais (abrem e fecham nos pontos mortos) e centelha 15° antes do PMS; pressões são teóricas.
+- A aula 3 mostra uma válvula de admissão e uma de escape (a NS200 tem 4); os tempos de válvula e o levantamento **não constam no manual** e são estimativas editáveis.
+- A aula 4 usa dados do manual só nas peças (TPS 0,49–4,48 V, injetor 12 Ω, bomba 3,5 bar, velas 0,8–0,9 mm, limites de rotação); **vazão do injetor, tempo morto, dwell, mapa de injeção e curva de avanço são estimativas** editáveis (só a vazão, o tempo morto, o dwell e o fim da injeção).
+- As aulas 5 a 10 usam a estrutura `aulas/lesson.js` (cena SVG, etapas, leituras, gráficos e teste). Nelas, só são do manual: óleo 20W50 JASO MA e 1.200 ml, arrefecimento e limites de temperatura, folgas e limites da embreagem, velocidades de redução, torque e potência de catálogo, limitador e aviso de rotação. **São estimativas** (e indicadas na tela): pressão do óleo e da bomba, abertura do termostato e capacidade térmica, relações primária, de cada marcha e final (14/45), raio do pneu, curva de torque entre os pontos conhecidos, arrasto e peso do piloto.
