@@ -9,6 +9,7 @@
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, mod } from './lesson.js';
+import { MotorSom, modeloDeCilindros } from './motor-som.js';
 
 const CFG = {
   mono: { name: 'Monocilíndrico (como a NS200)', n: 1, cyl: [{ off: 0, bank: 0, x: 380 }], ex: 'Bajaj NS200, Honda CG 160 e a maioria das motos pequenas e de trilha.', note: 'Uma explosão a cada duas voltas. O motor é simples, leve e tem muito torque em baixa, mas pulsa e vibra mais.' },
@@ -31,37 +32,17 @@ function model(S) {
   const t = Array.from({ length: 721 }, (_, a) => c.cyl.reduce((s, y) => { const p = mod(a - y.off, 720); return s + (p < 180 ? Math.sin(Math.PI * p / 180) : 0); }, 0));
   const avg = t.reduce((a, b) => a + b, 0) / t.length, mx = Math.max(...t), mn = Math.min(...t);
   const VD = S.E && S.E.VD ? S.E.VD : 199.5;
-  return { c, offs, iv, regular, t, avg, mx, mn, irr: avg ? (mx - mn) / avg : 0, disp: VD * c.n, hz: c.n * S.rpm / 120, VD };
-}
-
-let ctx = null, buf = null;
-function playReal(S, M) {
-  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
-  if (!ctx) ctx = new AC();
-  if (ctx.state === 'suspended') ctx.resume();
-  if (!buf) {
-    const n = Math.floor(ctx.sampleRate * 0.05); buf = ctx.createBuffer(1, n, ctx.sampleRate); const d = buf.getChannelData(0);
-    for (let i = 0; i < n; i++) { const t = i / ctx.sampleRate; d[i] = (Math.sin(2 * Math.PI * 95 * t) * Math.exp(-t * 60) + 0.5 * (Math.random() * 2 - 1) * Math.exp(-t * 110)) * 0.9; }
-  }
-  const cyc = 120 / S.rpm, t0 = ctx.currentTime + 0.05, dur = 2.5;
-  const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; const g = ctx.createGain(); g.gain.value = 0.55; lp.connect(g); g.connect(ctx.destination);
-  for (let k = 0; k * cyc < dur; k++) for (const y of M.c.cyl) {
-    const tt = t0 + k * cyc + y.off / 720 * cyc; if (tt > t0 + dur) continue;
-    const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = 0.85 + 0.2 * (y.x - 380) / 300;
-    if (ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = clamp(y.bank / 90 + (y.x - 380) / 400, -1, 1); src.connect(p); p.connect(lp); } else src.connect(lp);
-    src.start(tt);
-  }
-  return true;
+  return { c, offs, iv, regular, t, avg, mx, mn, irr: avg ? (mx - mn) / avg : 0, disp: VD * c.n, hz: c.n * (S.rpmVivo || S.rpm) / 120, VD };
 }
 
 let built = '';
-mountLesson({
+let som = null;
+const LIC = mountLesson({
   num: 9, title: 'Configurações de cilindros', prev: '08-transmissao-final.html', next: '10-potencia-e-torque.html', engine: true,
   aria: 'Pistões, bielas e virabrequim de diferentes configurações de motor, com a ordem das explosões',
   state: { c: 0 },
-  inputs: [{ id: 'rpm', label: 'Rotação (para o som)', min: 800, max: 11000, step: 50, val: 3000, unit: 'rpm' }],
+  inputs: [{ id: 'rpm', label: 'Acelerador (rotação alvo)', min: 1300, max: 10500, step: 50, val: 1500, unit: 'rpm' }],
   selects: [{ id: 'cfg', label: 'Configuração', options: OPTS }],
-  buttons: [{ label: '🔊 Ouvir 2,5 s', run: (S) => { const M = model(S); S.msg = playReal(S, M) ? '' : 'Sem áudio neste navegador.'; } }],
   presets: [{ label: 'Mono', set: { cfg: 'mono' } }, { label: 'V-twin', set: { cfg: 'v90' } }, { label: 'Triple', set: { cfg: 'tri' } }, { label: '4 em linha', set: { cfg: 'i4' } }],
   scene: () => `<g id="cyls"></g><text class="t2" id="vN" x="40" y="40">—</text><text class="t3" id="vS" x="40" y="58"></text>`,
   focus: [['cyls'], ['cyls'], ['cyls'], ['cyls'], ['cyls'], null],
@@ -117,9 +98,10 @@ mountLesson({
       <p>Irregularidade do torque agora: <code>${fmt(M.irr, 1)}</code> (menor = mais suave).</p>
       <p class="try">Experimente: compare "Mono" e "4 em linha" na irregularidade.</p>` },
     { title: 'Ouça a diferença', text: (S, M) => `
-      <p>O som de uma moto é, em boa parte, a sequência das explosões. Use o botão <b>🔊 Ouvir</b> para tocar 2,5 segundos na rotação escolhida (${S.rpm} rpm): ${fmt(M.hz, 0)} explosões por segundo nesta configuração.</p>
-      <p>O som aqui é uma simulação simples, só para perceber o <b>ritmo</b> (regular ou irregular); não é o som real do escape.</p>
-      <p class="try">Experimente: ouça o mono e o crossplane a 3.000 rpm e compare o ritmo.</p>` }
+      <p>O som de uma moto é, em boa parte, a sequência das explosões passando pelo escape. Ligue o <b>🔊 Som</b> e acelere: segure <b>▲ Acelerar</b> (ou a tecla <b>↑</b>) para subir a rotação e <b>▼ Soltar</b> (ou <b>↓</b>) para descer, como a manopla de uma moto. A rotação real acompanha com um pouco de atraso, por causa da inércia do motor.</p>
+      <p>Agora: <b>${fmt(S.rpmVivo || S.rpm, 0)} rpm</b>, com <b>${fmt(M.hz, 0)} explosões por segundo</b> nesta configuração. Troque de configuração com o som ligado e ouça o ritmo mudar.</p>
+      <p>O som é calculado em tempo real por um modelo simplificado (pulsos de pressão que correm por um tubo de escape e um silencioso). Não é a gravação de nenhuma moto, mas reproduz bem a diferença de ritmo e de timbre entre as configurações.</p>
+      <p class="try">Experimente: compare o mono e o 4 em linha na marcha lenta (1.500 rpm) e perto de 9.000 rpm.</p>` }
   ],
   quiz: { questions: [
     { q: "Qual a principal característica do motor monocilíndrico de 4 tempos?", opts: [["Uma explosão a cada duas voltas do virabrequim, com torque pulsante",1],["Uma explosão por volta, bem regular",0],["Duas explosões por volta",0]],
@@ -132,8 +114,9 @@ mountLesson({
       why: "Quanto menor, mais suave: o quatro em linha tem valor bem menor que o monocilíndrico." }
   ] },
   notes: '<b>Do manual:</b> a NS200 é monocilíndrica de 4 tempos (72 × 49 mm, 199,5 cc).<br><b>Observação:</b> os ângulos de virabrequim e as ordens de ignição das outras configurações são os valores gerais de cada arranjo, simplificados; os exemplos de motos são ilustrativos. O som é uma síntese simples. A cilindrada total multiplica a de um cilindro da moto aberta no cartão "Motor".',
-  frame: (S, M, dts, svg, $) => {
-    S.c = mod(S.c + dts * 120, 720);
+  frame: (S, M, dts, svg, $, dt) => {
+    // velocidade real: o virabrequim gira rpm × 6 graus por segundo (ignora a velocidade da animação)
+    S.c = mod(S.c + (S.real ? (S.playing ? dt : 0) * (S.rpmVivo || S.rpm) * 6 : dts * (60 + (S.rpmVivo || S.rpm) / 40)), 720);
     if (built !== S.cfg) {
       built = S.cfg;
       $('cyls').innerHTML = M.c.cyl.map((y, i) => `<g data-part="cyls" id="cy${i}" transform="translate(${y.x} ${CYY}) rotate(${y.bank})">
@@ -153,9 +136,62 @@ mountLesson({
       const fire = a >= 360 && a < 392; $('hd' + i).setAttribute('fill', fire ? '#fb923c' : '#1b2740');
     });
     const fm = $('fm'); if (fm) { const x0 = 28, x1 = 312; fm.setAttribute('x1', x0 + S.c / 720 * (x1 - x0)); fm.setAttribute('x2', x0 + S.c / 720 * (x1 - x0)); }
-    return false;
+    return !!(som && som.ligado);
   }
 });
+// ---- Som em tempo real e acelerador ----
+som = new MotorSom();
+LIC.$('controls').insertAdjacentHTML('beforeend', `
+  <button id="somBtn" aria-pressed="false">🔇 Som desligado</button>
+  <button id="real" aria-pressed="false" aria-label="Velocidade real da animação" title="A animação gira na rotação real do motor (a 1.500 rpm são 25 voltas por segundo, então o olho vê um efeito estroboscópico)">⏱ Velocidade real</button>
+  <span class="seg" role="group" aria-label="Acelerador">
+    <button id="acel" aria-label="Acelerar (segure)" title="Segure para acelerar (tecla ↑)">▲ Acelerar</button>
+    <button id="solta" aria-label="Soltar o acelerador (segure)" title="Segure para reduzir (tecla ↓)">▼ Soltar</button>
+    <button id="marcha">Marcha lenta</button></span>
+  <label class="chk">Volume <input type="range" id="vol" min="0" max="100" value="50" aria-label="Volume" style="width:90px"/></label>
+  <b id="tacho" aria-live="off" style="font-variant-numeric:tabular-nums;min-width:84px">1.500 rpm</b>
+  <span id="somMsg" style="color:var(--bad);font-size:12.5px"></span>`);
+const IDLE = 1300, LIM = 10500;
+let hold = 0, rpmV = LIC.S.rpm, ultimoCfg = '', tPaint = 0, ult = performance.now();
+LIC.S.rpmVivo = rpmV;
+const $c = id => document.getElementById(id);
+function ligaBtn(id, dir) {
+  const b = $c(id);
+  b.addEventListener('pointerdown', e => { e.preventDefault(); hold = dir; b.classList.add('on'); b.setPointerCapture?.(e.pointerId); });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(ev => b.addEventListener(ev, () => { if (hold === dir) hold = 0; b.classList.remove('on'); }));
+}
+ligaBtn('acel', 1); ligaBtn('solta', -1);
+$c('real').addEventListener('click', e => { LIC.S.real = !LIC.S.real; e.currentTarget.setAttribute('aria-pressed', LIC.S.real); e.currentTarget.classList.toggle('on', LIC.S.real); });
+$c('marcha').addEventListener('click', () => { LIC.setInput('rpm', 1500); LIC.paint(false); });
+addEventListener('keydown', e => {
+  if (/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName) && document.activeElement.type !== 'range') return;
+  if (e.key === 'ArrowUp') { hold = 1; $c('acel').classList.add('on'); e.preventDefault(); }
+  else if (e.key === 'ArrowDown') { hold = -1; $c('solta').classList.add('on'); e.preventDefault(); }
+});
+addEventListener('keyup', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { hold = 0; $c('acel').classList.remove('on'); $c('solta').classList.remove('on'); } });
+$c('vol').addEventListener('input', e => som.setVolume(e.target.value / 100));
+$c('somBtn').addEventListener('click', async () => {
+  const b = $c('somBtn');
+  if (som.ligado) { som.desligar(); }
+  else { som.configurar(modeloDeCilindros(CFG[LIC.S.cfg].cyl, { ccPorCilindro: 199.5 })); ultimoCfg = LIC.S.cfg; await som.ligar(); som.setVolume($c('vol').value / 100); }
+  b.setAttribute('aria-pressed', som.ligado); b.textContent = som.ligado ? '🔊 Som ligado' : '🔇 Som desligado'; b.classList.toggle('on', som.ligado);
+  $c('somMsg').textContent = som.erro;
+});
+function laco(now) {
+  const dt = Math.min(0.05, (now - ult) / 1000); ult = now;
+  if (hold) { LIC.setInput('rpm', clamp(LIC.S.rpm + hold * 3500 * dt, IDLE, LIM)); }
+  const alvo = LIC.S.rpm, tau = alvo > rpmV ? 0.22 : 0.45;
+  rpmV += (alvo - rpmV) * (1 - Math.exp(-dt / tau));
+  LIC.S.rpmVivo = rpmV;
+  $c('tacho').textContent = fmt(Math.round(rpmV / 10) * 10, 0) + ' rpm';
+  if (som.ligado) {
+    if (ultimoCfg !== LIC.S.cfg) { ultimoCfg = LIC.S.cfg; som.configurar(modeloDeCilindros(CFG[LIC.S.cfg].cyl, { ccPorCilindro: 199.5 })); }
+    som.rotacao(rpmV, hold > 0 ? 0.95 : hold < 0 || alvo < rpmV - 50 ? 0.12 : 0.55);
+  }
+  if (hold && now - tPaint > 120) { tPaint = now; LIC.paint(false); }
+  requestAnimationFrame(laco);
+}
+requestAnimationFrame(laco);
 </script>
 </body>
 </html>

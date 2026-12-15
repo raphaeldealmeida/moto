@@ -81,7 +81,7 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 | 6 | [Arrefecimento](aulas/06-arrefecimento.html) | Circuito do líquido, termostato, radiador, ventoinha (98/92 °C), luz (110 °C) e corte da ECU (120 °C), com simulação térmica acelerada |
 | 7 | [Embreagem e câmbio](aulas/07-embreagem-e-cambio.html) | Discos, mola, manete, 6 marchas, velocidades de redução do manual e embreagem deslizante |
 | 8 | [Transmissão final](aulas/08-transmissao-final.html) | Pinhão, corrente e coroa em escala, relação final, força × velocidade e cuidados com a corrente |
-| 9 | [Configurações de cilindros](aulas/09-configuracoes-de-cilindros.html) | 9 arranjos (mono, 2 cilindros a 360/270/180°, V90, boxer, 3 e 4 em linha), ordem das explosões e som simples |
+| 9 | [Configurações de cilindros](aulas/09-configuracoes-de-cilindros.html) | 9 arranjos (mono, 2 cilindros a 360/270/180°, V90, boxer, 3 e 4 em linha), ordem das explosões e som de motor em tempo real (liga/desliga, acelerador com inércia, volume e animação em velocidade real), baseado em modelo físico de pulsos e escape |
 | 10 | [Potência e torque](aulas/10-potencia-e-torque.html) | Curvas de torque e potência ancoradas no manual, força na roda, 0–100 km/h e velocidade máxima estimadas |
 | 11 | [2 tempos × 4 tempos](aulas/11-dois-e-quatro-tempos.html) | Motor com válvulas e motor com janelas e cárter selado lado a lado, fluxo de gases e curvas de torque estimadas |
 | 12 | [Diagnóstico com códigos de falha](aulas/12-diagnostico.html) | Tabela de códigos de falha da ECU da NS200 FI (P0301, P0217, P0335…), filtro, causa, sintomas, o que verificar e 6 casos |
@@ -120,6 +120,6 @@ Do manual de serviço (versão carburada e ABS): relação primária 3,273 e das
 - Aula 4: vazão e tempo morto do injetor, dwell, fim da injeção, mapa de injeção e correção de avanço por carga (a curva por rotação é do manual).
 - Aulas 5 e 6: vazão da bomba, pressão do alívio, divisão do fluxo e capacidade térmica (pressão em marcha lenta e termostato são do manual).
 - Aula 10: forma da curva de torque entre os pontos conhecidos, arrasto e peso do piloto.
-- Aula 9: exemplos de motos e ordens de ignição simplificados; som sintetizado.
+- Aula 9: exemplos de motos e ordens de ignição simplificados; o som é um modelo simplificado (inspirado no CrankLab), não a gravação de uma moto, e o timbre do escape é aproximado.
 - Aula 10: forma da curva entre os pontos conhecidos, arrasto, peso do piloto e eficiência da transmissão.
 - Aula 11: ângulos das janelas do 2 tempos, curvas de torque e perda de combustível na lavagem.
