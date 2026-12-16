@@ -64,9 +64,9 @@ vibração ou inclinação da moto nas curvas.
 
 ## Aulas do motor
 
-Onze lições interativas sobre como funciona o motor de uma moto (a Dominar NS200 é o exemplo), no estilo do Learn ESP32:
+Dezesseis lições interativas sobre como funciona o motor de uma moto (a Dominar NS200 é o exemplo), no estilo do Learn ESP32:
 cena animada, etapas numeradas, peças clicáveis, leituras ao vivo, gráficos e um teste rápido de 4 perguntas no fim (alternativas embaralhadas; a melhor nota fica salva e aparece no índice). Não precisam de build.
-As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro.
+Todas abrem num desenho técnico em SVG (tema creme ou escuro). As aulas 1 a 3 também têm uma vista 3D em Three.js no botão **3D** (CDN, precisa de internet).
 
 **Como abrir:** com o servidor do projeto no ar, clique em **📚 Aulas do motor** no cabeçalho do simulador, ou abra
 `http://localhost:8765/aulas/index.html` (visão geral "da gasolina à roda" e lista das aulas).
@@ -88,19 +88,21 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 | 13 | [Sistema elétrico](aulas/13-sistema-eletrico.html) | Alternador (14,5 A a 8.000 rpm), regulador (14,4 V), bateria selada 12 V 8 Ah, motor de partida e trava, fusível de 20 A, balanço de carga; corrente e queda de tensão na partida são estimativas. |
 | 14 | [Escape](aulas/14-escape.html) | Onda de pressão e comprimento do coletor, silenciador e contrapressão, sonda lambda, catalisador (só quente) e índices de CO, HC e NOx; as curvas são estimativas. |
 | 15 | [Freios e ABS](aulas/15-freios-e-abs.html) | Hidráulica, discos de 300/230 mm, pastilhas (9,35 mm, limite ~4,5 mm), DOT 3/4, ciclo do ABS e distância de parada; atrito e pressões são estimativas. |
-| 16 | [Suspensão e geometria](aulas/16-suspensao.html) | Garfo invertido Ø33 mm e monoamortecedor com Nitrox: sag, pré-carga, amortecimento, resposta a uma lomba, mergulho na frenagem e trail; molas, amortecimento e geometria são estimativas. |
+| 16 | [Suspensão e geometria](aulas/16-suspensao.html) | Garfo invertido Ø33 mm e monoamortecedor com Nitrox: sag, pré-carga, amortecimento, resposta a uma lomba (chega primeiro na roda da frente e, entre-eixos ÷ velocidade depois, na de trás; a moto arfa e o pneu pode ficar sem carga, inclusive freando antes da lomba), mergulho na frenagem e trail; molas, amortecimento e geometria são estimativas. |
 
 ### Estrutura
 
 - `aulas/comum.js`: medidas do motor (diâmetro, curso, biela, taxa de compressão), 12 modelos prontos e o cartão "Motor" (aulas 1 a 3, 9 a 11).
-- `aulas/lesson.js`: montagem comum das aulas 5 a 11 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
+- `aulas/lesson.js`: montagem comum das aulas 5 a 11 e 13 a 16 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
 - `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula e o quadro recolhível "Como o cálculo funciona" (fórmulas e origem de cada número).
 - `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
 - `aulas/tema.js`: tema **creme** (padrão, fundo de prancha) ou **escuro**, no botão do cabeçalho; a escolha fica salva no navegador.
 - `aulas/desenho.js`: kit de desenho técnico para os esquemas SVG (traço de nanquim, gradientes de aço, alumínio, ferro, latão e cerâmica, hachura de corte, água e óleo, molas, parafusos, cotas e rótulos numerados com linha-guia).
 - `aulas/corte-motor.js`: corte técnico animado do motor (cabeçote com comando e balancins, válvulas, vela, injetor, borboleta, pistão com anéis, biela, virabrequim, cárter, cotas de curso e diâmetro). É a vista padrão da aula 2; a cena 3D continua no botão **3D**.
-- `tests/capturar.mjs`: captura de tela de uma aula (`node tests/capturar.mjs aulas/02-ciclo-4-tempos.html foto.png --tema escuro --largura 375`).
+- `aulas/corte-cilindro.js`: corte técnico animado da aula 1 (cabeçote, cilindro com camisa e água, pistão com canaletas, anéis, pino, biela e virabrequim com contrapeso), volume em cc e cotas de diâmetro e curso, mais o **Detalhe B** ampliado dos anéis.
+- `aulas/corte-valvulas.js`: corte técnico animado do cabeçote da aula 3 (comando com perfil dos cames tirado dos tempos de válvula, balancins com a razão da aula, molas e válvulas com levantamento em mm), com o **Detalhe A** da folga de válvula e o **Detalhe B** da corrente 2 : 1.
+- `tests/capturar.mjs`: captura de tela de uma aula (`node tests/capturar.mjs aulas/02-ciclo-4-tempos.html foto.png --tema escuro --largura 375`; `--seletor "#stage"` recorta um elemento e `--js "..."` roda um script antes, por exemplo para trocar de etapa).
 
 ### Recursos comuns
 
@@ -117,7 +119,7 @@ As aulas 1 a 3 usam Three.js (CDN, precisa de internet); as demais são SVG puro
 
 ### Testes automáticos
 
-`node tests/verificar.mjs` abre cada aula, o índice e o glossário num Chrome/Chromium sem janela (Node 22+, sem instalar nada) e confere: erros de console, texto de cada etapa e de cada peça, o teste rápido até a pontuação, valores `NaN`/`undefined` na tela, links quebrados rolagem lateral em tela de celular (375 px) e **valores-chave**: 18,6 N·m a 8.000 rpm e 24 cv a 9.750 rpm (aula 10), 0,6–1,0 bar de óleo a 1.500 rpm e 50 °C (aula 5), relações 2,86:1 e 8,57:1 (aula 8), tempos de válvula da NS200 (aula 3), explosões por segundo (aula 9) e outros. Para adicionar um caso, edite a lista `CASOS` em `tests/verificar.mjs`. Use `--chrome /caminho` se o navegador não for achado.
+`node tests/verificar.mjs` abre cada aula, o índice e o glossário num Chrome/Chromium sem janela (Node 22+, sem instalar nada) e confere: erros de console, texto de cada etapa e de cada peça, o teste rápido até a pontuação, valores `NaN`/`undefined` na tela, links quebrados, rolagem lateral em tela de celular (375 px) e **valores-chave**: 18,6 N·m a 8.000 rpm e 24 cv a 9.750 rpm (aula 10), 0,6–1,0 bar de óleo a 1.500 rpm e 50 °C (aula 5), relações 2,86:1 e 8,57:1 (aula 8), tempos de válvula da NS200 (aula 3), explosões por segundo (aula 9) e outros. Para adicionar um caso, edite a lista `CASOS` em `tests/verificar.mjs`. Use `--chrome /caminho` se o navegador não for achado e `--so 03,16` para rodar só as aulas listadas (pula índice, glossário e simulador).
 
 ### O que é do manual e o que é estimativa
 
