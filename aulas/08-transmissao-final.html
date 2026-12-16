@@ -171,8 +171,8 @@ mountLesson({
   focus: [['front', 'chain', 'rear', 'wheel'], ['front', 'rear'], ['front', 'rear'], ['front', 'rear', 'wheel'], ['chain', 'front', 'rear']],
   parts: {
     front: { name: 'Pinhão (engrenagem pequena)', desc: (S) => `Fica na ponta do eixo secundário do câmbio. Aqui tem ${S.front} dentes. Dá voltas rápidas e puxa a corrente. Trocar o pinhão por um com um dente a mais deixa a moto "mais longa" (maior velocidade, menos retomada).` },
-    rear: { name: 'Coroa (engrenagem grande)', desc: (S) => `Presa à roda traseira. Aqui tem ${S.rear} dentes. Gira devagar e com muita força. Os parafusos/porcas da coroa levam 3,5–3,8 kgf·m (manual). Dente "bicudo" ou gasto pede troca do conjunto: pinhão, corrente e coroa se gastam juntos.` },
-    chain: { name: 'Corrente com O-ring', desc: 'Cada elo tem anéis de borracha que prendem a graxa interna. A lubrificação do manual: a cada 500 km com spray próprio para corrente (bico a 5–10 cm atrás da coroa, girando a roda para trás), e limpeza com óleo SAE 90 ou limpador recomendado a cada 2.500–3.000 km. Nunca use solvente que ataque os anéis.' },
+    rear: { name: 'Coroa (engrenagem grande)', desc: (S) => `Presa à roda traseira. Aqui tem ${S.rear} dentes. Gira devagar e com muita força. As porcas da coroa levam 3,5–3,8 kgf·m (Training Notes, Anexo C) ou 3,2–3,8 kgf·m (manual de serviço 2014, Anexo D). Dente "bicudo" ou gasto pede troca do conjunto: pinhão, corrente e coroa se gastam juntos.` },
+    chain: { name: 'Corrente com O-ring', desc: 'Cada elo tem anéis de borracha que prendem a graxa interna. A lubrificação do manual: a cada 500 km com spray próprio para corrente (bico a 5–10 cm atrás da coroa, motor desligado e girando a roda para trás com a mão), e limpeza com óleo SAE 90 ou limpador recomendado a cada 2.500–3.000 km. Nunca use solvente que ataque os anéis.' },
     wheel: { name: 'Eixo da roda traseira', desc: 'O movimento da coroa passa direto à roda. O tamanho do pneu entra na conta da velocidade: um pneu de raio maior roda mais distância por volta.' },
     gbx: { name: 'Eixo de saída do câmbio', desc: 'É a mesma ponta que vimos na aula 7: o que sai do câmbio já está reduzido pelas relações primária e da marcha.' }
   },
@@ -219,21 +219,22 @@ mountLesson({
       <p class="try">Experimente: mude os dentes e veja o desenho e a corrente se ajustarem.</p>` },
     { title: 'A relação final', text: (S, M) => `
       <p>Relação final = <b>dentes da coroa ÷ dentes do pinhão</b> = ${S.rear} ÷ ${S.front} = <code>${fmt(M.fin, 2)}:1</code>. Isso significa que o pinhão dá ${fmt(M.fin, 2)} voltas para cada volta da roda.</p>
-      <p>Multiplicando por todas as relações antes dela: primária (${PRIMARY.toString().replace('.', ',')}:1, do manual de serviço), marcha (${S.gear}ª: ${fmt(GEARS[S.gear - 1], 2)}:1) e final, dá a <b>relação total</b>: <code>${fmt(M.tot, 1)}:1</code>. A cada ${fmt(M.tot, 1)} voltas do motor, a roda dá uma.</p>
+      <p>Multiplicando por todas as relações antes dela: primária (${PRIMARY.toString().replace('.', ',')}:1, do manual de serviço), marcha (${S.gear}ª: ${fmt(GEARS[S.gear - 1], 2)}:1) e final, dá a <b>relação total</b>: <code>${fmt(M.tot, 1)}:1</code>. A cada ${fmt(M.tot, 1)} voltas do motor, a roda dá uma. Com o 40/14 original em 6ª dá 8,57:1, o mesmo valor que o manual de serviço da versão injetada (Anexo D) traz.</p>
       <p class="try">Experimente: com 6.000 rpm em 6ª a roda gira ${fmt(6000 / totalRatio(6, dOf(S)), 0)} rpm.</p>` },
     { title: 'Curta ou longa', text: (S, M) => `
       <p>Mais dentes na coroa (ou menos no pinhão) = relação <b>mais curta</b>: a moto arranca e retoma melhor, mas a velocidade máxima na marcha cai e o motor gira mais alto na estrada. Menos dentes na coroa = relação <b>mais longa</b>: o inverso.</p>
-      <p>Com a relação atual (${S.front}/${S.rear}), a 6ª no limitador chega a <code>${fmt(M.v6, 0)} km/h</code> (a original chegaria a ${fmt(speedKmh(10500, 6, DRIVE_DEF), 0)} km/h).</p>
-      <p>Na prática, a velocidade final real é limitada pela resistência do ar antes do limitador; este simulador não calcula isso.</p>
-      <p class="try">Experimente: use "Curta (14/50)" e "Longa (15/42)" e compare as barras do gráfico.</p>` },
+      <p>Com a relação atual (${S.front}/${S.rear}), a 6ª no limitador daria <code>${fmt(M.v6, 0)} km/h</code> (a original daria ${fmt(speedKmh(10500, 6, DRIVE_DEF), 0)} km/h).</p>
+      <p>Esses são valores <b>teóricos</b>: só a conta das relações e do raio nominal do pneu, sem resistência do ar, subida ou vento. A moto real não chega a essa velocidade em 6ª, porque o arrasto aerodinâmico cresce com o quadrado da velocidade e a potência acaba antes do limitador; este simulador não calcula isso. O pneu também se deforma e cresce um pouco com a rotação, e o velocímetro costuma marcar a mais.</p>
+      <p class="try">Experimente: use "Curta (14/45)" e "Longa (15/40)" e compare as barras do gráfico.</p>` },
     { title: 'Força e velocidade', text: (S, M) => `
-      <p>A relação troca <b>velocidade por força</b>: o que se ganha de um lado se perde do outro. Agora, em ${S.gear}ª a ${S.rpm} rpm, a roda recebe <code>${fmt(M.tw, 0)} N·m</code> e empurra a moto com <code>${fmt(M.force, 0)} N</code>.</p>
+      <p>A relação troca <b>velocidade por força</b>: o que se ganha de um lado se perde do outro. Agora, em ${S.gear}ª a ${S.rpm} rpm, a roda recebe <code>${fmt(M.tw, 0)} N·m</code> e empurra a moto com <code>${fmt(M.force, 0)} N</code> (teórico: torque na roda ÷ raio do pneu, com 90% de eficiência estimada e sem descontar o ar).</p>
       <p>O gráfico mostra o "dente de serra" clássico: em cada marcha a força cai enquanto a velocidade sobe, e a troca para a seguinte recomeça de um patamar mais baixo.</p>
       <p class="try">Experimente: compare as curvas cinza (original) e coloridas ao trocar a coroa.</p>` },
     { title: 'Cuidados com a corrente', text: (S, M) => `
       <p>A corrente é peça de desgaste: gasta-se junto com o pinhão e a coroa, e deve ser trocada em conjunto.</p>
-      <p>Do manual: <b>lubrificar a cada 500 km</b> com spray de corrente (agitar até ouvir a esfera, bico a 5–10 cm atrás da coroa, borrifando no meio da corrente com a roda girando para trás); <b>limpar a cada 2.500–3.000 km</b> com óleo SAE 90 ou limpador recomendado; torque das porcas da coroa: 3,5–3,8 kgf·m.</p>
+      <p>Do manual: <b>lubrificar a cada 500 km</b> com spray de corrente (agitar até ouvir a esfera, bico a 5–10 cm atrás da coroa, borrifando no meio da corrente com a roda girando para trás); <b>limpar a cada 2.500–3.000 km</b> com óleo SAE 90 ou limpador recomendado; torque das porcas da coroa: <b>3,5–3,8 kgf·m</b> segundo as Training Notes da versão injetada (Anexo C) e <b>3,2–3,8 kgf·m</b> segundo o manual de serviço de 2014 (Anexo D). As fontes divergem; use o valor do manual da sua versão.</p>
       <p>Corrente seca faz barulho e gasta o conjunto; corrente frouxa pode sair do pinhão, e a muito esticada força os rolamentos.</p>
+      <p><b>Segurança:</b> lubrifique e confira a corrente sempre com o <b>motor desligado</b> e a moto no cavalete; para girar a roda, gire com a mão. Nunca ponha os dedos, pano ou escova perto do pinhão e da coroa com o motor ligado ou em marcha: a corrente puxa a mão para dentro dos dentes. Não deixe lubrificante cair no pneu nem no disco de freio.</p>
       <p class="try">Experimente: toque na corrente para ver as notas completas.</p>` }
   ],
   quiz: { questions: [
@@ -242,12 +243,12 @@ mountLesson({
     { q: "Pinhão de 14 dentes e coroa de 42. Enquanto o pinhão dá 9 voltas, quantas voltas dá a roda traseira?", opts: [["3 voltas",1],["9 voltas",0],["27 voltas",0]],
       why: "Cada volta do pinhão puxa 14 elos da corrente: 9 × 14 = 126 elos. A coroa tem 42 dentes, então gira 126 ÷ 42 = 3 voltas. É a relação final 42 ÷ 14 = 3:1." },
     { q: "Com que frequência o manual manda lubrificar a corrente?", opts: [["A cada 500 km",1],["A cada 5.000 km",0],["Só na revisão anual",0]],
-      why: "Com spray próprio para corrente com O-ring, borrifando atrás da coroa; a limpeza é a cada 2.500–3.000 km." },
-    { q: "Na mesma rotação, trocar o pinhão de 14 para 15 dentes deixa a moto...", opts: [["Mais longa: maior velocidade, menos retomada",1],["Mais curta: menor velocidade, mais retomada",0],["Igual, porque a coroa segue a mesma",0]],
-      why: "Menos redução final significa mais velocidade por rotação e menos força na roda." }
+      why: "Com spray próprio para corrente com O-ring, borrifando atrás da coroa, com o motor desligado e girando a roda com a mão; a limpeza é a cada 2.500–3.000 km." },
+    { q: "Motor a 6.000 rpm em 3ª (1,556), primária 3,273, corrente 40/14 e pneu com raio de 0,307 m. Qual a velocidade teórica?", opts: [["Cerca de 48 km/h",1],["Cerca de 81 km/h",0],["Cerca de 26 km/h",0]],
+      why: "Relação total = 3,273 × 1,556 × (40 ÷ 14) ≈ 14,6. A roda gira 6.000 ÷ 14,6 ≈ 412 rpm. Cada volta anda 2π × 0,307 ≈ 1,93 m: 412 × 1,93 × 60 ÷ 1.000 ≈ 48 km/h. É teórico: não desconta o ar nem a deformação do pneu (81 km/h seria em 6ª, 26 km/h em 1ª)." }
   ] },
   calib: { title: 'Pneu e conjunto (estimativa, editável)', fields: [{ id: 'wheelR', label: 'Raio do pneu traseiro (m)', min: 0.25, max: 0.4, step: 0.001, val: D0.wheelR }], onChange: () => {} },
-  notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m, 6 marchas.<br><b>Do manual de serviço:</b> relação primária 3,273, marchas 2,833 a 0,917 e relação final 40/14 na versão FI ABS (outras versões do mesmo modelo trazem 39/14 e 39/15; confira a da sua moto). Pneu traseiro 130/70-17 (raio de rolagem ≈ 0,307 m, calculado pela medida nominal).<br><b>Estimativas:</b> eficiência de 90%. O manual não informa o passo da corrente.',
+  notes: '<b>Do manual:</b> corrente com O-ring, lubrificar a cada 500 km, limpar a cada 2.500–3.000 km com SAE 90, torque das porcas da coroa 3,5–3,8 kgf·m (Training Notes, Anexo C) ou 3,2–3,8 kgf·m (manual de serviço 2014, Anexo D), 6 marchas.<br><b>Do manual de serviço:</b> relação primária 3,273, marchas 2,833 a 0,917 e relação final 40/14 e relação total de 8,57 em 6ª na versão FI ABS (outras versões do mesmo modelo trazem 39/14 e 39/15; confira a da sua moto). Pneu traseiro 130/70-17 (raio de rolagem ≈ 0,307 m, calculado pela medida nominal).<br><b>Estimativas:</b> eficiência de 90%. O manual não informa o passo da corrente.',
   after: (S) => saveDrive(dOf(S)),
   frame: (S, M, dts, svg, $) => {
     const k = `${S.front}-${S.rear}-${S.wheelR}`;

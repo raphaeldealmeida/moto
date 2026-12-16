@@ -9,14 +9,16 @@
 </head>
 <body>
 <script type="module">
-import { mountLesson, fmt, clamp, dotsMarkup, moveDots } from './lesson.js';
+import { mountLesson, fmt, clamp, dotsMarkup, moveDots, torqueNm, powerKw } from './lesson.js';
 import { corte, molaSvg, parafuso, parafusoLado } from './desenho.js';
 
 // ---- Modelo térmico (didático). Do manual: ventoinha liga 98 °C / desliga 92 °C; luz acende acima de 110 °C; P0217 desliga o motor a 120 °C.
 const T_OPEN = 88, T_FULL = 96, C_TH = 20;          // termostato (manual de serviço): começa a abrir em 86–90 °C e abre por completo em 94–98 °C; capacidade térmica (kJ/K) estimada
 const thermo = (T, S) => S.stuckC ? 0 : S.stuckO ? 1 : clamp((T - T_OPEN) / (T_FULL - T_OPEN), 0, 1);
-const pmech = S => 17.6 * (S.rpm / 9750) * Math.pow(S.thr / 100, 0.9) + 0.25 * (S.rpm / 1500);   // kW (estimado)
-const qIn = S => S.cut ? 0 : 0.8 * pmech(S) + 0.5;
+// potência no virabrequim: P = T·ω com a curva de torque da aula 10 (18,6 N·m a 8.000 rpm, 24 cv = 17,65 kW a 9.750 rpm), vezes a carga
+const pmech = S => S.cut ? 0 : powerKw(S.rpm, torqueNm(S.rpm)) * Math.pow(S.thr / 100, 0.9);   // kW
+const fric = S => S.cut ? 0 : 0.2 * (S.rpm / 1500);                                              // kW de atrito interno que vira calor (estimado)
+const qIn = S => S.cut ? 0 : 0.8 * pmech(S) + fric(S) + 0.5;                                     // calor no líquido (modelo estimado)
 function ua(S) { return 0.04 + 0.016 * Math.sqrt(S.speed) + (S.fanOn ? 0.10 : 0); }
 function model(S) {
   const phi = thermo(S.T, S);
@@ -218,7 +220,7 @@ mountLesson({
   parts: {
     engine: { name: 'Camisa d’água (cilindro e cabeçote)', desc: 'O bloco e o cabeçote têm canais por onde o líquido passa rente às paredes quentes do cilindro e das válvulas. A NS200 é refrigerada a líquido (o "A óleo" que aparece numa tabela do manual brasileiro é erro: o próprio manual descreve radiador, bomba d’água e ventoinha).' },
     pump: { name: 'Bomba d’água', desc: 'Uma pequena hélice acionada pelo motor que faz o líquido circular. Se a vedação vaza, sai líquido pelo furo de drenagem da carcaça. O manual manda trocar as vedações da bomba a cada 40.000 km.' },
-    thermo: { name: 'Termostato', desc: (S, M) => `Válvula que abre com o calor. Fria, desvia o líquido direto de volta ao motor e o motor esquenta rápido; quente, abre o caminho do radiador. Agora está ${fmt(M.phi * 100, 0)}% aberta. Pelo manual de serviço, ele começa a abrir em 86–90 °C e abre por completo em 94–98 °C (usamos ${T_OPEN}–${T_FULL} °C).` },
+    thermo: { name: 'Termostato', desc: (S, M) => `Válvula que abre com o calor. Fria, desvia o líquido direto de volta ao motor e o motor esquenta rápido; quente, abre o caminho do radiador. Agora está ${fmt(M.phi * 100, 0)}% aberta. Pelo manual de serviço da versão carburada, ele começa a abrir em 86–90 °C e abre por completo em 94–98 °C (o modelo usa ${T_OPEN}–${T_FULL} °C). Fechado, o líquido continua circulando pelo desvio, só dentro do motor.` },
     cts: { name: 'Sensor de temperatura (CTS)', desc: 'Termistor no cabeçote. Informa à ECU e ao painel. A ECU liga a ventoinha a 98 °C e desliga a 92 °C. Se a temperatura passar de 120 °C, registra P0217 e desliga o motor. Resistência do manual: 5,3–6,1 kΩ a 0 °C, 0,75–0,86 kΩ a 50 °C.' },
     radiator: { name: 'Radiador', desc: 'Colmeia de tubos finos e aletas de alumínio que passa o calor do líquido para o ar. Aletas amassadas ou entupidas reduzem a troca: o manual manda trocar o radiador se mais de 30% das aletas estiverem danificadas.' },
     fan: { name: 'Ventoinha elétrica', desc: 'Puxa ar pelo radiador quando a moto está parada ou lenta e o vento não basta. Liga a 98 °C e desliga a 92 °C (comando da ECU por relé). Se ela falhar, o motor esquenta no trânsito parado.' },
@@ -255,27 +257,29 @@ mountLesson({
   ],
   steps: [
     { title: 'Por que esfriar o motor', text: (S, M) => `
-      <p>Só uma parte da energia do combustível vira movimento. Boa parte vira <b>calor</b>: na câmara a chama passa de 2.000 °C. Parte desse calor sai pelo escape, parte vai para o óleo e o resto precisa ser retirado das paredes do cilindro e do cabeçote, senão o pistão trava e as válvulas empenam.</p>
-      <p>Na NS200 o motor é <b>refrigerado a líquido</b>: uma bomba faz circular uma mistura de água e aditivo por dentro do bloco, até o radiador. Agora o motor gera ${fmt(M.q, 1)} kW de calor para o líquido.</p>
+      <p>Só uma parte da energia do combustível vira movimento. Boa parte vira <b>calor</b>: na câmara a chama passa de 2.000 °C. Esse calor se divide: uma grande parte sai com os gases do escape, parte vai para o óleo, um pouco se perde pelas aletas e superfícies externas, e o que passa para as paredes do cilindro e do cabeçote precisa ser retirado pelo líquido, senão o pistão trava e as válvulas empenam.</p>
+      <p>Na NS200 o motor é <b>refrigerado a líquido</b>: uma bomba faz circular uma mistura de água e aditivo por dentro do bloco, até o radiador. Agora o modelo calcula ${fmt(M.q, 1)} kW de calor indo para o líquido, com o motor entregando ${fmt(M.p, 1)} kW no virabrequim.</p>
+      <p>O modelo é simples de propósito: trata motor e líquido como <b>um corpo só</b>, com uma temperatura (capacidade térmica estimada de ${C_TH} kJ/K). Na moto o cabeçote, o cilindro, o óleo e o líquido têm temperaturas diferentes.</p>
       <p class="try">Experimente: toque nas peças do esquema para ver o que cada uma faz.</p>` },
     { title: 'O circuito do líquido', text: (S, M) => `
       <p>A <b>bomba d’água</b> empurra o líquido pela <b>camisa</b> do cilindro e do cabeçote, onde ele recolhe calor. Dali sai pelo <b>termostato</b>. Quente, vai pela mangueira superior ao <b>radiador</b>, esfria e volta pela inferior ao motor.</p>
       <p>O <b>tanque de expansão</b> absorve a dilatação do líquido. Hoje o líquido está a <code>${fmt(S.T, 0)} °C</code>.</p>
       <p class="try">Experimente: aperte "Motor frio" e acompanhe os pontos azuis circularem só pelo motor.</p>` },
     { title: 'O termostato', text: (S, M) => `
-      <p>Um motor frio desgasta mais e polui mais. O <b>termostato</b> mantém o líquido em torno da temperatura ideal: fechado até ~${T_OPEN} °C (o líquido só circula no motor, pelo desvio), vai abrindo até ${T_FULL} °C, quando todo o fluxo passa pelo radiador.</p>
-      <p>Agora ele está <b>${fmt(M.phi * 100, 0)}%</b> aberto. A faixa de abertura (86–90 °C começa, 94–98 °C totalmente aberto) é do manual de serviço.</p>
+      <p>Um motor frio desgasta mais e polui mais. O <b>termostato</b> mantém o líquido em torno da temperatura ideal: fechado até ~${T_OPEN} °C, vai abrindo até ${T_FULL} °C, quando todo o fluxo passa pelo radiador.</p>
+      <p>Fechado, ele <b>não para</b> o líquido: a bomba continua girando e o líquido circula pelo <b>desvio</b> (bypass), só dentro do motor. O termostato só decide quanto desse fluxo passa também pelo radiador.</p>
+      <p>Agora ele está <b>${fmt(M.phi * 100, 0)}%</b> aberto. O manual de serviço (versão carburada) dá faixas: começa a abrir entre 86 e 90 °C e abre por completo entre 94 e 98 °C. O modelo usa ${T_OPEN} e ${T_FULL} °C, dentro dessas faixas, e supõe que o calor retirado cresce em linha reta com a abertura, o que é uma aproximação.</p>
       <p class="try">Experimente: marque "Termostato travado fechado" e veja a temperatura disparar. Depois "travado aberto": o motor demora a esquentar.</p>` },
     { title: 'Radiador e ventoinha', text: (S, M) => `
       <p>O <b>radiador</b> troca calor com o ar. Em movimento, o vento faz o serviço; parado, é a <b>ventoinha</b> que puxa o ar. A ECU a liga a <b>98 °C</b> e desliga a <b>92 °C</b>.</p>
-      <p>Retirada agora: <code>${fmt(M.qr, 1)} kW</code> para <code>${fmt(M.q, 1)} kW</code> gerados.</p>
+      <p>Retirada agora: <code>${fmt(M.qr, 1)} kW</code> para <code>${fmt(M.q, 1)} kW</code> gerados. A capacidade do radiador no modelo cresce com a raiz da velocidade e com a ventoinha; são números estimados, não a curva medida do radiador da NS200.</p>
       <p class="try">Experimente: use "Trânsito parado" (sem vento) e depois "Pé embaixo" com a ventoinha desligada. O calor passa do que o radiador retira e a temperatura sobe sem parar.</p>` },
     { title: 'Pressão, tampa e nível', text: (S, M) => `
       <p>O sistema é <b>pressurizado</b> pela tampa, e o ponto de ebulição sobe acima de 100 °C. Por isso <b>nunca se abre a tampa com o motor quente</b>.</p>
       <p>Cuidados do manual: líquido pronto 50:50 (Mobil Permazone); total de <b>1.000 ml</b> (750–780 no radiador e 220–230 no tanque); conferir o nível com o motor frio, entre MIN e MAX; completar <b>pelo tanque</b>; trocar a cada <b>30.000 km ou 3 anos</b>.</p>
       <p class="try">Experimente: toque na tampa e no tanque para ler as notas.</p>` },
     { title: 'Superaquecimento', text: (S, M) => `
-      <p>A <b>luz de temperatura</b> acende acima de 110 °C. A ECU registra <b>P0217</b> e <b>desliga o motor a 120 °C</b>. Causas comuns: pouco líquido, ventoinha parada, termostato travado, radiador sujo, aletas danificadas.</p>
+      <p>A <b>luz de temperatura</b> acende acima de 110 °C. Com o código <b>P0217</b> a ECU limita a rotação, <b>desliga o motor a 120 °C</b> e só libera de novo quando o líquido volta abaixo de 110 °C (Training Notes da versão com injeção). Causas comuns: pouco líquido, ventoinha parada, termostato travado, radiador sujo, aletas danificadas.</p>
       <p>Hoje o líquido está a ${fmt(S.T, 0)} °C${S.cut ? ' e <b>a ECU desligou o motor</b>' : ''}.</p>
       <p>Se a luz acender: pare em local seguro, desligue o motor, espere esfriar e só então confira o nível.</p>
       <p class="try">Experimente: ligue "Ventoinha desligada" com "Pé embaixo" e veja a luz e depois o corte.</p>` }
@@ -287,7 +291,7 @@ mountLesson({
       why: "Ele abre aos poucos entre 88 e 96 °C. 92 °C fica no meio da faixa: (92 − 88) ÷ (96 − 88) = 4 ÷ 8 = 50%. Veja o ponto no gráfico de abertura do termostato." },
     { q: "A que temperatura a ECU liga a ventoinha da NS200?", opts: [["98 °C (e desliga a 92 °C)",1],["70 °C",0],["120 °C",0]],
       why: "Valores do manual. A 120 °C a ECU já desliga o motor (código P0217)." },
-    { q: "O termostato fica travado fechado. O que acontece?", opts: [["O líquido não vai ao radiador e o motor superaquece",1],["O motor demora a esquentar",0],["Nada, a ventoinha compensa",0]],
+    { q: "O termostato fica travado fechado. O que acontece?", opts: [["O líquido continua circulando pelo desvio, mas não passa pelo radiador, e o motor superaquece",1],["O motor demora a esquentar",0],["Nada, a ventoinha compensa",0]],
       why: "Sem a circulação pelo radiador o calor não sai; a ventoinha só ajuda o radiador, que nem recebe o líquido." }
   ] },
   notes: '<b>Do manual:</b> arrefecimento a líquido, 1.000 ml (750–780 radiador + 220–230 tanque), mistura pronta 50:50, ventoinha liga a 98 °C e desliga a 92 °C, luz acima de 110 °C, P0217 a 120 °C, troca a cada 30.000 km/3 anos, vedações da bomba a 40.000 km, aletas danificadas &gt; 30%.<br><b>Do manual de serviço:</b> termostato abre a 86–90 °C e fica totalmente aberto a 94–98 °C.<br><b>Estimativas:</b> capacidade térmica do motor, calor gerado pelo motor em cada carga e a troca de calor do radiador.',
@@ -303,7 +307,7 @@ mountLesson({
       S.T += (m.q - m.qr) / C_TH * h;
       S.T = clamp(S.T, S.amb - 0.0, 160);
       if (S.T >= 120) S.cut = true;
-      if (S.cut && S.T < 100) S.cut = false;
+      if (S.cut && S.T < 110) S.cut = false;   // manual (Anexo C): o P0217 deixa de estar ativo abaixo de 110 °C
       ch = true;
     }
     acc += sim; if (acc > 3) { acc = 0; hist.push(S.T); if (hist.length > 160) hist.shift(); }

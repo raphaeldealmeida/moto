@@ -57,24 +57,25 @@ const CALC = {
   ],
   5: [
     ['Vazão da bomba', 'Q = 2,2 cc/volta × 0,7 × rpm × rendimento', 'Bomba de deslocamento fixo: mais rotação, mais óleo. O rendimento cai com óleo fino e quando a tela de sucção descobre.'],
-    ['Pressão', 'P = 0,112 × Q × (visc ÷ 20)^0,7 + queda no filtro', 'A pressão é a resistência que o óleo encontra para passar. Calibrada para dar cerca de 0,8 bar a 1.500 rpm e 50 °C (manual: 0,6–1,0 bar).'],
+    ['Pressão', 'P = 0,18 × Q × (visc ÷ 20)^0,7 + queda no filtro', 'A pressão é a resistência que o óleo encontra para passar. Calibrada para dar cerca de 1,2 bar a 1.400 rpm (manual da versão injetada: acima de 1 bar), supondo óleo a 50 °C, porque o manual não diz a temperatura. A carburada pede 0,6–1,0 bar a 1.300–1.500 rpm e 50 °C.'],
     ['Válvula de alívio', 'se P > P_alívio, o excesso volta ao cárter', 'Protege o filtro e as vedações quando o óleo está frio e grosso. O valor do alívio é estimado.'],
-    ['Luz de pressão', 'acende se P < limite', 'Chave de pressão: fecha o circuito da luz quando a pressão cai demais. O limite é estimado.']
+    ['Luz de pressão', 'acende se P < limite', 'Chave de pressão: fecha o circuito da luz quando a pressão cai demais. O limite é estimado. Com o motor parado e a ignição ligada, não há pressão e a luz acende (autoteste do painel, manual).'],
+    ['Viscosidade', 'ν = 150 × e^(−(T − 40) ÷ 29,9) cSt', 'Curva estimada de um 20W50 típico (cerca de 150 cSt a 40 °C e 20 cSt a 100 °C), não a curva certificada do óleo da Bajaj. Os números de 20W50 são classes SAE, não viscosidades.']
   ],
   6: [
-    ['Calor gerado', 'Q = 0,8 × P_mec + 0,5 kW', 'Parte da energia do combustível vira calor no líquido. A fração é estimada; P_mec cresce com a rotação e o acelerador.'],
+    ['Calor gerado', 'Q = 0,8 × P_mec + atrito (0,2 kW por 1.500 rpm) + 0,5 kW', 'P_mec = torque × ω × carga, com a curva de torque da aula 10: no máximo 17,65 kW (24 cv a 9.750 rpm, manual). A parte que vai para o líquido é estimada; o resto do calor sai pelo escape, pelo óleo e pelas paredes. Com o motor desligado pelo P0217, P_mec e o calor vão a zero.'],
     ['Calor retirado', 'Q_r = UA × abertura × (T − T_ambiente)', 'UA (condutância do radiador) = 0,04 + 0,016 × √velocidade, mais 0,10 com a ventoinha. O ar do movimento ajuda a esfriar.'],
-    ['Termostato', 'abertura = (T − 88) ÷ (96 − 88), entre 0 e 1', 'Manual: começa a abrir em 86–90 °C e abre por completo em 94–98 °C.'],
-    ['Temperatura', 'dT/dt = (Q − Q_r) ÷ C', 'C é a capacidade térmica do conjunto (estimada em 20 kJ/K). Se gera mais do que retira, esquenta.']
+    ['Termostato', 'abertura = (T − 88) ÷ (96 − 88), entre 0 e 1', 'Manual de serviço (versão carburada): começa a abrir em 86–90 °C e abre por completo em 94–98 °C. O modelo escolhe 88 e 96 °C, dentro dessas faixas, e supõe abertura em linha reta. Fechado, o líquido continua circulando pelo desvio, só no motor.'],
+    ['Temperatura', 'dT/dt = (Q − Q_r) ÷ C', 'C é a capacidade térmica do conjunto (estimada em 20 kJ/K), tratado como um corpo só, com uma temperatura. Se gera mais do que retira, esquenta.']
   ],
   7: [
-    ['Rotação do eixo secundário', 'n_sec = rpm ÷ (primária × relação da marcha)', 'Primária 3,273 e marchas de 2,833 a 0,917, do manual de serviço. Relação maior significa giro menor na saída.'],
-    ['Torque multiplicado', 'T_saída = T_motor × primária × relação da marcha', 'O que se ganha em força se perde em velocidade: a potência é a mesma (menos perdas).']
+    ['Rotação do eixo secundário', 'n_sec = rpm ÷ (primária × relação da marcha)', 'Primária 3,273 e marchas de 2,833 a 0,917, do manual de serviço da carburada; o da versão com injeção (Anexo D) confirma a primária, a final 40/14 e a total de 8,57 em 6ª. Relação maior significa giro menor na saída.'],
+    ['Torque na roda', 'T_roda = T_motor × primária × marcha × final × 0,9', 'Final = coroa ÷ pinhão = 40 ÷ 14 = 2,857 (aula 8); 0,9 = perdas da transmissão (estimado). Em 1ª: 13,8 × 3,273 × 2,833 × 2,857 × 0,9 ≈ 330 N·m. O que se ganha em força se perde em velocidade.']
   ],
   8: [
     ['Relação final', 'coroa ÷ pinhão', 'Por exemplo, 40 ÷ 14 = 2,86:1: o pinhão dá 2,86 voltas por volta da roda.'],
-    ['Relação total', 'primária × marcha × final', 'Multiplicam-se todas as reduções entre o virabrequim e a roda. Na 6ª, 3,273 × 0,917 × 2,857 ≈ 8,57:1.'],
-    ['Velocidade', 'v = rpm × 2π × raio da roda × 3,6 ÷ 60 ÷ relação total', 'Voltas da roda por minuto vezes o perímetro. O raio usado é 0,307 m (pneu 130/70-17).']
+    ['Relação total', 'primária × marcha × final', 'Multiplicam-se todas as reduções entre o virabrequim e a roda. Na 6ª, 3,273 × 0,917 × 2,857 ≈ 8,57:1, o mesmo valor do manual de serviço da versão injetada (Anexo D).'],
+    ['Velocidade', 'v = rpm × 2π × raio da roda × 3,6 ÷ 60 ÷ relação total', 'Voltas da roda por minuto vezes o perímetro. O raio usado é 0,307 m, calculado pela medida nominal do pneu 130/70-17. É velocidade teórica: não desconta resistência do ar, deformação do pneu nem erro do velocímetro.']
   ],
   9: [
     ['Explosões por segundo', 'f = nº de cilindros × rpm ÷ 120', 'Em 4 tempos cada cilindro explode uma vez a cada 2 voltas (120 = 60 × 2).'],
@@ -128,7 +129,7 @@ const CALC = {
 
 // Origem de cada linha do quadro acima (mesma ordem): fórmula (exata), manual (dado do fabricante),
 // modelo (simplificação física ou didática) e estimativa (valor que o manual não traz).
-const ORIGEM = {"1": [["fórmula", "manual"], ["fórmula", "manual"], ["fórmula"], ["fórmula", "estimativa"]], "2": [["fórmula"], ["modelo"], ["modelo", "estimativa"]], "3": [["manual"], ["fórmula"], ["modelo", "estimativa"], ["manual"]], "4": [["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo"], ["modelo", "estimativa"], ["estimativa"], ["manual", "estimativa"]], "5": [["modelo", "estimativa"], ["modelo", "manual"], ["estimativa"], ["estimativa"]], "6": [["modelo", "estimativa"], ["modelo", "estimativa"], ["manual"], ["modelo", "estimativa"]], "7": [["manual"], ["fórmula"]], "8": [["fórmula"], ["manual"], ["fórmula", "manual"]], "9": [["fórmula"], ["modelo"], ["modelo"]], "10": [["fórmula"], ["manual", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["modelo"]], "11": [["fórmula"], ["manual"], ["estimativa"]], "12": [["manual"]], "13": [["manual", "estimativa"], ["estimativa"], ["manual"], ["manual", "modelo"], ["modelo", "estimativa"]], "14": [["estimativa"], ["manual", "modelo"], ["fórmula"], ["modelo", "estimativa"], ["modelo", "estimativa"]], "15": [["estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"]], "16": [["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "manual", "estimativa"]]};
+const ORIGEM = {"1": [["fórmula", "manual"], ["fórmula", "manual"], ["fórmula"], ["fórmula", "estimativa"]], "2": [["fórmula"], ["modelo"], ["modelo", "estimativa"]], "3": [["manual"], ["fórmula"], ["modelo", "estimativa"], ["manual"]], "4": [["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo"], ["modelo", "estimativa"], ["estimativa"], ["manual", "estimativa"]], "5": [["modelo", "estimativa"], ["modelo", "manual", "estimativa"], ["estimativa"], ["estimativa", "manual"], ["modelo", "estimativa"]], "6": [["modelo", "manual", "estimativa"], ["modelo", "estimativa"], ["modelo", "manual"], ["modelo", "estimativa"]], "7": [["manual"], ["fórmula", "estimativa"]], "8": [["fórmula"], ["fórmula", "manual"], ["fórmula", "estimativa"]], "9": [["fórmula"], ["modelo"], ["modelo"]], "10": [["fórmula"], ["manual", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["modelo"]], "11": [["fórmula"], ["manual"], ["estimativa"]], "12": [["manual"]], "13": [["manual", "estimativa"], ["estimativa"], ["manual"], ["manual", "modelo"], ["modelo", "estimativa"]], "14": [["estimativa"], ["manual", "modelo"], ["fórmula"], ["modelo", "estimativa"], ["modelo", "estimativa"]], "15": [["estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"]], "16": [["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "manual", "estimativa"]]};
 const ORIG_TXT = {
   'fórmula': 'conta exata (geometria ou física básica)',
   manual: 'número do manual ou da ficha do fabricante',

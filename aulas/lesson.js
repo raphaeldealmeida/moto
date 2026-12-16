@@ -48,6 +48,9 @@ const CSS = `
   #sys .t1 { fill: var(--ink); font: 600 11.5px system-ui; }
   #sys .t2 { fill: var(--ink2); font: 600 11px ui-monospace, Menlo, monospace; }
   #sys .t3 { fill: var(--ink3); font: 10.5px system-ui; }
+  /* peça fora de foco: o desenho fica fraco, mas o nome continua legível nos dois temas */
+  #sys [data-part].fora > :not(text) { filter: opacity(.3); }
+  #sys [data-part].fora > text { filter: opacity(.85); }
   #sys text { pointer-events: none; }
   .rngs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
   .rngs label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--mut); }
@@ -131,7 +134,7 @@ export function mountLesson(o) {
     parts().forEach(el => {
       const id = el.dataset.part;
       const dim = S.sel ? S.sel !== id : (focus && focus.length ? !focus.includes(id) : false);
-      el.style.opacity = dim ? 0.28 : 1; el.classList.toggle('sel', S.sel === id);
+      el.classList.toggle('fora', !!dim); el.classList.toggle('sel', S.sel === id);
       // acessível pelo teclado: Tab chega na peça; Enter ou espaço seleciona
       if (!el.hasAttribute('tabindex')) { el.setAttribute('tabindex', '0'); el.setAttribute('role', 'button'); }
       const nome = o.parts[id] && o.parts[id].name; if (nome) el.setAttribute('aria-label', nome);
