@@ -10,6 +10,7 @@
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, GEARS, loadDrive, speedKmh, totalRatio, torqueNm, powerKw } from './lesson.js';
+import { corte, solido, parafuso, cota } from './desenho.js';
 
 const D = loadDrive();
 const CV = 735.5;                                   // W por cv
@@ -52,6 +53,46 @@ function topSpeed(E) {
 }
 let cache = { key: '', a: null, top: 0 };
 
+// ——— Desenho (viewBox 760×510): prancha 1 = virabrequim em corte; prancha 2 = roda no rolo do dinamômetro; embaixo, as curvas ———
+const TAU = Math.PI * 2, f1 = v => (+v).toFixed(1);
+const CX = 112, CY = 168, RC = 26, LR = 76;              // centro do virabrequim, raio da manivela (px), comprimento da biela (px)
+const WX = 478, WY = 100, RW = 58, RD = 26, DY = WY + RW + RD; // roda traseira e rolo do dinamômetro
+const GX0 = 64, GX1 = 694, GY0 = 262, GY1 = 412;         // área do gráfico
+let th = 0, ph = 0;                                       // ângulo do virabrequim e da roda (animação)
+
+/** Roda traseira de lado (centro na origem): pneu com sulcos, aro, 5 raios de alumínio e cubo. */
+function roda() {
+  const ARO = 40; let sulcos = '', raios = '';
+  for (let k = 0; k < 28; k++) { const a = k * TAU / 28, [r1, r2] = k % 2 ? [RW - 1, RW - 6] : [RW - 4, RW - 9];
+    sulcos += `M${f1(r1 * Math.cos(a))} ${f1(r1 * Math.sin(a))} L${f1(r2 * Math.cos(a + 0.06))} ${f1(r2 * Math.sin(a + 0.06))} `; }
+  for (let k = 0; k < 5; k++) { const a = k * TAU / 5, c = Math.cos(a), s = Math.sin(a), q = (r, w) => `${f1(r * c - w * s)} ${f1(r * s + w * c)}`;
+    raios += `<path d="M${q(11, -6)} L${q(ARO - 4, -3.5)} L${q(ARO - 4, 3.5)} L${q(11, 6)} Z" fill="url(#k-alu)" class="ink" stroke-width=".8"/>`; }
+  return `<path d="M${RW} 0 A${RW} ${RW} 0 1 0 -${RW} 0 A${RW} ${RW} 0 1 0 ${RW} 0 Z M${ARO} 0 A${ARO} ${ARO} 0 1 1 -${ARO} 0 A${ARO} ${ARO} 0 1 1 ${ARO} 0 Z"
+      fill-rule="evenodd" style="fill:#2e3136" class="ink" stroke-width="1.1" filter="url(#k-sombra)"/>
+    <path d="${sulcos}" fill="none" stroke="#15171a" stroke-width="2.2" stroke-linecap="round"/>
+    <circle r="${ARO + 1.5}" fill="none" stroke="#c9ced5" stroke-width="2.4"/><circle r="${ARO - 1}" style="fill:var(--k-cav)" class="ink" stroke-width=".9"/>
+    ${raios}<circle r="13" fill="url(#k-alu-v)" class="ink" stroke-width=".9"/><circle r="6" fill="url(#k-aco)" class="ink" stroke-width=".8"/>`;
+}
+/** Posiciona as peças que giram e as setas de força (chamado a cada quadro e a cada mudança). */
+function pose(S, M, svg) {
+  const $ = id => svg.querySelector('#' + id), set = (id, o) => { const el = $(id); if (el) for (const k in o) el.setAttribute(k, o[k]); };
+  const s = Math.sin(th), c = Math.cos(th), px = CX + RC * s, py = CY - RC * c;
+  const wy = CY - (RC * c + Math.sqrt(LR * LR - RC * RC * s * s));
+  set('p10pist', { transform: `translate(0 ${f1(wy)})` });
+  set('p10web', { transform: `translate(${CX} ${CY}) rotate(${f1(th * 180 / Math.PI)})` });
+  set('p10rod', { transform: `translate(${f1(px)} ${f1(py)}) rotate(${f1(Math.atan2(CX - px, py - wy) * 180 / Math.PI)})` });
+  set('p10r', { x1: CX, y1: CY, x2: f1(px), y2: f1(py) });
+  set('p10rl', { x: f1(CX + RC * s / 2 - 10 * c), y: f1(CY - RC * c / 2 - 10 * s) });
+  const tref = M.pk ? M.pk.pt[1] : 18.6, lf = M.t > 0 ? 14 + 46 * M.t / tref : 0, x0 = px + 15 * c, y0 = py + 15 * s;
+  set('p10F', { x1: f1(x0), y1: f1(y0), x2: f1(x0 + lf * c), y2: f1(y0 + lf * s), opacity: lf ? 1 : 0 });
+  set('p10Fl', { x: f1(x0 + (lf + 10) * c), y: f1(y0 + (lf + 10) * s), opacity: lf ? 1 : 0 });
+  set('p10wh', { transform: `translate(${WX} ${WY}) rotate(${f1(-ph * 180 / Math.PI)})` });
+  set('p10dr', { transform: `translate(${WX} ${DY}) rotate(${f1(ph * RW / RD * 180 / Math.PI)})` });
+  const lw = M.force > 0 ? 10 + 62 * Math.min(1, M.force / 2000) : 0;
+  set('p10Fw', { x1: WX + 3, y1: WY + RW, x2: f1(WX + 3 + lw), y2: WY + RW, opacity: lw ? 1 : 0 });
+  set('p10Fwl', { x: f1(WX + 9 + lw), y: WY + RW - 1, opacity: lw ? 1 : 0 });
+}
+
 function model(S) {
   const E = S.E, t = T(S.rpm, E), p = powerKw(S.rpm, t), g = S.gear, tot = totalRatio(g, D), v = speedKmh(S.rpm, g, D);
   const pk = peaks(E), force = t * tot * 0.9 / D.wheelR, acc = (force - drag(v / 3.6)) / MASS;
@@ -61,27 +102,80 @@ function model(S) {
 }
 
 mountLesson({
-  num: 10, title: 'Potência e torque', prev: '09-configuracoes-de-cilindros.html', next: '11-dois-e-quatro-tempos.html', engine: true,
-  aria: 'Curvas de torque e potência do motor em função da rotação, com a rotação atual marcada',
+  num: 10, title: 'Potência e torque', prev: '09-configuracoes-de-cilindros.html', next: '11-dois-e-quatro-tempos.html', engine: true, kit: true,
+  aria: 'Virabrequim em corte com a força no moente, roda traseira sobre o rolo de um dinamômetro e curvas de torque e potência em função da rotação',
   inputs: [
     { id: 'rpm', label: 'Rotação', min: 1000, max: 15000, step: 50, val: 8000, unit: 'rpm' },
     { id: 'gear', label: 'Marcha', min: 1, max: 6, step: 1, val: 3, show: v => `${v}ª` }
   ],
   presets: [{ label: 'Torque máx.', set: { rpm: 8000 } }, { label: 'Potência máx.', set: { rpm: 9750 } }, { label: 'Limitador', set: { rpm: 10500 } }, { label: 'Baixa', set: { rpm: 3000 } }],
   scene: () => `
-    <rect x="60" y="40" width="660" height="340" fill="#0b1322" stroke="#243049"/>
+    <style>
+      #sys { --tq: #0369a1; --pw: #c2410c; --zy: #d97706; }
+      html[data-tema="escuro"] #sys { --tq: #38bdf8; --pw: #fb923c; --zy: #fbbf24; }
+      #sys .halo { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }
+      #sys text.cota.vtq { fill: var(--tq); } #sys text.cota.vpw { fill: var(--pw); }
+    </style>
+    <defs><marker id="a10-seta" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" style="fill:var(--tq)"/></marker></defs>
+    <!-- prancha 1: virabrequim em corte (T = F × r) -->
+    <rect x="12" y="6" width="362" height="218" rx="4" class="fino"/>
+    <text class="t1" x="22" y="22">1 · No virabrequim: T = F × r</text>
+    <g data-part="vir">
+      <circle cx="${CX}" cy="${CY}" r="47" class="oculto"/>
+      ${corte('M66 30 H158 V40 H66 Z', 'url(#k-alu-v)', 'url(#k-corte-b)')}
+      ${corte('M70 40 H86 V132 H70 Z', 'url(#k-alu-v)')}${corte('M138 40 H154 V132 H138 Z', 'url(#k-alu-v)')}
+      <rect x="86" y="40" width="52" height="92" class="cav"/>
+      <g id="p10pist"><rect x="86.5" y="-14" width="51" height="36" rx="1.5" fill="url(#k-alu)" class="ink" stroke-width="1.1"/>
+        <path d="M86.5 -9 H137.5 M86.5 -5 H137.5 M86.5 -1 H137.5" class="fino"/><circle cx="${CX}" cy="0" r="5.5" fill="url(#k-aco)" class="ink" stroke-width=".8"/></g>
+      <g id="p10web"><path d="M-15 -${RC} A15 15 0 0 1 15 -${RC} L31 17 A35.5 35.5 0 0 1 -31 17 Z" fill="url(#k-ferro)" class="ink" stroke-width="1.1" filter="url(#k-sombra)"/>
+        <circle r="10" fill="url(#k-aco)" class="ink" stroke-width=".9"/><circle r="4" class="fino"/><path d="M-22 20 A30 30 0 0 0 22 20" class="fino"/></g>
+      <g id="p10rod"><path d="M-6.5 0 L-4 -${LR} L4 -${LR} L6.5 0 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+        <path d="M0 -10 V-${LR - 8}" class="fino"/>
+        <circle r="12" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="7" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>
+        <circle cy="-${LR}" r="7.5" fill="url(#k-aco)" class="ink" stroke-width=".9"/></g>
+      <path d="M${CX + 48 * Math.cos(-0.35)} ${CY + 48 * Math.sin(-0.35)} A48 48 0 0 1 ${CX + 48 * Math.cos(1.05)} ${CY + 48 * Math.sin(1.05)}" class="fino" stroke-width=".9" marker-end="url(#k-seta)"/>
+      <text class="cota" x="${f1(CX + 56 * Math.cos(0.35))}" y="${f1(CY + 56 * Math.sin(0.35))}" dominant-baseline="central">ω</text>
+      <line id="p10r" class="fino" stroke-width=".8" marker-start="url(#k-seta)" marker-end="url(#k-seta)"/><text id="p10rl" class="cota" text-anchor="middle" dominant-baseline="central">r</text>
+      <line id="p10F" style="stroke:var(--tq)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a10-seta)"/><text id="p10Fl" class="cota vtq" text-anchor="middle" dominant-baseline="central">F</text>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<text class="cota${i === 2 ? ' vtq' : i > 4 ? ' vpw' : ''}" id="iA${i}" x="${i === 4 || i === 6 ? 212 : 196}" y="${46 + i * 18}">—</text>`).join('')}
+    <text class="mut" x="196" y="210">F: força média no moente (estimada)</text>
+    </g>
+    <text class="t3 halo" id="p10cut" x="196" y="186" style="fill:var(--bad)"></text>
+    <!-- prancha 2: roda traseira sobre o rolo do dinamômetro -->
+    <rect x="386" y="6" width="362" height="218" rx="4" class="fino"/>
+    <text class="t1" x="396" y="22">2 · Na roda: dinamômetro de rolo</text>
+    <g data-part="dyno">
+      ${corte(`M432 212 H528 V220 H432 Z`, 'url(#k-ferro-v)')}
+      <path d="M${WX - 12} 212 L${WX - 5} ${DY} M${WX + 12} 212 L${WX + 5} ${DY}" style="stroke:var(--k-ink)" stroke-width="5"/><path d="M${WX - 12} 212 L${WX - 5} ${DY} M${WX + 12} 212 L${WX + 5} ${DY}" stroke="#8a919b" stroke-width="3"/>
+      <g id="p10dr">${solido(`M${RD} 0 A${RD} ${RD} 0 1 0 -${RD} 0 A${RD} ${RD} 0 1 0 ${RD} 0 Z`, 'url(#k-aco-v)', 'filter="url(#k-sombra)"')}
+        <circle r="${RD - 5}" class="fino"/><circle r="8" fill="url(#k-aco)" class="ink" stroke-width=".8"/>${[0, 1, 2, 3].map(k => parafuso(15 * Math.cos(k * Math.PI / 2), 15 * Math.sin(k * Math.PI / 2), 2.6, k * 15)).join('')}</g>
+      <path d="M${WX} ${DY} L${WX + 56} ${DY - 4}" style="stroke:var(--k-ink)" stroke-width="5.4"/><path d="M${WX} ${DY} L${WX + 56} ${DY - 4}" stroke="#c9ced5" stroke-width="3.4"/>
+      <rect x="${WX + 52}" y="${DY - 14}" width="30" height="20" rx="2" fill="url(#k-alu)" class="ink" stroke-width=".9"/><path d="M${WX + 58} ${DY - 9} H${WX + 76} M${WX + 58} ${DY - 4} H${WX + 76} M${WX + 58} ${DY + 1} H${WX + 76}" class="fino"/>
+      <text class="mut" x="${WX + 88}" y="${DY - 4}" dominant-baseline="central">freio + célula de carga</text>
+      <text class="mut" x="${WX - RD - 6}" y="${DY + 4}" text-anchor="end">rolo</text>
+      <g id="p10wh">${roda()}</g>
+      <path d="M${WX} ${WY} H${WX - RW - 16} M${WX} ${WY + RW} H${WX - RW - 16}" class="fino" opacity=".7"/>
+      ${cota(WX - RW - 10, WY, WX - RW - 10, WY + RW, 'R', -5)}
+      <line id="p10Fw" style="stroke:var(--tq)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a10-seta)"/><text id="p10Fwl" class="cota vtq" dominant-baseline="central">F</text>
+    ${[0, 1, 2, 3, 4, 5, 6].map(i => `<text class="cota${i === 3 ? ' vtq' : i === 6 ? ' vpw' : ''}" id="iB${i}" x="${i === 3 ? 602 : 590}" y="${46 + i * 18}">—</text>`).join('')}
+    </g>
+    <!-- gráfico: curvas de torque e potência -->
+    <rect x="${GX0}" y="${GY0}" width="${GX1 - GX0}" height="${GY1 - GY0}" style="fill:var(--k-cav)" class="ink" stroke-width=".9"/>
     <g id="grid"></g>
-    <rect id="zG" x="60" y="380" width="0" height="10" fill="#4ade80" opacity=".8"/><rect id="zY" x="60" y="380" width="0" height="10" fill="#fbbf24" opacity=".9"/><rect id="zR" x="60" y="380" width="0" height="10" fill="#f87171" opacity=".9"/>
-    <g data-part="tq"><path id="pT" fill="none" stroke="#38bdf8" stroke-width="3.5"/><text class="t1" x="70" y="34" style="fill:#38bdf8">Torque (N·m)</text></g>
-    <g data-part="pw"><path id="pP" fill="none" stroke="#fb923c" stroke-width="3.5"/><text class="t1" x="640" y="34" style="fill:#fb923c" text-anchor="end">Potência (cv)</text></g>
+    <rect id="zG" x="${GX0}" y="${GY1}" width="0" height="8" style="fill:var(--ok)" opacity=".85"/><rect id="zY" x="${GX0}" y="${GY1}" width="0" height="8" style="fill:var(--zy)" opacity=".9"/><rect id="zR" x="${GX0}" y="${GY1}" width="0" height="8" style="fill:var(--bad)" opacity=".9"/>
+    <rect x="${GX0}" y="${GY1}" width="${GX1 - GX0}" height="8" class="fino"/>
+    <g data-part="tq"><path id="pT" fill="none" style="stroke:var(--tq)" stroke-width="3"/><text class="t1" x="${GX0 + 4}" y="${GY0 - 7}" style="fill:var(--tq)">Torque (N·m)</text></g>
+    <g data-part="pw"><path id="pP" fill="none" style="stroke:var(--pw)" stroke-width="3"/><text class="t1" x="${GX1 - 4}" y="${GY0 - 7}" style="fill:var(--pw)" text-anchor="end">Potência (cv)</text></g>
     <g id="man"></g>
-    <line id="mk" x1="0" x2="0" y1="40" y2="380" stroke="#fff" stroke-width="1.6"/><circle id="dT" r="7" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle id="dP" r="7" fill="#fb923c" stroke="#fff" stroke-width="2"/>
-    <g data-part="zones"><text class="t3" x="60" y="428">verde: uso normal · amarelo: aviso de troca (9.000 rpm) · vermelho: corte do limitador (10.500 rpm)</text></g>
-    <text class="t2" id="rd1" x="70" y="456">—</text><text class="t2" id="rd2" x="70" y="480">—</text><text class="t3" x="400" y="456" id="rd3"></text>`,
-  focus: [['tq', 'pw'], ['tq'], ['pw'], ['tq', 'pw'], ['pw', 'tq'], ['zones', 'tq', 'pw']],
+    <line id="mk" x1="0" x2="0" y1="${GY0}" y2="${GY1}" style="stroke:var(--k-ink)" stroke-width="1.3" stroke-dasharray="5 3"/><circle id="dT" r="6" style="fill:var(--tq);stroke:var(--k-paper)" stroke-width="2"/><circle id="dP" r="6" style="fill:var(--pw);stroke:var(--k-paper)" stroke-width="2"/>
+    <g data-part="zones"><text class="t3" x="${GX0}" y="452">verde: uso normal · amarelo: aviso de troca (9.000 rpm) · vermelho: corte do limitador (10.500 rpm)</text></g>
+    <text class="t2" id="rd1" x="${GX0}" y="476">—</text><text class="t2" id="rd2" x="${GX0}" y="498">—</text><text class="t3" x="420" y="476" id="rd3"></text>`,
+  focus: [['tq', 'pw', 'vir'], ['tq', 'vir'], ['pw', 'vir'], ['tq', 'pw', 'dyno'], ['pw', 'tq', 'dyno'], ['zones', 'tq', 'pw']],
   parts: {
     tq: { name: 'Curva de torque', desc: 'Mostra a força de giro (N·m) que o motor entrega em cada rotação. Aqui ela está ancorada no valor do manual: 18,6 N·m a 8.000 rpm; o resto da curva é uma estimativa suave.' },
     pw: { name: 'Curva de potência', desc: 'Potência = torque × velocidade angular. Mesmo com o torque caindo, a potência continua subindo enquanto a rotação cresce mais do que o torque cai. O manual dá 24 CV a 9.750 rpm.' },
+    vir: { name: 'Virabrequim: torque = força × braço', desc: (S, M) => `A explosão empurra o pistão; a biela leva essa força ao moente, que está a um braço <b>r</b> (meio curso, ${fmt((S.E.STROKE || 49) / 2, 1)} mm) do centro. Torque = força × braço: para ${fmt(M.t, 1)} N·m é preciso uma força média de cerca de <b>${fmt(M.t / ((S.E.STROKE || 49) / 2000), 0)} N</b> no moente. Girando a ${fmt(S.rpm, 0)} rpm (ω = ${fmt(S.rpm * TAU / 60, 0)} rad/s), isso vira ${fmt(M.p, 1)} kW. A seta azul cresce e diminui com o torque.` },
+    dyno: { name: 'Dinamômetro de rolo', desc: (S, M) => `Na oficina, a potência é medida com a roda traseira sobre um rolo pesado. A roda empurra o rolo com a força <b>F</b> (aqui ${fmt(M.force, 0)} N em ${S.gear}ª) a um braço igual ao raio do pneu (${fmt(D.wheelR * 1000, 0)} mm); um freio com célula de carga mede essa força, e a rotação do rolo dá a velocidade. Potência na roda = F × v ≈ ${fmt(M.force * M.v / 3.6 / 1000, 1)} kW, um pouco menos que a do motor por causa das perdas da transmissão (90% neste modelo).` },
     zones: { name: 'Faixas de rotação', desc: 'Do manual: o painel mostra luz de troca acima de 9.000 rpm, aviso entre 9.000 e 9.500 rpm e o corte do limitador a 10.500 rpm. Acima disso a ECU corta o combustível e a potência vai a zero.' }
   },
   model,
@@ -145,25 +239,41 @@ mountLesson({
       why: "Dobrar a velocidade quadruplica o arrasto; é por isso que o último pedaço da velocidade máxima custa tanta potência." }
   ] },
   notes: '<b>Do manual:</b> relações de transmissão (aulas 7 e 8), pneu 130/70-17, 24 CV a 9.750 rpm; 18,6 N·m a 8.000 rpm; luz de troca acima de 9.000 rpm; aviso a 9.000–9.500 rpm; corte a 10.500 rpm; 158 kg em ordem de marcha.<br><b>Estimativas:</b> a forma da curva entre esses pontos, a escala para outras cilindradas e cursos (mesma pressão média; rotação inversamente proporcional ao curso), peso do piloto (75 kg), arrasto (CdA = 0,5 m²), resistência do pneu e a eficiência da transmissão (90%). Não use estes números para dimensionar nada.',
+  frame: (S, M, dts, svg) => {
+    const w = S.rpm * TAU / 60 / 60;                 // virabrequim 60× mais devagar que o real, para dar para ver
+    th = (th + dts * w) % TAU; ph = (ph + dts * w / (M.tot || 10)) % TAU;
+    if (M.pk) pose(S, M, svg);
+    return false;
+  },
   after: (S, M, svg, $) => {
-    const E = S.E, x0 = 60, x1 = 720, y0 = 40, y1 = 380, rmax = 15000, X = r => x0 + r / rmax * (x1 - x0);
+    const E = S.E, x0 = GX0, x1 = GX1, y0 = GY0, y1 = GY1, rmax = 15000, X = r => x0 + r / rmax * (x1 - x0);
     const tmax = Math.max(10, Math.ceil(M.pk.pt[1] * 1.25 / 5) * 5), pmax = Math.max(10, Math.ceil(M.pk.pp[1] * 1000 / CV * 1.25 / 5) * 5);
     const YT = t => y1 - t / tmax * (y1 - y0), YP = c => y1 - c / pmax * (y1 - y0);
     let dT = '', dP = '';
     for (let r = 500; r <= rmax; r += 100) { const t = T(r, E), c = powerKw(r, t) * 1000 / CV; dT += `${r > 500 ? 'L' : 'M'}${X(r).toFixed(1)} ${YT(t).toFixed(1)}`; dP += `${r > 500 ? 'L' : 'M'}${X(r).toFixed(1)} ${YP(c).toFixed(1)}`; }
     $('pT').setAttribute('d', dT); $('pP').setAttribute('d', dP);
-    let g = ''; for (let r = 0; r <= rmax; r += 2500) g += `<line x1="${X(r)}" x2="${X(r)}" y1="${y0}" y2="${y1}" stroke="#1b2740"/><text class="t3" x="${X(r)}" y="${y1 + 28 + 0}" text-anchor="middle">${r}</text>`;
-    for (let k = 0; k <= 4; k++) g += `<text class="t3" x="${x0 - 6}" y="${y1 - k / 4 * (y1 - y0) + 3}" text-anchor="end" style="fill:#38bdf8">${fmt(tmax * k / 4, 0)}</text><text class="t3" x="${x1 + 6}" y="${y1 - k / 4 * (y1 - y0) + 3}" style="fill:#fb923c">${fmt(pmax * k / 4, 0)}</text>`;
+    let g = ''; for (let r = 0; r <= rmax; r += 2500) g += `${r && r < rmax ? `<line x1="${X(r)}" x2="${X(r)}" y1="${y0}" y2="${y1}" style="stroke:var(--k-hatch)" stroke-width=".6" stroke-dasharray="2 3"/>` : ''}<text class="mut" x="${X(r)}" y="${y1 + 22}" text-anchor="${r < rmax ? 'middle' : 'end'}">${fmt(r, 0)}${r < rmax ? '' : ' rpm'}</text>`;
+    for (let k = 0; k <= 4; k++) { const yy = y1 - k / 4 * (y1 - y0);
+      if (k && k < 4) g += `<line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" style="stroke:var(--k-hatch)" stroke-width=".6" stroke-dasharray="2 3"/>`;
+      g += `<text class="t3" x="${x0 - 6}" y="${yy + 3}" text-anchor="end" style="fill:var(--tq)">${fmt(tmax * k / 4, 0)}</text><text class="t3" x="${x1 + 6}" y="${yy + 3}" style="fill:var(--pw)">${fmt(pmax * k / 4, 0)}</text>`; }
     $('grid').innerHTML = g;
     const zw = r => X(Math.min(r, rmax)) - x0;
     $('zG').setAttribute('width', zw(9000)); $('zY').setAttribute('x', X(9000)); $('zY').setAttribute('width', X(M.lim) - X(9000) < 0 ? 0 : zw(M.lim) - zw(9000)); $('zR').setAttribute('x', X(M.lim)); $('zR').setAttribute('width', x1 - X(M.lim));
     $('mk').setAttribute('x1', X(S.rpm)); $('mk').setAttribute('x2', X(S.rpm));
     $('dT').setAttribute('cx', X(S.rpm)); $('dT').setAttribute('cy', YT(M.t)); $('dP').setAttribute('cx', X(S.rpm)); $('dP').setAttribute('cy', YP(M.cv));
-    $('man').innerHTML = E.isNs && E.isNs() ? `<circle cx="${X(8000)}" cy="${YT(18.6)}" r="9" fill="none" stroke="#4ade80" stroke-width="2"/><text class="t3" x="${X(8000) - 6}" y="${YT(18.6) - 14}" text-anchor="end" style="fill:#4ade80">manual: 18,6 N·m a 8.000</text>
-      <circle cx="${X(9750)}" cy="${YP(24)}" r="9" fill="none" stroke="#4ade80" stroke-width="2"/><text class="t3" x="${X(9750) + 12}" y="${YP(24) - 8}" style="fill:#4ade80">manual: 24 cv a 9.750</text>` : '';
+    $('man').innerHTML = E.isNs && E.isNs() ? `<circle cx="${X(8000)}" cy="${YT(18.6)}" r="8.5" fill="none" style="stroke:var(--ok)" stroke-width="2"/><text class="t3 halo" x="${X(8000) - 8}" y="${YT(18.6) - 12}" text-anchor="end" style="fill:var(--ok)">manual: 18,6 N·m a 8.000</text>
+      <circle cx="${X(9750)}" cy="${YP(24)}" r="8.5" fill="none" style="stroke:var(--ok)" stroke-width="2"/><polyline points="${X(9750) + 6},${YP(24) + 6} ${X(M.lim) + 4},${YP(24) + 22} ${X(M.lim) + 10},${YP(24) + 22}" class="fino" style="stroke:var(--ok)" stroke-width=".9"/><text class="t3 halo" x="${X(M.lim) + 13}" y="${YP(24) + 26}" style="fill:var(--ok)">manual: 24 cv a 9.750</text>` : '';
     $('rd1').textContent = `${fmt(S.rpm, 0)} rpm · torque ${fmt(M.t, 1)} N·m · ${fmt(M.cv, 1)} cv`;
     $('rd2').textContent = `${S.gear}ª · ${fmt(M.v, 0)} km/h · força na roda ${fmt(M.force, 0)} N`;
     $('rd3').textContent = 'eixo esquerdo: N·m · eixo direito: cv · eixo inferior: rpm';
+    // pranchas: valores ao vivo
+    const rmm = (E.STROKE || 49) / 2, w = S.rpm * TAU / 60;
+    [`r = ${fmt(rmm, 1)} mm (½ curso)`, `F = T ÷ r ≈ ${fmt(M.t / (rmm / 1000), 0)} N`, `T = F × r = ${fmt(M.t, 1)} N·m`, `ω = rpm × 2π ÷ 60`, `= ${fmt(w, 0)} rad/s`, `P = T × ω = ${fmt(M.p, 1)} kW`, `= ${fmt(M.cv, 1)} cv`]
+      .forEach((t, i) => { $('iA' + i).textContent = t; });
+    [`R = ${fmt(D.wheelR * 1000, 0)} mm (pneu)`, `i = ${fmt(M.tot, 1)} : 1 em ${S.gear}ª`, `T roda = T × i × 0,9`, `= ${fmt(M.t * M.tot * 0.9, 0)} N·m`, `F = T roda ÷ R = ${fmt(M.force, 0)} N`, `v = ${fmt(M.v, 0)} km/h`, `P roda = F × v = ${fmt(M.force * M.v / 3.6 / 1000, 1)} kW`]
+      .forEach((t, i) => { $('iB' + i).textContent = t; });
+    $('p10cut').textContent = M.cut ? 'limitador: sem combustível, F = 0' : '';
+    pose(S, M, svg);
   }
 });
 </script>

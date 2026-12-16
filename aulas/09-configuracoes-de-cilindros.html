@@ -11,6 +11,7 @@
 <script type="module">
 import { mountLesson, fmt, clamp, mod } from './lesson.js';
 import { MotorSom, modeloDeCilindros } from './motor-som.js';
+import { corte, solido, cota } from './desenho.js';
 
 const CFG = {
   mono: { name: 'Monocilíndrico (como a NS200)', n: 1, cyl: [{ off: 0, bank: 0, x: 380 }], ex: 'Bajaj NS200, Honda CG 160 e a maioria das motos pequenas e de trilha.', note: 'Uma explosão a cada duas voltas. O motor é simples, leve e tem muito torque em baixa, mas pulsa e vibra mais.' },
@@ -27,6 +28,99 @@ const OPTS = Object.entries(CFG).map(([k, c]) => [k, c.name]);
 const R = 24, L = 84, CYY = 400;
 const gasCol = a => a < 180 ? '#38bdf8' : a < 360 ? '#facc15' : a < 540 ? '#f87171' : '#64748b';
 
+// ---------- desenho técnico (prancha em corte) ----------
+// Cada cilindro é desenhado no próprio plano: furo, pistão, biela e manivela; o eixo dele sai do centro do virabrequim.
+// O virabrequim gira no sentido anti-horário no desenho (assim, no V90, as duas bielas dividem o mesmo moente).
+const n1 = v => (+v).toFixed(1);
+const YH = -150;                              // junta do cabeçote (topo do furo), no referencial do cilindro
+const DX = 660, DY = 124, DR = 34;            // vista de frente dos moentes (canto superior direito)
+const emLinha = c => c.cyl.every(y => y.bank === 0);
+const G = (y, lx, ly) => { const r = y.bank * Math.PI / 180, co = Math.cos(r), si = Math.sin(r); return [y.x + lx * co - ly * si, CYY + lx * si + ly * co]; };
+const tr = y => `translate(${y.x} ${CYY}) rotate(${y.bank})`;
+const circ = (cx, cy, r) => `M${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}Z`;
+// pistão em corte (origem no pino): coroa, saia, canaletas dos anéis e ressalto do pino
+const PISTAO = corte('M-30 -24H30V12H26V-16H-26V12H-30Z', 'url(#k-alu)', 'url(#k-corte-f)')
+  + `<path d="M-30 -20H-26.5M26.5 -20H30M-30 -15.5H-26.5M26.5 -15.5H30M-30 -11H-26.5M26.5 -11H30" style="stroke:var(--k-ink)" stroke-width="1.7"/>`
+  + `<circle r="9" fill="url(#k-alu)" class="ink" stroke-width=".8"/>`;
+// biela (origem no pino do pistão, apontando para baixo até o moente)
+const BIELA = solido(`M-4.5 7L-7 ${L - 11}H7L4.5 7Z`, 'url(#k-aco)')
+  + `<circle cy="${L}" r="14" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="8.5" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+  <path d="M-14 ${L}H-8.5M8.5 ${L}H14" class="fino"/><circle r="4.8" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/><circle cy="${L}" r="8" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/>`;
+// braço da manivela com contrapeso (origem no munhão; moente em cima, contrapeso embaixo)
+const MANIVELA = `<path d="M-13 -${R}A13 13 0 0 1 13 -${R}L31 9A33 33 0 0 1 -31 9Z" fill="url(#k-ferro)" class="ink" stroke-width="1.1"/>`;
+const MUNHAO = `<circle r="10" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="3" class="cav ink" stroke-width=".6"/>`;
+const VELA = `<rect x="-4" y="-176" width="8" height="16" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M0 -160V-157" style="stroke:var(--k-ink)" stroke-width="1.4"/>
+  <rect x="-6.5" y="-183" width="13" height="7" fill="url(#k-aco)" class="ink" stroke-width=".8"/><rect x="-3.6" y="-199" width="7.2" height="16" rx="1.8" fill="url(#k-ceram)" class="ink" stroke-width=".8"/>`;
+// grupos de cilindros cujo moente fica no mesmo ângulo (vista de frente)
+const grupos = c => {
+  const m = new Map();
+  c.cyl.forEach((y, i) => { const k = mod(y.bank + y.off, 360); if (!m.has(k)) m.set(k, []); m.get(k).push(i); });
+  return [...m.entries()].map(([ang, idx]) => ({ ang, idx }));
+};
+
+function cenaCilindros(M) {
+  const c = M.c, il = emLinha(c), xs = c.cyl.map(y => y.x), xa = Math.min(...xs), xb = Math.max(...xs);
+  let h = '';
+  // carcaça (cárter) em corte
+  if (il) {
+    h += `<path d="M${xa - 46} ${CYY - 50}H${xb + 46}V${CYY + 30}Q${xb + 46} ${CYY + 42} ${xb + 34} ${CYY + 42}H${xa - 34}Q${xa - 46} ${CYY + 42} ${xa - 46} ${CYY + 30}Z" class="cav"/>`;
+    h += `<g data-part="cyls">${corte(`M${xa - 58} ${CYY - 50}V${CYY + 38}Q${xa - 58} ${CYY + 54} ${xa - 42} ${CYY + 54}H${xb + 42}Q${xb + 58} ${CYY + 54} ${xb + 58} ${CYY + 38}V${CYY - 50}H${xb + 46}V${CYY + 30}Q${xb + 46} ${CYY + 42} ${xb + 34} ${CYY + 42}H${xa - 34}Q${xa - 46} ${CYY + 42} ${xa - 46} ${CYY + 30}V${CYY - 50}Z`, 'url(#k-alu)', 'url(#k-corte)')}
+      ${corte(`M${xa - 46} ${CYY - 150}H${xb + 46}V${CYY - 50}H${xa - 46}Z ${c.cyl.map(y => `M${y.x - 32} ${CYY - 150}H${y.x + 32}V${CYY - 50}H${y.x - 32}Z`).join(' ')}`, 'url(#k-alu)', 'url(#k-corte)').replace(/<path d="/g, '<path fill-rule="evenodd" d="')}
+      ${corte(`M${xa - 50} ${CYY - 176}H${xb + 50}V${CYY - 150}H${xa - 50}Z`, 'url(#k-alu)', 'url(#k-corte-b)')}
+      <path d="M${xa - 50} ${CYY - 150}H${xb + 50}" style="stroke:var(--k-ink)" stroke-width="2"/></g>`;
+  } else {
+    h += `<circle cx="380" cy="${CYY}" r="46" class="cav"/><g data-part="cyls">${corte(`${circ(380, CYY, 64)} ${circ(380, CYY, 46)}`, 'url(#k-alu)', 'url(#k-corte)').replace(/<path d="/g, '<path fill-rule="evenodd" d="')}</g>`;
+  }
+  // cilindros: furo, gás, cabeçote, câmara, vela e pistão
+  h += c.cyl.map((y, i) => `<g data-part="cyls" id="cy${i}" transform="${tr(y)}">
+    <rect id="bg${i}" x="-32" y="${YH}" width="64" height="110" class="cav"/><rect id="gs${i}" x="-32" y="${YH}" width="64" height="40" fill="#38bdf8" opacity=".42"/>
+    <path d="M0 ${il ? -206 : -246}V44" class="fino" stroke-dasharray="10 3 2 3" opacity=".55"/>
+    ${il ? '' : corte('M-46 -150H-32V-44H-46Z M32 -150H46V-44H32Z', 'url(#k-alu)', 'url(#k-corte)') + corte('M-50 -176H50V-150H-50Z', 'url(#k-alu)', 'url(#k-corte-b)') + '<path d="M-50 -150H50" style="stroke:var(--k-ink)" stroke-width="2"/>'}
+    <path id="hd${i}" d="M-30 -150Q0 -166 30 -150Z" class="cav ink" stroke-width=".9"/>
+    <path d="M-27 -151.5L-14 -156.5M27 -151.5L14 -156.5" style="stroke:var(--k-ink)" stroke-width="2.4" stroke-linecap="round"/>
+    ${VELA}<g id="pt${i}" transform="translate(0 -100)">${PISTAO}</g></g>`).join('');
+  // virabrequim: eixo, braços com contrapeso e munhões
+  h += `<g data-part="cyls">${il ? `<path d="M${xa - 72} ${CYY}H${xb + 72}" class="fino" stroke-dasharray="12 3 2 3"/>` : ''}
+    ${c.cyl.map((y, i) => `<g transform="${tr(y)}"><g id="cp${i}">${MANIVELA}</g>${MUNHAO}</g>`).join('')}
+    ${c.cyl.map((y, i) => `<g transform="${tr(y)}"><g id="rd${i}" transform="translate(0 -100)">${BIELA}</g></g>`).join('')}</g>`;
+  // rótulos (sempre na horizontal, fora dos grupos girados)
+  h += c.cyl.map((y, i) => {
+    const [bx, by] = il ? [y.x, CYY + 74] : G(y, 0, -216);
+    return `<text id="ph${i}" class="cota" text-anchor="middle" dominant-baseline="central"></text>
+      <circle cx="${n1(bx)}" cy="${n1(by)}" r="10" style="fill:var(--acc);stroke:var(--k-paper)" stroke-width="2"/><text x="${n1(bx)}" y="${n1(by + 0.5)}" text-anchor="middle" dominant-baseline="central" style="fill:var(--on-acc);font-weight:700">${i + 1}</text>`;
+  }).join('');
+  if (il) {
+    const x = c.cyl[0].x;
+    h += `<path d="M${x - 32} ${CYY - 180}V${CYY - 220}M${x + 32} ${CYY - 180}V${CYY - 220}M${x - 31} ${CYY - 132}H${x - 70}M${x - 31} ${CYY - 84}H${x - 70}" class="fino" opacity=".7"/>
+      ${cota(x - 32, CYY - 214, x + 32, CYY - 214, '', -6).replace('></text>', ' id="cD"></text>')}
+      ${cota(x - 64, CYY - 132, x - 64, CYY - 84, '', -6).replace('></text>', ' id="cC"></text>')}
+      <text class="mut" x="${xb + 64}" y="${CYY + 4}">eixo do virabrequim</text>`;
+  } else if (c.cyl[0].bank === -45) {
+    h += `<path d="M${n1(380 - 250 * Math.SQRT1_2)} ${n1(CYY - 250 * Math.SQRT1_2)}A250 250 0 0 1 ${n1(380 + 250 * Math.SQRT1_2)} ${n1(CYY - 250 * Math.SQRT1_2)}" class="fino" marker-start="url(#k-seta)" marker-end="url(#k-seta)"/>
+      <text class="cota" x="380" y="${CYY - 256}" text-anchor="middle">90° entre os cilindros</text>`;
+  } else {
+    h += `<text class="mut" x="380" y="${CYY + 82}" text-anchor="middle">cilindros opostos (180°): as forças de um cancelam as do outro</text>`;
+  }
+  // vista de frente dos moentes, ordem de ignição e intervalos
+  const gs = grupos(c), ordem = c.cyl.map((y, i) => [y.off, i + 1]).sort((a, b) => a[0] - b[0]).map(v => v[1]);
+  const bancos = [...new Set(c.cyl.map(y => y.bank))];
+  h += `<g id="mv"><text x="${DX}" y="${DY - 62}" text-anchor="middle">Moentes (vista de frente)</text>
+    ${bancos.map(b => { const r = b * Math.PI / 180; return `<path d="M${DX} ${DY}L${n1(DX + 42 * Math.sin(r))} ${n1(DY - 42 * Math.cos(r))}" class="oculto"/>`; }).join('')}
+    <circle cx="${DX}" cy="${DY}" r="${DR}" class="fino" stroke-dasharray="3 3"/>
+    ${gs.map((g, k) => `<line id="mb${k}" x1="${DX}" y1="${DY}" x2="${DX}" y2="${DY - DR}" style="stroke:var(--k-ink)" stroke-width="5" stroke-linecap="round" opacity=".55"/>`).join('')}
+    <circle cx="${DX}" cy="${DY}" r="7" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+    ${gs.map((g, k) => `<circle id="md${k}" cx="${DX}" cy="${DY - DR}" r="6.5" fill="url(#k-aco)" class="ink" stroke-width="1"/><text id="ml${k}" class="cota" x="${DX}" y="${DY - DR - 14}" text-anchor="middle" dominant-baseline="central">${g.idx.map(i => i + 1).join('·')}</text>`).join('')}
+    <text class="cota" x="${DX}" y="${DY + 66}" text-anchor="middle">ignição ${ordem.join('-')}</text>
+    <text class="cota" x="${DX}" y="${DY + 81}" text-anchor="middle">intervalos ${M.iv.join('/')}°</text></g>`;
+  return h;
+}
+const LEGENDA = (() => {
+  const it = [['#38bdf8', 'admissão'], ['#facc15', 'compressão'], ['#f87171', 'expansão'], ['#64748b', 'escape']];
+  let x = 300, h = '';
+  it.forEach(([cor, t]) => { h += `<rect x="${x}" y="491" width="12" height="10" fill="${cor}" opacity=".6" class="ink" stroke-width=".6"/><text class="mut" x="${x + 16}" y="500">${t}</text>`; x += 26 + t.length * 5.6; });
+  return h + `<rect x="${x}" y="491" width="12" height="10" fill="#fb923c" class="ink" stroke-width=".6"/><text class="mut" x="${x + 16}" y="500">centelha</text>`;
+})();
+
 function model(S) {
   const c = CFG[S.cfg], offs = c.cyl.map(y => y.off).sort((a, b) => a - b), iv = offs.map((o, i) => mod((offs[(i + 1) % offs.length] ?? o + 720) - o - (offs.length === 1 ? 0 : 0), 720) || 720);
   const regular = iv.every(v => Math.abs(v - iv[0]) < 1);
@@ -39,15 +133,15 @@ function model(S) {
 let built = '';
 let som = null;
 const LIC = mountLesson({
-  num: 9, title: 'Configurações de cilindros', prev: '08-transmissao-final.html', next: '10-potencia-e-torque.html', engine: true,
+  num: 9, title: 'Configurações de cilindros', kit: true, prev: '08-transmissao-final.html', next: '10-potencia-e-torque.html', engine: true,
   aria: 'Pistões, bielas e virabrequim de diferentes configurações de motor, com a ordem das explosões',
   state: { c: 0 },
   inputs: [{ id: 'rpm', label: 'Acelerador (rotação alvo)', min: 1300, max: 10500, step: 50, val: 1500, unit: 'rpm' }],
   selects: [{ id: 'cfg', label: 'Configuração', options: OPTS }],
   presets: [{ label: 'Mono', set: { cfg: 'mono' } }, { label: 'V-twin', set: { cfg: 'v90' } }, { label: 'Triple', set: { cfg: 'tri' } }, { label: '4 em linha', set: { cfg: 'i4' } }],
-  scene: () => `<g id="cyls"></g><text class="t2" id="vN" x="40" y="40">—</text><text class="t3" id="vS" x="40" y="58"></text>`,
+  scene: () => `<g id="cyls"></g><text class="t2" id="vN" x="40" y="40">—</text><text class="t3" id="vS" x="40" y="58"></text>${LEGENDA}`,
   focus: [['cyls'], ['cyls'], ['cyls'], ['cyls'], ['cyls'], null],
-  parts: { cyls: { name: 'Cilindro, pistão, biela e virabrequim', desc: (S, M) => `Cada cilindro mostra o gás por cor: azul (admissão), amarelo (compressão), vermelho (expansão) e cinza (escape). A cabeça fica laranja no instante da centelha. Configuração: ${M.c.name}.` } },
+  parts: { cyls: { name: 'Cilindro, pistão, biela e virabrequim', desc: (S, M) => `Cada cilindro mostra o gás por cor: azul (admissão), amarelo (compressão), vermelho (expansão) e cinza (escape). A câmara de combustão, no cabeçote, fica laranja no instante da centelha. Configuração: ${M.c.name}.` } },
   model,
   tiles: (S, M) => [['Cilindros', `${M.c.n}`], ['Intervalos', M.iv.map(v => v + '°').join(' · ')], ['Explosões', M.regular ? 'regulares' : 'irregulares'],
     ['Cilindrada', `${fmt(M.disp, 0)} cc`], ['Explosões/s', `${fmt(M.hz, 0)} Hz`], ['Irregularidade', fmt(M.irr, 1)]],
@@ -120,21 +214,31 @@ const LIC = mountLesson({
     S.c = mod(S.c + (S.real ? (S.playing ? dt : 0) * (S.rpmVivo || S.rpm) * 6 : dts * (60 + (S.rpmVivo || S.rpm) / 40)), 720);
     if (built !== S.cfg) {
       built = S.cfg;
-      $('cyls').innerHTML = M.c.cyl.map((y, i) => `<g data-part="cyls" id="cy${i}" transform="translate(${y.x} ${CYY}) rotate(${y.bank})">
-        <rect id="bg${i}" x="-34" y="-158" width="68" height="${158 - 52}" fill="#0b1322"/><rect id="gs${i}" x="-32" y="-150" width="64" height="40" fill="#38bdf8" opacity=".35"/>
-        <path d="M-36 -168 V-58 M36 -168 V-58 M-36 -168 H36" stroke="#3b4a68" stroke-width="4" fill="none"/><rect id="hd${i}" x="-36" y="-176" width="72" height="9" fill="#1b2740" stroke="#3b4a68"/>
-        <rect id="pt${i}" x="-30" y="-110" width="60" height="26" rx="3" fill="#cbd5e1"/><line id="rd${i}" x1="0" y1="-100" x2="0" y2="-24" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
-        <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${i}" cx="0" cy="${-R}" r="6" fill="#f87171"/><text class="t1" x="-5" y="-186">${i + 1}</text><text id="ph${i}" class="t3" x="-28" y="-122" fill="#0b1322" style="font-weight:700"></text></g>`).join('');
+      $('cyls').innerHTML = cenaCilindros(M);
       $('vN').textContent = M.c.name;
     }
     $('vS').textContent = `virabrequim ${fmt(S.c % 360, 0)}° · ciclo ${fmt(S.c, 0)}°`;
+    if ($('cD')) { $('cD').textContent = `Ø ${fmt(S.E ? S.E.BORE : 72, 0)}`; $('cC').textContent = `curso ${fmt(S.E ? S.E.STROKE : 49, 0)}`; }
+    const exp = [];
     M.c.cyl.forEach((y, i) => {
       const a = mod(S.c - y.off + 360, 720), th = (a % 360) * Math.PI / 180;
-      const py = -(R * Math.cos(th) + Math.sqrt(L * L - R * R * Math.sin(th) ** 2));
-      $('pt' + i).setAttribute('y', py - 22 - 2); $('rd' + i).setAttribute('y1', py); $('rd' + i).setAttribute('x2', R * Math.sin(th)); $('rd' + i).setAttribute('y2', -R * Math.cos(th));
-      $('cp' + i).setAttribute('cx', R * Math.sin(th)); $('cp' + i).setAttribute('cy', -R * Math.cos(th));
-      const top = -150; $('gs' + i).setAttribute('height', Math.max(2, py - 24 - top)); $('gs' + i).setAttribute('fill', gasCol(a)); $('ph' + i).textContent = a < 180 ? 'ADM' : a < 360 ? 'COMP' : a < 540 ? 'EXP' : 'ESC';
-      const fire = a >= 360 && a < 392; $('hd' + i).setAttribute('fill', fire ? '#fb923c' : '#1b2740');
+      const py = -(R * Math.cos(th) + Math.sqrt(L * L - R * R * Math.sin(th) ** 2)), mx = -R * Math.sin(th), crown = py - 24;
+      $('pt' + i).setAttribute('transform', `translate(0 ${n1(py)})`);
+      $('rd' + i).setAttribute('transform', `translate(0 ${n1(py)}) rotate(${n1(-Math.asin(mx / L) * 180 / Math.PI)})`);
+      $('cp' + i).setAttribute('transform', `rotate(${n1(-th * 180 / Math.PI)})`);
+      $('gs' + i).setAttribute('height', n1(Math.max(2, crown - YH))); $('gs' + i).setAttribute('fill', gasCol(a));
+      const ph = $('ph' + i), [gx, gy] = G(y, 0, (YH + crown) / 2);
+      ph.textContent = a < 180 ? 'ADM' : a < 360 ? 'COMP' : a < 540 ? 'EXP' : 'ESC'; ph.setAttribute('x', n1(gx)); ph.setAttribute('y', n1(gy));
+      const fire = a >= 360 && a < 392; $('hd' + i).style.fill = fire ? '#fb923c' : '';
+      exp[i] = a >= 360 && a < 540;
+    });
+    // vista de frente: cada moente gira junto com o virabrequim
+    grupos(M.c).forEach((g, k) => {
+      const f = (g.ang - S.c) * Math.PI / 180, sx = Math.sin(f), cy = -Math.cos(f);
+      $('mb' + k).setAttribute('x2', n1(DX + DR * sx)); $('mb' + k).setAttribute('y2', n1(DY + DR * cy));
+      $('md' + k).setAttribute('cx', n1(DX + DR * sx)); $('md' + k).setAttribute('cy', n1(DY + DR * cy));
+      $('md' + k).style.fill = g.idx.some(i => exp[i]) ? '#f87171' : '';
+      $('ml' + k).setAttribute('x', n1(DX + (DR + 15) * sx)); $('ml' + k).setAttribute('y', n1(DY + (DR + 15) * cy));
     });
     const fm = $('fm'); if (fm) { const x0 = 28, x1 = 312; fm.setAttribute('x1', x0 + S.c / 720 * (x1 - x0)); fm.setAttribute('x2', x0 + S.c / 720 * (x1 - x0)); }
     return !!(som && som.ligado);

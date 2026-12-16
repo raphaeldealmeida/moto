@@ -10,22 +10,34 @@
 <body>
 <script type="module">
 import { mountLesson, fmt, clamp, mod, dotsMarkup, moveDots, torqueNm } from './lesson.js';
+import { corte, mola, aletas, cota } from './desenho.js';
 
-const R = 24, L = 84, CY = 420, X4 = 190, X2 = 570;
-const HEAD = -142;
-const pinY = th => { const t = th * Math.PI / 180; return -(R * Math.cos(t) + Math.sqrt(L * L - R * R * Math.sin(t) ** 2)); };
-const crown = th => pinY(th) - 24;
+// ---- Geometria do desenho (px da cena; os dois motores têm o mesmo cilindro, biela e virabrequim)
+const R = 32, L = 108, CR = 26, B = 40, CY = 400, X4 = 190, X2 = 570;   // raio da manivela, biela, pino→coroa, meio diâmetro
+const HEAD = -178;                                                     // face do cabeçote (y local, centro do virabrequim = 0)
+const RAD = Math.PI / 180;
+const pinY = th => { const t = th * RAD; return -(R * Math.cos(t) + Math.sqrt(L * L - R * R * Math.sin(t) ** 2)); };
+const crown = th => pinY(th) - CR;
 const Y_EXH = crown(105), Y_TR = crown(120);            // janelas do 2 tempos: escape abre a 105° e transferência a 120° depois do PMS (estimativa)
+const WB = crown(180) + 4, YM = (Y_EXH + WB) / 2;       // fundo das janelas (logo abaixo da coroa no PMI) e linha de centro do escape
 const SPARK = 345;                                       // centelha 15° antes do PMS, nos dois
-const gasCol = a => a < 180 ? '#38bdf8' : a < 360 ? '#facc15' : a < 540 ? '#f87171' : '#64748b';
+const LIFT = 7;                                          // curso das válvulas no desenho (px)
+// cores dos gases: variáveis do tema (definidas na cena), legíveis no creme e no escuro
+const G = { nova: 'var(--g-nova)', comp: 'var(--g-comp)', quei: 'var(--g-quei)', esc: 'var(--g-esc)' };
+const gasCol = a => a < 180 ? G.nova : a < 360 ? G.comp : a < 540 ? G.quei : G.esc;
 const name4 = a => ['Admissão', 'Compressão', 'Explosão', 'Escape'][Math.min(3, Math.floor(a / 180))];
 function phase2(a) {
-  if (a < 105) return ['Expansão (explosão)', '#f87171'];
-  if (a < 120) return ['Escape abre (descarga)', '#94a3b8'];
-  if (a < 240) return ['Transferência: mistura nova entra', '#38bdf8'];
-  if (a < 255) return ['Janelas fechando', '#7dd3fc'];
-  return ['Compressão', '#facc15'];
+  if (a < 105) return ['Expansão (explosão)', G.quei];
+  if (a < 120) return ['Escape abre (descarga)', G.esc];
+  if (a < 240) return ['Transferência: mistura nova entra', G.nova];
+  if (a < 255) return ['Janelas fechando', G.nova];
+  return ['Compressão', G.comp];
 }
+// abertura das válvulas (0–1) no ângulo a (0–720°): admissão de 700° a 235°, escape de 490° a 15° (mesma janela de antes)
+const liftI = a => { const u = mod(a + 20, 720) / 255; return u < 1 ? Math.sin(Math.PI * u) ** 2 : 0; };
+const liftE = a => { const u = mod(a - 490, 720) / 245; return u < 1 ? Math.sin(Math.PI * u) ** 2 : 0; };
+// ângulo do ressalto de cada came (0 = para cima, horário) para ele apontar para baixo no meio da abertura (o comando gira a meia rotação)
+const OFF_I = 180 - (-20 + 235) / 2 / 2, OFF_E = 180 - (490 + 735) / 2 / 2;
 
 // ---- Modelo (curvas e perdas são estimativas didáticas) ----
 const rel4 = rpm => torqueNm(rpm) / 18.6 * 100;
@@ -36,53 +48,191 @@ function model(S) {
   return { VD, f4: S.rpm / 120, f2: S.rpm / 60, r4: rel4(S.rpm), r2: rel2(S.rpm), loss2: loss2(S.rpm), loss4: 0.02 };
 }
 
+// caminhos das partículas (coordenadas da cena)
 const P = {
-  in4: [[X4 - 70, CY - 210], [X4 - 18, CY - 210], [X4 - 18, CY - 150]], ex4: [[X4 + 18, CY - 150], [X4 + 18, CY - 210], [X4 + 80, CY - 210]],
-  tr: [[X2 - 50, CY + 10], [X2 - 56, CY + 10], [X2 - 56, CY + Y_TR + 10], [X2 - 36, CY + Y_TR + 10], [X2 - 10, CY + Y_TR - 8]],
-  ex2: [[X2 + 30, CY + Y_EXH + 14], [X2 + 90, CY + Y_EXH + 14]], in2: [[X2 - 110, CY + 14], [X2 - 66, CY + 14]]
+  in4: [[X4 - 150, CY - 202], [X4 - 64, CY - 202], [X4 - 36, CY - 198], [X4 - 22, CY - 186], [X4 - 14, CY - 150]],
+  ex4: [[X4 + 14, CY - 150], [X4 + 22, CY - 186], [X4 + 36, CY - 198], [X4 + 64, CY - 202], [X4 + 150, CY - 202]],
+  tr: [[X2 - 30, CY + 28], [X2 - 49, CY - 54], [X2 - 49, CY + Y_TR + 8], [X2 - 38, CY + Y_TR + 6], [X2 - 6, CY + Y_TR - 34]],
+  ex2: [[X2 + 18, CY + YM], [X2 + 172, CY + YM]], in2: [[X2 - 150, CY + 6], [X2 - 66, CY + 6], [X2 - 36, CY + 18]]
 };
 const ph = {};
 
-function engine(x, id, label, sub, withValves) {
-  const walls = withValves
-    ? `<path d="M-36 ${HEAD} V-40 M36 ${HEAD} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/>`
-    : `<path d="M-36 ${HEAD} V${Y_TR} M-36 ${Y_TR + 26} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/><path d="M36 ${HEAD} V${Y_EXH} M36 ${Y_EXH + 30} V-40" stroke="#3b4a68" stroke-width="5" fill="none"/>`;
-  return `<g transform="translate(${x} ${CY})" id="eng${id}">
-    <rect id="gs${id}" x="-33" y="${HEAD}" width="66" height="40" fill="#38bdf8" opacity=".38"/>
-    <rect x="-36" y="${HEAD - 12}" width="72" height="12" fill="#1b2740" id="hd${id}" stroke="#3b4a68"/>
-    ${walls}
-    <g data-part="p${id}"><rect id="pt${id}" x="-31" y="-110" width="62" height="36" rx="3" fill="#cbd5e1"/></g>
-    <line id="rd${id}" x1="0" y1="-90" x2="0" y2="-24" stroke="#a78bfa" stroke-width="6" stroke-linecap="round"/>
-    <circle cx="0" cy="0" r="${R}" fill="none" stroke="#f87171" stroke-width="3"/><circle id="cp${id}" cx="0" cy="${-R}" r="6" fill="#f87171"/>
-    <text class="t1" x="0" y="${HEAD - 54}" text-anchor="middle" style="font-size:15px">${label}</text>
-    <text class="t3" x="0" y="${HEAD - 38}" text-anchor="middle">${sub}</text><text class="t2" id="ph${id}" x="0" y="${HEAD - 22}" text-anchor="middle">—</text>
-  </g>`;
+// ---- Desenho (estilo prancha, kit desenho.js). Coordenadas locais: (0, 0) = centro do virabrequim.
+const f = v => (+v).toFixed(1);
+const rr = (x0, y0, x1, y1, r) => `M${x0 + r} ${y0} H${x1 - r} Q${x1} ${y0} ${x1} ${y0 + r} V${y1 - r} Q${x1} ${y1} ${x1 - r} ${y1} H${x0 + r} Q${x0} ${y1} ${x0} ${y1 - r} V${y0 + r} Q${x0} ${y0} ${x0 + r} ${y0} Z`;
+const poly = pts => 'M' + pts.map(([x, y]) => `${f(x)} ${f(y)}`).join(' L') + ' Z';
+const ROOF4 = [[B, HEAD], [B - 6, HEAD - 4], [-B + 6, HEAD - 4], [-B, HEAD]];                                       // câmara rasa do 4T
+const ROOF2 = [[B, HEAD], [26, HEAD - 2], [12, HEAD - 10], [-12, HEAD - 10], [-26, HEAD - 2], [-B, HEAD]];          // câmara em domo do 2T
+const gasD = (roof, y) => poly([[-B, y], [B, y], ...roof]);
+// rótulo de texto com linha-guia: ponta em (ax, ay), texto em (x, y)
+const lab = (x, y, t, anc = 'start', ax = null, ay = null, cls = 'lb') => {
+  const tx = anc === 'end' ? x + 3 : anc === 'start' ? x - 3 : x;
+  return (ax === null ? '' : `<polyline class="fino" points="${f(ax)},${f(ay)} ${f(tx)},${f(y - 4)}"/><circle cx="${f(ax)}" cy="${f(ay)}" r="1.8" style="fill:var(--k-ink)"/>`)
+    + `<text class="${cls}" x="${f(x)}" y="${f(y)}" text-anchor="${anc}">${t}</text>`;
+};
+// came em perfil (raio base 8, ressalto de LIFT px, perfil cos²)
+const camD = off => {
+  const pts = [];
+  for (let a = 0; a < 360; a += 4) { const d = Math.abs(((a - off + 540) % 360) - 180), b = d < 64 ? Math.cos(d / 64 * Math.PI / 2) ** 2 : 0, r = 8 + LIFT * b; pts.push([r * Math.sin(a * RAD), -r * Math.cos(a * RAD)]); }
+  return poly(pts);
+};
+// peças móveis comuns: virabrequim (cw), biela (rd), pistão (pt), moente (cp)
+function moveis(id, dois) {
+  const web = dois
+    ? `<circle r="44" fill="url(#k-aco)" class="ink" stroke-width="1.1"/><path d="M-42 8 A42.8 42.8 0 0 0 42 8 Q0 18 -42 8 Z" fill="url(#k-ferro)" class="ink" stroke-width=".7" opacity=".8"/><path d="M-42 8 A42.8 42.8 0 0 0 42 8 Q0 18 -42 8 Z" fill="url(#k-corte)"/><circle r="40" class="fino" opacity=".45"/>`
+    : `<path d="M-14 ${-R} L14 ${-R} L19 2 L-19 2 Z" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle cy="${-R}" r="14" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+       <path d="M-44 4 A44 44 0 0 0 44 4 L24 -4 Q0 -12 -24 -4 Z" fill="url(#k-ferro)" class="ink" stroke-width=".9"/><path d="M-44 4 A44 44 0 0 0 44 4 L24 -4 Q0 -12 -24 -4 Z" fill="url(#k-corte)"/>`;
+  const rings = (dois ? [-22, -16] : [-22, -17, -12]).map((y, k) => [-1, 1].map(sd => `<rect x="${sd < 0 ? -B - 0.5 : B - 3.5}" y="${y}" width="4" height="${k === 2 ? 3 : 2}" style="fill:var(--k-ink)" opacity=".75"/>`).join('')).join('');
+  const top = dois ? `M${-B + 1} -24 Q0 -30 ${B - 1} -24` : `M${-B + 1} -26 L${B - 1} -26`;
+  const pist = `${top} L${B - 1} 24 L${B - 5} 24 L${B - 5} -12 L${-B + 5} -12 L${-B + 5} 24 L${-B + 1} 24 Z`;
+  return `<g id="cw${id}" transform="rotate(0)">${web}</g>
+    <circle r="9" fill="url(#k-latao)" class="ink" stroke-width=".8"/><circle r="4" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+    <g id="sk${id}" transform="translate(0 ${f(pinY(0))})"><path d="M${-B + 5} -12 L${B - 5} -12 L${B - 5} 24 L${-B + 5} 24 Z" fill="url(#k-alu)" opacity=".5" class="ink" stroke-width=".6"/></g>
+    <g id="rd${id}" transform="translate(0 ${f(pinY(0))})">
+      <circle cy="${L}" r="17" fill="url(#k-aco)" class="ink" stroke-width="1.1"/><path d="M-5 7 L5 7 L9 ${L - 13} L-9 ${L - 13} Z" fill="url(#k-aco)" class="ink" stroke-width="1"/>
+      <path d="M0 9 V${L - 15}" style="stroke:var(--k-ink)" stroke-width="2.6" opacity=".18"/>
+      <line x1="-17" x2="17" y1="${L + 3}" y2="${L + 3}" class="fino"/><circle cy="${L}" r="13" fill="url(#k-latao)" class="ink" stroke-width=".7"/>
+      <circle r="9" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="6.5" fill="url(#k-latao)" class="ink" stroke-width=".6"/></g>
+    <circle id="cp${id}" cx="0" cy="${-R}" r="9" fill="url(#k-aco)" class="ink" stroke-width=".9"/>
+    <g id="pt${id}" transform="translate(0 ${f(pinY(0))})">${corte(pist, 'url(#k-alu)', 'url(#k-corte)')}${rings}
+      <circle r="10" class="oculto"/><circle r="5" fill="url(#k-aco)" class="ink" stroke-width=".8"/><circle r="2.2" class="cav ink" stroke-width=".5"/></g>`;
+}
+function titulo(id, label, sub) {
+  return `<text class="t1" x="0" y="${28 - CY}" text-anchor="middle" style="font-size:15px">${label}</text>
+    <text class="t3" x="0" y="${44 - CY}" text-anchor="middle">${sub}</text><text class="t2 halo" id="ph${id}" x="0" y="${62 - CY}" text-anchor="middle">—</text>`;
+}
+
+// ---------- 4 tempos (válvulas e comando no cabeçote, cárter aberto com óleo) ----------
+function motor4() {
+  const id = '4';
+  let h = '';
+  // cárter (aberto ao pistão; óleo no fundo)
+  const cav = rr(-62, -66, 62, 58, 14);
+  h += `<g data-part="cc4">${corte(rr(-72, -74, 72, 70, 20), 'url(#k-alu)', 'url(#k-corte)')}<path class="cav ink" stroke-width=".8" d="${cav}"/>
+    <clipPath id="a11-c4"><path d="${cav}"/></clipPath><rect x="-62" y="40" width="124" height="20" fill="url(#k-oleo)" clip-path="url(#a11-c4)"/>
+    ${lab(0, 92, 'cárter aberto (óleo no fundo)', 'middle')}${lab(-84, 54, 'óleo', 'end', -48, 50, 'lb mut')}</g>`;
+  // cilindro: bloco de alumínio com camisa de ferro e galeria de água; cabeçote com dutos, molas e comando
+  h += `<g data-part="p4">${corte(`M-62 -66 L62 -66 L62 ${HEAD} L-62 ${HEAD} Z`, 'url(#k-alu)', 'url(#k-corte)')}
+    ${[-1, 1].map(sd => `<path d="M${sd * 47} ${HEAD + 6} H${sd * 57} V-84 H${sd * 47} Z" fill="url(#k-agua)" class="ink" stroke-width=".8"/>`).join('')}
+    <path class="cav" d="M${-B} ${HEAD} H${B} V-60 H${-B} Z"/>
+    ${[-1, 1].map(sd => corte(`M${sd * B} ${HEAD} H${sd * (B + 5)} V-62 H${sd * B} Z`, 'url(#k-ferro-v)', 'url(#k-corte-f)')).join('')}
+    ${corte(rr(-62, -292, 62, HEAD, 10), 'url(#k-alu)', 'url(#k-corte-b)')}
+    <line x1="-62" x2="62" y1="${HEAD}" y2="${HEAD}" style="stroke:var(--k-ink)" stroke-width="2"/>
+    <path class="cav" d="${poly(ROOF4)}"/><path class="cav ink" stroke-width=".8" d="${rr(-55, -286, 55, -250, 7)}"/>
+    ${[-1, 1].map(sd => `<path class="cav" d="M${sd * 22 - 11} -256 H${sd * 22 + 11} V-212 H${sd * 22 - 11} Z"/>`).join('')}
+    <path class="cav" d="M-5.5 ${HEAD - 6} H5.5 V-284 H-5.5 Z"/>
+    ${[-1, 1].map(sd => { const d = `M${sd * 22} ${HEAD - 4} C${sd * 22} -198 ${sd * 40} -202 ${sd * 66} -202`; return `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="16.4"/><path d="${d}" fill="none" style="stroke:var(--k-cav)" stroke-width="14"/>`; }).join('')}
+    ${[-1, 1].map(sd => `<rect x="${sd * 22 - 2.6}" y="-214" width="5.2" height="16" fill="url(#k-latao)" class="ink" stroke-width=".6"/><rect x="${sd * 22 - 10}" y="-215" width="20" height="2.4" fill="url(#k-aco)" class="ink" stroke-width=".5"/>
+      ${[-1, 1].map(s2 => `<path d="M${sd * 22 + s2 * 10} ${HEAD - 4} L${sd * 22 + s2 * 13.5} ${HEAD - 4} L${sd * 22 + s2 * 13.5} ${HEAD - 8} Z" fill="url(#k-ferro)" class="ink" stroke-width=".5"/>`).join('')}`).join('')}
+    <circle cx="-22" cy="-262" r="17" class="oculto"/><circle cx="22" cy="-262" r="17" class="oculto"/>`;
+  // dutos fora do cabeçote: admissão (com borboleta) e escape
+  const tubo = (d, mat) => `<path d="${d}" fill="none" style="stroke:var(--k-ink)" stroke-width="18.4"/><path d="${d}" fill="none" stroke="${mat}" stroke-width="16"/><path d="${d}" fill="none" style="stroke:var(--k-cav)" stroke-width="12"/>`;
+  h += tubo('M-62 -202 H-150', '#b9bec5') + tubo('M62 -202 H150', '#8b929c');
+  h += `<line x1="-121" y1="-196" x2="-115" y2="-208" style="stroke:var(--k-ink)" stroke-width="2.2" stroke-linecap="round"/><circle cx="-118" cy="-202" r="1.8" fill="url(#k-aco)" class="ink" stroke-width=".5"/>`;
+  h += `<rect x="-64" y="-214" width="4" height="24" fill="url(#k-borr)" class="ink" stroke-width=".6"/><rect x="60" y="-214" width="4" height="24" fill="url(#k-aco-v)" class="ink" stroke-width=".6"/>`;
+  // gás na câmara e chama da combustão
+  h += `<path id="gs${id}" d="${gasD(ROOF4, crown(0))}" style="fill:var(--g-nova)" opacity=".42"/>
+    <ellipse id="hd${id}" cx="0" cy="${HEAD - 2}" rx="38" ry="20" fill="url(#k-chama)" opacity="0"/>`;
+  h += moveis(id, false) + `</g>`;
+  // válvulas (admissão em aço, escape em ferro escuro), molas, tuchos e os dois comandos (meia rotação)
+  const valv = (gid, x, mat) => {
+    const vs = [[-12, 0], [12, 0], [11, -2], [5, -5], [1.6, -10], [1.6, -64], [-1.6, -64], [-1.6, -10], [-5, -5], [-11, -2]];
+    return `<g id="${gid}"><g transform="translate(${x} ${HEAD - 4})"><path d="${poly(vs)}" fill="${mat}" class="ink" stroke-width=".9"/>
+      <rect x="-8" y="-58" width="16" height="2.6" rx="1" fill="url(#k-aco)" class="ink" stroke-width=".6"/>
+      <rect x="-9.5" y="-72" width="19" height="10" rx="1.5" fill="url(#k-aco-v)" class="ink" stroke-width=".8"/></g></g>`;
+  };
+  h += `<g data-part="v4">
+    <path id="mf${id}i" d="" fill="none" stroke="#4b5563" stroke-width="1.4" stroke-linecap="round"/><path id="mf${id}e" d="" fill="none" stroke="#4b5563" stroke-width="1.4" stroke-linecap="round"/>
+    ${valv('vi', -22, 'url(#k-aco)')}${valv('ve', 22, 'url(#k-ferro)')}
+    ${['i', 'e'].map(s => `<path id="mr${id}${s}" d="" fill="none" style="stroke:var(--k-ink)" stroke-width="3" stroke-linecap="round"/><path id="ms${id}${s}" d="" fill="none" stroke="#c9ced5" stroke-width="1.8" stroke-linecap="round"/>`).join('')}
+    <g id="cmi" transform="translate(-22 -262)"><path d="${camD(OFF_I)}" fill="url(#k-aco)" class="ink" stroke-width="1"/><circle r="3.5" fill="url(#k-ferro)" class="ink" stroke-width=".6"/></g>
+    <g id="cme" transform="translate(22 -262)"><path d="${camD(OFF_E)}" fill="url(#k-ferro)" class="ink" stroke-width="1"/><circle r="3.5" fill="url(#k-aco)" class="ink" stroke-width=".6"/></g></g>`;
+  // vela (centro do cabeçote, entre os comandos)
+  h += `<g data-part="pl4"><path d="M-5 ${HEAD - 8} H5 V-206 H-5 Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M-1 ${HEAD - 4} V${HEAD - 8} M1.5 ${HEAD - 8} V${HEAD - 5} H-1" fill="none" style="stroke:var(--k-ink)" stroke-width="1.3"/>
+    <path d="M-7 -206 H7 V-214 H-7 Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M-4 -214 H4 V-274 H-4 Z" fill="url(#k-ceram)" class="ink" stroke-width=".7"/>
+    <path d="M-5.5 -274 H5.5 V-300 H-5.5 Z" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
+    <circle id="sp${id}" cx="0" cy="${HEAD - 5}" r="11" fill="url(#k-chama)" opacity="0"/></g>`;
+  // rótulos e cotas
+  h += lab(-150, -216, 'admissão') + lab(150, -216, 'escape', 'end') + lab(-72, -270, 'comando (½ volta)', 'end', -34, -264)
+    + lab(12, -302, 'vela') + lab(76, -238, 'válvulas', 'start', 30, -228) + lab(-74, -136, 'água', 'end', -52, -132, 'lb mut')
+    + lab(-84, 18, 'virabrequim', 'end', -40, 14, 'lb mut');
+  const yt = crown(0), yb = crown(180);
+  h += `<g class="cotas">${[[yt, 'PMS'], [yb, 'PMI']].map(([y, t]) => `<line x1="${B + 6}" x2="90" y1="${f(y)}" y2="${f(y)}" class="fino" stroke-dasharray="3 2"/><text class="mut" x="94" y="${f(y + 3.5)}">${t}</text>`).join('')}
+    ${cota(80, yt, 80, yb, 'curso', 14)}</g>`;
+  return h;
+}
+
+// ---------- 2 tempos (janelas no cilindro, cárter selado como bomba, sem válvulas) ----------
+function motor2() {
+  const id = '2';
+  let h = '';
+  // cárter selado: justo em volta do virabrequim, cheio de mistura nova
+  const cav = rr(-56, -66, 56, 54, 18);
+  h += `<g data-part="cc2">${corte(rr(-70, -74, 70, 66, 22), 'url(#k-alu)', 'url(#k-corte)')}<path class="cav ink" stroke-width=".8" d="${cav}"/>
+    <clipPath id="a11-c2"><path d="${cav}"/></clipPath><rect id="cc2" x="-56" y="-66" width="112" height="120" style="fill:var(--g-nova)" opacity=".2" clip-path="url(#a11-c2)"/>
+    ${lab(0, 92, 'cárter selado (pré-compressão)', 'middle')}</g>`;
+  // cilindro com aletas, janelas e canal de transferência; cabeçote com domo e aletas
+  h += `<g data-part="p2">${aletas(-80, -63, HEAD + 2, -76, 9, 3)}${aletas(63, 80, HEAD + 2, YM - 22, 4, 3)}
+    ${corte(`M-64 -66 L64 -66 L64 ${HEAD} L-64 ${HEAD} Z`, 'url(#k-alu)', 'url(#k-corte)')}
+    <path class="cav" d="M${-B} ${HEAD} H${B} V-60 H${-B} Z"/>
+    <path class="cav" d="M${-B + 1} ${f(Y_TR)} H-49 Q-54 ${f(Y_TR)} -54 ${f(Y_TR + 5)} V-60 H-44 V${f(WB)} H${-B + 1} Z"/>
+    <path d="M${-B} ${f(Y_TR)} H-49 Q-54 ${f(Y_TR)} -54 ${f(Y_TR + 5)} V-66 M-44 -66 V${f(WB)} H${-B}" class="ink" fill="none" stroke-width=".8"/>
+    <path class="cav" d="M${B - 1} ${f(Y_EXH)} H65 V${f(WB)} H${B - 1} Z"/><path d="M${B} ${f(Y_EXH)} H64 M64 ${f(WB)} H${B}" class="ink" fill="none" stroke-width=".8"/>
+    ${aletas(-56, 56, -250, -214, 6, 3)}<path d="M-24 -250 H24 V-212 H-24 Z" fill="url(#k-alu)" class="ink" stroke-width=".8"/><path d="M-24 -250 H24 V-212 H-24 Z" fill="url(#k-corte-b)"/>
+    ${corte(rr(-64, -216, 64, HEAD, 6), 'url(#k-alu)', 'url(#k-corte-b)')}
+    <line x1="-64" x2="64" y1="${HEAD}" y2="${HEAD}" style="stroke:var(--k-ink)" stroke-width="2"/>
+    <path class="cav" d="${poly(ROOF2)}"/><path class="cav" d="M-5.5 ${HEAD - 9} H5.5 V-250 H-5.5 Z"/>
+    <rect id="cb2" x="${-B}" y="-100" width="${2 * B}" height="44" style="fill:var(--g-nova)" opacity=".12"/>
+    <path id="gs${id}" d="${gasD(ROOF2, crown(0))}" style="fill:var(--g-comp)" opacity=".42"/>
+    <ellipse id="hd${id}" cx="0" cy="${HEAD - 4}" rx="38" ry="20" fill="url(#k-chama)" opacity="0"/>`;
+  h += moveis(id, true) + `</g>`;
+  // admissão pela válvula de palheta, direto no cárter
+  const tubo = `<path d="M-70 6 H-150" fill="none" style="stroke:var(--k-ink)" stroke-width="22.4"/><path d="M-70 6 H-150" fill="none" stroke="#b9bec5" stroke-width="20"/><path d="M-70 6 H-150" fill="none" style="stroke:var(--k-cav)" stroke-width="16"/>`;
+  h += `<g data-part="reed">${tubo}<path class="cav" d="M-71 -2 H-55 V14 H-71 Z"/>
+    <path d="M-60 -6 L-44 6 L-60 18" fill="none" style="stroke:var(--k-ink)" stroke-width="2.6" stroke-linejoin="round"/><path d="M-60 -6 L-44 6 L-60 18" fill="none" stroke="#6b7280" stroke-width="1.2" stroke-linejoin="round"/>
+    <path id="rv" d="" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linecap="round"/>
+    ${lab(-56, -26, 'palheta', 'end', -50, -2)}${lab(-150, -14, 'mistura →', 'start', null, null, 'lb mut')}</g>`;
+  // escape: janela e câmara de expansão (tubo sintonizado)
+  const ex = [[64, YM - 15], [104, YM - 15], [172, YM - 28], [172, YM + 28], [104, YM + 15], [64, YM + 15]];
+  const exi = [[63, YM - 11], [104, YM - 11], [172, YM - 24], [172, YM + 24], [104, YM + 11], [63, YM + 11]];
+  h += `<g data-part="exh2"><path d="${poly(ex)}" fill="url(#k-aco-v)" class="ink" stroke-width="1"/><path class="cav" d="${poly(exi)}"/>
+    <line x1="${B}" x2="${B}" y1="${f(Y_EXH)}" y2="${f(WB)}" style="stroke:var(--g-esc)" stroke-width="4"/>
+    ${lab(92, YM - 50, 'escape') + lab(92, YM - 38, 'abre a 105°', 'start', null, null, 'lb mut') + lab(172, YM + 46, 'câmara de expansão', 'end', null, null, 'lb mut')}</g>`;
+  h += `<g data-part="tr2"><line x1="${-B}" x2="${-B}" y1="${f(Y_TR)}" y2="${f(WB)}" style="stroke:var(--g-nova)" stroke-width="4"/>
+    ${lab(-88, Y_TR - 8, 'transferência', 'end', -49, Y_TR + 18)}${lab(-88, Y_TR + 5, 'abre a 120°', 'end', null, null, 'lb mut')}</g>`;
+  h += `<g data-part="pl2"><path d="M-5 ${HEAD - 12} H5 V-216 H-5 Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M-1 ${HEAD - 8} V${HEAD - 12} M1.5 ${HEAD - 12} V${HEAD - 9} H-1" fill="none" style="stroke:var(--k-ink)" stroke-width="1.3"/>
+    <path d="M-7 -216 H7 V-224 H-7 Z" fill="url(#k-aco)" class="ink" stroke-width=".7"/><path d="M-4 -224 H4 V-264 H-4 Z" fill="url(#k-ceram)" class="ink" stroke-width=".7"/>
+    <path d="M-5.5 -264 H5.5 V-288 H-5.5 Z" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
+    <circle id="sp${id}" cx="0" cy="${HEAD - 9}" r="11" fill="url(#k-chama)" opacity="0"/></g>`;
+  h += `<g data-part="oil2">${[[-140, 9], [-122, 3], [-104, 8], [-88, 4]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" style="fill:var(--k-oil-line)"/>`).join('')}
+    <text class="lb oleo" x="-150" y="38">óleo misturado</text><text class="lb oleo" x="-150" y="51">à gasolina</text></g>`;
+  h += lab(12, -292, 'vela') + lab(-88, -162, 'aletas', 'end', -72, -158, 'lb mut');
+  return h;
 }
 
 mountLesson({
-  num: 11, title: '2 tempos × 4 tempos', prev: '10-potencia-e-torque.html', next: '12-diagnostico.html', engine: true,
+  num: 11, title: '2 tempos × 4 tempos', prev: '10-potencia-e-torque.html', next: '12-diagnostico.html', engine: true, kit: true,
   aria: 'Dois motores lado a lado, um de 4 tempos com válvulas e um de 2 tempos com janelas, no mesmo ângulo de virabrequim',
   state: { c: 0 },
   inputs: [{ id: 'rpm', label: 'Rotação (nos dois)', min: 1000, max: 11000, step: 50, val: 5000, unit: 'rpm' }],
   presets: [{ label: 'Lenta', set: { rpm: 1500 } }, { label: 'Cruzeiro', set: { rpm: 5000 } }, { label: 'Faixa do 2T', set: { rpm: 8000 } }],
   toggles: [{ id: 'flow', label: 'Mostrar fluxo de gases', val: true }],
   scene: () => `
-    <line x1="380" x2="380" y1="40" y2="500" stroke="#243049" stroke-dasharray="4 4"/>
-    ${engine(X4, '4', '4 TEMPOS', 'válvulas + comando', true)}
-    <g data-part="v4"><g id="vi"><rect x="${X4 - 22}" y="${CY - 192}" width="4" height="50" fill="#7dd3fc"/><rect x="${X4 - 30}" y="${CY - 146}" width="20" height="5" rx="2" fill="#7dd3fc"/></g>
-      <g id="ve"><rect x="${X4 + 18}" y="${CY - 192}" width="4" height="50" fill="#fdba74"/><rect x="${X4 + 10}" y="${CY - 146}" width="20" height="5" rx="2" fill="#fdba74"/></g></g>
-    <g data-part="pl4"><rect x="${X4 - 3}" y="${CY - 188}" width="6" height="46" fill="#e2e8f0"/><circle id="sp4" cx="${X4}" cy="${CY + HEAD + 2}" r="9" fill="#fff59d" opacity="0"/></g>
-    <path d="M${X4 - 70} ${CY - 210} H${X4 - 18} V${CY - 150}" stroke="#2a3a5c" stroke-width="12" fill="none" opacity=".6"/><path d="M${X4 + 18} ${CY - 150} V${CY - 210} H${X4 + 80}" stroke="#2a3a5c" stroke-width="12" fill="none" opacity=".6"/>
-    <g data-part="cc4"><rect x="${X4 - 52}" y="${CY - 38}" width="104" height="90" rx="12" fill="none" stroke="#3b4a68" stroke-width="2" stroke-dasharray="5 4"/><text class="t3" x="${X4}" y="${CY + 74}" text-anchor="middle">cárter aberto (óleo no fundo)</text></g>
-
-    ${engine(X2, '2', '2 TEMPOS', 'janelas (sem válvulas)', false)}
-    <g data-part="exh2"><rect x="${X2 + 36}" y="${CY + Y_EXH}" width="8" height="30" fill="#fb923c" opacity=".7"/><path d="M${X2 + 44} ${CY + Y_EXH + 14} h46" stroke="#2a3a5c" stroke-width="14" opacity=".6"/><text class="t3" x="${X2 + 52}" y="${CY + Y_EXH - 4}">escape</text></g>
-    <g data-part="tr2"><rect x="${X2 - 44}" y="${CY + Y_TR}" width="8" height="26" fill="#38bdf8" opacity=".8"/><path d="M${X2 - 40} ${CY + Y_TR + 13} H${X2 - 56} V${CY + 12} H${X2 - 48}" stroke="#2a3a5c" stroke-width="10" fill="none" opacity=".6"/><text class="t3" x="${X2 - 112}" y="${CY + Y_TR + 6}">transferência</text></g>
-    <g data-part="cc2"><rect id="cc2" x="${X2 - 48}" y="${CY - 38}" width="96" height="90" rx="12" fill="#38bdf8" opacity=".2" stroke="#3b4a68" stroke-width="2"/><text class="t3" x="${X2}" y="${CY + 74}" text-anchor="middle">cárter selado (pré-compressão)</text></g>
-    <g data-part="reed"><path id="rv" d="M${X2 - 62} ${CY + 6} l12 4" stroke="#4ade80" stroke-width="4" stroke-linecap="round"/><path d="M${X2 - 110} ${CY + 14} H${X2 - 62}" stroke="#2a3a5c" stroke-width="10" opacity=".6"/><text class="t3" x="${X2 - 112}" y="${CY + 2}">palheta</text></g>
-    <g data-part="pl2"><rect x="${X2 - 3}" y="${CY - 188}" width="6" height="46" fill="#e2e8f0"/><circle id="sp2" cx="${X2}" cy="${CY + HEAD + 2}" r="9" fill="#fff59d" opacity="0"/></g>
-    <g data-part="oil2"><text class="t3" x="${X2 + 50}" y="${CY + 30}" style="fill:#f59e0b">óleo misturado</text><text class="t3" x="${X2 + 50}" y="${CY + 42}" style="fill:#f59e0b">à gasolina</text></g>
-    ${dotsMarkup('a', 6, '#38bdf8')}${dotsMarkup('b', 6, '#94a3b8')}${dotsMarkup('c', 6, '#38bdf8')}${dotsMarkup('d', 6, '#94a3b8')}${dotsMarkup('e', 4, '#38bdf8')}`,
+    <style>
+      #sys.kit { --g-nova: #0284c7; --g-comp: #a16207; --g-quei: #dc2626; --g-esc: #64748b; }
+      html[data-tema="escuro"] #sys.kit { --g-nova: #38bdf8; --g-comp: #facc15; --g-quei: #f87171; --g-esc: #94a3b8; }
+      #sys.kit text.lb { font: 600 10.5px system-ui, sans-serif; fill: var(--k-ink); paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }
+      #sys.kit text.lb.mut { font-weight: 500; fill: var(--ink3); }
+      #sys.kit text.lb.oleo { fill: var(--k-oil-line); }
+      #sys.kit text.halo { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }
+      #sys.kit .dn circle { fill: var(--g-nova); stroke: var(--k-paper); stroke-width: .8; }
+      #sys.kit .dq circle { fill: var(--g-esc); stroke: var(--k-paper); stroke-width: .8; }
+    </style>
+    <line x1="380" x2="380" y1="20" y2="500" class="oculto"/>
+    <g transform="translate(${X4} ${CY})" id="eng4">${titulo('4', '4 TEMPOS', 'válvulas + comando')}${motor4()}</g>
+    <g transform="translate(${X2} ${CY})" id="eng2">${titulo('2', '2 TEMPOS', 'janelas (sem válvulas)')}${motor2()}</g>
+    <g class="dn">${dotsMarkup('a', 6, '#38bdf8', 3.2)}${dotsMarkup('c', 6, '#38bdf8', 3.2)}${dotsMarkup('e', 4, '#38bdf8', 3.2)}</g>
+    <g class="dq">${dotsMarkup('b', 6, '#94a3b8', 3.2)}${dotsMarkup('d', 6, '#94a3b8', 3.2)}</g>`,
   focus: [['p4', 'p2'], ['p4', 'v4', 'pl4', 'cc4'], ['p2', 'exh2', 'tr2', 'cc2', 'reed', 'pl2'], ['exh2', 'tr2', 'p2', 'cc2'], ['oil2', 'cc2', 'cc4'], null],
   parts: {
     p4: { name: 'Cilindro de 4 tempos', desc: 'Um ciclo completo leva 4 cursos do pistão (admissão, compressão, explosão, escape) e 2 voltas do virabrequim, com uma explosão por ciclo. É o motor da NS200.' },
@@ -170,34 +320,46 @@ mountLesson({
   frame: (S, M, dts, svg, $) => {
     S.c = mod(S.c + dts * 120, 720);
     const th4 = S.c, a2 = mod(S.c, 360);
-    const upd = (id, th) => {
-      const y = pinY(th), t = th * Math.PI / 180;
-      $('pt' + id).setAttribute('y', y - 24); $('rd' + id).setAttribute('y1', y); $('rd' + id).setAttribute('x2', R * Math.sin(t)); $('rd' + id).setAttribute('y2', -R * Math.cos(t));
-      $('cp' + id).setAttribute('cx', R * Math.sin(t)); $('cp' + id).setAttribute('cy', -R * Math.cos(t));
-      $('gs' + id).setAttribute('height', Math.max(2, y - 24 - HEAD));
+    // pistão, biela, moente e virabrequim (mesma geometria nos dois)
+    const upd = (id, th, roof) => {
+      const y = pinY(th), t = th * RAD, cx = R * Math.sin(t), cy = -R * Math.cos(t);
+      $('pt' + id).setAttribute('transform', `translate(0 ${f(y)})`); $('sk' + id).setAttribute('transform', `translate(0 ${f(y)})`);
+      $('rd' + id).setAttribute('transform', `translate(0 ${f(y)}) rotate(${f(Math.atan2(-cx, cy - y) / RAD)})`);
+      $('cp' + id).setAttribute('cx', f(cx)); $('cp' + id).setAttribute('cy', f(cy));
+      $('cw' + id).setAttribute('transform', `rotate(${f(th)})`);
+      $('gs' + id).setAttribute('d', gasD(roof, y - 22));
     };
-    upd('4', mod(th4, 360)); upd('2', a2);
-    // 4 tempos
+    upd('4', mod(th4, 360), ROOF4); upd('2', a2, ROOF2);
+    // 4 tempos: gás, válvulas (molas e comandos a meia rotação), centelha
     const a = th4;
-    $('gs4').setAttribute('fill', gasCol(a)); $('hd4').setAttribute('fill', a >= 360 && a < 392 ? '#fb923c' : '#1b2740');
-    const iO = mod(a + 20, 720) < 255, eO = mod(a - 490, 720) < 245;
-    $('vi').setAttribute('transform', `translate(0 ${iO ? 8 : 0})`); $('ve').setAttribute('transform', `translate(0 ${eO ? 8 : 0})`);
-    $('sp4').setAttribute('opacity', mod(a - SPARK, 720) < 14 ? 0.9 : 0);
+    $('gs4').style.fill = gasCol(a);
+    $('hd4').setAttribute('opacity', a >= 360 && a < 400 ? f(1 - (a - 360) / 40) : 0);
+    const li = liftI(a), le = liftE(a), iO = li > 0, eO = le > 0;
+    for (const [s, x, l, g] of [['i', -22, li, 'vi'], ['e', 22, le, 've']]) {
+      $(g).setAttribute('transform', `translate(0 ${f(l * LIFT)})`);
+      const m = mola(x, -237.4 + l * LIFT, -215, 6.5, 5);
+      $('mf4' + s).setAttribute('d', m.fundo); $('mr4' + s).setAttribute('d', m.frente); $('ms4' + s).setAttribute('d', m.frente);
+    }
+    $('cmi').setAttribute('transform', `translate(-22 -262) rotate(${f(a / 2)})`); $('cme').setAttribute('transform', `translate(22 -262) rotate(${f(a / 2)})`);
+    $('sp4').setAttribute('opacity', mod(a - SPARK, 720) < 14 ? 0.95 : 0);
     $('ph4').textContent = `${name4(a)} · ${Math.round(a)}°`; $('ph4').style.fill = gasCol(a);
     // 2 tempos
     const cr = crown(a2), exO = cr > Y_EXH, trO = cr > Y_TR;
     const [pn, pc] = phase2(a2);
-    $('gs2').setAttribute('fill', pc); $('hd2').setAttribute('fill', a2 < 32 ? '#fb923c' : '#1b2740');
-    $('sp2').setAttribute('opacity', mod(a2 - SPARK, 360) < 14 ? 0.9 : 0);
+    $('gs2').style.fill = pc;
+    $('hd2').setAttribute('opacity', a2 < 40 ? f(1 - a2 / 40) : 0);
+    $('sp2').setAttribute('opacity', mod(a2 - SPARK, 360) < 14 ? 0.95 : 0);
     $('ph2').textContent = `${pn} · ${Math.round(a2)}°`; $('ph2').style.fill = pc;
     const falling = a2 < 180, v = clamp((cr - crown(0)) / (crown(180) - crown(0)), 0, 1);
-    $('cc2').setAttribute('opacity', falling ? 0.15 + 0.55 * v : 0.12);
-    $('rv').setAttribute('d', falling ? `M${X2 - 62} ${CY + 6} l12 4` : `M${X2 - 62} ${CY + 6} l12 -4`);
+    $('cc2').setAttribute('opacity', f(falling ? 0.12 + 0.4 * v : 0.12));
+    const yp = pinY(a2) - 12; $('cb2').setAttribute('y', f(yp)); $('cb2').setAttribute('height', f(Math.max(0, -66 - yp))); $('cb2').setAttribute('opacity', $('cc2').getAttribute('opacity'));
+    // palheta: fechada (encostada na gaiola) quando o cárter comprime; aberta quando o pistão sobe e faz vácuo
+    $('rv').setAttribute('d', falling ? 'M-60 -6 L-44 6 M-60 18 L-44 6' : 'M-60 -6 L-45 -12 M-60 18 L-45 24');
     // fluxos
-    const on = S.flow, f = clamp(S.rpm / 4000, 0.2, 1.5);
-    ['a', 'b', 'c', 'd', 'e'].forEach(k => { ph[k] = (ph[k] || 0) + dts * 0.35 * f; });
-    moveDots('a', 6, P.in4, ph.a, on && iO, '#38bdf8'); moveDots('b', 6, P.ex4, ph.b, on && eO, '#94a3b8');
-    moveDots('c', 6, P.tr, ph.c, on && trO && falling, '#38bdf8'); moveDots('d', 6, P.ex2, ph.d, on && exO, '#94a3b8'); moveDots('e', 4, P.in2, ph.e, on && !falling, '#38bdf8');
+    const on = S.flow, fl = clamp(S.rpm / 4000, 0.2, 1.5);
+    ['a', 'b', 'c', 'd', 'e'].forEach(k => { ph[k] = (ph[k] || 0) + dts * 0.35 * fl; });
+    moveDots('a', 6, P.in4, ph.a, on && iO); moveDots('b', 6, P.ex4, ph.b, on && eO);
+    moveDots('c', 6, P.tr, ph.c, on && trO && falling); moveDots('d', 6, P.ex2, ph.d, on && exO); moveDots('e', 4, P.in2, ph.e, on && !falling);
     const tm = $('tm'); if (tm) { const x = 38 + S.c / 720 * (312 - 38); tm.setAttribute('x1', x); tm.setAttribute('x2', x); }
     return false;
   }
