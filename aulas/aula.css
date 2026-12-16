@@ -260,3 +260,14 @@ html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0b1220"] { fill: #1f
 header .tema { margin-left: auto; padding: 3px 10px; font-size: 12.5px; border-radius: 999px; white-space: nowrap; }
 header .sub + .tema { margin-left: 10px; }
 @media (max-width: 900px) { header .tema { margin-left: auto; } }
+
+/* etiquetas de origem dos números (contexto.js) */
+.org { display: inline-block; font: 600 10.5px/1.5 system-ui; padding: 0 6px; border-radius: 9px; border: 1px solid; vertical-align: 1px; white-space: nowrap; }
+.org-formula { color: #2563eb; border-color: rgba(37,99,235,.45); background: rgba(37,99,235,.08); }
+.org-manual { color: #15803d; border-color: rgba(21,128,61,.45); background: rgba(21,128,61,.08); }
+.org-modelo { color: #7c3aed; border-color: rgba(124,58,237,.45); background: rgba(124,58,237,.08); }
+.org-estimativa { color: #b45309; border-color: rgba(180,83,9,.45); background: rgba(180,83,9,.08); }
+html[data-tema="escuro"] .org-formula { color: #93c5fd; }
+html[data-tema="escuro"] .org-manual { color: #86efac; }
+html[data-tema="escuro"] .org-modelo { color: #c4b5fd; }
+html[data-tema="escuro"] .org-estimativa { color: #fcd34d; }

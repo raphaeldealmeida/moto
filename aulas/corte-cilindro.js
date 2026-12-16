@@ -132,7 +132,7 @@ export function montarCorteCilindro(svg, E, { nomes, onSelect }) {
 
     // ---------- Detalhe B: pacote de anéis ampliado ----------
     const bx = Math.min(560, cx + cw * s + 115), by = 46, bw = 186, Z = 15, wall = bx + bw - 34;   // detalhe fora de escala: 15 px por unidade de anel
-    const yr = t => by + 62 + t * Z, pb = yr(8.6), bh = pb - by + 58;
+    const yr = t => by + 62 + t * Z, pb = yr(8.6), bh = pb - by + 84;
     h += `<g><rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="8" style="fill:var(--k-paper)" class="ink" ${L}="1"/>
       <text class="t2" x="${bx + 10}" y="${by + 18}">Detalhe B · anéis</text><text class="mut" x="${bx + 10}" y="${by + 32}">ampliado, fora de escala</text>`;
     h += corte(`M${wall} ${by + 42} H${bx + bw - 8} V${pb} H${wall} Z`, 'url(#k-ferro)', 'url(#k-corte-f)');
@@ -155,7 +155,7 @@ export function montarCorteCilindro(svg, E, { nomes, onSelect }) {
       }
       h += `<text x="${f(x0 - 6)}" y="${f(top + hgt / 2 + 3)}" text-anchor="end" style="fill:#1f2937;stroke:none;font-size:11px">${nome}</text></g>`;   // sobre o alumínio (claro nos dois temas)
     }
-    h += `<text class="mut" x="${bx + 10}" y="${f(pb + 32)}">laranja: película de óleo; o anel</text><text class="mut" x="${bx + 10}" y="${f(pb + 45)}">de óleo devolve o excesso ao cárter</text></g>`;
+    h += `<text class="mut" x="${bx + 10}" y="${f(pb + 32)}">laranja: película de óleo; o anel</text><text class="mut" x="${bx + 10}" y="${f(pb + 45)}">de óleo devolve o excesso ao cárter.</text><text class="mut" x="${bx + 10}" y="${f(pb + 58)}">As pontas dos anéis ficam</text><text class="mut" x="${bx + 10}" y="${f(pb + 71)}">desencontradas ao montar.</text></g>`;
     // marca B na vista principal
     h += `<circle id="marcaB" r="${f(9 * K * s)}" class="fino" stroke-dasharray="3 2" fill="none"/><text id="marcaBt" class="t2">B</text>`;
 

@@ -41,15 +41,17 @@ const CALC = {
     ['Pico de pressão', 'P_pico = P₁ × TC^k × 2,6', 'A queima eleva a pressão por um fator estimado (2,6); o valor mostrado é teórico, só para comparar com a compressão.']
   ],
   3: [
-    ['Duração da abertura', 'duração = 180° + abertura + fechamento', 'No manual da NS200: admissão 0° + 180° + 30° = 210°; escape 35° + 180° + 0° = 215°.'],
+    ['Duração da abertura', 'duração = 180° + abertura + fechamento', 'No manual da NS200 carburada: admissão 0° + 180° + 30° = 210°; escape 35° + 180° + 0° = 215°. A conferir na versão com injeção.'],
     ['Ângulo do comando', 'ângulo do came = ângulo do virabrequim ÷ 2', 'O comando gira à metade da rotação (relação 2:1), porque cada válvula abre uma vez a cada duas voltas.'],
-    ['Levantamento', 'abertura efetiva = levantamento do came × curva − folga', 'A folga é "gasta" antes de a válvula sair da sede; por isso uma folga maior atrasa a abertura. O levantamento (8 mm) é estimado, o manual não o traz.'],
-    ['Cruzamento', 'cruzamento = escape ainda aberto após o PMS + admissão já aberta antes do PMS', 'Na NS200 do manual é 0°, ou seja, sem cruzamento.']
+    ['Levantamento', 'abertura efetiva = levantamento do came × curva − folga', 'A folga é "gasta" antes de a válvula sair da sede; por isso uma folga maior atrasa a abertura. O levantamento (8 mm) e a razão do balancim são estimados, o manual não os traz. A forma da curva é didática.'],
+    ['Cruzamento', 'cruzamento = escape ainda aberto após o PMS + admissão já aberta antes do PMS', 'No manual da NS200 carburada é 0° + 0° = 0°. Tempos de catálogo são medidos numa altura de referência; abaixo dela as válvulas ainda ficam minimamente abertas juntas por alguns graus.']
   ],
   4: [
-    ['Pressão no coletor', 'MAP = 28 + 70 × acelerador^0,65 (kPa)', 'Curva estimada: com o acelerador fechado ainda há pressão, e ela sobe rápido nas primeiras aberturas.'],
+    ['Pressão no coletor', 'MAP = 28 + 70 × acelerador^0,65 (kPa) + ar do furo ÷ ar que o motor puxa por kPa', 'Curva estimada: com o acelerador fechado ainda há pressão, e ela sobe rápido nas primeiras aberturas. Um furo depois da borboleta soma ar e a pressão sobe até o motor puxar tudo; como o MAP mede isso, a ECU injeta para esse ar.'],
+    ['Furo no coletor', 'vazão = 0,141 g/s por mm² (orifício com Cd 0,6, fluxo estrangulado)', 'Na marcha lenta a ECU fecha o motor de passo para compensar o furo (estimado: até ~1,7 mm²). Acima disso a rotação sobe; acima de 1.700 rpm o modelo acende o P0507. O limiar do código é estimado.'],
     ['Ar por ciclo', 'm_ar = cilindrada × eficiência volumétrica × ρ', 'ρ = MAP ÷ (287 × T). A eficiência volumétrica (55–90%) é estimada e tem pico perto de 8.000 rpm.'],
     ['Combustível', 'm_comb = m_ar ÷ (A/F × λ alvo) × enriquecimento × correção', 'A/F é a proporção ideal do combustível; λ alvo vale 1 (0,9 em plena carga); a frio entra mais combustível; em malha fechada a sonda ajusta.'],
+    ['Sonda e correção', 'λ na sonda = λ real × (1 + ar do furo no escape ÷ gases)', 'A sonda comum só diz rica ou pobre. A ECU sobe e desce a correção aos poucos até o sinal ficar trocando de lado; o desenho mostra a média e uma oscilação de ±2,5% (ritmo estimado). A correção tem limite de ±25% (estimado).'],
     ['Pulso do injetor', 'pulso = m_comb ÷ (densidade × vazão) + tempo morto', 'Tempo para o injetor deixar passar a massa pedida, mais o atraso de abertura. Vazão e tempo morto são estimados e editáveis.'],
     ['Avanço de ignição', 'de 5° a 1.500 rpm até 36° a 10.000 rpm (manual)', 'A queima leva tempo; em rotação maior ela precisa começar mais cedo. A correção por carga é estimada.']
   ],
@@ -95,7 +97,7 @@ const CALC = {
     ['Sag', 'sag = carga no eixo ÷ rigidez da mola (traseiro: (carga − pré-carga) ÷ rigidez)', 'Carga = massa × g × fração no eixo (50/50, ou 46/54 com passageiro). Molas de 28 N/mm (frente) e 30 N/mm (trás) e pré-carga de 100 N por muesca são estimativas.'],
     ['Frequência', 'f = √(k ÷ m) ÷ 2π', 'Massa suspensa do eixo (massa total − ~25 kg não suspensos, dividida por eixo). É a frequência com que a moto balançaria sem amortecedor.'],
     ['Amortecimento', 'c = ζ × 2 × √(k × m); compressão = 55% do retorno', 'ζ da frente 0,45 e da traseira 0,2 + 0,06 × cliques (estimativas). O retorno amortece mais para a roda voltar sem pular.'],
-    ['Resposta à lomba', 'm·y″ = k·(w − y) + c·(w′ − y′)', 'A lomba é um meio seno de 1 m de comprimento. A equação é integrada a cada 0,5 ms. No fim do curso entra uma mola de batente (300 N/mm).'],
+    ['Resposta à lomba', 'm·y″ = k·(w − y) + c·(w′ − y′), com arfagem (meia moto)', 'A lomba é um meio seno de 1,5 m. A roda de trás a recebe entre-eixos ÷ velocidade depois da frente. Corpo com subida e arfagem (raio de giração 0,5 m), massas não suspensas de 11 e 14 kg e pneus como molas que só empurram (a roda pode sair do chão). Integração a cada 0,5 ms; no fim do curso entra uma mola de batente (300 N/mm). Tudo estimado, exceto o entre-eixos.'],
     ['Mergulho na frenagem', 'ΔF = massa × a × h ÷ entre-eixos; mergulho = ΔF ÷ k', 'Altura do centro de gravidade h = 0,62 m (estimativa) e entre-eixos de 1,363 m (manual). O trail = (R·sen(caster) − offset) ÷ cos(caster), com R = 296 mm do pneu 100/80-17.']
   ],
   15: [
@@ -124,11 +126,23 @@ const CALC = {
   ]
 };
 
+// Origem de cada linha do quadro acima (mesma ordem): fórmula (exata), manual (dado do fabricante),
+// modelo (simplificação física ou didática) e estimativa (valor que o manual não traz).
+const ORIGEM = {"1": [["fórmula", "manual"], ["fórmula", "manual"], ["fórmula"], ["fórmula", "estimativa"]], "2": [["fórmula"], ["modelo"], ["modelo", "estimativa"]], "3": [["manual"], ["fórmula"], ["modelo", "estimativa"], ["manual"]], "4": [["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo", "estimativa"], ["modelo"], ["modelo", "estimativa"], ["estimativa"], ["manual", "estimativa"]], "5": [["modelo", "estimativa"], ["modelo", "manual"], ["estimativa"], ["estimativa"]], "6": [["modelo", "estimativa"], ["modelo", "estimativa"], ["manual"], ["modelo", "estimativa"]], "7": [["manual"], ["fórmula"]], "8": [["fórmula"], ["manual"], ["fórmula", "manual"]], "9": [["fórmula"], ["modelo"], ["modelo"]], "10": [["fórmula"], ["manual", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["modelo"]], "11": [["fórmula"], ["manual"], ["estimativa"]], "12": [["manual"]], "13": [["manual", "estimativa"], ["estimativa"], ["manual"], ["manual", "modelo"], ["modelo", "estimativa"]], "14": [["estimativa"], ["manual", "modelo"], ["fórmula"], ["modelo", "estimativa"], ["modelo", "estimativa"]], "15": [["estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"]], "16": [["modelo", "estimativa"], ["fórmula", "estimativa"], ["estimativa"], ["modelo", "estimativa"], ["fórmula", "manual", "estimativa"]]};
+const ORIG_TXT = {
+  'fórmula': 'conta exata (geometria ou física básica)',
+  manual: 'número do manual ou da ficha do fabricante',
+  modelo: 'simplificação para a aula; o motor real é mais complexo',
+  estimativa: 'valor que o manual não traz, escolhido para ser plausível'
+};
+export const etiqueta = tipo => `<span class="org org-${tipo === 'fórmula' ? 'formula' : tipo}" title="${ORIG_TXT[tipo] || ''}">${tipo}</span>`;
+
 export function mountCalculos(num, side) {
   const c = CALC[num]; if (!c || !side) return;
   const d = document.createElement('details'); d.className = 'card'; d.id = 'calculos';
-  d.innerHTML = `<summary style="cursor:pointer;font-weight:650">Como o cálculo funciona</summary>` +
-    c.map(([n, f, p]) => `<div style="margin-top:8px"><b>${n}</b><br><code style="font-size:12.5px">${f}</code><br><span class="src">${p}</span></div>`).join('');
+  d.innerHTML = `<summary style="cursor:pointer;font-weight:650">Como o cálculo funciona · de onde vem cada número</summary>` +
+    `<div class="src" style="margin-top:6px">De onde vem cada número: ${Object.keys(ORIG_TXT).map(k => `${etiqueta(k)} ${ORIG_TXT[k]}`).join(' · ')}.</div>` +
+    c.map(([n, f, p], i) => `<div style="margin-top:8px"><b>${n}</b> ${(ORIGEM[num]?.[i] || []).map(etiqueta).join(' ')}<br><code style="font-size:12.5px">${f}</code><br><span class="src">${p}</span></div>`).join('');
   const ref = side.querySelector('#stepTitle')?.closest('.card');
   if (ref) ref.after(d); else side.appendChild(d);
 }

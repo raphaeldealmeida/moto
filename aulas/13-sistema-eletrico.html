@@ -332,8 +332,8 @@ mountLesson({
       <p class="try">Experimente: com a bateria a 25% e farol ligado, veja a luz acender; depois acelere e espere ela apagar.</p>` }
   ],
   quiz: { questions: [
-    { q: "A 1.500 rpm, com o multímetro na bateria, a tensão com a moto funcionando deve estar em torno de...", opts: [["14,4 V (± 0,3 V)",1],["12,0 V",0],["55 V",0]],
-      why: "É a tensão do regulador, do manual. 12 V seria só a bateria sem geração, e 55 V CA é a saída do alternador a 4.000 rpm, medida entre dois fios amarelos." },
+    { q: "Com o motor ligado, o multímetro na bateria marca uns 12,4 V em vez de 14,4 V: o regulador não carrega. Farol (55 W ÷ 12 V ≈ 4,6 A) e injeção (cerca de 5 A) ligados, bateria de 8 Ah cheia. Por quanto tempo, no máximo, a bateria segura sozinha?", opts: [["Menos de 1 hora: 8 Ah ÷ 9,6 A ≈ 0,8 h",1],["Umas 8 horas: 8 Ah dá para 8 horas",0],["Não descarrega: o alternador continua girando",0]],
+      why: "Sem o regulador nada repõe a carga. O consumo é 4,6 + 5 ≈ 9,6 A, e 8 ÷ 9,6 ≈ 0,83 h, uns 50 min. Na prática é menos, porque a moto falha antes de a bateria zerar. Veja a leitura Autonomia no déficit com a falha ligada." },
     { q: "Por que uma moto que fica muito em marcha lenta, com farol e ventoinha ligados, pode ir descarregando a bateria?", opts: [["O alternador gera pouca corrente em baixa rotação e o consumo passa disso",1],["O farol aquece a bateria",0],["O regulador desliga em marcha lenta",0]],
       why: "A corrente do alternador cresce com a rotação; em marcha lenta o saldo pode ficar negativo e a bateria cobre a diferença." },
     { q: "O fusível principal de 20 A queimou duas vezes seguidas. O que fazer?", opts: [["Descobrir o curto ou o excesso de carga; nunca trocar por um fusível maior",1],["Trocar por um de 30 A",0],["Ligar um fio direto no lugar do fusível",0]],

@@ -183,7 +183,7 @@ export function montarCorteValvulas(svg, E, { nomes, onSelect }) {
     // ---------- textos de apoio ----------
     const T = (x, y, t, a = 'middle') => `<text class="mut" x="${f(X(x))}" y="${f(Y(y))}" text-anchor="${a}">${t}</text>`;
     h += T(xFl(-1), FI[1] + VI.pw / 2 + 7 * K, 'mistura →', 'start') + T(xFl(1), FE[1] + VE.pw / 2 + 7 * K, '→ gases', 'end')
-      + T(0, D + 47 * K, 'vela') + T(r - 2 * K, D + 106 * K, 'engrenagem atrás', 'start') + T(r - 2 * K, D + 102 * K, '(detalhe B)', 'start');
+      + T(0, D + 47 * K, 'vela') + T(r - 2 * K, D + 106 * K, 'roda dentada atrás', 'start') + T(r - 2 * K, D + 102 * K, '(detalhe B)', 'start');
     // eixo (traço-ponto) das válvulas
     for (const v of [VI, VE]) { const a = v.at(-4 * K), b = v.at(70 * K); h += `<line x1="${f(X(a[0]))}" y1="${f(Y(a[1]))}" x2="${f(X(b[0]))}" y2="${f(Y(b[1]))}" class="fino" stroke-dasharray="8 2 2 2" opacity=".5"/>`; }
 
@@ -241,7 +241,7 @@ export function montarCorteValvulas(svg, E, { nomes, onSelect }) {
     // legenda da alavanca
     // (alinhada à direita, para não ficar sob a dica no canto de baixo à esquerda do palco)
     h += `<text class="mut" x="${f(X(right))}" y="${f(Y(bot) + 20)}" text-anchor="end">came ${nf(p.lift / p.ratio, 1)} mm × balancim ${nf(p.ratio, 2)}</text>
-      <text class="mut" x="${f(X(right))}" y="${f(Y(bot) + 33)}" text-anchor="end">= válvula ${nf(p.lift, 1)} mm (levantamento máx.)</text>`;
+      <text class="mut" x="${f(X(right))}" y="${f(Y(bot) + 33)}" text-anchor="end">= válvula ${nf(p.lift, 1)} mm (levantamento máx., estimado)</text>`;
 
     // ---------- Detalhe A: folga de válvula, ampliada ----------
     const ax = X(right) + 64, ay = 14, aw = 250, ah = 300, tip0 = ay + 128;

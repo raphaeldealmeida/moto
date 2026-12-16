@@ -105,11 +105,11 @@
       1: { name: 'Cabeçote', text: () => 'Tampa do cilindro. Fecha o topo e forma, junto com o pistão, a câmara de combustão. Abriga válvulas e velas.' },
       2: { name: 'Cilindro', text: () => `Tubo liso e de medida exata (${nf(BORE)} mm) por onde o pistão corre. O desgaste da parede reduz a vedação. Aqui está cortado para você enxergar dentro.` },
       3: { name: 'Pistão', text: () => `Recebe a pressão da explosão e a empurra para baixo. Sobe e desce ${nf(STROKE)} mm a cada meia volta do virabrequim.` },
-      4: { name: 'Anéis de compressão', text: () => 'Os dois anéis de cima vedam a folga entre pistão e cilindro para a pressão não vazar. Se gastam, a compressão cai' + (isNs() ? ' (manual da NS200: 11–13 kgf/cm², limite 9,5).' : ' e a moto perde força e fica difícil de pegar.') },
-      5: { name: 'Anel de óleo', text: () => 'O anel de baixo raspa o excesso de óleo da parede e o devolve ao cárter, deixando só uma película para lubrificar.' },
+      4: { name: 'Anéis de compressão', text: () => 'Os dois anéis de cima vedam a folga entre pistão e cilindro para a pressão não vazar. Eles encostam na parede, deslizando sobre uma película fina de óleo, e a própria pressão da queima os aperta contra o cilindro. Se gastam, a compressão cai' + (isNs() ? ' (manual da NS200: 11–13 kgf/cm², limite 9,5).' : ' e a moto perde força e fica difícil de pegar.') },
+      5: { name: 'Anel de óleo', text: () => 'O anel de baixo controla o óleo da parede: raspa o excesso, que volta ao cárter, e deixa uma película fina e uniforme para lubrificar os anéis de compressão. Óleo demais na parede subiria para a câmara e queimaria.' },
       6: { name: 'Pino do pistão', text: () => 'Eixo curto que articula o pistão na biela, para a biela poder inclinar enquanto o pistão segue reto.' },
-      7: { name: 'Biela', text: () => `Braço que liga o pino do pistão ao virabrequim (aqui ${nf(ROD)} mm entre os centros). Sofre compressão e tração a cada ciclo.` },
-      8: { name: 'Virabrequim', text: () => `Eixo com uma “manivela”: o pino da biela dá voltas num círculo de ${nf(R)} mm de raio e o movimento de vai e vem vira giro. Os contrapesos (parte grossa) equilibram a massa do pistão.` }
+      7: { name: 'Biela', text: () => `Braço que liga o pino do pistão ao virabrequim (aqui ${nf(ROD)} mm entre os centros, ${fmt(ROD / R, 1)} vezes o raio da manivela). Sofre compressão e tração a cada ciclo.` },
+      8: { name: 'Virabrequim', text: () => `Eixo com uma “manivela”: o pino da biela dá voltas num círculo de ${nf(R)} mm de raio e o movimento de vai e vem vira giro. Os contrapesos (parte grossa) equilibram só <b>parte</b> das forças do pistão e da biela: num cilindro único sempre sobra vibração.${isNs() ? ' Por isso a NS200 tem um eixo balanceador (balanceiro), movido por engrenagem a partir do virabrequim, que gira com peso fora de centro para anular boa parte dessa vibração (manual de serviço).' : ''}` }
     };
     const kind = () => { const q = STROKE / BORE; return q > 1.03 ? 'subquadrado (curso maior que o diâmetro)' : q < 0.97 ? 'superquadrado (diâmetro maior que o curso)' : 'quadrado (curso ≈ diâmetro)'; };
     const STEPS = [
@@ -119,12 +119,15 @@
         <p class="try">Experimente: troque o modelo ou as medidas no cartão “Motor” e veja o cilindro mudar de tamanho.</p>` },
       { title: 'O pistão e os anéis', focus: [3, 4, 5, 6], dims: false, vol: false, text: () => `
         <p>O pistão é uma “tampa” móvel: a explosão o empurra para baixo e ele transmite a força à biela.</p>
-        <p>Como não pode haver atrito metal com metal nem vazamento, ele usa <b>dois anéis de compressão</b>, que vedam, e <b>um anel de óleo</b>, que raspa a parede (veja o detalhe B). O <b>pino</b> prende o pistão à biela.</p>
+        <p>Os anéis precisam vedar a pressão e, ao mesmo tempo, deslizar com pouco atrito. Ele usa <b>dois anéis de compressão</b>, que vedam, e <b>um anel de óleo</b>, que controla a película de óleo da parede (veja o detalhe B). O <b>pino</b> prende o pistão à biela.</p>
+        <p>Os anéis encostam na parede, mas sobre uma película fina de óleo. No meio do curso, rápido, o óleo separa quase tudo; perto dos pontos mortos, onde o pistão quase para, a película afina e há contato leve de metal (lubrificação mista). É ali que o cilindro mais se gasta.</p>
         <p class="try">Experimente: toque nos números 4 e 5 e veja como os anéis acompanham o pistão.</p>` },
       { title: 'Da biela ao giro', focus: [3, 6, 7, 8], dims: false, vol: false, text: () => `
         <p>O pistão só vai e volta, mas a roda precisa de giro. A <b>biela</b> liga o pino do pistão ao pino da manivela (moente) do <b>virabrequim</b>, que anda em círculo (tracejado no corte).</p>
         <p>O raio da manivela é metade do curso: <code>${nf(STROKE)} ÷ 2 = ${nf(R)} mm</code>. Uma volta completa = o pistão sobe uma vez e desce uma vez.</p>
-        <p>Nos extremos (<b>PMS</b>, ponto morto superior, e <b>PMI</b>, inferior) o pistão para por um instante e inverte o sentido.</p>
+        <p>Nos extremos (<b>PMS</b>, ponto morto superior, e <b>PMI</b>, inferior) a velocidade do pistão é <b>zero</b> e ele inverte o sentido.</p>
+        <p>A biela tem <code>${nf(ROD)} mm</code>, ou <b>${fmt(ROD / R, 1)} vezes</b> o raio da manivela (relação L/R). Quanto mais curta a biela, mais ela inclina, e mais o pistão anda rápido perto do PMS e devagar perto do PMI. Com o virabrequim a 90°, o pistão já desceu um pouco mais da metade do curso.</p>
+        <p>Os contrapesos equilibram só parte das forças do vai e vem${isNs() ? '; a NS200 completa com um eixo balanceador' : ''}.</p>
         <p class="try">Experimente: encurte a biela (de ${nf(ROD)} mm para, digamos, ${nf(Math.round(STROKE * 1.6))} mm) e veja a curva do esquema ficar mais assimétrica.</p>` },
       { title: 'Diâmetro, curso e cilindrada', focus: [2, 3], dims: true, vol: true, text: () => `
         <p><b>Cilindrada</b> é o volume que o pistão “varre” entre o PMI e o PMS: área do círculo × curso.</p>
@@ -482,7 +485,7 @@
       { q: () => `O curso do pistão é ${nf(STROKE)} mm. Qual é o raio da manivela (distância do eixo do virabrequim ao pino da biela)?`, opts: () => [[`${nf(2 * STROKE)} mm`,0],[`${nf(R)} mm`,1],[`${nf(STROKE)} mm`,0]], why: () => `O pino da biela percorre um círculo, e o curso é o diâmetro dele: 2 × ${nf(R)} = ${nf(STROKE)} mm.` },
       { q: "A cilindrada de um cilindro depende de...", opts: [["diâmetro e curso: V = π/4 × diâmetro² × curso",1],["só do diâmetro do pistão",0],["só do volume da câmara de combustão",0]], why: "O volume varrido pelo pistão é a área do cilindro vezes o curso." },
       { q: "Uma taxa de compressão de 10:1 significa que...", opts: [["o volume total (cilindro + câmara) é 10 vezes o volume da câmara no PMS",1],["a pressão final é 10 bar",0],["o cilindro tem 10 vezes o volume do pistão",0]], why: "É a razão entre o volume com o pistão embaixo (PMI) e o volume com o pistão em cima (PMS)." },
-      { q: "No PMS (ponto morto superior), o pistão está...", opts: [["no ponto mais alto, parado por um instante para trocar de sentido",1],["no ponto mais baixo",0],["no meio do curso, na velocidade máxima",0]], why: "A velocidade do pistão é zero nos pontos mortos e máxima perto da metade do curso." }
+      { q: "O pistão está no PMS. O virabrequim gira 90°. Quanto o pistão desceu?", opts: [["Um pouco mais da metade do curso",1],["Exatamente a metade do curso",0],["Menos da metade do curso",0]], why: () => `A 90° o pino da manivela já se afastou um raio (${nf(R)} mm), e a biela inclinada puxa o pistão um pouco mais. Quanto mais curta a biela (menor L/R), maior esse extra. Confira com o controle de ângulo e o quadro “Pistão desceu”.` }
     ] });
   </script>
 </body>

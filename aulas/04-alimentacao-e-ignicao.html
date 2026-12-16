@@ -82,7 +82,8 @@
           <label>Rotação <b id="vRpm"></b><input type="range" id="rRpm" min="800" max="11000" step="50" /></label>
           <label>Acelerador <b id="vThr"></b><input type="range" id="rThr" min="0" max="100" step="1" /></label>
           <label>Temp. do líquido <b id="vTmp"></b><input type="range" id="rTmp" min="20" max="100" step="1" /></label>
-          <label>Entrada falsa de ar <b id="vLeak"></b><input type="range" id="rLeak" min="0" max="20" step="1" /></label>
+          <label>Furo no coletor (após a borboleta) <b id="vLeak"></b><input type="range" id="rLeak" min="0" max="5" step="0.1" /></label>
+          <label>Furo no escape (antes da sonda) <b id="vExh"></b><input type="range" id="rExh" min="0" max="5" step="0.1" /></label>
         </div>
         <div class="rowc" style="margin-top:10px">
           <select id="selFuel" aria-label="Combustível" style="flex:1;min-width:180px"></select>
@@ -93,6 +94,12 @@
         <h3>Agora · calculado pela ECU</h3>
         <div class="tiles3" id="tiles"></div>
         <div class="stat" id="stat"></div>
+      </div>
+
+      <div class="card">
+        <h3>Sinal da sonda e correção da ECU (últimos 4 s)</h3>
+        <svg id="o2c" viewBox="0 0 320 112" width="100%" role="img" aria-label="Tensão da sonda lambda e correção do combustível ao longo do tempo"></svg>
+        <div class="src"><span style="color:#fde047">■</span> tensão da sonda (acima de 0,45 V = rica; abaixo = pobre) · <span style="color:#4ade80">■</span> correção do combustível. A sonda comum só diz <b>rica</b> ou <b>pobre</b>: em malha fechada a ECU corrige aos poucos e o sinal fica pulando em volta de λ = 1.</div>
       </div>
 
       <div class="card">
@@ -127,7 +134,7 @@
           <label>Tempo de carga da bobina (ms)<input type="number" id="cDwell" min="1" max="6" step="0.1" inputmode="decimal" /></label>
           <label>Fim da injeção (° do ciclo)<input type="number" id="cEoi" min="0" max="719" step="5" inputmode="decimal" /></label>
         </div>
-        <p class="src" style="margin:8px 0 0">O manual não informa vazão, tempo morto, dwell nem o mapa de injeção; estes são valores típicos para uma moto de 200 cc, só para o desenho funcionar. O avanço da ignição segue o manual de serviço (5° a 1.500 rpm até 36° a 10.000 rpm); só a correção pela carga é estimada. Dados <b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.<b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.</p>
+        <p class="src" style="margin:8px 0 0">O manual não informa vazão, tempo morto, dwell nem o mapa de injeção; estes são valores típicos para uma moto de 200 cc, só para o desenho funcionar. O avanço da ignição segue o manual de serviço (5° a 1.500 rpm até 36° a 10.000 rpm); só a correção pela carga é estimada. O fim da injeção em 690° quer dizer injetar no duto com a válvula de admissão ainda fechada, terminando pouco antes de ela abrir (700° neste desenho); o combustível evapora na válvula quente antes de entrar. É uma escolha comum, mas estimada. Dados <b>reais</b> do manual aparecem nas peças: TPS, injetor, bomba, sensores, velas, limites.</p>
       </div>
 
       <div id="cfgCard"></div>
@@ -149,45 +156,73 @@
 
     // ---------- Combustíveis: razão estequiométrica ar/combustível ----------
     const FUELS = [
-      { id: 'e27', name: 'Gasolina brasileira (E27 · 27% etanol)', afr: 13.2, rho: 0.75 },
+      { id: 'e27', name: 'Gasolina brasileira (E27 · 27% etanol)', afr: 13.2, approx: true, rho: 0.75 },
       { id: 'e0', name: 'Gasolina pura (E0)', afr: 14.7, rho: 0.74 },
       { id: 'e100', name: 'Etanol hidratado (E100)', afr: 9.0, rho: 0.79 }
     ];
-    const S = { rpm: 5000, thr: 35, tmp: 85, leak: 0, fuel: 'e27', closed: true, fall: false, step: 0, sel: null, playing: true, speed: 0.5, c: 0, t: 0 };
+    const S = { rpm: 5000, thr: 35, tmp: 85, leak: 0, exh: 0, fuel: 'e27', closed: true, fall: false, step: 0, sel: null, playing: true, speed: 0.5, c: 0, t: 0 };
     const CAL = { q: 120, dead: 1.0, dwell: 3.0, eoi: 690 };
     const CKEY = 'aula-calibracao-v1';
 
     // ---------- Modelo (didático e simplificado) ----------
     const ivo = 20, ivc = 55;                     // janela de admissão (padrão da aula 3)
+    // Ar falso no coletor (furo de A mm² após a borboleta): orifício com Cd 0,6; o fluxo fica "estrangulado"
+    // (constante) enquanto a pressão do coletor estiver abaixo de ~53% da atmosférica. Resultado em g/s.
+    const vazCol = (A, mapK) => { const pr = mapK / 101.3, k = pr <= 0.528 ? 1 : Math.sqrt(Math.max(0, 1 - ((pr - 0.528) / 0.472) ** 2)); return 0.141 * A * k; };
+    const IDLE = 1500, P0507_RPM = 1700;          // manual: marcha lenta 1.500 +100 rpm; limiar do código estimado
     function model() {
       const thr = S.thr / 100, rpm = S.rpm, fuel = FUELS.find(f => f.id === S.fuel);
-      const mapK = 28 + 70 * Math.pow(thr, 0.65);                                       // kPa
       const tAir = 303;                                                                  // K
-      const ve = 0.55 + 0.35 * Math.exp(-Math.pow((rpm - 8000) / 3500, 2));
+      const veAt = r => 0.55 + 0.35 * Math.exp(-Math.pow((r - 8000) / 3500, 2));
+      const ve = veAt(rpm);
+      const mapAt = th => 28 + 70 * Math.pow(th, 0.65);                                   // kPa, sem furo
+      const gPorKpa = r => VD * 1e-6 * veAt(r) * (1000 / (287 * tAir)) * (r / 120) * 1000; // g/s que o motor puxa por kPa de MAP
+      // Furo no coletor: o ar a mais entra no coletor e a pressão sobe até o motor puxar tudo. O sensor MAP vê essa
+      // pressão, então a ECU MEDE esse ar e injeta para ele: a mistura quase não muda.
+      const mapB = mapAt(thr);
+      // Marcha lenta: a ECU mantém 1.500 rpm dosando o ar pelo motor de passo. O furo soma ar; a ECU fecha o motor
+      // de passo para compensar. Se o furo passar do que ele consegue fechar, a rotação sobe: código P0507.
+      const m0 = gPorKpa(IDLE) * mapAt(0), iacNom = 0.65 * m0, iacMin = 0.1 * m0;
+      const leakIdle = vazCol(S.leak, mapAt(0)), need = iacNom - leakIdle;
+      const iacFlow = Math.max(iacMin, need), excess = Math.max(0, iacMin - need);
+      const idleRpm = IDLE * (1 + 1.5 * excess / m0), iacPct = 60 * iacFlow / iacNom, p0507 = idleRpm > P0507_RPM;
+      const naLenta = thr < 0.06 && rpm < 2000;          // em lenta o motor de passo absorve o furo; fora dela não
+      let mapK = mapB;
+      for (let i = 0; i < 6; i++) mapK = Math.min(99, mapB + (naLenta ? excess : vazCol(S.leak, mapK)) / gPorKpa(rpm));
+      const leakGs = vazCol(S.leak, mapK);
       const rho = mapK * 1000 / (287 * tAir);                                           // kg/m³
-      const airMeas = VD * 1e-6 * ve * rho * 1e6;                                       // mg/ciclo (que a ECU “enxerga”)
-      const f = S.leak / 100, airReal = airMeas * (1 + f);
+      const air = VD * 1e-6 * ve * rho * 1e6;                                            // mg/ciclo (o MAP mede o ar real)
+      const airMeas = air, airReal = air;
+      // Furo no escape antes da sonda: os pulsos do escape puxam ar de fora, que chega à sonda sem ter queimado.
+      // Pesa mais com pouco fluxo de gás (marcha lenta); a sonda passa a ver a mistura mais pobre do que ela é.
+      const cyclesS = rpm / 120, flowGs = air * cyclesS / 1000;
+      const ex = 0.03 * S.exh * clamp(0.6 / (flowGs + 0.15), 0.1, 1);
       const wot = thr > 0.85 && rpm > 5000, warm = S.tmp >= 60;
       const lamT = wot ? 0.9 : 1.0;
       const enr = 1 + 0.6 * Math.pow(1 - clamp((S.tmp - 20) / 60, 0, 1), 1.5);        // enriquecimento a frio
       const loopOn = S.closed && warm && !wot && !S.fall;
-      let trim = 1;
-      if (loopOn) trim = clamp(1 + f, 0.75, 1.25);                                      // a sonda “enxerga” o erro e corrige
-      let fuelMg = airMeas / (fuel.afr * lamT) * enr * trim;
+      // Malha fechada: a sonda comum só diz rica/pobre; a ECU mexe na correção até o sinal ficar trocando em volta de
+      // λ = 1 NA SONDA. Em média, isso equivale a deixar o λ visto pela sonda em 1 (limite de ±25%).
+      let trim = 1, trimLim = false;
+      if (loopOn) { const want = (lamT / enr) * (1 + ex); trim = clamp(want, 0.75, 1.25); trimLim = Math.abs(want - trim) > 1e-6; }
+      let fuelMg = air / (fuel.afr * lamT) * enr * trim;
       const cut = rpm > 10500 || S.fall;
       if (cut) fuelMg = 0;
       const lamReal = fuelMg > 0 ? airReal / (fuelMg * fuel.afr) : Infinity;
+      const lamSens = isFinite(lamReal) ? lamReal * (1 + ex) : Infinity;                // o que chega à sonda
       const pulse = fuelMg > 0 ? fuelMg / 1000 / fuel.rho / (CAL.q / 60) * 1000 + CAL.dead : 0;   // ms
-      const cyclesS = rpm / 120;
       const lph = fuelMg * cyclesS * 3600 / 1000 / (fuel.rho * 1000);
       const adv = clamp(5 + 31 * clamp((rpm - 1500) / 8500, 0, 1) - 4 * Math.pow(thr, 1.5) + (S.tmp < 40 ? 2 : 0), 3, 38);   // manual: 5° a 1.500 rpm até 36° a 10.000 rpm; a correção por carga é estimada
       const degPerMs = rpm * 0.006;
       const dwellDeg = CAL.dwell * degPerMs, pulseDeg = Math.min(720, pulse * degPerMs);
       const spark = mod(360 - adv, 720), charge = mod(spark - dwellDeg, 720);
       const eoi = CAL.eoi, soi = mod(eoi - pulseDeg, 720);
-      const mode = S.fall ? 'Moto caída: ECU cortou ignição e bomba' : cut ? 'Limitador de rotação: corte de combustível' : loopOn ? 'Malha fechada: a sonda ajusta o combustível' : !S.closed ? 'Malha aberta (desligada por você)' : wot ? 'Malha aberta: enriquecimento de potência' : 'Malha aberta: motor frio';
-      return { thr, mapK, ve, airMeas, airReal, lamT, lamReal, enr, trim, fuelMg, pulse, pulseDeg, lph, adv, dwellDeg, spark, charge, soi, eoi, loopOn, cut, mode, duty: pulse / (120000 / rpm) };
+      const mode = S.fall ? 'Moto caída: ECU cortou ignição e bomba' : cut ? 'Limitador de rotação: corte de combustível' : loopOn ? (trimLim ? 'Malha fechada no limite: a correção não basta' : 'Malha fechada: a sonda ajusta o combustível') : !S.closed ? 'Malha aberta (desligada por você)' : wot ? 'Malha aberta: enriquecimento de potência' : 'Malha aberta: motor frio';
+      return { thr, mapB, mapK, leakGs, ve, airMeas, airReal, lamT, lamReal, lamSens, ex, enr, trim, trimLim, fuelMg, pulse, pulseDeg, lph, adv, dwellDeg, spark, charge, soi, eoi, loopOn, cut, mode,
+        idleRpm, iacPct, p0507, duty: pulse / (120000 / rpm) };
     }
+    // tensão da sonda comum (banda estreita): salta de ~0,8 V (rica) para ~0,1 V (pobre) bem em λ = 1
+    const o2V = lam => isFinite(lam) ? 0.45 + 0.37 * Math.tanh((1 - lam) * 60) : 0.08;
     const tpsV = thr => 0.49 + (4.48 - 0.49) * thr;
     const ctsK = t => 2.0 * Math.exp(3411 * (1 / (t + 273.15) - 1 / 298.15));        // modelo NTC ajustado à tabela do manual
 
@@ -202,7 +237,7 @@
       cts: { x: 16, y: 176, w: 158, h: 40, name: 'Temp. do líquido (CTS)', kind: 'in', line: 3,
         desc: () => 'Termistor que mede a temperatura do motor. Frio: a ECU enriquece a mistura e avança a ignição. Quente: ventoinha liga a 98 °C e desliga a 92 °C; a 120 °C a ECU desliga o motor (P0217). Resistência do manual: de 5,3–6,1 kΩ a 0 °C até 0,75–0,86 kΩ a 50 °C.' },
       o2: { x: 16, y: 228, w: 158, h: 40, name: 'Sonda lambda (O₂)', kind: 'in', line: 4,
-        desc: () => 'Fica no escape e compara o oxigênio dos gases com o do ar: diz se a mistura está rica (sobra combustível) ou pobre (sobra ar). A ECU corrige o tempo do injetor por ela. Tem aquecedor próprio; quatro fios (2 de sinal e 2 do aquecedor).' },
+        desc: () => 'Fica no escape e compara o oxigênio dos gases com o do ar: diz se a mistura está rica (sobra combustível) ou pobre (sobra ar). A ECU corrige o tempo do injetor por ela. É a sonda comum, de <b>banda estreita</b>: não mede quanto rica ou pobre, só de que lado de λ = 1 a mistura está (~0,8 V rica, ~0,1 V pobre). Por isso a ECU corrige aos poucos e o sinal fica pulando. Tem aquecedor próprio; quatro fios (2 de sinal e 2 do aquecedor), segundo o manual.' },
       tilt: { x: 16, y: 280, w: 158, h: 40, name: 'Sensor de queda', kind: 'in', line: 5,
         desc: () => 'Se a moto inclinar mais de 60° (caiu), a ECU corta a ignição e a bomba, para o motor não ficar vivo no chão. Manual: 3,51–3,71 V em pé; 0,14–0,54 V inclinada.' },
       coil: { x: 586, y: 20, w: 158, h: 40, name: 'Bobina e 3 velas', kind: 'out', line: 0,
@@ -210,9 +245,9 @@
       inj: { x: 586, y: 72, w: 158, h: 40, name: 'Injetor', kind: 'out', line: 1,
         desc: () => 'Válvula eletromagnética que borrifa combustível no duto de admissão. A ECU controla só por quanto tempo ele fica aberto (pulso, em ms): mais tempo = mais combustível. Resistência: 12 ± 0,6 Ω a 20 °C (manual).' },
       pump: { x: 586, y: 124, w: 158, h: 40, name: 'Bomba de combustível', kind: 'out', line: 2,
-        desc: () => 'Dentro do tanque, mantém o combustível pressurizado até o injetor. Teste do manual: 3,5 bar e 110 ml em 10 s (Anexo C); em outro anexo, 2,5–2,9 bar e 180 ml em 10 s. A ECU a liga ao girar a chave e a corta se a moto cair.' },
+        desc: () => 'Dentro do tanque, mantém o combustível pressurizado até o injetor. Teste do manual: 3,5 bar e 110 ml em 10 s (Training Notes da versão com injeção, 2023, Anexo C); o manual de serviço latino-americano de 2014 (Anexo D) dá 2,5–2,9 bar e 180 ml em 10 s. Os dois são da NS200 com injeção; na dúvida, vale o da sua versão. A ECU a liga ao girar a chave e a corta se a moto cair.' },
       iac: { x: 586, y: 176, w: 158, h: 40, name: 'Motor de passo (marcha lenta)', kind: 'out', line: 3,
-        desc: () => 'Abre ou fecha um desvio de ar ao lado da borboleta para manter a marcha lenta (1.500 ± 100 rpm), que não é ajustável: quem controla é a ECU. Resistência: 51 Ω (manual). Entrada falsa de ar no coletor dá o código P0507.' },
+        desc: () => 'Abre ou fecha um desvio de ar ao lado da borboleta para manter a marcha lenta (1.500 ± 100 rpm), que não é ajustável: quem controla é a ECU. Resistência: 51 Ω (manual). Se entrar ar falso no coletor, a ECU fecha o motor de passo para compensar; se o furo passar do que ele consegue fechar, a marcha lenta sobe e aparece o P0507 (o manual cita a entrada falsa de ar como causa provável).' },
       fan: { x: 586, y: 228, w: 158, h: 40, name: 'Ventoinha do radiador', kind: 'out', line: 4,
         desc: () => 'Liga a 98 °C e desliga a 92 °C, comandada pela ECU por um relé. Sem ela o motor superaquece parado no trânsito.' },
       ecu: { x: 300, y: 20, w: 160, h: 76, name: 'ECU (módulo de injeção)', kind: 'ecu',
@@ -226,18 +261,18 @@
       tb: { x: 126, y: 410, w: 110, h: 44, name: 'Corpo de borboleta', kind: 'mech',
         desc: () => 'A borboleta é uma plaina que gira no duto: fechada, deixa passar pouco ar; aberta, muito. O acelerador do punho a comanda por cabo, e o TPS mede o ângulo. É ela que “regula” a carga do motor.' },
       mani: { x: 256, y: 410, w: 100, h: 44, name: 'Coletor de admissão', kind: 'mech',
-        desc: () => 'Trecho do duto depois da borboleta, onde mora o TMAP e onde o injetor borrifa. Com a borboleta quase fechada a pressão aqui cai muito (vácuo): é a medida de carga. Uma entrada falsa de ar após a borboleta empobrece a mistura.' },
+        desc: () => 'Trecho do duto depois da borboleta, onde mora o TMAP e onde o injetor borrifa. Com a borboleta quase fechada a pressão aqui cai muito (vácuo): é a medida de carga. Um furo aqui deixa entrar ar a mais, mas a pressão sobe e o MAP mede esse ar: a mistura quase não muda. O que muda é a marcha lenta, que sobe.' },
       cyl: { x: 392, y: 330, w: 148, h: 158, name: 'Cilindro e câmara', kind: 'mech',
         desc: () => `O ar e o combustível entram pela válvula de admissão, são comprimidos e queimados. A cada ciclo entram cerca de ${fmt(M.airMeas, 0)} mg de ar neste motor (${fmt(VD)} cc).` },
       exh: { x: 566, y: 410, w: 84, h: 44, name: 'Escape e sonda', kind: 'mech',
-        desc: () => 'Os gases queimados saem pela válvula de escape. A sonda lambda, nesse tubo, mede o oxigênio que sobrou e avisa a ECU se a mistura está rica ou pobre.' },
+        desc: () => 'Os gases queimados saem pela válvula de escape. A sonda lambda, nesse tubo, mede o oxigênio que sobrou e avisa a ECU se a mistura está rica ou pobre. Um furo no tubo antes da sonda deixa entrar ar de fora: a sonda acha que a mistura está pobre, a ECU enriquece e a mistura de verdade fica rica.' },
       sil: { x: 666, y: 410, w: 78, h: 44, name: 'Silencioso', kind: 'mech',
         desc: () => 'Reduz o ruído (a NS200 tem “barriga” Exhaust-TEC sob o motor) e ajuda a moldar a resposta do motor em cada faixa de giro.' }
     };
     let M = {};
     const LINKS = {   // peças destacadas por etapa
       0: ['ecu', 'ckp', 'tps', 'tmap', 'cts', 'o2', 'tilt', 'coil', 'inj', 'pump', 'iac', 'fan'], 1: ['afil', 'tb', 'tps', 'tmap', 'mani', 'iac', 'cyl'], 2: ['tank', 'ffil', 'pump', 'inj', 'cts', 'ecu'],
-      3: ['o2', 'exh', 'ecu', 'inj', 'tmap'], 4: ['ckp', 'coil', 'ecu', 'cts', 'cyl'], 5: Object.keys(NODES)
+      3: ['o2', 'exh', 'ecu', 'inj', 'tmap', 'mani', 'iac'], 4: ['ckp', 'coil', 'ecu', 'cts', 'cyl'], 5: Object.keys(NODES)
     };
     const STEPS = [
       { title: 'A ECU no comando', text: () => `
@@ -249,15 +284,16 @@
         <p>Com a pressão, a rotação e o tamanho do motor, a ECU estima o ar por ciclo: agora <code>${fmt(M.airMeas, 0)} mg</code> neste motor de ${fmt(VD)} cc. Quanto mais fechada a borboleta, menos ar e menos força.</p>
         <p class="try">Experimente: leve o acelerador de 0 a 100% e veja a borboleta girar e o ar por ciclo mais que triplicar.</p>` },
       { title: 'O caminho do combustível', text: () => `
-        <p>A <b>bomba</b> pressuriza o combustível (3,5 bar no teste do manual) e o <b>injetor</b> o borrifa no duto. A ECU controla só o <b>tempo</b> em que ele fica aberto, o <b>pulso</b>.</p>
-        <p>Para o ar de agora, com ${FUELS.find(f => f.id === S.fuel).afr.toString().replace('.', ',')}:1 de proporção ideal, ela injeta <code>${fmt(M.fuelMg, 1)} mg</code> por ciclo, num pulso de <code>${fmt(M.pulse, 1)} ms</code> (consumo ≈ ${fmt(M.lph, 1)} L/h).</p>
+        <p>A <b>bomba</b> pressuriza o combustível (3,5 bar no teste das Training Notes de 2023; outro manual dá 2,5–2,9 bar) e o <b>injetor</b> o borrifa no duto. A ECU controla só o <b>tempo</b> em que ele fica aberto, o <b>pulso</b>.</p>
+        <p>Para o ar de agora, com ${FUELS.find(f => f.id === S.fuel).approx ? '≈' : ''}${FUELS.find(f => f.id === S.fuel).afr.toString().replace('.', ',')}:1 de proporção ideal, ela injeta <code>${fmt(M.fuelMg, 1)} mg</code> por ciclo, num pulso de <code>${fmt(M.pulse, 1)} ms</code> (consumo ≈ ${fmt(M.lph, 1)} L/h).</p>
         <p>Com o motor <b>frio</b> o combustível não evapora bem, e a ECU injeta mais (hoje ×${fmt(M.enr, 2)}). Quando o motor passa do limite de 10.500 rpm, o pulso vai a zero.</p>
         <p class="try">Experimente: baixe a temperatura para 20 °C e veja o pulso crescer; suba a rotação acima de 10.500 rpm.</p>` },
       { title: 'Sonda lambda e malha fechada', text: () => `
         <p><b>Lambda (λ)</b> é a relação entre o ar que entrou e o que seria ideal para queimar todo o combustível: λ = 1 é a mistura “perfeita”; λ &lt; 1, rica; λ &gt; 1, pobre.</p>
-        <p>Em <b>malha fechada</b> a ECU olha a sonda e <b>corrige</b> o pulso para manter λ perto de 1. Em <b>malha aberta</b> (motor frio, plena carga ou sonda desligada) ela segue só o mapa interno, sem conferir.</p>
-        <p>Agora: λ real <code>${isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—'}</code> (alvo ${fmt(M.lamT, 2)}). ${M.mode}.</p>
-        <p class="try">Experimente: suba “Entrada falsa de ar” para 12%. Em malha aberta a mistura empobrece (λ sobe); ligue a malha fechada e a ECU compensa.</p>` },
+        <p>A sonda da NS200 é a comum, de <b>banda estreita</b>: ela não diz <em>quanto</em>, só se a mistura está <b>rica</b> (~0,8 V) ou <b>pobre</b> (~0,1 V). Em <b>malha fechada</b> a ECU tira um pouco de combustível enquanto a sonda diz “rica” e põe um pouco enquanto diz “pobre”: o sinal fica pulando e a mistura fica, em média, em λ = 1. Em <b>malha aberta</b> (motor frio, plena carga ou sonda desligada) ela segue só o mapa interno.</p>
+        <p>Agora: λ real <code>${isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—'}</code>; a sonda vê <code>${isFinite(M.lamSens) ? fmt(M.lamSens, 2) : '—'}</code>; correção <code>${M.loopOn ? (M.trim >= 1 ? '+' : '') + fmt((M.trim - 1) * 100, 0) + '%' : '—'}</code>. ${M.mode}.</p>
+        <p>Dois furos, dois resultados. <b>No coletor</b>, depois da borboleta, o ar a mais aumenta a pressão e o sensor MAP o mede: a mistura quase não muda, mas a <b>marcha lenta sobe</b> (agora ${fmt(M.idleRpm, 0)} rpm${M.p0507 ? ', com <b>P0507</b>' : ''}). <b>No escape</b>, antes da sonda, entra ar que não queimou: a sonda acha a mistura pobre, a ECU enriquece e a mistura de verdade fica <b>rica</b>.</p>
+        <p class="try">Experimente: com o acelerador em 0%, suba o furo no coletor até 3 mm² e veja a marcha lenta e o motor de passo. Depois zere e suba o furo no escape: compare o λ real com o que a sonda vê.</p>` },
       { title: 'A ignição', text: () => `
         <p>O sensor do virabrequim informa a posição; a ECU carrega a <b>bobina</b> por ~${fmt(CAL.dwell, 1)} ms (dwell) e a descarrega no ponto certo, dando a faísca nas <b>3 velas</b> (Triple Spark, folga 0,8–0,9 mm).</p>
         <p>A faísca vem <b>antes do PMS</b>, porque a queima leva tempo para se espalhar. O <b>avanço</b> muda com a rotação e a carga: agora <code>${fmt(M.adv, 0)}° antes do PMS</code>, e a carga da bobina começa ${fmt(M.dwellDeg, 0)}° antes disso.</p>
@@ -266,7 +302,7 @@
       { title: 'Proteções e resumo', text: () => `
         <p>A ECU também protege: <b>aviso</b> de troca de marcha a 9.000 rpm, <b>corte</b> a 10.500 rpm, <b>sensor de queda</b> (corta a ignição e a bomba acima de 60°), partida inibida com descanso lateral abaixado e marcha engatada, e desliga o motor a 120 °C.</p>
         <p>Resumo do ciclo de decisão: <b>sensores</b> → <b>ar por ciclo</b> → <b>combustível (pulso)</b> + <b>avanço</b> → <b>injetor</b> e <b>bobina</b> → <b>sonda</b> confere e corrige.</p>
-        <p>Códigos de falha ajudam a diagnosticar: por exemplo, P0507 (marcha lenta alta) aponta <b>entrada falsa de ar</b> e P0335 aponta o <b>sensor do virabrequim</b>.</p>
+        <p>Códigos de falha ajudam a diagnosticar: por exemplo, P0507 (marcha lenta acima do esperado) tem como causa provável uma <b>entrada falsa de ar</b>, e P0335 aponta o <b>sensor do virabrequim</b>.</p>
         <p class="try">Experimente: marque “Moto caída” e veja a ECU cortar a ignição e a bomba.</p>` }
     ];
 
@@ -561,18 +597,34 @@
       $('adv').innerHTML = h;
     }
 
+    const HIST = []; let lastHist = -1;
+    function drawO2() {
+      const x0 = 34, x1 = 312, y0 = 8, y1 = 92, X = i => x0 + i / 79 * (x1 - x0), Yv = v => y1 - v / 1 * (y1 - y0), Yt = p => (y0 + y1) / 2 - p / 30 * (y1 - y0) / 2;
+      let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
+        <line x1="${x0}" x2="${x1}" y1="${Yv(0.45)}" y2="${Yv(0.45)}" stroke="#475569" stroke-dasharray="3 3"/><text x="${x1 - 3}" y="${Yv(0.45) - 3}" text-anchor="end">λ = 1</text>
+        <text x="${x0 - 4}" y="${Yv(0.9) + 3}" text-anchor="end">0,9 V</text><text x="${x0 - 4}" y="${Yv(0) + 3}" text-anchor="end">0 V</text>
+        <text x="${x0 + 4}" y="${y0 + 10}">rica</text><text x="${x0 + 4}" y="${y1 - 4}">pobre</text>`;
+      const lin = (k, Y, col) => { let d = ''; HIST.forEach((p, i) => { if (p[k] !== null) d += `${d ? 'L' : 'M'}${X(i + 80 - HIST.length).toFixed(1)} ${Y(p[k]).toFixed(1)}`; }); return d ? `<path d="${d}" fill="none" stroke="${col}" stroke-width="2"/>` : ''; };
+      h += lin(1, Yt, '#4ade80') + lin(0, Yv, '#fde047');
+      h += `<text x="${(x0 + x1) / 2}" y="${y1 + 14}" text-anchor="middle">tempo (4 s) · sonda em V · correção de −30% a +30%</text>`;
+      $('o2c').innerHTML = h;
+    }
+
     // ---------- Painel ----------
-    const TILES = [['rpm', 'Rotação'], ['map', 'Pressão MAP'], ['air', 'Ar por ciclo'], ['fuel', 'Combustível'], ['pulse', 'Pulso do injetor'], ['lam', 'Lambda (λ)'], ['adv', 'Avanço'], ['lph', 'Consumo'], ['duty', 'Injetor aberto']];
+    const TILES = [['rpm', 'Rotação'], ['map', 'Pressão MAP'], ['air', 'Ar por ciclo'], ['fuel', 'Combustível'], ['pulse', 'Pulso do injetor'], ['lam', 'Lambda real (λ)'], ['o2', 'Sonda diz'], ['trim', 'Correção da sonda'], ['idle', 'Marcha lenta'], ['adv', 'Avanço'], ['lph', 'Consumo'], ['duty', 'Injetor aberto']];
     $('tiles').innerHTML = TILES.map(([k, t]) => `<div class="tile"><small>${t}</small><strong id="t_${k}" style="font-size:15px">—</strong></div>`).join('');
     function paint() {
       M = model();
-      $('vRpm').textContent = `${Math.round(S.rpm)} rpm`; $('vThr').textContent = `${S.thr}%`; $('vTmp').textContent = `${S.tmp} °C`; $('vLeak').textContent = `${S.leak}%`;
+      $('vRpm').textContent = `${Math.round(S.rpm)} rpm`; $('vThr').textContent = `${S.thr}%`; $('vTmp').textContent = `${S.tmp} °C`; $('vLeak').textContent = `${fmt(S.leak, 1)} mm²`; $('vExh').textContent = `${fmt(S.exh, 1)} mm²`;
       const set = (k, v) => { $('t_' + k).textContent = v; };
       set('rpm', Math.round(S.rpm)); set('map', `${fmt(M.mapK, 0)} kPa`); set('air', `${fmt(M.airMeas, 0)} mg`); set('fuel', `${fmt(M.fuelMg, 1)} mg`);
       set('pulse', M.pulse > 0 ? `${fmt(M.pulse, 1)} ms` : 'corte'); set('lam', isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—');
+      set('o2', M.cut ? 'sem sinal' : M.loopOn && !M.trimLim ? 'rica ↔ pobre' : o2V(M.lamSens) > 0.45 ? 'rica' : 'pobre');
+      set('trim', M.loopOn ? (M.trim >= 1 ? '+' : '') + fmt((M.trim - 1) * 100, 0) + '%' + (M.trimLim ? ' (limite)' : '') : 'desligada');
+      set('idle', `${fmt(M.idleRpm, 0)} rpm`);
       set('adv', M.cut ? 'sem faísca' : `${fmt(M.adv, 0)}°`); set('lph', `${fmt(M.lph, 1)} L/h`); set('duty', `${fmt(Math.min(100, M.duty * 100), 0)}%`);
       const cls = M.fall || M.cut ? 'bad' : M.loopOn ? 'ok' : 'warn';
-      $('stat').innerHTML = `<span class="pill ${cls}">${M.mode}</span><br>Correção da sonda: <b>${M.loopOn ? (M.trim >= 1 ? '+' : '') + fmt((M.trim - 1) * 100, 0) + '%' : '—'}</b> · enriquecimento a frio: <b>×${fmt(M.enr, 2)}</b>${M.duty > 0.9 && M.pulse > 0 ? ' · <b style="color:#f87171">injetor quase no limite</b>' : ''}`;
+      $('stat').innerHTML = `<span class="pill ${cls}">${M.mode}</span>${M.p0507 ? ' <span class="pill bad">P0507: marcha lenta alta</span>' : ''}<br>Marcha lenta: <b>${fmt(M.idleRpm, 0)} rpm</b> (motor de passo ${fmt(M.iacPct, 0)}% aberto) · enriquecimento a frio: <b>×${fmt(M.enr, 2)}</b>${M.leakGs > 0 ? ` · ar pelo furo do coletor: <b>${fmt(M.leakGs, 2)} g/s</b>` : ''}${M.duty > 0.9 && M.pulse > 0 ? ' · <b style="color:#f87171">injetor quase no limite</b>' : ''}`;
       drawCycle(); drawAdv();
     }
     function live(dt) {
@@ -606,10 +658,13 @@
       const T = (id, s) => { const e = $('v_' + id); if (e) e.textContent = s; };
       T('ckp', `${Math.round(S.rpm)} rpm`); T('tps', `${fmt(tpsV(S.thr / 100), 2)} V · ${S.thr}%`); T('tmap', `${fmt(M.mapK, 0)} kPa · 30 °C`);
       T('cts', `${S.tmp} °C · ${S.tmp <= 50 ? '' : '~'}${fmt(ctsK(S.tmp), 2)} kΩ`);
-      const vO = M.cut ? 0 : M.loopOn ? 0.45 + 0.35 * Math.sin(S.t * 7) : (isFinite(M.lamReal) ? (M.lamReal < 1 ? 0.8 : 0.1) : 0.1);
-      T('o2', `${fmt(vO, 2)} V · λ ${isFinite(M.lamReal) ? fmt(M.lamReal, 2) : '—'}`); T('tilt', S.fall ? '0,3 V · CAÍDA' : '3,6 V · em pé');
+      // malha fechada: a correção sobe e desce em rampa (~1,2 Hz), e a sonda troca de lado a cada meia volta
+      const tri = 4 * Math.abs(((S.t * 1.2) % 1) - 0.5) - 1, osc = M.loopOn && !M.trimLim ? 0.025 * tri : 0;
+      const vO = M.cut ? 0.08 : o2V(M.lamSens / (1 + osc));
+      T('o2', `${fmt(vO, 2)} V · ${M.cut ? 'sem gases' : vO > 0.45 ? 'rica' : 'pobre'}`);
+      if (S.t - lastHist > 0.05) { lastHist = S.t; HIST.push([vO, M.loopOn ? (M.trim * (1 + osc) - 1) * 100 : null]); if (HIST.length > 80) HIST.shift(); drawO2(); } T('tilt', S.fall ? '0,3 V · CAÍDA' : '3,6 V · em pé');
       T('coil', M.cut ? 'sem faísca' : `${fmt(M.adv, 0)}° APMS · ${fmt(CAL.dwell, 1)} ms`); T('inj', M.pulse > 0 ? `pulso ${fmt(M.pulse, 1)} ms` : 'fechado');
-      T('pump', S.fall ? 'desligada' : '3,5 bar'); T('iac', S.thr < 6 && S.rpm < 2000 ? 'abre p/ manter 1.500' : 'quase fechado'); T('fan', S.tmp >= 98 ? 'LIGADA' : S.tmp <= 92 ? 'desligada' : 'histerese');
+      T('pump', S.fall ? 'desligada' : '3,5 bar'); T('iac', `${fmt(M.iacPct, 0)}% · lenta ${fmt(M.idleRpm, 0)} rpm`); T('fan', S.tmp >= 98 ? 'LIGADA' : S.tmp <= 92 ? 'desligada' : 'histerese');
       T('ecu', `${M.fuelMg > 0 ? fmt(M.fuelMg, 1) + ' mg · ' + fmt(M.pulse, 1) + ' ms' : 'sem injeção'}`);
       T('cyl', `${fmt(M.airMeas, 0)} mg ar/ciclo`);
       $('cMark') && ($('cMark').setAttribute('x1', cx(S.c)), $('cMark').setAttribute('x2', cx(S.c)));
@@ -632,14 +687,14 @@
     function renderText() {
       const s = STEPS[S.step];
       $('stepTitle').textContent = `${S.step + 1}. ${s.title}`; $('stepText').innerHTML = s.text();
-      $('quizQ').textContent = 'Entrou ar falso no coletor, e a sonda lambda está funcionando em malha fechada com o motor quente. O que a ECU faz?';
+      $('quizQ').textContent = 'Há um furo no coletor, depois da borboleta, numa moto com sensor MAP. O que acontece na marcha lenta?';
       const q = $('quizOpts'); q.innerHTML = ''; $('quizMsg').textContent = '';
-      [['Nada: ela não percebe a mistura mais pobre', 0], ['Aumenta o pulso do injetor para trazer a mistura de volta perto de λ = 1', 1], ['Desliga o motor imediatamente', 0]].forEach(([t, ok]) => {
+      [['A mistura fica muito pobre e o motor morre', 0], ['A pressão no coletor sobe, a ECU mede esse ar e a marcha lenta sobe', 1], ['Nada muda', 0]].forEach(([t, ok]) => {
         const b = document.createElement('button'); b.textContent = t;
         b.addEventListener('click', () => {
           q.querySelectorAll('button').forEach(x => x.classList.remove('right', 'wrong')); b.classList.add(ok ? 'right' : 'wrong');
-          $('quizMsg').textContent = ok ? 'Isso! A sonda “vê” a sobra de oxigênio e a ECU compensa dentro de um limite. Se o vazamento for grande, a correção não basta e aparece um código como P0507.'
-            : 'Não é isso. Em malha fechada a sonda detecta a mistura pobre e a ECU adiciona combustível para compensar, até certo limite.';
+          $('quizMsg').textContent = ok ? 'Isso! O MAP vê a pressão maior e a ECU injeta para esse ar. Ela fecha o motor de passo para segurar 1.500 rpm; se não conseguir, aparece o P0507.'
+            : 'Não é isso. O ar a mais aumenta a pressão no coletor, que o MAP mede: a mistura quase não muda, mas sobra ar e a marcha lenta sobe.';
         });
         q.appendChild(b);
       });
@@ -652,8 +707,8 @@
     }
 
     // ---------- Entradas ----------
-    const sl = { rpm: $('rRpm'), thr: $('rThr'), tmp: $('rTmp'), leak: $('rLeak') };
-    FUELS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = `${f.name} · λ=1 a ${String(f.afr).replace('.', ',')}:1`; $('selFuel').appendChild(o); });
+    const sl = { rpm: $('rRpm'), thr: $('rThr'), tmp: $('rTmp'), leak: $('rLeak'), exh: $('rExh') };
+    FUELS.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = `${f.name} · λ=1 a ${f.approx ? '≈' : ''}${String(f.afr).replace('.', ',')}:1`; $('selFuel').appendChild(o); });
     for (const k in sl) sl[k].addEventListener('input', () => { S[k] = +sl[k].value; paint(); renderText(); renderPartInfo(); });
     $('selFuel').addEventListener('change', e => { S.fuel = e.target.value; paint(); renderText(); });
     $('loopChk').addEventListener('change', e => { S.closed = e.target.checked; paint(); renderText(); });
@@ -700,10 +755,10 @@
     requestAnimationFrame(frame);
     mountContexto(4, $('side'));
     mountQuiz($('qz'), { id: 'aula4', questions: [
-      { q: "Entrou ar falso no coletor, e a sonda lambda está funcionando em malha fechada com o motor quente. O que a ECU faz?", opts: [["Aumenta o pulso do injetor para trazer a mistura de volta perto de λ = 1",1],["Nada: ela não percebe a mistura mais pobre",0],["Desliga o motor imediatamente",0]], why: "A sonda vê a sobra de oxigênio e a ECU compensa dentro de um limite; se o vazamento for grande, aparece um código como P0507." },
+      { q: "Há um furo no coletor, depois da borboleta, numa moto com sensor MAP. O que acontece na marcha lenta?", opts: [["A pressão no coletor sobe, a ECU mede esse ar e a marcha lenta sobe (se passar do que o motor de passo compensa, aparece P0507)",1],["A mistura fica muito pobre, porque a ECU não vê esse ar",0],["Nada muda",0]], why: "O ar a mais aumenta a pressão no coletor e o MAP mede essa pressão: a ECU injeta para esse ar. O que sobra é ar demais na marcha lenta; a ECU fecha o motor de passo e, se não bastar, registra P0507." },
       { q: "O que a ECU controla no injetor para dosar o combustível?", opts: [["Por quanto tempo ele fica aberto (o pulso)",1],["A pressão do combustível, em cada ciclo",0],["A temperatura do bico",0]], why: "A bomba mantém a pressão; mais tempo aberto significa mais combustível." },
       { q: "Com o motor frio, o que a ECU faz com a mistura?", opts: [["Enriquece: injeta mais combustível",1],["Empobrece, para economizar",0],["Mantém igual, porque a sonda ainda está fria",0]], why: "O combustível evapora mal a frio; o enriquecimento compensa até o motor e a sonda esquentarem." },
-      { q: "O que acontece quando o sensor de queda detecta inclinação acima de 60°?", opts: [["A ECU corta a ignição e a bomba de combustível",1],["A ECU acelera o motor",0],["A ECU liga a ventoinha",0]], why: "Para o motor não ficar funcionando e vazando combustível com a moto caída." }
+      { q: "Furo no escape antes da sonda, motor quente em malha fechada. Como fica a mistura de verdade?", opts: [["Rica: a sonda vê o ar de fora, acha que está pobre e a ECU enriquece",1],["Pobre: entra ar no motor",0],["Igual: a sonda corrige tudo",0]], why: "O ar entra depois da queima, só no tubo. A sonda comum diz 'pobre', a ECU põe combustível até ela voltar a trocar de lado, e quem queima fica com combustível demais." }
     ] });
   </script>
 </body>

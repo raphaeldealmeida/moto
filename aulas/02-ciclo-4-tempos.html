@@ -62,7 +62,7 @@
         <div class="tiles">
           <div class="tile"><small>Ciclo</small><strong id="rAng">0°</strong></div>
           <div class="tile"><small>Tempo</small><strong id="rPh" style="font-size:15px">—</strong></div>
-          <div class="tile"><small>Pressão (ideal)</small><strong id="rP">0 bar</strong></div>
+          <div class="tile"><small>Pressão (modelo, absoluta)</small><strong id="rP">0 bar</strong></div>
         </div>
       </div>
 
@@ -73,9 +73,9 @@
       </div>
 
       <div class="card">
-        <h3>Esquema · pressão × volume (um ciclo)</h3>
+        <h3>Esquema · pressão × volume (um ciclo, modelo ideal)</h3>
         <svg id="pv" viewBox="0 0 320 170" width="100%" role="img" aria-label="Diagrama de pressão por volume do ciclo"></svg>
-        <div class="src">Curva teórica simplificada (compressão e expansão adiabáticas). A área dentro do laço é o trabalho útil por ciclo.</div>
+        <div class="src">Esquema teórico, não medido: compressão e expansão adiabáticas, queima instantânea no PMS e pressões absolutas. A área dentro do laço é o trabalho útil por ciclo; num motor real o laço é mais arredondado e menor.</div>
       </div>
 
       <div class="card">
@@ -145,18 +145,19 @@
     const STEPS = [
       { title: 'Quatro tempos, duas voltas', phase: null, focus: ALL, text: () => `
         <p>Um motor de <b>4 tempos</b> repete quatro etapas, cada uma com um curso do pistão: <b>admissão, compressão, explosão e escape</b>.</p>
-        <p>Como cada curso é meia volta do virabrequim, o ciclo todo leva <code>2 voltas = 720°</code>. Só uma das quatro etapas, a explosão, produz força; as outras três consomem energia que o virabrequim e o volante guardaram.</p>
+        <p>Como cada curso é meia volta do virabrequim, o ciclo todo leva <code>2 voltas = 720°</code>. Só na explosão os gases fazem sobre o pistão mais trabalho do que recebem: é o único tempo com <b>trabalho líquido</b> positivo. Nos outros três o pistão gasta energia para aspirar, comprimir e expulsar, e quem a fornece é o volante, que guardou parte do trabalho da explosão.</p>
         <p class="try">Experimente: deixe rodar e acompanhe o rótulo colorido no alto da cena e o marcador na linha do tempo.</p>` },
       { title: '1º tempo · Admissão', phase: 0, focus: [2, 3, 4, 7, 9], text: () => `
         <p>A <b>válvula de admissão</b> (azul) abre e o pistão <b>desce</b>. O volume do cilindro cresce de ~${fmt(VC, 0)} cc para ~${fmt(VC + VD, 0)} cc e a pressão interna cai um pouco abaixo da do ar de fora.</p>
-        <p>Essa diferença empurra a mistura de ar e combustível pelo duto para dentro do cilindro. Os pontinhos azuis mostram esse fluxo.</p>
+        <p>Essa diferença empurra a mistura de ar e combustível pelo duto para dentro do cilindro. Na NS200 injetada, o injetor borrifa o combustível no duto, perto da válvula: o que passa por ela já é mistura. Os pontinhos azuis mostram esse fluxo.</p>
         <p class="try">Experimente: arraste o controle de ângulo entre 0° e 180° e veja a válvula abrir e fechar.</p>` },
       { title: '2º tempo · Compressão', phase: 1, focus: [2, 3, 4, 5, 6, 9], text: () => `
         <p>As <b>duas válvulas fecham</b> e o pistão <b>sobe</b>, espremendo a mistura até <code>1/${nf(CR)}</code> do volume (taxa de compressão ${nf(CR)}:1).</p>
-        <p>Comprimir esquenta a mistura e deixa a queima mais forte e eficiente. No modelo teórico da página, a pressão sobe de ~1 bar para ~${fmt(P1 * Math.pow(CR, KP), 0)} bar. Perto do PMS a vela dispara (⚡ na linha do tempo).</p>
+        <p>Comprimir esquenta a mistura e deixa a queima mais forte e eficiente. No modelo teórico da página, a pressão (absoluta: 1 bar é a do ar de fora) sobe de ~1 bar para ~${fmt(P1 * Math.pow(CR, KP), 0)} bar. São valores do modelo, não medidos: o manômetro de compressão do manual (11–13 kgf/cm²) mede outra coisa, a pressão com o motor girando na partida. Perto do PMS a vela dispara (⚡ na linha do tempo).</p>
         <p class="try">Experimente: ligue "Gás" e veja a cor passar de azul para amarelo e laranja.</p>` },
       { title: '3º tempo · Explosão', phase: 2, focus: [2, 3, 6, 9], text: () => `
-        <p>A faísca acende a mistura comprimida. Ela queima rápido e a pressão salta para um pico teórico de ~${fmt(pk(), 0)} bar, <b>empurrando o pistão para baixo</b> com muita força.</p>
+        <p>A faísca acende a mistura comprimida. Ela queima rápido e a pressão salta para um pico teórico de ~${fmt(pk(), 0)} bar (valor do modelo, com um fator de queima estimado), <b>empurrando o pistão para baixo</b> com muita força.</p>
+        <p>Apesar do nome, não é uma explosão de verdade: é uma queima rápida e controlada, que se espalha a partir das velas. O nome técnico é <b>expansão</b>. Quando a mistura explode de fato, sozinha, é a detonação (“batida de pino”), que danifica o motor.</p>
         <p>É o <b>único tempo que realiza trabalho</b> e o virabrequim ganha velocidade. No esquema pressão × volume, é o topo do laço.</p>
         <p class="try">Experimente: ponha a velocidade em 0,5× e observe o brilho da centelha logo antes do PMS.</p>` },
       { title: '4º tempo · Escape', phase: 3, focus: [2, 3, 5, 8, 9], text: () => `
@@ -580,7 +581,7 @@
     mountQuiz($('qz'), { id: 'aula2', questions: [
       { q: "Em um motor de 4 tempos, quantas voltas do virabrequim acontecem para cada explosão (cada ciclo completo)?", opts: [["2 voltas (720°)",1],["1 volta (360°)",0],["4 voltas",0]], why: "São 4 cursos do pistão, e cada curso é meia volta." },
       { q: "Qual dos tempos produz o trabalho que move a moto?", opts: [["Explosão (expansão)",1],["Admissão",0],["Escape",0]], why: "Só na expansão os gases empurram o pistão; os outros três tempos consomem energia do volante." },
-      { q: "Quais válvulas estão abertas durante a admissão?", opts: [["A de admissão",1],["A de escape",0],["As duas",0]], why: "Perto do fim do escape e do começo da admissão pode haver um breve cruzamento, mas na admissão só a de admissão fica aberta." },
+      { q: "O pistão está descendo, com a válvula de admissão aberta e a de escape fechada. Em que tempo o motor está?", opts: [["Admissão",1],["Explosão",0],["Escape",0]], why: "Na explosão o pistão também desce, mas com as duas válvulas fechadas; no escape ele sobe. Num motor real, no começo da admissão a de escape ainda pode estar terminando de fechar (cruzamento, aula 3)." },
       { q: "Por que a centelha salta um pouco antes do PMS?", opts: [["A queima leva tempo; assim a pressão máxima chega logo depois do PMS",1],["Para esfriar a vela",0],["Porque o pistão está parado e a mistura não se move",0]], why: "Faísca no PMS faria a pressão máxima chegar tarde demais, com o pistão já descendo." }
     ] });
   </script>

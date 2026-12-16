@@ -303,8 +303,8 @@ mountLesson({
       why: "Puxar o cabo afasta o prato de pressão da mola; sem pressão, os discos deslizam." },
     { q: "Em neutro, por que a moto não anda mesmo com o motor girando e a embreagem solta?", opts: [["Nenhum par de engrenagens do câmbio fica preso ao eixo secundário",1],["Porque o motor gira devagar demais",0],["Porque a corrente sai da coroa",0]],
       why: "No câmbio de engrenamento constante todos os pares giram, mas só um transmite, preso pelo garfo; em neutro, nenhum." },
-    { q: "O que uma marcha baixa (1ª) dá em relação a uma alta (6ª)?", opts: [["Mais força na roda e menos velocidade",1],["Mais velocidade e menos força",0],["A mesma coisa, só muda o barulho",0]],
-      why: "A relação 2,83:1 multiplica o torque e reduz a velocidade em relação à 6ª (0,92:1)." }
+    { q: "Motor a 6.000 rpm, embreagem solta. A 1ª tem relação 2,83:1 e a 6ª, 0,92:1. Quantas vezes mais torque chega à roda em 1ª do que em 6ª?", opts: [["Cerca de 3 vezes mais",1],["O mesmo, porque o motor está na mesma rotação",0],["Cerca de 6 vezes mais, uma vez para cada marcha",0]],
+      why: "2,83 ÷ 0,92 ≈ 3,1. O torque na roda cresce nessa proporção, e a velocidade cai na mesma: a 6.000 rpm são uns 26 km/h em 1ª e 81 km/h em 6ª (81 ÷ 26 ≈ 3,1)." }
   ] },
   notes: '<b>Do manual:</b> câmbio de 6 marchas (engrenamento constante), embreagem multidisco em banho de óleo (versão BR: assistida e deslizante), folga da manete 2–3 mm, disco 2,92–3,08 mm (limite 2,72), mola 44,6 mm (limite 43,6), porca 7,0–7,1 kgf·m, velocidades de redução, partida em neutro ou embreagem puxada.<br><b>Do manual de serviço (versão carburada):</b> relação primária 3,273 (72/22), marchas 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 (34/12, 31/15, 28/18, 26/21, 23/22, 22/24), final 40/14 (na versão FI ABS) e pneu traseiro 130/70-17.<br><b>Estimativas:</b> eficiência da transmissão. A curva de torque é ancorada nos dados do manual (18,6 N·m a 8.000 rpm; 24 CV a 9.750 rpm).',
   frame: (S, M, dts, svg, $) => {

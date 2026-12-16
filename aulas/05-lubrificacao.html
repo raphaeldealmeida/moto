@@ -311,8 +311,8 @@ mountLesson({
       why: "A frio o 20W50 tem viscosidade muito maior; a bomba empurra o mesmo volume contra mais resistência, e o alívio devolve o excesso ao cárter." },
     { q: "Para que serve o bypass do filtro de óleo?", opts: [["Deixar passar óleo mesmo se o papel entupir, para o motor não ficar sem lubrificação",1],["Aumentar a pressão da galeria",0],["Resfriar o óleo",0]],
       why: "Óleo sem filtrar é melhor que motor sem óleo; por isso o filtro deve ser trocado a cada 5.000 km." },
-    { q: "O que significa 20W50 na embalagem do óleo?", opts: [["Comporta-se como um óleo 20W a frio e como um SAE 50 na temperatura de trabalho",1],["O óleo dura 20.000 km e serve até 50 °C",0],["É a proporção de aditivo (20%) e água (50%)",0]],
-      why: "A letra W vem de winter (inverno): o primeiro número é a viscosidade a frio e o segundo, a quente." }
+    { q: "Óleo a 50 °C: a 1.500 rpm a galeria marca cerca de 0,8 bar. Você sobe para 3.000 rpm, na mesma temperatura. Para quanto vai a pressão?", opts: [["Perto de 1,6 bar: a bomba empurra o dobro de óleo pelas mesmas folgas",1],["Continua em 0,8 bar: a pressão não depende da rotação",0],["Perto de 3,2 bar: a pressão sobe com o quadrado da rotação",0]],
+      why: "A bomba de engrenagens manda o mesmo volume a cada volta. O dobro de giro dá o dobro de vazão, e a resistência das folgas dobra a pressão: 0,8 × 2 ≈ 1,6 bar, ainda abaixo do alívio (4,5 bar). Confira no gráfico Pressão × rotação." }
   ] },
   notes: '<b>Do manual:</b> óleo 20W50 API SL JASO MA, 1.200 ml na troca, troca a cada 5.000 km, filtro de papel na tampa da embreagem, tela de dreno, luz vermelha de pressão, janela de nível no lado direito.<br><b>Do manual de serviço (versão carburada):</b> pressão de óleo medida de 0,6 a 1,0 bar (60–100 kPa) a 1.300–1.500 rpm e 50 °C; lubrificação forçada com cárter úmido; 20W50. O modelo é calibrado nesse ponto.<br><b>Estimativas:</b> vazão da bomba (≈2,2 cc/volta), pressão de alívio (4,5 bar), limite da luz de pressão (0,15 bar), a variação com a rotação e a divisão do fluxo.',
   frame: (S, M, dts, svg, $) => {

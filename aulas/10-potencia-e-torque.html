@@ -231,8 +231,8 @@ mountLesson({
   quiz: { questions: [
     { q: "Por que o pico de potência acontece numa rotação maior que o pico de torque?", opts: [["Porque potência é torque × rotação, e a rotação ainda cresce mais do que o torque cai",1],["Porque o motor produz mais força quando gira mais devagar",0],["Porque a ECU aumenta o torque acima de 8.000 rpm",0]],
       why: "P = T × ω: depois do pico de torque, ω sobe mais rápido do que T cai, e P continua subindo." },
-    { q: "Qual a relação entre potência, torque e rotação?", opts: [["Potência = torque × velocidade angular",1],["Potência = torque ÷ rotação",0],["Potência = torque + rotação",0]],
-      why: "Em unidades do SI, P (W) = T (N·m) × ω (rad/s)." },
+    { q: "No pico de torque a NS200 dá 18,6 N·m a 8.000 rpm. Qual é a potência nesse ponto?", opts: [["Cerca de 15,6 kW (uns 21 cv)",1],["Cerca de 149 kW: é só multiplicar 18,6 por 8.000",0],["Cerca de 2,3 kW: 18,6 dividido por 8",0]],
+      why: "Primeiro passe a rotação para rad/s: 8.000 ÷ 60 × 2π ≈ 838 rad/s. P = 18,6 × 838 ≈ 15.600 W ≈ 15,6 kW, uns 21 cv. Ponha 8.000 rpm e confira na leitura Potência." },
     { q: "Quais são o torque e a rotação do pico de torque da NS200 segundo o manual?", opts: [["18,6 N·m a 8.000 rpm",1],["24 N·m a 9.750 rpm",0],["10 N·m a 4.000 rpm",0]],
       why: "24 é a potência em CV, a 9.750 rpm; o torque máximo fica antes, em 8.000 rpm." },
     { q: "A resistência do ar sobre a moto cresce com...", opts: [["o quadrado da velocidade",1],["a raiz da velocidade",0],["a velocidade, na mesma proporção",0]],
