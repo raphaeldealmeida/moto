@@ -233,7 +233,8 @@ export function mountLesson(o) {
 export function torqueNm(rpm, scale = 1, rpmScale = 1) {
   const r = rpm / rpmScale;
   if (r <= 0 || r > 10500) return 0;
-  const d = (r - 8000) / 1000, k = d >= 0 ? 0.02299 : 0.016;
-  return 18.6 * scale * Math.max(0.4, 1 - k * d * d);
+  // abaixo de 8.000 rpm: parábola; acima: expoente 2,366, escolhido para que a potência tenha o pico exatamente em 9.750 rpm, com 24 cv
+  const d = (r - 8000) / 1000, queda = d >= 0 ? 0.018755 * Math.pow(d, 2.366) : 0.016 * d * d;
+  return 18.6 * scale * Math.max(0.4, 1 - queda);
 }
 export const powerKw = (rpm, t) => t * rpm * 2 * Math.PI / 60 / 1000;

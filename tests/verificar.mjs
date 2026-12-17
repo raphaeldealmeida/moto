@@ -141,6 +141,7 @@ const CASOS = [
   { pag: '08-transmissao-final', obs: '14/40: relação final 2,86 e total 8,57 na 6ª', tiles: { 'Relação final': [2.86, 0.01], 'Relação total': [8.6, 0.1], '6ª no limitador': [142, 3] } },
   { pag: '08-transmissao-final', obs: 'pinhão de 14 e coroa de 45: 3,21', set: { front: 14, rear: 45 }, tiles: { 'Relação final': [3.21, 0.01] } },
   { pag: '09-configuracoes-de-cilindros', obs: 'monocilíndrico: 25 explosões/s a 3.000 rpm (a rotação viva leva ~2 s para chegar)', espera: 3000, set: { rpm: 3000 }, tiles: { 'Explosões/s': [25, 0.5], 'Cilindros': [1, 0] } },
+  { pag: '09-configuracoes-de-cilindros', obs: 'crossplane da R1: ordem de ignição 1-3-2-4', set: { cfg: 'cp4' }, texto: { '#sys': /ignição 1-3-2-4/ } },
   { pag: '09-configuracoes-de-cilindros', obs: '4 em linha: 100 explosões/s a 3.000 rpm', espera: 3000, set: { rpm: 3000 }, preset: '4 em linha', tiles: { 'Explosões/s': [100, 1], 'Cilindros': [4, 0], 'Irregularidade': [1.6, 0.3] } },
   { pag: '13-sistema-eletrico', obs: 'partida com bateria boa: a moto pega', clicar: ['Dar partida'], espera: 2600, texto: { '#stat': /A moto pegou/ } },
   { pag: '13-sistema-eletrico', obs: 'a 8.000 rpm o alternador dá 14,5 A (manual) e o regulador segura 14,4 V', clicar: ['Dar partida'], set: { rpm: 8000 }, espera: 2600, tiles: { 'Corrente do alternador': [14.5, 0.2], 'Tensão no barramento': [14.4, 0.05] } },
@@ -154,6 +155,7 @@ const CASOS = [
   { pag: '16-suspensao', obs: 'mole demais, lomba de 100 mm a 60 km/h: bate no fim do curso', set: { notch: 1, clicks: 1, h: 100, v: 60 }, texto: { '#stat': /Bateu no fim/ } },
   { pag: '10-potencia-e-torque', obs: 'manual: 18,6 N·m a 8.000 rpm', set: { rpm: 8000 }, tiles: { 'Torque': [18.6, 0.05] } },
   { pag: '10-potencia-e-torque', obs: 'manual: 24 cv a 9.750 rpm', set: { rpm: 9750 }, tiles: { 'Potência': [24, 0.4] } },
+  { pag: '10-potencia-e-torque', obs: 'pico de potência no ponto do manual (9.750 rpm), não depois', texto: { '#stat': /pico de potência: 24,0 cv a 9\.750 rpm/ } },
   { pag: '10-potencia-e-torque', obs: 'velocidade máxima e 0–100 plausíveis', tilesMin: { 'Vel. máx. estimada': 110 }, tilesMax: { 'Vel. máx. estimada': 170 } }
 ];
 const num = t => parseFloat(String(t).replace(/\./g, '').replace(',', '.').match(/-?\d+(\.\d+)?/)?.[0]);

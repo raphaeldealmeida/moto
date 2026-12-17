@@ -84,7 +84,7 @@ const CALC = {
   ],
   10: [
     ['Potência', 'P = T × ω, com ω = 2π × rpm ÷ 60', 'Potência é força de giro vezes velocidade de giro. Em cv: P(W) ÷ 735,5.'],
-    ['Curva de torque', '18,6 N·m × (1 − k × ((rpm − 8000) ÷ 1000)²)', 'Parábola ancorada no manual (18,6 N·m a 8.000 rpm). A forma entre os pontos é estimada e se ajusta ao pico de potência do manual (24 cv).'],
+    ['Curva de torque', 'T = 18,6 × (1 − k × d^n), com d = (rpm − 8000) ÷ 1000', 'Ancorada no manual: 18,6 N·m a 8.000 rpm e 24 cv a 9.750 rpm. Abaixo de 8.000 rpm, k = 0,016 e n = 2 (parábola); acima, k = 0,01876 e n = 2,366, escolhidos para que a potência atinja o máximo exatamente em 9.750 rpm. A forma entre os pontos é estimada.'],
     ['Força na roda', 'F = T × relação total × 0,9 ÷ raio da roda', 'O fator 0,9 é a eficiência da transmissão (estimada).'],
     ['Aceleração', 'a = (F − resistência) ÷ massa', 'Resistência = ½ × 1,2 × CdA × v² + Crr × massa × g, com CdA = 0,5 m², Crr = 0,02 e massa de 233 kg (moto e piloto). Tudo estimado.'],
     ['0–100 km/h e máxima', 'integração a cada 0,02 s; máxima: maior v em que F ≥ resistência', 'Troca de marcha perto do limitador. Os resultados são ordem de grandeza, não medição.']

@@ -170,7 +170,7 @@ function motor2() {
   const cav = rr(-56, -66, 56, 54, 18);
   h += `<g data-part="cc2">${corte(rr(-70, -74, 70, 66, 22), 'url(#k-alu)', 'url(#k-corte)')}<path class="cav ink" stroke-width=".8" d="${cav}"/>
     <clipPath id="a11-c2"><path d="${cav}"/></clipPath><rect id="cc2" x="-56" y="-66" width="112" height="120" style="fill:var(--g-nova)" opacity=".2" clip-path="url(#a11-c2)"/>
-    ${lab(0, 92, 'cárter selado (pré-compressão)', 'middle')}</g>`;
+    ${lab(0, 92, 'cárter selado', 'middle')}<text id="cc2st" class="lb" x="0" y="104" text-anchor="middle">aspirando</text></g>`;
   // cilindro com aletas, janelas e canal de transferência; cabeçote com domo e aletas
   h += `<g data-part="p2">${aletas(-80, -63, HEAD + 2, -76, 9, 3)}${aletas(63, 80, HEAD + 2, YM - 22, 4, 3)}
     ${corte(`M-64 -66 L64 -66 L64 ${HEAD} L-64 ${HEAD} Z`, 'url(#k-alu)', 'url(#k-corte)')}
@@ -238,7 +238,7 @@ mountLesson({
     p4: { name: 'Cilindro de 4 tempos', desc: 'Um ciclo completo leva 4 cursos do pistão (admissão, compressão, explosão, escape) e 2 voltas do virabrequim, com uma explosão por ciclo. É o motor da NS200.' },
     p2: { name: 'Cilindro de 2 tempos', desc: 'O ciclo completo leva só 2 cursos e uma volta: uma explosão a cada volta. Em cada volta o pistão sobe comprimindo e sobe de novo já aspirando.' },
     v4: { name: 'Válvulas do 4 tempos', desc: 'Duas válvulas (a NS200 tem quatro) abrem e fecham as entradas e saídas, comandadas pelo comando de válvulas a meia rotação (aula 3). Permitem separar bem a troca de gases da compressão e da queima.' },
-    pl4: { name: 'Vela (4 tempos)', desc: 'Dá a centelha uma vez a cada duas voltas (aqui, 15° antes do PMS). A NS200 tem 3 velas.' },
+    pl4: { name: 'Vela (4 tempos)', desc: 'Dá a centelha uma vez a cada duas voltas (aqui, 15° antes do PMS). A NS200 tem 3 velas (uma central e duas laterais); este corte simplificado mostra só a central.' },
     cc4: { name: 'Cárter do 4 tempos', desc: 'Fica aberto para o movimento do pistão: o óleo mora no fundo, lubrifica por circulação (aula 5) e dura milhares de quilômetros.' },
     exh2: { name: 'Janela de escape', desc: 'Abertura na parede do cilindro, descoberta pelo pistão ao descer (aqui, aos ~105° depois do PMS; estimativa). Os gases queimados saem por ela, sem válvula.' },
     tr2: { name: 'Janela de transferência', desc: 'Logo depois que o escape abre, o pistão descobre outra janela por onde a mistura nova, pré-comprimida no cárter, sobe pelo canal e entra no cilindro empurrando o que sobrou queimado. É a "lavagem" do cilindro.' },
@@ -248,7 +248,7 @@ mountLesson({
     oil2: { name: 'Óleo misturado', desc: 'O óleo precisa ir junto com a mistura (pré-mistura na gasolina ou injeção de óleo separada), lubrifica no caminho e queima junto: por isso a fumaça azulada e o cheiro típicos.' }
   },
   model,
-  tiles: (S, M) => [['Explosões/s (4T)', fmt(M.f4, 0)], ['Explosões/s (2T)', fmt(M.f2, 0)], ['Cilindrada (cada)', `${fmt(M.VD, 0)} cc`],
+  tiles: (S, M) => [['Explosões/s (4T)', fmt(M.f4, M.f4 < 30 ? 1 : 0)], ['Explosões/s (2T)', fmt(M.f2, M.f2 < 30 ? 1 : 0)], ['Cilindrada (cada)', `${fmt(M.VD, 0)} cc`],
     ['Torque 4T (rel.)', fmt(M.r4, 0)], ['Torque 2T (rel.)', fmt(M.r2, 0)], ['Combustível perdido', `4T ${fmt(M.loss4 * 100, 0)}% · 2T ${fmt(M.loss2 * 100, 0)}%`]],
   status: (S, M) => `<span class="pill ${M.r2 > M.r4 ? 'warn' : 'ok'}">${M.r2 > M.r4 ? 'Nesta rotação o 2T rende mais (faixa da expansão)' : 'Nesta rotação o 4T rende mais (e com menos perda)'}</span><br>Torque relativo (4T no pico = 100). Valores estimados para a mesma cilindrada.`,
   charts: [
@@ -260,7 +260,7 @@ mountLesson({
         [['ADM', 0, 180, '#38bdf8'], ['COMP', 180, 360, '#facc15'], ['EXPL', 360, 540, '#f87171'], ['ESC', 540, 720, '#64748b']].forEach(([t, a, b, c]) => h += `<rect x="${X(a) + 1}" y="16" width="${X(b) - X(a) - 2}" height="22" fill="${c}" opacity=".85"/><text x="${(X(a) + X(b)) / 2}" y="31" text-anchor="middle" style="fill:#0b1322;font-weight:700">${t}</text>`);
         [0, 360].forEach(o => [[0, 105, '#f87171'], [105, 120, '#94a3b8'], [120, 240, '#38bdf8'], [240, 255, '#7dd3fc'], [255, 360, '#facc15']].forEach(([a, b, c]) => h += `<rect x="${X(o + a)}" y="54" width="${X(o + b) - X(o + a)}" height="22" fill="${c}" opacity=".9"/>`));
         h += `<text x="${x0 - 4}" y="31" text-anchor="end">4T</text><text x="${x0 - 4}" y="69" text-anchor="end">2T</text>`;
-        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="108" text-anchor="middle">${a}°</text>`);
+        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="108" text-anchor="${a === 720 ? 'end' : a === 0 ? 'start' : 'middle'}">${a}°</text>`);
         const bolt = (a, y) => `<text x="${X(a)}" y="${y}" text-anchor="middle" style="fill:#fde047">⚡</text>`;
         h += bolt(345, 48) + bolt(345, 88) + bolt(705, 88);
         h += `<line id="tm" x1="${X(S.c)}" x2="${X(S.c)}" y1="10" y2="96" stroke="#fff" stroke-width="1.8"/>`;
@@ -281,7 +281,7 @@ mountLesson({
   steps: [
     { title: 'Uma explosão por volta, ou por duas', text: (S, M) => `
       <p>Os dois motores têm cilindro, pistão, biela e virabrequim iguais. A diferença está no <b>ciclo</b>. O de <b>4 tempos</b> (como a NS200) usa quatro cursos do pistão, ou duas voltas, para uma explosão. O de <b>2 tempos</b> faz tudo em dois cursos, uma volta.</p>
-      <p>Na mesma rotação (${S.rpm} rpm): <code>${fmt(M.f4, 0)}</code> explosões por segundo no 4T e <code>${fmt(M.f2, 0)}</code> no 2T: o dobro. Por isso, em teoria, o 2T tem muito mais potência para a mesma cilindrada.</p>
+      <p>Na mesma rotação (${S.rpm} rpm): <code>${fmt(M.f4, M.f4 < 30 ? 1 : 0)}</code> explosões por segundo no 4T e <code>${fmt(M.f2, M.f2 < 30 ? 1 : 0)}</code> no 2T: o dobro. Por isso, em teoria, o 2T tem muito mais potência para a mesma cilindrada. Na prática rende bem menos que o dobro: as janelas abertas encurtam o curso útil e a lavagem perde parte da mistura (etapa 4).</p>
       <p class="try">Experimente: pause (0,25×) e compare quantas vezes a vela dispara em cada motor ao longo dos 720°.</p>` },
     { title: 'O 4 tempos: cada coisa a seu tempo', text: (S, M) => `
       <p>No 4T cada fase tem seu curso: <b>admissão</b>, <b>compressão</b>, <b>explosão</b> e <b>escape</b>, com <b>válvulas</b> que abrem e fecham no momento certo (aulas 2 e 3). O cárter fica aberto, só guarda o óleo.</p>
@@ -289,7 +289,7 @@ mountLesson({
       <p class="try">Experimente: acompanhe o motor da esquerda e veja as válvulas se movendo em cada tempo.</p>` },
     { title: 'O 2 tempos: o pistão faz de válvula', text: (S, M) => `
       <p>No 2T <b>não há válvulas</b>: o próprio pistão abre e fecha as <b>janelas</b> (lumbreiras) na parede do cilindro. Em baixo, o <b>cárter é selado</b> e age como uma bomba:</p>
-      <p>• Subindo, o pistão <b>aspira</b> mistura nova para o cárter (pela palheta) e <b>comprime</b> a de cima.<br>• Descendo depois da explosão, o pistão descobre o <b>escape</b> e depois a <b>transferência</b>, e a mistura nova, comprimida no cárter, sobe e empurra os gases queimados para fora.</p>
+      <p>• Subindo, o pistão <b>aspira</b> mistura nova para o cárter (pela palheta) e <b>comprime</b> a de cima. É a fase de <b>aspiração</b> do cárter.<br>• Descendo depois da explosão, o pistão <b>pré-comprime</b> a mistura no cárter (a palheta fecha com a pressão). Em seguida descobre o <b>escape</b> e depois a <b>transferência</b>, e a mistura nova, comprimida no cárter, sobe e empurra os gases queimados para fora.</p>
       <p>Resultado: expansão, escape, admissão e compressão acontecem juntas em uma volta só.</p>
       <p class="try">Experimente: ligue "Mostrar fluxo de gases" e veja os pontos azuis (mistura nova) e cinza (gás queimado).</p>` },
     { title: 'Lavagem e perdas', text: (S, M) => `
@@ -352,6 +352,7 @@ mountLesson({
     $('ph2').textContent = `${pn} · ${Math.round(a2)}°`; $('ph2').style.fill = pc;
     const falling = a2 < 180, v = clamp((cr - crown(0)) / (crown(180) - crown(0)), 0, 1);
     $('cc2').setAttribute('opacity', f(falling ? 0.12 + 0.4 * v : 0.12));
+    const st = falling ? 'pistão descendo: pré-comprimindo' : 'pistão subindo: aspirando'; if ($('cc2st').textContent !== st) $('cc2st').textContent = st;
     const yp = pinY(a2) - 12; $('cb2').setAttribute('y', f(yp)); $('cb2').setAttribute('height', f(Math.max(0, -66 - yp))); $('cb2').setAttribute('opacity', $('cc2').getAttribute('opacity'));
     // palheta: fechada (encostada na gaiola) quando o cárter comprime; aberta quando o pistão sobe e faz vácuo
     $('rv').setAttribute('d', falling ? 'M-60 -6 L-44 6 M-60 18 L-44 6' : 'M-60 -6 L-45 -12 M-60 18 L-45 24');

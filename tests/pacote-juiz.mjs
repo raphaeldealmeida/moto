@@ -118,7 +118,13 @@ for (const [k, lote] of LOTES.entries()) {
     let textos = `# Aula ${n} — textos renderizados (tema creme)\n\nPágina: ${SITE}${arq}\n`;
     for (let e = 0; e < Math.max(1, nEt); e++) {
       if (nEt) await irEtapa(e);
-      textos += `\n## Etapa ${nEt ? e + 1 : '—'}\n\n${(await avaliar(TEXTO)) || ''}\n`;
+      if (nEt) textos += `\n## Etapa ${e + 1}\n\n${(await avaliar(TEXTO)) || ''}\n`;
+      else {
+        // página sem etapas (aula 12): texto da página, o detalhe de cada linha da tabela e o exercício
+        textos += `\n## Página\n\n${(await avaliar(`const m = document.querySelector('main') || document.body; return m.innerText.trim();`)) || ''}\n`;
+        const det = await avaliar(`const rows = [...document.querySelectorAll('#tb tr')], d = document.getElementById('det'); if (!rows.length || !d) return ''; return rows.map(r => { r.click(); return d.innerText.trim(); }).join('\\n\\n');`);
+        if (det) textos += `\n## Detalhe de cada código (painel aberto ao tocar na linha)\n\n${det}\n`;
+      }
       if (escolha.includes(nEt ? e : null)) await foto(path.join(dir, `aula${n}-etapa${nEt ? e + 1 : 1}-creme.png`));
     }
     const calc = await avaliar(`const d = document.getElementById('calculos'); if (!d) return ''; d.open = true; const s = d.innerText.trim(); d.open = false; return s;`);

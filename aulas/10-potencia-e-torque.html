@@ -83,9 +83,10 @@ function pose(S, M, svg) {
   set('p10rod', { transform: `translate(${f1(px)} ${f1(py)}) rotate(${f1(Math.atan2(CX - px, py - wy) * 180 / Math.PI)})` });
   set('p10r', { x1: CX, y1: CY, x2: f1(px), y2: f1(py) });
   set('p10rl', { x: f1(CX + RC * s / 2 - 10 * c), y: f1(CY - RC * c / 2 - 10 * s) });
-  const tref = M.pk ? M.pk.pt[1] : 18.6, lf = M.t > 0 ? 14 + 46 * M.t / tref : 0, x0 = px + 15 * c, y0 = py + 15 * s;
+  const tref = M.pk ? M.pk.pt[1] : 18.6, lf = M.t > 0 ? 10 + 20 * M.t / tref : 0,   // até 30 px: a seta cabe dentro da prancha em qualquer ângulo
+    x0 = px + 15 * c, y0 = py + 15 * s;
   set('p10F', { x1: f1(x0), y1: f1(y0), x2: f1(x0 + lf * c), y2: f1(y0 + lf * s), opacity: lf ? 1 : 0 });
-  set('p10Fl', { x: f1(x0 + (lf + 10) * c), y: f1(y0 + (lf + 10) * s), opacity: lf ? 1 : 0 });
+  set('p10Fl', { x: f1(x0 + (lf + 8) * c), y: f1(y0 + (lf + 8) * s), opacity: lf ? 1 : 0 });
   set('p10wh', { transform: `translate(${WX} ${WY}) rotate(${f1(-ph * 180 / Math.PI)})` });
   set('p10dr', { transform: `translate(${WX} ${DY}) rotate(${f1(ph * RW / RD * 180 / Math.PI)})` });
   const lw = M.force > 0 ? 10 + 62 * Math.min(1, M.force / 2000) : 0;
@@ -138,7 +139,7 @@ mountLesson({
       <line id="p10r" class="fino" stroke-width=".8" marker-start="url(#k-seta)" marker-end="url(#k-seta)"/><text id="p10rl" class="cota" text-anchor="middle" dominant-baseline="central">r</text>
       <line id="p10F" style="stroke:var(--tq)" stroke-width="3.2" stroke-linecap="round" marker-end="url(#a10-seta)"/><text id="p10Fl" class="cota vtq" text-anchor="middle" dominant-baseline="central">F</text>
     ${[0, 1, 2, 3, 4, 5, 6].map(i => `<text class="cota${i === 2 ? ' vtq' : i > 4 ? ' vpw' : ''}" id="iA${i}" x="${i === 4 || i === 6 ? 212 : 196}" y="${46 + i * 18}">—</text>`).join('')}
-    <text class="mut" x="196" y="210">F: força média no moente (estimada)</text>
+    <text class="mut" x="196" y="199">F = T ÷ r: força tangencial média</text><text class="mut" x="196" y="212">equivalente, não a da biela agora</text>
     </g>
     <text class="t3 halo" id="p10cut" x="196" y="186" style="fill:var(--bad)"></text>
     <!-- prancha 2: roda traseira sobre o rolo do dinamômetro -->
@@ -174,7 +175,7 @@ mountLesson({
   parts: {
     tq: { name: 'Curva de torque', desc: 'Mostra a força de giro (N·m) que o motor entrega em cada rotação. Aqui ela está ancorada no valor do manual: 18,6 N·m a 8.000 rpm; o resto da curva é uma estimativa suave.' },
     pw: { name: 'Curva de potência', desc: 'Potência = torque × velocidade angular. Mesmo com o torque caindo, a potência continua subindo enquanto a rotação cresce mais do que o torque cai. O manual dá 24 CV a 9.750 rpm.' },
-    vir: { name: 'Virabrequim: torque = força × braço', desc: (S, M) => `A explosão empurra o pistão; a biela leva essa força ao moente, que está a um braço <b>r</b> (meio curso, ${fmt((S.E.STROKE || 49) / 2, 1)} mm) do centro. Torque = força × braço: para ${fmt(M.t, 1)} N·m é preciso uma força média de cerca de <b>${fmt(M.t / ((S.E.STROKE || 49) / 2000), 0)} N</b> no moente. Girando a ${fmt(S.rpm, 0)} rpm (ω = ${fmt(S.rpm * TAU / 60, 0)} rad/s), isso vira ${fmt(M.p, 1)} kW. A seta azul cresce e diminui com o torque.` },
+    vir: { name: 'Virabrequim: torque = força × braço', desc: (S, M) => `A explosão empurra o pistão; a biela leva essa força ao moente, que está a um braço <b>r</b> (meio curso, ${fmt((S.E.STROKE || 49) / 2, 1)} mm) do centro. Torque = força × braço: para ${fmt(M.t, 1)} N·m é preciso uma força média de cerca de <b>${fmt(M.t / ((S.E.STROKE || 49) / 2000), 0)} N</b> no moente. Atenção: essa é a força <b>tangencial média equivalente</b>, a que daria o mesmo torque médio se empurrasse sempre na direção do giro. A força real da biela muda muito ao longo do ciclo (grande na expansão, contra o giro na compressão), e o braço efetivo também muda com o ângulo; a seta mostra só a média. Girando a ${fmt(S.rpm, 0)} rpm (ω = ${fmt(S.rpm * TAU / 60, 0)} rad/s), isso vira ${fmt(M.p, 1)} kW. A seta cresce e diminui com o torque médio.` },
     dyno: { name: 'Dinamômetro de rolo', desc: (S, M) => `Na oficina, a potência é medida com a roda traseira sobre um rolo pesado. A roda empurra o rolo com a força <b>F</b> (aqui ${fmt(M.force, 0)} N em ${S.gear}ª) a um braço igual ao raio do pneu (${fmt(D.wheelR * 1000, 0)} mm); um freio com célula de carga mede essa força, e a rotação do rolo dá a velocidade. Potência na roda = F × v ≈ ${fmt(M.force * M.v / 3.6 / 1000, 1)} kW, um pouco menos que a do motor por causa das perdas da transmissão (90% neste modelo).` },
     zones: { name: 'Faixas de rotação', desc: 'Do manual: o painel mostra luz de troca acima de 9.000 rpm, aviso entre 9.000 e 9.500 rpm e o corte do limitador a 10.500 rpm. Acima disso a ECU corta o combustível e a potência vai a zero.' }
   },
@@ -221,18 +222,18 @@ mountLesson({
     { title: 'Aceleração e velocidade máxima', text: (S, M) => `
       <p>A moto acelera enquanto a força na roda supera a <b>resistência</b> (ar e pneu). A resistência do ar cresce com o <b>quadrado</b> da velocidade, e onde a curva da força cruza a da resistência está a <b>velocidade máxima</b>: aqui, cerca de <code>${fmt(M.top, 0)} km/h</code>.</p>
       <p>Estimativa de 0–100 km/h: <code>${M.a100 ? fmt(M.a100, 1) + ' s' : 'não chega'}</code>, com piloto (233 kg no total), trocando perto de 10.000 rpm.</p>
-      <p>Esses números são <b>didáticos</b>: coeficiente de arrasto, peso e traction limitada foram estimados.</p>
+      <p>Esses números são <b>didáticos</b>: coeficiente de arrasto, peso e tração limitada (limite de aderência do pneu) foram estimados.</p>
       <p class="try">Experimente: aumente a cilindrada no cartão "Motor" (por exemplo, com outro modelo) e veja potência e aceleração mudarem.</p>` },
     { title: 'Usando o motor', text: (S, M) => `
-      <p>Para andar economizando, use a faixa do <b>torque</b> (perto de 6.000–8.000 rpm). Para acelerar ao máximo, use a faixa da <b>potência</b> (8.000 até o limitador). A luz de troca acende acima de <b>9.000 rpm</b> e o limitador corta em <b>10.500 rpm</b>.</p>
+      <p>Para andar economizando, use <b>marchas altas com rotação baixa</b> e acelerador mais aberto: o motor gasta menos com atrito e com o vácuo da borboleta quase fechada. Os 8.000 rpm são o pico de <b>torque</b>, a maior aceleração naquela marcha, e não o ponto de menor consumo; a Bajaj não publica o mapa de consumo da NS200. Para acelerar ao máximo, use a faixa da <b>potência</b> (8.000 até o limitador). A luz de troca acende acima de <b>9.000 rpm</b> e o limitador corta em <b>10.500 rpm</b>.</p>
       <p>Resumo do curso: o motor transforma <b>combustível em calor</b> (aula 2), controlado por <b>válvulas</b> (3), <b>injeção e ignição</b> (4), sustentado por <b>óleo</b> (5) e <b>arrefecimento</b> (6), com a força levada pela <b>embreagem e câmbio</b> (7) e <b>corrente</b> (8), em configurações variadas (9). Tudo isso aparece aqui como <b>torque e potência</b>.</p>
       <p class="try">Experimente: repasse as aulas anteriores pelo menu "Aulas".</p>` }
   ],
   quiz: { questions: [
     { q: "Por que o pico de potência acontece numa rotação maior que o pico de torque?", opts: [["Porque potência é torque × rotação, e a rotação ainda cresce mais do que o torque cai",1],["Porque o motor produz mais força quando gira mais devagar",0],["Porque a ECU aumenta o torque acima de 8.000 rpm",0]],
       why: "P = T × ω: depois do pico de torque, ω sobe mais rápido do que T cai, e P continua subindo." },
-    { q: "No pico de torque a NS200 dá 18,6 N·m a 8.000 rpm. Qual é a potência nesse ponto?", opts: [["Cerca de 15,6 kW (uns 21 cv)",1],["Cerca de 149 kW: é só multiplicar 18,6 por 8.000",0],["Cerca de 2,3 kW: 18,6 dividido por 8",0]],
-      why: "Primeiro passe a rotação para rad/s: 8.000 ÷ 60 × 2π ≈ 838 rad/s. P = 18,6 × 838 ≈ 15.600 W ≈ 15,6 kW, uns 21 cv. Ponha 8.000 rpm e confira na leitura Potência." },
+    { q: "No pico de torque a NS200 dá 18,6 N·m a 8.000 rpm. Qual é a potência nesse ponto?", opts: [["Cerca de 15,6 kW (uns 21 cv)",1],["Cerca de 17,7 kW (24 cv), porque o pico de torque é também o de potência",0],["Cerca de 18,6 kW, o mesmo número do torque",0],["Cerca de 13,0 kW: P = T × rpm ÷ 11.459",0]],
+      why: "Primeiro passe a rotação para rad/s: 8.000 ÷ 60 × 2π ≈ 838 rad/s. P = 18,6 × 838 ≈ 15.600 W ≈ 15,6 kW, uns 21 cv. Os 24 cv (17,7 kW) só aparecem em 9.750 rpm, depois do pico de torque: a rotação maior compensa o torque um pouco menor. Ponha 8.000 rpm e confira na leitura Potência." },
     { q: "Quais são o torque e a rotação do pico de torque da NS200 segundo o manual?", opts: [["18,6 N·m a 8.000 rpm",1],["24 N·m a 9.750 rpm",0],["10 N·m a 4.000 rpm",0]],
       why: "24 é a potência em CV, a 9.750 rpm; o torque máximo fica antes, em 8.000 rpm." },
     { q: "A resistência do ar sobre a moto cresce com...", opts: [["o quadrado da velocidade",1],["a raiz da velocidade",0],["a velocidade, na mesma proporção",0]],
@@ -262,7 +263,7 @@ mountLesson({
     $('mk').setAttribute('x1', X(S.rpm)); $('mk').setAttribute('x2', X(S.rpm));
     $('dT').setAttribute('cx', X(S.rpm)); $('dT').setAttribute('cy', YT(M.t)); $('dP').setAttribute('cx', X(S.rpm)); $('dP').setAttribute('cy', YP(M.cv));
     $('man').innerHTML = E.isNs && E.isNs() ? `<circle cx="${X(8000)}" cy="${YT(18.6)}" r="8.5" fill="none" style="stroke:var(--ok)" stroke-width="2"/><text class="t3 halo" x="${X(8000) - 8}" y="${YT(18.6) - 12}" text-anchor="end" style="fill:var(--ok)">manual: 18,6 N·m a 8.000</text>
-      <circle cx="${X(9750)}" cy="${YP(24)}" r="8.5" fill="none" style="stroke:var(--ok)" stroke-width="2"/><polyline points="${X(9750) + 6},${YP(24) + 6} ${X(M.lim) + 4},${YP(24) + 22} ${X(M.lim) + 10},${YP(24) + 22}" class="fino" style="stroke:var(--ok)" stroke-width=".9"/><text class="t3 halo" x="${X(M.lim) + 13}" y="${YP(24) + 26}" style="fill:var(--ok)">manual: 24 cv a 9.750</text>` : '';
+      <circle cx="${X(9750)}" cy="${YP(24)}" r="8.5" fill="none" style="stroke:var(--ok)" stroke-width="2"/><text class="t3 halo" x="${X(9750) + 12}" y="${YP(24) - 12}" style="fill:var(--ok)">manual: 24 cv a 9.750</text>` : '';
     $('rd1').textContent = `${fmt(S.rpm, 0)} rpm · torque ${fmt(M.t, 1)} N·m · ${fmt(M.cv, 1)} cv`;
     $('rd2').textContent = `${S.gear}ª · ${fmt(M.v, 0)} km/h · força na roda ${fmt(M.force, 0)} N`;
     $('rd3').textContent = 'eixo esquerdo: N·m · eixo direito: cv · eixo inferior: rpm';

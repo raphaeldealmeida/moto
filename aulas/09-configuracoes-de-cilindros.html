@@ -17,12 +17,12 @@ const CFG = {
   mono: { name: 'Monocilíndrico (como a NS200)', n: 1, cyl: [{ off: 0, bank: 0, x: 380 }], ex: 'Bajaj NS200, Honda CG 160 e a maioria das motos pequenas e de trilha.', note: 'Uma explosão a cada duas voltas. O motor é simples, leve e tem muito torque em baixa, mas pulsa e vibra mais.' },
   t360: { name: 'Dois cilindros em linha, 360°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 360, bank: 0, x: 460 }], ex: 'Motos clássicas inglesas e a Kawasaki W800.', note: 'Os dois pistões sobem e descem juntos; explodem a cada volta, de forma regular. Som e vibração de "monocilíndrico duplo".' },
   t270: { name: 'Dois cilindros em linha, 270°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 270, bank: 0, x: 460 }], ex: 'Yamaha MT-07 e Royal Enfield 650.', note: 'Intervalos de 270° e 450°. O desencontro imita o jeito de um V90 e dá um torque mais "pegajoso" ao sair de curva.' },
-  t180: { name: 'Dois cilindros em linha, 180°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 180, bank: 0, x: 460 }], ex: 'Honda CB 500 (modelos antigos).', note: 'Intervalos iguais de 180° e 540°: sensação de funcionamento mais suave, mas um pistão sempre sobe enquanto o outro desce, o que gera um balanço lateral.' },
+  t180: { name: 'Dois cilindros em linha, 180°', n: 2, cyl: [{ off: 0, bank: 0, x: 300 }, { off: 180, bank: 0, x: 460 }], ex: 'Honda CB 500 (modelos antigos).', note: 'Intervalos desiguais de 180° e 540°: um cilindro explode logo depois do outro e depois vem uma pausa maior. Como um pistão sempre sobe enquanto o outro desce, as forças primárias se cancelam, mas os dois ficam afastados no virabrequim e isso gera um balanço (binário) de um lado para o outro.' },
   v90: { name: 'V-twin 90°', n: 2, cyl: [{ off: 0, bank: -45, x: 380 }, { off: 270, bank: 45, x: 380 }], ex: 'Ducati bicilíndricas (Monster, Panigale antigas).', note: 'Cilindros em V a 90° dividem o mesmo munhão. Intervalos de 270° e 450°; o equilíbrio é bom e o motor é estreito.' },
-  box: { name: 'Boxer (cilindros opostos)', n: 2, cyl: [{ off: 0, bank: -90, x: 380 }, { off: 360, bank: 90, x: 380 }], ex: 'BMW R 1250 GS e demais BMW boxer.', note: 'Os cilindros ficam deitados e opostos; as forças se cancelam em boa parte. Intervalo regular de 360°. Baixo centro de gravidade.' },
+  box: { name: 'Boxer (cilindros opostos)', n: 2, cyl: [{ off: 0, bank: -90, x: 380 }, { off: 360, bank: 90, x: 380 }], ex: 'BMW R 1250 GS e demais BMW boxer.', note: 'Os cilindros ficam deitados e opostos e as forças primárias se cancelam. Mas um cilindro fica um pouco à frente do outro no virabrequim (cada um no seu moente), o que deixa um pequeno binário que tenta girar o motor de um lado para o outro (guinada). Intervalo regular de 360°. Baixo centro de gravidade.' },
   tri: { name: 'Três cilindros (120°)', n: 3, cyl: [{ off: 0, bank: 0, x: 260 }, { off: 240, bank: 0, x: 380 }, { off: 480, bank: 0, x: 500 }], ex: 'Triumph Street Triple e Yamaha MT-09.', note: 'Uma explosão a cada 240°: fica entre a vivacidade de um dois-cilindros e a suavidade de um quatro. Som próprio, rouco.' },
   i4: { name: 'Quatro em linha (virabrequim plano)', n: 4, cyl: [{ off: 0, bank: 0, x: 200 }, { off: 180, bank: 0, x: 320 }, { off: 360, bank: 0, x: 440 }, { off: 540, bank: 0, x: 560 }], ex: 'Kawasaki Ninja ZX-6R, Honda CB 1000R.', note: 'Uma explosão a cada 180°: torque muito contínuo, gira bem alto. É o clássico som agudo de moto esportiva.' },
-  cp4: { name: 'Quatro em linha, crossplane (270-180-90-180)', n: 4, cyl: [{ off: 0, bank: 0, x: 200 }, { off: 270, bank: 0, x: 320 }, { off: 450, bank: 0, x: 440 }, { off: 540, bank: 0, x: 560 }], ex: 'Yamaha YZF-R1.', note: 'Intervalos desiguais (270/180/90/180) que lembram um V4: som irregular, mais tração em baixa e menos forças desequilibradas.' }
+  cp4: { name: 'Quatro em linha, crossplane (270-180-90-180)', n: 4, cyl: [{ off: 0, bank: 0, x: 200 }, { off: 450, bank: 0, x: 320 }, { off: 270, bank: 0, x: 440 }, { off: 540, bank: 0, x: 560 }], ex: 'Yamaha YZF-R1 (ordem de ignição 1-3-2-4).', note: 'Intervalos desiguais (270/180/90/180) que lembram um V4: som irregular, mais tração em baixa e menos forças desequilibradas.' }
 };
 const OPTS = Object.entries(CFG).map(([k, c]) => [k, c.name]);
 const R = 24, L = 84, CYY = 400;
@@ -144,10 +144,10 @@ const LIC = mountLesson({
   parts: { cyls: { name: 'Cilindro, pistão, biela e virabrequim', desc: (S, M) => `Cada cilindro mostra o gás por cor: azul (admissão), amarelo (compressão), vermelho (expansão) e cinza (escape). A câmara de combustão, no cabeçote, fica laranja no instante da centelha. Configuração: ${M.c.name}.` } },
   model,
   tiles: (S, M) => [['Cilindros', `${M.c.n}`], ['Intervalos', M.iv.map(v => v + '°').join(' · ')], ['Explosões', M.regular ? 'regulares' : 'irregulares'],
-    ['Cilindrada', `${fmt(M.disp, 0)} cc`], ['Explosões/s', `${fmt(M.hz, 0)} Hz`], ['Irregularidade', fmt(M.irr, 1)]],
+    ['Cilindrada', `${fmt(M.disp, 0)} cc`], ['Explosões/s', `${fmt(M.hz, M.hz < 30 ? 1 : 0)} Hz`], ['Irregularidade', fmt(M.irr, 1)]],
   status: (S, M) => `<span class="pill ${M.regular ? 'ok' : 'warn'}">${M.c.name} · explosões ${M.regular ? 'regulares' : 'irregulares'}</span><br>${M.c.note}<br><b>Exemplos:</b> ${M.c.ex}${S.msg ? '<br>' + S.msg : ''}`,
   charts: [
-    { id: 'fire', title: 'Ordem das explosões nos 720° do ciclo', cap: 'Cada barra é o tempo de expansão (180°) de um cilindro. O traço branco é a posição atual do virabrequim.',
+    { id: 'fire', title: 'Ordem das explosões nos 720° do ciclo', cap: 'Cada barra é o tempo de expansão (180°) de um cilindro. O traço vertical é a posição atual do virabrequim.',
       draw: (S, M) => {
         const x0 = 28, x1 = 312, X = a => x0 + a / 720 * (x1 - x0), rows = M.c.cyl.length, rh = Math.min(20, 96 / rows), y1 = 8 + rows * rh;
         let h = `<rect x="${x0}" y="8" width="${x1 - x0}" height="${rows * rh}" fill="#0b1322" stroke="#243049"/>`;
@@ -157,7 +157,7 @@ const LIC = mountLesson({
           h += e <= 720 ? bar(y.off, 180) : bar(y.off, 720 - y.off) + bar(0, e - 720);
           h += `<text x="${x0 - 4}" y="${8 + i * rh + rh / 2 + 3}" text-anchor="end">${i + 1}</text>`;
         });
-        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="${y1 + 12}" text-anchor="middle">${a}°</text>`);
+        [0, 180, 360, 540, 720].forEach(a => h += `<text x="${X(a)}" y="${y1 + 12}" text-anchor="${a === 720 ? 'end' : a === 0 ? 'start' : 'middle'}">${a}°</text>`);
         h += `<line id="fm" x1="${X(S.c)}" x2="${X(S.c)}" y1="8" y2="${y1}" stroke="#fff" stroke-width="1.8"/>`;
         return h;
       } },
@@ -173,7 +173,7 @@ const LIC = mountLesson({
     { title: 'Mais cilindros, por quê?', text: (S, M) => `
       <p>Um motor de moto pode ter de 1 a 6 cilindros. Dividir a cilindrada em vários cilindros menores deixa cada pistão mais leve (gira mais alto), espalha as explosões e suaviza o funcionamento.</p>
       <p>Mas cada cilindro a mais custa mais peças, peso e largura. A escolha define o <b>caráter</b> da moto: som, vibração, entrega de força e espaço.</p>
-      <p>Configuração atual: <code>${M.c.name}</code>, cilindrada de ${fmt(M.disp, 0)} cc se cada cilindro fosse como o da moto aberta nesta aula.</p>
+      <p>Configuração atual: <code>${M.c.name}</code>, cilindrada de ${fmt(M.disp, 0)} cc. Neste comparador, cada cilindro tem os 199,5 cc da NS200, só para comparar a geometria; motos reais com essas configurações têm cilindros de outros tamanhos (um quatro em linha não tem, por regra, 800 cc).</p>
       <p class="try">Experimente: troque a configuração na lista ou nos atalhos e veja os pistões.</p>` },
     { title: 'Um cilindro: a NS200', text: (S, M) => `
       <p>No monocilíndrico há uma única explosão a cada <b>720°</b>, ou seja, a cada duas voltas do virabrequim. Entre uma e outra, o volante de inércia leva o motor (como vimos na aula 2).</p>
@@ -184,17 +184,17 @@ const LIC = mountLesson({
       <p>Intervalo entre explosões agora: <code>${M.iv.map(v => v + '°').join(' · ')}</code>. Quando eles diferem, o motor soa "irregular" de propósito.</p>
       <p class="try">Experimente: compare 360°, 270° e 180° no gráfico de ordem das explosões.</p>` },
     { title: 'V e boxer', text: (S, M) => `
-      <p>No <b>V-twin</b> os cilindros formam um ângulo (aqui 90°) e compartilham o mesmo ponto do virabrequim: é estreito e bem equilibrado. No <b>boxer</b> os dois cilindros ficam deitados e opostos, e as forças de um cancelam as do outro.</p>
+      <p>No <b>V-twin</b> os cilindros formam um ângulo (aqui 90°) e compartilham o mesmo ponto do virabrequim: é estreito e bem equilibrado. No <b>boxer</b> os dois cilindros ficam deitados e opostos, e as forças primárias de um cancelam as do outro. Como cada cilindro tem seu moente, um fica um pouco à frente do outro ao longo do virabrequim, e sobra um pequeno binário de guinada. O desenho os põe no mesmo plano só para simplificar.</p>
       <p>O desenho mostra a inclinação real de cada cilindro (±45° no V; ±90° no boxer).</p>
       <p class="try">Experimente: selecione V-twin e Boxer e compare como os pistões se movem.</p>` },
     { title: 'Três e quatro cilindros', text: (S, M) => `
       <p>Com três cilindros a 120° as explosões ficam a cada <b>240°</b>. Com quatro em linha e virabrequim plano, a cada <b>180°</b>: o torque é muito contínuo e o motor gira bem alto.</p>
-      <p>O quatro-em-linha <b>crossplane</b> usa intervalos desiguais (270/180/90/180), que se parecem com um V4 e mudam som e tração.</p>
+      <p>O quatro-em-linha <b>crossplane</b> usa intervalos desiguais (270/180/90/180, na ordem 1-3-2-4 da R1), que se parecem com um V4 e mudam som e tração. Os quatro moentes ficam a 90° uns dos outros (vista de frente no desenho).</p>
       <p>Irregularidade do torque agora: <code>${fmt(M.irr, 1)}</code> (menor = mais suave).</p>
       <p class="try">Experimente: compare "Mono" e "4 em linha" na irregularidade.</p>` },
     { title: 'Ouça a diferença', text: (S, M) => `
       <p>O som de uma moto é, em boa parte, a sequência das explosões passando pelo escape. Ligue o <b>🔊 Som</b> e acelere: segure <b>▲ Acelerar</b> (ou a tecla <b>↑</b>) para subir a rotação e <b>▼ Soltar</b> (ou <b>↓</b>) para descer, como a manopla de uma moto. A rotação real acompanha com um pouco de atraso, por causa da inércia do motor.</p>
-      <p>Agora: <b>${fmt(S.rpmVivo || S.rpm, 0)} rpm</b>, com <b>${fmt(M.hz, 0)} explosões por segundo</b> nesta configuração. Troque de configuração com o som ligado e ouça o ritmo mudar.</p>
+      <p>Agora: <b>${fmt(S.rpmVivo || S.rpm, 0)} rpm</b>, com <b>${fmt(M.hz, M.hz < 30 ? 1 : 0)} explosões por segundo</b> (rpm × cilindros ÷ 120) nesta configuração. Troque de configuração com o som ligado e ouça o ritmo mudar.</p>
       <p>O som é calculado em tempo real por um modelo simplificado (pulsos de pressão que correm por um tubo de escape e um silencioso). Não é a gravação de nenhuma moto, mas reproduz bem a diferença de ritmo e de timbre entre as configurações.</p>
       <p class="try">Experimente: compare o mono e o 4 em linha na marcha lenta (1.500 rpm) e perto de 9.000 rpm.</p>` }
   ],
