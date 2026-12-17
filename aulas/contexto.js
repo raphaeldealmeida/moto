@@ -103,10 +103,10 @@ const CALC = {
   ],
   15: [
     ['Desaceleração pedida', 'a = 12 m/s² × força na manete (reduzida com pastilha gasta ou fluido velho)', 'Estimativa: a mão a 100% pede 12 m/s², mais do que o pneu aguenta no seco.'],
-    ['Limite do pneu', 'a_máx = μ × g (cerca de 1,05 × μ × g, máx. 11 m/s²)', 'Seco 0,9 · molhado 0,5 · cascalho 0,35 (estimativas). Passou disso, a roda trava.'],
+    ['Limite do pneu', 'a_máx = μ × g (no máximo 11 m/s²)', 'Seco 0,9 · molhado 0,5 · cascalho 0,35 (estimativas). No seco: 0,9 × 9,81 ≈ 8,8 m/s². Passou disso, a roda trava.'],
     ['Frenagem com e sem ABS', 'com ABS: 93% do limite · sem ABS e travada: 70% de μ × g', 'A roda deslizando freia menos do que uma roda no limite de aderência; o ABS evita o deslize.'],
     ['Distância de parada', 'd = v × 1 s (reação) + v² ÷ (2 × a)', 'Velocidade em m/s. O 1 s de reação é uma estimativa; a parcela v² cresce ao quadrado da velocidade.'],
-    ['Pressão no pinça', 'p = 8 MPa × força na manete', 'Estimativa do valor máximo; no ciclo do ABS a válvula OUT alivia metade dela.']
+    ['Pressão na pinça', 'p = 8 MPa × força na manete', 'Estimativa do valor máximo; no ciclo do ABS a válvula OUT alivia metade dela.']
   ],
   14: [
     ['Temperatura dos gases', 'T = 450 + 380 × carga × (rpm ÷ 10000)^0,7 + 150 × carga', 'Estimativa: gases mais quentes com mais carga e rotação. Daí vem a velocidade do som: c = 20,05 × √(T + 273).'],
@@ -133,7 +133,7 @@ const ORIGEM = {"1": [["fórmula", "manual"], ["fórmula", "manual"], ["fórmula
 const ORIG_TXT = {
   'fórmula': 'conta exata (geometria ou física básica)',
   manual: 'número do manual ou da ficha do fabricante',
-  modelo: 'simplificação para a aula; o motor real é mais complexo',
+  modelo: 'simplificação didática do sistema real, que é mais complexo',
   estimativa: 'valor que o manual não traz, escolhido para ser plausível'
 };
 export const etiqueta = tipo => `<span class="org org-${tipo === 'fórmula' ? 'formula' : tipo}" title="${ORIG_TXT[tipo] || ''}">${tipo}</span>`;
