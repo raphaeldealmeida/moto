@@ -18,6 +18,7 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   E007: (el) => montarRoda(el, true),
   E008: montarE008,
   // O 3D (Three.js) só é baixado quando a página F5 abre.
+  E009: (el) => { void import('./ui/e009').then((m) => m.montarE009(el)); },
   F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
 };
@@ -39,7 +40,7 @@ function abrir() {
   secao.className = 'experimento';
   conteudo.replaceChildren(secao);
   montar(secao);
-  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id));
+  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id) && s.pagina !== id);
   if (sistemas.length) {
     const p = document.createElement('p');
     p.className = 'ver3d';

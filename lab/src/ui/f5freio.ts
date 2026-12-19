@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { fato } from '../fatos';
 import { cadeiaFreio } from '../modelos/freio';
 import { entradaCadeia } from '../parametros';
+import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD, referencias, esc, soma, type Geometria, type V3 } from '../pecas/freio-d';
 import { grafo, peca } from '../pecas/grafo';
 import { h, num } from './comum';
@@ -68,7 +69,7 @@ export function montarF5Freio(el: HTMLElement) {
 
   interface Item { g: Geometria; grupo: THREE.Group; mats: THREE.MeshStandardMaterial[]; base: THREE.Vector3; extra: THREE.Vector3 }
   const itens = new Map<string, Item>();
-  const geos = geometriaFreioD();
+  const geos = [...geometriaFreioD(), ...geometriaDirecao()];
   for (const g of geos) {
     const grupo = new THREE.Group();
     const mats: THREE.MeshStandardMaterial[] = [];
@@ -231,7 +232,7 @@ export function montarF5Freio(el: HTMLElement) {
     }
   }
 
-  function mostrarFicha() { ficharPeca(ficha, estado.selecionada, valorDaPeca(estado.selecionada), selecionar); }
+  function mostrarFicha() { ficharPeca(ficha, estado.selecionada, valorDaPeca(estado.selecionada), selecionar, new Set(itens.keys())); }
   function selecionar(id: string) { estado.selecionada = id; aplicarVisual(); mostrarFicha(); }
 
   // Rótulos em HTML, projetados a cada quadro. As peças pequenas só ganham nome de perto.

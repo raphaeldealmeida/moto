@@ -290,6 +290,39 @@
       ],
       "calibra": [],
       "valida": []
+    },
+    {
+      "id": "E009",
+      "titulo": "Geometria de direção: trail, esterço e mergulho, em 3D",
+      "estado": "ativo",
+      "caderno": "experimentos/E009-geometria-de-direcao.md",
+      "modelos": [
+        "direcao",
+        "carga"
+      ],
+      "fatos": [
+        "const.g",
+        "dir.caster",
+        "dir.trail",
+        "pneu.d.raio",
+        "moto.entre_eixos",
+        "garfo.curso",
+        "garfo.rigidez",
+        "dir.esterco_max",
+        "moto.massa_ordem_de_marcha",
+        "moto.fracao_massa_dianteira",
+        "moto.altura_cg",
+        "piloto.massa",
+        "piloto.altura_cg",
+        "piloto.x_cg",
+        "garfo.distancia_tubos",
+        "garfo.comprimento",
+        "direcao.torque_porca_coluna"
+      ],
+      "calibra": [
+        "teste.raio_giro_minimo"
+      ],
+      "valida": []
     }
   ]
 }

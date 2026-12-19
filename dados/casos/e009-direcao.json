@@ -1,0 +1,955 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "tipo": "offset",
+   "nome": "offset base",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    }
+   },
+   "saida": {
+    "d": 0.053320893012400075
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base -35",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": -0.6108652381980153
+   },
+   "saida": {
+    "queda": 0.005279607295641475,
+    "trailSolo": 0.06080511285838002,
+    "lateralContato": 0.032387021096491,
+    "trailNormal": 0.056465048150390156,
+    "anguloSolo": -0.561712658687238,
+    "contato": [
+     0.03096281915745505,
+     0.032387021096491,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.0824248693907656,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base -10",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": -0.17453292519943295
+   },
+   "saida": {
+    "queda": 0.0005034899578861829,
+    "trailSolo": 0.08297951729122129,
+    "lateralContato": 0.012988538635483344,
+    "trailNormal": 0.07479801291319219,
+    "anguloSolo": -0.15717336733605264,
+    "contato": [
+     0.002797737947342536,
+     0.012988538635483344,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.0847544225679313,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base 0",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.0
+   },
+   "saida": {
+    "queda": 0.0,
+    "trailSolo": 0.085,
+    "lateralContato": 0.0,
+    "trailNormal": 0.07639695756685953,
+    "anguloSolo": 0.0,
+    "contato": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.085,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base 5",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.08726646259971647
+   },
+   "saida": {
+    "queda": 0.00012711132721227036,
+    "trailSolo": 0.08449411669101467,
+    "lateralContato": -0.006623641911322922,
+    "trailNormal": 0.07599776793251982,
+    "anguloSolo": 0.07847226538489399,
+    "contato": [
+     0.0007039042451069988,
+     -0.006623641911322922,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08493800139837011,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base 20",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.3490658503988659
+   },
+   "saida": {
+    "queda": 0.0019352626254242056,
+    "trailSolo": 0.07696674958443843,
+    "lateralContato": -0.023930365606285996,
+    "trailNormal": 0.06996770825717039,
+    "anguloSolo": 0.3161589945678687,
+    "contato": [
+     0.010904054090542774,
+     -0.023930365606285996,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08405607486606981,
+     0.0,
+     -2.168404344971009e-19
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco base 36",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.6283185307179586
+   },
+   "saida": {
+    "queda": 0.005527877410016535,
+    "trailSolo": 0.059439642039397146,
+    "lateralContato": -0.032499062630008145,
+    "trailNormal": 0.055290707793799965,
+    "anguloSolo": 0.5784865612008809,
+    "contato": [
+     0.032535492730472515,
+     -0.032499062630008145,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08230377554133989,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "offset",
+   "nome": "offset caster 20",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    }
+   },
+   "saida": {
+    "d": 0.021329887643263157
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 -35",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": -0.6108652381980153
+   },
+   "saida": {
+    "queda": 0.004430312900814304,
+    "trailSolo": 0.06596395467473841,
+    "lateralContato": 0.03625815156491853,
+    "trailNormal": 0.06321415816100132,
+    "anguloSolo": -0.5819645227961935,
+    "contato": [
+     0.028282237233776538,
+     0.03625815156491853,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08338749797561805,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 -10",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": -0.17453292519943295
+   },
+   "saida": {
+    "queda": 0.00041149550517632916,
+    "trailSolo": 0.08340388156826295,
+    "lateralContato": 0.013633570536593665,
+    "trailNormal": 0.07851260358599231,
+    "anguloSolo": -0.16420133501607312,
+    "contato": [
+     0.0025681933018333897,
+     0.013633570536593665,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08485022788458149,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 0",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.0
+   },
+   "saida": {
+    "queda": 0.0,
+    "trailSolo": 0.085,
+    "lateralContato": 0.0,
+    "trailNormal": 0.07987387276680222,
+    "anguloSolo": 0.0,
+    "contato": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.085,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 5",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.08726646259971647
+   },
+   "saida": {
+    "queda": 0.00010373364726590228,
+    "trailSolo": 0.08460026064113337,
+    "lateralContato": -0.006931808619760072,
+    "trailNormal": 0.07953358437698961,
+    "anguloSolo": 0.08202797748370416,
+    "contato": [
+     0.0006464440391146933,
+     -0.006931808619760072,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08496224404010334,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 20",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.3490658503988659
+   },
+   "saida": {
+    "queda": 0.001591534394558225,
+    "trailSolo": 0.07866080591500091,
+    "lateralContato": -0.025455862102764525,
+    "trailNormal": 0.07442796162600772,
+    "anguloSolo": 0.32954820392304135,
+    "contato": [
+     0.00999276722756222,
+     -0.025455862102764525,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08442072885356994,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 20 36",
+   "entrada": {
+    "g": {
+     "caster": 0.3490658503988659,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "delta": 0.6283185307179586
+   },
+   "saida": {
+    "queda": 0.004647771251804378,
+    "trailSolo": 0.06489477533138423,
+    "lateralContato": -0.036590847696900325,
+    "trailNormal": 0.06225206834330928,
+    "anguloSolo": 0.5990388000927125,
+    "contato": [
+     0.029713184433687943,
+     -0.036590847696900325,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.08330834960866505,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "offset",
+   "nome": "offset caster 30 trail 110",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    }
+   },
+   "saida": {
+    "d": 0.05268720558371172
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 -35",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": -0.6108652381980153
+   },
+   "saida": {
+    "queda": 0.007665386545485431,
+    "trailSolo": 0.08165986521398001,
+    "lateralContato": 0.04234165209997799,
+    "trailNormal": 0.07382041767501,
+    "anguloSolo": -0.5451102822388281,
+    "contato": [
+     0.03574947681615593,
+     0.04234165209997799,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.10557438701452146,
+     0.0,
+     -8.673617379884035e-19
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 -10",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": -0.17453292519943295
+   },
+   "saida": {
+    "queda": 0.0007172009529871626,
+    "trailSolo": 0.10763433260990071,
+    "lateralContato": 0.016247810036867233,
+    "trailNormal": 0.0935674088560359,
+    "anguloSolo": -0.15153304440275156,
+    "contato": [
+     0.003184992330541334,
+     0.016247810036867233,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.10958592383672981,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 0",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": 0.0
+   },
+   "saida": {
+    "queda": 0.0,
+    "trailSolo": 0.11,
+    "lateralContato": 0.0,
+    "trailNormal": 0.09526279441628825,
+    "anguloSolo": 0.0,
+    "contato": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.11,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 5",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": 0.08726646259971647
+   },
+   "saida": {
+    "queda": 0.00018084977125798485,
+    "trailSolo": 0.10940770406199185,
+    "lateralContato": -0.008265845924758028,
+    "trailNormal": 0.09483994587356244,
+    "anguloSolo": 0.07562291653754731,
+    "contato": [
+     0.0008005749959279836,
+     -0.008265845924758028,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.10989558633588133,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 20",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": 0.3490658503988659
+   },
+   "saida": {
+    "queda": 0.0027701062126360143,
+    "trailSolo": 0.10059339797624336,
+    "lateralContato": -0.03024104905159914,
+    "trailNormal": 0.08841891228261332,
+    "anguloSolo": 0.3053495546387512,
+    "contato": [
+     0.012460537361751569,
+     -0.03024104905159914,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.10840067843245074,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco caster 30 trail 110 36",
+   "entrada": {
+    "g": {
+     "caster": 0.5235987755982988,
+     "raio": 0.2959,
+     "trail": 0.11
+    },
+    "delta": 0.6283185307179586
+   },
+   "saida": {
+    "queda": 0.008036225022153731,
+    "trailSolo": 0.08005955436927614,
+    "lateralContato": -0.042636151137754874,
+    "trailNormal": 0.07253695286070184,
+    "anguloSolo": 0.5616169111357211,
+    "contato": [
+     0.037598266954342006,
+     -0.042636151137754874,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.10536028332019114,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "offset",
+   "nome": "offset trail 0",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    }
+   },
+   "saida": {
+    "d": 0.1297178505792596
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 -35",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": -0.6108652381980153
+   },
+   "saida": {
+    "queda": -0.0007772096205440615,
+    "trailSolo": -0.0214639328443228,
+    "lateralContato": -0.011432473572770385,
+    "trailNormal": 0.019931909416469377,
+    "anguloSolo": -0.561712658687238,
+    "contato": [
+     0.018544957840290664,
+     -0.011432473572770385,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.00037908430903690877,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 -10",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": -0.17453292519943295
+   },
+   "saida": {
+    "queda": -5.3167808395371274e-06,
+    "trailSolo": -0.0017738393089489811,
+    "lateralContato": -0.000277653825299623,
+    "trailNormal": 0.0015989446536673274,
+    "anguloSolo": -0.15717336733605264,
+    "contato": [
+     0.0017545676474693232,
+     -0.000277653825299623,
+     0.0
+    ],
+    "eixoNoSolo": [
+     2.5932620204131205e-06,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 0",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": 0.0
+   },
+   "saida": {
+    "queda": 0.0,
+    "trailSolo": 0.0,
+    "lateralContato": 0.0,
+    "trailNormal": 0.0,
+    "anguloSolo": 0.0,
+    "contato": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 5",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": 0.08726646259971647
+   },
+   "saida": {
+    "queda": -3.328392340629094e-07,
+    "trailSolo": -0.00044381797601859797,
+    "lateralContato": 3.4791669078045734e-05,
+    "trailNormal": 0.00039918963433969957,
+    "anguloSolo": 0.07847226538489399,
+    "contato": [
+     0.00044261452700724766,
+     3.4791669078045734e-05,
+     0.0
+    ],
+    "eixoNoSolo": [
+     1.6234247200489832e-07,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 20",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": 0.3490658503988659
+   },
+   "saida": {
+    "queda": -8.45044941910067e-05,
+    "trailSolo": -0.007072382874339125,
+    "lateralContato": 0.0021989327703763398,
+    "trailNormal": 0.006429249309689146,
+    "anguloSolo": 0.3161589945678687,
+    "contato": [
+     0.006763069092741967,
+     0.0021989327703763398,
+     0.0
+    ],
+    "eixoNoSolo": [
+     4.121710146676595e-05,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "esterco",
+   "nome": "esterco trail 0 36",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.0
+    },
+    "delta": 0.6283185307179586
+   },
+   "saida": {
+    "queda": -0.0008683745941932552,
+    "trailSolo": -0.022690032039080668,
+    "lateralContato": 0.01240594234780576,
+    "trailNormal": 0.021106249773059575,
+    "anguloSolo": 0.5784865612008809,
+    "contato": [
+     0.019421711773075896,
+     0.01240594234780576,
+     0.0
+    ],
+    "eixoNoSolo": [
+     0.0004235500620727249,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "tipo": "estercoMax",
+   "nome": "esterco max R=2.0",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "raioGiro": 2.0
+   },
+   "saida": {
+    "delta": 0.8031307607308618
+   }
+  },
+  {
+   "tipo": "estercoMax",
+   "nome": "esterco max R=2.5",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "raioGiro": 2.5
+   },
+   "saida": {
+    "delta": 0.6263872712412701
+   }
+  },
+  {
+   "tipo": "estercoMax",
+   "nome": "esterco max R=3.2",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "raioGiro": 3.2
+   },
+   "saida": {
+    "delta": 0.48249958603609855
+   }
+  },
+  {
+   "tipo": "raioGiro",
+   "nome": "raio de giro 10",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "delta": 0.17453292519943295
+   },
+   "saida": {
+    "R": 8.707760375671066
+   }
+  },
+  {
+   "tipo": "raioGiro",
+   "nome": "raio de giro 25",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "delta": 0.4363323129985824
+   },
+   "saida": {
+    "R": 3.526192619867245
+   }
+  },
+  {
+   "tipo": "raioGiro",
+   "nome": "raio de giro 36",
+   "entrada": {
+    "L": 1.363,
+    "caster": 0.4538,
+    "delta": 0.6283185307179586
+   },
+   "saida": {
+    "R": 2.4928790415293913
+   }
+  },
+  {
+   "tipo": "mergulho",
+   "nome": "mergulho c=0.0",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "L": 1.363,
+    "c": 0.0
+   },
+   "saida": {
+    "arfagem": 0.0,
+    "caster": 0.4538,
+    "trail": 0.085,
+    "entreEixos": 1.363
+   }
+  },
+  {
+   "tipo": "mergulho",
+   "nome": "mergulho c=0.03",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "L": 1.363,
+    "c": 0.03
+   },
+   "saida": {
+    "arfagem": 0.01997264664396025,
+    "caster": 0.4338273533560397,
+    "trail": 0.07831445849609497,
+    "entreEixos": 1.3501177539667801
+   }
+  },
+  {
+   "tipo": "mergulho",
+   "nome": "mergulho c=0.086",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "L": 1.363,
+    "c": 0.086
+   },
+   "saida": {
+    "arfagem": 0.058257255497996645,
+    "caster": 0.39554274450200333,
+    "trail": 0.06577035317325323,
+    "entreEixos": 1.3275511247350902
+   }
+  },
+  {
+   "tipo": "mergulho",
+   "nome": "mergulho c=0.13",
+   "entrada": {
+    "g": {
+     "caster": 0.4538,
+     "raio": 0.2959,
+     "trail": 0.085
+    },
+    "L": 1.363,
+    "c": 0.13
+   },
+   "saida": {
+    "arfagem": 0.0892276107851968,
+    "caster": 0.36457238921480317,
+    "trail": 0.055853068562564355,
+    "entreEixos": 1.3112263146245888
+   }
+  },
+  {
+   "tipo": "compressao",
+   "nome": "compressao a=0.0",
+   "entrada": {
+    "a": 0.0
+   },
+   "saida": {
+    "c": 0.0
+   }
+  },
+  {
+   "tipo": "compressao",
+   "nome": "compressao a=3.0",
+   "entrada": {
+    "a": 3.0
+   },
+   "saida": {
+    "c": 0.02637144953359187
+   }
+  },
+  {
+   "tipo": "compressao",
+   "nome": "compressao a=7.0",
+   "entrada": {
+    "a": 7.0
+   },
+   "saida": {
+    "c": 0.061533382245047695
+   }
+  },
+  {
+   "tipo": "compressao",
+   "nome": "compressao a=9.81",
+   "entrada": {
+    "a": 9.81
+   },
+   "saida": {
+    "c": 0.08623463997484541
+   }
+  },
+  {
+   "tipo": "compressao",
+   "nome": "compressao a=14.0",
+   "entrada": {
+    "a": 14.0
+   },
+   "saida": {
+    "c": 0.12306676449009539
+   }
+  }
+ ]
+}

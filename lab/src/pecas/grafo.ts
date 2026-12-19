@@ -12,7 +12,7 @@ export interface Peca {
 export interface Conexao { id: string; de: string; para: string; tipo: TipoConexao; descricao: string }
 export interface Passo {
   id: string; texto: string; pecas: string[];
-  movimento: { direcao: 'radial' | 'lateral' | 'tras'; distancia: number };
+  movimento: { direcao: 'radial' | 'lateral' | 'tras' | 'cima' | 'esterco'; distancia: number };
 }
 export interface Procedimento {
   id: string; nome: string; fonte: string; passos: Passo[];
@@ -41,7 +41,7 @@ export function problemasDoGrafo(g: Grafo = grafo, idsFatos: Set<string> = new S
     return vistos;
   };
   const sistemas = unicos(g.sistemas, 'sistema');
-  for (const s of g.sistemas) if (!/^F5(-[A-Z]+)?$/.test(s.pagina ?? '')) erros.push(`${s.id}: página 3D inválida ${s.pagina}`);
+  for (const s of g.sistemas) if (!/^(F5(-[A-Z]+)?|E\d{3})$/.test(s.pagina ?? '')) erros.push(`${s.id}: página 3D inválida ${s.pagina}`);
   const pecas = unicos(g.pecas, 'peça');
   unicos(g.conexoes, 'conexão');
   unicos(g.procedimentos, 'procedimento');

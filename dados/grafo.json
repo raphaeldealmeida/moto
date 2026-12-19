@@ -22,11 +22,12 @@
     },
     {
       "id": "sis.direcao",
-      "nome": "Garfo e direção (contexto)",
+      "nome": "Direção e garfo",
       "experimentos": [
-        "E008"
+        "E008",
+        "E009"
       ],
-      "pagina": "F5"
+      "pagina": "E009"
     },
     {
       "id": "sis.quadro",
@@ -296,9 +297,11 @@
         "garfo.diametro_tubo",
         "garfo.distancia_tubos",
         "garfo.comprimento",
-        "dir.caster"
+        "dir.caster",
+        "garfo.curso",
+        "garfo.rigidez"
       ],
-      "funcao": "Segura a roda e a pinça; inclinado pelo ângulo de cáster."
+      "funcao": "Segura a roda e a pinça, paralelo ao eixo de direção; comprime até 130 mm. Comprimindo na freada, o quadro abaixa a frente e o cáster e o trail diminuem (E009)."
     },
     {
       "id": "direcao.guidao",
@@ -495,6 +498,43 @@
         "trans.angulo_balanca"
       ],
       "funcao": "Braço que liga o eixo traseiro ao quadro e oscila com o monoamortecedor; o pivô fica perto do pinhão para a corrente variar pouco."
+    },
+    {
+      "id": "direcao.coluna",
+      "nome": "Coluna de direção (eixo que gira dentro do quadro)",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [
+        "dir.caster",
+        "dir.esterco_max"
+      ],
+      "funcao": "Liga as duas mesas e gira nos rolamentos; a linha dela é o eixo de direção, inclinado 26° para trás (cáster)."
+    },
+    {
+      "id": "direcao.mesa_superior",
+      "nome": "Mesa superior",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [
+        "direcao.torque_porca_coluna"
+      ],
+      "funcao": "Prende o topo dos dois tubos e a coluna; a porca da coluna (49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset."
+    },
+    {
+      "id": "direcao.mesa_inferior",
+      "nome": "Mesa inferior",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Prende os tubos embaixo e tem os batentes que limitam o esterço (~36°)."
+    },
+    {
+      "id": "direcao.rolamentos",
+      "nome": "Rolamentos da coluna (em cima e embaixo)",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade."
     }
   ],
   "conexoes": [
@@ -889,6 +929,69 @@
       "para": "quadro.tanque",
       "tipo": "fixacao",
       "descricao": "Motor preso ao quadro perimetral (3 pontos)."
+    },
+    {
+      "id": "c.guidao_mesa",
+      "de": "direcao.guidao",
+      "para": "direcao.mesa_superior",
+      "tipo": "fixacao",
+      "descricao": "Os semiguidões ficam logo abaixo da mesa superior, presos aos tubos."
+    },
+    {
+      "id": "c.mesa_sup_tubos",
+      "de": "direcao.mesa_superior",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Abraçadeiras no topo dos tubos."
+    },
+    {
+      "id": "c.mesa_inf_tubos",
+      "de": "direcao.mesa_inferior",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Abraçadeiras embaixo."
+    },
+    {
+      "id": "c.mesa_sup_coluna",
+      "de": "direcao.mesa_superior",
+      "para": "direcao.coluna",
+      "tipo": "fixacao",
+      "descricao": "Porca da cabeça da coluna (49 N·m)."
+    },
+    {
+      "id": "c.mesa_inf_coluna",
+      "de": "direcao.mesa_inferior",
+      "para": "direcao.coluna",
+      "tipo": "fixacao",
+      "descricao": "Coluna prensada na mesa inferior."
+    },
+    {
+      "id": "c.coluna_rolamentos",
+      "de": "direcao.coluna",
+      "para": "direcao.rolamentos",
+      "tipo": "fixacao",
+      "descricao": "A coluna gira dentro dos rolamentos."
+    },
+    {
+      "id": "c.rolamentos_quadro",
+      "de": "direcao.rolamentos",
+      "para": "quadro.tanque",
+      "tipo": "fixacao",
+      "descricao": "Capas dos rolamentos prensadas na caixa de direção do quadro."
+    },
+    {
+      "id": "c.piloto_guidao",
+      "de": "externo.piloto",
+      "para": "direcao.guidao",
+      "tipo": "torque",
+      "descricao": "O piloto aplica torque no guidão (contraesterço, E008)."
+    },
+    {
+      "id": "c.solo_roda_d",
+      "de": "externo.solo",
+      "para": "roda.d",
+      "tipo": "forca",
+      "descricao": "O chão empurra o pneu no contato, que fica atrás do eixo de direção (trail): é isso que endireita a roda."
     }
   ],
   "procedimentos": [
@@ -1142,6 +1245,121 @@
         "Roda desalinhada gasta a corrente e as engrenagens e deixa a moto instável (aviso do manual).",
         "Corrente nova pede pinhão e coroa novos.",
         "Desgaste: 19 elos esticados com 10 kg medem 301,6–302,1 mm; trocar a partir de 307 mm."
+      ]
+    },
+    {
+      "id": "proc.folga_direcao",
+      "nome": "Verificar e ajustar a folga da direção",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-41 e 2-42 (Steering Play Inspection/Adjustment)",
+      "passos": [
+        {
+          "id": "pd1",
+          "texto": "Levantar a roda dianteira do chão (macaco sob o motor).",
+          "pecas": [
+            "roda.d"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.04
+          }
+        },
+        {
+          "id": "pd2",
+          "texto": "Com a roda reta, dar um toque leve numa ponta do guidão: a roda deve ir sozinha até o batente (a frente desce quando esterça e o peso puxa). Se travar antes, está apertada demais.",
+          "pecas": [
+            "direcao.guidao"
+          ],
+          "movimento": {
+            "direcao": "esterco",
+            "distancia": 1
+          }
+        },
+        {
+          "id": "pd3",
+          "texto": "Empurrar e puxar o garfo para a frente e para trás: se sentir folga, está frouxa.",
+          "pecas": [
+            "garfo.tubos"
+          ],
+          "movimento": {
+            "direcao": "tras",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pd4",
+          "texto": "Para ajustar: tirar o tanque.",
+          "pecas": [
+            "quadro.tanque"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.25
+          }
+        },
+        {
+          "id": "pd5",
+          "texto": "Soltar o parafuso da cabeça da coluna.",
+          "pecas": [
+            "direcao.mesa_superior"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pd6",
+          "texto": "Girar a porca da coluna no máximo 1/8 de volta por vez (apertar se frouxa, soltar se apertada), com a chave especial.",
+          "pecas": [
+            "direcao.coluna"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pd7",
+          "texto": "Apertar o parafuso da cabeça a 49 N·m e repetir a verificação.",
+          "pecas": [
+            "direcao.mesa_superior"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.0
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pd1",
+          "pd2"
+        ],
+        [
+          "pd2",
+          "pd3"
+        ],
+        [
+          "pd3",
+          "pd4"
+        ],
+        [
+          "pd4",
+          "pd5"
+        ],
+        [
+          "pd5",
+          "pd6"
+        ],
+        [
+          "pd6",
+          "pd7"
+        ]
+      ],
+      "montagem": [
+        "Cabos e chicotes interferem no teste: conferir o roteamento.",
+        "Os rolamentos precisam estar bons e lubrificados para o teste valer.",
+        "Se o guidão não chega ao batente nos dois lados, ajustar de novo (aviso do manual)."
       ]
     }
   ]

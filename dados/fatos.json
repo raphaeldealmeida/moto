@@ -2025,6 +2025,118 @@
         "local": "Calculado da corrente de 108 elos de 15,875 mm com 14/39 dentes: L = 2C/p + (z1+z2)/2 + p(z2−z1)²/(4π²C) → C = 643.8 mm"
       },
       "variante": "carburada"
+    },
+    {
+      "id": "garfo.curso",
+      "nome": "Curso da roda dianteira (suspensão)",
+      "valor": 0.13,
+      "unidade": "m",
+      "faixa": [
+        0.12,
+        0.14
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Front Suspension: Wheel Travel 130 mm"
+      },
+      "variante": "carburada (garfo convencional)",
+      "nota": "O garfo invertido da versão BR pode ter outro curso."
+    },
+    {
+      "id": "balanca.curso",
+      "nome": "Curso da roda traseira (suspensão)",
+      "valor": 0.12,
+      "unidade": "m",
+      "faixa": [
+        0.11,
+        0.13
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Rear Suspension: Wheel Travel 120 mm"
+      },
+      "variante": "carburada"
+    },
+    {
+      "id": "garfo.rigidez",
+      "nome": "Rigidez do garfo (as duas pernas juntas, na direção do curso)",
+      "valor": 14000.0,
+      "unidade": "N/m",
+      "faixa": [
+        9000.0,
+        22000.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Molas típicas de garfo de 200 cm³ (5 a 10 N/mm por perna), sem pré-carga nem progressividade"
+      },
+      "variante": "BR 2026",
+      "nota": "Sem fonte da NS200. Pré-carga, amortecimento e o ar do garfo ficam de fora."
+    },
+    {
+      "id": "teste.raio_giro_minimo",
+      "nome": "Raio mínimo de giro",
+      "valor": 2.5,
+      "unidade": "m",
+      "faixa": [
+        2.4,
+        2.6
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Dimensions: Minimum Turning Radius 2.5 m (também no manual BR e no LatAm)"
+      },
+      "variante": "todas",
+      "uso": "calibracao"
+    },
+    {
+      "id": "dir.esterco_max",
+      "nome": "Ângulo máximo de esterço do guidão (batente)",
+      "valor": 0.6264,
+      "unidade": "rad",
+      "faixa": [
+        0.55,
+        0.7
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Calibrado pelo raio mínimo de giro de 2,5 m com o modelo direcao (R = L / sen Δ, tan Δ = tan δ · cos ε): 35.9°"
+      },
+      "variante": "todas",
+      "nota": "Depende de como o fabricante mede o raio de giro (no contato dianteiro ou na borda do pneu)."
+    },
+    {
+      "id": "direcao.torque_porca_coluna",
+      "nome": "Torque do parafuso da cabeça da coluna de direção",
+      "valor": 49.0,
+      "unidade": "N·m",
+      "faixa": [
+        44.0,
+        49.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Steering Play Adjustment: Steering Stem Head Bolt 49 N·m"
+      },
+      "variante": "carburada"
     }
   ]
 }

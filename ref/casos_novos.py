@@ -8,6 +8,7 @@ from modelos.aceleracao import arrancada, calibrar_cda, velocidade_maxima
 from modelos.freio import cadeia_freio, desaceleracao_equivalente, distancia_parada, limites_frenagem
 from modelos.roda import frenagem_roda, mu
 from modelos.trem import biela_manivela, cadeia_torque, interpolar
+from modelos.direcao import compressao_frenagem, esterco, esterco_maximo, mergulho, offset, raio_de_giro
 from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
 
 
@@ -130,6 +131,30 @@ def e008():
     return out
 
 
+def e009():
+    out = []
+    g = P.geo_direcao()
+    geos = [("base", g), ("caster 20", dict(g, caster=math.radians(20))), ("caster 30 trail 110", dict(g, caster=math.radians(30), trail=0.11)), ("trail 0", dict(g, trail=0.0))]
+    for nome, gg in geos:
+        out.append({"tipo": "offset", "nome": f"offset {nome}", "entrada": {"g": gg}, "saida": {"d": offset(**gg)}})
+        for graus in (-35, -10, 0, 5, 20, 36):
+            dl = math.radians(graus)
+            out.append({"tipo": "esterco", "nome": f"esterco {nome} {graus}", "entrada": {"g": gg, "delta": dl}, "saida": esterco(delta=dl, **gg)})
+    L = P.valor("moto.entre_eixos")
+    for rg in (2.0, 2.5, 3.2):
+        out.append({"tipo": "estercoMax", "nome": f"esterco max R={rg}", "entrada": {"L": L, "caster": g["caster"], "raioGiro": rg},
+                    "saida": {"delta": esterco_maximo(L, g["caster"], rg)}})
+    for graus in (10, 25, 36):
+        out.append({"tipo": "raioGiro", "nome": f"raio de giro {graus}", "entrada": {"L": L, "caster": g["caster"], "delta": math.radians(graus)},
+                    "saida": {"R": raio_de_giro(L, g["caster"], math.radians(graus))}})
+    for c in (0.0, 0.03, 0.086, 0.13):
+        out.append({"tipo": "mergulho", "nome": f"mergulho c={c}", "entrada": {"g": g, "L": L, "c": c}, "saida": mergulho(L=L, c=c, **g)})
+    for a in (0.0, 3.0, 7.0, 9.81, 14.0):
+        e = P.entrada_mergulho(a)
+        out.append({"tipo": "compressao", "nome": f"compressao a={a}", "entrada": {"a": a}, "saida": {"c": e["c"]}})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -137,9 +162,11 @@ def parametros():
         {"tipo": "aceleracao", "nome": "entradaAceleracao()", "saida": P.entrada_aceleracao()},
         {"tipo": "roda", "nome": "entradaRoda(250, 80 km/h)", "saida": P.entrada_roda(250.0, 80 / 3.6)},
         {"tipo": "whipple", "nome": "whippleNs200()", "saida": _ts(P.whipple_ns200())},
+        {"tipo": "direcao", "nome": "geoDirecao()", "saida": P.geo_direcao()},
+        {"tipo": "mergulho", "nome": "entradaMergulho(9,81)", "saida": P.entrada_mergulho(9.81)},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("parametros.json", parametros)]

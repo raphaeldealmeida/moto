@@ -71,7 +71,7 @@ export function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
 const TIPO: Record<string, string> = { forca: 'força', fluido: 'fluido', sinal: 'sinal', torque: 'torque', fixacao: 'fixação' };
 
 /** Ficha da peça, toda tirada do grafo e da base de fatos. */
-export function mostrarFicha(alvo: HTMLElement, id: string, agora: string | null, selecionar: (id: string) => void) {
+export function mostrarFicha(alvo: HTMLElement, id: string, agora: string | null, selecionar: (id: string) => void, presentes?: Set<string>) {
   const p = peca(id);
   const sis = grafo.sistemas.find((s) => s.id === p.sistema)!;
   const con = grafo.conexoes.filter((c) => c.de === p.id || c.para === p.id);
@@ -88,7 +88,7 @@ export function mostrarFicha(alvo: HTMLElement, id: string, agora: string | null
     }).join('')}</ul>`;
   const aqui = (location.hash.slice(1) || '').toUpperCase();
   alvo.querySelectorAll<HTMLAnchorElement>('a[data-peca]').forEach((a) => {
-    if (a.dataset.pagina !== aqui) return; // peça de outra página: o link leva até ela
+    if (a.dataset.pagina !== aqui && !presentes?.has(a.dataset.peca!)) return; // peça de outra página: o link leva até ela
     a.addEventListener('click', (e) => { e.preventDefault(); selecionar(a.dataset.peca!); });
   });
 }

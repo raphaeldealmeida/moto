@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from base import fatos
 from modelos.freio import cadeia_freio
+from modelos.direcao import compressao_frenagem
 
 _F = fatos()
 
@@ -131,3 +132,15 @@ def whipple_ns200(s=None):
         xH=xH, zH=-hH, mH=mH, IHxx=mH * 0.25 * 0.25, IHyy=mH * 0.25 * 0.25, IHzz=mH * 0.1 * 0.1, IHxz=0.0,
         rF=rF, mF=mF, IFxx=IFyy / 2, IFyy=IFyy,
     )
+
+
+def geo_direcao(s=None):
+    return dict(caster=valor("dir.caster", s), raio=valor("pneu.d.raio", s), trail=valor("dir.trail", s))
+
+
+def entrada_mergulho(a, s=None):
+    """Compressão do garfo numa desaceleração a, com a carga da E001 (moto + piloto)."""
+    cg = cg_total(s)
+    L = valor("moto.entre_eixos", s)
+    c = compressao_frenagem(valor("garfo.rigidez", s), cg["massa"], cg["h"], L, a, valor("garfo.curso", s))
+    return dict(geo_direcao(s), L=L, c=c)

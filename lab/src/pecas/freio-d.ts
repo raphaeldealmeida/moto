@@ -112,7 +112,6 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     tubos.push({ tipo: 'cilindro', centro: meio(-0.03, 0.34), eixo: u, raio: dTubo / 2, comprimento: 0.37 });
     tubos.push({ tipo: 'cilindro', centro: meio(0.3, Lg), eixo: u, raio: dTubo / 2 + 0.008, comprimento: Lg - 0.3 });
   }
-  tubos.push({ tipo: 'caixa', centro: soma(r.topoGarfo, esc(u, -0.01)), ex: atras, dims: [0.07, dg + 0.06, 0.025] });
   g.push({ id: 'garfo.tubos', cor: '#c9a227', explosao: [0, 0, 0], rotulo: comY(soma(A, esc(u, 0.5)), (lado * dg) / 2 + lado * 0.03), formas: tubos });
 
   // Semiguidões presos aos tubos, um pouco abaixo da mesa.
@@ -150,6 +149,8 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     formas: [
       { tipo: 'caixa', centro: soma(r.abs, [-0.12, 0, 0.17]), ex: unit([1, 0, 0.25]), dims: [0.46, 0.32, 0.2] },
       { tipo: 'tubo', pontos: [soma(r.topoGarfo, esc(atras, 0.05)), soma(r.abs, [0.02, 0, 0.1]), soma(r.abs, [-0.5, 0, 0.05])], raio: 0.02 },
+      // Caixa de direção do quadro, em volta do eixo de direção (entre as duas mesas).
+      { tipo: 'cilindro', centro: soma(soma(A, esc(atras, valor('pneu.d.raio', s) * Math.sin(valor('dir.caster', s)) - valor('dir.trail', s) * Math.cos(valor('dir.caster', s)))), esc(u, Lg - 0.12)), eixo: u, raio: 0.028, comprimento: 0.15 },
     ],
   });
 

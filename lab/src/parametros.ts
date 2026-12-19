@@ -8,6 +8,7 @@ import type { EntradaAceleracao } from './modelos/aceleracao';
 import type { EntradaRoda, FormulaMagica, ParametrosAbs } from './modelos/roda';
 import type { ParametrosWhipple } from './modelos/whipple';
 import { cadeiaFreio } from './modelos/freio';
+import { compressaoFrenagem, type GeoDirecao } from './modelos/direcao';
 
 export type Subst = Record<string, number>;
 export const valor = (id: string, s: Subst = {}) => (id in s ? s[id] : fato(id).valor);
@@ -133,4 +134,16 @@ export function whippleNs200(s: Subst = {}): ParametrosWhipple {
     xH, zH: -hH, mH, IHxx: mH * 0.25 * 0.25, IHyy: mH * 0.25 * 0.25, IHzz: mH * 0.1 * 0.1, IHxz: 0,
     rF, mF, IFxx: IFyy / 2, IFyy,
   };
+}
+
+export function geoDirecao(s: Subst = {}): GeoDirecao {
+  return { caster: valor('dir.caster', s), raio: valor('pneu.d.raio', s), trail: valor('dir.trail', s) };
+}
+
+/** Compressão do garfo numa desaceleração a, com a carga da E001 (moto + piloto). */
+export function entradaMergulho(a: number, s: Subst = {}) {
+  const cg = cgTotal(s);
+  const L = valor('moto.entre_eixos', s);
+  const c = compressaoFrenagem(valor('garfo.rigidez', s), cg.massa, cg.h, L, a, valor('garfo.curso', s));
+  return { ...geoDirecao(s), L, c };
 }
