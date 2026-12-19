@@ -16,7 +16,7 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 
 | # | Pergunta | Estado |
 |---|---|---|
-| [E001](E001-transferencia-de-carga.md) | Como a altura do CG muda a transferência de carga? | aberto: falta a sua previsão |
+| [E001](E001-transferencia-de-carga.md) | Como a altura do CG muda a transferência de carga? | rodadas 1 e 2 feitas (não cegas); rodada 3 aberta para você |
 | E002 | Como a força na manete vira torque no disco? | planejado |
 | E003 | Distância de frenagem e limite de stoppie com μ constante | planejado |
 | E004 | Como a força do pistão chega ao pneu, peça por peça? | planejado |
