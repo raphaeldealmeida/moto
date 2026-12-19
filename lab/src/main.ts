@@ -19,6 +19,7 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   E008: montarE008,
   // O 3D (Three.js) só é baixado quando a página F5 abre.
   E009: (el) => { void import('./ui/e009').then((m) => m.montarE009(el)); },
+  SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },
   F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
 };
@@ -30,7 +31,8 @@ nav.innerHTML = experimentos
   .map((x) => `<a href="#${x.id}" data-id="${x.id}"><strong>${x.id}</strong><span>${x.titulo}</span></a>`)
   .join('')
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
-  + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>';
+  + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
+  + '<a href="#SENS" data-id="SENS" class="pecas"><strong>Sensibilidade</strong><span>Tornados e validação</span></a>';
 
 function abrir() {
   const id = (location.hash.slice(1) || 'E001').toUpperCase();
@@ -48,7 +50,7 @@ function abrir() {
     p.innerHTML = `Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`;
     secao.querySelector('h2')?.after(p);
   }
-  document.title = `${id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id} · Laboratório NS200`;
+  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id} · Laboratório NS200`;
 }
 
 window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });

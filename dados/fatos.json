@@ -521,14 +521,15 @@
         1,
         2
       ],
-      "status": "oficial",
+      "status": "estimado",
       "confianca": "media",
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
         "local": "Plate 35, Front Disc Brake: pinça flutuante com suporte, pistões de um lado só (kits DJ 1510 74/75)"
       },
-      "variante": "BS IV (catálogo); a versão USD pode ter pinça diferente"
+      "variante": "BS IV (catálogo); a versão USD pode ter pinça diferente",
+      "nota": "O catálogo (prancha 35) mostra pinça flutuante com pistões de um lado só; o desenho sugere 2, mas não diz o número. A sensibilidade mostra que este é um dos fatos que mais mudam a E002: vale conferir (olhando a pinça por trás)."
     },
     {
       "id": "freio.pastilha_mu",

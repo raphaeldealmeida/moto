@@ -9,13 +9,14 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
 | Verificação à mão | simulação e conta do caderno com a mesma ordem de grandeza (razão até ≈ 3,2) | caderno de cada experimento |
 | Geometria L1 | erro de reprojeção ≤ 2% do comprimento da peça | F5, por peça |
 | D2, benchmark de Whipple | matrizes, autovalores e velocidades de weave e capsize com diferença relativa ≤ 10⁻⁹ dos publicados (obtido: ~10⁻¹⁴) | `lab/test/fisica.test.ts`, E008 |
-| Validação de desempenho | o valor publicado cai dentro da faixa de sensibilidade do modelo; dado de calibração não conta | experimentos com `valida` em `dados/experimentos.json`. Situação em 19/12/2026: E003 coerente (modelo ideal 7 % mais curto que o teste de 80 a 0); E005 **falhou** (0 a 100 em 11,6 s contra 9,6 a 11,3 s) |
+| Validação de desempenho | o valor publicado cai dentro da faixa de sensibilidade do modelo: cada fato usado vai às pontas da sua faixa, um de cada vez, e os desvios para cima e para baixo se juntam pela raiz da soma dos quadrados; dado de calibração não conta e é recalibrado a cada variação | `lab/src/sensibilidade.ts`, `lab/test/sensibilidade.test.ts`, página Sensibilidade. Situação em 19/12/2026: E003 **passou** (30,11 m dentro de 26,1 a 35,1 m); E005 **falhou por 0,05 s** (9,83 s fora de 9,88 a 14,25 s; a faixa entre testes, 9,6 a 11,3 s, encosta na do modelo) |
 | Comportamento lateral da NS200 | só qualitativa: modos presentes e faixa de velocidade plausível | E008 |
 
 ## Por que estes números
 
 - **10⁻⁶ entre Python e TypeScript:** os dois fazem as mesmas contas em ponto flutuante de 64 bits; diferenças acima disso indicam fórmula diferente, não arredondamento. Quando houver integração numérica, a margem pode precisar de outra justificativa, que será escrita aqui antes.
 - **Ordem de grandeza na conta à mão:** a conta à mão simplifica de propósito. Ela serve para pegar erro de unidade, de sinal ou de fator 10, não para conferir a terceira casa.
+- **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
 ## Histórico
@@ -24,3 +25,4 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
 |---|---|---|---|
 | 19/12/2026 | todas | criação | F0 |
 | 19/12/2026 | Python × TypeScript | nenhuma; registro | Os modelos com integração no tempo e decisões discretas (arrancada com trocas, roda, ABS) também ficaram dentro de 10⁻⁶ (na prática, iguais a 10⁻¹²). Uma margem mais folgada para eles chegou a ser escrita e foi retirada, por não ser necessária |
+| 19/12/2026 | Validação de desempenho | definição da "faixa de sensibilidade" (um fator por vez, RSS) | A regra existia só em palavras; virou código e teste antes de olhar o veredito de cada experimento. A E005 continua falhando com ela |

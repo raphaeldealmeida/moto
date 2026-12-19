@@ -144,3 +144,14 @@ form.controles label.marca span { grid-column: auto; }
 .referencias figure { margin: 0; }
 .referencias img { width: 100%; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
 .referencias figcaption { font-size: 0.8rem; color: var(--suave); }
+
+/* Sensibilidade */
+.sens { display: grid; gap: 12px; margin-top: 12px; }
+.sens-exp { padding: 10px 14px; }
+.sens-exp h3 a { color: inherit; }
+svg.tornado { width: 100%; display: block; font-size: 11px; }
+svg.tornado .rot { fill: var(--tinta); }
+svg.tornado .peq { fill: var(--suave); font-size: 10px; }
+svg.tornado .peq.ok { fill: var(--ok); font-weight: 600; }
+.peq { color: var(--suave); font-size: 0.85rem; }
+.ok { color: var(--ok); }

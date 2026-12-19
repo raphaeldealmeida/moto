@@ -40,6 +40,8 @@ Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [
 2. **O motor.** Na largada (embreagem patinando a 6.000 rpm, ~16,4 N·m), a força no pneu é ~1.310 N: ~0,55 g para 238 kg. A tração do pneu traseiro com μ = 1, já contando a carga que vai para trás, aguentaria ~1 g, e empinar só começa em 0,90 g. Uma 200 cm³ não empina sozinha numa largada normal; precisa de embreagem "estourada" (energia do volante), que o modelo não tem. Detalhe curioso: depois que a embreagem acopla, a inércia do motor vista pela roda em 1ª equivale a ~60 kg a mais de massa (0,008 × 26,5² / 0,298²).
 3. **Em 6ª**: com a redução 40/14, a 6ª chega a 125 km/h a ~9.550 rpm, perto do pico de potência (9.750). A 5ª a 125 km/h estaria a ~10.900 rpm, acima do corte estimado (10.500).
 
+**Atualização (sensibilidade, página Sensibilidade):** com todos os fatos indo às pontas das faixas, um de cada vez, a faixa do modelo vai de 9,88 a 14,25 s. O valor publicado (9,83 s) fica **fora por 0,05 s**: a validação continua falhando pela regra, mas por pouco. Os fatos que mais pesam: massa do piloto, curva de torque e rotação de corte.
+
 **Fora do modelo:** embreagem patinando com energia do volante, piloto se mexendo, pneu com escorregamento (aqui a tração é um teto), vento.
 
 </details>
