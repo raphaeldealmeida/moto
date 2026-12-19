@@ -142,7 +142,18 @@ Do manual de serviço (versão carburada e ABS): relação primária 3,273 e das
 
 ## Laboratório (gêmeo digital, em construção)
 
-Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plano v8: a física simples vem antes da moto detalhada, e o 3D cresce por experimento.
+Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plano v8: a física simples vem antes da moto detalhada, e o 3D cresce por experimento. No ar em [raphaeldealmeida.github.io/moto/lab/](https://raphaeldealmeida.github.io/moto/lab/).
+
+| # | Experimento | Modelo |
+|---|---|---|
+| E001 | Transferência de carga | corpo rígido quase estático |
+| E002 | Cadeia do freio, da manete ao pneu | estático: alavanca, hidráulica, atrito |
+| E003 | Distância de frenagem e stoppie | μ constante, com a carga da E001; validado contra teste publicado |
+| E004 | Do pistão ao pneu | biela-manivela e reduções |
+| E005 | Arrancada | integração no tempo com trocas, tração e empinar; CdA calibrado pela velocidade máxima, 0 a 100 usado para validar (falhou) |
+| E006 | Roda travando | roda com inércia, pneu com fórmula mágica e relaxação |
+| E007 | ABS | controlador didático de limiares sobre a E006 |
+| E008 | Equilíbrio (Whipple) | matrizes de Meijaard et al. (2007), conferidas contra o benchmark publicado |
 
 | Pasta | O que tem |
 |---|---|

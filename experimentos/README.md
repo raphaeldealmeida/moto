@@ -16,11 +16,13 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 
 | # | Pergunta | Estado |
 |---|---|---|
-| [E001](E001-transferencia-de-carga.md) | Como a altura do CG muda a transferência de carga? | rodadas 1 e 2 feitas (não cegas); rodada 3 aberta para você |
-| E002 | Como a força na manete vira torque no disco? | planejado |
-| E003 | Distância de frenagem e limite de stoppie com μ constante | planejado |
-| E004 | Como a força do pistão chega ao pneu, peça por peça? | planejado |
-| E005 | Em que marcha a NS200 acelera mais forte, e quando empina? | planejado |
-| E006 | O que acontece quando a roda trava? | planejado |
-| E007 | O que o ABS muda no escorregamento? | planejado |
-| E008 | Por que a moto se endireita sozinha? | planejado |
+| [E001](E001-transferencia-de-carga.md) | Como a altura do CG muda a transferência de carga? | rodadas 1 e 2 feitas (não cegas); rodada 3 aberta |
+| [E002](E002-cadeia-do-freio.md) | Como a força na manete vira torque no disco? | aberto: 3 previsões |
+| [E003](E003-frenagem-e-stoppie.md) | Distância de frenagem e limite de stoppie com μ constante | aberto: 3 previsões + validação |
+| [E004](E004-do-pistao-ao-pneu.md) | Como a força do pistão chega ao pneu, peça por peça? | aberto: 3 previsões |
+| [E005](E005-arrancada.md) | Em que marcha a NS200 acelera mais forte, e quando empina? | aberto: 3 previsões; **validação falhou** (0 a 100) |
+| [E006](E006-roda-travando.md) | O que acontece quando a roda trava? | aberto: 3 previsões |
+| [E007](E007-abs.md) | O que o ABS muda no escorregamento? | aberto: 3 previsões |
+| [E008](E008-whipple.md) | Por que a moto se endireita sozinha? | aberto: 3 previsões |
+
+Cada caderno tem as perguntas em cima e a verificação do Claude embaixo, fechada num bloco "Abrir". Responda antes de abrir.

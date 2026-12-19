@@ -1,0 +1,45 @@
+# E005 · Arrancada: marchas, tração e empinar
+
+Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [referência Python](../ref/modelos/aceleracao.py)). Laboratório: aba **E005**.
+
+**Calibração e validação, separadas:** o arrasto (CdA = 0,579 m²) foi **calibrado** pela velocidade máxima medida de 125 km/h (ZigWheels, VBox). O tempo de 0 a 100 km/h (9,83 s; faixa entre testes de 9,6 a 11,3 s) é usado só para **validar**.
+
+## Suas previsões (antes de abrir a aba)
+
+1. **Qual o tempo de 0 a 100 km/h? O modelo vai concordar com o teste?**
+   - Previsão: ___ s (faixa ___ a ___) · raciocínio: ___
+   - Resultado: ___ · Diagnóstico (se discordar: parâmetro, modelo ou numérico?): ___
+2. **Na largada, o que limita primeiro: o motor, a tração do pneu ou empinar?**
+   - Previsão: ___ · conta à mão: ___
+   - Resultado: ___ · Diagnóstico: ___
+3. **A velocidade máxima acontece em 5ª ou em 6ª marcha?**
+   - Previsão: ___ · por quê: ___
+   - Resultado: ___ · Diagnóstico: ___
+
+**Próxima pergunta (sua):** ___
+
+---
+
+## Verificação do Claude (não leia antes de responder)
+
+<details><summary>Abrir</summary>
+
+1. O modelo dá **11,6 s**, **fora** da faixa publicada (9,6 a 11,3 s). É um resultado negativo de validação, registrado sem ajustar nada. Sensibilidade, um fator por vez (0 a 100 km/h):
+
+   | Mudança | 0 a 100 |
+   |---|---|
+   | base | 11,57 s |
+   | troca em 0,15 s em vez de 0,30 s | 11,00 s |
+   | largada a 9.000 rpm em vez de 6.000 | 11,26 s |
+   | curva de torque 10 % mais alta | 10,28 s |
+   | piloto de 65 kg | 10,95 s |
+   | final 39/14 (carburada) | 11,65 s |
+   | troca rápida + largada alta + piloto leve | 10,08 s |
+
+   Diagnóstico provisório: **erro de parâmetro**, e o mais provável é a curva de torque (estimada, sem dinamômetro) e o tempo de troca. Também pode ser **erro do dado**: os 9,83 s podem vir de velocímetro (que marca ~8 % a mais). Uma curva de dinamômetro resolveria a dúvida; está nas pendências.
+2. **O motor.** Na largada (embreagem patinando a 6.000 rpm, ~16,4 N·m), a força no pneu é ~1.310 N: ~0,55 g para 238 kg. A tração do pneu traseiro com μ = 1, já contando a carga que vai para trás, aguentaria ~1 g, e empinar só começa em 0,90 g. Uma 200 cm³ não empina sozinha numa largada normal; precisa de embreagem "estourada" (energia do volante), que o modelo não tem. Detalhe curioso: depois que a embreagem acopla, a inércia do motor vista pela roda em 1ª equivale a ~60 kg a mais de massa (0,008 × 26,5² / 0,298²).
+3. **Em 6ª**: com a redução 40/14, a 6ª chega a 125 km/h a ~9.550 rpm, perto do pico de potência (9.750). A 5ª a 125 km/h estaria a ~10.900 rpm, acima do corte estimado (10.500).
+
+**Fora do modelo:** embreagem patinando com energia do volante, piloto se mexendo, pneu com escorregamento (aqui a tração é um teto), vento.
+
+</details>

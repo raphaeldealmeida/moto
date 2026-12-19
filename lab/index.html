@@ -9,24 +9,11 @@
 <body>
   <header>
     <h1>Laboratório NS200</h1>
-    <p>Experimentos de física da Dominar NS200 com dados rastreáveis. Cada número mostra de onde veio e quanto se confia nele.</p>
+    <p>Experimentos de física da Dominar NS200 com dados rastreáveis. Cada número mostra de onde veio e quanto se confia nele. Responda as perguntas no caderno antes de mexer: a página mostra as respostas.</p>
+    <nav id="experimentos" aria-label="Experimentos"></nav>
   </header>
-  <main>
-    <section id="e001" aria-labelledby="t-e001">
-      <h2 id="t-e001">E001 · Transferência de carga</h2>
-      <p class="aviso">Antes de mexer: escreva no caderno (<code>experimentos/E001-transferencia-de-carga.md</code>) que fração do peso você acha que fica na roda dianteira numa freada de 0,7 g. A página mostra a resposta.</p>
-      <div class="e001">
-        <svg id="cena" viewBox="-0.45 -1.45 2.3 1.6" role="img" aria-label="Moto de lado com as cargas nos pneus"></svg>
-        <form id="controles"></form>
-      </div>
-      <dl id="leituras"></dl>
-    </section>
-    <section aria-labelledby="t-fatos">
-      <h2 id="t-fatos">Fatos usados</h2>
-      <div class="rolagem"><table id="fatos"></table></div>
-    </section>
-  </main>
-  <footer>Referencial ISO 8855: x para a frente a partir do contato traseiro, z para cima. Unidades SI. Modelo quase estático: sem suspensão, sem aerodinâmica, piso plano.</footer>
+  <main id="conteudo"></main>
+  <footer>Referencial ISO 8855 (x para a frente a partir do contato traseiro, z para cima), exceto no E008, que usa o de Meijaard (y para a direita, z para baixo). Unidades SI. Código, dados e cadernos em <a href="https://github.com/raphaeldealmeida/moto">github.com/raphaeldealmeida/moto</a>.</footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>
