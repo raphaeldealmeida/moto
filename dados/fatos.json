@@ -1,0 +1,107 @@
+{
+  "$comentario": "Base única de fatos. Cada fato segue o contrato de docs/contratos.md. Unidades SI sempre. Faixa = [mín, máx] plausível, contendo o valor.",
+  "fatos": [
+    {
+      "id": "const.g",
+      "nome": "Aceleração da gravidade padrão",
+      "valor": 9.80665,
+      "unidade": "m/s²",
+      "faixa": [9.80665, 9.80665],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "norma",
+      "fonte": { "documento": "ISO 80000-3 (valor convencional de g_n)", "local": "definição" },
+      "variante": "todas",
+      "nota": "Valor exato por convenção. A gravidade local no Brasil varia cerca de 0,3% e não é modelada."
+    },
+    {
+      "id": "moto.massa_ordem_de_marcha",
+      "nome": "Massa da moto em ordem de marcha",
+      "valor": 158,
+      "unidade": "kg",
+      "faixa": [156, 160],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "§3 Ficha técnica da Dominar NS200 (Brasil, 2026), linha 107" },
+      "variante": "BR 2026",
+      "nota": "Faixa de ±2 kg para arredondamento e nível de combustível. O documento não diz quanto combustível entra em 'ordem de marcha'."
+    },
+    {
+      "id": "moto.entre_eixos",
+      "nome": "Entre-eixos",
+      "valor": 1.363,
+      "unidade": "m",
+      "faixa": [1.355, 1.375],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "§3 Ficha técnica, linha 105" },
+      "variante": "BR 2026",
+      "nota": "O eixo traseiro anda no esticador da corrente; a faixa cobre esse curso estimado."
+    },
+    {
+      "id": "moto.fracao_massa_dianteira",
+      "nome": "Fração do peso da moto (sem piloto) no eixo dianteiro",
+      "valor": 0.5,
+      "unidade": "1",
+      "faixa": [0.46, 0.54],
+      "status": "oficial",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": { "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf", "local": "Anexo D do manual consolidado, características de marketing, p. 23–26 ('distribuição de peso de ~50/50')" },
+      "variante": "LatAm 2014 (garfo convencional de 37 mm)",
+      "nota": "Afirmação de marketing, aproximada e de outra variante; não diz se é com piloto nem com quanto combustível. Faixa larga por isso."
+    },
+    {
+      "id": "moto.altura_cg",
+      "nome": "Altura do CG da moto sem piloto",
+      "valor": 0.53,
+      "unidade": "m",
+      "faixa": [0.45, 0.62],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": { "documento": null, "local": "Estimativa de engenharia para naked de 150–200 kg com motor baixo; pendência: confirmar a faixa na literatura" },
+      "variante": "BR 2026",
+      "nota": "Parâmetro mais incerto da E001; entra com sensibilidade."
+    },
+    {
+      "id": "piloto.massa",
+      "nome": "Massa do piloto equipado",
+      "valor": 80,
+      "unidade": "kg",
+      "faixa": [55, 120],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "suposicao",
+      "fonte": { "documento": null, "local": "Valor de referência; ajuste para o seu peso com equipamento" },
+      "variante": "todas"
+    },
+    {
+      "id": "piloto.altura_cg",
+      "nome": "Altura do CG do piloto sentado",
+      "valor": 1.05,
+      "unidade": "m",
+      "faixa": [0.95, 1.15],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "calculo",
+      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "altura do banco 807 mm (Anexo B, manual do usuário UG2 Colômbia 2025, linha 870) + cerca de 0,25 m até o CG do tronco sentado (estimado)" },
+      "variante": "BR 2026",
+      "nota": "Depende da postura; inclinar o tronco para a frente baixa e avança o CG."
+    },
+    {
+      "id": "piloto.x_cg",
+      "nome": "Posição longitudinal do CG do piloto, à frente do contato traseiro",
+      "valor": 0.55,
+      "unidade": "m",
+      "faixa": [0.45, 0.7],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": { "documento": null, "local": "Estimativa: banco do piloto entre o eixo traseiro e o centro do entre-eixos; pendência: conferir em foto lateral calibrada" },
+      "variante": "BR 2026"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+name: Testes
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Referência Python
+        run: python -m unittest discover -s ref -v
+      - name: Casos versionados batem com a referência
+        run: |
+          python ref/gerar_casos.py
+          git diff --exit-code dados/casos
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: lab/package-lock.json
+      - name: Dependências
+        working-directory: lab
+        run: npm ci
+      - name: Tipos
+        working-directory: lab
+        run: npm run typecheck
+      - name: Contratos, referenciais e Python × TypeScript
+        working-directory: lab
+        run: npm test
+      - name: Build
+        working-directory: lab
+        run: npx vite build --base=/moto/lab/

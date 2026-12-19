@@ -139,3 +139,24 @@ Do manual de serviço (versão carburada e ABS): relação primária 3,273 e das
 - Aula 9: exemplos de motos e ordens de ignição simplificados; o som é um modelo simplificado (inspirado no CrankLab), não a gravação de uma moto, e o timbre do escape é aproximado.
 - Aula 10: forma da curva entre os pontos conhecidos, arrasto, peso do piloto e eficiência da transmissão.
 - Aula 11: ângulos das janelas do 2 tempos, curvas de torque e perda de combustível na lavagem.
+
+## Laboratório (gêmeo digital, em construção)
+
+Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plano v8: a física simples vem antes da moto detalhada, e o 3D cresce por experimento.
+
+| Pasta | O que tem |
+|---|---|
+| [`dados/`](dados) | Base única: `fatos.json` (valor, unidade SI, faixa, fonte, status, confiança) e `experimentos.json` (o que cada experimento usa). Regras em [`docs/contratos.md`](docs/contratos.md) |
+| [`lab/`](lab) | Ferramenta web em Vite + TypeScript. Publicada em `/moto/lab/` |
+| [`ref/`](ref) | Referência em Python de cada modelo ativo; gera `dados/casos/`, que o TypeScript precisa reproduzir |
+| [`experimentos/`](experimentos) | Caderno: previsão antes, resultado e diagnóstico depois |
+| [`docs/`](docs) | [Referenciais](docs/referenciais.md) (base ISO 8855, simulador canhoto, Three.js, Meijaard) e [margens de aceitação](docs/margens.md) |
+
+```bash
+cd lab && npm ci && npm run dev        # http://localhost:5173
+npm test && npm run typecheck          # o mesmo que o CI roda
+python3 -m unittest discover -s ref    # na raiz: testes da referência
+python3 ref/gerar_casos.py             # na raiz: regenera os casos depois de mudar um modelo ou um fato
+```
+
+O CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda os testes Python, confere que os casos versionados batem com a referência e roda tipos, testes e build do laboratório. O [`pages.yml`](.github/workflows/pages.yml) publica o site inteiro (simulador, aulas, manuais e laboratório).

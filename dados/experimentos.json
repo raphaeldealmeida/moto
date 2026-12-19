@@ -1,0 +1,24 @@
+{
+  "$comentario": "Experimentos e o que cada um usa. Os testes exigem completos só os fatos e modelos dos experimentos com estado 'ativo'. 'calibra' e 'valida' nunca podem ter fato em comum.",
+  "experimentos": [
+    {
+      "id": "E001",
+      "titulo": "Transferência de carga e altura do CG",
+      "estado": "ativo",
+      "caderno": "experimentos/E001-transferencia-de-carga.md",
+      "modelos": ["carga"],
+      "fatos": [
+        "const.g",
+        "moto.massa_ordem_de_marcha",
+        "moto.entre_eixos",
+        "moto.fracao_massa_dianteira",
+        "moto.altura_cg",
+        "piloto.massa",
+        "piloto.altura_cg",
+        "piloto.x_cg"
+      ],
+      "calibra": [],
+      "valida": []
+    }
+  ]
+}

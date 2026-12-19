@@ -1,0 +1,40 @@
+# Contratos da base de dados
+
+A base fica em [`dados/`](../dados): `fatos.json` (os números e de onde vieram) e `experimentos.json` (o que cada experimento usa). Python e TypeScript leem os mesmos arquivos.
+
+**Regra de ouro:** só precisa estar completo o que um experimento com `"estado": "ativo"` usa. O resto pode existir pela metade sem quebrar o build. A unidade SI vale para todo fato, sempre.
+
+## Fato (papel: parâmetro)
+
+| Campo | Obrigatório | Conteúdo |
+|---|---|---|
+| `id` | sim | Único e persistente, no formato `sistema.nome` (`moto.entre_eixos`). Nunca reaproveitar um id |
+| `nome` | sim | Em português, legível |
+| `valor`, `unidade` | sim | Número e unidade SI (lista em `lab/src/fatos.ts`); `"1"` para adimensional |
+| `faixa` | sim | `[mín, máx]` plausível, contendo o valor |
+| `status` | sim | `oficial`, `calculado` ou `estimado`. Nada é "medido": a moto não é medida |
+| `confianca` | sim | `alta`, `media` ou `baixa` |
+| `metodo` | sim | `documento`, `norma`, `calculo`, `foto-calibrada`, `literatura` ou `suposicao` |
+| `fonte` | sim | `documento` (caminho ou referência) e `local` (página, linha, seção ou justificativa). Fato oficial ou calculado exige documento |
+| `variante` | sim | Variante da moto a que o dado se refere (`BR 2026`, `LatAm 2014`…) |
+| `uso` | só dados de desempenho publicados | `calibracao` ou `validacao`, escolhido antes de usar o dado |
+| `nota` | não | O que o leitor precisa saber para não usar o número errado |
+
+## Experimento
+
+| Campo | Conteúdo |
+|---|---|
+| `id`, `titulo`, `estado` | `E001`…; estado `planejado`, `ativo` ou `concluido` |
+| `caderno` | Caminho do markdown em `experimentos/` |
+| `modelos` | Modelos que precisam existir em TypeScript (e ter referência Python) |
+| `fatos` | Fatos usados; os testes exigem todos completos |
+| `calibra`, `valida` | Dados de desempenho usados para calibrar e para validar. Nunca o mesmo dado nos dois |
+
+## Papéis que entram depois
+
+Quando a geometria e o grafo entrarem, cada papel ganha o seu contrato, cobrado do mesmo jeito (só no que estiver em uso):
+
+- **Componente dinâmico:** massa, CG e referencial.
+- **Componente visual:** geometria e id persistente nos extras do glTF.
+- **Interface:** referencial e tipo de conexão.
+- **Procedimento:** precedência sem ciclos.
