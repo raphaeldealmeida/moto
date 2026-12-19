@@ -1,0 +1,494 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "tipo": "limites",
+   "nome": "mu=0.4",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 0.4
+   },
+   "saida": {
+    "dDianteiro": 2.3124054630039876,
+    "dTraseiro": 1.7305935457355233,
+    "dAmbos": 3.92266,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "pneu"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=0.6",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 0.6
+   },
+   "saida": {
+    "dDianteiro": 3.9886746423687147,
+    "dTraseiro": 2.390998218582809,
+    "dAmbos": 5.88399,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "pneu"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=0.8",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 0.8
+   },
+   "saida": {
+    "dDianteiro": 6.256267555756512,
+    "dTraseiro": 2.9547786771510687,
+    "dAmbos": 7.84532,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "pneu"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=1.0",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 1.0
+   },
+   "saida": {
+    "dDianteiro": 9.495086317936344,
+    "dTraseiro": 3.4416950831480855,
+    "dAmbos": 9.80665,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "pneu"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=1.2",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 1.2
+   },
+   "saida": {
+    "dDianteiro": 10.09762232055562,
+    "dTraseiro": 3.8664633783542137,
+    "dAmbos": 10.09762232055562,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "stoppie"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=1.5",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 1.5
+   },
+   "saida": {
+    "dDianteiro": 10.09762232055562,
+    "dTraseiro": 4.410842202614912,
+    "dAmbos": 10.09762232055562,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "stoppie"
+   }
+  },
+  {
+   "tipo": "limites",
+   "nome": "mu=2.5",
+   "entrada": {
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 2.5
+   },
+   "saida": {
+    "dDianteiro": 10.09762232055562,
+    "dTraseiro": 5.693407839424587,
+    "dAmbos": 10.09762232055562,
+    "dStoppie": 10.09762232055562,
+    "limitaDianteiro": "stoppie"
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=3.0 t=0.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 3.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 4.166666666666667,
+    "tempo": 1.6666666666666667
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=3.0 t=0.25",
+   "entrada": {
+    "v0": 5.0,
+    "d": 3.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 4.783854166666666,
+    "tempo": 1.7916666666666667
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=3.0 t=2.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 3.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 8.666666666666666,
+    "tempo": 2.6666666666666665
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=8.0 t=0.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 8.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 1.5625,
+    "tempo": 0.625
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=8.0 t=0.25",
+   "entrada": {
+    "v0": 5.0,
+    "d": 8.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 2.166666666666667,
+    "tempo": 0.75
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=8.0 t=2.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 8.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 5.270462766947299,
+    "tempo": 1.5811388300841898
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=9.5 t=0.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 9.5,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 1.3157894736842106,
+    "tempo": 0.5263157894736842
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=9.5 t=0.25",
+   "entrada": {
+    "v0": 5.0,
+    "d": 9.5,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 1.9160498903508771,
+    "tempo": 0.6513157894736843
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=5.00 d=9.5 t=2.0",
+   "entrada": {
+    "v0": 5.0,
+    "d": 9.5,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 4.836508334066744,
+    "tempo": 1.4509525002200232
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=3.0 t=0.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 3.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 82.30452674897118,
+    "tempo": 7.407407407407407
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=3.0 t=0.25",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 3.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 85.07449202674897,
+    "tempo": 7.532407407407407
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=3.0 t=2.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 3.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 104.02674897119341,
+    "tempo": 8.407407407407408
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=8.0 t=0.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 8.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 30.864197530864196,
+    "tempo": 2.7777777777777777
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=8.0 t=0.25",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 8.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 33.62114197530864,
+    "tempo": 2.9027777777777777
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=8.0 t=2.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 8.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 51.75308641975308,
+    "tempo": 3.7777777777777777
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=9.5 t=0.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 9.5,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 25.99090318388564,
+    "tempo": 2.3391812865497075
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=9.5 t=0.25",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 9.5,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 28.74394137833008,
+    "tempo": 2.4641812865497075
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=22.22 d=9.5 t=2.0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "d": 9.5,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 46.62979207277452,
+    "tempo": 3.3391812865497075
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=3.0 t=0.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 3.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 128.6008230452675,
+    "tempo": 9.25925925925926
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=3.0 t=0.25",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 3.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 132.0652327674897,
+    "tempo": 9.38425925925926
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=3.0 t=2.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 3.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 155.87860082304528,
+    "tempo": 10.25925925925926
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=8.0 t=0.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 8.0,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 48.22530864197531,
+    "tempo": 3.4722222222222223
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=8.0 t=0.25",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 8.0,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 51.6766975308642,
+    "tempo": 3.5972222222222223
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=8.0 t=2.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 8.0,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 74.66975308641975,
+    "tempo": 4.472222222222222
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=9.5 t=0.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 9.5,
+    "tSubida": 0.0
+   },
+   "saida": {
+    "distancia": 40.61078622482131,
+    "tempo": 2.9239766081871346
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=9.5 t=0.25",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 9.5,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "distancia": 44.05826886371021,
+    "tempo": 3.0489766081871346
+   }
+  },
+  {
+   "tipo": "distancia",
+   "nome": "v0=27.78 d=9.5 t=2.0",
+   "entrada": {
+    "v0": 27.77777777777778,
+    "d": 9.5,
+    "tSubida": 2.0
+   },
+   "saida": {
+    "distancia": 66.80523066926575,
+    "tempo": 3.9239766081871346
+   }
+  },
+  {
+   "tipo": "equivalente",
+   "nome": "ZigWheels 80-0",
+   "entrada": {
+    "v0": 22.22222222222222,
+    "distancia": 30.11,
+    "tSubida": 0.25
+   },
+   "saida": {
+    "d": 9.026028651596167
+   }
+  }
+ ]
+}

@@ -22,6 +22,9 @@ export interface Fato {
   variante: string;
   uso?: Uso;
   nota?: string;
+  /** Curvas: pontos [x, y], com y na unidade do fato e x em unidadeX (SI). */
+  pontos?: [number, number][];
+  unidadeX?: string;
 }
 
 export interface Experimento {
@@ -65,6 +68,7 @@ export function problemasGerais(lista: Fato[] = fatos): string[] {
     if (vistos.has(f.id)) p.push(`${f.id}: id repetido`);
     vistos.add(f.id);
     if (!UNIDADES_SI.has(f.unidade)) p.push(`${f.id}: unidade "${f.unidade}" não é SI`);
+    if (f.pontos && !UNIDADES_SI.has(f.unidadeX ?? '')) p.push(`${f.id}: curva sem unidadeX SI`);
   }
   return p;
 }
@@ -83,6 +87,10 @@ export function problemasDoParametro(f: Fato): string[] {
   if (!f.fonte || !f.fonte.local) e('sem fonte (local ou justificativa)');
   else if (f.status !== 'estimado' && !f.fonte.documento) e('fato oficial ou calculado sem documento de origem');
   if (!f.variante) e('sem variante');
+  if (f.pontos) {
+    if (f.pontos.length < 2) e('curva com menos de 2 pontos');
+    for (let i = 1; i < f.pontos.length; i++) if (!(f.pontos[i][0] > f.pontos[i - 1][0])) e('curva com x fora de ordem');
+  }
   return p;
 }
 

@@ -1,0 +1,85 @@
+// Python × TypeScript nas E002 a E008 e na montagem dos parâmetros (margens em docs/margens.md).
+import { describe, expect, it } from 'vitest';
+import e002 from '../../dados/casos/e002-freio.json';
+import e003 from '../../dados/casos/e003-frenagem.json';
+import e004 from '../../dados/casos/e004-trem.json';
+import e005 from '../../dados/casos/e005-aceleracao.json';
+import e006 from '../../dados/casos/e006-roda.json';
+import e007 from '../../dados/casos/e007-abs.json';
+import e008 from '../../dados/casos/e008-whipple.json';
+import parametrosCasos from '../../dados/casos/parametros.json';
+import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
+import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
+import { arrancada, calibrarCda, velocidadeMaxima } from '../src/modelos/aceleracao';
+import { frenagemRoda, mu } from '../src/modelos/roda';
+import { autovalores, faixaEstavel, matrizes, simular } from '../src/modelos/whipple';
+import * as P from '../src/parametros';
+import { PY_TS_ABS, PY_TS_REL, perto } from '../src/margens';
+
+type Caso = { tipo?: string; nome: string; entrada: any; saida: any };
+const lista = (j: unknown) => (j as { casos: Caso[] }).casos;
+const num = (x: unknown) => (x === 'inf' ? Infinity : x === '-inf' ? -Infinity : x);
+
+/** Compara recursivamente números, listas e objetos; textos e booleanos têm de ser iguais. */
+function confere(ts: unknown, py: unknown, caminho: string, rel = PY_TS_REL) {
+  py = num(py);
+  if (typeof py === 'number') {
+    expect(typeof ts, caminho).toBe('number');
+    if (!Number.isFinite(py)) { expect(ts, caminho).toBe(py); return; }
+    expect(perto(ts as number, py, rel, PY_TS_ABS), `${caminho}: TS ${ts} × Py ${py}`).toBe(true);
+  } else if (Array.isArray(py)) {
+    expect(Array.isArray(ts), caminho).toBe(true);
+    expect((ts as unknown[]).length, caminho).toBe(py.length);
+    py.forEach((v, i) => confere((ts as unknown[])[i], v, `${caminho}[${i}]`, rel));
+  } else if (py && typeof py === 'object') {
+    for (const [k, v] of Object.entries(py)) confere((ts as Record<string, unknown>)[k], v, `${caminho}.${k}`, rel);
+  } else {
+    expect(ts, caminho).toBe(py);
+  }
+}
+
+const porTipo: Record<string, (c: Caso) => unknown> = {
+  limites: (c) => limitesFrenagem(c.entrada),
+  distancia: (c) => distanciaParada(c.entrada.v0, c.entrada.d, c.entrada.tSubida),
+  equivalente: (c) => ({ d: desaceleracaoEquivalente(c.entrada.v0, c.entrada.distancia, c.entrada.tSubida) }),
+  biela: (c) => bielaManivela({ curso: c.entrada.curso, biela: c.entrada.biela }, c.entrada.theta, c.entrada.forcaPistao),
+  cadeia: (c) => cadeiaTorque(c.entrada.trem, c.entrada.marcha, c.entrada.torqueMotor, c.entrada.omegaMotor),
+  interpolar: (c) => ({ y: interpolar(c.entrada.pontos, c.entrada.x) }),
+  calibrar: (c) => ({ cda: calibrarCda(c.entrada.e, c.entrada.vAlvo) }),
+  vmax: (c) => velocidadeMaxima(c.entrada.e),
+  arrancada: (c) => { const r = arrancada(c.entrada.e); return { ...r, nTrocas: r.trocas.length }; },
+  mu: (c) => ({ mu: mu(c.entrada.mf, c.entrada.kappa) }),
+  frenagem: (c) => frenagemRoda(c.entrada.e),
+  matrizes: (c) => matrizes(c.entrada.p),
+  autovalores: (c) => { const a = autovalores(c.entrada.p, c.entrada.v); return { re: a.map((r) => r[0]), im: a.map((r) => r[1]) }; },
+  faixa: (c) => faixaEstavel(c.entrada.p, c.entrada.vMax) ?? { nula: true },
+  simular: (c) => {
+    const e = c.entrada;
+    const a = simular(e.p, e.v, e.T, e.t0, e.t1, e.tFim, e.dt).filter((_, i) => i % 20 === 0);
+    return { phi: a.map((s) => s.phi), delta: a.map((s) => s.delta) };
+  },
+};
+
+function bateria(titulo: string, json: unknown, f: (c: Caso) => unknown, rel = PY_TS_REL) {
+  describe(titulo, () => {
+    for (const c of lista(json)) it(c.nome, () => confere(f(c), c.saida, c.nome, rel));
+  });
+}
+
+bateria('E002 freio', e002, (c) => cadeiaFreio(c.entrada));
+bateria('E003 frenagem', e003, (c) => porTipo[c.tipo!](c));
+bateria('E004 trem', e004, (c) => porTipo[c.tipo!](c));
+bateria('E005 aceleração', e005, (c) => porTipo[c.tipo!](c));
+bateria('E006 roda', e006, (c) => porTipo[c.tipo!](c));
+bateria('E007 ABS', e007, (c) => porTipo[c.tipo!](c));
+bateria('E008 Whipple', e008, (c) => porTipo[c.tipo!](c));
+
+describe('parâmetros montados dos fatos', () => {
+  const montar: Record<string, () => unknown> = {
+    cadeia: () => P.entradaCadeia(100),
+    aceleracao: () => P.entradaAceleracao(),
+    roda: () => P.entradaRoda(250, 80 / 3.6),
+    whipple: () => P.whippleNs200(),
+  };
+  for (const c of lista(parametrosCasos)) it(c.nome, () => confere(montar[c.tipo!](), c.saida, c.nome));
+});

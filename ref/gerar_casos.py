@@ -41,13 +41,20 @@ def casos() -> list[dict]:
     return saida
 
 
-def main() -> None:
-    destino = RAIZ / "dados" / "casos" / "e001-carga.json"
+def _salvar(nome: str, lista: list) -> None:
+    destino = RAIZ / "dados" / "casos" / nome
     destino.parent.mkdir(parents=True, exist_ok=True)
-    texto = json.dumps({"$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.", "casos": casos()},
-                       ensure_ascii=False, indent=1) + "\n"
+    texto = json.dumps({"$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.", "casos": lista},
+                       ensure_ascii=False, indent=1, allow_nan=False) + "\n"
     destino.write_text(texto, encoding="utf-8")
-    print(f"{destino.relative_to(RAIZ)}: {len(casos())} casos")
+    print(f"{destino.relative_to(RAIZ)}: {len(lista)} casos")
+
+
+def main() -> None:
+    from casos_novos import TODOS
+    _salvar("e001-carga.json", casos())
+    for nome, gerar in TODOS:
+        _salvar(nome, gerar())
 
 
 if __name__ == "__main__":

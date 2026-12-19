@@ -1,0 +1,136 @@
+// Monta as entradas dos modelos a partir da base de fatos. Espelha ref/parametros.py.
+// Cada função aceita substituições ({ id: valor }) para os controles da página e a sensibilidade.
+import { fato } from './fatos';
+import type { Corpo } from './modelos/carga';
+import type { EntradaCadeia } from './modelos/freio';
+import type { Trem } from './modelos/trem';
+import type { EntradaAceleracao } from './modelos/aceleracao';
+import type { EntradaRoda, FormulaMagica, ParametrosAbs } from './modelos/roda';
+import type { ParametrosWhipple } from './modelos/whipple';
+import { cadeiaFreio } from './modelos/freio';
+
+export type Subst = Record<string, number>;
+export const valor = (id: string, s: Subst = {}) => (id in s ? s[id] : fato(id).valor);
+
+export function corpos(s: Subst = {}): Corpo[] {
+  const L = valor('moto.entre_eixos', s);
+  return [
+    { massa: valor('moto.massa_ordem_de_marcha', s), x: valor('moto.fracao_massa_dianteira', s) * L, h: valor('moto.altura_cg', s) },
+    { massa: valor('piloto.massa', s), x: valor('piloto.x_cg', s), h: valor('piloto.altura_cg', s) },
+  ];
+}
+
+export function cgTotal(s: Subst = {}) {
+  const cs = corpos(s);
+  const m = cs.reduce((a, c) => a + c.massa, 0);
+  return { massa: m, x: cs.reduce((a, c) => a + c.massa * c.x, 0) / m, h: cs.reduce((a, c) => a + c.massa * c.h, 0) / m };
+}
+
+export const raioDinD = (s: Subst = {}) => valor('pneu.d.raio', s) * valor('pneu.fator_raio_dinamico', s);
+export const raioDinT = (s: Subst = {}) => valor('pneu.t.raio', s) * valor('pneu.fator_raio_dinamico', s);
+
+export function entradaCadeia(forcaMao: number, s: Subst = {}): EntradaCadeia {
+  return {
+    forcaMao,
+    razaoManete: valor('freio.d.razao_manete', s),
+    dMestre: valor('freio.d.cilindro_mestre_diametro', s),
+    dPistaoPinca: valor('freio.d.pistao_pinca_diametro', s),
+    nPistoes: valor('freio.d.n_pistoes', s),
+    eficiencia: valor('freio.eficiencia_hidraulica', s),
+    muPastilha: valor('freio.pastilha_mu', s),
+    raioEfetivo: valor('freio.d.raio_efetivo', s),
+    raioRoda: raioDinD(s),
+    massa: cgTotal(s).massa,
+  };
+}
+
+export function trem(s: Subst = {}): Trem {
+  return {
+    primaria: valor('trans.primaria', s),
+    marchas: [1, 2, 3, 4, 5, 6].map((i) => valor(`trans.marcha${i}`, s)),
+    final: valor('trans.final', s),
+    eficiencia: valor('trans.eficiencia', s),
+    raioRoda: raioDinT(s),
+  };
+}
+
+/** Curva de torque com todos os pontos multiplicados por um fator (sensibilidade de ±10%). */
+export function curvaTorque(s: Subst = {}): [number, number][] {
+  const f = fato('motor.curva_torque');
+  const escala = valor('motor.curva_torque', s) / f.valor;
+  return f.pontos!.map(([x, y]) => [x, y * escala]);
+}
+
+export function entradaAceleracao(s: Subst = {}, opcoes: Partial<EntradaAceleracao> = {}): EntradaAceleracao {
+  const cg = cgTotal(s);
+  return {
+    g: valor('const.g', s), massa: cg.massa, L: valor('moto.entre_eixos', s), x: cg.x, h: cg.h,
+    mu: valor('pneu.mu_pico_seco', s),
+    curva: curvaTorque(s),
+    omegaLimite: valor('motor.rot_limite', s),
+    omegaLargada: valor('piloto.rot_largada', s),
+    trem: trem(s),
+    raioDianteiro: raioDinD(s),
+    inerciaMotor: valor('motor.inercia_girante', s),
+    inerciaRodaD: valor('roda.d.inercia_giro', s),
+    inerciaRodaT: valor('roda.t.inercia_giro', s),
+    rho: valor('ar.densidade', s), cda: valor('aero.cda', s), crr: valor('pneu.resistencia_rolamento', s),
+    tempoTroca: valor('trans.tempo_troca', s),
+    trocaEm: 'otima',
+    dt: 0.001, tMax: 40,
+    ...opcoes,
+  };
+}
+
+export function formulaMagica(s: Subst = {}, molhado = false): FormulaMagica {
+  return {
+    B: valor('pneu.mf_B', s), C: valor('pneu.mf_C', s), E: valor('pneu.mf_E', s),
+    D: valor(molhado ? 'pneu.mu_pico_molhado' : 'pneu.mu_pico_seco', s),
+  };
+}
+
+/** Parâmetros didáticos do controlador de ABS (E007). Não são os do ABS real, que são segredo do fabricante. */
+export const ABS_DIDATICO: ParametrosAbs = {
+  Ts: 0.005, lambdaLim: 0.2, lambdaRe: 0.1, aRodaLim: 60, aRefMax: 13,
+  vMin: 1.5, tauInc: 0.06, tauRel: 0.02, tauFiltro: 0.02, taxaSubida: 1e7, fracaoRapida: 0.7,
+};
+
+export function entradaRoda(forcaMao: number, v0: number, s: Subst = {}, opcoes: Partial<EntradaRoda> = {}, molhado = false): EntradaRoda {
+  const cg = cgTotal(s);
+  const cad = cadeiaFreio(entradaCadeia(forcaMao, s));
+  return {
+    g: valor('const.g', s), massa: cg.massa, L: valor('moto.entre_eixos', s), x: cg.x, h: cg.h,
+    raio: raioDinD(s), inercia: valor('roda.d.inercia_giro', s),
+    mf: formulaMagica(s, molhado), sigma: valor('pneu.comprimento_relaxacao', s),
+    torquePorPascal: cad.torquePorPascal, pressaoMax: cad.pressao, tSubida: valor('freio.tempo_subida', s),
+    rho: valor('ar.densidade', s), cda: valor('aero.cda', s), crr: valor('pneu.resistencia_rolamento', s),
+    v0, abs: null, dt: 1e-4, tMax: 15,
+    ...opcoes,
+  };
+}
+
+/**
+ * NS200 + piloto como bicicleta de Whipple. Corpo traseiro B = tudo menos rodas e conjunto dianteiro;
+ * seu CG sai do CG total (E001) descontando as outras peças. Regras de inércia (estimativas):
+ * rodas como disco fino (Ixx = Iyy/2); garfo com raios de giração 0,25 m (rolagem) e 0,10 m (em torno
+ * do próprio eixo); produto de inércia IBxz = 0 por falta de dado (sensibilidade alta: ver E008).
+ */
+export function whippleNs200(s: Subst = {}): ParametrosWhipple {
+  const cg = cgTotal(s);
+  const L = valor('moto.entre_eixos', s);
+  const rR = valor('pneu.t.raio', s), rF = valor('pneu.d.raio', s);
+  const mR = valor('roda.t.massa', s), mF = valor('roda.d.massa', s), mH = valor('garfo.massa', s);
+  const xH = valor('garfo.x_cg', s), hH = valor('garfo.altura_cg', s);
+  const mB = cg.massa - mR - mF - mH;
+  const xB = (cg.massa * cg.x - mF * L - mH * xH) / mB;
+  const hB = (cg.massa * cg.h - mR * rR - mF * rF - mH * hH) / mB;
+  const kx = valor('corpo.raio_giro_x', s), kz = valor('corpo.raio_giro_z', s);
+  const IRyy = valor('roda.t.inercia_giro', s), IFyy = valor('roda.d.inercia_giro', s);
+  return {
+    w: L, c: valor('dir.trail', s), lambda: valor('dir.caster', s), g: valor('const.g', s),
+    rR, mR, IRxx: IRyy / 2, IRyy,
+    xB, zB: -hB, mB, IBxx: mB * kx * kx, IByy: mB * (kx * kx + kz * kz), IBzz: mB * kz * kz, IBxz: 0,
+    xH, zH: -hH, mH, IHxx: mH * 0.25 * 0.25, IHyy: mH * 0.25 * 0.25, IHzz: mH * 0.1 * 0.1, IHxz: 0,
+    rF, mF, IFxx: IFyy / 2, IFyy,
+  };
+}

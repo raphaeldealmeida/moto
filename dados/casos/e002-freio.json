@@ -1,0 +1,248 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "nome": "base F=50.0",
+   "entrada": {
+    "forcaMao": 50.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 250.0,
+    "pressao": 1624030.0315499525,
+    "ganhoHidraulico": 7.438775510204081,
+    "forcaAperto": 1766.7091836734692,
+    "forcaAtrito": 1413.3673469387754,
+    "torqueDisco": 187.97785714285715,
+    "forcaPneu": 654.9226269074505,
+    "desaceleracao": 2.751775743308616,
+    "ganhoTotal": 13.098452538149012,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "base F=100.0",
+   "entrada": {
+    "forcaMao": 100.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 500.0,
+    "pressao": 3248060.063099905,
+    "ganhoHidraulico": 7.438775510204081,
+    "forcaAperto": 3533.4183673469383,
+    "forcaAtrito": 2826.734693877551,
+    "torqueDisco": 375.9557142857143,
+    "forcaPneu": 1309.845253814901,
+    "desaceleracao": 5.503551486617232,
+    "ganhoTotal": 13.098452538149012,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "base F=200.0",
+   "entrada": {
+    "forcaMao": 200.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 1000.0,
+    "pressao": 6496120.12619981,
+    "ganhoHidraulico": 7.438775510204081,
+    "forcaAperto": 7066.836734693877,
+    "forcaAtrito": 5653.469387755102,
+    "torqueDisco": 751.9114285714286,
+    "forcaPneu": 2619.690507629802,
+    "desaceleracao": 11.007102973234463,
+    "ganhoTotal": 13.098452538149012,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "freio.d.cilindro_mestre_diametro=0.0127",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.0127,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 600.0,
+    "pressao": 4736460.579335964,
+    "ganhoHidraulico": 9.039618079236158,
+    "forcaAperto": 5152.58230516461,
+    "forcaAtrito": 4122.065844131688,
+    "torqueDisco": 548.2347572695146,
+    "forcaPneu": 1910.0725630681675,
+    "desaceleracao": 8.025514970874653,
+    "ganhoTotal": 15.917271358901395,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "freio.d.cilindro_mestre_diametro=0.0159",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.0159,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 600.0,
+    "pressao": 3021809.765599057,
+    "ganhoHidraulico": 5.767176931292274,
+    "forcaAperto": 3287.290850836596,
+    "forcaAtrito": 2629.8326806692767,
+    "torqueDisco": 349.76774652901383,
+    "forcaPneu": 1218.6052913146816,
+    "desaceleracao": 5.12019029964152,
+    "ganhoTotal": 10.155044094289014,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "freio.d.pistao_pinca_diametro=0.025",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.025,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 600.0,
+    "pressao": 3897672.075719886,
+    "ganhoHidraulico": 6.377551020408164,
+    "forcaAperto": 3635.2040816326535,
+    "forcaAtrito": 2908.163265306123,
+    "torqueDisco": 386.78571428571433,
+    "forcaPneu": 1347.5774216202688,
+    "desaceleracao": 5.662090006807852,
+    "ganhoTotal": 11.229811846835572,
+    "torquePorPascal": 9.92350579452676e-05
+   }
+  },
+  {
+   "nome": "freio.d.pistao_pinca_diametro=0.032",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 5.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.032,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 600.0,
+    "pressao": 3897672.075719886,
+    "ganhoHidraulico": 10.448979591836736,
+    "forcaAperto": 5955.918367346939,
+    "forcaAtrito": 4764.734693877551,
+    "torqueDisco": 633.7097142857143,
+    "forcaPneu": 2207.870847582648,
+    "desaceleracao": 9.276768267153983,
+    "ganhoTotal": 18.3989237298554,
+    "torquePorPascal": 0.00016258671893752642
+   }
+  },
+  {
+   "nome": "freio.d.razao_manete=4.0",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 4.0,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 480.0,
+    "pressao": 3118137.6605759086,
+    "ganhoHidraulico": 7.438775510204081,
+    "forcaAperto": 3392.0816326530608,
+    "forcaAtrito": 2713.665306122449,
+    "torqueDisco": 360.9174857142857,
+    "forcaPneu": 1257.4514436623049,
+    "desaceleracao": 5.283409427152542,
+    "ganhoTotal": 10.478762030519208,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  },
+  {
+   "nome": "freio.d.razao_manete=6.5",
+   "entrada": {
+    "forcaMao": 120.0,
+    "razaoManete": 6.5,
+    "dMestre": 0.014,
+    "dPistaoPinca": 0.027,
+    "nPistoes": 2,
+    "eficiencia": 0.95,
+    "muPastilha": 0.4,
+    "raioEfetivo": 0.133,
+    "raioRoda": 0.287023,
+    "massa": 238.0
+   },
+   "saida": {
+    "forcaMestre": 780.0,
+    "pressao": 5066973.698435851,
+    "ganhoHidraulico": 7.438775510204081,
+    "forcaAperto": 5512.132653061223,
+    "forcaAtrito": 4409.706122448979,
+    "torqueDisco": 586.4909142857142,
+    "forcaPneu": 2043.3585959512452,
+    "desaceleracao": 8.58554031912288,
+    "ganhoTotal": 17.02798829959371,
+    "torquePorPascal": 0.00011574777158736013
+   }
+  }
+ ]
+}

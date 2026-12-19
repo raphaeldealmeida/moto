@@ -1,0 +1,145 @@
+"""Casos de referência das E002 a E008 (chamado por gerar_casos.py)."""
+from __future__ import annotations
+
+import math
+
+import parametros as P
+from modelos.aceleracao import arrancada, calibrar_cda, velocidade_maxima
+from modelos.freio import cadeia_freio, desaceleracao_equivalente, distancia_parada, limites_frenagem
+from modelos.roda import frenagem_roda, mu
+from modelos.trem import biela_manivela, cadeia_torque, interpolar
+from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
+
+
+def _num(x):
+    """JSON não tem infinito: vira texto, e o TypeScript converte de volta."""
+    if isinstance(x, float) and math.isinf(x):
+        return "inf" if x > 0 else "-inf"
+    return x
+
+
+def _limpo(d):
+    return {k: _num(v) for k, v in d.items() if not isinstance(v, (list, dict))}
+
+
+def e002():
+    out = []
+    for F in (50.0, 100.0, 200.0):
+        e = P.entrada_cadeia(F)
+        out.append({"nome": f"base F={F}", "entrada": e, "saida": cadeia_freio(**e)})
+    for id_ in ("freio.d.cilindro_mestre_diametro", "freio.d.pistao_pinca_diametro", "freio.d.razao_manete"):
+        for lado in (0, 1):
+            v = P._F[id_]["faixa"][lado]
+            e = P.entrada_cadeia(120.0, {id_: v})
+            out.append({"nome": f"{id_}={v}", "entrada": e, "saida": cadeia_freio(**e)})
+    return out
+
+
+def e003():
+    out = []
+    cg = P.cg_total()
+    for mu_ in (0.4, 0.6, 0.8, 1.0, 1.2, 1.5, 2.5):
+        e = {"g": P.valor("const.g"), "L": P.valor("moto.entre_eixos"), "x": cg["x"], "h": cg["h"], "mu": mu_}
+        out.append({"tipo": "limites", "nome": f"mu={mu_}", "entrada": e, "saida": _limpo(limites_frenagem(**e))})
+    for v0 in (5.0, 22.222222222222221, 27.77777777777778):
+        for d in (3.0, 8.0, 9.5):
+            for ts in (0.0, 0.25, 2.0):
+                out.append({"tipo": "distancia", "nome": f"v0={v0:.2f} d={d} t={ts}", "entrada": {"v0": v0, "d": d, "tSubida": ts},
+                            "saida": _limpo(distancia_parada(v0, d, ts))})
+    out.append({"tipo": "equivalente", "nome": "ZigWheels 80-0", "entrada": {"v0": 80 / 3.6, "distancia": P.valor("teste.frenagem_80_0"), "tSubida": 0.25},
+                "saida": {"d": desaceleracao_equivalente(80 / 3.6, P.valor("teste.frenagem_80_0"), 0.25)}})
+    return out
+
+
+def e004():
+    out = []
+    curso, biela = P.valor("motor.curso"), P.valor("motor.biela")
+    for graus in (0, 15, 45, 75, 90, 120, 170, 200, 300):
+        th = math.radians(graus)
+        out.append({"tipo": "biela", "nome": f"theta={graus}", "entrada": {"curso": curso, "biela": biela, "theta": th, "forcaPistao": 20000.0},
+                    "saida": biela_manivela(curso, biela, th, 20000.0)})
+    tr = P.trem()
+    for m in range(1, 7):
+        out.append({"tipo": "cadeia", "nome": f"marcha {m}", "entrada": {"trem": tr, "marcha": m, "torqueMotor": 18.6, "omegaMotor": 837.76},
+                    "saida": cadeia_torque(tr, m, 18.6, 837.76)})
+    curva = P.curva_torque()
+    for x in (0.0, 157.08, 500.0, 837.76, 1021.02, 1300.0):
+        out.append({"tipo": "interpolar", "nome": f"x={x}", "entrada": {"pontos": curva, "x": x}, "saida": {"y": interpolar(curva, x)}})
+    return out
+
+
+def e005():
+    out = []
+    base = P.entrada_aceleracao()
+    vmax_alvo = P.valor("teste.velocidade_maxima")
+    out.append({"tipo": "calibrar", "nome": "CdA para 125 km/h", "entrada": {"e": base, "vAlvo": vmax_alvo}, "saida": {"cda": calibrar_cda(base, vmax_alvo)}})
+    out.append({"tipo": "vmax", "nome": "base", "entrada": {"e": base}, "saida": _limpo(velocidade_maxima(base))})
+    for nome, e in (("base", base), ("troca no corte", dict(base, trocaEm="limite")),
+                    ("largada 9000 rpm", P.entrada_aceleracao({"piloto.rot_largada": 942.48}))):
+        e = dict(e, tMax=25.0)
+        r = arrancada(e)
+        out.append({"tipo": "arrancada", "nome": nome, "entrada": {"e": e},
+                    "saida": {"t60": r["t60"], "t100": r["t100"], "t400m": r["t400m"], "vFinal": r["vFinal"], "nTrocas": len(r["trocas"])}})
+    return out
+
+
+def e006():
+    out = []
+    mf = P.formula_magica()
+    for k in (-1.0, -0.5, -0.18, -0.1, -0.05, -0.01, 0.0, 0.05, 0.2):
+        out.append({"tipo": "mu", "nome": f"kappa={k}", "entrada": {"mf": mf, "kappa": k}, "saida": {"mu": mu(mf, k)}})
+    for F, molhado in ((150.0, False), (250.0, False), (250.0, True)):
+        e = P.entrada_roda(F, 80 / 3.6, molhado=molhado)
+        out.append({"tipo": "frenagem", "nome": f"sem ABS F={F} {'molhado' if molhado else 'seco'}", "entrada": {"e": e},
+                    "saida": _limpo(frenagem_roda(e))})
+    return out
+
+
+def e007():
+    out = []
+    for F, molhado in ((250.0, False), (400.0, False), (250.0, True)):
+        e = P.entrada_roda(F, 80 / 3.6, molhado=molhado, abs=P.ABS_DIDATICO)
+        out.append({"tipo": "frenagem", "nome": f"com ABS F={F} {'molhado' if molhado else 'seco'}", "entrada": {"e": e},
+                    "saida": _limpo(frenagem_roda(e))})
+    return out
+
+
+def _ts(p):
+    """Parâmetros de Whipple com a chave 'lambda' do TypeScript."""
+    q = dict(p)
+    q["lambda"] = q.pop("lambda_")
+    return q
+
+
+def e008():
+    out = []
+    ns = P.whipple_ns200()
+    for nome, p in (("benchmark", BENCHMARK), ("NS200", ns)):
+        m = matrizes(p)
+        out.append({"tipo": "matrizes", "nome": nome, "entrada": {"p": _ts(p)}, "saida": m})
+        for v in (0.0, 2.0, 5.0, 10.0, 20.0):
+            av = autovalores(p, v)
+            out.append({"tipo": "autovalores", "nome": f"{nome} v={v}", "entrada": {"p": _ts(p), "v": v},
+                        "saida": {"re": [r.real for r in av], "im": [r.imag for r in av]}})
+        fe = faixa_estavel(p, 30.0)
+        out.append({"tipo": "faixa", "nome": nome, "entrada": {"p": _ts(p), "vMax": 30.0},
+                    "saida": {"vWeave": fe["vWeave"], "vCapsize": _num(fe["vCapsize"])} if fe else {"nula": True}})
+        amostras = simular(p, 6.0, 5.0, 0.0, 0.2, 2.0, 0.001)
+        out.append({"tipo": "simular", "nome": f"{nome} pulso", "entrada": {"p": _ts(p), "v": 6.0, "T": 5.0, "t0": 0.0, "t1": 0.2, "tFim": 2.0, "dt": 0.001},
+                    "saida": {"phi": [a["phi"] for a in amostras[::20]], "delta": [a["delta"] for a in amostras[::20]]}})
+    return out
+
+
+def parametros():
+    """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
+    return [
+        {"tipo": "cadeia", "nome": "entradaCadeia(100)", "saida": P.entrada_cadeia(100.0)},
+        {"tipo": "aceleracao", "nome": "entradaAceleracao()", "saida": P.entrada_aceleracao()},
+        {"tipo": "roda", "nome": "entradaRoda(250, 80 km/h)", "saida": P.entrada_roda(250.0, 80 / 3.6)},
+        {"tipo": "whipple", "nome": "whippleNs200()", "saida": _ts(P.whipple_ns200())},
+    ]
+
+
+TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
+         ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
+         ("e008-whipple.json", e008), ("parametros.json", parametros)]

@@ -6,11 +6,17 @@
       "nome": "Aceleração da gravidade padrão",
       "valor": 9.80665,
       "unidade": "m/s²",
-      "faixa": [9.80665, 9.80665],
+      "faixa": [
+        9.80665,
+        9.80665
+      ],
       "status": "oficial",
       "confianca": "alta",
       "metodo": "norma",
-      "fonte": { "documento": "ISO 80000-3 (valor convencional de g_n)", "local": "definição" },
+      "fonte": {
+        "documento": "ISO 80000-3 (valor convencional de g_n)",
+        "local": "definição"
+      },
       "variante": "todas",
       "nota": "Valor exato por convenção. A gravidade local no Brasil varia cerca de 0,3% e não é modelada."
     },
@@ -19,11 +25,17 @@
       "nome": "Massa da moto em ordem de marcha",
       "valor": 158,
       "unidade": "kg",
-      "faixa": [156, 160],
+      "faixa": [
+        156,
+        160
+      ],
       "status": "oficial",
       "confianca": "alta",
       "metodo": "documento",
-      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "§3 Ficha técnica da Dominar NS200 (Brasil, 2026), linha 107" },
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica da Dominar NS200 (Brasil, 2026), linha 107"
+      },
       "variante": "BR 2026",
       "nota": "Faixa de ±2 kg para arredondamento e nível de combustível. O documento não diz quanto combustível entra em 'ordem de marcha'."
     },
@@ -32,11 +44,17 @@
       "nome": "Entre-eixos",
       "valor": 1.363,
       "unidade": "m",
-      "faixa": [1.355, 1.375],
+      "faixa": [
+        1.355,
+        1.375
+      ],
       "status": "oficial",
       "confianca": "alta",
       "metodo": "documento",
-      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "§3 Ficha técnica, linha 105" },
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica, linha 105"
+      },
       "variante": "BR 2026",
       "nota": "O eixo traseiro anda no esticador da corrente; a faixa cobre esse curso estimado."
     },
@@ -45,11 +63,17 @@
       "nome": "Fração do peso da moto (sem piloto) no eixo dianteiro",
       "valor": 0.5,
       "unidade": "1",
-      "faixa": [0.46, 0.54],
+      "faixa": [
+        0.46,
+        0.54
+      ],
       "status": "oficial",
       "confianca": "baixa",
       "metodo": "documento",
-      "fonte": { "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf", "local": "Anexo D do manual consolidado, características de marketing, p. 23–26 ('distribuição de peso de ~50/50')" },
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf",
+        "local": "Anexo D do manual consolidado, características de marketing, p. 23–26 ('distribuição de peso de ~50/50')"
+      },
       "variante": "LatAm 2014 (garfo convencional de 37 mm)",
       "nota": "Afirmação de marketing, aproximada e de outra variante; não diz se é com piloto nem com quanto combustível. Faixa larga por isso."
     },
@@ -58,11 +82,17 @@
       "nome": "Altura do CG da moto sem piloto",
       "valor": 0.53,
       "unidade": "m",
-      "faixa": [0.45, 0.62],
+      "faixa": [
+        0.45,
+        0.62
+      ],
       "status": "estimado",
       "confianca": "baixa",
       "metodo": "suposicao",
-      "fonte": { "documento": null, "local": "Estimativa de engenharia para naked de 150–200 kg com motor baixo; pendência: confirmar a faixa na literatura" },
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa de engenharia para naked de 150–200 kg com motor baixo; pendência: confirmar a faixa na literatura"
+      },
       "variante": "BR 2026",
       "nota": "Parâmetro mais incerto da E001; entra com sensibilidade."
     },
@@ -71,11 +101,17 @@
       "nome": "Massa do piloto equipado",
       "valor": 80,
       "unidade": "kg",
-      "faixa": [55, 120],
+      "faixa": [
+        55,
+        120
+      ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "suposicao",
-      "fonte": { "documento": null, "local": "Valor de referência; ajuste para o seu peso com equipamento" },
+      "fonte": {
+        "documento": null,
+        "local": "Valor de referência; ajuste para o seu peso com equipamento"
+      },
       "variante": "todas"
     },
     {
@@ -83,11 +119,17 @@
       "nome": "Altura do CG do piloto sentado",
       "valor": 1.05,
       "unidade": "m",
-      "faixa": [0.95, 1.15],
+      "faixa": [
+        0.95,
+        1.15
+      ],
       "status": "estimado",
       "confianca": "baixa",
       "metodo": "calculo",
-      "fonte": { "documento": "manuais/NS200-manual-consolidado.md", "local": "altura do banco 807 mm (Anexo B, manual do usuário UG2 Colômbia 2025, linha 870) + cerca de 0,25 m até o CG do tronco sentado (estimado)" },
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "altura do banco 807 mm (Anexo B, manual do usuário UG2 Colômbia 2025, linha 870) + cerca de 0,25 m até o CG do tronco sentado (estimado)"
+      },
       "variante": "BR 2026",
       "nota": "Depende da postura; inclinar o tronco para a frente baixa e avança o CG."
     },
@@ -96,12 +138,1132 @@
       "nome": "Posição longitudinal do CG do piloto, à frente do contato traseiro",
       "valor": 0.55,
       "unidade": "m",
-      "faixa": [0.45, 0.7],
+      "faixa": [
+        0.45,
+        0.7
+      ],
       "status": "estimado",
       "confianca": "baixa",
       "metodo": "suposicao",
-      "fonte": { "documento": null, "local": "Estimativa: banco do piloto entre o eixo traseiro e o centro do entre-eixos; pendência: conferir em foto lateral calibrada" },
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa: banco do piloto entre o eixo traseiro e o centro do entre-eixos; pendência: conferir em foto lateral calibrada"
+      },
       "variante": "BR 2026"
+    },
+    {
+      "id": "pneu.d.raio",
+      "nome": "Raio do pneu dianteiro sem carga (100/80-17)",
+      "valor": 0.2959,
+      "unidade": "m",
+      "faixa": [
+        0.292,
+        0.298
+      ],
+      "status": "calculado",
+      "confianca": "alta",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: pneu 100/80-17; raio = 17 × 0,0254 / 2 + 0,100 × 0,80"
+      },
+      "variante": "BR 2026",
+      "nota": "Conta pela designação do pneu (largura × perfil); o pneu real varia alguns milímetros por marca."
+    },
+    {
+      "id": "pneu.t.raio",
+      "nome": "Raio do pneu traseiro sem carga (130/70-17)",
+      "valor": 0.3069,
+      "unidade": "m",
+      "faixa": [
+        0.303,
+        0.31
+      ],
+      "status": "calculado",
+      "confianca": "alta",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: pneu 130/70-17; raio = 17 × 0,0254 / 2 + 0,130 × 0,70"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "pneu.fator_raio_dinamico",
+      "nome": "Raio de rolamento dividido pelo raio sem carga",
+      "valor": 0.97,
+      "unidade": "1",
+      "faixa": [
+        0.95,
+        0.99
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Faixa típica de pneus radiais e diagonais de moto sob carga (literatura de dinâmica de pneus)"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "roda.d.massa",
+      "nome": "Massa da roda dianteira completa (aro, pneu, disco)",
+      "valor": 9.0,
+      "unidade": "kg",
+      "faixa": [
+        7.0,
+        11.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa para roda de liga 17\" com disco de 300 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "roda.t.massa",
+      "nome": "Massa da roda traseira completa (aro, pneu, disco, coroa)",
+      "valor": 12.0,
+      "unidade": "kg",
+      "faixa": [
+        9.0,
+        15.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa para roda de liga 17\" com pneu 130 e coroa"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "roda.d.inercia_giro",
+      "nome": "Inércia da roda dianteira em torno do eixo",
+      "valor": 0.4,
+      "unidade": "kg·m²",
+      "faixa": [
+        0.25,
+        0.6
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Massa × raio de giração de cerca de 0,21 m; pendência: valor de literatura para rodas 17\" de moto pequena"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "roda.t.inercia_giro",
+      "nome": "Inércia da roda traseira em torno do eixo",
+      "valor": 0.55,
+      "unidade": "kg·m²",
+      "faixa": [
+        0.35,
+        0.8
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Massa × raio de giração de cerca de 0,21 m"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "pneu.mu_pico_seco",
+      "nome": "Atrito de pico pneu-asfalto seco",
+      "valor": 1.0,
+      "unidade": "1",
+      "faixa": [
+        0.8,
+        1.2
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Faixa típica de pneu de rua em asfalto seco (Pacejka, Tire and Vehicle Dynamics, valores típicos)"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.mu_pico_molhado",
+      "nome": "Atrito de pico pneu-asfalto molhado",
+      "valor": 0.6,
+      "unidade": "1",
+      "faixa": [
+        0.4,
+        0.75
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Faixa típica de asfalto molhado"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.mf_B",
+      "nome": "Fórmula mágica: fator de rigidez B",
+      "valor": 10.0,
+      "unidade": "1",
+      "faixa": [
+        7.0,
+        14.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Valores típicos de Pacejka para força longitudinal (B = 10, C = 1,9, E = 0,97)"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.mf_C",
+      "nome": "Fórmula mágica: fator de forma C",
+      "valor": 1.9,
+      "unidade": "1",
+      "faixa": [
+        1.5,
+        2.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Idem"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.mf_E",
+      "nome": "Fórmula mágica: fator de curvatura E",
+      "valor": 0.97,
+      "unidade": "1",
+      "faixa": [
+        0.5,
+        1.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Idem; E perto de 1 deixa o pico mais estreito"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.comprimento_relaxacao",
+      "nome": "Comprimento de relaxação longitudinal do pneu",
+      "valor": 0.1,
+      "unidade": "m",
+      "faixa": [
+        0.05,
+        0.2
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza típica (o pneu precisa rolar uns centímetros para a força acompanhar o escorregamento)"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "pneu.resistencia_rolamento",
+      "nome": "Coeficiente de resistência ao rolamento",
+      "valor": 0.015,
+      "unidade": "1",
+      "faixa": [
+        0.01,
+        0.022
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Faixa típica de pneus de moto em asfalto"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "freio.d.disco_diametro",
+      "nome": "Diâmetro do disco dianteiro",
+      "valor": 0.3,
+      "unidade": "m",
+      "faixa": [
+        0.3,
+        0.3
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica, linha 112"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.t.disco_diametro",
+      "nome": "Diâmetro do disco traseiro",
+      "valor": 0.23,
+      "unidade": "m",
+      "faixa": [
+        0.23,
+        0.23
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica, linha 113"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.raio_efetivo",
+      "nome": "Raio efetivo de atrito no disco dianteiro",
+      "valor": 0.133,
+      "unidade": "m",
+      "faixa": [
+        0.125,
+        0.14
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Raio do disco (0,150 m) menos cerca de metade da altura da pastilha (~0,017 m), estimada"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.razao_manete",
+      "nome": "Razão de alavanca da manete do freio",
+      "valor": 5.0,
+      "unidade": "1",
+      "faixa": [
+        4.0,
+        6.5
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Distância do pivô até os dedos dividida pela distância do pivô até o pistão do cilindro mestre; típico de 4 a 6"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.cilindro_mestre_diametro",
+      "nome": "Diâmetro do pistão do cilindro mestre dianteiro",
+      "valor": 0.014,
+      "unidade": "m",
+      "faixa": [
+        0.0127,
+        0.0159
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Tamanhos comerciais típicos: 1/2\", 14 mm, 5/8\". Nenhuma fonte da NS200 encontrada"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.pistao_pinca_diametro",
+      "nome": "Diâmetro de cada pistão da pinça dianteira",
+      "valor": 0.027,
+      "unidade": "m",
+      "faixa": [
+        0.025,
+        0.032
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Pinça flutuante de 2 pistões do mesmo lado; diâmetro típico de 25 a 32 mm. Nenhuma fonte da NS200 encontrada"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.n_pistoes",
+      "nome": "Número de pistões da pinça dianteira (de um lado)",
+      "valor": 2,
+      "unidade": "1",
+      "faixa": [
+        1,
+        2
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": null,
+        "local": "Fotos de imprensa da versão com garfo invertido mostram pinça flutuante de dois pistões; confirmar no catálogo"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.pastilha_mu",
+      "nome": "Atrito pastilha-disco",
+      "valor": 0.4,
+      "unidade": "1",
+      "faixa": [
+        0.32,
+        0.5
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Faixa típica de pastilha sinterizada ou orgânica de moto"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "freio.eficiencia_hidraulica",
+      "nome": "Eficiência do sistema hidráulico (vedações, retorno)",
+      "valor": 0.95,
+      "unidade": "1",
+      "faixa": [
+        0.9,
+        1.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Perda pequena por atrito das vedações"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "freio.tempo_subida",
+      "nome": "Tempo para a pressão do freio subir até o valor pedido",
+      "valor": 0.25,
+      "unidade": "s",
+      "faixa": [
+        0.1,
+        0.5
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Tempo de aplicação típico do piloto mais o sistema; não inclui tempo de reação"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "teste.frenagem_80_0",
+      "nome": "Distância de frenagem de 80 a 0 km/h (teste publicado)",
+      "valor": 30.11,
+      "unidade": "m",
+      "faixa": [
+        29.5,
+        31.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "ZigWheels, 2017 Bajaj Pulsar NS 200 road test review",
+        "local": "Teste com VBox, sem ABS; https://www.zigwheels.com/reviews-advice/reviews/2017-bajaj-pulsar-ns-200-road-test-review/27382/"
+      },
+      "variante": "Índia 2017, carburada, sem ABS",
+      "uso": "validacao",
+      "nota": "Outra variante (carburada, sem ABS, garfo convencional) e piloto desconhecido; serve para ordem de grandeza."
+    },
+    {
+      "id": "teste.frenagem_100_0",
+      "nome": "Distância de frenagem de 100 a 0 km/h (teste publicado)",
+      "valor": 56.16,
+      "unidade": "m",
+      "faixa": [
+        55.0,
+        57.5
+      ],
+      "status": "oficial",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "ZigWheels, Pulsar NS200 vs Apache RTR 200 4V vs Hornet 2.0: Performance Numbers Explained",
+        "local": "https://www.zigwheels.com/news-features/news/bajaj-pulsar-ns200-vs-tvs-apache-rtr-200-4v-vs-honda-hornet-20-performance-numbers-explained/41512/"
+      },
+      "variante": "Índia, ABS de 1 canal",
+      "uso": "validacao",
+      "nota": "Mais longa que a de 80 km/h escalada (30,11 × (100/80)² = 47 m): piloto, piso ou ABS diferentes."
+    },
+    {
+      "id": "teste.velocidade_maxima",
+      "nome": "Velocidade máxima real (teste publicado)",
+      "valor": 34.72,
+      "unidade": "m/s",
+      "faixa": [
+        34.0,
+        35.5
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "ZigWheels, 2017 Bajaj Pulsar NS 200 road test review",
+        "local": "125 km/h medidos com VBox"
+      },
+      "variante": "Índia 2017, carburada (23,5 PS)",
+      "uso": "calibracao",
+      "nota": "Usada para CALIBRAR o arrasto (CdA); por isso não serve para validar."
+    },
+    {
+      "id": "teste.zero_a_cem",
+      "nome": "Tempo de 0 a 100 km/h (teste publicado)",
+      "valor": 9.83,
+      "unidade": "s",
+      "faixa": [
+        9.6,
+        11.3
+      ],
+      "status": "oficial",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "Motorbeam e bikez.com (9,83 s); Autocar India 2012 (11,28 s)",
+        "local": "https://www.bikez.com/motorcycles/bajaj_pulsar_ns200_2020.php"
+      },
+      "variante": "Índia 2012–2020, carburada",
+      "uso": "validacao",
+      "nota": "Valores divergentes entre testes e com possível erro de velocímetro (~8%); faixa larga."
+    },
+    {
+      "id": "motor.torque_max",
+      "nome": "Torque máximo do motor",
+      "valor": 18.6,
+      "unidade": "N·m",
+      "faixa": [
+        18.3,
+        18.9
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: 1,896 kgf·m (≈18,6 N·m) a 8.000 rpm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.rot_torque_max",
+      "nome": "Rotação do torque máximo",
+      "valor": 837.76,
+      "unidade": "rad/s",
+      "faixa": [
+        837.76,
+        837.76
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: 8.000 rpm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.potencia_max",
+      "nome": "Potência máxima do motor",
+      "valor": 17650.0,
+      "unidade": "W",
+      "faixa": [
+        17650.0,
+        18020.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: 24 CV a 9.750 rpm (24 × 735,5 W); o manual LatAm diz 18 kW"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.rot_potencia_max",
+      "nome": "Rotação da potência máxima",
+      "valor": 1021.02,
+      "unidade": "rad/s",
+      "faixa": [
+        1021.02,
+        1021.02
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: 9.750 rpm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.rot_limite",
+      "nome": "Rotação de corte (limitador)",
+      "valor": 1099.56,
+      "unidade": "rad/s",
+      "faixa": [
+        1047.2,
+        1151.9
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Cerca de 10.500 rpm (faixa 10.000 a 11.000); não encontrado nos manuais"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.inercia_girante",
+      "nome": "Inércia do virabrequim, volante e partes que giram com ele",
+      "valor": 0.008,
+      "unidade": "kg·m²",
+      "faixa": [
+        0.004,
+        0.015
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza para monocilíndrico de 200 cm³"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.curso",
+      "nome": "Curso do pistão",
+      "valor": 0.049,
+      "unidade": "m",
+      "faixa": [
+        0.049,
+        0.049
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 e Anexo C: 72 × 49 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.diametro",
+      "nome": "Diâmetro do cilindro",
+      "valor": 0.072,
+      "unidade": "m",
+      "faixa": [
+        0.072,
+        0.072
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 e Anexo C: 72 × 49 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.biela",
+      "nome": "Comprimento da biela (entre centros)",
+      "valor": 0.095,
+      "unidade": "m",
+      "faixa": [
+        0.085,
+        0.105
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Razão biela/manivela típica de 3,5 a 4,3 para manivela de 24,5 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "trans.primaria",
+      "nome": "Redução primária",
+      "valor": 3.272,
+      "unidade": "1",
+      "faixa": [
+        3.272,
+        3.273
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificações técnicas, p. 22 (3,272); manual Kawasaki: 3,273 (72/22)"
+      },
+      "variante": "LatAm FI"
+    },
+    {
+      "id": "trans.marcha1",
+      "nome": "Relação da 1ª marcha",
+      "valor": 2.833,
+      "unidade": "1",
+      "faixa": [
+        2.83,
+        2.834
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha2",
+      "nome": "Relação da 2ª marcha",
+      "valor": 2.067,
+      "unidade": "1",
+      "faixa": [
+        2.06,
+        2.07
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha3",
+      "nome": "Relação da 3ª marcha",
+      "valor": 1.556,
+      "unidade": "1",
+      "faixa": [
+        1.55,
+        1.56
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha4",
+      "nome": "Relação da 4ª marcha",
+      "valor": 1.238,
+      "unidade": "1",
+      "faixa": [
+        1.23,
+        1.24
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha5",
+      "nome": "Relação da 5ª marcha",
+      "valor": 1.045,
+      "unidade": "1",
+      "faixa": [
+        1.04,
+        1.05
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha6",
+      "nome": "Relação da 6ª marcha",
+      "valor": 0.917,
+      "unidade": "1",
+      "faixa": [
+        0.91,
+        0.92
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Drive Train, Gear Ratios; confere com as relações totais do manual LatAm FI (1ª 26,49 ÷ 3,272 ÷ 2,857 = 2,834)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.final",
+      "nome": "Redução final (coroa / pinhão)",
+      "valor": 2.857,
+      "unidade": "1",
+      "faixa": [
+        2.6,
+        2.857
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificações técnicas, p. 22: relação final 40/14"
+      },
+      "variante": "LatAm FI",
+      "nota": "Divergência: o manual Kawasaki (carburada) diz 39/14 = 2,786 e a Training Note diz 39/15 = 2,6. A versão brasileira não foi confirmada."
+    },
+    {
+      "id": "trans.eficiencia",
+      "nome": "Eficiência da transmissão (primária, câmbio e corrente)",
+      "valor": 0.9,
+      "unidade": "1",
+      "faixa": [
+        0.85,
+        0.94
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Engrenagens ~0,98 por par e corrente ~0,95 a 0,97"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "trans.tempo_troca",
+      "nome": "Tempo de troca de marcha sem tração",
+      "valor": 0.3,
+      "unidade": "s",
+      "faixa": [
+        0.15,
+        0.5
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Piloto comum, com embreagem"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "ar.densidade",
+      "nome": "Densidade do ar",
+      "valor": 1.2,
+      "unidade": "kg/m³",
+      "faixa": [
+        1.1,
+        1.225
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "norma",
+      "fonte": {
+        "documento": "Atmosfera padrão ISA",
+        "local": "1,225 kg/m³ ao nível do mar a 15 °C; menos em calor ou altitude"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "aero.cda",
+      "nome": "Área frontal × coeficiente de arrasto (moto + piloto)",
+      "valor": 0.579,
+      "unidade": "m²",
+      "faixa": [
+        0.45,
+        0.7
+      ],
+      "status": "calculado",
+      "confianca": "baixa",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "teste.velocidade_maxima",
+        "local": "Calibrado (bissecção em ref/calibrar.py e lab/src/modelos/aceleracao.ts) para a velocidade máxima de equilíbrio de 125 km/h, com a curva de torque estimada e moto + piloto de 238 kg"
+      },
+      "variante": "BR 2026",
+      "nota": "Herda a incerteza da curva de torque e da variante do teste. O valor exato sai de ref/calibrar.py."
+    },
+    {
+      "id": "dir.caster",
+      "nome": "Ângulo de cáster (inclinação do eixo de direção)",
+      "valor": 0.4538,
+      "unidade": "rad",
+      "faixa": [
+        0.436,
+        0.471
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Frame: Caster (Rake Angle) 26°, Trail 85 mm"
+      },
+      "variante": "carburada (garfo convencional)",
+      "nota": "A versão com garfo invertido pode ter geometria diferente; faixa de 25° a 27°."
+    },
+    {
+      "id": "dir.trail",
+      "nome": "Trail (avanço)",
+      "valor": 0.085,
+      "unidade": "m",
+      "faixa": [
+        0.075,
+        0.1
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Frame: Caster (Rake Angle) 26°, Trail 85 mm"
+      },
+      "variante": "carburada (garfo convencional)",
+      "nota": "Idem; não confirmado para a versão BR."
+    },
+    {
+      "id": "garfo.massa",
+      "nome": "Massa do conjunto dianteiro que gira (garfo, guidão, pinça, para-lama, farol)",
+      "valor": 12.0,
+      "unidade": "kg",
+      "faixa": [
+        8.0,
+        16.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem a roda dianteira"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "garfo.x_cg",
+      "nome": "Posição do CG do conjunto dianteiro, à frente do contato traseiro",
+      "valor": 1.19,
+      "unidade": "m",
+      "faixa": [
+        1.12,
+        1.25
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Pouco atrás do eixo dianteiro, perto do eixo de direção"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "garfo.altura_cg",
+      "nome": "Altura do CG do conjunto dianteiro",
+      "valor": 0.68,
+      "unidade": "m",
+      "faixa": [
+        0.55,
+        0.8
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Entre o eixo da roda e o guidão"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "corpo.raio_giro_x",
+      "nome": "Raio de giração em rolagem do corpo traseiro (moto + piloto)",
+      "valor": 0.32,
+      "unidade": "m",
+      "faixa": [
+        0.25,
+        0.4
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza de motos com piloto (literatura de dinâmica de motocicleta)"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "corpo.raio_giro_z",
+      "nome": "Raio de giração em guinada do corpo traseiro (moto + piloto)",
+      "valor": 0.42,
+      "unidade": "m",
+      "faixa": [
+        0.32,
+        0.52
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Idem"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.curva_torque",
+      "nome": "Curva de torque do motor a plena carga",
+      "valor": 18.6,
+      "unidade": "N·m",
+      "faixa": [
+        16.7,
+        20.5
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Forma estimada, ancorada em dois pontos oficiais: 18,6 N·m a 8.000 rpm e 24 CV a 9.750 rpm (17,29 N·m)"
+      },
+      "variante": "BR 2026",
+      "nota": "Pendência: achar uma curva de dinamômetro. A faixa vale para cada ponto (±10%). Fora dos pontos, interpolação linear.",
+      "unidadeX": "rad/s",
+      "pontos": [
+        [
+          157.08,
+          9.5
+        ],
+        [
+          261.799,
+          11.5
+        ],
+        [
+          366.519,
+          13.2
+        ],
+        [
+          471.239,
+          14.6
+        ],
+        [
+          575.959,
+          15.8
+        ],
+        [
+          680.678,
+          17.0
+        ],
+        [
+          785.398,
+          18.3
+        ],
+        [
+          837.758,
+          18.6
+        ],
+        [
+          890.118,
+          18.5
+        ],
+        [
+          942.478,
+          18.1
+        ],
+        [
+          1021.018,
+          17.29
+        ],
+        [
+          1099.557,
+          15.6
+        ],
+        [
+          1151.917,
+          14.0
+        ]
+      ]
+    },
+    {
+      "id": "piloto.rot_largada",
+      "nome": "Rotação segurada na embreagem na largada",
+      "valor": 628.32,
+      "unidade": "rad/s",
+      "faixa": [
+        418.88,
+        942.48
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Técnica do piloto: cerca de 6.000 rpm (faixa de 4.000 a 9.000 rpm)"
+      },
+      "variante": "todas",
+      "nota": "Largada mais alta ganha tempo até o limite de tração ou de empinar."
     }
   ]
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { experimentos, fatos, problemasDoExperimento, problemasGerais, problemasDoParametro, type Fato } from '../src/fatos';
-import { MODELOS } from '../src/modelos/carga';
+import { MODELOS } from '../src/modelos/index';
 
 describe('contrato da base de fatos', () => {
   it('todo fato tem id único e unidade SI', () => {

@@ -54,5 +54,3 @@ export function carga(e: EntradaCarga): SaidaCarga {
   };
 }
 
-/** Lista de modelos implementados em TypeScript (o contrato dos experimentos confere contra ela). */
-export const MODELOS = new Set(['carga']);

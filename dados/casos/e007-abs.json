@@ -1,0 +1,161 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "tipo": "frenagem",
+   "nome": "com ABS F=250.0 seco",
+   "entrada": {
+    "e": {
+     "g": 9.80665,
+     "massa": 238.0,
+     "L": 1.363,
+     "x": 0.6372983193277311,
+     "h": 0.7047899159663866,
+     "raio": 0.287023,
+     "inercia": 0.4,
+     "mf": {
+      "B": 10.0,
+      "C": 1.9,
+      "E": 0.97,
+      "D": 1.0
+     },
+     "sigma": 0.1,
+     "torquePorPascal": 0.00011574777158736013,
+     "pressaoMax": 8120150.157749763,
+     "tSubida": 0.25,
+     "rho": 1.2,
+     "cda": 0.579,
+     "crr": 0.015,
+     "v0": 22.22222222222222,
+     "abs": {
+      "Ts": 0.005,
+      "lambdaLim": 0.2,
+      "lambdaRe": 0.1,
+      "aRodaLim": 60,
+      "aRefMax": 13,
+      "vMin": 1.5,
+      "tauInc": 0.06,
+      "tauRel": 0.02,
+      "tauFiltro": 0.02,
+      "taxaSubida": 10000000.0,
+      "fracaoRapida": 0.7
+     },
+     "dt": 0.0001,
+     "tMax": 15.0
+    }
+   },
+   "saida": {
+    "distancia": 31.005416131157716,
+    "tempo": 3.501500000002965,
+    "travou": false,
+    "tempoTravado": 0.0,
+    "desacMedia": 6.3464864264467815,
+    "ciclosAbs": 55
+   }
+  },
+  {
+   "tipo": "frenagem",
+   "nome": "com ABS F=400.0 seco",
+   "entrada": {
+    "e": {
+     "g": 9.80665,
+     "massa": 238.0,
+     "L": 1.363,
+     "x": 0.6372983193277311,
+     "h": 0.7047899159663866,
+     "raio": 0.287023,
+     "inercia": 0.4,
+     "mf": {
+      "B": 10.0,
+      "C": 1.9,
+      "E": 0.97,
+      "D": 1.0
+     },
+     "sigma": 0.1,
+     "torquePorPascal": 0.00011574777158736013,
+     "pressaoMax": 12992240.25239962,
+     "tSubida": 0.25,
+     "rho": 1.2,
+     "cda": 0.579,
+     "crr": 0.015,
+     "v0": 22.22222222222222,
+     "abs": {
+      "Ts": 0.005,
+      "lambdaLim": 0.2,
+      "lambdaRe": 0.1,
+      "aRodaLim": 60,
+      "aRefMax": 13,
+      "vMin": 1.5,
+      "tauInc": 0.06,
+      "tauRel": 0.02,
+      "tauFiltro": 0.02,
+      "taxaSubida": 10000000.0,
+      "fracaoRapida": 0.7
+     },
+     "dt": 0.0001,
+     "tMax": 15.0
+    }
+   },
+   "saida": {
+    "distancia": 29.499035072164073,
+    "tempo": 3.263700000002463,
+    "travou": true,
+    "tempoTravado": 0.03039999999999987,
+    "desacMedia": 6.808904685542621,
+    "ciclosAbs": 49
+   }
+  },
+  {
+   "tipo": "frenagem",
+   "nome": "com ABS F=250.0 molhado",
+   "entrada": {
+    "e": {
+     "g": 9.80665,
+     "massa": 238.0,
+     "L": 1.363,
+     "x": 0.6372983193277311,
+     "h": 0.7047899159663866,
+     "raio": 0.287023,
+     "inercia": 0.4,
+     "mf": {
+      "B": 10.0,
+      "C": 1.9,
+      "E": 0.97,
+      "D": 0.6
+     },
+     "sigma": 0.1,
+     "torquePorPascal": 0.00011574777158736013,
+     "pressaoMax": 8120150.157749763,
+     "tSubida": 0.25,
+     "rho": 1.2,
+     "cda": 0.579,
+     "crr": 0.015,
+     "v0": 22.22222222222222,
+     "abs": {
+      "Ts": 0.005,
+      "lambdaLim": 0.2,
+      "lambdaRe": 0.1,
+      "aRodaLim": 60,
+      "aRefMax": 13,
+      "vMin": 1.5,
+      "tauInc": 0.06,
+      "tauRel": 0.02,
+      "tauFiltro": 0.02,
+      "taxaSubida": 10000000.0,
+      "fracaoRapida": 0.7
+     },
+     "dt": 0.0001,
+     "tMax": 15.0
+    }
+   },
+   "saida": {
+    "distancia": 58.3110535086267,
+    "tempo": 5.93369999999951,
+    "travou": true,
+    "tempoTravado": 0.05900000000000066,
+    "desacMedia": 3.7450869141048684,
+    "ciclosAbs": 76
+   }
+  }
+ ]
+}
