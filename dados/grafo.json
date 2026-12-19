@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS (F5). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS e o trem de força, do pistão ao pneu traseiro (F5). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -8,7 +8,8 @@
         "E002",
         "E006",
         "E007"
-      ]
+      ],
+      "pagina": "F5"
     },
     {
       "id": "sis.roda_d",
@@ -16,19 +17,49 @@
       "experimentos": [
         "E003",
         "E006"
-      ]
+      ],
+      "pagina": "F5"
     },
     {
       "id": "sis.direcao",
       "nome": "Garfo e direção (contexto)",
       "experimentos": [
         "E008"
-      ]
+      ],
+      "pagina": "F5"
     },
     {
       "id": "sis.quadro",
       "nome": "Quadro e tanque (contexto)",
-      "experimentos": []
+      "experimentos": [],
+      "pagina": "F5"
+    },
+    {
+      "id": "sis.motor",
+      "nome": "Motor: pistão, biela e virabrequim",
+      "experimentos": [
+        "E004",
+        "E005"
+      ],
+      "pagina": "F5-TREM"
+    },
+    {
+      "id": "sis.transmissao",
+      "nome": "Transmissão: primária, embreagem, câmbio e corrente",
+      "experimentos": [
+        "E004",
+        "E005"
+      ],
+      "pagina": "F5-TREM"
+    },
+    {
+      "id": "sis.roda_t",
+      "nome": "Roda traseira e balança",
+      "experimentos": [
+        "E001",
+        "E005"
+      ],
+      "pagina": "F5-TREM"
     }
   ],
   "pecas": [
@@ -284,6 +315,186 @@
       "nivel": "L0",
       "fatos": [],
       "funcao": "Contexto: a unidade ABS fica abaixo do tanque."
+    },
+    {
+      "id": "motor.pistao",
+      "nome": "Pistão (Ø72 mm)",
+      "sistema": "sis.motor",
+      "nivel": "L2",
+      "fatos": [
+        "motor.diametro"
+      ],
+      "funcao": "Recebe a pressão da combustão: força = pressão × área (40,7 cm²). Sobe e desce 49 mm."
+    },
+    {
+      "id": "motor.biela",
+      "nome": "Biela",
+      "sistema": "sis.motor",
+      "nivel": "L2",
+      "fatos": [
+        "motor.biela"
+      ],
+      "funcao": "Liga o pistão ao moente do virabrequim; inclinada, transforma o vai e vem em giro (E004)."
+    },
+    {
+      "id": "motor.virabrequim",
+      "nome": "Virabrequim (manivela de 24,5 mm)",
+      "sistema": "sis.motor",
+      "nivel": "L2",
+      "fatos": [
+        "motor.curso",
+        "motor.inercia_girante"
+      ],
+      "funcao": "Gira com o torque da biela; o braço efetivo muda com o ângulo e é máximo perto de 77° depois do PMS (E004)."
+    },
+    {
+      "id": "motor.cilindro",
+      "nome": "Cilindro e cabeçote (contexto)",
+      "sistema": "sis.motor",
+      "nivel": "L0",
+      "fatos": [
+        "motor.diametro",
+        "motor.inclinacao_cilindro"
+      ],
+      "funcao": "Guia o pistão; inclinado para a frente. 3 velas, 4 válvulas, refrigeração líquida."
+    },
+    {
+      "id": "motor.carcaca",
+      "nome": "Carcaça do motor (contexto)",
+      "sistema": "sis.motor",
+      "nivel": "L0",
+      "fatos": [],
+      "funcao": "Segura os rolamentos do virabrequim e dos dois eixos do câmbio; guarda o óleo (1,4 L)."
+    },
+    {
+      "id": "trans.primaria_motora",
+      "nome": "Engrenagem primária do virabrequim (22 dentes)",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.z_primaria_motora",
+        "trans.primaria"
+      ],
+      "funcao": "Primeira redução: 72/22 = 3,27. O virabrequim gira 3,27 voltas para cada volta da embreagem."
+    },
+    {
+      "id": "embreagem.cesta",
+      "nome": "Cesta da embreagem com a engrenagem primária movida (72 dentes)",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.z_primaria_movida",
+        "trans.distancia_primaria"
+      ],
+      "funcao": "Gira solta no eixo de entrada, levada pela primária; os discos de fricção giram com ela."
+    },
+    {
+      "id": "embreagem.discos",
+      "nome": "Pacote de discos (fricção e separadores) e cubo",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "embreagem.espessura_disco"
+      ],
+      "funcao": "Com a manete solta, as molas apertam os discos e a cesta arrasta o cubo e o eixo de entrada. Puxando a manete, os discos se separam e o motor fica livre. Embreagem deslizante (slipper) na versão UG2."
+    },
+    {
+      "id": "cambio.eixo_entrada",
+      "nome": "Eixo de entrada do câmbio com 6 engrenagens",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.marcha1_z_entrada",
+        "trans.marcha2_z_entrada",
+        "trans.marcha3_z_entrada",
+        "trans.marcha4_z_entrada",
+        "trans.marcha5_z_entrada",
+        "trans.marcha6_z_entrada",
+        "trans.distancia_eixos_cambio"
+      ],
+      "funcao": "Recebe o giro da embreagem. As 6 engrenagens estão sempre engrenadas com as do outro eixo (engrenamento constante); a marcha escolhida é a que fica travada no eixo."
+    },
+    {
+      "id": "cambio.eixo_saida",
+      "nome": "Eixo de saída do câmbio com 6 engrenagens",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.marcha1_z_saida",
+        "trans.marcha2_z_saida",
+        "trans.marcha3_z_saida",
+        "trans.marcha4_z_saida",
+        "trans.marcha5_z_saida",
+        "trans.marcha6_z_saida"
+      ],
+      "funcao": "Recebe o giro do par engatado (1ª: 34/12 = 2,83 a 6ª: 22/24 = 0,92) e leva o pinhão na ponta."
+    },
+    {
+      "id": "trans.pinhao",
+      "nome": "Pinhão (14 dentes)",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.z_pinhao",
+        "corrente.passo"
+      ],
+      "funcao": "Puxa a corrente. Força na corrente = torque do eixo de saída ÷ raio primitivo do pinhão."
+    },
+    {
+      "id": "trans.corrente",
+      "nome": "Corrente 520 com retentores (O-ring)",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "corrente.passo",
+        "corrente.elos",
+        "corrente.folga"
+      ],
+      "funcao": "Leva a força do pinhão à coroa pelo trecho de cima (o de baixo vai frouxo, com a folga de 15–25 mm)."
+    },
+    {
+      "id": "trans.coroa",
+      "nome": "Coroa (40 dentes)",
+      "sistema": "sis.transmissao",
+      "nivel": "L2",
+      "fatos": [
+        "trans.z_coroa",
+        "trans.final",
+        "trans.distancia_pinhao_coroa"
+      ],
+      "funcao": "Recebe a força da corrente; torque na roda = força × raio da coroa, 40/14 = 2,86 vezes o do pinhão."
+    },
+    {
+      "id": "roda.t",
+      "nome": "Roda traseira (aro de liga de 10 raios + pneu)",
+      "sistema": "sis.roda_t",
+      "nivel": "L1",
+      "fatos": [
+        "pneu.t.raio",
+        "roda.t.massa",
+        "roda.t.inercia_giro"
+      ],
+      "funcao": "Transforma o torque em força no solo: F = T / raio de rolamento."
+    },
+    {
+      "id": "roda.t.eixo",
+      "nome": "Eixo traseiro e esticadores",
+      "sistema": "sis.roda_t",
+      "nivel": "L1",
+      "fatos": [
+        "roda.t.torque_eixo"
+      ],
+      "funcao": "Prende a roda na balança; os esticadores empurram o eixo para trás para ajustar a folga da corrente."
+    },
+    {
+      "id": "quadro.balanca",
+      "nome": "Balança (contexto)",
+      "sistema": "sis.roda_t",
+      "nivel": "L0",
+      "fatos": [
+        "trans.angulo_balanca"
+      ],
+      "funcao": "Braço que liga o eixo traseiro ao quadro e oscila com o monoamortecedor; o pivô fica perto do pinhão para a corrente variar pouco."
     }
   ],
   "conexoes": [
@@ -524,6 +735,160 @@
       "para": "garfo.tubos",
       "tipo": "fixacao",
       "descricao": "Semiguidões presos aos tubos do garfo."
+    },
+    {
+      "id": "c.combustao_pistao",
+      "de": "externo.combustao",
+      "para": "motor.pistao",
+      "tipo": "forca",
+      "descricao": "A pressão do gás queimado empurra o pistão (pico logo depois do PMS)."
+    },
+    {
+      "id": "c.pistao_biela",
+      "de": "motor.pistao",
+      "para": "motor.biela",
+      "tipo": "forca",
+      "descricao": "Pino do pistão: a força desce pela biela."
+    },
+    {
+      "id": "c.biela_virabrequim",
+      "de": "motor.biela",
+      "para": "motor.virabrequim",
+      "tipo": "forca",
+      "descricao": "Moente: a força da biela vira torque com o braço r·sen θ·(1 + r cos θ / √(l² − r² sen² θ))."
+    },
+    {
+      "id": "c.pistao_cilindro",
+      "de": "motor.pistao",
+      "para": "motor.cilindro",
+      "tipo": "fixacao",
+      "descricao": "O pistão desliza no cilindro; a inclinação da biela empurra o pistão contra a parede (força lateral, E004)."
+    },
+    {
+      "id": "c.cilindro_carcaca",
+      "de": "motor.cilindro",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "Cilindro preso à carcaça."
+    },
+    {
+      "id": "c.virabrequim_carcaca",
+      "de": "motor.virabrequim",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "Rolamentos do virabrequim."
+    },
+    {
+      "id": "c.virabrequim_primaria",
+      "de": "motor.virabrequim",
+      "para": "trans.primaria_motora",
+      "tipo": "torque",
+      "descricao": "Engrenagem chavetada no virabrequim (porca 59 N·m)."
+    },
+    {
+      "id": "c.primaria",
+      "de": "trans.primaria_motora",
+      "para": "embreagem.cesta",
+      "tipo": "torque",
+      "descricao": "Engrenamento 22 → 72: o torque multiplica por 3,27 e a rotação divide."
+    },
+    {
+      "id": "c.cesta_discos",
+      "de": "embreagem.cesta",
+      "para": "embreagem.discos",
+      "tipo": "torque",
+      "descricao": "Os discos de fricção encaixam nas ranhuras da cesta."
+    },
+    {
+      "id": "c.discos_eixo",
+      "de": "embreagem.discos",
+      "para": "cambio.eixo_entrada",
+      "tipo": "torque",
+      "descricao": "Cubo da embreagem estriado no eixo de entrada; só transmite com os discos apertados."
+    },
+    {
+      "id": "c.cambio",
+      "de": "cambio.eixo_entrada",
+      "para": "cambio.eixo_saida",
+      "tipo": "torque",
+      "descricao": "O par da marcha engatada transmite: 1ª 34/12 … 6ª 22/24."
+    },
+    {
+      "id": "c.eixos_carcaca",
+      "de": "cambio.eixo_entrada",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "Rolamentos dos eixos do câmbio na carcaça."
+    },
+    {
+      "id": "c.eixo_saida_carcaca",
+      "de": "cambio.eixo_saida",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "Rolamentos do eixo de saída."
+    },
+    {
+      "id": "c.saida_pinhao",
+      "de": "cambio.eixo_saida",
+      "para": "trans.pinhao",
+      "tipo": "torque",
+      "descricao": "Pinhão estriado na ponta do eixo de saída (parafusos 11 N·m)."
+    },
+    {
+      "id": "c.pinhao_corrente",
+      "de": "trans.pinhao",
+      "para": "trans.corrente",
+      "tipo": "forca",
+      "descricao": "Os dentes puxam os roletes: força = torque / raio primitivo."
+    },
+    {
+      "id": "c.corrente_coroa",
+      "de": "trans.corrente",
+      "para": "trans.coroa",
+      "tipo": "forca",
+      "descricao": "O trecho de cima, esticado, puxa a coroa."
+    },
+    {
+      "id": "c.coroa_roda",
+      "de": "trans.coroa",
+      "para": "roda.t",
+      "tipo": "torque",
+      "descricao": "Coroa presa ao cubo (prisioneiros 34 N·m)."
+    },
+    {
+      "id": "c.roda_t_solo",
+      "de": "roda.t",
+      "para": "externo.solo",
+      "tipo": "forca",
+      "descricao": "Força de tração no solo = torque / raio de rolamento (limitada pelo pneu e pelo empinar, E005)."
+    },
+    {
+      "id": "c.roda_t_eixo",
+      "de": "roda.t",
+      "para": "roda.t.eixo",
+      "tipo": "fixacao",
+      "descricao": "Rolamentos do cubo no eixo."
+    },
+    {
+      "id": "c.eixo_balanca",
+      "de": "roda.t.eixo",
+      "para": "quadro.balanca",
+      "tipo": "fixacao",
+      "descricao": "Eixo nas fendas da balança, posicionado pelos esticadores; porca 10 kgf·m."
+    },
+    {
+      "id": "c.balanca_carcaca",
+      "de": "quadro.balanca",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "Pivô da balança no quadro, logo atrás do pinhão (contexto)."
+    },
+    {
+      "id": "c.carcaca_quadro",
+      "de": "motor.carcaca",
+      "para": "quadro.tanque",
+      "tipo": "fixacao",
+      "descricao": "Motor preso ao quadro perimetral (3 pontos)."
     }
   ],
   "procedimentos": [
@@ -675,6 +1040,108 @@
         "Trava-rosca não permanente nos parafusos da pinça; apertar a 2,2–2,8 kgf·m.",
         "Trocar as arruelas de cobre do banjo se ele foi retirado; sangrar o freio (DOT 4).",
         "Conferir o nível do fluido, o freio firme e se não há vazamento."
+      ]
+    },
+    {
+      "id": "proc.folga_corrente",
+      "nome": "Ajustar a folga da corrente",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-29 e 2-30 (Drive Chain Slack Inspection/Adjustment); manual BR p. 57",
+      "passos": [
+        {
+          "id": "pf1",
+          "texto": "Com a moto no descanso lateral, girar a roda e achar o ponto em que a corrente fica mais esticada; medir a folga no meio do trecho de baixo (padrão 15–25 mm).",
+          "pecas": [
+            "trans.corrente"
+          ],
+          "movimento": {
+            "direcao": "tras",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pf2",
+          "texto": "Soltar a porca do eixo traseiro.",
+          "pecas": [
+            "roda.t.eixo"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.03
+          }
+        },
+        {
+          "id": "pf3",
+          "texto": "Girar os dois esticadores igualmente até a folga certa (o eixo anda para trás).",
+          "pecas": [
+            "roda.t",
+            "roda.t.eixo",
+            "trans.coroa"
+          ],
+          "movimento": {
+            "direcao": "tras",
+            "distancia": 0.012
+          }
+        },
+        {
+          "id": "pf4",
+          "texto": "Conferir que a marca do esticador está na mesma posição dos dois lados (roda alinhada).",
+          "pecas": [
+            "quadro.balanca"
+          ],
+          "movimento": {
+            "direcao": "tras",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pf5",
+          "texto": "Porca nova no eixo e apertar a 10 kgf·m (98 N·m).",
+          "pecas": [
+            "roda.t.eixo"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": -0.03
+          }
+        },
+        {
+          "id": "pf6",
+          "texto": "Girar a roda e medir de novo no ponto mais esticado; reajustar se precisar.",
+          "pecas": [
+            "trans.corrente"
+          ],
+          "movimento": {
+            "direcao": "tras",
+            "distancia": 0.0
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pf1",
+          "pf2"
+        ],
+        [
+          "pf2",
+          "pf3"
+        ],
+        [
+          "pf3",
+          "pf4"
+        ],
+        [
+          "pf4",
+          "pf5"
+        ],
+        [
+          "pf5",
+          "pf6"
+        ]
+      ],
+      "montagem": [
+        "Roda desalinhada gasta a corrente e as engrenagens e deixa a moto instável (aviso do manual).",
+        "Corrente nova pede pinhão e coroa novos.",
+        "Desgaste: 19 elos esticados com 10 kg medem 301,6–302,1 mm; trocar a partir de 307 mm."
       ]
     }
   ]

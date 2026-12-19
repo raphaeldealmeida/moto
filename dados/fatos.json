@@ -1536,6 +1536,495 @@
         "local": "Valor típico; não encontrado"
       },
       "variante": "BR 2026"
+    },
+    {
+      "id": "trans.z_primaria_motora",
+      "nome": "Dentes da engrenagem primária do virabrequim",
+      "valor": 22,
+      "unidade": "1",
+      "faixa": [
+        22,
+        22
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train: Primary Reduction Ratio 3.273 (72/22)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.z_primaria_movida",
+      "nome": "Dentes da engrenagem primária da embreagem",
+      "valor": 72,
+      "unidade": "1",
+      "faixa": [
+        72,
+        72
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train: Primary Reduction Ratio 3.273 (72/22)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha1_z_entrada",
+      "nome": "Dentes da engrenagem da 1ª no eixo de entrada",
+      "valor": 12,
+      "unidade": "1",
+      "faixa": [
+        12,
+        12
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 1st 2.833 (34/12)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha1_z_saida",
+      "nome": "Dentes da engrenagem da 1ª no eixo de saída",
+      "valor": 34,
+      "unidade": "1",
+      "faixa": [
+        34,
+        34
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (34/12)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha2_z_entrada",
+      "nome": "Dentes da engrenagem da 2ª no eixo de entrada",
+      "valor": 15,
+      "unidade": "1",
+      "faixa": [
+        15,
+        15
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 2nd 2.067 (31/15)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha2_z_saida",
+      "nome": "Dentes da engrenagem da 2ª no eixo de saída",
+      "valor": 31,
+      "unidade": "1",
+      "faixa": [
+        31,
+        31
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (31/15)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha3_z_entrada",
+      "nome": "Dentes da engrenagem da 3ª no eixo de entrada",
+      "valor": 18,
+      "unidade": "1",
+      "faixa": [
+        18,
+        18
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 3rd 1.556 (28/18)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha3_z_saida",
+      "nome": "Dentes da engrenagem da 3ª no eixo de saída",
+      "valor": 28,
+      "unidade": "1",
+      "faixa": [
+        28,
+        28
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (28/18)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha4_z_entrada",
+      "nome": "Dentes da engrenagem da 4ª no eixo de entrada",
+      "valor": 21,
+      "unidade": "1",
+      "faixa": [
+        21,
+        21
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 4th 1.238 (26/21)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha4_z_saida",
+      "nome": "Dentes da engrenagem da 4ª no eixo de saída",
+      "valor": 26,
+      "unidade": "1",
+      "faixa": [
+        26,
+        26
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (26/21)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha5_z_entrada",
+      "nome": "Dentes da engrenagem da 5ª no eixo de entrada",
+      "valor": 22,
+      "unidade": "1",
+      "faixa": [
+        22,
+        22
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 5th 1.045 (23/22)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha5_z_saida",
+      "nome": "Dentes da engrenagem da 5ª no eixo de saída",
+      "valor": 23,
+      "unidade": "1",
+      "faixa": [
+        23,
+        23
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (23/22)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha6_z_entrada",
+      "nome": "Dentes da engrenagem da 6ª no eixo de entrada",
+      "valor": 24,
+      "unidade": "1",
+      "faixa": [
+        24,
+        24
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios: 6th 0.917 (22/24)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.marcha6_z_saida",
+      "nome": "Dentes da engrenagem da 6ª no eixo de saída",
+      "valor": 22,
+      "unidade": "1",
+      "faixa": [
+        22,
+        22
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train, Gear Ratios (22/24)"
+      },
+      "variante": "carburada e FI"
+    },
+    {
+      "id": "trans.z_pinhao",
+      "nome": "Dentes do pinhão",
+      "valor": 14,
+      "unidade": "1",
+      "faixa": [
+        14,
+        15
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificações técnicas, p. 22: relação final 40/14"
+      },
+      "variante": "LatAm FI",
+      "nota": "Training Note: 15 dentes (39/15)."
+    },
+    {
+      "id": "trans.z_coroa",
+      "nome": "Dentes da coroa",
+      "valor": 40,
+      "unidade": "1",
+      "faixa": [
+        39,
+        40
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificações técnicas, p. 22: relação final 40/14"
+      },
+      "variante": "LatAm FI",
+      "nota": "Manual Kawasaki (carburada): 39."
+    },
+    {
+      "id": "corrente.passo",
+      "nome": "Passo da corrente (série 520, 5/8 pol)",
+      "valor": 0.015875,
+      "unidade": "m",
+      "faixa": [
+        0.015875,
+        0.015875
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Final Drive: Standard Chain 520 series; 19 elos = 301,6–302,1 mm"
+      },
+      "variante": "carburada"
+    },
+    {
+      "id": "corrente.elos",
+      "nome": "Número de elos da corrente",
+      "valor": 108,
+      "unidade": "1",
+      "faixa": [
+        106,
+        110
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Specifications, Final Drive: Standard Chain, Link 108 links"
+      },
+      "variante": "carburada (39/14)",
+      "nota": "Com 40 dentes na coroa a mesma corrente fica ~0,5 elo mais justa; a versão FI pode usar outro número de elos."
+    },
+    {
+      "id": "corrente.folga",
+      "nome": "Folga da corrente no meio do trecho de baixo (padrão)",
+      "valor": 0.02,
+      "unidade": "m",
+      "faixa": [
+        0.015,
+        0.025
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Manual BR p. 57: 15–25 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "roda.t.torque_eixo",
+      "nome": "Torque da porca do eixo traseiro",
+      "valor": 98.1,
+      "unidade": "N·m",
+      "faixa": [
+        88.3,
+        108.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Manual BR p. 57: 10 kgf·m; Anexo C: 8–10 kgf·m; manual Kawasaki: 108 N·m"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "embreagem.espessura_disco",
+      "nome": "Espessura do disco de fricção da embreagem",
+      "valor": 0.003,
+      "unidade": "m",
+      "faixa": [
+        0.00272,
+        0.00308
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Clutch, Specifications: Friction Plate Thickness 2,92–3,08 mm, limite 2,72 mm"
+      },
+      "variante": "carburada"
+    },
+    {
+      "id": "trans.distancia_eixos_cambio",
+      "nome": "Distância entre o eixo de entrada e o de saída do câmbio",
+      "valor": 0.062,
+      "unidade": "m",
+      "faixa": [
+        0.055,
+        0.075
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Somas de dentes 45 a 47 com módulo de ~2,7 mm, típico de câmbio de 200 cm³"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "trans.distancia_primaria",
+      "nome": "Distância entre o virabrequim e o eixo de entrada (primária)",
+      "valor": 0.085,
+      "unidade": "m",
+      "faixa": [
+        0.075,
+        0.095
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "94 dentes na primária com módulo de ~1,8 mm"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "motor.inclinacao_cilindro",
+      "nome": "Inclinação do cilindro para a frente, a partir da vertical",
+      "valor": 0.35,
+      "unidade": "rad",
+      "faixa": [
+        0.2,
+        0.6
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Fotos laterais da NS200: cilindro inclinado para a frente"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "trans.angulo_balanca",
+      "nome": "Ângulo da linha eixo traseiro → pinhão, acima da horizontal",
+      "valor": 0.06,
+      "unidade": "rad",
+      "faixa": [
+        0.0,
+        0.15
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Fotos laterais: pinhão pouco acima do eixo traseiro"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "trans.lado_corrente",
+      "nome": "Lado da corrente (+1 = esquerdo, −1 = direito)",
+      "valor": 1,
+      "unidade": "1",
+      "faixa": [
+        -1,
+        1
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Fotos da NS200: corrente do lado esquerdo, como na maioria das motos; a conferir"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "trans.distancia_pinhao_coroa",
+      "nome": "Distância entre os centros do pinhão e da coroa",
+      "valor": 0.6438,
+      "unidade": "m",
+      "faixa": [
+        0.62,
+        0.67
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Calculado da corrente de 108 elos de 15,875 mm com 14/39 dentes: L = 2C/p + (z1+z2)/2 + p(z2−z1)²/(4π²C) → C = 643.8 mm"
+      },
+      "variante": "carburada"
     }
   ]
 }

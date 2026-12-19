@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
 import { grafo, liberados, ordemTopologica, problemasDoGrafo, type Grafo } from '../src/pecas/grafo';
 import { geometriaFreioD, referencias, norma, sub, type Forma, type Geometria, type V3 } from '../src/pecas/freio-d';
+import { bielaEm, comprimentoTrajeto, elosParaDistancia, geometriaTrem, raioCoroa, refTrem, trajetoCorrente } from '../src/pecas/trem-forca';
 
 const geos = geometriaFreioD();
 const geo = (id: string) => geos.find((g) => g.id === id)!;
@@ -24,8 +25,18 @@ describe('grafo de interfaces', () => {
     for (const m of ['sistema desconhecido', 'fato desconhecido', 'sem função', 'destino desconhecido', 'peça solta', 'ciclo']) expect(e).toContain(m);
   });
 
-  it('cada peça do grafo tem geometria, e cada geometria é uma peça do grafo', () => {
-    expect(new Set(geos.map((g) => g.id))).toEqual(new Set(grafo.pecas.map((p) => p.id)));
+  it('cada peça do grafo tem geometria (numa das páginas), e cada geometria é uma peça do grafo', () => {
+    const todas = [...geos, ...geometriaTrem()].map((g) => g.id);
+    expect(new Set(todas).size).toBe(todas.length);
+    expect(new Set(todas)).toEqual(new Set(grafo.pecas.map((p) => p.id)));
+  });
+
+  it('cada peça aparece na página 3D do seu sistema', () => {
+    const naPagina = { F5: new Set(geos.map((g) => g.id)), 'F5-TREM': new Set(geometriaTrem().map((g) => g.id)) } as Record<string, Set<string>>;
+    for (const p of grafo.pecas) {
+      const pag = grafo.sistemas.find((s) => s.id === p.sistema)!.pagina;
+      expect(naPagina[pag].has(p.id), `${p.id} em ${pag}`).toBe(true);
+    }
   });
 
   it('o caminho da força vai dos dedos ao solo passando pelo fluido', () => {
@@ -144,8 +155,89 @@ describe('geometria do freio dianteiro, a partir dos fatos', () => {
 
   it('os passos dos procedimentos movem peças que têm geometria', () => {
     for (const pr of grafo.procedimentos) for (const p of pr.passos) {
-      expect(p.movimento.distancia).toBeGreaterThanOrEqual(0);
-      for (const id of p.pecas) expect(geo(id)).toBeDefined();
+      expect(Number.isFinite(p.movimento.distancia)).toBe(true);
+      const todas = [...geos, ...geometriaTrem()];
+      for (const id of p.pecas) expect(todas.find((g) => g.id === id)).toBeDefined();
     }
+  });
+});
+
+describe('trem de força: dentes, corrente e biela, a partir dos fatos', () => {
+  const rt = refTrem();
+  const gt = geometriaTrem();
+  const gtr = (id: string) => gt.find((g) => g.id === id)!;
+  const v = (id: string) => fato(id).valor;
+
+  it('as relações oficiais batem com os dentes oficiais (até o arredondamento do manual)', () => {
+    for (let i = 1; i <= 6; i++) expect(Math.abs(v(`trans.marcha${i}_z_saida`) / v(`trans.marcha${i}_z_entrada`) - v(`trans.marcha${i}`))).toBeLessThan(1e-3);
+    expect(Math.abs(v('trans.z_primaria_movida') / v('trans.z_primaria_motora') - v('trans.primaria'))).toBeLessThan(1e-3);
+    expect(Math.abs(v('trans.z_coroa') / v('trans.z_pinhao') - v('trans.final'))).toBeLessThan(1e-3);
+  });
+
+  it('cada par do câmbio engrena: os raios primitivos somam a distância entre os eixos', () => {
+    const ent = gtr('cambio.eixo_entrada').formas.filter((f) => f.tipo === 'engrenagem');
+    const sai = gtr('cambio.eixo_saida').formas.filter((f) => f.tipo === 'engrenagem');
+    expect(ent).toHaveLength(6);
+    expect(norma(sub(rt.eixoEntrada, rt.pinhao))).toBeCloseTo(v('trans.distancia_eixos_cambio'), 12);
+    ent.forEach((a, i) => {
+      const b = sai[i];
+      if (a.tipo !== 'engrenagem' || b.tipo !== 'engrenagem') throw new Error();
+      expect(a.raio + b.raio).toBeCloseTo(v('trans.distancia_eixos_cambio'), 12);
+      expect(b.raio / a.raio).toBeCloseTo(v(`trans.marcha${i + 1}_z_saida`) / v(`trans.marcha${i + 1}_z_entrada`), 12);
+      expect(a.centro[1]).toBeCloseTo(b.centro[1], 12); // mesmo plano
+    });
+  });
+
+  it('a primária engrena: raios somam a distância virabrequim–eixo de entrada', () => {
+    const a = gtr('trans.primaria_motora').formas[0], b = gtr('embreagem.cesta').formas[0];
+    if (a.tipo !== 'engrenagem' || b.tipo !== 'engrenagem') throw new Error();
+    expect(a.raio + b.raio).toBeCloseTo(norma(sub(rt.virabrequim, rt.eixoEntrada)), 12);
+    expect(a.dentes).toBe(22); expect(b.dentes).toBe(72);
+  });
+
+  it('pinhão e coroa: raio primitivo da corrente 520 e os dois no mesmo plano (roda alinhada)', () => {
+    expect(rt.rPinhao).toBeCloseTo(raioCoroa(0.015875, 14), 12);
+    expect(rt.rPinhao * 1000).toBeCloseTo(35.67, 1);
+    const p = gtr('trans.pinhao').formas[0], c = gtr('trans.coroa').formas[0];
+    if (p.tipo !== 'engrenagem' || c.tipo !== 'engrenagem') throw new Error();
+    expect(p.centro[1]).toBeCloseTo(c.centro[1], 12);
+    expect(norma(sub([p.centro[0], 0, p.centro[2]], [c.centro[0], 0, c.centro[2]]))).toBeCloseTo(v('trans.distancia_pinhao_coroa'), 12);
+  });
+
+  it('a distância pinhão–coroa calculada devolve os 108 elos oficiais com 14/39', () => {
+    expect(elosParaDistancia(v('trans.distancia_pinhao_coroa'), v('corrente.passo'), 14, 39)).toBeCloseTo(v('corrente.elos'), 1);
+  });
+
+  it('achado: com a coroa de 40 dentes, a mesma corrente fica ~0,5 elo curta', () => {
+    const n = elosParaDistancia(v('trans.distancia_pinhao_coroa'), v('corrente.passo'), 14, 40);
+    expect(n - v('corrente.elos')).toBeGreaterThan(0.4);
+    expect(n - v('corrente.elos')).toBeLessThan(0.7);
+  });
+
+  it('o trajeto desenhado da corrente tem o comprimento da fórmula (± 0,15 elo)', () => {
+    const L = comprimentoTrajeto(trajetoCorrente(rt)) / v('corrente.passo');
+    expect(Math.abs(L - elosParaDistancia(v('trans.distancia_pinhao_coroa'), v('corrente.passo'), v('trans.z_pinhao'), v('trans.z_coroa')))).toBeLessThan(0.15);
+  });
+
+  it('biela de comprimento constante e curso de 49 mm em qualquer ângulo', () => {
+    for (const th of [0, 0.7, 1.35, 2, Math.PI, 4.4]) {
+      const b = bielaEm(rt, th);
+      expect(norma(sub(b.pino, b.moente))).toBeCloseTo(v('motor.biela'), 12);
+    }
+    expect(bielaEm(rt, 0).s - bielaEm(rt, Math.PI).s).toBeCloseTo(v('motor.curso'), 12);
+  });
+
+  it('o pistão cabe no cilindro e o cilindro aponta para a frente e para cima', () => {
+    expect(rt.cilindro[0]).toBeGreaterThan(0);
+    expect(rt.cilindro[2]).toBeGreaterThan(0);
+    const p = gtr('motor.pistao').formas[0];
+    if (p.tipo !== 'cilindro') throw new Error();
+    expect(2 * p.raio).toBeCloseTo(v('motor.diametro'), 12);
+  });
+
+  it('embreagem do lado oposto à corrente', () => {
+    const cesta = gtr('embreagem.cesta').formas[0];
+    if (cesta.tipo !== 'engrenagem') throw new Error();
+    expect(Math.sign(cesta.centro[1])).toBe(-Math.sign(rt.yCorrente));
   });
 });

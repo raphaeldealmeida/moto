@@ -5,55 +5,10 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { fato } from '../fatos';
 import { cadeiaFreio } from '../modelos/freio';
 import { entradaCadeia } from '../parametros';
-import { geometriaFreioD, referencias, esc, soma, type Forma, type Geometria, type V3 } from '../pecas/freio-d';
-import { grafo, peca, liberados, type Procedimento } from '../pecas/grafo';
+import { geometriaFreioD, referencias, esc, soma, type Geometria, type V3 } from '../pecas/freio-d';
+import { grafo, peca } from '../pecas/grafo';
 import { h, num } from './comum';
-
-/** ISO 8855 (x frente, y esquerda, z cima) → Three.js (x direita, y cima, z para a câmera). */
-const v3 = (p: V3) => new THREE.Vector3(-p[1], p[2], -p[0]);
-
-function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
-  let geo: THREE.BufferGeometry;
-  const m = new THREE.Mesh();
-  const alinhar = (de: THREE.Vector3, eixo: V3) => m.quaternion.setFromUnitVectors(de, v3(eixo).normalize());
-  switch (f.tipo) {
-    case 'cilindro':
-      geo = new THREE.CylinderGeometry(f.raio, f.raio, f.comprimento, 28);
-      alinhar(new THREE.Vector3(0, 1, 0), f.eixo); m.position.copy(v3(f.centro)); break;
-    case 'toro':
-      geo = new THREE.TorusGeometry(f.raio, f.secao, 14, 72);
-      alinhar(new THREE.Vector3(0, 0, 1), f.eixo); m.position.copy(v3(f.centro)); break;
-    case 'anel': {
-      const s = new THREE.Shape();
-      s.absarc(0, 0, f.raioExt, 0, Math.PI * 2, false);
-      const furo = new THREE.Path(); furo.absarc(0, 0, f.raioInt, 0, Math.PI * 2, true); s.holes.push(furo);
-      const n = f.furos ?? 0;
-      const rMeio = (f.raioExt + f.raioInt) / 2;
-      const rFuro = Math.min((f.raioExt - f.raioInt) * 0.22, (Math.PI * rMeio) / Math.max(n, 1) * 0.45);
-      for (let i = 0; i < n; i++) {
-        const a = (i * 2 * Math.PI) / n;
-        const p = new THREE.Path(); p.absarc(rMeio * Math.cos(a), rMeio * Math.sin(a), rFuro, 0, Math.PI * 2, true); s.holes.push(p);
-      }
-      geo = new THREE.ExtrudeGeometry(s, { depth: f.espessura, bevelEnabled: false, curveSegments: 48 });
-      geo.translate(0, 0, -f.espessura / 2);
-      alinhar(new THREE.Vector3(0, 0, 1), f.eixo); m.position.copy(v3(f.centro)); break;
-    }
-    case 'caixa': {
-      geo = new THREE.BoxGeometry(...f.dims);
-      const ex = v3(f.ex).normalize(), ey = v3([0, 1, 0]), ez = new THREE.Vector3().crossVectors(ex, ey);
-      m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ex, ey, ez));
-      m.position.copy(v3(f.centro)); break;
-    }
-    case 'tubo': {
-      const curva = new THREE.CatmullRomCurve3(f.pontos.map(v3), false, 'centripetal');
-      geo = new THREE.TubeGeometry(curva, 120, f.raio, 10, false);
-      m.userData.curva = curva; break;
-    }
-  }
-  m.geometry = geo;
-  m.material = mat;
-  return m;
-}
+import { malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
 
 const PERGUNTAS = [
   'Por que a pinça tem pistões de um lado só e mesmo assim aperta as duas faces do disco?',
@@ -146,7 +101,7 @@ export function montarF5Freio(el: HTMLElement) {
   ctl.zoomToCursor = true;
 
   // ---------- Controles ----------
-  const estado = { forca: 100, abs: false, explosao: 0, corte: false, isolar: 'tudo', nomes: true, selecionada: 'freio.d.pinca', procedimento: '' as string, feitos: new Set<string>() };
+  const estado = { forca: 100, abs: false, explosao: 0, corte: false, isolar: 'tudo', nomes: true, selecionada: 'freio.d.pinca' };
   const form = h('form', { class: 'controles' });
   const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void) => {
     const lab = h('label'); const out = h('output');
@@ -171,7 +126,7 @@ export function montarF5Freio(el: HTMLElement) {
   marca('Nomes das peças', true, (x) => { estado.nomes = x; });
   const sel = document.createElement('select');
   sel.innerHTML = '<option value="tudo">Mostrar tudo</option>'
-    + grafo.sistemas.map((s) => `<option value="${s.id}">Isolar: ${s.nome}</option>`).join('')
+    + grafo.sistemas.filter((s) => s.pagina === 'F5').map((s) => `<option value="${s.id}">Isolar: ${s.nome}</option>`).join('')
     + '<option value="hidraulico">Isolar: só o caminho do fluido</option><option value="abs">Isolar: só o ABS (sensor, roda fônica, unidade)</option>';
   sel.addEventListener('change', () => { estado.isolar = sel.value; aplicarVisual(); });
   const VISTAS: Record<string, () => [V3, V3]> = {
@@ -276,53 +231,8 @@ export function montarF5Freio(el: HTMLElement) {
     }
   }
 
-  // Ficha da peça selecionada, toda tirada do grafo e da base de fatos.
-  function mostrarFicha() {
-    const p = peca(estado.selecionada);
-    const sis = grafo.sistemas.find((s) => s.id === p.sistema)!;
-    const con = grafo.conexoes.filter((c) => c.de === p.id || c.para === p.id);
-    const nomeDe = (id: string) => (id.startsWith('externo.') ? (id === 'externo.piloto' ? 'piloto' : 'solo') : peca(id).nome);
-    const TIPO: Record<string, string> = { forca: 'força', fluido: 'fluido', sinal: 'sinal', torque: 'torque', fixacao: 'fixação' };
-    const v = valorDaPeca(p.id);
-    ficha.innerHTML = `<h3>${p.nome}</h3><p>${p.funcao}</p>`
-      + (v ? `<p class="agora"><strong>Agora:</strong> ${v}</p>` : '')
-      + `<p class="meta">Sistema: ${sis.nome}${sis.experimentos.length ? ` · experimentos ${sis.experimentos.map((x) => `<a href="#${x}">${x}</a>`).join(', ')}` : ''} · nível ${p.nivel}${p.codigo ? ` · peça ${p.codigo}` : ''}</p>`
-      + (p.fatos.length ? `<table><tbody>${p.fatos.map((id) => { const f = fato(id); return `<tr><td>${f.nome}</td><td>${num(f.valor, Number.isInteger(f.valor) ? 0 : f.unidade === 'm' ? 4 : 2)} ${f.unidade === '1' ? '' : f.unidade}</td><td><span class="selo ${f.status}">${f.status}</span></td></tr>`; }).join('')}</tbody></table>` : '')
-      + `<ul class="conexoes">${con.map((c) => { const outro = c.de === p.id ? c.para : c.de; const seta = c.de === p.id ? '→' : '←'; return `<li><span class="tipo ${c.tipo}">${TIPO[c.tipo]}</span> ${seta} ${outro.startsWith('externo.') ? nomeDe(outro) : `<a href="#F5" data-peca="${outro}">${nomeDe(outro)}</a>`}: ${c.descricao}</li>`; }).join('')}</ul>`;
-    ficha.querySelectorAll<HTMLAnchorElement>('a[data-peca]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); selecionar(a.dataset.peca!); }));
-  }
+  function mostrarFicha() { ficharPeca(ficha, estado.selecionada, valorDaPeca(estado.selecionada), selecionar); }
   function selecionar(id: string) { estado.selecionada = id; aplicarVisual(); mostrarFicha(); }
-
-  // Procedimento com precedência (o grafo diz o que libera o quê).
-  function desenharProcedimento() {
-    const pr: Procedimento | undefined = grafo.procedimentos.find((x) => x.id === estado.procedimento);
-    const escolha = `<label><span>Procedimento do manual</span><select>${['<option value="">nenhum (moto montada)</option>', ...grafo.procedimentos.map((x) => `<option value="${x.id}" ${x.id === estado.procedimento ? 'selected' : ''}>${x.nome}</option>`)].join('')}</select></label>`;
-    if (!pr) { proc.innerHTML = escolha; ligarEscolha(); return; }
-    const livres = new Set(liberados(pr, estado.feitos));
-    proc.innerHTML = escolha + `<ol>${pr.passos.map((p) => {
-      const feito = estado.feitos.has(p.id);
-      return `<li class="${feito ? 'feito' : livres.has(p.id) ? 'livre' : 'preso'}">${p.texto} ${feito ? '✓' : livres.has(p.id) ? `<button type="button" data-passo="${p.id}">fazer</button>` : '<small>(antes: ' + pr.precedencia.filter(([, b]) => b === p.id).map(([a]) => pr.passos.findIndex((x) => x.id === a) + 1).join(', ') + ')</small>'}</li>`;
-    }).join('')}</ol>`
-      + (estado.feitos.size === pr.passos.length ? `<p><strong>Montagem:</strong></p><ul>${pr.montagem.map((m) => `<li>${m}</li>`).join('')}</ul>` : '')
-      + `<p><button type="button" data-recomecar>recomeçar</button></p><p class="fonte">Fonte: ${pr.fonte}</p>`;
-    ligarEscolha();
-    proc.querySelectorAll<HTMLButtonElement>('button[data-passo]').forEach((b) => b.addEventListener('click', () => {
-      const passo = pr.passos.find((x) => x.id === b.dataset.passo)!;
-      estado.feitos.add(passo.id);
-      const dir: V3 = passo.movimento.direcao === 'radial' ? r.c : [0, r.lado, 0];
-      for (const id of passo.pecas) itens.get(id)!.extra.add(v3(esc(dir, passo.movimento.distancia)));
-      selecionar(passo.pecas[0]);
-      desenharProcedimento();
-    }));
-    proc.querySelector('button[data-recomecar]')?.addEventListener('click', () => { estado.feitos.clear(); for (const it of itens.values()) it.extra.set(0, 0, 0); desenharProcedimento(); });
-  }
-  function ligarEscolha() {
-    proc.querySelector('select')!.addEventListener('change', (e) => {
-      estado.procedimento = (e.target as HTMLSelectElement).value;
-      estado.feitos.clear(); for (const it of itens.values()) it.extra.set(0, 0, 0);
-      desenharProcedimento();
-    });
-  }
 
   // Rótulos em HTML, projetados a cada quadro. As peças pequenas só ganham nome de perto.
   const GRANDES = new Set(['roda.d', 'garfo.tubos', 'direcao.guidao', 'abs.unidade', 'freio.d.cilindro_mestre', 'freio.d.manete', 'freio.d.mangueira_mestre_abs', 'freio.d.mangueira_abs_pinca', 'freio.d.disco', 'freio.d.pinca']);
@@ -406,6 +316,9 @@ export function montarF5Freio(el: HTMLElement) {
 
   atualizar();
   aplicarVisual();
-  desenharProcedimento();
+  procedimentos(proc, new Set(itens.keys()), (passo, desfazer) => {
+    const dir: V3 = passo.movimento.direcao === 'radial' ? r.c : passo.movimento.direcao === 'tras' ? [-1, 0, 0] : [0, r.lado, 0];
+    for (const id of passo.pecas) itens.get(id)!.extra.add(v3(esc(dir, passo.movimento.distancia * (desfazer ? -1 : 1))));
+  }, selecionar);
   requestAnimationFrame(quadro);
 }

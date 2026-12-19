@@ -36,11 +36,11 @@ Cobrado por `problemasDoGrafo` em [`lab/src/pecas/grafo.ts`](../lab/src/pecas/gr
 
 | Parte | Contrato |
 |---|---|
-| Sistema | id único; lista os experimentos que usam as peças dele (a página do experimento ganha o link para o 3D) |
+| Sistema | id único; lista os experimentos que usam as peças dele (a página do experimento ganha o link para o 3D); diz em que página 3D aparece (`F5`, `F5-TREM`) |
 | Peça (nó) | id único; sistema conhecido; nível L0, L1 ou L2; função escrita; todo fato citado existe na base; ligada a pelo menos uma conexão |
-| Conexão (aresta) | origem e destino são peças ou `externo.piloto` / `externo.solo`; tipo `forca`, `fluido`, `sinal`, `torque` ou `fixacao` |
+| Conexão (aresta) | origem e destino são peças ou `externo.piloto` / `externo.solo` / `externo.combustao`; tipo `forca`, `fluido`, `sinal`, `torque` ou `fixacao` |
 | Procedimento | fonte citada (manual e página); passos com peças conhecidas; precedência sem ciclo e respeitada pela ordem escrita |
-| Geometria | cada peça do grafo tem geometria e vice-versa; a geometria é gerada dos fatos (nada de número solto que contradiga um fato: ex., a altura da pastilha sai do disco e do raio efetivo) |
+| Geometria | cada peça do grafo tem geometria na página do seu sistema e vice-versa; engrenagens que se tocam têm raios primitivos somando a distância entre eixos e relação igual à dos dentes oficiais; a geometria é gerada dos fatos (nada de número solto que contradiga um fato: ex., a altura da pastilha sai do disco e do raio efetivo) |
 
 ## Papéis que entram depois
 

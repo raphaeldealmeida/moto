@@ -4,7 +4,7 @@ import grafoJson from '../../../dados/grafo.json';
 import { fatos } from '../fatos';
 
 export type TipoConexao = 'forca' | 'fluido' | 'sinal' | 'torque' | 'fixacao';
-export interface Sistema { id: string; nome: string; experimentos: string[] }
+export interface Sistema { id: string; nome: string; experimentos: string[]; pagina: string }
 export interface Peca {
   id: string; nome: string; sistema: string; nivel: 'L0' | 'L1' | 'L2';
   fatos: string[]; funcao: string; codigo?: string;
@@ -12,7 +12,7 @@ export interface Peca {
 export interface Conexao { id: string; de: string; para: string; tipo: TipoConexao; descricao: string }
 export interface Passo {
   id: string; texto: string; pecas: string[];
-  movimento: { direcao: 'radial' | 'lateral'; distancia: number };
+  movimento: { direcao: 'radial' | 'lateral' | 'tras'; distancia: number };
 }
 export interface Procedimento {
   id: string; nome: string; fonte: string; passos: Passo[];
@@ -30,7 +30,7 @@ export function peca(id: string, g: Grafo = grafo): Peca {
 }
 
 /** Nós externos aceitos nas conexões (o piloto e o solo não são peças). */
-const EXTERNOS = new Set(['externo.piloto', 'externo.solo']);
+export const EXTERNOS: Record<string, string> = { 'externo.piloto': 'piloto', 'externo.solo': 'solo', 'externo.combustao': 'combustão' };
 
 /** Contrato do grafo: referências válidas, ids únicos, procedimentos sem ciclo. */
 export function problemasDoGrafo(g: Grafo = grafo, idsFatos: Set<string> = new Set(fatos.map((f) => f.id))): string[] {
@@ -41,6 +41,7 @@ export function problemasDoGrafo(g: Grafo = grafo, idsFatos: Set<string> = new S
     return vistos;
   };
   const sistemas = unicos(g.sistemas, 'sistema');
+  for (const s of g.sistemas) if (!/^F5(-[A-Z]+)?$/.test(s.pagina ?? '')) erros.push(`${s.id}: página 3D inválida ${s.pagina}`);
   const pecas = unicos(g.pecas, 'peça');
   unicos(g.conexoes, 'conexão');
   unicos(g.procedimentos, 'procedimento');
@@ -49,7 +50,7 @@ export function problemasDoGrafo(g: Grafo = grafo, idsFatos: Set<string> = new S
     for (const f of p.fatos) if (!idsFatos.has(f)) erros.push(`${p.id}: fato desconhecido ${f}`);
     if (!p.funcao) erros.push(`${p.id}: sem função`);
   }
-  const no = (id: string) => pecas.has(id) || EXTERNOS.has(id);
+  const no = (id: string) => pecas.has(id) || id in EXTERNOS;
   for (const c of g.conexoes) {
     if (!no(c.de)) erros.push(`${c.id}: origem desconhecida ${c.de}`);
     if (!no(c.para)) erros.push(`${c.id}: destino desconhecido ${c.para}`);

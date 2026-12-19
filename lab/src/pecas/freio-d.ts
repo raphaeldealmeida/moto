@@ -8,7 +8,8 @@ export type Forma =
   | { tipo: 'cilindro'; centro: V3; eixo: V3; raio: number; comprimento: number }
   | { tipo: 'anel'; centro: V3; eixo: V3; raioExt: number; raioInt: number; espessura: number; furos?: number }
   | { tipo: 'caixa'; centro: V3; ex: V3; dims: V3 }          // ex: eixo local x no plano xz; y local = y da moto
-  | { tipo: 'tubo'; pontos: V3[]; raio: number }
+  | { tipo: 'tubo'; pontos: V3[]; raio: number; fechado?: boolean }
+  | { tipo: 'engrenagem'; centro: V3; eixo: V3; raio: number; dentes: number; largura: number; furo?: number } // raio primitivo
   | { tipo: 'toro'; centro: V3; eixo: V3; raio: number; secao: number };
 
 export interface Geometria {

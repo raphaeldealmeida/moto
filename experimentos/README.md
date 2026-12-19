@@ -25,5 +25,6 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 | [E007](E007-abs.md) | O que o ABS muda no escorregamento? | aberto: 3 previsões |
 | [E008](E008-whipple.md) | Por que a moto se endireita sozinha? | aberto: 3 previsões |
 | [F5 · freio](F5-freio-dianteiro.md) | Como as peças do freio dianteiro trabalham juntas, no lugar? | aberto: 3 previsões + 6 observações na sua moto |
+| [F5 · trem](F5-trem-de-forca.md) | Como o giro do pistão chega ao pneu traseiro, engrenagem por engrenagem? | aberto: 3 previsões + 5 observações na sua moto |
 
 Cada caderno tem as perguntas em cima e a verificação do Claude embaixo, fechada num bloco "Abrir". Responda antes de abrir.
