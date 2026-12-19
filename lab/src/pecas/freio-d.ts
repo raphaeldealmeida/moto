@@ -1,0 +1,268 @@
+// Geometria L1/L2 do freio dianteiro, gerada a partir dos fatos (F5).
+// Referencial ISO 8855 da base: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
+// Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
+import { valor, type Subst } from '../parametros';
+
+export type V3 = [number, number, number];
+export type Forma =
+  | { tipo: 'cilindro'; centro: V3; eixo: V3; raio: number; comprimento: number }
+  | { tipo: 'anel'; centro: V3; eixo: V3; raioExt: number; raioInt: number; espessura: number; furos?: number }
+  | { tipo: 'caixa'; centro: V3; ex: V3; dims: V3 }          // ex: eixo local x no plano xz; y local = y da moto
+  | { tipo: 'tubo'; pontos: V3[]; raio: number }
+  | { tipo: 'toro'; centro: V3; eixo: V3; raio: number; secao: number };
+
+export interface Geometria {
+  id: string;            // id da peça no grafo
+  formas: Forma[];
+  cor: string;
+  explosao: V3;          // deslocamento na vista explodida completa (m)
+  rotulo: V3;            // onde ancorar o nome
+  contexto?: boolean;    // peça de contexto: sempre translúcida
+}
+
+export const soma = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+export const esc = (a: V3, k: number): V3 => [a[0] * k, a[1] * k, a[2] * k];
+export const sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const norma = (a: V3) => Math.hypot(a[0], a[1], a[2]);
+export const unit = (a: V3): V3 => esc(a, 1 / norma(a));
+export const comY = (a: V3, y: number): V3 => [a[0], y, a[2]];
+const Y: V3 = [0, 1, 0];
+
+/** Pontos de referência do conjunto, úteis na cena e nos testes. */
+export interface Referencias {
+  eixoRoda: V3; u: V3; atras: V3; c: V3; t: V3;
+  yDisco: number; lado: number; raioDisco: number; raioEfetivo: number;
+  centroPinca: V3; topoGarfo: V3; guidao: V3; abs: V3; espessuraDisco: number; espessuraPastilha: number;
+}
+
+export function referencias(s: Subst = {}): Referencias {
+  const L = valor('moto.entre_eixos', s);
+  const R = valor('pneu.d.raio', s);
+  const eps = valor('dir.caster', s);
+  const lado = Math.sign(valor('freio.d.lado', s)) || 1;
+  const a = valor('freio.d.angulo_pinca', s);
+  const dg = valor('garfo.distancia_tubos', s);
+  const Lg = valor('garfo.comprimento', s);
+  const eixoRoda: V3 = [L, 0, R];
+  const u: V3 = [-Math.sin(eps), 0, Math.cos(eps)];         // ao longo do garfo, para cima
+  const atras: V3 = [-Math.cos(eps), 0, -Math.sin(eps)];     // perpendicular ao garfo, para trás
+  const c: V3 = [-Math.cos(a), 0, Math.sin(a)];             // do eixo para a pinça (atrás, um pouco acima)
+  const t: V3 = [Math.sin(a), 0, Math.cos(a)];              // tangente ao disco na pinça
+  const raioEfetivo = valor('freio.d.raio_efetivo', s);
+  const yDisco = lado * (dg / 2 - 0.035);
+  const topoGarfo = soma(eixoRoda, esc(u, Lg));
+  const guidao = soma(eixoRoda, esc(u, Lg - 0.07));
+  return {
+    eixoRoda, u, atras, c, t, yDisco, lado,
+    raioDisco: valor('freio.d.disco_diametro', s) / 2,
+    raioEfetivo,
+    centroPinca: comY(soma(eixoRoda, esc(c, raioEfetivo)), yDisco),
+    topoGarfo, guidao,
+    abs: [valor('abs.x', s), 0, valor('abs.altura', s)],
+    espessuraDisco: valor('freio.d.disco_espessura', s),
+    espessuraPastilha: valor('freio.d.pastilha_espessura', s),
+  };
+}
+
+/** Todas as peças do freio dianteiro e o contexto (roda, garfo, guidão, tanque). */
+export function geometriaFreioD(s: Subst = {}): Geometria[] {
+  const r = referencias(s);
+  const { eixoRoda: A, u, atras, c, t, yDisco: yd, lado } = r;
+  const R = valor('pneu.d.raio', s);
+  const dg = valor('garfo.distancia_tubos', s);
+  const Lg = valor('garfo.comprimento', s);
+  const dTubo = valor('garfo.diametro_tubo', s);
+  const rPistao = valor('freio.d.pistao_pinca_diametro', s) / 2;
+  const rMestre = valor('freio.d.cilindro_mestre_diametro', s) / 2;
+  const rFonica = valor('roda.d.fonica_raio', s);
+  const ed = r.espessuraDisco, ep = r.espessuraPastilha;
+  const yFora = (d: number) => yd + lado * d;                 // d > 0: para fora (longe da roda)
+  const naPinca = (radial: number, tang: number, dy: number): V3 =>
+    comY(soma(A, soma(esc(c, radial), esc(t, tang))), yFora(dy));
+  const Yl: V3 = [0, lado, 0];
+  const g: Geometria[] = [];
+
+  // Roda (contexto do sistema roda): pneu, aro, cubo e 10 raios.
+  const rAro = 0.2159; // aro de 17 pol
+  const raios: Forma[] = Array.from({ length: 10 }, (_, i) => {
+    const ang = (i * 2 * Math.PI) / 10;
+    const d: V3 = [Math.cos(ang), 0, Math.sin(ang)];
+    return { tipo: 'caixa', centro: soma(A, esc(d, (0.05 + rAro) / 2)), ex: d, dims: [rAro - 0.05, 0.018, 0.022] } as Forma;
+  });
+  g.push({
+    id: 'roda.d', cor: '#3a3f47', explosao: [0, 0, 0], rotulo: soma(A, [0, 0, R]),
+    formas: [
+      { tipo: 'toro', centro: A, eixo: Y, raio: (rAro + R) / 2, secao: (R - rAro) / 2 },
+      { tipo: 'toro', centro: A, eixo: Y, raio: rAro, secao: 0.01 },
+      { tipo: 'cilindro', centro: A, eixo: Y, raio: 0.05, comprimento: 0.11 },
+      ...raios,
+    ],
+  });
+  g.push({
+    id: 'roda.d.eixo', cor: '#9aa3ad', explosao: [0, -lado * 0.3, 0], rotulo: comY(A, -lado * 0.13),
+    formas: [{ tipo: 'cilindro', centro: A, eixo: Y, raio: 0.0085, comprimento: dg + 0.06 }],
+  });
+
+  // Garfo invertido: tubo interno fino embaixo, externo grosso em cima, nos dois lados.
+  const tubos: Forma[] = [];
+  for (const sy of [1, -1]) {
+    const y = (sy * dg) / 2;
+    const meio = (a0: number, a1: number) => comY(soma(A, esc(u, (a0 + a1) / 2)), y);
+    tubos.push({ tipo: 'cilindro', centro: meio(-0.03, 0.34), eixo: u, raio: dTubo / 2, comprimento: 0.37 });
+    tubos.push({ tipo: 'cilindro', centro: meio(0.3, Lg), eixo: u, raio: dTubo / 2 + 0.008, comprimento: Lg - 0.3 });
+  }
+  tubos.push({ tipo: 'caixa', centro: soma(r.topoGarfo, esc(u, -0.01)), ex: atras, dims: [0.07, dg + 0.06, 0.025] });
+  g.push({ id: 'garfo.tubos', cor: '#c9a227', explosao: [0, 0, 0], rotulo: comY(soma(A, esc(u, 0.5)), (lado * dg) / 2 + lado * 0.03), formas: tubos });
+
+  // Semiguidões presos aos tubos, um pouco abaixo da mesa.
+  const H = r.guidao;
+  g.push({
+    id: 'direcao.guidao', cor: '#555c66', explosao: [0, 0, 0], rotulo: comY(H, 0.3),
+    formas: [1, -1].map((sy) => ({ tipo: 'cilindro', centro: comY(soma(H, [-0.03, 0, -0.01]), sy * (dg / 2 + 0.13)), eixo: unit([-0.12, sy, -0.06]), raio: 0.011, comprimento: 0.26 }) as Forma),
+  });
+
+  // Cilindro mestre com reservatório, no semiguidão direito (y negativo), e a manete na frente da manopla.
+  const yM = -(dg / 2 + 0.07);
+  const M: V3 = comY(soma(H, [0.005, 0, 0.012]), yM);
+  g.push({
+    id: 'freio.d.cilindro_mestre', cor: '#2f6fb5', explosao: [0.04, -0.08, 0.04], rotulo: soma(M, [0, 0, 0.08]),
+    formas: [
+      { tipo: 'cilindro', centro: M, eixo: Y, raio: rMestre + 0.007, comprimento: 0.075 },
+      { tipo: 'caixa', centro: soma(M, [0.0, 0.0, 0.045]), ex: [1, 0, 0], dims: [0.045, 0.05, 0.035] },
+    ],
+  });
+  g.push({
+    id: 'freio.d.manete', cor: '#d0d4da', explosao: [0.1, -0.16, 0], rotulo: soma(M, [0.06, -0.12, 0]),
+    formas: [{ tipo: 'caixa', centro: soma(M, [0.055, -0.095, -0.01]), ex: unit([0.12, -1, 0]), dims: [0.18, 0.016, 0.012] }],
+  });
+
+  // Unidade ABS abaixo do tanque.
+  g.push({
+    id: 'abs.unidade', cor: '#7b4fb8', explosao: [0, 0, 0.14], rotulo: soma(r.abs, [0, 0, 0.07]),
+    formas: [
+      { tipo: 'caixa', centro: r.abs, ex: [1, 0, 0], dims: [0.09, 0.075, 0.065] },
+      { tipo: 'cilindro', centro: soma(r.abs, [-0.02, 0, -0.05]), eixo: [0, 0, 1], raio: 0.022, comprimento: 0.04 },
+    ],
+  });
+  g.push({
+    id: 'quadro.tanque', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(r.abs, [0, 0, 0.22]),
+    formas: [
+      { tipo: 'caixa', centro: soma(r.abs, [-0.12, 0, 0.17]), ex: unit([1, 0, 0.25]), dims: [0.46, 0.32, 0.2] },
+      { tipo: 'tubo', pontos: [soma(r.topoGarfo, esc(atras, 0.05)), soma(r.abs, [0.02, 0, 0.1]), soma(r.abs, [-0.5, 0, 0.05])], raio: 0.02 },
+    ],
+  });
+
+  // Pinça: corpo flutuante (pistões do lado de fora), suporte preso ao garfo.
+  const rCorpo = r.raioEfetivo + 0.005;
+  const yCorpo = (0.05 + -0.022) / 2;  // o corpo vai de 22 mm por dentro a 50 mm por fora do plano do disco
+  g.push({
+    id: 'freio.d.pinca', cor: '#b23b3b', explosao: soma(esc(Yl, 0.1), esc(c, 0.09)), rotulo: naPinca(rCorpo + 0.06, 0, 0.03),
+    formas: [
+      { tipo: 'caixa', centro: naPinca(rCorpo, 0, 0.036), ex: c, dims: [0.055, 0.028, 0.105] },        // ponte dos pistões
+      { tipo: 'caixa', centro: naPinca(rCorpo + 0.024, 0, yCorpo), ex: c, dims: [0.012, 0.072, 0.09] },  // ponte sobre o disco
+      { tipo: 'caixa', centro: naPinca(rCorpo, 0, -0.015), ex: c, dims: [0.05, 0.012, 0.085] },          // dedo do lado da roda
+    ],
+  });
+  const pernaGarfo = comY(soma(A, esc(u, 0.06)), (lado * dg) / 2);
+  const baseSuporte = naPinca(rCorpo - 0.01, -0.035, 0.056);
+  const dirSuporte = unit(sub(comY(pernaGarfo, 0), comY(baseSuporte, 0)));
+  const fimSuporte = comY(soma(pernaGarfo, esc(dirSuporte, -0.025)), baseSuporte[1]);
+  g.push({
+    id: 'freio.d.suporte', cor: '#8c8f94', explosao: soma(esc(Yl, 0.04), esc(c, 0.03)), rotulo: soma(fimSuporte, [0, lado * 0.03, -0.02]),
+    formas: [{ tipo: 'caixa', centro: esc(soma(baseSuporte, fimSuporte), 0.5), ex: dirSuporte, dims: [norma(sub(fimSuporte, baseSuporte)) + 0.03, 0.012, 0.045] }],
+  });
+  const parafusos: Forma[] = [-1, 1].map((k) => ({
+    tipo: 'cilindro', centro: comY(soma(fimSuporte, esc(u, k * 0.022)), baseSuporte[1] + lado * 0.012), eixo: Y, raio: 0.006, comprimento: 0.04,
+  }) as Forma);
+  g.push({ id: 'freio.d.parafusos_pinca', cor: '#e0e3e8', explosao: esc(Yl, 0.17), rotulo: soma(fimSuporte, [0, lado * 0.06, 0.03]), formas: parafusos });
+
+  const yPastilha = ed / 2 + ep / 2;
+  g.push({
+    id: 'freio.d.pistoes', cor: '#e8e8e8', explosao: soma(esc(Yl, 0.16), esc(c, 0.08)), rotulo: naPinca(rCorpo - 0.04, 0, 0.04),
+    formas: [-1, 1].map((k) => ({ tipo: 'cilindro', centro: naPinca(r.raioEfetivo, k * 0.024, ed / 2 + ep + 0.009), eixo: Y, raio: rPistao, comprimento: 0.018 }) as Forma),
+  });
+  // Altura radial da pastilha: a maior que cabe no disco centrada no raio efetivo (a borda da pastilha rente à do disco).
+  const hPastilha = 2 * (r.raioDisco - r.raioEfetivo) - 0.001;
+  const pastilha = (dy: number): Forma => ({ tipo: 'caixa', centro: naPinca(r.raioEfetivo, 0, dy), ex: c, dims: [hPastilha, ep, 0.088] });
+  g.push({ id: 'freio.d.pastilha_pistao', cor: '#4d4031', explosao: soma(esc(Yl, 0.07), esc(c, 0.12)), rotulo: naPinca(r.raioEfetivo - 0.03, 0.05, yPastilha), formas: [pastilha(yPastilha)] });
+  g.push({ id: 'freio.d.pastilha_fixa', cor: '#4d4031', explosao: soma(esc(Yl, -0.02), esc(c, 0.16)), rotulo: naPinca(r.raioEfetivo - 0.03, 0.05, -yPastilha), formas: [pastilha(-yPastilha)] });
+  const rPino = r.raioDisco + 0.008;
+  g.push({
+    id: 'freio.d.pino', cor: '#f0c419', explosao: soma(esc(Yl, 0.22), esc(c, 0.13)), rotulo: naPinca(rPino, 0.03, 0.06),
+    formas: [{ tipo: 'cilindro', centro: naPinca(rPino, 0.02, 0.012), eixo: Y, raio: 0.0025, comprimento: 0.085 }],
+  });
+  g.push({
+    id: 'freio.d.travas', cor: '#2fb08a', explosao: soma(esc(Yl, 0.28), esc(c, 0.15)), rotulo: naPinca(rPino + 0.01, 0.03, 0.07),
+    formas: [-1, 1].map((k) => ({ tipo: 'toro', centro: naPinca(rPino, 0.02, 0.012 + k * 0.04), eixo: t, raio: 0.006, secao: 0.0012 }) as Forma),
+  });
+  g.push({
+    id: 'freio.d.mola', cor: '#2fb08a', explosao: esc(c, 0.22), rotulo: naPinca(rPino + 0.004, -0.04, 0),
+    formas: [{ tipo: 'caixa', centro: naPinca(rPino - 0.004, -0.01, 0), ex: c, dims: [0.002, 0.03, 0.05] }],
+  });
+  g.push({
+    id: 'freio.d.sangrador', cor: '#f0c419', explosao: soma(esc(Yl, 0.1), esc(c, 0.2)), rotulo: naPinca(rCorpo + 0.06, 0.04, 0.045),
+    formas: [{ tipo: 'cilindro', centro: naPinca(rCorpo + 0.035, 0.035, 0.036), eixo: c, raio: 0.004, comprimento: 0.022 }],
+  });
+  const banjo = naPinca(rCorpo - 0.01, -0.03, 0.06);
+  g.push({
+    id: 'freio.d.banjo', cor: '#d98c1f', explosao: soma(esc(Yl, 0.2), esc(c, 0.05)), rotulo: soma(banjo, [0, lado * 0.03, -0.02]),
+    formas: [{ tipo: 'cilindro', centro: banjo, eixo: Y, raio: 0.007, comprimento: 0.022 }],
+  });
+
+  // Disco e roda fônica, presos ao cubo.
+  g.push({
+    id: 'freio.d.disco', cor: '#a9b1bb', explosao: esc(Yl, 0.13), rotulo: comY(soma(A, esc(c, -r.raioDisco - 0.02)), yd),
+    formas: [
+      { tipo: 'anel', centro: comY(A, yd), eixo: Y, raioExt: r.raioDisco, raioInt: r.raioDisco - 0.042, espessura: ed, furos: 24 },
+      { tipo: 'anel', centro: comY(A, yd - lado * 0.004), eixo: Y, raioExt: r.raioDisco - 0.038, raioInt: 0.045, espessura: 0.004, furos: 5 },
+    ],
+  });
+  const yFonica = yd - lado * 0.012;
+  g.push({
+    id: 'abs.fonica_d', cor: '#5a6270', explosao: esc(Yl, 0.07), rotulo: comY(soma(A, [0.03, 0, -rFonica - 0.02]), yFonica),
+    formas: [{ tipo: 'anel', centro: comY(A, yFonica), eixo: Y, raioExt: rFonica, raioInt: rFonica - 0.014, espessura: 0.003, furos: Math.round(valor('roda.d.fonica_dentes', s)) }],
+  });
+
+  // Sensor Hall de frente para a roda fônica, preso ao pé do garfo, com o cabo subindo até o ABS.
+  const angSensor = Math.PI / 2 + 0.5;
+  const pSensor = comY(soma(A, esc([Math.cos(angSensor), 0, Math.sin(angSensor)], rFonica - 0.007)), yFonica - lado * 0.012);
+  const caboAlto = comY(soma(A, soma(esc(u, Lg - 0.18), esc(atras, 0.05))), lado * 0.06);
+  g.push({
+    id: 'abs.sensor_d', cor: '#2a2a2a', explosao: soma(esc(Yl, -0.05), [0, 0, 0.05]), rotulo: soma(pSensor, [0, 0, 0.04]),
+    formas: [
+      { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.008, comprimento: 0.02 },
+      { tipo: 'tubo', pontos: [pSensor, comY(soma(A, soma(esc(u, 0.1), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), comY(soma(A, soma(esc(u, 0.3), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), caboAlto, soma(r.abs, [0.04, lado * 0.02, 0.02])], raio: 0.0025 },
+    ],
+  });
+
+  // Mangueiras e presilha (roteamento do Anexo C, p. 126).
+  const presilha = comY(soma(A, soma(esc(u, 0.25), esc(atras, 0.035))), (lado * dg) / 2 + lado * 0.02);
+  g.push({
+    id: 'freio.d.presilha', cor: '#222', explosao: esc(Yl, 0.06), rotulo: soma(presilha, [0.03, lado * 0.02, 0]),
+    formas: [{ tipo: 'caixa', centro: presilha, ex: atras, dims: [0.03, 0.012, 0.03] }],
+  });
+  const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]);
+  g.push({
+    id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, 0.04], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), comY(soma(H, [-0.07, 0, -0.1]), -0.04), soma(r.abs, [0.05, -0.02, 0.03]), soma(r.abs, [0.045, -0.015, 0])] }],
+  });
+  const fimBanjo: V3 = soma(banjo, [0, lado * 0.012, 0]);
+  g.push({
+    id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, lado * 0.02, 0.03], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
+    formas: [{
+      tipo: 'tubo', raio: 0.0045, pontos: [
+        soma(r.abs, [0.045, lado * 0.015, 0]), soma(r.abs, [0.09, lado * 0.03, 0.02]),
+        comY(soma(A, soma(esc(u, Lg - 0.2), esc(atras, 0.06))), lado * 0.07),
+        comY(soma(A, soma(esc(u, 0.4), esc(atras, 0.045))), (lado * dg) / 2 + lado * 0.02),
+        presilha,
+        comY(soma(A, soma(esc(u, 0.12), esc(atras, 0.06))), fimBanjo[1] + lado * 0.01),
+        soma(fimBanjo, [0, lado * 0.02, 0.02]), fimBanjo,
+      ],
+    }],
+  });
+
+  return g;
+}
+
+/** Caminho do fluido, na ordem, para a animação: [peça, fração do percurso total]. */
+export const CAMINHO_FLUIDO = ['freio.d.mangueira_mestre_abs', 'freio.d.mangueira_abs_pinca'];

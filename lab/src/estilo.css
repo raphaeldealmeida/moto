@@ -102,3 +102,45 @@ table { border-collapse: collapse; width: 100%; background: var(--papel); font-s
 th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--linha); }
 .selo { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 0.78rem; border: 1px solid currentColor; }
 .selo.oficial { color: var(--ok); } .selo.calculado { color: var(--diant); } .selo.estimado { color: var(--tras); }
+
+/* F5: peças em 3D */
+nav#experimentos a.pecas { border-style: dashed; }
+.ver3d { margin: -4px 0 10px; font-size: 0.9rem; }
+.aviso .nota { margin: 6px 0 0; font-size: 0.88rem; color: var(--suave); }
+.grade.f5 { grid-template-columns: minmax(0, 5fr) minmax(280px, 2fr); }
+@media (max-width: 800px) { .grade.f5 { grid-template-columns: 1fr; } }
+.palco3d { position: relative; height: min(68vh, 620px); min-height: 360px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.palco3d canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+.rotulos3d { position: absolute; inset: 0; pointer-events: none; }
+.rotulos3d span { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; font-size: 0.72rem; line-height: 1.2; padding: 1px 5px; border-radius: 4px; white-space: nowrap; background: color-mix(in srgb, var(--papel) 82%, transparent); border: 1px solid var(--linha); color: var(--tinta); margin: -10px 0 0 6px; }
+.rotulos3d span.sel { border-color: var(--destaque); color: var(--destaque); font-weight: 600; z-index: 2; }
+.legenda3d { font-size: 0.85rem; color: var(--suave); margin: 0; }
+form.controles label.marca { display: flex; align-items: center; gap: 8px; }
+form.controles label.escolha { grid-template-columns: 1fr; }
+form.controles label.marca input { width: auto; margin: 0; flex: none; }
+form.controles label.marca span { grid-column: auto; }
+.controles select, .procedimento select { width: 100%; padding: 4px; background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; }
+.leituras.f5 { grid-template-columns: 1fr 1fr; margin-top: 10px; }
+.ficha { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 14px; font-size: 0.92rem; }
+.ficha h3 { margin-top: 0; }
+.ficha .meta { color: var(--suave); font-size: 0.85rem; }
+.ficha .agora { background: var(--faixa); padding: 4px 8px; border-radius: 6px; }
+.ficha table { border-collapse: collapse; font-size: 0.85rem; margin: 6px 0; }
+.ficha td { padding: 2px 10px 2px 0; border-bottom: 1px solid var(--linha); }
+.ficha ul.conexoes { padding-left: 18px; margin: 6px 0 0; }
+.ficha .tipo { display: inline-block; min-width: 52px; font-size: 0.75rem; padding: 0 5px; border-radius: 4px; text-align: center; background: var(--linha); }
+.ficha .tipo.fluido { background: rgba(214, 64, 46, 0.25); }
+.ficha .tipo.forca { background: rgba(29, 111, 184, 0.25); }
+.ficha .tipo.sinal { background: rgba(123, 79, 184, 0.3); }
+.ficha .tipo.torque { background: rgba(46, 125, 79, 0.3); }
+.procedimento { background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 14px; margin-top: 12px; font-size: 0.9rem; }
+.procedimento label { display: grid; gap: 4px; }
+.procedimento ol { padding-left: 20px; }
+.procedimento li { margin: 4px 0; }
+.procedimento li.feito { color: var(--ok); }
+.procedimento li.preso { color: var(--suave); }
+.procedimento .fonte { font-size: 0.8rem; color: var(--suave); }
+.referencias .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; padding: 8px 0; }
+.referencias figure { margin: 0; }
+.referencias img { width: 100%; border-radius: 6px; border: 1px solid var(--linha); background: #fff; }
+.referencias figcaption { font-size: 0.8rem; color: var(--suave); }

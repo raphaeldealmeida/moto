@@ -30,11 +30,21 @@ A base fica em [`dados/`](../dados): `fatos.json` (os números e de onde vieram)
 | `fatos` | Fatos usados; os testes exigem todos completos |
 | `calibra`, `valida` | Dados de desempenho usados para calibrar e para validar. Nunca o mesmo dado nos dois |
 
+## Grafo de interfaces (`dados/grafo.json`), desde a F5
+
+Cobrado por `problemasDoGrafo` em [`lab/src/pecas/grafo.ts`](../lab/src/pecas/grafo.ts) e por [`lab/test/pecas.test.ts`](../lab/test/pecas.test.ts).
+
+| Parte | Contrato |
+|---|---|
+| Sistema | id único; lista os experimentos que usam as peças dele (a página do experimento ganha o link para o 3D) |
+| Peça (nó) | id único; sistema conhecido; nível L0, L1 ou L2; função escrita; todo fato citado existe na base; ligada a pelo menos uma conexão |
+| Conexão (aresta) | origem e destino são peças ou `externo.piloto` / `externo.solo`; tipo `forca`, `fluido`, `sinal`, `torque` ou `fixacao` |
+| Procedimento | fonte citada (manual e página); passos com peças conhecidas; precedência sem ciclo e respeitada pela ordem escrita |
+| Geometria | cada peça do grafo tem geometria e vice-versa; a geometria é gerada dos fatos (nada de número solto que contradiga um fato: ex., a altura da pastilha sai do disco e do raio efetivo) |
+
 ## Papéis que entram depois
 
-Quando a geometria e o grafo entrarem, cada papel ganha o seu contrato, cobrado do mesmo jeito (só no que estiver em uso):
+Quando a geometria medida entrar, cada papel ganha o seu contrato, cobrado do mesmo jeito (só no que estiver em uso):
 
 - **Componente dinâmico:** massa, CG e referencial.
-- **Componente visual:** geometria e id persistente nos extras do glTF.
-- **Interface:** referencial e tipo de conexão.
-- **Procedimento:** precedência sem ciclos.
+- **Componente visual de glTF:** id persistente nos extras.

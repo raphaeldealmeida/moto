@@ -24,5 +24,6 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 | [E006](E006-roda-travando.md) | O que acontece quando a roda trava? | aberto: 3 previsões |
 | [E007](E007-abs.md) | O que o ABS muda no escorregamento? | aberto: 3 previsões |
 | [E008](E008-whipple.md) | Por que a moto se endireita sozinha? | aberto: 3 previsões |
+| [F5 · freio](F5-freio-dianteiro.md) | Como as peças do freio dianteiro trabalham juntas, no lugar? | aberto: 3 previsões + 6 observações na sua moto |
 
 Cada caderno tem as perguntas em cima e a verificação do Claude embaixo, fechada num bloco "Abrir". Responda antes de abrir.

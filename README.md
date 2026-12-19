@@ -154,6 +154,7 @@ Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plan
 | E006 | Roda travando | roda com inércia, pneu com fórmula mágica e relaxação |
 | E007 | ABS | controlador didático de limiares sobre a E006 |
 | E008 | Equilíbrio (Whipple) | matrizes de Meijaard et al. (2007), conferidas contra o benchmark publicado |
+| F5 · 3D | Freio dianteiro no lugar | Three.js; geometria gerada dos fatos; grafo de interfaces (`dados/grafo.json`) com conexões e procedimentos do manual |
 
 | Pasta | O que tem |
 |---|---|

@@ -6,6 +6,7 @@ import { montarE004 } from './ui/e004';
 import { montarE005 } from './ui/e005';
 import { montarRoda } from './ui/e006';
 import { montarE008 } from './ui/e008';
+import { grafo } from './pecas/grafo';
 
 const MONTAR: Record<string, (el: HTMLElement) => void> = {
   E001: montarE001,
@@ -16,6 +17,8 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   E006: (el) => montarRoda(el, false),
   E007: (el) => montarRoda(el, true),
   E008: montarE008,
+  // O 3D (Three.js) só é baixado quando a página F5 abre.
+  F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
 };
 
 const nav = document.querySelector<HTMLElement>('#experimentos')!;
@@ -23,7 +26,8 @@ const conteudo = document.querySelector<HTMLElement>('#conteudo')!;
 
 nav.innerHTML = experimentos
   .map((x) => `<a href="#${x.id}" data-id="${x.id}"><strong>${x.id}</strong><span>${x.titulo}</span></a>`)
-  .join('');
+  .join('')
+  + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>';
 
 function abrir() {
   const id = (location.hash.slice(1) || 'E001').toUpperCase();
@@ -33,7 +37,14 @@ function abrir() {
   secao.className = 'experimento';
   conteudo.replaceChildren(secao);
   montar(secao);
-  document.title = `${id} · Laboratório NS200`;
+  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id));
+  if (sistemas.length) {
+    const p = document.createElement('p');
+    p.className = 'ver3d';
+    p.innerHTML = `Peças deste experimento no lugar: <a href="#F5">${sistemas.map((s) => s.nome).join(', ')} em 3D (F5)</a>.`;
+    secao.querySelector('h2')?.after(p);
+  }
+  document.title = `${id === 'F5' ? 'F5 · Freio em 3D' : id} · Laboratório NS200`;
 }
 
 window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });

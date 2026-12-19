@@ -521,14 +521,14 @@
         1,
         2
       ],
-      "status": "estimado",
+      "status": "oficial",
       "confianca": "media",
-      "metodo": "foto-calibrada",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Fotos de imprensa da versão com garfo invertido mostram pinça flutuante de dois pistões; confirmar no catálogo"
+        "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+        "local": "Plate 35, Front Disc Brake: pinça flutuante com suporte, pistões de um lado só (kits DJ 1510 74/75)"
       },
-      "variante": "BR 2026"
+      "variante": "BS IV (catálogo); a versão USD pode ter pinça diferente"
     },
     {
       "id": "freio.pastilha_mu",
@@ -1264,6 +1264,278 @@
       },
       "variante": "todas",
       "nota": "Largada mais alta ganha tempo até o limite de tração ou de empinar."
+    },
+    {
+      "id": "freio.d.disco_espessura",
+      "nome": "Espessura do disco dianteiro (padrão)",
+      "valor": 0.005,
+      "unidade": "m",
+      "faixa": [
+        0.0045,
+        0.005
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§7.2 Limites de serviço: disco D 5,0 mm, limite 4,5 mm"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "A faixa vai do limite de serviço ao padrão."
+    },
+    {
+      "id": "freio.d.pastilha_espessura",
+      "nome": "Espessura da pastilha dianteira nova (com a base)",
+      "valor": 0.00935,
+      "unidade": "m",
+      "faixa": [
+        0.004,
+        0.00935
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§7.2 Limites de serviço: pastilha D 9,35 mm; limite da lona 4–4,5 mm"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "freio.d.torque_pinca",
+      "nome": "Torque dos parafusos da pinça dianteira",
+      "valor": 24.5,
+      "unidade": "N·m",
+      "faixa": [
+        21.6,
+        27.5
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§7.1 Torques: pinça dianteira 2,2–2,8 kgf·m"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "freio.d.torque_disco",
+      "nome": "Torque dos parafusos do disco dianteiro",
+      "valor": 29.4,
+      "unidade": "N·m",
+      "faixa": [
+        26.5,
+        32.4
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§7.1 Torques: disco dianteiro / roda fônica D 2,7–3,3 kgf·m"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "abs.torque_fixacao",
+      "nome": "Torque da fixação da unidade ABS",
+      "valor": 6.4,
+      "unidade": "N·m",
+      "faixa": [
+        5.9,
+        6.9
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Anexo C, torques do quadro: fixação da unidade ABS 0,6–0,7 kgf·m"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "roda.d.torque_eixo",
+      "nome": "Torque da porca do eixo dianteiro",
+      "valor": 88.3,
+      "unidade": "N·m",
+      "faixa": [
+        78.5,
+        98.1
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Anexo C, torques do quadro: porca do eixo dianteiro 8,0–10,0 kgf·m"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "garfo.diametro_tubo",
+      "nome": "Diâmetro do tubo interno do garfo invertido",
+      "valor": 0.033,
+      "unidade": "m",
+      "faixa": [
+        0.033,
+        0.033
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Anexo C: garfo USD Ø33 mm"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "garfo.distancia_tubos",
+      "nome": "Distância entre os eixos dos dois tubos do garfo",
+      "valor": 0.19,
+      "unidade": "m",
+      "faixa": [
+        0.17,
+        0.21
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa: pneu de 100 mm, disco e pinça de um lado"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "garfo.comprimento",
+      "nome": "Comprimento do garfo, do eixo da roda à mesa superior",
+      "valor": 0.72,
+      "unidade": "m",
+      "faixa": [
+        0.66,
+        0.78
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Estimativa para garfo invertido de moto de 200 cm³"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "freio.d.lado",
+      "nome": "Lado do disco e da pinça dianteiros (+1 = esquerdo, −1 = direito)",
+      "valor": 1,
+      "unidade": "1",
+      "faixa": [
+        -1,
+        1
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Desenho do catálogo e fotos do Anexo C não deixam claro; a conferir em foto lateral da moto brasileira"
+      },
+      "variante": "BR 2026",
+      "nota": "Se for o direito, o caminho da mangueira e a ficha mudam de lado; a física não muda."
+    },
+    {
+      "id": "freio.d.angulo_pinca",
+      "nome": "Posição da pinça em volta do disco (0 = atrás do eixo, positivo para cima)",
+      "valor": 0.35,
+      "unidade": "rad",
+      "faixa": [
+        0.0,
+        0.7
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Pinça atrás do tubo do garfo, um pouco acima do eixo, como nas fotos do Anexo C (p. 126)"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "abs.x",
+      "nome": "Posição da unidade ABS à frente do contato traseiro",
+      "valor": 0.92,
+      "unidade": "m",
+      "faixa": [
+        0.8,
+        1.05
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Anexo C: unidade ABS 'abaixo do tanque'; foto do roteamento das mangueiras (p. 126) a mostra logo atrás da coluna de direção"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "abs.altura",
+      "nome": "Altura da unidade ABS",
+      "valor": 0.78,
+      "unidade": "m",
+      "faixa": [
+        0.7,
+        0.88
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "Idem"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "roda.d.fonica_raio",
+      "nome": "Raio da roda fônica dianteira",
+      "valor": 0.065,
+      "unidade": "m",
+      "faixa": [
+        0.055,
+        0.08
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Disco sensor parafusado no cubo, junto ao disco de freio (Anexo C, torques)"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "roda.d.fonica_dentes",
+      "nome": "Número de janelas da roda fônica dianteira",
+      "valor": 40,
+      "unidade": "1",
+      "faixa": [
+        30,
+        60
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Valor típico; não encontrado"
+      },
+      "variante": "BR 2026"
     }
   ]
 }

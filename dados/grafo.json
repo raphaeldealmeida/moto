@@ -1,0 +1,681 @@
+{
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS (F5). Contrato em docs/contratos.md.",
+  "sistemas": [
+    {
+      "id": "sis.freio_d",
+      "nome": "Freio dianteiro com ABS",
+      "experimentos": [
+        "E002",
+        "E006",
+        "E007"
+      ]
+    },
+    {
+      "id": "sis.roda_d",
+      "nome": "Roda dianteira",
+      "experimentos": [
+        "E003",
+        "E006"
+      ]
+    },
+    {
+      "id": "sis.direcao",
+      "nome": "Garfo e direção (contexto)",
+      "experimentos": [
+        "E008"
+      ]
+    },
+    {
+      "id": "sis.quadro",
+      "nome": "Quadro e tanque (contexto)",
+      "experimentos": []
+    }
+  ],
+  "pecas": [
+    {
+      "id": "freio.d.manete",
+      "nome": "Manete do freio dianteiro",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [
+        "freio.d.razao_manete"
+      ],
+      "codigo": "DJ 1910 56 (cilindro mestre com manete, NS carburada)",
+      "funcao": "Alavanca: multiplica a força dos dedos pela razão da manete e empurra o pistão do cilindro mestre."
+    },
+    {
+      "id": "freio.d.cilindro_mestre",
+      "nome": "Cilindro mestre dianteiro (com reservatório)",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.cilindro_mestre_diametro"
+      ],
+      "codigo": "DJ 1910 56; kit maior DJ 1910 23",
+      "funcao": "Transforma força em pressão: p = F / área do pistão. O reservatório repõe o fluido quando as pastilhas gastam."
+    },
+    {
+      "id": "freio.d.mangueira_mestre_abs",
+      "nome": "Mangueira: cilindro mestre → unidade ABS",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Leva a pressão do cilindro mestre até a válvula de entrada do ABS (Anexo C, roteamento p. 126)."
+    },
+    {
+      "id": "abs.unidade",
+      "nome": "Unidade ABS (modulador hidráulico + ECU)",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [
+        "abs.x",
+        "abs.altura",
+        "abs.torque_fixacao"
+      ],
+      "funcao": "Válvula de entrada (aberta normalmente), válvula de saída (fechada normalmente), reservatório temporário e bomba. A ECU lê os sensores de roda e alivia a pressão quando a roda vai travar (E007)."
+    },
+    {
+      "id": "freio.d.mangueira_abs_pinca",
+      "nome": "Mangueira: unidade ABS → pinça",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Leva a pressão modulada até a pinça; passa por uma presilha com ilhó de borracha no garfo (Anexo C, p. 126)."
+    },
+    {
+      "id": "freio.d.presilha",
+      "nome": "Presilha da mangueira e do cabo do sensor",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Prende a mangueira e o cabo do sensor ao garfo (parafuso de 8 mm)."
+    },
+    {
+      "id": "freio.d.banjo",
+      "nome": "Parafuso banjo e arruelas de cobre",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Conecta a mangueira à pinça; o fluido passa por dentro do parafuso. Arruelas de cobre trocadas a cada desmontagem."
+    },
+    {
+      "id": "freio.d.pinca",
+      "nome": "Corpo da pinça (flutuante)",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.n_pistoes",
+        "freio.d.angulo_pinca",
+        "freio.d.lado"
+      ],
+      "codigo": "JL 1318 04",
+      "funcao": "Pinça flutuante: os pistões ficam de um lado só (aqui, o de fora — a conferir em foto); o corpo desliza nos pinos-guia do suporte e puxa a outra pastilha contra o disco."
+    },
+    {
+      "id": "freio.d.suporte",
+      "nome": "Suporte da pinça",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [
+        "freio.d.torque_pinca"
+      ],
+      "funcao": "Preso ao garfo pelos dois parafusos; segura a pinça e recebe a força de atrito das pastilhas."
+    },
+    {
+      "id": "freio.d.parafusos_pinca",
+      "nome": "Parafusos da pinça (2)",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [
+        "freio.d.torque_pinca"
+      ],
+      "funcao": "Fixam o suporte no garfo: 2,2–2,8 kgf·m com trava-rosca."
+    },
+    {
+      "id": "freio.d.pistoes",
+      "nome": "Pistões da pinça (2)",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.pistao_pinca_diametro",
+        "freio.d.n_pistoes"
+      ],
+      "codigo": "kit maior DJ 1510 75",
+      "funcao": "Transformam pressão em força de aperto: F = p × área dos dois pistões."
+    },
+    {
+      "id": "freio.d.pastilha_pistao",
+      "nome": "Pastilha do lado dos pistões (externa)",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.pastilha_espessura",
+        "freio.pastilha_mu"
+      ],
+      "codigo": "JL 1318 05",
+      "funcao": "Empurrada pelos pistões contra o disco."
+    },
+    {
+      "id": "freio.d.pastilha_fixa",
+      "nome": "Pastilha do lado do corpo (interna)",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.pastilha_espessura",
+        "freio.pastilha_mu"
+      ],
+      "codigo": "JL 1318 05",
+      "funcao": "Puxada pelo corpo flutuante contra a outra face do disco."
+    },
+    {
+      "id": "freio.d.pino",
+      "nome": "Pino das pastilhas",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Segura as duas pastilhas no corpo da pinça."
+    },
+    {
+      "id": "freio.d.travas",
+      "nome": "Travas do pino (snap pins)",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Impedem o pino de sair."
+    },
+    {
+      "id": "freio.d.mola",
+      "nome": "Mola das pastilhas",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "codigo": "JL 1318 25",
+      "funcao": "Evita que as pastilhas batam (ruído) e as afasta levemente do disco."
+    },
+    {
+      "id": "freio.d.sangrador",
+      "nome": "Parafuso sangrador",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "codigo": "JL 1318 06",
+      "funcao": "Por ele sai o ar na sangria (chave de 8 mm)."
+    },
+    {
+      "id": "freio.d.disco",
+      "nome": "Disco de freio dianteiro",
+      "sistema": "sis.freio_d",
+      "nivel": "L2",
+      "fatos": [
+        "freio.d.disco_diametro",
+        "freio.d.disco_espessura",
+        "freio.d.raio_efetivo",
+        "freio.d.torque_disco"
+      ],
+      "funcao": "Recebe o atrito das pastilhas nas duas faces e passa o torque para a roda."
+    },
+    {
+      "id": "abs.fonica_d",
+      "nome": "Roda fônica dianteira (disco sensor)",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [
+        "roda.d.fonica_raio",
+        "roda.d.fonica_dentes",
+        "freio.d.torque_disco"
+      ],
+      "funcao": "Anel com janelas que gira com a roda; o sensor conta as janelas."
+    },
+    {
+      "id": "abs.sensor_d",
+      "nome": "Sensor de velocidade da roda dianteira (efeito Hall)",
+      "sistema": "sis.freio_d",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Gera um pulso a cada janela da roda fônica; a ECU do ABS calcula a velocidade da roda."
+    },
+    {
+      "id": "roda.d",
+      "nome": "Roda dianteira (aro de liga de 10 raios + pneu 100/80-17)",
+      "sistema": "sis.roda_d",
+      "nivel": "L1",
+      "fatos": [
+        "pneu.d.raio",
+        "roda.d.massa",
+        "roda.d.inercia_giro"
+      ],
+      "funcao": "Transforma o torque do disco em força no solo: F = T / raio."
+    },
+    {
+      "id": "roda.d.eixo",
+      "nome": "Eixo dianteiro",
+      "sistema": "sis.roda_d",
+      "nivel": "L1",
+      "fatos": [
+        "roda.d.torque_eixo"
+      ],
+      "funcao": "Liga a roda ao garfo; porca de 8–10 kgf·m."
+    },
+    {
+      "id": "garfo.tubos",
+      "nome": "Garfo invertido (dois tubos)",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [
+        "garfo.diametro_tubo",
+        "garfo.distancia_tubos",
+        "garfo.comprimento",
+        "dir.caster"
+      ],
+      "funcao": "Segura a roda e a pinça; inclinado pelo ângulo de cáster."
+    },
+    {
+      "id": "direcao.guidao",
+      "nome": "Guidão (semiguidões) e mesa",
+      "sistema": "sis.direcao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Onde ficam a manete e o cilindro mestre (lado direito)."
+    },
+    {
+      "id": "quadro.tanque",
+      "nome": "Tanque e quadro (contexto)",
+      "sistema": "sis.quadro",
+      "nivel": "L0",
+      "fatos": [],
+      "funcao": "Contexto: a unidade ABS fica abaixo do tanque."
+    }
+  ],
+  "conexoes": [
+    {
+      "id": "c.dedos_manete",
+      "de": "externo.piloto",
+      "para": "freio.d.manete",
+      "tipo": "forca",
+      "descricao": "Os dedos puxam a manete (E002: força dos dedos)."
+    },
+    {
+      "id": "c.manete_mestre",
+      "de": "freio.d.manete",
+      "para": "freio.d.cilindro_mestre",
+      "tipo": "forca",
+      "descricao": "A manete empurra o pistão do mestre com a força multiplicada pela razão de alavanca."
+    },
+    {
+      "id": "c.mestre_mangueira1",
+      "de": "freio.d.cilindro_mestre",
+      "para": "freio.d.mangueira_mestre_abs",
+      "tipo": "fluido",
+      "descricao": "Saída do mestre por parafuso banjo (14 mm)."
+    },
+    {
+      "id": "c.mangueira1_abs",
+      "de": "freio.d.mangueira_mestre_abs",
+      "para": "abs.unidade",
+      "tipo": "fluido",
+      "descricao": "Entrada do canal dianteiro do ABS."
+    },
+    {
+      "id": "c.abs_mangueira2",
+      "de": "abs.unidade",
+      "para": "freio.d.mangueira_abs_pinca",
+      "tipo": "fluido",
+      "descricao": "Saída modulada do canal dianteiro."
+    },
+    {
+      "id": "c.mangueira2_banjo",
+      "de": "freio.d.mangueira_abs_pinca",
+      "para": "freio.d.banjo",
+      "tipo": "fluido",
+      "descricao": "Terminal da mangueira no parafuso banjo."
+    },
+    {
+      "id": "c.banjo_pinca",
+      "de": "freio.d.banjo",
+      "para": "freio.d.pinca",
+      "tipo": "fluido",
+      "descricao": "O fluido entra no corpo da pinça pelo furo do banjo."
+    },
+    {
+      "id": "c.pinca_pistoes",
+      "de": "freio.d.pinca",
+      "para": "freio.d.pistoes",
+      "tipo": "fluido",
+      "descricao": "A pressão age na área dos dois pistões."
+    },
+    {
+      "id": "c.pistoes_pastilha",
+      "de": "freio.d.pistoes",
+      "para": "freio.d.pastilha_pistao",
+      "tipo": "forca",
+      "descricao": "Os pistões empurram a pastilha do lado de fora."
+    },
+    {
+      "id": "c.pinca_pastilha_fixa",
+      "de": "freio.d.pinca",
+      "para": "freio.d.pastilha_fixa",
+      "tipo": "forca",
+      "descricao": "Reação: o corpo flutuante desliza nos pinos-guia e puxa a outra pastilha."
+    },
+    {
+      "id": "c.pastilha_pistao_disco",
+      "de": "freio.d.pastilha_pistao",
+      "para": "freio.d.disco",
+      "tipo": "forca",
+      "descricao": "Atrito numa face: μ × força de aperto."
+    },
+    {
+      "id": "c.pastilha_fixa_disco",
+      "de": "freio.d.pastilha_fixa",
+      "para": "freio.d.disco",
+      "tipo": "forca",
+      "descricao": "Atrito na outra face: μ × força de aperto."
+    },
+    {
+      "id": "c.disco_roda",
+      "de": "freio.d.disco",
+      "para": "roda.d",
+      "tipo": "torque",
+      "descricao": "Torque de frenagem = força de atrito × raio efetivo; parafusos do disco 2,7–3,3 kgf·m."
+    },
+    {
+      "id": "c.roda_solo",
+      "de": "roda.d",
+      "para": "externo.solo",
+      "tipo": "forca",
+      "descricao": "Força de frenagem no solo = torque / raio de rolamento (limitada pelo atrito do pneu, E003 e E006)."
+    },
+    {
+      "id": "c.fonica_roda",
+      "de": "abs.fonica_d",
+      "para": "roda.d",
+      "tipo": "fixacao",
+      "descricao": "Roda fônica parafusada no cubo, gira com a roda (2,7–3,3 kgf·m)."
+    },
+    {
+      "id": "c.fonica_sensor",
+      "de": "abs.fonica_d",
+      "para": "abs.sensor_d",
+      "tipo": "sinal",
+      "descricao": "O sensor Hall detecta a passagem das janelas, sem contato."
+    },
+    {
+      "id": "c.sensor_abs",
+      "de": "abs.sensor_d",
+      "para": "abs.unidade",
+      "tipo": "sinal",
+      "descricao": "Cabo do sensor até a ECU do ABS (nunca rodar com ele desconectado)."
+    },
+    {
+      "id": "c.disco_fixa_roda",
+      "de": "freio.d.disco",
+      "para": "roda.d",
+      "tipo": "fixacao",
+      "descricao": "Parafusos do disco no cubo."
+    },
+    {
+      "id": "c.pinca_suporte",
+      "de": "freio.d.pinca",
+      "para": "freio.d.suporte",
+      "tipo": "fixacao",
+      "descricao": "O corpo desliza em pinos-guia do suporte (graxa de silicone)."
+    },
+    {
+      "id": "c.suporte_garfo",
+      "de": "freio.d.suporte",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Dois parafusos de 12 mm, 2,2–2,8 kgf·m, com trava-rosca."
+    },
+    {
+      "id": "c.parafusos_suporte",
+      "de": "freio.d.parafusos_pinca",
+      "para": "freio.d.suporte",
+      "tipo": "fixacao",
+      "descricao": "Os parafusos atravessam o suporte até o garfo."
+    },
+    {
+      "id": "c.pino_pastilhas",
+      "de": "freio.d.pino",
+      "para": "freio.d.pastilha_pistao",
+      "tipo": "fixacao",
+      "descricao": "O pino passa pelas duas pastilhas."
+    },
+    {
+      "id": "c.pino_pastilha_fixa",
+      "de": "freio.d.pino",
+      "para": "freio.d.pastilha_fixa",
+      "tipo": "fixacao",
+      "descricao": "Idem."
+    },
+    {
+      "id": "c.travas_pino",
+      "de": "freio.d.travas",
+      "para": "freio.d.pino",
+      "tipo": "fixacao",
+      "descricao": "As travas seguram o pino."
+    },
+    {
+      "id": "c.mola_pinca",
+      "de": "freio.d.mola",
+      "para": "freio.d.pinca",
+      "tipo": "fixacao",
+      "descricao": "A mola fica presa no corpo e pressiona as pastilhas."
+    },
+    {
+      "id": "c.sangrador_pinca",
+      "de": "freio.d.sangrador",
+      "para": "freio.d.pinca",
+      "tipo": "fluido",
+      "descricao": "Saída de ar e fluido na sangria."
+    },
+    {
+      "id": "c.presilha_garfo",
+      "de": "freio.d.presilha",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Parafuso de 8 mm; segura a mangueira e o cabo do sensor."
+    },
+    {
+      "id": "c.sensor_garfo",
+      "de": "abs.sensor_d",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Sensor fixo no garfo, de frente para a roda fônica."
+    },
+    {
+      "id": "c.roda_eixo",
+      "de": "roda.d",
+      "para": "roda.d.eixo",
+      "tipo": "fixacao",
+      "descricao": "Rolamentos do cubo no eixo."
+    },
+    {
+      "id": "c.eixo_garfo",
+      "de": "roda.d.eixo",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Porca do eixo 8–10 kgf·m."
+    },
+    {
+      "id": "c.mestre_guidao",
+      "de": "freio.d.cilindro_mestre",
+      "para": "direcao.guidao",
+      "tipo": "fixacao",
+      "descricao": "Abraçadeira do mestre no semiguidão direito (2 parafusos de 8 mm)."
+    },
+    {
+      "id": "c.manete_mestre_fix",
+      "de": "freio.d.manete",
+      "para": "freio.d.cilindro_mestre",
+      "tipo": "fixacao",
+      "descricao": "Pivô da manete no corpo do mestre (porca de 10 mm)."
+    },
+    {
+      "id": "c.abs_quadro",
+      "de": "abs.unidade",
+      "para": "quadro.tanque",
+      "tipo": "fixacao",
+      "descricao": "Abaixo do tanque, 0,6–0,7 kgf·m."
+    },
+    {
+      "id": "c.guidao_garfo",
+      "de": "direcao.guidao",
+      "para": "garfo.tubos",
+      "tipo": "fixacao",
+      "descricao": "Semiguidões presos aos tubos do garfo."
+    }
+  ],
+  "procedimentos": [
+    {
+      "id": "proc.pastilhas_d",
+      "nome": "Trocar as pastilhas do freio dianteiro",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Brakes 12-14 (Front Brake Pad Removal/Installation); manuais/NS200-manual-consolidado.md, Anexo C §Freio dianteiro, passo 3",
+      "passos": [
+        {
+          "id": "pp1",
+          "texto": "Retirar as travas do pino (snap pins).",
+          "pecas": [
+            "freio.d.travas"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.06
+          }
+        },
+        {
+          "id": "pp2",
+          "texto": "Retirar o pino das pastilhas.",
+          "pecas": [
+            "freio.d.pino"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.14
+          }
+        },
+        {
+          "id": "pp3",
+          "texto": "Retirar as duas pastilhas.",
+          "pecas": [
+            "freio.d.pastilha_pistao",
+            "freio.d.pastilha_fixa"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.11
+          }
+        },
+        {
+          "id": "pp4",
+          "texto": "Retirar a mola das pastilhas (conferir se está no lugar na montagem).",
+          "pecas": [
+            "freio.d.mola"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.17
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pp1",
+          "pp2"
+        ],
+        [
+          "pp2",
+          "pp3"
+        ],
+        [
+          "pp3",
+          "pp4"
+        ]
+      ],
+      "montagem": [
+        "Empurrar os pistões da pinça até o fim (as pastilhas novas são mais grossas).",
+        "Conferir a mola, colocar as pastilhas, o pino e as travas.",
+        "Bombear o manete várias vezes até ficar firme ANTES de rodar: depois do serviço as pastilhas não encostam no disco na primeira apertada."
+      ]
+    },
+    {
+      "id": "proc.pinca_d",
+      "nome": "Retirar a pinça dianteira",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Brakes 12-10 (Front Caliper Removal); manuais/NS200-manual-consolidado.md, Anexo C §Freio dianteiro, passo 2",
+      "passos": [
+        {
+          "id": "pc1",
+          "texto": "Soltar a presilha da mangueira e do cabo do sensor (8 mm).",
+          "pecas": [
+            "freio.d.presilha"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.08
+          }
+        },
+        {
+          "id": "pc2",
+          "texto": "Afrouxar o parafuso banjo (14 mm) e reapertar de leve, só se a pinça for desmontada.",
+          "pecas": [
+            "freio.d.banjo"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.0
+          }
+        },
+        {
+          "id": "pc3",
+          "texto": "Retirar os 2 parafusos da pinça (12 mm).",
+          "pecas": [
+            "freio.d.parafusos_pinca"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.12
+          }
+        },
+        {
+          "id": "pc4",
+          "texto": "Tirar a pinça de cima do disco.",
+          "pecas": [
+            "freio.d.pinca",
+            "freio.d.suporte",
+            "freio.d.pistoes",
+            "freio.d.pastilha_pistao",
+            "freio.d.pastilha_fixa",
+            "freio.d.pino",
+            "freio.d.travas",
+            "freio.d.mola",
+            "freio.d.sangrador",
+            "freio.d.banjo"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.16
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pc1",
+          "pc3"
+        ],
+        [
+          "pc2",
+          "pc4"
+        ],
+        [
+          "pc3",
+          "pc4"
+        ]
+      ],
+      "montagem": [
+        "Trava-rosca não permanente nos parafusos da pinça; apertar a 2,2–2,8 kgf·m.",
+        "Trocar as arruelas de cobre do banjo se ele foi retirado; sangrar o freio (DOT 4).",
+        "Conferir o nível do fluido, o freio firme e se não há vazamento."
+      ]
+    }
+  ]
+}
