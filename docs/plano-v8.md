@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 117.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 118.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -400,6 +400,18 @@ Pronto quando cada modelo N2 estiver validado por dado publicado ou marcado como
 - **Parafusos e arruelas** entram na lista, mas sem 3D próprio.
 - **Cobertura:** tabela por sistema com peças catalogadas, com 3D (A, L1, M) e com link de compra.
 - **Pode ser desenvolvido à parte, por outro agente, depois da F8.0.** Com o contrato e os ids das peças definidos aqui, cada lote vira uma sessão separada, no seu próprio ramo do Git, mexendo só em `dados/catalogo/`, nas fotos e no 3D das peças do lote. Fatos, modelos físicos e grafo continuam com a sessão principal, e cada lote entra por merge depois de passar no teste de contrato. A F8.0 não deve ir para outro agente: ela define o formato que todos os lotes seguem.
+
+**F8 · Feito até agora (borracha da coroa e método):**
+
+- [x] Borracha da coroa (JL131232, ficha p36.6), feita em 20 e 21/12/2026:
+    - modelo detalhado **v8**: um segmento em V traçado sobre a foto de cima alinhada em milímetros e repetido 6 vezes; os segmentos são soltos e só as linguetas (topo quase quadrado, laterais em trapézio) os ligam (observação do dono);
+    - 3 juízes às cegas, ordem trocada: **3,5 contra 1,8** da versão anterior (v4); meta de 3,5 atingida; IoU de silhueta 0,785 (mesma foto do traçado, não valida) e 0,659 (foto independente, inclinada);
+    - versões v5, v6 e v7 (montadas de uma vez, de memória) não convergiram: nota 2 contra 3,5; guardadas em `ref/blender/candidatas/`;
+    - modelo simples da moto refeito a partir do mesmo contorno (nova forma `prisma`), com as medidas da v8;
+    - laudo em `docs/lotes/conferencia-p36.6.md` e lista de melhorias em `docs/lotes/melhorias-p36.6.md`.
+- [x] Método de modelagem por **segmento traçado** (anéis, coroas, borrachas): alinhar a foto em mm, ler os vértices de um segmento na grade, conferir por sobreposição, arredondar com raio fixo, dar alturas por região, olhar o segmento sozinho e só então repetir; 3 juízes às cegas (média decide) e uma foto independente. O que o dono observa nas fotos vale mais que a leitura de um juiz.
+- [x] Auxiliar `ref/navegador/captura.mjs`: imagem e erros de console de qualquer página do laboratório com o Chrome sem interface, para conferir o site quando as ferramentas de navegador não estão na sessão.
+- [ ] Borracha da coroa v9 (pedidos dos 3 juízes): lingueta mais volumosa e alta; furos 1,5 a 2× com cratera; topo abaulado e cantos de borracha (2–3 mm); linha do molde saliente a meia altura e paredes verticais; abertura central menos hexagonal. Fotos que faltam: face de baixo, foto de cima sem inclinação e uma medição com paquímetro.
 
 ## Decisões e alternativas rejeitadas
 
