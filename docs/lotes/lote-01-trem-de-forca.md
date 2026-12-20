@@ -178,3 +178,12 @@ O dono revisou a ficha da borracha da coroa (p36.6) e pediu mais destaque na mot
 6. **Na ficha:** modelo detalhado com origem, nota, conferência (IoU e imagem de diferença, dizendo se a foto é independente) e notas dos juízes com link para o laudo.
 7. **Revisão humana** de ao menos uma ficha completa por lote, antes de dar o lote por pronto.
 8. **Custo de referência:** cada rodada de juiz ≈ 60 mil tokens de subagente; a modelagem e as renderizações rodam no Blender local, sem custo de API. IA geradora de 3D na nuvem (TRELLIS.2, Hunyuan3D) só com autorização do dono, porque envia as fotos para fora e pode cobrar.
+
+### Atualização do método de modelagem (20/12/2026, depois da rodada 5 da borracha da coroa)
+Para peças repetidas em volta de um eixo (anéis, coroas, borrachas), o caminho que funcionou foi **traçar um segmento sobre a foto de cima e só depois repetir e ligar** (3 juízes às cegas: 3,5 contra 1,8 da versão anterior; versões montadas de uma vez, de memória, não convergiram):
+1. Alinhar a foto de cima em milímetros (`ref/blender/alinha_foto.py` + ImageMagick, 5 px/mm, centro na origem, grade de 5 mm).
+2. Ler à mão, na grade, os vértices de **um** segmento; conferir o contorno por cima da foto (`ref/blender/sobrepor_segmento.py`) e corrigir até casar.
+3. Arredondar os cantos com raio fixo, extrudar, dar altura por região (parede mais baixa, lingueta em trapézio, furos) e olhar **o segmento sozinho** antes de montar.
+4. Repetir pelo período, deixar as folgas que a foto mostra e ligar só o que a foto liga (aqui, só as linguetas).
+5. Conferir com 3 juízes às cegas (ordem trocada) e com uma foto independente; guardar versões candidatas em `ref/blender/candidatas/`.
+O que o dono observa nas fotos (por exemplo, "só a lingueta liga os segmentos") vale mais que a leitura de um juiz.

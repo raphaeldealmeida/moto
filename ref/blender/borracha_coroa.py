@@ -1,18 +1,20 @@
-"""Modelo detalhado da borracha do amortecedor da coroa, JL131232 (ficha p36.6), v4: modelado em 3D por módulo.
-
-v4 (revisão do dono, 20/12/2026): lingueta quase quadrada (era um retângulo largo); pontas vivas como dentes de
-engrenagem (entalhe em V e cantos de fora sem arredondar; topo com arredondamento pequeno).
+"""Borracha do amortecedor da coroa, JL131232 (ficha p36.6), v8: UM segmento traçado sobre a foto e repetido 6 vezes.
 
 Uso: blender -b --python ref/blender/borracha_coroa.py -- <saida.glb> <relatorio.json>
 
-Feito a partir do inventário da peça escrito por um juiz independente (subagente que só viu as fotos):
-6 módulos iguais a cada 60°; cada módulo é um bloco em forma de coração visto de cima (dois lóbulos unidos por fora),
-com uma cavidade aberta para o centro entre os lóbulos; módulos vizinhos separados por uma fenda aberta para fora e
-ligados por uma parede fina em U no diâmetro interno; uma lingueta saliente no topo, sobre a cavidade, um pouco
-deslocada para um lado (a peça tem sentido); um furo cego pequeno num dos lóbulos, perto da borda de fora; topo
-arredondado e linha do molde a meia altura (a metade de cima um pouco mais larga).
-Medidas ESTIMADAS, nada medido: diâmetro externo 140 mm; interno ÷ externo 0,45; altura ÷ diâmetro 0,23.
-Suposições (as fotos não mostram): face de baixo plana; parede em U a 85 % da altura; cavidade passante.
+Como foi feito (20/12/2026, método combinado com o dono: "seguir com o traçado por segmento"):
+1. A foto de cima JL131232-ml-1 foi reamostrada numa grade de 5 px/mm (centro da peça no centro, raio externo = 71,5 mm,
+   que é o percentil 99,5 da distância ao centro na máscara) e ampliada com grade de 5 mm: `ref/blender/alinha_foto.py`.
+2. Os vértices do segmento do topo (um "V": bloco com furo, parede em U, bloco da gravação) foram lidos nessa grade, à mão,
+   em milímetros, com X para a direita e Y para cima (ver SEGMENTO). Contorno limpo: sem serrilhado e sem recortar a foto.
+3. Alturas por região: corpo na altura toda; a parede em U (Y < 37 mm) a 72 % da altura; lingueta em ponte, em trapézio.
+4. O segmento é repetido a cada 60°. Os segmentos NÃO se tocam (a folga entre vizinhos vem da própria foto, ~3,4 mm);
+   só a lingueta liga um ao outro. Sem anel maciço, sem aba de baixo.
+
+Medidas ESTIMADAS: o raio externo vem da escala da foto (71,5 mm); a altura (32 mm) vem da foto de lado da Stock Nuts
+(0,23 do diâmetro); a altura da parede em U (72 %) e a profundidade de furo e rebaixo são suposições; nada medido.
+Referencial do modelo: ISO, eixo de giro em y, face de cima (linguetas, furos) em +y. A foto é vista de cima: ponto da foto
+(X, Y) vira o ponto do modelo (x, z) = (X, -Y).
 """
 import json
 import math
@@ -21,47 +23,77 @@ import sys
 import bmesh
 import bpy
 
-saida, relatorio = sys.argv[sys.argv.index("--") + 1:][:2]
-R = 0.070                 # raio externo
-RI = 0.45 * R             # raio interno
-H = 0.032                 # altura
-N = 6
-FENDA = 0.006             # largura da fenda entre módulos (m)
-PAREDE = 0.09 * R         # espessura radial da parede em U
-CAV_L, CAV_R = 0.0085, 0.66 * R   # largura e fundo (raio) da cavidade aberta para o centro
-NOTCH, MEIO_V = 0.006, math.radians(7)   # entalhe em V no meio da borda de fora: duas pontas por módulo
+args = sys.argv[sys.argv.index("--") + 1:]
+saida, relatorio = args[:2]
+SOLO = len(args) > 2 and args[2] == "solo"      # só um segmento, sem linguetas: para conferir o segmento sozinho contra a foto
+H = 0.032
+H_PAREDE = 0.72 * H
+NP = 6
+# Segmento do topo, em mm (X direita, Y cima), lido na foto alinhada; sentido horário na imagem.
+SEGMENTO = [(-35.5, 59.5), (-30, 61), (-14, 59), (-11.5, 56), (-9.5, 47), (-9.2, 34), (3.5, 34.5), (0.5, 50), (0, 61.2), (8, 64),
+            (16, 68), (21, 64), (21.5, 60), (20, 55), (17, 45), (14.5, 38), (14, 30), (12, 25), (6, 23), (-10, 22.5), (-16, 24),
+            (-19.5, 28.5), (-24, 35), (-30, 41), (-35, 47)]
+PAREDE_U = [(-23, 37), (16.5, 37), (16.5, 15), (-23, 15)]    # abaixo de Y = 37 mm: parede em U (mais baixa)
+FURO = (-19.5, 53.0)                                          # centro do furo (mm)
+FENDA_ANG = 127.25                                            # ângulo (graus, na foto) do meio da fenda à esquerda do segmento
+LING_R = 0.048                                                # raio do centro da lingueta (m)
+TAB_TOPO, TAB_BASE, TAB_ALT, TAB_RAD = 0.014, 0.022, 0.005, 0.013
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def prisma(nome, pontos, z0, z1):
-    """Prisma de um contorno do plano xz (ISO: x frente, z cima), extrudado ao longo de y (eixo de giro)."""
+def gira(p, graus):
+    a = math.radians(graus)
+    return (p[0] * math.cos(a) - p[1] * math.sin(a), p[0] * math.sin(a) + p[1] * math.cos(a))
+
+
+def arredonda(pts, d=1.6, passos=3):
+    """Raio fixo nos cantos do contorno (mm): corta cada vértice a no máximo d mm (ou 35 % do lado menor) e põe um arco."""
+    n = len(pts); out = []
+    for i in range(n):
+        a, b, c = pts[i - 1], pts[i], pts[(i + 1) % n]
+        ab = math.hypot(b[0] - a[0], b[1] - a[1]); bc = math.hypot(c[0] - b[0], c[1] - b[1])
+        di = min(d, 0.35 * ab, 0.35 * bc)
+        p0 = (b[0] + (a[0] - b[0]) * di / ab, b[1] + (a[1] - b[1]) * di / ab)
+        p2 = (b[0] + (c[0] - b[0]) * di / bc, b[1] + (c[1] - b[1]) * di / bc)
+        for s in range(passos + 1):
+            u = s / passos
+            out.append(((1 - u) ** 2 * p0[0] + 2 * u * (1 - u) * b[0] + u * u * p2[0], (1 - u) ** 2 * p0[1] + 2 * u * (1 - u) * b[1] + u * u * p2[1]))
+    return out
+
+
+def modelo(p):
+    """Ponto da foto em mm → ponto do plano xz do modelo em metros."""
+    return (p[0] / 1000, -p[1] / 1000)
+
+
+def prisma(nome, pontos, y0, y1):
     me = bpy.data.meshes.new(nome); bm = bmesh.new()
-    vb = [bm.verts.new((x, z0, z)) for x, z in pontos]; vt = [bm.verts.new((x, z1, z)) for x, z in pontos]
+    vb = [bm.verts.new((x, y0, z)) for x, z in pontos]; vt = [bm.verts.new((x, y1, z)) for x, z in pontos]
     bm.faces.new(vb[::-1]); bm.faces.new(vt)
     for i in range(len(pontos)):
         j = (i + 1) % len(pontos)
         bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])   # normais para fora, qualquer que seja o sentido do contorno
-    bm.normal_update(); bm.to_mesh(me); bm.free()
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(ob)
     return ob
 
 
-def contorno_modulo(a0, encolhe=0.0):
-    """Contorno de um módulo em volta do ângulo a0: lados retos paralelos à fenda, borda de fora em coração."""
-    meia = math.pi / N - math.asin((FENDA / 2) / (0.75 * R))
-    pts = []
-    for k in range(25):                                   # borda de fora, de -meia a +meia
-        f = -meia + 2 * meia * k / 24
-        r = R - encolhe - NOTCH * max(0.0, 1 - abs(f) / MEIO_V)          # V: pontas vivas dos dois lados do entalhe
-        r -= 0.0015 * max(0.0, abs(f) / meia - 0.9) / 0.1                  # só um chanfro curto no canto de fora
-        pts.append((r * math.cos(a0 + f), r * math.sin(a0 + f)))
-    for k in range(9):                                    # borda de dentro (arco no raio interno)
-        f = meia - 2 * meia * k / 8
-        r = RI + encolhe
-        pts.append((r * math.cos(a0 + f), r * math.sin(a0 + f)))
-    return pts
+def tronco(nome, a0, r0, r1, perfil):
+    """Prisma de perfil (t, y) extrudado no raio de r0 a r1, orientado pelo ângulo a0 do modelo (t = tangente)."""
+    ur = (math.cos(a0), math.sin(a0)); ut = (-math.sin(a0), math.cos(a0))
+    me = bpy.data.meshes.new(nome); bm = bmesh.new()
+    P = lambda r, t, y: bm.verts.new((ur[0] * r + ut[0] * t, y, ur[1] * r + ut[1] * t))
+    a = [P(r0, t, y) for t, y in perfil]; b = [P(r1, t, y) for t, y in perfil]
+    bm.faces.new(a[::-1]); bm.faces.new(b)
+    for i in range(len(perfil)):
+        j = (i + 1) % len(perfil)
+        bm.faces.new((a[i], a[j], b[j], b[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(ob)
+    return ob
 
 
 def aplicar(ob, nome, tipo, **kw):
@@ -77,55 +109,42 @@ def booleano(alvo, ferramenta, op):
     bpy.data.objects.remove(ferramenta)
 
 
-def caixa_local(nome, a0, r_c, t_c, larg_r, larg_t, z0, z1):
-    """Caixa orientada pelo raio do ângulo a0: centro no raio r_c, deslocada t_c na tangente."""
-    ur = (math.cos(a0), math.sin(a0)); ut = (-math.sin(a0), math.cos(a0))
-    pts = []
-    for sr, st in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
-        rr, tt = r_c + sr * larg_r / 2, t_c + st * larg_t / 2
-        pts.append((ur[0] * rr + ut[0] * tt, ur[1] * rr + ut[1] * tt))
-    return prisma(nome, pts, z0, z1)
+segmentos = []
+for k in range(1 if SOLO else NP):
+    g = 60.0 * k
+    seg = prisma(f"seg{k}", [modelo(gira(p, g)) for p in arredonda(SEGMENTO)], -H / 2, H / 2)
+    # Parede em U mais baixa: tira o alto da região de baixo do segmento.
+    booleano(seg, prisma(f"u{k}", [modelo(gira(p, g)) for p in PAREDE_U], -H / 2 + H_PAREDE, H), "DIFFERENCE")
+    # Furo cego com rebaixo no bloco de cima-esquerda.
+    fx, fz = modelo(gira(FURO, g))
+    for raio, prof in ((0.0030, 0.014), (0.0048, 0.0024)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=raio, depth=prof * 2, location=(fx, H / 2, fz), rotation=(math.pi / 2, 0, 0))
+        booleano(seg, bpy.context.active_object, "DIFFERENCE")
+    segmentos.append(seg)
 
+peca = segmentos[0]
+for s in segmentos[1:]:
+    booleano(peca, s, "UNION")      # os segmentos não se tocam: isto só junta as malhas num objeto
 
-modulos = []
-for i in range(N):
-    a0 = 2 * math.pi * i / N
-    # Linha do molde: metade de baixo 0,3 mm mais estreita.
-    baixo = prisma(f"m{i}b", contorno_modulo(a0, 0.0003), -H / 2, 0.0)
-    cima = prisma(f"m{i}c", contorno_modulo(a0), 0.0, H / 2)
-    aplicar(cima, "arred", "BEVEL", width=0.0012, segments=2, limit_method="ANGLE", angle_limit=math.radians(40))
-    booleano(cima, baixo, "UNION")
-    # Cavidade aberta para o centro, entre os dois lóbulos.
-    booleano(cima, caixa_local(f"cav{i}", a0, (RI - 0.004 + CAV_R) / 2, 0, CAV_R - RI + 0.008, CAV_L, -H, H), "DIFFERENCE")
-    # Furo cego num lóbulo, perto da borda de fora.
-    af = a0 + 0.55 * (math.pi / N)
-    bpy.ops.mesh.primitive_cylinder_add(radius=0.0032, depth=0.02, location=(0.86 * R * math.cos(af), H / 2, 0.86 * R * math.sin(af)), rotation=(math.pi / 2, 0, 0))
-    booleano(cima, bpy.context.active_object, "DIFFERENCE")
-    # Lingueta saliente no topo, sobre a cavidade, um pouco para um lado.
-    lg = caixa_local(f"ling{i}", a0, 0.60 * R, 0.0, 0.012, 0.0125, H / 2 - 0.004, H / 2 + 0.002)   # quase quadrada
-    aplicar(lg, "arred", "BEVEL", width=0.0015, segments=3)
-    booleano(cima, lg, "UNION")
-    modulos.append(cima)
-    # Parede fina em U no diâmetro interno, ligando este módulo ao próximo (atravessa a fenda), 85 % da altura.
-    b = a0 + math.pi / N
-    arco = [((RI + 0.0004) * math.cos(b + f), (RI + 0.0004) * math.sin(b + f)) for f in [x * math.radians(9) / 6 - math.radians(4.5) for x in range(7)]]
-    arco += [((RI + PAREDE) * math.cos(b + f), (RI + PAREDE) * math.sin(b + f)) for f in [math.radians(4.5) - x * math.radians(9) / 6 for x in range(7)]]
-    u = prisma(f"u{i}", arco, -H / 2, -H / 2 + 0.85 * H)
-    aplicar(u, "arred", "BEVEL", width=0.0012, segments=2, limit_method="ANGLE", angle_limit=math.radians(40))
-    modulos.append(u)
+# Linguetas em ponte sobre cada fenda: topo quase quadrado, laterais em rampa até o corpo (trapézio).
+perfil = [(-TAB_BASE / 2, H / 2 - 0.003), (TAB_BASE / 2, H / 2 - 0.003), (TAB_BASE / 2, H / 2), (TAB_TOPO / 2, H / 2 + TAB_ALT),
+          (-TAB_TOPO / 2, H / 2 + TAB_ALT), (-TAB_BASE / 2, H / 2)]
+for k in range(0 if SOLO else NP):
+    a0 = -math.radians(FENDA_ANG + 60.0 * k)       # foto → modelo: ângulo muda de sinal
+    booleano(peca, tronco(f"ling{k}", a0, LING_R - TAB_RAD / 2, LING_R + TAB_RAD / 2, perfil), "UNION")
 
-peca = modulos[0]
-for o in modulos[1:]:
-    booleano(peca, o, "UNION")
 peca.name = "borracha_JL131232"
 bpy.context.view_layer.objects.active = peca
+aplicar(peca, "arred", "BEVEL", width=0.0016, segments=3, limit_method="ANGLE", angle_limit=math.radians(50))   # borda de cima arredondada, como a borracha moldada
 bpy.ops.object.shade_auto_smooth(angle=math.radians(35)) if hasattr(bpy.ops.object, "shade_auto_smooth") else bpy.ops.object.shade_smooth()
 mat = bpy.data.materials.new("borracha"); mat.use_nodes = True
 bsdf = mat.node_tree.nodes["Principled BSDF"]
 bsdf.inputs["Base Color"].default_value = (0.09, 0.095, 0.105, 1); bsdf.inputs["Roughness"].default_value = 0.85
 peca.data.materials.append(mat)
+print("altura_mm", round(peca.dimensions[1] * 1000, 1), "x", round(peca.dimensions[0] * 1000, 1), "z", round(peca.dimensions[2] * 1000, 1))
+assert peca.dimensions[1] < H + TAB_ALT + 0.001, "altura fora do esperado"
 tri = sum(len(p.vertices) - 2 for p in peca.data.polygons)
 bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True)
-json.dump({"versao": "v4 modular", "triangulos": tri, "D_ext_mm": 2 * R * 1000, "D_int_mm": round(2 * RI * 1000, 1), "H_mm": H * 1000,
-           "suposicoes": ["face de baixo plana", "parede em U a 85 % da altura", "cavidade passante", "medidas estimadas"]}, open(relatorio, "w"), indent=1)
+json.dump({"versao": "v8 segmento traçado", "triangulos": tri, "H_mm": H * 1000, "suposicoes": ["parede em U a 72 % da altura", "profundidade de furo e rebaixo", "face de baixo plana", "raio externo da escala da foto (71,5 mm)", "altura da foto de lado"]},
+          open(relatorio, "w"), indent=1)
 print("OK", tri)

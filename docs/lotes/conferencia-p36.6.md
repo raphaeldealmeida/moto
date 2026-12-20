@@ -70,3 +70,27 @@ O dono pediu: vista de frente mostrando a face detalhada; lingueta quase quadrad
 3. O método "chutar a forma a partir da memória da foto" parou de convergir (v5, v6, v7). Candidatas guardadas em `ref/blender/candidatas/` e vistas em `lab/public/pecas/detalhado/vistas/`.
 
 **Próximo método proposto (não executado):** traçar **um** segmento (60°) sobre a foto ampliada com grade, **com vértices escolhidos à mão** (contorno simplificado, sem serrilhado), e dar altura por regiões: aba de baixo, corpo, parede em U mais baixa, lingueta em trapézio. Repetir 6 vezes. Não é a extrusão do contorno inteiro da foto (rejeitada): é um polígono limpo, por região, com alturas diferentes. Conferir com 3 juízes às cegas.
+
+## Rodada 5: um segmento traçado sobre a foto, repetido 6 vezes (v8), 20/12/2026: **entra no site**
+
+O dono perguntou por que eu não desenhava um segmento perfeito e depois ligava todos. Foi o que a v8 passou a fazer, e o que faltou nas v6 e v7 (que montavam tudo de uma vez, de memória).
+
+**Método (reaproveitável):**
+1. `ref/blender/alinha_foto.py` acha o centro e o raio externo da peça na foto de cima; o ImageMagick reamostra a foto numa grade de 5 px/mm com o centro em (400, 400) e linhas a cada 5 e 10 mm.
+2. Os vértices de **um** segmento foram lidos nessa grade, à mão, em milímetros; `ref/blender/sobrepor_segmento.py` desenha o contorno por cima da foto para conferir e corrigir.
+3. Cada vértice recebe um raio fixo de 1,6 mm (`arredonda`): as dobras ficam macias e as pontas de fora, vivas.
+4. O segmento é extrudado na altura toda; a região da parede em U (Y < 37 mm) é cortada a 72 % da altura; furo com rebaixo; lingueta em ponte (topo 14 × 13 mm, base 22 mm, 5 mm de altura) sobre cada fenda. Os 6 segmentos **não se tocam**: só a lingueta os liga (observação do dono). As folgas (≈ 3,4 mm) saíram da própria foto: o segmento ocupa 56,5° dos 60°.
+5. Medidas do período: furo a 0,79 do raio, a 17° da lingueta no sentido anti-horário visto de cima; ponta do V a 22,5 mm do centro; fundo do canal a 34 mm.
+
+**Resultado (3 juízes às cegas, ordem das versões trocada, 7 critérios):**
+
+| Versão | Juiz 1 | Juiz 2 | Juiz 3 | Média |
+|---|---|---|---|---|
+| v4 (6 módulos) | 2 | 2 | 1,5 | **1,8** |
+| **v8 (segmento traçado)** | 3,5 | 3,5 | 3,5 | **3,5** |
+
+Meta de 3,5 alcançada; a v8 substitui a v4. IoU da silhueta: 0,785 contra a foto de onde saiu o traçado (não valida) e **0,659 contra a foto independente e inclinada**.
+
+**O que os 3 juízes pedem (v9), nesta ordem de repetição:** (1) lingueta mais volumosa e alta, ponte em trapézio de topo plano; (2) furos 1,5 a 2× maiores, com cratera; (3) topo abaulado e cantos de borracha (raio 2–3 mm); (4) linha do molde saliente a meia altura e paredes verticais; (5) abertura central menos hexagonal.
+
+**Limites:** as notas são de modelos de visão sem foto de baixo nem medida; a v8 foi traçada de uma só foto, e a nota mede semelhança de aparência, não dimensão. Medidas continuam estimadas. As rodadas 1 a 3 e as v6 e v7 ficam como histórico (a v8 não nasceu delas: nasceu do traçado).

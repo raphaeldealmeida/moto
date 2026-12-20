@@ -15,7 +15,7 @@ export const COTAS_LOTE01: Record<string, string> = {
   'p18.10': '4 molas (prancha 18, item 10); comprimento livre 44,6 mm (fato embreagem.mola_livre); diâmetro 14 mm estimado na prancha',
   'p18.14': 'rolamento 6 mm de raio interno e 14 mm externo, estimados na prancha 18 (no centro do platô)',
   'p36.7': 'cubo da coroa: raio 70 mm e largura 30 mm, estimados na prancha 36 (dentro do raio da coroa L1)',
-  'p36.6': 'borracha JL131232: 6 lóbulos em forma de coração (dois ressaltos cada, por isso parecem 12 blocos de lado) ligados por pontes em U abertas para fora; diâmetro externo 140 mm, interno (fundo das pontes) 46 mm, altura 32 mm, pontes a 70 % da altura. Forma tirada da foto de cima (JL131232-ml-1, contorno com média dos 6 setores); diâmetro externo e altura ESTIMADOS (cubo da coroa do modelo; foto de lado da Stock Nuts, 0,23 do diâmetro); nada medido',
+  'p36.6': 'modelo simples (placeholder da moto): anel com 6 caixas, só ocupa o lugar. Modelo detalhado (v8): 6 segmentos em V soltos, ligados só pelas linguetas; Ø externo ≈ 138 mm e altura 32 mm (37 mm com a lingueta); lingueta de 14 × 13 mm no topo e 22 mm na base (trapézio), 5 mm acima do corpo; fenda ≈ 3,4 mm; canal do V ≈ 12 mm; furo Ø 6 mm com rebaixo Ø 9,6 mm a 0,8 do raio. Forma lida na foto de cima (JL131232-ml-1, em milímetros pela escala do raio externo 71,5 mm); alturas estimadas (foto de lado da Stock Nuts); nada medido',
 };
 
 export function geometriaLote01(s: Subst = {}): Geometria[] {

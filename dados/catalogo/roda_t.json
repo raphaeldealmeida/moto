@@ -378,7 +378,7 @@
     "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha",
     "detalhado": {
      "arquivo": "pecas/detalhado/p36.6-borracha.glb",
-     "origem": "ref/blender/borracha_coroa.py (Blender 4.2), v4: modelado em 3D por módulo, a partir do inventário de um juiz que só viu as fotos, com a revisão do dono (lingueta quase quadrada, pontas vivas)",
+     "origem": "ref/blender/borracha_coroa.py (Blender 4.2), v8: um segmento (V) traçado sobre a foto de cima alinhada em milímetros (ref/blender/alinha_foto.py), repetido 6 vezes; os segmentos só se ligam pelas linguetas",
      "fotos": [
       "catalogo/fotos/JL131232-stocknuts-1.jpg",
       "catalogo/fotos/JL131232-mlco-1.webp",
@@ -386,23 +386,23 @@
       "catalogo/fotos/JL131232-mlmx-1.webp",
       "catalogo/fotos/JL131232-ml-1.webp"
      ],
-     "nota": "6 módulos com pontas vivas e entalhe em V, cavidade aberta para o centro, parede em U, lingueta quase quadrada e furo cego no topo, linha do molde. Medidas estimadas (Ø 140 mm, altura 32 mm), nada medido; face de baixo suposta plana.",
+     "nota": "6 segmentos em V soltos, ligados só pelas linguetas em ponte (topo quase quadrado, laterais em trapézio); cada V tem um bloco com furo e rebaixo, a parede em U mais baixa e a ponta do V à vista; abertura central em forma de hexágono, como na foto. Raio externo 71,5 mm (escala da foto), altura 32 mm (37 com a lingueta), parede em U a 72 % da altura: estimados, nada medido. Ainda falta: lingueta mais volumosa, furos maiores com cratera, topo abaulado e linha do molde.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/JL131232-ml-1.webp",
        "vista": "frente",
-       "iou": 0.68,
-       "independente": true,
+       "iou": 0.785,
+       "independente": false,
        "imagem": "pecas/detalhado/p36.6-conferencia-ml-1.png",
-       "nota": "v4 não foi traçada de foto: comparação independente"
+       "nota": "o segmento foi traçado sobre esta foto: mede só o erro do traçado, não valida"
       },
       {
        "foto": "catalogo/fotos/JL131232-mlmx-1.webp",
        "vista": "frente",
-       "iou": 0.617,
+       "iou": 0.659,
        "independente": true,
        "imagem": "pecas/detalhado/p36.6-conferencia-mlmx-1.png",
-       "nota": "foto tirada inclinada: parte da diferença é perspectiva"
+       "nota": "foto independente, tirada inclinada: parte da diferença é perspectiva"
       }
      ],
      "juizes": [
@@ -430,6 +430,24 @@
        "versoes": {
         "v3 modular": 2.5,
         "v4 modular": 2.75
+       },
+       "laudo": "docs/lotes/conferencia-p36.6.md"
+      },
+      {
+       "rodada": 4,
+       "cego": true,
+       "versoes": {
+        "v4 módulos": 3.5,
+        "v6 pares": 2
+       },
+       "laudo": "docs/lotes/conferencia-p36.6.md"
+      },
+      {
+       "rodada": 5,
+       "cego": true,
+       "versoes": {
+        "v4 módulos (média de 3 juízes)": 1.8,
+        "v8 segmento traçado (média de 3 juízes)": 3.5
        },
        "laudo": "docs/lotes/conferencia-p36.6.md"
       }
@@ -540,7 +558,8 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D detalhado (v5+): fontes novas do dono (20/12/2026): lingueta quase quadrada, com laterais em trapézio que descem até o corpo; seis segmentos ligados pelas linguetas, cada um em V com base quadrada e ala lateral, ponta do V visível. A estrutura de 12 blocos em 6 pares (fenda estreita com lingueta, canal largo com parede em U) foi testada (v6, v7) e não superou a v4 (nota 2 contra 3,5); falta traçar a forma de um segmento sobre a foto ampliada e dar altura por região. Ver docs/lotes/conferencia-p36.6.md, rodada 4"
+    "3D detalhado (v9): os 3 juízes da rodada 5 pedem: lingueta mais volumosa e alta (ponte em trapézio de topo plano); furos maiores (1,5 a 2×) com cratera; topo dos blocos abaulado e cantos de borracha (raio 2–3 mm); linha do molde saliente a meia altura; paredes verticais. Conferir de novo com 3 juízes às cegas e com uma foto de cima independente e sem inclinação",
+    "Modelo simples (o do lugar, na moto): ainda é o anel com 6 caixas; refazer a partir do contorno do segmento da v8"
    ],
    "principal": true
   },
