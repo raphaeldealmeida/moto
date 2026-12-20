@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 110.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 111.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -389,7 +389,7 @@ Pronto quando cada modelo N2 estiver validado por dado publicado ou marcado como
   - peças de revolução e extrudadas: geradas por script, com perfis da prancha e de fotos, escalados por uma cota conhecida;
   - peças fundidas (carcaça, cabeçote, cilindro): forma aproximada no Blender, por script quando der, ou modelada à mão pelo dono;
   - peças externas: separadas do modelo do artista, com o garfo invertido, o freio de 300 mm com ABS e o painel novo trocados pelas peças da F5.
-- **Fotos de anúncio e de loja:** são baixadas e versionadas no repositório, sempre com proveniência num manifesto (URL, loja, vendedor, data e hash). Decisão do dono em 20/12/2026, porque o repositório vai ficar privado. As imagens só entram em commit depois que o repositório estiver privado, porque o histórico do Git guarda tudo; até lá ficam locais, com o manifesto pronto. O site do GitHub Pages continua público mesmo com o repositório privado, então fotos usadas nas páginas ficam visíveis a quem tiver o link.
+- **Fotos de anúncio e de loja:** são baixadas e versionadas no repositório, sempre com proveniência num manifesto (URL, loja, vendedor, data e hash). Decisão do dono em 20/12/2026: as fotos são versionadas desde já e aparecem no site, nas fichas do catálogo, com a proveniência ao lado de cada uma. A visibilidade do repositório e do site o dono resolve depois.
 - **Crédito do modelo do artista:** a licença CC BY-NC exige atribuição. Vai na forma mínima: uma linha em `CREDITOS.md` e nos metadados do arquivo 3D (autora, link, licença e “modificado”), sem nada na página. Logos e grafismos da Bajaj ficam de fora.
 - **Código não confirmado na BR** leva o selo “a confirmar”. Anúncios que citam “Dominar NS 200 2026” servem para confirmar.
 - **Página “Catálogo de peças”:** busca por nome, código e sistema; a ficha mostra a peça isolada em 3D, destaca onde ela fica na moto e abre a vista explodida dali; selos de nível e de variante; links de compra com data. As 45 peças do grafo atual migram para o catálogo.
