@@ -11,8 +11,6 @@ export interface Codigo { codigo: string; variante: string; status: StatusCodigo
 export interface Foto {
   arquivo: string; tipo: TipoFoto; url: string | null; documento: string | null; local: string | null;
   loja: string | null; vendedor: string | null; data: string; sha256: string;
-  /** Como sobrepor esta foto ao modelo 3D na ficha (ver ui/peca3d.ts). */
-  alinhamento?: { vista: 'frente' | 'tras' | 'lado' | '34'; escala: number; giro: number; dx: number; dy: number };
 }
 export interface Compra { url: string; loja: string; pais: string; titulo: string; data: string; verificado: boolean }
 /** Modelo detalhado (artístico, feito a partir das fotos): GLB em lab/public, referencial ISO, centrado na peça; a página o põe no centro do modelo simples. */

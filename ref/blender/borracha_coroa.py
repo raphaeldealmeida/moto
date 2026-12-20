@@ -1,4 +1,7 @@
-"""Modelo detalhado da borracha do amortecedor da coroa, JL131232 (ficha p36.6), v3: modelado em 3D por módulo.
+"""Modelo detalhado da borracha do amortecedor da coroa, JL131232 (ficha p36.6), v4: modelado em 3D por módulo.
+
+v4 (revisão do dono, 20/12/2026): lingueta quase quadrada (era um retângulo largo); pontas vivas como dentes de
+engrenagem (entalhe em V e cantos de fora sem arredondar; topo com arredondamento pequeno).
 
 Uso: blender -b --python ref/blender/borracha_coroa.py -- <saida.glb> <relatorio.json>
 
@@ -26,7 +29,7 @@ N = 6
 FENDA = 0.006             # largura da fenda entre módulos (m)
 PAREDE = 0.09 * R         # espessura radial da parede em U
 CAV_L, CAV_R = 0.0085, 0.66 * R   # largura e fundo (raio) da cavidade aberta para o centro
-NOTCH, SIG = 0.0045, math.radians(5)   # entalhe no meio da borda de fora (forma de coração)
+NOTCH, MEIO_V = 0.006, math.radians(7)   # entalhe em V no meio da borda de fora: duas pontas por módulo
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
@@ -51,8 +54,8 @@ def contorno_modulo(a0, encolhe=0.0):
     pts = []
     for k in range(25):                                   # borda de fora, de -meia a +meia
         f = -meia + 2 * meia * k / 24
-        r = R - encolhe - NOTCH * math.exp(-(f / SIG) ** 2)
-        r -= 0.004 * max(0.0, abs(f) / meia - 0.8) / 0.2 * (abs(f) / meia)   # cantos de fora arredondados
+        r = R - encolhe - NOTCH * max(0.0, 1 - abs(f) / MEIO_V)          # V: pontas vivas dos dois lados do entalhe
+        r -= 0.0015 * max(0.0, abs(f) / meia - 0.9) / 0.1                  # só um chanfro curto no canto de fora
         pts.append((r * math.cos(a0 + f), r * math.sin(a0 + f)))
     for k in range(9):                                    # borda de dentro (arco no raio interno)
         f = meia - 2 * meia * k / 8
@@ -90,7 +93,7 @@ for i in range(N):
     # Linha do molde: metade de baixo 0,3 mm mais estreita.
     baixo = prisma(f"m{i}b", contorno_modulo(a0, 0.0003), -H / 2, 0.0)
     cima = prisma(f"m{i}c", contorno_modulo(a0), 0.0, H / 2)
-    aplicar(cima, "arred", "BEVEL", width=0.0035, segments=4, limit_method="ANGLE", angle_limit=math.radians(40))
+    aplicar(cima, "arred", "BEVEL", width=0.0012, segments=2, limit_method="ANGLE", angle_limit=math.radians(40))
     booleano(cima, baixo, "UNION")
     # Cavidade aberta para o centro, entre os dois lóbulos.
     booleano(cima, caixa_local(f"cav{i}", a0, (RI - 0.004 + CAV_R) / 2, 0, CAV_R - RI + 0.008, CAV_L, -H, H), "DIFFERENCE")
@@ -99,7 +102,7 @@ for i in range(N):
     bpy.ops.mesh.primitive_cylinder_add(radius=0.0032, depth=0.02, location=(0.86 * R * math.cos(af), H / 2, 0.86 * R * math.sin(af)), rotation=(math.pi / 2, 0, 0))
     booleano(cima, bpy.context.active_object, "DIFFERENCE")
     # Lingueta saliente no topo, sobre a cavidade, um pouco para um lado.
-    lg = caixa_local(f"ling{i}", a0, 0.60 * R, 0.002, 0.009, 0.018, H / 2 - 0.004, H / 2 + 0.002)
+    lg = caixa_local(f"ling{i}", a0, 0.60 * R, 0.0, 0.012, 0.0125, H / 2 - 0.004, H / 2 + 0.002)   # quase quadrada
     aplicar(lg, "arred", "BEVEL", width=0.0015, segments=3)
     booleano(cima, lg, "UNION")
     modulos.append(cima)
@@ -123,6 +126,6 @@ bsdf.inputs["Base Color"].default_value = (0.09, 0.095, 0.105, 1); bsdf.inputs["
 peca.data.materials.append(mat)
 tri = sum(len(p.vertices) - 2 for p in peca.data.polygons)
 bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True)
-json.dump({"versao": "v3 modular", "triangulos": tri, "D_ext_mm": 2 * R * 1000, "D_int_mm": round(2 * RI * 1000, 1), "H_mm": H * 1000,
+json.dump({"versao": "v4 modular", "triangulos": tri, "D_ext_mm": 2 * R * 1000, "D_int_mm": round(2 * RI * 1000, 1), "H_mm": H * 1000,
            "suposicoes": ["face de baixo plana", "parede em U a 85 % da altura", "cavidade passante", "medidas estimadas"]}, open(relatorio, "w"), indent=1)
 print("OK", tri)

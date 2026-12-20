@@ -9,11 +9,9 @@ import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';
 
 export interface Detalhado { arquivo: string; nota: string }
-/** Como pôr o modelo na mesma posição de uma foto: vista da câmera e ajuste da foto (escala, giro em graus, deslocamento em % do palco). */
-export interface Alinhamento { vista: 'frente' | 'tras' | 'lado' | '34'; escala: number; giro: number; dx: number; dy: number }
-export interface FotoComparar { arquivo: string; legenda: string; alinhamento?: Alinhamento }
+type Vista = 'frente' | 'tras' | 'lado' | '34';
 
-export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, fotos: FotoComparar[] = [], comparar?: HTMLElement) {
+export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado) {
   palco.style.position = 'relative';
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -96,13 +94,13 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   const lateral = new THREE.Vector3().crossVectors(eixo3, new THREE.Vector3(0, 1, 0));
   if (lateral.lengthSq() < 1e-6) lateral.set(1, 0, 0);
   lateral.normalize();
-  const DIRECOES: Record<Alinhamento['vista'], THREE.Vector3> = {
-    frente: eixo3.clone().multiplyScalar(-1),
-    tras: eixo3.clone(),
+  const DIRECOES: Record<Vista, THREE.Vector3> = {
+    frente: eixo3.clone(),                 // face de cima da peça (+y: linguetas e furos)
+    tras: eixo3.clone().multiplyScalar(-1),
     lado: lateral.clone(),
-    '34': eixo3.clone().multiplyScalar(-1).add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
+    '34': eixo3.clone().add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
   };
-  function olhar(v: Alinhamento['vista'], fov = 30) {
+  function olhar(v: Vista, fov = 30) {
     camera.fov = fov; camera.updateProjectionMatrix();
     const dist = esfera.radius / Math.sin(((fov / 2) * Math.PI) / 180) * 1.1;
     camera.position.copy(esfera.center.clone().add(DIRECOES[v].clone().multiplyScalar(dist)));
@@ -114,51 +112,9 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   const vistas = document.createElement('span');
   vistas.className = 'vistas-peca';
   vistas.innerHTML = 'Vista: <button data-v="frente">de frente</button><button data-v="tras">de trás</button><button data-v="lado">de lado</button><button data-v="34">3/4</button>';
-  vistas.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => olhar(b.dataset.v as Alinhamento['vista'])));
+  vistas.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => olhar(b.dataset.v as Vista)));
   controles.append(vistas);
 
-  // Comparar com uma foto: a foto por cima do modelo, transparente ou em "diferença" (o que não casa aparece claro).
-  if (comparar && fotos.length) {
-    const img = document.createElement('img');
-    img.className = 'foto-sobreposta'; img.alt = 'foto para comparar'; img.hidden = true;
-    palco.append(img);
-    comparar.innerHTML = `<details><summary>Comparar com uma foto</summary>
-      <p class="peq">Escolha a foto, ponha o modelo na mesma vista e ajuste a foto por cima. No modo "diferença", o que casa fica escuro e o que não casa aparece claro.</p>
-      <label>Foto <select data-c="foto"><option value="">nenhuma</option>${fotos.map((f, i) => `<option value="${i}">${f.legenda}</option>`).join('')}</select></label>
-      <label>Modo <select data-c="modo"><option value="normal">transparência</option><option value="difference">diferença</option></select></label>
-      <label>Opacidade <input type="range" min="0" max="1" step="0.05" value="0.5" data-c="op"></label>
-      <label>Escala <input type="range" min="0.3" max="3" step="0.01" value="1" data-c="escala"></label>
-      <label>Giro <input type="range" min="-180" max="180" step="0.5" value="0" data-c="giro"></label>
-      <label>Horizontal <input type="range" min="-50" max="50" step="0.25" value="0" data-c="dx"></label>
-      <label>Vertical <input type="range" min="-50" max="50" step="0.25" value="0" data-c="dy"></label>
-      <button data-c="copiar">copiar alinhamento</button> <code data-c="json"></code></details>`;
-    const c = (n: string) => comparar.querySelector<HTMLInputElement>(`[data-c="${n}"]`)!;
-    let vistaAtual: Alinhamento['vista'] = 'frente';
-    const aplicar = () => {
-      const i = c('foto').value;
-      img.hidden = i === '';
-      if (img.hidden) return;
-      img.style.opacity = c('op').value;
-      img.style.mixBlendMode = c('modo').value;
-      img.style.transform = `translate(${c('dx').value}%, ${c('dy').value}%) rotate(${c('giro').value}deg) scale(${c('escala').value})`;
-      c('json').textContent = JSON.stringify({ vista: vistaAtual, escala: +c('escala').value, giro: +c('giro').value, dx: +c('dx').value, dy: +c('dy').value });
-    };
-    c('foto').addEventListener('change', () => {
-      const f = fotos[+c('foto').value];
-      if (f) {
-        img.src = `${import.meta.env.BASE_URL}${f.arquivo}`;
-        const a = f.alinhamento ?? { vista: 'frente', escala: 1, giro: 0, dx: 0, dy: 0 };
-        vistaAtual = a.vista;
-        c('escala').value = String(a.escala); c('giro').value = String(a.giro); c('dx').value = String(a.dx); c('dy').value = String(a.dy);
-        olhar(a.vista, 20);
-        if (a.vista === 'frente' || a.vista === 'tras') { c('modo').value = 'difference'; c('op').value = '1'; }
-      }
-      aplicar();
-    });
-    vistas.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { vistaAtual = b.dataset.v as Alinhamento['vista']; aplicar(); }));
-    for (const n of ['modo', 'op', 'escala', 'giro', 'dx', 'dy']) c(n).addEventListener('input', aplicar);
-    c('copiar').addEventListener('click', () => { void navigator.clipboard?.writeText(c('json').textContent ?? ''); });
-  }
   const tamanho = () => {
     const w = palco.clientWidth || 400, hh = palco.clientHeight || Math.round(w * 0.62);
     renderer.setSize(w, hh); rotulos.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix(); giro.handleResize();

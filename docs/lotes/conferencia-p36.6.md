@@ -33,3 +33,18 @@ Teste piloto de como modelar uma peça a partir de fotos de anúncio e de como m
 - **Modelar por código com um modelo de visão em laço** (como o CADCodeVerify, ICLR 2025): o modelo escreve o script (Blender ou CadQuery), renderiza, compara com as fotos, corrige. É o que a v3 fez, com o inventário do juiz no lugar das perguntas.
 - **Avaliar com um modelo de visão como juiz** (GPTEval3D, CVPR 2024; Hi3DEval; Eval3D): notas por critério ou comparação aos pares; a literatura mostra boa concordância com pessoas, com variação entre rodadas — daí usar mais de um juiz.
 - **Fotogrametria** (muitas fotos em volta da peça): fora de alcance com fotos de anúncio; viável se o dono fotografar uma peça na mão.
+
+## Rodada 3: v4 (revisão do dono), 20/12/2026
+
+O dono pediu: vista de frente mostrando a face detalhada; lingueta quase quadrada (no modelo era um retângulo de base maior); pontas vivas como dentes de engrenagem (o modelo estava arredondado demais). A v4 aplica isso (`ref/blender/borracha_coroa.py`). A seção "comparar com uma foto" saiu da ficha: o método aprovado é script + juízes.
+
+| Versão | IoU ml-1 | IoU mlmx | Juiz A (às cegas) | Juiz B (às cegas) | Média |
+|---|---|---|---|---|---|
+| v3 modular | 0,673 | 0,609 | 2,5 | 2,5 | 2,5 |
+| v4 modular (no site) | 0,680 | 0,617 | 2,5 (preferida por pouco) | 3,0 | **2,75** |
+
+- Os dois juízes preferem a v4 pelas pontas vivas.
+- **Erro mais importante que resta, segundo os dois:** o miolo. A peça não tem anel interno contínuo; os módulos se ligam por paredes finas em U, e o contorno de dentro é ondulado.
+- **Divergência com o dono:** os juízes veem a lingueta como barra grande, no sentido do raio; o dono a viu quase quadrada. Vale a leitura do dono até uma foto resolver.
+- Outros pontos: furos maiores (5–6 mm) com rebaixo; linha do molde como friso fino; arestas de cima com arredondamento pequeno, mantendo as pontas vivas.
+- Meta de 3,5 ainda não alcançada.

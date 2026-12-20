@@ -378,7 +378,7 @@
     "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha",
     "detalhado": {
      "arquivo": "pecas/detalhado/p36.6-borracha.glb",
-     "origem": "ref/blender/borracha_coroa.py (Blender 4.2), v3: modelado em 3D por módulo, a partir do inventário da peça escrito por um juiz independente que só viu as fotos",
+     "origem": "ref/blender/borracha_coroa.py (Blender 4.2), v4: modelado em 3D por módulo, a partir do inventário de um juiz que só viu as fotos, com a revisão do dono (lingueta quase quadrada, pontas vivas)",
      "fotos": [
       "catalogo/fotos/JL131232-stocknuts-1.jpg",
       "catalogo/fotos/JL131232-mlco-1.webp",
@@ -386,20 +386,20 @@
       "catalogo/fotos/JL131232-mlmx-1.webp",
       "catalogo/fotos/JL131232-ml-1.webp"
      ],
-     "nota": "6 módulos com cavidade aberta para o centro, parede fina em U entre eles, lingueta e furo cego no topo, topo arredondado e linha do molde. Medidas estimadas (Ø 140 mm, altura 32 mm), nada medido; face de baixo suposta plana.",
+     "nota": "6 módulos com pontas vivas e entalhe em V, cavidade aberta para o centro, parede em U, lingueta quase quadrada e furo cego no topo, linha do molde. Medidas estimadas (Ø 140 mm, altura 32 mm), nada medido; face de baixo suposta plana.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/JL131232-ml-1.webp",
        "vista": "frente",
-       "iou": 0.673,
+       "iou": 0.68,
        "independente": true,
        "imagem": "pecas/detalhado/p36.6-conferencia-ml-1.png",
-       "nota": "v3 não foi traçada de foto: comparação independente"
+       "nota": "v4 não foi traçada de foto: comparação independente"
       },
       {
        "foto": "catalogo/fotos/JL131232-mlmx-1.webp",
        "vista": "frente",
-       "iou": 0.609,
+       "iou": 0.617,
        "independente": true,
        "imagem": "pecas/detalhado/p36.6-conferencia-mlmx-1.png",
        "nota": "foto tirada inclinada: parte da diferença é perspectiva"
@@ -421,6 +421,15 @@
         "v1 manual": 3,
         "v2 contorno extrudado": 1.5,
         "v3 modular": 3
+       },
+       "laudo": "docs/lotes/conferencia-p36.6.md"
+      },
+      {
+       "rodada": 3,
+       "cego": true,
+       "versoes": {
+        "v3 modular": 2.5,
+        "v4 modular": 2.75
        },
        "laudo": "docs/lotes/conferencia-p36.6.md"
       }
@@ -531,7 +540,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D detalhado: v4 com as correções do juiz 2 (folga estreita dentro do par e canal em U largo entre pares, lingueta atravessando a folga, entalhe externo raso e arredondado, furo central ~36 % do diâmetro); os juízes divergem na topologia: conseguir uma foto de baixo ou mais nítida de cima"
+    "3D detalhado (v5): trocar o anel interno contínuo por paredes finas em U entre os módulos, com contorno de dentro ondulado (os dois juízes da rodada 3 apontam como o erro mais importante); furos maiores (5–6 mm) com rebaixo; linha do molde como friso fino. Divergência: os juízes veem a lingueta como barra radial grande; o dono a viu quase quadrada (vale a leitura do dono até nova foto)"
    ],
    "principal": true
   },

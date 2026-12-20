@@ -67,16 +67,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     const lista = h('div', { class: 'peq' });
     const det = f.modelo3d.detalhado;
     alvo.lastElementChild!.append(ctl, palco, h('p', { class: 'peq' }, `A peça sozinha: arraste para girar, role para aproximar. As medidas são as do modelo ${f.modelo3d.nivel === 'L1' ? '(L1: saem dos fatos do laboratório)' : '(A: estimadas, ver as cotas acima)'}.${det ? ` Modelo detalhado: ${esc(det.nota)}` : ''}`), lista);
-    const comparar = h('div', { class: 'comparar-foto' });
-    alvo.lastElementChild!.append(comparar);
-    const fotosComparar = f.fotos.filter((ft) => ft.tipo === 'anuncio').map((ft, i) => ({ arquivo: ft.arquivo, legenda: `${i + 1}. ${ft.loja ?? ''} (${ft.local ?? ''})`.slice(0, 90), alinhamento: ft.alinhamento }));
-    if (det?.conferencia?.length) {
-      const conf = h('div', { class: 'conferencia-3d' });
-      conf.innerHTML = `<p class="peq"><strong>Conferência do modelo detalhado contra as fotos</strong> (silhueta na mesma vista; IoU = área comum ÷ área total, 1 = igual). Cinza: os dois; vermelho: só na foto (falta no modelo); azul: só no modelo (sobra).</p><div class="fotos-catalogo">${det.conferencia.map((c) => `<figure><a href="${BASE}${c.imagem}" target="_blank" rel="noopener"><img src="${BASE}${c.imagem}" alt="diferença de silhueta" loading="lazy"></a><figcaption>IoU ${c.iou.toLocaleString('pt-BR')} · ${c.independente ? 'foto independente' : '<strong>mesma foto do traçado (não valida)</strong>'}<br>${esc(c.nota)}</figcaption></figure>`).join('')}</div>`;
-      if (det.juizes?.length) conf.innerHTML += `<p class="peq"><strong>Juízes</strong> (modelo de visão sem o histórico da modelagem, notas gerais de 1 a 5): ${det.juizes.map((j) => `rodada ${j.rodada}${j.cego ? ' (às cegas)' : ''}: ${Object.entries(j.versoes).map(([v, n]) => `${esc(v)} ${n.toLocaleString('pt-BR')}`).join(', ')}`).join('; ')}. Laudos em <a href="https://github.com/raphaeldealmeida/moto/blob/main/${det.juizes[0].laudo}" target="_blank" rel="noopener">${esc(det.juizes[0].laudo)}</a>.</p>`;
-      alvo.lastElementChild!.append(conf);
-    }
-    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det, fotosComparar, comparar));
+    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det));
   }
 
   sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · vendedor ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');
