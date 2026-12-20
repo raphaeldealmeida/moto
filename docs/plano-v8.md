@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 104.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 105.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -329,7 +329,7 @@ Desempenho e testes crescem com os experimentos. Versionamento e backup valem de
 
 O trabalho avança em sete fases, cada uma fechada por experimentos que funcionam. A física vem antes da geometria detalhada, e o esqueleto L0 acompanha os experimentos desde a F1.
 
-*Diagram: A física simples vem antes da moto detalhada (roteiro · 7 fases, cada uma com critério de pronto)*
+*Diagram: A física simples vem antes da moto detalhada (roteiro · 8 fases, cada uma com critério de pronto)*
 
 Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atual deixou algo funcionando para usar e experimentar.
 
