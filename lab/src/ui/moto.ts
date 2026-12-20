@@ -21,7 +21,8 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const palco = h('div', { class: 'palco3d' });
   alvo.append(palco);
   const ctl = h('div', { class: 'controles-foto' });
-  ctl.innerHTML = '<label>Casca <input type="range" min="0" max="1" step="0.05" value="0.35" data-k="op"></label>'
+  ctl.innerHTML = '<label>Casca <input type="range" min="0" max="1" step="0.05" value="0.45" data-k="op"></label>'
+    + '<label>Cor da casca <select data-k="cor"><option value="clara" selected>clara (para ver a forma)</option><option value="original">original (preta)</option></select></label>'
     + '<label>Explodir <input type="range" min="0" max="1" step="0.01" value="0" data-k="ex"></label>'
     + '<label><input type="checkbox" data-k="pecas" checked> peças L1 e A</label>';
   alvo.append(ctl);
@@ -38,8 +39,8 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
   const orbita = new OrbitControls(camera, renderer.domElement);
   orbita.enableDamping = true;
-  cena.add(new THREE.HemisphereLight(0xffffff, 0x445066, 2.2));
-  const sol = new THREE.DirectionalLight(0xffffff, 2.0); sol.position.set(-2, 4, 2); cena.add(sol);
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x5a6478, 2.8));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.4); sol.position.set(-2, 4, 2); cena.add(sol);
   const chao = new THREE.GridHelper(4, 40, 0x8a8f99, 0x8a8f99);
   (chao.material as THREE.Material).opacity = 0.25; (chao.material as THREE.Material).transparent = true;
   chao.position.copy(v3([L / 2, 0, 0])); cena.add(chao);
@@ -68,24 +69,38 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   // Casca L0: o GLB está no referencial ISO (Blender, z para cima); o glTF sai em y para cima, e o laboratório usa
   // v3(x, y, z) = (−y, z, −x) no Three.js. De glTF (x, z, −y) para isso, é um giro de +90° em y.
   const mats: THREE.Material[] = [];
+  const originais = new Map<THREE.MeshStandardMaterial, { cor?: THREE.Color; mapa: THREE.Texture | null }>();
   new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/terceiros/ns200-casca.glb`, (gltf) => {
     gltf.scene.rotation.y = Math.PI / 2;
     gltf.scene.traverse((o) => {
       const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
-      for (const x of Array.isArray(m) ? m : m ? [m] : []) { x.transparent = true; x.depthWrite = false; mats.push(x); }
+      for (const x of Array.isArray(m) ? m : m ? [m] : []) {
+        x.transparent = true; x.depthWrite = false; mats.push(x);
+        const s = x as THREE.MeshStandardMaterial;
+        originais.set(s, { cor: s.color?.clone(), mapa: s.map ?? null });
+      }
     });
     cena.add(gltf.scene);
-    opacidade();
+    corCasca(); opacidade();
     if (!destacada) info.textContent = 'Arraste para girar; role para aproximar.';
   }, undefined, () => { info.textContent = 'Não foi possível carregar a casca.'; });
 
   const k = (n: string) => ctl.querySelector<HTMLInputElement>(`[data-k="${n}"]`)!;
   function opacidade() { for (const m of mats) m.opacity = +k('op').value; }
+  /** A casca original é quase toda preta: no modo claro, cinza-claro liso, para ler a forma da moto. */
+  function corCasca() {
+    const clara = (k('cor') as unknown as HTMLSelectElement).value === 'clara';
+    for (const [m, o] of originais) {
+      if (clara) { m.map = null; m.color?.set(0xc3c9d1); } else { m.map = o.mapa; if (o.cor) m.color.copy(o.cor); }
+      m.needsUpdate = true;
+    }
+  }
   function explodir() {
     const f = +k('ex').value;
     for (const it of itens) { it.obj.position.copy(it.base).addScaledVector(it.dir, f); it.obj.visible = k('pecas').checked; }
   }
   k('op').addEventListener('input', opacidade);
+  k('cor').addEventListener('change', corCasca);
   k('ex').addEventListener('input', explodir);
   k('pecas').addEventListener('change', explodir);
 
@@ -96,11 +111,15 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
       o.obj.traverse((m) => {
         const mat = (m as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
         if (!mat) return;
-        if (o === destacada) { mat.emissive = new THREE.Color(0x3a2a00); }
-        else { mat.transparent = true; mat.opacity = 0.15; mat.depthWrite = false; }
+        if (o === destacada) { mat.emissive = new THREE.Color(0x4a3500); }
+        else { mat.transparent = true; mat.opacity = 0.5; mat.depthWrite = false; }
       });
     }
-    k('op').value = '0.1';
+    k('op').value = '0.25';
+    // Contorno amarelo nas arestas da peça principal: ela continua a mais visível mesmo com as vizinhas à mostra.
+    const malhas: THREE.Mesh[] = [];
+    destacada.obj.traverse((m) => { if ((m as THREE.Mesh).isMesh) malhas.push(m as THREE.Mesh); });
+    for (const mm of malhas) mm.add(new THREE.LineSegments(new THREE.EdgesGeometry(mm.geometry, 30), new THREE.LineBasicMaterial({ color: 0xffd23f })));
     k('ex').value = '0.3'; explodir();
     const c = new THREE.Box3().setFromObject(destacada.obj).getCenter(new THREE.Vector3());
     const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está

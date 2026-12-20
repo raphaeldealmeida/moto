@@ -13,7 +13,9 @@ export interface Foto {
   loja: string | null; vendedor: string | null; data: string; sha256: string;
 }
 export interface Compra { url: string; loja: string; pais: string; titulo: string; data: string; verificado: boolean }
-export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string }
+/** Modelo detalhado (artístico, feito a partir das fotos): GLB em lab/public, referencial ISO, centrado na peça; a página o põe no centro do modelo simples. */
+export interface Detalhado3d { arquivo: string; nota: string; fotos: string[]; origem: string }
+export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string; detalhado?: Detalhado3d }
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;
   codigos: Codigo[]; catalogo: { prancha: number | null; item: number | string | null; quantidade: number | null } | null;

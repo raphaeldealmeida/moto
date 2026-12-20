@@ -63,8 +63,11 @@ function montarFicha(alvo: HTMLElement, id: string) {
   sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : `Ainda sem modelo 3D.${(() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? ` Motivo: ${esc(p.slice(3).trim())}.` : ''; })()}`}${f.modelo3d.nivel && f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}${COTAS_LOTE01[f.id] ? `<br><small>Cotas: ${esc(COTAS_LOTE01[f.id])}.</small>` : ''}</p>`);
   if (geo) {
     const palco = h('div', { class: 'palco3d palco-peca' });
-    alvo.lastElementChild!.append(palco, h('p', { class: 'peq' }, 'A peça sozinha: arraste para girar, role para aproximar.'));
-    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g));
+    const ctl = h('div', { class: 'controles-peca' });
+    const lista = h('div', { class: 'peq' });
+    const det = f.modelo3d.detalhado;
+    alvo.lastElementChild!.append(ctl, palco, h('p', { class: 'peq' }, `A peça sozinha: arraste para girar, role para aproximar. As medidas são as do modelo ${f.modelo3d.nivel === 'L1' ? '(L1: saem dos fatos do laboratório)' : '(A: estimadas, ver as cotas acima)'}.${det ? ` Modelo detalhado: ${esc(det.nota)}` : ''}`), lista);
+    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det));
   }
 
   sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · vendedor ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');

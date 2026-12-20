@@ -375,7 +375,19 @@
     "nivel": "A",
     "detalhe": null,
     "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/p36.6-borracha.glb",
+     "origem": "ref/blender/borracha_coroa.py (Blender 4.2)",
+     "fotos": [
+      "catalogo/fotos/JL131232-stocknuts-1.jpg",
+      "catalogo/fotos/JL131232-mlco-1.webp",
+      "catalogo/fotos/JL131232-mlco-2.webp",
+      "catalogo/fotos/JL131232-mlmx-1.webp",
+      "catalogo/fotos/JL131232-ml-1.webp"
+     ],
+     "nota": "forma lida nas fotos de cima, de lado e de 3/4 (12 blocos em cunha, pontes em U, furos em blocos alternados); medidas estimadas, iguais às do modelo simples. Serve para ver a peça; não foi medida."
+    }
    },
    "fotos": [
     {
@@ -399,6 +411,50 @@
      "vendedor": "Aston Imports",
      "data": "2026-12-20",
      "sha256": "f1e2b9bcf280895fb6aebae9a6d319168a97ced2e40b40d41bca4f3ae4fb97d0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131232-stocknuts-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://static.wixstatic.com/media/b3f7ba_8a193ce5d9f14f13b253b4a343f5ec63~mv2.jpg",
+     "documento": "https://www.stocknuts.in/product-page/jl131232-damper-bush",
+     "local": "galeria do anúncio; ângulo: de lado, quase rasante: dá a altura dos blocos",
+     "loja": "Stock Nuts Automotive",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "7eb8a0d06c37318d7d985095245b9b0470590fff298eb48f2ff26bcbf7735b11"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131232-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_775021-MCO118479912892_102026-F-caucho-campana-pulsar-ns-200-set-x6-pcs-bajaj-origi-jl131232.webp",
+     "documento": "https://www.mercadolibre.com.co/caucho-campana-pulsar-ns-200-set-x6-pcs-bajaj-origi-jl131232/up/MCOU2429271158",
+     "local": "galeria do anúncio; ângulo: de lado e de perto: perfil dos blocos e das pontes",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8e8edbd818e08e77c4e0d31dd2c5b7d8b47c04a63410b0873c0f3dc1dc87249f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131232-mlco-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_853696-MCO118480060164_102026-F-caucho-campana-pulsar-ns-200-set-x6-pcs-bajaj-origi-jl131232.webp",
+     "documento": "https://www.mercadolibre.com.co/caucho-campana-pulsar-ns-200-set-x6-pcs-bajaj-origi-jl131232/up/MCOU2429271158",
+     "local": "galeria do anúncio; ângulo: 3/4, de pé; parece renderização, não foto: usada só para ler a forma",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "01b83842ab1c6aa94ce95cfc025aa81b6482bb64b61477409ac3b0d59a5c7e65"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131232-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_969662-MLM105590373881_012026-F-goma-impacto-damper-bajaj-original-pulsar-ns-200-jl131232.webp",
+     "documento": "https://www.mercadolibre.com.mx/goma-impacto-damper-bajaj-original-pulsar-ns-200-jl131232/up/MLMU3745008581",
+     "local": "galeria do anúncio; ângulo: de cima: os 12 blocos, as pontes em U e os furos",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b082bd3a4c73bb62ca999c42ce24658e97929f07b5da9fc01ebf6489b46a7187"
     }
    ],
    "compra": [
@@ -407,6 +463,30 @@
      "loja": "Mercado Livre",
      "pais": "BR",
      "titulo": "Coxim Bucha Coroa Roda Traseira Bajaj Dominar 160 200 (Aston Imports)",
+     "data": "2026-12-20",
+     "verificado": true
+    },
+    {
+     "url": "https://www.stocknuts.in/product-page/jl131232-damper-bush",
+     "loja": "Stock Nuts Automotive",
+     "pais": "IN",
+     "titulo": "JL131232|DAMPER BUSH",
+     "data": "2026-12-20",
+     "verificado": true
+    },
+    {
+     "url": "https://www.mercadolibre.com.co/caucho-campana-pulsar-ns-200-set-x6-pcs-bajaj-origi-jl131232/up/MCOU2429271158",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Caucho Campana Pulsar Ns 200 Set X6 Pcs Bajaj Origi Jl131232",
+     "data": "2026-12-20",
+     "verificado": true
+    },
+    {
+     "url": "https://www.mercadolibre.com.mx/goma-impacto-damper-bajaj-original-pulsar-ns-200-jl131232/up/MLMU3745008581",
+     "loja": "Mercado Libre",
+     "pais": "MX",
+     "titulo": "Goma Impacto Damper Bajaj Original Pulsar Ns 200 Jl131232",
      "data": "2026-12-20",
      "verificado": true
     }

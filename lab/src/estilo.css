@@ -198,3 +198,6 @@ code.cod-conferir { border-bottom: 2px dashed var(--suave); }
 small.fonte { display: block; color: var(--texto-2, #8a919b); margin-top: .2rem; }
 .ficha-secao h4 { margin: .8rem 0 .2rem; }
 .palco-peca { max-width: 520px; }
+.cota3d { background: rgba(20,22,26,.82); color: #ffd23f; font-size: 11px; padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.controles-peca { display: flex; gap: 1rem; flex-wrap: wrap; font-size: .85rem; margin: .3rem 0; }
+.palco3d.palco-peca { height: 380px; min-height: 0; }
