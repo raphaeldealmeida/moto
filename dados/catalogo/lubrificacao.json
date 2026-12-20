@@ -133,7 +133,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1 (cilindro, anel e engrenagem de 4 lobos no lugar do rotor trocoidal), nada medido"
+    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1: rotor interno de 4 lobos no eixo da engrenagem e rotor externo (anel com 5 furos, um por lobo a mais) com o centro deslocado de 6 % do raio, como numa bomba trocoidal; na página o externo gira a 4/5 do interno, no mesmo sentido. Nada medido"
    },
    "fotos": [
     {

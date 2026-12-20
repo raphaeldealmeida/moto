@@ -7,9 +7,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import * as LU from '../modelos/lubrificacao';
 import { entradaOleo, valor } from '../parametros';
-import { CAMINHO_OLEO, FORMAS_ROTORES, geometriaOleo, refOleo } from '../pecas/lubrificacao';
-import { esc, soma, type Geometria, type V3 } from '../pecas/freio-d';
-import { geometriaTrem } from '../pecas/trem-forca';
+import { CAMINHO_OLEO, centrosRotores, FORMAS_ROTORES, geometriaOleo, LOBOS_ROTOR, refOleo } from '../pecas/lubrificacao';
+import { esc, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d';
+import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
 import { h, num } from './comum';
 import { malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
@@ -19,7 +19,7 @@ const PERGUNTAS = [
   'O interruptor de pressão fica no cabeçote, no fim do caminho e no ponto mais alto. Por que ali, e não logo na saída da bomba?',
   'A bomba é de deslocamento: cada volta empurra o mesmo volume. O que a válvula de alívio faz com o óleo frio e o giro alto, e por que ela não muda a conta da E018 em marcha lenta?',
 ];
-const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'embreagem.cesta', 'cambio.eixo_entrada', 'motor.pistao']);
+const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'embreagem.cesta', 'cambio.eixo_entrada', 'motor.pistao', 'motor.biela']);
 const C = (k: number) => k - 273.15;
 const RPM = Math.PI / 30;
 
@@ -63,7 +63,7 @@ export function montarF5Oleo(el: HTMLElement) {
   (chao.material as THREE.Material).opacity = 0.25; (chao.material as THREE.Material).transparent = true;
   chao.position.copy(v3([0.9, 0, 0])); cena.add(chao);
 
-  interface Item { g: Geometria; grupo: THREE.Group; mats: THREE.MeshStandardMaterial[]; extra: THREE.Vector3 }
+  interface Item { g: Geometria; grupo: THREE.Group; mats: THREE.MeshStandardMaterial[]; extra: THREE.Vector3; off: THREE.Vector3 }
   const itens = new Map<string, Item>();
   const ctx = (g: Geometria): Geometria => ({ ...g, contexto: true, explosao: [0, 0, 0] });
   const geos: Geometria[] = [...geometriaTrem().filter((g) => CONTEXTO.has(g.id)).map(ctx), ...geometriaOleo()];
@@ -80,12 +80,25 @@ export function montarF5Oleo(el: HTMLElement) {
       grupo.add(m);
     }
     cena.add(grupo);
-    itens.set(g.id, { g, grupo, mats, extra: new THREE.Vector3() });
+    itens.set(g.id, { g, grupo, mats, extra: new THREE.Vector3(), off: new THREE.Vector3() });
   }
+  // Transmissão do giro (mesma convenção da página do trem de força: ângulo θ do virabrequim em volta de +y):
+  // virabrequim θ → carcaça da embreagem −θ / i_primária (engrenagens externas invertem o sentido) → engrenagem da bomba,
+  // engrenada na carcaça: inverte de novo e gira mais rápido na razão dos raios (rpv / r_engrenagem) → rotor interno, no
+  // mesmo eixo → rotor externo, no mesmo sentido, a 4/5 da velocidade do interno (um lobo a mais), em volta do próprio
+  // centro, deslocado do eixo da bomba.
   const eixoY = new THREE.Vector3(0, 1, 0);
-  const rotores = FORMAS_ROTORES.map((i) => itens.get('oleo.bomba')!.grupo.children[i] as THREE.Mesh);
-  const centroBomba = v3(r.bomba);
-  const engrenagem = itens.get('oleo.engrenagem_bomba')!.grupo.children[0] as THREE.Mesh;
+  const tr = refTrem();
+  const zpm = valor('trans.z_primaria_motora'), zpv = valor('trans.z_primaria_movida');
+  const iPrimaria = zpv / zpm;
+  const rpv = (tr.distPrimaria * zpv) / (zpm + zpv);
+  const iBomba = rpv / r.raioEngrenagem;                    // voltas da engrenagem da bomba por volta da embreagem
+  const voltasBomba = iBomba / iPrimaria;                    // por volta do virabrequim
+  const rotores = centrosRotores(r);
+  const [rotorExt, rotorInt] = FORMAS_ROTORES.map((i) => itens.get('oleo.bomba')!.grupo.children[i] as THREE.Mesh);
+  const CENTROS: Record<string, V3> = { 'motor.virabrequim': tr.virabrequim, 'embreagem.cesta': tr.eixoEntrada, 'oleo.engrenagem_bomba': r.engrenagem };
+  const b0 = bielaEm(tr, 0);
+  const dir0 = v3(unit(sub(b0.pino, b0.moente)));
 
   // Pulsos do óleo pelas galerias (e o ramal do bico); a velocidade segue a vazão (∝ rotação).
   interface Pulso { m: THREE.Mesh; curva: THREE.CatmullRomCurve3; fase: number; trecho: string }
@@ -112,7 +125,7 @@ export function montarF5Oleo(el: HTMLElement) {
 
   // ---------- Modelo da E018 ----------
   const e = entradaOleo();
-  const estado = { T: valor('oleo.temperatura_quente'), rpm: e.wLenta / RPM, aquecer: false, explosao: 0, isolar: 'tudo', nomes: true, selecionada: 'oleo.bomba' };
+  const estado = { lenta: 100, T: valor('oleo.temperatura_quente'), rpm: e.wLenta / RPM, aquecer: false, explosao: 0, isolar: 'tudo', nomes: true, selecionada: 'oleo.bomba' };
   function agora() {
     const w = estado.rpm * RPM;
     const p = LU.pressao(e, estado.T, w);
@@ -153,6 +166,7 @@ export function montarF5Oleo(el: HTMLElement) {
     const lab = h('label', { class: 'escolha' }); lab.append(h('span', {}, rot), s); form.append(lab);
   };
   escolha('De onde olhar', [['direita', 'Vista: lado direito'], ['esquerda', 'Vista: lado esquerdo'], ['bomba', 'Vista: bomba de perto'], ['baixo', 'Vista: por baixo (tela e filtro)'], ['cabecote', 'Vista: interruptor no cabeçote']], irPara);
+  escolha('Câmera lenta (o giro; a pressão segue a rotação real)', [['100', '100 vezes mais devagar'], ['20', '20 vezes'], ['500', '500 vezes']], (v) => { estado.lenta = Number(v); });
   escolha('O que ver', [['tudo', 'Mostrar tudo'], ['caminho', 'Isolar: o caminho do óleo'], ['filtragem', 'Isolar: tela, bomba e filtro'], ['pressao', 'Isolar: bomba, válvula e interruptor']], (v) => { estado.isolar = v; aplicarVisual(); });
   lado.append(form);
   const leit = h('dl', { class: 'leituras f5' });
@@ -180,8 +194,8 @@ export function montarF5Oleo(el: HTMLElement) {
   function valorDaPeca(id: string): string | null {
     const a = agora();
     switch (id) {
-      case 'oleo.bomba': return `gira com o motor (a relação não é publicada); empurra ${num(a.vazaoRel * 100, 0)} % da vazão do teste do manual (1400 rpm), porque a vazão é proporcional à rotação`;
-      case 'oleo.engrenagem_bomba': return 'gira com a carcaça da embreagem';
+      case 'oleo.bomba': return `rotor interno a ${num(estado.rpm * voltasBomba, 0)} rpm, externo a ${num((estado.rpm * voltasBomba * LOBOS_ROTOR) / (LOBOS_ROTOR + 1), 0)} rpm, no mesmo sentido; empurra ${num(a.vazaoRel * 100, 0)} % da vazão do teste do manual (1400 rpm), porque a vazão é proporcional à rotação`;
+      case 'oleo.engrenagem_bomba': return `${num(estado.rpm * voltasBomba, 0)} rpm, no sentido do virabrequim e ao contrário da embreagem (${num(estado.rpm / iPrimaria, 0)} rpm): ${num(iBomba, 2)} voltas por volta da embreagem pelo engrenamento desenhado (o diâmetro da engrenagem é suposto)`;
       case 'oleo.interruptor': return `${kPa(a.p)} no cabeçote: ${a.luz ? 'contato fechado, luz acesa' : 'contato aberto, luz apagada'} (limite suposto ${kPa(e.pAlerta)}, P07)`;
       case 'oleo.valvula_alivio': return 'fechada no desenho: a E018 não modela a válvula, e o manual não dá a pressão de abertura';
       case 'oleo.galeria_recalque': case 'oleo.galeria_virabrequim': case 'oleo.galeria_cabecote': case 'oleo.galeria_cambio': return `óleo a ${kPa(a.p)} (a E018 trata a pressão como uma só em todo o circuito)`;
@@ -251,13 +265,13 @@ export function montarF5Oleo(el: HTMLElement) {
   });
   renderer.domElement.addEventListener('dblclick', () => {
     const it = itens.get(estado.selecionada)!;
-    focoAlvo = v3(it.g.rotulo).add(it.grupo.position);
+    focoAlvo = v3(it.g.rotulo).add(it.off);
   });
 
   // ---------- Laço ----------
   const corOleo = new THREE.Color();
   const giro = new THREE.Quaternion();
-  let angulo = 0, ultimoGrau = -1;
+  let theta = 0, ultimoGrau = -1;
   let t0 = performance.now();
   const girar = (m: THREE.Mesh, centro: THREE.Vector3, a: number) => {
     giro.setFromAxisAngle(eixoY, a);
@@ -278,20 +292,35 @@ export function montarF5Oleo(el: HTMLElement) {
       if (grau !== ultimoGrau) { ultimoGrau = grau; atualizar(); }
     }
     const a = agora();
-    for (const [, it] of itens) {
+    theta += ((estado.rpm * RPM) / estado.lenta) * dt;
+    const aBomba = theta * voltasBomba;
+    const ANG: Record<string, number> = { 'motor.virabrequim': theta, 'embreagem.cesta': -theta / iPrimaria, 'oleo.engrenagem_bomba': aBomba };
+    const b = bielaEm(tr, theta);
+    for (const [id, it] of itens) {
       const alvoPos = v3(esc(it.g.explosao, estado.explosao)).add(it.extra);
-      it.grupo.position.lerp(alvoPos, Math.min(1, dt * 8));
+      it.off.lerp(alvoPos, Math.min(1, dt * 8));
+      if (id in ANG) {
+        // Gira o grupo em volta do próprio eixo (paralelo a y) e soma o deslocamento da explosão.
+        const c = v3(CENTROS[id]);
+        giro.setFromAxisAngle(eixoY, ANG[id]);
+        it.grupo.quaternion.copy(giro);
+        it.grupo.position.copy(c.clone().sub(c.clone().applyQuaternion(giro))).add(it.off);
+      } else if (id === 'motor.pistao') {
+        it.grupo.position.copy(v3(sub(b.pino, b0.pino))).add(it.off);
+      } else if (id === 'motor.biela') {
+        giro.setFromUnitVectors(dir0, v3(unit(sub(b.pino, b.moente))));
+        it.grupo.quaternion.copy(giro);
+        it.grupo.position.copy(v3(b.moente).sub(v3(b0.moente).applyQuaternion(giro))).add(it.off);
+      } else it.grupo.position.copy(it.off);
     }
-    // Rotores e engrenagem: giro só para ver (1 volta por segundo a cada 1000 rpm do motor, sentido da embreagem).
-    angulo += dt * (estado.rpm / 1000) * 2 * Math.PI * 0.25;
-    girar(rotores[0], centroBomba, angulo * 0.8);           // rotor externo: um lobo a mais, gira mais devagar
-    girar(rotores[1], centroBomba, angulo);
-    girar(engrenagem, v3(r.engrenagem), angulo);
+    // Rotores: o interno no eixo da bomba, com a engrenagem; o externo em volta do próprio centro (excêntrico).
+    girar(rotorInt, v3(rotores.interno), aBomba);
+    girar(rotorExt, v3(rotores.externo), (aBomba * LOBOS_ROTOR) / (LOBOS_ROTOR + 1));
     // Cor do óleo: escuro e grosso a frio, claro e ralo a quente (só o tom).
     corOleo.set(0x6b3d10).lerp(new THREE.Color(0xf0c060), Math.min(1, Math.max(0, (C(estado.T) - 20) / 100)));
     for (const p of pulsos) {
       p.fase = (((p.fase + dt * 0.25 * a.vazaoRel) % 1) + 1) % 1;
-      p.m.position.copy(p.curva.getPointAt(p.fase)).add(itens.get(p.trecho)!.grupo.position);
+      p.m.position.copy(p.curva.getPointAt(p.fase)).add(itens.get(p.trecho)!.off);
       (p.m.material as THREE.MeshBasicMaterial).color.copy(corOleo);
       p.m.visible = itens.get(p.trecho)!.mats[0].opacity > 0.5;
     }
@@ -306,7 +335,7 @@ export function montarF5Oleo(el: HTMLElement) {
     renderer.render(cena, camera);
     for (const [id, d] of rot) {
       const it = itens.get(id)!;
-      const p = v3(it.g.rotulo).add(it.grupo.position).project(camera);
+      const p = v3(it.g.rotulo).add(it.off).project(camera);
       const perto = camera.position.distanceTo(v3(it.g.rotulo)) < 0.6;
       const vis = (estado.nomes && p.z < 1 && it.mats[0].opacity > 0.5 && (GRANDES.has(id) || perto)) || id === estado.selecionada;
       d.style.display = vis ? '' : 'none';

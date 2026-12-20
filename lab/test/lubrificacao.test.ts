@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ficha } from '../src/catalogo';
 import { fato } from '../src/fatos';
 import { norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
-import { CAMINHO_OLEO, geometriaOleo, refOleo } from '../src/pecas/lubrificacao';
+import { CAMINHO_OLEO, centrosRotores, FORMAS_ROTORES, geometriaOleo, LOBOS_ROTOR, refOleo } from '../src/pecas/lubrificacao';
 import { refArref } from '../src/pecas/arrefecimento';
 import { grafo } from '../src/pecas/grafo';
 import { geometriaDe } from '../src/pecas/todas';
@@ -67,6 +67,20 @@ describe('lubrificação em 3D (P10.3)', () => {
     expect(r.engrenagem[1]).toBeCloseTo(tr.yPrimaria, 12);
     expect(r.engrenagem[2]).toBeLessThan(tr.eixoEntrada[2]);   // abaixo da embreagem
     expect(naCarcaca(r.bomba)).toBe(true);
+  });
+
+  it('bomba trocoidal: rotor interno no eixo da engrenagem, externo excêntrico com um lobo a mais, sem um atravessar o outro', () => {
+    const [ext, int] = FORMAS_ROTORES.map((i) => geo('oleo.bomba').formas[i]);
+    if (ext.tipo !== 'anel' || int.tipo !== 'engrenagem') throw new Error('rotores');
+    const c = centrosRotores(r);
+    expect(Math.hypot(int.centro[0] - r.engrenagem[0], int.centro[2] - r.engrenagem[2])).toBeLessThan(1e-12);   // mesmo eixo
+    expect(int.dentes).toBe(LOBOS_ROTOR);
+    expect(ext.furos).toBe(LOBOS_ROTOR + 1);
+    expect(norma(sub(ext.centro, c.externo))).toBeLessThan(1e-12);
+    expect(c.excentricidade).toBeGreaterThan(0);
+    // Ponta dos lobos do interno (primitivo + 1 módulo) + excentricidade < furo do externo.
+    const ponta = int.raio + (2 * int.raio) / int.dentes;
+    expect(ponta + c.excentricidade).toBeLessThan(ext.raioInt);
   });
 
   it('as galerias fecham o caminho: tela → bomba → filtro → virabrequim, cabeçote (interruptor) e câmbio', () => {

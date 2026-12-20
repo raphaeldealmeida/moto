@@ -20,6 +20,12 @@ const ANG_BOMBA = -1.92;        // rad: a bomba fica abaixo e um pouco atrás do
 const DENTES_ENGRENAGEM = 34;   // dentes desenhados (a prancha 14 não conta)
 const LOBOS_ROTOR = 4;          // rotor interno trocoidal: 4 lobos (desenho; o manual só mostra a foto)
 const Y_CARCACA = 0.11;         // meia largura da carcaça que o trem de força desenha (0,22 m)
+// Rotores, em frações do raio do rotor externo (desenho): o interno tem a ponta dos lobos a 0,55 R (raio primitivo de
+// 0,367 R com 4 dentes: ponta = 1,5 × primitivo), o externo é deslocado de 0,06 R e tem o furo a 0,62 R, de modo que o
+// interno, encostado de um lado, nunca o atravessa (0,06 + 0,55 < 0,62).
+const RAIO_INTERNO = 0.55 / 1.5;
+const EXCENTRICIDADE = 0.06;
+const FOLGA_EXTERNO = 0.62;
 
 export interface RefOleo {
   /** Centros (no plano da peça) e o lado (sinal de y) de cada grupo. */
@@ -91,12 +97,16 @@ export function geometriaOleo(s: Subst = {}): Geometria[] {
 
   // Bomba trocoidal: corpo, rotor externo (anel) e interno (lobos); a válvula de alívio, embutida, é peça à parte no desenho.
   const B = r.bomba;
+  const rot = centrosRotores(r);
   g.push({
     id: 'oleo.bomba', cor: '#4f7fb8', explosao: esc(Yd, 0.2), rotulo: soma(B, [-0.03, DIREITA * 0.03, -0.05]),
     formas: [
       { tipo: 'cilindro', centro: B, eixo: Y, raio: r.raioRotor + 0.008, comprimento: 0.02 },
-      { tipo: 'anel', centro: comY(B, B[1] + DIREITA * 0.011), eixo: Y, raioExt: r.raioRotor, raioInt: r.raioRotor * 0.62, espessura: 0.008, furos: 0 },
-      { tipo: 'engrenagem', centro: comY(B, B[1] + DIREITA * 0.011), eixo: Y, raio: r.raioRotor * 0.5, dentes: LOBOS_ROTOR, largura: 0.008, furo: 0.004 },
+      // Rotor externo: um lobo a mais que o interno, com o centro deslocado (excêntrico) do eixo da bomba; os furos só
+      // deixam ver o giro. O vão entre os dois rotores é a câmara que leva o óleo da sucção ao recalque.
+      { tipo: 'anel', centro: rot.externo, eixo: Y, raioExt: r.raioRotor, raioInt: r.raioRotor * FOLGA_EXTERNO, espessura: 0.008, furos: LOBOS_ROTOR + 1 },
+      // Rotor interno: no eixo da bomba (o mesmo da engrenagem), 4 lobos.
+      { tipo: 'engrenagem', centro: rot.interno, eixo: Y, raio: r.raioRotor * RAIO_INTERNO, dentes: LOBOS_ROTOR, largura: 0.008 },
       { tipo: 'caixa', centro: soma(B, [0.03, 0, 0.012]), ex: [1, 0, 0], dims: [0.035, 0.016, 0.022] },   // braço com a válvula
     ],
   });
@@ -188,8 +198,17 @@ export function geometriaOleo(s: Subst = {}): Geometria[] {
   return g;
 }
 
+/** Centros dos rotores: o interno no eixo da bomba (e da engrenagem); o externo deslocado para baixo (excêntrico). */
+export function centrosRotores(r: RefOleo): { interno: V3; externo: V3; excentricidade: number } {
+  const interno = comY(r.bomba, r.bomba[1] + DIREITA * 0.011);
+  const excentricidade = EXCENTRICIDADE * r.raioRotor;
+  return { interno, externo: soma(interno, [0, 0, -excentricidade]), excentricidade };
+}
+
 /** Galerias em ordem do caminho do óleo (a página anima o óleo por elas). */
 export const CAMINHO_OLEO = ['oleo.galeria_succao', 'oleo.galeria_recalque', 'oleo.galeria_virabrequim', 'oleo.galeria_cabecote', 'oleo.galeria_cambio'];
-/** Quantas formas da bomba giram (os dois rotores, a 2ª e a 3ª formas). */
+/** Índices das formas da bomba que giram: [rotor externo, rotor interno]. */
 export const FORMAS_ROTORES = [1, 2];
+/** Lobos do rotor interno; o externo tem um a mais e gira a LOBOS/(LOBOS + 1) da velocidade do interno, no mesmo sentido. */
+export { LOBOS_ROTOR };
 export { DIREITA as LADO_BOMBA, ESQUERDA as LADO_TELA };
