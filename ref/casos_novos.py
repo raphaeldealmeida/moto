@@ -10,6 +10,7 @@ from modelos.roda import e_da_razao, frenagem_roda, mu
 from modelos.trem import biela_manivela, cadeia_torque, interpolar
 from modelos.direcao import compressao_frenagem, esterco, esterco_maximo, mergulho, offset, raio_de_giro
 from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
+from modelos import arfagem as ARF
 
 
 def _num(x):
@@ -181,6 +182,27 @@ def e009():
     return out
 
 
+def e010():
+    """Arfagem (D3 plano): resumo e série amostrada de cada cenário, e o anti-agachamento geométrico."""
+    out = []
+    cenarios = [("arrancada base", P.entrada_arfagem("arrancada")),
+                ("freada 150 N", P.entrada_arfagem("freada")),
+                ("freada 100 N", P.entrada_arfagem("freada", forca_mao=100.0)),
+                ("arrancada pivô baixo", P.entrada_arfagem("arrancada", {"balanca.angulo_pivo": 0.12})),
+                ("arrancada embreagem lenta", P.entrada_arfagem("arrancada", {"piloto.tempo_embreagem": 0.4}))]
+    for nome, e in cenarios:
+        e = dict(e, tFim=1.2)
+        r = ARF.simular(e)
+        s = r["serie"]
+        out.append({"tipo": "arfagem", "nome": nome, "entrada": {"e": e},
+                    "saida": {"resumo": r["resumo"], "theta": s["theta"][::4], "compT": s["compT"][::4], "compD": s["compD"][::4],
+                              "FzT": s["FzT"][::4], "FzD": s["FzD"][::4]}})
+    for b in (0.0, 0.06, 0.15):
+        e = P.entrada_arfagem("arrancada", {"trans.angulo_balanca": b})
+        out.append({"tipo": "antiAgachamento", "nome": f"anti-agachamento beta={b}", "entrada": {"e": e}, "saida": ARF.anti_agachamento(e)})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -190,9 +212,10 @@ def parametros():
         {"tipo": "whipple", "nome": "whippleNs200()", "saida": _ts(P.whipple_ns200())},
         {"tipo": "direcao", "nome": "geoDirecao()", "saida": P.geo_direcao()},
         {"tipo": "mergulho", "nome": "entradaMergulho(9,81)", "saida": P.entrada_mergulho(9.81)},
+        {"tipo": "arfagem", "nome": "entradaArfagem(freada)", "saida": P.entrada_arfagem("freada")},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("parametros.json", parametros)]

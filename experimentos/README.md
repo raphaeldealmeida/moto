@@ -26,6 +26,7 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 | [E008](E008-whipple.md) | Por que a moto se endireita sozinha? | aberto: 3 previsões |
 | [E009](E009-geometria-de-direcao.md) | Como o esterço e a freada mudam o trail? (em 3D) | aberto: 3 previsões + 3 observações na moto |
 | [F5 · freio](F5-freio-dianteiro.md) | Como as peças do freio dianteiro trabalham juntas, no lugar? | aberto: 3 previsões + 6 observações na sua moto |
+| [E010](E010-agachamento-e-mergulho.md) | Ao acelerar, a traseira abaixa ou levanta? Quanto o garfo afunda na freada? (D3 plano) | aberto: 3 previsões |
 | [F5 · trem](F5-trem-de-forca.md) | Como o giro do pistão chega ao pneu traseiro, engrenagem por engrenagem? | aberto: 3 previsões + 5 observações na sua moto |
 | [F5 · foto](F5-reprojecao.md) | O modelo cai onde as peças estão na foto da moto BR? | aberto: 3 previsões; erro de reprojeção por peça medido |
 

@@ -48,5 +48,29 @@ class TestAceleracao(unittest.TestCase):
         self.assertAlmostEqual(velocidade_maxima(P.entrada_aceleracao(P.config_teste()))["v"] * 3.6, 125, delta=0.5)
 
 
+
+class TestArfagem(unittest.TestCase):
+    """E010: equilíbrio parado e energia conservada sem amortecimento (a comparação com o TS fica nos casos)."""
+
+    def test_equilibrio_parado(self):
+        from modelos.arfagem import simular
+        e = P.entrada_arfagem("arrancada", opcoes={"tFim": 0.29})
+        r = simular(e)
+        FzT, FzD = r["serie"]["FzT"][-1], r["serie"]["FzD"][-1]
+        self.assertAlmostEqual((FzT + FzD) / (e["mTot"] * e["g"]), 1, places=9)
+        self.assertAlmostEqual(FzT / e["FzT0"], 1, places=2)
+        self.assertLess(abs(r["final"][7]), 1e-9)
+
+    def test_energia(self):
+        from modelos.arfagem import energia, estado_inicial, simular
+        e = P.entrada_arfagem("arrancada", opcoes={"cAl": 0.0, "cF": 0.0, "cp": 0.0, "tFim": 0.5})
+        e["cenario"] = dict(e["cenario"], forca=0.0)
+        y0 = estado_inicial(e)
+        y0[6], y0[7] = 0.2, 0.3
+        E0 = energia(e, y0)
+        r = simular(e, y0)
+        self.assertLess(abs(energia(e, r["final"]) - E0) / abs(E0), 1e-7)
+
+
 if __name__ == "__main__":
     unittest.main()

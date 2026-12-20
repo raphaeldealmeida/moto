@@ -9,6 +9,8 @@ import { eDaRazao, type EntradaRoda, type FormulaMagica, type ParametrosAbs } fr
 import type { ParametrosWhipple } from './modelos/whipple';
 import { cadeiaFreio } from './modelos/freio';
 import { compressaoFrenagem, type GeoDirecao } from './modelos/direcao';
+import { cadeiaTorque, interpolar } from './modelos/trem';
+import type { EntradaArfagem } from './modelos/arfagem';
 
 export type Subst = Record<string, number>;
 export const valor = (id: string, s: Subst = {}) => (id in s ? s[id] : fato(id).valor);
@@ -158,4 +160,56 @@ export function entradaMergulho(a: number, s: Subst = {}) {
   const L = valor('moto.entre_eixos', s);
   const c = compressaoFrenagem(valor('garfo.rigidez', s), cg.massa, cg.h, L, a, valor('garfo.curso', s));
   return { ...geoDirecao(s), L, c };
+}
+
+/** E010: entradas do modelo plano de arfagem, montadas dos fatos (espelha entrada_arfagem do Python). */
+export function entradaArfagem(cenario: 'arrancada' | 'freada' = 'arrancada', s: Subst = {}, forcaMao = 150, opcoes: Partial<EntradaArfagem> = {}): EntradaArfagem {
+  const g = valor('const.g', s), L = valor('moto.entre_eixos', s);
+  const Rt = valor('pneu.t.raio', s), Rd = valor('pneu.d.raio', s);
+  const cg = cgTotal(s);
+  const mTot = cg.massa, mT = valor('roda.t.massa', s), mD = valor('roda.d.massa', s);
+  const M = mTot - mT - mD;
+  const A0: [number, number] = [0, Rt], F0: [number, number] = [L, Rd];
+  const G0: [number, number] = [(mTot * cg.x - mT * A0[0] - mD * F0[0]) / M, (mTot * cg.h - mT * A0[1] - mD * F0[1]) / M];
+  const Lb = valor('balanca.comprimento', s), al0 = valor('balanca.angulo_pivo', s);
+  const P0 = [A0[0] + Lb * Math.cos(al0), A0[1] + Lb * Math.sin(al0)];
+  const eps = valor('dir.caster', s), Lg = valor('garfo.comprimento', s);
+  const u0: [number, number] = [-Math.sin(eps), Math.cos(eps)];
+  const H0 = [F0[0] + Lg * u0[0], F0[1] + Lg * u0[1]];
+  const C = valor('trans.distancia_pinhao_coroa', s), beta = valor('trans.angulo_balanca', s);
+  const O0 = [A0[0] + C * Math.cos(beta), A0[1] + C * Math.sin(beta)];
+  const passo = valor('corrente.passo', s);
+  const rP = passo / (2 * Math.sin(Math.PI / valor('trans.z_pinhao', s)));
+  const rC = passo / (2 * Math.sin(Math.PI / valor('trans.z_coroa', s)));
+  const W = mTot * g, FzD0 = (W * cg.x) / L, FzT0 = W - FzD0;
+  const kp = valor('pneu.rigidez_radial', s), zeta = valor('suspensao.amortecimento', s), kR = valor('balanca.rigidez_roda', s);
+  const lev = Lb * Math.cos(al0), kAl = kR * lev * lev, kF = valor('garfo.rigidez', s);
+  const cursoT = valor('balanca.curso', s), cursoF = valor('garfo.curso', s);
+  const sagT = valor('suspensao.sag_traseiro', s), sagD = valor('suspensao.sag_dianteiro', s);
+  let forca: number, tSubida: number;
+  if (cenario === 'arrancada') {
+    const w = valor('piloto.rot_largada', s);
+    forca = cadeiaTorque(trem(s), 1, interpolar(curvaTorque(s), w), w).forcaPneu;
+    tSubida = valor('piloto.tempo_embreagem', s);
+  } else {
+    forca = cadeiaFreio(entradaCadeia(forcaMao, s)).forcaPneu;
+    tSubida = valor('freio.tempo_subida', s);
+  }
+  return {
+    g, L, Rt, Rd, M, I: M * valor('corpo.raio_giro_y', s) ** 2, mT, mD,
+    G0, bP: [P0[0] - G0[0], P0[1] - G0[1]], bH: [H0[0] - G0[0], H0[1] - G0[1]], bO: [O0[0] - G0[0], O0[1] - G0[1]],
+    Lb, al0, u0, L0: Lg, rP, rC,
+    kp, cp: 2 * 0.05 * Math.sqrt(kp * mT),
+    kAl, cAl: 2 * zeta * Math.sqrt((kR * FzT0) / g) * lev * lev,
+    alLivre: al0 + (lev * (FzT0 - mT * g)) / kAl,
+    alMin: al0 - ((1 - sagT) * cursoT) / lev, alMax: al0 + (sagT * cursoT) / lev, kBatAl: 20 * kAl,
+    kF, cF: 2 * zeta * Math.sqrt((kF * FzD0) / g),
+    sLivre: (-u0[1] * (FzD0 - mD * g)) / kF,
+    sMin: -sagD * cursoF, sMax: (1 - sagD) * cursoF, kBatF: 20 * kF,
+    FzT0, FzD0, hTot: cg.h, xTot: cg.x, mTot,
+    mu: valor('pneu.mu_pico_seco', s),
+    cenario: { tipo: cenario, forca, tSubida, t0: 0.3 },
+    tFim: 2.0, dt: 0.0005, amostra: 20,
+    ...opcoes,
+  };
 }

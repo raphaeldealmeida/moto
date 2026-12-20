@@ -156,3 +156,64 @@ def entrada_mergulho(a, s=None):
     L = valor("moto.entre_eixos", s)
     c = compressao_frenagem(valor("garfo.rigidez", s), cg["massa"], cg["h"], L, a, valor("garfo.curso", s))
     return dict(geo_direcao(s), L=L, c=c)
+
+
+def entrada_arfagem(cenario="arrancada", s=None, forca_mao=150.0, opcoes=None):
+    """E010: entradas do modelo plano de arfagem, montadas dos fatos (mesma conta em lab/src/parametros.ts)."""
+    import math
+    from modelos.trem import cadeia_torque, interpolar
+    g = valor("const.g", s)
+    L = valor("moto.entre_eixos", s)
+    Rt, Rd = valor("pneu.t.raio", s), valor("pneu.d.raio", s)
+    cg = cg_total(s)
+    mTot, mT, mD = cg["massa"], valor("roda.t.massa", s), valor("roda.d.massa", s)
+    M = mTot - mT - mD
+    A0, F0 = [0.0, Rt], [L, Rd]
+    G0 = [(mTot * cg["x"] - mT * A0[0] - mD * F0[0]) / M, (mTot * cg["h"] - mT * A0[1] - mD * F0[1]) / M]
+    Lb, al0 = valor("balanca.comprimento", s), valor("balanca.angulo_pivo", s)
+    P0 = [A0[0] + Lb * math.cos(al0), A0[1] + Lb * math.sin(al0)]
+    eps, Lg = valor("dir.caster", s), valor("garfo.comprimento", s)
+    u0 = [-math.sin(eps), math.cos(eps)]
+    H0 = [F0[0] + Lg * u0[0], F0[1] + Lg * u0[1]]
+    C, beta = valor("trans.distancia_pinhao_coroa", s), valor("trans.angulo_balanca", s)
+    O0 = [A0[0] + C * math.cos(beta), A0[1] + C * math.sin(beta)]
+    passo = valor("corrente.passo", s)
+    rP = passo / (2 * math.sin(math.pi / valor("trans.z_pinhao", s)))
+    rC = passo / (2 * math.sin(math.pi / valor("trans.z_coroa", s)))
+    W = mTot * g
+    FzD0 = W * cg["x"] / L
+    FzT0 = W - FzD0
+    kp = valor("pneu.rigidez_radial", s)
+    zeta = valor("suspensao.amortecimento", s)
+    kR = valor("balanca.rigidez_roda", s)
+    lev = Lb * math.cos(al0)
+    kAl = kR * lev * lev
+    kF = valor("garfo.rigidez", s)
+    cursoT, cursoF = valor("balanca.curso", s), valor("garfo.curso", s)
+    sagT, sagD = valor("suspensao.sag_traseiro", s), valor("suspensao.sag_dianteiro", s)
+    if cenario == "arrancada":
+        w = valor("piloto.rot_largada", s)
+        forca = cadeia_torque(trem(s), 1, interpolar(curva_torque(s), w), w)["forcaPneu"]
+        tSubida = valor("piloto.tempo_embreagem", s)
+    else:
+        forca = cadeia_freio(**entrada_cadeia(forca_mao, s))["forcaPneu"]
+        tSubida = valor("freio.tempo_subida", s)
+    e = {
+        "g": g, "L": L, "Rt": Rt, "Rd": Rd, "M": M, "I": M * valor("corpo.raio_giro_y", s) ** 2, "mT": mT, "mD": mD,
+        "G0": G0, "bP": [P0[0] - G0[0], P0[1] - G0[1]], "bH": [H0[0] - G0[0], H0[1] - G0[1]], "bO": [O0[0] - G0[0], O0[1] - G0[1]],
+        "Lb": Lb, "al0": al0, "u0": u0, "L0": Lg, "rP": rP, "rC": rC,
+        "kp": kp, "cp": 2 * 0.05 * math.sqrt(kp * mT),
+        "kAl": kAl, "cAl": 2 * zeta * math.sqrt(kR * FzT0 / g) * lev * lev,
+        "alLivre": al0 + lev * (FzT0 - mT * g) / kAl,
+        "alMin": al0 - (1 - sagT) * cursoT / lev, "alMax": al0 + sagT * cursoT / lev, "kBatAl": 20 * kAl,
+        "kF": kF, "cF": 2 * zeta * math.sqrt(kF * FzD0 / g),
+        "sLivre": -u0[1] * (FzD0 - mD * g) / kF,
+        "sMin": -sagD * cursoF, "sMax": (1 - sagD) * cursoF, "kBatF": 20 * kF,
+        "FzT0": FzT0, "FzD0": FzD0, "hTot": cg["h"], "xTot": cg["x"], "mTot": mTot,
+        "mu": valor("pneu.mu_pico_seco", s),
+        "cenario": {"tipo": cenario, "forca": forca, "tSubida": tSubida, "t0": 0.3},
+        "tFim": 2.0, "dt": 0.0005, "amostra": 20,
+    }
+    if opcoes:
+        e.update(opcoes)
+    return e

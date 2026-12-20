@@ -1,0 +1,89 @@
+# E010 · Agachamento e mergulho: a suspensão ao acelerar e frear (D3 plano)
+
+Página: aba **E010** do laboratório. O modelo é [`ref/modelos/arfagem.py`](../ref/modelos/arfagem.py), com o espelho em [`lab/src/modelos/arfagem.ts`](../lab/src/modelos/arfagem.ts). Os casos Python × TypeScript estão em `dados/casos/e010-arfagem.json`.
+
+**Por que este experimento existe.** É a pergunta de estudo que justifica o D3 do plano. A F5 mediu o pivô da balança na foto do manual BR, 15 cm atrás de onde o modelo o punha. Isso levantou a pergunta: o que a balança e a corrente fazem com a moto quando ela acelera?
+
+**Modelo (D3 plano, não linear).**
+- **Corpos e coordenadas:** são três corpos e cinco coordenadas:
+  - o corpo suspenso (quadro, motor e piloto) anda em x e z e gira em arfagem;
+  - a balança gira no pivô e carrega a roda traseira;
+  - o garfo desliza ao longo dos tubos e carrega a roda dianteira.
+- **Pneus:** são molas que só empurram, então a roda pode sair do chão, e o modelo mostra empinar e stoppie.
+- **Corrente:** puxa a roda na linha do trecho de cima e o quadro no pinhão. É isso que cria o anti-agachamento.
+- **Freio dianteiro:** reage no garfo.
+- **Molas:** são lineares. A traseira é a taxa de roda, sem o link do monoshock. Os batentes ficam no fim do curso.
+- **Integração:** RK4 de passo fixo, 0,5 ms.
+
+## Suas previsões (antes de abrir a aba)
+
+1. **Largando forte em 1ª, a traseira da NS200 abaixa ou levanta? Por quê?**
+   - Previsão: ___ · por quê: ___
+2. **Numa freada forte só com o dianteiro (150 N nos dedos), quantos milímetros o garfo afunda?**
+   - Previsão: ___ mm · conta à mão: carga que passa para a frente × cos(cáster) ÷ mola do garfo = ___
+3. **O que decide se a traseira abaixa ou levanta: a mola, o amortecedor ou a geometria?**
+   - Previsão: ___
+
+**Próxima pergunta (sua):** ___
+
+## Verificações (o que os testes cobram)
+
+| Verificação | Resultado |
+|---|---|
+| Parada, a moto fica em equilíbrio, resolvido por Newton | a soma das cargas é o peso (10⁻⁹); a divisão fica a menos de 0,1 % da E001. A diferença é física: os pneus afundam e a moto gira um pouco |
+| Sem amortecimento e sem entrada, a energia se conserva | variação < 10⁻⁷ em 1 s |
+| Acelerando constante, a transferência de carga é a da E001 (m · a · h / L) | entre 97 % e 106 % do previsto, qualquer que seja a suspensão |
+| Torque da corrente: T · r_coroa = Fx · altura do eixo | dentro de 1 % |
+| Sinal do agachamento × anti-agachamento geométrico | acima de 100 %, a traseira estende; abaixo, comprime. Vale nos quatro casos testados |
+| Python × TypeScript | 8 casos com séries no tempo, dentro de 10⁻⁶ |
+| Conta à mão do mergulho (pergunta 2) | ~100 mm × 92 mm do modelo: mesma ordem de grandeza |
+
+## Resultado (base)
+
+- **Anti-agachamento geométrico: ~130 %.** A linha do contato traseiro pelo cruzamento da corrente com a balança sobe mais que a linha do contato ao CG.
+- **Largada em 1ª, a 6.000 rpm, com 0,2 s de embreagem:** força de 1.313 N, cerca de 0,56 g.
+  - A traseira **sobe** ~9 mm e a moto gira ~1,4° para trás.
+  - No pico da largada, a frente chega a **sair do chão** por um instante. A transferência estática não basta para isso; o que levanta a frente é a pancada da embreagem.
+- **Freada só com o dianteiro, 150 N nos dedos:** força pedida de ~2,0 kN, cerca de 0,84 g.
+  - O garfo afunda ~92 mm e chega ao **fim do curso** (pico de 97 mm, contra os 91 mm que sobram depois do sag).
+  - A moto mergulha ~5,7°, e a traseira estende até o batente.
+  - No baque do batente, a roda traseira **sai do chão por um instante**, mesmo abaixo do limite estático de stoppie (1,08 g).
+
+## Sensibilidade e Monte Carlo (página Sensibilidade)
+
+- **Saída medida:** o agachamento traseiro 1,2 s depois de soltar a embreagem.
+- **Base:** −9,4 mm, ou seja, a traseira sobe.
+- **Faixa RSS:** de −23,5 a +9,7 mm.
+- **Monte Carlo pela fonte, intervalo de 90 %:** de −18,8 a +9,1 mm, mediana −4,5 mm.
+
+O sinal **não está garantido**. O fato que mais pesa é a altura do pinhão (`trans.angulo_balanca`, estimado), que move o resultado de −21 a +8 mm. Depois vêm a mola traseira e a altura do pivô. A pergunta 1 só fecha com o pinhão localizado de verdade.
+
+## Limites
+
+- Plano: sem rolagem nem esterço.
+- Rodas sem inércia de giro: o torque de reação do motor e o giro das rodas não entram.
+- Mola traseira linear, sem a progressividade do link do monoshock.
+- Amortecimento linear e igual nos dois sentidos.
+- Sem arrasto aerodinâmico; a largada é curta.
+- A força de tração é a da E004 a 6.000 rpm, limitada pelo atrito. O motor não perde giro na largada, ao contrário da E005.
+
+---
+
+## Verificação do Claude (não leia antes de responder)
+
+<details><summary>Abrir</summary>
+
+1. **Na base, ela levanta**, mas pouco, e com dúvida.
+   - Ao acelerar, a carga passa para trás (E001), e isso sozinho comprimiria a mola traseira.
+   - Só que a corrente puxa a coroa para a frente, por cima do eixo, e o pinhão fica acima da linha da balança. A tensão da corrente gira a balança no sentido de estender.
+   - Quando a reta "contato traseiro → cruzamento corrente/balança" fica acima da reta "contato → CG", o efeito da corrente vence: é o anti-agachamento acima de 100 %.
+   - Com a altura do pinhão e do pivô incertas, o resultado vai de levantar 19 mm a abaixar 9 mm.
+2. **~90 mm: o garfo vai ao fim do curso.**
+   - Conta à mão: a 0,84 g passam ~600 N para a frente. Ao longo do garfo, isso dá 600 × cos 26° ≈ 540 N.
+   - A componente da própria força de frenagem ao longo do garfo é ~2.000 × sen 26° ≈ 870 N. O total, ~1.400 N, dividido pela mola de 14 N/mm, dá ~100 mm. O curso que sobra depois do sag é de 91 mm, então ele bate.
+   - O modelo dá 92 mm no fim e 97 mm no pico, já no batente.
+   - A conta mostra a lição: num garfo telescópico, **a própria força de frenagem comprime o garfo**, porque o garfo está inclinado. É o contrário de anti-mergulho.
+   - Com a mola estimada de 14 N/mm, uma freada de 0,84 g usa o curso inteiro. Ou a mola real é mais dura, ou o garfo tem progressividade de ar e óleo, que o modelo não tem. É um bom número para conferir na moto (fato `garfo.rigidez`).
+3. **A geometria decide o sinal; a mola decide o tamanho.** Mude a mola e a traseira sobe mais ou menos, mas o sentido continua o mesmo, enquanto o anti-agachamento não cruza 100 %. O amortecedor só muda como ela chega lá (pancada e oscilação), não onde ela para.
+
+</details>

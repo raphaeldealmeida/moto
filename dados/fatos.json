@@ -2183,6 +2183,133 @@
       "nota": "Antes: 0,077 rad, pela constante de arranjo."
     },
     {
+      "id": "pneu.rigidez_radial",
+      "nome": "Rigidez radial do pneu (cada roda, perto da carga estática)",
+      "valor": 160000.0,
+      "unidade": "N/m",
+      "faixa": [
+        120000.0,
+        220000.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza de pneus de moto de rua (Cossalter, Motorcycle Dynamics, 2ª ed., cap. 2: 100 a 250 N/mm)"
+      },
+      "variante": "todas"
+    },
+    {
+      "id": "balanca.rigidez_roda",
+      "nome": "Rigidez da suspensão traseira medida no eixo (taxa de roda, vertical)",
+      "valor": 22000.0,
+      "unidade": "N/m",
+      "faixa": [
+        15000.0,
+        32000.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem dado da mola nem do link do monoshock; da frequência de ~1,6 Hz típica de moto de rua com ~140 kg na traseira"
+      },
+      "variante": "BR 2026",
+      "nota": "A geometria real do link do monoshock não entra: a mola é linear no eixo (E010)."
+    },
+    {
+      "id": "suspensao.amortecimento",
+      "nome": "Fração do amortecimento crítico das suspensões (mesma na frente e atrás)",
+      "valor": 0.3,
+      "unidade": "1",
+      "faixa": [
+        0.15,
+        0.5
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Valor típico de suspensão de rua; sem curva do amortecedor"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "suspensao.sag_dianteiro",
+      "nome": "Sag dianteiro com piloto, fração do curso",
+      "valor": 0.3,
+      "unidade": "1",
+      "faixa": [
+        0.2,
+        0.4
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Regra de ajuste usual (25 a 35 %); só põe os batentes no lugar"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "suspensao.sag_traseiro",
+      "nome": "Sag traseiro com piloto, fração do curso",
+      "valor": 0.3,
+      "unidade": "1",
+      "faixa": [
+        0.2,
+        0.4
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Regra de ajuste usual (25 a 35 %); só põe os batentes no lugar"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "corpo.raio_giro_y",
+      "nome": "Raio de giração de arfagem do corpo suspenso com piloto, em volta do CG",
+      "valor": 0.45,
+      "unidade": "m",
+      "faixa": [
+        0.38,
+        0.55
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza: inércia de arfagem de ~40 kg·m² para ~200 kg suspensos"
+      },
+      "variante": "BR 2026"
+    },
+    {
+      "id": "piloto.tempo_embreagem",
+      "nome": "Tempo para a força de tração chegar ao máximo na largada (soltar a embreagem)",
+      "valor": 0.2,
+      "unidade": "s",
+      "faixa": [
+        0.1,
+        0.4
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Largada forte, embreagem solta rápido"
+      },
+      "variante": "todas"
+    },
+    {
       "id": "garfo.rigidez",
       "nome": "Rigidez do garfo (as duas pernas juntas, na direção do curso)",
       "valor": 14000.0,
