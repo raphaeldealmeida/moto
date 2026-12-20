@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) o arrefecimento (P10.2) e a lubrificação (P10.3). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) o arrefecimento (P10.2), a lubrificação (P10.3) e a elétrica de carga e partida (P10.4). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -80,11 +80,11 @@
     },
     {
       "id": "sis.eletrica",
-      "nome": "Elétrica e painel",
+      "nome": "Elétrica: alternador, regulador, bateria, partida e consumidores",
       "experimentos": [
         "E012"
       ],
-      "pagina": ""
+      "pagina": "F5-ELET"
     },
     {
       "id": "sis.freio_t",
@@ -1032,6 +1032,166 @@
       ],
       "funcao": "Contato que fecha com pouca pressão e acende a luz de óleo no painel. Rosqueado no cabeçote (13 N·m); no lugar dele se liga o manômetro para o teste do manual.",
       "codigo": "DK 1012 25"
+    },
+    {
+      "id": "eletrica.estator",
+      "nome": "Estator do alternador (bobina de carga)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.estator_diametro",
+        "eletrica.resistencia_estator",
+        "eletrica.tensao_vazio_4000",
+        "eletrica.corrente_4000"
+      ],
+      "funcao": "Bobinas trifásicas fixas na carcaça, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
+      "codigo": "JL 3510 38"
+    },
+    {
+      "id": "eletrica.rotor",
+      "nome": "Rotor do magneto (volante)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.rotor_diametro"
+      ],
+      "funcao": "Copo de aço com ímãs permanentes, preso na ponta do virabrequim: gira com o motor em volta do estator. Por fora, os ressaltos que o sensor de ângulo lê; por dentro, a embreagem de partida.",
+      "codigo": "JL 3510 09"
+    },
+    {
+      "id": "eletrica.tampa_magneto",
+      "nome": "Tampa do magneto",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Fecha o lado esquerdo do motor sobre o rotor e o estator (que trabalham no óleo); tem a tampinha da janela do ponto (PMS).",
+      "codigo": "JL 5412 20"
+    },
+    {
+      "id": "eletrica.fios_estator",
+      "nome": "Fios do estator (3 fases, amarelos)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Levam as 3 fases do estator ao regulador, pelo conector do magneto sob o tanque."
+    },
+    {
+      "id": "eletrica.regulador",
+      "nome": "Regulador/retificador",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.regulador_lado",
+        "eletrica.tensao_regulada",
+        "eletrica.queda_retificador"
+      ],
+      "funcao": "Ponte de diodos que retifica as 3 fases e regulador que segura a bateria em 14,4 V; o que sobra vira calor nas aletas.",
+      "codigo": "JL 4020 01"
+    },
+    {
+      "id": "eletrica.bateria",
+      "nome": "Bateria 12 V 8 Ah VRLA",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.bateria_comprimento",
+        "eletrica.bateria_largura",
+        "eletrica.bateria_altura",
+        "eletrica.bateria_x",
+        "eletrica.bateria_z",
+        "eletrica.bateria_carga",
+        "eletrica.fracao_util_partida",
+        "eletrica.consumo_chave"
+      ],
+      "funcao": "Guarda a carga para a partida e cobre a diferença quando o alternador entrega menos que o consumo (marcha lenta com tudo ligado). Selada, sem manutenção.",
+      "codigo": "JU 4018 03"
+    },
+    {
+      "id": "eletrica.caixa_bateria",
+      "nome": "Caixa e cinta da bateria",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Suporte da bateria sob o banco do piloto, com espumas e a cinta de borracha que a segura.",
+      "codigo": "JL 1812 18"
+    },
+    {
+      "id": "eletrica.rele_partida",
+      "nome": "Relé de partida (com o fusível principal)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI) por onde passa a corrente de carga.",
+      "codigo": "JN 3516 04"
+    },
+    {
+      "id": "eletrica.cabo_carga",
+      "nome": "Cabo de carga (regulador → fusível → bateria +)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Leva a corrente retificada do regulador (fio W/B) ao fusível principal e ao borne positivo da bateria (fio R)."
+    },
+    {
+      "id": "eletrica.cabo_partida",
+      "nome": "Cabo do relé ao motor de partida",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Cabo grosso que leva os 40 a 50 A da partida do relé ao motor.",
+      "codigo": "JL 4022 01"
+    },
+    {
+      "id": "eletrica.cabo_terra",
+      "nome": "Cabo de terra (bateria − → motor)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Retorno de toda a corrente: liga o borne negativo à carcaça do motor.",
+      "codigo": "JL 4022 02"
+    },
+    {
+      "id": "eletrica.motor_partida",
+      "nome": "Motor de partida",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.motor_partida_diametro"
+      ],
+      "funcao": "Motor de corrente contínua que gira o virabrequim na partida, pelas engrenagens intermediárias e pela embreagem de partida do rotor.",
+      "codigo": "JL 3516 00"
+    },
+    {
+      "id": "eletrica.chicote",
+      "nome": "Chicote principal e caixa de fusíveis",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.consumo_base"
+      ],
+      "funcao": "Distribui a corrente da bateria (pela caixa de fusíveis de 7,5 e 15 A) aos consumidores: ECU, injeção, ignição, bomba, ABS, painel, luzes e ventoinha.",
+      "codigo": "JL 4022 03"
+    },
+    {
+      "id": "eletrica.farol",
+      "nome": "Farol (lâmpada H4 60/55 W)",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [
+        "eletrica.farol",
+        "eletrica.posicao"
+      ],
+      "funcao": "O maior consumidor que se vê: 55 W no facho baixo, mais as luzes de posição. Na FI só acende com o motor ligado (relé de controle do farol).",
+      "codigo": "JL 4010 12"
+    },
+    {
+      "id": "eletrica.painel",
+      "nome": "Painel de instrumentos",
+      "sistema": "sis.eletrica",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Mostra rotação, velocidade e os alertas; o de bateria fraca vem pela rede CAN, e a luz do óleo vem do interruptor de pressão.",
+      "codigo": "JL 4024 25"
     }
   ],
   "conexoes": [
@@ -1909,6 +2069,160 @@
       "para": "motor.biela",
       "tipo": "fluido",
       "descricao": "O óleo sai pelo moente e lubrifica o mancal da biela."
+    },
+    {
+      "id": "el.virabrequim_rotor",
+      "de": "motor.virabrequim",
+      "para": "eletrica.rotor",
+      "tipo": "torque",
+      "descricao": "O rotor é preso na ponta cônica do virabrequim (chaveta e parafuso de 14 mm, 58 a 60 N·m) e gira com ele."
+    },
+    {
+      "id": "el.rotor_estator",
+      "de": "eletrica.rotor",
+      "para": "eletrica.estator",
+      "tipo": "forca",
+      "descricao": "Os ímãs do rotor passam pelos polos do estator e induzem a tensão trifásica; a corrente tirada freia o motor de leve (torque de reação)."
+    },
+    {
+      "id": "el.carcaca_estator",
+      "de": "motor.carcaca",
+      "para": "eletrica.estator",
+      "tipo": "fixacao",
+      "descricao": "O estator é preso na carcaça esquerda por 3 parafusos Allen M5 (7 a 8 N·m), dentro do rotor."
+    },
+    {
+      "id": "el.carcaca_tampa",
+      "de": "motor.carcaca",
+      "para": "eletrica.tampa_magneto",
+      "tipo": "fixacao",
+      "descricao": "A tampa fecha o magneto com 9 parafusos M6 (10 a 12 N·m), junta e 2 pinos."
+    },
+    {
+      "id": "el.estator_fios",
+      "de": "eletrica.estator",
+      "para": "eletrica.fios_estator",
+      "tipo": "sinal",
+      "descricao": "As 3 fases (fios amarelos) saem do estator pela tampa."
+    },
+    {
+      "id": "el.fios_regulador",
+      "de": "eletrica.fios_estator",
+      "para": "eletrica.regulador",
+      "tipo": "sinal",
+      "descricao": "As 3 fases entram no regulador pelo conector de 3 pinos (Y, Y, Y)."
+    },
+    {
+      "id": "el.regulador_cabo",
+      "de": "eletrica.regulador",
+      "para": "eletrica.cabo_carga",
+      "tipo": "sinal",
+      "descricao": "Saída retificada e regulada (fio W/B, 14,4 V)."
+    },
+    {
+      "id": "el.cabo_rele",
+      "de": "eletrica.cabo_carga",
+      "para": "eletrica.rele_partida",
+      "tipo": "sinal",
+      "descricao": "A corrente de carga passa pelo fusível principal de 30 A, que fica no relé de partida."
+    },
+    {
+      "id": "el.cabo_bateria",
+      "de": "eletrica.cabo_carga",
+      "para": "eletrica.bateria",
+      "tipo": "sinal",
+      "descricao": "Do fusível ao borne positivo (fio R): a corrente que sobra do consumo carrega a bateria; se falta, a bateria devolve por aqui."
+    },
+    {
+      "id": "el.caixa_bateria",
+      "de": "eletrica.caixa_bateria",
+      "para": "eletrica.bateria",
+      "tipo": "fixacao",
+      "descricao": "A caixa e a cinta seguram a bateria sob o banco do piloto."
+    },
+    {
+      "id": "el.quadro_caixa",
+      "de": "quadro.tanque",
+      "para": "eletrica.caixa_bateria",
+      "tipo": "fixacao",
+      "descricao": "A caixa da bateria é presa no quadro, sob o banco."
+    },
+    {
+      "id": "el.quadro_regulador",
+      "de": "quadro.tanque",
+      "para": "eletrica.regulador",
+      "tipo": "fixacao",
+      "descricao": "O regulador é preso no quadro, perto da bateria, com as aletas ao ar."
+    },
+    {
+      "id": "el.rele_cabo_partida",
+      "de": "eletrica.rele_partida",
+      "para": "eletrica.cabo_partida",
+      "tipo": "sinal",
+      "descricao": "Com o botão de partida, o relé fecha e manda a corrente da bateria ao motor de partida."
+    },
+    {
+      "id": "el.cabo_motor",
+      "de": "eletrica.cabo_partida",
+      "para": "eletrica.motor_partida",
+      "tipo": "sinal",
+      "descricao": "40 a 45 A por cerca de 3 s na partida (teste do Anexo F)."
+    },
+    {
+      "id": "el.motor_rotor",
+      "de": "eletrica.motor_partida",
+      "para": "eletrica.rotor",
+      "tipo": "torque",
+      "descricao": "O pinhão do motor gira as engrenagens intermediárias e a embreagem de partida, no rotor, que gira o virabrequim; com o motor pegando, a embreagem solta."
+    },
+    {
+      "id": "el.bateria_terra",
+      "de": "eletrica.bateria",
+      "para": "eletrica.cabo_terra",
+      "tipo": "sinal",
+      "descricao": "Borne negativo: retorno de toda a corrente."
+    },
+    {
+      "id": "el.terra_carcaca",
+      "de": "eletrica.cabo_terra",
+      "para": "motor.carcaca",
+      "tipo": "fixacao",
+      "descricao": "O cabo de terra é parafusado na carcaça do motor."
+    },
+    {
+      "id": "el.bateria_chicote",
+      "de": "eletrica.bateria",
+      "para": "eletrica.chicote",
+      "tipo": "sinal",
+      "descricao": "Da bateria à caixa de fusíveis e ao chicote dos consumidores."
+    },
+    {
+      "id": "el.chicote_farol",
+      "de": "eletrica.chicote",
+      "para": "eletrica.farol",
+      "tipo": "sinal",
+      "descricao": "Farol de 55 W e luzes de posição (pelo relé de controle do farol: só com o motor ligado)."
+    },
+    {
+      "id": "el.chicote_painel",
+      "de": "eletrica.chicote",
+      "para": "eletrica.painel",
+      "tipo": "sinal",
+      "descricao": "Alimentação do painel; o alerta de bateria fraca chega pela rede CAN."
+    },
+    {
+      "id": "el.chicote_ventoinha",
+      "de": "eletrica.chicote",
+      "para": "arref.ventoinha",
+      "tipo": "sinal",
+      "descricao": "A ventoinha do radiador (~4 A, suposto) é o consumidor que mais pesa na marcha lenta parada (E012 e E017)."
+    },
+    {
+      "id": "el.oleo_painel",
+      "de": "oleo.interruptor",
+      "para": "eletrica.painel",
+      "tipo": "sinal",
+      "descricao": "O interruptor de pressão do óleo (fio Br/Pi) acende a luz do óleo no painel (pino 19)."
     }
   ],
   "procedimentos": [
@@ -2583,6 +2897,118 @@
         "Rotores com as marcas para fora.",
         "Parafusos com trava-rosca: 11 N·m.",
         "A engrenagem da bomba tem de engrenar com a da carcaça da embreagem; anel elástico novo."
+      ]
+    },
+    {
+      "id": "proc.bateria",
+      "nome": "Tirar a bateria",
+      "fonte": "manuais/Training note 200NS.pdf (Anexo H do manual consolidado), p. 8–9 (remoção dos bancos e da bateria); manual do proprietário BR, p. 34 e 55",
+      "passos": [
+        {
+          "id": "eb1",
+          "texto": "Tirar o banco do piloto (2 parafusos M10) e as 2 capas de PVC; soltar primeiro o borne negativo (chave T M10).",
+          "pecas": [
+            "eletrica.cabo_terra"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.06
+          }
+        },
+        {
+          "id": "eb2",
+          "texto": "Depois soltar o borne positivo.",
+          "pecas": [
+            "eletrica.cabo_carga"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.05
+          }
+        },
+        {
+          "id": "eb3",
+          "texto": "Soltar a cinta e tirar a bateria.",
+          "pecas": [
+            "eletrica.bateria"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.2
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "eb1",
+          "eb2"
+        ],
+        [
+          "eb2",
+          "eb3"
+        ]
+      ],
+      "montagem": [
+        "Na ordem inversa: positivo primeiro, negativo por último (assim a chave não fecha curto no quadro).",
+        "Vaselina nos terminais (manual BR p. 88 e 92).",
+        "Parada por mais de 2 semanas: desconectar os cabos + e − (manual BR p. 55); carregar com 4 A, 14,5 ± 0,2 V (nota de treinamento da FI, p. 130–133)."
+      ]
+    },
+    {
+      "id": "proc.magneto",
+      "nome": "Tirar a tampa do magneto, o rotor e o estator",
+      "fonte": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf (Anexo D do manual consolidado): desmontagem do lado do magneto (p. 92–96) e tabela de torques",
+      "passos": [
+        {
+          "id": "em1",
+          "texto": "Tirar os 9 parafusos M6 × 30 da tampa do magneto, soltos em cruz (a p. 96 fala em 13), e a tampa com os 2 pinos.",
+          "pecas": [
+            "eletrica.tampa_magneto"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.15
+          }
+        },
+        {
+          "id": "em2",
+          "texto": "Travar o rotor com o fixador H6 0721 00, tirar o parafuso de 14 mm e a arruela Belleville e sacar o rotor com o extrator 37 0041 55; tirar a chaveta.",
+          "pecas": [
+            "eletrica.rotor"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.12
+          }
+        },
+        {
+          "id": "em3",
+          "texto": "Depois das engrenagens de partida, do balanceador e do interruptor de neutro: tirar a bobina de pulso (2 parafusos M5 × 13) e o estator (3 Allen M5 × 0,8 × 35).",
+          "pecas": [
+            "eletrica.estator",
+            "eletrica.fios_estator"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.08
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "em1",
+          "em2"
+        ],
+        [
+          "em2",
+          "em3"
+        ]
+      ],
+      "montagem": [
+        "Estator: 0,7 a 0,8 kgf·m (6,9 a 7,8 N·m).",
+        "Rotor: chaveta no lugar, porca/parafuso a 5,9 a 6,1 kgf·m (58 a 60 N·m), com o fixador.",
+        "Tampa: junta nova, 1,0 a 1,2 kgf·m (9,8 a 11,8 N·m), em cruz.",
+        "Conferir a resistência do estator entre os 3 fios amarelos: 0,4 a 0,6 Ω (nota de treinamento da FI)."
       ]
     }
   ]

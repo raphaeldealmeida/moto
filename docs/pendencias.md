@@ -20,7 +20,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
 | P10.2 | 3D explodido: arrefecimento | 3D | feito (2026-12-20) |
 | P10.3 | 3D explodido: lubrificação | 3D | feito (2026-12-20) |
-| P10.4 | 3D explodido: elétrica | 3D | aberta |
+| P10.4 | 3D explodido: elétrica | 3D | feito (2026-12-20) |
 | P10.5 | 3D explodido: injeção | 3D | aberta |
 | P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | aberta |
 | P11.2 | Pergunta E017: vento sem ventoinha | modelo | aberta |
@@ -38,12 +38,13 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P22 | Freio traseiro: conferir o arranjo tirado da figura do Anexo C e achar os códigos da versão ABS | dado | aberta |
 | P23 | Arrefecimento: cotas do radiador e da ventoinha, posição do reservatório e códigos da versão FI | dado | aberta |
 | P24 | Lubrificação: cotas da tela e da bomba, equivalência do filtro e pressão da válvula de alívio | dado | aberta |
+| P25 | Elétrica: códigos da FI, cotas de peça original, comprimento da bateria e ligação do estator | dado | aberta |
 
 ---
 
 ## P10: 3D explodido nos sistemas sem peças em 3D
 
-Contexto comum a P10.1 a P10.5. Hoje a E012 não liga a nenhum 3D, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas.
+Contexto comum a P10.1 a P10.5. Quando foi escrito, a E012 não ligava a nenhum 3D, e a E016, a E017 e a E018 apontavam para páginas que não mostravam as peças delas (resolvido pela P10.1 a P10.4).
 
 **Ler antes:** `AGENTS.md` (3D explodido, níveis, fatos); `docs/plano-v8.md` (Geometria, F8); `docs/contratos.md`; o padrão já feito em `lab/src/pecas/freio-d.ts`, `direcao.ts`, `trem-forca.ts`, `grafo.ts`, `todas.ts`; as páginas `lab/src/ui/f5freio.ts` e `f5trem.ts`; `lab/src/ui/moto.ts` (moto inteira); `dados/grafo.json` e `dados/catalogo/`.
 
@@ -76,12 +77,14 @@ Experimento: E018. Peças: bomba e filtro de óleo (pranchas 11 e 12).
 ### P10.4 Elétrica
 Experimento: E012. Peças: estator, regulador/retificador e bateria (pranchas 24 e 56).
 
+**Feito (2026-12-20).** 15 peças L1 em `lab/src/pecas/eletrica.ts` (estator, rotor do magneto e tampa, 3 fios do estator, regulador, bateria e caixa, relé de partida com o fusível principal, cabos de carga, de partida e de terra, motor de partida, chicote com a caixa de fusíveis, farol e painel), sistema `sis.eletrica` no grafo com 22 conexões e os procedimentos da bateria e do magneto, fichas em `dados/catalogo/eletrica.json` com as pranchas 17, 23, 24, 56 e 56A (o estator e o rotor estão na 23, não na 24), e página `#F5-ELET`, que mostra a corrente do alternador, o consumo e o saldo da bateria pelo modelo da E012 e gira o rotor com o virabrequim. Peças também em `#MOTO`; a E012 aponta para a página. Arranjo pelo diagrama de carga e pela figura do chicote da nota de treinamento da FI; 9 fatos novos (estator Ø100 mm e bateria 105 × 87 × 105 mm de anúncios, confiança baixa; 5 suposições). Perguntas do 3D no caderno da E012. P25 aberta.
+
 ### P10.5 Injeção
 Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo de borboleta, injetor e bomba de combustível. O catálogo local é da versão carburada: marque o código como "a confirmar" e procure a injeção em anúncio (P15).
 
 ---
 
-## P01 a P08, P15 a P19, P21 a P24: pendências de dado
+## P01 a P08, P15 a P19, P21 a P25: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -101,6 +104,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
 - **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
 - **P24** Lubrificação (surgiu na P10.3): a tela (`oleo.tela_*`), o rotor e a engrenagem da bomba (`oleo.bomba_*`) são suposições sem cota; a posição do filtro e o lado do interruptor no cabeçote também. O filtro (Ø41 × 69 mm) vem do HF155, que anúncios dão para a Dominar 200 e a Pulsar 200 NS: falta confirmar a equivalência com o JG571014 numa fonte da Bajaj ou do fabricante. A pressão de abertura da válvula de alívio não é publicada. Procure anúncio da tela JG571024 e da bomba JU571000 com medidas (P15).
+- **P25** Elétrica (surgiu na P10.4): o catálogo local é da carburada (estator JL351038, 0,8 Ω); a FI tem 0,4 a 0,6 Ω e outro código (anúncio dá JG351005, DT351006 e DT351008; regulador DT402004): confirmar numa fonte da Bajaj. Faltam cotas de peça original do rotor (`eletrica.rotor_diametro`), do regulador (`eletrica.regulador_lado`) e do motor de partida; o estator de Ø100 mm vem de peça de reposição. O anúncio da bateria repete 10,5 cm no comprimento e na altura (o padrão de 8 a 9 Ah é 150 × 87 × 105 mm): achar outra fonte. A posição sob o banco (`eletrica.bateria_x`, `_z`) foi lida a olho na figura do chicote. Por fim, o diagrama de carga da FI desenha o estator em triângulo e a E012 o trata em estrela (`Rph` = metade da resistência entre fases): conferir se a calibração muda (é modelo, não geometria).
 - **P23** Arrefecimento (surgiu na P10.2): o tamanho do núcleo do radiador (260 × 180 × 22 mm), a hélice da ventoinha (170 mm) e a posição do radiador e do reservatório são suposições (`arrefecimento.radiador_*`, `arrefecimento.ventoinha_diametro`); nenhum manual dá cota e a busca pelo código JL601200 não achou anúncio com medidas. Procure anúncio do radiador ou da ventoinha com medidas ou escala (P15) e uma foto do lado direito com o radiador sem a carenagem. Confira também os códigos: na leitura das pranchas, o termostato (prancha 3, JL601237) e a ventoinha (prancha 15, JG601237) quase coincidem, e a versão FI pode ter outros (catálogo local é da carburada).
 
 ---

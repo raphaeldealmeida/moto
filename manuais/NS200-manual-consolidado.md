@@ -6755,13 +6755,13 @@ Regra: plaqueta *n* (1–39) está na página **14 + n** do PDF. Depois vêm as 
 | 14 | Bomba de óleo | 28 | 27–28 | ![](img/pecas/p14-bomba-oleo.jpg) |
 | 15 | Radiador | 29 | 29–30 | ![](img/pecas/p15-radiador.jpg) |
 | 16 | Tampa da embreagem | 30 | 31–32 | ![](img/pecas/p16-tampa-embreagem.jpg) |
-| 17 | Tampa do magneto | 31 | 33–34 | |
+| 17 | Tampa do magneto | 31 | 33–34 | ![](img/pecas/p17-tampa-magneto.jpg) |
 | 18 | Embreagem (Clutch Assly) | 32 | 35–36 | ![](img/pecas/p18-embreagem.jpg) |
 | 19 | Carburador | 33 | 37–38 | ![](img/pecas/p19-carburador.jpg) |
 | 20 | Filtro de ar completo (Air Cleaner) | 34 | 39–40 | ![](img/pecas/p20-filtro-ar.jpg) |
 | 21 | Mecanismo EVAP | 35 | 41–42 | |
 | 22 | Escapamento (Silencer) | 36 | 43–44 | |
-| 23 | Motor de partida | 37 | 45–46 | |
+| 23 | Motor de partida, embreagem de partida, rotor do magneto e estator | 37 | 45–46 | ![](img/pecas/p23-partida-estator.jpg) |
 | 24 | Magneto, CDI e bobina de ignição | 38 | 47–48 | ![](img/pecas/p24-ignicao-cdi-bobina.jpg) |
 | 25 | Banco / trava do banco | 39 | 49–50 | |
 | 26 | Fixações do motor | 40 | 51–52 | |
@@ -6796,7 +6796,7 @@ Regra: plaqueta *n* (1–39) está na página **14 + n** do PDF. Depois vêm as 
 | 54 | Lanterna e placa dianteira (200 NS) | 69 | 109–110 | |
 | 55 | Lanterna e placa dianteira (200 AS) | 70 | 111–112 | |
 | 56 | Equipamentos elétricos (itens 1–12) | 71 | 113–114 | ![](img/pecas/p56-equipamentos-eletricos.jpg) |
-| 56A | Equipamentos elétricos (itens 13–23: bateria, fusíveis) | 72 | 115–116 | |
+| 56A | Equipamentos elétricos (itens 13–23: bateria, fusíveis) | 72 | 115–116 | ![](img/pecas/p56a-bateria-fusiveis.jpg) |
 | 57 | Kit de ferramentas | 73 | 117–118 | |
 | 58 / 59 / 59A | Acessórios, alça de garupa e protetor de corrente (saree guard) | 74–76 | 119–124 | |
 | 60 / 60A | Peças pintadas | 77–78 | 125–128 | |
@@ -6872,6 +6872,11 @@ Lidos diretamente na imagem em resolução cheia. Se a quantidade for diferente 
 | **Bateria** | **JU 4018 03 — 12V 8Ah VRLA** (sem frasco de ácido); frasco de ácido JU 4018 02 | | 72 (56A) |
 | **Fusíveis** (lâmina) | **20A: JL 4022 08** (×2); **15A: AP 2010 25** (×2); **10A: AK 2010 12** (×2, BS IV) | | 72 (56A) |
 | Relé de partida | JN 3516 04 | | 72 (56A) |
+| Estator completo (com a bobina de pulso) | JL 3510 38; JL 3510 32 (Argentina) | | 37 (23) |
+| Rotor do magneto sem a embreagem de partida | JL 3510 09 | | 37 (23) |
+| Motor de partida | JL 3516 00 | | 37 (23) |
+| Tampa do magneto | JL 5412 20; 52 JL02 07 (semiacabada, IB-82); 56 JL1W 3V (conjunto) | | 31 (17) |
+| Caixa e cinta da bateria | JL 1812 18; cinta JL 4018 01 | | 71 (56), 72 (56A) |
 | Relé de pisca (flasher DC, estado sólido) | DS 2010 25 | | 72 (56A) |
 | Relé de intertravamento | JL 4030 00 | | 71 (56) |
 | Buzina | JG 4016 01 (NS); JL 4016 02 (AS) | | 71 (56) |

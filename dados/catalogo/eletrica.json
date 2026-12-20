@@ -6,7 +6,7 @@
    "nome": "Painel de instrumentos (velocímetro)",
    "sistema": "sis.eletrica",
    "funcao": "Mostra velocidade, rotação, marcha, consumo (IFE, AFE e DTE), alertas de óleo, temperatura e ABS, e a conexão com o celular (Bajaj Ride Connect).",
-   "noGrafo": false,
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "JL402425",
@@ -29,10 +29,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Sem cota: disco de Ø120 mm desenhado em cima do farol, virado para o piloto, só para marcar o lugar (manual BR p. 9). Forma L1, nada medido; as fotos do anúncio mostram a forma real"
    },
    "fotos": [
     {
@@ -155,8 +155,697 @@
    ],
    "trocaObrigatoria": false,
    "pendencias": [
-    "3D: sem modelo ainda (nível A a partir das fotos do anúncio)",
+    "3D: o L1 (P10.4) só marca o lugar; falta o nível A a partir das fotos do anúncio",
     "conferir o código no catálogo de peças da Bajaj da versão FI (o catálogo local é da carburada)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "eletrica.estator",
+   "nome": "Estator do alternador (bobina de carga)",
+   "sistema": "sis.eletrica",
+   "funcao": "Bobinas trifásicas fixas na carcaça, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL351038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 19 (Stator Assy Compl.)"
+     }
+    },
+    {
+     "codigo": "JL351032",
+     "variante": "Pulsar 200 NS carburada (Argentina)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 19 (Stator Assy Compl., for Argentina)"
+     }
+    },
+    {
+     "codigo": "JG351005",
+     "variante": "Pulsar NS200 BS6 (FI), anúncio",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://www.walmart.com/ip/6135713344",
+      "local": "kit de reposição (estator, regulador e junta) para a Pulsar NS200 BS6 2020–2023: \"Replacement Part Number: Stator Assy: JG351005, DT351006, DT351008\" (visto em 20/12/2026)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": 19,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Diâmetro externo de 100 mm (eletrica.estator_diametro) de anúncio de placa de estator de reposição da Pulsar 200 NS (Flipkart, cota arredondada a cm, confiança baixa); 18 polos desenhados (o catálogo não conta); posição pela ordem de desmontagem do manual de serviço da FI (o estator sai depois do rotor: fica na carcaça esquerda, dentro do rotor). Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (motor de partida, embreagem de partida, rotor do magneto e estator)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "estator da versão FI: o catálogo local é da carburada (0,8 Ω); a FI tem 0,4 a 0,6 Ω, então o código deve ser outro (JG351005/DT351006/DT351008 vêm de anúncio, a confirmar)",
+    "diâmetro de peça original (P15)",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.rotor",
+   "nome": "Rotor do magneto (volante)",
+   "sistema": "sis.eletrica",
+   "funcao": "Copo de aço com ímãs permanentes, preso na ponta do virabrequim: gira com o motor em volta do estator. Por fora, os ressaltos que o sensor de ângulo lê; por dentro, a embreagem de partida.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL351009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 10 (Rotor Assy W/O Clutch)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": 10,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 24 ressaltos desenhados (o rotor real tem 23 e uma falha, manual de serviço da FI). Forma L1 (anéis), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (motor de partida, embreagem de partida, rotor do magneto e estator)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "diâmetro sem cota publicada (P15: anúncio do rotor JL351009 com medidas)",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.tampa_magneto",
+   "nome": "Tampa do magneto",
+   "sistema": "sis.eletrica",
+   "funcao": "Fecha o lado esquerdo do motor sobre o rotor e o estator (que trabalham no óleo); tem a tampinha da janela do ponto (PMS).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL541220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 1 (Cover Magneto, 200 NS)"
+     }
+    },
+    {
+     "codigo": "52JL0207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 1 (Cover Magneto, semiacabada MAGD3, Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": 1,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Sem cota: o desenho envolve o rotor com 6 a 12 mm de folga e tem os 9 furos dos parafusos M6 (manual de serviço da FI). Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (tampa do magneto)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.fios_estator",
+   "nome": "Fios do estator (3 fases, amarelos)",
+   "sistema": "sis.eletrica",
+   "funcao": "Levam as 3 fases do estator ao regulador, pelo conector do magneto sob o tanque.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 23,
+    "item": 19,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Fazem parte do estator completo (JL351038). Caminho desenhado pelo diagrama de carga (3 fios Y ao regulador) e pela figura do roteamento do chicote da nota de treinamento da FI (\"Magneto connection\" sob o tanque); só o caminho. Forma L1 (tubo), sem cota: nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "o caminho real dos fios até o conector não tem foto"
+   ]
+  },
+  {
+   "id": "eletrica.regulador",
+   "nome": "Regulador/retificador",
+   "sistema": "sis.eletrica",
+   "funcao": "Ponte de diodos que retifica as 3 fases e regulador que segura a bateria em 14,4 V; o que sobra vira calor nas aletas.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL402001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 14 (Regulator Assy)"
+     }
+    },
+    {
+     "codigo": "JL402007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 14 (Regulator Assy, BS IV)"
+     }
+    },
+    {
+     "codigo": "DT402004",
+     "variante": "Pulsar NS200 e RS200 (FI), anúncio",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://amotopart.com/products/bajaj-pulsar-ns-200-pulsar-rs-200-regulator-rectifier-jl402003-dt402004",
+      "local": "anúncio \"Bajaj Pulsar NS 200 Pulsar RS 200 Regulator Rectifier JL402003 DT402004\": a DT402004 substitui a JL402003 e a DT402009 (visto em 20/12/2026)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": 14,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; forma (corpo quadrado aletado, conectores embaixo) pela prancha 24 e pelo diagrama de carga. Posição: sob o banco do piloto, com a bateria (figura do roteamento do chicote da nota de treinamento da FI); atrás da bateria e à direita é desenho. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (magneto, CDI e bobina: regulador, item 14)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "cotas sem fonte (P15: anúncio do DT402004 com medidas)",
+    "posição exata sob o banco",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.bateria",
+   "nome": "Bateria 12 V 8 Ah VRLA",
+   "sistema": "sis.eletrica",
+   "funcao": "Guarda a carga para a partida e cobre a diferença quando o alternador entrega menos que o consumo (marcha lenta com tudo ligado). Selada, sem manutenção.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JU401803",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 15 (12V 8Ah VRLA Battery W/o acid Bottle)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "15 (prancha 56A)",
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Cotas 105 × 87 × 105 mm (eletrica.bateria_*) de anúncio da Exide XLTZ9 que a dá para a Pulsar NS 200; o comprimento pode ser 150 mm (faixa). Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (itens 13 a 23: cinta, bateria, relé de partida, fusíveis)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "comprimento: o anúncio repete 10,5 cm; conferir em outra fonte (padrão YTX9-BS: 150 mm)",
+    "posição sob o banco: suposição",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.caixa_bateria",
+   "nome": "Caixa e cinta da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Suporte da bateria sob o banco do piloto, com espumas e a cinta de borracha que a segura.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL181218",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 11 (Battery Case)"
+     }
+    },
+    {
+     "codigo": "JL401801",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 13 (Battery Band)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": 11,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Sem cota: envolve a bateria com 10 mm de folga. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (equipamentos elétricos, itens 1 a 12: chicote, cabos, caixa da bateria)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    },
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (itens 13 a 23: cinta, bateria, relé de partida, fusíveis)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.rele_partida",
+   "nome": "Relé de partida (com o fusível principal)",
+   "sistema": "sis.eletrica",
+   "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI) por onde passa a corrente de carga.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JN351604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 16 (Starter Relay- With Grommet)"
+     }
+    },
+    {
+     "codigo": "JL402208",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 17 (Fuse - 20A, Blade Type, N.I.): na carburada o fusível principal é de 20 A; no diagrama de carga da FI é de 30 A, no relé"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "16 (prancha 56A)",
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pela figura do chicote (relé com a bateria, sob o banco); o lado direito é desenho. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (itens 13 a 23: cinta, bateria, relé de partida, fusíveis)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "código do fusível de 30 A da FI",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.cabo_carga",
+   "nome": "Cabo de carga (regulador → fusível → bateria +)",
+   "sistema": "sis.eletrica",
+   "funcao": "Leva a corrente retificada do regulador (fio W/B) ao fusível principal e ao borne positivo da bateria (fio R).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Faz parte do chicote principal (prancha 56, item 1). Caminho pelo diagrama de carga da FI (regulador W/B → fusível de 30 A → borne + pelo fio R); só o caminho. Forma L1 (tubo), sem cota: nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "eletrica.cabo_partida",
+   "nome": "Cabo do relé ao motor de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Cabo grosso que leva os 40 a 50 A da partida do relé ao motor.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL402201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 5 (Cable Assy Relay To Motor, N.I.)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": 5,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Não ilustrado no catálogo; caminho desenhado do relé ao borne do motor de partida. Forma L1 (tubo), nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.cabo_terra",
+   "nome": "Cabo de terra (bateria − → motor)",
+   "sistema": "sis.eletrica",
+   "funcao": "Retorno de toda a corrente: liga o borne negativo à carcaça do motor.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL402202",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 6 (Cable Earth, N.I.)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": 6,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Não ilustrado no catálogo; caminho desenhado do borne − à carcaça, perto do motor de partida. Forma L1 (tubo), nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.motor_partida",
+   "nome": "Motor de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Motor de corrente contínua que gira o virabrequim na partida, pelas engrenagens intermediárias e pela embreagem de partida do rotor.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL351600",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 1 (Starter Motor Assy)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": 1,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Diâmetro de 50 mm (eletrica.motor_partida_diametro) e comprimento de 100 mm: suposições. Posição (em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim) pela prancha 23, sem escala. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (motor de partida, embreagem de partida, rotor do magneto e estator)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "cotas e posição sem fonte (P15)",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "eletrica.chicote",
+   "nome": "Chicote principal e caixa de fusíveis",
+   "sistema": "sis.eletrica",
+   "funcao": "Distribui a corrente da bateria (pela caixa de fusíveis de 7,5 e 15 A) aos consumidores: ECU, injeção, ignição, bomba, ABS, painel, luzes e ventoinha.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL402203",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 1 (Harness Wiring)"
+     }
+    },
+    {
+     "codigo": "JL402245",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 1 (Wiring Harness AHO, Model BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": 1,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Caminho pela figura do roteamento do chicote da nota de treinamento da FI (sob o banco → ao longo do quadro, sob o tanque → frente); a caixa de fusíveis (7,5 e 15 A) pelo diagrama de carga da FI. Só o caminho. Forma L1 (tubo), sem cota: nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (equipamentos elétricos, itens 1 a 12: chicote, cabos, caixa da bateria)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "o chicote da FI ABS é outro (o catálogo local é da carburada)"
+   ]
+  },
+  {
+   "id": "eletrica.farol",
+   "nome": "Farol (lâmpada H4 60/55 W)",
+   "sistema": "sis.eletrica",
+   "funcao": "O maior consumidor que se vê: 55 W no facho baixo, mais as luzes de posição. Na FI só acende com o motor ligado (relé de controle do farol).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL401012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "Anexo I do manual consolidado: \"Farol completo JL 4010 12 (NS)\", prancha 51"
+     }
+    },
+    {
+     "codigo": "EC401030",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "Anexo I do manual consolidado: \"Lâmpada do farol EC 4010 30 — 60/55W (H4)\", prancha 51"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": null,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/eletrica.ts (P10.4)",
+    "nota": "Sem cota: refletor de Ø130 mm desenhado à frente do garfo. A Dominar NS200 BR tem outro farol (carenagem nova); a lâmpada H4 de 55/60 W é a da nota de treinamento da FI. Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "código do farol da Dominar NS200 BR",
+    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
    ]
   }
  ]

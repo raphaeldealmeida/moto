@@ -4383,6 +4383,177 @@
       },
       "variante": "NS200",
       "nota": "Só posiciona e desenha a bomba (P10.3)."
+    },
+    {
+      "id": "eletrica.estator_diametro",
+      "nome": "Estator do alternador: diâmetro externo",
+      "valor": 0.1,
+      "unidade": "m",
+      "faixa": [
+        0.09,
+        0.11
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.flipkart.com/deutsche-stator-coil-plate-bajaj-pulsar-200-ns-ignition-bracket/p/itmac3f871de1157",
+        "local": "anúncio \"deutsche stator coil plate for Bajaj Pulsar 200 NS\" (vendedor Deutsche, Flipkart): \"Diameter 10 cm\", \"1Pc. Stator/Coil Plate Assembly\" (visto em 20/12/2026)"
+      },
+      "variante": "Pulsar 200 NS (peça de reposição, não original)",
+      "nota": "Cota de peça de reposição, arredondada a centímetro: a faixa cobre ±1 cm. Só desenha o estator (P10.4); não entra em conta."
+    },
+    {
+      "id": "eletrica.rotor_diametro",
+      "nome": "Rotor do magneto (volante): diâmetro externo",
+      "valor": 0.12,
+      "unidade": "m",
+      "faixa": [
+        0.11,
+        0.13
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada (busca de 2026-12-20 pelo código JL351009). O rotor é um copo com os ímãs por dentro que envolve o estator (Ø100 mm): parede e ímãs de ~10 mm de cada lado"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o rotor (P10.4); não entra em conta."
+    },
+    {
+      "id": "eletrica.bateria_comprimento",
+      "nome": "Bateria 12 V 8 Ah: comprimento",
+      "valor": 0.105,
+      "unidade": "m",
+      "faixa": [
+        0.105,
+        0.15
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.moglix.com/exide-xplore-xltz9-8ah-12v-vrla-motorcycle-battery-ah10000/mp/msng9vnogwx6kp",
+        "local": "anúncio da Exide Xplore XLTZ9 (8 Ah, 12 V, VRLA), que a dá para a \"Bajaj Pulsar NS 200, RS 200, KTM Duke & Dominar 400\": \"Dimensions LxWxH 10.5x8.7x10.5 cm\", 3,1 kg (visto em 20/12/2026)"
+      },
+      "variante": "Pulsar NS200 (bateria de reposição Exide; a original também é Exide, nota de treinamento p. 130)",
+      "nota": "O anúncio repete 10,5 cm no comprimento e na altura; baterias de 8 a 9 Ah com 87 × 105 mm costumam ter 150 mm de comprimento (padrão YTX9-BS), por isso a faixa vai a 0,15 m. Só desenha a bateria (P10.4)."
+    },
+    {
+      "id": "eletrica.bateria_largura",
+      "nome": "Bateria 12 V 8 Ah: largura",
+      "valor": 0.087,
+      "unidade": "m",
+      "faixa": [
+        0.085,
+        0.09
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.moglix.com/exide-xplore-xltz9-8ah-12v-vrla-motorcycle-battery-ah10000/mp/msng9vnogwx6kp",
+        "local": "anúncio da Exide Xplore XLTZ9: \"Dimensions LxWxH 10.5x8.7x10.5 cm\" (visto em 20/12/2026)"
+      },
+      "variante": "Pulsar NS200 (bateria de reposição Exide)",
+      "nota": "Só desenha a bateria (P10.4)."
+    },
+    {
+      "id": "eletrica.bateria_altura",
+      "nome": "Bateria 12 V 8 Ah: altura",
+      "valor": 0.105,
+      "unidade": "m",
+      "faixa": [
+        0.1,
+        0.11
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.moglix.com/exide-xplore-xltz9-8ah-12v-vrla-motorcycle-battery-ah10000/mp/msng9vnogwx6kp",
+        "local": "anúncio da Exide Xplore XLTZ9: \"Dimensions LxWxH 10.5x8.7x10.5 cm\" (visto em 20/12/2026)"
+      },
+      "variante": "Pulsar NS200 (bateria de reposição Exide)",
+      "nota": "Só desenha a bateria (P10.4)."
+    },
+    {
+      "id": "eletrica.bateria_x",
+      "nome": "Bateria: posição do centro à frente do eixo traseiro",
+      "valor": 0.36,
+      "unidade": "m",
+      "faixa": [
+        0.26,
+        0.46
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Figura \"BOSCH Make Wiring Harness Routine\" (cap. Fuel System): a bateria, o regulador, a caixa de fusíveis, o relé de partida e a ECU ficam juntos sob o banco do piloto (manual BR p. 34 concorda). Posição lida a olho na figura, sem escala calibrada"
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "Só desenha (P10.4); não entra em conta."
+    },
+    {
+      "id": "eletrica.bateria_z",
+      "nome": "Bateria: altura do centro acima do solo",
+      "valor": 0.62,
+      "unidade": "m",
+      "faixa": [
+        0.55,
+        0.7
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Mesma figura do chicote: logo abaixo do banco do piloto (altura do banco ~0,8 m), acima do amortecedor traseiro. Lida a olho, sem escala calibrada"
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "Só desenha (P10.4); não entra em conta."
+    },
+    {
+      "id": "eletrica.regulador_lado",
+      "nome": "Regulador/retificador: lado maior do corpo aletado",
+      "valor": 0.09,
+      "unidade": "m",
+      "faixa": [
+        0.07,
+        0.11
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada (busca de 2026-12-20 pelos códigos JL402001, JL402007 e DT402004). Ordem de grandeza de reguladores trifásicos de moto de 200 cm³; a prancha 24 e o diagrama de carga da nota de treinamento só mostram a forma (corpo quadrado aletado, conector de 5 pinos)"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o regulador (P10.4)."
+    },
+    {
+      "id": "eletrica.motor_partida_diametro",
+      "nome": "Motor de partida: diâmetro da carcaça",
+      "valor": 0.05,
+      "unidade": "m",
+      "faixa": [
+        0.045,
+        0.06
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada (código JL351600, prancha 23). Ordem de grandeza de motores de partida de moto de 200 cm³ (corrente de partida de 40 a 50 A, Anexo F)"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o motor de partida (P10.4)."
     }
   ]
 }

@@ -24,6 +24,17 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 
 **Próxima pergunta (sua):** ___
 
+### Perguntas do 3D (página **F5 · Elétrica no lugar**, `#F5-ELET`)
+
+Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → fusível no relé de partida → bateria; bateria → chicote → farol, painel e ventoinha) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
+
+5. **O rotor gira sempre junto com o virabrequim, mas a corrente que o alternador entrega quase para de crescer acima de uns 4000 rpm. O que no estator segura a corrente quando a rotação sobe?**
+   - Previsão: ___
+6. **O regulador fica longe do motor, sob o banco, e é cheio de aletas. Com a bateria cheia, para onde vai a energia que o alternador continua produzindo?**
+   - Previsão: ___
+7. **Por que a corrente de carga passa pelo fusível principal, no relé de partida, antes de chegar à bateria, em vez de ir direto do regulador ao borne?**
+   - Previsão: ___
+
 ## Validação (regra escrita antes, em `docs/margens.md`)
 
 - **Dado de validação:** o manual espera **14,4 ± 0,3 V a 1500 rpm** com o farol ligado, ou seja, a carga já regulada nessa rotação.
@@ -61,6 +72,9 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 3. **O farol**, com 55 W (~4,5 A em 12 V), pesa mais que a ventoinha (~4 A, suposta).
    - O que mais pesa é o **consumo fixo** da injeção eletrônica, do ABS e da ignição (~5 A).
    - Por isso a versão FI precisa de um alternador mais forte que a carburada: o estator tem resistência menor.
+5. **A reatância das próprias bobinas.** A tensão induzida cresce com a rotação, mas a reatância (indutância × frequência) também. Acima de alguns milhares de rpm as duas crescem juntas e a corrente tende a um teto: no modelo, 14,3 A a 2000 rpm, 17,2 A a 4000, 17,7 A a 6000, 18,0 A a 10.000 e no máximo 18,2 A. É uma proteção natural: o alternador de ímã permanente não "dispara" em rotação alta.
+6. **Vira calor.** Num alternador de ímã permanente não dá para desligar o campo (os ímãs estão sempre lá). O regulador mais comum nesse caso (em paralelo, "shunt") desvia a corrente que sobra, quase em curto, e ela esquenta o regulador e o estator. Por isso as aletas ao ar, longe do calor do motor. A E012 não modela essa parte: ela supõe que a bateria aceita todo o saldo. O tipo do regulador da NS200 não está confirmado em fonte.
+7. **Porque quem pode despejar corrente num curto é a bateria, não o alternador.** O alternador para perto de 18 A (pergunta 5); a bateria entrega centenas de ampères num curto. O fusível precisa ficar perto da bateria para proteger o cabo inteiro, e o relé de partida é o ponto do positivo mais perto dela (diagrama de carga da nota de treinamento da FI: fusível de 30 A "Location on Starter Relay"). Os 30 A ficam acima do máximo do alternador, então o fusível não queima na carga normal.
 
 </details>
 
