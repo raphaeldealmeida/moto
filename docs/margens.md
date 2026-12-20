@@ -54,6 +54,21 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   2. A regra de comparação e o dado são escritos aqui **antes** de rodar, e o dado nunca entra na calibração.
   3. Especificação usada para montar o modelo não valida nada.
   4. Sem dado assim, o experimento é rotulado **só verificação** na página, no caderno e na tabela de cobertura do plano.
+- **Leva 1 da F7 (escrito antes de rodar, 20/12/2026):**
+  - **E012 · elétrica (validação):**
+    - O alternador é calibrado com dois dados de calibração: tensão em vazio (≥ 55 V a 4000 rpm, manual da carburada, outra variante) e corrente de carga (17,2 A a 4000 rpm em 14 V, nota de treinamento da FI USD).
+    - O dado de validação é o manual dizer que a tensão de carga já é 14,4 ± 0,3 V a 1500 rpm, no teste com o farol ligado.
+    - A previsão comparada é a rotação em que a carga começa (corrente disponível igual ao consumo, com farol e sem ventoinha).
+    - **Passa** se toda a faixa RSS dessa rotação ficar abaixo de 1500 rpm. **Falha** se toda ela ficar acima. **Inconclusivo** se a faixa cruzar 1500 rpm.
+    - Ressalva escrita antes: o dado de 1500 rpm e os 55 V são da carburada (estator de 0,8 Ω); a nota da FI dá 0,4 a 0,6 Ω.
+  - **E014 · motor (validação):**
+    - Um modelo do ciclo (diâmetro, curso, taxa 11:1; rendimento, enchimento e atrito tirados da literatura, não desta moto) prevê a potência máxima e o torque máximo.
+    - Os valores comparados são os 24 CV a 9750 rpm e os 18,6 N·m a 8000 rpm da ficha BR, com a regra RSS das outras validações.
+    - A curva de torque usada na E004 e na E005 não entra.
+    - Expectativa escrita antes: uma conta de cabeça com o atrito de Heywood para motores de carro deu ~20 % abaixo do publicado. Espero que o modelo **falhe por baixo**, e não vou ajustar nada depois de ver o resultado.
+  - **E013 · embreagem e E015 · corrente:** só verificação, porque não há dado publicado que o modelo preveja.
+    - A E013 confere se a embreagem no limite de desgaste ainda transmite o torque do motor (margem > 1).
+    - A E015 confere se a folga de 15 mm medida no cavalete continua positiva em todo o curso da suspensão.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
