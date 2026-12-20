@@ -67,3 +67,14 @@ def desaceleracao_equivalente(v0, distancia, tSubida) -> float:
         else:
             hi = meio
     return 0.5 * (lo + hi)
+
+
+def pedal_para_travar(cadeia, g, L, x, h, mu):
+    """E016: só com o freio traseiro, a desaceleração em que a roda traseira trava (limite da E003) e a força no
+    pedal que leva a ela. `cadeia` é a saída de cadeia_freio com a força de entrada de 1 N (ganho por newton)."""
+    d = limites_frenagem(g, L, x, h, mu)["dTraseiro"]
+    massa = cadeia["forcaPneu"] / cadeia["desaceleracao"]
+    forca_pneu = massa * d
+    forca_pe = forca_pneu / cadeia["ganhoTotal"]
+    return {"dTraseiro": d, "forcaPneu": forca_pneu, "forcaPe": forca_pe,
+            "pressao": cadeia["pressao"] * forca_pe}

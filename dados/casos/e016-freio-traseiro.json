@@ -1,0 +1,67 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "tipo": "pedal",
+   "nome": "base",
+   "entrada": {
+    "e": {
+     "cadeia": {
+      "forcaMao": 1.0,
+      "razaoManete": 4.0,
+      "dMestre": 0.0127,
+      "dPistaoPinca": 0.03,
+      "nPistoes": 1,
+      "eficiencia": 0.95,
+      "muPastilha": 0.4,
+      "raioEfetivo": 0.098,
+      "raioRoda": 0.297693,
+      "massa": 238.0
+     },
+     "g": 9.80665,
+     "L": 1.363,
+     "x": 0.6372983193277311,
+     "h": 0.7047899159663866,
+     "mu": 1.0
+    }
+   },
+   "saida": {
+    "dTraseiro": 3.4416950831480855,
+    "forcaPneu": 819.1234297892444,
+    "forcaPe": 146.6841688331976,
+    "pressao": 4631758.55527401
+   }
+  },
+  {
+   "tipo": "pedal",
+   "nome": "pedal 3:1 e pistão de 27 mm",
+   "entrada": {
+    "e": {
+     "cadeia": {
+      "forcaMao": 1.0,
+      "razaoManete": 3.0,
+      "dMestre": 0.0127,
+      "dPistaoPinca": 0.027,
+      "nPistoes": 1,
+      "eficiencia": 0.95,
+      "muPastilha": 0.4,
+      "raioEfetivo": 0.098,
+      "raioRoda": 0.297693,
+      "massa": 238.0
+     },
+     "g": 9.80665,
+     "L": 1.363,
+     "x": 0.6372983193277311,
+     "h": 0.7047899159663866,
+     "mu": 1.0
+    }
+   },
+   "saida": {
+    "dTraseiro": 3.4416950831480855,
+    "forcaPneu": 819.1234297892444,
+    "forcaPe": 241.45542194765034,
+    "pressao": 5718220.438609889
+   }
+  }
+ ]
+}

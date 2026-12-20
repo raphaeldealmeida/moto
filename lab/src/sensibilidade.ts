@@ -16,7 +16,10 @@ import { consumo, rotInicio } from './modelos/eletrica';
 import { resumo as resumoEmbreagem } from './modelos/embreagem';
 import { resumo as resumoCiclo } from './modelos/ciclo';
 import { resumo as resumoCorrente } from './modelos/corrente';
-import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaCiclo, entradaCorrente, entradaEletrica, entradaEmbreagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
+import { equilibrioSemVentoinha } from './modelos/arrefecimento';
+import { resumo as resumoOleo } from './modelos/lubrificacao';
+import { pedalParaTravar } from './modelos/freio';
+import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaArrefecimento, entradaCiclo, entradaOleo, entradaPedal, entradaCorrente, entradaEletrica, entradaEmbreagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
 
 export interface Saida {
   rotulo: string;
@@ -118,6 +121,20 @@ export const SAIDAS: Record<string, Saida> = {
   E015: {
     rotulo: 'Sobra de corrente no ponto mais apertado do curso (negativo: a corrente teria de esticar)', unidade: 'mm', casas: 1,
     f: (s) => resumoCorrente(entradaCorrente(s)).excessoMin * 1000,
+  },
+  E016: {
+    rotulo: 'Força no pedal para travar a roda traseira (sem ABS; referência: 100 a 400 N num pé)', unidade: 'N', casas: 0,
+    excluir: ['freio.forca_pe_confortavel'],
+    f: (s) => { const e = entradaPedal(s); return pedalParaTravar(cadeiaFreio(e.cadeia), e.g, e.L, e.x, e.h, e.mu).forcaPe; },
+  },
+  E017: {
+    rotulo: 'Temperatura de equilíbrio parado em marcha lenta, sem a ventoinha (ela liga a 98 °C; alerta a 115 °C)', unidade: '°C', casas: 1,
+    f: (s) => equilibrioSemVentoinha(entradaArrefecimento(s)) - 273.15,
+  },
+  E018: {
+    rotulo: 'Pressão do óleo quente (110 °C) em marcha lenta', unidade: 'kPa', casas: 1,
+    excluir: ['oleo.pressao_alerta'],
+    f: (s) => resumoOleo(entradaOleo(s)).pressaoQuente / 1000,
   },
   E011: {
     rotulo: 'Crescimento do wobble (guidão) a 130 km/h, de mãos soltas (acima de zero: o guidão balança sozinho)', unidade: '1/s', casas: 2,

@@ -109,3 +109,13 @@ export function desaceleracaoEquivalente(v0: number, distancia: number, tSubida:
   }
   return 0.5 * (lo + hi);
 }
+
+/** E016: só com o freio traseiro, a desaceleração em que a roda traseira trava (limite da E003) e a força no pedal
+ * que leva a ela. `cadeia` é a saída de cadeiaFreio com 1 N de entrada. Espelho de pedal_para_travar (Python). */
+export function pedalParaTravar(cadeia: SaidaCadeia, g: number, L: number, x: number, h: number, mu: number) {
+  const d = limitesFrenagem({ g, L, x, h, mu }).dTraseiro;
+  const massa = cadeia.forcaPneu / cadeia.desaceleracao;
+  const forcaPneu = massa * d;
+  const forcaPe = forcaPneu / cadeia.ganhoTotal;
+  return { dTraseiro: d, forcaPneu, forcaPe, pressao: cadeia.pressao * forcaPe };
+}

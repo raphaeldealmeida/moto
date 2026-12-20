@@ -578,6 +578,84 @@
       ],
       "calibra": [],
       "valida": []
+    },
+    {
+      "id": "E016",
+      "titulo": "Freio traseiro: até onde o pedal leva antes de a roda travar (só verificação)",
+      "estado": "ativo",
+      "caderno": "experimentos/E016-freio-traseiro.md",
+      "modelos": [
+        "freio",
+        "frenagem"
+      ],
+      "fatos": [
+        "const.g",
+        "moto.entre_eixos",
+        "moto.massa_ordem_de_marcha",
+        "moto.fracao_massa_dianteira",
+        "moto.altura_cg",
+        "piloto.massa",
+        "piloto.altura_cg",
+        "piloto.x_cg",
+        "pneu.mu_pico_seco",
+        "pneu.t.raio",
+        "pneu.fator_raio_dinamico",
+        "freio.t.razao_pedal",
+        "freio.t.cilindro_mestre_diametro",
+        "freio.t.pistao_pinca_diametro",
+        "freio.t.n_pistoes",
+        "freio.t.raio_efetivo",
+        "freio.t.disco_diametro",
+        "freio.eficiencia_hidraulica",
+        "freio.pastilha_mu",
+        "freio.forca_pe_confortavel"
+      ],
+      "calibra": [],
+      "valida": []
+    },
+    {
+      "id": "E017",
+      "titulo": "Arrefecimento parado em marcha lenta: a ventoinha liga e dá conta? (só verificação)",
+      "estado": "ativo",
+      "caderno": "experimentos/E017-arrefecimento.md",
+      "modelos": [
+        "arrefecimento"
+      ],
+      "fatos": [
+        "motor.potencia_combustivel_lenta",
+        "arrefecimento.fracao_calor",
+        "arrefecimento.volume_liquido",
+        "arrefecimento.massa_metal",
+        "arrefecimento.ua_motor",
+        "arrefecimento.ua_radiador_parado",
+        "arrefecimento.ua_ventoinha",
+        "arrefecimento.termostato_abre",
+        "arrefecimento.ventoinha_liga",
+        "arrefecimento.ventoinha_desliga",
+        "arrefecimento.alerta",
+        "ar.temperatura_quente"
+      ],
+      "calibra": [],
+      "valida": []
+    },
+    {
+      "id": "E018",
+      "titulo": "Lubrificação: a pressão do óleo quente em marcha lenta (só verificação)",
+      "estado": "ativo",
+      "caderno": "experimentos/E018-pressao-do-oleo.md",
+      "modelos": [
+        "lubrificacao"
+      ],
+      "fatos": [
+        "oleo.pressao_50c",
+        "oleo.viscosidade_40c",
+        "oleo.viscosidade_100c",
+        "oleo.temperatura_quente",
+        "oleo.pressao_alerta",
+        "motor.rot_marcha_lenta"
+      ],
+      "calibra": [],
+      "valida": []
     }
   ]
 }

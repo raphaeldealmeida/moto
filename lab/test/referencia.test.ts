@@ -14,6 +14,9 @@ import e012 from '../../dados/casos/e012-eletrica.json';
 import e013 from '../../dados/casos/e013-embreagem.json';
 import e014 from '../../dados/casos/e014-motor.json';
 import e015 from '../../dados/casos/e015-corrente.json';
+import e016 from '../../dados/casos/e016-freio-traseiro.json';
+import e017 from '../../dados/casos/e017-arrefecimento.json';
+import e018 from '../../dados/casos/e018-lubrificacao.json';
 import parametrosCasos from '../../dados/casos/parametros.json';
 import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
 import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
@@ -27,6 +30,9 @@ import * as EL from '../src/modelos/eletrica';
 import * as EM from '../src/modelos/embreagem';
 import * as CI from '../src/modelos/ciclo';
 import * as CO from '../src/modelos/corrente';
+import * as AR from '../src/modelos/arrefecimento';
+import * as LU from '../src/modelos/lubrificacao';
+import { cadeiaFreio as cadeiaF, pedalParaTravar } from '../src/modelos/freio';
 import { curva as curvaMono } from '../src/modelos/monoshock';
 import * as P from '../src/parametros';
 import { PY_TS_ABS, PY_TS_REL, perto } from '../src/margens';
@@ -85,6 +91,9 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
   embreagem: (c) => EM.resumo(c.entrada.e),
   ciclo: (c) => ({ resumo: CI.resumo(c.entrada.e), curva: CI.curva(c.entrada.e, 2000, 12000, 50) }),
   corrente: (c) => ({ resumo: CO.resumo(c.entrada.e), curva: CO.aoLongo(c.entrada.e, 20) }),
+  pedal: (c) => { const e = c.entrada.e; return pedalParaTravar(cadeiaF(e.cadeia), e.g, e.L, e.x, e.h, e.mu); },
+  arrefecimento: (c) => AR.simular(c.entrada.e, 2400, 1, 60),
+  oleo: (c) => ({ resumo: LU.resumo(c.entrada.e), curva: LU.curva(c.entrada.e, 10) }),
   derivadas3d: (c) => M3.derivadas(c.entrada.e, c.entrada.t, c.entrada.y),
   simular3d: (c) => { const r = M3.simular(c.entrada.e); return { serie: r.serie, resumo: r.resumo }; },
   modos3d: (c) => M3.modos(c.entrada.e, c.entrada.v),
@@ -117,6 +126,9 @@ bateria('E012 elétrica', e012, (c) => porTipo[c.tipo!](c));
 bateria('E013 embreagem', e013, (c) => porTipo[c.tipo!](c));
 bateria('E014 motor', e014, (c) => porTipo[c.tipo!](c));
 bateria('E015 corrente', e015, (c) => porTipo[c.tipo!](c));
+bateria('E016 freio traseiro', e016, (c) => porTipo[c.tipo!](c));
+bateria('E017 arrefecimento', e017, (c) => porTipo[c.tipo!](c));
+bateria('E018 lubrificação', e018, (c) => porTipo[c.tipo!](c));
 
 describe('parâmetros montados dos fatos', () => {
   const montar: Record<string, () => unknown> = {
@@ -132,6 +144,9 @@ describe('parâmetros montados dos fatos', () => {
     embreagem: () => P.entradaEmbreagem(),
     ciclo: () => P.entradaCiclo(),
     corrente: () => P.entradaCorrente(),
+    pedal: () => P.entradaPedal(),
+    arrefecimento: () => P.entradaArrefecimento(),
+    oleo: () => P.entradaOleo(),
   };
   for (const c of lista(parametrosCasos)) it(c.nome, () => confere(montar[c.tipo!](), c.saida, c.nome));
 });

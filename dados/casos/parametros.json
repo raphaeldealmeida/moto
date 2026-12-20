@@ -491,6 +491,61 @@
     "rP": 0.035670801209014794,
     "folga": 0.015
    }
+  },
+  {
+   "tipo": "pedal",
+   "nome": "entradaPedal()",
+   "saida": {
+    "cadeia": {
+     "forcaMao": 1.0,
+     "razaoManete": 4.0,
+     "dMestre": 0.0127,
+     "dPistaoPinca": 0.03,
+     "nPistoes": 1,
+     "eficiencia": 0.95,
+     "muPastilha": 0.4,
+     "raioEfetivo": 0.098,
+     "raioRoda": 0.297693,
+     "massa": 238.0
+    },
+    "g": 9.80665,
+    "L": 1.363,
+    "x": 0.6372983193277311,
+    "h": 0.7047899159663866,
+    "mu": 1.0
+   }
+  },
+  {
+   "tipo": "arrefecimento",
+   "nome": "entradaArrefecimento()",
+   "saida": {
+    "potencia": 3500.0,
+    "fracao": 0.3,
+    "volume": 0.001,
+    "massaMetal": 6.0,
+    "uaMotor": 8.0,
+    "uaRadiador": 10.0,
+    "uaVentoinha": 60.0,
+    "tAbre": 361.15,
+    "tLiga": 371.15,
+    "tDesliga": 365.15,
+    "tAlerta": 388.15,
+    "tAr": 303.15
+   }
+  },
+  {
+   "tipo": "oleo",
+   "nome": "entradaOleo()",
+   "saida": {
+    "pCal": 80000.0,
+    "tCal": 323.15,
+    "wCal": 146.60765716752366,
+    "nu40": 0.00016,
+    "nu100": 1.85e-05,
+    "tQuente": 383.15,
+    "wLenta": 146.6077,
+    "pAlerta": 30000.0
+   }
   }
  ]
 }

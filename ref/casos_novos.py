@@ -14,6 +14,8 @@ from modelos import arfagem as ARF
 from modelos import moto3d as M3
 from modelos import monoshock as MS
 from modelos import eletrica as EL, embreagem as EM, ciclo as CI, corrente as CO
+from modelos import arrefecimento as AR, lubrificacao as LU
+from modelos.freio import cadeia_freio as _cadeia, pedal_para_travar
 
 
 def _num(x):
@@ -270,6 +272,32 @@ def e015():
     return out
 
 
+def e016():
+    out = []
+    for nome, s in (("base", None), ("pedal 3:1 e pistão de 27 mm", {"freio.t.razao_pedal": 3.0, "freio.t.pistao_pinca_diametro": 0.027})):
+        e = P.entrada_pedal(s)
+        c = _cadeia(**e["cadeia"])
+        out.append({"tipo": "pedal", "nome": nome, "entrada": {"e": e}, "saida": pedal_para_travar(c, e["g"], e["L"], e["x"], e["h"], e["mu"])})
+    return out
+
+
+def e017():
+    out = []
+    for nome, s in (("base", None), ("radiador parado fraco e 40 °C de ar", {"arrefecimento.ua_radiador_parado": 5.0, "ar.temperatura_quente": 313.15})):
+        e = P.entrada_arrefecimento(s)
+        r = AR.simular(e, 2400.0, 1.0, 60)
+        out.append({"tipo": "arrefecimento", "nome": nome, "entrada": {"e": e}, "saida": r})
+    return out
+
+
+def e018():
+    out = []
+    for nome, s in (("base", None), ("óleo a 120 °C, viscosidade baixa", {"oleo.temperatura_quente": 393.15, "oleo.viscosidade_100c": 1.7e-05})):
+        e = P.entrada_oleo(s)
+        out.append({"tipo": "oleo", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": LU.resumo(e), "curva": LU.curva(e, 10)}})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -285,9 +313,12 @@ def parametros():
         {"tipo": "embreagem", "nome": "entradaEmbreagem()", "saida": P.entrada_embreagem()},
         {"tipo": "ciclo", "nome": "entradaCiclo()", "saida": P.entrada_ciclo()},
         {"tipo": "corrente", "nome": "entradaCorrente()", "saida": P.entrada_corrente()},
+        {"tipo": "pedal", "nome": "entradaPedal()", "saida": P.entrada_pedal()},
+        {"tipo": "arrefecimento", "nome": "entradaArrefecimento()", "saida": P.entrada_arrefecimento()},
+        {"tipo": "oleo", "nome": "entradaOleo()", "saida": P.entrada_oleo()},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("e012-eletrica.json", e012), ("e013-embreagem.json", e013), ("e014-motor.json", e014), ("e015-corrente.json", e015), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("e012-eletrica.json", e012), ("e013-embreagem.json", e013), ("e014-motor.json", e014), ("e015-corrente.json", e015), ("e016-freio-traseiro.json", e016), ("e017-arrefecimento.json", e017), ("e018-lubrificacao.json", e018), ("parametros.json", parametros)]

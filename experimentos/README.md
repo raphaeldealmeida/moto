@@ -32,6 +32,9 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 | [E013](E013-embreagem.md) | A embreagem ainda segura o torque no limite de desgaste? (só verificação) | aberto: 3 previsões |
 | [E014](E014-motor-pelo-ciclo.md) | A física do ciclo prevê os 24 CV? (validação fraca) | aberto: 3 previsões |
 | [E015](E015-folga-da-corrente.md) | A folga do manual basta ao comprimir a suspensão? (só verificação; achado sobre a E010) | aberto: 3 previsões |
+| [E016](E016-freio-traseiro.md) | Até onde o pedal leva antes de a roda traseira travar? (só verificação) | aberto: 3 previsões |
+| [E017](E017-arrefecimento.md) | Parado em marcha lenta, a ventoinha liga e dá conta? (só verificação) | aberto: 3 previsões |
+| [E018](E018-pressao-do-oleo.md) | Quanto cai a pressão do óleo quente em marcha lenta? (só verificação; conflito com o interruptor) | aberto: 3 previsões |
 | [F5 · trem](F5-trem-de-forca.md) | Como o giro do pistão chega ao pneu traseiro, engrenagem por engrenagem? | aberto: 3 previsões + 5 observações na sua moto |
 | [F5 · foto](F5-reprojecao.md) | O modelo cai onde as peças estão na foto da moto BR? | aberto: 3 previsões; erro de reprojeção por peça medido |
 

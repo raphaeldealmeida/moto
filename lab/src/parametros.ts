@@ -14,6 +14,8 @@ import { calibrar as calibrarEletrica, type EntradaEletrica } from './modelos/el
 import type { EntradaEmbreagem } from './modelos/embreagem';
 import type { EntradaCiclo } from './modelos/ciclo';
 import type { EntradaCorrente } from './modelos/corrente';
+import type { EntradaArrefecimento } from './modelos/arrefecimento';
+import type { EntradaOleo } from './modelos/lubrificacao';
 import { esc as esc3, sub as sub3, type EntradaMoto3d, type V3 } from './modelos/moto3d';
 import { cadeiaTorque, interpolar } from './modelos/trem';
 import type { EntradaArfagem } from './modelos/arfagem';
@@ -307,5 +309,38 @@ export function entradaCorrente(s: Subst = {}): EntradaCorrente {
   return {
     P: [a.G0[0] + a.bP[0], a.G0[1] + a.bP[1]], O: [a.G0[0] + a.bO[0], a.G0[1] + a.bO[1]],
     Lb: a.Lb, al0: a.al0, alMin: a.alMin, alMax: a.alMax, rC: a.rC, rP: a.rP, folga: valor('corrente.folga_manual', s),
+  };
+}
+
+/** E016: a cadeia do freio traseiro com 1 N no pedal, e o que a E003 precisa para o limite de travamento. */
+export function entradaPedal(s: Subst = {}) {
+  const cg = cgTotal(s);
+  const cadeia: EntradaCadeia = {
+    forcaMao: 1.0, razaoManete: valor('freio.t.razao_pedal', s), dMestre: valor('freio.t.cilindro_mestre_diametro', s),
+    dPistaoPinca: valor('freio.t.pistao_pinca_diametro', s), nPistoes: valor('freio.t.n_pistoes', s),
+    eficiencia: valor('freio.eficiencia_hidraulica', s), muPastilha: valor('freio.pastilha_mu', s),
+    raioEfetivo: valor('freio.t.raio_efetivo', s), raioRoda: valor('pneu.t.raio', s) * valor('pneu.fator_raio_dinamico', s), massa: cg.massa,
+  };
+  return { cadeia, g: valor('const.g', s), L: valor('moto.entre_eixos', s), x: cg.x, h: cg.h, mu: valor('pneu.mu_pico_seco', s) };
+}
+
+/** E017: calor em marcha lenta, capacidade térmica, trocas com o ar e os limiares publicados. */
+export function entradaArrefecimento(s: Subst = {}): EntradaArrefecimento {
+  return {
+    potencia: valor('motor.potencia_combustivel_lenta', s), fracao: valor('arrefecimento.fracao_calor', s),
+    volume: valor('arrefecimento.volume_liquido', s), massaMetal: valor('arrefecimento.massa_metal', s),
+    uaMotor: valor('arrefecimento.ua_motor', s), uaRadiador: valor('arrefecimento.ua_radiador_parado', s),
+    uaVentoinha: valor('arrefecimento.ua_ventoinha', s), tAbre: valor('arrefecimento.termostato_abre', s),
+    tLiga: valor('arrefecimento.ventoinha_liga', s), tDesliga: valor('arrefecimento.ventoinha_desliga', s),
+    tAlerta: valor('arrefecimento.alerta', s), tAr: valor('ar.temperatura_quente', s),
+  };
+}
+
+/** E018: calibração do manual (50 °C, ~1400 rpm), viscosidades do 20W-50 e o cenário quente em marcha lenta. */
+export function entradaOleo(s: Subst = {}): EntradaOleo {
+  return {
+    pCal: valor('oleo.pressao_50c', s), tCal: 323.15, wCal: (1400 * Math.PI) / 30,
+    nu40: valor('oleo.viscosidade_40c', s), nu100: valor('oleo.viscosidade_100c', s),
+    tQuente: valor('oleo.temperatura_quente', s), wLenta: valor('motor.rot_marcha_lenta', s), pAlerta: valor('oleo.pressao_alerta', s),
   };
 }

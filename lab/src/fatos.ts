@@ -44,7 +44,7 @@ export interface Experimento {
 /** Unidades SI aceitas na base ("1" = adimensional). Nada de mm, km/h, kgf ou CV. */
 export const UNIDADES_SI = new Set([
   '1', 'kg', 'm', 's', 'rad', 'N', 'N·m', 'Pa', 'W', 'J',
-  'm/s', 'm/s²', 'rad/s', 'rad/s²', 'kg·m²', 'N/m', 'N·s/m', 'm²', 'm³', 'kg/m³', '1/rad', 'N·m·s/rad', 'V', 'A', 'Ω', 'J/kg', 's²/m²',
+  'm/s', 'm/s²', 'rad/s', 'rad/s²', 'kg·m²', 'N/m', 'N·s/m', 'm²', 'm³', 'kg/m³', '1/rad', 'N·m·s/rad', 'V', 'A', 'Ω', 'J/kg', 's²/m²', 'W/K', 'K', 'm²/s',
 ]);
 
 const STATUS: Status[] = ['oficial', 'calculado', 'estimado'];
