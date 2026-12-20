@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 111.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 112.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -530,7 +530,15 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - E015: corrente no limite (+1,8 %), o esticador recua o eixo \~15,5 mm.
 
   A pergunta “carrega em marcha lenta?” (E012) já estava respondida: com farol e ventoinha, descarrega 3 A.
-- [ ] F8, catálogo de peças e modelo 3D completo (aprovado, a fazer): F8.0 (base, nesta sessão) e depois 15 a 20 lotes por sistema, que podem ir para outros agentes. Detalhes na seção Fases e ordem.
+- [ ] F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. Detalhes na seção Fases e ordem.
+- [x] F8.0 (base do catálogo), feita em 20/12/2026:
+  - catálogo em `dados/catalogo/<sistema>.json` (um arquivo por sistema), com contrato e teste; 46 fichas (as 45 peças do grafo e o painel);
+  - fotos com proveniência e hash: as pranchas do catálogo da Bajaj e 9 fotos do painel JL402425 (Mercado Livre, Aston Imports; Crosland Repuestos, Peru);
+  - menu em duas abas, Experimentos e Peças; página Catálogo com busca e ficha por peça;
+  - página Moto inteira: a casca de terceiros (L0) alinhada pelas rodas, com as peças L1 dentro e explosão simples. Entre-eixos da casca: 1385 mm (+1,6 %); raio traseiro 319 mm (+3,8 %); dianteiro 295 mm;
+  - Blender 4.2 LTS instalado em `~/opt`, e o script `ref/blender/casca.py` refaz a casca do zero;
+  - crédito mínimo da casca em `CREDITOS.md` e nos metadados do arquivo.
+- [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
