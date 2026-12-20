@@ -21,7 +21,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P10.2 | 3D explodido: arrefecimento | 3D | feito (2026-12-20) |
 | P10.3 | 3D explodido: lubrificação | 3D | feito (2026-12-20) |
 | P10.4 | 3D explodido: elétrica | 3D | feito (2026-12-20) |
-| P10.5 | 3D explodido: injeção | 3D | aberta |
+| P10.5 | 3D explodido: injeção | 3D | feito (2026-12-20) |
 | P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | aberta |
 | P11.2 | Pergunta E017: vento sem ventoinha | modelo | aberta |
 | P11.3 | Pergunta E019: velocidade mais econômica por marcha | modelo | aberta |
@@ -39,12 +39,13 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P23 | Arrefecimento: cotas do radiador e da ventoinha, posição do reservatório e códigos da versão FI | dado | aberta |
 | P24 | Lubrificação: cotas da tela e da bomba, equivalência do filtro e pressão da válvula de alívio | dado | aberta |
 | P25 | Elétrica: códigos da FI, cotas de peça original, comprimento da bateria e ligação do estator | dado | aberta |
+| P26 | Injeção: furo da borboleta, vazão e código do injetor, posição da bomba e dos códigos da FI | dado | aberta |
 
 ---
 
 ## P10: 3D explodido nos sistemas sem peças em 3D
 
-Contexto comum a P10.1 a P10.5. Quando foi escrito, a E012 não ligava a nenhum 3D, e a E016, a E017 e a E018 apontavam para páginas que não mostravam as peças delas (resolvido pela P10.1 a P10.4).
+Contexto comum a P10.1 a P10.5. Quando foi escrito, a E012 não ligava a nenhum 3D, e a E016, a E017 e a E018 apontavam para páginas que não mostravam as peças delas (resolvido pela P10.1 a P10.4; a injeção da E019, pela P10.5).
 
 **Ler antes:** `AGENTS.md` (3D explodido, níveis, fatos); `docs/plano-v8.md` (Geometria, F8); `docs/contratos.md`; o padrão já feito em `lab/src/pecas/freio-d.ts`, `direcao.ts`, `trem-forca.ts`, `grafo.ts`, `todas.ts`; as páginas `lab/src/ui/f5freio.ts` e `f5trem.ts`; `lab/src/ui/moto.ts` (moto inteira); `dados/grafo.json` e `dados/catalogo/`.
 
@@ -82,9 +83,11 @@ Experimento: E012. Peças: estator, regulador/retificador e bateria (pranchas 24
 ### P10.5 Injeção
 Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo de borboleta, injetor e bomba de combustível. O catálogo local é da versão carburada: marque o código como "a confirmar" e procure a injeção em anúncio (P15).
 
+**Feito (2026-12-20).** 16 peças L1 em `lab/src/pecas/injecao.ts` (módulo da bomba Aisan com o regulador, filtro de sucção, boia do medidor, mangueira de alta pressão, injetor, corpo de borboleta, borboleta, TPS, TMAP, motor de passo, luva de borracha, caixa do filtro de ar, ECU, cabo do acelerador, cânister e válvula de purga), sistema `sis.injecao` no grafo com 31 conexões e 3 procedimentos (corpo de borboleta, injetor, tanque e bomba; manual de serviço da FI, cap. 5), fichas em `dados/catalogo/injecao.json` com as pranchas 19 e 20 da carburada (códigos "a confirmar"; bomba JL171856 de anúncio), e página `#F5-INJ`, que converte o consumo da E019 em vazão, gasolina e ar por ciclo (enchimento), compara com a vazão da bomba, gira a borboleta (desenho), mexe a boia com o nível e dá a autonomia. Peças também em `#MOTO`; a E019 aponta para a página. 7 fatos novos (pressão e vazão da bomba de documento; razão estequiométrica da gasolina C de literatura; 4 suposições de cota e posição). Perguntas do 3D no caderno da E019. P26 aberta.
+
 ---
 
-## P01 a P08, P15 a P19, P21 a P25: pendências de dado
+## P01 a P08, P15 a P19, P21 a P26: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -104,6 +107,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
 - **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
 - **P24** Lubrificação (surgiu na P10.3): a tela (`oleo.tela_*`), o rotor e a engrenagem da bomba (`oleo.bomba_*`) são suposições sem cota; a posição do filtro e o lado do interruptor no cabeçote também. O filtro (Ø41 × 69 mm) vem do HF155, que anúncios dão para a Dominar 200 e a Pulsar 200 NS: falta confirmar a equivalência com o JG571014 numa fonte da Bajaj ou do fabricante. A pressão de abertura da válvula de alívio não é publicada. Procure anúncio da tela JG571024 e da bomba JU571000 com medidas (P15).
+- **P26** Injeção (surgiu na P10.5): o furo do corpo de borboleta (`injecao.borboleta_diametro`, suposto igual aos 33 mm do carburador), a flange da bomba e as posições da bomba e da caixa do filtro são suposições; os manuais da FI não dão cota e a busca por anúncio (20/12/2026) só achou o código da bomba, JL171856, de vendedor (FridayParts), sem medidas. Faltam o código e a vazão estática do injetor (com ela, a página converteria os ~14 mm³ por ciclo da E019 em tempo de abertura e conferiria contra os 1,5 a 10 ms do manual), os códigos da FI do corpo de borboleta, do TPS, do TMAP, da ECU e da caixa do filtro, e a confirmação de dois pontos: a bomba entra pelo fundo do tanque? há filtro na linha (o manual de 2014 cita, a nota de 2023 mede a pressão direto na bomba)? A pressão (2,5–2,9 bar em 2014; "3,5 bar" e "2,5 kg/cm²" na nota de 2023) e a vazão (180 ou 110 ml em 10 s) discordam entre os documentos.
 - **P25** Elétrica (surgiu na P10.4): o catálogo local é da carburada (estator JL351038, 0,8 Ω); a FI tem 0,4 a 0,6 Ω e outro código (anúncio dá JG351005, DT351006 e DT351008; regulador DT402004): confirmar numa fonte da Bajaj. Faltam cotas de peça original do rotor (`eletrica.rotor_diametro`), do regulador (`eletrica.regulador_lado`) e do motor de partida; o estator de Ø100 mm vem de peça de reposição. O anúncio da bateria repete 10,5 cm no comprimento e na altura (o padrão de 8 a 9 Ah é 150 × 87 × 105 mm): achar outra fonte. A posição sob o banco (`eletrica.bateria_x`, `_z`) foi lida a olho na figura do chicote. Por fim, o diagrama de carga da FI desenha o estator em triângulo e a E012 o trata em estrela (`Rph` = metade da resistência entre fases): conferir se a calibração muda (é modelo, não geometria).
 - **P23** Arrefecimento (surgiu na P10.2): o tamanho do núcleo do radiador (260 × 180 × 22 mm), a hélice da ventoinha (170 mm) e a posição do radiador e do reservatório são suposições (`arrefecimento.radiador_*`, `arrefecimento.ventoinha_diametro`); nenhum manual dá cota e a busca pelo código JL601200 não achou anúncio com medidas. Procure anúncio do radiador ou da ventoinha com medidas ou escala (P15) e uma foto do lado direito com o radiador sem a carenagem. Confira também os códigos: na leitura das pranchas, o termostato (prancha 3, JL601237) e a ventoinha (prancha 15, JG601237) quase coincidem, e a versão FI pode ter outros (catálogo local é da carburada).
 

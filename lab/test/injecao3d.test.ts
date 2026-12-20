@@ -1,0 +1,124 @@
+// P10.5: geometria L1 da injeção gerada a partir dos fatos (só verificação: confere relações, não valida forma).
+import { describe, expect, it } from 'vitest';
+import { ficha } from '../src/catalogo';
+import { fato } from '../src/fatos';
+import { norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
+import { anguloBoia, geometriaInjecao, refInjecao } from '../src/pecas/injecao';
+import { grafo } from '../src/pecas/grafo';
+import { geometriaDe } from '../src/pecas/todas';
+import { refTrem } from '../src/pecas/trem-forca';
+import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../src/parametros';
+import * as CS from '../src/modelos/consumo';
+import { reducaoTotal } from '../src/modelos/trem';
+
+const geos = geometriaInjecao();
+const geo = (id: string) => geos.find((g) => g.id === id)!;
+const r = refInjecao();
+const tubo = (id: string, i = 0) => { const f = geo(id).formas[i]; if (f.tipo !== 'tubo') throw new Error(`${id} não é tubo`); return f.pontos; };
+const centro = (f: Forma) => { if (f.tipo === 'tubo') throw new Error('tubo'); return f.centro; };
+const dist = (a: V3, b: V3) => norma(sub(a, b));
+
+describe('injeção em 3D (P10.5)', () => {
+  it('cada peça do sistema tem geometria na página F5-INJ e ficha L1 no catálogo, com a fonte das cotas', () => {
+    const doSistema = grafo.pecas.filter((p) => p.sistema === 'sis.injecao');
+    expect(doSistema.length).toBe(16);
+    expect(grafo.sistemas.find((s) => s.id === 'sis.injecao')).toMatchObject({ pagina: 'F5-INJ', experimentos: ['E019'] });
+    for (const p of doSistema) {
+      expect(geometriaDe(p.id)?.pagina, p.id).toBe('F5-INJ');
+      const f = ficha(p.id)!;
+      expect(f, p.id).toBeDefined();
+      expect(f.noGrafo, p.id).toBe(true);
+      expect(f.modelo3d.nivel, p.id).toBe('L1');
+      expect(f.modelo3d.nota ?? '', p.id).toMatch(/L1/);
+      for (const c of f.codigos) expect(c.status, `${p.id} ${c.codigo}`).toBe('a confirmar');   // catálogo local é da carburada
+    }
+  });
+
+  it('os fatos novos têm fonte; as cotas sem fonte são suposições com faixa', () => {
+    for (const id of ['injecao.bomba_pressao', 'injecao.bomba_volume_10s']) {
+      expect(fato(id).metodo, id).toBe('documento');
+      expect(fato(id).fonte.documento, id).toMatch(/^manuais\//);
+    }
+    for (const id of ['injecao.borboleta_diametro', 'injecao.bomba_flange_diametro', 'injecao.bomba_x', 'injecao.caixa_filtro_x']) {
+      const f = fato(id);
+      expect(f.metodo, id).toBe('suposicao');
+      expect(f.faixa[1], id).toBeGreaterThan(f.faixa[0]);
+    }
+  });
+
+  it('a admissão sai da face de trás do cabeçote, para trás e para cima, e chega à caixa do filtro', () => {
+    expect(r.d[0]).toBeLessThan(0);
+    expect(r.d[2]).toBeGreaterThan(0);
+    expect(r.cima[2]).toBeGreaterThan(0);
+    expect(Math.abs(r.cima[0] * r.d[0] + r.cima[2] * r.d[2])).toBeLessThan(1e-12);
+    expect(r.janela[0]).toBeLessThan(r.cabecote[0]);
+    // Corpo de borboleta entre a janela e a caixa; o duto da caixa termina na ponta do corpo.
+    expect(r.corpo[0]).toBeLessThan(r.janela[0]);
+    expect(r.corpo[0]).toBeGreaterThan(r.caixaFiltro[0] + r.dimsCaixa[0] / 2);
+    const duto = tubo('injecao.caixa_filtro_ar', 2);
+    expect(duto[0][0]).toBeCloseTo(r.caixaFiltro[0] + r.dimsCaixa[0] / 2, 9);
+    expect(dist(duto.at(-1)!, r.corpo)).toBeLessThan(0.04);
+    // O furo do corpo de borboleta é o fato; a borboleta cabe nele.
+    const corpo = geo('injecao.corpo_borboleta').formas[0] as Extract<Forma, { tipo: 'anel' }>;
+    expect(corpo.raioInt).toBeCloseTo(valor('injecao.borboleta_diametro') / 2, 12);
+    const disco = geo('injecao.borboleta').formas[0] as Extract<Forma, { tipo: 'cilindro' }>;
+    expect(disco.raio).toBeLessThan(corpo.raioInt);
+    expect(dist(disco.centro, r.corpo)).toBeLessThan(1e-12);
+  });
+
+  it('o injetor fica acima da admissão, depois da borboleta, e aponta para a janela do cabeçote', () => {
+    const ei = r.eixoInjetor;
+    expect(dist(r.injetor, r.janela)).toBeLessThan(dist(r.corpo, r.janela));
+    const paraJanela = sub(r.janela, r.injetor);
+    expect(Math.abs(ei[0] * paraJanela[2] - ei[2] * paraJanela[0])).toBeLessThan(1e-12);   // colinear
+    expect(ei[2]).toBeLessThan(0);
+  });
+
+  it('a bomba fica no fundo do tanque (a flange na posição do fato), e a mangueira vai dela ao injetor', () => {
+    expect(r.flange[0]).toBeCloseTo(valor('injecao.bomba_x'), 12);
+    // A flange está no plano do fundo da caixa do tanque.
+    const rel = sub(r.flange, r.tanque);
+    expect(rel[0] * r.zTanque[0] + rel[2] * r.zTanque[2]).toBeCloseTo(-0.1, 12);
+    const corpoBomba = centro(geo('injecao.bomba').formas[1]);
+    expect(corpoBomba[2]).toBeGreaterThan(r.flange[2]);                  // a bomba fica para dentro do tanque
+    const mg = tubo('injecao.mangueira_combustivel');
+    expect(dist(mg[0], r.flange)).toBeLessThan(0.04);
+    expect(dist(mg.at(-1)!, r.injetor)).toBeLessThan(0.04);
+    // A ECU fica sob o banco, atrás da caixa do filtro; o cabo vai da manopla direita à polia.
+    expect(r.ecu[0]).toBeLessThan(r.caixaFiltro[0] - r.dimsCaixa[0] / 2);
+    const cabo = tubo('injecao.cabo_acelerador');
+    expect(cabo[0][1]).toBeLessThan(0);
+    expect(dist(cabo.at(-1)!, r.manopla)).toBeLessThan(1e-12);
+    expect(r.manopla[1]).toBeLessThan(-0.2);
+  });
+
+  it('a boia sobe com o nível e não passa do teto do tanque; a vista explodida move cada peça', () => {
+    const angs = [0, 0.25, 0.5, 0.75, 1].map((x) => anguloBoia(r, x));
+    for (let i = 1; i < angs.length; i++) expect(angs[i]).toBeLessThanOrEqual(angs[i - 1]);   // negativo = sobe
+    expect(r.bracoBoia * Math.sin(-angs.at(-1)!)).toBeLessThan(0.2);
+    for (const g of geos) expect(norma(g.explosao), g.id).toBeGreaterThan(0.05);
+  });
+
+  it('as contas da página saem do modelo da E019 sem mudá-lo, e caem nas faixas publicadas', () => {
+    const e = entradaConsumo();
+    const ea = entradaAceleracao(configTeste());
+    const v = e.v, p = CS.ponto(e, v);
+    const vazao = v / p.economia;
+    const w = (v / ea.trem.raioRoda) * reducaoTotal(ea.trem, 6);
+    const porCiclo = vazao / (w / (4 * Math.PI));
+    // Só verificação: em cruzeiro, menos de 30 mm³ por ciclo, e a bomba manda muito mais do que o motor queima.
+    expect(porCiclo * 1e9).toBeGreaterThan(3);
+    expect(porCiclo * 1e9).toBeLessThan(30);
+    expect(valor('injecao.bomba_volume_10s') / 10 / vazao).toBeGreaterThan(5);
+    const Vd = (Math.PI / 4) * valor('motor.diametro') ** 2 * valor('motor.curso');
+    const ench = (valor('combustivel.estequiometrica') * porCiclo * e.rhoComb) / (e.rho * Vd);
+    expect(ench).toBeGreaterThan(0.1);
+    expect(ench).toBeLessThan(1);
+    expect(w).toBeLessThan(ea.omegaLimite);
+  });
+
+  it('o rotor que a ECU lê fica no virabrequim (contexto da página)', () => {
+    expect(grafo.conexoes.find((c) => c.de === 'eletrica.rotor' && c.para === 'injecao.ecu')?.tipo).toBe('sinal');
+    expect(refTrem().virabrequim[0]).toBeGreaterThan(r.ecu[0]);
+  });
+});

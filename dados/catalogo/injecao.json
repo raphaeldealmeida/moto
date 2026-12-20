@@ -1,0 +1,500 @@
+{
+ "sistema": "sis.injecao",
+ "pecas": [
+  {
+   "id": "injecao.bomba",
+   "nome": "Módulo da bomba de combustível (Aisan)",
+   "sistema": "sis.injecao",
+   "funcao": "Bomba elétrica de rolos dentro do tanque, presa no fundo pela flange, com o regulador de pressão embutido: manda a gasolina a 2,5–2,9 bar ao injetor e devolve o excesso ao tanque. Arrefecida e lubrificada pela própria gasolina.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL171856",
+     "variante": "Pulsar 160 NS FI e 200 NS FI (BS6, 2021–2023), anúncio",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://www.fridayparts.com/fuel-pump-assembly-jl171856-for-bajaj-motorcycle-pulsar-160ns-fi-200ns-fi",
+      "local": "anúncio \"Electric Fuel Pump Assembly JL171856 for Bajaj Motorcycle Pulsar 160NS 200NS Fi\" (FridayParts): \"Replacement Part Number: JL171856\" (visto em 20/12/2026; peça de reposição, número do vendedor, não da Bajaj)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Flange de Ø90 mm (injecao.bomba_flange_diametro, suposição) no fundo do tanque (injecao.bomba_x, suposição); corpo da bomba Ø38 × 90 mm e regulador são desenho. Forma pela foto do módulo Aisan da nota de treinamento da FI (sem escala). Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/tn-fi-bomba-aisan.jpg",
+     "tipo": "manual",
+     "url": null,
+     "documento": "manuais/Training Notes pulsar ns200.pdf",
+     "local": "cap. 3 Fuel System, SOP \"Replacement of Filter in Asian Fuel Pump\" (p. 52–55)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "eb9097fb235b19ad1ec3878ac9d348222d054a4137299c0cd016c0ff5b532fc9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "cotas sem fonte (P26: anúncio do módulo JL171856 com medidas)",
+    "confirmar se a bomba entra pelo fundo do tanque (a remoção do tanque solta os conectores por baixo) e o código numa fonte da Bajaj"
+   ]
+  },
+  {
+   "id": "injecao.tela_bomba",
+   "nome": "Filtro de sucção da bomba (tela)",
+   "sistema": "sis.injecao",
+   "funcao": "Bolsa de tela na entrada da bomba, no chão do tanque: segura a sujeira antes da bomba. Troca só se a vazão cair abaixo da especificada.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Bolsa chata de 75 × 50 × 12 mm no chão do tanque: forma pela foto da nota de treinamento (sem escala), tamanho desenhado. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/tn-fi-bomba-aisan.jpg",
+     "tipo": "manual",
+     "url": null,
+     "documento": "manuais/Training Notes pulsar ns200.pdf",
+     "local": "cap. 3 Fuel System, SOP \"Replacement of Filter in Asian Fuel Pump\" (p. 52–55)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "eb9097fb235b19ad1ec3878ac9d348222d054a4137299c0cd016c0ff5b532fc9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código do filtro de sucção avulso não achado"
+   ]
+  },
+  {
+   "id": "injecao.boia",
+   "nome": "Sensor de nível de combustível (boia)",
+   "sistema": "sis.injecao",
+   "funcao": "Boia num braço que gira um potenciômetro: o painel lê o nível e calcula a autonomia (DTE).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Base, braço de 140 mm e boia desenhados; posição no tanque suposta (o manual só diz que o conector do medidor sai por baixo do tanque). A página gira o braço com o nível. Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código e forma do sensor de nível da FI (o catálogo local é da carburada)"
+   ]
+  },
+  {
+   "id": "injecao.mangueira_combustivel",
+   "nome": "Mangueira de alta pressão (bomba → injetor)",
+   "sistema": "sis.injecao",
+   "funcao": "Leva a gasolina pressurizada da saída do módulo ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caminho desenhado da saída do módulo ao topo do injetor, Ø8 mm. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "confirmar se a versão BR tem filtro de combustível na linha (o manual de 2014 cita, a nota de 2023 não)"
+   ]
+  },
+  {
+   "id": "injecao.injetor",
+   "nome": "Injetor de combustível",
+   "sistema": "sis.injecao",
+   "funcao": "Solenoide de 12 Ω com filtro na entrada: a ECU abre a agulha por 1,5 a 10 ms a cada ciclo e ele pulveriza a gasolina na admissão, contra a válvula. O tempo aberto define quanto combustível entra.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Cilindro de Ø16 × 50 mm apontado para a janela de admissão, depois da borboleta; tamanho desenhado. Posição pela localização das peças do manual da FI (p. 46) e pela ordem da remoção (sai depois da caixa do filtro). Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código e cotas do injetor (busca em anúncio sem resultado em 20/12/2026; P26)",
+    "vazão estática do injetor: sem ela, a página não converte o combustível por ciclo em tempo de abertura"
+   ]
+  },
+  {
+   "id": "injecao.corpo_borboleta",
+   "nome": "Corpo de borboleta",
+   "sistema": "sis.injecao",
+   "funcao": "Duto de alumínio com a borboleta, o TPS, o TMAP e o motor de passo: regula quanto ar o motor aspira.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Furo de Ø33 mm (injecao.borboleta_diametro, suposição: igual ao carburador de 33 mm da carburada), 60 mm de comprimento. Posição: atrás do cabeçote, entre ele e a caixa do filtro (manual da FI, p. 46). Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ms-fi-tps.jpg",
+     "tipo": "manual",
+     "url": null,
+     "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+     "local": "cap. de revisão elétrica, \"TPS (Sensor Posición Acelerador)\" (p. 141 impressa): o sensor e o corpo de borboleta",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "7783a437fc3b8b79a99bb5e733050bb06914e007ad2f13fa121ad9b841d8023b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "diâmetro do furo e código do corpo de borboleta da FI (P26)"
+   ]
+  },
+  {
+   "id": "injecao.borboleta",
+   "nome": "Borboleta (válvula do acelerador)",
+   "sistema": "sis.injecao",
+   "funcao": "Disco no eixo do corpo de borboleta, girado pelo cabo do acelerador: fechada só deixa passar o ar da marcha lenta; aberta deixa o cilindro encher.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Disco no furo de Ø33 mm (suposição). Na página, o ângulo é desenho: acompanha o enchimento do cilindro calculado da E019, não é modelo da borboleta. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ms-fi-tps.jpg",
+     "tipo": "manual",
+     "url": null,
+     "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+     "local": "cap. de revisão elétrica, \"TPS (Sensor Posición Acelerador)\" (p. 141 impressa): o sensor e o corpo de borboleta",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "7783a437fc3b8b79a99bb5e733050bb06914e007ad2f13fa121ad9b841d8023b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "injecao.tps",
+   "nome": "Sensor de posição da borboleta (TPS)",
+   "sistema": "sis.injecao",
+   "funcao": "Potenciômetro na ponta do eixo da borboleta, alimentado com 5 V: 0,49 V fechada, 4,48 V toda aberta. A ECU usa para o enriquecimento na aceleração e o corte na desaceleração.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JD351800",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 17 (TPS Assy, no carburador)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": 17,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caixa de 32 × 14 × 30 mm na ponta direita do eixo; tamanho desenhado. Tensões de 0,49 V (fechada) e 4,48 V (aberta) da nota de treinamento da FI; o manual de 2014 dá 0,5 e 4,35 V. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ms-fi-tps.jpg",
+     "tipo": "manual",
+     "url": null,
+     "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+     "local": "cap. de revisão elétrica, \"TPS (Sensor Posición Acelerador)\" (p. 141 impressa): o sensor e o corpo de borboleta",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "7783a437fc3b8b79a99bb5e733050bb06914e007ad2f13fa121ad9b841d8023b"
+    },
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (carburador da versão carburada: luva, item 3, e TPS, item 17)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "o código é do TPS do carburador; a FI tem outro"
+   ]
+  },
+  {
+   "id": "injecao.tmap",
+   "nome": "Sensor TMAP (pressão absoluta e temperatura do ar)",
+   "sistema": "sis.injecao",
+   "funcao": "Lê a pressão e a temperatura do ar depois da borboleta: com a rotação, a ECU estima a massa de ar por ciclo e calcula o tempo de injeção.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caixa de 30 × 22 × 18 mm em cima do corpo de borboleta; tamanho e lugar desenhados (o manual só diz \"no coletor\"). Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código do TMAP"
+   ]
+  },
+  {
+   "id": "injecao.motor_passo",
+   "nome": "Motor de passo da marcha lenta",
+   "sistema": "sis.injecao",
+   "funcao": "Abre um desvio de ar em volta da borboleta fechada para segurar a marcha lenta (malha aberta, sem sensor de retorno).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Cilindro de Ø26 × 30 mm do lado esquerdo do corpo; tamanho e lado desenhados. Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código do motor de passo"
+   ]
+  },
+  {
+   "id": "injecao.coletor",
+   "nome": "Luva de borracha da admissão",
+   "sistema": "sis.injecao",
+   "funcao": "Liga o corpo de borboleta à janela de admissão do cabeçote, sem passar vibração. Endurece com o tempo (plano de manutenção: conferir e trocar).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL511016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 3 (Insulator Rubber, entre o carburador e o cabeçote)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": 3,
+    "quantidade": 1
+   },
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Anel de borracha de 35 mm, com o furo do corpo de borboleta; tamanho desenhado. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (carburador da versão carburada: luva, item 3, e TPS, item 17)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "o código é da luva da carburada; conferir a da FI"
+   ]
+  },
+  {
+   "id": "injecao.caixa_filtro_ar",
+   "nome": "Caixa do filtro de ar",
+   "sistema": "sis.injecao",
+   "funcao": "Caixa com o elemento de papel: o ar entra pelo snorkel, passa pelo filtro e sai pelo duto até o corpo de borboleta.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL581000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 1 (Air Filter Assembly)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": 1,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caixa de 200 × 180 × 160 mm (desenho) com o centro em injecao.caixa_filtro_x (suposição); forma (alta, snorkel em cima, saída na frente) pela prancha 20. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (caixa do filtro de ar completa)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "cotas e código da caixa da FI (o catálogo local é da carburada)"
+   ]
+  },
+  {
+   "id": "injecao.ecu",
+   "nome": "ECU (central da injeção)",
+   "sistema": "sis.injecao",
+   "funcao": "Lê a rotação (sensor de ângulo no rotor), o TMAP, o TPS, a temperatura do líquido e a sonda lambda; comanda o injetor, a bomba (pelo relé), as bobinas, o motor de passo e a purga.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caixa de 100 × 80 × 30 mm sob o banco do piloto, em cima da bateria (figura do roteamento do chicote da nota de treinamento da FI: ECU junto da bateria e dos relés); tamanho e lugar exato desenhados. Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "código da ECU (Bosch ou Varroc) da versão BR"
+   ]
+  },
+  {
+   "id": "injecao.cabo_acelerador",
+   "nome": "Cabo do acelerador",
+   "sistema": "sis.injecao",
+   "funcao": "Da manopla direita à polia do corpo de borboleta: o piloto abre a borboleta diretamente (não é acelerador eletrônico).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Caminho desenhado da manopla direita à polia do corpo de borboleta. Forma L1 (tubo), nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": []
+  },
+  {
+   "id": "injecao.canister",
+   "nome": "Cânister (EVAP)",
+   "sistema": "sis.injecao",
+   "funcao": "Carvão ativado que retém o vapor de gasolina do tanque; com o motor ligado, o vapor é sugado para a admissão pela válvula de purga.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Cilindro de Ø60 × 120 mm do lado direito, atrás do motor; tamanho e lugar desenhados. Ligações pelo esquema do EVAP da nota de treinamento da FI (p. 56–57). Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "posição real do cânister na versão BR"
+   ]
+  },
+  {
+   "id": "injecao.valvula_purga",
+   "nome": "Válvula de purga (EVAP)",
+   "sistema": "sis.injecao",
+   "funcao": "Válvula unidirecional entre o cânister e o corpo de borboleta: deixa o vácuo da admissão sugar o vapor do cânister.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P10.5)",
+    "nota": "Cilindro pequeno entre o cânister e o corpo de borboleta; tamanho e lugar desenhados. Ligações pelo esquema do EVAP da nota de treinamento da FI. Forma L1, nada medido"
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": false,
+   "pendencias": []
+  }
+ ]
+}

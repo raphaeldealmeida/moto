@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) o arrefecimento (P10.2), a lubrificação (P10.3) e a elétrica de carga e partida (P10.4). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) o arrefecimento (P10.2), a lubrificação (P10.3) a elétrica de carga e partida (P10.4) e a injeção (P10.5). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -109,6 +109,14 @@
         "E018"
       ],
       "pagina": "F5-OLEO"
+    },
+    {
+      "id": "sis.injecao",
+      "nome": "Injeção: gasolina, ar, borboleta, injetor e EVAP",
+      "experimentos": [
+        "E019"
+      ],
+      "pagina": "F5-INJ"
     }
   ],
   "pecas": [
@@ -1192,6 +1200,158 @@
       "fatos": [],
       "funcao": "Mostra rotação, velocidade e os alertas; o de bateria fraca vem pela rede CAN, e a luz do óleo vem do interruptor de pressão.",
       "codigo": "JL 4024 25"
+    },
+    {
+      "id": "injecao.bomba",
+      "nome": "Módulo da bomba de combustível (Aisan)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "injecao.bomba_flange_diametro",
+        "injecao.bomba_x",
+        "injecao.bomba_pressao",
+        "injecao.bomba_volume_10s"
+      ],
+      "funcao": "Bomba elétrica de rolos dentro do tanque, presa no fundo pela flange, com o regulador de pressão embutido: manda a gasolina a 2,5–2,9 bar ao injetor e devolve o excesso ao tanque. Arrefecida e lubrificada pela própria gasolina.",
+      "codigo": "JL 1718 56"
+    },
+    {
+      "id": "injecao.tela_bomba",
+      "nome": "Filtro de sucção da bomba (tela)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Bolsa de tela na entrada da bomba, no chão do tanque: segura a sujeira antes da bomba. Troca só se a vazão cair abaixo da especificada."
+    },
+    {
+      "id": "injecao.boia",
+      "nome": "Sensor de nível de combustível (boia)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "moto.tanque"
+      ],
+      "funcao": "Boia num braço que gira um potenciômetro: o painel lê o nível e calcula a autonomia (DTE)."
+    },
+    {
+      "id": "injecao.mangueira_combustivel",
+      "nome": "Mangueira de alta pressão (bomba → injetor)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "injecao.bomba_pressao"
+      ],
+      "funcao": "Leva a gasolina pressurizada da saída do módulo ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado."
+    },
+    {
+      "id": "injecao.injetor",
+      "nome": "Injetor de combustível",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "estrada.velocidade_cruzeiro",
+        "motor.bsfc_cruzeiro",
+        "combustivel.densidade"
+      ],
+      "funcao": "Solenoide de 12 Ω com filtro na entrada: a ECU abre a agulha por 1,5 a 10 ms a cada ciclo e ele pulveriza a gasolina na admissão, contra a válvula. O tempo aberto define quanto combustível entra."
+    },
+    {
+      "id": "injecao.corpo_borboleta",
+      "nome": "Corpo de borboleta",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "injecao.borboleta_diametro"
+      ],
+      "funcao": "Duto de alumínio com a borboleta, o TPS, o TMAP e o motor de passo: regula quanto ar o motor aspira."
+    },
+    {
+      "id": "injecao.borboleta",
+      "nome": "Borboleta (válvula do acelerador)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "injecao.borboleta_diametro"
+      ],
+      "funcao": "Disco no eixo do corpo de borboleta, girado pelo cabo do acelerador: fechada só deixa passar o ar da marcha lenta; aberta deixa o cilindro encher."
+    },
+    {
+      "id": "injecao.tps",
+      "nome": "Sensor de posição da borboleta (TPS)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Potenciômetro na ponta do eixo da borboleta, alimentado com 5 V: 0,49 V fechada, 4,48 V toda aberta. A ECU usa para o enriquecimento na aceleração e o corte na desaceleração."
+    },
+    {
+      "id": "injecao.tmap",
+      "nome": "Sensor TMAP (pressão absoluta e temperatura do ar)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "combustivel.estequiometrica"
+      ],
+      "funcao": "Lê a pressão e a temperatura do ar depois da borboleta: com a rotação, a ECU estima a massa de ar por ciclo e calcula o tempo de injeção."
+    },
+    {
+      "id": "injecao.motor_passo",
+      "nome": "Motor de passo da marcha lenta",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Abre um desvio de ar em volta da borboleta fechada para segurar a marcha lenta (malha aberta, sem sensor de retorno)."
+    },
+    {
+      "id": "injecao.coletor",
+      "nome": "Luva de borracha da admissão",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Liga o corpo de borboleta à janela de admissão do cabeçote, sem passar vibração. Endurece com o tempo (plano de manutenção: conferir e trocar)."
+    },
+    {
+      "id": "injecao.caixa_filtro_ar",
+      "nome": "Caixa do filtro de ar",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "injecao.caixa_filtro_x"
+      ],
+      "funcao": "Caixa com o elemento de papel: o ar entra pelo snorkel, passa pelo filtro e sai pelo duto até o corpo de borboleta."
+    },
+    {
+      "id": "injecao.ecu",
+      "nome": "ECU (central da injeção)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [
+        "combustivel.estequiometrica"
+      ],
+      "funcao": "Lê a rotação (sensor de ângulo no rotor), o TMAP, o TPS, a temperatura do líquido e a sonda lambda; comanda o injetor, a bomba (pelo relé), as bobinas, o motor de passo e a purga."
+    },
+    {
+      "id": "injecao.cabo_acelerador",
+      "nome": "Cabo do acelerador",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Da manopla direita à polia do corpo de borboleta: o piloto abre a borboleta diretamente (não é acelerador eletrônico)."
+    },
+    {
+      "id": "injecao.canister",
+      "nome": "Cânister (EVAP)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Carvão ativado que retém o vapor de gasolina do tanque; com o motor ligado, o vapor é sugado para a admissão pela válvula de purga."
+    },
+    {
+      "id": "injecao.valvula_purga",
+      "nome": "Válvula de purga (EVAP)",
+      "sistema": "sis.injecao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Válvula unidirecional entre o cânister e o corpo de borboleta: deixa o vácuo da admissão sugar o vapor do cânister."
     }
   ],
   "conexoes": [
@@ -2223,6 +2383,223 @@
       "para": "eletrica.painel",
       "tipo": "sinal",
       "descricao": "O interruptor de pressão do óleo (fio Br/Pi) acende a luz do óleo no painel (pino 19)."
+    },
+    {
+      "id": "inj.tanque_tela",
+      "de": "quadro.tanque",
+      "para": "injecao.tela_bomba",
+      "tipo": "fluido",
+      "descricao": "A gasolina do tanque entra pela tela de sucção, no chão do tanque. Manter pelo menos 3 L: a bomba é arrefecida pela gasolina (manual BR p. 31)."
+    },
+    {
+      "id": "inj.tela_bomba",
+      "de": "injecao.tela_bomba",
+      "para": "injecao.bomba",
+      "tipo": "fluido",
+      "descricao": "A tela encaixa por snap-fit na entrada da bomba."
+    },
+    {
+      "id": "inj.tanque_bomba",
+      "de": "quadro.tanque",
+      "para": "injecao.bomba",
+      "tipo": "fixacao",
+      "descricao": "A flange do módulo é presa no fundo do tanque, com a junta; sai junto com o tanque."
+    },
+    {
+      "id": "inj.bomba_mangueira",
+      "de": "injecao.bomba",
+      "para": "injecao.mangueira_combustivel",
+      "tipo": "fluido",
+      "descricao": "Saída do módulo a 2,5–2,9 bar (regulador embutido)."
+    },
+    {
+      "id": "inj.mangueira_injetor",
+      "de": "injecao.mangueira_combustivel",
+      "para": "injecao.injetor",
+      "tipo": "fluido",
+      "descricao": "A gasolina pressurizada chega ao topo do injetor pelo engate rápido."
+    },
+    {
+      "id": "inj.injetor_coletor",
+      "de": "injecao.injetor",
+      "para": "injecao.coletor",
+      "tipo": "fluido",
+      "descricao": "O injetor pulveriza a gasolina na admissão, contra a válvula, a cada ciclo."
+    },
+    {
+      "id": "inj.corpo_injetor",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.injetor",
+      "tipo": "fixacao",
+      "descricao": "Injetor preso por parafuso de segurança (chave Tusken), 0,8–1,0 kgf·m."
+    },
+    {
+      "id": "inj.caixa_corpo",
+      "de": "injecao.caixa_filtro_ar",
+      "para": "injecao.corpo_borboleta",
+      "tipo": "fluido",
+      "descricao": "O ar filtrado sai pelo duto da caixa e entra no corpo de borboleta (braçadeira)."
+    },
+    {
+      "id": "inj.corpo_coletor",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.coletor",
+      "tipo": "fluido",
+      "descricao": "O ar dosado pela borboleta segue pela luva de borracha."
+    },
+    {
+      "id": "inj.coletor_cilindro",
+      "de": "injecao.coletor",
+      "para": "motor.cilindro",
+      "tipo": "fixacao",
+      "descricao": "A luva é presa por braçadeira na janela de admissão do cabeçote."
+    },
+    {
+      "id": "inj.coletor_combustao",
+      "de": "injecao.coletor",
+      "para": "externo.combustao",
+      "tipo": "fluido",
+      "descricao": "A mistura ar e gasolina entra no cilindro quando a válvula de admissão abre."
+    },
+    {
+      "id": "inj.corpo_borboleta",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.borboleta",
+      "tipo": "fixacao",
+      "descricao": "A borboleta gira no eixo do corpo."
+    },
+    {
+      "id": "inj.piloto_cabo",
+      "de": "externo.piloto",
+      "para": "injecao.cabo_acelerador",
+      "tipo": "forca",
+      "descricao": "O piloto gira a manopla direita."
+    },
+    {
+      "id": "inj.cabo_borboleta",
+      "de": "injecao.cabo_acelerador",
+      "para": "injecao.borboleta",
+      "tipo": "forca",
+      "descricao": "O cabo puxa a polia e abre a borboleta; a mola a fecha."
+    },
+    {
+      "id": "inj.borboleta_tps",
+      "de": "injecao.borboleta",
+      "para": "injecao.tps",
+      "tipo": "sinal",
+      "descricao": "O eixo da borboleta gira o cursor do potenciômetro."
+    },
+    {
+      "id": "inj.corpo_tps",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.tps",
+      "tipo": "fixacao",
+      "descricao": "O TPS é parafusado na ponta do eixo (parafusos de segurança)."
+    },
+    {
+      "id": "inj.corpo_tmap",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.tmap",
+      "tipo": "fixacao",
+      "descricao": "O TMAP lê o ar depois da borboleta."
+    },
+    {
+      "id": "inj.corpo_passo",
+      "de": "injecao.corpo_borboleta",
+      "para": "injecao.motor_passo",
+      "tipo": "fluido",
+      "descricao": "O motor de passo abre o desvio de ar da marcha lenta, em volta da borboleta."
+    },
+    {
+      "id": "inj.tps_ecu",
+      "de": "injecao.tps",
+      "para": "injecao.ecu",
+      "tipo": "sinal",
+      "descricao": "Tensão de 0,49 a 4,48 V: posição da borboleta."
+    },
+    {
+      "id": "inj.tmap_ecu",
+      "de": "injecao.tmap",
+      "para": "injecao.ecu",
+      "tipo": "sinal",
+      "descricao": "Pressão absoluta e temperatura do ar na admissão."
+    },
+    {
+      "id": "inj.rotor_ecu",
+      "de": "eletrica.rotor",
+      "para": "injecao.ecu",
+      "tipo": "sinal",
+      "descricao": "O sensor de ângulo lê os 23 ressaltos e a falha do rotor: rotação e ponto do ciclo."
+    },
+    {
+      "id": "inj.chicote_ecu",
+      "de": "eletrica.chicote",
+      "para": "injecao.ecu",
+      "tipo": "sinal",
+      "descricao": "Alimentação da ECU pelo relé principal (MPRD) e fusível de 15 A."
+    },
+    {
+      "id": "inj.ecu_injetor",
+      "de": "injecao.ecu",
+      "para": "injecao.injetor",
+      "tipo": "sinal",
+      "descricao": "Pulso de 1,5 a 10 ms por ciclo, no tempo da admissão."
+    },
+    {
+      "id": "inj.ecu_bomba",
+      "de": "injecao.ecu",
+      "para": "injecao.bomba",
+      "tipo": "sinal",
+      "descricao": "A ECU liga a bomba pelo relé da bomba (pino 12): ~2 s ao ligar a chave e sempre com o motor girando."
+    },
+    {
+      "id": "inj.ecu_passo",
+      "de": "injecao.ecu",
+      "para": "injecao.motor_passo",
+      "tipo": "sinal",
+      "descricao": "Comanda a abertura do desvio da marcha lenta."
+    },
+    {
+      "id": "inj.ecu_purga",
+      "de": "injecao.ecu",
+      "para": "injecao.valvula_purga",
+      "tipo": "sinal",
+      "descricao": "Comanda a purga do EVAP."
+    },
+    {
+      "id": "inj.tanque_boia",
+      "de": "quadro.tanque",
+      "para": "injecao.boia",
+      "tipo": "fixacao",
+      "descricao": "O sensor de nível é preso no tanque; a boia sobe e desce com a gasolina."
+    },
+    {
+      "id": "inj.boia_painel",
+      "de": "injecao.boia",
+      "para": "eletrica.painel",
+      "tipo": "sinal",
+      "descricao": "Nível de combustível para o medidor e a autonomia do painel (fio W/Y)."
+    },
+    {
+      "id": "inj.tanque_canister",
+      "de": "quadro.tanque",
+      "para": "injecao.canister",
+      "tipo": "fluido",
+      "descricao": "O vapor do tanque chega ao cânister pelo conector Y (com o dreno)."
+    },
+    {
+      "id": "inj.canister_purga",
+      "de": "injecao.canister",
+      "para": "injecao.valvula_purga",
+      "tipo": "fluido",
+      "descricao": "Vapor retido no carvão, sugado pela purga."
+    },
+    {
+      "id": "inj.purga_corpo",
+      "de": "injecao.valvula_purga",
+      "para": "injecao.corpo_borboleta",
+      "tipo": "fluido",
+      "descricao": "O vácuo da admissão, depois da borboleta, puxa o vapor para o motor."
     }
   ],
   "procedimentos": [
@@ -3009,6 +3386,190 @@
         "Rotor: chaveta no lugar, porca/parafuso a 5,9 a 6,1 kgf·m (58 a 60 N·m), com o fixador.",
         "Tampa: junta nova, 1,0 a 1,2 kgf·m (9,8 a 11,8 N·m), em cruz.",
         "Conferir a resistência do estator entre os 3 fios amarelos: 0,4 a 0,6 Ω (nota de treinamento da FI)."
+      ]
+    },
+    {
+      "id": "proc.corpo_borboleta",
+      "nome": "Tirar o corpo de borboleta",
+      "fonte": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf (Anexo D do manual consolidado), cap. 5, SOP \"Retiro del Cuerpo del Acelerador\" (p. 72–73 do PDF)",
+      "passos": [
+        {
+          "id": "cb1",
+          "texto": "Desconectar os conectores do TPS, do TMAP e do motor de passo (soltar a trava antes; puxar pelo conector, não pelo fio).",
+          "pecas": [
+            "injecao.tps",
+            "injecao.tmap",
+            "injecao.motor_passo"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.05
+          }
+        },
+        {
+          "id": "cb2",
+          "texto": "Tirar o ilhós e o cabo do acelerador da polia.",
+          "pecas": [
+            "injecao.cabo_acelerador"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.06
+          }
+        },
+        {
+          "id": "cb3",
+          "texto": "Soltar a braçadeira do lado da admissão e retirar a caixa do filtro junto com o corpo de borboleta (e o injetor).",
+          "pecas": [
+            "injecao.caixa_filtro_ar",
+            "injecao.corpo_borboleta",
+            "injecao.borboleta",
+            "injecao.injetor"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.14
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "cb1",
+          "cb3"
+        ],
+        [
+          "cb2",
+          "cb3"
+        ]
+      ],
+      "montagem": [
+        "Cobrir a admissão e o respiro com um pano limpo enquanto o corpo estiver fora.",
+        "Limpar o corpo de borboleta a cada 5.000 km com o limpador recomendado (manual do proprietário da FI); não jogar água no filtro nem no corpo.",
+        "Na montagem, conferir a luva de borracha (endurecida ou frouxa: trocar)."
+      ]
+    },
+    {
+      "id": "proc.injetor",
+      "nome": "Tirar o injetor",
+      "fonte": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf (Anexo D do manual consolidado), cap. 5, SOP \"Retiro del Inyector\" (p. 73–74 do PDF)",
+      "passos": [
+        {
+          "id": "ij1",
+          "texto": "Tirar a caixa do filtro de ar e desconectar o conector do injetor.",
+          "pecas": [
+            "injecao.caixa_filtro_ar"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.14
+          }
+        },
+        {
+          "id": "ij2",
+          "texto": "Soltar a mangueira de combustível do injetor (linha pressurizada: chave desligada).",
+          "pecas": [
+            "injecao.mangueira_combustivel"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.05
+          }
+        },
+        {
+          "id": "ij3",
+          "texto": "Tirar o parafuso de segurança com a chave Tusken e retirar o injetor; cobrir a borda com um pano.",
+          "pecas": [
+            "injecao.injetor"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.08
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "ij1",
+          "ij3"
+        ],
+        [
+          "ij2",
+          "ij3"
+        ]
+      ],
+      "montagem": [
+        "Torque do parafuso de fixação do injetor: 0,8–1,0 kgf·m.",
+        "Não ligar a chave com a mangueira solta: a bomba esguicha gasolina."
+      ]
+    },
+    {
+      "id": "proc.bomba",
+      "nome": "Tirar o tanque e a bomba; trocar o filtro de sucção",
+      "fonte": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf (Anexo D do manual consolidado), cap. 5, remoção do tanque (p. 69–70 do PDF); manuais/Training Notes pulsar ns200.pdf (Anexo C), SOP \"Replacement of Filter in Asian Fuel Pump\" (p. 52–55)",
+      "passos": [
+        {
+          "id": "bb1",
+          "texto": "Tirar os bancos, as tampas laterais e os parafusos do tanque; desconectar o conector do medidor (A).",
+          "pecas": [
+            "injecao.boia"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.04
+          }
+        },
+        {
+          "id": "bb2",
+          "texto": "Desconectar o conector da bomba (B) e soltar a mangueira do lado da bomba. Atenção: a linha está pressurizada a 2,5 bar.",
+          "pecas": [
+            "injecao.mangueira_combustivel"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.06
+          }
+        },
+        {
+          "id": "bb3",
+          "texto": "Levantar e tirar o tanque (a bomba sai com ele); com o tanque na bancada, soltar o módulo da flange e puxá-lo pelo fundo.",
+          "pecas": [
+            "injecao.bomba"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": -0.14
+          }
+        },
+        {
+          "id": "bb4",
+          "texto": "Só se a vazão ficar abaixo da especificada: cortar os snap-fits e trocar o filtro de sucção (não faz parte do plano de manutenção).",
+          "pecas": [
+            "injecao.tela_bomba"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": -0.2
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "bb1",
+          "bb3"
+        ],
+        [
+          "bb2",
+          "bb3"
+        ],
+        [
+          "bb3",
+          "bb4"
+        ]
+      ],
+      "montagem": [
+        "Filtro novo: tirar a tampa de pó só na hora; apoiar o lado do filtro numa chapa e pressionar até folga zero, sem forçar os terminais.",
+        "Conferir a vazão (110 ml em 10 s, nota de treinamento da FI 2023; 180 ml no manual de 2014) e a pressão (2,5–2,9 bar).",
+        "Não deixar a bomba funcionar a seco."
       ]
     }
   ]

@@ -4,6 +4,7 @@ import { geometriaDirecao } from './direcao';
 import { geometriaEletrica } from './eletrica';
 import { geometriaFreioD, type Geometria } from './freio-d';
 import { geometriaFreioT } from './freio-t';
+import { geometriaInjecao } from './injecao';
 import { geometriaOleo } from './lubrificacao';
 import { geometriaTrem } from './trem-forca';
 import { geometriaLote01 } from './lote01';
@@ -18,6 +19,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
     ...geometriaArref().map((g) => ({ g, pagina: 'F5-ARREF' })),
     ...geometriaOleo().map((g) => ({ g, pagina: 'F5-OLEO' })),
     ...geometriaEletrica().map((g) => ({ g, pagina: 'F5-ELET' })),
+    ...geometriaInjecao().map((g) => ({ g, pagina: 'F5-INJ' })),
     ...geometriaLote01().map((g) => ({ g, pagina: null })),
   ];
 }

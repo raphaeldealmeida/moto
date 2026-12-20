@@ -4554,6 +4554,139 @@
       },
       "variante": "NS200",
       "nota": "Só desenha o motor de partida (P10.4)."
+    },
+    {
+      "id": "injecao.bomba_pressao",
+      "nome": "Bomba de combustível: pressão na linha",
+      "valor": 270000.0,
+      "unidade": "Pa",
+      "faixa": [
+        250000.0,
+        350000.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67 impressa): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\""
+      },
+      "variante": "Pulsar 200 NS FI ABS (2014, 1 canal)",
+      "nota": "Pressão relativa. A nota de treinamento da FI USD 2023 (Training Notes, p. 49–50, \"Fuel Pump Pressure Inspection\") dá \"3.5 Bar\" e \"2.5 Kg/cm2\" na mesma tabela, incoerentes entre si; a faixa cobre as duas. Só aparece na página F5-INJ (P10.5); não entra em conta."
+    },
+    {
+      "id": "injecao.bomba_volume_10s",
+      "nome": "Bomba de combustível: volume entregue em 10 s (teste de vazão)",
+      "valor": 0.00011,
+      "unidade": "m³",
+      "faixa": [
+        0.00011,
+        0.00018
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 48): bomba ligada por 10 s numa bateria externa, \"110 mililiters\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
+      "nota": "O manual de serviço da FI 2014 (cap. 5, vazão da bomba) dá 180 ml em 10 s: a faixa vai de um ao outro. Mede a bomba sozinha, livre, não o que o motor consome. Só aparece na página F5-INJ (P10.5)."
+    },
+    {
+      "id": "injecao.borboleta_diametro",
+      "nome": "Corpo de borboleta: diâmetro do furo",
+      "valor": 0.033,
+      "unidade": "m",
+      "faixa": [
+        0.03,
+        0.038
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "tabela de variantes (seção 1): a carburada usava o carburador UCAL BS33/UCD33, de 33 mm; nenhum manual nem anúncio achado dá o furo do corpo de borboleta da FI"
+      },
+      "variante": "Pulsar NS200 FI (suposto igual ao venturi da carburada)",
+      "nota": "Só desenha o corpo de borboleta (P10.5); não entra em conta. Procurar anúncio do corpo de borboleta com medida (P26)."
+    },
+    {
+      "id": "injecao.bomba_flange_diametro",
+      "nome": "Módulo da bomba de combustível: diâmetro da flange",
+      "valor": 0.09,
+      "unidade": "m",
+      "faixa": [
+        0.075,
+        0.11
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "SOP \"Replacement of Filter in Asian Fuel Pump\" (p. 52–55): fotos do módulo Aisan com a flange redonda e a junta, sem escala"
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "Forma pela foto, tamanho suposto. Só desenha (P10.5)."
+    },
+    {
+      "id": "injecao.bomba_x",
+      "nome": "Módulo da bomba: posição da flange à frente do eixo traseiro (no fundo do tanque)",
+      "valor": 0.72,
+      "unidade": "m",
+      "faixa": [
+        0.62,
+        0.82
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "cap. 5, remoção do tanque (p. 69–70 do PDF): os conectores do medidor (A) e da bomba (B) se soltam por baixo antes de levantar o tanque; a bomba fica dentro do tanque (\"Ubicación de las partes\"). Posição ao longo do tanque suposta"
+      },
+      "variante": "Pulsar 200 NS FI ABS",
+      "nota": "Só desenha (P10.5)."
+    },
+    {
+      "id": "injecao.caixa_filtro_x",
+      "nome": "Caixa do filtro de ar: posição do centro à frente do eixo traseiro",
+      "valor": 0.575,
+      "unidade": "m",
+      "faixa": [
+        0.48,
+        0.66
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco; prancha 20 do catálogo (caixa alta, com a saída na frente). Posição lida a olho, sem escala"
+      },
+      "variante": "Pulsar 200 NS FI ABS",
+      "nota": "Só desenha (P10.5)."
+    },
+    {
+      "id": "combustivel.estequiometrica",
+      "nome": "Razão ar/combustível estequiométrica da gasolina C brasileira (E27 a E30)",
+      "valor": 13.2,
+      "unidade": "1",
+      "faixa": [
+        12.9,
+        14.7
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, Internal Combustion Engine Fundamentals (McGraw-Hill, 1988), apêndice D",
+        "local": "14,6 para a gasolina e 9,0 para o etanol; a mistura com 27 a 30 % de etanol em volume (~29 a 32 % em massa) dá ~13,0 a 13,3 pela média em massa do oxigênio pedido"
+      },
+      "variante": "gasolina C vendida no Brasil (a ponta de cima da faixa é a gasolina pura)",
+      "nota": "Só a página F5-INJ usa (P10.5), para converter o combustível por ciclo da E019 em ar por ciclo; a injeção é em malha fechada pela sonda lambda (Training Notes FI, Anexo C), que mira a estequiométrica em cruzeiro."
     }
   ]
 }

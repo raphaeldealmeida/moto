@@ -18,6 +18,17 @@ Página: aba **E019**. Modelo: [`ref/modelos/consumo.py`](../ref/modelos/consumo
 
 **Próxima pergunta (sua):** ___
 
+### Perguntas do 3D (página **F5 · Injeção no lugar**, `#F5-INJ`)
+
+Responda antes de abrir a página. Ela mostra o caminho da gasolina (tela e bomba no fundo do tanque → mangueira de alta pressão → injetor) e o do ar (caixa do filtro → corpo de borboleta → luva → cabeçote), e converte o combustível que este modelo pede em vazão, gasolina por ciclo e ar por ciclo.
+
+4. **A 80 km/h em 6ª, quantos milímetros cúbicos de gasolina o injetor solta a cada ciclo? (Uma gota d'água tem uns 50 mm³.)**
+   - Previsão: ___ mm³
+5. **A bomba entrega 110 ml em 10 s. Quantas vezes isso é o que o motor queima em estrada? Para onde vai o resto?**
+   - Previsão: ___
+6. **Em cruzeiro a 80 km/h, o cilindro enche quanto do seu volume de ar? A borboleta está mais perto de fechada ou de aberta?**
+   - Previsão: ___ %
+
 ## Validação (regra escrita antes, commit 6648b97)
 
 - **Dado:** 41,1 km/l na estrada (Autocar India, 2012, carburada), sem velocidade nem método declarados.
@@ -48,5 +59,8 @@ Página: aba **E019**. Modelo: [`ref/modelos/consumo.py`](../ref/modelos/consumo
 1. **~32 km/l** pelo modelo. A revista mediu 41 km/l, provavelmente andando mais devagar.
 2. **~380 km.**
 3. **O consumo cai quase pela metade (de ~32 para ~16 km/l).** A potência para vencer o ar cresce com o cubo da velocidade: de 80 para 120 km/h, a potência total triplica.
+4. **~14 mm³ (10,5 mg), menos de um terço de uma gota.** Pelo modelo, a 80 km/h o motor queima 42 ml/min; em 6ª ele gira a ~5960 rpm, ou seja, ~50 ciclos por segundo (uma injeção a cada 2 voltas). 42 ml/min ÷ 50 ciclos/s ≈ 14 mm³. A ECU dosa isso pelo tempo em que a agulha fica aberta (1,5 a 10 ms, manual da FI); para converter em tempo falta a vazão do injetor, que nenhuma fonte achada dá (P26).
+5. **~16 vezes (660 ml/min livre contra 42 ml/min).** O resto volta ao tanque pelo regulador de pressão do módulo, que segura a linha em 2,5 a 2,9 bar. A sobra serve para a pressão não cair na aceleração plena (o consumo a 120 km/h já é ~3 vezes o de 80) e para a gasolina circular e arrefecer a bomba, que fica submersa (daí o "mantenha pelo menos 3 L" do manual BR, p. 31). Cuidado: os 110 ml em 10 s são da bomba livre, sem pressão na saída; contra 2,5 bar ela entrega menos.
+6. **~58 %.** Com a mistura estequiométrica da gasolina C (13,2 kg de ar por kg de gasolina; a sonda lambda corrige para ela em cruzeiro), os 10,5 mg de gasolina pedem ~139 mg de ar, e o cilindro de 199,5 cm³ cheio de ar a 1,2 kg/m³ leva ~240 mg. Isso não quer dizer a borboleta 58 % aberta: o fluxo cresce depressa nos primeiros graus e depois quase para, então ela fica bem mais perto de fechada. O ângulo que a página desenha só acompanha o enchimento (desenho, não modelo). Só verificação: o enchimento herda a incerteza do consumo específico da E019 (320 a 460 g/kWh).
 
 </details>
