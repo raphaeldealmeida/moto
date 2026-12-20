@@ -33,8 +33,9 @@ export interface Saida {
   excluir?: string[];
   /** Simulação pesada: a página calcula aos poucos. */
   pesada?: boolean;
-  /** Segunda saída validada com os mesmos fatos variáveis (ex.: 0 a 60 da E005). */
-  extra?: { rotulo: string; valida: string; f: (s: Subst) => number };
+  /** Segunda saída validada com os mesmos fatos variáveis (ex.: 0 a 60 da E005). Com `acima`, o publicado é um limite
+   *  de baixo: passa se toda a faixa RSS ficar acima dele (E018, P07). */
+  extra?: { rotulo: string; valida: string; f: (s: Subst) => number; acima?: boolean; escala?: number };
 }
 
 const G = () => valor('const.g');
@@ -136,6 +137,8 @@ export const SAIDAS: Record<string, Saida> = {
     rotulo: 'Pressão do óleo quente (110 °C) em marcha lenta', unidade: 'kPa', casas: 1,
     excluir: ['oleo.pressao_alerta'],
     f: (s) => resumoOleo(entradaOleo(s)).pressaoQuente / 1000,
+    // P07: no topo da janela do ícone (60 °C, 3500 rpm), um motor saudável fica acima dos 0,9 bar (regra em docs/margens.md).
+    extra: { rotulo: 'pressão a 60 °C e 3500 rpm, contra o limite de 0,9 bar do ícone (motor saudável não pisca)', valida: 'oleo.pressao_alerta', acima: true, escala: 1e-3, f: (s) => resumoOleo(entradaOleo(s)).pressaoJanela / 1000 },
   },
   E019: {
     rotulo: 'Consumo na estrada, na moto testada (m/m³: 41,1 km/l = 41.100.000)', unidade: 'm/m³', casas: 0, valida: 'teste.consumo_estrada', pesada: true,
@@ -153,7 +156,8 @@ export interface Barra { id: string; nome: string; status: string; baixo: number
 export interface Tornado {
   exp: string; base: number; barras: Barra[];
   faixaRss: [number, number]; faixaSoma: [number, number];
-  validacao?: { id: string; valor: number; faixaPublicada: [number, number]; dentro: boolean; sobrepoe: boolean };
+  /** `acima`: o publicado é um limite de baixo; dentro = toda a faixa acima dele, sobrepoe = a faixa cruza o limite. */
+  validacao?: { id: string; valor: number; faixaPublicada: [number, number]; dentro: boolean; sobrepoe: boolean; acima?: boolean };
 }
 
 /** Fatos que entram na sensibilidade de um experimento: os do experimento com faixa de verdade, menos constantes e dados de teste. */
@@ -174,7 +178,7 @@ export function barra(exp: string, id: string): Barra {
 }
 
 /** Junta as barras: ordena pelo tamanho do efeito, calcula as faixas e o veredito da validação. */
-export function montarTornado(exp: string, base: number, barras: Barra[], valida = SAIDAS[exp].valida): Tornado {
+export function montarTornado(exp: string, base: number, barras: Barra[], valida = SAIDAS[exp].valida, acima = false, escala = 1): Tornado {
   const ord = [...barras].sort((a, b) => Math.max(Math.abs(b.vBaixo - base), Math.abs(b.vAlto - base)) - Math.max(Math.abs(a.vBaixo - base), Math.abs(a.vAlto - base)));
   let somaMais = 0, somaMenos = 0, qMais = 0, qMenos = 0;
   for (const b of ord) {
@@ -190,6 +194,11 @@ export function montarTornado(exp: string, base: number, barras: Barra[], valida
   const vid = valida;
   if (vid) {
     const f = fato(vid);
+    if (acima) {
+      const v = f.valor * escala;     // o fato na unidade da saída
+      t.validacao = { id: vid, valor: v, faixaPublicada: [f.faixa[0] * escala, f.faixa[1] * escala], dentro: t.faixaRss[0] > v, sobrepoe: t.faixaRss[0] <= v && t.faixaRss[1] >= v, acima };
+      return t;
+    }
     const dentro = f.valor >= t.faixaRss[0] && f.valor <= t.faixaRss[1];
     const sobrepoe = f.faixa[1] >= t.faixaRss[0] && f.faixa[0] <= t.faixaRss[1];
     t.validacao = { id: vid, valor: f.valor, faixaPublicada: f.faixa, dentro, sobrepoe };
@@ -205,7 +214,7 @@ export function tornadoExtra(exp: string): Tornado | null {
     const f = fato(id);
     return { id, nome: f.nome, status: f.status, baixo: f.faixa[0], alto: f.faixa[1], vBaixo: x.f({ [id]: f.faixa[0] }), vAlto: x.f({ [id]: f.faixa[1] }) };
   });
-  return montarTornado(exp, x.f({}), barras, x.valida);
+  return montarTornado(exp, x.f({}), barras, x.valida, x.acima, x.escala);
 }
 
 export function tornado(exp: string): Tornado {

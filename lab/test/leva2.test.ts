@@ -51,4 +51,24 @@ describe('E018 lubrificação', () => {
   it('a 110 °C a pressão cai para menos de um terço da fria (expectativa escrita antes)', () => {
     expect(LU.resumo(entradaOleo()).razao).toBeLessThan(1 / 3);
   });
+
+  it('P07: no quente em marcha lenta o interruptor indica pressão baixa, mas o painel não pisca (fora da janela)', () => {
+    const e = entradaOleo();
+    const r = LU.resumo(e);
+    expect(r.interruptorBaixo).toBe(true);
+    expect(r.alerta).toBe(false);
+    expect(LU.naJanela(e, e.tQuente, e.wLenta)).toBe(false);
+    // Dentro da janela o alerta depende só da pressão: com um óleo que dá pouca pressão, pisca.
+    const fraco = { ...e, pCal: 25000 };
+    expect(LU.alerta(fraco, e.tAlertaMax, e.wAlerta * 1.01)).toBe(true);
+    expect(LU.alerta(e, e.tAlertaMax, e.wAlerta * 1.01)).toBe(false);
+  });
+
+  it('P07: a regra escrita antes passa por pouco (faixa RSS toda acima de 0,9 bar a 60 °C e 3500 rpm)', async () => {
+    const { tornadoExtra } = await import('../src/sensibilidade');
+    const t = tornadoExtra('E018')!;
+    expect(t.validacao).toMatchObject({ acima: true, dentro: true, valor: 90 });
+    expect(t.faixaRss[0]).toBeGreaterThan(90);
+    expect(t.faixaRss[0]).toBeLessThan(92);
+  });
 });

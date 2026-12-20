@@ -30,7 +30,7 @@ export function montarF5Oleo(el: HTMLElement) {
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O arranjo (tela no fundo, entrando pela esquerda; bomba atrás da embreagem, tocada pela engrenagem dela; filtro de papel embaixo, à direita; interruptor no cabeçote) vem da vista explodida e do fluxograma do óleo do manual de serviço (cap. 7, p. 7-2, 7-4 e 7-5) e das pranchas 3, 11, 12 e 14. '
     + 'O filtro tem as cotas do HF155 (Ø41 × 69 mm, anúncios que o dão para a Dominar 200 e a Pulsar 200 NS); a tela, os rotores e a engrenagem são suposições. As galerias são furos da carcaça: o desenho só mostra o caminho. '
-    + 'A pressão é a do modelo da <a href="#E018">E018</a> (só verificação); o limite do interruptor é suposto (P07). '
+    + 'A pressão é a do modelo da <a href="#E018">E018</a> (validação fraca, P07); a luz segue a lógica do painel do manual da FI (abaixo de 0,9 bar, só acima de 3500 rpm e com o líquido entre 50 e 60 °C, tomado igual ao óleo). '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 
@@ -130,7 +130,7 @@ export function montarF5Oleo(el: HTMLElement) {
     const w = estado.rpm * RPM;
     const p = LU.pressao(e, estado.T, w);
     const nu = LU.viscosidadeCinematica(e, estado.T);
-    return { w, p, nu, luz: p < e.pAlerta, fora: estado.rpm < 1300 || estado.rpm > 1500, vazaoRel: w / e.wCal };
+    return { w, p, nu, baixo: p < e.pAlerta, luz: LU.alerta(e, estado.T, w), janela: LU.naJanela(e, estado.T, w), fora: estado.rpm < 1300 || estado.rpm > 1500, vazaoRel: w / e.wCal };
   }
 
   // ---------- Controles ----------
@@ -196,7 +196,7 @@ export function montarF5Oleo(el: HTMLElement) {
     switch (id) {
       case 'oleo.bomba': return `rotor interno a ${num(estado.rpm * voltasBomba, 0)} rpm, externo a ${num((estado.rpm * voltasBomba * LOBOS_ROTOR) / (LOBOS_ROTOR + 1), 0)} rpm, no mesmo sentido; empurra ${num(a.vazaoRel * 100, 0)} % da vazão do teste do manual (1400 rpm), porque a vazão é proporcional à rotação`;
       case 'oleo.engrenagem_bomba': return `${num(estado.rpm * voltasBomba, 0)} rpm, no sentido do virabrequim e ao contrário da embreagem (${num(estado.rpm / iPrimaria, 0)} rpm): ${num(iBomba, 2)} voltas por volta da embreagem pelo engrenamento desenhado (o diâmetro da engrenagem é suposto)`;
-      case 'oleo.interruptor': return `${kPa(a.p)} no cabeçote: ${a.luz ? 'contato fechado, luz acesa' : 'contato aberto, luz apagada'} (limite suposto ${kPa(e.pAlerta)}, P07)`;
+      case 'oleo.interruptor': return `${kPa(a.p)} no cabeçote: ${a.baixo ? `abaixo de ${kPa(e.pAlerta)}, o interruptor indica pressão baixa` : `acima de ${kPa(e.pAlerta)}, pressão boa`}; ${a.janela ? (a.luz ? 'dentro da janela do painel: a luz pisca' : 'dentro da janela do painel: luz apagada') : 'fora da janela do painel (3500 rpm, 50 a 60 °C): a luz não pisca'}`;
       case 'oleo.valvula_alivio': return 'fechada no desenho: a E018 não modela a válvula, e o manual não dá a pressão de abertura';
       case 'oleo.galeria_recalque': case 'oleo.galeria_virabrequim': case 'oleo.galeria_cabecote': case 'oleo.galeria_cambio': return `óleo a ${kPa(a.p)} (a E018 trata a pressão como uma só em todo o circuito)`;
       case 'oleo.galeria_succao': case 'oleo.tela': return 'sucção: abaixo da pressão do cárter';
@@ -213,12 +213,14 @@ export function montarF5Oleo(el: HTMLElement) {
       ['Viscosidade (SAE 20W-50)', `${num(a.nu * 1e6, 1)} cSt`],
       ['Pressão no interruptor (E018)', kPa(a.p)],
       ['Teste do manual (50 °C, 1400 rpm)', `${kPa(e.pCal)} (60 a 100)`],
-      ['Luz de óleo no painel', a.luz ? '<span style="color:var(--erro)">● acesa</span>' : '○ apagada'],
+      ['Luz de óleo no painel', a.luz ? '<span style="color:var(--erro)">● piscando</span>' : '○ apagada'],
     ];
     leit.innerHTML = linhas.map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
     legenda.textContent = a.luz
-      ? `Com o óleo a ${num(C(estado.T), 0)} °C a viscosidade cai e as folgas dos mancais deixam o óleo escapar fácil: a pressão (${kPa(a.p)}) fica abaixo do limite suposto do interruptor e a luz acende no modelo. Numa moto saudável isso não acontece: é o conflito em aberto da E018 (P07).`
-      : `A bomba empurra o óleo do cárter pela tela, pelo filtro e pelas galerias até os mancais; a pressão (${kPa(a.p)}) é a resistência das folgas a essa vazão.`;
+      ? `Dentro da janela do painel (acima de 3500 rpm, líquido entre 50 e 60 °C) a pressão (${kPa(a.p)}) ficou abaixo dos ${kPa(e.pAlerta)}: a luz pisca. Num motor saudável, o modelo dá mais que isso nessa janela.`
+      : a.baixo && !a.janela
+        ? `A pressão (${kPa(a.p)}) está abaixo dos ${kPa(e.pAlerta)} do interruptor, mas fora da janela em que o painel confere (acima de 3500 rpm, líquido entre 50 e 60 °C): a luz não pisca. É assim que a moto quente em marcha lenta não acende o alerta.`
+        : `A bomba empurra o óleo do cárter pela tela, pelo filtro e pelas galerias até os mancais; a pressão (${kPa(a.p)}) é a resistência das folgas a essa vazão.`;
     sliders.T.value = String(Math.round(C(estado.T))); mostrar.T();
     mostrarFicha();
   }

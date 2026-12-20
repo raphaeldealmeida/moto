@@ -14,7 +14,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P04 | Altura do pinhão (E010) | dado | aberta |
 | P05 | Monoshock: olhal de baixo e curso | dado | aberta |
 | P06 | Decidir a altura do pinhão (E010 × E015) | decisão | bloqueada por P04 |
-| P07 | Pressão do interruptor de óleo (E018) | dado | aberta |
+| P07 | Pressão do interruptor de óleo (E018) | dado | feito (2026-12-20) |
 | P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta |
 | P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
 | P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
@@ -98,6 +98,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P05** Monoshock: com o olhal de baixo a ~12 cm do pivô, o amortecedor só percorreria 26 mm e a mola teria ~460 N/mm. Falta o curso do amortecedor ou foto da balança sem carenagem. O curso traseiro de 120 mm está em 3 fontes Bajaj.
 - **P06** (decisão, bloqueada por P04) E010 × E015: a folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (~7,8°), não nos 3,4° estimados. Apresente a decisão ao dono com os dois cenários; não decida sozinho.
 - **P07** E018: pressão em que o interruptor de óleo fecha. Com o limite suposto de 30 kPa o modelo acende o alerta no quente, o que não ocorre numa moto saudável. Pista (achada na P10.3): o diagnóstico do Service Station Manual (Anexo F do `manuais/NS200-manual-consolidado.md`, "Luz de óleo piscando") diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm; confira no PDF e veja se muda a regra do alerta da E018.
+  - **Feito (2026-12-20).** Conferido no PDF (Service Station Manual, p. 215 impressa) e achado o mesmo no manual da FI de 2014 (PDF p. 140): interruptor em 0,9–1,1 bar; o ícone pisca abaixo de 0,9 bar só acima de 3500 rpm com o líquido entre 50 e 60 °C. `oleo.pressao_alerta` passou de 30 kPa suposto a 90 kPa de documento, com 3 fatos novos da janela (`oleo.alerta_*`); a E018 (Python e TypeScript) acende o alerta só dentro da janela. Antes: alerta no quente em marcha lenta; depois: o interruptor indica pressão baixa, mas o painel não pisca. Validação fraca (regra escrita antes): 131 kPa a 60 °C e 3500 rpm, faixa RSS de 90,6 a 163,8 kPa, passa por 0,6 kPa. Páginas E018, F5-OLEO e Sensibilidade atualizadas.
 - **P08** E016: diâmetros do cilindro mestre e da pinça traseira e alavanca do pedal (anúncio de peça ou catálogo).
 - **P15** Procurar em Mercado Livre, eBay, AliExpress, Boodmo e Amazon peças isoladas com cotas ou escala: amortecedor traseiro (comprimento olho a olho e curso), balança (foto lateral), pinhão com a tampa, tubos do garfo invertido de 33 mm. Cada cota vira fato com o link do anúncio e confiança média. Resolve P04, P05 e parte das P22 a P26 (cotas que a P10 deixou como suposição).
 - **P16** E019: um teste de consumo com a velocidade declarada, para a validação deixar de ser fraca (hoje: Autocar India 2012, 41,1 km/l na estrada e 35,9 km/l na cidade).

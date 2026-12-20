@@ -90,18 +90,18 @@ export function montarE017(alvo: HTMLElement) {
 }
 
 export function montarE018(alvo: HTMLElement) {
-  cabecalho(alvo, 'E018', 'Lubrificação: a pressão do óleo quente em marcha lenta', [
+  cabecalho(alvo, 'E018', 'Lubrificação: a pressão do óleo quente em marcha lenta e a luz do painel', [
     'Partindo dos 60 a 100 kPa do manual com o óleo a 50 °C, quanto sobra com ele a 110 °C, em marcha lenta?',
     'O alerta de pressão baixa acenderia?',
     'Por que a pressão cai tanto com a temperatura?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
-  selo(visual, 'Só verificação: a pressão do manual calibra o modelo; a viscosidade do 20W-50 vem de catálogo e o limite do interruptor é suposto. A pressão cai junto com a viscosidade (vazamento laminar nos mancais).');
+  selo(visual, 'Validação fraca (P07, regra escrita antes): a pressão do manual a 50 °C calibra o modelo, e ele prevê que, no topo da janela em que o painel confere a pressão (60 °C, 3500 rpm), um motor saudável fica acima dos 0,9 bar do ícone. Passa por pouco (faixa de 91 a 164 kPa). O alerta no quente em marcha lenta não acende porque o painel não confere a pressão ali, não porque ela seja alta.');
   const p = painel(lado, [
     doFato('oleo.temperatura_quente', 'Temperatura do óleo', 1, (v) => `${num(C(v), 0)} °C`),
     doFato('oleo.pressao_50c', 'Pressão do manual a 50 °C', 1000, (v) => `${num(v / 1000, 0)} kPa`),
     doFato('oleo.viscosidade_100c', 'Viscosidade a 100 °C', 1e-7, (v) => `${num(v * 1e6, 1)} cSt`),
-    doFato('oleo.pressao_alerta', 'Limite do interruptor (suposto)', 1000, (v) => `${num(v / 1000, 0)} kPa`),
+    doFato('oleo.pressao_alerta', 'Limite do painel (manual da FI)', 1000, (v) => `${num(v / 1000, 0)} kPa`),
   ], desenhar);
   const g = caixa(graficos);
   tabelaFatos(alvo, 'E018');
@@ -110,17 +110,21 @@ export function montarE018(alvo: HTMLElement) {
     const e = entradaOleo(p.subst());
     const c = LU.curva(e, 60), r = LU.resumo(e);
     grafico(g, {
-      titulo: 'Pressão do óleo em marcha lenta conforme a temperatura', eixoX: { rotulo: '°C', min: 20, max: 130 }, eixoY: { rotulo: 'kPa', min: 0 },
+      titulo: 'Pressão do óleo conforme a temperatura: em marcha lenta e a 3500 rpm', eixoX: { rotulo: '°C', min: 20, max: 130 }, eixoY: { rotulo: 'kPa', min: 0 },
       series: [
-        { nome: 'pressão', cor: 'var(--tinta)', pontos: c.T.map((T, i) => [C(T), c.pressao[i] / 1000]) },
-        { nome: 'limite do interruptor (suposto)', cor: 'var(--erro)', tracejado: true, pontos: [[20, e.pAlerta / 1000], [130, e.pAlerta / 1000]] },
+        { nome: 'em marcha lenta', cor: 'var(--tinta)', pontos: c.T.map((T, i) => [C(T), c.pressao[i] / 1000]) },
+        { nome: 'a 3500 rpm (onde o painel confere)', cor: 'var(--ok)', pontos: c.T.map((T, i) => [C(T), (c.pressao[i] * e.wAlerta) / e.wLenta / 1000] as [number, number]).filter(([t]) => t >= 45) },
+        { nome: 'limite do painel (0,9 bar)', cor: 'var(--erro)', tracejado: true, pontos: [[20, e.pAlerta / 1000], [130, e.pAlerta / 1000]] },
+        { nome: 'janela do ícone (50 a 60 °C)', cor: 'var(--erro)', pontos: [[C(e.tAlertaMin), e.pAlerta / 1000], [C(e.tAlertaMax), e.pAlerta / 1000]] },
       ],
-      pontos: [{ x: 50, y: e.pCal / 1000, cor: 'var(--ok)', rotulo: 'manual: 60–100 kPa a 50 °C' }],
+      pontos: [{ x: 50, y: e.pCal / 1000, cor: 'var(--ok)', rotulo: 'manual: 60–100 kPa a 50 °C' }, { x: C(e.tAlertaMax), y: r.pressaoJanela / 1000, cor: 'var(--tinta)', rotulo: `${num(r.pressaoJanela / 1000, 0)} kPa a 60 °C e 3500 rpm` }],
     });
     leituras(dl, [
       ['A 50 °C (manual)', `${num(e.pCal / 1000, 0)} kPa; viscosidade ${num(r.nu50 * 1e6, 0)} cSt`],
       [`A ${num(C(e.tQuente), 0)} °C`, `${num(r.pressaoQuente / 1000, 1)} kPa (${num(r.razao * 100, 0)} % da fria); viscosidade ${num(r.nuQuente * 1e6, 1)} cSt`],
-      ['O alerta acenderia?', r.alerta ? 'sim, pelo modelo — mas numa moto saudável não acende: o limite real do interruptor deve ser mais baixo' : 'não'],
+      ['O interruptor indicaria pressão baixa?', r.interruptorBaixo ? `sim: ${num(r.pressaoQuente / 1000, 0)} kPa, abaixo dos ${num(e.pAlerta / 1000, 0)} kPa` : 'não'],
+      ['O alerta acenderia?', r.alerta ? 'sim' : `não: o painel só confere a pressão acima de ${num((e.wAlerta * 30) / Math.PI, 0)} rpm com o líquido entre ${num(C(e.tAlertaMin), 0)} e ${num(C(e.tAlertaMax), 0)} °C`],
+      ['Na janela do ícone (60 °C, 3500 rpm)', `${num(r.pressaoJanela / 1000, 0)} kPa, ${num(r.margemJanela, 2)} vezes o limite: um motor saudável não pisca`],
       ['Óleo do manual', '1,2 L de SAE 20W-50, JASO MA2 (1,4 L com o motor seco)'],
     ]);
   }

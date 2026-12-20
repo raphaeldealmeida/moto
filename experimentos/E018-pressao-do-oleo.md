@@ -1,4 +1,4 @@
-# E018 · Lubrificação: a pressão do óleo quente em marcha lenta (só verificação)
+# E018 · Lubrificação: a pressão do óleo quente em marcha lenta e a luz do painel (validação fraca)
 
 Página: aba **E018**. Modelo: [`ref/modelos/lubrificacao.py`](../ref/modelos/lubrificacao.py) e [`lab/src/modelos/lubrificacao.ts`](../lab/src/modelos/lubrificacao.ts). Leva 2 da F7.
 
@@ -6,7 +6,7 @@ Página: aba **E018**. Modelo: [`ref/modelos/lubrificacao.py`](../ref/modelos/lu
 - **Bomba e vazamento:** a vazão da bomba de engrenagens é proporcional à rotação, e o óleo vaza pelos mancais em regime laminar. Então a pressão é proporcional à viscosidade × rotação.
 - **Calibração:** pelo teste do manual, 60 a 100 kPa a 1300–1500 rpm com o óleo a 50 °C (manual da carburada).
 - **Viscosidade do SAE 20W-50:** equação de Walther (ASTM D341), ajustada em 160 cSt a 40 °C e 18,5 cSt a 100 °C (catálogo).
-- **Interruptor de pressão baixa:** suposto em 30 kPa (15 a 50).
+- **Luz de óleo (P07):** o interruptor indica pressão baixa abaixo de ~0,9 bar (0,9 a 1,1 bar no manual da FI de 2014), mas o painel só pisca acima de 3500 rpm com o líquido entre 50 e 60 °C (manual da FI, PDF p. 140; a carburada usa 1 bar e 55 a 65 °C, Service Station Manual p. 215). A temperatura do líquido é tomada igual à do óleo. Até a P07, o interruptor era suposto em 30 kPa, sem janela.
 
 ## Suas previsões (antes de abrir a aba)
 
@@ -38,9 +38,18 @@ Responda antes de abrir a página. Ela mostra o caminho do óleo nas peças (cá
   - faixa RSS: de 7,4 a 15,7 kPa;
   - Monte Carlo (90 %): de 8,3 a 15,0 kPa;
   - pesam a temperatura do cenário e a pressão do manual.
-- **Conflito (em aberto):** em **100 % dos sorteios** a pressão fica abaixo do limite suposto do interruptor, então o alerta acenderia no quente. Numa moto saudável, ele não acende. Explicações possíveis:
-  1. o interruptor fecha bem mais baixo (~5 a 10 kPa), o mais provável;
-  2. a pressão não cai proporcional à viscosidade, porque a bomba também vaza menos e o óleo engrossa nos mancais mais frios.
+- **Conflito (resolvido pela P07, 20/12/2026):** com o interruptor suposto em 30 kPa e sem janela, o alerta acendia no quente em **100 % dos sorteios**, e numa moto saudável ele não acende. A explicação que este caderno achava mais provável (o interruptor fecharia em ~5 a 10 kPa) **estava errada**: pelo manual da FI o interruptor fica em ~0,9 a 1,1 bar, ainda mais alto. O alerta não acende porque o painel só confere a pressão numa janela (acima de 3500 rpm, líquido entre 50 e 60 °C), e a marcha lenta quente fica fora dela.
+  - **Antes:** pressão quente 11,2 kPa; limite 30 kPa (suposto); alerta: **sim**.
+  - **Depois:** pressão quente 11,2 kPa (igual: a física não mudou); limite 90 kPa (documento); o interruptor indica pressão baixa, mas fora da janela; alerta: **não**.
+
+## Validação (regra escrita antes, em `docs/margens.md`, commits f239ea6 e 5bfe386; validação fraca)
+
+- **Dado:** o painel só pisca abaixo de 0,9 bar acima de 3500 rpm com o líquido entre 50 e 60 °C. Leitura: num motor saudável, a pressão no topo dessa janela fica acima de 0,9 bar. Nenhum desses números entrou na calibração.
+- **Previsão:** pressão a 60 °C e 3500 rpm. **Passa** se toda a faixa RSS ficar acima de 90 kPa.
+- **Resultado:** base de **131 kPa**; faixa RSS de **90,6 a 163,8 kPa**; Monte Carlo (90 %) de 100,6 a 146,4 kPa, com 0,4 % dos sorteios abaixo de 90 kPa.
+- **Veredito: passa, por 0,6 kPa.** O que puxa a ponta de baixo é a pressão do manual a 50 °C (60 kPa dá 98 kPa) e o topo da janela (65 °C, da carburada, dá 108 kPa).
+- **A expectativa escrita antes errou por cima:** previa ~150 kPa. A viscosidade a 60 °C é 65 % da de 50 °C, não 75 %.
+- **Por que é fraca:** o dado é um limite (uma desigualdade) e a leitura "motor saudável não pisca" é inferência; a calibração é da carburada e o dado é da FI de 2014. A nota de treinamento da FI USD 2023 (p. 134) descreve outra condição, sem pressão (luz acesa fixa acima de 4500 rpm com o líquido abaixo de 50 °C por mais de 30 s), que não entrou.
 
 ---
 
@@ -49,7 +58,7 @@ Responda antes de abrir a página. Ela mostra o caminho do óleo nas peças (cá
 <details><summary>Abrir</summary>
 
 1. **~11 kPa**, um sétimo da fria.
-2. **Pelo modelo, sim; na vida real, não.** O conflito mostra que o interruptor deve fechar em pressão bem mais baixa do que a suposta.
+2. **Não, mas por outro motivo que não a pressão.** Os 11 kPa ficam bem abaixo dos ~0,9 bar do interruptor: ele indica pressão baixa. Só que o painel só confere a pressão acima de 3500 rpm com o líquido entre 50 e 60 °C (manual da FI). Em marcha lenta e quente, a moto está fora dessa janela, e a luz não pisca. A janela existe justamente porque a pressão em marcha lenta quente é baixa em qualquer motor saudável: sem ela, a luz acenderia em todo semáforo.
 3. **Porque a viscosidade do óleo cai ~7 vezes entre 50 e 110 °C.** Com a bomba empurrando a mesma vazão pelas folgas dos mancais, a pressão cai junto.
    - Por isso a pressão de teste do manual vem com a temperatura do óleo (50 °C) junto.
    - Também é por isso que um óleo de viscosidade errada muda a luz do painel.

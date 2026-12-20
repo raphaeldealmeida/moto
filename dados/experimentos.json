@@ -646,7 +646,7 @@
     },
     {
       "id": "E018",
-      "titulo": "Lubrificação: a pressão do óleo quente em marcha lenta (só verificação)",
+      "titulo": "Lubrificação: a pressão do óleo quente em marcha lenta e a luz do painel (validação fraca)",
       "estado": "ativo",
       "caderno": "experimentos/E018-pressao-do-oleo.md",
       "modelos": [
@@ -658,10 +658,15 @@
         "oleo.viscosidade_100c",
         "oleo.temperatura_quente",
         "oleo.pressao_alerta",
-        "motor.rot_marcha_lenta"
+        "motor.rot_marcha_lenta",
+        "oleo.alerta_temp_min",
+        "oleo.alerta_temp_max",
+        "oleo.alerta_rotacao"
       ],
       "calibra": [],
-      "valida": []
+      "valida": [
+        "oleo.pressao_alerta"
+      ]
     },
     {
       "id": "E019",

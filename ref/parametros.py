@@ -342,7 +342,8 @@ def entrada_oleo(s=None):
     return {"pCal": valor("oleo.pressao_50c", s), "tCal": 323.15, "wCal": 1400 * math.pi / 30,
             "nu40": valor("oleo.viscosidade_40c", s), "nu100": valor("oleo.viscosidade_100c", s),
             "tQuente": valor("oleo.temperatura_quente", s), "wLenta": valor("motor.rot_marcha_lenta", s),
-            "pAlerta": valor("oleo.pressao_alerta", s)}
+            "pAlerta": valor("oleo.pressao_alerta", s), "tAlertaMin": valor("oleo.alerta_temp_min", s),
+            "tAlertaMax": valor("oleo.alerta_temp_max", s), "wAlerta": valor("oleo.alerta_rotacao", s)}
 
 
 def entrada_consumo(s=None):

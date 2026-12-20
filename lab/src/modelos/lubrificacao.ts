@@ -1,5 +1,10 @@
 // E018 · Pressão do óleo quente em marcha lenta (p ∝ μ·rpm; viscosidade de Walther). Espelho de ref/modelos/lubrificacao.py.
-export interface EntradaOleo { pCal: number; tCal: number; wCal: number; nu40: number; nu100: number; tQuente: number; wLenta: number; pAlerta: number }
+// Alerta do painel (P07): o interruptor indica pressão baixa abaixo de ~1 bar, mas o ícone só pisca acima de 3500 rpm e
+// com o líquido entre 50 e 60 °C (temperatura do líquido tomada igual à do óleo).
+export interface EntradaOleo {
+  pCal: number; tCal: number; wCal: number; nu40: number; nu100: number; tQuente: number; wLenta: number; pAlerta: number;
+  tAlertaMin: number; tAlertaMax: number; wAlerta: number;
+}
 
 export function walther(nu40: number, nu100: number): [number, number] {
   const y1 = Math.log10(Math.log10(nu40 * 1e6 + 0.7));
@@ -19,10 +24,16 @@ export const viscosidadeDinamica = (e: EntradaOleo, T: number) => viscosidadeCin
 export const pressao = (e: EntradaOleo, T: number, w: number) =>
   ((e.pCal * viscosidadeDinamica(e, T)) / viscosidadeDinamica(e, e.tCal)) * (w / e.wCal);
 
+/** O painel só confere a pressão nesta janela de temperatura e rotação. */
+export const naJanela = (e: EntradaOleo, T: number, w: number) => e.tAlertaMin <= T && T <= e.tAlertaMax && w > e.wAlerta;
+export const alerta = (e: EntradaOleo, T: number, w: number) => pressao(e, T, w) < e.pAlerta && naJanela(e, T, w);
+
 export function resumo(e: EntradaOleo) {
   const pQuente = pressao(e, e.tQuente, e.wLenta);
+  const pJanela = pressao(e, e.tAlertaMax, e.wAlerta);
   return {
-    pressaoQuente: pQuente, pressaoFria: pressao(e, e.tCal, e.wLenta), razao: pQuente / e.pCal, alerta: pQuente < e.pAlerta,
+    pressaoQuente: pQuente, pressaoFria: pressao(e, e.tCal, e.wLenta), razao: pQuente / e.pCal, interruptorBaixo: pQuente < e.pAlerta,
+    alerta: alerta(e, e.tQuente, e.wLenta), pressaoJanela: pJanela, margemJanela: pJanela / e.pAlerta,
     nu50: viscosidadeCinematica(e, e.tCal), nuQuente: viscosidadeCinematica(e, e.tQuente),
   };
 }

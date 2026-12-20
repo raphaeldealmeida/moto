@@ -114,6 +114,13 @@ export function montarSensibilidade(el: HTMLElement) {
     const v = t.validacao!;
     const f = fato(v.id);
     const dist = v.valor < t.faixaRss[0] ? t.faixaRss[0] - v.valor : v.valor > t.faixaRss[1] ? v.valor - t.faixaRss[1] : 0;
+    if (v.acima) {
+      return v.dentro
+        ? `<p class="ok"><strong>Validação: passou.</strong> Toda a faixa do modelo fica acima do limite publicado (${f.nome}: ${num(v.valor, casas)}).</p>`
+        : v.sobrepoe
+          ? `<p class="erro"><strong>Validação: inconclusiva.</strong> A faixa do modelo cruza o limite publicado (${num(v.valor, casas)}).</p>`
+          : `<p class="erro"><strong>Validação: falhou.</strong> Toda a faixa do modelo fica abaixo do limite publicado (${num(v.valor, casas)}).</p>`;
+    }
     return v.dentro
       ? `<p class="ok"><strong>Validação: passou.</strong> ${f.nome}: ${num(v.valor, casas)} dentro da faixa do modelo.</p>`
       : `<p class="erro"><strong>Validação: falhou</strong> por ${num(dist, casas)}: ${f.nome} ${num(v.valor, casas)} fora da faixa do modelo. ${v.sobrepoe ? 'A faixa entre testes publicados (' + num(v.faixaPublicada[0], casas) + ' a ' + num(v.faixaPublicada[1], casas) + ') encosta na do modelo: a falha é pequena perto da incerteza dos dois lados.' : ''}</p>`;
@@ -184,10 +191,13 @@ export function montarSensibilidade(el: HTMLElement) {
     const vx = mcsExtra.get(id);
     if (s.extra && vx) {
       const mx = resumirMc(id, vx), tx = tornadoExtra(id)!, pv = tx.validacao!;
-      const dx = pv.valor >= mx.p5 && pv.valor <= mx.p95;
+      const dx = pv.acima ? pv.valor < mx.p5 : pv.valor >= mx.p5 && pv.valor <= mx.p95;
+      const abaixo = mx.valores.filter((x) => x < pv.valor).length / mx.valores.length;
       const sub = h('div', { class: 'mc-extra' });
       sub.innerHTML = `<h4>Monte Carlo da segunda validação · ${s.extra.rotulo}</h4><p>Mesmos ${mx.valores.length} sorteios. Intervalo de 90 %: <strong>${num(mx.p5, s.casas)} a ${num(mx.p95, s.casas)} ${s.unidade}</strong> · mediana ${num(mx.p50, s.casas)} (base ${num(tx.base, s.casas)}) · faixa RSS ${num(tx.faixaRss[0], s.casas)} a ${num(tx.faixaRss[1], s.casas)}</p>`
-        + `<p class="${dx ? 'ok' : 'erro'}">O valor publicado (${num(pv.valor, s.casas)}) fica ${dx ? 'dentro' : 'fora'} do intervalo de 90 %${dx ? '' : `, ${pv.valor < mx.p5 ? 'abaixo do percentil 5' : 'acima do percentil 95'}`}. Só comparação: o veredito é o da faixa RSS.</p>`;
+        + (pv.acima
+          ? `<p class="${dx ? 'ok' : 'erro'}">Sorteios abaixo do limite publicado (${num(pv.valor, s.casas)}): ${num(abaixo * 100, 1)} %. Só comparação: o veredito é o da faixa RSS.</p>`
+          : `<p class="${dx ? 'ok' : 'erro'}">O valor publicado (${num(pv.valor, s.casas)}) fica ${dx ? 'dentro' : 'fora'} do intervalo de 90 %${dx ? '' : `, ${pv.valor < mx.p5 ? 'abaixo do percentil 5' : 'acima do percentil 95'}`}. Só comparação: o veredito é o da faixa RSS.</p>`);
       alvo.append(sub);
       desenharHistograma(sub, mx, tx, s.casas, s.unidade);
     }

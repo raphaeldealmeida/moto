@@ -13,7 +13,10 @@
      "nu100": 1.85e-05,
      "tQuente": 383.15,
      "wLenta": 146.6077,
-     "pAlerta": 30000.0
+     "pAlerta": 90000.0,
+     "tAlertaMin": 323.15,
+     "tAlertaMax": 333.15,
+     "wAlerta": 366.51914291880917
     }
    },
    "saida": {
@@ -21,7 +24,10 @@
      "pressaoQuente": 11196.539942247115,
      "pressaoFria": 80000.02337257258,
      "razao": 0.13995674927808893,
-     "alerta": true,
+     "interruptorBaixo": true,
+     "alerta": false,
+     "pressaoJanela": 130820.67380156688,
+     "margemJanela": 1.453563042239632,
      "nu50": 9.971293573267044e-05,
      "nuQuente": 1.4526076658111333e-05
     },
@@ -67,7 +73,10 @@
      "nu100": 1.7e-05,
      "tQuente": 393.15,
      "wLenta": 146.6077,
-     "pAlerta": 30000.0
+     "pAlerta": 90000.0,
+     "tAlertaMin": 323.15,
+     "tAlertaMax": 333.15,
+     "wAlerta": 366.51914291880917
     }
    },
    "saida": {
@@ -75,7 +84,10 @@
      "pressaoQuente": 8307.84089794647,
      "pressaoFria": 80000.02337257258,
      "razao": 0.10384801122433086,
-     "alerta": true,
+     "interruptorBaixo": true,
+     "alerta": false,
+     "pressaoJanela": 128432.51587357305,
+     "margemJanela": 1.4270279541508117,
      "nu50": 9.742831985270578e-05,
      "nuQuente": 1.0603663217619371e-05
     },

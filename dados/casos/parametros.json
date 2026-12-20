@@ -551,7 +551,10 @@
     "nu100": 1.85e-05,
     "tQuente": 383.15,
     "wLenta": 146.6077,
-    "pAlerta": 30000.0
+    "pAlerta": 90000.0,
+    "tAlertaMin": 323.15,
+    "tAlertaMax": 333.15,
+    "wAlerta": 366.51914291880917
    }
   },
   {

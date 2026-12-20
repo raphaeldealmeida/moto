@@ -3804,21 +3804,23 @@
     },
     {
       "id": "oleo.pressao_alerta",
-      "nome": "Pressão abaixo da qual o interruptor acende o alerta de óleo",
-      "valor": 30000.0,
+      "nome": "Pressão abaixo da qual o painel indica óleo baixo (interruptor e lógica do ícone)",
+      "valor": 90000.0,
       "unidade": "Pa",
       "faixa": [
-        15000.0,
-        50000.0
+        90000.0,
+        110000.0
       ],
-      "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Não cotada nos manuais; interruptores de pressão de óleo de moto fecham entre 0,15 e 0,5 bar"
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "revisão elétrica (p. 140 do PDF, 136 impressa): o ícone pisca se \"la presión del aceite es menor a 0.9 bar por un tiempo mayor a 20 segundos\"; o interruptor dá continuidade \"si se muestra 0.9 a 1.1 bar en el manómetro\""
       },
-      "variante": "NS200"
+      "variante": "Pulsar 200 NS FI ABS (2014)",
+      "nota": "Até a P07 era suposto em 30 kPa (15 a 50). A faixa vai de 0,9 bar (ícone da FI de 2014) a 1,1 bar (ponta de cima do interruptor); o Service Station Manual da carburada (p. 215) usa 1 bar. O painel só pisca dentro da janela de rotação e temperatura (oleo.alerta_*). Na E018 é também o limite da validação da janela (docs/margens.md).",
+      "uso": "validacao"
     },
     {
       "id": "oleo.temperatura_quente",
@@ -4687,6 +4689,63 @@
       },
       "variante": "gasolina C vendida no Brasil (a ponta de cima da faixa é a gasolina pura)",
       "nota": "Só a página F5-INJ usa (P10.5), para converter o combustível por ciclo da E019 em ar por ciclo; a injeção é em malha fechada pela sonda lambda (Training Notes FI, Anexo C), que mira a estequiométrica em cruzeiro."
+    },
+    {
+      "id": "oleo.alerta_temp_min",
+      "nome": "Ícone de óleo: temperatura do líquido mínima da janela em que o painel pisca",
+      "valor": 323.15,
+      "unidade": "K",
+      "faixa": [
+        323.15,
+        328.15
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "revisão elétrica (p. 140 do PDF): \"El icono de presión de aceite parpadeará si las RPM del motor son mayores a 3500 RPM, la temperatura del refrigerante esta entre 50°C y 60°C y la presión del aceite es menor a 0.9 bar por un tiempo mayor a 20 segundos\""
+      },
+      "variante": "Pulsar 200 NS FI ABS (2014)",
+      "nota": "50 °C na FI de 2014; 55 °C na carburada (Service Station Manual, p. 215: \"Coolant temperature is 55 to 65 °C\"). A faixa cobre os dois. A nota de treinamento da FI USD 2023 (p. 134) descreve outra condição, sem pressão: \"Continuously ON: If RPM > 4500 Coolant temp range < 50°C continuously for Time > 30 sec\"."
+    },
+    {
+      "id": "oleo.alerta_temp_max",
+      "nome": "Ícone de óleo: temperatura do líquido máxima da janela em que o painel pisca",
+      "valor": 333.15,
+      "unidade": "K",
+      "faixa": [
+        333.15,
+        338.15
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "revisão elétrica (p. 140 do PDF): \"la temperatura del refrigerante esta entre 50°C y 60°C\""
+      },
+      "variante": "Pulsar 200 NS FI ABS (2014)",
+      "nota": "60 °C na FI de 2014; 65 °C na carburada (Service Station Manual, p. 215)."
+    },
+    {
+      "id": "oleo.alerta_rotacao",
+      "nome": "Ícone de óleo: rotação acima da qual o painel confere a pressão",
+      "valor": 366.51914291880917,
+      "unidade": "rad/s",
+      "faixa": [
+        366.51914291880917,
+        366.51914291880917
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "revisão elétrica (p. 140 do PDF): \"si las RPM del motor son mayores a 3500 RPM\"; igual no Service Station Manual da carburada (p. 215): \"Engine RPM more than 3500 RPM\""
+      },
+      "variante": "Pulsar 200 NS FI ABS (2014) e carburada",
+      "nota": "3500 rpm."
     }
   ]
 }
