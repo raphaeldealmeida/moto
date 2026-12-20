@@ -86,6 +86,7 @@ export function montarRoda(alvo: HTMLElement, comAbs: boolean) {
       ['Roda travada', r.travou ? `sim, por ${num(r.tempoTravado)} s` : 'não'],
       ['Pressão pedida', `${num(pressao / 1e5, 1)} bar`],
     ];
+    if (r.traseiraLevantou) linhas.push(['Atenção', 'em algum instante a traseira sairia do chão (stoppie): ali a desaceleração foi limitada a tombar para a frente e o modelo quase estático deixa de valer']);
     if (comAbs) linhas.push(['Alívios do ABS', `${r.ciclosAbs} (${num(r.ciclosAbs / r.tempo, 1)} por segundo)`]);
     leituras(dl, linhas);
     if (comAbs && outro) {

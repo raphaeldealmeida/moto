@@ -284,17 +284,18 @@
       "valor": 1.0,
       "unidade": "1",
       "faixa": [
-        0.8,
-        1.2
+        0.9,
+        1.25
       ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "literatura",
       "fonte": {
         "documento": null,
-        "local": "Faixa típica de pneu de rua em asfalto seco (Pacejka, Tire and Vehicle Dynamics, valores típicos)"
+        "local": "Lambourn, R. e Wesley, A., \"Motorcycle Tire/Road Friction\", SAE 2010-01-0054 (TRL). Resumo: três pneus de moto esportivos e um de carro, asfalto HRA e SMA, seco e molhado, 32 a 100 km/h; no seco, pico em torno de 1,2 e roda travada entre 0,7 e 0,9; no HRA seco o pneu de carro teve pico cerca de 0,2 menor. https://doi.org/10.4271/2010-01-0054"
       },
-      "variante": "todas"
+      "variante": "todas",
+      "nota": "A NS200 usa pneu de rua comum, não esportivo. O estudo achou pico de ~1,2 nos esportivos e ~0,2 a menos no pneu de carro em um dos asfaltos; o valor de base fica em 1,0 e a faixa cobre os dois. A base não foi escolhida olhando a validação da E003."
     },
     {
       "id": "pneu.mu_pico_molhado",
@@ -338,7 +339,7 @@
       "valor": 1.9,
       "unidade": "1",
       "faixa": [
-        1.5,
+        1.7,
         2.0
       ],
       "status": "estimado",
@@ -348,25 +349,46 @@
         "documento": null,
         "local": "Idem"
       },
-      "variante": "todas"
+      "variante": "todas",
+      "nota": "Faixa estreitada: com C abaixo de ~1,65 a curva não consegue cair até a razão travada/pico medida (o seno nunca desce tanto)."
     },
     {
       "id": "pneu.mf_E",
       "nome": "Fórmula mágica: fator de curvatura E",
-      "valor": 0.97,
+      "valor": 0.798,
       "unidade": "1",
       "faixa": [
-        0.5,
-        1.0
+        0.7,
+        0.86
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": null,
+        "local": "Calculado de pneu.razao_travada_pico com B e C da base: E = (B − tan((π − asen r)/C)) / (B − atan B). O modelo calcula E a cada variação de B, C ou da razão; este valor é só para leitura."
+      },
+      "variante": "todas",
+      "nota": "Antes era 0,97 (estimado), o que dava roda travada com 92 % do pico; o dado medido dá 58 a 75 %."
+    },
+    {
+      "id": "pneu.razao_travada_pico",
+      "nome": "Atrito com a roda travada ÷ atrito de pico (asfalto seco)",
+      "valor": 0.67,
+      "unidade": "1",
+      "faixa": [
+        0.58,
+        0.75
       ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "literatura",
       "fonte": {
         "documento": null,
-        "local": "Idem; E perto de 1 deixa o pico mais estreito"
+        "local": "Lambourn, R. e Wesley, A., \"Motorcycle Tire/Road Friction\", SAE 2010-01-0054 (TRL). Resumo: três pneus de moto esportivos e um de carro, asfalto HRA e SMA, seco e molhado, 32 a 100 km/h; no seco, pico em torno de 1,2 e roda travada entre 0,7 e 0,9; no HRA seco o pneu de carro teve pico cerca de 0,2 menor. https://doi.org/10.4271/2010-01-0054"
       },
-      "variante": "todas"
+      "variante": "todas",
+      "nota": "Do estudo: (0,7 a 0,9) ÷ ~1,2. Medido em pneus esportivos; para pneu de rua comum é a melhor referência achada. Define o fator E da fórmula mágica."
     },
     {
       "id": "pneu.comprimento_relaxacao",

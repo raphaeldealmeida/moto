@@ -4,10 +4,11 @@ from __future__ import annotations
 from base import fatos
 from modelos.freio import cadeia_freio
 from modelos.direcao import compressao_frenagem
+from modelos.roda import e_da_razao
 
 _F = fatos()
 
-ABS_DIDATICO = dict(Ts=0.005, lambdaLim=0.2, lambdaRe=0.1, aRodaLim=60, aRefMax=13, vMin=1.5,
+ABS_DIDATICO = dict(Ts=0.005, lambdaLim=0.2, lambdaRe=0.1, aRodaLim=60, aRefMax=13, margemRef=1.0, vMin=1.5,
                     tauInc=0.06, tauRel=0.02, tauFiltro=0.02, taxaSubida=1e7, fracaoRapida=0.7)
 
 
@@ -95,7 +96,8 @@ def entrada_aceleracao(s=None, **opcoes):
 
 
 def formula_magica(s=None, molhado=False):
-    return {"B": valor("pneu.mf_B", s), "C": valor("pneu.mf_C", s), "E": valor("pneu.mf_E", s),
+    B, C = valor("pneu.mf_B", s), valor("pneu.mf_C", s)
+    return {"B": B, "C": C, "E": e_da_razao(B, C, valor("pneu.razao_travada_pico", s)),
             "D": valor("pneu.mu_pico_molhado" if molhado else "pneu.mu_pico_seco", s)}
 
 

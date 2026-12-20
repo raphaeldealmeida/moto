@@ -30,12 +30,15 @@ Com 300 N nos dedos, de 80 km/h:
 
 | Piso | Sem ABS | Com ABS | Alívios |
 |---|---|---|---|
-| seco | 28,9 m, travada por 2,2 s | 29,3 m, travada por 0,08 s | 16 (5,9 por segundo) |
-| molhado | 59,3 m, travada por 5,1 s | 58,3 m, sem travar | 87 (14,8 por segundo) |
+| seco | 44,4 m, travada por 3,7 s | 31,0 m, sem travar (0,02 s) | 55 (15,6 por segundo) |
+| molhado | 83,4 m, travada por 7,4 s | 64,4 m, sem travar (0,05 s) | 118 (17,4 por segundo) |
 
-1. **Não.** No seco o ABS didático fica ~1 % mais longo que a roda travada, e ~7 % mais longo que um piloto perfeito no limite (27,4 m, E006). O ABS não existe para encurtar a parada no seco: existe para **manter a roda girando**, e com ela a direção e o equilíbrio. Isso o modelo longitudinal não mostra.
-2. Entre ~6 (seco) e ~15 (molhado) por segundo neste modelo. Não achei a frequência do ABS real da NS200; o número depende muito dos limiares escolhidos (mexa no controle "escorregamento que manda aliviar").
-3. **Mais**, em termos relativos: no molhado ele encurta ~2 % e evita 5 s de roda travada. Em piso irregular ou de baixa aderência, o ganho real é maior do que este modelo mostra.
+1. **Sim, e muito: 30 % mais curta** (31 m contra 44 m). Fica ~14 % mais longa que um piloto perfeito no limite (27,3 m, E006), mas esse piloto precisa acertar a força nos dedos numa janela de ~5 N.
+   - **Correção (20/12/2026):** a versão anterior dizia "não, o ABS fica ~1 % mais longo". Era efeito de um pneu irreal, que com a roda travada ainda tinha 92 % do atrito de pico. Com o dado medido (67 %), a roda travada perde muito, e o ABS ganha.
+2. Entre ~15 (seco) e ~17 (molhado) por segundo neste modelo. Não achei a frequência do ABS real da NS200; o número depende dos limiares escolhidos (mexa no controle "escorregamento que manda aliviar").
+3. **Ganha parecido em proporção** (23 % no molhado, 30 % no seco), mas evita 7,4 s de roda travada, e é no molhado que travar derruba a moto.
+
+**Defeito achado no ABS didático (20/12/2026):** a velocidade de referência caía sempre a 1,3 g. No molhado a moto desacelera só ~0,4 g, a referência despencava abaixo da velocidade real, o ABS achava que a roda escorregava pouco e apertava de novo: a roda travava por 5 s *com* ABS. A curva antiga do pneu escondia isso. Agora, como num ABS real, a pressão em que a roda escorregou dá a desaceleração possível, e a referência cai nesse ritmo (guarda a maior estimativa, para não realimentar para baixo).
 
 **Fora do modelo:** só freio dianteiro; ABS real usa também a roda traseira e a pressão no modulador; não há força lateral nem curva (ABS de curva usa a inclinação, da IMU).
 

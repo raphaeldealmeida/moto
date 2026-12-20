@@ -6,7 +6,7 @@ import math
 import parametros as P
 from modelos.aceleracao import arrancada, calibrar_cda, velocidade_maxima
 from modelos.freio import cadeia_freio, desaceleracao_equivalente, distancia_parada, limites_frenagem
-from modelos.roda import frenagem_roda, mu
+from modelos.roda import e_da_razao, frenagem_roda, mu
 from modelos.trem import biela_manivela, cadeia_torque, interpolar
 from modelos.direcao import compressao_frenagem, esterco, esterco_maximo, mergulho, offset, raio_de_giro
 from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
@@ -89,6 +89,9 @@ def e006():
     mf = P.formula_magica()
     for k in (-1.0, -0.5, -0.18, -0.1, -0.05, -0.01, 0.0, 0.05, 0.2):
         out.append({"tipo": "mu", "nome": f"kappa={k}", "entrada": {"mf": mf, "kappa": k}, "saida": {"mu": mu(mf, k)}})
+    for B, C, r in ((10.0, 1.9, 0.67), (7.0, 1.7, 0.58), (14.0, 2.0, 0.75), (10.0, 1.65, 0.75)):
+        out.append({"tipo": "eDaRazao", "nome": f"B={B} C={C} r={r}", "entrada": {"B": B, "C": C, "razao": r},
+                    "saida": {"E": e_da_razao(B, C, r)}})
     for F, molhado in ((150.0, False), (250.0, False), (250.0, True)):
         e = P.entrada_roda(F, 80 / 3.6, molhado=molhado)
         out.append({"tipo": "frenagem", "nome": f"sem ABS F={F} {'molhado' if molhado else 'seco'}", "entrada": {"e": e},
@@ -96,12 +99,34 @@ def e006():
     return out
 
 
+def bem_condicionado(e, rel=1e-8):
+    """Um caso só serve para comparar Python e TypeScript se ruído de arredondamento não muda a saída.
+
+    O ABS decide por limiares: perto de um limiar, mudar a entrada em 1e-12 troca o número de ciclos e a
+    distância muda 0,3 %. Esses casos são caóticos e não dizem nada sobre a fórmula (docs/margens.md).
+    """
+    base = frenagem_roda(e)["distancia"]
+    for f in (1e-12, -1e-12):
+        d = frenagem_roda({**e, "v0": e["v0"] * (1 + f)})["distancia"]
+        if abs(d - base) > rel * abs(base):
+            return False
+    return True
+
+
 def e007():
     out = []
-    for F, molhado in ((250.0, False), (400.0, False), (250.0, True)):
-        e = P.entrada_roda(F, 80 / 3.6, molhado=molhado, abs=P.ABS_DIDATICO)
-        out.append({"tipo": "frenagem", "nome": f"com ABS F={F} {'molhado' if molhado else 'seco'}", "entrada": {"e": e},
-                    "saida": _limpo(frenagem_roda(e))})
+    # Para cada pista, a primeira força da lista que dá um caso bem condicionado.
+    for molhado, forcas in ((False, (250.0, 400.0)), (False, (400.0, 300.0, 350.0)), (True, (250.0, 200.0, 300.0, 220.0, 280.0, 180.0))):
+        for F in forcas:
+            if any(c["nome"] == f"com ABS F={F} {'molhado' if molhado else 'seco'}" for c in out):
+                continue
+            e = P.entrada_roda(F, 80 / 3.6, molhado=molhado, abs=P.ABS_DIDATICO)
+            if bem_condicionado(e):
+                out.append({"tipo": "frenagem", "nome": f"com ABS F={F} {'molhado' if molhado else 'seco'}", "entrada": {"e": e},
+                            "saida": _limpo(frenagem_roda(e))})
+                break
+        else:
+            raise RuntimeError(f"nenhum caso bem condicionado para molhado={molhado}")
     return out
 
 

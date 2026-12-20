@@ -5,7 +5,7 @@ import type { Corpo } from './modelos/carga';
 import type { EntradaCadeia } from './modelos/freio';
 import type { Trem } from './modelos/trem';
 import type { EntradaAceleracao } from './modelos/aceleracao';
-import type { EntradaRoda, FormulaMagica, ParametrosAbs } from './modelos/roda';
+import { eDaRazao, type EntradaRoda, type FormulaMagica, type ParametrosAbs } from './modelos/roda';
 import type { ParametrosWhipple } from './modelos/whipple';
 import { cadeiaFreio } from './modelos/freio';
 import { compressaoFrenagem, type GeoDirecao } from './modelos/direcao';
@@ -84,15 +84,16 @@ export function entradaAceleracao(s: Subst = {}, opcoes: Partial<EntradaAcelerac
 }
 
 export function formulaMagica(s: Subst = {}, molhado = false): FormulaMagica {
+  const B = valor('pneu.mf_B', s), C = valor('pneu.mf_C', s);
   return {
-    B: valor('pneu.mf_B', s), C: valor('pneu.mf_C', s), E: valor('pneu.mf_E', s),
+    B, C, E: eDaRazao(B, C, valor('pneu.razao_travada_pico', s)),
     D: valor(molhado ? 'pneu.mu_pico_molhado' : 'pneu.mu_pico_seco', s),
   };
 }
 
 /** Parâmetros didáticos do controlador de ABS (E007). Não são os do ABS real, que são segredo do fabricante. */
 export const ABS_DIDATICO: ParametrosAbs = {
-  Ts: 0.005, lambdaLim: 0.2, lambdaRe: 0.1, aRodaLim: 60, aRefMax: 13,
+  Ts: 0.005, lambdaLim: 0.2, lambdaRe: 0.1, aRodaLim: 60, aRefMax: 13, margemRef: 1.0,
   vMin: 1.5, tauInc: 0.06, tauRel: 0.02, tauFiltro: 0.02, taxaSubida: 1e7, fracaoRapida: 0.7,
 };
 

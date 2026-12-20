@@ -16,6 +16,7 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
 
 - **10⁻⁶ entre Python e TypeScript:** os dois fazem as mesmas contas em ponto flutuante de 64 bits; diferenças acima disso indicam fórmula diferente, não arredondamento. Quando houver integração numérica, a margem pode precisar de outra justificativa, que será escrita aqui antes.
 - **Ordem de grandeza na conta à mão:** a conta à mão simplifica de propósito. Ela serve para pegar erro de unidade, de sinal ou de fator 10, não para conferir a terceira casa.
+- **Caso bem condicionado:** um caso só entra na comparação Python × TypeScript se mudar a entrada em 10⁻¹² muda a saída em menos de 10⁻⁸. O ABS decide por limiares: perto de um limiar, o ruído de arredondamento troca o número de ciclos e a distância muda 0,3 %. A margem de 10⁻⁶ continua a mesma; o gerador de casos (`ref/casos_novos.py`, `bem_condicionado`) descarta os casos caóticos e escolhe outra força.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
@@ -26,3 +27,4 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
 | 19/12/2026 | todas | criação | F0 |
 | 19/12/2026 | Python × TypeScript | nenhuma; registro | Os modelos com integração no tempo e decisões discretas (arrancada com trocas, roda, ABS) também ficaram dentro de 10⁻⁶ (na prática, iguais a 10⁻¹²). Uma margem mais folgada para eles chegou a ser escrita e foi retirada, por não ser necessária |
 | 19/12/2026 | Validação de desempenho | definição da "faixa de sensibilidade" (um fator por vez, RSS) | A regra existia só em palavras; virou código e teste antes de olhar o veredito de cada experimento. A E005 continua falhando com ela |
+| 20/12/2026 | Python × TypeScript | casos caóticos do ABS fora da comparação; margem inalterada | Com o pneu novo, o caso "ABS 250 N molhado" passou a divergir 0,1 %. Mudar a velocidade em 10⁻¹² trocava 108 por 113 ciclos. A margem não foi afrouxada; o caso foi trocado pelo primeiro bem condicionado (200 N) |

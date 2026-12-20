@@ -12,7 +12,7 @@ import parametrosCasos from '../../dados/casos/parametros.json';
 import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
 import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
 import { arrancada, calibrarCda, velocidadeMaxima } from '../src/modelos/aceleracao';
-import { frenagemRoda, mu } from '../src/modelos/roda';
+import { eDaRazao, frenagemRoda, mu } from '../src/modelos/roda';
 import { autovalores, faixaEstavel, matrizes, simular } from '../src/modelos/whipple';
 import { esterco, estercoMaximo, mergulho, offset, raioDeGiro } from '../src/modelos/direcao';
 import * as P from '../src/parametros';
@@ -51,6 +51,7 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
   vmax: (c) => velocidadeMaxima(c.entrada.e),
   arrancada: (c) => { const r = arrancada(c.entrada.e); return { ...r, nTrocas: r.trocas.length }; },
   mu: (c) => ({ mu: mu(c.entrada.mf, c.entrada.kappa) }),
+  eDaRazao: (c) => ({ E: eDaRazao(c.entrada.B, c.entrada.C, c.entrada.razao) }),
   frenagem: (c) => frenagemRoda(c.entrada.e),
   matrizes: (c) => matrizes(c.entrada.p),
   autovalores: (c) => { const a = autovalores(c.entrada.p, c.entrada.v); return { re: a.map((r) => r[0]), im: a.map((r) => r[1]) }; },
