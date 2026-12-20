@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 107.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 109.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -330,7 +330,7 @@ Desempenho e testes crescem com os experimentos. Versionamento e backup valem de
 
 O trabalho avança em sete fases, cada uma fechada por experimentos que funcionam. A física vem antes da geometria detalhada, e o esqueleto L0 acompanha os experimentos desde a F1.
 
-*Diagram: A física simples vem antes da moto detalhada (roteiro · 8 fases, cada uma com critério de pronto)*
+*Diagram: A física simples vem antes da moto detalhada (roteiro · 9 fases, cada uma com critério de pronto)*
 
 Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atual deixou algo funcionando para usar e experimentar.
 
@@ -364,6 +364,42 @@ Pronto quando cada modelo N2 estiver validado por dado publicado ou marcado como
 - **Sem 3D novo:** só os sistemas que já têm peças na F5 aparecem em 3D.
 - **Fonte principal:** `manuais/NS200-manual-consolidado.md` (§5 a §8 e anexos), mais os PDFs locais.
 - **Pronto quando:** cada sistema tem página N1, mais N2 quando houver física. A tabela de cobertura ganha a coluna “Manutenção (N1)”.
+
+**F8 · Catálogo de peças e modelo 3D completo: aprovado em 20/12/2026, a fazer depois.** Um catálogo formal de todas as peças da NS200 BR, cada uma com código, posição na moto, modelo 3D (medido ou aproximado), fotos de referência e onde comprar. O modelo 3D da moto inteira cresce aos poucos, lote a lote, e a vista explodida mostra de onde cada peça sai. A espinha é o catálogo de peças da Bajaj (\~65 pranchas, centenas de itens).
+
+| Campo da ficha | Exemplo |
+| --- | --- |
+| Código Bajaj e variante | JL402425 · Dominar NS200 2026 (BR) · confirmado por anúncio |
+| Nome e sistema | Painel / velocímetro · elétrica e painel |
+| Prancha, item e quantidade | do catálogo da Bajaj |
+| Ordem de montagem | do catálogo e do manual (base da vista explodida) |
+| Modelo 3D | nível, arquivo, cotas usadas e de onde vieram |
+| Fotos de referência | baixadas, com proveniência |
+| Onde comprar | Mercado Livre, Boodmo, eBay, AliExpress: link, país e data da verificação |
+| Troca obrigatória | sim ou não (juntas, contraporcas, anéis), do manual |
+
+- **Níveis do 3D, cada um com selo visível:**
+  - **L0 · casca:** o modelo de artista da Pulsar NS200 (CC BY-NC), como contexto;
+  - **L1 · paramétrico:** gerado por código a partir dos fatos, como as peças da F5;
+  - **A · aproximado (artístico):** forma parecida, medidas estimadas por foto, catálogo ou proporção; nunca se passa por medido;
+  - **M · medido:** com cota de fonte.
+
+  Uma peça sobe de A para M quando chega uma cota, e o histórico fica registrado.
+- **Como sai o 3D aproximado:**
+  - peças de revolução e extrudadas: geradas por script, com perfis da prancha e de fotos, escalados por uma cota conhecida;
+  - peças fundidas (carcaça, cabeçote, cilindro): forma aproximada no Blender, por script quando der, ou modelada à mão pelo dono;
+  - peças externas: separadas do modelo do artista, com o garfo invertido, o freio de 300 mm com ABS e o painel novo trocados pelas peças da F5.
+- **Fotos de anúncio e de loja:** podem ser baixadas, sempre com proveniência num manifesto (URL, loja, vendedor, data e hash). As imagens ficam numa pasta local não publicada; o manifesto vai para o repositório. Publicar as imagens fica a critério do dono.
+- **Crédito do modelo do artista:** a licença CC BY-NC exige atribuição. Vai na forma mínima: uma linha em `CREDITOS.md` e nos metadados do arquivo 3D (autora, link, licença e “modificado”), sem nada na página. Logos e grafismos da Bajaj ficam de fora.
+- **Código não confirmado na BR** leva o selo “a confirmar”. Anúncios que citam “Dominar NS 200 2026” servem para confirmar.
+- **Página “Catálogo de peças”:** busca por nome, código e sistema; a ficha mostra a peça isolada em 3D, destaca onde ela fica na moto e abre a vista explodida dali; selos de nível e de variante; links de compra com data. As 45 peças do grafo atual migram para o catálogo.
+- **Etapas:**
+  1. **F8.0 · Base**, antes das levas de manutenção, porque define o formato de tudo: contrato do catálogo, página, migração das 45 peças, casca do artista alinhada (L0), Blender instalado.
+  2. **F8.1 em diante · Lotes por sistema**, cada um com 3 a 5 pranchas: fichas, links e fotos, página N1 do sistema (as levas M1 e M2 da manutenção entram aqui) e 3D A ou L1 das peças principais. A ordem segue os sistemas que já têm física: freio, trem de força, suspensão, elétrica, arrefecimento, e depois os outros. São uns 15 a 20 lotes.
+  3. **Contínuo · Promoção:** uma peça sobe de A para M quando aparece uma cota.
+- **Parafusos e arruelas** entram na lista, mas sem 3D próprio.
+- **Cobertura:** tabela por sistema com peças catalogadas, com 3D (A, L1, M) e com link de compra.
+- **Pode ser desenvolvido à parte, por outro agente, depois da F8.0.** Com o contrato e os ids das peças definidos aqui, cada lote vira uma sessão separada, no seu próprio ramo do Git, mexendo só em `dados/catalogo/`, nas fotos e no 3D das peças do lote. Fatos, modelos físicos e grafo continuam com a sessão principal, e cada lote entra por merge depois de passar no teste de contrato. A F8.0 não deve ir para outro agente: ela define o formato que todos os lotes seguem.
 
 ## Decisões e alternativas rejeitadas
 
@@ -494,6 +530,7 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - E015: corrente no limite (+1,8 %), o esticador recua o eixo \~15,5 mm.
 
   A pergunta “carrega em marcha lenta?” (E012) já estava respondida: com farol e ventoinha, descarrega 3 A.
+- [ ] F8, catálogo de peças e modelo 3D completo (aprovado, a fazer): F8.0 (base, nesta sessão) e depois 15 a 20 lotes por sistema, que podem ir para outros agentes. Detalhes na seção Fases e ordem.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
