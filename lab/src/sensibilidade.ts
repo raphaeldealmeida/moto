@@ -129,3 +129,66 @@ export function tornado(exp: string): Tornado {
   const base = SAIDAS[exp].f({});
   return montarTornado(exp, base, fatosVariaveis(exp).map((id) => barra(exp, id)));
 }
+
+// ---------- Monte Carlo (regras em docs/margens.md, escritas antes de rodar) ----------
+
+/** Gerador mulberry32: pequeno, rápido e igual em qualquer navegador para a mesma semente. */
+export function gerador(semente: number): () => number {
+  let a = semente >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/** Sorteio triangular: mínimo e máximo nas pontas da faixa, moda no valor de base. */
+export function triangular(u: number, min: number, moda: number, max: number): number {
+  if (max <= min) return moda;
+  const c = (moda - min) / (max - min);
+  return u < c ? min + Math.sqrt(u * (max - min) * (moda - min)) : max - Math.sqrt((1 - u) * (max - min) * (max - moda));
+}
+
+const inteiro = (id: string) => {
+  const f = fato(id);
+  return Number.isInteger(f.valor) && Number.isInteger(f.faixa[0]) && Number.isInteger(f.faixa[1]) && f.unidade === '1';
+};
+
+export function sortear(exp: string, rnd: () => number): Subst {
+  const s: Subst = {};
+  for (const id of fatosVariaveis(exp)) {
+    const f = fato(id);
+    const v = triangular(rnd(), f.faixa[0], f.valor, f.faixa[1]);
+    s[id] = inteiro(id) ? Math.round(v) : v;
+  }
+  return s;
+}
+
+export const SEMENTE = 2026;
+export const nAmostras = (exp: string) => (SAIDAS[exp].pesada ? 300 : 2000);
+
+export interface MonteCarlo { exp: string; valores: number[]; p5: number; p50: number; p95: number; media: number; invalidos: number }
+
+export function percentil(ordenados: number[], q: number): number {
+  const i = q * (ordenados.length - 1), a = Math.floor(i), b = Math.ceil(i);
+  return ordenados[a] + (ordenados[b] - ordenados[a]) * (i - a);
+}
+
+export function resumirMc(exp: string, valores: number[]): MonteCarlo {
+  const ok = valores.filter(Number.isFinite).sort((x, y) => x - y);
+  return {
+    exp, valores: ok, invalidos: valores.length - ok.length,
+    p5: percentil(ok, 0.05), p50: percentil(ok, 0.5), p95: percentil(ok, 0.95),
+    media: ok.reduce((a, b) => a + b, 0) / ok.length,
+  };
+}
+
+/** Monte Carlo inteiro de uma vez (testes e experimentos rápidos). A página calcula aos poucos com sortear(). */
+export function monteCarlo(exp: string, n = nAmostras(exp), semente = SEMENTE): MonteCarlo {
+  const rnd = gerador(semente);
+  const vals: number[] = [];
+  for (let i = 0; i < n; i++) vals.push(SAIDAS[exp].f(sortear(exp, rnd)));
+  return resumirMc(exp, vals);
+}

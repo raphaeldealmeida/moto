@@ -42,6 +42,8 @@ Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [
 
 **Atualização (sensibilidade, página Sensibilidade):** com todos os fatos indo às pontas das faixas, um de cada vez, a faixa do modelo vai de 9,88 a 14,25 s. O valor publicado (9,83 s) fica **fora por 0,05 s**: a validação continua falhando pela regra, mas por pouco. Os fatos que mais pesam: massa do piloto, curva de torque e rotação de corte.
 
+**Atualização (Monte Carlo, 20/12/2026):** sorteando todos os fatos juntos (triangulares nas faixas, 300 sorteios), o 0 a 100 fica entre 10,7 e 13,6 s em 90 % dos casos, com mediana de 12,1 s. O valor publicado (9,83 s) fica **abaixo do percentil 5**. A falha "por 0,05 s" da faixa RSS vinha de juntar só as pontas de cada fato; com tudo variando junto, o modelo é **sistematicamente ~2 s mais lento** que os testes. Candidatos: a curva de torque (estimada, sem dinamômetro), a largada (o modelo não patina a embreagem de forma otimizada) e a medição dos testes (velocímetro otimista, ~8 %). Não achei curva de dinamômetro publicada da NS200 atual.
+
 **Fora do modelo:** embreagem patinando com energia do volante, piloto se mexendo, pneu com escorregamento (aqui a tração é um teto), vento.
 
 </details>

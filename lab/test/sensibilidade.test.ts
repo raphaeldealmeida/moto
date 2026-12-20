@@ -1,7 +1,7 @@
 // Sensibilidade um fator por vez e a regra de validação (docs/margens.md).
 import { describe, expect, it } from 'vitest';
 import { experimentos, fato } from '../src/fatos';
-import { SAIDAS, fatosVariaveis, tornado } from '../src/sensibilidade';
+import { SAIDAS, SEMENTE, fatosVariaveis, gerador, monteCarlo, sortear, tornado, triangular } from '../src/sensibilidade';
 
 describe('sensibilidade', () => {
   it('todo experimento ativo tem uma saída principal', () => {
@@ -51,4 +51,39 @@ describe('sensibilidade', () => {
     expect(v.sobrepoe).toBe(true);
     expect(t.faixaRss[0] - v.valor).toBeLessThan(0.3);
   }, 60000);
+});
+
+describe('Monte Carlo', () => {
+  it('a triangular fica na faixa e tem a moda certa', () => {
+    const rnd = gerador(1);
+    const v = Array.from({ length: 20000 }, () => triangular(rnd(), 1, 2, 5));
+    expect(Math.min(...v)).toBeGreaterThanOrEqual(1);
+    expect(Math.max(...v)).toBeLessThanOrEqual(5);
+    // média da triangular = (a + b + c) / 3
+    expect(v.reduce((a, b) => a + b, 0) / v.length).toBeCloseTo(8 / 3, 1);
+  });
+
+  it('é reproduzível com a mesma semente, e fatos inteiros saem inteiros', () => {
+    const a = monteCarlo('E002', 200), b = monteCarlo('E002', 200);
+    expect(a.valores).toEqual(b.valores);
+    const s = sortear('E002', gerador(SEMENTE));
+    expect(Number.isInteger(s['freio.d.n_pistoes'])).toBe(true);
+  });
+
+  it('o intervalo de 90 % fica dentro do pior caso, para os modelos rápidos', () => {
+    for (const id of ['E001', 'E003', 'E004', 'E009']) {
+      const m = monteCarlo(id, 500), t = tornado(id);
+      expect(m.invalidos).toBe(0);
+      expect(m.p5).toBeGreaterThanOrEqual(t.faixaSoma[0]);
+      expect(m.p95).toBeLessThanOrEqual(t.faixaSoma[1]);
+      expect(m.p5).toBeLessThan(m.p50);
+      expect(m.p50).toBeLessThan(m.p95);
+    }
+  });
+
+  it('E005: o 0 a 100 publicado fica abaixo do percentil 5 (o modelo é lento, não só "por pouco")', () => {
+    const m = monteCarlo('E005');
+    expect(fato('teste.zero_a_cem').valor).toBeLessThan(m.p5);
+    expect(m.p50).toBeGreaterThan(11.5);
+  }, 120000);
 });
