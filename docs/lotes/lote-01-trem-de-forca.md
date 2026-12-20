@@ -157,3 +157,24 @@ O lote 1 rodou inteiro numa sessão. Commits: 7fd7d8a (pranchas), c2d1002 (lojas
 | 3. 3D aproximado | raciocínio espacial e código de geometria | Opus 5.5 ou Sonnet 5.5 em esforço alto | peça no lugar errado. Conferir na página Moto inteira |
 | 4. Manutenção N1 | ler manuais, citar a fonte certa, não inventar número | Sonnet 5.5 | número sem fonte ou da variante errada. O contrato exige fonte e variante; a revisão humana confere 3 números contra o PDF |
 | Revisão final | juízo e coerência entre os passos | Opus 5.5 | — |
+
+## Revisão do dono e método de modelagem 3D (20/12/2026, aprovado: "Script + juízes (local)")
+
+O dono revisou a ficha da borracha da coroa (p36.6) e pediu mais destaque na moto, medidas na vista e um modelo mais fiel. O teste de métodos está em `docs/lotes/conferencia-p36.6.md`. Daqui em diante, todo lote segue as regras abaixo.
+
+### Ficha e moto inteira (já valem para todas as fichas)
+- **"Ver no lugar"** abre a moto inteira com a peça em destaque (`#MOTO/<id>`): cor própria (ciano), contorno, vizinhas a meia transparência, selo com o nome no canto do palco e brilho ao passar o mouse só na peça principal. Casca clara por padrão, a original como opção.
+- **"Modelo 3D"** mostra a peça sozinha: giro livre, vistas prontas (frente, trás, lado, 3/4), medidas totais com chave (e todas as cotas sob outra chave), lista de medidas, e a comparação com uma foto sobreposta (transparência ou diferença).
+
+### Modelagem 3D de peça principal: script + juízes, tudo local
+1. **Fotos de três ângulos ou mais** (de cima, de lado, de 3/4), de anúncios reais, com proveniência. Renderização de anúncio (imagem gerada) não é fonte: no máximo ilustração.
+2. **Inventário da peça antes de modelar.** Um juiz (subagente de modelo de visão, sem o histórico da modelagem) descreve a peça só pelas fotos: partes e quantas, como se repetem, ligações, furos, ressaltos, perfil de lado, proporções, se é inteiriça ou várias partes (uma entrada por parte), e o que as fotos não permitem saber. O inventário fica no laudo da peça (`docs/lotes/conferencia-<id>.md`).
+3. **Modelagem por script no Blender** (`ref/blender/<peça>.py`), a partir do inventário, em 3D (partes, cavidades, furos, arredondamentos). **Proibido extrudar o contorno de uma foto.** Medidas sem fonte ficam marcadas como estimadas; suposições (face escondida, profundidade de furo) vão na ficha.
+4. **Conferência dupla antes de publicar:**
+   - **Silhueta** (`ref/blender/comparar_foto.py`): IoU contra ao menos uma foto **que não foi usada** para fazer o modelo. Só confere o contorno; nunca decide sozinho.
+   - **Dois juízes às cegas** (subagentes novos, versões com nomes embaralhados, fotos e vistas de `ref/blender/renderizar_vistas.py`), notas de 1 a 5 em 7 critérios (contorno de cima; número e arranjo; perfil de lado; relevos do topo; proporções; acabamento; "parece a peça real") e nota geral. Vale a média; os laudos ficam no repositório.
+   - Uma versão nova só substitui a anterior se a média dos juízes subir. Quando os juízes divergirem na leitura da peça, a divergência vira pendência (buscar foto que resolva).
+5. **Meta por peça principal:** média geral ≥ 3,5, ou a ficha diz por que não chegou (por exemplo, falta foto de baixo).
+6. **Na ficha:** modelo detalhado com origem, nota, conferência (IoU e imagem de diferença, dizendo se a foto é independente) e notas dos juízes com link para o laudo.
+7. **Revisão humana** de ao menos uma ficha completa por lote, antes de dar o lote por pronto.
+8. **Custo de referência:** cada rodada de juiz ≈ 60 mil tokens de subagente; a modelagem e as renderizações rodam no Blender local, sem custo de API. IA geradora de 3D na nuvem (TRELLIS.2, Hunyuan3D) só com autorização do dono, porque envia as fotos para fora e pode cobrar.

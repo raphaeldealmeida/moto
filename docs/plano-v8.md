@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 116.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 117.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -540,6 +540,16 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - crédito mínimo da casca em `CREDITOS.md` e nos metadados do arquivo.
 - [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
 - [ ] F8, lote 1 (piloto) **feito** em 20/12/2026: trem de força, pranchas 8, 16, 18 e 36. Dos 92 itens das pranchas, 8 completaram fichas que já existiam e 84 viraram fichas novas (o catálogo passou de 46 para 130). 5 códigos foram confirmados para a Dominar 200. 11 peças têm loja e foto com hash, 7 peças estão em 3D aproximado (A) e há a primeira página de manutenção (N1), que serve de base para os outros sistemas. O custo foi de 14 min e ≈ US$ 6,70 no preço da API do Opus 5.5 (`docs/lotes/custos.md`). O roteiro revisado (`docs/lotes/lote-01-trem-de-forca.md`) vira o modelo dos lotes seguintes: rodar em sessão nova, buscar pelo Google e usar Sonnet 5.5 nos passos 1, 2 e 4. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm.
+- [x] F8, método de modelagem 3D aprovado pelo dono em 20/12/2026 (“script + juízes, local”). Para cada peça principal:
+  - fotos reais de três ângulos (renderização de anúncio não é fonte);
+  - inventário da peça escrito por um juiz sem contexto, só pelas fotos;
+  - modelagem em 3D por script no Blender, a partir do inventário (proibido extrudar contorno);
+  - conferência por silhueta (IoU contra foto independente) e por dois juízes às cegas, com notas de 1 a 5 em 7 critérios;
+  - meta: média ≥ 3,5, ou o motivo registrado na ficha;
+  - IA geradora de 3D na nuvem só com autorização do dono.
+  - Detalhes em `docs/lotes/lote-01-trem-de-forca.md` (revisão do dono) e no piloto `docs/lotes/conferencia-p36.6.md`. Na borracha da coroa, a v3 modular teve nota 3 do juiz às cegas; a extrusão do contorno, 1,5.
+- [x] Ficha e moto inteira (20/12/2026): “Ver no lugar” abre a peça em destaque (ciano, selo no canto, brilho só nela) e a casca fica clara por padrão. A vista da peça tem giro livre, vistas prontas, medidas com chave e comparação com foto sobreposta.
+- [ ] Borracha da coroa v4: aplicar as correções do juiz 2 e resolver a divergência de topologia entre os juízes, com foto de baixo ou mais nítida.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
