@@ -47,6 +47,15 @@
    "codigos": [
     {
      "codigo": "JL131203",
+     "variante": "Dominar NS200 BR (FI)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolivre.com.br/eixo-roda-traseira-bajaj-dominar-200250-original/up/MLBU3881450111",
+      "local": "anúncio \"Eixo Roda Traseira Bajaj Dominar 200/250 Original\", vendedor Rota B: título e compatibilidade \"Dominar 200/250/NS200/NS400Z\"; código JL131203 na página (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
+    {
+     "codigo": "JL131203",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
@@ -77,9 +86,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131203-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_628719-MLB109277498780_042026-O-eixo-roda-traseira-bajaj-dominar-200250-original.webp",
+     "documento": "https://www.mercadolivre.com.br/eixo-roda-traseira-bajaj-dominar-200250-original/up/MLBU3881450111",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Livre",
+     "vendedor": "Rota B",
+     "data": "2026-12-20",
+     "sha256": "67fdd5d567c6256503038459c9506c92afeeb5673ff559b9efe3a421550e0f58"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/eixo-roda-traseira-bajaj-dominar-200250-original/up/MLBU3881450111",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Eixo Roda Traseira Bajaj Dominar 200/250 Original (Rota B)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -210,7 +239,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -256,7 +287,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -314,6 +347,15 @@
    "codigos": [
     {
      "codigo": "JL131232",
+     "variante": "Dominar NS200 BR (FI)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolivre.com.br/coxim-bucha-coroa-roda-traseira-bajaj-dominar-160-200/up/MLBU4616408769",
+      "local": "anúncio \"Coxim Bucha Coroa Roda Traseira Bajaj Dominar 160 200\", vendedor Aston Imports: título com Dominar 200; \"Número de peça\" e \"Código OEM\" JL131232 (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
+    {
+     "codigo": "JL131232",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
@@ -344,9 +386,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131232-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_754964-MLB114434478556_082026-O-coxim-bucha-coroa-roda-traseira-bajaj-dominar-160-200.webp",
+     "documento": "https://www.mercadolivre.com.br/coxim-bucha-coroa-roda-traseira-bajaj-dominar-160-200/up/MLBU4616408769",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "f1e2b9bcf280895fb6aebae9a6d319168a97ced2e40b40d41bca4f3ae4fb97d0"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/coxim-bucha-coroa-roda-traseira-bajaj-dominar-160-200/up/MLBU4616408769",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Coxim Bucha Coroa Roda Traseira Bajaj Dominar 160 200 (Aston Imports)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -394,7 +456,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -789,7 +853,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {

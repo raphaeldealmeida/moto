@@ -55,7 +55,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -110,7 +112,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: anúncio ML AR \"Canasta Embrague Completa Bajaj Rouser Ns 200\" sem JU551404/DT551400 na página; buscar de novo"
+   ],
    "principal": true
   },
   {
@@ -152,9 +156,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JU0002-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_603758-MCO118683680506_102026-O-disco-de-clutch-pulsar-ns-200-bajaj-original-36ju0002.webp",
+     "documento": "https://www.mercadolibre.com.co/disco-de-clutch-pulsar-ns-200-bajaj-original-36ju0002/up/MCOU2420412634",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": "SPEEDSHOPMEDELLIN",
+     "data": "2026-12-20",
+     "sha256": "63d85d62a9ded7b80e30d90b3bc7a8d10b5c823d01041186abfa50bd7101085c"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/disco-de-clutch-pulsar-ns-200-bajaj-original-36ju0002/up/MCOU2420412634",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Disco De Clutch Pulsar Ns 200 Bajaj Original 36ju0002 (SPEEDSHOPMEDELLIN)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -198,9 +222,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG551027-mlar-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_816435-MLA53619397654_022023-O.webp",
+     "documento": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": "Fas Motos",
+     "data": "2026-12-20",
+     "sha256": "28766fa45d306d3a94889e849b6557f1ac511237972410ba5220b4e9d8f712e5"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
+     "loja": "Mercado Libre",
+     "pais": "AR",
+     "titulo": "Eje Primario De Caja Bajaj Rouser Ns 200 Original Fas Motos (Fas Motos)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -248,7 +292,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -258,6 +304,15 @@
    "funcao": "Puxa a corrente. Força na corrente = torque do eixo de saída ÷ raio primitivo do pinhão.",
    "noGrafo": true,
    "codigos": [
+    {
+     "codigo": "DV101048",
+     "variante": "Dominar NS200 BR (FI)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolivre.com.br/pinhao-de-saida-bajaj-dominar-200-ns-200/up/MLBU3828400741",
+      "local": "anúncio \"Pinhão De Saída Bajaj Dominar 200 / Ns 200\": título com Dominar 200; \"Número de peça\" e \"Código OEM\" DV101048 (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
     {
      "codigo": "DV101048",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
@@ -290,9 +345,48 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/DV101048-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_680007-MLB110939808628_052026-O-pinhao-de-saida-bajaj-dominar-200--ns-200.webp",
+     "documento": "https://www.mercadolivre.com.br/pinhao-de-saida-bajaj-dominar-200-ns-200/up/MLBU3828400741",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "773eca6fbaa2c71f624357cd119394c966a53006668d85a0ff143652e2e21c62"
+    },
+    {
+     "arquivo": "catalogo/fotos/DV101048-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/09/12/10_13_13_901_22d79a10097c45980921cf16d7bb9afb.png?v=1789218793",
+     "documento": "https://www.pecasrota.com.br/produto/pinhao-de-saida-bajaj-dominar-200-original-359",
+     "local": "foto principal do anúncio",
+     "loja": "Rota Peças",
+     "vendedor": "Rota Peças",
+     "data": "2026-12-20",
+     "sha256": "418ae1714d4186849f2ae5bbc9a37451afb1bbf0522353c6e234af7771b8f01d"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/pinhao-de-saida-bajaj-dominar-200-ns-200/up/MLBU3828400741",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Pinhão De Saída Bajaj Dominar 200 / Ns 200",
+     "data": "2026-12-20",
+     "verificado": true
+    },
+    {
+     "url": "https://www.pecasrota.com.br/produto/pinhao-de-saida-bajaj-dominar-200-original-359",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Pinhão de Saída Bajaj Dominar 200 Original (R$ 73,00)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -336,9 +430,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0009-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_717963-MCO113641611024_072026-O-kit-de-arrastre-original-pulsar-ns200-bajaj-36jl0009.webp",
+     "documento": "https://www.mercadolibre.com.co/kit-de-arrastre-original-pulsar-ns200-bajaj-36jl0009/up/MCOU4394528432",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": "FULLROAD",
+     "data": "2026-12-20",
+     "sha256": "4420f1c8c5cf85086bb411fe80bfeb49c31b74efc02b329ebf8f900998b43aef"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/kit-de-arrastre-original-pulsar-ns200-bajaj-36jl0009/up/MCOU4394528432",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Kit De Arrastre Original Pulsar Ns200 Bajaj 36jl0009 (FULLROAD)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -561,7 +675,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -699,7 +815,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -745,7 +863,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -791,7 +911,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1021,7 +1143,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1113,7 +1237,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1205,7 +1331,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1297,7 +1425,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1343,7 +1473,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1435,7 +1567,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1738,7 +1872,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1922,7 +2058,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -1968,7 +2106,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   ],
    "principal": true
   },
   {
@@ -2897,7 +3037,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "loja: anúncio ML MX do platô DT551402 não abriu (página genérica do Mercado Libre); buscar de novo"
+   ],
    "principal": true
   },
   {
@@ -2907,6 +3049,15 @@
    "funcao": "Discos lisos de aço, acoplados ao cubo, intercalados com os de fricção.",
    "noGrafo": false,
    "codigos": [
+    {
+     "codigo": "DT551408",
+     "variante": "Dominar NS200 BR (FI)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.powermoto.com.br/produto/placa-de-acionamento-da-embreagem-bajaj-pulsar-ns-200-dt551408/",
+      "local": "anúncio \"Placa de Acionamento da Embreagem Bajaj Dominar 200 (DT551408)\", vendedor Power Moto: título \"Bajaj Dominar 200 (DT551408)\"; etiqueta da foto: DT551408, clutch plate (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
     {
      "codigo": "JG551447",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
@@ -2948,9 +3099,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT551408-powermoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://www.powermoto.com.br/wp-content/uploads/2024/03/dnqnp724884-mla72208901555102023-o.webp",
+     "documento": "https://www.powermoto.com.br/produto/placa-de-acionamento-da-embreagem-bajaj-pulsar-ns-200-dt551408/",
+     "local": "foto principal do anúncio",
+     "loja": "Power Moto",
+     "vendedor": "Power Moto",
+     "data": "2026-12-20",
+     "sha256": "a1687239bf0e7178a372cb91fab57722e4f1573d9e116672b5cbc791fbd4b193"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.powermoto.com.br/produto/placa-de-acionamento-da-embreagem-bajaj-pulsar-ns-200-dt551408/",
+     "loja": "Power Moto",
+     "pais": "BR",
+     "titulo": "Placa de Acionamento da Embreagem Bajaj Dominar 200 (DT551408)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -3003,9 +3174,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT551401-powermoto-1.png",
+     "tipo": "anuncio",
+     "url": "https://www.powermoto.com.br/wp-content/uploads/2023/07/image-removebg-preview-2024-07-10t124923336.png",
+     "documento": "https://www.powermoto.com.br/produto/embreagem-central-bajaj-dt551401/",
+     "local": "foto principal do anúncio",
+     "loja": "Power Moto",
+     "vendedor": "Power Moto",
+     "data": "2026-12-20",
+     "sha256": "84a9ebaac6280c78c72397a750dfe941d9b855c175a295784f427870ffdce5dd"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.powermoto.com.br/produto/embreagem-central-bajaj-dt551401/",
+     "loja": "Power Moto",
+     "pais": "BR",
+     "titulo": "Embreagem Central Bajaj (DT551401)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -3049,9 +3240,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU551406-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_781986-MCO111119315310_052026-O-porta-disco-pulsar-200-ns-bajaj-original-ju551406.webp",
+     "documento": "https://www.mercadolibre.com.co/porta-disco-pulsar-200-ns-bajaj-original-ju551406/up/MCOU2509727620",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": "SPEEDSHOPMEDELLIN",
+     "data": "2026-12-20",
+     "sha256": "3ef6233ee85cda43d5ee3edc3c818c73c1fb1a281c8d6d6c3311e48108981e2f"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/porta-disco-pulsar-200-ns-bajaj-original-ju551406/up/MCOU2509727620",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Porta Disco Pulsar 200 Ns Bajaj Original Ju551406 (SPEEDSHOPMEDELLIN)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -3063,6 +3274,15 @@
    "funcao": "Comprime o pacote de discos; 4 molas.",
    "noGrafo": false,
    "codigos": [
+    {
+     "codigo": "DT551403",
+     "variante": "Dominar NS200 BR (FI)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolivre.com.br/mola-pressao-disco-embreagem-bajaj-ns200-original-novo/up/MLBU4286590158",
+      "local": "anúncio \"Mola Pressão Disco Embreagem Bajaj Ns200 Original Novo\", vendedor dbrtech: compatibilidade \"Bajaj Pulsar NS200 2020 a 2026\"; código DT551403 na página e na etiqueta da foto (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
     {
      "codigo": "JU551402",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
@@ -3104,9 +3324,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT551403-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_958513-MLB114381147159_072026-O-mola-pressao-disco-embreagem-bajaj-ns200-original-novo.webp",
+     "documento": "https://www.mercadolivre.com.br/mola-pressao-disco-embreagem-bajaj-ns200-original-novo/up/MLBU4286590158",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Livre",
+     "vendedor": "dbrtech",
+     "data": "2026-12-20",
+     "sha256": "6bbd78fa7dfe4f39a9c98f6feb252442185e39eb2f67cb3dd8516f0b7fb3aec8"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/mola-pressao-disco-embreagem-bajaj-ns200-original-novo/up/MLBU4286590158",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Mola Pressão Disco Embreagem Bajaj Ns200 Original Novo (dbrtech)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true
@@ -3288,9 +3528,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG551423-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_943098-MLM86416862586_062025-O-bajaj-balero-clutch-jg551423-pulsar-rs200-ns200-original.webp",
+     "documento": "https://articulo.mercadolibre.com.mx/MLM-3783297808-bajaj-balero-clutch-jg551423-pulsar-rs200-ns200-original-_JM",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "261efd84c091d65b9a122eb39833c5c46e2c0b9a590ce7d3433bf3ea8f71a8eb"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://articulo.mercadolibre.com.mx/MLM-3783297808-bajaj-balero-clutch-jg551423-pulsar-rs200-ns200-original-_JM",
+     "loja": "Mercado Libre",
+     "pais": "MX",
+     "titulo": "Bajaj Balero Clutch Jg551423 Pulsar Rs200 Ns200 Original",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": true

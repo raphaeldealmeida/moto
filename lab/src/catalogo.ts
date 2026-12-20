@@ -16,7 +16,8 @@ export interface Compra { url: string; loja: string; pais: string; titulo: strin
 export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string }
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;
-  codigos: Codigo[]; catalogo: { prancha: number | null; item: number | null; quantidade: number | null } | null;
+  codigos: Codigo[]; catalogo: { prancha: number | null; item: number | string | null; quantidade: number | null } | null;
+  principal?: boolean;
   modelo3d: Modelo3d; fotos: Foto[]; compra: Compra[]; trocaObrigatoria: boolean | null; pendencias: string[];
 }
 interface ArquivoCatalogo { sistema: string; pecas: Ficha[] }
