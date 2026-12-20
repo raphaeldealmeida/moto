@@ -6,7 +6,7 @@ Página: aba **E011** do laboratório. O modelo é [`ref/modelos/moto3d.py`](../
 - direção revoluta;
 - garfo telescópico prismático, com mola e amortecedor;
 - balança revoluta;
-- monoshock com a geometria de fixação (montagem direta, ponto da mola medido na foto do manual);
+- monoshock com a geometria de fixação (montagem direta, confirmada na prancha 28 do catálogo; ponto da mola medido na foto do manual; olhal de baixo a ~12 cm do pivô pelo desenho, com o conflito de plausibilidade registrado na E010);
 - contato pneu-solo como força do modelo de pneu.
 
 **Modelo (não linear, 3D).** A cadeia de corpos é:

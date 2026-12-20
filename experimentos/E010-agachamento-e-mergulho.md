@@ -52,31 +52,32 @@ Página: aba **E010** do laboratório. O modelo é [`ref/modelos/arfagem.py`](..
 ## Sensibilidade e Monte Carlo (página Sensibilidade)
 
 - **Saída medida:** o agachamento traseiro 1,2 s depois de soltar a embreagem.
-- **Base:** −9,2 mm, ou seja, a traseira sobe (−9,4 mm antes do monoshock com geometria).
-- **Faixa RSS:** de −23,1 a +9,4 mm.
-- **Monte Carlo pela fonte, intervalo de 90 %:** de −19,9 a +8,4 mm, mediana −5,9 mm (com o monoshock; antes, −19,9 a +8,5 mm, mediana −3,9 mm). Desde 20/12/2026, com a coroa conferida na moto (40 dentes), ela não é mais sorteada; antes, de −18,8 a +9,1 mm.
+- **Base:** −9,6 mm, ou seja, a traseira sobe (−9,4 mm antes do monoshock com geometria).
+- **Faixa RSS:** de −23,8 a +10,1 mm.
+- **Monte Carlo pela fonte, intervalo de 90 %:** de −20,4 a +8,4 mm, mediana −6,1 mm (com o monoshock; antes, −19,9 a +8,5 mm, mediana −3,9 mm). Desde 20/12/2026, com a coroa conferida na moto (40 dentes), ela não é mais sorteada; antes, de −18,8 a +9,1 mm.
 
 O sinal **não está garantido**. O fato que mais pesa é a altura do pinhão (`trans.angulo_balanca`, estimado), que move o resultado de −21 a +8 mm. Depois vêm a mola traseira e a altura do pivô. A pergunta 1 só fecha com o pinhão localizado de verdade.
 
 ## Atualização (20/12/2026): monoshock com a geometria de montagem
 
-- **Montagem:** a suspensão traseira deixou de ser uma mola linear no ângulo da balança. Agora é o **monoshock de montagem direta, sem link**: a Autocar India fala em "linkage-free monoshocks", e a lista de peças só tem o "Shock Absorber Set".
+- **Montagem direta, sem link: confirmada no catálogo oficial.** A prancha 28 do catálogo de peças ("Swing Arm / Rear Shock Absorber", `manuais/img/pecas/p28-balanca-amortecedor.jpg`) mostra o amortecedor (JL 1220 06) preso por dois parafusos M10 × 55, direto num suporte da balança. Não há link, balancim nem biela na lista.
 - **Geometria:**
   - o amortecedor passa pelo ponto da mola vermelha que aparece na foto lateral do manual BR (marca `mola-traseira`, retroprojetada no plano do meio);
-  - o olhal de baixo fica na balança a b do pivô, uma suposição de 0,12 a 0,32 m, porque a chapa do quadro o esconde na foto.
+  - o olhal de baixo fica na balança a b do pivô: **~0,12 m**, medido na proporção do desenho em perspectiva da prancha 28 (faixa de 0,08 a 0,25 m).
 - **Calibração:** a mola é ajustada para a taxa de roda na posição parada continuar a mesma (22 N/mm). **Só a progressividade vem da geometria.**
 - **O que a geometria dá:**
 
-  | b (olhal de baixo) | Taxa de roda, do estendido ao comprimido | Curso do amortecedor |
-  |---|---|---|
-  | 0,12 m | **amolece** 27 % | 26 mm |
-  | 0,17 m | quase linear | 38 mm |
-  | 0,22 m (base) | **endurece** 14 % | 45 mm (para 120 mm na roda), mola de ~160 N/mm |
-  | 0,32 m | endurece 9 % | 50 mm |
+  | b (olhal de baixo) | Taxa de roda, do estendido ao comprimido | Curso do amortecedor | Mola |
+  |---|---|---|---|
+  | **0,12 m (base, prancha 28)** | **amolece 28 %** | **26 mm** | **~460 N/mm** |
+  | 0,17 m | quase linear | 38 mm | ~225 N/mm |
+  | 0,22 m | endurece 14 % | 45 mm | ~160 N/mm |
+  | 0,27 m | endurece 17 % | 48 mm | ~140 N/mm |
 
-- **Efeito nos resultados:** pequeno. Na largada a traseira sobe 9,2 mm em vez de 9,4 mm.
-- **Curso traseiro:** as fontes divergem, 120 mm no blog da Bajaj e 90 mm na Motorrad & Reisen. A faixa do fato passou a ir de 90 a 130 mm.
-- **O que fecharia b:** uma foto da balança sem a carenagem lateral (anúncio de balança ou de amortecedor no Mercado Livre ou no eBay), ou o catálogo de peças, prancha 28.
+- **Conflito (em aberto):** com a medida do desenho, o curso do amortecedor e a mola ficam fora do comum para uma moto dessa classe, onde o típico é 40 a 60 mm de curso e 100 a 200 N/mm. Valores comuns pedem b ≥ ~0,2 m, e aí a suspensão endurece em vez de amolecer. Ou a perspectiva do desenho engana, ou o eixo do amortecedor não passa onde a foto sugere. O que fecharia a dúvida: o curso do amortecedor (a nota de treinamento e os manuais locais não trazem) ou uma foto lateral da balança sem carenagem.
+- **Efeito nos resultados:** pequeno. Na largada, a traseira sobe 9,6 mm (antes 9,4 mm com mola linear).
+- **Curso traseiro:** 120 mm no manual de serviço da carburada, na nota de treinamento 200NS e no blog da Bajaj. Os 90 mm da Motorrad & Reisen ficaram como discordância isolada, e a faixa voltou a 110–130 mm.
+- **Correção:** os "301,6 ∼ 302,1 mm" que eu tinha citado como possível comprimento do amortecedor são o comprimento de 20 pinos da corrente, na tabela de desgaste do manual de serviço FI ABS.
 
 ## Limites
 

@@ -2244,7 +2244,7 @@
       "valor": 0.12,
       "unidade": "m",
       "faixa": [
-        0.09,
+        0.11,
         0.13
       ],
       "status": "oficial",
@@ -2255,7 +2255,7 @@
         "local": "General Specifications, Rear Suspension: Wheel Travel 120 mm"
       },
       "variante": "carburada",
-      "nota": "20/12/2026: fontes em conflito — 120 mm no blog da Bajaj (bajajauto.com/en-lk/blogs/pulsar-ns200-specifications-explained) e 90 mm na Motorrad & Reisen (modelo 2020); a faixa passou a cobrir as duas."
+      "nota": "20/12/2026: 120 mm no manual de serviço da carburada (bajaj_pulsar_200_nsServiceManual.pdf, ficha técnica, \"Wheel Travel 120 mm\"), na nota de treinamento 200NS (\"120mm wheel travel, Mono suspension with Nitrox\") e no blog da Bajaj. A Motorrad & Reisen (modelo 2020) diz 90 mm; ficou como discordância isolada, fora da faixa."
     },
     {
       "id": "balanca.comprimento",
@@ -2372,21 +2372,21 @@
     {
       "id": "monoshock.dist_pivo",
       "nome": "Olhal de baixo do monoshock: distância do pivô ao longo da balança",
-      "valor": 0.22,
+      "valor": 0.12,
       "unidade": "m",
       "faixa": [
-        0.12,
-        0.32
+        0.08,
+        0.25
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Montagem direta (sem link); o olhal de baixo fica escondido pela chapa do quadro na foto do manual. Faixa: de logo atrás do pivô até perto da metade da balança"
+        "documento": "Catálogo de peças Pulsar 200 NS/AS BS IV (manuais/bajaj-pulsar-ns200-parts-manual.pdf), prancha 28 \"Swing Arm / Rear Shock Absorber\" (manuais/img/pecas/p28-balanca-amortecedor.jpg)",
+        "local": "vista explodida: o olhal de baixo do amortecedor (item 1) prende num suporte em cima da balança, logo atrás do pivô; ~12 cm medidos na proporção do desenho (pivô → eixo = 0,553 m), em perspectiva"
       },
       "variante": "NS200",
-      "nota": "É o fato que decide se a suspensão traseira é progressiva (b ≥ ~0,2 m) ou regressiva (b ~0,12 m). Montagem direta, sem link: Autocar India (comparativo 200NS × 200 Duke, \"linkage-free monoshocks\") e a lista de peças da BikeDekho (só \"Shock Absorber Set\")."
+      "nota": "Até 20/12/2026 era suposição (0,22 m, faixa 0,12–0,32). É o fato que decide se a suspensão traseira endurece ou amolece ao comprimir: perto de 0,12 m ela amolece; acima de ~0,17 m, endurece. Medida num desenho em perspectiva: faixa larga. Conflito de plausibilidade: com 0,12 m, o amortecedor teria só 26 mm de curso para os 120 mm da roda e mola de ~460 N/mm, fora do comum (40–60 mm e 100–200 N/mm); valores comuns pedem b ≥ ~0,2 m. Por isso a faixa vai até 0,25 m."
     },
     {
       "id": "monoshock.altura_balanca",
@@ -2401,8 +2401,8 @@
       "confianca": "baixa",
       "metodo": "suposicao",
       "fonte": {
-        "documento": null,
-        "local": "Suporte soldado em cima da balança retangular; de rente ao tubo até 6 cm acima"
+        "documento": "Catálogo de peças Pulsar 200 NS/AS BS IV (manuais/bajaj-pulsar-ns200-parts-manual.pdf), prancha 28 \"Swing Arm / Rear Shock Absorber\" (manuais/img/pecas/p28-balanca-amortecedor.jpg)",
+        "local": "o suporte do olhal fica em cima da travessa da balança; altura não cotada (0 a 6 cm)"
       },
       "variante": "NS200"
     },
@@ -2419,11 +2419,11 @@
       "confianca": "baixa",
       "metodo": "documento",
       "fonte": {
-        "documento": "anúncios de reposição (made-in-china: \"Total Length: 290mm-300mm\"; outro anúncio: 338 mm) e um trecho do manual de serviço (\"Standard: 301.6 ∼ 302.1 mm\", sem rótulo)",
+        "documento": "anúncios de reposição: made-in-china (\"Total Length: 290mm-300mm\") e outro anúncio com 338 mm",
         "local": "https://oumurs.en.made-in-china.com/product/ljFxPmbybLWE/China-Motorcycle-Part-Rear-Monoshock-Shock-Absorber-for-Pulsar200-Ns.html"
       },
       "variante": "Pulsar NS200 (peça de reposição)",
-      "nota": "Pesa pouco: com o ponto da foto fixo, o comprimento só muda onde fica o olhal de cima."
+      "nota": "Pesa pouco: com o ponto da foto fixo, o comprimento só muda onde fica o olhal de cima. Correção de 20/12/2026: os \"301,6 ∼ 302,1 mm\" que pareciam o comprimento do amortecedor são o comprimento de 20 pinos da corrente (tabela de desgaste do manual de serviço FI ABS, \"19 eslabones\"), e deixaram de ser citados aqui."
     },
     {
       "id": "suspensao.amortecimento",
