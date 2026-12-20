@@ -22,6 +22,7 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },
   F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
+  'F5-FOTO': (el) => { void import('./ui/f5foto').then((m) => m.montarF5Foto(el)); },
 };
 
 const nav = document.querySelector<HTMLElement>('#experimentos')!;
@@ -32,6 +33,7 @@ nav.innerHTML = experimentos
   .join('')
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
+  + '<a href="#F5-FOTO" data-id="F5-FOTO" class="pecas"><strong>F5 · Foto</strong><span>O modelo sobre a foto</span></a>'
   + '<a href="#SENS" data-id="SENS" class="pecas"><strong>Sensibilidade</strong><span>Tornados e validação</span></a>';
 
 function abrir() {
@@ -50,7 +52,7 @@ function abrir() {
     p.innerHTML = `Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`;
     secao.querySelector('h2')?.after(p);
   }
-  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id} · Laboratório NS200`;
+  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id} · Laboratório NS200`;
 }
 
 window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });

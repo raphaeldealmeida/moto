@@ -13,6 +13,8 @@ export const raioCoroa = (passo: number, dentes: number) => passo / (2 * Math.si
 
 export interface RefTrem {
   eixoTraseiro: V3; pinhao: V3; eixoEntrada: V3; virabrequim: V3; cilindro: V3; ladoCorrente: number;
+  /** Pivô da balança: comprimento e ângulo calibrados na foto lateral do manual BR (dados/fotos.json). */
+  pivo: V3;
   rPinhao: number; rCoroa: number; yCorrente: number; manivela: number; biela: number;
   zEntrada: number[]; zSaida: number[]; distCambio: number; distPrimaria: number;
   yPares: number[]; yPrimaria: number;
@@ -39,6 +41,7 @@ export function refTrem(s: Subst = {}): RefTrem {
   const zSaida = [1, 2, 3, 4, 5, 6].map((i) => valor(`trans.marcha${i}_z_saida`, s));
   return {
     eixoTraseiro, pinhao, eixoEntrada, virabrequim, ladoCorrente: lc,
+    pivo: noPlano(eixoTraseiro, valor('balanca.angulo_pivo', s), valor('balanca.comprimento', s)),
     cilindro: [Math.sin(phi), 0, Math.cos(phi)],
     rPinhao: raioCoroa(passo, valor('trans.z_pinhao', s)),
     rCoroa: raioCoroa(passo, valor('trans.z_coroa', s)),
@@ -123,7 +126,7 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
     ],
   });
   g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.13, 0.13, 0.0085)] });
-  const pivo: V3 = soma(O, [0.06, 0, 0.015]);
+  const pivo = r.pivo;
   g.push({
     id: 'quadro.balanca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(esc(soma(A, pivo), 0.5), [0, 0, 0.06]),
     formas: [1, -1].map((sy) => ({ tipo: 'caixa', centro: comY(esc(soma(A, pivo), 0.5), sy * 0.12), ex: unit(sub(pivo, A)), dims: [norma(sub(pivo, A)) + 0.05, 0.03, 0.06] }) as Forma),

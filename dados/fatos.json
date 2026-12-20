@@ -1512,21 +1512,21 @@
     {
       "id": "freio.d.lado",
       "nome": "Lado do disco e da pinça dianteiros (+1 = esquerdo, −1 = direito)",
-      "valor": 1,
+      "valor": -1,
       "unidade": "1",
       "faixa": [
         -1,
-        1
+        -1
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "alta",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Desenho do catálogo e fotos do Anexo C não deixam claro; a conferir em foto lateral da moto brasileira"
+        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
+        "local": "Manual do proprietário BR, \"Localização das peças\" (p. 9): vista do lado direito, o disco e a roda fônica ficam na frente dos raios; na foto do lado esquerdo do manual colombiano (om-col) o disco aparece atrás dos raios"
       },
       "variante": "BR 2026",
-      "nota": "Se for o direito, o caminho da mangueira e a ficha mudam de lado; a física não muda."
+      "nota": "Corrigido em 20/12/2026 pela oclusão na foto (a reprojeção sozinha não decide o lado: com câmera ortográfica, disco à esquerda com guinada −13° e disco à direita com +13° dão o mesmo ajuste). Antes: +1 (esquerdo), suposição. Na rodada 1 da reprojeção o lado antigo ainda valia."
     },
     {
       "id": "freio.d.angulo_pinca",
@@ -2143,6 +2143,44 @@
         "local": "General Specifications, Rear Suspension: Wheel Travel 120 mm"
       },
       "variante": "carburada"
+    },
+    {
+      "id": "balanca.comprimento",
+      "nome": "Comprimento da balança (pivô ao eixo traseiro), no plano lateral",
+      "valor": 0.553,
+      "unidade": "m",
+      "faixa": [
+        0.54,
+        0.57
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
+        "local": "Pivô marcado na porca grande da chapa do quadro (u = 497, v = 441 px) e retroprojetado com a câmera ajustada nos pneus e no disco (dados/fotos.json, regra das âncoras)"
+      },
+      "variante": "BR 2026",
+      "nota": "Supõe que a porca é a do pivô. Antes era uma constante de arranjo sem fonte (6 cm à frente do pinhão, 0,705 m), que a foto pôs 15 cm à frente do lugar. Calibrado nesta foto: a balança deixa de ser validada por ela."
+    },
+    {
+      "id": "balanca.angulo_pivo",
+      "nome": "Ângulo da linha eixo traseiro → pivô da balança, acima da horizontal (moto em pé, sem piloto)",
+      "valor": 0.134,
+      "unidade": "rad",
+      "faixa": [
+        0.12,
+        0.15
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
+        "local": "Mesma marcação do comprimento da balança"
+      },
+      "variante": "BR 2026",
+      "nota": "Antes: 0,077 rad, pela constante de arranjo."
     },
     {
       "id": "garfo.rigidez",

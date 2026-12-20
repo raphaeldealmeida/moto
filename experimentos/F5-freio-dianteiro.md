@@ -24,7 +24,7 @@ Cada item corrige um fato marcado "a conferir". Anote e me diga; eu atualizo a b
 
 | Olhe | Anote | Fato que muda |
 |---|---|---|
-| De que lado da roda dianteira fica o disco (sentado na moto) | esquerdo / direito | `freio.d.lado` |
+| ~~De que lado da roda dianteira fica o disco (sentado na moto)~~ | **resolvido pela foto do manual BR: direito** ([F5-reprojecao](F5-reprojecao.md)) | `freio.d.lado` |
 | Na pinça, de que lado ficam os pistões (procure as tampas redondas e o banjo) | de fora / do lado da roda | (geometria da pinça) |
 | A pinça fica atrás do garfo? Um pouco acima ou abaixo do eixo? | posição aproximada, em "horas de relógio" | `freio.d.angulo_pinca` |
 | Quantas janelas tem a roda fônica (o anel com furos perto do cubo) | número | `roda.d.fonica_dentes` |

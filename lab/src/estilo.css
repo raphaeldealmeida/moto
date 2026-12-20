@@ -155,3 +155,17 @@ svg.tornado .peq { fill: var(--suave); font-size: 10px; }
 svg.tornado .peq.ok { fill: var(--ok); font-weight: 600; }
 .peq { color: var(--suave); font-size: 0.85rem; }
 .ok { color: var(--ok); }
+
+/* F5 · Foto */
+.foto-reproj { background: #fff; border: 1px solid var(--linha, #ccc); border-radius: 6px; overflow: hidden; }
+.foto-reproj svg { display: block; width: 100%; height: auto; }
+.controles-foto { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; font-size: 0.9rem; }
+.controles-foto input[type=range] { vertical-align: middle; width: 110px; }
+table.reproj td, table.reproj th { white-space: nowrap; }
+table.reproj td:first-child { white-space: normal; min-width: 9em; }
+table.reproj td:last-child, table.reproj th { white-space: normal; }
+table.reproj tr[data-peca] { cursor: default; }
+table.reproj tr[data-peca]:hover { background: var(--papel); }
+.ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.achados ul { padding-left: 18px; }
+.achados li { margin: 0 0 6px; }

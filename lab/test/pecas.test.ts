@@ -148,11 +148,13 @@ describe('geometria do freio dianteiro, a partir dos fatos', () => {
   });
 
   it('trocar o lado do disco espelha a pinça e o disco, e não mexe no cilindro mestre', () => {
-    const outro = geometriaFreioD({ 'freio.d.lado': -1 });
+    const esq = geometriaFreioD({ 'freio.d.lado': 1 }), dir = geometriaFreioD({ 'freio.d.lado': -1 });
     const y = (gs: Geometria[], id: string) => centro(gs.find((g) => g.id === id)!.formas[0])[1];
-    expect(y(outro, 'freio.d.disco')).toBeCloseTo(-y(geos, 'freio.d.disco'), 12);
-    expect(y(outro, 'freio.d.pinca')).toBeCloseTo(-y(geos, 'freio.d.pinca'), 12);
-    expect(y(outro, 'freio.d.cilindro_mestre')).toBeCloseTo(y(geos, 'freio.d.cilindro_mestre'), 12);
+    expect(y(dir, 'freio.d.disco')).toBeCloseTo(-y(esq, 'freio.d.disco'), 12);
+    expect(y(dir, 'freio.d.pinca')).toBeCloseTo(-y(esq, 'freio.d.pinca'), 12);
+    expect(y(dir, 'freio.d.cilindro_mestre')).toBeCloseTo(y(esq, 'freio.d.cilindro_mestre'), 12);
+    // A base segue a foto do manual BR: disco do lado direito (y negativo).
+    expect(y(geos, 'freio.d.disco')).toBeLessThan(0);
   });
 
   it('os passos dos procedimentos movem peças que têm geometria', () => {

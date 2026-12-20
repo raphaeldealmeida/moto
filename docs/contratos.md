@@ -42,6 +42,15 @@ Cobrado por `problemasDoGrafo` em [`lab/src/pecas/grafo.ts`](../lab/src/pecas/gr
 | Procedimento | fonte citada (manual e página); passos com peças conhecidas; precedência sem ciclo e respeitada pela ordem escrita |
 | Geometria | cada peça do grafo tem geometria na página do seu sistema e vice-versa; engrenagens que se tocam têm raios primitivos somando a distância entre eixos e relação igual à dos dentes oficiais; a geometria é gerada dos fatos (nada de número solto que contradiga um fato: ex., a altura da pastilha sai do disco e do raio efetivo) |
 
+## Marcas em fotos (`dados/fotos.json`), desde a F5
+
+Cobrado por [`lab/test/reprojecao.test.ts`](../lab/test/reprojecao.test.ts). A regra do erro de reprojeção está em [`margens.md`](margens.md).
+
+| Parte | Contrato |
+|---|---|
+| Foto | arquivo no repositório e cópia pública; fonte com manual e página; variante; tamanho em pixels; suposições escritas; lista de âncoras (marcas que ajustam a câmera) |
+| Marca | id; peça do grafo com geometria; tipo `contorno` (pontos da borda de uma forma da peça), `ponto` (um ponto nomeado do modelo) ou `reta` (pontos sobre uma reta nomeada); σ em pixels > 0; método escrito; pontos dentro da foto; suposição, quando houver; `calibra` lista os fatos tirados desta marca, e a peça deixa de ser julgada por esta foto |
+
 ## Papéis que entram depois
 
 Quando a geometria medida entrar, cada papel ganha o seu contrato, cobrado do mesmo jeito (só no que estiver em uso):
