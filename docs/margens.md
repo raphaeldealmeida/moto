@@ -69,6 +69,11 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **E013 · embreagem e E015 · corrente:** só verificação, porque não há dado publicado que o modelo preveja.
     - A E013 confere se a embreagem no limite de desgaste ainda transmite o torque do motor (margem > 1).
     - A E015 confere se a folga de 15 mm medida no cavalete continua positiva em todo o curso da suspensão.
+- **Leva 2 da F7 (escrito antes de rodar, 20/12/2026): tudo só verificação.** Os manuais só trazem limites e condições de teste, nenhum número que um modelo preveja.
+  - **E016 · freio traseiro:** desaceleração em que a roda traseira trava só com o pedal (física da E001 e da E003) e a força no pé que isso pede (cilindro mestre, pinça e alavanca do pedal supostos). Confere se a força fica na faixa que um pé aplica sem esforço extremo (100 a 400 N, literatura de ergonomia de freio).
+  - **E017 · arrefecimento:** temperatura de equilíbrio parado em marcha lenta, a 30 °C de ar, sem a ventoinha. Compara com os limiares publicados: termostato (86 a 90 °C), ventoinha (98 °C) e alerta (115 °C). Responde se a ventoinha liga e se dá conta.
+  - **E018 · lubrificação:** pressão do óleo a 110 °C em marcha lenta, partindo dos 60 a 100 kPa do manual a 50 °C (calibração), com a viscosidade do 20W-50 pela literatura. Compara com o limite suposto do interruptor de pressão baixa.
+  - Expectativa escrita antes: a pressão quente deve cair para menos de um terço da fria, perto do limite do interruptor.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
