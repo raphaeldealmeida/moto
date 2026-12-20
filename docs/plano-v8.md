@@ -442,6 +442,7 @@ Em 20/12/2026 o laboratório tem os dezenove experimentos, três páginas de pe�
 
 | Data | Commit | Entrega |
 | --- | --- | --- |
+| 20/12/2026 | 90ee644 | P10.1: freio traseiro em 3D (página F5 · Freio traseiro): 15 peças L1 com explosão, ligadas à E016 e à moto inteira; arranjo pela figura de mangueiras do ABS do Anexo C (escala pelo disco de 230 mm) e pela foto BR. Só verificação: nada medido. O link "peças em 3D" volta a aparecer nas páginas E010 a E019 |
 | 20/12/2026 | v2.0 (941a2e7) | Versão estável marcada no Git: E001 a E019, F6 e F7 fechadas |
 | 20/12/2026 | 941a2e7 | F7 leva 3 (regra escrita antes, commit 6648b97): E019 consumo na estrada, validação fraca. As três levas da F7 estão feitas |
 | 20/12/2026 | ab08e78 | F7 leva 2 (regras escritas antes, commit 4a8ad10; só verificação): E016 freio traseiro, E017 arrefecimento, E018 pressão do óleo |

@@ -13,4 +13,4 @@ As ferramentas do Claude Docs não estavam na sessão da P10.1 (20/12/2026). Dep
 
 - No parágrafo: "duas páginas de peças em 3D (F5)" passa a "três páginas"; "F5 cobre freio dianteiro, trem de força e direção" passa a "F5 cobre freio dianteiro, trem de força, direção e freio traseiro (P10.1)".
 - Nova linha no topo da tabela de entregas:
-  | 20/12/2026 | (commit da P10.1) | P10.1: freio traseiro em 3D (página F5 · Freio traseiro): 15 peças L1 com explosão, ligadas à E016 e à moto inteira; arranjo pela figura de mangueiras do ABS do Anexo C (escala pelo disco de 230 mm) e pela foto BR. Só verificação: nada medido. O link "peças em 3D" volta a aparecer nas páginas E010 a E019 |
+  | 20/12/2026 | 90ee644 | P10.1: freio traseiro em 3D (página F5 · Freio traseiro): 15 peças L1 com explosão, ligadas à E016 e à moto inteira; arranjo pela figura de mangueiras do ABS do Anexo C (escala pelo disco de 230 mm) e pela foto BR. Só verificação: nada medido. O link "peças em 3D" volta a aparecer nas páginas E010 a E019 |
