@@ -44,7 +44,8 @@ class TestFreioEAbs(unittest.TestCase):
 
 class TestAceleracao(unittest.TestCase):
     def test_cda_calibrado(self):
-        self.assertAlmostEqual(velocidade_maxima(P.entrada_aceleracao())["v"] * 3.6, 125, delta=0.5)
+        # A calibração roda na moto do teste (carburada); na BR a velocidade máxima sai um pouco maior.
+        self.assertAlmostEqual(velocidade_maxima(P.entrada_aceleracao(P.config_teste()))["v"] * 3.6, 125, delta=0.5)
 
 
 if __name__ == "__main__":

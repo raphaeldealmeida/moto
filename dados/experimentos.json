@@ -161,7 +161,10 @@
         "aero.cda",
         "pneu.resistencia_rolamento",
         "teste.velocidade_maxima",
-        "teste.zero_a_cem"
+        "teste.zero_a_cem",
+        "carb.massa_ordem_de_marcha",
+        "carb.torque_max",
+        "carb.final"
       ],
       "calibra": [
         "teste.velocidade_maxima"

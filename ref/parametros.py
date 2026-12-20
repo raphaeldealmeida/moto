@@ -79,6 +79,16 @@ def curva_torque(s=None):
     return [[x, y * escala] for x, y in f["pontos"]]
 
 
+def config_teste(s=None):
+    """Fatos da moto dos testes publicados (Pulsar 200NS carburada): calibração e validação rodam nela (docs/margens.md)."""
+    s = dict(s or {})
+    escala = valor("carb.torque_max", s) / valor("motor.torque_max")
+    s.update({"moto.massa_ordem_de_marcha": valor("carb.massa_ordem_de_marcha", s),
+              "motor.curva_torque": valor("motor.curva_torque", s) * escala,
+              "trans.final": valor("carb.final", s)})
+    return s
+
+
 def entrada_aceleracao(s=None, **opcoes):
     cg = cg_total(s)
     e = dict(

@@ -1,5 +1,5 @@
-import { arrancada, forcaMotor, resistencia, velocidadeMaxima } from '../modelos/aceleracao';
-import { entradaAceleracao, valor } from '../parametros';
+import { arrancada, calibrarCda, forcaMotor, resistencia, velocidadeMaxima } from '../modelos/aceleracao';
+import { configTeste, entradaAceleracao, valor } from '../parametros';
 import { G, adiado, cabecalho, caixa, doFato, h, layout, leituras, num, painel, rpm, tabelaFatos } from './comum';
 import { grafico } from './grafico';
 
@@ -72,11 +72,15 @@ export function montarE005(alvo: HTMLElement) {
     });
     const tPub = valor('teste.zero_a_cem', s);
     const faixa = [9.6, 11.3];
-    const dentro = r.t100 >= faixa[0] && r.t100 <= faixa[1];
+    // Validação na moto do teste (Pulsar 200NS carburada): docs/margens.md, configuração do teste.
+    const eT = entradaAceleracao(configTeste(s), { trocaEm: p.v('troca') ? 'limite' : 'otima', tMax: 40 });
+    const cdaT = calibrarCda(eT, valor('teste.velocidade_maxima', s));
+    const rT = arrancada({ ...eT, cda: cdaT });
+    const dentro = rT.t100 >= faixa[0] && rT.t100 <= faixa[1];
     valida.innerHTML = `<h3>Calibração e validação</h3>
-      <p><strong>Calibração:</strong> o arrasto (CdA = ${num(valor('aero.cda'), 3)} m²) foi ajustado para a velocidade máxima medida de 125 km/h (ZigWheels). Por isso a velocidade máxima do modelo bate por construção e <em>não</em> serve de prova.</p>
-      <p><strong>Validação:</strong> 0 a 100 km/h publicado: ${num(tPub)} s (faixa entre testes de ${num(faixa[0], 1)} a ${num(faixa[1], 1)} s). Modelo: <strong>${num(r.t100)} s</strong>, ${dentro ? 'dentro da faixa' : '<span class="erro">fora da faixa</span>'}.
-      ${dentro ? '' : 'Antes de mexer em parâmetros para fazer bater, o caderno pede um diagnóstico: erro de parâmetro (curva de torque, tempo de troca, largada) ou de modelo (embreagem, piloto)?'}</p>`;
+      <p><strong>Os testes são de outra moto:</strong> o 0 a 100 e a velocidade máxima publicados foram medidos na Pulsar 200NS carburada indiana (${num(valor('carb.massa_ordem_de_marcha', s), 0)} kg, ${num(valor('carb.torque_max', s), 1)} N·m, coroa 39/14). Calibração e validação rodam nela; os gráficos acima são da Dominar BR (${num(valor('moto.massa_ordem_de_marcha', s), 0)} kg, 40/14).</p>
+      <p><strong>Calibração:</strong> o arrasto (CdA = ${num(cdaT, 3)} m²) foi ajustado para a velocidade máxima medida de 125 km/h (ZigWheels). Por isso a velocidade máxima bate por construção e <em>não</em> serve de prova.</p>
+      <p><strong>Validação:</strong> 0 a 100 km/h publicado: ${num(tPub)} s (faixa entre testes de ${num(faixa[0], 1)} a ${num(faixa[1], 1)} s). Modelo na moto do teste: <strong>${num(rT.t100)} s</strong>, ${dentro ? 'dentro da faixa entre testes' : '<span class="erro">fora da faixa entre testes</span>'}. A regra formal (faixa de sensibilidade) está na página <a href="#SENS">Sensibilidade</a>. Dominar BR, com os mesmos fatos: ${num(r.t100)} s.</p>`;
   }
   desenhar();
 }

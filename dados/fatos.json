@@ -668,6 +668,63 @@
       "nota": "Usada para CALIBRAR o arrasto (CdA); por isso não serve para validar."
     },
     {
+      "id": "carb.massa_ordem_de_marcha",
+      "nome": "Massa em ordem de marcha da Pulsar 200NS carburada (moto dos testes)",
+      "valor": 145,
+      "unidade": "kg",
+      "faixa": [
+        144,
+        146
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Especificações (Anexo H do consolidado); também no comparativo de variantes, manuais/NS200-manual-consolidado.md §4: 145 kg"
+      },
+      "variante": "Índia 2012–2020, carburada",
+      "nota": "Só para rodar calibração e validação na moto que foi testada (docs/margens.md, configuração do teste)."
+    },
+    {
+      "id": "carb.torque_max",
+      "nome": "Torque máximo da Pulsar 200NS carburada (moto dos testes)",
+      "valor": 18.3,
+      "unidade": "N·m",
+      "faixa": [
+        18.0,
+        18.3
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Comparativo de variantes, manuais/NS200-manual-consolidado.md §4: 18–18,3 N·m a 8.000 rpm (23–23,5 PS a 9.500 rpm)"
+      },
+      "variante": "Índia 2012–2020, carburada",
+      "nota": "Na configuração do teste, a curva de torque da base é escalada por 18,3 / 18,6. A forma da curva fica a mesma (a carburada tem a potência máxima a 9.500 rpm, e não a 9.750)."
+    },
+    {
+      "id": "carb.final",
+      "nome": "Relação final da Pulsar 200NS carburada (coroa ÷ pinhão)",
+      "valor": 2.786,
+      "unidade": "1",
+      "faixa": [
+        2.786,
+        2.786
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Manual Kawasaki (carburada): 39/14"
+      },
+      "variante": "Índia 2012–2020, carburada",
+      "nota": "A Training Note diz 39/15 (2,6); vale o manual de serviço."
+    },
+    {
       "id": "teste.zero_a_cem",
       "nome": "Tempo de 0 a 100 km/h (teste publicado)",
       "valor": 9.83,
@@ -1052,7 +1109,7 @@
     {
       "id": "aero.cda",
       "nome": "Área frontal × coeficiente de arrasto (moto + piloto)",
-      "valor": 0.579,
+      "valor": 0.565,
       "unidade": "m²",
       "faixa": [
         0.45,
@@ -1063,10 +1120,10 @@
       "metodo": "calculo",
       "fonte": {
         "documento": "teste.velocidade_maxima",
-        "local": "Calibrado (bissecção em ref/calibrar.py e lab/src/modelos/aceleracao.ts) para a velocidade máxima de equilíbrio de 125 km/h, com a curva de torque estimada e moto + piloto de 238 kg"
+        "local": "Calibrado (bissecção, ref/modelos/aceleracao.py e lab/src/modelos/aceleracao.ts) para a velocidade máxima de equilíbrio de 125 km/h (teste.velocidade_maxima), rodando na moto do teste (Pulsar 200NS carburada, 145 kg, 39/14; parametros.config_teste). Caso de referência em dados/casos/e005-aceleracao.json."
       },
       "variante": "BR 2026",
-      "nota": "Herda a incerteza da curva de torque e da variante do teste. O valor exato sai de ref/calibrar.py."
+      "nota": "Herda a incerteza da curva de torque e da variante do teste. O valor exato sai de ref/calibrar.py. Antes era 0,579, calibrado com a massa e a coroa da BR, que não são as da moto testada."
     },
     {
       "id": "dir.caster",

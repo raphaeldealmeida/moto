@@ -73,7 +73,8 @@ def e005():
     out = []
     base = P.entrada_aceleracao()
     vmax_alvo = P.valor("teste.velocidade_maxima")
-    out.append({"tipo": "calibrar", "nome": "CdA para 125 km/h", "entrada": {"e": base, "vAlvo": vmax_alvo}, "saida": {"cda": calibrar_cda(base, vmax_alvo)}})
+    teste = P.entrada_aceleracao(P.config_teste())
+    out.append({"tipo": "calibrar", "nome": "CdA para 125 km/h (moto do teste)", "entrada": {"e": teste, "vAlvo": vmax_alvo}, "saida": {"cda": calibrar_cda(teste, vmax_alvo)}})
     out.append({"tipo": "vmax", "nome": "base", "entrada": {"e": base}, "saida": _limpo(velocidade_maxima(base))})
     for nome, e in (("base", base), ("troca no corte", dict(base, trocaEm="limite")),
                     ("largada 9000 rpm", P.entrada_aceleracao({"piloto.rot_largada": 942.48}))):

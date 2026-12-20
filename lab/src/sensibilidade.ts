@@ -10,7 +10,7 @@ import { arrancada, calibrarCda } from './modelos/aceleracao';
 import { frenagemRoda } from './modelos/roda';
 import { faixaEstavel } from './modelos/whipple';
 import { mergulho } from './modelos/direcao';
-import { ABS_DIDATICO, cgTotal, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaMergulho, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
+import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaMergulho, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
 
 export interface Saida {
   rotulo: string;
@@ -49,10 +49,11 @@ export const SAIDAS: Record<string, Saida> = {
     f: (s) => { const w = (8000 * Math.PI) / 30; return cadeiaTorque(trem(s), 1, interpolar(curvaTorque(s), w), w).forcaPneu; },
   },
   E005: {
-    rotulo: '0 a 100 km/h (com o CdA recalibrado pela velocidade máxima a cada variação)', unidade: 's', casas: 2, valida: 'teste.zero_a_cem', pesada: true,
-    excluir: ['aero.cda'],
+    rotulo: '0 a 100 km/h na moto do teste (carburada, 145 kg), com o CdA recalibrado pela velocidade máxima a cada variação', unidade: 's', casas: 2, valida: 'teste.zero_a_cem', pesada: true,
+    // A massa e a coroa da BR não entram: a validação roda na moto testada (configTeste).
+    excluir: ['aero.cda', 'moto.massa_ordem_de_marcha', 'trans.final'],
     f: (s) => {
-      const e = entradaAceleracao(s, { trocaEm: 'otima', tMax: 40 });
+      const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
       return arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) }).t100;
     },
   },

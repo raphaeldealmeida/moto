@@ -71,8 +71,8 @@ describe('E004 e E005: torque e aceleração', () => {
       expect(c.torqueRoda * c.omegaRoda).toBeCloseTo(18.6 * 837.76 * tr.eficiencia, 6);
     }
   });
-  it('com o CdA calibrado, a velocidade máxima bate com o teste usado na calibração', () => {
-    expect(velocidadeMaxima(P.entradaAceleracao()).v * 3.6).toBeCloseTo(125, 0);
+  it('com o CdA calibrado, a velocidade máxima bate com o teste usado na calibração (na moto do teste)', () => {
+    expect(velocidadeMaxima(P.entradaAceleracao(P.configTeste())).v * 3.6).toBeCloseTo(125, 0);
   });
   it('a arrancada passa pelas marchas em ordem e não passa da velocidade máxima', () => {
     const r = arrancada(P.entradaAceleracao({}, { tMax: 30 }));

@@ -24,7 +24,7 @@
      "pressaoMax": 8120150.157749763,
      "tSubida": 0.25,
      "rho": 1.2,
-     "cda": 0.579,
+     "cda": 0.565,
      "crr": 0.015,
      "v0": 22.22222222222222,
      "abs": {
@@ -46,12 +46,12 @@
     }
    },
    "saida": {
-    "distancia": 31.63210763900138,
-    "tempo": 3.55130000000307,
+    "distancia": 31.64380274646461,
+    "tempo": 3.54190000000305,
     "travou": true,
-    "tempoTravado": 0.0026999999999999993,
-    "desacMedia": 6.257489432659312,
-    "ciclosAbs": 51,
+    "tempoTravado": 0.005500000000000001,
+    "desacMedia": 6.274096451679348,
+    "ciclosAbs": 50,
     "traseiraLevantou": true
    }
   },
@@ -78,7 +78,7 @@
      "pressaoMax": 12992240.25239962,
      "tSubida": 0.25,
      "rho": 1.2,
-     "cda": 0.579,
+     "cda": 0.565,
      "crr": 0.015,
      "v0": 22.22222222222222,
      "abs": {
@@ -100,12 +100,12 @@
     }
    },
    "saida": {
-    "distancia": 31.20701315497551,
-    "tempo": 3.577500000003125,
+    "distancia": 31.28654604662731,
+    "tempo": 3.6080000000031895,
     "travou": true,
-    "tempoTravado": 0.029899999999999875,
-    "desacMedia": 6.211662396143343,
-    "ciclosAbs": 68,
+    "tempoTravado": 0.029599999999999876,
+    "desacMedia": 6.15915250061047,
+    "ciclosAbs": 69,
     "traseiraLevantou": true
    }
   },
@@ -132,7 +132,7 @@
      "pressaoMax": 6496120.12619981,
      "tSubida": 0.25,
      "rho": 1.2,
-     "cda": 0.579,
+     "cda": 0.565,
      "crr": 0.015,
      "v0": 22.22222222222222,
      "abs": {
@@ -154,12 +154,12 @@
     }
    },
    "saida": {
-    "distancia": 60.28860172204025,
-    "tempo": 6.5773999999980095,
+    "distancia": 59.680636303388304,
+    "tempo": 6.526499999998128,
     "travou": false,
     "tempoTravado": 0.0,
-    "desacMedia": 3.378572418011516,
-    "ciclosAbs": 93,
+    "desacMedia": 3.4049218144838114,
+    "ciclosAbs": 92,
     "traseiraLevantou": false
    }
   }

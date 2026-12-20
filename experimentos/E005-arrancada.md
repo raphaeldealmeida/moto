@@ -2,7 +2,7 @@
 
 Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [referência Python](../ref/modelos/aceleracao.py)). Laboratório: aba **E005**.
 
-**Calibração e validação, separadas:** o arrasto (CdA = 0,579 m²) foi **calibrado** pela velocidade máxima medida de 125 km/h (ZigWheels, VBox). O tempo de 0 a 100 km/h (9,83 s; faixa entre testes de 9,6 a 11,3 s) é usado só para **validar**.
+**Calibração e validação, separadas:** o arrasto (CdA = 0,565 m²) foi **calibrado** pela velocidade máxima medida de 125 km/h (ZigWheels, VBox), rodando o modelo na moto do teste (Pulsar 200NS carburada; veja a atualização no fim). O tempo de 0 a 100 km/h (9,83 s; faixa entre testes de 9,6 a 11,3 s) é usado só para **validar**.
 
 ## Suas previsões (antes de abrir a aba)
 
@@ -43,6 +43,13 @@ Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [
 **Atualização (sensibilidade, página Sensibilidade):** com todos os fatos indo às pontas das faixas, um de cada vez, a faixa do modelo vai de 9,88 a 14,25 s. O valor publicado (9,83 s) fica **fora por 0,05 s**: a validação continua falhando pela regra, mas por pouco. Os fatos que mais pesam: massa do piloto, curva de torque e rotação de corte.
 
 **Atualização (Monte Carlo, 20/12/2026):** sorteando todos os fatos juntos (triangulares nas faixas, 300 sorteios), o 0 a 100 fica entre 10,7 e 13,6 s em 90 % dos casos, com mediana de 12,1 s. O valor publicado (9,83 s) fica **abaixo do percentil 5**. A falha "por 0,05 s" da faixa RSS vinha de juntar só as pontas de cada fato; com tudo variando junto, o modelo é **sistematicamente ~2 s mais lento** que os testes. Candidatos: a curva de torque (estimada, sem dinamômetro), a largada (o modelo não patina a embreagem de forma otimizada) e a medição dos testes (velocímetro otimista, ~8 %). Não achei curva de dinamômetro publicada da NS200 atual.
+
+**Atualização (configuração do teste, 20/12/2026):** os dois testes usados (125 km/h da ZigWheels e 9,83 s da Motorbeam) são da **Pulsar 200NS carburada indiana**: 145 kg, 18,3 N·m, coroa 39/14. O modelo calibrava e validava com a Dominar BR (158 kg, 40/14), outra moto. A regra nova (docs/margens.md) roda calibração e validação na moto testada; o piloto continua 80 kg, porque o do teste é desconhecido.
+- CdA recalibrado: 0,579 → **0,565 m²**.
+- 0 a 100 na moto do teste: **11,25 s** (a Dominar BR, com os mesmos fatos: 11,48 s).
+- Faixa de sensibilidade (RSS): 9,57 a 13,67 s → o publicado (9,83 s) **cai dentro: a validação passa pela regra**.
+- Monte Carlo: 90 % entre 10,48 e 13,13 s (mediana 11,71 s). O 9,83 s ainda fica abaixo do percentil 5, mas o intervalo cruza a faixa entre testes (9,6 a 11,3 s), e o teste da Autocar (11,28 s) cai no meio dele.
+- O que mais pesa agora: massa do piloto (10,2 a 12,9 s nas pontas), curva de torque, tempo de troca e inércia do motor (que, em 1ª, equivale a ~63 kg a mais). Todos estimados.
 
 **Fora do modelo:** embreagem patinando com energia do volante, piloto se mexendo, pneu com escorregamento (aqui a tração é um teto), vento.
 

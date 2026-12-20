@@ -62,6 +62,17 @@ export function curvaTorque(s: Subst = {}): [number, number][] {
   return f.pontos!.map(([x, y]) => [x, y * escala]);
 }
 
+/** Fatos da moto dos testes publicados (Pulsar 200NS carburada): calibração e validação rodam nela (docs/margens.md). */
+export function configTeste(s: Subst = {}): Subst {
+  const escala = valor('carb.torque_max', s) / valor('motor.torque_max');
+  return {
+    ...s,
+    'moto.massa_ordem_de_marcha': valor('carb.massa_ordem_de_marcha', s),
+    'motor.curva_torque': valor('motor.curva_torque', s) * escala,
+    'trans.final': valor('carb.final', s),
+  };
+}
+
 export function entradaAceleracao(s: Subst = {}, opcoes: Partial<EntradaAceleracao> = {}): EntradaAceleracao {
   const cg = cgTotal(s);
   return {

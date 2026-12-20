@@ -44,12 +44,11 @@ describe('sensibilidade', () => {
     expect(tornado('E003').validacao!.dentro).toBe(true);
   });
 
-  it('E005: o 0 a 100 publicado fica fora da faixa do modelo, mas por pouco (registro da validação)', () => {
+  it('E005, na moto do teste: o 0 a 100 publicado cai dentro da faixa do modelo (validação passa)', () => {
     const t = tornado('E005');
-    const v = t.validacao!;
-    expect(v.dentro).toBe(false);
-    expect(v.sobrepoe).toBe(true);
-    expect(t.faixaRss[0] - v.valor).toBeLessThan(0.3);
+    expect(t.validacao!.dentro).toBe(true);
+    expect(fatosVariaveis('E005')).not.toContain('moto.massa_ordem_de_marcha');
+    expect(fatosVariaveis('E005')).toContain('carb.massa_ordem_de_marcha');
   }, 60000);
 });
 
@@ -81,7 +80,7 @@ describe('Monte Carlo', () => {
     }
   });
 
-  it('E005: o 0 a 100 publicado fica abaixo do percentil 5 (o modelo é lento, não só "por pouco")', () => {
+  it('E005: mesmo passando pela regra, o 0 a 100 publicado fica abaixo do percentil 5 do Monte Carlo', () => {
     const m = monteCarlo('E005');
     expect(fato('teste.zero_a_cem').valor).toBeLessThan(m.p5);
     expect(m.p50).toBeGreaterThan(11.5);

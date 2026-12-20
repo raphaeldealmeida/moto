@@ -30,9 +30,9 @@ Só o freio dianteiro; a roda tem inércia; o pneu segue a "fórmula mágica" de
    | 150 N | 31,3 m | não |
    | 170 N | 28,1 m | não |
    | 177 N | **27,3 m** | não (perto do pico) |
-   | 180 N | 28,1 m | por 0,7 s, no fim |
+   | 180 N | 28,2 m | por 0,8 s, no fim |
    | 182 N | 36,6 m | sim, por 2,6 s |
-   | 300 N | 44,4 m | sim, por 3,7 s |
+   | 300 N | 44,5 m | sim, por 3,7 s |
 
    Travada, a moto para **~60 % mais longe** que no limite (44 m contra 27 m). A janela é estreita: entre 177 N e 182 N nos dedos a distância vai de 27 a 37 m. O pneu travado fica com μ ≈ 0,67 (o pico é 1,0, em ~15 % de escorregamento).
    - **Correção (20/12/2026):** a versão anterior usava E = 0,97 (valor de livro, sem fonte), que deixava a roda travada com 92 % do pico e dava "só 6 % mais longe". O dado medido de pneus de moto (pico ~1,2, travada 0,7 a 0,9) derrubou isso. A sensibilidade tinha apontado o fator E como o fato que mais mudava esta experiência.
