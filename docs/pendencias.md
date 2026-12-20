@@ -1,0 +1,130 @@
+# Pendências: runbook por código
+
+Regras gerais em `AGENTS.md`. Para executar: "faça a P10.1" (ou `/pendencia P10.1` no Claude Code).
+Os mesmos códigos aparecem no `docs/plano-v8.md` (seção Pendências). Texto completo de cada item: lá. Aqui ficam o escopo executável e o critério de pronto.
+
+Tipos: **dado** (achar valor com fonte), **3D** (peças L1/A com explosão), **página** (UI), **modelo** (física), **decisão** (do dono).
+Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
+
+| Código | Título | Tipo | Status |
+|---|---|---|---|
+| P01 | Pneu de rua medido (E006, E007) | dado | aberta |
+| P02 | Freio dianteiro: alavanca, cilindro mestre, pinça, atrito (E002) | dado | aberta |
+| P03 | Incerteza do 0 a 100 (E005) | dado | aberta |
+| P04 | Altura do pinhão (E010) | dado | aberta |
+| P05 | Monoshock: olhal de baixo e curso | dado | aberta |
+| P06 | Decidir a altura do pinhão (E010 × E015) | decisão | bloqueada por P04 |
+| P07 | Pressão do interruptor de óleo (E018) | dado | aberta |
+| P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta |
+| P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
+| P10.1 | 3D explodido: freio traseiro | 3D | aberta |
+| P10.2 | 3D explodido: arrefecimento | 3D | aberta |
+| P10.3 | 3D explodido: lubrificação | 3D | aberta |
+| P10.4 | 3D explodido: elétrica | 3D | aberta |
+| P10.5 | 3D explodido: injeção | 3D | aberta |
+| P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | aberta |
+| P11.2 | Pergunta E017: vento sem ventoinha | modelo | aberta |
+| P11.3 | Pergunta E019: velocidade mais econômica por marcha | modelo | aberta |
+| P12 | F8.1 em diante: lotes de catálogo por sistema | 3D | aberta |
+| P13 | Medir os olhais do monoshock na casca | 3D | aberta |
+| P14 | Borracha da coroa v9 | 3D | aberta |
+| P15 | Marketplaces: cotas de peças isoladas | dado | aberta |
+| P16 | Consumo: teste com velocidade declarada (E019) | dado | aberta |
+| P17 | Amortecimento da direção (E011) | dado | aberta |
+| P18 | Rigidez e curso do garfo invertido (E009) | dado | aberta |
+| P19 | Cáster e trail do garfo invertido (E008, E009) | dado | aberta |
+| P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | aberta |
+| P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
+
+---
+
+## P10: 3D explodido nos sistemas sem peças em 3D
+
+Contexto comum a P10.1 a P10.5. Hoje a E012 não liga a nenhum 3D, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas.
+
+**Ler antes:** `AGENTS.md` (3D explodido, níveis, fatos); `docs/plano-v8.md` (Geometria, F8); `docs/contratos.md`; o padrão já feito em `lab/src/pecas/freio-d.ts`, `direcao.ts`, `trem-forca.ts`, `grafo.ts`, `todas.ts`; as páginas `lab/src/ui/f5freio.ts` e `f5trem.ts`; `lab/src/ui/moto.ts` (moto inteira); `dados/grafo.json` e `dados/catalogo/`.
+
+**Fazer (por sistema):**
+1. Ache a prancha do catálogo da Bajaj em `manuais/` (`pdftotext`) e as cotas dos fatos existentes. Cota sem fonte vira fato "suposicao" com faixa, nunca medido. Procure foto isolada em marketplace se faltar forma (P15).
+2. Crie a geometria L1 de cada peça em `lab/src/pecas/<sistema>.ts`, no mesmo referencial ISO dos outros arquivos, e registre-a em `todas.ts` e no grafo (`dados/grafo.json`: peças, arestas e `pagina` do sistema).
+3. Garanta a ficha de cada peça em `dados/catalogo/<sistema>.json` (nível 3D `L1`, prancha, código com status "a confirmar" se não houver confirmação para a BR). Se o arquivo do sistema não existir, crie com o contrato de `lab/src/catalogo.ts`.
+4. Ligue o experimento ao 3D: a página do sistema mostra as peças no lugar, com explosão reversível, e o experimento aponta para essa página.
+5. Faça as peças aparecerem na página `#MOTO` (moto inteira), alinhadas à casca.
+
+**Pronto quando:** teste do catálogo e do grafo passam; as peças aparecem na página do sistema, explodem e voltam, e aparecem em `#MOTO` sem erro de console; o experimento ligado abre essa página; a ficha de cada peça diz nível L1 e a fonte das cotas.
+
+**Não fazer:** extrudar contorno de foto; chamar de "medido" uma cota estimada; mexer em física ou nos fatos que o experimento usa, além de acrescentar fatos de geometria.
+
+### P10.1 Freio traseiro
+Experimento ligado: E016. Peças: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37). Reaproveite o padrão do freio dianteiro (`freio-d.ts`, `f5freio.ts`). As cotas que faltam (diâmetros do cilindro mestre e da pinça, alavanca do pedal) são a P08: use a suposição declarada e deixe a P08 aberta.
+
+### P10.2 Arrefecimento
+Experimento: E017. Peças: radiador, ventoinha, termostato (prancha 15). Temperaturas já estão nos fatos (ventoinha liga a 98 °C e desliga a 92 °C; termostato abre a 86 a 90 °C).
+
+### P10.3 Lubrificação
+Experimento: E018. Peças: bomba e filtro de óleo (pranchas 11 e 12).
+
+### P10.4 Elétrica
+Experimento: E012. Peças: estator, regulador/retificador e bateria (pranchas 24 e 56).
+
+### P10.5 Injeção
+Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo de borboleta, injetor e bomba de combustível. O catálogo local é da versão carburada: marque o código como "a confirmar" e procure a injeção em anúncio (P15).
+
+---
+
+## P01 a P08, P15 a P19, P21: pendências de dado
+
+Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
+
+- **P01** E006 e E007: atrito de pico no seco e razão travada/pico, de pneu de rua da NS200 (o estudo atual é de pneus esportivos). São os fatos que mais mudam as duas.
+- **P02** E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
+- **P03** E005: massa do piloto do teste, curva de torque, tempo de troca, inércia do motor (em 1ª ≈ 63 kg). Não há curva de dinamômetro publicada da NS200 atual.
+- **P04** E010: altura do pinhão (`trans.angulo_balanca`). A faixa vai de −23,5 a +9,7 mm e decide se a traseira sobe ou abaixa na largada. Anúncio de pinhão com a tampa ajuda (P15).
+- **P05** Monoshock: com o olhal de baixo a ~12 cm do pivô, o amortecedor só percorreria 26 mm e a mola teria ~460 N/mm. Falta o curso do amortecedor ou foto da balança sem carenagem. O curso traseiro de 120 mm está em 3 fontes Bajaj.
+- **P06** (decisão, bloqueada por P04) E010 × E015: a folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (~7,8°), não nos 3,4° estimados. Apresente a decisão ao dono com os dois cenários; não decida sozinho.
+- **P07** E018: pressão em que o interruptor de óleo fecha. Com o limite suposto de 30 kPa o modelo acende o alerta no quente, o que não ocorre numa moto saudável.
+- **P08** E016: diâmetros do cilindro mestre e da pinça traseira e alavanca do pedal (anúncio de peça ou catálogo).
+- **P15** Procurar em Mercado Livre, eBay, AliExpress, Boodmo e Amazon peças isoladas com cotas ou escala: amortecedor traseiro (comprimento olho a olho e curso), balança (foto lateral), pinhão com a tampa, tubos do garfo invertido de 33 mm. Cada cota vira fato com o link do anúncio e confiança média. Resolve P04, P05 e parte da P10.
+- **P16** E019: um teste de consumo com a velocidade declarada, para a validação deixar de ser fraca (hoje: Autocar India 2012, 41,1 km/l na estrada e 35,9 km/l na cidade).
+- **P17** E011: o wobble depende quase só do amortecimento da direção, que é suposto; a faixa dele leva o limite de 125 a 235 km/h.
+- **P18** E009: rigidez do garfo invertido e curso real (hoje 14 N/mm estimado e 130 mm do garfo convencional).
+- **P19** E008 e E009: cáster e trail da versão com garfo invertido (o manual do proprietário indiano de 2026 não traz).
+- **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
+
+---
+
+## P09 Página N1 de manutenção
+
+**Ler:** plano (Fases e ordem, F7 manutenção), `dados/manutencao/`, `lab/src/manutencao.ts`, `lab/src/ui/manutencao.ts`, `docs/lotes/lote-01-trem-de-forca.md` (modelo de lote).
+**Fazer:** construir a página única de manutenção a partir de `dados/manutencao.json` (já há a primeira N1, do trem de força). Leva M1: 7 sistemas com física. Leva M2: 6 sistemas só de manutenção. Cada item de manutenção cita a fonte (manual de serviço).
+**Pronto quando:** a página lista os sistemas das duas levas, o teste de contrato passa e cada intervalo ou torque tem fonte.
+**Não fazer:** inventar intervalo ou torque.
+
+## P11 Outras perguntas das levas (seção "Outras perguntas" dentro do experimento)
+
+Cada uma é uma seção nova no experimento existente. Siga a validação por dado publicado: procure primeiro um dado que a resposta preveja; sem ele, rotule "só verificação".
+- **P11.1** E004/E014: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio)
+- **P11.2** E017: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; radiador × velocidade do ar é suposição nova)
+- **P11.3** E019: qual a velocidade mais econômica, por marcha? (esforço alto: pede consumo específico variando com carga e rotação, do modelo do ciclo da E014; validação fraca. Veja P16.)
+
+## P12 F8.1 em diante: lotes de catálogo por sistema
+
+**Ler:** `docs/lotes/lote-01-trem-de-forca.md` (roteiro revisado, é o modelo), `docs/lotes/custos.md`, plano (F8).
+**Fazer:** um lote por sessão nova, com 3 a 5 pranchas: fichas, links e fotos com proveniência, página N1 do sistema, 3D A ou L1 das peças principais. Ordem: freio, trem de força, suspensão, elétrica, arrefecimento, depois os outros. O freio dianteiro ficou para depois porque o catálogo local é da carburada.
+**Pronto quando (por lote):** o teste do catálogo passa; as fichas novas têm código com fonte, foto com sha256 e selo de nível; a tabela de cobertura do plano foi atualizada.
+**Regra:** cada lote mexe só em `dados/catalogo/`, nas fotos e no 3D das peças do lote, em ramo próprio, com merge depois do teste de contrato. Fatos, modelos físicos e grafo ficam com a sessão principal.
+
+## P13 Olhais do monoshock na casca
+
+Meça os olhais do amortecedor na casca de terceiros (o amortecedor aparece inteiro, com a mola vermelha) e confira a fidelidade da casca contra a foto do manual BR antes. Resolve o conflito do olhal de baixo (12 cm pelo catálogo contra ~20 cm por plausibilidade) e alimenta P05. **Pronto quando** a cota sai com a incerteza da escala da casca (entre-eixos +1,6 %, raio traseiro +3,8 %) e entra como fato "foto-calibrada".
+
+## P14 Borracha da coroa v9
+
+**Ler:** `docs/lotes/melhorias-p36.6.md` (pedidos, parâmetros do script, como retomar), `docs/lotes/conferencia-p36.6.md`, `ref/blender/borracha_coroa.py`.
+**Fazer:** aplicar os 5 pedidos dos juízes (lingueta mais volumosa e alta; furos 1,5 a 2× com cratera; topo abaulado e cantos de borracha de 2 a 3 mm; linha do molde saliente e paredes verticais; abertura central menos hexagonal). Rodada: segmento sozinho primeiro, versões com nomes embaralhados, 3 juízes, a média decide.
+**Pronto quando:** média dos 3 juízes ≥ 3,5 e acima da v8 (3,5), laudo da rodada em `conferencia-p36.6.md`, modelo simples refeito do contorno novo.
+**Não fazer:** extrudar contorno; usar IA geradora de 3D na nuvem. Fotos que faltam (face de baixo, cima sem inclinação, paquímetro) são do dono.
+
+## P20 F5: lado esquerdo e peças que faltam
+
+A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) não resolveu: pneu traseiro sob o para-lama e corrente sob o protetor. Falta foto melhor para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS). Procure foto em anúncio (P15). **Pronto quando** as peças novas passam pela reprojeção com erro anotado em `lab/src/pecas/reprojecao.ts`.

@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 120.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 149.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -510,42 +510,44 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
 
-- [ ] E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
-- [ ] E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
-- [ ] E005: reduzir a incerteza do que mais pesa no 0 a 100 (massa do piloto do teste, curva de torque, tempo de troca, inércia do motor, que em 1ª equivale a \~63 kg). Não há curva de dinamômetro publicada da NS200 atual. O corte de giro (10.500 rpm) agora é oficial, do manual de serviço FI ABS; o manual do proprietário indiano de 2026 não traz cáster, trail nem curso do garfo.
-- [ ] E010: achar a altura do pinhão (`trans.angulo_balanca`). Ela decide se a traseira sobe ou abaixa na largada: a faixa vai de −23,5 a +9,7 mm, e o anti-agachamento da base é de 130 %.
-- [ ] Monoshock: a montagem direta está confirmada (prancha 28 do catálogo), e o desenho põe o olhal de baixo a \~12 cm do pivô, o que faz a suspensão traseira amolecer 28 % ao comprimir. Mas aí o amortecedor só percorreria 26 mm e a mola teria \~460 N/mm, valores incomuns. Falta o curso do amortecedor ou uma foto da balança sem carenagem. O curso traseiro de 120 mm está em três fontes Bajaj.
-- [ ] E010 × E015: decidir a altura do pinhão. A folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (\~7,8°), não nos 3,4° estimados. Nessa altura, a traseira abaixa na largada em vez de subir. O achado depende do modelo de fio da folga e do pivô medido na foto.
-- [ ] E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
-- [ ] E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
-- [ ] F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
-- [ ] 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas. Modelar em L1, com explosão:
-  - freio traseiro: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37);
-  - arrefecimento: radiador, ventoinha e termostato (prancha 15);
-  - lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
-  - elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
-  - injeção: corpo de borboleta, injetor e bomba de combustível.
-- [ ] F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
-  - E004/E014, motor: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
-  - E017, arrefecimento: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; o radiador × velocidade do ar é suposição nova)
-  - E019, consumo: qual a velocidade mais econômica, por marcha? (esforço alto: pede o consumo específico variando com carga e rotação, tirado do modelo do ciclo da E014; validação fraca)
+Cada pendência tem um código (P01 a P21). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
+
+- [ ] P01 · E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
+- [ ] P02 · E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
+- [ ] P03 · E005: reduzir a incerteza do que mais pesa no 0 a 100 (massa do piloto do teste, curva de torque, tempo de troca, inércia do motor, que em 1ª equivale a \~63 kg). Não há curva de dinamômetro publicada da NS200 atual. O corte de giro (10.500 rpm) agora é oficial, do manual de serviço FI ABS; o manual do proprietário indiano de 2026 não traz cáster, trail nem curso do garfo.
+- [ ] P04 · E010: achar a altura do pinhão (`trans.angulo_balanca`). Ela decide se a traseira sobe ou abaixa na largada: a faixa vai de −23,5 a +9,7 mm, e o anti-agachamento da base é de 130 %.
+- [ ] P05 · Monoshock: a montagem direta está confirmada (prancha 28 do catálogo), e o desenho põe o olhal de baixo a \~12 cm do pivô, o que faz a suspensão traseira amolecer 28 % ao comprimir. Mas aí o amortecedor só percorreria 26 mm e a mola teria \~460 N/mm, valores incomuns. Falta o curso do amortecedor ou uma foto da balança sem carenagem. O curso traseiro de 120 mm está em três fontes Bajaj.
+- [ ] P06 · E010 × E015: decidir a altura do pinhão. A folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (\~7,8°), não nos 3,4° estimados. Nessa altura, a traseira abaixa na largada em vez de subir. O achado depende do modelo de fio da folga e do pivô medido na foto.
+- [ ] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
+- [ ] P08 · E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
+- [ ] P09 · F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
+- [ ] P10 · 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas. Modelar em L1, com explosão:
+  - P10.1 · freio traseiro: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37);
+  - P10.2 · arrefecimento: radiador, ventoinha e termostato (prancha 15);
+  - P10.3 · lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
+  - P10.4 · elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
+  - P10.5 · injeção: corpo de borboleta, injetor e bomba de combustível.
+- [ ] P11 · F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
+  - P11.1 · E004/E014, motor: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
+  - P11.2 · E017, arrefecimento: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; o radiador × velocidade do ar é suposição nova)
+  - P11.3 · E019, consumo: qual a velocidade mais econômica, por marcha? (esforço alto: pede o consumo específico variando com carga e rotação, tirado do modelo do ciclo da E014; validação fraca)
   - Páginas N1 de freio traseiro, lubrificação e alimentação: já estão na leva M1 aprovada.
-- [ ] F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. O lote 1 (trem de força) está feito. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm. Detalhes na seção Fases e ordem.
-- [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
-- [ ] Borracha da coroa v9: lingueta mais volumosa e alta; furos 1,5 a 2 vezes maiores, com cratera; topo abaulado e cantos de borracha (2 a 3 mm); linha do molde saliente a meia altura e paredes verticais; abertura central menos hexagonal. Faltam fotos da face de baixo e de cima sem inclinação, e uma medição com paquímetro. Detalhes em docs/lotes/melhorias-p36.6.md.
-- [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
+- [ ] P12 · F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. O lote 1 (trem de força) está feito. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm. Detalhes na seção Fases e ordem.
+- [ ] P13 · Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
+- [ ] P14 · Borracha da coroa v9: lingueta mais volumosa e alta; furos 1,5 a 2 vezes maiores, com cratera; topo abaulado e cantos de borracha (2 a 3 mm); linha do molde saliente a meia altura e paredes verticais; abertura central menos hexagonal. Faltam fotos da face de baixo e de cima sem inclinação, e uma medição com paquímetro. Detalhes em docs/lotes/melhorias-p36.6.md.
+- [ ] P15 · Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
   - pinhão com a tampa;
   - tubos do garfo invertido de 33 mm.
 
   Cada cota achada entra como fato com o link do anúncio e confiança média. É o que resolve o conflito do monoshock e a altura do pinhão (E010).
-- [ ] F7, alimentação: consumo publicado achado (Autocar India 2012: 41,1 km/l na estrada, 35,9 km/l na cidade) e usado na E019. Falta um teste com a velocidade declarada, para a validação deixar de ser fraca.
-- [ ] E011: o wobble depende quase só do amortecimento da direção, que é suposto. A faixa dele leva o limite de 125 a 235 km/h.
-- [ ] E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional).
-- [ ] E008 e E009: confirmar cáster e trail da versão com garfo invertido.
-- [ ] F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
-- [ ] Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
+- [ ] P16 · F7, alimentação: consumo publicado achado (Autocar India 2012: 41,1 km/l na estrada, 35,9 km/l na cidade) e usado na E019. Falta um teste com a velocidade declarada, para a validação deixar de ser fraca.
+- [ ] P17 · E011: o wobble depende quase só do amortecimento da direção, que é suposto. A faixa dele leva o limite de 125 a 235 km/h.
+- [ ] P18 · E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional).
+- [ ] P19 · E008 e E009: confirmar cáster e trail da versão com garfo invertido.
+- [ ] P20 · F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
+- [ ] P21 · Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
 
 ## Fontes
 
