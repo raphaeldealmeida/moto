@@ -15,7 +15,7 @@ import { malha, v3 } from './tres';
 /** Medidas da casca tiradas pelo script do Blender (ref/blender/casca.py), para a conferência na página. */
 const CASCA = { entreEixos: 1.3853, raioTraseiro: 0.3188, raioDianteiro: 0.2953 };
 
-export function montarMoto(alvo: HTMLElement) {
+export function montarMoto(alvo: HTMLElement, destaque?: string) {
   alvo.append(h('h2', {}, 'A moto inteira em 3D'));
   alvo.append(h('p', { class: 'peq' }, 'Casca translúcida: modelo de terceiros da Pulsar NS200 com painel antigo (nível L0), alinhado pelas rodas e sem logos. Dentro, em cor: as peças paramétricas da F5 (nível L1), geradas a partir dos fatos, e as aproximadas dos lotes do catálogo (nível A: forma artística com medidas aproximadas, cotas na ficha). Clique numa peça colorida para abrir a ficha dela no catálogo.'));
   const palco = h('div', { class: 'palco3d' });
@@ -76,7 +76,7 @@ export function montarMoto(alvo: HTMLElement) {
     });
     cena.add(gltf.scene);
     opacidade();
-    info.textContent = 'Arraste para girar; role para aproximar.';
+    if (!destacada) info.textContent = 'Arraste para girar; role para aproximar.';
   }, undefined, () => { info.textContent = 'Não foi possível carregar a casca.'; });
 
   const k = (n: string) => ctl.querySelector<HTMLInputElement>(`[data-k="${n}"]`)!;
@@ -88,6 +88,29 @@ export function montarMoto(alvo: HTMLElement) {
   k('op').addEventListener('input', opacidade);
   k('ex').addEventListener('input', explodir);
   k('pecas').addEventListener('change', explodir);
+
+  // #MOTO/<id>: a peça pedida em destaque (cor viva, as outras apagadas), a câmera nela e a vista um pouco aberta.
+  const destacada = destaque ? itens.find((i) => i.g.id === destaque) : undefined;
+  if (destacada) {
+    for (const o of itens) {
+      o.obj.traverse((m) => {
+        const mat = (m as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
+        if (!mat) return;
+        if (o === destacada) { mat.emissive = new THREE.Color(0x3a2a00); }
+        else { mat.transparent = true; mat.opacity = 0.15; mat.depthWrite = false; }
+      });
+    }
+    k('op').value = '0.1';
+    k('ex').value = '0.3'; explodir();
+    const c = new THREE.Box3().setFromObject(destacada.obj).getCenter(new THREE.Vector3());
+    const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está
+    orbita.target.copy(c);
+    camera.position.copy(c.clone().add(v3([-0.25, lado * 0.75, 0.3])));
+    const f = ficha(destacada.g.id);
+    info.innerHTML = `Em destaque: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">voltar à ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
+  } else if (destaque) {
+    info.textContent = `A peça "${destaque}" ainda não tem 3D.`;
+  }
 
   const ray = new THREE.Raycaster();
   renderer.domElement.addEventListener('click', (e) => {

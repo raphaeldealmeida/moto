@@ -15,7 +15,7 @@ export const COTAS_LOTE01: Record<string, string> = {
   'p18.10': '4 molas (prancha 18, item 10); comprimento livre 44,6 mm (fato embreagem.mola_livre); diâmetro 14 mm estimado na prancha',
   'p18.14': 'rolamento 6 mm de raio interno e 14 mm externo, estimados na prancha 18 (no centro do platô)',
   'p36.7': 'cubo da coroa: raio 70 mm e largura 30 mm, estimados na prancha 36 (dentro do raio da coroa L1)',
-  'p36.6': 'borrachas do amortecedor: 6 blocos (fato do anúncio "set x6") num anel de raio 50 mm, estimado na prancha 36',
+  'p36.6': 'borrachas do amortecedor: 6 blocos de 26 × 30 × 22 mm presos a um anel fino de raio 40–46 mm, forma tirada da foto do anúncio (Mercado Livre, Aston Imports) e tamanho estimado na prancha 36, dentro do cubo da coroa (raio 70 mm)',
 };
 
 export function geometriaLote01(s: Subst = {}): Geometria[] {
@@ -54,10 +54,13 @@ export function geometriaLote01(s: Subst = {}): Geometria[] {
   const yC = r.yCorrente - lc * 0.03;
   g.push({ id: 'p36.7', cor: '#8c6bb1', explosao: [0, lc * 0.22, 0], rotulo: comY(A, yC),
     formas: [cil(yC, 0.07, 0.03, A), { tipo: 'anel', centro: comY(A, yC + lc * 0.018), eixo: Y, raioExt: 0.07, raioInt: 0.03, espessura: 0.006, furos: 6 }] });
-  g.push({ id: 'p36.6', cor: '#4aa84a', explosao: [0, lc * 0.15, 0], rotulo: comY(A, yC - lc * 0.03),
-    formas: Array.from({ length: 6 }, (_, k) => {
-      const a = (k * Math.PI) / 3;
-      return { tipo: 'caixa', centro: [A[0] + 0.05 * Math.cos(a), yC - lc * 0.03, A[2] + 0.05 * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims: [0.03, 0.024, 0.022] } as Forma;
-    }) });
+  g.push({ id: 'p36.6', cor: '#6b7480', explosao: [0, lc * 0.15, 0], rotulo: comY(A, yC - lc * 0.03),
+    formas: [
+      { tipo: 'anel', centro: comY(A, yC - lc * 0.03), eixo: Y, raioExt: 0.046, raioInt: 0.04, espessura: 0.022, furos: 0 },
+      ...Array.from({ length: 6 }, (_, k) => {
+        const a = (k * Math.PI) / 3;
+        return { tipo: 'caixa', centro: [A[0] + 0.058 * Math.cos(a), yC - lc * 0.03, A[2] + 0.058 * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims: [0.026, 0.022, 0.03] } as Forma;
+      }),
+    ] });
   return g;
 }

@@ -4,6 +4,7 @@ import { COTAS_LOTE01 } from '../pecas/lote01';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 import { manutencoes } from '../manutencao';
+import { geometriaDe } from '../pecas/todas';
 
 const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -44,8 +45,7 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
 function montarFicha(alvo: HTMLElement, id: string) {
   const f = ficha(id);
   if (!f) { alvo.append(h('h2', {}, 'Peça não encontrada'), h('p', {}, `Não há ficha "${esc(id)}". <a href="#CAT">Voltar ao catálogo</a>.`)); return; }
-  const sis = grafo.sistemas.find((s) => s.id === f.sistema);
-  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Catálogo de peças</a>'));
+    alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Catálogo de peças</a>'));
   alvo.append(h('h2', {}, `${esc(f.nome)} ${selo(f)}`));
   alvo.append(h('p', {}, esc(f.funcao)));
   const sec = (titulo: string, html: string) => { const s = h('section', { class: 'ficha-secao' }); s.innerHTML = `<h3>${titulo}</h3>${html}`; alvo.append(s); };
@@ -54,11 +54,18 @@ function montarFicha(alvo: HTMLElement, id: string) {
 
   const onde: string[] = [`Sistema: ${esc(nomeSistema(f.sistema))}`];
   if (f.catalogo?.prancha) onde.push(`Catálogo de peças da Bajaj, prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? `, ${f.catalogo.quantidade} unid.` : ''}`);
-  if (sis?.pagina) onde.push(`<a href="#${sis.pagina}">Ver no lugar, em 3D, com vista explodida</a>`);
-  onde.push('<a href="#MOTO">Ver na moto inteira (casca de terceiros)</a>');
+  const geo = geometriaDe(f.id);
+  if (geo) onde.push(`<a href="#MOTO/${f.id}">Ver no lugar, na moto inteira, com a peça destacada</a>`);
+  if (geo?.pagina) onde.push(`<a href="#${geo.pagina}">Ver na página do sistema, com os procedimentos de desmontagem</a>`);
+  if (!geo) onde.push('<a href="#MOTO">Ver a moto inteira</a> <small>(esta peça ainda não tem 3D)</small>');
   sec('Onde fica', `<p>${onde.join(' · ')}</p>`);
 
-  sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}${f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}${COTAS_LOTE01[f.id] ? `<br><small>Cotas: ${esc(COTAS_LOTE01[f.id])}.</small>` : ''}</p>`);
+  sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : `Ainda sem modelo 3D.${(() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? ` Motivo: ${esc(p.slice(3).trim())}.` : ''; })()}`}${f.modelo3d.nivel && f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}${COTAS_LOTE01[f.id] ? `<br><small>Cotas: ${esc(COTAS_LOTE01[f.id])}.</small>` : ''}</p>`);
+  if (geo) {
+    const palco = h('div', { class: 'palco3d palco-peca' });
+    alvo.lastElementChild!.append(palco, h('p', { class: 'peq' }, 'A peça sozinha: arraste para girar, role para aproximar.'));
+    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g));
+  }
 
   sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · vendedor ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');
 

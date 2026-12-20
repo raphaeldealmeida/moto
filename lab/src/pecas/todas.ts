@@ -1,0 +1,16 @@
+// Todas as geometrias 3D do laboratório (L1 da F5 e A dos lotes), para achar a peça pelo id do catálogo.
+import { geometriaDirecao } from './direcao';
+import { geometriaFreioD, type Geometria } from './freio-d';
+import { geometriaTrem } from './trem-forca';
+import { geometriaLote01 } from './lote01';
+
+/** Página 3D de sistema que desenha cada grupo (as peças A dos lotes só aparecem na moto inteira). */
+export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
+  return [
+    ...geometriaFreioD().map((g) => ({ g, pagina: 'F5' })),
+    ...geometriaDirecao().map((g) => ({ g, pagina: 'F5' })),
+    ...geometriaTrem().map((g) => ({ g, pagina: 'F5-TREM' })),
+    ...geometriaLote01().map((g) => ({ g, pagina: null })),
+  ];
+}
+export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);

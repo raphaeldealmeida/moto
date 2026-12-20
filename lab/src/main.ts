@@ -34,7 +34,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
   'F5-FOTO': (el) => { void import('./ui/f5foto').then((m) => m.montarF5Foto(el)); },
   CAT: (el, arg) => { void import('./ui/catalogo').then((m) => m.montarCatalogo(el, arg)); },
-  MOTO: (el) => { void import('./ui/moto').then((m) => m.montarMoto(el)); },
+  MOTO: (el, arg) => { void import('./ui/moto').then((m) => m.montarMoto(el, arg || undefined)); },
   MAN: (el, arg) => { void import('./ui/manutencao').then((m) => m.montarManutencao(el, arg || undefined)); },
 };
 
