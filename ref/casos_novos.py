@@ -15,6 +15,7 @@ from modelos import moto3d as M3
 from modelos import monoshock as MS
 from modelos import eletrica as EL, embreagem as EM, ciclo as CI, corrente as CO
 from modelos import arrefecimento as AR, lubrificacao as LU
+from modelos import consumo as CS
 from modelos.freio import cadeia_freio as _cadeia, pedal_para_travar
 
 
@@ -298,6 +299,14 @@ def e018():
     return out
 
 
+def e019():
+    out = []
+    for nome, s in (("base (80 km/h)", None), ("90 km/h e 320 g/kWh", {"estrada.velocidade_cruzeiro": 25.0, "motor.bsfc_cruzeiro": 0.320 / 3.6e6})):
+        e = P.entrada_consumo(s)
+        out.append({"tipo": "consumo", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": CS.resumo(e), "curva": CS.curva(e, 10)}})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -316,9 +325,10 @@ def parametros():
         {"tipo": "pedal", "nome": "entradaPedal()", "saida": P.entrada_pedal()},
         {"tipo": "arrefecimento", "nome": "entradaArrefecimento()", "saida": P.entrada_arrefecimento()},
         {"tipo": "oleo", "nome": "entradaOleo()", "saida": P.entrada_oleo()},
+        {"tipo": "consumo", "nome": "entradaConsumo()", "saida": P.entrada_consumo()},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("e012-eletrica.json", e012), ("e013-embreagem.json", e013), ("e014-motor.json", e014), ("e015-corrente.json", e015), ("e016-freio-traseiro.json", e016), ("e017-arrefecimento.json", e017), ("e018-lubrificacao.json", e018), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("e012-eletrica.json", e012), ("e013-embreagem.json", e013), ("e014-motor.json", e014), ("e015-corrente.json", e015), ("e016-freio-traseiro.json", e016), ("e017-arrefecimento.json", e017), ("e018-lubrificacao.json", e018), ("e019-consumo.json", e019), ("parametros.json", parametros)]

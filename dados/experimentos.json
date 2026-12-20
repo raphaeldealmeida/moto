@@ -656,6 +656,55 @@
       ],
       "calibra": [],
       "valida": []
+    },
+    {
+      "id": "E019",
+      "titulo": "Consumo na estrada: quantos km/l e qual a autonomia (validação fraca)",
+      "estado": "ativo",
+      "caderno": "experimentos/E019-consumo-na-estrada.md",
+      "modelos": [
+        "consumo",
+        "aceleracao"
+      ],
+      "fatos": [
+        "const.g",
+        "teste.consumo_estrada",
+        "estrada.velocidade_cruzeiro",
+        "motor.bsfc_cruzeiro",
+        "combustivel.densidade",
+        "moto.tanque",
+        "teste.velocidade_maxima",
+        "trans.eficiencia",
+        "pneu.resistencia_rolamento",
+        "ar.densidade",
+        "carb.massa_ordem_de_marcha",
+        "piloto.massa",
+        "moto.entre_eixos",
+        "moto.fracao_massa_dianteira",
+        "moto.altura_cg",
+        "piloto.altura_cg",
+        "piloto.x_cg",
+        "motor.curva_torque",
+        "carb.torque_max",
+        "carb.final",
+        "trans.primaria",
+        "trans.marcha1",
+        "trans.marcha2",
+        "trans.marcha3",
+        "trans.marcha4",
+        "trans.marcha5",
+        "trans.marcha6",
+        "pneu.t.raio",
+        "pneu.d.raio",
+        "pneu.fator_raio_dinamico",
+        "motor.rot_limite"
+      ],
+      "calibra": [
+        "teste.velocidade_maxima"
+      ],
+      "valida": [
+        "teste.consumo_estrada"
+      ]
     }
   ]
 }

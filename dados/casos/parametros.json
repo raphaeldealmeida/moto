@@ -546,6 +546,22 @@
     "wLenta": 146.6077,
     "pAlerta": 30000.0
    }
+  },
+  {
+   "tipo": "consumo",
+   "nome": "entradaConsumo()",
+   "saida": {
+    "massa": 225.0,
+    "g": 9.80665,
+    "crr": 0.015,
+    "rho": 1.2,
+    "cda": 0.56495331852387,
+    "eta": 0.9,
+    "bsfc": 1.055556e-07,
+    "rhoComb": 745.0,
+    "v": 22.222,
+    "tanque": 0.012
+   }
   }
  ]
 }

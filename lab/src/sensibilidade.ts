@@ -19,7 +19,8 @@ import { resumo as resumoCorrente } from './modelos/corrente';
 import { equilibrioSemVentoinha } from './modelos/arrefecimento';
 import { resumo as resumoOleo } from './modelos/lubrificacao';
 import { pedalParaTravar } from './modelos/freio';
-import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaArrefecimento, entradaCiclo, entradaOleo, entradaPedal, entradaCorrente, entradaEletrica, entradaEmbreagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
+import { resumo as resumoConsumo } from './modelos/consumo';
+import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaArrefecimento, entradaCiclo, entradaConsumo, entradaOleo, entradaPedal, entradaCorrente, entradaEletrica, entradaEmbreagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
 
 export interface Saida {
   rotulo: string;
@@ -135,6 +136,11 @@ export const SAIDAS: Record<string, Saida> = {
     rotulo: 'Pressão do óleo quente (110 °C) em marcha lenta', unidade: 'kPa', casas: 1,
     excluir: ['oleo.pressao_alerta'],
     f: (s) => resumoOleo(entradaOleo(s)).pressaoQuente / 1000,
+  },
+  E019: {
+    rotulo: 'Consumo na estrada, na moto testada (m/m³: 41,1 km/l = 41.100.000)', unidade: 'm/m³', casas: 0, valida: 'teste.consumo_estrada', pesada: true,
+    excluir: ['aero.cda', 'moto.massa_ordem_de_marcha', 'trans.final', 'moto.tanque'],
+    f: (s) => resumoConsumo(entradaConsumo(s)).economia,
   },
   E011: {
     rotulo: 'Crescimento do wobble (guidão) a 130 km/h, de mãos soltas (acima de zero: o guidão balança sozinho)', unidade: '1/s', casas: 2,

@@ -17,6 +17,7 @@ import e015 from '../../dados/casos/e015-corrente.json';
 import e016 from '../../dados/casos/e016-freio-traseiro.json';
 import e017 from '../../dados/casos/e017-arrefecimento.json';
 import e018 from '../../dados/casos/e018-lubrificacao.json';
+import e019 from '../../dados/casos/e019-consumo.json';
 import parametrosCasos from '../../dados/casos/parametros.json';
 import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
 import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
@@ -32,6 +33,7 @@ import * as CI from '../src/modelos/ciclo';
 import * as CO from '../src/modelos/corrente';
 import * as AR from '../src/modelos/arrefecimento';
 import * as LU from '../src/modelos/lubrificacao';
+import * as CS from '../src/modelos/consumo';
 import { cadeiaFreio as cadeiaF, pedalParaTravar } from '../src/modelos/freio';
 import { curva as curvaMono } from '../src/modelos/monoshock';
 import * as P from '../src/parametros';
@@ -94,6 +96,7 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
   pedal: (c) => { const e = c.entrada.e; return pedalParaTravar(cadeiaF(e.cadeia), e.g, e.L, e.x, e.h, e.mu); },
   arrefecimento: (c) => AR.simular(c.entrada.e, 2400, 1, 60),
   oleo: (c) => ({ resumo: LU.resumo(c.entrada.e), curva: LU.curva(c.entrada.e, 10) }),
+  consumo: (c) => ({ resumo: CS.resumo(c.entrada.e), curva: CS.curva(c.entrada.e, 10) }),
   derivadas3d: (c) => M3.derivadas(c.entrada.e, c.entrada.t, c.entrada.y),
   simular3d: (c) => { const r = M3.simular(c.entrada.e); return { serie: r.serie, resumo: r.resumo }; },
   modos3d: (c) => M3.modos(c.entrada.e, c.entrada.v),
@@ -129,6 +132,7 @@ bateria('E015 corrente', e015, (c) => porTipo[c.tipo!](c));
 bateria('E016 freio traseiro', e016, (c) => porTipo[c.tipo!](c));
 bateria('E017 arrefecimento', e017, (c) => porTipo[c.tipo!](c));
 bateria('E018 lubrificação', e018, (c) => porTipo[c.tipo!](c));
+bateria('E019 consumo', e019, (c) => porTipo[c.tipo!](c));
 
 describe('parâmetros montados dos fatos', () => {
   const montar: Record<string, () => unknown> = {
@@ -147,6 +151,7 @@ describe('parâmetros montados dos fatos', () => {
     pedal: () => P.entradaPedal(),
     arrefecimento: () => P.entradaArrefecimento(),
     oleo: () => P.entradaOleo(),
+    consumo: () => P.entradaConsumo(),
   };
   for (const c of lista(parametrosCasos)) it(c.nome, () => confere(montar[c.tipo!](), c.saida, c.nome));
 });

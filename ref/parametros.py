@@ -339,3 +339,14 @@ def entrada_oleo(s=None):
             "nu40": valor("oleo.viscosidade_40c", s), "nu100": valor("oleo.viscosidade_100c", s),
             "tQuente": valor("oleo.temperatura_quente", s), "wLenta": valor("motor.rot_marcha_lenta", s),
             "pAlerta": valor("oleo.pressao_alerta", s)}
+
+
+def entrada_consumo(s=None):
+    """E019: a moto testada (E005), com o CdA recalibrado na velocidade máxima, e o consumo específico de cruzeiro."""
+    from modelos.aceleracao import calibrar_cda
+    st = config_teste(s)
+    ea = entrada_aceleracao(st)
+    return {"massa": ea["massa"], "g": ea["g"], "crr": ea["crr"], "rho": ea["rho"],
+            "cda": calibrar_cda(ea, valor("teste.velocidade_maxima", s)), "eta": valor("trans.eficiencia", s),
+            "bsfc": valor("motor.bsfc_cruzeiro", s), "rhoComb": valor("combustivel.densidade", s),
+            "v": valor("estrada.velocidade_cruzeiro", s), "tanque": valor("moto.tanque", s)}

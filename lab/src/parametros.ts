@@ -16,6 +16,8 @@ import type { EntradaCiclo } from './modelos/ciclo';
 import type { EntradaCorrente } from './modelos/corrente';
 import type { EntradaArrefecimento } from './modelos/arrefecimento';
 import type { EntradaOleo } from './modelos/lubrificacao';
+import type { EntradaConsumo } from './modelos/consumo';
+import { calibrarCda as calibrarCdaConsumo } from './modelos/aceleracao';
 import { esc as esc3, sub as sub3, type EntradaMoto3d, type V3 } from './modelos/moto3d';
 import { cadeiaTorque, interpolar } from './modelos/trem';
 import type { EntradaArfagem } from './modelos/arfagem';
@@ -342,5 +344,15 @@ export function entradaOleo(s: Subst = {}): EntradaOleo {
     pCal: valor('oleo.pressao_50c', s), tCal: 323.15, wCal: (1400 * Math.PI) / 30,
     nu40: valor('oleo.viscosidade_40c', s), nu100: valor('oleo.viscosidade_100c', s),
     tQuente: valor('oleo.temperatura_quente', s), wLenta: valor('motor.rot_marcha_lenta', s), pAlerta: valor('oleo.pressao_alerta', s),
+  };
+}
+
+/** E019: a moto testada (E005), com o CdA recalibrado na velocidade máxima, e o consumo específico de cruzeiro. */
+export function entradaConsumo(s: Subst = {}): EntradaConsumo {
+  const ea = entradaAceleracao(configTeste(s));
+  return {
+    massa: ea.massa, g: ea.g, crr: ea.crr, rho: ea.rho, cda: calibrarCdaConsumo(ea, valor('teste.velocidade_maxima', s)),
+    eta: valor('trans.eficiencia', s), bsfc: valor('motor.bsfc_cruzeiro', s), rhoComb: valor('combustivel.densidade', s),
+    v: valor('estrada.velocidade_cruzeiro', s), tanque: valor('moto.tanque', s),
   };
 }

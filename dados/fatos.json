@@ -3614,6 +3614,99 @@
         "local": "Cenário da pergunta: 110 °C, de 100 a 120 °C"
       },
       "variante": "—"
+    },
+    {
+      "id": "teste.consumo_estrada",
+      "nome": "Consumo medido na estrada (Autocar India)",
+      "valor": 41100000.0,
+      "unidade": "m/m³",
+      "faixa": [
+        41100000.0,
+        41100000.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.autocarindia.com/bike-reviews/bajaj-pulsar-200ns-review-test-ride-316488",
+        "local": "Teste da revista: \"41.1kpl when cruising on the highway\" (cidade: 35,9 km/l)"
+      },
+      "variante": "Índia 2012, carburada",
+      "uso": "validacao",
+      "nota": "41,1 km/l = 4,11 × 10⁷ m/m³. A revista não diz a velocidade nem o método. A BikeDekho (2021, versão não dita) mediu 40,36 km/l na estrada."
+    },
+    {
+      "id": "estrada.velocidade_cruzeiro",
+      "nome": "Velocidade de cruzeiro na estrada (cenário do teste)",
+      "valor": 22.222,
+      "unidade": "m/s",
+      "faixa": [
+        19.444,
+        25.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "O teste da Autocar não diz a velocidade; cruzeiro de estrada típico de 70 a 90 km/h na Índia"
+      },
+      "variante": "—"
+    },
+    {
+      "id": "motor.bsfc_cruzeiro",
+      "nome": "Consumo específico do motor em cruzeiro (carga parcial)",
+      "valor": 1.055556e-07,
+      "unidade": "kg/J",
+      "faixa": [
+        8.88889e-08,
+        1.277778e-07
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 15: em carga parcial, o consumo específico de motores pequenos de ignição por centelha sobe de ~300 para 350 a 450 g/kWh"
+      },
+      "variante": "genérico",
+      "nota": "380 g/kWh (320 a 460 g/kWh); 1 g/kWh = 2,78 × 10⁻¹⁰ kg/J. Correção antes do primeiro commit: o valor tinha entrado como 3,8 × 10⁻⁷ kg/J, um erro de conversão de unidade."
+    },
+    {
+      "id": "combustivel.densidade",
+      "nome": "Densidade da gasolina",
+      "valor": 745.0,
+      "unidade": "kg/m³",
+      "faixa": [
+        735.0,
+        755.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "especificação de gasolina automotiva (Índia, sem etanol)",
+        "local": "0,735 a 0,755 kg/L a 15 °C"
+      },
+      "variante": "teste indiano"
+    },
+    {
+      "id": "moto.tanque",
+      "nome": "Capacidade do tanque",
+      "valor": 0.012,
+      "unidade": "m³",
+      "faixa": [
+        0.012,
+        0.012
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Technical Specifications: \"Fuel tank capacity Full: 12 Litres\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD (igual na BR)"
     }
   ]
 }
