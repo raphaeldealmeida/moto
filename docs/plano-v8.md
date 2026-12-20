@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 153 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 154 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -498,6 +498,7 @@ Em 20/12/2026 o laboratório tem os dezenove experimentos, quatro páginas de pe
 
 | Data | Commit | Entrega |
 | --- | --- | --- |
+| 20/12/2026 | 4a9bb00 | P10.2: arrefecimento em 3D (página F5 · Arrefecimento): 13 peças L1 com explosão (radiador, ventoinha, termostato, bomba d'água, mangueiras, tubo em T, reservatório), ligadas à E017 e à moto inteira; a página anima o circuito pela simulação da E017. Arranjo pelo fluxograma do líquido do manual de serviço (p. 4-4); tamanho e posição do radiador são suposições (P23). Só verificação: nada medido |
 | 20/12/2026 | 90ee644 | P10.1: freio traseiro em 3D (página F5 · Freio traseiro): 15 peças L1 com explosão, ligadas à E016 e à moto inteira; arranjo pela figura de mangueiras do ABS do Anexo C (escala pelo disco de 230 mm) e pela foto BR. Só verificação: nada medido. O link "peças em 3D" volta a aparecer nas páginas E010 a E019 |
 | 20/12/2026 | v2.0 (941a2e7) | Versão estável marcada no Git: E001 a E019, F6 e F7 fechadas |
 | 20/12/2026 | 941a2e7 | F7 leva 3 (regra escrita antes, commit 6648b97): E019 consumo na estrada, validação fraca. As três levas da F7 estão feitas |
