@@ -1,6 +1,7 @@
-<!-- Plano v8, rev. 151 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 152 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
-     As duas figuras (arquitetura e roteiro de fases) ficaram só lá; aqui elas aparecem como a linha "Diagram" de cada seção. -->
+     As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
+     não são cópia das originais. -->
 
 # Plano v8: gêmeo digital da Dominar NS200
 
@@ -144,7 +145,42 @@ Toda divergência vai para um registro com as duas fontes, o valor adotado e o m
 
 Tudo sai de uma base única: o grafo de interfaces e os parâmetros físicos. A geometria e os modelos leem dessa base, e o 3D devolve as posições das âncoras e os referenciais.
 
-*Diagram: Uma base única alimenta a geometria e as equações (arquitetura · fontes, base única, geometria, equações, navegador)*
+**Figura 1 · Uma base única alimenta a geometria e as equações.**
+
+```mermaid
+flowchart LR
+  subgraph F["Fontes (manuais/)"]
+    direction TB
+    F1["Manuais BR e Anexo C"]
+    F2["Catálogo de peças<br/>(pranchas)"]
+    F3["Normas e literatura"]
+    F4["Fotos calibradas<br/>e anúncios"]
+  end
+  subgraph B["Base única (dados/)"]
+    direction TB
+    B1["fatos.json<br/>valor, unidade SI, faixa, fonte"]
+    B2["grafo.json<br/>peças, conexões, procedimentos"]
+    B3["catalogo/*.json<br/>fichas das peças"]
+  end
+  subgraph G["Geometria"]
+    G1["lab/src/pecas<br/>L0 · L1 · A · M"]
+  end
+  subgraph Q["Equações"]
+    direction TB
+    Q1["ref/ Python<br/>referência"]
+    Q2["lab/src/modelos<br/>TypeScript"]
+    Q1 <-->|"dados/casos<br/>≤ 1e-6"| Q2
+  end
+  N["Navegador<br/>Vite + Three.js<br/>experimentos, 3D, catálogo"]
+  F --> B
+  B --> G
+  B --> Q
+  G --> N
+  Q --> N
+  G -.->|"âncoras e referenciais"| B
+```
+
+Cada número usado nas equações e na geometria sai da base, com fonte. O 3D devolve à base as posições das âncoras e os referenciais (seta tracejada).
 
 Cada modelo ativo tem uma referência em Python e a execução em TypeScript, e a comparação automática vale só para os modelos ativos. O D2 sai das matrizes em forma fechada do artigo de Meijaard et al. (2007), sem derivação simbólica; sympy só entra se o D3 entrar.
 
@@ -328,9 +364,29 @@ Desempenho e testes crescem com os experimentos. Versionamento e backup valem de
 
 ## Fases e ordem
 
-O trabalho avança em sete fases, cada uma fechada por experimentos que funcionam. A física vem antes da geometria detalhada, e o esqueleto L0 acompanha os experimentos desde a F1.
+O trabalho avança em nove fases (F0 a F8), cada uma fechada por experimentos que funcionam. A física vem antes da geometria detalhada, e o esqueleto L0 acompanha os experimentos desde a F1.
 
-*Diagram: A física simples vem antes da moto detalhada (roteiro · 9 fases, cada uma com critério de pronto)*
+**Figura 2 · A física simples vem antes da moto detalhada.**
+
+```mermaid
+flowchart TD
+  F0["F0 · Base<br/>fatos com contrato, referenciais, margens, caderno, CI"]
+  F1["F1 · Carga e esqueleto L0<br/>E001"]
+  F2["F2 · Longitudinal (D1)<br/>E002 a E005: freio, frenagem, trem de força, arrancada"]
+  F3["F3 · Roda travando e ABS<br/>E006, E007"]
+  F4["F4 · Lateral linear (D2)<br/>E008 Whipple, E009 geometria de direção"]
+  F5["F5 · Peças no lugar, em 3D<br/>freio, trem de força, direção; reprojeção na foto BR"]
+  F6["F6 · Incerteza e multicorpos<br/>sensibilidade, Monte Carlo, D3 (E010, E011)"]
+  F7["F7 · Cobertura de sistemas<br/>levas 1 a 3 (E012 a E019); manutenção N1"]
+  F8["F8 · Catálogo e moto inteira em 3D<br/>F8.0 base; lotes por sistema"]
+  F0 --> F1 --> F2 --> F3 --> F4 --> F5 --> F6 --> F7 --> F8
+  classDef feita fill:#d9f2e3,stroke:#2f8f5b,color:#123;
+  classDef andamento fill:#fff4d6,stroke:#c99a1e,color:#321;
+  class F0,F1,F2,F3,F4,F5,F6,F7 feita;
+  class F8 andamento;
+```
+
+Critério de pronto de cada fase: deixar algo funcionando para usar e experimentar, com o caderno preenchido e a validação feita ou rotulada "só verificação". Verde: fechada pelo critério (Andamento); amarelo: em andamento. O que entra em F1 a F4 foi reconstruído a partir dos experimentos e do Andamento (o texto original da figura se perdeu); F7 está fechada nas levas de física, e a manutenção N1 (P09) e as peças 3D dos sistemas que faltam (P10) ainda estão abertas.
 
 Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atual deixou algo funcionando para usar e experimentar.
 
