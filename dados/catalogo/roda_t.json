@@ -240,7 +240,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: rolamento dentro do cubo da roda (L1 sem cubo detalhado)"
    ],
    "principal": true
   },
@@ -288,7 +289,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: rolamento dentro do cubo da roda (L1 sem cubo detalhado)"
    ],
    "principal": true
   },
@@ -370,10 +372,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -436,10 +438,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -854,7 +856,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: é do freio traseiro: fica para o lote do freio traseiro"
    ],
    "principal": true
   },

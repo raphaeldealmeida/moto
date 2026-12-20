@@ -676,7 +676,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo primário L1"
    ],
    "principal": true
   },
@@ -816,7 +817,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo primário L1"
    ],
    "principal": true
   },
@@ -864,7 +866,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo primário L1"
    ],
    "principal": true
   },
@@ -912,7 +915,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo primário L1"
    ],
    "principal": true
   },
@@ -1144,7 +1148,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1238,7 +1243,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1332,7 +1338,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1426,7 +1433,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1474,7 +1482,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1568,7 +1577,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: dentro do eixo secundário L1"
    ],
    "principal": true
   },
@@ -1873,7 +1883,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: peça fundida de forma livre: fica para modelagem à mão no Blender (dono)"
    ],
    "principal": true
   },
@@ -2059,7 +2070,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: pequena e escondida pela tampa; fica para quando a tampa tiver 3D"
    ],
    "principal": true
   },
@@ -2107,7 +2119,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
+    "3D: haste fina dentro do eixo primário; fica para quando a tampa tiver 3D"
    ],
    "principal": true
   },
@@ -3017,10 +3030,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -3083,10 +3096,10 @@
     "quantidade": 5
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -3198,7 +3211,9 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "3D: representado junto com o cubo G2 (p18.9): a prancha não deixa separar as duas formas"
+   ],
    "principal": true
   },
   {
@@ -3224,10 +3239,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -3308,10 +3323,10 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {
@@ -3512,10 +3527,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "A",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote01.ts (lote 1)",
+    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
    },
    "fotos": [
     {

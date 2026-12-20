@@ -1,5 +1,6 @@
 // F8 · Catálogo de peças: lista com busca e a ficha de cada peça (códigos, 3D, fotos com proveniência, onde comprar).
 import { catalogo, ficha, NIVEIS, type Ficha } from '../catalogo';
+import { COTAS_LOTE01 } from '../pecas/lote01';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 
@@ -56,9 +57,9 @@ function montarFicha(alvo: HTMLElement, id: string) {
   onde.push('<a href="#MOTO">Ver na moto inteira (casca de terceiros)</a>');
   sec('Onde fica', `<p>${onde.join(' · ')}</p>`);
 
-  sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}${f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}</p>`);
+  sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}${f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}${COTAS_LOTE01[f.id] ? `<br><small>Cotas: ${esc(COTAS_LOTE01[f.id])}.</small>` : ''}</p>`);
 
-  sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')} · vendedor ${esc(ft.vendedor ?? '')}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');
+  sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · vendedor ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');
 
   sec('Onde comprar', f.compra.length ? `<ul>${f.compra.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a> · ${esc(c.loja)} (${c.pais}) · visto em ${c.data}${c.verificado ? '' : ' · <em>não verificado</em>'}</li>`).join('')}</ul>` : '<p class="peq">Nenhuma loja registrada ainda.</p>');
 

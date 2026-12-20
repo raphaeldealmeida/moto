@@ -3,10 +3,11 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { ficha } from '../catalogo';
+import { ficha, NIVEIS } from '../catalogo';
 import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
 import { geometriaTrem } from '../pecas/trem-forca';
+import { geometriaLote01 } from '../pecas/lote01';
 import { valor } from '../parametros';
 import { h, num } from './comum';
 import { malha, v3 } from './tres';
@@ -16,13 +17,13 @@ const CASCA = { entreEixos: 1.3853, raioTraseiro: 0.3188, raioDianteiro: 0.2953 
 
 export function montarMoto(alvo: HTMLElement) {
   alvo.append(h('h2', {}, 'A moto inteira em 3D'));
-  alvo.append(h('p', { class: 'peq' }, 'Casca translúcida: modelo de terceiros da Pulsar NS200 com painel antigo (nível L0), alinhado pelas rodas e sem logos. Dentro, em cor: as peças paramétricas da F5 (nível L1), geradas a partir dos fatos. Clique numa peça colorida para abrir a ficha dela no catálogo.'));
+  alvo.append(h('p', { class: 'peq' }, 'Casca translúcida: modelo de terceiros da Pulsar NS200 com painel antigo (nível L0), alinhado pelas rodas e sem logos. Dentro, em cor: as peças paramétricas da F5 (nível L1), geradas a partir dos fatos, e as aproximadas dos lotes do catálogo (nível A: forma artística com medidas aproximadas, cotas na ficha). Clique numa peça colorida para abrir a ficha dela no catálogo.'));
   const palco = h('div', { class: 'palco3d' });
   alvo.append(palco);
   const ctl = h('div', { class: 'controles-foto' });
   ctl.innerHTML = '<label>Casca <input type="range" min="0" max="1" step="0.05" value="0.35" data-k="op"></label>'
     + '<label>Explodir <input type="range" min="0" max="1" step="0.01" value="0" data-k="ex"></label>'
-    + '<label><input type="checkbox" data-k="pecas" checked> peças L1</label>';
+    + '<label><input type="checkbox" data-k="pecas" checked> peças L1 e A</label>';
   alvo.append(ctl);
   const info = h('p', { class: 'peq' }, 'Carregando a casca…');
   alvo.append(info);
@@ -50,7 +51,7 @@ export function montarMoto(alvo: HTMLElement) {
   interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3 }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
-  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem()]) {
+  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaLote01()]) {
     if (g.contexto) continue;
     const obj = new THREE.Group();
     for (const f of g.formas) {
@@ -60,7 +61,8 @@ export function montarMoto(alvo: HTMLElement) {
     }
     cena.add(obj);
     const cx = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
-    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(1.2) });
+    // Explosão: um pouco para fora do centro da moto e, principalmente, ao longo do eixo da peça (g.explosao), na ordem da prancha.
+    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(0.5).add(v3(g.explosao).multiplyScalar(2.5)) });
   }
 
   // Casca L0: o GLB está no referencial ISO (Blender, z para cima); o glTF sai em y para cima, e o laboratório usa
@@ -95,7 +97,8 @@ export function montarMoto(alvo: HTMLElement) {
     if (!hit) return;
     const id = hit.object.userData.peca as string;
     const f = ficha(id);
-    info.innerHTML = f ? `<strong>${f.nome}</strong> · <a href="#CAT/${id}">abrir a ficha no catálogo</a>` : id;
+    const nv = f?.modelo3d.nivel;
+    info.innerHTML = f ? `<strong>${f.nome}</strong>${nv ? ` · <span class="selo-nivel n-${nv}">${nv}</span> ${NIVEIS[nv]}` : ''} · <a href="#CAT/${id}">abrir a ficha no catálogo</a>` : id;
   });
 
   function tamanho() {
