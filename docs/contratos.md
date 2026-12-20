@@ -67,7 +67,7 @@ Uma ficha por peça, um arquivo por sistema, para que lotes em paralelo mexam em
 |---|---|
 | `id` | único em todo o catálogo; as peças do grafo usam o mesmo id do grafo, e todas as do grafo têm ficha |
 | `sistema` | um sistema do grafo (`dados/grafo.json`) |
-| `codigos[]` | código Bajaj no padrão de 2 letras + 6 dígitos, variante, status (`confirmado` ou `a confirmar`) e fonte (documento e local) |
+| `codigos[]` | código Bajaj de 8 letras ou dígitos, sem espaço (ex.: JL402425, 39215811, LAE00017), variante, status (`confirmado` ou `a confirmar`) e fonte (documento e local) |
 | `catalogo` | prancha, item e quantidade no catálogo de peças da Bajaj (pode ser `null`) |
 | `modelo3d.nivel` | `L0` casca de terceiros, `L1` paramétrico (fatos), `A` aproximado (artístico), `M` medido, ou `null` |
 | `fotos[]` | arquivo em `lab/public/catalogo/fotos/`, tipo (`catalogo`, `anuncio`, `manual`), data, sha256; de anúncio: URL, loja e vendedor; de documento: documento e local |

@@ -44,11 +44,21 @@
    "sistema": "sis.roda_t",
    "funcao": "Prende a roda na balança; os esticadores empurram o eixo para trás para ajustar a folga da corrente.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL131203",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 13"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 36,
-    "item": null,
-    "quantidade": null
+    "item": "13",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -71,9 +81,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 36"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "quadro.balanca",
@@ -111,6 +120,907 @@
    "pendencias": [
     "ler o código e o item na prancha 28"
    ]
+  },
+  {
+   "id": "p36.1",
+   "nome": "Jogo de travas",
+   "sistema": "sis.roda_t",
+   "funcao": "Travas de fixação da coroa e do cubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.3",
+   "nome": "Rolamento de esferas (cubo, lado esquerdo)",
+   "sistema": "sis.roda_t",
+   "funcao": "Apoia o cubo da roda traseira no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39224120",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p36.4",
+   "nome": "Rolamento de esferas (cubo, lado direito)",
+   "sistema": "sis.roda_t",
+   "funcao": "Apoia o cubo da roda traseira no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39224220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p36.5",
+   "nome": "Colar com rolamento (conjunto)",
+   "sistema": "sis.roda_t",
+   "funcao": "Colar do lado do cubo amortecedor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131216",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.6",
+   "nome": "Amortecedor da coroa (borrachas)",
+   "sistema": "sis.roda_t",
+   "funcao": "Borrachas entre o cubo da coroa e a roda: absorvem os trancos da transmissão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131232",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p36.7",
+   "nome": "Cubo da coroa (acoplamento)",
+   "sistema": "sis.roda_t",
+   "funcao": "Suporte da coroa, acoplado à roda pelas borrachas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p36.8",
+   "nome": "Rolamento do cubo da coroa",
+   "sistema": "sis.roda_t",
+   "funcao": "Apoia o cubo da coroa no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.9",
+   "nome": "Retentor",
+   "sistema": "sis.roda_t",
+   "funcao": "Veda os rolamentos do cubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 9"
+     }
+    },
+    {
+     "codigo": "30151082",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 9 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.10",
+   "nome": "Prisioneiro (coroa)",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende a coroa no cubo (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAA00019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "10",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.11",
+   "nome": "Arruela-trava da coroa",
+   "sistema": "sis.roda_t",
+   "funcao": "Trava as porcas da coroa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131226",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "11",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.12",
+   "nome": "Porca da coroa",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende a coroa nos prisioneiros.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCA00009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "12",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.14",
+   "nome": "Luva espaçadora",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador interno do cubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.15",
+   "nome": "Espaçador do acoplamento",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador do lado da coroa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131211",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.16",
+   "nome": "Disco do freio traseiro (230 mm)",
+   "sistema": "sis.roda_t",
+   "funcao": "Disco do freio traseiro, preso no cubo da roda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131218",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 16"
+     }
+    },
+    {
+     "codigo": "52JL0142",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 16 (preto; Ref. Cir. IB-82)"
+     }
+    },
+    {
+     "codigo": "JL131930",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 16 (a partir de jul/2016)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p36.17",
+   "nome": "Parafuso sextavado (disco traseiro)",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende o disco no cubo (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39203804",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "17",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.18",
+   "nome": "Arruela",
+   "sistema": "sis.roda_t",
+   "funcao": "Arruela do eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDB00029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "18",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.19",
+   "nome": "Porca em U (eixo traseiro)",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende o eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCJ00002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.20",
+   "nome": "Espaçador I",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador do eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151081",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p36.21",
+   "nome": "Espaçador II",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador do eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151082",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 36,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

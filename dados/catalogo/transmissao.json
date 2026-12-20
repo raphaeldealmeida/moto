@@ -7,11 +7,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Primeira redução: 72/22 = 3,27. O virabrequim gira 3,27 voltas para cada volta da embreagem.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 3 (kit primária motora e movida; não ilustrado)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 8,
-    "item": null,
-    "quantidade": null
+    "prancha": 18,
+    "item": "3",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -20,6 +30,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    },
     {
      "arquivo": "catalogo/fotos/p08-transmissao.jpg",
      "tipo": "catalogo",
@@ -34,9 +55,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 8"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "embreagem.cesta",
@@ -44,11 +64,30 @@
    "sistema": "sis.transmissao",
    "funcao": "Gira solta no eixo de entrada, levada pela primária; os discos de fricção giram com ela.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JU551404",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 1"
+     }
+    },
+    {
+     "codigo": "DT551400",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 1 (BS IV)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 18,
-    "item": null,
-    "quantidade": null
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -71,9 +110,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 18"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "embreagem.discos",
@@ -81,11 +119,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Com a manete solta, as molas apertam os discos e a cesta arrasta o cubo e o eixo de entrada. Puxando a manete, os discos se separam e o motor fica livre. Embreagem deslizante (slipper) na versão UG2.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JU0002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 6 (kit)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 18,
-    "item": null,
-    "quantidade": null
+    "item": "6",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -108,9 +156,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 18"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "cambio.eixo_entrada",
@@ -118,11 +165,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Recebe o giro da embreagem. As 6 engrenagens estão sempre engrenadas com as do outro eixo (engrenamento constante); a marcha escolhida é a que fica travada no eixo.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JG551027",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 2"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 8,
-    "item": null,
-    "quantidade": null
+    "item": "2",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -145,9 +202,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 8"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "cambio.eixo_saida",
@@ -155,11 +211,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Recebe o giro do par engatado (1ª: 34/12 = 2,83 a 6ª: 22/24 = 0,92) e leva o pinhão na ponta.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JG551025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 13 (com bujão)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 8,
-    "item": null,
-    "quantidade": null
+    "item": "13",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -182,9 +248,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 8"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "trans.pinhao",
@@ -192,11 +257,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Puxa a corrente. Força na corrente = torque do eixo de saída ÷ raio primitivo do pinhão.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "DV101048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 29 (14 dentes)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 8,
-    "item": null,
-    "quantidade": null
+    "item": "29",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -219,9 +294,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 8"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "trans.corrente",
@@ -229,11 +303,21 @@
    "sistema": "sis.transmissao",
    "funcao": "Leva a força do pinhão à coroa pelo trecho de cima (o de baixo vai frouxo, com a folga de 15–25 mm).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 36, item 2 (kit: corrente, coroa e pinhão)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 36,
-    "item": null,
-    "quantidade": null
+    "item": "2",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -256,9 +340,8 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "ler o código e o item na prancha 36"
-   ]
+   "pendencias": [],
+   "principal": true
   },
   {
    "id": "trans.coroa",
@@ -296,6 +379,3059 @@
    "pendencias": [
     "ler o código e o item na prancha 36"
    ]
+  },
+  {
+   "id": "p08.1",
+   "nome": "Eixo primário do câmbio (conjunto)",
+   "sistema": "sis.transmissao",
+   "funcao": "Eixo de entrada do câmbio com as engrenagens motoras montadas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 1 (conjunto (não ilustrado))"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.3",
+   "nome": "Arruela lisa",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39215811",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.4",
+   "nome": "Bucha da 6ª motora / 2ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Bucha em que gira a engrenagem livre no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.5",
+   "nome": "Engrenagem da 6ª motora",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 6ª marcha no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551213",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.6",
+   "nome": "Arruela estriada",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava axial das engrenagens, encaixada nas estrias do eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.7",
+   "nome": "Anel elástico (trava)",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava axial das engrenagens no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "BF551037",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.8",
+   "nome": "Engrenagem dupla motora da 3ª e 4ª",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem deslizante com os dentes da 3ª e da 4ª marchas; o garfo seletor a desloca.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551214",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.9",
+   "nome": "Engrenagem da 5ª motora",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 5ª marcha no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.10",
+   "nome": "Engrenagem da 2ª motora",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 2ª marcha no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551227",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.11",
+   "nome": "Arruela lisa da engrenagem da 2ª (eixo primário)",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial da engrenagem da 2ª.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.12",
+   "nome": "Eixo secundário do câmbio (conjunto)",
+   "sistema": "sis.transmissao",
+   "funcao": "Eixo de saída do câmbio com as engrenagens movidas montadas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 12 (conjunto (não ilustrado))"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.14",
+   "nome": "Anel elástico (circlip)",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava axial no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101235",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.15",
+   "nome": "Arruela especial",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39216611",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.16",
+   "nome": "Engrenagem da 2ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 2ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551228",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.17",
+   "nome": "Anel elástico (trava)",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava axial das engrenagens no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "BF551037",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.18",
+   "nome": "Engrenagem da 5ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 5ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551222",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.19",
+   "nome": "Arruela da engrenagem da 2ª (eixo primário)",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial (o catálogo repete o código da arruela estriada).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "19",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.20",
+   "nome": "Engrenagem da 3ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 3ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551223",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.21",
+   "nome": "Arruela lisa do eixo secundário",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.22",
+   "nome": "Engrenagem da 4ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 4ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.23",
+   "nome": "Engrenagem da 6ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 6ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551224",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "23",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.24",
+   "nome": "Bucha da 1ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Bucha em que gira a engrenagem da 1ª.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 24"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "24",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.25",
+   "nome": "Engrenagem da 1ª movida",
+   "sistema": "sis.transmissao",
+   "funcao": "Engrenagem da 1ª marcha no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "25",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p08.26",
+   "nome": "Arruela lisa do eixo secundário",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial no fim do eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 26"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "26",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.27",
+   "nome": "Anel O do colar do pinhão (17,5 × 1,5)",
+   "sistema": "sis.transmissao",
+   "funcao": "Veda o eixo secundário sob o colar do pinhão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK101352",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 27 (17,5 × 1,5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "27",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.28",
+   "nome": "Colar do pinhão",
+   "sistema": "sis.transmissao",
+   "funcao": "Espaçador entre o retentor e o pinhão no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 28"
+     }
+    },
+    {
+     "codigo": "JG551031",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 28 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "28",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.30",
+   "nome": "Placa de fixação do pinhão",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava o pinhão no eixo secundário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ101312",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 30"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "30",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p08.31",
+   "nome": "Parafuso flangeado M6 × 10 (pinhão)",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende a placa de fixação do pinhão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 31 (M6 × 10, com trava pré-aplicada)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "31",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.1",
+   "nome": "Tampa da embreagem (conjunto)",
+   "sistema": "sis.transmissao",
+   "funcao": "Fecha o lado direito do motor sobre a embreagem; carrega o mecanismo de acionamento e o visor de óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "52JL0073",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 1 (kit com bico, rolamento e jet)"
+     }
+    },
+    {
+     "codigo": "52JL0143",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 1 (tampa semiacabada; Ref. Cir. IB-82)"
+     }
+    },
+    {
+     "codigo": "52JL0892",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 1 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p16.2",
+   "nome": "Rolamento de agulhas (acionador)",
+   "sistema": "sis.transmissao",
+   "funcao": "Apoia o eixo do acionador da embreagem na tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39199020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.3",
+   "nome": "Arruela 12,5 × 24 × 0,8",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço do eixo do acionador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDB00020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 3 (12,5 × 24 × 0,8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.4",
+   "nome": "Mola de retorno do acionador",
+   "sistema": "sis.transmissao",
+   "funcao": "Devolve o eixo do acionador quando a manete é solta.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.5",
+   "nome": "Eixo do acionador da embreagem (conjunto)",
+   "sistema": "sis.transmissao",
+   "funcao": "Converte o puxão do cabo em empurrão na haste que levanta o platô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p16.6",
+   "nome": "Haste de acionamento (push rod)",
+   "sistema": "sis.transmissao",
+   "funcao": "Empurra o rolamento do acionador e levanta o platô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU551401",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p16.7",
+   "nome": "Tampa do bocal de óleo",
+   "sistema": "sis.transmissao",
+   "funcao": "Fecha o bocal de abastecimento de óleo do motor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541230",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.7a",
+   "nome": "Anel O da tampa do bocal",
+   "sistema": "sis.transmissao",
+   "funcao": "Veda a tampa do bocal de óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39153721",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 7A"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "7A",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.8",
+   "nome": "Visor do nível de óleo",
+   "sistema": "sis.transmissao",
+   "funcao": "Janela para ler o nível do óleo entre as marcas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG101418",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.9",
+   "nome": "Grampo de arame",
+   "sistema": "sis.transmissao",
+   "funcao": "Trava do visor de óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS101215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.10",
+   "nome": "Retentor (eixo do acionador)",
+   "sistema": "sis.transmissao",
+   "funcao": "Veda o eixo do acionador na tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39104119",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.11",
+   "nome": "Pino guia oco",
+   "sistema": "sis.transmissao",
+   "funcao": "Centra a tampa na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39099906",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.12",
+   "nome": "Junta da tampa da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Veda a tampa contra a carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.13",
+   "nome": "Suporte do cabo da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Ancora a capa do cabo da embreagem na tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541210",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.14",
+   "nome": "Parafuso flangeado (tampa)",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende a tampa da embreagem na carcaça (11 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0630",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "14",
+    "quantidade": 11
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.15",
+   "nome": "Retentor",
+   "sistema": "sis.transmissao",
+   "funcao": "Vedação na tampa da embreagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39104619",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.16",
+   "nome": "Placa de posição",
+   "sistema": "sis.transmissao",
+   "funcao": "Placa posicionadora na tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541231",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.17",
+   "nome": "Parafuso M6",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende a placa de posição.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AA101437",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.18",
+   "nome": "Emblema Triple Spark",
+   "sistema": "sis.transmissao",
+   "funcao": "Emblema da tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541222",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.19",
+   "nome": "Amortecedor da tampa da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Capa externa de borracha sobre a tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541230",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.20",
+   "nome": "Placa do amortecedor da tampa",
+   "sistema": "sis.transmissao",
+   "funcao": "Placa que segura o amortecedor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541231",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.21",
+   "nome": "Parafuso M5 × 10",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende a placa do amortecedor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101388",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 21 (M5 × 10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "21",
+    "quantidade": 5
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p16.22",
+   "nome": "Jet de óleo",
+   "sistema": "sis.transmissao",
+   "funcao": "Calibrador do óleo que lubrifica a embreagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541218",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 16, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 16,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p16-tampa-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 16 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.2",
+   "nome": "Bucha com colar",
+   "sistema": "sis.transmissao",
+   "funcao": "Bucha em que a cesta gira sobre o eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551427",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.4",
+   "nome": "Arruela da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço axial da cesta.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551428",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.5",
+   "nome": "Platô (placa de pressão externa)",
+   "sistema": "sis.transmissao",
+   "funcao": "Placa que as molas apertam contra o pacote de discos.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551449",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 5"
+     }
+    },
+    {
+     "codigo": "DT551402",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 5 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.7",
+   "nome": "Disco de aço (placa intermediária)",
+   "sistema": "sis.transmissao",
+   "funcao": "Discos lisos de aço, acoplados ao cubo, intercalados com os de fricção.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551447",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 7"
+     }
+    },
+    {
+     "codigo": "DT551408",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 7 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "7",
+    "quantidade": 5
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.8",
+   "nome": "Cubo da embreagem (suporte)",
+   "sistema": "sis.transmissao",
+   "funcao": "Cubo interno, estriado no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551443",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 8"
+     }
+    },
+    {
+     "codigo": "DT551401",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 8 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.9",
+   "nome": "Cubo da embreagem G2",
+   "sistema": "sis.transmissao",
+   "funcao": "Cubo central da embreagem (versão G2).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU551406",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.10",
+   "nome": "Mola da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Comprime o pacote de discos; 4 molas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU551402",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 10"
+     }
+    },
+    {
+     "codigo": "DT551403",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 10 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "10",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.11",
+   "nome": "Parafuso das molas (6 × 22)",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende as molas e o platô no cubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551451",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 11 (6 × 22)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "11",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.12",
+   "nome": "Arruela lisa da engrenagem primária motora",
+   "sistema": "sis.transmissao",
+   "funcao": "Calço da engrenagem primária motora.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39220011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.13",
+   "nome": "Porca de trava do cubo da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Prende o cubo no eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101648",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 13 (com trava pré-aplicada)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.14",
+   "nome": "Rolamento do acionador da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Rolamento entre a haste de acionamento e o platô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551423",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": true
+  },
+  {
+   "id": "p18.15",
+   "nome": "Placa da mola anti-trepidação",
+   "sistema": "sis.transmissao",
+   "funcao": "Assento da mola anti-trepidação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DP101243",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.16",
+   "nome": "Mola anti-trepidação",
+   "sistema": "sis.transmissao",
+   "funcao": "Suaviza o engate da embreagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DP101114",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p18.17",
+   "nome": "Disco de fricção reduzido",
+   "sistema": "sis.transmissao",
+   "funcao": "Disco de fricção mais estreito, junto da mola anti-trepidação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DP101109",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 18, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 18,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

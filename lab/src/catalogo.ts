@@ -48,7 +48,7 @@ export function problemasDoCatalogo(lista: Ficha[] = catalogo, porArquivo: Recor
     if (!sistemas.has(f.sistema)) erros.push(`${f.id}: sistema desconhecido ${f.sistema}`);
     if (!f.nome || !f.funcao) erros.push(`${f.id}: sem nome ou função`);
     for (const c of f.codigos) {
-      if (!/^[A-Z]{2}\d{6}$/.test(c.codigo)) erros.push(`${f.id}: código fora do padrão Bajaj (2 letras + 6 dígitos): ${c.codigo}`);
+      if (!/^[A-Z0-9]{8}$/.test(c.codigo)) erros.push(`${f.id}: código fora do padrão Bajaj (8 letras ou dígitos, sem espaço): ${c.codigo}`);
       if (!['confirmado', 'a confirmar'].includes(c.status)) erros.push(`${f.id}: status de código inválido ${c.status}`);
       if (!c.fonte?.documento || !c.fonte?.local) erros.push(`${f.id}: código ${c.codigo} sem fonte`);
       if (!c.variante) erros.push(`${f.id}: código ${c.codigo} sem variante`);
