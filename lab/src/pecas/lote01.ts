@@ -15,7 +15,7 @@ export const COTAS_LOTE01: Record<string, string> = {
   'p18.10': '4 molas (prancha 18, item 10); comprimento livre 44,6 mm (fato embreagem.mola_livre); diâmetro 14 mm estimado na prancha',
   'p18.14': 'rolamento 6 mm de raio interno e 14 mm externo, estimados na prancha 18 (no centro do platô)',
   'p36.7': 'cubo da coroa: raio 70 mm e largura 30 mm, estimados na prancha 36 (dentro do raio da coroa L1)',
-  'p36.6': 'borracha JL131232: 12 blocos em cunha de 30 mm (radial) × 14 mm, altura 32 mm, num anel de raio 34–40 mm; diâmetro externo 140 mm. Forma das fotos dos anúncios; tamanho ESTIMADO: diâmetro pelo cubo da coroa do modelo, interno pela proporção da foto de cima (0,48) e altura pela foto de lado da Stock Nuts (0,23 do diâmetro); nada medido',
+  'p36.6': 'borracha JL131232: 6 lóbulos em forma de coração (dois ressaltos cada, por isso parecem 12 blocos de lado) ligados por pontes em U abertas para fora; diâmetro externo 140 mm, interno (fundo das pontes) 46 mm, altura 32 mm, pontes a 70 % da altura. Forma tirada da foto de cima (JL131232-ml-1, contorno com média dos 6 setores); diâmetro externo e altura ESTIMADOS (cubo da coroa do modelo; foto de lado da Stock Nuts, 0,23 do diâmetro); nada medido',
 };
 
 export function geometriaLote01(s: Subst = {}): Geometria[] {
@@ -54,13 +54,13 @@ export function geometriaLote01(s: Subst = {}): Geometria[] {
   const yC = r.yCorrente - lc * 0.03;
   g.push({ id: 'p36.7', cor: '#8c6bb1', explosao: [0, lc * 0.22, 0], rotulo: comY(A, yC),
     formas: [cil(yC, 0.07, 0.03, A), { tipo: 'anel', centro: comY(A, yC + lc * 0.018), eixo: Y, raioExt: 0.07, raioInt: 0.03, espessura: 0.006, furos: 6 }] });
-  // Borracha JL131232: 12 blocos em cunha num anel; medidas estimadas nas fotos (ver COTAS_LOTE01).
+  // Borracha JL131232: 6 lóbulos em coração ligados por pontes em U (forma da foto de cima; medidas estimadas, ver COTAS_LOTE01).
   g.push({ id: 'p36.6', cor: '#6b7480', explosao: [0, lc * 0.15, 0], rotulo: comY(A, yC - lc * 0.03),
     formas: [
-      { tipo: 'anel', centro: comY(A, yC - lc * 0.03), eixo: Y, raioExt: 0.04, raioInt: 0.034, espessura: 0.032, furos: 0 },
-      ...Array.from({ length: 12 }, (_, k) => {
-        const a = (k * Math.PI) / 6;
-        return { tipo: 'caixa', centro: [A[0] + 0.055 * Math.cos(a), yC - lc * 0.03, A[2] + 0.055 * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims: [0.03, 0.032, 0.014] } as Forma;
+      { tipo: 'anel', centro: comY(A, yC - lc * 0.03), eixo: Y, raioExt: 0.029, raioInt: 0.023, espessura: 0.022, furos: 0 },
+      ...Array.from({ length: 6 }, (_, k) => {
+        const a = (k * Math.PI) / 3;
+        return { tipo: 'caixa', centro: [A[0] + 0.0495 * Math.cos(a), yC - lc * 0.03, A[2] + 0.0495 * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims: [0.039, 0.032, 0.032] } as Forma;
       }),
     ] });
   return g;

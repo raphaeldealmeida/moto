@@ -11,10 +11,14 @@ export interface Codigo { codigo: string; variante: string; status: StatusCodigo
 export interface Foto {
   arquivo: string; tipo: TipoFoto; url: string | null; documento: string | null; local: string | null;
   loja: string | null; vendedor: string | null; data: string; sha256: string;
+  /** Como sobrepor esta foto ao modelo 3D na ficha (ver ui/peca3d.ts). */
+  alinhamento?: { vista: 'frente' | 'tras' | 'lado' | '34'; escala: number; giro: number; dx: number; dy: number };
 }
 export interface Compra { url: string; loja: string; pais: string; titulo: string; data: string; verificado: boolean }
 /** Modelo detalhado (artístico, feito a partir das fotos): GLB em lab/public, referencial ISO, centrado na peça; a página o põe no centro do modelo simples. */
-export interface Detalhado3d { arquivo: string; nota: string; fotos: string[]; origem: string }
+/** Conferência por silhueta (ref/blender/comparar_foto.py): IoU contra uma foto; `independente` = a foto não foi usada para fazer o modelo. */
+export interface Conferencia3d { foto: string; vista: string; iou: number; independente: boolean; imagem: string; nota: string }
+export interface Detalhado3d { arquivo: string; nota: string; fotos: string[]; origem: string; conferencia?: Conferencia3d[] }
 export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string; detalhado?: Detalhado3d }
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;

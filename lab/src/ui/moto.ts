@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { ficha, NIVEIS } from '../catalogo';
 import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
@@ -104,34 +105,78 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   k('ex').addEventListener('input', explodir);
   k('pecas').addEventListener('change', explodir);
 
-  // #MOTO/<id>: a peça pedida em destaque (cor viva, as outras apagadas), a câmera nela e a vista um pouco aberta.
+  // #MOTO/<id>: a peça pedida em destaque. Cor própria (ciano, que nenhuma peça usa), contorno branco, rótulo com linha;
+  // as vizinhas ficam à mostra a meia transparência, e a câmera centra na peça.
+  const ray = new THREE.Raycaster();
+  const COR_DESTAQUE = 0x19d3ff;
   const destacada = destaque ? itens.find((i) => i.g.id === destaque) : undefined;
   if (destacada) {
     for (const o of itens) {
       o.obj.traverse((m) => {
         const mat = (m as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined;
-        if (!mat) return;
-        if (o === destacada) { mat.emissive = new THREE.Color(0x4a3500); }
+        if (!mat || !(m as THREE.Mesh).isMesh) return;
+        if (o === destacada) { mat.color.set(COR_DESTAQUE); mat.emissive.set(0x06343f); }
         else { mat.transparent = true; mat.opacity = 0.5; mat.depthWrite = false; }
       });
     }
     k('op').value = '0.25';
-    // Contorno amarelo nas arestas da peça principal: ela continua a mais visível mesmo com as vizinhas à mostra.
     const malhas: THREE.Mesh[] = [];
     destacada.obj.traverse((m) => { if ((m as THREE.Mesh).isMesh) malhas.push(m as THREE.Mesh); });
-    for (const mm of malhas) mm.add(new THREE.LineSegments(new THREE.EdgesGeometry(mm.geometry, 30), new THREE.LineBasicMaterial({ color: 0xffd23f })));
+    for (const mm of malhas) mm.add(new THREE.LineSegments(new THREE.EdgesGeometry(mm.geometry, 30), new THREE.LineBasicMaterial({ color: 0xffffff })));
     k('ex').value = '0.3'; explodir();
-    const c = new THREE.Box3().setFromObject(destacada.obj).getCenter(new THREE.Vector3());
+    const caixa = new THREE.Box3().setFromObject(destacada.obj);
+    const c = caixa.getCenter(new THREE.Vector3()), raio = caixa.getSize(new THREE.Vector3()).length() / 2;
     const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está
     orbita.target.copy(c);
     camera.position.copy(c.clone().add(v3([-0.25, lado * 0.75, 0.3])));
+    // Rótulo acima da peça, puxado para o lado da câmera, com uma linha até a borda de cima dela.
     const f = ficha(destacada.g.id);
-    info.innerHTML = `Em destaque: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">voltar à ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
+    const ponta = c.clone().add(new THREE.Vector3(0, raio * 0.45, 0));
+    const ancora = c.clone().add(new THREE.Vector3(0, raio * 0.75 + 0.045, 0)).add(new THREE.Vector3(-lado * 0.05, 0, 0));
+    // Linha de chamada: um tubo fino (linha de 1 px some no fundo), desenhado por cima de tudo.
+    const linha = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(ponta, ancora), 1, raio * 0.012, 6), new THREE.MeshBasicMaterial({ color: COR_DESTAQUE, depthTest: false, depthWrite: false, transparent: true }));
+    linha.renderOrder = 20;
+    destacada.obj.add(linha); linha.position.sub(destacada.obj.position);   // acompanha a explosão
+    const bolinha = new THREE.Mesh(new THREE.SphereGeometry(raio * 0.035, 12, 8), linha.material);
+    bolinha.position.copy(ponta).sub(destacada.obj.position); bolinha.renderOrder = 20; destacada.obj.add(bolinha);
+    const el = document.createElement('span');
+    el.className = 'rotulo-destaque';
+    el.innerHTML = `${f?.nome ?? destacada.g.id}${f?.modelo3d.nivel ? ` <span class="selo-nivel n-${f.modelo3d.nivel}">${f.modelo3d.nivel}</span>` : ''}`;
+    const rot = new CSS2DObject(el); rot.position.copy(ancora).sub(destacada.obj.position); rot.center.set(0.5, 1);
+    destacada.obj.add(rot);
+
+    info.innerHTML = `Em destaque, em ciano: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">voltar à ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
   } else if (destaque) {
     info.textContent = `A peça "${destaque}" ainda não tem 3D.`;
   }
+  const rotulos = new CSS2DRenderer();
+  Object.assign(rotulos.domElement.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none' });
+  palco.style.position = 'relative';
+  palco.append(rotulos.domElement);
 
-  const ray = new THREE.Raycaster();
+  // Brilho ao passar o mouse, só na peça em destaque: ela pulsa em ciano.
+  let sob: Item | null = null;
+  const brilhoBase = new Map<THREE.MeshStandardMaterial, THREE.Color>();
+  const matsDe = (it: Item) => { const out: THREE.MeshStandardMaterial[] = []; it.obj.traverse((m) => { if ((m as THREE.Mesh).isMesh) out.push((m as THREE.Mesh).material as THREE.MeshStandardMaterial); }); return out; };
+  function apagarBrilho() { if (sob) for (const m of matsDe(sob)) { const b = brilhoBase.get(m); if (b) m.emissive.copy(b); } sob = null; renderer.domElement.style.cursor = 'grab'; }
+  renderer.domElement.addEventListener('pointermove', (e) => {
+    const b = renderer.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
+    if (!destacada) return;   // o brilho é só da peça em destaque
+    const hit = ray.intersectObjects([destacada.obj], true).find((x) => x.object.userData.peca);
+    const it = hit ? destacada : null;
+    if (it === sob) return;
+    apagarBrilho();
+    if (it) { sob = it; for (const m of matsDe(it)) { if (!brilhoBase.has(m)) brilhoBase.set(m, m.emissive.clone()); } renderer.domElement.style.cursor = 'pointer'; }
+  });
+  renderer.domElement.addEventListener('pointerleave', apagarBrilho);
+  function pulsar(t: number) {
+    if (!sob) return;
+    const forca = 0.55 * (0.6 + 0.4 * Math.sin(t / 160));
+    const cor = new THREE.Color(COR_DESTAQUE).multiplyScalar(forca);
+    for (const m of matsDe(sob)) m.emissive.copy(cor);
+  }
+
   renderer.domElement.addEventListener('click', (e) => {
     const b = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
@@ -145,13 +190,13 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
 
   function tamanho() {
     const w = palco.clientWidth || 700, hh = Math.round(w * 0.6);
-    renderer.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
+    renderer.setSize(w, hh); rotulos.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
   }
   new ResizeObserver(tamanho).observe(palco);
   tamanho();
   const quadro = () => {
     if (!alvo.isConnected) { renderer.dispose(); return; }
-    orbita.update(); renderer.render(cena, camera); requestAnimationFrame(quadro);
+    orbita.update(); pulsar(performance.now()); renderer.render(cena, camera); rotulos.render(cena, camera); requestAnimationFrame(quadro);
   };
   requestAnimationFrame(quadro);
 }
