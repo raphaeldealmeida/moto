@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 105.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 106.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -45,6 +45,7 @@ Só se constrói o que o próximo experimento exige. A física vem antes da geom
 - Grafo, parâmetros, fontes e testes crescem por experimento. Nada é inventariado antes de ser usado.
 - Uma arquitetura preparada para crescer não precisa estar completa para começar. Desde o primeiro dia ficam só ids persistentes, unidades SI, rastreabilidade e a separação entre dado oficial e estimado.
 - Timebox: um experimento que não fecha numa sessão de estudo é simplificado ou dividido.
+- Visão 3D explodida sempre que possível (pedido do dono em 20/12/2026). Todo experimento, e toda página de manutenção, leva às peças do sistema no lugar, em 3D, com explosão reversível, reusando as geometrias da F5. Se o sistema ainda não tem peças 3D, as principais entram em L1 com cotas do catálogo e dos fatos. Quando não der, o caderno diz por quê e vira pendência.
 
 ## Sequência de experimentos
 
@@ -476,6 +477,12 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
 - [ ] E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
 - [ ] E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
 - [ ] F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
+- [ ] 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas. Modelar em L1, com explosão:
+  - freio traseiro: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37);
+  - arrefecimento: radiador, ventoinha e termostato (prancha 15);
+  - lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
+  - elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
+  - injeção: corpo de borboleta, injetor e bomba de combustível.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
