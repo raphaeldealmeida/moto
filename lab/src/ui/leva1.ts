@@ -28,6 +28,7 @@ export function montarE012(alvo: HTMLElement) {
     doFato('eletrica.ventoinha', 'Corrente da ventoinha', 0.1, (v) => `${num(v, 1)} A`),
     doFato('eletrica.tensao_vazio_4000', 'Tensão em vazio a 4000 rpm (calibra o alternador)', 0.5, (v) => `${num(v, 1)} V`),
     doFato('eletrica.resistencia_estator', 'Resistência do estator', 0.01, (v) => `${num(v, 2)} Ω`),
+    doFato('eletrica.consumo_chave', 'Consumo com a chave ligada e o motor parado', 0.1, (v) => `${num(v, 1)} A`),
   ], desenhar);
   const g = caixa(graficos);
   tabelaFatos(alvo, 'E012');
@@ -54,6 +55,7 @@ export function montarE012(alvo: HTMLElement) {
       ['Começa a carregar em', Number.isFinite(w0) ? `${num(w0 * RPM, 0)} rpm` : 'nunca'],
       ['Em marcha lenta', `${sobra >= 0 ? 'carrega' : 'descarrega'} ${num(Math.abs(sobra), 1)} A`],
       ['Bateria de 8 Ah, só descarregando nesse ritmo', sobra < 0 ? `~${num(8 / Math.abs(sobra), 1)} h até zerar` : '—'],
+      ['Chave ligada, motor parado (outra pergunta)', `${num(EL.bateriaParada(e).horas, 1)} h até a bateria não dar mais partida (${num(e.fracUtil * 100, 0)} % de 8 Ah a ${num(e.consumoChave, 1)} A)`],
     ]);
   }
   visual.append(h('p', { class: 'peq' }, 'O alternador é de ímã permanente: a tensão cresce com a rotação, mas a reatância do estator também, e a corrente satura. O regulador segura a bateria em 14,4 V.'));
@@ -97,6 +99,7 @@ export function montarE013(alvo: HTMLElement) {
       ['Sobra no limite', `${num(r.fracaoNoLimite * 100, 0)} % da força nova (não depende do atrito nem dos raios)`],
       ['Pilha de discos mais fina', `${num(r.perdaPilha * 1000, 2)} mm; mola mais curta: ${num(r.perdaMola * 1000, 1)} mm`],
       ['Para segurar no limite, a nova precisa de', `margem ≥ ${num(r.margemNovaNecessaria, 2)}×`],
+      ['Da força perdida (outra pergunta)', `${num((r.perdaPilha / (r.perdaPilha + r.perdaMola)) * 100, 0)} % vêm dos discos mais finos e ${num((r.perdaMola / (r.perdaPilha + r.perdaMola)) * 100, 0)} % da mola mais curta`],
     ]);
   }
   desenhar();
@@ -174,6 +177,7 @@ export function montarE015(alvo: HTMLElement) {
       ['Sobra no cavalete', `${num(r.excessoInicial * 1000, 2)} mm de corrente (para ${num(e.folga * 1000, 0)} mm de folga no meio do trecho)`],
       ['No ponto mais apertado', `${num(r.excessoMin * 1000, 1)} mm, a ${num(r.cursoNoAperto * 1000, 0)} mm de curso — ${r.estica ? 'teria de esticar' : 'ainda folgada'}`],
       ['Pinhão × pivô', `pinhão a ${num(Math.hypot(e.O[0] - e.P[0], e.O[1] - e.P[1]) * 100, 1)} cm do pivô`],
+      ['Corrente no limite do manual (outra pergunta)', (() => { const k = CO.recuoEsticador(e); return `+${num(k.alongamento * 100, 1)} % (${num(e.L20 * 1000, 1)} → ${num(e.L20lim * 1000, 1)} mm em 20 elos): ${num(k.comprimentoExtra * 1000, 0)} mm a mais; o esticador recua o eixo ${num(k.recuo * 1000, 1)} mm`; })()],
     ]);
   }
   desenhar();

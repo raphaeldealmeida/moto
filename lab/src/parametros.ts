@@ -277,6 +277,7 @@ export function entradaEletrica(s: Subst = {}): EntradaEletrica {
     Vreg: valor('eletrica.tensao_regulada', s), base: valor('eletrica.consumo_base', s),
     farol: valor('eletrica.farol', s), posicao: valor('eletrica.posicao', s),
     ventoinha: valor('eletrica.ventoinha', s), w_lenta: valor('motor.rot_marcha_lenta', s),
+    consumoChave: valor('eletrica.consumo_chave', s), cargaBateria: valor('eletrica.bateria_carga', s), fracUtil: valor('eletrica.fracao_util_partida', s),
   };
   return calibrarEletrica(e, (4000 * Math.PI) / 30, valor('eletrica.tensao_vazio_4000', s), valor('eletrica.corrente_4000', s), 14.0);
 }
@@ -311,6 +312,7 @@ export function entradaCorrente(s: Subst = {}): EntradaCorrente {
   return {
     P: [a.G0[0] + a.bP[0], a.G0[1] + a.bP[1]], O: [a.G0[0] + a.bO[0], a.G0[1] + a.bO[1]],
     Lb: a.Lb, al0: a.al0, alMin: a.alMin, alMax: a.alMax, rC: a.rC, rP: a.rP, folga: valor('corrente.folga_manual', s),
+    elos: valor('corrente.elos', s), passo: valor('corrente.passo', s), L20: valor('corrente.comprimento_20_elos', s), L20lim: valor('corrente.limite_20_elos', s),
   };
 }
 

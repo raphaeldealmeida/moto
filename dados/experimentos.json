@@ -489,7 +489,10 @@
         "eletrica.consumo_base",
         "eletrica.ventoinha",
         "motor.rot_marcha_lenta",
-        "teste.rot_carga_regulada"
+        "teste.rot_carga_regulada",
+        "eletrica.bateria_carga",
+        "eletrica.fracao_util_partida",
+        "eletrica.consumo_chave"
       ],
       "calibra": [],
       "valida": [
@@ -574,7 +577,10 @@
         "balanca.curso",
         "suspensao.sag_traseiro",
         "pneu.t.raio",
-        "moto.entre_eixos"
+        "moto.entre_eixos",
+        "corrente.elos",
+        "corrente.comprimento_20_elos",
+        "corrente.limite_20_elos"
       ],
       "calibra": [],
       "valida": []

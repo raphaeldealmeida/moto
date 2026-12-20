@@ -44,3 +44,22 @@ def resumo(e):
     i = min(range(len(c["excesso"])), key=lambda k: c["excesso"][k])
     return {"excessoMin": c["excesso"][i], "cursoNoAperto": c["curso"][i], "folgaMin": c["folga"][i],
             "excessoInicial": c["excesso"][0], "estica": c["excesso"][i] < 0}
+
+
+def recuo_esticador(e):
+    """Corrente no limite de alongamento do manual: quanto o eixo tem de recuar ao longo da balança (esticador)
+    para a folga voltar à de corrente nova, na posição de referência da suspensão."""
+    along = e["L20lim"] / e["L20"] - 1
+    dL = along * e["elos"] * e["passo"]
+    import math
+    c, s = math.cos(e["al0"]), math.sin(e["al0"])
+    base, _ = caminho([e["P"][0] - e["Lb"] * c, e["P"][1] - e["Lb"] * s], e["O"], e["rC"], e["rP"])
+    lo, hi = 0.0, 0.2
+    for _ in range(80):
+        m = 0.5 * (lo + hi)
+        L, _ = caminho([e["P"][0] - (e["Lb"] + m) * c, e["P"][1] - (e["Lb"] + m) * s], e["O"], e["rC"], e["rP"])
+        if L - base < dL:
+            lo = m
+        else:
+            hi = m
+    return {"alongamento": along, "comprimentoExtra": dL, "recuo": 0.5 * (lo + hi)}

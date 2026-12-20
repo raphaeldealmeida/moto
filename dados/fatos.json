@@ -3707,6 +3707,98 @@
         "local": "Technical Specifications: \"Fuel tank capacity Full: 12 Litres\""
       },
       "variante": "Pulsar NS200 FI ABS USD (igual na BR)"
+    },
+    {
+      "id": "eletrica.bateria_carga",
+      "nome": "Carga nominal da bateria (12 V 8 Ah)",
+      "valor": 28800.0,
+      "unidade": "C",
+      "faixa": [
+        28800.0,
+        28800.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Technical Specifications, Electricals: \"Battery: 12V 8 Ah VRLA\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "8 Ah = 28.800 C."
+    },
+    {
+      "id": "eletrica.fracao_util_partida",
+      "nome": "Fração da carga que se pode gastar e ainda dar partida",
+      "valor": 0.5,
+      "unidade": "1",
+      "faixa": [
+        0.3,
+        0.6
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Baterias VRLA de moto costumam não girar o motor de partida abaixo de ~50 % de carga, e menos ainda no frio"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "eletrica.consumo_chave",
+      "nome": "Consumo com a chave ligada e o motor parado (ECU, ABS e painel; lâmpadas apagadas)",
+      "valor": 1.5,
+      "unidade": "A",
+      "faixa": [
+        0.8,
+        2.5
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "a nota diz que farol, lanternas e luz do painel só acendem \"while engine running\"; o consumo da ECU, do ABS e do painel é suposto (~0,8 + 0,5 + 0,3 A)"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "corrente.comprimento_20_elos",
+      "nome": "Comprimento de 20 elos da corrente nova",
+      "valor": 0.3175,
+      "unidade": "m",
+      "faixa": [
+        0.3175,
+        0.3175
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Periodic Service SOP, Drive Chain Slackness: \"Std 317.5 (20 Link)\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "20 passos de 15,875 mm = 317,5 mm."
+    },
+    {
+      "id": "corrente.limite_20_elos",
+      "nome": "Comprimento de 20 elos no limite de serviço",
+      "valor": 0.3232,
+      "unidade": "m",
+      "faixa": [
+        0.3232,
+        0.3232
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Periodic Service SOP: \"Ser limit 323.2 (20 Link)\" (a nota 200NS carburada diz 323,5 mm)"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
     }
   ]
 }

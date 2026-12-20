@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 106.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 107.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -483,6 +483,17 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
   - elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
   - injeção: corpo de borboleta, injetor e bomba de combustível.
+- [ ] F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
+  - E004/E014, motor: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
+  - E017, arrefecimento: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; o radiador × velocidade do ar é suposição nova)
+  - E019, consumo: qual a velocidade mais econômica, por marcha? (esforço alto: pede o consumo específico variando com carga e rotação, tirado do modelo do ciclo da E014; validação fraca)
+  - Páginas N1 de freio traseiro, lubrificação e alimentação: já estão na leva M1 aprovada.
+- [x] F7, outras perguntas de esforço baixo, feitas em 20/12/2026:
+  - E012: bateria com a chave ligada e o motor parado, \~2,7 h até não dar partida;
+  - E013: da força perdida, \~70 % vem dos discos e \~30 % da mola;
+  - E015: corrente no limite (+1,8 %), o esticador recua o eixo \~15,5 mm.
+
+  A pergunta “carrega em marcha lenta?” (E012) já estava respondida: com farol e ventoinha, descarrega 3 A.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;

@@ -48,3 +48,16 @@ Página: aba **E013**. Modelo: [`ref/modelos/embreagem.py`](../ref/modelos/embre
 3. **Os discos.** A pilha fica 2,3 mm mais fina, contra 1 mm da mola, e a pilha soma o desgaste de 11 discos.
 
 </details>
+
+## Outras perguntas (acrescentadas em 20/12/2026)
+
+4. **Da força de mola perdida até o limite de serviço, quanto vem dos discos mais finos e quanto da mola mais curta?**
+   - Previsão: ___ % discos / ___ % mola
+
+<details><summary>Verificação do Claude (não leia antes de responder)</summary>
+
+- **~70 % dos discos e ~30 % da mola.** A pilha fica 2,33 mm mais fina (6 discos de fricção × 0,28 mm + 5 de aço × 0,13 mm). A mola encurta 1,0 mm.
+- A força é proporcional à compressão das molas, então a divisão segue os milímetros.
+- Por isso o manual manda medir a espessura de **cada** disco: a pilha soma o desgaste de 11 peças.
+
+</details>

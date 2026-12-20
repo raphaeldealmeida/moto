@@ -54,3 +54,15 @@ Por isso a altura do pinhão continua estimada. Fechar isso é pendência do pla
 3. **Na linha que liga o eixo da roda ao pivô da balança,** a ~7,8° acima da horizontal do eixo.
 
 </details>
+
+## Outras perguntas (acrescentadas em 20/12/2026)
+
+4. **Com a corrente no limite de serviço do manual (20 elos de 317,5 mm passam a 323,2 mm, +1,8 %), quanto o esticador tem de recuar o eixo para a folga voltar à de nova?**
+   - Previsão: ___ mm
+
+<details><summary>Verificação do Claude (não leia antes de responder)</summary>
+
+- **~15,5 mm.** A corrente de 108 elos fica 31 mm mais longa. Como ela passa duas vezes pela distância entre as rodas dentadas, o eixo recua ~metade disso.
+- O curso do esticador na balança não está nos manuais. Se ele tiver **pelo menos ~16 mm** de folga para trás, a corrente chega ao limite de troca antes de o esticador acabar, que é o que o projeto quer.
+
+</details>

@@ -244,7 +244,7 @@ def e012():
     out = []
     for nome, s in (("base", None), ("estator 0,6 Ω e 70 V em vazio", {"eletrica.resistencia_estator": 0.6, "eletrica.tensao_vazio_4000": 70.0})):
         e = P.entrada_eletrica(s)
-        out.append({"tipo": "eletrica", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": EL.resumo(e), "curva": EL.curva(e, 20)}})
+        out.append({"tipo": "eletrica", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": EL.resumo(e), "curva": EL.curva(e, 20), "parada": EL.bateria_parada(e)}})
     return out
 
 
@@ -269,7 +269,7 @@ def e015():
     out = []
     for nome, s in (("base", None), ("pinhão na altura do eixo", {"trans.angulo_balanca": 0.0})):
         e = P.entrada_corrente(s)
-        out.append({"tipo": "corrente", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": CO.resumo(e), "curva": CO.ao_longo(e, 20)}})
+        out.append({"tipo": "corrente", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": CO.resumo(e), "curva": CO.ao_longo(e, 20), "esticador": CO.recuo_esticador(e)}})
     return out
 
 

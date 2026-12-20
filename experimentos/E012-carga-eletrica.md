@@ -63,3 +63,16 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
    - Por isso a versão FI precisa de um alternador mais forte que a carburada: o estator tem resistência menor.
 
 </details>
+
+## Outras perguntas (acrescentadas em 20/12/2026)
+
+4. **Com a chave ligada e o motor parado (ECU, ABS e painel ligados; as lâmpadas só acendem com o motor girando), quanto tempo até a bateria não dar mais partida?**
+   - Previsão: ___ h
+
+<details><summary>Verificação do Claude (não leia antes de responder)</summary>
+
+- **~2,7 h.** Com ~1,5 A, a bateria de 8 Ah chega aos ~50 % de carga, abaixo dos quais o motor de partida não gira bem.
+- O consumo com a chave ligada é suposto (de 0,8 a 2,5 A), então o tempo vai de ~1,6 a ~5 h.
+- A nota de treinamento confirma que farol e lanternas só acendem com o motor ligado. Por isso esquecer a chave ligada não esvazia a bateria em minutos.
+
+</details>

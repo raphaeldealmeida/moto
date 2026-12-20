@@ -1,6 +1,6 @@
 // E012 · Carga elétrica: alternador trifásico de ímã permanente, retificador e regulador, contra o consumo.
 // Espelho de ref/modelos/eletrica.py: mesma conta, na mesma ordem.
-export interface EntradaEletrica { Rph: number; Vd: number; Vreg: number; base: number; farol: number; posicao: number; ventoinha: number; w_lenta: number; k: number; Lam: number }
+export interface EntradaEletrica { Rph: number; Vd: number; Vreg: number; base: number; farol: number; posicao: number; ventoinha: number; w_lenta: number; consumoChave: number; cargaBateria: number; fracUtil: number; k: number; Lam: number }
 const K_PONTE = 2.34;
 
 export function corrente(e: EntradaEletrica, w: number, vdc: number): number {
@@ -60,4 +60,10 @@ export function curva(e: EntradaEletrica, n = 60, rpmMax = 10000) {
     out.corrente.push(corrente(e, (r * Math.PI) / 30, e.Vreg));
   }
   return out;
+}
+
+/** Com a chave ligada e o motor parado: horas até a bateria cair à fração que ainda dá partida. */
+export function bateriaParada(e: EntradaEletrica) {
+  const cargaUtil = e.fracUtil * e.cargaBateria;
+  return { consumoChave: e.consumoChave, segundos: cargaUtil / e.consumoChave, horas: cargaUtil / e.consumoChave / 3600 };
 }

@@ -82,3 +82,10 @@ def curva(e, n=60, rpm_max=10000.0):
         out["rpm"].append(r)
         out["corrente"].append(corrente(e, r * math.pi / 30, e["Vreg"]))
     return out
+
+
+def bateria_parada(e):
+    """Com a chave ligada e o motor parado: horas até a bateria cair à fração que ainda dá partida."""
+    carga_util = e["fracUtil"] * e["cargaBateria"]
+    return {"consumoChave": e["consumoChave"], "segundos": carga_util / e["consumoChave"],
+            "horas": carga_util / e["consumoChave"] / 3600}

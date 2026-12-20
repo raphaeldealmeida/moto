@@ -75,3 +75,25 @@ describe('E015 corrente (só verificação)', () => {
     expect(r.excessoMin).toBeLessThan(-0.01);
   });
 });
+
+describe('outras perguntas (esforço baixo)', () => {
+  it('E012: com a chave ligada e o motor parado, as horas são a carga útil ÷ consumo', () => {
+    const e = entradaEletrica();
+    const r = EL.bateriaParada(e);
+    expect(r.horas * 3600 * e.consumoChave).toBeCloseTo(e.fracUtil * e.cargaBateria, 9);
+    expect(r.horas).toBeGreaterThan(1);
+  });
+
+  it('E013: a perda de força se divide entre a pilha de discos e a mola, na proporção dos milímetros', () => {
+    const r = EM.resumo(entradaEmbreagem());
+    expect(r.perdaPilha / r.perdaMola).toBeGreaterThan(2);
+    expect(1 - r.fracaoNoLimite).toBeCloseTo((r.perdaPilha + r.perdaMola) / entradaEmbreagem().x0, 9);
+  });
+
+  it('E015: corrente no limite (+1,8 %) pede o eixo ~metade do comprimento extra mais para trás', () => {
+    const r = CO.recuoEsticador(entradaCorrente());
+    expect(r.alongamento).toBeCloseTo(0.3232 / 0.3175 - 1, 12);
+    expect(r.recuo / r.comprimentoExtra).toBeGreaterThan(0.45);
+    expect(r.recuo / r.comprimentoExtra).toBeLessThan(0.55);
+  });
+});
