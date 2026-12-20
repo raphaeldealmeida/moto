@@ -74,6 +74,14 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **E017 · arrefecimento:** temperatura de equilíbrio parado em marcha lenta, a 30 °C de ar, sem a ventoinha. Compara com os limiares publicados: termostato (86 a 90 °C), ventoinha (98 °C) e alerta (115 °C). Responde se a ventoinha liga e se dá conta.
   - **E018 · lubrificação:** pressão do óleo a 110 °C em marcha lenta, partindo dos 60 a 100 kPa do manual a 50 °C (calibração), com a viscosidade do 20W-50 pela literatura. Compara com o limite suposto do interruptor de pressão baixa.
   - Expectativa escrita antes: a pressão quente deve cair para menos de um terço da fria, perto do limite do interruptor.
+- **Leva 3 da F7 · E019 consumo na estrada (escrito antes de rodar, 20/12/2026, validação fraca):**
+  - **Previsão:** km/l em velocidade constante, na moto testada (a configuração da E005).
+    - Arrasto pelo CdA recalibrado na velocidade máxima, como na E005; rolamento pelo fato da E005.
+    - Consumo específico do motor em cruzeiro tirado da literatura; velocidade de estrada suposta entre 70 e 90 km/h.
+  - **Dado de validação:** 41,1 km/l na estrada (Autocar India, 2012, carburada).
+  - **Regra:** passa se o publicado cair na faixa RSS.
+  - **Por que é fraca:** o teste não diz a velocidade nem o método, e o consumo específico é de livro. Um "passa" aqui vale pouco.
+  - **Expectativa escrita antes:** o modelo dá algo entre 35 e 50 km/l a 80 km/h.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
