@@ -7,6 +7,19 @@ import { num } from './comum';
 
 /** ISO 8855 (x frente, y esquerda, z cima) → Three.js (x direita, y cima, z para a câmera). */
 export const v3 = (p: V3) => new THREE.Vector3(-p[1], p[2], -p[0]);
+/** Eixo y da moto (lateral) na cena. Atenção: v3 troca os eixos, então não é o (0, 1, 0) do Three.js (esse é o vertical). */
+export const EIXO_Y_CENA = v3([0, 1, 0]).normalize();
+const qGiro = new THREE.Quaternion();
+/** Gira um objeto em volta de um eixo paralelo ao y da moto que passa por `centro` (ISO), a partir da pose de repouso
+ *  (posição p0 e orientação q0), e soma um deslocamento `off` (vista explodida). Ângulo positivo: convenção da página
+ *  do trem de força (o de cima vai para a frente). */
+export function girarEmYMoto(obj: THREE.Object3D, centro: V3, ang: number, p0: THREE.Vector3, q0: THREE.Quaternion, off?: THREE.Vector3) {
+  const c = v3(centro);
+  qGiro.setFromAxisAngle(EIXO_Y_CENA, ang);
+  obj.quaternion.copy(qGiro).multiply(q0);
+  obj.position.copy(p0).sub(c).applyQuaternion(qGiro).add(c);
+  if (off) obj.position.add(off);
+}
 
 export function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
   let geo: THREE.BufferGeometry;

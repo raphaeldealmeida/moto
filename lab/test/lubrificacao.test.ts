@@ -108,3 +108,35 @@ describe('lubrificação em 3D (P10.3)', () => {
     for (const g of geos) expect(norma(g.explosao), g.id).toBeGreaterThan(0.05);
   });
 });
+
+describe('giro das peças da bomba na cena (P10.3)', () => {
+  it('cada peça gira em volta do próprio eixo, paralelo ao y da moto: o centro fica parado e a peça não sai do plano', async () => {
+    const THREE = await import('three');
+    const { girarEmYMoto, malha, v3 } = await import('../src/ui/tres');
+    const { centrosRotores, FORMAS_ROTORES } = await import('../src/pecas/lubrificacao');
+    const tr = refTrem(), rot = centrosRotores(r);
+    const bomba = geo('oleo.bomba');
+    const casos: [Forma, V3][] = [
+      [geo('oleo.engrenagem_bomba').formas[0], r.engrenagem],
+      [bomba.formas[FORMAS_ROTORES[0]], rot.externo],
+      [bomba.formas[FORMAS_ROTORES[1]], rot.interno],
+      [geometriaTrem().find((g) => g.id === 'embreagem.cesta')!.formas[0], tr.eixoEntrada],
+    ];
+    for (const [f, centro] of casos) {
+      const m = malha(f, new THREE.MeshBasicMaterial());
+      const p0 = m.position.clone(), q0 = m.quaternion.clone();
+      m.updateMatrixWorld(true);
+      const caixa0 = new THREE.Box3().setFromObject(m);
+      for (const a of [0.7, 2, 4]) {
+        girarEmYMoto(m, centro, a, p0, q0);
+        m.updateMatrixWorld(true);
+        const cx = new THREE.Box3().setFromObject(m);
+        // O eixo y da moto na cena é o x do Three.js: a extensão nele (a espessura da peça) não muda com o giro.
+        expect(cx.min.x).toBeCloseTo(caixa0.min.x, 6);
+        expect(cx.max.x).toBeCloseTo(caixa0.max.x, 6);
+        // A peça fica a mesma distância do centro do giro (não sai em órbita).
+        expect(cx.getCenter(new THREE.Vector3()).sub(v3(centro)).setX(0).length()).toBeLessThan(0.01);
+      }
+    }
+  });
+});

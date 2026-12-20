@@ -12,7 +12,7 @@ import { esc, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d'
 import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
 import { h, num } from './comum';
-import { malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
+import { girarEmYMoto, malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
 
 const PERGUNTAS = [
   'A tela (malha grossa) fica antes da bomba e o filtro de papel (fino) fica depois. Por que nessa ordem, e não o contrário?',
@@ -87,7 +87,7 @@ export function montarF5Oleo(el: HTMLElement) {
   // engrenada na carcaça: inverte de novo e gira mais rápido na razão dos raios (rpv / r_engrenagem) → rotor interno, no
   // mesmo eixo → rotor externo, no mesmo sentido, a 4/5 da velocidade do interno (um lobo a mais), em volta do próprio
   // centro, deslocado do eixo da bomba.
-  const eixoY = new THREE.Vector3(0, 1, 0);
+  // Todo giro é em volta de um eixo paralelo ao y da moto (girarEmYMoto); o (0, 1, 0) do Three.js é o vertical.
   const tr = refTrem();
   const zpm = valor('trans.z_primaria_motora'), zpv = valor('trans.z_primaria_movida');
   const iPrimaria = zpv / zpm;
@@ -273,11 +273,8 @@ export function montarF5Oleo(el: HTMLElement) {
   const giro = new THREE.Quaternion();
   let theta = 0, ultimoGrau = -1;
   let t0 = performance.now();
-  const girar = (m: THREE.Mesh, centro: THREE.Vector3, a: number) => {
-    giro.setFromAxisAngle(eixoY, a);
-    m.position.copy((m.userData.pos0 as THREE.Vector3).clone().sub(centro).applyQuaternion(giro).add(centro));
-    m.quaternion.copy(giro).multiply(m.userData.q0 as THREE.Quaternion);
-  };
+  const ZERO = new THREE.Vector3(), Q0 = new THREE.Quaternion();
+  const girar = (m: THREE.Mesh, centro: V3, a: number) => girarEmYMoto(m, centro, a, m.userData.pos0 as THREE.Vector3, m.userData.q0 as THREE.Quaternion);
   function quadro(ms: number) {
     if (!el.isConnected) { renderer.dispose(); ctl.dispose(); return; }
     const dt = Math.max(0, Math.min((ms - t0) / 1000, 0.1)); t0 = ms;
@@ -301,10 +298,7 @@ export function montarF5Oleo(el: HTMLElement) {
       it.off.lerp(alvoPos, Math.min(1, dt * 8));
       if (id in ANG) {
         // Gira o grupo em volta do próprio eixo (paralelo a y) e soma o deslocamento da explosão.
-        const c = v3(CENTROS[id]);
-        giro.setFromAxisAngle(eixoY, ANG[id]);
-        it.grupo.quaternion.copy(giro);
-        it.grupo.position.copy(c.clone().sub(c.clone().applyQuaternion(giro))).add(it.off);
+        girarEmYMoto(it.grupo, CENTROS[id], ANG[id], ZERO, Q0, it.off);
       } else if (id === 'motor.pistao') {
         it.grupo.position.copy(v3(sub(b.pino, b0.pino))).add(it.off);
       } else if (id === 'motor.biela') {
@@ -314,8 +308,8 @@ export function montarF5Oleo(el: HTMLElement) {
       } else it.grupo.position.copy(it.off);
     }
     // Rotores: o interno no eixo da bomba, com a engrenagem; o externo em volta do próprio centro (excêntrico).
-    girar(rotorInt, v3(rotores.interno), aBomba);
-    girar(rotorExt, v3(rotores.externo), (aBomba * LOBOS_ROTOR) / (LOBOS_ROTOR + 1));
+    girar(rotorInt, rotores.interno, aBomba);
+    girar(rotorExt, rotores.externo, (aBomba * LOBOS_ROTOR) / (LOBOS_ROTOR + 1));
     // Cor do óleo: escuro e grosso a frio, claro e ralo a quente (só o tom).
     corOleo.set(0x6b3d10).lerp(new THREE.Color(0xf0c060), Math.min(1, Math.max(0, (C(estado.T) - 20) / 100)));
     for (const p of pulsos) {
