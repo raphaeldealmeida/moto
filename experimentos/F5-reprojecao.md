@@ -61,6 +61,17 @@ Câmera ajustada nas âncoras: 424 px/m, guinada +13,5° (a câmera fica à fren
 - **Pinça:** a 5,5 mm do lugar, perto do ângulo estimado (0,35 rad). Mas uma marca à mão com σ de 6 px (14 mm) não resolve 2 % de uma peça de 12 cm.
 - **Pneu dianteiro:** a foto mostra o pneu ~5 mm maior que o modelo, com resíduo de 3,5 px contra 1,6 px no traseiro. Pode ser o esterço, suposto zero, ou o pneu real com perfil mais alto que o nominal 100/80.
 
+## Segunda foto: lado esquerdo (tentada em 20/12/2026, não resolve)
+
+- **Alvo:** a altura do pinhão (`trans.angulo_balanca`). É o fato que mais pesa no sinal da E010.
+- **Ideia:** a linha de cima da corrente é tangente à coroa (no eixo, raio conhecido) e ao pinhão. Medindo essa linha na foto esquerda (`manuais/img/om-col/componentes-lado-esquerdo.jpg`, manual da Colômbia), com a câmera ajustada pelos pneus, o pinhão fica a uma distância conhecida dela, e a altura sai daí.
+- **Por que não deu:**
+  1. **Pneus:** o traseiro tem o para-lama em cima e a sombra no chão embaixo. O detector de borda só achou dois arcos curtos, e o ajuste caiu 15 a 25 px longe do centro que se vê. O dianteiro fechou (81 pontos), mas um pneu só não segura a câmera.
+  2. **Corrente:** o trecho de cima fica atrás do protetor da corrente e da balança. O traço fino visível entre (625, 437) e (690, 447) px pode ser o trecho de baixo ou a vareta do freio traseiro. Com 1.063 px de largura, não dá para separar os dois.
+  3. **Pinhão:** fica sob a tampa do pinhão.
+  4. **Versão:** a foto é de uma moto da América Latina, então qualquer resultado valeria para a BR só com a ressalva de mesma peça.
+- **O que destrava:** uma foto lateral esquerda em alta resolução sem a tampa do pinhão (fórum ou anúncio de peça), ou o catálogo de peças com a cota do pinhão. Até lá, o fato continua estimado, e a E010 mostra a faixa inteira.
+
 ## Limites
 
 - **Uma foto só**, de um lado só, e de catálogo. Pode ter retoque, e os pontos internos têm marcação à mão.
