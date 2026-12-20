@@ -123,7 +123,7 @@ O lote 1 rodou inteiro numa sessão. Commits: 7fd7d8a (pranchas), c2d1002 (lojas
 
 | Item | Feito |
 |---|---|
-| Fichas | 92 itens das pranchas 8, 16, 18 e 36 (catálogo: 46 → 136 fichas); 31 marcadas como principais |
+| Fichas | 92 itens das pranchas 8, 16, 18 e 36: 8 completaram fichas que já existiam e 84 são novas (catálogo: 46 → 130 fichas); 32 marcadas como principais |
 | Códigos confirmados para a Dominar 200 | 5: eixo traseiro JL131203, borrachas da coroa JL131232, mola da embreagem DT551403, disco de aço DT551408, pinhão DV101048 |
 | Lojas e fotos | 11 peças, 12 fotos com hash (Brasil: Mercado Livre, Rota Peças, Power Moto; Colômbia, México, Argentina: Mercado Libre) |
 | 3D | 7 peças novas em nível A (cubo, discos de aço, platô, molas e rolamento da embreagem; cubo e borrachas da coroa); as outras principais têm pendência com o motivo |
