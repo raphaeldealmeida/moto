@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 118.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 120.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -510,13 +510,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
 
-- [x] F0: definir a transformação formal entre o referencial da base, o do simulador de câmeras e o do Three.js.
-- [x] F0: fixar as margens de verificação e validação, antes de qualquer resultado.
-- [x] F0: trocar o GitHub Pages do build “legacy” para publicação por Actions.
-- [x] E003 e E005: levantar testes publicados de frenagem, 0–100 km/h e velocidade máxima, cada um marcado como calibração ou validação.
-- [x] E004: confirmar os dentes de cada par de engrenagens, pinhão e coroa (catálogo oficial).
 - [ ] E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
-- [x] E002: número de pistões da pinça fechado em 2, com duas fontes; olhar a pinça por trás ainda confirmaria.
 - [ ] E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
 - [ ] E005: reduzir a incerteza do que mais pesa no 0 a 100 (massa do piloto do teste, curva de torque, tempo de troca, inércia do motor, que em 1ª equivale a \~63 kg). Não há curva de dinamômetro publicada da NS200 atual. O corte de giro (10.500 rpm) agora é oficial, do manual de serviço FI ABS; o manual do proprietário indiano de 2026 não traz cáster, trail nem curso do garfo.
 - [ ] E010: achar a altura do pinhão (`trans.angulo_balanca`). Ela decide se a traseira sobe ou abaixa na largada: a faixa vai de −23,5 a +9,7 mm, e o anti-agachamento da base é de 130 %.
@@ -536,32 +530,9 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - E017, arrefecimento: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; o radiador × velocidade do ar é suposição nova)
   - E019, consumo: qual a velocidade mais econômica, por marcha? (esforço alto: pede o consumo específico variando com carga e rotação, tirado do modelo do ciclo da E014; validação fraca)
   - Páginas N1 de freio traseiro, lubrificação e alimentação: já estão na leva M1 aprovada.
-- [x] F7, outras perguntas de esforço baixo, feitas em 20/12/2026:
-  - E012: bateria com a chave ligada e o motor parado, \~2,7 h até não dar partida;
-  - E013: da força perdida, \~70 % vem dos discos e \~30 % da mola;
-  - E015: corrente no limite (+1,8 %), o esticador recua o eixo \~15,5 mm.
-
-  A pergunta “carrega em marcha lenta?” (E012) já estava respondida: com farol e ventoinha, descarrega 3 A.
-- [ ] F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. Detalhes na seção Fases e ordem.
-- [x] F8.0 (base do catálogo), feita em 20/12/2026:
-  - catálogo em `dados/catalogo/<sistema>.json` (um arquivo por sistema), com contrato e teste; 46 fichas (as 45 peças do grafo e o painel);
-  - fotos com proveniência e hash: as pranchas do catálogo da Bajaj e 9 fotos do painel JL402425 (Mercado Livre, Aston Imports; Crosland Repuestos, Peru);
-  - menu em duas abas, Experimentos e Peças; página Catálogo com busca e ficha por peça;
-  - página Moto inteira: a casca de terceiros (L0) alinhada pelas rodas, com as peças L1 dentro e explosão simples. Entre-eixos da casca: 1385 mm (+1,6 %); raio traseiro 319 mm (+3,8 %); dianteiro 295 mm;
-  - Blender 4.2 LTS instalado em `~/opt`, e o script `ref/blender/casca.py` refaz a casca do zero;
-  - crédito mínimo da casca em `CREDITOS.md` e nos metadados do arquivo.
+- [ ] F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. O lote 1 (trem de força) está feito. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm. Detalhes na seção Fases e ordem.
 - [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
-- [ ] F8, lote 1 (piloto) **feito** em 20/12/2026: trem de força, pranchas 8, 16, 18 e 36. Dos 92 itens das pranchas, 8 completaram fichas que já existiam e 84 viraram fichas novas (o catálogo passou de 46 para 130). 5 códigos foram confirmados para a Dominar 200. 11 peças têm loja e foto com hash, 7 peças estão em 3D aproximado (A) e há a primeira página de manutenção (N1), que serve de base para os outros sistemas. O custo foi de 14 min e ≈ US$ 6,70 no preço da API do Opus 5.5 (`docs/lotes/custos.md`). O roteiro revisado (`docs/lotes/lote-01-trem-de-forca.md`) vira o modelo dos lotes seguintes: rodar em sessão nova, buscar pelo Google e usar Sonnet 5.5 nos passos 1, 2 e 4. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm.
-- [x] F8, método de modelagem 3D aprovado pelo dono em 20/12/2026 (“script + juízes, local”). Para cada peça principal:
-  - fotos reais de três ângulos (renderização de anúncio não é fonte);
-  - inventário da peça escrito por um juiz sem contexto, só pelas fotos;
-  - modelagem em 3D por script no Blender, a partir do inventário (proibido extrudar contorno);
-  - conferência por silhueta (IoU contra foto independente) e por dois juízes às cegas, com notas de 1 a 5 em 7 critérios;
-  - meta: média ≥ 3,5, ou o motivo registrado na ficha;
-  - IA geradora de 3D na nuvem só com autorização do dono.
-  - Detalhes em `docs/lotes/lote-01-trem-de-forca.md` (revisão do dono) e no piloto `docs/lotes/conferencia-p36.6.md`. Na borracha da coroa, a v3 modular teve nota 3 do juiz às cegas; a extrusão do contorno, 1,5.
-- [x] Ficha e moto inteira (20/12/2026): “Ver no lugar” abre a peça em destaque (ciano, selo no canto, brilho só nela) e a casca fica clara por padrão. A vista da peça tem giro livre, vistas prontas, medidas com chave e comparação com foto sobreposta.
-- [ ] Borracha da coroa v4: aplicar as correções do juiz 2 e resolver a divergência de topologia entre os juízes, com foto de baixo ou mais nítida.
+- [ ] Borracha da coroa v9: lingueta mais volumosa e alta; furos 1,5 a 2 vezes maiores, com cratera; topo abaulado e cantos de borracha (2 a 3 mm); linha do molde saliente a meia altura e paredes verticais; abertura central menos hexagonal. Faltam fotos da face de baixo e de cima sem inclinação, e uma medição com paquímetro. Detalhes em docs/lotes/melhorias-p36.6.md.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
@@ -569,14 +540,11 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - tubos do garfo invertido de 33 mm.
 
   Cada cota achada entra como fato com o link do anúncio e confiança média. É o que resolve o conflito do monoshock e a altura do pinhão (E010).
-- [x] F7, arrefecimento: temperaturas da ventoinha achadas na nota de treinamento FI USD (liga a 98 °C, desliga a 92 °C; alerta a 115 °C). O termostato abre a 86–90 °C (manual da carburada). Usado na E017.
 - [ ] F7, alimentação: consumo publicado achado (Autocar India 2012: 41,1 km/l na estrada, 35,9 km/l na cidade) e usado na E019. Falta um teste com a velocidade declarada, para a validação deixar de ser fraca.
 - [ ] E011: o wobble depende quase só do amortecimento da direção, que é suposto. A faixa dele leva o limite de 125 a 235 km/h.
 - [ ] E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional).
 - [ ] E008 e E009: confirmar cáster e trail da versão com garfo invertido.
-- [x] Trem de força: coroa de 40 dentes, conferida na moto em 20/12/2026. Garfo invertido de 33 mm, também conferido.
 - [ ] F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
-- [x] F6: Monte Carlo com distribuições pela fonte: suposição uniforme, literatura e foto normal, documento triangular (feito em 20/12/2026; os intervalos alargaram de 1,03× a 1,47×).
 - [ ] Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
 
 ## Fontes
