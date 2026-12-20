@@ -1,6 +1,7 @@
 // Todas as geometrias 3D do laboratório (L1 da F5 e A dos lotes), para achar a peça pelo id do catálogo.
 import { geometriaDirecao } from './direcao';
 import { geometriaFreioD, type Geometria } from './freio-d';
+import { geometriaFreioT } from './freio-t';
 import { geometriaTrem } from './trem-forca';
 import { geometriaLote01 } from './lote01';
 
@@ -10,6 +11,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
     ...geometriaFreioD().map((g) => ({ g, pagina: 'F5' })),
     ...geometriaDirecao().map((g) => ({ g, pagina: 'F5' })),
     ...geometriaTrem().map((g) => ({ g, pagina: 'F5-TREM' })),
+    ...geometriaFreioT().map((g) => ({ g, pagina: 'F5-FREIOT' })),
     ...geometriaLote01().map((g) => ({ g, pagina: null })),
   ];
 }

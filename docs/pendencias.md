@@ -17,7 +17,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P07 | Pressão do interruptor de óleo (E018) | dado | aberta |
 | P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta |
 | P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
-| P10.1 | 3D explodido: freio traseiro | 3D | aberta |
+| P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
 | P10.2 | 3D explodido: arrefecimento | 3D | aberta |
 | P10.3 | 3D explodido: lubrificação | 3D | aberta |
 | P10.4 | 3D explodido: elétrica | 3D | aberta |
@@ -35,6 +35,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P19 | Cáster e trail do garfo invertido (E008, E009) | dado | aberta |
 | P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | aberta |
 | P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
+| P22 | Freio traseiro: conferir o arranjo tirado da figura do Anexo C e achar os códigos da versão ABS | dado | aberta |
 
 ---
 
@@ -58,6 +59,8 @@ Contexto comum a P10.1 a P10.5. Hoje a E012 não liga a nenhum 3D, e a E016, a E
 ### P10.1 Freio traseiro
 Experimento ligado: E016. Peças: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37). Reaproveite o padrão do freio dianteiro (`freio-d.ts`, `f5freio.ts`). As cotas que faltam (diâmetros do cilindro mestre e da pinça, alavanca do pedal) são a P08: use a suposição declarada e deixe a P08 aberta.
 
+**Feito (2026-12-20).** 15 peças L1 em `lab/src/pecas/freio-t.ts` (pedal, mestre, reservatório, 2 mangueiras pela unidade ABS, banjo, pinça, pistão, 2 pastilhas, pino, sangrador, disco, roda fônica e sensor), sistema `sis.freio_t` no grafo com o procedimento das pastilhas, fichas em `dados/catalogo/freio_t.json` (o disco `p36.16` virou `freio.t.disco`), página `#F5-FREIOT` com a cadeia da E016 e o ABS, e as peças em `#MOTO`. Arranjo tirado da figura de mangueiras do Anexo C (escala pelo disco) e da foto BR: 12 fatos novos de geometria. `main.ts`: o link "Peças deste experimento em 3D" não aparecia nas páginas carregadas sob demanda (E010 a E019); corrigido.
+
 ### P10.2 Arrefecimento
 Experimento: E017. Peças: radiador, ventoinha, termostato (prancha 15). Temperaturas já estão nos fatos (ventoinha liga a 98 °C e desliga a 92 °C; termostato abre a 86 a 90 °C).
 
@@ -72,7 +75,7 @@ Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo d
 
 ---
 
-## P01 a P08, P15 a P19, P21: pendências de dado
+## P01 a P08, P15 a P19, P21, P22: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -90,6 +93,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P18** E009: rigidez do garfo invertido e curso real (hoje 14 N/mm estimado e 130 mm do garfo convencional).
 - **P19** E008 e E009: cáster e trail da versão com garfo invertido (o manual do proprietário indiano de 2026 não traz).
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
+- **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
 
 ---
 

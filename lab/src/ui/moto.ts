@@ -6,6 +6,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { ficha, NIVEIS } from '../catalogo';
 import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
+import { geometriaFreioT } from '../pecas/freio-t';
 import { geometriaTrem } from '../pecas/trem-forca';
 import { geometriaLote01 } from '../pecas/lote01';
 import { valor } from '../parametros';
@@ -52,7 +53,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3 }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
-  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaLote01()]) {
+  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaLote01()]) {
     if (g.contexto) continue;
     const obj = new THREE.Group();
     for (const f of g.formas) {

@@ -110,7 +110,7 @@ p(36, "12", [("LCA00009", "")], 6, "Porca da coroa", "Prende a coroa nos prision
 p(36, "13", [("JL131203", "")], 1, "Eixo traseiro", "Eixo da roda traseira, preso nos esticadores da balança.", "roda.t.eixo", principal=True)
 p(36, "14", [("DK151015", "")], 1, "Luva espaçadora", "Espaçador interno do cubo.")
 p(36, "15", [("JL131211", "")], 1, "Espaçador do acoplamento", "Espaçador do lado da coroa.")
-p(36, "16", [("JL131218", ""), ("52JL0142", "preto; Ref. Cir. IB-82"), ("JL131930", "a partir de jul/2016")], 1, "Disco do freio traseiro (230 mm)", "Disco do freio traseiro, preso no cubo da roda.", principal=True)
+p(36, "16", [("JL131218", ""), ("52JL0142", "preto; Ref. Cir. IB-82"), ("JL131930", "a partir de jul/2016")], 1, "Disco do freio traseiro (230 mm)", "Disco do freio traseiro, preso no cubo da roda.", "freio.t.disco", principal=True)
 p(36, "17", [("39203804", "")], 6, "Parafuso sextavado (disco traseiro)", "Prende o disco no cubo (6 unidades).")
 p(36, "18", [("LDB00029", "")], 2, "Arruela", "Arruela do eixo traseiro.")
 p(36, "19", [("LCJ00002", "")], 1, "Porca em U (eixo traseiro)", "Prende o eixo traseiro.", troca=True)
@@ -121,7 +121,8 @@ SIS = {8: S, 16: S, 18: S, 36: R}
 
 
 def montar():
-    arqs = {s: json.loads((RAIZ / "dados" / "catalogo" / f"{s.replace('sis.', '')}.json").read_text()) for s in set(SIS.values())}
+    # Todos os arquivos do catálogo: uma peça do lote pode já ser do grafo em outro sistema (o disco traseiro, desde a P10.1, é do freio traseiro).
+    arqs = {json.loads(a.read_text())["sistema"]: json.loads(a.read_text()) for a in (RAIZ / "dados" / "catalogo").glob("*.json")}
     por_id = {f["id"]: (s, f) for s, a in arqs.items() for f in a["pecas"]}
     feitas = set()
     for x in L:
@@ -132,7 +133,7 @@ def montar():
         foto = {"arquivo": f"catalogo/fotos/{IMG[x['pr']]}", "tipo": "catalogo", "url": None, "documento": CAT,
                 "local": f"prancha {x['pr']} (vista explodida e lista de peças)", "loja": None, "vendedor": None, "data": "2026-12-20"}
         if fid in por_id:
-            _, f = por_id[fid]
+            sis, f = por_id[fid]
             # Ficha que já existia (peça do grafo): completa sem perder lojas, fotos de anúncio nem 3D.
             antigos = [c for c in f["codigos"] if not c["fonte"]["documento"] == CAT]
             f["codigos"] = antigos + cods

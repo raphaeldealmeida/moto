@@ -3290,6 +3290,229 @@
       "variante": "Dominar NS200 BR"
     },
     {
+      "id": "freio.t.lado",
+      "nome": "Lado do disco e da pinça traseiros (+1 = esquerdo, −1 = direito)",
+      "valor": -1,
+      "unidade": "1",
+      "faixa": [
+        -1,
+        -1
+      ],
+      "status": "estimado",
+      "confianca": "alta",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
+        "local": "Manual do proprietário BR, \"Localização das peças\" (p. 9): vista do lado direito, o disco traseiro aparece na frente dos raios; a figura do Anexo C (abs-mangueiras-traseiro.jpg) mostra o mesmo lado"
+      },
+      "variante": "BR 2026",
+      "nota": "Oposto ao da corrente (trans.lado_corrente = +1, esquerdo)."
+    },
+    {
+      "id": "freio.t.disco_y",
+      "nome": "Distância do plano do disco traseiro ao plano do meio da moto",
+      "valor": 0.085,
+      "unidade": "m",
+      "faixa": [
+        0.07,
+        0.1
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotada. Só posiciona o desenho: o disco fica entre o cubo e o braço direito da balança (braço a 0,12 m do meio no desenho L1), do lado oposto à coroa (0,105 m)"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "freio.t.angulo_pinca",
+      "nome": "Posição da pinça traseira em volta do disco (0 = à frente do eixo, positivo para cima)",
+      "valor": 1.42,
+      "unidade": "rad",
+      "faixa": [
+        1.25,
+        1.57
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): centro do corpo da pinça (roxo) ≈ 17 mm à frente e 109 mm acima do eixo; escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "Na foto BR do lado direito a pinça não aparece: fica atrás da balança, no alto do disco, o que concorda com a figura. Figura de CAD, não foto: perspectiva fraca."
+    },
+    {
+      "id": "freio.t.disco_espessura",
+      "nome": "Espessura do disco traseiro (padrão)",
+      "valor": 0.004,
+      "unidade": "m",
+      "faixa": [
+        0.0035,
+        0.004
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§9 Quadro e suspensão (cap. 5), Limites de serviço – quadro (p. 100): espessura do disco T 4 mm, limite 3,5 mm"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "A faixa vai do limite de serviço ao padrão."
+    },
+    {
+      "id": "freio.t.pastilha_espessura",
+      "nome": "Espessura da pastilha traseira nova (com a base)",
+      "valor": 0.009,
+      "unidade": "m",
+      "faixa": [
+        0.004,
+        0.009
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§9 Quadro e suspensão (cap. 5), Limites de serviço – quadro (p. 100): pastilha T 9 mm; limite da lona 4–4,5 mm"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "O manual LatAm (Anexo D, p. 106) dá 7,3 mm para a traseira; outro dá 6,0 mm (p. 148). Ficou o do Anexo C, o mais próximo da BR."
+    },
+    {
+      "id": "freio.t.pedal_x",
+      "nome": "Eixo do pedal do freio traseiro: posição à frente do eixo traseiro",
+      "valor": 0.49,
+      "unidade": "m",
+      "faixa": [
+        0.45,
+        0.52
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): parafuso do eixo do pedal no suporte da pedaleira direita ≈ 481 mm à frente e na altura do eixo; escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo. Conferido na foto BR (localizacao-pecas.jpg, u = 476, v = 496 px, retroprojetado em y = −0,14 m com a câmera das âncoras): 495 mm"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "As duas fontes dão 481 e 495 mm; ficou o meio, e a faixa cobre ambas. Na mesma figura, o pivô da balança sai ~6 % mais longe que o fato balanca.comprimento: a escala da figura tem esse erro."
+    },
+    {
+      "id": "freio.t.pedal_z",
+      "nome": "Eixo do pedal do freio traseiro: altura acima do eixo traseiro",
+      "valor": -0.03,
+      "unidade": "m",
+      "faixa": [
+        -0.06,
+        0.01
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): o parafuso do eixo do pedal fica na altura do centro do cubo (0 mm); na foto BR retroprojetada, 58 mm abaixo"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "Discordância de 6 cm entre a figura e a foto; valor no meio, faixa cobre as duas."
+    },
+    {
+      "id": "freio.t.pedal_comprimento",
+      "nome": "Braço do pedal do freio traseiro (eixo até o centro da sapata)",
+      "valor": 0.15,
+      "unidade": "m",
+      "faixa": [
+        0.13,
+        0.19
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): o braço visível tem ≥ 140 mm (a ponta sai da figura); comprimento total não cotado"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "freio.t.haste_comprimento",
+      "nome": "Comprimento ajustado da haste do cilindro mestre traseiro",
+      "valor": 0.0315,
+      "unidade": "m",
+      "faixa": [
+        0.0285,
+        0.0345
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Brakes 12-8, Brake Pedal Position Adjustment: \"length [C] 31.5 ±3 mm\""
+      },
+      "variante": "carburada",
+      "nota": "Na mesma página: pedal cerca de 48 mm abaixo do topo da pedaleira."
+    },
+    {
+      "id": "freio.t.reservatorio_x",
+      "nome": "Reservatório do freio traseiro: posição à frente do eixo traseiro",
+      "valor": 0.31,
+      "unidade": "m",
+      "faixa": [
+        0.27,
+        0.36
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): centro do reservatório ≈ 318 mm à frente do eixo; escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo. O manual BR diz \"atrás da pedaleira direita do garupa\" (manuais/NS200-manual-consolidado.md, linha 705)"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "freio.t.reservatorio_z",
+      "nome": "Reservatório do freio traseiro: altura acima do eixo traseiro",
+      "valor": 0.27,
+      "unidade": "m",
+      "faixa": [
+        0.23,
+        0.31
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): centro do reservatório ≈ 272 mm acima do eixo; escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "roda.t.fonica_raio",
+      "nome": "Raio externo da roda fônica traseira",
+      "valor": 0.065,
+      "unidade": "m",
+      "faixa": [
+        0.055,
+        0.075
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
+        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): anel dentado dentro do disco, raio ≈ 65 px (≈ 66 mm); escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo. A foto BR mostra o anel no mesmo lugar"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
       "id": "freio.forca_pe_confortavel",
       "nome": "Força no pedal que um pé aplica sem esforço extremo (faixa de referência)",
       "valor": 250.0,

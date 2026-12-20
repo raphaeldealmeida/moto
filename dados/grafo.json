@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS e o trem de força, do pistão ao pneu traseiro (F5). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), e o freio traseiro com ABS (P10.1). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -85,6 +85,14 @@
         "E012"
       ],
       "pagina": ""
+    },
+    {
+      "id": "sis.freio_t",
+      "nome": "Freio traseiro com ABS",
+      "experimentos": [
+        "E016"
+      ],
+      "pagina": "F5-FREIOT"
     }
   ],
   "pecas": [
@@ -559,6 +567,166 @@
       "nivel": "L1",
       "fatos": [],
       "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade."
+    },
+    {
+      "id": "freio.t.pedal",
+      "nome": "Pedal do freio traseiro",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.razao_pedal",
+        "freio.t.pedal_x",
+        "freio.t.pedal_z",
+        "freio.t.pedal_comprimento"
+      ],
+      "funcao": "Alavanca: o pé empurra a sapata, e o braço curto atrás do eixo empurra a haste do cilindro mestre com a força multiplicada pela razão do pedal (E016).",
+      "codigo": "JL 1610 01"
+    },
+    {
+      "id": "freio.t.cilindro_mestre",
+      "nome": "Cilindro mestre traseiro (com haste)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.cilindro_mestre_diametro",
+        "freio.t.haste_comprimento"
+      ],
+      "funcao": "Transforma a força da haste em pressão: p = F / área do pistão. Fica preso no suporte da pedaleira direita.",
+      "codigo": "DK 1510 31"
+    },
+    {
+      "id": "freio.t.reservatorio",
+      "nome": "Reservatório do freio traseiro (com mangueira)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.reservatorio_x",
+        "freio.t.reservatorio_z"
+      ],
+      "funcao": "Guarda o fluido e repõe o que falta quando as pastilhas gastam; fica atrás da pedaleira direita do garupa.",
+      "codigo": "JG 1318 21"
+    },
+    {
+      "id": "freio.t.mangueira_mestre_abs",
+      "nome": "Mangueira: cilindro mestre traseiro → unidade ABS",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Leva a pressão do mestre até a entrada do canal traseiro do ABS (Anexo C, roteamento das mangueiras)."
+    },
+    {
+      "id": "freio.t.mangueira_abs_pinca",
+      "nome": "Mangueira: unidade ABS → pinça traseira",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Leva a pressão modulada do canal traseiro até a pinça, presa por abraçadeira, presilha metálica e guias na balança (Anexo C)."
+    },
+    {
+      "id": "freio.t.banjo",
+      "nome": "Parafuso banjo (pinça traseira)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Liga a mangueira à pinça com duas arruelas de cobre (trocar sempre).",
+      "codigo": "DK 1510 69"
+    },
+    {
+      "id": "freio.t.pinca",
+      "nome": "Pinça traseira (flutuante, 1 pistão)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.n_pistoes",
+        "freio.t.angulo_pinca",
+        "freio.t.lado"
+      ],
+      "funcao": "Pinça flutuante: o pistão fica do lado de fora; o corpo desliza e puxa a pastilha de dentro contra o disco. O suporte segura a reação do torque na balança.",
+      "codigo": "DK 1510 83"
+    },
+    {
+      "id": "freio.t.pistao",
+      "nome": "Pistão da pinça traseira",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.pistao_pinca_diametro"
+      ],
+      "funcao": "A pressão age na área do pistão: aperto = p × área × eficiência.",
+      "codigo": "DK 1510 88"
+    },
+    {
+      "id": "freio.t.pastilha_pistao",
+      "nome": "Pastilha traseira do lado do pistão",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.pastilha_espessura",
+        "freio.t.raio_efetivo"
+      ],
+      "funcao": "Empurrada pelo pistão contra a face de fora do disco.",
+      "codigo": "DK 1510 85"
+    },
+    {
+      "id": "freio.t.pastilha_fixa",
+      "nome": "Pastilha traseira do lado da roda",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.pastilha_espessura",
+        "freio.t.raio_efetivo"
+      ],
+      "funcao": "Puxada pelo corpo flutuante contra a face de dentro do disco.",
+      "codigo": "DK 1510 85"
+    },
+    {
+      "id": "freio.t.pino",
+      "nome": "Pino das pastilhas com contrapino",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Segura as duas pastilhas na pinça; o contrapino trava o pino.",
+      "codigo": "30 1910 38"
+    },
+    {
+      "id": "freio.t.sangrador",
+      "nome": "Parafuso sangrador (pinça traseira)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Saída de ar e fluido na sangria.",
+      "codigo": "DE 1510 46"
+    },
+    {
+      "id": "freio.t.disco",
+      "nome": "Disco do freio traseiro (230 mm)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "freio.t.disco_diametro",
+        "freio.t.disco_espessura",
+        "freio.t.disco_y"
+      ],
+      "funcao": "Gira com a roda; o atrito das pastilhas no raio efetivo vira torque de frenagem.",
+      "codigo": "JL 1312 18"
+    },
+    {
+      "id": "abs.fonica_t",
+      "nome": "Roda fônica traseira (disco sensor)",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [
+        "roda.t.fonica_raio"
+      ],
+      "funcao": "Anel dentado que gira com a roda; o sensor conta os dentes."
+    },
+    {
+      "id": "abs.sensor_t",
+      "nome": "Sensor de velocidade da roda traseira",
+      "sistema": "sis.freio_t",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Gera um pulso a cada dente da roda fônica; a ECU do ABS calcula a velocidade da roda traseira."
     }
   ],
   "conexoes": [
@@ -1016,6 +1184,153 @@
       "para": "roda.d",
       "tipo": "forca",
       "descricao": "O chão empurra o pneu no contato, que fica atrás do eixo de direção (trail): é isso que endireita a roda."
+    },
+    {
+      "id": "ct.pe_pedal",
+      "de": "externo.piloto",
+      "para": "freio.t.pedal",
+      "tipo": "forca",
+      "descricao": "O pé empurra a sapata do pedal."
+    },
+    {
+      "id": "ct.pedal_mestre",
+      "de": "freio.t.pedal",
+      "para": "freio.t.cilindro_mestre",
+      "tipo": "forca",
+      "descricao": "O braço curto do pedal empurra a haste: força no pé × razão do pedal."
+    },
+    {
+      "id": "ct.reservatorio_mestre",
+      "de": "freio.t.reservatorio",
+      "para": "freio.t.cilindro_mestre",
+      "tipo": "fluido",
+      "descricao": "O reservatório repõe o fluido do mestre pela mangueira curta."
+    },
+    {
+      "id": "ct.mestre_mangueira1",
+      "de": "freio.t.cilindro_mestre",
+      "para": "freio.t.mangueira_mestre_abs",
+      "tipo": "fluido",
+      "descricao": "Saída do mestre traseiro."
+    },
+    {
+      "id": "ct.mangueira1_abs",
+      "de": "freio.t.mangueira_mestre_abs",
+      "para": "abs.unidade",
+      "tipo": "fluido",
+      "descricao": "Entrada do canal traseiro do ABS."
+    },
+    {
+      "id": "ct.abs_mangueira2",
+      "de": "abs.unidade",
+      "para": "freio.t.mangueira_abs_pinca",
+      "tipo": "fluido",
+      "descricao": "Saída modulada do canal traseiro."
+    },
+    {
+      "id": "ct.mangueira2_banjo",
+      "de": "freio.t.mangueira_abs_pinca",
+      "para": "freio.t.banjo",
+      "tipo": "fluido",
+      "descricao": "A mangueira termina no banjo da pinça."
+    },
+    {
+      "id": "ct.banjo_pinca",
+      "de": "freio.t.banjo",
+      "para": "freio.t.pinca",
+      "tipo": "fluido",
+      "descricao": "O fluido entra no corpo da pinça pelo furo do banjo."
+    },
+    {
+      "id": "ct.pinca_pistao",
+      "de": "freio.t.pinca",
+      "para": "freio.t.pistao",
+      "tipo": "fluido",
+      "descricao": "A pressão age na área do pistão."
+    },
+    {
+      "id": "ct.pistao_pastilha",
+      "de": "freio.t.pistao",
+      "para": "freio.t.pastilha_pistao",
+      "tipo": "forca",
+      "descricao": "O pistão empurra a pastilha de fora."
+    },
+    {
+      "id": "ct.pinca_pastilha_fixa",
+      "de": "freio.t.pinca",
+      "para": "freio.t.pastilha_fixa",
+      "tipo": "forca",
+      "descricao": "Reação: o corpo flutuante desliza e puxa a pastilha de dentro."
+    },
+    {
+      "id": "ct.pastilha_pistao_disco",
+      "de": "freio.t.pastilha_pistao",
+      "para": "freio.t.disco",
+      "tipo": "forca",
+      "descricao": "Atrito na face de fora do disco."
+    },
+    {
+      "id": "ct.pastilha_fixa_disco",
+      "de": "freio.t.pastilha_fixa",
+      "para": "freio.t.disco",
+      "tipo": "forca",
+      "descricao": "Atrito na face de dentro do disco."
+    },
+    {
+      "id": "ct.disco_roda",
+      "de": "freio.t.disco",
+      "para": "roda.t",
+      "tipo": "torque",
+      "descricao": "Disco preso ao cubo por 6 parafusos: o torque de atrito freia a roda."
+    },
+    {
+      "id": "ct.pino_pastilhas",
+      "de": "freio.t.pino",
+      "para": "freio.t.pastilha_pistao",
+      "tipo": "fixacao",
+      "descricao": "O pino passa pelas orelhas das duas pastilhas."
+    },
+    {
+      "id": "ct.pino_pinca",
+      "de": "freio.t.pino",
+      "para": "freio.t.pinca",
+      "tipo": "fixacao",
+      "descricao": "O pino atravessa o corpo da pinça e é travado pelo contrapino."
+    },
+    {
+      "id": "ct.sangrador_pinca",
+      "de": "freio.t.sangrador",
+      "para": "freio.t.pinca",
+      "tipo": "fluido",
+      "descricao": "Saída de ar e fluido na sangria."
+    },
+    {
+      "id": "ct.pinca_balanca",
+      "de": "freio.t.pinca",
+      "para": "quadro.balanca",
+      "tipo": "fixacao",
+      "descricao": "O suporte da pinça encosta no batente da balança e segura a reação do torque."
+    },
+    {
+      "id": "ct.fonica_roda",
+      "de": "abs.fonica_t",
+      "para": "roda.t",
+      "tipo": "fixacao",
+      "descricao": "Roda fônica presa ao cubo, gira com a roda."
+    },
+    {
+      "id": "ct.fonica_sensor",
+      "de": "abs.fonica_t",
+      "para": "abs.sensor_t",
+      "tipo": "sinal",
+      "descricao": "O sensor detecta a passagem dos dentes, sem contato."
+    },
+    {
+      "id": "ct.sensor_abs",
+      "de": "abs.sensor_t",
+      "para": "abs.unidade",
+      "tipo": "sinal",
+      "descricao": "Cabo do sensor traseiro até a ECU do ABS."
     }
   ],
   "procedimentos": [
@@ -1384,6 +1699,47 @@
         "Cabos e chicotes interferem no teste: conferir o roteamento.",
         "Os rolamentos precisam estar bons e lubrificados para o teste valer.",
         "Se o guidão não chega ao batente nos dois lados, ajustar de novo (aviso do manual)."
+      ]
+    },
+    {
+      "id": "proc.pastilhas_t",
+      "nome": "Trocar as pastilhas do freio traseiro",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Brakes 12-14 (Rear Brake Pad Removal/Installation)",
+      "passos": [
+        {
+          "id": "pt1",
+          "texto": "Retirar o contrapino e o pino das pastilhas.",
+          "pecas": [
+            "freio.t.pino"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.14
+          }
+        },
+        {
+          "id": "pt2",
+          "texto": "Retirar as duas pastilhas.",
+          "pecas": [
+            "freio.t.pastilha_pistao",
+            "freio.t.pastilha_fixa"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.1
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pt1",
+          "pt2"
+        ]
+      ],
+      "montagem": [
+        "Empurrar o pistão da pinça até o fim (as pastilhas novas são mais grossas).",
+        "Colocar as pastilhas, o pino e o contrapino.",
+        "Bombear o pedal até ficar firme ANTES de rodar: depois do serviço as pastilhas não encostam no disco na primeira pisada."
       ]
     }
   ]

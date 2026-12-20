@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 149.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 150.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -438,7 +438,7 @@ O plano passou por quatro rodadas de crítica externa, a última com três avali
 
 ## Andamento
 
-Em 20/12/2026 o laboratório tem os dezenove experimentos, duas páginas de peças em 3D (F5) e a sensibilidade de todos eles, publicados em [raphaeldealmeida.github.io/moto/lab](https://raphaeldealmeida.github.io/moto/lab/). Pelos critérios de pronto do roteiro: F0 a F4 estão fechadas. F2 fecha pela regra desde que a E005 passou a rodar na moto testada, agora com dois dados de validação (0 a 100 e 0 a 60), com uma ressalva: no Monte Carlo o 0 a 100 publicado ainda fica abaixo do percentil 5. F5 cobre freio dianteiro, trem de força e direção, e já tem erro de reprojeção registrado em 7 peças, na foto lateral do manual BR. Os pneus e o disco fecham dentro de 2 %; o garfo (2,8 %) e a tampa da embreagem falham; a pinça a foto não resolve; a balança foi calibrada nessa foto. F6 está pronta pelo critério: Monte Carlo com distribuições pela fonte, o D3 plano (E010, agachamento e mergulho) e o D3 em 3D (E011: direção revoluta, garfo, balança, monoshock pela foto e pneus como força, conferido contra Whipple no limite de pneu rígido) respondendo a perguntas de estudo, e a versão estável v1.0 marcada no Git.
+Em 20/12/2026 o laboratório tem os dezenove experimentos, três páginas de peças em 3D (F5) e a sensibilidade de todos eles, publicados em [raphaeldealmeida.github.io/moto/lab](https://raphaeldealmeida.github.io/moto/lab/). Pelos critérios de pronto do roteiro: F0 a F4 estão fechadas. F2 fecha pela regra desde que a E005 passou a rodar na moto testada, agora com dois dados de validação (0 a 100 e 0 a 60), com uma ressalva: no Monte Carlo o 0 a 100 publicado ainda fica abaixo do percentil 5. F5 cobre freio dianteiro, trem de força, direção e freio traseiro (P10.1), e já tem erro de reprojeção registrado em 7 peças, na foto lateral do manual BR. Os pneus e o disco fecham dentro de 2 %; o garfo (2,8 %) e a tampa da embreagem falham; a pinça a foto não resolve; a balança foi calibrada nessa foto. F6 está pronta pelo critério: Monte Carlo com distribuições pela fonte, o D3 plano (E010, agachamento e mergulho) e o D3 em 3D (E011: direção revoluta, garfo, balança, monoshock pela foto e pneus como força, conferido contra Whipple no limite de pneu rígido) respondendo a perguntas de estudo, e a versão estável v1.0 marcada no Git.
 
 | Data | Commit | Entrega |
 | --- | --- | --- |
@@ -510,7 +510,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
 
-Cada pendência tem um código (P01 a P21). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
+Cada pendência tem um código (P01 a P22). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
 
 - [ ] P01 · E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
 - [ ] P02 · E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
@@ -521,8 +521,7 @@ Cada pendência tem um código (P01 a P21). O escopo executável, os arquivos a 
 - [ ] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
 - [ ] P08 · E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
 - [ ] P09 · F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
-- [ ] P10 · 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E016, a E017 e a E018 apontam para páginas que não mostram as peças delas. Modelar em L1, com explosão:
-  - P10.1 · freio traseiro: disco de 230 mm, pinça, cilindro mestre e pedal (prancha 37);
+- [ ] P10 · 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E017 e a E018 apontam para páginas que não mostram as peças delas. Modelar em L1, com explosão (o freio traseiro, P10.1, foi feito em 20/12/2026):
   - P10.2 · arrefecimento: radiador, ventoinha e termostato (prancha 15);
   - P10.3 · lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
   - P10.4 · elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
@@ -548,6 +547,7 @@ Cada pendência tem um código (P01 a P21). O escopo executável, os arquivos a 
 - [ ] P19 · E008 e E009: confirmar cáster e trail da versão com garfo invertido.
 - [ ] P20 · F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
 - [ ] P21 · Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
+- [ ] P22 · Freio traseiro: o eixo do pedal fica 6 cm mais alto na figura do Anexo C que na foto BR; pinça, mestre e reservatório só têm a figura como fonte. Faltam uma foto do lado direito com a pinça visível e os códigos da versão com ABS (2 mangueiras, roda fônica e sensor traseiros).
 
 ## Fontes
 

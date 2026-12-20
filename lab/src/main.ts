@@ -32,6 +32,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },
   F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
+  'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },
   'F5-FOTO': (el) => { void import('./ui/f5foto').then((m) => m.montarF5Foto(el)); },
   CAT: (el, arg) => { void import('./ui/catalogo').then((m) => m.montarCatalogo(el, arg)); },
   MOTO: (el, arg) => { void import('./ui/moto').then((m) => m.montarMoto(el, arg || undefined)); },
@@ -39,12 +40,13 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
 };
 
 // Duas abas no menu: Experimentos (física) e Peças (catálogo, moto inteira e as páginas 3D da F5).
-const PECAS = new Set(['CAT', 'MOTO', 'MAN', 'F5', 'F5-TREM', 'F5-FOTO']);
+const PECAS = new Set(['CAT', 'MOTO', 'MAN', 'F5', 'F5-TREM', 'F5-FREIOT', 'F5-FOTO']);
 const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálogo</strong><span>Fichas das peças: código, 3D, fotos e onde comprar</span></a>'
   + '<a href="#MAN/trem_forca" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Trem de força: valores, quando, como e sintomas</span></a>'
   + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
+  + '<a href="#F5-FREIOT" data-id="F5-FREIOT" class="pecas"><strong>F5 · 3D</strong><span>Freio traseiro no lugar</span></a>'
   + '<a href="#F5-FOTO" data-id="F5-FOTO" class="pecas"><strong>F5 · Foto</strong><span>O modelo sobre a foto</span></a>';
 
 const nav = document.querySelector<HTMLElement>('#experimentos')!;
@@ -88,9 +90,14 @@ function abrir() {
     p.className = 'ver3d';
     const paginas = [...new Set(sistemas.map((s) => s.pagina))];
     p.innerHTML = `Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`;
-    secao.querySelector('h2')?.after(p);
+    // Páginas carregadas sob demanda (import()) ainda não têm o título aqui: espera o h2 aparecer.
+    const pendurar = () => { const t = secao.querySelector('h2'); if (t) t.after(p); return !!t; };
+    if (!pendurar()) {
+      const obs = new MutationObserver(() => { if (pendurar() || !secao.isConnected) obs.disconnect(); });
+      obs.observe(secao, { childList: true, subtree: true });
+    }
   }
-  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id === 'CAT' ? 'Catálogo de peças' : id === 'MOTO' ? 'Moto inteira em 3D' : id === 'MAN' ? 'Manutenção' : id} · Laboratório NS200`;
+  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FREIOT' ? 'F5 · Freio traseiro em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id === 'CAT' ? 'Catálogo de peças' : id === 'MOTO' ? 'Moto inteira em 3D' : id === 'MAN' ? 'Manutenção' : id} · Laboratório NS200`;
 }
 
 window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });
