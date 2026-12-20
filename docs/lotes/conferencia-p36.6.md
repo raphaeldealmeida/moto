@@ -1,0 +1,35 @@
+# Conferência do modelo detalhado: borracha da coroa JL131232 (p36.6), 20/12/2026
+
+Teste piloto de como modelar uma peça a partir de fotos de anúncio e de como medir a qualidade, feito depois da revisão do dono ("a extrusão da silhueta piorou; pesquise métodos e verifique a qualidade").
+
+## Versões
+
+| Versão | Como foi feita | Vistas |
+|---|---|---|
+| v1 manual | 12 blocos e pontes desenhados à mão no Blender, com medidas estimadas | `lab/public/pecas/detalhado/vistas/p36.6-v1-manual.jpg` |
+| v2 contorno extrudado | contorno recortado da foto de cima, média nos 6 setores, extrudado | `.../p36.6-v2-silhueta.jpg` |
+| v3 modular (no site) | 6 módulos modelados em 3D a partir do inventário escrito por um juiz que só viu as fotos | `.../p36.6-v3-modular.jpg` |
+
+## Duas medidas, porque uma só engana
+
+1. **Silhueta (IoU)**, `ref/blender/comparar_foto.py`: área comum ÷ área total entre a silhueta do modelo e a peça recortada da foto, na mesma vista. É objetiva, mas só vê o contorno: premia a cópia do contorno (v2) e não enxerga relevo, furo, cavidade nem rebarba.
+2. **Juiz (LLM como juiz)**: um subagente sem o histórico da modelagem vê as fotos e as vistas renderizadas (`ref/blender/renderizar_vistas.py`) e dá notas de 1 a 5 em 7 critérios: contorno de cima; número e arranjo das partes; perfil de lado e alturas; relevos do topo; proporções; acabamento; "parece a peça real". Na 2ª rodada as versões vão com nomes embaralhados (às cegas).
+
+| Versão | IoU foto de cima (ml-1) | IoU foto de cima inclinada (mlmx) | Juiz 1 (geral) | Juiz 2, às cegas (geral) |
+|---|---|---|---|---|
+| v1 manual | 0,575 | — | 2 | 3 |
+| v2 contorno extrudado | 0,818 (não vale: o contorno saiu desta foto) | 0,689 | 2 | 1,5 |
+| v3 modular | 0,673 | 0,609 | — | 3 |
+
+## O que os juízes disseram (resumo dos laudos)
+
+- **Juiz 1** (inventário da peça, só pelas fotos): peça inteiriça; 6 módulos a cada 60°; cada módulo em coração, com uma cavidade aberta para o centro entre os dois lóbulos; módulos ligados por uma parede fina em U no diâmetro interno, com fenda aberta para fora; 6 linguetas em relevo no topo; 6 furos cegos (≈ 4–5 % do diâmetro); topo arredondado e linha do molde a meia altura; altura ÷ diâmetro ≈ 0,22–0,26; interno ÷ externo ≈ 0,42–0,48. Não dá para saber pelas fotos: face de baixo, profundidade da cavidade e dos furos, altura da parede em U, medidas absolutas.
+- **Juiz 2** (às cegas): leu 12 blocos em 6 pares, separados por uma fenda estreita dentro do par e por um canal largo em U entre os pares; lingueta atravessando a fenda estreita, ao lado do furo; entalhe de fora raso e arredondado; furo central ≈ 36 % do diâmetro. Ordem: v1 ≈ v3 > v2. Para a v3, pediu: diferenciar as duas folgas; pôr as linguetas sobre a fenda; suavizar o entalhe; diminuir o furo central; um só vinco vertical na face de fora.
+- **Os dois juízes concordam** que a extrusão do contorno (v2) é a pior. **Discordam** na leitura da topologia (6 módulos com cavidade × 12 blocos em pares); a nota da v1 mudou de 2 para 3 entre eles. Conclusão: um juiz só não basta.
+
+## Pesquisa de métodos (resumo)
+
+- **Gerar o 3D de uma foto por IA** (TRELLIS.2, Hunyuan3D 2.1, TripoSR): hoje são os melhores abertos, mas precisam de GPU NVIDIA com 10–24 GB (esta máquina não tem). Dá para rodar em serviços na nuvem (Hugging Face Spaces, APIs pagas), o que envia as fotos para fora e pode ter custo: decisão do dono. A malha sai sem escala e precisa de conserto e de escala pela prancha. Bom para peças orgânicas e fundidas; para peças com dimensões que importam, serve como rascunho visual.
+- **Modelar por código com um modelo de visão em laço** (como o CADCodeVerify, ICLR 2025): o modelo escreve o script (Blender ou CadQuery), renderiza, compara com as fotos, corrige. É o que a v3 fez, com o inventário do juiz no lugar das perguntas.
+- **Avaliar com um modelo de visão como juiz** (GPTEval3D, CVPR 2024; Hi3DEval; Eval3D): notas por critério ou comparação aos pares; a literatura mostra boa concordância com pessoas, com variação entre rodadas — daí usar mais de um juiz.
+- **Fotogrametria** (muitas fotos em volta da peça): fora de alcance com fotos de anúncio; viável se o dono fotografar uma peça na mão.

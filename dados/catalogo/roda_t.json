@@ -378,7 +378,7 @@
     "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha",
     "detalhado": {
      "arquivo": "pecas/detalhado/p36.6-borracha.glb",
-     "origem": "ref/blender/borracha_coroa.py (Blender 4.2): contorno da foto de cima JL131232-ml-1, média dos 6 setores, extrudado",
+     "origem": "ref/blender/borracha_coroa.py (Blender 4.2), v3: modelado em 3D por módulo, a partir do inventário da peça escrito por um juiz independente que só viu as fotos",
      "fotos": [
       "catalogo/fotos/JL131232-stocknuts-1.jpg",
       "catalogo/fotos/JL131232-mlco-1.webp",
@@ -386,23 +386,43 @@
       "catalogo/fotos/JL131232-mlmx-1.webp",
       "catalogo/fotos/JL131232-ml-1.webp"
      ],
-     "nota": "contorno tirado da foto de cima; diâmetro externo (140 mm) e altura (32 mm) estimados, nada medido. Os ressaltos sobre os lóbulos ainda não estão no modelo.",
+     "nota": "6 módulos com cavidade aberta para o centro, parede fina em U entre eles, lingueta e furo cego no topo, topo arredondado e linha do molde. Medidas estimadas (Ø 140 mm, altura 32 mm), nada medido; face de baixo suposta plana.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/JL131232-ml-1.webp",
        "vista": "frente",
-       "iou": 0.818,
-       "independente": false,
+       "iou": 0.673,
+       "independente": true,
        "imagem": "pecas/detalhado/p36.6-conferencia-ml-1.png",
-       "nota": "mesma foto de onde saiu o contorno: mostra só o erro do traçado, não valida"
+       "nota": "v3 não foi traçada de foto: comparação independente"
       },
       {
        "foto": "catalogo/fotos/JL131232-mlmx-1.webp",
        "vista": "frente",
-       "iou": 0.689,
+       "iou": 0.609,
        "independente": true,
        "imagem": "pecas/detalhado/p36.6-conferencia-mlmx-1.png",
-       "nota": "foto independente, mas tirada inclinada: parte da diferença é perspectiva"
+       "nota": "foto tirada inclinada: parte da diferença é perspectiva"
+      }
+     ],
+     "juizes": [
+      {
+       "rodada": 1,
+       "versoes": {
+        "v1 manual": 2,
+        "v2 contorno extrudado": 2
+       },
+       "laudo": "docs/lotes/conferencia-p36.6.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "v1 manual": 3,
+        "v2 contorno extrudado": 1.5,
+        "v3 modular": 3
+       },
+       "laudo": "docs/lotes/conferencia-p36.6.md"
       }
      ]
     }
@@ -511,7 +531,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D detalhado: pôr os ressaltos sobre os lóbulos (fotos de lado); conferir com uma foto de cima independente e sem inclinação"
+    "3D detalhado: v4 com as correções do juiz 2 (folga estreita dentro do par e canal em U largo entre pares, lingueta atravessando a folga, entalhe externo raso e arredondado, furo central ~36 % do diâmetro); os juízes divergem na topologia: conseguir uma foto de baixo ou mais nítida de cima"
    ],
    "principal": true
   },

@@ -1,15 +1,15 @@
-"""Modelo detalhado (artístico) da borracha do amortecedor da coroa, JL131232 (ficha p36.6), tirado da foto de cima.
+"""Modelo detalhado da borracha do amortecedor da coroa, JL131232 (ficha p36.6), v3: modelado em 3D por módulo.
 
-Uso: blender -b --python ref/blender/borracha_coroa.py -- <foto_de_cima> <saida.glb> <relatorio.json>
+Uso: blender -b --python ref/blender/borracha_coroa.py -- <saida.glb> <relatorio.json>
 
-1. Recorta a peça da foto de cima (fundo branco).
-2. Passa para coordenadas polares em volta do centro e faz a média dos 6 setores iguais (a peça se repete a cada 60°):
-   limpa sombra, reflexo e torto da foto, e deixa a peça simétrica.
-3. Escala pelo diâmetro externo ESTIMADO (140 mm; nada medido) e extruda na altura ESTIMADA (32 mm, foto de lado
-   da Stock Nuts). As pontes em "U" (trechos curtos perto do centro) ficam mais baixas (70 % da altura), como nas
-   fotos de lado.
-4. Arredonda como borracha moldada (remalha em voxel e suaviza) e exporta em GLB, no referencial ISO, eixo em y.
-Conferir depois com ref/blender/comparar_foto.py (IoU da silhueta contra as fotos).
+Feito a partir do inventário da peça escrito por um juiz independente (subagente que só viu as fotos):
+6 módulos iguais a cada 60°; cada módulo é um bloco em forma de coração visto de cima (dois lóbulos unidos por fora),
+com uma cavidade aberta para o centro entre os lóbulos; módulos vizinhos separados por uma fenda aberta para fora e
+ligados por uma parede fina em U no diâmetro interno; uma lingueta saliente no topo, sobre a cavidade, um pouco
+deslocada para um lado (a peça tem sentido); um furo cego pequeno num dos lóbulos, perto da borda de fora; topo
+arredondado e linha do molde a meia altura (a metade de cima um pouco mais larga).
+Medidas ESTIMADAS, nada medido: diâmetro externo 140 mm; interno ÷ externo 0,45; altura ÷ diâmetro 0,23.
+Suposições (as fotos não mostram): face de baixo plana; parede em U a 85 % da altura; cavidade passante.
 """
 import json
 import math
@@ -17,76 +17,112 @@ import sys
 
 import bmesh
 import bpy
-import numpy as np
 
-foto, saida, relatorio = sys.argv[sys.argv.index("--") + 1:][:3]
-D_EXT, H, SIMETRIA = 0.140, 0.032, 6
-NR, NF = 140, 720                       # grade polar: 0,5 mm (no raio de 70 mm) × 0,5°
+saida, relatorio = sys.argv[sys.argv.index("--") + 1:][:2]
+R = 0.070                 # raio externo
+RI = 0.45 * R             # raio interno
+H = 0.032                 # altura
+N = 6
+FENDA = 0.006             # largura da fenda entre módulos (m)
+PAREDE = 0.09 * R         # espessura radial da parede em U
+CAV_L, CAV_R = 0.0085, 0.66 * R   # largura e fundo (raio) da cavidade aberta para o centro
+NOTCH, SIG = 0.0045, math.radians(5)   # entalhe no meio da borda de fora (forma de coração)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-fo = bpy.data.images.load(foto)
-w, h = fo.size
-cinza = np.array(fo.pixels[:]).reshape(h, w, 4)[::-1, :, :3].mean(axis=2)
-fundo = np.median(np.concatenate([cinza[:5].ravel(), cinza[-5:].ravel(), cinza[:, :5].ravel(), cinza[:, -5:].ravel()]))
-m = cinza < fundo - 0.12
-ys, xs = np.nonzero(m)
-cy, cx = ys.mean(), xs.mean()
-R = np.percentile(np.hypot(ys - cy, xs - cx), 99.5)
 
-# Ocupação polar, média dos 6 setores.
-rr = (np.arange(NR) + 0.5) / NR * 1.04          # até 4 % além do raio externo
-ff = np.arange(NF) / NF * 2 * math.pi
-occ = np.zeros((NF, NR))
-for k in range(SIMETRIA):
-    a = ff[:, None] + k * 2 * math.pi / SIMETRIA
-    yy = np.clip(np.round(cy + R * rr[None, :] * np.sin(a)).astype(int), 0, h - 1)
-    xx = np.clip(np.round(cx + R * rr[None, :] * np.cos(a)).astype(int), 0, w - 1)
-    occ += m[yy, xx]
-occ = occ / SIMETRIA > 0.5
 
-esc = D_EXT / 2                                    # metros por unidade de raio normalizado
-bm = bmesh.new()
-prismas = 0
-for i in range(NF):
-    a0, a1 = ff[i], ff[i] + 2 * math.pi / NF * 1.05
-    linha = occ[i]
-    j = 0
-    while j < NR:
-        if not linha[j]:
-            j += 1; continue
-        k = j
-        while k < NR and linha[k]:
-            k += 1
-        r0, r1 = j / NR * 1.04 * esc, k / NR * 1.04 * esc
-        curta = (r1 - r0) < 0.28 * esc and r1 < 0.62 * esc     # ponte em U: trecho curto perto do centro
-        hh = H * (0.7 if curta else 1.0)
-        cs = [(r0, a0), (r1, a0), (r1, a1), (r0, a1)]
-        vb = [bm.verts.new((r * math.cos(a), -H / 2, r * math.sin(a))) for r, a in cs]
-        vt = [bm.verts.new((r * math.cos(a), -H / 2 + hh, r * math.sin(a))) for r, a in cs]
-        bm.faces.new(vb[::-1]); bm.faces.new(vt)
-        for q in range(4):
-            bm.faces.new((vb[q], vb[(q + 1) % 4], vt[(q + 1) % 4], vt[q]))
-        prismas += 1
-        j = k
-me = bpy.data.meshes.new("borracha"); bm.to_mesh(me); bm.free()
-peca = bpy.data.objects.new("borracha_JL131232", me); bpy.context.collection.objects.link(peca)
-bpy.context.view_layer.objects.active = peca; peca.select_set(True)
-rm = peca.modifiers.new("remalha", "REMESH"); rm.mode = "VOXEL"; rm.voxel_size = 0.0008
-bpy.ops.object.modifier_apply(modifier="remalha")
-lis = peca.modifiers.new("suave", "SMOOTH"); lis.factor = 0.7; lis.iterations = 5
-bpy.ops.object.modifier_apply(modifier="suave")
-dec = peca.modifiers.new("reduz", "DECIMATE"); dec.ratio = 0.12
-bpy.ops.object.modifier_apply(modifier="reduz")
-bpy.ops.object.shade_smooth()
+def prisma(nome, pontos, z0, z1):
+    """Prisma de um contorno do plano xz (ISO: x frente, z cima), extrudado ao longo de y (eixo de giro)."""
+    me = bpy.data.meshes.new(nome); bm = bmesh.new()
+    vb = [bm.verts.new((x, z0, z)) for x, z in pontos]; vt = [bm.verts.new((x, z1, z)) for x, z in pontos]
+    bm.faces.new(vb[::-1]); bm.faces.new(vt)
+    for i in range(len(pontos)):
+        j = (i + 1) % len(pontos)
+        bm.faces.new((vb[i], vb[j], vt[j], vt[i]))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])   # normais para fora, qualquer que seja o sentido do contorno
+    bm.normal_update(); bm.to_mesh(me); bm.free()
+    ob = bpy.data.objects.new(nome, me); bpy.context.collection.objects.link(ob)
+    return ob
+
+
+def contorno_modulo(a0, encolhe=0.0):
+    """Contorno de um módulo em volta do ângulo a0: lados retos paralelos à fenda, borda de fora em coração."""
+    meia = math.pi / N - math.asin((FENDA / 2) / (0.75 * R))
+    pts = []
+    for k in range(25):                                   # borda de fora, de -meia a +meia
+        f = -meia + 2 * meia * k / 24
+        r = R - encolhe - NOTCH * math.exp(-(f / SIG) ** 2)
+        r -= 0.004 * max(0.0, abs(f) / meia - 0.8) / 0.2 * (abs(f) / meia)   # cantos de fora arredondados
+        pts.append((r * math.cos(a0 + f), r * math.sin(a0 + f)))
+    for k in range(9):                                    # borda de dentro (arco no raio interno)
+        f = meia - 2 * meia * k / 8
+        r = RI + encolhe
+        pts.append((r * math.cos(a0 + f), r * math.sin(a0 + f)))
+    return pts
+
+
+def aplicar(ob, nome, tipo, **kw):
+    m = ob.modifiers.new(nome, tipo)
+    for k, v in kw.items():
+        setattr(m, k, v)
+    bpy.context.view_layer.objects.active = ob
+    bpy.ops.object.modifier_apply(modifier=m.name)
+
+
+def booleano(alvo, ferramenta, op):
+    aplicar(alvo, "b", "BOOLEAN", operation=op, object=ferramenta, solver="EXACT")
+    bpy.data.objects.remove(ferramenta)
+
+
+def caixa_local(nome, a0, r_c, t_c, larg_r, larg_t, z0, z1):
+    """Caixa orientada pelo raio do ângulo a0: centro no raio r_c, deslocada t_c na tangente."""
+    ur = (math.cos(a0), math.sin(a0)); ut = (-math.sin(a0), math.cos(a0))
+    pts = []
+    for sr, st in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        rr, tt = r_c + sr * larg_r / 2, t_c + st * larg_t / 2
+        pts.append((ur[0] * rr + ut[0] * tt, ur[1] * rr + ut[1] * tt))
+    return prisma(nome, pts, z0, z1)
+
+
+modulos = []
+for i in range(N):
+    a0 = 2 * math.pi * i / N
+    # Linha do molde: metade de baixo 0,3 mm mais estreita.
+    baixo = prisma(f"m{i}b", contorno_modulo(a0, 0.0003), -H / 2, 0.0)
+    cima = prisma(f"m{i}c", contorno_modulo(a0), 0.0, H / 2)
+    aplicar(cima, "arred", "BEVEL", width=0.0035, segments=4, limit_method="ANGLE", angle_limit=math.radians(40))
+    booleano(cima, baixo, "UNION")
+    # Cavidade aberta para o centro, entre os dois lóbulos.
+    booleano(cima, caixa_local(f"cav{i}", a0, (RI - 0.004 + CAV_R) / 2, 0, CAV_R - RI + 0.008, CAV_L, -H, H), "DIFFERENCE")
+    # Furo cego num lóbulo, perto da borda de fora.
+    af = a0 + 0.55 * (math.pi / N)
+    bpy.ops.mesh.primitive_cylinder_add(radius=0.0032, depth=0.02, location=(0.86 * R * math.cos(af), H / 2, 0.86 * R * math.sin(af)), rotation=(math.pi / 2, 0, 0))
+    booleano(cima, bpy.context.active_object, "DIFFERENCE")
+    # Lingueta saliente no topo, sobre a cavidade, um pouco para um lado.
+    lg = caixa_local(f"ling{i}", a0, 0.60 * R, 0.002, 0.009, 0.018, H / 2 - 0.004, H / 2 + 0.002)
+    aplicar(lg, "arred", "BEVEL", width=0.0015, segments=3)
+    booleano(cima, lg, "UNION")
+    modulos.append(cima)
+    # Parede fina em U no diâmetro interno, ligando este módulo ao próximo (atravessa a fenda), 85 % da altura.
+    b = a0 + math.pi / N
+    arco = [((RI + 0.0004) * math.cos(b + f), (RI + 0.0004) * math.sin(b + f)) for f in [x * math.radians(9) / 6 - math.radians(4.5) for x in range(7)]]
+    arco += [((RI + PAREDE) * math.cos(b + f), (RI + PAREDE) * math.sin(b + f)) for f in [math.radians(4.5) - x * math.radians(9) / 6 for x in range(7)]]
+    u = prisma(f"u{i}", arco, -H / 2, -H / 2 + 0.85 * H)
+    aplicar(u, "arred", "BEVEL", width=0.0012, segments=2, limit_method="ANGLE", angle_limit=math.radians(40))
+    modulos.append(u)
+
+peca = modulos[0]
+for o in modulos[1:]:
+    booleano(peca, o, "UNION")
+peca.name = "borracha_JL131232"
+bpy.context.view_layer.objects.active = peca
+bpy.ops.object.shade_auto_smooth(angle=math.radians(35)) if hasattr(bpy.ops.object, "shade_auto_smooth") else bpy.ops.object.shade_smooth()
 mat = bpy.data.materials.new("borracha"); mat.use_nodes = True
 bsdf = mat.node_tree.nodes["Principled BSDF"]
 bsdf.inputs["Base Color"].default_value = (0.09, 0.095, 0.105, 1); bsdf.inputs["Roughness"].default_value = 0.85
 peca.data.materials.append(mat)
 tri = sum(len(p.vertices) - 2 for p in peca.data.polygons)
 bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True)
-# Perfil para o relatório: raio interno mínimo e externo máximo, em mm.
-cheios = np.nonzero(occ.any(axis=0))[0]
-json.dump({"foto": foto, "simetria": SIMETRIA, "prismas": prismas, "triangulos": tri,
-           "raio_interno_min_mm": round(cheios[0] / NR * 1.04 * esc * 1000, 1), "raio_externo_max_mm": round((cheios[-1] + 1) / NR * 1.04 * esc * 1000, 1),
-           "diametro_externo_mm_estimado": D_EXT * 1000, "altura_mm_estimada": H * 1000}, open(relatorio, "w"), indent=1)
-print("OK", prismas, tri)
+json.dump({"versao": "v3 modular", "triangulos": tri, "D_ext_mm": 2 * R * 1000, "D_int_mm": round(2 * RI * 1000, 1), "H_mm": H * 1000,
+           "suposicoes": ["face de baixo plana", "parede em U a 85 % da altura", "cavidade passante", "medidas estimadas"]}, open(relatorio, "w"), indent=1)
+print("OK", tri)

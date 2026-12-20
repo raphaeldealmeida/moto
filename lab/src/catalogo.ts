@@ -18,7 +18,9 @@ export interface Compra { url: string; loja: string; pais: string; titulo: strin
 /** Modelo detalhado (artístico, feito a partir das fotos): GLB em lab/public, referencial ISO, centrado na peça; a página o põe no centro do modelo simples. */
 /** Conferência por silhueta (ref/blender/comparar_foto.py): IoU contra uma foto; `independente` = a foto não foi usada para fazer o modelo. */
 export interface Conferencia3d { foto: string; vista: string; iou: number; independente: boolean; imagem: string; nota: string }
-export interface Detalhado3d { arquivo: string; nota: string; fotos: string[]; origem: string; conferencia?: Conferencia3d[] }
+/** Notas gerais (1 a 5) dadas por juízes (modelo de visão sem o histórico da modelagem); laudo no repositório. */
+export interface Juiz3d { rodada: number; cego?: boolean; versoes: Record<string, number>; laudo: string }
+export interface Detalhado3d { arquivo: string; nota: string; fotos: string[]; origem: string; conferencia?: Conferencia3d[]; juizes?: Juiz3d[] }
 export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string; detalhado?: Detalhado3d }
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;
