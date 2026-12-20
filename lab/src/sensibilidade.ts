@@ -30,6 +30,17 @@ export interface Saida {
 
 const G = () => valor('const.g');
 
+/** A arrancada da moto do teste, com o CdA recalibrado. Guarda a última: o 0 a 100 e o 0 a 60 saem da mesma simulação. */
+let ultimaArrancada: { chave: string; r: ReturnType<typeof arrancada> } | null = null;
+function arrancadaTeste(s: Subst) {
+  const chave = JSON.stringify(s);
+  if (ultimaArrancada?.chave === chave) return ultimaArrancada.r;
+  const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
+  const r = arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) });
+  ultimaArrancada = { chave, r };
+  return r;
+}
+
 export const SAIDAS: Record<string, Saida> = {
   E001: {
     rotulo: 'Carga na roda dianteira numa freada de 0,7 g', unidade: 'N', casas: 0,
@@ -55,16 +66,10 @@ export const SAIDAS: Record<string, Saida> = {
     rotulo: '0 a 100 km/h na moto do teste (carburada, 145 kg), com o CdA recalibrado pela velocidade máxima a cada variação', unidade: 's', casas: 2, valida: 'teste.zero_a_cem', pesada: true,
     // A massa e a coroa da BR não entram: a validação roda na moto testada (configTeste).
     excluir: ['aero.cda', 'moto.massa_ordem_de_marcha', 'trans.final'],
-    f: (s) => {
-      const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
-      return arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) }).t100;
-    },
+    f: (s) => arrancadaTeste(s).t100,
     extra: {
       rotulo: '0 a 60 km/h na moto do teste (Autocar India)', valida: 'teste.zero_a_sessenta',
-      f: (s) => {
-        const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
-        return arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) }).t60;
-      },
+      f: (s) => arrancadaTeste(s).t60,
     },
   },
   E006: {
@@ -264,5 +269,15 @@ export function monteCarlo(exp: string, n = nAmostras(exp), semente = SEMENTE, m
   const rnd = gerador(semente);
   const vals: number[] = [];
   for (let i = 0; i < n; i++) vals.push(SAIDAS[exp].f(sortear(exp, rnd, modo)));
+  return resumirMc(exp, vals);
+}
+
+/** Monte Carlo da saída extra, com os mesmos sorteios (mesma semente) da principal. */
+export function monteCarloExtra(exp: string, n = nAmostras(exp), semente = SEMENTE, modo: ModoMc = 'fonte'): MonteCarlo | null {
+  const x = SAIDAS[exp].extra;
+  if (!x) return null;
+  const rnd = gerador(semente);
+  const vals: number[] = [];
+  for (let i = 0; i < n; i++) vals.push(x.f(sortear(exp, rnd, modo)));
   return resumirMc(exp, vals);
 }

@@ -102,6 +102,7 @@ export function montarSensibilidade(el: HTMLElement) {
   const ids = experimentos.map((x) => x.id).filter((id) => SAIDAS[id]);
   const prontos = new Map<string, Tornado>();
   const mcs = new Map<string, MonteCarlo>();
+  const mcsExtra = new Map<string, number[]>();
   const caixas = new Map<string, HTMLElement>();
   for (const id of ids) {
     const sec = h('section', { class: 'caixa-grafico sens-exp', id: `sens-${id}` });
@@ -180,12 +181,27 @@ export function montarSensibilidade(el: HTMLElement) {
     alvo.innerHTML = `<h4>Monte Carlo · ${m.valores.length} sorteios</h4><p class="peq">Distribuições pela fonte: ${conta.uniforme} uniformes (suposições), ${conta.normal} normais (literatura e foto), ${conta.triangular} triangulares (documento e cálculo).</p><p>Intervalo de 90 %: <strong>${num(m.p5, s.casas)} a ${num(m.p95, s.casas)} ${s.unidade}</strong> · mediana ${num(m.p50, s.casas)} (base ${num(t.base, s.casas)}) · faixa RSS ${num(t.faixaRss[0], s.casas)} a ${num(t.faixaRss[1], s.casas)}${m.invalidos ? ` · ${m.invalidos} sorteios sem resultado` : ''}</p>`
       + (v ? `<p class="${dentro ? 'ok' : 'erro'}">O valor publicado (${num(v.valor, s.casas)}) fica ${dentro ? 'dentro' : 'fora'} do intervalo de 90 %${dentro ? '' : `, ${v.valor < m.p5 ? 'abaixo do percentil 5' : 'acima do percentil 95'}`}. Só comparação: o veredito é o da faixa RSS.</p>` : '');
     desenharHistograma(alvo, m, t, s.casas, s.unidade);
+    const vx = mcsExtra.get(id);
+    if (s.extra && vx) {
+      const mx = resumirMc(id, vx), tx = tornadoExtra(id)!, pv = tx.validacao!;
+      const dx = pv.valor >= mx.p5 && pv.valor <= mx.p95;
+      const sub = h('div', { class: 'mc-extra' });
+      sub.innerHTML = `<h4>Monte Carlo da segunda validação · ${s.extra.rotulo}</h4><p>Mesmos ${mx.valores.length} sorteios. Intervalo de 90 %: <strong>${num(mx.p5, s.casas)} a ${num(mx.p95, s.casas)} ${s.unidade}</strong> · mediana ${num(mx.p50, s.casas)} (base ${num(tx.base, s.casas)}) · faixa RSS ${num(tx.faixaRss[0], s.casas)} a ${num(tx.faixaRss[1], s.casas)}</p>`
+        + `<p class="${dx ? 'ok' : 'erro'}">O valor publicado (${num(pv.valor, s.casas)}) fica ${dx ? 'dentro' : 'fora'} do intervalo de 90 %${dx ? '' : `, ${pv.valor < mx.p5 ? 'abaixo do percentil 5' : 'acima do percentil 95'}`}. Só comparação: o veredito é o da faixa RSS.</p>`;
+      alvo.append(sub);
+      desenharHistograma(sub, mx, tx, s.casas, s.unidade);
+    }
   }
   function passoMc() {
     if (!el.isConnected || j >= mcFila.length) return;
     const it = mcFila[j];
     const t0 = performance.now();
-    while (performance.now() - t0 < 30 && it.vals.length < it.n) it.vals.push(SAIDAS[it.id].f(sortear(it.id, it.rnd)));
+    const ex = SAIDAS[it.id].extra;
+    while (performance.now() - t0 < 30 && it.vals.length < it.n) {
+      const s = sortear(it.id, it.rnd);
+      it.vals.push(SAIDAS[it.id].f(s));
+      if (ex) (mcsExtra.get(it.id) ?? mcsExtra.set(it.id, []).get(it.id)!).push(ex.f(s));
+    }
     const alvo = caixas.get(it.id)!.querySelector('.mc');
     if (it.vals.length >= it.n) {
       const m = resumirMc(it.id, it.vals); mcs.set(it.id, m); mostrarMc(it.id, m); desenharResumo(); j++;

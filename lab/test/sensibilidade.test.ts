@@ -1,7 +1,7 @@
 // Sensibilidade um fator por vez e a regra de validação (docs/margens.md).
 import { describe, expect, it } from 'vitest';
 import { experimentos, fato } from '../src/fatos';
-import { SAIDAS, SEMENTE, distribuicaoDe, fatosVariaveis, gerador, monteCarlo, normalDuasMetades, phi, phiInv, sortear, tornado, triangular, tornadoExtra } from '../src/sensibilidade';
+import { SAIDAS, SEMENTE, distribuicaoDe, fatosVariaveis, gerador, monteCarlo, normalDuasMetades, phi, phiInv, sortear, tornado, triangular, tornadoExtra, monteCarloExtra } from '../src/sensibilidade';
 
 describe('sensibilidade', () => {
   it('todo experimento ativo tem uma saída principal', () => {
@@ -112,6 +112,15 @@ describe('Monte Carlo', () => {
     expect(fato('teste.frenagem_80_0').valor).toBeGreaterThan(e3.p5);
     expect(fato('teste.frenagem_80_0').valor).toBeLessThan(e3.p95);
   });
+
+  it('E005: o 0 a 60 publicado fica dentro do intervalo de 90 % do Monte Carlo (mesmos sorteios do 0 a 100)', () => {
+    const m = monteCarloExtra('E005')!;
+    expect(m.invalidos).toBe(0);
+    expect(m.p5).toBeLessThan(4.11);
+    expect(m.p95).toBeGreaterThan(4.11);
+    expect(m.p5).toBeCloseTo(3.70, 1);
+    expect(m.p95).toBeCloseTo(5.37, 1);
+  }, 120000);
 
   it('E005: mesmo passando pela regra, o 0 a 100 publicado fica abaixo do percentil 5 do Monte Carlo', () => {
     const m = monteCarlo('E005');

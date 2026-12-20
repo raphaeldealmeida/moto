@@ -66,3 +66,8 @@ As suposições agora são sorteadas como uniformes, sem moda no valor de base; 
 - **Resultado:** o modelo dá **4,18 s**, numa faixa de 3,49 a 5,14 s. **Passou.** Na página Sensibilidade, isso aparece como "Segunda validação".
 - **A previsão errou:** eu esperava o modelo lento também aqui. Ele acerta o 0 a 60 a 2 %. Então a folga do 0 a 100 está na parte de cima da curva, onde pesam o arrasto, as trocas de marcha e a curva de torque em giro alto, e não na largada.
 - **Leitura para estudo:** a largada (embreagem, tração e empinar) está bem representada. Se quiser apertar o 0 a 100, o lugar é o arrasto e as marchas 3 a 5.
+
+**Monte Carlo do 0 a 60 (mesmos sorteios do 0 a 100):**
+- O intervalo de 90 % vai de **3,70 a 5,37 s**, com mediana de 4,40 s.
+- Os 4,11 s publicados ficam **dentro**, no percentil 27.
+- O contraste com o 0 a 100, que fica abaixo do percentil 5, confirma a leitura acima: a largada está bem representada, e o que sobra está em giro alto e velocidade alta.
