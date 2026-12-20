@@ -1,0 +1,190 @@
+{
+ "sistema": "sis.motor",
+ "pecas": [
+  {
+   "id": "motor.pistao",
+   "nome": "Pistão (Ø72 mm)",
+   "sistema": "sis.motor",
+   "funcao": "Recebe a pressão da combustão: força = pressão × área (40,7 cm²). Sobe e desce 49 mm.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 6,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 6"
+   ]
+  },
+  {
+   "id": "motor.biela",
+   "nome": "Biela",
+   "sistema": "sis.motor",
+   "funcao": "Liga o pistão ao moente do virabrequim; inclinada, transforma o vai e vem em giro (E004).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 7,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 7"
+   ]
+  },
+  {
+   "id": "motor.virabrequim",
+   "nome": "Virabrequim (manivela de 24,5 mm)",
+   "sistema": "sis.motor",
+   "funcao": "Gira com o torque da biela; o braço efetivo muda com o ângulo e é máximo perto de 77° depois do PMS (E004).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 7,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 7"
+   ]
+  },
+  {
+   "id": "motor.cilindro",
+   "nome": "Cilindro e cabeçote (contexto)",
+   "sistema": "sis.motor",
+   "funcao": "Guia o pistão; inclinado para a frente. 3 velas, 4 válvulas, refrigeração líquida.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 6,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L0",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 6"
+   ]
+  },
+  {
+   "id": "motor.carcaca",
+   "nome": "Carcaça do motor (contexto)",
+   "sistema": "sis.motor",
+   "funcao": "Segura os rolamentos do virabrequim e dos dois eixos do câmbio; guarda o óleo (1,4 L).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 11,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L0",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 11"
+   ]
+  }
+ ]
+}

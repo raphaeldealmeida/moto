@@ -8,7 +8,7 @@ import { montarRoda } from './ui/e006';
 import { montarE008 } from './ui/e008';
 import { grafo } from './pecas/grafo';
 
-const MONTAR: Record<string, (el: HTMLElement) => void> = {
+const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   E001: montarE001,
   E002: montarE002,
   E003: montarE003,
@@ -33,28 +33,54 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
   'F5-TREM': (el) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el)); },
   'F5-FOTO': (el) => { void import('./ui/f5foto').then((m) => m.montarF5Foto(el)); },
+  CAT: (el, arg) => { void import('./ui/catalogo').then((m) => m.montarCatalogo(el, arg)); },
+  MOTO: (el) => { void import('./ui/moto').then((m) => m.montarMoto(el)); },
 };
+
+// Duas abas no menu: Experimentos (física) e Peças (catálogo, moto inteira e as páginas 3D da F5).
+const PECAS = new Set(['CAT', 'MOTO', 'F5', 'F5-TREM', 'F5-FOTO']);
+const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálogo</strong><span>Fichas das peças: código, 3D, fotos e onde comprar</span></a>'
+  + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
+  + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
+  + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
+  + '<a href="#F5-FOTO" data-id="F5-FOTO" class="pecas"><strong>F5 · Foto</strong><span>O modelo sobre a foto</span></a>';
 
 const nav = document.querySelector<HTMLElement>('#experimentos')!;
 const conteudo = document.querySelector<HTMLElement>('#conteudo')!;
 
-nav.innerHTML = experimentos
+const LINKS_EXPERIMENTOS = experimentos
   .map((x) => `<a href="#${x.id}" data-id="${x.id}"><strong>${x.id}</strong><span>${x.titulo}</span></a>`)
   .join('')
-  + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
-  + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
-  + '<a href="#F5-FOTO" data-id="F5-FOTO" class="pecas"><strong>F5 · Foto</strong><span>O modelo sobre a foto</span></a>'
   + '<a href="#SENS" data-id="SENS" class="pecas"><strong>Sensibilidade</strong><span>Tornados e validação</span></a>';
+const abas = document.createElement('div');
+abas.className = 'abas';
+abas.setAttribute('role', 'tablist');
+abas.innerHTML = '<button type="button" role="tab" data-aba="exp">Experimentos</button><button type="button" role="tab" data-aba="pecas">Peças</button>';
+nav.before(abas);
+abas.addEventListener('click', (e) => {
+  const aba = (e.target as HTMLElement).closest('button')?.dataset.aba;
+  if (aba === 'exp' && PECAS.has(rota().id)) location.hash = '#E001';
+  if (aba === 'pecas' && !PECAS.has(rota().id)) location.hash = '#CAT';
+});
+
+function rota() {
+  const [cab, ...resto] = location.hash.slice(1).split('/');
+  return { id: (cab || 'E001').toUpperCase(), arg: resto.join('/') || undefined };
+}
 
 function abrir() {
-  const id = (location.hash.slice(1) || 'E001').toUpperCase();
+  const { id, arg } = rota();
   const montar = MONTAR[id] ?? MONTAR.E001;
+  const naPecas = PECAS.has(id);
+  nav.innerHTML = naPecas ? LINKS_PECAS : LINKS_EXPERIMENTOS;
+  nav.setAttribute('aria-label', naPecas ? 'Peças' : 'Experimentos');
+  abas.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.aba === 'pecas') === naPecas)));
   nav.querySelectorAll('a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.id === id));
   const secao = document.createElement('section');
   secao.className = 'experimento';
   conteudo.replaceChildren(secao);
-  montar(secao);
-  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id) && s.pagina !== id);
+  montar(secao, arg);
+  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id) && s.pagina && s.pagina !== id);
   if (sistemas.length) {
     const p = document.createElement('p');
     p.className = 'ver3d';
@@ -62,7 +88,7 @@ function abrir() {
     p.innerHTML = `Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`;
     secao.querySelector('h2')?.after(p);
   }
-  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id} · Laboratório NS200`;
+  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id === 'CAT' ? 'Catálogo de peças' : id === 'MOTO' ? 'Moto inteira em 3D' : id} · Laboratório NS200`;
 }
 
 window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });

@@ -1,0 +1,227 @@
+{
+ "sistema": "sis.direcao",
+ "pecas": [
+  {
+   "id": "garfo.tubos",
+   "nome": "Garfo invertido (dois tubos)",
+   "sistema": "sis.direcao",
+   "funcao": "Segura a roda e a pinça, paralelo ao eixo de direção; comprime até 130 mm. Comprimindo na freada, o quadro abaixa a frente e o cáster e o trail diminuem (E009).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  },
+  {
+   "id": "direcao.guidao",
+   "nome": "Guidão (semiguidões) e mesa",
+   "sistema": "sis.direcao",
+   "funcao": "Onde ficam a manete e o cilindro mestre (lado direito).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  },
+  {
+   "id": "direcao.coluna",
+   "nome": "Coluna de direção (eixo que gira dentro do quadro)",
+   "sistema": "sis.direcao",
+   "funcao": "Liga as duas mesas e gira nos rolamentos; a linha dela é o eixo de direção, inclinado 26° para trás (cáster).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  },
+  {
+   "id": "direcao.mesa_superior",
+   "nome": "Mesa superior",
+   "sistema": "sis.direcao",
+   "funcao": "Prende o topo dos dois tubos e a coluna; a porca da coluna (49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  },
+  {
+   "id": "direcao.mesa_inferior",
+   "nome": "Mesa inferior",
+   "sistema": "sis.direcao",
+   "funcao": "Prende os tubos embaixo e tem os batentes que limitam o esterço (~36°).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  },
+  {
+   "id": "direcao.rolamentos",
+   "nome": "Rolamentos da coluna (em cima e embaixo)",
+   "sistema": "sis.direcao",
+   "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 40,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 40"
+   ]
+  }
+ ]
+}

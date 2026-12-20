@@ -1,0 +1,163 @@
+{
+ "sistema": "sis.eletrica",
+ "pecas": [
+  {
+   "id": "eletrica.painel",
+   "nome": "Painel de instrumentos (velocímetro)",
+   "sistema": "sis.eletrica",
+   "funcao": "Mostra velocidade, rotação, marcha, consumo (IFE, AFE e DTE), alertas de óleo, temperatura e ABS, e a conexão com o celular (Bajaj Ride Connect).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL402425",
+     "variante": "Dominar NS200 BR 2026",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+      "local": "anúncio \"Painel Velocímetro Original Bajaj Dominar Ns 200 2026\", vendedor Aston Imports, características: \"Número de peça JL402425\" e \"Código OEM Bajaj, JL402425\" (visto em 20/12/2026; confirmação do vendedor, não da Bajaj)"
+     }
+    },
+    {
+     "codigo": "JL402425",
+     "variante": "Pulsar NS200 (Peru)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.croslandrepuestos.pe/velocimetro-jl402425/p",
+      "local": "loja Crosland Repuestos (Peru): produto \"VELOCIMETRO\", marca BAJAJ, código JL402425 no endereço e nas fotos (visto em 20/12/2026)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_671344-MLB116328897695_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 1 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "7fcf0582c394c8d27ca296ce1ac0dbd6dcb4bae91bcee774ec7958defa02c07c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_667508-MLB114946214124_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 2 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "09803766519ec54fe185e1cec247758fd0aeaa1236c8d0749c3e8e196a610809"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_921762-MLB116328691751_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 3 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "24bc98216b654ab072fb443e81aec536b24edf4b0352b7129f6b12a83a03ea33"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_721349-MLB114946861172_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 4 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "09c19106059000d54f3117772c19005dc3253b8667128818205c487df863356e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_862173-MLB116328691753_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 5 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "7a34aac0aea077396c3a70ce8f488120b4b5807f61a20c29bab86dbee99ece0e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-ml-6.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_884295-MLB114946653388_082026-F-painel-velocimetro-original-bajaj-dominar-ns-200-2026.webp",
+     "documento": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "local": "galeria do anúncio, foto 6 de 6",
+     "loja": "Mercado Livre",
+     "vendedor": "Aston Imports",
+     "data": "2026-12-20",
+     "sha256": "ba6990e00002e4a67d41e9ecc4678d8fde61c242be76d6fbd8aa8b0584e090eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/174473/JL402425_1.jpg",
+     "documento": "https://www.croslandrepuestos.pe/velocimetro-jl402425/p",
+     "local": "foto 1 de 3 do produto",
+     "loja": "Crosland Repuestos",
+     "vendedor": "Crosland Repuestos",
+     "data": "2026-12-20",
+     "sha256": "810b205ab320649f61849f3c7a4fe5e312534e8d35702ab6ef3078862bee20f6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-crosland-2.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/174471/JL402425_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/velocimetro-jl402425/p",
+     "local": "foto 2 de 3 do produto",
+     "loja": "Crosland Repuestos",
+     "vendedor": "Crosland Repuestos",
+     "data": "2026-12-20",
+     "sha256": "0dc90e0ea946c445e52b11453a43f95beb20d2ffa0fccbe131a7631f1ce9f809"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL402425-crosland-3.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/174472/JL402425_3.jpg",
+     "documento": "https://www.croslandrepuestos.pe/velocimetro-jl402425/p",
+     "local": "foto 3 de 3 do produto",
+     "loja": "Crosland Repuestos",
+     "vendedor": "Crosland Repuestos",
+     "data": "2026-12-20",
+     "sha256": "fe5c17fa8a522761b78cdc1d5468f3fa0bf6149682d0250a40420e87dbe13435"
+    }
+   ],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/painel-velocimetro-original-bajaj-dominar-ns-200-2026/up/MLBU4793984512",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Painel Velocímetro Original Bajaj Dominar Ns 200 2026 (Aston Imports)",
+     "data": "2026-12-20",
+     "verificado": true
+    },
+    {
+     "url": "https://www.croslandrepuestos.pe/velocimetro-jl402425/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "VELOCIMETRO JL402425 (BAJAJ), PEN 800",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
+   "trocaObrigatoria": false,
+   "pendencias": [
+    "3D: sem modelo ainda (nível A a partir das fotos do anúncio)",
+    "conferir o código no catálogo de peças da Bajaj da versão FI (o catálogo local é da carburada)"
+   ]
+  }
+ ]
+}

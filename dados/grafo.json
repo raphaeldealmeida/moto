@@ -77,6 +77,14 @@
         "E016"
       ],
       "pagina": "F5-TREM"
+    },
+    {
+      "id": "sis.eletrica",
+      "nome": "Elétrica e painel",
+      "experimentos": [
+        "E012"
+      ],
+      "pagina": ""
     }
   ],
   "pecas": [

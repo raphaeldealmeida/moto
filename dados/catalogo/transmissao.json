@@ -1,0 +1,301 @@
+{
+ "sistema": "sis.transmissao",
+ "pecas": [
+  {
+   "id": "trans.primaria_motora",
+   "nome": "Engrenagem primária do virabrequim (22 dentes)",
+   "sistema": "sis.transmissao",
+   "funcao": "Primeira redução: 72/22 = 3,27. O virabrequim gira 3,27 voltas para cada volta da embreagem.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 8,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 8"
+   ]
+  },
+  {
+   "id": "embreagem.cesta",
+   "nome": "Cesta da embreagem com a engrenagem primária movida (72 dentes)",
+   "sistema": "sis.transmissao",
+   "funcao": "Gira solta no eixo de entrada, levada pela primária; os discos de fricção giram com ela.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 18,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 18"
+   ]
+  },
+  {
+   "id": "embreagem.discos",
+   "nome": "Pacote de discos (fricção e separadores) e cubo",
+   "sistema": "sis.transmissao",
+   "funcao": "Com a manete solta, as molas apertam os discos e a cesta arrasta o cubo e o eixo de entrada. Puxando a manete, os discos se separam e o motor fica livre. Embreagem deslizante (slipper) na versão UG2.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 18,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p18-embreagem.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 18 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "4aab350a4864077457f7478dd67cbc1f49b85a8fe42f28456512d5931e43fda6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 18"
+   ]
+  },
+  {
+   "id": "cambio.eixo_entrada",
+   "nome": "Eixo de entrada do câmbio com 6 engrenagens",
+   "sistema": "sis.transmissao",
+   "funcao": "Recebe o giro da embreagem. As 6 engrenagens estão sempre engrenadas com as do outro eixo (engrenamento constante); a marcha escolhida é a que fica travada no eixo.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 8,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 8"
+   ]
+  },
+  {
+   "id": "cambio.eixo_saida",
+   "nome": "Eixo de saída do câmbio com 6 engrenagens",
+   "sistema": "sis.transmissao",
+   "funcao": "Recebe o giro do par engatado (1ª: 34/12 = 2,83 a 6ª: 22/24 = 0,92) e leva o pinhão na ponta.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 8,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 8"
+   ]
+  },
+  {
+   "id": "trans.pinhao",
+   "nome": "Pinhão (14 dentes)",
+   "sistema": "sis.transmissao",
+   "funcao": "Puxa a corrente. Força na corrente = torque do eixo de saída ÷ raio primitivo do pinhão.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 8,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p08-transmissao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 8 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 8"
+   ]
+  },
+  {
+   "id": "trans.corrente",
+   "nome": "Corrente 520 com retentores (O-ring)",
+   "sistema": "sis.transmissao",
+   "funcao": "Leva a força do pinhão à coroa pelo trecho de cima (o de baixo vai frouxo, com a folga de 15–25 mm).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 36,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 36"
+   ]
+  },
+  {
+   "id": "trans.coroa",
+   "nome": "Coroa (40 dentes)",
+   "sistema": "sis.transmissao",
+   "funcao": "Recebe a força da corrente; torque na roda = força × raio da coroa, 40/14 = 2,86 vezes o do pinhão.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 36,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 36"
+   ]
+  }
+ ]
+}

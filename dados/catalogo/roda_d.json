@@ -1,0 +1,79 @@
+{
+ "sistema": "sis.roda_d",
+ "pecas": [
+  {
+   "id": "roda.d",
+   "nome": "Roda dianteira (aro de liga de 10 raios + pneu 100/80-17)",
+   "sistema": "sis.roda_d",
+   "funcao": "Transforma o torque do disco em força no solo: F = T / raio.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 33,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 33"
+   ]
+  },
+  {
+   "id": "roda.d.eixo",
+   "nome": "Eixo dianteiro",
+   "sistema": "sis.roda_d",
+   "funcao": "Liga a roda ao garfo; porca de 8–10 kgf·m.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 33,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 33"
+   ]
+  }
+ ]
+}

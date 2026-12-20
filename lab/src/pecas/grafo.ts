@@ -4,7 +4,7 @@ import grafoJson from '../../../dados/grafo.json';
 import { fatos } from '../fatos';
 
 export type TipoConexao = 'forca' | 'fluido' | 'sinal' | 'torque' | 'fixacao';
-export interface Sistema { id: string; nome: string; experimentos: string[]; pagina: string }
+export interface Sistema { id: string; nome: string; experimentos: string[]; pagina: string }   // pagina '' = ainda sem 3D
 export interface Peca {
   id: string; nome: string; sistema: string; nivel: 'L0' | 'L1' | 'L2';
   fatos: string[]; funcao: string; codigo?: string;
@@ -41,7 +41,7 @@ export function problemasDoGrafo(g: Grafo = grafo, idsFatos: Set<string> = new S
     return vistos;
   };
   const sistemas = unicos(g.sistemas, 'sistema');
-  for (const s of g.sistemas) if (!/^(F5(-[A-Z]+)?|E\d{3})$/.test(s.pagina ?? '')) erros.push(`${s.id}: página 3D inválida ${s.pagina}`);
+  for (const s of g.sistemas) if (!/^(F5(-[A-Z]+)?|E\d{3})?$/.test(s.pagina ?? '')) erros.push(`${s.id}: página 3D inválida ${s.pagina}`);
   const pecas = unicos(g.pecas, 'peça');
   unicos(g.conexoes, 'conexão');
   unicos(g.procedimentos, 'procedimento');

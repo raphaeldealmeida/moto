@@ -1,0 +1,818 @@
+{
+ "sistema": "sis.freio_d",
+ "pecas": [
+  {
+   "id": "freio.d.manete",
+   "nome": "Manete do freio dianteiro",
+   "sistema": "sis.freio_d",
+   "funcao": "Alavanca: multiplica a força dos dedos pela razão da manete e empurra o pistão do cilindro mestre.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "DJ191056",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"DJ 1910 56 (cilindro mestre com manete, NS carburada)\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.cilindro_mestre",
+   "nome": "Cilindro mestre dianteiro (com reservatório)",
+   "sistema": "sis.freio_d",
+   "funcao": "Transforma força em pressão: p = F / área do pistão. O reservatório repõe o fluido quando as pastilhas gastam.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "DJ191056",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"DJ 1910 56; kit maior DJ 1910 23\""
+     }
+    },
+    {
+     "codigo": "DJ191023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"DJ 1910 56; kit maior DJ 1910 23\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.mangueira_mestre_abs",
+   "nome": "Mangueira: cilindro mestre → unidade ABS",
+   "sistema": "sis.freio_d",
+   "funcao": "Leva a pressão do cilindro mestre até a válvula de entrada do ABS (Anexo C, roteamento p. 126).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "abs.unidade",
+   "nome": "Unidade ABS (modulador hidráulico + ECU)",
+   "sistema": "sis.freio_d",
+   "funcao": "Válvula de entrada (aberta normalmente), válvula de saída (fechada normalmente), reservatório temporário e bomba. A ECU lê os sensores de roda e alivia a pressão quando a roda vai travar (E007).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.mangueira_abs_pinca",
+   "nome": "Mangueira: unidade ABS → pinça",
+   "sistema": "sis.freio_d",
+   "funcao": "Leva a pressão modulada até a pinça; passa por uma presilha com ilhó de borracha no garfo (Anexo C, p. 126).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.presilha",
+   "nome": "Presilha da mangueira e do cabo do sensor",
+   "sistema": "sis.freio_d",
+   "funcao": "Prende a mangueira e o cabo do sensor ao garfo (parafuso de 8 mm).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.banjo",
+   "nome": "Parafuso banjo e arruelas de cobre",
+   "sistema": "sis.freio_d",
+   "funcao": "Conecta a mangueira à pinça; o fluido passa por dentro do parafuso. Arruelas de cobre trocadas a cada desmontagem.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.pinca",
+   "nome": "Corpo da pinça (flutuante)",
+   "sistema": "sis.freio_d",
+   "funcao": "Pinça flutuante: os pistões ficam de um lado só (aqui, o de fora — a conferir em foto); o corpo desliza nos pinos-guia do suporte e puxa a outra pastilha contra o disco.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL131804",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"JL 1318 04\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.suporte",
+   "nome": "Suporte da pinça",
+   "sistema": "sis.freio_d",
+   "funcao": "Preso ao garfo pelos dois parafusos; segura a pinça e recebe a força de atrito das pastilhas.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.parafusos_pinca",
+   "nome": "Parafusos da pinça (2)",
+   "sistema": "sis.freio_d",
+   "funcao": "Fixam o suporte no garfo: 2,2–2,8 kgf·m com trava-rosca.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.pistoes",
+   "nome": "Pistões da pinça (2)",
+   "sistema": "sis.freio_d",
+   "funcao": "Transformam pressão em força de aperto: F = p × área dos dois pistões.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "DJ151075",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"kit maior DJ 1510 75\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.pastilha_pistao",
+   "nome": "Pastilha do lado dos pistões (externa)",
+   "sistema": "sis.freio_d",
+   "funcao": "Empurrada pelos pistões contra o disco.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL131805",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"JL 1318 05\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.pastilha_fixa",
+   "nome": "Pastilha do lado do corpo (interna)",
+   "sistema": "sis.freio_d",
+   "funcao": "Puxada pelo corpo flutuante contra a outra face do disco.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL131805",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"JL 1318 05\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.pino",
+   "nome": "Pino das pastilhas",
+   "sistema": "sis.freio_d",
+   "funcao": "Segura as duas pastilhas no corpo da pinça.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.travas",
+   "nome": "Travas do pino (snap pins)",
+   "sistema": "sis.freio_d",
+   "funcao": "Impedem o pino de sair.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "freio.d.mola",
+   "nome": "Mola das pastilhas",
+   "sistema": "sis.freio_d",
+   "funcao": "Evita que as pastilhas batam (ruído) e as afasta levemente do disco.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL131825",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"JL 1318 25\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.sangrador",
+   "nome": "Parafuso sangrador",
+   "sistema": "sis.freio_d",
+   "funcao": "Por ele sai o ar na sangria (chave de 8 mm).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL131806",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "grafo da F5: \"JL 1318 06\""
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "freio.d.disco",
+   "nome": "Disco de freio dianteiro",
+   "sistema": "sis.freio_d",
+   "funcao": "Recebe o atrito das pastilhas nas duas faces e passa o torque para a roda.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L2",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "abs.fonica_d",
+   "nome": "Roda fônica dianteira (disco sensor)",
+   "sistema": "sis.freio_d",
+   "funcao": "Anel com janelas que gira com a roda; o sensor conta as janelas.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  },
+  {
+   "id": "abs.sensor_d",
+   "nome": "Sensor de velocidade da roda dianteira (efeito Hall)",
+   "sistema": "sis.freio_d",
+   "funcao": "Gera um pulso a cada janela da roda fônica; a ECU do ABS calcula a velocidade da roda.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 35,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 35"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "sistema": "sis.quadro",
+ "pecas": [
+  {
+   "id": "quadro.tanque",
+   "nome": "Tanque e quadro (contexto)",
+   "sistema": "sis.quadro",
+   "funcao": "Contexto: a unidade ABS fica abaixo do tanque.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 27,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L0",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p27-chassi.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 27 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b8ca10b5eed98fd4e3940b2045315828818dce020b6e6192e8f9ad512a7381c9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 27"
+   ]
+  }
+ ]
+}

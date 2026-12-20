@@ -1,0 +1,112 @@
+// F8.0 · A moto inteira em 3D: a casca de terceiros (L0) com as peças paramétricas da F5 (L1) dentro, no mesmo referencial.
+// Serve para conferir o alinhamento e como porta de entrada do catálogo (clique numa peça abre a ficha).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { ficha } from '../catalogo';
+import { geometriaDirecao } from '../pecas/direcao';
+import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
+import { geometriaTrem } from '../pecas/trem-forca';
+import { valor } from '../parametros';
+import { h, num } from './comum';
+import { malha, v3 } from './tres';
+
+/** Medidas da casca tiradas pelo script do Blender (ref/blender/casca.py), para a conferência na página. */
+const CASCA = { entreEixos: 1.3853, raioTraseiro: 0.3188, raioDianteiro: 0.2953 };
+
+export function montarMoto(alvo: HTMLElement) {
+  alvo.append(h('h2', {}, 'A moto inteira em 3D'));
+  alvo.append(h('p', { class: 'peq' }, 'Casca translúcida: modelo de terceiros da Pulsar NS200 com painel antigo (nível L0), alinhado pelas rodas e sem logos. Dentro, em cor: as peças paramétricas da F5 (nível L1), geradas a partir dos fatos. Clique numa peça colorida para abrir a ficha dela no catálogo.'));
+  const palco = h('div', { class: 'palco3d' });
+  alvo.append(palco);
+  const ctl = h('div', { class: 'controles-foto' });
+  ctl.innerHTML = '<label>Casca <input type="range" min="0" max="1" step="0.05" value="0.35" data-k="op"></label>'
+    + '<label>Explodir <input type="range" min="0" max="1" step="0.01" value="0" data-k="ex"></label>'
+    + '<label><input type="checkbox" data-k="pecas" checked> peças L1</label>';
+  alvo.append(ctl);
+  const info = h('p', { class: 'peq' }, 'Carregando a casca…');
+  alvo.append(info);
+  const L = valor('moto.entre_eixos'), Rt = valor('pneu.t.raio'), Rd = valor('pneu.d.raio');
+  const conf = h('p', { class: 'peq' }, `Conferência da casca (antes de qualquer ajuste): entre-eixos ${num(CASCA.entreEixos * 1000, 0)} mm × ${num(L * 1000, 0)} mm da ficha (${num((CASCA.entreEixos / L - 1) * 100, 1)} %); raio do pneu traseiro ${num(CASCA.raioTraseiro * 1000, 0)} × ${num(Rt * 1000, 0)} mm; dianteiro ${num(CASCA.raioDianteiro * 1000, 0)} × ${num(Rd * 1000, 0)} mm. O garfo e o painel da casca são da Pulsar antiga, não da Dominar BR.`);
+  alvo.append(conf);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  palco.append(renderer.domElement);
+  const cena = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
+  const orbita = new OrbitControls(camera, renderer.domElement);
+  orbita.enableDamping = true;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x445066, 2.2));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.0); sol.position.set(-2, 4, 2); cena.add(sol);
+  const chao = new THREE.GridHelper(4, 40, 0x8a8f99, 0x8a8f99);
+  (chao.material as THREE.Material).opacity = 0.25; (chao.material as THREE.Material).transparent = true;
+  chao.position.copy(v3([L / 2, 0, 0])); cena.add(chao);
+  const alvo0 = v3([L / 2, 0, 0.55]);
+  orbita.target.copy(alvo0);
+  camera.position.copy(alvo0.clone().add(v3([0.3, 3.0, 0.6])));
+
+  // Peças L1, agrupadas por peça, com o deslocamento de explosão a partir do centro da moto.
+  interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3 }
+  const itens: Item[] = [];
+  const centro = v3([L / 2, 0, 0.5]);
+  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem()]) {
+    if (g.contexto) continue;
+    const obj = new THREE.Group();
+    for (const f of g.formas) {
+      const m = malha(f, new THREE.MeshStandardMaterial({ color: g.cor, metalness: 0.25, roughness: 0.55 }));
+      m.userData.peca = g.id;
+      obj.add(m);
+    }
+    cena.add(obj);
+    const cx = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
+    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(1.2) });
+  }
+
+  // Casca L0: o GLB está no referencial ISO (Blender, z para cima); o glTF sai em y para cima, e o laboratório usa
+  // v3(x, y, z) = (−y, z, −x) no Three.js. De glTF (x, z, −y) para isso, é um giro de +90° em y.
+  const mats: THREE.Material[] = [];
+  new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/terceiros/ns200-casca.glb`, (gltf) => {
+    gltf.scene.rotation.y = Math.PI / 2;
+    gltf.scene.traverse((o) => {
+      const m = (o as THREE.Mesh).material as THREE.Material | THREE.Material[] | undefined;
+      for (const x of Array.isArray(m) ? m : m ? [m] : []) { x.transparent = true; x.depthWrite = false; mats.push(x); }
+    });
+    cena.add(gltf.scene);
+    opacidade();
+    info.textContent = 'Arraste para girar; role para aproximar.';
+  }, undefined, () => { info.textContent = 'Não foi possível carregar a casca.'; });
+
+  const k = (n: string) => ctl.querySelector<HTMLInputElement>(`[data-k="${n}"]`)!;
+  function opacidade() { for (const m of mats) m.opacity = +k('op').value; }
+  function explodir() {
+    const f = +k('ex').value;
+    for (const it of itens) { it.obj.position.copy(it.base).addScaledVector(it.dir, f); it.obj.visible = k('pecas').checked; }
+  }
+  k('op').addEventListener('input', opacidade);
+  k('ex').addEventListener('input', explodir);
+  k('pecas').addEventListener('change', explodir);
+
+  const ray = new THREE.Raycaster();
+  renderer.domElement.addEventListener('click', (e) => {
+    const b = renderer.domElement.getBoundingClientRect();
+    ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
+    const hit = ray.intersectObjects(itens.map((i) => i.obj), true).find((x) => x.object.userData.peca);
+    if (!hit) return;
+    const id = hit.object.userData.peca as string;
+    const f = ficha(id);
+    info.innerHTML = f ? `<strong>${f.nome}</strong> · <a href="#CAT/${id}">abrir a ficha no catálogo</a>` : id;
+  });
+
+  function tamanho() {
+    const w = palco.clientWidth || 700, hh = Math.round(w * 0.6);
+    renderer.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(tamanho).observe(palco);
+  tamanho();
+  const quadro = () => {
+    if (!alvo.isConnected) { renderer.dispose(); return; }
+    orbita.update(); renderer.render(cena, camera); requestAnimationFrame(quadro);
+  };
+  requestAnimationFrame(quadro);
+}

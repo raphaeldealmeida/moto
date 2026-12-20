@@ -1,0 +1,116 @@
+{
+ "sistema": "sis.roda_t",
+ "pecas": [
+  {
+   "id": "roda.t",
+   "nome": "Roda traseira (aro de liga de 10 raios + pneu)",
+   "sistema": "sis.roda_t",
+   "funcao": "Transforma o torque em força no solo: F = T / raio de rolamento.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 36,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 36"
+   ]
+  },
+  {
+   "id": "roda.t.eixo",
+   "nome": "Eixo traseiro e esticadores",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende a roda na balança; os esticadores empurram o eixo para trás para ajustar a folga da corrente.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 36,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 36 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 36"
+   ]
+  },
+  {
+   "id": "quadro.balanca",
+   "nome": "Balança (contexto)",
+   "sistema": "sis.roda_t",
+   "funcao": "Braço que liga o eixo traseiro ao quadro e oscila com o monoamortecedor; o pivô fica perto do pinhão para a corrente variar pouco.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 28,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L0",
+    "origem": "lab/src/pecas (F5)",
+    "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ler o código e o item na prancha 28"
+   ]
+  }
+ ]
+}

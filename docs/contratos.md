@@ -57,3 +57,21 @@ Quando a geometria medida entrar, cada papel ganha o seu contrato, cobrado do me
 
 - **Componente dinâmico:** massa, CG e referencial.
 - **Componente visual de glTF:** id persistente nos extras.
+
+
+## Catálogo de peças (dados/catalogo/<sistema>.json)
+
+Uma ficha por peça, um arquivo por sistema, para que lotes em paralelo mexam em arquivos diferentes. Contrato em `lab/src/catalogo.ts` (`problemasDoCatalogo`), testado em `lab/test/catalogo.test.ts`. As fotos são conferidas (arquivo existe e o sha256 bate) em `ref/test_catalogo.py`.
+
+| Campo | Regra |
+|---|---|
+| `id` | único em todo o catálogo; as peças do grafo usam o mesmo id do grafo, e todas as do grafo têm ficha |
+| `sistema` | um sistema do grafo (`dados/grafo.json`) |
+| `codigos[]` | código Bajaj no padrão de 2 letras + 6 dígitos, variante, status (`confirmado` ou `a confirmar`) e fonte (documento e local) |
+| `catalogo` | prancha, item e quantidade no catálogo de peças da Bajaj (pode ser `null`) |
+| `modelo3d.nivel` | `L0` casca de terceiros, `L1` paramétrico (fatos), `A` aproximado (artístico), `M` medido, ou `null` |
+| `fotos[]` | arquivo em `lab/public/catalogo/fotos/`, tipo (`catalogo`, `anuncio`, `manual`), data, sha256; de anúncio: URL, loja e vendedor; de documento: documento e local |
+| `compra[]` | URL https, loja, país, título, data e se a página foi aberta e conferida (`verificado`) |
+| `trocaObrigatoria`, `pendencias[]` | do manual; o que falta para a ficha |
+
+Fotos de anúncio são baixadas e versionadas com a proveniência (decisão do dono, 20/12/2026).
