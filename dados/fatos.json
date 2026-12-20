@@ -765,17 +765,18 @@
       "valor": 1099.56,
       "unidade": "rad/s",
       "faixa": [
-        1047.2,
-        1151.9
+        1073.38,
+        1125.74
       ],
-      "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Cerca de 10.500 rpm (faixa 10.000 a 11.000); não encontrado nos manuais"
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "p. 30–31 (painel): LED de aviso a partir de 9.500 rpm e corte de injeção/ignição a 10.500 rpm; resumido em manuais/NS200-manual-consolidado.md, seções 3 e 13 do anexo do manual de serviço FI ABS"
       },
-      "variante": "BR 2026"
+      "variante": "LatAm FI",
+      "nota": "Antes marcado como estimado (\"não encontrado nos manuais\"), mas o manual de serviço FI ABS já estava no repositório. A faixa (±250 rpm) cobre só a diferença de variante: a Dominar NS200 BR pode ter outro mapa (a Pulsar BS VI indiana de 2026 dá potência máxima a 10.250 rpm)."
     },
     {
       "id": "motor.inercia_girante",
