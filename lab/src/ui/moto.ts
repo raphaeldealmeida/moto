@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
 import { ficha, NIVEIS } from '../catalogo';
 import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
@@ -105,7 +104,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   k('ex').addEventListener('input', explodir);
   k('pecas').addEventListener('change', explodir);
 
-  // #MOTO/<id>: a peça pedida em destaque. Cor própria (ciano, que nenhuma peça usa), contorno branco, rótulo com linha;
+  // #MOTO/<id>: a peça pedida em destaque. Cor própria (ciano, que nenhuma peça usa), contorno branco, selo no canto;
   // as vizinhas ficam à mostra a meia transparência, e a câmera centra na peça.
   const ray = new THREE.Raycaster();
   const COR_DESTAQUE = 0x19d3ff;
@@ -129,35 +128,22 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está
     orbita.target.copy(c);
     camera.position.copy(c.clone().add(v3([-0.25, lado * 0.75, 0.3])));
-    // Rótulo acima da peça, puxado para o lado da câmera, com uma linha até a borda de cima dela.
+    // Selo fixo no canto do palco (não cobre a vista): o nome da peça, com a mesma cor do destaque.
     const f = ficha(destacada.g.id);
-    const ponta = c.clone().add(new THREE.Vector3(0, raio * 0.45, 0));
-    const ancora = c.clone().add(new THREE.Vector3(0, raio * 0.75 + 0.045, 0)).add(new THREE.Vector3(-lado * 0.05, 0, 0));
-    // Linha de chamada: um tubo fino (linha de 1 px some no fundo), desenhado por cima de tudo.
-    const linha = new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(ponta, ancora), 1, raio * 0.012, 6), new THREE.MeshBasicMaterial({ color: COR_DESTAQUE, depthTest: false, depthWrite: false, transparent: true }));
-    linha.renderOrder = 20;
-    destacada.obj.add(linha); linha.position.sub(destacada.obj.position);   // acompanha a explosão
-    const bolinha = new THREE.Mesh(new THREE.SphereGeometry(raio * 0.035, 12, 8), linha.material);
-    bolinha.position.copy(ponta).sub(destacada.obj.position); bolinha.renderOrder = 20; destacada.obj.add(bolinha);
-    const el = document.createElement('span');
-    el.className = 'rotulo-destaque';
-    el.innerHTML = `${f?.nome ?? destacada.g.id}${f?.modelo3d.nivel ? ` <span class="selo-nivel n-${f.modelo3d.nivel}">${f.modelo3d.nivel}</span>` : ''}`;
-    const rot = new CSS2DObject(el); rot.position.copy(ancora).sub(destacada.obj.position); rot.center.set(0.5, 1);
-    destacada.obj.add(rot);
-
+    const selo = document.createElement('div');
+    selo.className = 'selo-destaque';
+    selo.innerHTML = `<span class="ponto"></span>${f?.nome ?? destacada.g.id}${f?.modelo3d.nivel ? ` <span class="selo-nivel n-${f.modelo3d.nivel}">${f.modelo3d.nivel}</span>` : ''}`;
+    palco.style.position = 'relative';
+    palco.append(selo);
     info.innerHTML = `Em destaque, em ciano: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">voltar à ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
   } else if (destaque) {
     info.textContent = `A peça "${destaque}" ainda não tem 3D.`;
   }
-  const rotulos = new CSS2DRenderer();
-  Object.assign(rotulos.domElement.style, { position: 'absolute', top: '0', left: '0', pointerEvents: 'none' });
-  palco.style.position = 'relative';
-  palco.append(rotulos.domElement);
 
   // Brilho ao passar o mouse, só na peça em destaque: ela pulsa em ciano.
   let sob: Item | null = null;
   const brilhoBase = new Map<THREE.MeshStandardMaterial, THREE.Color>();
-  const matsDe = (it: Item) => { const out: THREE.MeshStandardMaterial[] = []; it.obj.traverse((m) => { if ((m as THREE.Mesh).isMesh) out.push((m as THREE.Mesh).material as THREE.MeshStandardMaterial); }); return out; };
+  const matsDe = (it: Item) => { const out: THREE.MeshStandardMaterial[] = []; it.obj.traverse((m) => { const mat = (m as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined; if ((m as THREE.Mesh).isMesh && m.userData.peca && mat && 'emissive' in mat) out.push(mat); }); return out; };
   function apagarBrilho() { if (sob) for (const m of matsDe(sob)) { const b = brilhoBase.get(m); if (b) m.emissive.copy(b); } sob = null; renderer.domElement.style.cursor = 'grab'; }
   renderer.domElement.addEventListener('pointermove', (e) => {
     const b = renderer.domElement.getBoundingClientRect();
@@ -177,7 +163,11 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     for (const m of matsDe(sob)) m.emissive.copy(cor);
   }
 
+  // Clique só conta se o mouse quase não andou (arrastar para girar não seleciona peça).
+  let apertou = { x: 0, y: 0 };
+  renderer.domElement.addEventListener('pointerdown', (e) => { apertou = { x: e.clientX, y: e.clientY }; });
   renderer.domElement.addEventListener('click', (e) => {
+    if (Math.hypot(e.clientX - apertou.x, e.clientY - apertou.y) > 5) return;
     const b = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
     const hit = ray.intersectObjects(itens.map((i) => i.obj), true).find((x) => x.object.userData.peca);
@@ -190,13 +180,13 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
 
   function tamanho() {
     const w = palco.clientWidth || 700, hh = Math.round(w * 0.6);
-    renderer.setSize(w, hh); rotulos.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
+    renderer.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
   }
   new ResizeObserver(tamanho).observe(palco);
   tamanho();
   const quadro = () => {
     if (!alvo.isConnected) { renderer.dispose(); return; }
-    orbita.update(); pulsar(performance.now()); renderer.render(cena, camera); rotulos.render(cena, camera); requestAnimationFrame(quadro);
+    orbita.update(); pulsar(performance.now()); renderer.render(cena, camera); requestAnimationFrame(quadro);
   };
   requestAnimationFrame(quadro);
 }
