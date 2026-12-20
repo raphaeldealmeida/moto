@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 112.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 113.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -539,6 +539,7 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - Blender 4.2 LTS instalado em `~/opt`, e o script `ref/blender/casca.py` refaz a casca do zero;
   - crédito mínimo da casca em `CREDITOS.md` e nos metadados do arquivo.
 - [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
+- [ ] F8, lote 1 (piloto, na sessão principal): trem de força, pranchas 8, 16, 18 e 36. Roteiro em `docs/lotes/lote-01-trem-de-forca.md`. Ele cria a base das páginas de manutenção (N1) e, revisado, vira o modelo dos lotes seguintes, que podem ir para outras sessões. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
