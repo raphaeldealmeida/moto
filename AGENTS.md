@@ -9,7 +9,7 @@ Laboratório pessoal de estudo: um "gêmeo digital" da Bajaj Dominar NS200 BR. S
 - `lab/`: Vite + TypeScript + Vitest (site, modelos, páginas, 3D com Three.js).
 - `ref/`: referência em Python 3, só biblioteca padrão. O TypeScript e o Python devem concordar com margem de 1e-6, via `dados/casos/*.json` (`ref/gerar_casos.py`).
 - `dados/`: fatos (`fatos.json`), grafo de peças (`grafo.json`), catálogo (`catalogo/<sistema>.json`), fotos (`fotos.json`), manutenção.
-- `docs/`: `plano-v8.md` (cópia do plano), `contratos.md`, `margens.md`, `lotes/` (roteiros e laudos).
+- `docs/`: `plano-v8.md` (o plano do projeto; é a fonte da verdade), `contratos.md`, `margens.md`, `lotes/` (roteiros e laudos).
 - `manuais/`: PDFs da Bajaj (versionados por escolha do dono; não levantar de novo). Procure dado neles primeiro (`pdftotext`).
 - Idioma: português do Brasil, em código comentado, commits e respostas.
 
@@ -58,7 +58,7 @@ Para conferir uma página sem navegador do agente: `ref/navegador/captura.mjs` (
 1. Testes e build passam; a página foi aberta e o console está sem erros.
 2. Em `docs/pendencias.md`: troque o status para `feito` (data) e escreva em 1 a 3 linhas o que mudou e onde. Se surgirem pendências novas, acrescente com o próximo código livre.
 3. Em `docs/plano-v8.md`: tire o item da seção Pendências (ou marque o que falta) e aumente a rev. do cabeçalho.
-4. **O plano original está no Claude Docs** (doc `980ee98d-0233-45f2-8f24-6b86d32db445`). Só o Claude no app desktop edita. Se você não tem esse conector, escreva o texto para colar em `docs/lotes/plano-pendente.md` e avise o dono no fim.
+4. **O plano é `docs/plano-v8.md`** (desde 20/12/2026; o documento antigo no Claude Docs não é mais usado). Edite-o direto no passo 3, sem cópia nem texto para colar em outro lugar.
 5. Commit com mensagem em português descrevendo o resultado, e push no `main`.
 6. Não diga "validado" sem dado publicado que o modelo previu. Diga o que foi só verificação e o que ficou sem conferir.
 

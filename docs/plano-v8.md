@@ -1,6 +1,6 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 150.
-     O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
-     As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
+<!-- Plano v8, rev. 151 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+     Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
+     As duas figuras (arquitetura e roteiro de fases) ficaram só lá; aqui elas aparecem como a linha "Diagram" de cada seção. -->
 
 # Plano v8: gêmeo digital da Dominar NS200
 

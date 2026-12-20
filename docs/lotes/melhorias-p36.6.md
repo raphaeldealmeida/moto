@@ -73,7 +73,7 @@ Ideias para um harness ou modelo diferente:
 
 - ~~Refazer o modelo simples a partir do contorno da v8~~ **feito** (21/12/2026): `lab/src/pecas/lote01.ts` extruda o mesmo segmento (nova forma `prisma`) e põe as linguetas em caixa; medidas Ø 139,7 mm e 37 mm de altura total, coerentes com o GLB (teste em `lab/test/lote01.test.ts`).
 - ~~Conferir a ficha da v8 no navegador~~ **feito**: ficha e moto inteira conferidas com o Chrome sem interface (`ref/navegador/captura.mjs`); sem erros de console além do `favicon.ico` do servidor local.
-- **Plano v8** (Claude Docs): feito em 20/12/2026 (rev. 118). As rodadas 4 e 5, o método e a v9 estão na seção F8, e a cópia local `docs/plano-v8.md` foi reexportada.
+- **Plano v8** (na época, no Claude Docs): feito em 20/12/2026 (rev. 118). As rodadas 4 e 5, o método e a v9 estão na seção F8, e a cópia local `docs/plano-v8.md` foi reexportada.
 
 ## Conferir o site sem as ferramentas de navegador
 
