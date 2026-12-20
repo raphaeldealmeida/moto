@@ -1,0 +1,16 @@
+import { describe, it, expect } from 'vitest';
+import { problemasDaManutencao, manutencoes, type Manutencao } from '../src/manutencao';
+
+describe('manutenção (N1)', () => {
+  it('cumpre o contrato', () => {
+    expect(Object.keys(manutencoes)).toContain('trem_forca');
+    expect(problemasDaManutencao()).toEqual([]);
+  });
+  it('acusa número sem fonte e unidade fora do SI', () => {
+    const ruim: Manutencao = { sistema: 'sis.transmissao', nome: 'x', pecas: [], quando: [], como: [], sintomas: [], fisica: [],
+      valores: [{ nome: 'folga', texto: '2 mm', valor: 2, unidade: 'mm' }] };
+    const p = problemasDaManutencao({ ruim });
+    expect(p.some((x) => x.includes('SI'))).toBe(true);
+    expect(p.some((x) => x.includes('fonte'))).toBe(true);
+  });
+});

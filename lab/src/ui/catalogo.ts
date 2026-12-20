@@ -3,6 +3,7 @@ import { catalogo, ficha, NIVEIS, type Ficha } from '../catalogo';
 import { COTAS_LOTE01 } from '../pecas/lote01';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
+import { manutencoes } from '../manutencao';
 
 const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -63,6 +64,8 @@ function montarFicha(alvo: HTMLElement, id: string) {
 
   sec('Onde comprar', f.compra.length ? `<ul>${f.compra.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a> · ${esc(c.loja)} (${c.pais}) · visto em ${c.data}${c.verificado ? '' : ' · <em>não verificado</em>'}</li>`).join('')}</ul>` : '<p class="peq">Nenhuma loja registrada ainda.</p>');
 
+  const man = Object.entries(manutencoes).filter(([, m]) => m.pecas.includes(f.id));
+  if (man.length) sec('Manutenção', `<ul>${man.map(([a, m]) => `<li><a href="#MAN/${a}">${esc(m.nome)}</a></li>`).join('')}</ul>`);
   if (f.trocaObrigatoria !== null) sec('Troca obrigatória ao desmontar', `<p>${f.trocaObrigatoria ? 'Sim' : 'Não'}</p>`);
   if (f.pendencias.length) sec('Pendências', `<ul>${f.pendencias.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`);
 }

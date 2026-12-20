@@ -1,0 +1,60 @@
+{
+ "sistema": "sis.transmissao",
+ "nome": "Trem de força: embreagem, corrente, coroa e pinhão",
+ "pecas": ["embreagem.discos", "p18.7", "p18.10", "p18.5", "trans.corrente", "trans.coroa", "trans.pinhao", "p36.6", "roda.t.eixo"],
+ "valores": [
+  {"nome": "Folga da alavanca da embreagem", "valor": 0.0025, "faixa": [0.002, 0.003], "unidade": "m", "texto": "2–3 mm",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 36, verificações diárias (resumo em manuais/NS200-manual-consolidado.md §5.2)"}, "variante": "Dominar NS200 BR 2026"},
+  {"nome": "Mola da embreagem, comprimento livre", "fato": "embreagem.mola_livre", "limiteFato": "embreagem.mola_livre_limite", "texto": "44,6 mm; limite 43,6 mm (trocar as 4 se alguma passar do limite)"},
+  {"nome": "Disco de fricção, espessura", "fato": "embreagem.disco_friccao", "limiteFato": "embreagem.disco_friccao_limite", "texto": "2,92–3,08 mm; limite 2,72 mm"},
+  {"nome": "Disco de aço, espessura", "fato": "embreagem.disco_aco", "limiteFato": "embreagem.disco_aco_limite", "texto": "1,52–1,68 mm; limite 1,47 mm"},
+  {"nome": "Porca do cubo da embreagem, torque", "valor": 69.5, "faixa": [69, 70], "unidade": "N·m", "texto": "7,0–7,1 kgf·m (69–70 N·m); a porca tem trava pré-aplicada e é de troca obrigatória (prancha 18, item 13)",
+   "fonte": {"documento": "manuais/NS200-manual-consolidado.md", "local": "§7.1, torques mais usados (dados de oficina da versão FI)"}, "variante": "Pulsar NS200 FI ABS"},
+  {"nome": "Folga da corrente", "fato": "corrente.folga", "texto": "15–25 mm no meio do trecho de baixo, moto no cavalete; o manual BR também diz 20–25 mm na p. 36"},
+  {"nome": "Comprimento de 20 elos (desgaste da corrente)", "fato": "corrente.comprimento_20_elos", "limiteFato": "corrente.limite_20_elos", "texto": "317,5 mm; limite 323,2 mm (trocar corrente, coroa e pinhão juntos)"},
+  {"nome": "Porca do eixo traseiro, torque", "valor": 98.1, "faixa": [98.1, 98.1], "unidade": "N·m", "texto": "10 kgf·m (98,1 N·m); o manual de serviço da carburada (Kawasaki) dá 108 N·m e manda trocar a porca",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 57, vela e corrente (resumo em manuais/NS200-manual-consolidado.md §15)"}, "variante": "Dominar NS200 BR 2026"}
+ ],
+ "quando": [
+  {"operacao": "Lubrificar a corrente (spray para corrente com O-ring)", "intervalo": 500000, "texto": "a cada 500 km, pelo dono",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 58 e tabela de manutenção p. 66–72, item 11"}, "variante": "Dominar NS200 BR 2026"},
+  {"operacao": "Limpar a corrente (óleo SAE 90 ou limpador recomendado)", "intervalo": 2750000, "texto": "a cada 2.500–3.000 km",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 67, tabela de manutenção, item 11"}, "variante": "Dominar NS200 BR 2026"},
+  {"operacao": "Corrente: limpar, lubrificar e ajustar a folga", "intervalo": 5000000, "texto": "em todas as revisões (1.000 km e depois a cada 5.000 km)",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 66–72, tabela de manutenção, item 11 (CL, L, A em todas as revisões)"}, "variante": "Dominar NS200 BR 2026"},
+  {"operacao": "Fixadores da coroa: verificar e apertar", "intervalo": 10000000, "texto": "na 1ª revisão (1.000 km) e na 3ª, 5ª e 7ª (10.000, 20.000 e 30.000 km)",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 66–72, tabela de manutenção, item 39"}, "variante": "Dominar NS200 BR 2026"},
+  {"operacao": "Folga da alavanca da embreagem", "intervalo": 0, "texto": "verificação diária, antes de rodar",
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 36, verificações diárias"}, "variante": "Dominar NS200 BR 2026"}
+ ],
+ "como": [
+  {"titulo": "Ajustar a folga do cabo da embreagem",
+   "passos": ["Soltar a contraporca do regulador na manete.", "Girar o regulador até a manete ter 2–3 mm de folga.", "Apertar a contraporca. Se o regulador da manete não bastar, usar o da ponta de baixo do cabo, no motor (com o motor frio).", "Ligar o motor e conferir que a embreagem não patina e que desacopla por completo. Folga demais impede desacoplar: a capa do cabo tem de estar bem assentada em cima."],
+   "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "cap. 2, Periodic Maintenance, \"Clutch Cable Adjustment\" (p. 2-24; p. 44 do PDF)"}, "variante": "Pulsar/Rouser 200 NS carburada (Kawasaki 2013/14); o mecanismo da manete é o mesmo"},
+  {"titulo": "Ajustar a folga da corrente e alinhar a roda",
+   "passos": ["Moto no cavalete. Medir a folga no meio do trecho de baixo, no ponto mais esticado (girar a roda e medir em vários pontos).", "Soltar a porca do eixo traseiro.", "Girar os dois esticadores por igual até a folga ficar em 15–25 mm, com a marca de cada esticador na mesma posição dos dois lados.", "Apertar a porca do eixo com 98,1 N·m (manual BR).", "Girar a roda, medir de novo no ponto mais esticado e reajustar se preciso."],
+   "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "cap. 2, \"Drive Chain Slack Adjustment\" e \"Wheel Alignment Inspection\" (p. 2-30; p. 50 do PDF); folga e torque do manual BR p. 57"}, "variante": "procedimento da carburada; valores da Dominar NS200 BR 2026"},
+  {"titulo": "Medir o desgaste da corrente",
+   "passos": ["Esticar a corrente (o manual da carburada pendura um peso de 10 kg nela).", "Medir 20 elos no trecho reto, de centro de pino a centro de pino, em vários pontos (o desgaste é desigual).", "Passou do limite (323,2 mm): trocar corrente, coroa e pinhão juntos. A corrente original é sem emenda (108 elos, série 520): não cortar."],
+   "fonte": {"documento": "manuais/Training Notes pulsar ns200.pdf", "local": "Periodic Service SOP, Drive Chain Slackness (padrão 317,5 e limite 323,2 mm em 20 elos); passos de manuais/bajaj_pulsar_200_nsServiceManual.pdf, \"Drive Chain Wear Inspection\" (p. 2-30)"}, "variante": "Pulsar NS200 FI ABS (valores); carburada (passos)"},
+  {"titulo": "Lubrificar a corrente",
+   "passos": ["No cavalete, limpar a corrente com pano sem fiapos.", "Agitar o spray até ouvir a esfera.", "Aplicar a 5–10 cm, atrás da coroa, no meio da corrente, girando a roda para trás."],
+   "fonte": {"documento": "manuais/manual-dominar-ns200.pdf", "local": "p. 58"}, "variante": "Dominar NS200 BR 2026"}
+ ],
+ "sintomas": [
+  {"sintoma": "Embreagem patina (o giro sobe e a moto não acompanha), sobretudo em marcha alta com acelerador todo aberto",
+   "causas": ["folga do cabo pequena demais: a embreagem fica meio acionada", "discos de fricção ou de aço gastos, ou molas cansadas: a pressão no pacote cai (ver o que a física diz)"],
+   "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "\"Clutch Cable Adjustment\" (conferir que não patina); limites de serviço da embreagem em manuais/Training Notes pulsar ns200.pdf"}},
+  {"sintoma": "Embreagem não desacopla (a moto anda com a manete puxada; marcha entra com tranco)",
+   "causas": ["folga do cabo grande demais", "capa do cabo fora do encaixe em cima"],
+   "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "\"Clutch Cable Adjustment\", aviso sobre folga demais"}},
+  {"sintoma": "Corrente bate, faz barulho ou pula",
+   "causas": ["folga fora da faixa", "corrente esticada além do limite de 20 elos", "roda desalinhada (marcas dos esticadores diferentes): desgaste anormal"],
+   "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "\"Drive Chain Slack Adjustment\", \"Wheel Alignment Inspection\" e \"Drive Chain Wear Inspection\""}}
+ ],
+ "fisica": [
+  {"experimento": "E013", "texto": "Com discos e molas no limite de desgaste, a embreagem segura só 58 % do torque de quando nova (perde 42 %). 70 % dessa perda vem do pacote de discos mais fino, e 30 % das molas mais curtas. Nova, ela tem margem de só 2 % sobre o torque máximo do motor; no limite, patina com acelerador todo aberto."},
+  {"experimento": "E015", "texto": "Quando a corrente chega ao limite de desgaste, ela fica 18 mm mais comprida em 108 elos, e o esticador recua cerca de 15,5 mm para manter a mesma folga. A folga do manual (15–25 mm) foi conferida contra o curso da suspensão."},
+  {"experimento": "E004", "texto": "Cadeia de torque do pistão ao pneu: a primária multiplica o torque do motor por 3,27 antes da embreagem; é esse torque que a embreagem precisa segurar."}
+ ]
+}
