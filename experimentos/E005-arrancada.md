@@ -54,3 +54,7 @@ Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [
 **Fora do modelo:** embreagem patinando com energia do volante, piloto se mexendo, pneu com escorregamento (aqui a tração é um teto), vento.
 
 </details>
+
+## Atualização (Monte Carlo pela fonte, F6)
+
+As suposições agora são sorteadas como uniformes, sem moda no valor de base; a literatura vira normal. Na moto do teste, o intervalo de 90 % do 0 a 100 foi de 10,48–13,13 s para **10,12–14,00 s**, com mediana de 11,96 s. O 9,83 s publicado continua abaixo do percentil 5: alargar a incerteza honesta não basta para explicar o teste mais rápido. A faixa RSS, que decide a validação, não mudou (9,57 a 13,67 s, passa).

@@ -1,7 +1,7 @@
 // Sensibilidade um fator por vez e a regra de validação (docs/margens.md).
 import { describe, expect, it } from 'vitest';
 import { experimentos, fato } from '../src/fatos';
-import { SAIDAS, SEMENTE, fatosVariaveis, gerador, monteCarlo, sortear, tornado, triangular } from '../src/sensibilidade';
+import { SAIDAS, SEMENTE, distribuicaoDe, fatosVariaveis, gerador, monteCarlo, normalDuasMetades, phi, phiInv, sortear, tornado, triangular } from '../src/sensibilidade';
 
 describe('sensibilidade', () => {
   it('todo experimento ativo tem uma saída principal', () => {
@@ -78,6 +78,30 @@ describe('Monte Carlo', () => {
       expect(m.p5).toBeLessThan(m.p50);
       expect(m.p50).toBeLessThan(m.p95);
     }
+  });
+
+  it('distribuições pela fonte: suposição uniforme, literatura normal, documento triangular', () => {
+    expect(distribuicaoDe('piloto.massa')).toBe('uniforme');
+    expect(distribuicaoDe('pneu.mu_pico_seco')).toBe('normal');
+    expect(distribuicaoDe('moto.entre_eixos')).toBe('triangular');
+    const rnd = gerador(3);
+    const v = Array.from({ length: 40000 }, () => normalDuasMetades(rnd(), 0.9, 1.0, 1.25));
+    expect(Math.min(...v)).toBeGreaterThanOrEqual(0.9);
+    expect(Math.max(...v)).toBeLessThanOrEqual(1.25);
+    // chance abaixo da moda = σb / (σb + σc) = 0,05 / 0,175
+    expect(v.filter((x) => x < 1.0).length / v.length).toBeCloseTo(0.05 / 0.175, 2);
+    expect(phiInv(phi(1.3))).toBeCloseTo(1.3, 6);
+  });
+
+  it('pela fonte, os intervalos alargam em relação à triangular (registro de 20/12/2026)', () => {
+    for (const id of ['E001', 'E003', 'E004', 'E009']) {
+      const a = monteCarlo(id, 2000, SEMENTE, 'triangular'), b = monteCarlo(id);
+      expect(b.p95 - b.p5).toBeGreaterThan(a.p95 - a.p5);
+    }
+    // E003 segue com o publicado dentro do intervalo de 90 %.
+    const e3 = monteCarlo('E003');
+    expect(fato('teste.frenagem_80_0').valor).toBeGreaterThan(e3.p5);
+    expect(fato('teste.frenagem_80_0').valor).toBeLessThan(e3.p95);
   });
 
   it('E005: mesmo passando pela regra, o 0 a 100 publicado fica abaixo do percentil 5 do Monte Carlo', () => {

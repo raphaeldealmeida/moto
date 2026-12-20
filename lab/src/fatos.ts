@@ -8,6 +8,7 @@ export type Status = 'oficial' | 'calculado' | 'estimado';
 export type Confianca = 'alta' | 'media' | 'baixa';
 export type Metodo = 'documento' | 'norma' | 'calculo' | 'foto-calibrada' | 'literatura' | 'suposicao';
 export type Uso = 'calibracao' | 'validacao';
+export type Distribuicao = 'triangular' | 'normal' | 'uniforme';
 
 export interface Fato {
   id: string;
@@ -25,6 +26,8 @@ export interface Fato {
   /** Curvas: pontos [x, y], com y na unidade do fato e x em unidadeX (SI). */
   pontos?: [number, number][];
   unidadeX?: string;
+  /** Forma da distribuição no Monte Carlo, quando não segue a regra pelo método (docs/margens.md). */
+  distribuicao?: Distribuicao;
 }
 
 export interface Experimento {
@@ -87,6 +90,7 @@ export function problemasDoParametro(f: Fato): string[] {
   if (!f.fonte || !f.fonte.local) e('sem fonte (local ou justificativa)');
   else if (f.status !== 'estimado' && !f.fonte.documento) e('fato oficial ou calculado sem documento de origem');
   if (!f.variante) e('sem variante');
+  if (f.distribuicao && !['triangular', 'normal', 'uniforme'].includes(f.distribuicao)) e(`distribuição inválida: ${f.distribuicao}`);
   if (f.pontos) {
     if (f.pontos.length < 2) e('curva com menos de 2 pontos');
     for (let i = 1; i < f.pontos.length; i++) if (!(f.pontos[i][0] > f.pontos[i - 1][0])) e('curva com x fora de ordem');

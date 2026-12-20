@@ -1,7 +1,7 @@
 // Página de sensibilidade: um tornado por experimento, a faixa do modelo, o veredito da validação
 // (regra de docs/margens.md) e a lista de fatos que mais vale pesquisar, juntando todos os experimentos.
 import { experimentos, fato } from '../fatos';
-import { SAIDAS, SEMENTE, barra, fatosVariaveis, gerador, montarTornado, nAmostras, resumirMc, sortear, type Barra, type MonteCarlo, type Tornado } from '../sensibilidade';
+import { SAIDAS, SEMENTE, barra, distribuicaoDe, fatosVariaveis, gerador, montarTornado, nAmostras, resumirMc, sortear, type Barra, type MonteCarlo, type Tornado } from '../sensibilidade';
 import { h, num } from './comum';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -171,7 +171,9 @@ export function montarSensibilidade(el: HTMLElement) {
     const s = SAIDAS[id], t = prontos.get(id)!, alvo = caixas.get(id)!.querySelector('.mc') as HTMLElement;
     const v = t.validacao;
     const dentro = v ? v.valor >= m.p5 && v.valor <= m.p95 : null;
-    alvo.innerHTML = `<h4>Monte Carlo · ${m.valores.length} sorteios</h4><p>Intervalo de 90 %: <strong>${num(m.p5, s.casas)} a ${num(m.p95, s.casas)} ${s.unidade}</strong> · mediana ${num(m.p50, s.casas)} (base ${num(t.base, s.casas)}) · faixa RSS ${num(t.faixaRss[0], s.casas)} a ${num(t.faixaRss[1], s.casas)}${m.invalidos ? ` · ${m.invalidos} sorteios sem resultado` : ''}</p>`
+    const conta = { uniforme: 0, normal: 0, triangular: 0 };
+    for (const f of fatosVariaveis(id)) conta[distribuicaoDe(f)]++;
+    alvo.innerHTML = `<h4>Monte Carlo · ${m.valores.length} sorteios</h4><p class="peq">Distribuições pela fonte: ${conta.uniforme} uniformes (suposições), ${conta.normal} normais (literatura e foto), ${conta.triangular} triangulares (documento e cálculo).</p><p>Intervalo de 90 %: <strong>${num(m.p5, s.casas)} a ${num(m.p95, s.casas)} ${s.unidade}</strong> · mediana ${num(m.p50, s.casas)} (base ${num(t.base, s.casas)}) · faixa RSS ${num(t.faixaRss[0], s.casas)} a ${num(t.faixaRss[1], s.casas)}${m.invalidos ? ` · ${m.invalidos} sorteios sem resultado` : ''}</p>`
       + (v ? `<p class="${dentro ? 'ok' : 'erro'}">O valor publicado (${num(v.valor, s.casas)}) fica ${dentro ? 'dentro' : 'fora'} do intervalo de 90 %${dentro ? '' : `, ${v.valor < m.p5 ? 'abaixo do percentil 5' : 'acima do percentil 95'}`}. Só comparação: o veredito é o da faixa RSS.</p>` : '');
     desenharHistograma(alvo, m, t, s.casas, s.unidade);
   }

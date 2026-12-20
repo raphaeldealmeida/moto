@@ -2,7 +2,7 @@
 // Para cada experimento, uma saída principal. Cada fato usado anda até a ponta de baixo e a de cima da sua faixa,
 // um de cada vez, com os outros na base. A faixa do modelo combina os desvios pela raiz da soma dos quadrados
 // (erros independentes) e, para comparação, pela soma direta (pior caso).
-import { experimentos, fato } from './fatos';
+import { experimentos, fato, type Distribuicao } from './fatos';
 import { carga } from './modelos/carga';
 import { cadeiaFreio, distanciaParada, limitesFrenagem } from './modelos/freio';
 import { cadeiaTorque, interpolar } from './modelos/trem';
@@ -157,11 +157,58 @@ const inteiro = (id: string) => {
   return Number.isInteger(f.valor) && Number.isInteger(f.faixa[0]) && Number.isInteger(f.faixa[1]) && f.unidade === '1';
 };
 
-export function sortear(exp: string, rnd: () => number): Subst {
+/** Função de distribuição da normal padrão (erf de Abramowitz e Stegun 7.1.26, erro < 1,5e-7). */
+export function phi(z: number): number {
+  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x);
+  const erf = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+  return z >= 0 ? 0.5 * (1 + erf) : 0.5 * (1 - erf);
+}
+
+/** Inversa da normal padrão (Acklam, erro relativo ~1e-9). */
+export function phiInv(p: number): number {
+  const a = [-39.69683028665376, 220.9460984245205, -275.9285104469687, 138.357751867269, -30.66479806614716, 2.506628277459239];
+  const b = [-54.47609879822406, 161.5858368580409, -155.6989798598866, 66.80131188771972, -13.28068155288572];
+  const c = [-0.007784894002430293, -0.3223964580411365, -2.400758277161838, -2.549732539343734, 4.374664141464968, 2.938163982698783];
+  const d = [0.007784695709041462, 0.3224671290700398, 2.445134137142996, 3.754408661907416];
+  const pl = 0.02425;
+  if (p < pl) { const q = Math.sqrt(-2 * Math.log(p)); return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+  if (p > 1 - pl) return -phiInv(1 - p);
+  const q = p - 0.5, r = q * q;
+  return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+}
+
+/**
+ * Normal em duas metades com moda no valor de base: cada ponta da faixa a 2σ do seu lado, cortada nas pontas.
+ * O corte tira a mesma fração das duas metades, então a chance de cair abaixo da moda é σb/(σb + σc).
+ */
+export function normalDuasMetades(u: number, min: number, moda: number, max: number): number {
+  const sb = (moda - min) / 2, sc = (max - moda) / 2;
+  if (sb + sc <= 0) return moda;
+  const p = sb / (sb + sc), lo = phi(-2), hi = phi(2);
+  if (u < p) return moda + sb * phiInv(lo + (u / p) * (0.5 - lo));
+  return moda + sc * phiInv(0.5 + ((u - p) / (1 - p)) * (hi - 0.5));
+}
+
+export type ModoMc = 'fonte' | 'triangular';
+
+/** Distribuição de um fato pela regra (docs/margens.md): campo explícito, senão o método. */
+export function distribuicaoDe(id: string): Distribuicao {
+  const f = fato(id);
+  if (f.distribuicao) return f.distribuicao;
+  if (f.metodo === 'suposicao') return 'uniforme';
+  if (f.metodo === 'literatura' || f.metodo === 'foto-calibrada') return 'normal';
+  return 'triangular';
+}
+
+export function sortear(exp: string, rnd: () => number, modo: ModoMc = 'fonte'): Subst {
   const s: Subst = {};
   for (const id of fatosVariaveis(exp)) {
     const f = fato(id);
-    const v = triangular(rnd(), f.faixa[0], f.valor, f.faixa[1]);
+    const [min, max] = f.faixa, u = rnd();
+    const d = modo === 'triangular' ? 'triangular' : distribuicaoDe(id);
+    let v: number;
+    if (d === 'uniforme') v = inteiro(id) ? Math.min(max, Math.floor(min + u * (max - min + 1))) : min + u * (max - min);
+    else v = d === 'normal' ? normalDuasMetades(u, min, f.valor, max) : triangular(u, min, f.valor, max);
     s[id] = inteiro(id) ? Math.round(v) : v;
   }
   return s;
@@ -187,9 +234,9 @@ export function resumirMc(exp: string, valores: number[]): MonteCarlo {
 }
 
 /** Monte Carlo inteiro de uma vez (testes e experimentos rápidos). A página calcula aos poucos com sortear(). */
-export function monteCarlo(exp: string, n = nAmostras(exp), semente = SEMENTE): MonteCarlo {
+export function monteCarlo(exp: string, n = nAmostras(exp), semente = SEMENTE, modo: ModoMc = 'fonte'): MonteCarlo {
   const rnd = gerador(semente);
   const vals: number[] = [];
-  for (let i = 0; i < n; i++) vals.push(SAIDAS[exp].f(sortear(exp, rnd)));
+  for (let i = 0; i < n; i++) vals.push(SAIDAS[exp].f(sortear(exp, rnd, modo)));
   return resumirMc(exp, vals);
 }
