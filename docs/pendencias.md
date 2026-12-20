@@ -18,7 +18,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta |
 | P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
 | P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
-| P10.2 | 3D explodido: arrefecimento | 3D | aberta |
+| P10.2 | 3D explodido: arrefecimento | 3D | feito (2026-12-20) |
 | P10.3 | 3D explodido: lubrificação | 3D | aberta |
 | P10.4 | 3D explodido: elétrica | 3D | aberta |
 | P10.5 | 3D explodido: injeção | 3D | aberta |
@@ -36,6 +36,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | aberta |
 | P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
 | P22 | Freio traseiro: conferir o arranjo tirado da figura do Anexo C e achar os códigos da versão ABS | dado | aberta |
+| P23 | Arrefecimento: cotas do radiador e da ventoinha, posição do reservatório e códigos da versão FI | dado | aberta |
 
 ---
 
@@ -64,6 +65,8 @@ Experimento ligado: E016. Peças: disco de 230 mm, pinça, cilindro mestre e ped
 ### P10.2 Arrefecimento
 Experimento: E017. Peças: radiador, ventoinha, termostato (prancha 15). Temperaturas já estão nos fatos (ventoinha liga a 98 °C e desliga a 92 °C; termostato abre a 86 a 90 °C).
 
+**Feito (2026-12-20).** 13 peças L1 em `lab/src/pecas/arrefecimento.ts` (radiador, tampa de pressão, ventoinha, termostato e a tampa dele, sensor de temperatura, mangueiras quente, fria e da derivação, tubo em T, bomba d'água, reservatório e a mangueira dele), sistema `sis.arrefecimento` no grafo com 18 conexões e os procedimentos do radiador (4-11) e do termostato (4-15), fichas em `dados/catalogo/arrefecimento.json` com as pranchas 3, 13 e 15, e página `#F5-ARREF`, que anima o circuito pela simulação da E017 (válvula do termostato, ventoinha, derivação × radiador). Peças também em `#MOTO`. Arranjo pelo fluxograma do líquido do manual de serviço (p. 4-4); 12 fatos novos (5 de documento: pressão da tampa, curso e abertura total do termostato, volume do reservatório, diâmetro das mangueiras; 7 suposições de tamanho e posição). Perguntas do 3D no caderno da E017. P23 aberta.
+
 ### P10.3 Lubrificação
 Experimento: E018. Peças: bomba e filtro de óleo (pranchas 11 e 12).
 
@@ -75,7 +78,7 @@ Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo d
 
 ---
 
-## P01 a P08, P15 a P19, P21, P22: pendências de dado
+## P01 a P08, P15 a P19, P21 a P23: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -94,6 +97,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P19** E008 e E009: cáster e trail da versão com garfo invertido (o manual do proprietário indiano de 2026 não traz).
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
 - **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
+- **P23** Arrefecimento (surgiu na P10.2): o tamanho do núcleo do radiador (260 × 180 × 22 mm), a hélice da ventoinha (170 mm) e a posição do radiador e do reservatório são suposições (`arrefecimento.radiador_*`, `arrefecimento.ventoinha_diametro`); nenhum manual dá cota e a busca pelo código JL601200 não achou anúncio com medidas. Procure anúncio do radiador ou da ventoinha com medidas ou escala (P15) e uma foto do lado direito com o radiador sem a carenagem. Confira também os códigos: na leitura das pranchas, o termostato (prancha 3, JL601237) e a ventoinha (prancha 15, JG601237) quase coincidem, e a versão FI pode ter outros (catálogo local é da carburada).
 
 ---
 

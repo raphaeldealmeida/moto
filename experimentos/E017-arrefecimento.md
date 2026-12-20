@@ -21,6 +21,17 @@ Página: aba **E017**. Modelo: [`ref/modelos/arrefecimento.py`](../ref/modelos/a
 
 **Próxima pergunta (sua):** ___
 
+### Perguntas do 3D (página **F5 · Arrefecimento no lugar**, `#F5-ARREF`)
+
+Responda antes de abrir a página. Ela mostra o circuito da E017 nas peças: a válvula do termostato abre com a temperatura, a ventoinha gira quando a ECU a liga, e as bolinhas mostram por onde o líquido passa.
+
+4. **Com o motor frio o termostato está fechado. Por onde o líquido circula, e por que isso faz o motor aquecer mais rápido?**
+   - Previsão: ___
+5. **A ventoinha fica atrás do radiador. Ela empurra ou puxa o ar pelo núcleo? Por que ela quase não faz falta com a moto andando?**
+   - Previsão: ___
+6. **Por que não se abre a tampa do radiador com o motor quente, e para onde vai o líquido que dilata?**
+   - Previsão: ___
+
 ## Resultado (base)
 
 - **Sem ventoinha, o motor equilibra em 89,8 °C**, logo acima da abertura do termostato. Ele chega lá em ~12 minutos, e a ventoinha **não liga** na base.
@@ -43,5 +54,8 @@ Página: aba **E017**. Modelo: [`ref/modelos/arrefecimento.py`](../ref/modelos/a
 1. **Fica no limite.** Na base não liga; em ~30 % dos cenários plausíveis, liga.
 2. **Dá conta com folga.** A ventoinha multiplica a troca do radiador por ~6, e a temperatura só oscila entre 92 e 98 °C.
 3. **O calor de marcha lenta**, quanto combustível o motor queima parado, junto com o radiador sem vento. A temperatura de equilíbrio é o calor dividido pela troca.
+4. **Só pelo motor, pela derivação (by-pass):** cabeçote → derivação → tubo em T → bomba → camisa do cilindro → cabeçote. O radiador fica parado e não tira calor; o pouco líquido que circula (cerca de 1 L no total, menos o que está parado no radiador) e o metal esquentam juntos. Na página, as bolinhas só correm na derivação até ~86 °C.
+5. **Puxa.** Ela fica entre o núcleo e o motor e suga o ar pela frente do radiador. Andando, o vento da frente já passa pelo núcleo com muito mais vazão do que a ventoinha dá; por isso a E017 olha o caso parado.
+6. **Porque o sistema está pressurizado** (a tampa segura até 137 kPa, manual de serviço p. 4-5), e o líquido acima de 100 °C ferveria de uma vez ao perder a pressão. O que dilata passa pela válvula da tampa e vai pela mangueira até o reservatório de expansão (220 a 230 ml); quando esfria, volta. Por isso se completa pelo reservatório, com o motor frio.
 
 </details>

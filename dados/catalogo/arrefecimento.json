@@ -1,0 +1,667 @@
+{
+ "sistema": "sis.arrefecimento",
+ "pecas": [
+  {
+   "id": "arref.radiador",
+   "nome": "Radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Troca de calor: o líquido quente desce pelos tubos do núcleo e passa o calor às aletas, que o passam ao ar. Parado, sem vento, troca pouco (E017).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601200",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 15"
+     }
+    },
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 32 (só o núcleo)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 15,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cotas: núcleo de 260 × 180 × 22 mm (arrefecimento.radiador_largura, _altura, _espessura: suposições com faixa, sem cota publicada); posição e inclinação (arrefecimento.radiador_x, _z, _inclinacao) suposições tiradas do arranjo do fluxograma do manual de serviço (p. 4-4); bicos com o diâmetro das braçadeiras da prancha 15 (19 a 19,8 mm); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "tamanho do núcleo sem cota publicada (P15: procurar anúncio com medidas)",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.tampa",
+   "nome": "Tampa de pressão do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Mantém o sistema pressurizado (o líquido ferve mais tarde) e alivia acima de 137 kPa, mandando o excesso para o reservatório. Não se abre quente.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG601235",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 17 (metálica)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 17,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: tampa de 40 mm desenhada no gargalo do tanque direito; a pressão de alívio (137 kPa, arrefecimento.tampa_pressao) é do manual de serviço p. 4-5; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.ventoinha",
+   "nome": "Ventoinha do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Puxa ar pelo núcleo quando a moto está parada ou devagar. Liga a 98 °C e desliga a 92 °C (comando da ECU pelo relé).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG601237",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 16,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cotas: hélice de 170 mm (arrefecimento.ventoinha_diametro, suposição); 5 pás desenhadas (o manual não conta as pás); atrás do núcleo, como no fluxograma (p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "diâmetro da hélice sem cota publicada",
+    "corrente do motor da ventoinha sem cota (eletrica.ventoinha é suposição)",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.termostato",
+   "nome": "Termostato",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Válvula de cera: fechada com o motor frio (o líquido só circula pela derivação e o motor aquece rápido); começa a abrir a 86–90 °C e abre 6 mm a 96 °C, liberando o caminho pelo radiador.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601237",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": 12,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota de corpo (Ø 34 mm desenhado); curso da válvula de 6 mm (arrefecimento.termostato_curso, manual p. 4-5), animado pela temperatura da E017; posição no alto e à frente do cabeçote (prancha 3, fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "código igual ao da ventoinha na leitura das pranchas (JL601237 × JG601237): conferir no catálogo da BR",
+    "vedação JL601225 (prancha 3, item 12A) não desenhada",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.tampa_termostato",
+   "nome": "Tampa do termostato",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fecha o termostato no alto do cabeçote e leva o líquido quente ao bico da mangueira do radiador.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL511029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": 11,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: tampa de 44 mm com bico do diâmetro da mangueira (arrefecimento.mangueira_diametro, prancha 15); parafusos de 9,8 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.sensor_temperatura",
+   "nome": "Sensor de temperatura do líquido",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Termistor no cabeçote: a ECU lê a temperatura do líquido, liga a ventoinha a 98 °C e pisca o alerta no painel a 115 °C.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG351400",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": 13,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: corpo de 16 a 22 mm desenhado na frente do cabeçote, lado esquerdo (posição sem fonte); torque de 13 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "posição exata no cabeçote sem fonte",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.mangueira_termostato_radiador",
+   "nome": "Mangueira do termostato ao radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Leva o líquido quente da saída do termostato à entrada do radiador, em cima.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 6,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro, braçadeiras da prancha 15); traçado sem cota, do bico do termostato à entrada de cima do radiador; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.mangueira_radiador_t",
+   "nome": "Mangueira do radiador ao tubo em T",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Leva o líquido frio da saída do radiador, embaixo, ao tubo em T.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 9,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro); traçado sem cota, da saída de baixo do radiador ao T; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.tubo_t",
+   "nome": "Tubo em T (até a bomba)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Junta o retorno do radiador e o da derivação e leva os dois à entrada da bomba.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601228",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 12,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cota: Ø 16,6 mm desenhado (85 % da mangueira, sem cota); traçado sem cota até a entrada da bomba; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "anel O LJA00005 (prancha 15, item 13) não desenhado",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.mangueira_derivacao",
+   "nome": "Mangueira da derivação (by-pass)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Liga o cabeçote, antes da válvula do termostato, ao T: com o termostato fechado, o líquido circula só pelo motor, sem passar no radiador.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601219",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 10,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: Ø 11,7 mm desenhado; traçado sem cota, do cabeçote ao ramo de cima do T (o fluxograma p. 4-4 mostra o líquido quente descendo para a bomba); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "ponta de cima da derivação: a prancha 15 só diz \"to pump\"; ligação no cabeçote tirada do fluxograma",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.bomba",
+   "nome": "Bomba d'água (rotor e tampa)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Rotor centrífugo no eixo do balanceador, do lado direito do motor: puxa o líquido do T e o empurra pela camisa do cilindro até o cabeçote.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 12 (tampa)"
+     }
+    },
+    {
+     "codigo": "JG601013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 11 (rotor)"
+     }
+    },
+    {
+     "codigo": "JG601012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 13 (anel O da tampa)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "11 e 12",
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: tampa de Ø 80 mm e rotor de Ø 60 mm com 6 janelas desenhados no lado direito, à frente e abaixo do virabrequim (eixo do balanceador, prancha 13; fotos do manual p. 4-9); parafusos da tampa 11 N·m; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "posição do eixo do balanceador sem cota",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.reservatorio",
+   "nome": "Reservatório de expansão",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Recebe o líquido que dilata quando aquece (pela tampa de pressão) e o devolve ao radiador quando esfria. O nível se lê aqui, com o motor frio.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601235",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 21,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Cotas: caixa de 90 × 35 × 120 mm (0,38 L) que cabe os 220 a 230 ml do manual (arrefecimento.volume_reservatorio); posição sem cota, à direita do radiador, perto da tampa (fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "forma e posição exatas sem cota",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "arref.mangueira_reservatorio",
+   "nome": "Mangueira do gargalo ao reservatório",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Liga o gargalo do radiador, abaixo da tampa, ao reservatório: vai e volta o líquido da dilatação.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL601214",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": 25,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
+    "nota": "Sem cota: Ø 6 mm desenhado, do gargalo ao reservatório; o resto da forma é L1 (caixas e cilindros), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "mangueira de ladrão do reservatório (JL601227, item 24) não desenhada",
+    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   ]
+  }
+ ]
+}

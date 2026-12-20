@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), e o freio traseiro com ABS (P10.1). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) e o arrefecimento (P10.2). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -93,6 +93,14 @@
         "E016"
       ],
       "pagina": "F5-FREIOT"
+    },
+    {
+      "id": "sis.arrefecimento",
+      "nome": "Arrefecimento a líquido",
+      "experimentos": [
+        "E017"
+      ],
+      "pagina": "F5-ARREF"
     }
   ],
   "pecas": [
@@ -727,6 +735,158 @@
       "nivel": "L1",
       "fatos": [],
       "funcao": "Gera um pulso a cada dente da roda fônica; a ECU do ABS calcula a velocidade da roda traseira."
+    },
+    {
+      "id": "arref.radiador",
+      "nome": "Radiador",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.radiador_largura",
+        "arrefecimento.radiador_altura",
+        "arrefecimento.radiador_espessura",
+        "arrefecimento.radiador_x",
+        "arrefecimento.radiador_z",
+        "arrefecimento.radiador_inclinacao",
+        "arrefecimento.ua_radiador_parado",
+        "arrefecimento.ua_ventoinha"
+      ],
+      "funcao": "Troca de calor: o líquido quente desce pelos tubos do núcleo e passa o calor às aletas, que o passam ao ar. Parado, sem vento, troca pouco (E017).",
+      "codigo": "JL 6012 00"
+    },
+    {
+      "id": "arref.tampa",
+      "nome": "Tampa de pressão do radiador",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.tampa_pressao"
+      ],
+      "funcao": "Mantém o sistema pressurizado (o líquido ferve mais tarde) e alivia acima de 137 kPa, mandando o excesso para o reservatório. Não se abre quente.",
+      "codigo": "JG 6012 35"
+    },
+    {
+      "id": "arref.ventoinha",
+      "nome": "Ventoinha do radiador",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.ventoinha_liga",
+        "arrefecimento.ventoinha_desliga",
+        "arrefecimento.ventoinha_diametro",
+        "arrefecimento.ua_ventoinha",
+        "eletrica.ventoinha"
+      ],
+      "funcao": "Puxa ar pelo núcleo quando a moto está parada ou devagar. Liga a 98 °C e desliga a 92 °C (comando da ECU pelo relé).",
+      "codigo": "JG 6012 37"
+    },
+    {
+      "id": "arref.termostato",
+      "nome": "Termostato",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.termostato_abre",
+        "arrefecimento.termostato_pleno",
+        "arrefecimento.termostato_curso"
+      ],
+      "funcao": "Válvula de cera: fechada com o motor frio (o líquido só circula pela derivação e o motor aquece rápido); começa a abrir a 86–90 °C e abre 6 mm a 96 °C, liberando o caminho pelo radiador.",
+      "codigo": "JL 6012 37"
+    },
+    {
+      "id": "arref.tampa_termostato",
+      "nome": "Tampa do termostato",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.mangueira_diametro"
+      ],
+      "funcao": "Fecha o termostato no alto do cabeçote e leva o líquido quente ao bico da mangueira do radiador.",
+      "codigo": "JL 5110 29"
+    },
+    {
+      "id": "arref.sensor_temperatura",
+      "nome": "Sensor de temperatura do líquido",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.ventoinha_liga",
+        "arrefecimento.alerta"
+      ],
+      "funcao": "Termistor no cabeçote: a ECU lê a temperatura do líquido, liga a ventoinha a 98 °C e pisca o alerta no painel a 115 °C.",
+      "codigo": "JG 3514 00"
+    },
+    {
+      "id": "arref.mangueira_termostato_radiador",
+      "nome": "Mangueira do termostato ao radiador",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.mangueira_diametro"
+      ],
+      "funcao": "Leva o líquido quente da saída do termostato à entrada do radiador, em cima.",
+      "codigo": "JL 6010 00"
+    },
+    {
+      "id": "arref.mangueira_radiador_t",
+      "nome": "Mangueira do radiador ao tubo em T",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.mangueira_diametro"
+      ],
+      "funcao": "Leva o líquido frio da saída do radiador, embaixo, ao tubo em T.",
+      "codigo": "JL 6012 20"
+    },
+    {
+      "id": "arref.tubo_t",
+      "nome": "Tubo em T (até a bomba)",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.mangueira_diametro"
+      ],
+      "funcao": "Junta o retorno do radiador e o da derivação e leva os dois à entrada da bomba.",
+      "codigo": "JL 6012 28"
+    },
+    {
+      "id": "arref.mangueira_derivacao",
+      "nome": "Mangueira da derivação (by-pass)",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Liga o cabeçote, antes da válvula do termostato, ao T: com o termostato fechado, o líquido circula só pelo motor, sem passar no radiador.",
+      "codigo": "JL 6012 19"
+    },
+    {
+      "id": "arref.bomba",
+      "nome": "Bomba d'água (rotor e tampa)",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Rotor centrífugo no eixo do balanceador, do lado direito do motor: puxa o líquido do T e o empurra pela camisa do cilindro até o cabeçote.",
+      "codigo": "JL 6010 05"
+    },
+    {
+      "id": "arref.reservatorio",
+      "nome": "Reservatório de expansão",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [
+        "arrefecimento.volume_reservatorio",
+        "arrefecimento.volume_liquido"
+      ],
+      "funcao": "Recebe o líquido que dilata quando aquece (pela tampa de pressão) e o devolve ao radiador quando esfria. O nível se lê aqui, com o motor frio.",
+      "codigo": "JL 6012 35"
+    },
+    {
+      "id": "arref.mangueira_reservatorio",
+      "nome": "Mangueira do gargalo ao reservatório",
+      "sistema": "sis.arrefecimento",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Liga o gargalo do radiador, abaixo da tampa, ao reservatório: vai e volta o líquido da dilatação.",
+      "codigo": "JL 6012 14"
     }
   ],
   "conexoes": [
@@ -1331,6 +1491,132 @@
       "para": "abs.unidade",
       "tipo": "sinal",
       "descricao": "Cabo do sensor traseiro até a ECU do ABS."
+    },
+    {
+      "id": "ca.combustao_cilindro",
+      "de": "externo.combustao",
+      "para": "motor.cilindro",
+      "tipo": "fluido",
+      "descricao": "Parte do calor da combustão (cerca de 30 %, E017) passa pelas paredes do cilindro e do cabeçote para o líquido da camisa."
+    },
+    {
+      "id": "ca.cilindro_termostato",
+      "de": "motor.cilindro",
+      "para": "arref.termostato",
+      "tipo": "fluido",
+      "descricao": "O líquido quente sobe da camisa do cabeçote até a válvula do termostato."
+    },
+    {
+      "id": "ca.termostato_tampa",
+      "de": "arref.termostato",
+      "para": "arref.tampa_termostato",
+      "tipo": "fluido",
+      "descricao": "Com a válvula aberta, o líquido passa para a tampa e sai pelo bico."
+    },
+    {
+      "id": "ca.tampa_mangueira",
+      "de": "arref.tampa_termostato",
+      "para": "arref.mangueira_termostato_radiador",
+      "tipo": "fluido",
+      "descricao": "Do bico da tampa do termostato para a mangueira quente."
+    },
+    {
+      "id": "ca.mangueira_radiador",
+      "de": "arref.mangueira_termostato_radiador",
+      "para": "arref.radiador",
+      "tipo": "fluido",
+      "descricao": "Entra no radiador por cima."
+    },
+    {
+      "id": "ca.radiador_mangueira",
+      "de": "arref.radiador",
+      "para": "arref.mangueira_radiador_t",
+      "tipo": "fluido",
+      "descricao": "Sai frio por baixo do radiador."
+    },
+    {
+      "id": "ca.mangueira_t",
+      "de": "arref.mangueira_radiador_t",
+      "para": "arref.tubo_t",
+      "tipo": "fluido",
+      "descricao": "Chega ao tubo em T."
+    },
+    {
+      "id": "ca.cilindro_derivacao",
+      "de": "motor.cilindro",
+      "para": "arref.mangueira_derivacao",
+      "tipo": "fluido",
+      "descricao": "A derivação sai do cabeçote antes da válvula: com o termostato fechado, é o único caminho."
+    },
+    {
+      "id": "ca.derivacao_t",
+      "de": "arref.mangueira_derivacao",
+      "para": "arref.tubo_t",
+      "tipo": "fluido",
+      "descricao": "A derivação entra no ramo de cima do T."
+    },
+    {
+      "id": "ca.t_bomba",
+      "de": "arref.tubo_t",
+      "para": "arref.bomba",
+      "tipo": "fluido",
+      "descricao": "O T leva o líquido à entrada da bomba."
+    },
+    {
+      "id": "ca.bomba_cilindro",
+      "de": "arref.bomba",
+      "para": "motor.cilindro",
+      "tipo": "fluido",
+      "descricao": "A bomba empurra o líquido pela camisa do cilindro até o cabeçote (passagens internas, não desenhadas)."
+    },
+    {
+      "id": "ca.balanceador_bomba",
+      "de": "motor.virabrequim",
+      "para": "arref.bomba",
+      "tipo": "torque",
+      "descricao": "O virabrequim gira o balanceador, e o rotor da bomba está no eixo dele: a vazão sobe com a rotação."
+    },
+    {
+      "id": "ca.ventoinha_radiador",
+      "de": "arref.ventoinha",
+      "para": "arref.radiador",
+      "tipo": "fluido",
+      "descricao": "A ventoinha puxa ar pelas aletas do núcleo."
+    },
+    {
+      "id": "ca.sensor_ventoinha",
+      "de": "arref.sensor_temperatura",
+      "para": "arref.ventoinha",
+      "tipo": "sinal",
+      "descricao": "A ECU lê o sensor e liga a ventoinha pelo relé a 98 °C (desliga a 92 °C)."
+    },
+    {
+      "id": "ca.cilindro_sensor",
+      "de": "motor.cilindro",
+      "para": "arref.sensor_temperatura",
+      "tipo": "sinal",
+      "descricao": "O sensor está rosqueado no cabeçote, banhado pelo líquido."
+    },
+    {
+      "id": "ca.tampa_radiador",
+      "de": "arref.tampa",
+      "para": "arref.radiador",
+      "tipo": "fixacao",
+      "descricao": "A tampa fecha o gargalo do radiador e segura a pressão até 137 kPa."
+    },
+    {
+      "id": "ca.tampa_reservatorio",
+      "de": "arref.tampa",
+      "para": "arref.mangueira_reservatorio",
+      "tipo": "fluido",
+      "descricao": "Acima de 137 kPa a válvula da tampa abre e o excesso vai pela mangueira."
+    },
+    {
+      "id": "ca.mangueira_reservatorio",
+      "de": "arref.mangueira_reservatorio",
+      "para": "arref.reservatorio",
+      "tipo": "fluido",
+      "descricao": "O líquido dilatado chega ao reservatório; ao esfriar, volta pelo mesmo caminho."
     }
   ],
   "procedimentos": [
@@ -1740,6 +2026,133 @@
         "Empurrar o pistão da pinça até o fim (as pastilhas novas são mais grossas).",
         "Colocar as pastilhas, o pino e o contrapino.",
         "Bombear o pedal até ficar firme ANTES de rodar: depois do serviço as pastilhas não encostam no disco na primeira pisada."
+      ]
+    },
+    {
+      "id": "proc.radiador",
+      "nome": "Retirar o radiador e a ventoinha",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Cooling System 4-11 (Radiator and Radiator Fan Removal)",
+      "passos": [
+        {
+          "id": "pr1",
+          "texto": "Drenar o líquido (motor frio) e retirar o reservatório de expansão.",
+          "pecas": [
+            "arref.reservatorio",
+            "arref.mangueira_reservatorio"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.15
+          }
+        },
+        {
+          "id": "pr2",
+          "texto": "Soltar a braçadeira e tirar a mangueira de cima (do termostato); desligar o conector da ventoinha.",
+          "pecas": [
+            "arref.mangueira_termostato_radiador"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.1
+          }
+        },
+        {
+          "id": "pr3",
+          "texto": "Soltar a braçadeira e tirar a mangueira de baixo (para o T).",
+          "pecas": [
+            "arref.mangueira_radiador_t"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.1
+          }
+        },
+        {
+          "id": "pr4",
+          "texto": "Tirar as porcas de fixação e retirar o radiador com a ventoinha e a tampa.",
+          "pecas": [
+            "arref.radiador",
+            "arref.ventoinha",
+            "arref.tampa"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.2
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pr1",
+          "pr4"
+        ],
+        [
+          "pr2",
+          "pr4"
+        ],
+        [
+          "pr3",
+          "pr4"
+        ]
+      ],
+      "montagem": [
+        "Não encostar no núcleo: aleta amassada perde troca de calor.",
+        "Braçadeiras na marca branca, 3 mm da ponta da mangueira (Training Notes).",
+        "Encher pelo gargalo do radiador até a boca, tirar o ar, fechar a tampa e completar o reservatório entre MIN e MAX com o motor frio."
+      ]
+    },
+    {
+      "id": "proc.termostato",
+      "nome": "Retirar o termostato",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Cooling System 4-15 (Thermostat Removal)",
+      "passos": [
+        {
+          "id": "pt_1",
+          "texto": "Retirar o radiador (procedimento anterior) e tirar a mangueira do bico.",
+          "pecas": [
+            "arref.mangueira_termostato_radiador"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.12
+          }
+        },
+        {
+          "id": "pt_2",
+          "texto": "Tirar os 2 parafusos e a tampa do termostato.",
+          "pecas": [
+            "arref.tampa_termostato"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.12
+          }
+        },
+        {
+          "id": "pt_3",
+          "texto": "Retirar o termostato.",
+          "pecas": [
+            "arref.termostato"
+          ],
+          "movimento": {
+            "direcao": "cima",
+            "distancia": 0.08
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "pt_1",
+          "pt_2"
+        ],
+        [
+          "pt_2",
+          "pt_3"
+        ]
+      ],
+      "montagem": [
+        "Com o termostato frio a válvula deve estar fechada; se estiver aberta, trocar.",
+        "Parafusos da tampa com trava-rosca, 9,8 N·m."
       ]
     }
   ]

@@ -4022,6 +4022,234 @@
         "local": "Periodic Service SOP: \"Ser limit 323.2 (20 Link)\" (a nota 200NS carburada diz 323,5 mm)"
       },
       "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "arrefecimento.radiador_largura",
+      "nome": "Radiador: largura do núcleo",
+      "valor": 0.26,
+      "unidade": "m",
+      "faixa": [
+        0.22,
+        0.32
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Nenhum manual nem anúncio achado dá a cota (busca de 2026-12-20, código JL601200). Coerente com a face de ~0,05 m² suposta em arrefecimento.ua_ventoinha"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o radiador (P10.2); não entra em conta. Cota de anúncio é a P15."
+    },
+    {
+      "id": "arrefecimento.radiador_altura",
+      "nome": "Radiador: altura do núcleo",
+      "valor": 0.18,
+      "unidade": "m",
+      "faixa": [
+        0.15,
+        0.22
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada; 0,26 × 0,18 m dá a face de ~0,05 m² suposta em arrefecimento.ua_ventoinha"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o radiador (P10.2)."
+    },
+    {
+      "id": "arrefecimento.radiador_espessura",
+      "nome": "Radiador: espessura do núcleo",
+      "valor": 0.022,
+      "unidade": "m",
+      "faixa": [
+        0.016,
+        0.032
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada; núcleo de uma fileira de tubos, como na vista explodida (manual de serviço, p. 4-2)"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha o radiador (P10.2)."
+    },
+    {
+      "id": "arrefecimento.radiador_x",
+      "nome": "Radiador: centro do núcleo, à frente do contato traseiro",
+      "valor": 1.04,
+      "unidade": "m",
+      "faixa": [
+        0.98,
+        1.1
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Arranjo do fluxograma do líquido do manual de serviço (cap. 4, p. 4-4: radiador à frente do cabeçote, atrás da roda dianteira, ventoinha entre o núcleo e o motor) e da vista explodida (p. 4-2). Sem escala na figura: valor escolhido para caber entre o cabeçote (desenhado pelo trem de força) e o pneu dianteiro"
+      },
+      "variante": "NS200",
+      "nota": "Só posiciona o desenho (P10.2)."
+    },
+    {
+      "id": "arrefecimento.radiador_z",
+      "nome": "Radiador: altura do centro do núcleo",
+      "valor": 0.6,
+      "unidade": "m",
+      "faixa": [
+        0.55,
+        0.66
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Arranjo do fluxograma do líquido do manual de serviço (cap. 4, p. 4-4: radiador à frente do cabeçote, atrás da roda dianteira, ventoinha entre o núcleo e o motor) e da vista explodida (p. 4-2). Sem escala na figura: valor escolhido para caber entre o cabeçote (desenhado pelo trem de força) e o pneu dianteiro"
+      },
+      "variante": "NS200",
+      "nota": "Só posiciona o desenho (P10.2)."
+    },
+    {
+      "id": "arrefecimento.radiador_inclinacao",
+      "nome": "Radiador: inclinação do núcleo (topo para trás)",
+      "valor": 0.3,
+      "unidade": "rad",
+      "faixa": [
+        0.15,
+        0.45
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Fluxograma do líquido (manual de serviço, p. 4-4) e fotos de remoção (p. 4-11): o núcleo pende para trás, menos que o garfo"
+      },
+      "variante": "NS200",
+      "nota": "Só posiciona o desenho (P10.2)."
+    },
+    {
+      "id": "arrefecimento.ventoinha_diametro",
+      "nome": "Ventoinha: diâmetro das pás",
+      "valor": 0.17,
+      "unidade": "m",
+      "faixa": [
+        0.14,
+        0.2
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota publicada; na vista explodida (manual de serviço, p. 4-2) e na prancha 15 a hélice ocupa quase a altura do núcleo"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha a ventoinha (P10.2)."
+    },
+    {
+      "id": "arrefecimento.mangueira_diametro",
+      "nome": "Mangueiras do radiador: diâmetro externo",
+      "valor": 0.0195,
+      "unidade": "m",
+      "faixa": [
+        0.019,
+        0.0198
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+        "local": "prancha 15, itens 8 e 11: \"Clamp Radiator Pipe Dia 19.8\" e \"Clamp Radiator Dia 19\" (a braçadeira fecha sobre a mangueira)"
+      },
+      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+      "nota": "O diâmetro da braçadeira é tomado como o externo da mangueira; a derivação é mais fina e não tem cota."
+    },
+    {
+      "id": "arrefecimento.tampa_pressao",
+      "nome": "Tampa do radiador: pressão de alívio",
+      "valor": 137000.0,
+      "unidade": "Pa",
+      "faixa": [
+        137000.0,
+        137000.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 4 Cooling System, Specifications (p. 4-5): \"Radiator Cap Relief Pressure 137 kPa (1.4 kgf/cm², 20 psi)\""
+      },
+      "variante": "Pulsar 200NS carburada (Kawasaki)",
+      "nota": "Pressão relativa. Acima dela a tampa abre e o líquido vai para o reservatório."
+    },
+    {
+      "id": "arrefecimento.termostato_curso",
+      "nome": "Termostato: curso da válvula toda aberta",
+      "valor": 0.006,
+      "unidade": "m",
+      "faixa": [
+        0.006,
+        0.008
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 4 Cooling System, Specifications (p. 4-5): \"Valve Full Opening Lift 6 mm (0.24 in.) or more at 96°C\""
+      },
+      "variante": "Pulsar 200NS carburada (Kawasaki)",
+      "nota": "O manual dá o mínimo (6 mm ou mais); a faixa vai até 8 mm sem fonte."
+    },
+    {
+      "id": "arrefecimento.termostato_pleno",
+      "nome": "Termostato: temperatura de abertura total",
+      "valor": 369.15,
+      "unidade": "K",
+      "faixa": [
+        367.15,
+        371.15
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 4 Cooling System, Specifications (p. 4-5): \"Full open: 94 ∼ 98°C\""
+      },
+      "variante": "Pulsar 200NS carburada (Kawasaki)",
+      "nota": "96 °C, com faixa de 94 a 98 °C. O modelo da E017 abre o termostato de forma linear em 4 K a partir de 2 K antes da abertura; este fato não entra nele."
+    },
+    {
+      "id": "arrefecimento.volume_reservatorio",
+      "nome": "Reservatório de expansão: volume de líquido",
+      "valor": 0.000225,
+      "unidade": "m³",
+      "faixa": [
+        0.00022,
+        0.00023
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/service station manual pulsar ns200.pdf",
+        "local": "Coolant: \"Total coolant quantity 1000 ml (750 ~ 780 ml in radiator & 220 ~ 230 ml expansion tank)\""
+      },
+      "variante": "Pulsar NS200",
+      "nota": "Os 750 a 780 ml \"no radiador\" incluem o motor (o sistema é cheio pela tampa do radiador)."
     }
   ]
 }

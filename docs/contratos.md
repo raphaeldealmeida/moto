@@ -36,7 +36,7 @@ Cobrado por `problemasDoGrafo` em [`lab/src/pecas/grafo.ts`](../lab/src/pecas/gr
 
 | Parte | Contrato |
 |---|---|
-| Sistema | id único; lista os experimentos que usam as peças dele (a página do experimento ganha o link para o 3D); diz em que página 3D aparece (`F5`, `F5-TREM`, `F5-FREIOT`) |
+| Sistema | id único; lista os experimentos que usam as peças dele (a página do experimento ganha o link para o 3D); diz em que página 3D aparece (`F5`, `F5-TREM`, `F5-FREIOT`, `F5-ARREF`) |
 | Peça (nó) | id único; sistema conhecido; nível L0, L1 ou L2; função escrita; todo fato citado existe na base; ligada a pelo menos uma conexão |
 | Conexão (aresta) | origem e destino são peças ou `externo.piloto` / `externo.solo` / `externo.combustao`; tipo `forca`, `fluido`, `sinal`, `torque` ou `fixacao` |
 | Procedimento | fonte citada (manual e página); passos com peças conhecidas; precedência sem ciclo e respeitada pela ordem escrita |
