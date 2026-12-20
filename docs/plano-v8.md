@@ -1,4 +1,4 @@
-<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 113.
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 115.
      O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
      As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
 
@@ -539,7 +539,7 @@ As pendências estão em ordem de efeito: as primeiras são os fatos que a sensi
   - Blender 4.2 LTS instalado em `~/opt`, e o script `ref/blender/casca.py` refaz a casca do zero;
   - crédito mínimo da casca em `CREDITOS.md` e nos metadados do arquivo.
 - [ ] Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
-- [ ] F8, lote 1 (piloto, na sessão principal): trem de força, pranchas 8, 16, 18 e 36. Roteiro em `docs/lotes/lote-01-trem-de-forca.md`. Ele cria a base das páginas de manutenção (N1) e, revisado, vira o modelo dos lotes seguintes, que podem ir para outras sessões. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm.
+- [ ] F8, lote 1 (piloto) **feito** em 20/12/2026: trem de força, pranchas 8, 16, 18 e 36. São 92 fichas novas (o catálogo passou de 46 para 136). 5 códigos foram confirmados para a Dominar 200. 11 peças têm loja e foto com hash, 7 peças estão em 3D aproximado (A) e há a primeira página de manutenção (N1), que serve de base para os outros sistemas. O custo foi de 14 min e ≈ US$ 6,70 no preço da API do Opus 5.5 (`docs/lotes/custos.md`). O roteiro revisado (`docs/lotes/lote-01-trem-de-forca.md`) vira o modelo dos lotes seguintes: rodar em sessão nova, buscar pelo Google e usar Sonnet 5.5 nos passos 1, 2 e 4. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm.
 - [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;

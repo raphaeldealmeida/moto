@@ -112,3 +112,48 @@ Conteúdo do trem de força, com fonte de cada número:
 - **Bloqueio de lojas:** usar o Chrome do dono. CAPTCHA e verificação de robô se resolvem com o dono, nunca contornando.
 - **3D aproximado:** pode parecer medido. O selo A precisa aparecer em toda ficha e toda cena.
 - **Tamanho:** se as quatro pranchas não fecharem numa rodada, separar em 1a (pranchas 16 e 18, embreagem) e 1b (pranchas 8 e 36), sem pular o passo 4.
+
+---
+
+## Revisão depois do piloto (20/12/2026)
+
+O lote 1 rodou inteiro numa sessão. Commits: 7fd7d8a (pranchas), c2d1002 (lojas e fotos), 3011feb (3D A), a6111f1 (manutenção N1).
+
+### Resultado
+
+| Item | Feito |
+|---|---|
+| Fichas | 92 itens das pranchas 8, 16, 18 e 36 (catálogo: 46 → 136 fichas); 31 marcadas como principais |
+| Códigos confirmados para a Dominar 200 | 5: eixo traseiro JL131203, borrachas da coroa JL131232, mola da embreagem DT551403, disco de aço DT551408, pinhão DV101048 |
+| Lojas e fotos | 11 peças, 12 fotos com hash (Brasil: Mercado Livre, Rota Peças, Power Moto; Colômbia, México, Argentina: Mercado Libre) |
+| 3D | 7 peças novas em nível A (cubo, discos de aço, platô, molas e rolamento da embreagem; cubo e borrachas da coroa); as outras principais têm pendência com o motivo |
+| Manutenção | primeira página N1, com valores, intervalos, 4 procedimentos, 3 sintomas e o que E004, E013 e E015 dizem; contrato e teste |
+
+### O que mudar no roteiro dos próximos lotes
+
+1. **Buscar pelo Google, não pelo Mercado Livre.** A busca do ML pelo código devolve anúncios sem relação (toner de impressora para "36JU0002"). O Google com o código entre aspas acha o anúncio certo no ML do Brasil, da Argentina, do México e da Colômbia, e em lojas brasileiras de peças Bajaj (Rota Peças, Power Moto). Somar "dominar" à busca traz os anúncios que confirmam o código.
+2. **Os códigos "BS IV" (que começam com DT) são os da Dominar 200.** Dos 5 confirmados, os dois da embreagem são a versão BS IV. Nos próximos lotes, buscar primeiro o código BS IV quando a prancha tiver os dois.
+3. **Fotos: só a imagem principal (og:image).** Nas páginas de produto do ML (/up/), a galeria mistura fotos de outros anúncios. A imagem principal que a página declara é a do anúncio. Conferir as fotos numa folha de miniaturas antes de gravar: neste lote todas mostravam a peça certa, várias com a etiqueta Bajaj e o código.
+4. **Conferir o código no texto da página.** Dois anúncios achados pelo Google não traziam o código na página (cesta e platô) e ficaram de fora, registrados como "buscar de novo".
+5. **Transcrição em script.** `ref/catalogo/lote01.py` grava as fichas a partir de uma lista escrita à mão, prancha a prancha; rodar de novo não duplica nada. Cada lote ganha o seu `loteNN.py`, `loteNN_lojas.py` e `loteNN_3d.py`.
+6. **Contrato ajustado:** o código Bajaj tem 8 letras ou dígitos (há códigos só de números, como 39215811); o item da prancha pode ter letra (7A); a ficha tem o campo `principal`.
+7. **A base da manutenção já existe.** Os próximos lotes só acrescentam `dados/manutencao/<sistema>.json`; a página, o contrato e o teste servem a todos.
+8. **Commits por passo, não por prancha.** Quatro commits por lote (fichas, lojas, 3D, manutenção) ficaram mais fáceis de revisar do que um por prancha.
+9. **Divergência achada:** o manual de serviço da carburada (Kawasaki) dá 108 N·m na porca do eixo traseiro; o manual BR, 98,1 N·m. A página usa o BR e cita a outra.
+
+### Custo do lote (medido no registro da sessão)
+
+| Medida | Valor |
+|---|---|
+| Modelo | Claude Opus 5.5 (Claude Code), uma sessão, sem subagentes |
+| Tempo, tokens e custo | 14 min, 69 chamadas, ≈ US$ 6,70 no preço da API do Opus 5.5; detalhes e estimativas para outros modelos em `docs/lotes/custos.md` |
+
+### Que modelo serve para cada passo
+
+| Passo | Exige | Modelo mais barato que deve servir | Risco e como conferir |
+|---|---|---|---|
+| 1. Transcrever pranchas | ler tabela em imagem sem errar um dígito | Sonnet 5.5; de outra empresa, um modelo com boa leitura de imagem (Gemini, GPT) | um dígito errado vira código errado. Conferir com uma segunda transcrição independente (outro modelo) e comparar as duas por script |
+| 2. Lojas e fotos | navegar, ler página, julgar se é a peça certa | Sonnet 5.5; Haiku 5.5 só para extrair dados com o script pronto | anúncio errado ou foto de outra peça. A regra "código no texto da página" e a folha de miniaturas pegam a maior parte |
+| 3. 3D aproximado | raciocínio espacial e código de geometria | Opus 5.5 ou Sonnet 5.5 em esforço alto | peça no lugar errado. Conferir na página Moto inteira |
+| 4. Manutenção N1 | ler manuais, citar a fonte certa, não inventar número | Sonnet 5.5 | número sem fonte ou da variante errada. O contrato exige fonte e variante; a revisão humana confere 3 números contra o PDF |
+| Revisão final | juízo e coerência entre os passos | Opus 5.5 | — |
