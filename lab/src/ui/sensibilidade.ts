@@ -1,7 +1,7 @@
 // Página de sensibilidade: um tornado por experimento, a faixa do modelo, o veredito da validação
 // (regra de docs/margens.md) e a lista de fatos que mais vale pesquisar, juntando todos os experimentos.
 import { experimentos, fato } from '../fatos';
-import { SAIDAS, SEMENTE, barra, distribuicaoDe, fatosVariaveis, gerador, montarTornado, nAmostras, resumirMc, sortear, type Barra, type MonteCarlo, type Tornado } from '../sensibilidade';
+import { SAIDAS, SEMENTE, barra, distribuicaoDe, fatosVariaveis, gerador, montarTornado, nAmostras, resumirMc, sortear, type Barra, type MonteCarlo, type Tornado, tornadoExtra } from '../sensibilidade';
 import { h, num } from './comum';
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -124,6 +124,10 @@ export function montarSensibilidade(el: HTMLElement) {
     sec.innerHTML = `<h3><a href="#${id}">${id}</a> · ${s.rotulo}</h3>`
       + `<p>Base <strong>${num(t.base, s.casas)} ${s.unidade}</strong> · faixa do modelo ${num(t.faixaRss[0], s.casas)} a ${num(t.faixaRss[1], s.casas)} ${s.unidade} (${num(rel, 0)} % da base) · pior caso ${num(t.faixaSoma[0], s.casas)} a ${num(t.faixaSoma[1], s.casas)}</p>`
       + (t.validacao ? veredito(t, s.casas) : '');
+    if (s.extra) {
+      const x = tornadoExtra(id)!;
+      sec.insertAdjacentHTML('beforeend', `<p>Segunda validação, ${s.extra.rotulo}: base <strong>${num(x.base, s.casas)} ${s.unidade}</strong> · faixa do modelo ${num(x.faixaRss[0], s.casas)} a ${num(x.faixaRss[1], s.casas)} ${s.unidade}</p>` + veredito(x, s.casas));
+    }
     desenharTornado(sec, t, s.casas, s.unidade);
     const det = h('details', { class: 'fatos' });
     det.innerHTML = `<summary>Todas as ${t.barras.length} variações</summary><div class="rolagem"><table><thead><tr><th>Fato</th><th>Faixa</th><th>Status</th><th>Na ponta de baixo</th><th>Na ponta de cima</th></tr></thead><tbody>`

@@ -1,7 +1,7 @@
 // Sensibilidade um fator por vez e a regra de validação (docs/margens.md).
 import { describe, expect, it } from 'vitest';
 import { experimentos, fato } from '../src/fatos';
-import { SAIDAS, SEMENTE, distribuicaoDe, fatosVariaveis, gerador, monteCarlo, normalDuasMetades, phi, phiInv, sortear, tornado, triangular } from '../src/sensibilidade';
+import { SAIDAS, SEMENTE, distribuicaoDe, fatosVariaveis, gerador, monteCarlo, normalDuasMetades, phi, phiInv, sortear, tornado, triangular, tornadoExtra } from '../src/sensibilidade';
 
 describe('sensibilidade', () => {
   it('todo experimento ativo tem uma saída principal', () => {
@@ -50,6 +50,14 @@ describe('sensibilidade', () => {
     expect(fatosVariaveis('E005')).not.toContain('moto.massa_ordem_de_marcha');
     expect(fatosVariaveis('E005')).toContain('carb.massa_ordem_de_marcha');
   }, 60000);
+
+  it('E005, segundo dado (regra escrita antes): o 0 a 60 da Autocar cai dentro da faixa do modelo', () => {
+    const t = tornadoExtra('E005')!;
+    expect(t.validacao!.id).toBe('teste.zero_a_sessenta');
+    expect(t.validacao!.dentro).toBe(true);
+    expect(t.base).toBeGreaterThan(3.9);
+    expect(t.base).toBeLessThan(4.5);
+  }, 60000);
 });
 
 describe('Monte Carlo', () => {
@@ -65,8 +73,9 @@ describe('Monte Carlo', () => {
   it('é reproduzível com a mesma semente, e fatos inteiros saem inteiros', () => {
     const a = monteCarlo('E002', 200), b = monteCarlo('E002', 200);
     expect(a.valores).toEqual(b.valores);
-    const s = sortear('E002', gerador(SEMENTE));
-    expect(Number.isInteger(s['freio.d.n_pistoes'])).toBe(true);
+    // Os pistões da pinça foram fechados em 2 (duas fontes); o inteiro que ainda varia é a coroa, na E010.
+    const s = sortear('E010', gerador(SEMENTE));
+    expect(Number.isInteger(s['trans.z_coroa'])).toBe(true);
   });
 
   it('o intervalo de 90 % fica dentro do pior caso, para os modelos rápidos', () => {

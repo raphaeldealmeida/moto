@@ -540,7 +540,7 @@
       "valor": 2,
       "unidade": "1",
       "faixa": [
-        1,
+        2,
         2
       ],
       "status": "estimado",
@@ -551,7 +551,7 @@
         "local": "Plate 35, Front Disc Brake: pinça flutuante com suporte, pistões de um lado só (kits DJ 1510 74/75)"
       },
       "variante": "BS IV (catálogo); a versão USD pode ter pinça diferente",
-      "nota": "O catálogo (prancha 35) mostra pinça flutuante com pistões de um lado só; o desenho sugere 2, mas não diz o número. A sensibilidade mostra que este é um dos fatos que mais mudam a E002: vale conferir (olhando a pinça por trás)."
+      "nota": "O catálogo (prancha 35) mostra pinça flutuante com pistões de um lado só; o desenho sugere 2, mas não diz o número. A sensibilidade mostra que este é um dos fatos que mais mudam a E002: vale conferir (olhando a pinça por trás). 20/12/2026: a ficha da ZigWheels (zigwheels.com/bajaj-bikes/pulsar-200ns/specifications) lista \"Front caliper: 2 Piston\" para a versão FI ABS com garfo USD; com o catálogo BS IV, são duas fontes, e a faixa foi fechada em 2."
     },
     {
       "id": "freio.pastilha_mu",
@@ -743,6 +743,26 @@
       "variante": "Índia 2012–2020, carburada",
       "uso": "validacao",
       "nota": "Valores divergentes entre testes e com possível erro de velocímetro (~8%); faixa larga."
+    },
+    {
+      "id": "teste.zero_a_sessenta",
+      "nome": "0 a 60 km/h medido (Autocar India)",
+      "valor": 4.11,
+      "unidade": "s",
+      "faixa": [
+        4.0,
+        4.25
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.autocarindia.com/bike-reviews/bajaj-pulsar-200ns-review-test-ride-316488",
+        "local": "Teste da revista: \"0-60kph dash in 4.11 seconds\" (frenagem 60–0 em 16,4 m; máxima de 127 km/h)"
+      },
+      "variante": "Índia 2012–2020, carburada",
+      "uso": "validacao",
+      "nota": "Mesmo teste dos 11,28 s de 0 a 100. Faixa: ±0,1 s de cronometragem manual de revista (estimada)."
     },
     {
       "id": "motor.torque_max",
@@ -1471,7 +1491,8 @@
         "documento": "manuais/NS200-manual-consolidado.md",
         "local": "Anexo C: garfo USD Ø33 mm"
       },
-      "variante": "FI USD (Anexo C)"
+      "variante": "FI USD (Anexo C)",
+      "nota": "20/12/2026: a Motoo (motoo.com.br, lançamento da Dominar NS200 2026) confirma 33 mm invertido na BR. A safra lançada na Índia em nov/2026 e no Brasil em dez/2026 passou a 37 mm (evoindia.com, motonline.com.br): conferir qual garfo tem a moto."
     },
     {
       "id": "garfo.distancia_tubos",

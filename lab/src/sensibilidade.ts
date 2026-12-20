@@ -24,6 +24,8 @@ export interface Saida {
   excluir?: string[];
   /** Simulação pesada: a página calcula aos poucos. */
   pesada?: boolean;
+  /** Segunda saída validada com os mesmos fatos variáveis (ex.: 0 a 60 da E005). */
+  extra?: { rotulo: string; valida: string; f: (s: Subst) => number };
 }
 
 const G = () => valor('const.g');
@@ -56,6 +58,13 @@ export const SAIDAS: Record<string, Saida> = {
     f: (s) => {
       const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
       return arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) }).t100;
+    },
+    extra: {
+      rotulo: '0 a 60 km/h na moto do teste (Autocar India)', valida: 'teste.zero_a_sessenta',
+      f: (s) => {
+        const e = entradaAceleracao(configTeste(s), { trocaEm: 'otima', tMax: 40 });
+        return arrancada({ ...e, cda: calibrarCda(e, valor('teste.velocidade_maxima', s)) }).t60;
+      },
     },
   },
   E006: {
@@ -109,7 +118,7 @@ export function barra(exp: string, id: string): Barra {
 }
 
 /** Junta as barras: ordena pelo tamanho do efeito, calcula as faixas e o veredito da validação. */
-export function montarTornado(exp: string, base: number, barras: Barra[]): Tornado {
+export function montarTornado(exp: string, base: number, barras: Barra[], valida = SAIDAS[exp].valida): Tornado {
   const ord = [...barras].sort((a, b) => Math.max(Math.abs(b.vBaixo - base), Math.abs(b.vAlto - base)) - Math.max(Math.abs(a.vBaixo - base), Math.abs(a.vAlto - base)));
   let somaMais = 0, somaMenos = 0, qMais = 0, qMenos = 0;
   for (const b of ord) {
@@ -122,7 +131,7 @@ export function montarTornado(exp: string, base: number, barras: Barra[]): Torna
     faixaRss: [base - Math.sqrt(qMenos), base + Math.sqrt(qMais)],
     faixaSoma: [base - somaMenos, base + somaMais],
   };
-  const vid = SAIDAS[exp].valida;
+  const vid = valida;
   if (vid) {
     const f = fato(vid);
     const dentro = f.valor >= t.faixaRss[0] && f.valor <= t.faixaRss[1];
@@ -130,6 +139,17 @@ export function montarTornado(exp: string, base: number, barras: Barra[]): Torna
     t.validacao = { id: vid, valor: f.valor, faixaPublicada: f.faixa, dentro, sobrepoe };
   }
   return t;
+}
+
+/** Tornado da saída extra (mesmos fatos variáveis), com a validação dela. */
+export function tornadoExtra(exp: string): Tornado | null {
+  const x = SAIDAS[exp].extra;
+  if (!x) return null;
+  const barras = fatosVariaveis(exp).map((id) => {
+    const f = fato(id);
+    return { id, nome: f.nome, status: f.status, baixo: f.faixa[0], alto: f.faixa[1], vBaixo: x.f({ [id]: f.faixa[0] }), vAlto: x.f({ [id]: f.faixa[1] }) };
+  });
+  return montarTornado(exp, x.f({}), barras, x.valida);
 }
 
 export function tornado(exp: string): Tornado {

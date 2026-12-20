@@ -58,3 +58,11 @@ Modelo: `aceleracao` + `trem` ([TypeScript](../lab/src/modelos/aceleracao.ts), [
 ## Atualização (Monte Carlo pela fonte, F6)
 
 As suposições agora são sorteadas como uniformes, sem moda no valor de base; a literatura vira normal. Na moto do teste, o intervalo de 90 % do 0 a 100 foi de 10,48–13,13 s para **10,12–14,00 s**, com mediana de 11,96 s. O 9,83 s publicado continua abaixo do percentil 5: alargar a incerteza honesta não basta para explicar o teste mais rápido. A faixa RSS, que decide a validação, não mudou (9,57 a 13,67 s, passa).
+
+## Atualização (segundo dado de validação: 0 a 60 km/h)
+
+- **Fonte:** o mesmo teste da Autocar India que deu os 11,28 s de 0 a 100. Ele também mediu **0 a 60 km/h em 4,11 s** (fato `teste.zero_a_sessenta`, só de validação).
+- **Regra:** escrita antes de rodar, em `docs/margens.md`. É a mesma do 0 a 100: moto do teste, CdA recalibrado e faixa RSS.
+- **Resultado:** o modelo dá **4,18 s**, numa faixa de 3,49 a 5,14 s. **Passou.** Na página Sensibilidade, isso aparece como "Segunda validação".
+- **A previsão errou:** eu esperava o modelo lento também aqui. Ele acerta o 0 a 60 a 2 %. Então a folga do 0 a 100 está na parte de cima da curva, onde pesam o arrasto, as trocas de marcha e a curva de torque em giro alto, e não na largada.
+- **Leitura para estudo:** a largada (embreagem, tração e empinar) está bem representada. Se quiser apertar o 0 a 100, o lugar é o arrasto e as marchas 3 a 5.
