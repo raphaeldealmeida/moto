@@ -11,7 +11,8 @@ import { frenagemRoda } from './modelos/roda';
 import { faixaEstavel } from './modelos/whipple';
 import { mergulho } from './modelos/direcao';
 import { simular as simularArfagem } from './modelos/arfagem';
-import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaMergulho, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
+import { modos as modosMoto3d } from './modelos/moto3d';
+import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
 
 export interface Saida {
   rotulo: string;
@@ -95,6 +96,11 @@ export const SAIDAS: Record<string, Saida> = {
     rotulo: 'Agachamento traseiro 1,2 s depois de soltar a embreagem em 1ª (negativo: a traseira sobe)', unidade: 'mm', casas: 1,
     pesada: true,
     f: (s) => simularArfagem(entradaArfagem('arrancada', s, 150, { tFim: 1.5, amostra: 3000 })).resumo.compTFim * 1000,
+  },
+  E011: {
+    rotulo: 'Crescimento do wobble (guidão) a 130 km/h, de mãos soltas (acima de zero: o guidão balança sozinho)', unidade: '1/s', casas: 2,
+    pesada: true,
+    f: (s) => modosMoto3d(entradaMoto3d(s), 130 / 3.6).wobble!.re,
   },
 };
 

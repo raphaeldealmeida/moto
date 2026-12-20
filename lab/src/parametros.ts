@@ -9,6 +9,8 @@ import { eDaRazao, type EntradaRoda, type FormulaMagica, type ParametrosAbs } fr
 import type { ParametrosWhipple } from './modelos/whipple';
 import { cadeiaFreio } from './modelos/freio';
 import { compressaoFrenagem, type GeoDirecao } from './modelos/direcao';
+import { calibrar, montar } from './modelos/monoshock';
+import { esc as esc3, sub as sub3, type EntradaMoto3d, type V3 } from './modelos/moto3d';
 import { cadeiaTorque, interpolar } from './modelos/trem';
 import type { EntradaArfagem } from './modelos/arfagem';
 
@@ -210,6 +212,52 @@ export function entradaArfagem(cenario: 'arrancada' | 'freada' = 'arrancada', s:
     mu: valor('pneu.mu_pico_seco', s),
     cenario: { tipo: cenario, forca, tSubida, t0: 0.3 },
     tFim: 2.0, dt: 0.0005, amostra: 20,
+    // Monoshock de montagem direta: geometria pela foto e pelas suposições; rigidez e amortecimento pela taxa de roda.
+    traseira: 'monoshock',
+    mono: calibrar(
+      montar([P0[0], P0[1]], al0, valor('monoshock.dist_pivo', s), valor('monoshock.altura_balanca', s),
+        [A0[0] + valor('monoshock.x_foto', s), A0[1] + valor('monoshock.z_foto', s)], valor('monoshock.comprimento', s)),
+      al0, kAl, 2 * zeta * Math.sqrt((kR * FzT0) / g) * lev * lev, lev * (FzT0 - mT * g)),
+    ...opcoes,
+  };
+}
+
+/** E011: entradas do modelo 3D (src/modelos/moto3d.ts), montadas dos fatos. Mesma conta de ref/parametros.py. */
+export function entradaMoto3d(s: Subst = {}, v = 20, torque = 0, t0 = 0.5, duracao = 0, opcoes: Partial<EntradaMoto3d> = {}): EntradaMoto3d {
+  const a = entradaArfagem('arrancada', s);
+  const w = whippleNs200(s);
+  const { Rt, Rd, L } = a;
+  const b = (X: number, Z: number): V3 => [X, 0, Z - Rt];
+  const eps = valor('dir.caster', s);
+  const u0: V3 = [-Math.sin(eps), 0, Math.cos(eps)];
+  const n: V3 = [Math.cos(eps), 0, Math.sin(eps)];
+  const d = Rd * Math.sin(eps) - valor('dir.trail', s) * Math.cos(eps);
+  const F0 = b(L, Rd);
+  const S = sub3(F0, esc3(d, n));
+  const GH = b(w.xH, -w.zH);
+  const P0 = [a.G0[0] + a.bP[0], a.G0[1] + a.bP[1]];
+  const O0 = [a.G0[0] + a.bO[0], a.G0[1] + a.bO[1]];
+  const ky = valor('corpo.raio_giro_y', s);
+  const Ck = valor('pneu.mf_B', s) * valor('pneu.mf_C', s) * valor('pneu.mu_pico_seco', s);
+  return {
+    g: a.g, rR: Rt, rF: Rd, rcR: valor('pneu.t.raio_secao', s), rcF: valor('pneu.d.raio_secao', s),
+    mB: w.mB, bG: b(w.xB, -w.zB),
+    IB: [[w.IBxx, 0, 0], [0, w.mB * ky * ky, 0], [0, 0, w.IBzz]],
+    mH: w.mH, bGH_S: sub3(GH, S),
+    IH: [[w.IHxx, 0, 0], [0, w.IHyy, 0], [0, 0, w.IHzz]],
+    mR: w.mR, IRd: w.IRxx, IRp: w.IRyy, mF: w.mF, IFd: w.IFxx, IFp: w.IFyy,
+    bP: b(P0[0], P0[1]), Lb: a.Lb, al0: a.al0, u0, bS: S, bF_S: esc3(d, n),
+    bSp: b(O0[0], O0[1]),
+    kAl: a.kAl, cAl: a.cAl, alLivre: a.alLivre, alMin: a.alMin, alMax: a.alMax,
+    kBatAl: a.kBatAl, traseira: a.traseira, mono: a.mono,
+    kF: a.kF, cF: a.cF, sLivre: a.sLivre, sMin: a.sMin, sMax: a.sMax, kBatF: a.kBatF,
+    kp: a.kp, cp: a.cp,
+    Ca: valor('pneu.rigidez_deriva', s), Ck, Cg: valor('pneu.rigidez_camber', s),
+    sigma: valor('pneu.comprimento_relaxacao', s), mu: valor('pneu.mu_pico_seco', s), vEps: 1.0,
+    cDir: valor('dir.amortecimento', s), Kv: a.mTot * Rt, vRef: v,
+    FzT0: a.FzT0, FzD0: a.FzD0, mTot: a.mTot,
+    cenario: { torque, t0, duracao }, phiQueda: 1.0,
+    tFim: 3.0, dt: 0.001, amostra: 10,
     ...opcoes,
   };
 }

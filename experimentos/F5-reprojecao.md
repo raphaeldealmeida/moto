@@ -61,6 +61,13 @@ Câmera ajustada nas âncoras: 424 px/m, guinada +13,5° (a câmera fica à fren
 - **Pinça:** a 5,5 mm do lugar, perto do ângulo estimado (0,35 rad). Mas uma marca à mão com σ de 6 px (14 mm) não resolve 2 % de uma peça de 12 cm.
 - **Pneu dianteiro:** a foto mostra o pneu ~5 mm maior que o modelo, com resíduo de 3,5 px contra 1,6 px no traseiro. Pode ser o esterço, suposto zero, ou o pneu real com perfil mais alto que o nominal 100/80.
 
+## Mola do monoshock (20/12/2026)
+
+- **Marca nova:** `mola-traseira`. As espiras vermelhas aparecem numa fresta sob o banco, no pixel (428, 366).
+- **Retroprojeção:** no plano do meio da moto, com a câmera das âncoras, o ponto cai em x = 0,405 m à frente do eixo traseiro e z = 0,248 m acima dele (fatos `monoshock.x_foto` e `monoshock.z_foto`).
+- **Uso:** é o único ponto do amortecedor visível. A E010 e a E011 passam o eixo do monoshock por ele.
+- **Rodada 1:** a marca ficou fora do registro, porque não existia na época.
+
 ## Segunda foto: lado esquerdo (tentada em 20/12/2026, não resolve)
 
 - **Alvo:** a altura do pinhão (`trans.angulo_balanca`). É o fato que mais pesa no sinal da E010.

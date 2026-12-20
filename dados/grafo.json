@@ -16,7 +16,8 @@
       "nome": "Roda dianteira",
       "experimentos": [
         "E003",
-        "E006"
+        "E006",
+        "E011"
       ],
       "pagina": "F5"
     },
@@ -26,14 +27,17 @@
       "experimentos": [
         "E008",
         "E009",
-        "E010"
+        "E010",
+        "E011"
       ],
       "pagina": "E009"
     },
     {
       "id": "sis.quadro",
       "nome": "Quadro e tanque (contexto)",
-      "experimentos": [],
+      "experimentos": [
+        "E011"
+      ],
       "pagina": "F5"
     },
     {
@@ -61,7 +65,8 @@
       "experimentos": [
         "E001",
         "E005",
-        "E010"
+        "E010",
+        "E011"
       ],
       "pagina": "F5-TREM"
     }

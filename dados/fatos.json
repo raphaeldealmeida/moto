@@ -409,6 +409,97 @@
       "variante": "todas"
     },
     {
+      "id": "pneu.rigidez_deriva",
+      "nome": "Rigidez de deriva do pneu, normalizada pela carga (força lateral ÷ carga ÷ ângulo de deriva)",
+      "valor": 14.0,
+      "unidade": "1/rad",
+      "faixa": [
+        10.0,
+        20.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Cossalter, V. Motorcycle Dynamics, 2ª ed. (2006), cap. 2 (pneus): rigidez de deriva e de camber normalizadas pela carga",
+        "local": "faixa típica de pneus radiais de moto de rua: ~10 a 20 por radiano"
+      },
+      "variante": "pneu de rua 17\""
+    },
+    {
+      "id": "pneu.rigidez_camber",
+      "nome": "Rigidez de camber do pneu, normalizada pela carga (força lateral ÷ carga ÷ inclinação)",
+      "valor": 0.9,
+      "unidade": "1/rad",
+      "faixa": [
+        0.7,
+        1.1
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Cossalter, V. Motorcycle Dynamics, 2ª ed. (2006), cap. 2 (pneus): rigidez de deriva e de camber normalizadas pela carga",
+        "local": "pneus de moto: perto de 1 por radiano (a força de camber quase equilibra a curva sozinha)"
+      },
+      "variante": "pneu de rua 17\""
+    },
+    {
+      "id": "pneu.d.raio_secao",
+      "nome": "Raio da coroa do pneu dianteiro (metade da largura da banda)",
+      "valor": 0.05,
+      "unidade": "m",
+      "faixa": [
+        0.045,
+        0.055
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: pneu 100/80-17; raio da coroa = metade da largura"
+      },
+      "variante": "Dominar NS200 BR"
+    },
+    {
+      "id": "pneu.t.raio_secao",
+      "nome": "Raio da coroa do pneu traseiro (metade da largura da banda)",
+      "valor": 0.065,
+      "unidade": "m",
+      "faixa": [
+        0.058,
+        0.07
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "calculo",
+      "fonte": {
+        "documento": "manuais/NS200-manual-consolidado.md",
+        "local": "§3 Ficha técnica: pneu 130/70-17; raio da coroa = metade da largura"
+      },
+      "variante": "Dominar NS200 BR"
+    },
+    {
+      "id": "dir.amortecimento",
+      "nome": "Amortecimento da direção (atrito da caixa e do guidão; sem amortecedor de direção)",
+      "valor": 2.0,
+      "unidade": "N·m·s/rad",
+      "faixa": [
+        0.5,
+        5.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Nenhuma fonte cita amortecedor de direção na NS200; ordem de grandeza de rolamentos da coluna e piloto de mãos leves no guidão"
+      },
+      "variante": "NS200",
+      "nota": "Decide quase sozinho o modo wobble (o guidão balançando)."
+    },
+    {
       "id": "pneu.resistencia_rolamento",
       "nome": "Coeficiente de resistência ao rolamento",
       "valor": 0.015,
@@ -2153,7 +2244,7 @@
       "valor": 0.12,
       "unidade": "m",
       "faixa": [
-        0.11,
+        0.09,
         0.13
       ],
       "status": "oficial",
@@ -2163,7 +2254,8 @@
         "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
         "local": "General Specifications, Rear Suspension: Wheel Travel 120 mm"
       },
-      "variante": "carburada"
+      "variante": "carburada",
+      "nota": "20/12/2026: fontes em conflito — 120 mm no blog da Bajaj (bajajauto.com/en-lk/blogs/pulsar-ns200-specifications-explained) e 90 mm na Motorrad & Reisen (modelo 2020); a faixa passou a cobrir as duas."
     },
     {
       "id": "balanca.comprimento",
@@ -2238,7 +2330,100 @@
         "local": "Sem dado da mola nem do link do monoshock; da frequência de ~1,6 Hz típica de moto de rua com ~140 kg na traseira"
       },
       "variante": "BR 2026",
-      "nota": "A geometria real do link do monoshock não entra: a mola é linear no eixo (E010)."
+      "nota": "Desde 20/12/2026 (E010/E011) é a taxa de roda na posição de referência; a progressividade sai da geometria do monoshock de montagem direta (fatos monoshock.*)."
+    },
+    {
+      "id": "monoshock.x_foto",
+      "nome": "Ponto da mola do monoshock visto na foto: x (à frente do eixo traseiro)",
+      "valor": 0.4045,
+      "unidade": "m",
+      "faixa": [
+        0.39,
+        0.42
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "Manual do proprietário Dominar NS200 (manuais/manual-dominar-ns200.pdf), \"Localização das peças\", p. 9",
+        "local": "marca mola-traseira em dados/fotos.json, retroprojetada no plano do meio da moto com a câmera das âncoras"
+      },
+      "variante": "Dominar NS200 BR",
+      "nota": "A mola vermelha aparece numa fresta sob o banco, à frente da roda; só um ponto do eixo do amortecedor é visível. Faixa: ±6 px na foto."
+    },
+    {
+      "id": "monoshock.z_foto",
+      "nome": "Ponto da mola do monoshock visto na foto: z (acima do eixo traseiro)",
+      "valor": 0.2483,
+      "unidade": "m",
+      "faixa": [
+        0.235,
+        0.262
+      ],
+      "status": "calculado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "Manual do proprietário Dominar NS200 (manuais/manual-dominar-ns200.pdf), \"Localização das peças\", p. 9",
+        "local": "marca mola-traseira em dados/fotos.json"
+      },
+      "variante": "Dominar NS200 BR"
+    },
+    {
+      "id": "monoshock.dist_pivo",
+      "nome": "Olhal de baixo do monoshock: distância do pivô ao longo da balança",
+      "valor": 0.22,
+      "unidade": "m",
+      "faixa": [
+        0.12,
+        0.32
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Montagem direta (sem link); o olhal de baixo fica escondido pela chapa do quadro na foto do manual. Faixa: de logo atrás do pivô até perto da metade da balança"
+      },
+      "variante": "NS200",
+      "nota": "É o fato que decide se a suspensão traseira é progressiva (b ≥ ~0,2 m) ou regressiva (b ~0,12 m). Montagem direta, sem link: Autocar India (comparativo 200NS × 200 Duke, \"linkage-free monoshocks\") e a lista de peças da BikeDekho (só \"Shock Absorber Set\")."
+    },
+    {
+      "id": "monoshock.altura_balanca",
+      "nome": "Olhal de baixo do monoshock: altura acima da linha pivô–eixo",
+      "valor": 0.03,
+      "unidade": "m",
+      "faixa": [
+        0.0,
+        0.06
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Suporte soldado em cima da balança retangular; de rente ao tubo até 6 cm acima"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "monoshock.comprimento",
+      "nome": "Monoshock: comprimento olho a olho na referência",
+      "valor": 0.3,
+      "unidade": "m",
+      "faixa": [
+        0.29,
+        0.34
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "anúncios de reposição (made-in-china: \"Total Length: 290mm-300mm\"; outro anúncio: 338 mm) e um trecho do manual de serviço (\"Standard: 301.6 ∼ 302.1 mm\", sem rótulo)",
+        "local": "https://oumurs.en.made-in-china.com/product/ljFxPmbybLWE/China-Motorcycle-Part-Rear-Monoshock-Shock-Absorber-for-Pulsar200-Ns.html"
+      },
+      "variante": "Pulsar NS200 (peça de reposição)",
+      "nota": "Pesa pouco: com o ponto da foto fixo, o comprimento só muda onde fica o olhal de cima."
     },
     {
       "id": "suspensao.amortecimento",

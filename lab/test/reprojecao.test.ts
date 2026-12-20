@@ -114,6 +114,15 @@ describe('regra das âncoras, foto lateral do manual BR', () => {
     expect(de('quadro.balanca').veredito).toBe('calibrada pela foto');
   });
 
+  it('a mola do monoshock: o ponto retroprojetado no plano do meio é o dos fatos', () => {
+    const m = foto.marcas.find((x) => x.id === 'mola-traseira')!;
+    expect(m.calibra).toEqual(['monoshock.x_foto', 'monoshock.z_foto']);
+    const P = retroprojetar(r.global.c, m.pontos[0], 0);
+    const A = refTrem().eixoTraseiro;
+    expect(P[0] - A[0]).toBeCloseTo(valor('monoshock.x_foto'), 3);
+    expect(P[2] - A[2]).toBeCloseTo(valor('monoshock.z_foto'), 3);
+  });
+
   it('a balança calibrada é a que a foto mostra: pivô retroprojetado bate com os fatos', () => {
     const m = foto.marcas.find((x) => x.id === 'pivo-balanca')!;
     expect(m.calibra).toEqual(['balanca.comprimento', 'balanca.angulo_pivo']);
@@ -135,7 +144,9 @@ describe('rodada 1, com a regra escrita antes (registro)', () => {
   // Fatos de antes: disco à esquerda e pivô da constante de arranjo (6 cm à frente do pinhão).
   const antes = { 'freio.d.lado': 1, 'balanca.comprimento': 0.7046, 'balanca.angulo_pivo': 0.0761 };
   it('câmera ajustada com todas as outras peças: o pivô errado contamina e quase tudo falha', () => {
-    const r = avaliarFoto(foto, antes, 'deixa-uma-fora');
+    // As marcas daquela rodada: a da mola do monoshock entrou depois (20/12/2026, E011).
+    const daquela = { ...foto, marcas: foto.marcas.filter((m) => m.id !== 'mola-traseira') };
+    const r = avaliarFoto(daquela, antes, 'deixa-uma-fora');
     const v = Object.fromEntries(r.pecas.map((p) => [p.peca, p.veredito]));
     expect(v).toEqual({
       'roda.t': 'falha', 'roda.d': 'falha', 'freio.d.disco': 'falha', 'freio.d.pinca': 'a foto não resolve',

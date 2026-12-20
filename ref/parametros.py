@@ -214,6 +214,57 @@ def entrada_arfagem(cenario="arrancada", s=None, forca_mao=150.0, opcoes=None):
         "cenario": {"tipo": cenario, "forca": forca, "tSubida": tSubida, "t0": 0.3},
         "tFim": 2.0, "dt": 0.0005, "amostra": 20,
     }
+    # Monoshock de montagem direta: geometria pela foto e pelas suposições; rigidez e amortecimento pela taxa de roda.
+    from modelos import monoshock as MS
+    m = MS.montar(P0, al0, valor("monoshock.dist_pivo", s), valor("monoshock.altura_balanca", s),
+                  [A0[0] + valor("monoshock.x_foto", s), A0[1] + valor("monoshock.z_foto", s)], valor("monoshock.comprimento", s))
+    e["mono"] = MS.calibrar(m, al0, e["kAl"], e["cAl"], lev * (FzT0 - mT * g))
+    e["traseira"] = "monoshock"
+    if opcoes:
+        e.update(opcoes)
+    return e
+
+
+def entrada_moto3d(s=None, v=20.0, torque=0.0, t0=0.5, duracao=0.0, opcoes=None):
+    """E011: entradas do modelo 3D (ref/modelos/moto3d.py), montadas dos fatos. A geometria do plano lateral, as
+    massas, as molas e o monoshock são os da E010; as inércias de rolagem e guinada, as da E008."""
+    import math
+    from modelos.moto3d import _sub, _esc
+    a = entrada_arfagem("arrancada", s)
+    w = whipple_ns200(s)
+    Rt, Rd, L = a["Rt"], a["Rd"], a["L"]
+    b = lambda X, Z: [X, 0.0, Z - Rt]          # ponto do plano da E010 (chão em z = 0) → quadro (eixo traseiro na origem)
+    eps = valor("dir.caster", s)
+    u0 = [-math.sin(eps), 0.0, math.cos(eps)]
+    n = [math.cos(eps), 0.0, math.sin(eps)]
+    d = Rd * math.sin(eps) - valor("dir.trail", s) * math.cos(eps)
+    F0 = b(L, Rd)
+    S = _sub(F0, _esc(d, n))
+    GH = b(w["xH"], -w["zH"])
+    P0 = [a["G0"][0] + a["bP"][0], a["G0"][1] + a["bP"][1]]
+    O0 = [a["G0"][0] + a["bO"][0], a["G0"][1] + a["bO"][1]]
+    ky = valor("corpo.raio_giro_y", s)
+    Ck = valor("pneu.mf_B", s) * valor("pneu.mf_C", s) * valor("pneu.mu_pico_seco", s)
+    e = {
+        "g": a["g"], "rR": Rt, "rF": Rd, "rcR": valor("pneu.t.raio_secao", s), "rcF": valor("pneu.d.raio_secao", s),
+        "mB": w["mB"], "bG": b(w["xB"], -w["zB"]),
+        "IB": [[w["IBxx"], 0.0, 0.0], [0.0, w["mB"] * ky * ky, 0.0], [0.0, 0.0, w["IBzz"]]],
+        "mH": w["mH"], "bGH_S": _sub(GH, S),
+        "IH": [[w["IHxx"], 0.0, 0.0], [0.0, w["IHyy"], 0.0], [0.0, 0.0, w["IHzz"]]],
+        "mR": w["mR"], "IRd": w["IRxx"], "IRp": w["IRyy"], "mF": w["mF"], "IFd": w["IFxx"], "IFp": w["IFyy"],
+        "bP": b(P0[0], P0[1]), "Lb": a["Lb"], "al0": a["al0"], "u0": u0, "bS": S, "bF_S": _esc(d, n),
+        "bSp": b(O0[0], O0[1]),
+        "kAl": a["kAl"], "cAl": a["cAl"], "alLivre": a["alLivre"], "alMin": a["alMin"], "alMax": a["alMax"],
+        "kBatAl": a["kBatAl"], "traseira": a["traseira"], "mono": a["mono"],
+        "kF": a["kF"], "cF": a["cF"], "sLivre": a["sLivre"], "sMin": a["sMin"], "sMax": a["sMax"], "kBatF": a["kBatF"],
+        "kp": a["kp"], "cp": a["cp"],
+        "Ca": valor("pneu.rigidez_deriva", s), "Ck": Ck, "Cg": valor("pneu.rigidez_camber", s),
+        "sigma": valor("pneu.comprimento_relaxacao", s), "mu": valor("pneu.mu_pico_seco", s), "vEps": 1.0,
+        "cDir": valor("dir.amortecimento", s), "Kv": a["mTot"] * Rt, "vRef": v,
+        "FzT0": a["FzT0"], "FzD0": a["FzD0"], "mTot": a["mTot"],
+        "cenario": {"torque": torque, "t0": t0, "duracao": duracao}, "phiQueda": 1.0,
+        "tFim": 3.0, "dt": 0.001, "amostra": 10,
+    }
     if opcoes:
         e.update(opcoes)
     return e

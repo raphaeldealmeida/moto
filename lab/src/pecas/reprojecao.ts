@@ -124,6 +124,8 @@ export function modelo(s: Subst = {}): Modelo {
       'pinca.centro': r.centroPinca,
       'balanca.pivo': comY(t.pivo, -0.12),            // face direita da chapa do quadro
       'embreagem.tampa': comY(t.eixoEntrada, -0.13),  // face da tampa da embreagem, lado direito
+      // mola do monoshock, no plano do meio: ponto calibrado na própria foto (fatos monoshock.x_foto e z_foto)
+      'monoshock.foto': [t.eixoTraseiro[0] + valor('monoshock.x_foto', s), 0, t.eixoTraseiro[2] + valor('monoshock.z_foto', s)],
     },
     retas: { 'garfo.eixo_direito': { p: comY(r.eixoRoda, -dg / 2), d: r.u } },
   };

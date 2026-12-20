@@ -1034,6 +1034,25 @@
        446.1
       ]
      ]
+    },
+    {
+     "id": "mola-traseira",
+     "peca": "quadro.balanca",
+     "tipo": "ponto",
+     "modelo": "monoshock.foto",
+     "sigma_px": 6,
+     "metodo": "à mão: centro das espiras vermelhas visíveis na fresta sob o banco",
+     "suposicao": "a mola está no plano do meio da moto (monoshock central)",
+     "pontos": [
+      [
+       428,
+       366
+      ]
+     ],
+     "calibra": [
+      "monoshock.x_foto",
+      "monoshock.z_foto"
+     ]
     }
    ]
   }

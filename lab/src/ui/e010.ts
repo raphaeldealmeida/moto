@@ -1,5 +1,6 @@
 // E010 · Agachamento e mergulho (D3 plano): a moto de lado, com balança, garfo e pneus, ao acelerar e ao frear.
 import { antiAgachamento, geometriaNoEstado, simular, tangenteCorrente, type SaidaArfagem, type V2 } from '../modelos/arfagem';
+import { comprimento as comprimentoMono, curva as curvaMono, pontos as pontosMono } from '../modelos/monoshock';
 import { entradaArfagem } from '../parametros';
 import { adiado, cabecalho, caixa, doFato, h, layout, leituras, num, painel, tabelaFatos } from './comum';
 import { grafico } from './grafico';
@@ -31,7 +32,7 @@ export function montarE010(alvo: HTMLElement) {
     doFato('piloto.tempo_embreagem', 'Tempo para soltar a embreagem', 0.01, (v) => `${num(v)} s`),
     doFato('piloto.massa', 'Massa do piloto', 1, (v) => `${num(v, 0)} kg`),
   ], adiado(calcular));
-  const gArf = caixa(graficos), gComp = caixa(graficos), gCarga = caixa(graficos);
+  const gArf = caixa(graficos), gComp = caixa(graficos), gCarga = caixa(graficos), gMono = caixa(graficos);
   tabelaFatos(alvo, 'E010');
 
   let r: SaidaArfagem | null = null;
@@ -68,6 +69,14 @@ export function montarE010(alvo: HTMLElement) {
       ['Garfo no fim', `${num(R.compDFim * 1000, 1)} mm`],
       ['Traseira no fim', `${num(R.compTFim * 1000, 1)} mm ${R.compTFim < 0 ? '(sobe)' : '(abaixa)'}`],
     ];
+    const cm = curvaMono(e.mono!, e.Lb, e.al0, e.alMin, e.alMax, 40);
+    const prog = (cm.taxa[cm.taxa.length - 1] / cm.taxa[0] - 1) * 100;
+    linhas.push(['Monoshock (montagem direta)', `curso do amortecedor ${num((cm.cursoAmort[cm.cursoAmort.length - 1] - cm.cursoAmort[0]) * 1000, 0)} mm para ${num((cm.curso[cm.curso.length - 1] - cm.curso[0]) * 1000, 0)} mm na roda; ${prog >= 0 ? 'endurece' : 'amolece'} ${num(Math.abs(prog), 0)} % do fim de curso estendido ao comprimido`]);
+    grafico(gMono, {
+      titulo: 'Monoshock: taxa de roda ao longo do curso (só a mola)', eixoX: { rotulo: 'curso da roda (mm, + comprimindo; 0 = parada)' }, eixoY: { rotulo: 'N/mm', min: 0 },
+      series: [{ nome: 'taxa de roda', cor: 'var(--tras)', pontos: cm.curso.map((c, i) => [c * 1000, cm.taxa[i] / 1000]) },
+        { nome: 'relação de alavanca × 50', cor: 'var(--suave)', tracejado: true, pontos: cm.curso.map((c, i) => [c * 1000, cm.relacao[i] * 50]) }],
+    });
     if (R.FzDMin <= 0) linhas.push(['Atenção', 'a roda dianteira saiu do chão (empinou)']);
     if (R.FzTMin <= 0) linhas.push(['Atenção', 'a roda traseira saiu do chão (stoppie)']);
     leituras(dl, linhas);
@@ -113,6 +122,13 @@ export function montarE010(alvo: HTMLElement) {
       <line x1="${X(St)}" y1="${Y(St)}" x2="${X(Sp)}" y2="${Y(Sp)}" stroke="#c9a227" stroke-width="2.5"/>
       <polygon points="${P(g.P)} ${P(g.O)} ${P(g.G)} ${P(g.H)}" fill="var(--faixa)" stroke="var(--suave)" stroke-width="2"/>
       <line x1="${X(g.P)}" y1="${Y(g.P)}" x2="${X(g.A)}" y2="${Y(g.A)}" stroke="var(--tras)" stroke-width="9" stroke-linecap="round"/>
+      ${(() => {
+        // Monoshock: os olhais estão no referencial de projeto (chão); leva para o estado pela arfagem e posição do corpo.
+        const m = e.mono!, mundo = (p: V2): V2 => { const bx = p[0] - e.G0[0], bz = p[1] - e.G0[1], c = Math.cos(yy[2]), s = Math.sin(yy[2]); return [yy[0] + c * bx - s * bz, yy[1] + s * bx + c * bz]; };
+        const U = mundo(m.U), D = mundo(pontosMono(m, yy[3]).D);
+        const ll = comprimentoMono(m, yy[3])[0];
+        return `<line x1="${X(U)}" y1="${Y(U)}" x2="${X(D)}" y2="${Y(D)}" stroke="#c0392b" stroke-width="6" stroke-dasharray="${(ll * esc / 14).toFixed(1)} 3"/><circle cx="${X(U)}" cy="${Y(U)}" r="4" fill="#c0392b"/><circle cx="${X(D)}" cy="${Y(D)}" r="4" fill="#c0392b"/>`;
+      })()}
       <line x1="${X(g.H)}" y1="${Y(g.H)}" x2="${X(g.F)}" y2="${Y(g.F)}" stroke="var(--diant)" stroke-width="9" stroke-linecap="round"/>
       <circle cx="${X(g.P)}" cy="${Y(g.P)}" r="5" fill="var(--papel)" stroke="var(--tinta)"/>
       <circle cx="${X(g.G)}" cy="${Y(g.G)}" r="7" fill="var(--tinta)"/><text x="${X(g.G) + 10}" y="${Y(g.G) - 8}" font-size="13" fill="var(--tinta)">CG</text>

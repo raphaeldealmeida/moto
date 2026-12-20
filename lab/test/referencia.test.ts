@@ -9,6 +9,7 @@ import e007 from '../../dados/casos/e007-abs.json';
 import e008 from '../../dados/casos/e008-whipple.json';
 import e009 from '../../dados/casos/e009-direcao.json';
 import e010 from '../../dados/casos/e010-arfagem.json';
+import e011 from '../../dados/casos/e011-moto3d.json';
 import parametrosCasos from '../../dados/casos/parametros.json';
 import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
 import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
@@ -17,6 +18,8 @@ import { eDaRazao, frenagemRoda, mu } from '../src/modelos/roda';
 import { autovalores, faixaEstavel, matrizes, simular } from '../src/modelos/whipple';
 import { esterco, estercoMaximo, mergulho, offset, raioDeGiro } from '../src/modelos/direcao';
 import { antiAgachamento, simular as simularArfagem } from '../src/modelos/arfagem';
+import * as M3 from '../src/modelos/moto3d';
+import { curva as curvaMono } from '../src/modelos/monoshock';
 import * as P from '../src/parametros';
 import { PY_TS_ABS, PY_TS_REL, perto } from '../src/margens';
 
@@ -69,6 +72,12 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
     return { resumo: r.resumo, theta: cada4(s.theta), compT: cada4(s.compT), compD: cada4(s.compD), FzT: cada4(s.FzT), FzD: cada4(s.FzD) };
   },
   antiAgachamento: (c) => antiAgachamento(c.entrada.e),
+  estado3d: (c) => M3.estadoInicial(c.entrada.e, c.entrada.v),
+  derivadas3d: (c) => M3.derivadas(c.entrada.e, c.entrada.t, c.entrada.y),
+  simular3d: (c) => { const r = M3.simular(c.entrada.e); return { serie: r.serie, resumo: r.resumo }; },
+  modos3d: (c) => M3.modos(c.entrada.e, c.entrada.v),
+  laterais3d: (c) => M3.autovaloresLaterais(c.entrada.e, c.entrada.v),
+  monoshock: (c) => curvaMono(c.entrada.m, c.entrada.Lb, c.entrada.al0, c.entrada.alMin, c.entrada.alMax, 10),
   simular: (c) => {
     const e = c.entrada;
     const a = simular(e.p, e.v, e.T, e.t0, e.t1, e.tFim, e.dt).filter((_, i) => i % 20 === 0);
@@ -91,6 +100,7 @@ bateria('E007 ABS', e007, (c) => porTipo[c.tipo!](c));
 bateria('E008 Whipple', e008, (c) => porTipo[c.tipo!](c));
 bateria('E009 direção', e009, (c) => porTipo[c.tipo!](c));
 bateria('E010 arfagem', e010, (c) => porTipo[c.tipo!](c));
+bateria('E011 moto 3D', e011, (c) => porTipo[c.tipo!](c));
 
 describe('parâmetros montados dos fatos', () => {
   const montar: Record<string, () => unknown> = {
@@ -101,6 +111,7 @@ describe('parâmetros montados dos fatos', () => {
     direcao: () => P.geoDirecao(),
     mergulho: () => P.entradaMergulho(9.81),
     arfagem: () => P.entradaArfagem('freada'),
+    moto3d: () => P.entradaMoto3d(),
   };
   for (const c of lista(parametrosCasos)) it(c.nome, () => confere(montar[c.tipo!](), c.saida, c.nome));
 });

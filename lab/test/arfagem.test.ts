@@ -23,6 +23,7 @@ describe('E010 arfagem', () => {
   it('sem amortecimento e sem entrada, a energia se conserva (integração RK4)', () => {
     const e = { ...entradaArfagem('arrancada'), cAl: 0, cF: 0, cp: 0, tFim: 1.0 };
     e.cenario = { ...e.cenario, forca: 0 };
+    e.mono = { ...e.mono!, cs: 0 };
     const y0 = estadoInicial(e);
     y0[6] = 0.2; y0[7] = 0.3; // sobe e gira um pouco: as molas trabalham, os batentes não
     const E0 = energia(e, y0);

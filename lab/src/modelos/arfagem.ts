@@ -4,6 +4,7 @@
 // Pneus só empurram (a roda pode sair do chão). A corrente puxa a roda na linha do trecho de cima e o quadro
 // no pinhão; o freio dianteiro reage no garfo.
 
+import { energia as energiaMono, torque as torqueMono, type Monoshock } from './monoshock';
 export type V2 = [number, number];
 export interface CenarioArfagem { tipo: 'arrancada' | 'freada'; forca: number; tSubida: number; t0: number }
 export interface EntradaArfagem {
@@ -13,12 +14,13 @@ export interface EntradaArfagem {
   kF: number; cF: number; sLivre: number; sMin: number; sMax: number; kBatF: number;
   FzT0: number; FzD0: number; hTot: number; xTot: number; mTot: number; mu: number;
   cenario: CenarioArfagem; tFim: number; dt: number; amostra: number;
+  traseira?: 'monoshock' | 'linear'; mono?: Monoshock;
 }
 
 const rot = (th: number, v: V2): V2 => { const c = Math.cos(th), s = Math.sin(th); return [c * v[0] - s * v[1], s * v[0] + c * v[1]]; };
 const perp = (v: V2): V2 => [-v[1], v[0]];
 
-function resolver(A: number[][], b: number[]): number[] {
+export function resolver(A: number[][], b: number[]): number[] {
   const n = b.length, M = A.map((l, i) => [...l, b[i]]);
   for (let c = 0; c < n; c++) {
     let p = c;
@@ -76,6 +78,17 @@ export function forcas(e: EntradaArfagem, t: number, y: number[]) {
   return { A, F, O, St, Sp, ec, FzT, FzD, FxT, FxD, T, penT, penD };
 }
 
+/** Torque da suspensão traseira na balança (sem os batentes): monoshock pela geometria, ou mola linear em α. */
+export function molaTraseira(e: EntradaArfagem, al: number, wal: number): number {
+  if (e.traseira === 'monoshock') return torqueMono(e.mono!, al, wal);
+  return -e.kAl * (al - e.alLivre) - e.cAl * wal;
+}
+
+export function energiaTraseira(e: EntradaArfagem, al: number): number {
+  if (e.traseira === 'monoshock') return energiaMono(e.mono!, al);
+  return 0.5 * e.kAl * (al - e.alLivre) ** 2;
+}
+
 export function derivadas(e: EntradaArfagem, t: number, y: number[]): number[] {
   const [x, z, th, al, s, vx, vz, w, wal, vs] = y;
   const g = e.g;
@@ -106,7 +119,7 @@ export function derivadas(e: EntradaArfagem, t: number, y: number[]): number[] {
   aplicar(JF, [-e.mD * aF[0], -e.mD * g - e.mD * aF[1]]);
   const rC: V2 = [F[0] - x, -z];
   aplicar([[1, 0, -rC[1], 0, ru[0]], [0, 1, rC[0], 0, ru[1]]], [f.FxD, f.FzD]);
-  Q[3] += -e.kAl * (al - e.alLivre) - e.cAl * wal;
+  Q[3] += molaTraseira(e, al, wal);
   if (al < e.alMin) Q[3] += e.kBatAl * (e.alMin - al);
   if (al > e.alMax) Q[3] -= e.kBatAl * (al - e.alMax);
   Q[4] += -e.kF * (s - e.sLivre) - e.cF * vs;
@@ -149,7 +162,7 @@ export function energia(e: EntradaArfagem, y: number[]): number {
   let K = 0.5 * e.M * (vx * vx + vz * vz) + 0.5 * e.I * w * w;
   K += 0.5 * e.mT * (vA[0] ** 2 + vA[1] ** 2) + 0.5 * e.mD * (vF[0] ** 2 + vF[1] ** 2);
   let U = e.g * (e.M * z + e.mT * A[1] + e.mD * F[1]);
-  U += 0.5 * e.kAl * (al - e.alLivre) ** 2 + 0.5 * e.kF * (s - e.sLivre) ** 2;
+  U += energiaTraseira(e, al) + 0.5 * e.kF * (s - e.sLivre) ** 2;
   for (const pen of [e.Rt - A[1], e.Rd - F[1]]) if (pen > 0) U += 0.5 * e.kp * pen * pen;
   return K + U;
 }

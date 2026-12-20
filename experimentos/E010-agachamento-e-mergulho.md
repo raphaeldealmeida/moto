@@ -52,11 +52,31 @@ Página: aba **E010** do laboratório. O modelo é [`ref/modelos/arfagem.py`](..
 ## Sensibilidade e Monte Carlo (página Sensibilidade)
 
 - **Saída medida:** o agachamento traseiro 1,2 s depois de soltar a embreagem.
-- **Base:** −9,4 mm, ou seja, a traseira sobe.
-- **Faixa RSS:** de −23,5 a +9,7 mm.
-- **Monte Carlo pela fonte, intervalo de 90 %:** de −19,9 a +8,5 mm, mediana −3,9 mm. Desde 20/12/2026, com a coroa conferida na moto (40 dentes), ela não é mais sorteada; antes, de −18,8 a +9,1 mm.
+- **Base:** −9,2 mm, ou seja, a traseira sobe (−9,4 mm antes do monoshock com geometria).
+- **Faixa RSS:** de −23,1 a +9,4 mm.
+- **Monte Carlo pela fonte, intervalo de 90 %:** de −19,9 a +8,4 mm, mediana −5,9 mm (com o monoshock; antes, −19,9 a +8,5 mm, mediana −3,9 mm). Desde 20/12/2026, com a coroa conferida na moto (40 dentes), ela não é mais sorteada; antes, de −18,8 a +9,1 mm.
 
 O sinal **não está garantido**. O fato que mais pesa é a altura do pinhão (`trans.angulo_balanca`, estimado), que move o resultado de −21 a +8 mm. Depois vêm a mola traseira e a altura do pivô. A pergunta 1 só fecha com o pinhão localizado de verdade.
+
+## Atualização (20/12/2026): monoshock com a geometria de montagem
+
+- **Montagem:** a suspensão traseira deixou de ser uma mola linear no ângulo da balança. Agora é o **monoshock de montagem direta, sem link**: a Autocar India fala em "linkage-free monoshocks", e a lista de peças só tem o "Shock Absorber Set".
+- **Geometria:**
+  - o amortecedor passa pelo ponto da mola vermelha que aparece na foto lateral do manual BR (marca `mola-traseira`, retroprojetada no plano do meio);
+  - o olhal de baixo fica na balança a b do pivô, uma suposição de 0,12 a 0,32 m, porque a chapa do quadro o esconde na foto.
+- **Calibração:** a mola é ajustada para a taxa de roda na posição parada continuar a mesma (22 N/mm). **Só a progressividade vem da geometria.**
+- **O que a geometria dá:**
+
+  | b (olhal de baixo) | Taxa de roda, do estendido ao comprimido | Curso do amortecedor |
+  |---|---|---|
+  | 0,12 m | **amolece** 27 % | 26 mm |
+  | 0,17 m | quase linear | 38 mm |
+  | 0,22 m (base) | **endurece** 14 % | 45 mm (para 120 mm na roda), mola de ~160 N/mm |
+  | 0,32 m | endurece 9 % | 50 mm |
+
+- **Efeito nos resultados:** pequeno. Na largada a traseira sobe 9,2 mm em vez de 9,4 mm.
+- **Curso traseiro:** as fontes divergem, 120 mm no blog da Bajaj e 90 mm na Motorrad & Reisen. A faixa do fato passou a ir de 90 a 130 mm.
+- **O que fecharia b:** uma foto da balança sem a carenagem lateral (anúncio de balança ou de amortecedor no Mercado Livre ou no eBay), ou o catálogo de peças, prancha 28.
 
 ## Limites
 

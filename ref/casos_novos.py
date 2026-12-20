@@ -11,6 +11,8 @@ from modelos.trem import biela_manivela, cadeia_torque, interpolar
 from modelos.direcao import compressao_frenagem, esterco, esterco_maximo, mergulho, offset, raio_de_giro
 from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
 from modelos import arfagem as ARF
+from modelos import moto3d as M3
+from modelos import monoshock as MS
 
 
 def _num(x):
@@ -203,6 +205,37 @@ def e010():
     return out
 
 
+def e011():
+    """D3 em 3D: equilíbrio, derivadas num estado inclinado, simulação curta com pulso no guidão, modos laterais
+    da NS200 e do benchmark; e a curva do monoshock."""
+    out = []
+    e = P.entrada_moto3d()
+    y = M3.estado_inicial(e, 20.0)
+    out.append({"tipo": "estado3d", "nome": "moto em pé a 20 m/s", "entrada": {"e": e, "v": 20.0}, "saida": y})
+    yp = list(y)
+    for i, v in ((4, 0.1), (7, 0.05), (9 + 4, 0.2), (9 + 7, -0.3), (9 + 3, 0.1)):
+        yp[i] += v
+    yp[20], yp[21] = 100.0, -50.0
+    out.append({"tipo": "derivadas3d", "nome": "derivadas num estado inclinado e esterçado",
+                "entrada": {"e": e, "y": yp, "t": 0.0}, "saida": M3.derivadas(e, 0.0, yp)})
+    e2 = P.entrada_moto3d(None, 20.0, 15.0, 0.05, 0.15, {"tFim": 0.4, "amostra": 20})
+    r = M3.simular(e2)
+    out.append({"tipo": "simular3d", "nome": "pulso de 15 N·m no guidão a 20 m/s",
+                "entrada": {"e": e2}, "saida": {"serie": r["serie"], "resumo": r["resumo"]}})
+    for v in (10.0, 30.0):
+        m = M3.modos(e, v)
+        out.append({"tipo": "modos3d", "nome": f"modos laterais da NS200 a {v:g} m/s", "entrada": {"e": e, "v": v}, "saida": m})
+    eb = M3.entrada_benchmark()
+    for v in (4.0, 6.0):
+        out.append({"tipo": "laterais3d", "nome": f"benchmark, autovalores laterais a {v:g} m/s",
+                    "entrada": {"e": eb, "v": v}, "saida": M3.autovalores_laterais(eb, v)})
+    a = P.entrada_arfagem()
+    out.append({"tipo": "monoshock", "nome": "curva do monoshock (base)",
+                "entrada": {"m": a["mono"], "Lb": a["Lb"], "al0": a["al0"], "alMin": a["alMin"], "alMax": a["alMax"]},
+                "saida": MS.curva(a["mono"], a["Lb"], a["al0"], a["alMin"], a["alMax"], 10)})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -213,9 +246,10 @@ def parametros():
         {"tipo": "direcao", "nome": "geoDirecao()", "saida": P.geo_direcao()},
         {"tipo": "mergulho", "nome": "entradaMergulho(9,81)", "saida": P.entrada_mergulho(9.81)},
         {"tipo": "arfagem", "nome": "entradaArfagem(freada)", "saida": P.entrada_arfagem("freada")},
+        {"tipo": "moto3d", "nome": "entradaMoto3d()", "saida": P.entrada_moto3d()},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("parametros.json", parametros)]

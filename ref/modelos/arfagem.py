@@ -105,6 +105,21 @@ def forcas(e, t, y):
             "penT": penT, "penD": penD}
 
 
+def mola_traseira(e, al, wal):
+    """Torque da suspensão traseira na balança (sem os batentes): monoshock pela geometria, ou mola linear em α."""
+    if e.get("traseira") == "monoshock":
+        from modelos import monoshock as MS
+        return MS.torque(e["mono"], al, wal)
+    return -e["kAl"] * (al - e["alLivre"]) - e["cAl"] * wal
+
+
+def energia_traseira(e, al):
+    if e.get("traseira") == "monoshock":
+        from modelos import monoshock as MS
+        return MS.energia(e["mono"], al)
+    return 0.5 * e["kAl"] * (al - e["alLivre"]) ** 2
+
+
 def derivadas(e, t, y):
     x, z, th, al, s, vx, vz, w, wal, vs = y
     g = e["g"]
@@ -151,7 +166,7 @@ def derivadas(e, t, y):
     JC = [[1.0, 0.0, -rC[1], 0.0, ru[0]], [0.0, 1.0, rC[0], 0.0, ru[1]]]
     aplicar(JC, [f["FxD"], f["FzD"]])
     # Molas, amortecedores e batentes.
-    Q[3] += -e["kAl"] * (al - e["alLivre"]) - e["cAl"] * wal
+    Q[3] += mola_traseira(e, al, wal)
     if al < e["alMin"]:
         Q[3] += e["kBatAl"] * (e["alMin"] - al)
     if al > e["alMax"]:
@@ -203,7 +218,7 @@ def energia(e, y):
     K = 0.5 * e["M"] * (vx * vx + vz * vz) + 0.5 * e["I"] * w * w
     K += 0.5 * e["mT"] * (vA[0] ** 2 + vA[1] ** 2) + 0.5 * e["mD"] * (vF[0] ** 2 + vF[1] ** 2)
     U = e["g"] * (e["M"] * z + e["mT"] * A[1] + e["mD"] * F[1])
-    U += 0.5 * e["kAl"] * (al - e["alLivre"]) ** 2 + 0.5 * e["kF"] * (s - e["sLivre"]) ** 2
+    U += energia_traseira(e, al) + 0.5 * e["kF"] * (s - e["sLivre"]) ** 2
     for pen in (e["Rt"] - A[1], e["Rd"] - F[1]):
         if pen > 0:
             U += 0.5 * e["kp"] * pen * pen

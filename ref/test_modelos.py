@@ -65,11 +65,39 @@ class TestArfagem(unittest.TestCase):
         from modelos.arfagem import energia, estado_inicial, simular
         e = P.entrada_arfagem("arrancada", opcoes={"cAl": 0.0, "cF": 0.0, "cp": 0.0, "tFim": 0.5})
         e["cenario"] = dict(e["cenario"], forca=0.0)
+        e["mono"] = dict(e["mono"], cs=0.0)
         y0 = estado_inicial(e)
         y0[6], y0[7] = 0.2, 0.3
         E0 = energia(e, y0)
         r = simular(e, y0)
         self.assertLess(abs(energia(e, r["final"]) - E0) / abs(E0), 1e-7)
+
+
+
+class TestMoto3d(unittest.TestCase):
+    """E011: estática igual à E010 e limite de Whipple (a comparação com o TS fica nos casos)."""
+
+    def test_estatica(self):
+        from modelos import moto3d as M
+        from modelos.arfagem import estado_inicial, forcas
+        e = P.entrada_moto3d()
+        y = M.estado_inicial(e, 0.0)
+        _, pT, pD = M.forcas(e, 0.0, y)
+        a = P.entrada_arfagem()
+        y2 = estado_inicial(a)
+        f = forcas(a, 0.0, y2)
+        self.assertAlmostEqual(pT["N"] / f["FzT"], 1, places=9)
+        self.assertAlmostEqual(y[5], y2[2], places=9)
+
+    def test_whipple(self):
+        from modelos import moto3d as M
+        e = M.entrada_benchmark()
+        for v in (2.0, 4.0, 6.0, 8.0):
+            nosso = sorted([p for p in M.autovalores_laterais(e, v) if 1e-6 < math.hypot(*p) < 60], key=lambda p: (-p[0], -p[1]))
+            ref = sorted([[r.real, r.imag] for r in autovalores(BENCHMARK, v)], key=lambda p: (-p[0], -p[1]))
+            self.assertEqual(len(nosso), len(ref))
+            for a, b in zip(nosso, ref):
+                self.assertLess(math.hypot(a[0] - b[0], a[1] - b[1]) / max(1.0, math.hypot(*b)), 1e-3)
 
 
 if __name__ == "__main__":
