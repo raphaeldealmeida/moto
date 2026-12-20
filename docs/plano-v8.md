@@ -1,0 +1,502 @@
+<!-- Cópia do Plano v8 (Claude Docs: https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), exportada em 20/12/2026, rev. 104.
+     O original é o documento no Claude Docs; esta cópia é para acompanhamento e é atualizada a cada mudança no plano.
+     As duas figuras (arquitetura e roteiro de fases) não saem na exportação: veja-as no link acima. -->
+
+# Plano v8: gêmeo digital da Dominar NS200
+
+Dec 20, 2026 · @Raphael de Almeida
+
+## Objetivo e perguntas de estudo
+
+O projeto é um laboratório pessoal: uma ferramenta web e uma base de dados da Bajaj Dominar NS200 brasileira para estudar e experimentar. O aprendizado vem de usar a ferramenta e também de construí-la.
+
+Não é um trabalho acadêmico a submeter. O rigor de fontes, incerteza e verificação fica porque faz parte do aprendizado, e não para convencer ninguém.
+
+**Ciclo de estudo:** fazer uma pergunta, prever a resposta, simular, comparar e registrar no caderno de experimentos onde a previsão errou.
+
+**Perguntas de estudo iniciais**
+
+- Como a força na manete vira pressão na pinça, e o que o ABS faz, passo a passo, numa frenagem em piso molhado?
+- Quanto a distância de frenagem muda se o CG subir 5 cm?
+- Em que marcha e rotação a NS200 acelera mais forte, e quando ela começa a empinar?
+- Por que a moto se endireita sozinha acima de certa velocidade, e por que o contraesterço funciona?
+- Como a força do pistão chega ao pneu, peça por peça?
+- Quanto cada resultado depende dos parâmetros que não conheço bem, como pneu e CG?
+
+Cada resultado sai com a sensibilidade aos parâmetros incertos, e cada parâmetro usado é rastreável até a fonte.
+
+## Premissas e escopo
+
+A moto real não é desmontada, medida nem fotografada: toda informação vem de manuais, catálogo de peças, normas, literatura e imagens públicas da internet.
+
+- **Variante-alvo:** Dominar NS200 brasileira 2026. Motor monocilíndrico SOHC, 4 válvulas, 3 velas, 72 × 49 mm, injeção eletrônica, ABS de 2 canais, garfo invertido Ø33 mm. O documento de oficina mais próximo é o Anexo C (Training Notes FI USD ABS 2 canais).
+- **Em loco:** cada peça é estudada no lugar dela, com as vizinhas presentes, e não isolada numa bancada.
+- **Precisão:** didática. Cotas exatas onde há âncora (manual ou norma); no resto, cota plausível com incerteza declarada.
+- **Dentro do escopo:** grafo de interfaces da moto inteira; geometria; cinemática dos mecanismos; fluxos de óleo, água, ar, combustível, fluido de freio e sinais; dinâmica de aceleração, frenagem e esterçamento.
+- **Fora do escopo:** rigidez estrutural por elementos finitos, comportamento térmico, desgaste e folgas de rolamento, e qualquer uso do modelo para fabricar peças.
+- **Nada de terceiros:** nenhum modelo 3D, blueprint ou textura de terceiros entra no modelo. Imagens públicas servem só de referência de medida e são citadas.
+
+## Princípio de construção
+
+Só se constrói o que o próximo experimento exige. A física vem antes da geometria detalhada; o 3D entra cedo, mas simples, e ganha detalhe quando um experimento pede.
+
+- Os experimentos começam em gráficos 2D com parâmetros ajustáveis.
+- Um esqueleto 3D de nível L0 (rodas, eixos, pivôs e caixas) mostra cada experimento no lugar dele na moto.
+- Grafo, parâmetros, fontes e testes crescem por experimento. Nada é inventariado antes de ser usado.
+- Uma arquitetura preparada para crescer não precisa estar completa para começar. Desde o primeiro dia ficam só ids persistentes, unidades SI, rastreabilidade e a separação entre dado oficial e estimado.
+- Timebox: um experimento que não fecha numa sessão de estudo é simplificado ou dividido.
+
+## Sequência de experimentos
+
+Os experimentos vão do mais simples ao mais acoplado, e cada um muda uma variável por vez sobre uma base que já funciona. O ABS entra só depois que a roda travando já foi vista sem ele.
+
+| # | Pergunta | Modelo | No esqueleto 3D |
+| --- | --- | --- | --- |
+| E001 | Como a altura do CG muda a transferência de carga entre os eixos? | Corpo rígido, quase estático: ΔFz = m · a · h / L | Setas de carga nas duas rodas |
+| E002 | Como a força na manete vira torque no disco? | Cadeia estática: alavanca, cilindro mestre, pistões da pinça, atrito da pastilha, raio efetivo | Manete, linha, pinça e disco destacados |
+| E003 | Qual a distância de frenagem, e quando a traseira levanta (stoppie)? | E001 + E002 com μ constante | Moto inclinando para a frente |
+| E004 | Como a força do pistão chega ao pneu, peça por peça? | Cadeia estática de torque: biela-manivela, primária, câmbio, corrente, roda | Caminho do torque destacado |
+| E005 | Em que marcha a NS200 acelera mais forte, e quando empina? | Curva de torque, relações, eficiência, raio dinâmico, arrasto, limite de tração e de empinar | Moto levantando a frente |
+| E006 | O que acontece quando a roda trava? | μ(κ), dinâmica de rotação da roda, regularização em baixa velocidade | Roda parando de girar |
+| E007 | O que o ABS muda no escorregamento? | E006 + controlador didático: velocidade da roda, velocidade de referência, escorregamento, lógica e modulação de pressão | Sensor, modulador e pinça em sequência |
+| E008 | Por que a moto se endireita sozinha acima de certa velocidade? | Whipple linear: primeiro o benchmark, depois a NS200 com massas concentradas | Garfo e quadro em modo de oscilação |
+| E009 | Como o esterço e a freada mudam o trail? | Rotação vetorial em volta do eixo de direção (roda fina) + mergulho do garfo como mola linear com a carga da E001 | Guidão girando, garfo comprimindo, contato e eixo no chão marcados |
+
+Depois da E008, o D3 e o Monte Carlo já entraram (E010 e E011). Os demais sistemas entram pela fase F7, em dois níveis: N1 · manutenção (peças, procedimentos e valores do manual, sem física e sem pergunta) e N2 · modelo físico (com uma pergunta que o dono escolhe entre opções propostas, cada uma com o dado publicado que a valida).
+
+## Caderno de experimentos
+
+Cada experimento é um arquivo markdown em `experimentos/`, por exemplo `E001-transferencia-de-carga.md`. O mínimo cabe em cinco linhas; o resto é opcional, para o caderno não virar burocracia e ser pulado.
+
+| Campo | Obrigatório | Conteúdo |
+| --- | --- | --- |
+| Pergunta | Sim | Um fenômeno e uma variável por rodada |
+| Previsão | Sim | Número com faixa, com a conta à mão que a sustenta, escrita antes de simular |
+| Resultado | Sim | Saída da simulação, com os parâmetros e a versão do código |
+| Diagnóstico | Sim | Acertou ou errou; se errou, se foi erro de parâmetro, de modelo ou numérico |
+| Próxima pergunta | Sim | O que testar em seguida para confirmar a explicação |
+| Critério de falsificação | Não | Escrito antes: se o resultado sair de X, o que está errado |
+| Confiança, seed, passo de integração | Não | Quando o experimento for numérico ou estocástico |
+
+Acertos e resultados negativos também são registrados: eles mostram os limites da conclusão, e não só os erros.
+
+## Fontes e protocolo de incerteza
+
+Todo fato usado por um experimento é um registro com os campos abaixo. Os testes exigem os campos só dos fatos que o experimento atual usa; o resto pode existir incompleto.
+
+| Campo | Conteúdo |
+| --- | --- |
+| Valor e unidade | Número com unidade SI explícita |
+| Fonte e página | Documento e página ou seção; URL para fontes da internet |
+| Variante e revisão | UG2 ou BR 2026; revisão ou ano do documento |
+| Método | Um dos métodos da tabela seguinte |
+| Status | Oficial, calculado ou estimado. Nada é “medido”: a moto não é medida |
+| Incerteza e confiança | Faixa numérica e nível alto, médio ou baixo |
+| Uso (só dados publicados de desempenho) | Calibração ou validação, nunca os dois |
+
+Uma estimativa nunca vira dado oficial, mesmo quando a aplicação precisa dela para funcionar.
+
+| Método | Exemplos | Incerteza típica |
+| --- | --- | --- |
+| `norma` | rolamentos série 62xx, retentores, parafusos M6 e M8, aro 17", medida do pneu, passo da corrente, vela | exata pela norma |
+| `manual` | 72 × 49 mm, entre-eixos 1.363 mm, 158 kg, torques, folgas, relações | exata, se for da variante certa |
+| `catalogo` | topologia das vistas explodidas, contagem de dentes, códigos de peça | exata na topologia, sem cota |
+| `foto-imprensa-calibrada` | casca externa, posição de componentes visíveis | erro de reprojeção medido por foto |
+| `video` | forma de peças internas em vídeos de retífica | estimada, maior que a da foto calibrada |
+| `literatura` | pneu, CdA, rigidez do garfo, raios de giração | faixa publicada ou adotada |
+| `estimativa` | o que nenhuma fonte dá | declarada e testada por sensibilidade |
+
+**Fontes já no repositório (`manuais/`):**
+
+- `NS200-manual-consolidado.md`: especificações da versão brasileira, torques, folgas e o mapa de variantes.
+- `bajaj-pulsar-ns200-parts-manual.pdf`: 103 páginas de vistas explodidas, 25 já recortadas em `img/pecas/`. É da versão carburada.
+- `bajaj_pulsar_200_nsServiceManual.pdf`: relações de transmissão, cáster e trail. É da versão Kawasaki carburada.
+- Training Notes (Anexo C): injeção, garfo invertido e ABS de 2 canais da versão atual.
+
+**Fontes na internet:** galerias de imprensa da versão brasileira (por exemplo, a [galeria de lançamento da Motoo](https://www.motoo.com.br/galeria/bajaj-dominar-ns200-2026-oficial-lancamento-preco-brasil/)), vídeos de retífica do motor e fóruns como o Team-BHP. Não existe CAD oficial nem galeria de desmontagem da NS200 publicada.
+
+**Regra de variante:** só entram fotos da versão brasileira 2026 ou da UG2. A Pulsar indiana 2026 (1 vela, painel TFT) e a versão carburada ficam fora da casca.
+
+**Hierarquia de fontes.** Quando duas fontes discordam sobre o mesmo atributo, vale a de cima:
+
+1. Manuais da variante brasileira (manual do proprietário BR, ficha de manutenção 2026)
+2. Training Notes da versão atual (Anexo C)
+3. Catálogo de peças (topologia e códigos)
+4. Manuais de outras variantes (carburada, Kawasaki, indiana), só onde a peça não mudou
+5. Normas, a partir de um código de peça confirmado
+6. Foto de imprensa calibrada
+7. Vídeo
+8. Literatura
+9. Estimativa
+
+Toda divergência vai para um registro com as duas fontes, o valor adotado e o motivo. A tabela de divergências do `NS200-manual-consolidado.md` é o começo desse registro.
+
+**Níveis de representação.** Cada peça tem o nível que algum experimento exige, e nenhum acima disso. Os números são alvos iniciais, fixados na F0.
+
+| Nível | Representação | Serve para | Precisão exigida |
+| --- | --- | --- | --- |
+| L0 | Caixa, cilindro, eixo ou ponto | Localizar a peça e mostrar o experimento em loco | Âncoras nas cotas de manual ou norma |
+| L1 | Forma aproximada reconhecível | Identificar a peça e ver a montagem | Erro de reprojeção até 2% do comprimento, só nas peças usadas |
+| L2 | Geometria funcional | Interfaces, movimento e cinemática | Eixos, furos e planos de fixação nas cotas de norma ou manual |
+
+## Arquitetura
+
+Tudo sai de uma base única: o grafo de interfaces e os parâmetros físicos. A geometria e os modelos leem dessa base, e o 3D devolve as posições das âncoras e os referenciais.
+
+*Diagram: Uma base única alimenta a geometria e as equações (arquitetura · fontes, base única, geometria, equações, navegador)*
+
+Cada modelo ativo tem uma referência em Python e a execução em TypeScript, e a comparação automática vale só para os modelos ativos. O D2 sai das matrizes em forma fechada do artigo de Meijaard et al. (2007), sem derivação simbólica; sympy só entra se o D3 entrar.
+
+**Grafo de interfaces.** Os nós são as peças. As arestas formam três famílias que não se misturam:
+
+- **Composição:** a que conjunto a peça pertence, por exemplo pinça → freio dianteiro.
+- **Conexão:** o que passa entre duas peças: força ou torque, fluido (óleo, água, combustível, fluido de freio), ar, sinal, energia elétrica ou fixação.
+- **Precedência:** o que precisa sair antes de cada peça num procedimento. Forma um grafo acíclico por procedimento, e não um número de ordem.
+
+O grafo cresce por experimento. O primeiro caminho é manete → cilindro mestre → linha → pinça → disco → roda → pneu → solo. Os outros sistemas (motor, lubrificação, arrefecimento, admissão e injeção, ignição, embreagem e câmbio, transmissão final, suspensão e direção, elétrica e chassi) entram quando algum experimento precisar deles. Cada aresta tem fonte.
+
+## Ferramenta e stack
+
+O laboratório é um pacote próprio em Vite e TypeScript dentro deste repositório. As 16 aulas continuam sem build e ganham links para os experimentos ligados a elas.
+
+| Parte | Escolha |
+| --- | --- |
+| Ferramenta web | Vite + TypeScript; gráficos 2D primeiro, Three.js para o esqueleto L0 e o que vier depois |
+| Física no navegador | TypeScript escrito à mão |
+| Física de referência | Python para os modelos ativos e para scripts de dados; sympy só se o D3 entrar |
+| Testes | Locais e no GitHub Actions: unidades SI, Python × TypeScript nos modelos ativos e os campos dos fatos em uso |
+| Publicação | GitHub Pages por Actions, no lugar do build “legacy” de hoje |
+| Caderno | Markdown em `experimentos/`, como na seção Caderno de experimentos |
+| Dispositivos | Desktop primeiro, sem quebrar no celular |
+
+**Cada experimento termina em algo para usar:** controles para mexer no parâmetro estudado e ver o efeito na hora.
+
+## Geometria e visualização em loco
+
+A geometria existe para mostrar cada experimento no lugar dele na moto. Ela começa como um esqueleto L0 e só ganha detalhe nas peças que um experimento usa.
+
+**Construção**
+
+1. Esqueleto L0 com as âncoras exatas: entre-eixos, aro 17", pneus 100/80-17 e 130/70-17, cáster, eixos e pivôs.
+2. Peças de cada experimento em L1 ou L2: topologia das vistas explodidas do catálogo, cotas exatas das normas, forma tirada de fotos e vídeos.
+3. Casca externa em L1, modelada à mão no Blender sobre fotos de imprensa calibradas com o fSpy, só quando a visualização em loco precisar dela.
+4. Peças mecânicas L2 em FreeCAD ou Onshape; o Blender é o ponto único de exportação para GLB.
+5. Peças flexíveis (mangueiras, cabos, chicote) como tubos ao longo de curvas; a corrente como elos instanciados.
+
+**Detalhe por necessidade:** uma peça só sobe de nível (L0 → L1 → L2) quando um experimento precisa vê-la ou movê-la.
+
+**Regras de modelo**
+
+- **Referencial global destro, em metros,** com eixos, sentido de rotação e convenção de ângulos documentados. O simulador de câmeras usa x lateral, y longitudinal com negativo para a frente e z para cima, o que forma um referencial canhoto (left-handed); o Three.js usa y para cima. As duas conversões são transformações formais e testadas, nunca trocas de sinal improvisadas.
+- **Cada componente tem referencial local** e **referenciais de interface nomeados** (eixo, flange, furo de fixação). A montagem é feita por transformações entre referenciais, nunca por posições soltas.
+- **O id persistente fica nos extras do glTF** (`userData` no Three.js), e não no nome da malha. Um componente pode ter várias malhas e materiais.
+- **Os arquivos nativos (`.FCStd`, `.blend`) são a fonte da verdade.** STEP é o formato de troca do CAD. Um script exporta o GLB e valida ids, unidades e referenciais.
+- **A posição montada é um estado imutável:** explosão e animação são sempre calculadas a partir dela, nunca acumuladas quadro a quadro.
+
+**Visualização em loco (Three.js)**
+
+- **Desde a F1:** esqueleto L0, destaque da peça e do caminho que o experimento estuda, controles do parâmetro e a simulação movendo o modelo.
+- **Quando um experimento pedir, nesta ordem:** isolamento de sistemas; transparência controlada; corte por plano; corte com tampa (stencil capping).
+- **Explosão local** com keyframes gerados do grafo de precedência, quando houver um procedimento documentado.
+- **Navegação de estudo** (busca por nome e código, filtros, ficha da peça, voltar ao conjunto, marcadores) quando houver peças suficientes para precisar dela.
+- **Seguir o fluxo:** destacar um caminho do grafo, por exemplo a força do pistão até o pneu (E004).
+
+## Procedimentos de manutenção
+
+Procedimentos completos são uma extensão para depois da E008. Até lá, cada peça mostra só o básico: o que ela é, onde fica, com o que se conecta e a sequência de desmontagem quando o manual a documentar. O esquema abaixo vale quando o primeiro procedimento completo entrar.
+
+| Campo | Conteúdo |
+| --- | --- |
+| Ferramentas | Ferramentas e consumíveis de cada passo |
+| Pré-condições | Estado exigido antes de começar, por exemplo motor frio ou moto no cavalete |
+| Passos | Grafo de precedência; cada passo aponta para as peças envolvidas e o torque de aperto |
+| Inspeções e critérios | Limites de serviço do manual que aprovam ou reprovam a peça |
+| Alertas | Segurança e erros comuns |
+| Fontes | Página do manual de cada passo |
+
+Todo procedimento exibe um aviso fixo: é material didático e não substitui as instruções do fabricante nem a oficina autorizada.
+
+## Massas e parâmetros físicos
+
+Identificar parâmetros sem medir a moto é o ponto mais difícil do trabalho. Os manuais dão os valores abaixo; o resto é estimado por duas vias independentes, e a diferença entre elas vira incerteza.
+
+**Parâmetros conhecidos**
+
+| Parâmetro | Valor | Fonte |
+| --- | --- | --- |
+| Massa em ordem de marcha | 158 kg | Manual BR |
+| Entre-eixos | 1.363 mm | Manual BR |
+| Potência máxima | 24 CV a 9.750 rpm | Manual BR |
+| Torque máximo | 18,6 N·m a 8.000 rpm | Manual BR (só o pico, sem a curva) |
+| Pneus | 100/80-17 e 130/70-17 | Manual BR |
+| Tanque | 12 L | Manual BR |
+| Redução primária | 3,273 (72/22) | Manual Kawasaki carburado, a confirmar |
+| Marchas | 2,833 · 2,067 · 1,556 · 1,238 · 1,045 · 0,917 | Manual Kawasaki carburado, a confirmar |
+| Relação final | 2,786 (39/14) | Manual Kawasaki carburado, a confirmar |
+| Cáster e trail | 26° e 85 mm | Manual Kawasaki carburado; o garfo invertido pode mudar o trail |
+| Disco dianteiro | 280 mm | Training note |
+
+**Massa, CG e inércia**
+
+- **Via principal:** 3 a 5 massas concentradas (conjunto dianteiro, motor e quadro, conjunto traseiro, piloto), com raios de giração de motos parecidas tirados da literatura e calibradas para 158 kg.
+- **Propriedades entram por nível de modelo:** o D1 pede massa e posição do CG; o D2 pede as propriedades dos conjuntos do modelo linear; tensor completo, com produtos de inércia e referencial declarado, só nos corpos de um eventual D3.
+- **Via de baixo para cima** (modelo 3D com densidades e fluidos): opcional e tardia, só como checagem. Acertar a massa total não garante acertar a distribuição.
+- **Os parâmetros mais incertos** são a distribuição de peso por eixo e a altura do CG com o piloto: entram com faixa e análise de sensibilidade.
+
+**Parâmetros sem fonte direta**
+
+| Parâmetro | Método |
+| --- | --- |
+| Curva de torque | Gráficos de dinamômetro publicados, digitalizados, ou o modelo de motor da aula 10 ajustado aos dois picos |
+| Pneu (Magic Formula para moto) | Parâmetros publicados de pneus de tamanho parecido, com análise de sensibilidade |
+| Suspensão | Curso do manual, frequência natural típica de naked de baixa cilindrada, taxa de mola de molas de reposição |
+| Arrasto (CdA) | Literatura de naked com piloto sentado, calibrado pela velocidade máxima publicada; por isso a velocidade máxima não serve para validar |
+| Freio | Diâmetro do disco, área do pistão da pinça pelo catálogo e kits de reparo, atrito típico da pastilha |
+| Rigidez lateral do garfo | Literatura, com incerteza declarada |
+
+## Dinâmica: níveis D1 a D4
+
+A dinâmica cresce em quatro níveis, cada um verificado antes do próximo. Todos usam a mesma base de parâmetros e as mesmas equações no Python e no navegador.
+
+| Nível | O que simula | Verificação e validação |
+| --- | --- | --- |
+| D1. Longitudinal 2D | Em degraus: transferência de carga; frenagem e aceleração com μ constante; μ(κ) e dinâmica da roda; ABS didático (E001 a E007) | Dados publicados marcados como validação, nunca os usados na calibração |
+| D2. Lateral linear | Whipple a partir das matrizes em forma fechada de Meijaard et al. (2007): autoestabilidade, contraesterço, capsize, weave e wobble (E008) | Autovalores publicados verificam o código. Passar no benchmark não valida a NS200: o Whipple ignora pneu, suspensão e piloto |
+| D3. Multicorpos não linear | Feito: E010 (plano) e E011 (3D), conferido contra Whipple | Qualitativa, sem dados do pneu |
+| D4. Incerteza | Primeiro sensibilidade: valor mínimo, nominal e máximo de cada parâmetro, num gráfico tornado. Monte Carlo só com distribuições e correlações justificadas | Mostra que parâmetro domina cada resultado |
+
+**Decisões técnicas**
+
+- **Sem motor de física de jogo:** integrador próprio e equações explícitas.
+- **O D1 não é trivial:** curva de torque, relações, eficiência, raio dinâmico, arrasto, resistência ao rolamento, limite de tração e dinâmica da roda entram um de cada vez, na ordem dos experimentos.
+- **Pneu em baixa velocidade (E006):** comprimento de relaxação e regularização do escorregamento, com um teste de partir do zero e parar.
+- **ABS didático (E007):** representa velocidade da roda, velocidade de referência, escorregamento, lógica de controle e modulação de pressão, e não um simples liga e desliga. É marcado como modelo didático, não como o ABS real.
+- **Virabrequim** como termo de inércia giroscópica, não como corpo próprio.
+- **Se o D3 entrar:** direção revoluta; garfo telescópico prismático com mola e amortecedor; balança revoluta; monoshock com a geometria real de fixação; contato pneu-solo como força do modelo de pneu.
+
+## Validação
+
+Três coisas ficam separadas: **verificação** (as equações e o código estão certos?), **calibração** (que parâmetros ajusto para chegar perto da realidade?) e **validação** (o modelo representa o fenômeno?). Um dado publicado serve a uma só delas, e a escolha é registrada antes de usar o dado.
+
+| Frente | Como | Margem de aceitação (alvo inicial) |
+| --- | --- | --- |
+| Verificação numérica | Benchmark de Whipple, conservação de energia sem atrito, convergência com o passo de tempo, Python × TypeScript nos modelos ativos | Autovalores do benchmark até a precisão publicada; diferença relativa Python × TypeScript abaixo de 10⁻⁶ |
+| Verificação à mão | Cada experimento compara a simulação com a conta à mão do caderno | Mesma ordem de grandeza; divergência vira diagnóstico |
+| Geométrica | Sobrepor as peças L1 e L2 usadas às fotos calibradas | Erro de reprojeção até 2% do comprimento da peça |
+| Validação de desempenho | Comparar D1 com testes publicados marcados como validação | O valor publicado cai dentro da faixa de sensibilidade; dado usado na calibração não conta |
+| Comportamento lateral | Comparar D2 com a literatura | Só qualitativa: modos presentes e faixa de velocidade plausível |
+
+As margens são escritas antes de qualquer resultado. É uma regra de honestidade consigo mesmo: sem ela, a tentação é ajustar o critério ao que o modelo entrega.
+
+**Regra contra validação de fachada (desde 20/12/2026).** Um modelo que só confere consigo mesmo não conta como validado.
+
+1. Antes de construir um modelo N2, procuro o dado publicado: manuais, testes de revista, catálogo. Cada opção de pergunta vem com o dado que a responde e de onde ele sai.
+2. Esse dado é só de validação. Ele é escolhido e escrito com a regra em `docs/margens.md` **antes** de rodar, e nunca entra na calibração.
+3. Sem dado publicado, o experimento é rotulado **só verificação** na página, no caderno e na tabela de cobertura. Ele não conta como validado.
+4. Um dado que o modelo reproduz por construção (uma especificação usada para montá-lo) não valida nada: precisa ser um número que o modelo **prevê**.
+
+## Engenharia do projeto
+
+Desempenho e testes crescem com os experimentos. Versionamento e backup valem desde o primeiro dia.
+
+**Desempenho no navegador**
+
+- **Medir antes de otimizar:** a cena simples vem primeiro, e nenhuma otimização entra sem um gargalo medido.
+- **Referência para quando houver gargalo:** até 300 draw calls; até 500 mil triângulos no desktop e 150 mil no celular; `InstancedMesh` para peças repetidas; LOD e carga por sistema; Draco ou Meshopt, escolhidos por medição.
+
+**Testes (locais e no GitHub Actions)**
+
+- **Contrato por papel:** componente dinâmico pede massa, CG e referencial; componente visual pede geometria e id; interface pede referencial e tipo de conexão; parâmetro pede unidade, fonte e incerteza; procedimento pede precedência sem ciclos.
+- **Só o que o experimento atual usa precisa estar completo.** O resto pode existir incompleto no inventário sem quebrar o build.
+- Unidades SI em tudo, sempre.
+- Python × TypeScript só nos modelos ativos.
+- Explosão reversível e isolamento sem sistema inacessível, quando esses recursos existirem.
+- Ids persistem nos extras do glTF depois da exportação.
+
+**Versionamento e backup**
+
+- Git para tudo; Git LFS só se os arquivos `.blend`, `.FCStd` e `.glb` crescerem a ponto de pesar no repositório.
+- Backup remoto automático, fora da máquina de trabalho.
+- Uma versão marcada (tag) ao fim de cada fase, para voltar a qualquer estado estudado e citar no caderno a versão exata de cada experimento.
+
+**Proveniência e direitos**
+
+- Cada recurso de referência (imagem, documento, vídeo) tem registro de origem, autor, licença verificada e uso permitido.
+- A ferramenta cita fatos (cotas, torques, relações) com a página de origem, em vez de reproduzir páginas do manual e do catálogo.
+- Os manuais da Bajaj continuam no repositório público e no site, por decisão do dono. Os PDFs têm avisos de direitos reservados, e o risco aceito é um pedido de remoção que pode desativar o repositório inteiro.
+
+## Fases e ordem
+
+O trabalho avança em sete fases, cada uma fechada por experimentos que funcionam. A física vem antes da geometria detalhada, e o esqueleto L0 acompanha os experimentos desde a F1.
+
+*Diagram: A física simples vem antes da moto detalhada (roteiro · 7 fases, cada uma com critério de pronto)*
+
+Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atual deixou algo funcionando para usar e experimentar.
+
+**F7 · Cobertura de sistemas.** Os sistemas entram em levas, na ordem do dado publicado disponível: primeiro os que podem ser validados de verdade. No começo de cada leva, as perguntas vêm todas de uma vez, cada uma com opções e com o dado de validação na descrição. O dono escolhe em uma rodada e a leva é construída sem parar. Os dados abaixo já foram localizados nos PDFs de `manuais/`, salvo onde diz o contrário.
+
+| Leva | Sistema | Pergunta candidata | Dado publicado |
+| --- | --- | --- | --- |
+| 1 | Elétrica | Em marcha lenta com farol e ventoinha, a bateria carrega? | carga de 14,4 ± 0,3 V a 1500 rpm; alternador ≥ 55 V a 4000 rpm; bateria 12 V 8 Ah (manual de serviço FI ABS) |
+| 1 | Embreagem | Quanto torque a embreagem segura antes de patinar, e qual a folga sobre os 18,3 N·m do motor? | mola de 44,6 mm livre (limite 43,6 mm); disco de 2,92 a 3,08 mm (nota de treinamento); 18,3 N·m a 8000 rpm |
+| 1 | Motor | A curva de torque do modelo bate com os 23,5 PS a 9500 rpm publicados? | potência e torque máximos (nota de treinamento e manual) |
+| 1 | Corrente | Quantos km até o limite de desgaste? Quanto muda a folga com a suspensão comprimida? | 20 pinos de 301,6 a 302,1 mm, limite 307 mm; folga de 15 a 25 mm (manuais) |
+| 2 | Freio traseiro | Desaceleração só com o pedal (como a E002) | disco de 230 mm; o resto a conferir |
+| 2 | Arrefecimento | Equilíbrio térmico em marcha lenta, com a ventoinha | não achado: temperaturas do termostato e da ventoinha (fica N1 até achar) |
+| 2 | Lubrificação | Pressão e vazão da bomba | não achado: só o interruptor de pressão (fica N1) |
+| 3 | Alimentação | Consumo e autonomia a 80 km/h | não achado nos manuais: procurar teste de revista; sem ele, só verificação |
+
+Pronto quando cada modelo N2 estiver validado por dado publicado ou marcado como só verificação, sem lacuna escondida na tabela de cobertura (em Andamento).
+
+**F7 · Páginas de manutenção (N1): aprovado em 20/12/2026, a fazer depois.** Todo sistema da moto ganha uma página de estudo de manutenção, ligada à física quando houver.
+
+- **Uma página só, alimentada por dados.** Um arquivo novo, `dados/manutencao.json`, com o mesmo contrato dos fatos: cada valor com unidade SI (e o texto do manual, como “1,0 kgf·m”), fonte (documento e página) e variante. Um teste barra número sem fonte. O grafo ganha os sistemas novos.
+- **Blocos de cada página:**
+  - para que serve, com as peças do catálogo (prancha e número);
+  - valores do manual: capacidades, folgas, limites de serviço e torques;
+  - quando fazer: intervalos da ficha BR 2026, comparados entre manuais;
+  - como fazer: procedimentos resumidos e citados, nunca copiados;
+  - sintomas e diagnóstico, com códigos de falha onde houver;
+  - o que a física diz: link para o experimento N2 e uma frase com número.
+- **Leva M1, sistemas que já têm física:** elétrica, embreagem, corrente e transmissão final, freio traseiro, arrefecimento, lubrificação e alimentação/injeção. Freio dianteiro e direção completam o que já está na F5.
+- **Leva M2, sistemas só de manutenção:** ignição, partida, escape, iluminação e painel, quadro e carenagem, pneus e rodas.
+- **Sem 3D novo:** só os sistemas que já têm peças na F5 aparecem em 3D.
+- **Fonte principal:** `manuais/NS200-manual-consolidado.md` (§5 a §8 e anexos), mais os PDFs locais.
+- **Pronto quando:** cada sistema tem página N1, mais N2 quando houver física. A tabela de cobertura ganha a coluna “Manutenção (N1)”.
+
+## Decisões e alternativas rejeitadas
+
+O plano passou por quatro rodadas de crítica externa, a última com três avaliadores. As alternativas abaixo foram consideradas e rejeitadas.
+
+| Alternativa | Decisão | Motivo |
+| --- | --- | --- |
+| Piloto do freio com ABS como primeiro experimento | Substituído | O ABS é controle antes da planta e mascara erros de modelo; virou a sequência E001 a E007 |
+| Inventário dos 11 sistemas antes de experimentar | Substituído | O grafo cresce por experimento |
+| Massas pelo 3D como via principal | Rebaixada a checagem opcional | Precisão ilusória; as massas concentradas viraram a via principal |
+| Monte Carlo sobre todos os parâmetros desde o início | Invertido | Sensibilidade primeiro; Monte Carlo só com distribuições justificadas |
+| Derivação por Kane para o D2 | Trocada | O artigo de Meijaard et al. dá as matrizes em forma fechada |
+| Casca 3D completa e otimização gráfica cedo | Adiadas | Níveis L0 a L2 por experimento; otimizar só com gargalo medido |
+| Abandonar o 3D e ficar só em gráficos | Rejeitado | Ver as peças no lugar é um dos objetivos originais; o esqueleto L0 entra desde a F1 |
+| Fotogrametria de carenagem | Rejeitada | Peças pretas e brilhantes geram malha suja; e a moto real não é fotografada |
+| Modelos 3D ou blueprints de terceiros | Rejeitados | Licença incerta e precisão desconhecida; não foi encontrado blueprint da NS200 |
+| Veículo por raycast (estilo jogo) | Rejeitado | Não reproduz autoestabilidade, contraesterço, weave nem wobble |
+| Motor de física com juntas (Rapier) | Rejeitado | Solver de restrições instável para multicorpos de moto; duas físicas divergiriam |
+| Código gerado para WASM | Trocado | TypeScript escrito à mão e conferido contra o Python |
+| Explosão global por fórmula linear | Rejeitada | Atravessa peças; trocada por explosão local com keyframes do grafo de precedência |
+| Distribuição de peso medida em balança | Fora de alcance | A moto não é medida; o valor vira parâmetro estimado com sensibilidade |
+| Retirar os manuais da Bajaj do repositório público | Não adotada | Decisão do dono, com o risco de remoção aceito |
+| Avaliação didática com usuários e CEP | Removida | O projeto é de estudo pessoal e não será submetido |
+
+## Andamento
+
+Em 20/12/2026 o laboratório tem os dezenove experimentos, duas páginas de peças em 3D (F5) e a sensibilidade de todos eles, publicados em [raphaeldealmeida.github.io/moto/lab](https://raphaeldealmeida.github.io/moto/lab/). Pelos critérios de pronto do roteiro: F0 a F4 estão fechadas. F2 fecha pela regra desde que a E005 passou a rodar na moto testada, agora com dois dados de validação (0 a 100 e 0 a 60), com uma ressalva: no Monte Carlo o 0 a 100 publicado ainda fica abaixo do percentil 5. F5 cobre freio dianteiro, trem de força e direção, e já tem erro de reprojeção registrado em 7 peças, na foto lateral do manual BR. Os pneus e o disco fecham dentro de 2 %; o garfo (2,8 %) e a tampa da embreagem falham; a pinça a foto não resolve; a balança foi calibrada nessa foto. F6 está pronta pelo critério: Monte Carlo com distribuições pela fonte, o D3 plano (E010, agachamento e mergulho) e o D3 em 3D (E011: direção revoluta, garfo, balança, monoshock pela foto e pneus como força, conferido contra Whipple no limite de pneu rígido) respondendo a perguntas de estudo, e a versão estável v1.0 marcada no Git.
+
+| Data | Commit | Entrega |
+| --- | --- | --- |
+| 20/12/2026 | v2.0 (941a2e7) | Versão estável marcada no Git: E001 a E019, F6 e F7 fechadas |
+| 20/12/2026 | 941a2e7 | F7 leva 3 (regra escrita antes, commit 6648b97): E019 consumo na estrada, validação fraca. As três levas da F7 estão feitas |
+| 20/12/2026 | ab08e78 | F7 leva 2 (regras escritas antes, commit 4a8ad10; só verificação): E016 freio traseiro, E017 arrefecimento, E018 pressão do óleo |
+| 20/12/2026 | 71db98f | F7 leva 1 (regras escritas antes, commit 17f9c7c): E012 elétrica inconclusiva; E014 motor pelo ciclo passa fraco; E013 e E015 só verificação. Achado: a folga da corrente pede o pinhão na linha eixo–pivô, o que inverte a E010 |
+| 20/12/2026 | 7907239 | Monoshock pelas fontes locais: montagem direta confirmada no catálogo, olhal a \~12 cm do pivô (conflito de plausibilidade registrado); a fonte errada (desgaste da corrente) saiu |
+| 20/12/2026 | 9f552ee | D3 em 3D (E011): moto inteira não linear, conferida contra Whipple; wobble instável acima de \~142 km/h na base. Monoshock de montagem direta com o ponto da mola medido na foto |
+| 20/12/2026 | aad8eea | Coroa de 40 dentes e garfo invertido de 33 mm conferidos na moto; a coroa sai das variações |
+| 20/12/2026 | 30f569c | E005: Monte Carlo do 0 a 60 com os mesmos sorteios do 0 a 100; o publicado (4,11 s) fica dentro, no percentil 27 |
+| 20/12/2026 | v1.0 (486f541) | Versão estável marcada no Git. F5: a foto do lado esquerdo foi tentada para achar o pinhão e não resolve (registrado) |
+| 20/12/2026 | 9e8cfc4 | E005: segundo dado de validação (0 a 60 da Autocar, 4,11 s) passa pela regra escrita antes; pinça com 2 pistões e garfo de 33 mm confirmados |
+| 20/12/2026 | 9e13ca6 | F6/D3: E010 agachamento e mergulho, modelo plano não linear com balança, garfo, corrente e pneus que descolam |
+| 20/12/2026 | 4b3fb62 | F6: Monte Carlo com distribuições pela fonte (suposição uniforme, literatura normal, documento triangular), regra escrita antes |
+| 20/12/2026 | dde2972 | F5: erro de reprojeção por peça na foto lateral do manual BR (página F5 · Foto); disco do lado direito e pivô da balança 15 cm mais para trás |
+| 20/12/2026 | 686d2ae | E005 calibra e valida na moto testada (carburada, 145 kg): CdA 0,565 e o 0 a 100 passa pela regra |
+| 20/12/2026 | b03d491 | Corte de giro de 10.500 rpm passa a oficial (estava no manual de serviço FI ABS) |
+| 20/12/2026 | 1479d2d | Monte Carlo sobre as faixas dos fatos (regra escrita antes de rodar), com histogramas na página Sensibilidade |
+| 20/12/2026 | d91a7c7 | Pneu com dado medido (roda travada com 67 % do pico), limite de stoppie no modelo da roda e ABS que não trava no molhado |
+| 19/12/2026 | 0a5a037 | Sensibilidade um fator por vez nos nove experimentos; regra de validação em código (faixa RSS) |
+| 19/12/2026 | 5e2a68e | E009: geometria de direção em 3D, trail no esterço e no mergulho do garfo |
+| 19/12/2026 | 65a68d1 | F5: trem de força do pistão ao pneu em 3D, com dentes oficiais e corrente animada |
+| 19/12/2026 | b9c1254 | F5: freio dianteiro no lugar em 3D, grafo de interfaces e procedimentos do manual |
+| 19/12/2026 | 091d1e6 | Páginas, gráficos e cadernos das E002 a E008 |
+| 19/12/2026 | 8bf5d7f | Modelos das E002 a E008 em Python e TypeScript, com fatos e testes |
+| 19/12/2026 | e331720 | E001: rodadas 1 e 2 com resultado; rodada 3 aberta para previsão cega |
+| 19/12/2026 | 5c4b7bb | F0: base de fatos com contratos, modelo de carga, referenciais, margens, caderno e CI |
+
+**Validação (regra de docs/margens.md):** o valor publicado precisa cair dentro da faixa do modelo, montada com cada fato indo às pontas da sua faixa, um de cada vez, e os desvios juntos pela raiz da soma dos quadrados.
+
+| Experimento | Publicado | Faixa do modelo (RSS) | Monte Carlo, 90 % | Veredito |
+| --- | --- | --- | --- | --- |
+| E003, frenagem de 80 a 0 km/h | 30,11 m | 26,1 a 32,3 m | 25,9 a 31,8 m | passou |
+| E005, 0 a 100 km/h, na moto testada | 9,83 s | 9,57 a 13,67 s | 10,1 a 14,0 s (mediana 12,0) | passou; no Monte Carlo o publicado fica abaixo do percentil 5 |
+| E005, 0 a 60 km/h, na moto testada | 4,11 s | 3,49 a 5,14 s | 3,7 a 5,4 s (mediana 4,4) | passou (modelo 4,18 s) |
+
+Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indiana (145 kg, 39/14). Calibração e validação rodam nela, não na Dominar BR (158 kg, 40/14).
+
+**Cobertura de sistemas.** Cada sistema da moto, o nível em que está e se algum modelo dele foi validado por dado publicado.
+
+| Sistema | Nível | Experimentos | Estado |
+| --- | --- | --- | --- |
+| Carga e CG | N2 | E001 | só verificação (conta à mão) |
+| Freio dianteiro e ABS | N2 + peças 3D | E002, E003, E006, E007 | validado: frenagem de 80 a 0 (E003) |
+| Motor e trem de força | N2 + peças 3D | E004, E005, E014 | validado: 0 a 100 e 0 a 60 (E005); o ciclo da E014 passa pela regra, mas fraco |
+| Direção e estabilidade | N2 + peças 3D | E008, E009, E011 | só verificação (Whipple; sem medida da NS200) |
+| Suspensão | N2 | E010, E011 | só verificação |
+| Elétrica | N2 | E012 | validação inconclusiva: a faixa cruza 1500 rpm por 23 rpm; a base concorda |
+| Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço |
+| Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô |
+| Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~150 N no pé (plausível) |
+| Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 29 % dos cenários) e ela dá conta |
+| Lubrificação | N2 | E018 | só verificação: 11 kPa com o óleo a 110 °C; conflito com o limite suposto do interruptor |
+| Alimentação | N2 | E019 | validação fraca: 31,7 km/l a 80 km/h; os 41,1 km/l da Autocar ficam na ponta da faixa |
+
+**Achados na construção:**
+
+- Com a coroa de 40 dentes, a corrente de 108 elos fica cerca de meio elo curta: a relação oficial e a contagem de elos não fecham juntas.
+- A pastilha de 42 mm não cabe no disco com raio efetivo de 133 mm; a altura passou a ser derivada (cerca de 33 mm).
+- Na freada a 1 g o garfo comprime cerca de 86 mm, o cáster cai de 26,0° para 22,7° e o trail de 85 para 66 mm (rigidez do garfo estimada).
+- O número de pistões da pinça, o fato que mais mudava a E002, ficou em 2 com duas fontes (catálogo BS IV e ficha da ZigWheels da versão FI ABS).
+- O fator E da fórmula mágica dominava a E006. Agora ele sai de um dado medido ([Lambourn e Wesley, SAE 2010-01-0054](https://saemobilus.sae.org/papers/motorcycle-tire-road-friction-2010-01-0054): no seco, pico \~1,2 e roda travada 0,7 a 0,9). Com ele, a roda travada para 60 % mais longe que no limite (antes 6 %) e o ABS encurta a frenagem em 30 % no seco (antes ficava 1 % mais longo).
+- O ABS didático deixava a roda travar 5 s no molhado, porque a velocidade de referência caía sempre a 1,3 g. Agora ela cai na desaceleração estimada pela pressão em que a roda escorregou.
+- Com μ alto, o modelo da roda deixava a dianteira carregar mais que o peso da moto. Agora a carga para no peso total e a página avisa o stoppie.
+- Um caso do ABS era caótico: mudar a entrada em 10⁻¹² trocava o número de ciclos. Casos assim saíram da comparação Python × TypeScript, sem afrouxar a margem.
+
+## Pendências
+
+As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
+
+- [x] F0: definir a transformação formal entre o referencial da base, o do simulador de câmeras e o do Three.js.
+- [x] F0: fixar as margens de verificação e validação, antes de qualquer resultado.
+- [x] F0: trocar o GitHub Pages do build “legacy” para publicação por Actions.
+- [x] E003 e E005: levantar testes publicados de frenagem, 0–100 km/h e velocidade máxima, cada um marcado como calibração ou validação.
+- [x] E004: confirmar os dentes de cada par de engrenagens, pinhão e coroa (catálogo oficial).
+- [ ] E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
+- [x] E002: número de pistões da pinça fechado em 2, com duas fontes; olhar a pinça por trás ainda confirmaria.
+- [ ] E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
+- [ ] E005: reduzir a incerteza do que mais pesa no 0 a 100 (massa do piloto do teste, curva de torque, tempo de troca, inércia do motor, que em 1ª equivale a \~63 kg). Não há curva de dinamômetro publicada da NS200 atual. O corte de giro (10.500 rpm) agora é oficial, do manual de serviço FI ABS; o manual do proprietário indiano de 2026 não traz cáster, trail nem curso do garfo.
+- [ ] E010: achar a altura do pinhão (`trans.angulo_balanca`). Ela decide se a traseira sobe ou abaixa na largada: a faixa vai de −23,5 a +9,7 mm, e o anti-agachamento da base é de 130 %.
+- [ ] Monoshock: a montagem direta está confirmada (prancha 28 do catálogo), e o desenho põe o olhal de baixo a \~12 cm do pivô, o que faz a suspensão traseira amolecer 28 % ao comprimir. Mas aí o amortecedor só percorreria 26 mm e a mola teria \~460 N/mm, valores incomuns. Falta o curso do amortecedor ou uma foto da balança sem carenagem. O curso traseiro de 120 mm está em três fontes Bajaj.
+- [ ] E010 × E015: decidir a altura do pinhão. A folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (\~7,8°), não nos 3,4° estimados. Nessa altura, a traseira abaixa na largada em vez de subir. O achado depende do modelo de fio da folga e do pivô medido na foto.
+- [ ] E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
+- [ ] E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
+- [ ] F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
+- [ ] Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
+  - amortecedor traseiro: comprimento olho a olho e curso;
+  - balança: foto lateral, para ver onde prende o olhal de baixo;
+  - pinhão com a tampa;
+  - tubos do garfo invertido de 33 mm.
+
+  Cada cota achada entra como fato com o link do anúncio e confiança média. É o que resolve o conflito do monoshock e a altura do pinhão (E010).
+- [x] F7, arrefecimento: temperaturas da ventoinha achadas na nota de treinamento FI USD (liga a 98 °C, desliga a 92 °C; alerta a 115 °C). O termostato abre a 86–90 °C (manual da carburada). Usado na E017.
+- [ ] F7, alimentação: consumo publicado achado (Autocar India 2012: 41,1 km/l na estrada, 35,9 km/l na cidade) e usado na E019. Falta um teste com a velocidade declarada, para a validação deixar de ser fraca.
+- [ ] E011: o wobble depende quase só do amortecimento da direção, que é suposto. A faixa dele leva o limite de 125 a 235 km/h.
+- [ ] E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional).
+- [ ] E008 e E009: confirmar cáster e trail da versão com garfo invertido.
+- [x] Trem de força: coroa de 40 dentes, conferida na moto em 20/12/2026. Garfo invertido de 33 mm, também conferido.
+- [ ] F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
+- [x] F6: Monte Carlo com distribuições pela fonte: suposição uniforme, literatura e foto normal, documento triangular (feito em 20/12/2026; os intervalos alargaram de 1,03× a 1,47×).
+- [ ] Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
+
+## Fontes
+
+- [Motoo: Dominar NS200 2026, lançamento no Brasil](https://www.motoo.com.br/galeria/bajaj-dominar-ns200-2026-oficial-lancamento-preco-brasil/)
+- [Motoo: galeria Dominar NS200](https://www.motoo.com.br/bajaj/pulsar-ns200/fotos/1600_1200/10517_2.html)
+- [Simon et al. (2023), Actuators: realidade aumentada para serviço de motos](https://doaj.org/article/4e703f1762974743b53e0b970da85587)
+- Manuais locais em `manuais/`: manual consolidado BR, catálogo de peças, manual de serviço Kawasaki carburado, Training Notes.
+- Referências a levantar: Meijaard et al. (2007), benchmark de Whipple; Cossalter, *Motorcycle Dynamics*; Sharp e Limebeer; Pacejka, *Tire and Vehicle Dynamics*.
