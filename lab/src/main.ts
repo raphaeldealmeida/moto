@@ -19,6 +19,10 @@ const MONTAR: Record<string, (el: HTMLElement) => void> = {
   E008: montarE008,
   E010: (el) => { void import('./ui/e010').then((m) => m.montarE010(el)); },
   E011: (el) => { void import('./ui/e011').then((m) => m.montarE011(el)); },
+  E012: (el) => { void import('./ui/leva1').then((m) => m.montarE012(el)); },
+  E013: (el) => { void import('./ui/leva1').then((m) => m.montarE013(el)); },
+  E014: (el) => { void import('./ui/leva1').then((m) => m.montarE014(el)); },
+  E015: (el) => { void import('./ui/leva1').then((m) => m.montarE015(el)); },
   // O 3D (Three.js) só é baixado quando a página F5 abre.
   E009: (el) => { void import('./ui/e009').then((m) => m.montarE009(el)); },
   SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },

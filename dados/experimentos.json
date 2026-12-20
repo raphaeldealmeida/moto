@@ -469,6 +469,115 @@
       ],
       "calibra": [],
       "valida": []
+    },
+    {
+      "id": "E012",
+      "titulo": "Elétrica: a partir de que rotação a bateria carrega",
+      "estado": "ativo",
+      "caderno": "experimentos/E012-carga-eletrica.md",
+      "modelos": [
+        "eletrica"
+      ],
+      "fatos": [
+        "eletrica.tensao_vazio_4000",
+        "eletrica.resistencia_estator",
+        "eletrica.corrente_4000",
+        "eletrica.tensao_regulada",
+        "eletrica.queda_retificador",
+        "eletrica.farol",
+        "eletrica.posicao",
+        "eletrica.consumo_base",
+        "eletrica.ventoinha",
+        "motor.rot_marcha_lenta",
+        "teste.rot_carga_regulada"
+      ],
+      "calibra": [],
+      "valida": [
+        "teste.rot_carga_regulada"
+      ]
+    },
+    {
+      "id": "E013",
+      "titulo": "Embreagem: ainda segura o torque no limite de desgaste? (só verificação)",
+      "estado": "ativo",
+      "caderno": "experimentos/E013-embreagem.md",
+      "modelos": [
+        "embreagem"
+      ],
+      "fatos": [
+        "embreagem.molas",
+        "embreagem.discos_friccao",
+        "embreagem.mola_livre",
+        "embreagem.mola_livre_limite",
+        "embreagem.disco_friccao",
+        "embreagem.disco_friccao_limite",
+        "embreagem.disco_aco",
+        "embreagem.disco_aco_limite",
+        "embreagem.compressao_mola",
+        "embreagem.rigidez_mola",
+        "embreagem.mu",
+        "embreagem.raio_interno",
+        "embreagem.raio_externo",
+        "motor.torque_max",
+        "trans.primaria"
+      ],
+      "calibra": [],
+      "valida": []
+    },
+    {
+      "id": "E014",
+      "titulo": "Motor pelo ciclo: a física prevê os 24 CV publicados?",
+      "estado": "ativo",
+      "caderno": "experimentos/E014-motor-pelo-ciclo.md",
+      "modelos": [
+        "ciclo"
+      ],
+      "fatos": [
+        "motor.diametro",
+        "motor.curso",
+        "motor.taxa_compressao",
+        "motor.gama_mistura",
+        "motor.fator_ciclo_real",
+        "motor.ev_max",
+        "motor.vp_ev_max",
+        "motor.ev_curvatura",
+        "motor.fator_atrito",
+        "motor.energia_ar",
+        "ar.densidade",
+        "motor.potencia_max",
+        "motor.torque_max"
+      ],
+      "calibra": [],
+      "valida": [
+        "motor.potencia_max",
+        "motor.torque_max"
+      ]
+    },
+    {
+      "id": "E015",
+      "titulo": "Corrente: a folga do manual basta ao comprimir a suspensão? (só verificação)",
+      "estado": "ativo",
+      "caderno": "experimentos/E015-folga-da-corrente.md",
+      "modelos": [
+        "corrente",
+        "arfagem"
+      ],
+      "fatos": [
+        "corrente.folga_manual",
+        "corrente.passo",
+        "trans.z_pinhao",
+        "trans.z_coroa",
+        "trans.distancia_pinhao_coroa",
+        "trans.angulo_balanca",
+        "balanca.comprimento",
+        "balanca.angulo_pivo",
+        "balanca.curso",
+        "suspensao.sag_traseiro",
+        "pneu.t.raio",
+        "moto.entre_eixos"
+      ],
+      "calibra": [],
+      "valida": []
     }
   ]
 }

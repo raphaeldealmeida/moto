@@ -13,6 +13,7 @@ from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, sim
 from modelos import arfagem as ARF
 from modelos import moto3d as M3
 from modelos import monoshock as MS
+from modelos import eletrica as EL, embreagem as EM, ciclo as CI, corrente as CO
 
 
 def _num(x):
@@ -236,6 +237,39 @@ def e011():
     return out
 
 
+def e012():
+    out = []
+    for nome, s in (("base", None), ("estator 0,6 Ω e 70 V em vazio", {"eletrica.resistencia_estator": 0.6, "eletrica.tensao_vazio_4000": 70.0})):
+        e = P.entrada_eletrica(s)
+        out.append({"tipo": "eletrica", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": EL.resumo(e), "curva": EL.curva(e, 20)}})
+    return out
+
+
+def e013():
+    out = []
+    for nome, s in (("base", None), ("mola mais comprimida", {"embreagem.compressao_mola": 0.011})):
+        e = P.entrada_embreagem(s)
+        out.append({"tipo": "embreagem", "nome": nome, "entrada": {"e": e}, "saida": EM.resumo(e)})
+    return out
+
+
+def e014():
+    out = []
+    for nome, s in (("base", None), ("atrito 30 % menor e enchimento 1,05", {"motor.fator_atrito": 0.7, "motor.ev_max": 1.05})):
+        e = P.entrada_ciclo(s)
+        c = CI.curva(e, 2000.0, 12000.0, 50)
+        out.append({"tipo": "ciclo", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": CI.resumo(e), "curva": c}})
+    return out
+
+
+def e015():
+    out = []
+    for nome, s in (("base", None), ("pinhão na altura do eixo", {"trans.angulo_balanca": 0.0})):
+        e = P.entrada_corrente(s)
+        out.append({"tipo": "corrente", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": CO.resumo(e), "curva": CO.ao_longo(e, 20)}})
+    return out
+
+
 def parametros():
     """Entradas montadas a partir dos fatos, para conferir ref/parametros.py contra lab/src/parametros.ts."""
     return [
@@ -247,9 +281,13 @@ def parametros():
         {"tipo": "mergulho", "nome": "entradaMergulho(9,81)", "saida": P.entrada_mergulho(9.81)},
         {"tipo": "arfagem", "nome": "entradaArfagem(freada)", "saida": P.entrada_arfagem("freada")},
         {"tipo": "moto3d", "nome": "entradaMoto3d()", "saida": P.entrada_moto3d()},
+        {"tipo": "eletrica", "nome": "entradaEletrica()", "saida": P.entrada_eletrica()},
+        {"tipo": "embreagem", "nome": "entradaEmbreagem()", "saida": P.entrada_embreagem()},
+        {"tipo": "ciclo", "nome": "entradaCiclo()", "saida": P.entrada_ciclo()},
+        {"tipo": "corrente", "nome": "entradaCorrente()", "saida": P.entrada_corrente()},
     ]
 
 
 TODOS = [("e002-freio.json", e002), ("e003-frenagem.json", e003), ("e004-trem.json", e004),
          ("e005-aceleracao.json", e005), ("e006-roda.json", e006), ("e007-abs.json", e007),
-         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("parametros.json", parametros)]
+         ("e008-whipple.json", e008), ("e009-direcao.json", e009), ("e010-arfagem.json", e010), ("e011-moto3d.json", e011), ("e012-eletrica.json", e012), ("e013-embreagem.json", e013), ("e014-motor.json", e014), ("e015-corrente.json", e015), ("parametros.json", parametros)]

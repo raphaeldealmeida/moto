@@ -28,6 +28,10 @@ Um arquivo por experimento: `E001-nome-curto.md`. Copie o [`_modelo.md`](_modelo
 | [F5 · freio](F5-freio-dianteiro.md) | Como as peças do freio dianteiro trabalham juntas, no lugar? | aberto: 3 previsões + 6 observações na sua moto |
 | [E010](E010-agachamento-e-mergulho.md) | Ao acelerar, a traseira abaixa ou levanta? Quanto o garfo afunda na freada? (D3 plano) | aberto: 3 previsões |
 | [E011](E011-moto-inteira-3d.md) | A moto se endireita sozinha? Para que lado vai o guidão para virar? Quando o guidão balança (wobble)? (D3 em 3D) | aberto: 3 previsões |
+| [E012](E012-carga-eletrica.md) | A partir de que rotação a bateria carrega? (validação inconclusiva) | aberto: 3 previsões |
+| [E013](E013-embreagem.md) | A embreagem ainda segura o torque no limite de desgaste? (só verificação) | aberto: 3 previsões |
+| [E014](E014-motor-pelo-ciclo.md) | A física do ciclo prevê os 24 CV? (validação fraca) | aberto: 3 previsões |
+| [E015](E015-folga-da-corrente.md) | A folga do manual basta ao comprimir a suspensão? (só verificação; achado sobre a E010) | aberto: 3 previsões |
 | [F5 · trem](F5-trem-de-forca.md) | Como o giro do pistão chega ao pneu traseiro, engrenagem por engrenagem? | aberto: 3 previsões + 5 observações na sua moto |
 | [F5 · foto](F5-reprojecao.md) | O modelo cai onde as peças estão na foto da moto BR? | aberto: 3 previsões; erro de reprojeção por peça medido |
 

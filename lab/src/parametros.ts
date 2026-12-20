@@ -10,6 +10,10 @@ import type { ParametrosWhipple } from './modelos/whipple';
 import { cadeiaFreio } from './modelos/freio';
 import { compressaoFrenagem, type GeoDirecao } from './modelos/direcao';
 import { calibrar, montar } from './modelos/monoshock';
+import { calibrar as calibrarEletrica, type EntradaEletrica } from './modelos/eletrica';
+import type { EntradaEmbreagem } from './modelos/embreagem';
+import type { EntradaCiclo } from './modelos/ciclo';
+import type { EntradaCorrente } from './modelos/corrente';
 import { esc as esc3, sub as sub3, type EntradaMoto3d, type V3 } from './modelos/moto3d';
 import { cadeiaTorque, interpolar } from './modelos/trem';
 import type { EntradaArfagem } from './modelos/arfagem';
@@ -259,5 +263,49 @@ export function entradaMoto3d(s: Subst = {}, v = 20, torque = 0, t0 = 0.5, durac
     cenario: { torque, t0, duracao }, phiQueda: 1.0,
     tFim: 3.0, dt: 0.001, amostra: 10,
     ...opcoes,
+  };
+}
+
+/** E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo. */
+export function entradaEletrica(s: Subst = {}): EntradaEletrica {
+  const e = {
+    Rph: valor('eletrica.resistencia_estator', s) / 2, Vd: valor('eletrica.queda_retificador', s),
+    Vreg: valor('eletrica.tensao_regulada', s), base: valor('eletrica.consumo_base', s),
+    farol: valor('eletrica.farol', s), posicao: valor('eletrica.posicao', s),
+    ventoinha: valor('eletrica.ventoinha', s), w_lenta: valor('motor.rot_marcha_lenta', s),
+  };
+  return calibrarEletrica(e, (4000 * Math.PI) / 30, valor('eletrica.tensao_vazio_4000', s), valor('eletrica.corrente_4000', s), 14.0);
+}
+
+/** E013: embreagem nova e no limite de serviço. */
+export function entradaEmbreagem(s: Subst = {}): EntradaEmbreagem {
+  return {
+    molas: valor('embreagem.molas', s), discos: valor('embreagem.discos_friccao', s),
+    k: valor('embreagem.rigidez_mola', s), x0: valor('embreagem.compressao_mola', s),
+    mu: valor('embreagem.mu', s), ri: valor('embreagem.raio_interno', s), ro: valor('embreagem.raio_externo', s),
+    tf: valor('embreagem.disco_friccao', s), tf_lim: valor('embreagem.disco_friccao_limite', s),
+    ta: valor('embreagem.disco_aco', s), ta_lim: valor('embreagem.disco_aco_limite', s),
+    Lmola: valor('embreagem.mola_livre', s), Lmola_lim: valor('embreagem.mola_livre_limite', s),
+    T_motor: valor('motor.torque_max', s), primaria: valor('trans.primaria', s),
+  };
+}
+
+/** E014: geometria do motor e parâmetros de literatura (nada de potência ou torque desta moto). */
+export function entradaCiclo(s: Subst = {}): EntradaCiclo {
+  const D = valor('motor.diametro', s), S = valor('motor.curso', s);
+  return {
+    S, Vd: (Math.PI / 4) * D * D * S, r: valor('motor.taxa_compressao', s),
+    gama: valor('motor.gama_mistura', s), f: valor('motor.fator_ciclo_real', s),
+    evMax: valor('motor.ev_max', s), vpEv: valor('motor.vp_ev_max', s), evCurv: valor('motor.ev_curvatura', s),
+    fAtrito: valor('motor.fator_atrito', s), eAr: valor('motor.energia_ar', s), rho: valor('ar.densidade', s),
+  };
+}
+
+/** E015: geometria da E010 (pivô, eixo, pinhão) no referencial do quadro, e a folga do manual. */
+export function entradaCorrente(s: Subst = {}): EntradaCorrente {
+  const a = entradaArfagem('arrancada', s);
+  return {
+    P: [a.G0[0] + a.bP[0], a.G0[1] + a.bP[1]], O: [a.G0[0] + a.bO[0], a.G0[1] + a.bO[1]],
+    Lb: a.Lb, al0: a.al0, alMin: a.alMin, alMax: a.alMax, rC: a.rC, rP: a.rP, folga: valor('corrente.folga_manual', s),
   };
 }

@@ -45,7 +45,8 @@
       "nome": "Motor: pistão, biela e virabrequim",
       "experimentos": [
         "E004",
-        "E005"
+        "E005",
+        "E014"
       ],
       "pagina": "F5-TREM"
     },
@@ -55,7 +56,9 @@
       "experimentos": [
         "E004",
         "E005",
-        "E010"
+        "E010",
+        "E013",
+        "E015"
       ],
       "pagina": "F5-TREM"
     },
@@ -66,7 +69,8 @@
         "E001",
         "E005",
         "E010",
-        "E011"
+        "E011",
+        "E015"
       ],
       "pagina": "F5-TREM"
     }

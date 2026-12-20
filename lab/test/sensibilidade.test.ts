@@ -118,8 +118,10 @@ describe('Monte Carlo', () => {
     expect(m.invalidos).toBe(0);
     expect(m.p5).toBeLessThan(4.11);
     expect(m.p95).toBeGreaterThan(4.11);
-    expect(m.p5).toBeCloseTo(3.70, 1);
-    expect(m.p95).toBeCloseTo(5.37, 1);
+    // Desde 20/12/2026 os picos de potência e torque são só de validação (E014) e saíram dos sorteios da E005
+    // (não influíam nela); a sequência de sorteios mudou: era 3,70 a 5,37 s.
+    expect(m.p5).toBeCloseTo(3.67, 1);
+    expect(m.p95).toBeCloseTo(5.29, 1);
   }, 120000);
 
   it('E005: mesmo passando pela regra, o 0 a 100 publicado fica abaixo do percentil 5 do Monte Carlo', () => {

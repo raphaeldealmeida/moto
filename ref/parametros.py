@@ -268,3 +268,44 @@ def entrada_moto3d(s=None, v=20.0, torque=0.0, t0=0.5, duracao=0.0, opcoes=None)
     if opcoes:
         e.update(opcoes)
     return e
+
+
+def entrada_eletrica(s=None):
+    """E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo."""
+    import math
+    from modelos.eletrica import calibrar
+    e = {"Rph": valor("eletrica.resistencia_estator", s) / 2, "Vd": valor("eletrica.queda_retificador", s),
+         "Vreg": valor("eletrica.tensao_regulada", s), "base": valor("eletrica.consumo_base", s),
+         "farol": valor("eletrica.farol", s), "posicao": valor("eletrica.posicao", s),
+         "ventoinha": valor("eletrica.ventoinha", s), "w_lenta": valor("motor.rot_marcha_lenta", s)}
+    return calibrar(e, 4000 * math.pi / 30, valor("eletrica.tensao_vazio_4000", s), valor("eletrica.corrente_4000", s), 14.0)
+
+
+def entrada_embreagem(s=None):
+    """E013: embreagem nova e no limite de serviço."""
+    return {"molas": valor("embreagem.molas", s), "discos": valor("embreagem.discos_friccao", s),
+            "k": valor("embreagem.rigidez_mola", s), "x0": valor("embreagem.compressao_mola", s),
+            "mu": valor("embreagem.mu", s), "ri": valor("embreagem.raio_interno", s), "ro": valor("embreagem.raio_externo", s),
+            "tf": valor("embreagem.disco_friccao", s), "tf_lim": valor("embreagem.disco_friccao_limite", s),
+            "ta": valor("embreagem.disco_aco", s), "ta_lim": valor("embreagem.disco_aco_limite", s),
+            "Lmola": valor("embreagem.mola_livre", s), "Lmola_lim": valor("embreagem.mola_livre_limite", s),
+            "T_motor": valor("motor.torque_max", s), "primaria": valor("trans.primaria", s)}
+
+
+def entrada_ciclo(s=None):
+    """E014: geometria do motor e parâmetros de literatura (nada de potência ou torque desta moto)."""
+    import math
+    D, S = valor("motor.diametro", s), valor("motor.curso", s)
+    return {"S": S, "Vd": math.pi / 4 * D * D * S, "r": valor("motor.taxa_compressao", s),
+            "gama": valor("motor.gama_mistura", s), "f": valor("motor.fator_ciclo_real", s),
+            "evMax": valor("motor.ev_max", s), "vpEv": valor("motor.vp_ev_max", s), "evCurv": valor("motor.ev_curvatura", s),
+            "fAtrito": valor("motor.fator_atrito", s), "eAr": valor("motor.energia_ar", s), "rho": valor("ar.densidade", s)}
+
+
+def entrada_corrente(s=None):
+    """E015: geometria da E010 (pivô, eixo, pinhão) no referencial do quadro, e a folga do manual."""
+    a = entrada_arfagem("arrancada", s)
+    P = [a["G0"][0] + a["bP"][0], a["G0"][1] + a["bP"][1]]
+    O = [a["G0"][0] + a["bO"][0], a["G0"][1] + a["bO"][1]]
+    return {"P": P, "O": O, "Lb": a["Lb"], "al0": a["al0"], "alMin": a["alMin"], "alMax": a["alMax"],
+            "rC": a["rC"], "rP": a["rP"], "folga": valor("corrente.folga_manual", s)}

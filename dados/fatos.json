@@ -871,7 +871,9 @@
         "documento": "manuais/NS200-manual-consolidado.md",
         "local": "§3 Ficha técnica: 1,896 kgf·m (≈18,6 N·m) a 8.000 rpm"
       },
-      "variante": "BR 2026"
+      "variante": "BR 2026",
+      "uso": "validacao",
+      "nota": "Desde 20/12/2026 (E014), é dado de validação do modelo do ciclo: nenhum modelo de física o usa como entrada, só como referência nos gráficos (E004) e como torque a transmitir (E013)."
     },
     {
       "id": "motor.rot_torque_max",
@@ -907,7 +909,9 @@
         "documento": "manuais/NS200-manual-consolidado.md",
         "local": "§3 Ficha técnica: 24 CV a 9.750 rpm (24 × 735,5 W); o manual LatAm diz 18 kW"
       },
-      "variante": "BR 2026"
+      "variante": "BR 2026",
+      "uso": "validacao",
+      "nota": "Desde 20/12/2026 (E014), é dado de validação do modelo do ciclo: nenhum modelo de física o usa como entrada, só como referência nos gráficos (E004) e como torque a transmitir (E013)."
     },
     {
       "id": "motor.rot_potencia_max",
@@ -2589,6 +2593,611 @@
         "local": "Steering Play Adjustment: Steering Stem Head Bolt 49 N·m"
       },
       "variante": "carburada"
+    },
+    {
+      "id": "eletrica.tensao_vazio_4000",
+      "nome": "Tensão do alternador em vazio a 4000 rpm (entre fases, RMS)",
+      "valor": 55.0,
+      "unidade": "V",
+      "faixa": [
+        55.0,
+        70.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\""
+      },
+      "variante": "Pulsar 200NS carburada (Kawasaki)",
+      "nota": "\"55 V ou mais\": a faixa vai de 55 a 70 V. É de outra variante: o estator da carburada tem 0,8 Ω e o da FI, 0,4 a 0,6 Ω. Calibra o alternador da E012, mas varia na sensibilidade: a incerteza dele entra na faixa da previsão."
+    },
+    {
+      "id": "eletrica.resistencia_estator",
+      "nome": "Resistência da bobina de carga do alternador (entre fases)",
+      "valor": 0.5,
+      "unidade": "Ω",
+      "faixa": [
+        0.4,
+        0.6
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Electrical Checking Procedure: \"Battery Charging Coil 0.4 to 0.6 Ohms\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "O modelo usa metade por fase (ligação em estrela)."
+    },
+    {
+      "id": "eletrica.corrente_4000",
+      "nome": "Corrente de carga a 4000 rpm em 14 V",
+      "valor": 17.2,
+      "unidade": "A",
+      "faixa": [
+        16.7,
+        17.7
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Electrical Checking Procedure: \"DC Charging Current 17.2 ± 0.5 Amp @ 4000RPM @14V\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "Calibra o alternador da E012, mas varia na sensibilidade: a incerteza dele entra na faixa da previsão."
+    },
+    {
+      "id": "eletrica.tensao_regulada",
+      "nome": "Tensão de carga do regulador/retificador",
+      "valor": 14.4,
+      "unidade": "V",
+      "faixa": [
+        14.2,
+        14.6
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Electrical Checking Procedure: \"DC Charging Voltage 14.4 ± 0.2 V\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "eletrica.queda_retificador",
+      "nome": "Queda de tensão em cada diodo do retificador",
+      "valor": 0.9,
+      "unidade": "V",
+      "faixa": [
+        0.6,
+        1.2
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "ponte de diodos de silício de potência",
+        "local": "queda direta típica de 0,7 a 1,2 V em corrente de alguns ampères"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "eletrica.farol",
+      "nome": "Potência do farol (facho baixo)",
+      "valor": 55.0,
+      "unidade": "W",
+      "faixa": [
+        55.0,
+        60.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Technical Specifications, Electricals: \"Headlamp: 12V, 55 W / 60 W, H4\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "55 W no facho baixo, 60 W no alto."
+    },
+    {
+      "id": "eletrica.posicao",
+      "nome": "Potência das lanternas de posição (soma)",
+      "valor": 10.0,
+      "unidade": "W",
+      "faixa": [
+        6.0,
+        10.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Technical Specifications: \"Position lamp: 12V 5W (2 nos.)\"; o manual FI ABS LatAm diz 12 V 3 W (2 und.)"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "eletrica.consumo_base",
+      "nome": "Consumo fixo com o motor ligado (ECU, injeção, ignição, bomba de combustível, ABS, painel, lanterna LED)",
+      "valor": 5.0,
+      "unidade": "A",
+      "faixa": [
+        3.5,
+        7.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Soma de ordens de grandeza: ECU ~0,8 A, bomba ~1,5 A (fusível de 2 A no diagrama), injetor ~0,4 A, duas bobinas de ignição ~1,2 A, ABS ~0,5 A, painel e LEDs ~0,6 A"
+      },
+      "variante": "NS200 FI ABS"
+    },
+    {
+      "id": "eletrica.ventoinha",
+      "nome": "Corrente da ventoinha do radiador",
+      "valor": 4.0,
+      "unidade": "A",
+      "faixa": [
+        2.5,
+        6.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza de ventoinha de radiador de moto pequena; o manual não dá a corrente"
+      },
+      "variante": "NS200 FI ABS"
+    },
+    {
+      "id": "teste.rot_carga_regulada",
+      "nome": "Rotação em que o manual já espera a tensão regulada (14,4 ± 0,3 V, farol ligado)",
+      "valor": 157.0796,
+      "unidade": "rad/s",
+      "faixa": [
+        157.0796,
+        157.0796
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 16, Charging Voltage Inspection: \"Charging Voltage at 1 500 r/min ... DC 14.4 ±0.3 V\" (leituras com o farol ligado e desligado)"
+      },
+      "variante": "Pulsar 200NS carburada (Kawasaki)",
+      "nota": "Variante diferente da FI: ver eletrica.tensao_vazio_4000.",
+      "uso": "validacao"
+    },
+    {
+      "id": "motor.rot_marcha_lenta",
+      "nome": "Rotação de marcha lenta",
+      "valor": 146.6077,
+      "unidade": "rad/s",
+      "faixa": [
+        141.3717,
+        151.8436
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificaciones: \"Velocidad de Ralentí: 1400 ± 50 rpm\""
+      },
+      "variante": "Pulsar 200 NS FI ABS (LatAm)"
+    },
+    {
+      "id": "embreagem.molas",
+      "nome": "Número de molas da embreagem",
+      "valor": 4,
+      "unidade": "1",
+      "faixa": [
+        4,
+        4
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+        "local": "prancha 18 \"Clutch Assy\", item 10 \"Spring - Clutch\", qtd. 4"
+      },
+      "variante": "Pulsar 200 NS/AS BS IV"
+    },
+    {
+      "id": "embreagem.discos_friccao",
+      "nome": "Número de discos de fricção",
+      "valor": 6,
+      "unidade": "1",
+      "faixa": [
+        6,
+        6
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+        "local": "prancha 18, item 7 \"Pressure Plate\" (discos de aço), qtd. 5: com 5 de aço entre eles, são 6 de fricção (12 faces em atrito)"
+      },
+      "variante": "Pulsar 200 NS/AS BS IV",
+      "nota": "O kit de fricção (item 6) não diz a quantidade; 6 sai da intercalação com os 5 de aço e da vista explodida."
+    },
+    {
+      "id": "embreagem.mola_livre",
+      "nome": "Comprimento livre da mola da embreagem (nova)",
+      "valor": 0.0446,
+      "unidade": "m",
+      "faixa": [
+        0.0446,
+        0.0446
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 17: \"Clutch spring free length 44.6 / 43.6\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "A carburada usa outra mola (38,4 mm, manual de serviço Kawasaki)."
+    },
+    {
+      "id": "embreagem.mola_livre_limite",
+      "nome": "Comprimento livre da mola da embreagem no limite de serviço",
+      "valor": 0.0436,
+      "unidade": "m",
+      "faixa": [
+        0.0436,
+        0.0436
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 17"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "embreagem.disco_friccao",
+      "nome": "Espessura do disco de fricção (novo)",
+      "valor": 0.003,
+      "unidade": "m",
+      "faixa": [
+        0.00292,
+        0.00308
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 18: \"Friction plate thickness 2.92 - 3.08 / 2.72\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "embreagem.disco_friccao_limite",
+      "nome": "Espessura do disco de fricção no limite de serviço",
+      "valor": 0.00272,
+      "unidade": "m",
+      "faixa": [
+        0.00272,
+        0.00272
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 18"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "embreagem.disco_aco",
+      "nome": "Espessura do disco de aço (novo)",
+      "valor": 0.0016,
+      "unidade": "m",
+      "faixa": [
+        0.00152,
+        0.00168
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 19: \"Steel plate thickness 1.52 - 1.68 / 1.47\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "embreagem.disco_aco_limite",
+      "nome": "Espessura do disco de aço no limite de serviço",
+      "valor": 0.00147,
+      "unidade": "m",
+      "faixa": [
+        0.00147,
+        0.00147
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 19"
+      },
+      "variante": "Pulsar NS200 FI ABS USD"
+    },
+    {
+      "id": "embreagem.compressao_mola",
+      "nome": "Compressão de cada mola montada, com discos novos",
+      "valor": 0.008,
+      "unidade": "m",
+      "faixa": [
+        0.006,
+        0.011
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotada nos manuais; ordem de grandeza de embreagens multidisco de motos de 150 a 250 cm³"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "embreagem.rigidez_mola",
+      "nome": "Rigidez de cada mola da embreagem",
+      "valor": 25000.0,
+      "unidade": "N/m",
+      "faixa": [
+        18000.0,
+        35000.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotada; ordem de grandeza para molas helicoidais de embreagem dessa classe"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "embreagem.mu",
+      "nome": "Atrito dos discos da embreagem em banho de óleo",
+      "valor": 0.12,
+      "unidade": "1",
+      "faixa": [
+        0.09,
+        0.15
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "embreagens úmidas de papel/cortiça em óleo de motor (JASO MA)",
+        "local": "faixa típica de 0,09 a 0,15"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "embreagem.raio_interno",
+      "nome": "Raio interno da faixa de atrito dos discos",
+      "valor": 0.045,
+      "unidade": "m",
+      "faixa": [
+        0.04,
+        0.05
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotado; proporção da vista explodida do catálogo (prancha 18) e de embreagens da mesma classe"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "embreagem.raio_externo",
+      "nome": "Raio externo da faixa de atrito dos discos",
+      "valor": 0.062,
+      "unidade": "m",
+      "faixa": [
+        0.058,
+        0.068
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotado; idem"
+      },
+      "variante": "NS200"
+    },
+    {
+      "id": "motor.taxa_compressao",
+      "nome": "Taxa de compressão",
+      "valor": 11.0,
+      "unidade": "1",
+      "faixa": [
+        11.0,
+        11.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Especificaciones: \"Relación de Compresión: 11:1\" (também na nota de treinamento FI)"
+      },
+      "variante": "Pulsar 200 NS FI ABS"
+    },
+    {
+      "id": "motor.gama_mistura",
+      "nome": "Razão de calores específicos da mistura no ciclo",
+      "valor": 1.3,
+      "unidade": "1",
+      "faixa": [
+        1.25,
+        1.35
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 5: γ ≈ 1,3 para a mistura queimada/não queimada (análise de ciclo combustível-ar)"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "motor.fator_ciclo_real",
+      "nome": "Rendimento indicado real ÷ rendimento do ciclo Otto ideal",
+      "valor": 0.72,
+      "unidade": "1",
+      "faixa": [
+        0.62,
+        0.8
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 5 e 9: perdas de tempo de combustão, calor e escape aberto tiram 20 a 35 % do ciclo ideal"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "motor.ev_max",
+      "nome": "Eficiência volumétrica máxima (motor de 4 válvulas, aspirado)",
+      "valor": 0.95,
+      "unidade": "1",
+      "faixa": [
+        0.85,
+        1.05
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 6: 0,8 a 0,9 em motores comuns; até ~1,05 com admissão e escape sintonizados"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "motor.vp_ev_max",
+      "nome": "Velocidade média do pistão no pico de eficiência volumétrica",
+      "valor": 12.0,
+      "unidade": "m/s",
+      "faixa": [
+        10.0,
+        15.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 6, curvas de eficiência volumétrica × velocidade média do pistão (pico em velocidades médias)"
+      },
+      "variante": "genérico",
+      "nota": "Escolhido antes de rodar, sem olhar a rotação de torque máximo da NS200."
+    },
+    {
+      "id": "motor.ev_curvatura",
+      "nome": "Queda da eficiência volumétrica longe do pico (forma parabólica)",
+      "valor": 0.0025,
+      "unidade": "s²/m²",
+      "faixa": [
+        0.0015,
+        0.004
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Forma parabólica em torno do pico; a 5 m/s do pico, cai ~6 %"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "motor.fator_atrito",
+      "nome": "Fator sobre a pressão média de atrito de Heywood",
+      "valor": 1.0,
+      "unidade": "1",
+      "faixa": [
+        0.7,
+        1.3
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "eq. 13.11 (motores de ignição por centelha a plena carga): fmep [bar] = 0,97 + 0,15·(N/1000) + 0,05·(N/1000)², escrita em velocidade do pistão para curso de 90 mm"
+      },
+      "variante": "genérico",
+      "nota": "A fórmula é de motores de carro; para monocilíndrico de moto a faixa é larga (±30 %)."
+    },
+    {
+      "id": "motor.energia_ar",
+      "nome": "Energia do combustível por kg de ar, na estequiometria",
+      "valor": 2950000.0,
+      "unidade": "J/kg",
+      "faixa": [
+        2850000.0,
+        3050000.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 3: poder calorífico inferior ÷ razão ar-combustível estequiométrica ≈ 2,9 a 3,0 MJ por kg de ar (quase o mesmo para gasolina com etanol)"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "corrente.folga_manual",
+      "nome": "Folga da corrente medida no cavalete (deslocamento vertical total no meio do trecho de baixo)",
+      "valor": 0.015,
+      "unidade": "m",
+      "faixa": [
+        0.015,
+        0.025
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Lista de PDI: \"Cadena de Arrastre Holgura estándar: 15 - 25 mm\"; nota FI USD: 15 a 20 mm (\"Park the vehicle firmly on the service stand\")"
+      },
+      "variante": "Pulsar 200 NS FI ABS",
+      "nota": "A base é o mínimo (15 mm), o caso que a pergunta testa. O modelo supõe que a folga é o deslocamento total, para cima e para baixo (o dobro da flecha)."
     }
   ]
 }

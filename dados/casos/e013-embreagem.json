@@ -1,0 +1,75 @@
+{
+ "$comentario": "Gerado por ref/gerar_casos.py. Não editar à mão.",
+ "casos": [
+  {
+   "tipo": "embreagem",
+   "nome": "base",
+   "entrada": {
+    "e": {
+     "molas": 4,
+     "discos": 6,
+     "k": 25000.0,
+     "x0": 0.008,
+     "mu": 0.12,
+     "ri": 0.045,
+     "ro": 0.062,
+     "tf": 0.003,
+     "tf_lim": 0.00272,
+     "ta": 0.0016,
+     "ta_lim": 0.00147,
+     "Lmola": 0.0446,
+     "Lmola_lim": 0.0436,
+     "T_motor": 18.6,
+     "primaria": 3.272
+    }
+   },
+   "saida": {
+    "torqueNecessario": 60.8592,
+    "capacidadeNova": 62.15057943925233,
+    "capacidadeLimite": 36.28040074766354,
+    "margemNova": 1.0212191326743094,
+    "margemLimite": 0.596136668698628,
+    "fracaoNoLimite": 0.5837499999999999,
+    "perdaPilha": 0.0023299999999999996,
+    "perdaMola": 0.0010000000000000009,
+    "xLimite": 0.00467,
+    "margemNovaNecessaria": 1.713062098501071
+   }
+  },
+  {
+   "tipo": "embreagem",
+   "nome": "mola mais comprimida",
+   "entrada": {
+    "e": {
+     "molas": 4,
+     "discos": 6,
+     "k": 25000.0,
+     "x0": 0.011,
+     "mu": 0.12,
+     "ri": 0.045,
+     "ro": 0.062,
+     "tf": 0.003,
+     "tf_lim": 0.00272,
+     "ta": 0.0016,
+     "ta_lim": 0.00147,
+     "Lmola": 0.0446,
+     "Lmola_lim": 0.0436,
+     "T_motor": 18.6,
+     "primaria": 3.272
+    }
+   },
+   "saida": {
+    "torqueNecessario": 60.8592,
+    "capacidadeNova": 85.45704672897196,
+    "capacidadeLimite": 59.58686803738318,
+    "margemNova": 1.4041763074271756,
+    "margemLimite": 0.9790938434514942,
+    "fracaoNoLimite": 0.6972727272727273,
+    "perdaPilha": 0.0023299999999999996,
+    "perdaMola": 0.0010000000000000009,
+    "xLimite": 0.00767,
+    "margemNovaNecessaria": 1.4341590612777053
+   }
+  }
+ ]
+}

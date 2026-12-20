@@ -12,7 +12,11 @@ import { faixaEstavel } from './modelos/whipple';
 import { mergulho } from './modelos/direcao';
 import { simular as simularArfagem } from './modelos/arfagem';
 import { modos as modosMoto3d } from './modelos/moto3d';
-import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
+import { consumo, rotInicio } from './modelos/eletrica';
+import { resumo as resumoEmbreagem } from './modelos/embreagem';
+import { resumo as resumoCiclo } from './modelos/ciclo';
+import { resumo as resumoCorrente } from './modelos/corrente';
+import { ABS_DIDATICO, cgTotal, configTeste, corpos, curvaTorque, entradaAceleracao, entradaCadeia, entradaArfagem, entradaCiclo, entradaCorrente, entradaEletrica, entradaEmbreagem, entradaMergulho, entradaMoto3d, entradaRoda, geoDirecao, trem, valor, whippleNs200, type Subst } from './parametros';
 
 export interface Saida {
   rotulo: string;
@@ -96,6 +100,24 @@ export const SAIDAS: Record<string, Saida> = {
     rotulo: 'Agachamento traseiro 1,2 s depois de soltar a embreagem em 1ª (negativo: a traseira sobe)', unidade: 'mm', casas: 1,
     pesada: true,
     f: (s) => simularArfagem(entradaArfagem('arrancada', s, 150, { tFim: 1.5, amostra: 3000 })).resumo.compTFim * 1000,
+  },
+  E012: {
+    rotulo: 'Rotação em que a bateria começa a carregar, com o farol ligado (o manual espera 14,4 V a 1500 rpm)', unidade: 'rpm', casas: 0,
+    f: (s) => (rotInicio(entradaEletrica(s), consumo(entradaEletrica(s), true, false)) * 30) / Math.PI,
+  },
+  E013: {
+    rotulo: 'Margem da embreagem no limite de desgaste (capacidade ÷ torque do motor na embreagem; abaixo de 1, patina)', unidade: '×', casas: 2,
+    excluir: ['motor.torque_max', 'trans.primaria'],
+    f: (s) => resumoEmbreagem(entradaEmbreagem(s)).margemLimite,
+  },
+  E014: {
+    rotulo: 'Potência máxima prevista pelo ciclo (sem nenhum dado de potência da moto)', unidade: 'W', casas: 0, valida: 'motor.potencia_max',
+    f: (s) => resumoCiclo(entradaCiclo(s)).potenciaMax,
+    extra: { rotulo: 'torque máximo previsto pelo ciclo', valida: 'motor.torque_max', f: (s) => resumoCiclo(entradaCiclo(s)).torqueMax },
+  },
+  E015: {
+    rotulo: 'Sobra de corrente no ponto mais apertado do curso (negativo: a corrente teria de esticar)', unidade: 'mm', casas: 1,
+    f: (s) => resumoCorrente(entradaCorrente(s)).excessoMin * 1000,
   },
   E011: {
     rotulo: 'Crescimento do wobble (guidão) a 130 km/h, de mãos soltas (acima de zero: o guidão balança sozinho)', unidade: '1/s', casas: 2,

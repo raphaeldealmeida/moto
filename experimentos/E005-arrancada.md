@@ -71,3 +71,7 @@ As suposições agora são sorteadas como uniformes, sem moda no valor de base; 
 - O intervalo de 90 % vai de **3,70 a 5,37 s**, com mediana de 4,40 s.
 - Os 4,11 s publicados ficam **dentro**, no percentil 27.
 - O contraste com o 0 a 100, que fica abaixo do percentil 5, confirma a leitura acima: a largada está bem representada, e o que sobra está em giro alto e velocidade alta.
+
+**Nota (20/12/2026):** os picos de potência e torque viraram dados só de validação (E014) e saíram dos sorteios da E005. Eles não influíam no resultado, mas a sequência de sorteios mudou. Números novos do Monte Carlo pela fonte:
+- **0 a 60 km/h:** 3,67 a 5,29 s, mediana 4,38 s; o publicado (4,11 s) segue dentro.
+- **0 a 100 km/h:** 10,14 a 13,93 s, mediana 11,82 s; o publicado (9,83 s) segue abaixo do percentil 5.

@@ -79,6 +79,14 @@ O sinal **não está garantido**. O fato que mais pesa é a altura do pinhão (`
 - **Curso traseiro:** 120 mm no manual de serviço da carburada, na nota de treinamento 200NS e no blog da Bajaj. Os 90 mm da Motorrad & Reisen ficaram como discordância isolada, e a faixa voltou a 110–130 mm.
 - **Correção:** os "301,6 ∼ 302,1 mm" que eu tinha citado como possível comprimento do amortecedor são o comprimento de 20 pinos da corrente, na tabela de desgaste do manual de serviço FI ABS.
 
+## Achado da E015 (20/12/2026)
+
+A folga da corrente do manual só fecha se o pinhão estiver na linha eixo–pivô (~7,8°), e não nos 3,4° estimados aqui. Com o pinhão nessa altura:
+- o anti-agachamento cai para **85 %**;
+- a traseira **abaixa 5,6 mm** na largada em vez de subir.
+
+A resposta da pergunta 1 pode estar invertida. Veja o caderno da E015: o achado depende do modelo de fio da folga e do pivô medido na foto.
+
 ## Limites
 
 - Plano: sem rolagem nem esterço.
