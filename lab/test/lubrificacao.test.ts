@@ -1,0 +1,96 @@
+// P10.3: geometria L1 da lubrificação gerada a partir dos fatos (só verificação: confere relações, não valida forma).
+import { describe, expect, it } from 'vitest';
+import { ficha } from '../src/catalogo';
+import { fato } from '../src/fatos';
+import { norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
+import { CAMINHO_OLEO, geometriaOleo, refOleo } from '../src/pecas/lubrificacao';
+import { refArref } from '../src/pecas/arrefecimento';
+import { grafo } from '../src/pecas/grafo';
+import { geometriaDe } from '../src/pecas/todas';
+import { geometriaTrem, refTrem } from '../src/pecas/trem-forca';
+import { valor } from '../src/parametros';
+
+const geos = geometriaOleo();
+const geo = (id: string) => geos.find((g) => g.id === id)!;
+const r = refOleo();
+const tubo = (id: string, i = 0) => { const f = geo(id).formas[i]; if (f.tipo !== 'tubo') throw new Error(`${id} não é tubo`); return f.pontos; };
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+// Ponto dentro da carcaça que o trem de força desenha (caixa orientada no plano xz, ±0,11 m em y).
+const carcaca = geometriaTrem().find((g) => g.id === 'motor.carcaca')!.formas[0] as Extract<Forma, { tipo: 'caixa' }>;
+const naCarcaca = (p: V3, folga = 0) => {
+  const d = sub(p, carcaca.centro), ex = carcaca.ex, ez: V3 = [-ex[2], 0, ex[0]];
+  return Math.abs(dot(d, ex)) <= carcaca.dims[0] / 2 + folga && Math.abs(d[1]) <= carcaca.dims[1] / 2 + folga && Math.abs(dot(d, ez)) <= carcaca.dims[2] / 2 + folga;
+};
+
+describe('lubrificação em 3D (P10.3)', () => {
+  it('cada peça do sistema tem geometria na página F5-OLEO e ficha L1 no catálogo, com a fonte das cotas', () => {
+    const doSistema = grafo.pecas.filter((p) => p.sistema === 'sis.lubrificacao');
+    expect(doSistema.length).toBe(14);
+    expect(grafo.sistemas.find((s) => s.id === 'sis.lubrificacao')).toMatchObject({ pagina: 'F5-OLEO', experimentos: ['E018'] });
+    for (const p of doSistema) {
+      expect(geometriaDe(p.id)?.pagina, p.id).toBe('F5-OLEO');
+      const f = ficha(p.id)!;
+      expect(f.modelo3d.nivel, p.id).toBe('L1');
+      expect(f.modelo3d.nota, p.id).toMatch(/[Cc]otas?|[Ss]em cota/);
+      expect(f.fotos.length, p.id).toBeGreaterThan(0);
+    }
+  });
+
+  it('o filtro tem as cotas do HF155 e a tela, as suposições; os dois ficam dentro da carcaça, um de cada lado', () => {
+    const fl = geo('oleo.filtro').formas[0], tl = geo('oleo.tela').formas[0];
+    if (fl.tipo !== 'anel' || tl.tipo !== 'anel') throw new Error('filtro e tela são anéis');
+    expect(2 * fl.raioExt).toBeCloseTo(fato('oleo.filtro_diametro').valor, 12);
+    expect(fl.espessura).toBeCloseTo(fato('oleo.filtro_comprimento').valor, 12);
+    expect(2 * tl.raioExt).toBeCloseTo(fato('oleo.tela_diametro').valor, 12);
+    expect(tl.espessura).toBeCloseTo(fato('oleo.tela_comprimento').valor, 12);
+    expect(r.filtro[1]).toBeLessThan(0);          // filtro à direita
+    expect(r.tela[1]).toBeGreaterThan(0);         // tela entra pela esquerda
+    for (const s of [1, -1]) {
+      expect(naCarcaca([r.filtro[0], r.filtro[1] + s * fl.espessura / 2, r.filtro[2] - fl.raioExt]), 'filtro').toBe(true);
+      expect(naCarcaca([r.tela[0], r.tela[1] + s * tl.espessura / 2, r.tela[2] - tl.raioExt]), 'tela').toBe(true);
+    }
+    // As tampas ficam por fora da carcaça.
+    expect(naCarcaca(r.tampaFiltro)).toBe(false);
+    expect(naCarcaca(r.tampaTela)).toBe(false);
+    // O filtro não bate na bomba d'água do arrefecimento (mesmo lado).
+    const ba = refArref().bomba;
+    expect(Math.hypot(ba[0] - r.tampaFiltro[0], ba[2] - r.tampaFiltro[2])).toBeGreaterThan(0.04 + r.raioFiltro + 0.008);
+  });
+
+  it('a engrenagem da bomba engrena na engrenagem da carcaça da embreagem; a bomba fica dentro da carcaça', () => {
+    const tr = refTrem();
+    const zpm = valor('trans.z_primaria_motora'), zpv = valor('trans.z_primaria_movida');
+    const rpv = (tr.distPrimaria * zpv) / (zpm + zpv);
+    const d = Math.hypot(r.engrenagem[0] - tr.eixoEntrada[0], r.engrenagem[2] - tr.eixoEntrada[2]);
+    expect(d).toBeCloseTo(rpv + fato('oleo.bomba_engrenagem_diametro').valor / 2, 12);
+    expect(r.engrenagem[1]).toBeCloseTo(tr.yPrimaria, 12);
+    expect(r.engrenagem[2]).toBeLessThan(tr.eixoEntrada[2]);   // abaixo da embreagem
+    expect(naCarcaca(r.bomba)).toBe(true);
+  });
+
+  it('as galerias fecham o caminho: tela → bomba → filtro → virabrequim, cabeçote (interruptor) e câmbio', () => {
+    const perto = (a: V3, b: V3, tol: number) => expect(norma(sub(a, b))).toBeLessThan(tol);
+    const succ = tubo('oleo.galeria_succao'), rec = tubo('oleo.galeria_recalque');
+    perto(succ.at(-1)!, r.bomba, 1e-12);
+    expect(Math.abs(succ[0][1] - r.tela[1])).toBeLessThanOrEqual(r.comprimentoTela / 2 + 1e-12);   // sai do fundo da tela
+    perto(rec[0], r.bomba, 0.05);
+    perto([rec.at(-1)![0], 0, rec.at(-1)![2]], [r.filtro[0], 0, r.filtro[2]], 1e-12);
+    const vira = tubo('oleo.galeria_virabrequim');
+    perto([vira.at(-1)![0], 0, vira.at(-1)![2]], [r.virabrequim[0], 0, r.virabrequim[2]], 1e-12);
+    const cab = tubo('oleo.galeria_cabecote');
+    perto(cab.at(-1)!, r.interruptor, 0.01);
+    expect(dot(sub(cab.at(-2)!, r.cabecote), r.e)).toBeGreaterThan(-0.05);   // sobe até o cabeçote
+    const cam = tubo('oleo.galeria_cambio');
+    perto([cam.at(-1)![0], 0, cam.at(-1)![2]], [r.embreagem[0], 0, r.embreagem[2]], 1e-12);
+    expect(cam.at(-1)![1]).toBeGreaterThan(0);    // chega ao lado esquerdo
+    expect(CAMINHO_OLEO.every((id) => geo(id).formas[0].tipo === 'tubo')).toBe(true);
+  });
+
+  it('o interruptor fica no alto do cabeçote, atrás; o bico, abaixo do pistão; a vista explodida move cada peça', () => {
+    expect(dot(sub(r.interruptor, r.cabecote), r.f)).toBeLessThan(-0.07);
+    expect(Math.abs(dot(sub(r.interruptor, r.cabecote), r.e))).toBeLessThan(0.045);
+    expect(dot(sub(r.bico, r.virabrequim), r.e)).toBeLessThan(valor('motor.biela'));
+    for (const g of geos) expect(norma(g.explosao), g.id).toBeGreaterThan(0.05);
+  });
+});

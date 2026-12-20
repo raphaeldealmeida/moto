@@ -1,0 +1,660 @@
+{
+ "sistema": "sis.lubrificacao",
+ "pecas": [
+  {
+   "id": "oleo.tela",
+   "nome": "Tela do óleo (filtro de malha)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Primeira barreira: a bomba aspira o óleo do fundo da carcaça através desta malha, que segura as partículas grandes. Limpa-se a cada troca de óleo.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG571024",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 14 (Mesh Oil Filter Assy., 200 NS)"
+     }
+    },
+    {
+     "codigo": "LJA00004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 14a (anel O da tela, não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": 14,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: diâmetro de 30 mm e comprimento de 100 mm (oleo.tela_diametro, oleo.tela_comprimento): suposições com faixa, pela proporção da prancha 12 e do manual de serviço (p. 7-2), sem escala; posição pelo fluxograma (p. 7-5: fundo da carcaça, entra pela esquerda). Forma L1 (anel e toro), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (carcaça esquerda: tela, tampa da tela e bico de óleo, itens 14, 15 e 20)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "diâmetro e comprimento sem cota publicada (P15: anúncio da tela JG571024 com medidas)",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.tampa_tela",
+   "nome": "Tampa da tela (bujão de dreno)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Fecha a boca da tela por baixo, do lado esquerdo; é também o dreno do óleo. Sextavado de 18 mm, 8,8 N·m, anel O novo a cada troca.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JA541048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 15 (Strainer Cap with 'O' Ring)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": 15,
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: sextavado de 18 mm entre faces (oleo.tampa_tela_sextavado, manual de serviço da FI, tabela de chaves); o resto da forma é L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (carcaça esquerda: tela, tampa da tela e bico de óleo, itens 14, 15 e 20)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.bomba",
+   "nome": "Bomba de óleo (trocoidal)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Bomba de deslocamento: o rotor interno gira dentro do externo e cada volta empurra um volume fixo. A vazão sobe com a rotação; a pressão sai da resistência que as folgas dos mancais oferecem (E018).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 1 (Oil Pump Assy Comp: corpo, rotores, válvula e engrenagem)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": 1,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1 (cilindro, anel e engrenagem de 4 lobos no lugar do rotor trocoidal), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (bomba de óleo completa, anel elástico, pinos-guia e parafusos)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "rotores sem cota publicada (o manual não traz folgas); anúncio da bomba JU571000 com medidas (P15)",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.valvula_alivio",
+   "nome": "Válvula de alívio de pressão",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Embutida no corpo da bomba: um pistão com mola abre e devolve óleo ao cárter quando a pressão passa do limite (óleo frio e giro alto). Não se desmonta; o manual não dá a pressão de abertura.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 1 (vem no conjunto da bomba; não é vendida à parte)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": 1,
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: o manual de serviço (p. 7-10) só mostra a foto e manda não desmontar; pressão de abertura não publicada. Forma L1 (cilindro e toro) desenhada no braço da bomba"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (bomba de óleo completa, anel elástico, pinos-guia e parafusos)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "pressão de abertura não publicada; a E018 não modela a válvula",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.engrenagem_bomba",
+   "nome": "Engrenagem da bomba de óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Recebe o giro da engrenagem da carcaça da embreagem e o passa ao rotor interno. Presa por anel elástico; engrena com a carcaça da embreagem na montagem.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 1 (vem no conjunto da bomba)"
+     }
+    },
+    {
+     "codigo": "KEAA1010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 2 (anel elástico, 200 NS)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": 1,
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: diâmetro primitivo de 60 mm (oleo.bomba_engrenagem_diametro, suposição com faixa); 34 dentes desenhados (a prancha não conta); centro à distância de engrenamento da primária movida (fatos trans.*). Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (bomba de óleo completa, anel elástico, pinos-guia e parafusos)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "número de dentes e diâmetro sem cota publicada",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.filtro",
+   "nome": "Filtro de óleo (papel)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Filtro fino: todo o óleo que a bomba manda passa pelo papel antes de chegar aos mancais. Troca-se a cada troca de óleo (10 000 km).",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG571014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 24 (Oil Filter, 200 NS e 200 AS)"
+     }
+    },
+    {
+     "codigo": "JG571016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 25 (anel O)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": 24,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: Ø41 × 69 mm (oleo.filtro_diametro, oleo.filtro_comprimento) do desenho cotado do Hiflofiltro HF155 em anúncio do Mercado Livre que cita a Dominar 200, conferido com a Parts Europe e com um anúncio de atacado para a Pulsar 200 NS; a equivalência com o JG571014 é dos anúncios, não da Bajaj. Posição: embaixo, à direita, entre o virabrequim e a embreagem (fluxograma p. 7-4; \"RHS just above exhaust\", Training Notes), suposta. Forma L1 (anel), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (carcaça direita: filtro, anel O e tampa, itens 24 a 26)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG571014-mlb-hf155-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_919151-MLB87253211864_072025-F-filtro-de-oleo-hiflo-hf155-dominar-200-250-400-duke-250.webp",
+     "documento": null,
+     "local": "desenho cotado do Hiflofiltro HF155 (Ø41 × 69 mm), imagem do anúncio \"filtro de óleo Hiflo HF155 Dominar 200/250/400, Duke 250\" (achada pelo dono)",
+     "loja": "Mercado Livre (Brasil)",
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "66139733b6d07eebe912195a2b26cb5e5ec8c8ac66c138c57f82c4e210c590e8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "confirmar a equivalência JG571014 = HF155 numa fonte da Bajaj ou do fabricante do filtro",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.tampa_filtro",
+   "nome": "Tampa do filtro de óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Fecha o filtro do lado direito, com anel O e 2 parafusos (6,9 N·m). Por ela o óleo filtrado segue para a tampa da embreagem.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JL571001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 26 (Cap Oil Filter, BS IV)"
+     }
+    },
+    {
+     "codigo": "JE541218",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 26 (Cap Oil Filter MAGD3, Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": 26,
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Cotas: do filtro (Ø41 mm + 8 mm de aba); orelhas dos 2 parafusos M6 desenhadas sem cota. Forma L1, nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (carcaça direita: filtro, anel O e tampa, itens 24 a 26)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.galeria_succao",
+   "nome": "Galeria de sucção (da tela à bomba)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Furo da carcaça por onde a bomba puxa o óleo que passou pela tela. Sem pressão: aqui o óleo está abaixo da pressão do cárter.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 12,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: é furo da carcaça, do cilindro ou do cabeçote, não peça de comprar. O traçado segue o fluxograma do óleo do manual de serviço (cap. 7, p. 7-4 e 7-5), sem escala; diâmetro desenhado de 8 mm, só para ver o caminho"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (carcaça esquerda: tela, tampa da tela e bico de óleo, itens 14, 15 e 20)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "oleo.galeria_recalque",
+   "nome": "Galeria de recalque (da bomba ao filtro)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Furo da carcaça direita que leva o óleo sob pressão da bomba ao filtro (manual 7-4, a → b → c).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 11,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: é furo da carcaça, do cilindro ou do cabeçote, não peça de comprar. O traçado segue o fluxograma do óleo do manual de serviço (cap. 7, p. 7-4 e 7-5), sem escala; diâmetro desenhado de 8 mm, só para ver o caminho"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (carcaça direita: filtro, anel O e tampa, itens 24 a 26)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "oleo.galeria_virabrequim",
+   "nome": "Passagem ao virabrequim (pela tampa da embreagem)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Do filtro, o óleo vai pela tampa da embreagem à ponta do virabrequim e, por dentro dele, ao mancal da biela (manual 7-4, d → e → f). O retentor do virabrequim na tampa segura a pressão.",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 11,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: é furo da carcaça, do cilindro ou do cabeçote, não peça de comprar. O traçado segue o fluxograma do óleo do manual de serviço (cap. 7, p. 7-4 e 7-5), sem escala; diâmetro desenhado de 8 mm, só para ver o caminho. O trecho na tampa da embreagem tem um calibrador de 1,8 mm (Service Station Manual, citado no Anexo F do manual consolidado), não desenhado"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (carcaça direita: filtro, anel O e tampa, itens 24 a 26)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "oleo.galeria_cabecote",
+   "nome": "Passagem ao cabeçote (cilindro acima)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Sobe pela carcaça e pelo cilindro até o cabeçote, onde lubrifica o comando de válvulas; o interruptor de pressão fica no fim deste caminho (manual 7-4, g).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 3,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: é furo da carcaça, do cilindro ou do cabeçote, não peça de comprar. O traçado segue o fluxograma do óleo do manual de serviço (cap. 7, p. 7-4 e 7-5), sem escala; diâmetro desenhado de 8 mm, só para ver o caminho"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (cabeçote: interruptor de pressão do óleo, item 14)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "oleo.galeria_cambio",
+   "nome": "Passagem ao câmbio (carcaça esquerda)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Atravessa para a carcaça esquerda e leva o óleo aos eixos do câmbio, que o espalham pelas engrenagens, e ao bico do pistão (manual 7-5, h → i → j).",
+   "noGrafo": true,
+   "codigos": [],
+   "catalogo": {
+    "prancha": 12,
+    "item": null,
+    "quantidade": null
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: é furo da carcaça, do cilindro ou do cabeçote, não peça de comprar. O traçado segue o fluxograma do óleo do manual de serviço (cap. 7, p. 7-4 e 7-5), sem escala; diâmetro desenhado de 8 mm, só para ver o caminho"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (carcaça esquerda: tela, tampa da tela e bico de óleo, itens 14, 15 e 20)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": []
+  },
+  {
+   "id": "oleo.bico_pistao",
+   "nome": "Bico de óleo do pistão",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Esguicha óleo na parte de baixo do pistão para resfriá-lo e lubrificar o pino.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "JG541074",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 20 (Oil Nozzle)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": 20,
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota: posição abaixo do pistão, do lado esquerdo (fluxograma p. 7-5, \"Oil Jet Nozzle\"), suposta. Forma L1 (cilindro e tubo), nada medido"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (carcaça esquerda: tela, tampa da tela e bico de óleo, itens 14, 15 e 20)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  },
+  {
+   "id": "oleo.interruptor",
+   "nome": "Interruptor de pressão do óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Contato que fecha com pouca pressão e acende a luz de óleo no painel. Rosqueado no cabeçote (13 N·m); no lugar dele se liga o manômetro para o teste do manual.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "DK101225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 14 (Switch Oil Pressure)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": 14,
+    "quantidade": 1
+   },
+   "principal": true,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
+    "nota": "Sem cota de forma: rosca PT 1/8 (adaptador do manômetro, manual 7-7) e 13 N·m; no cabeçote, atrás e no alto (manual 7-2 e 7-13: medir exige tirar o tanque e a caixa do filtro de ar), lado suposto. Forma L1, nada medido. A pressão em que fecha é a P07"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (cabeçote: interruptor de pressão do óleo, item 14)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "pressão em que o contato fecha (P07)",
+    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+   ]
+  }
+ ]
+}

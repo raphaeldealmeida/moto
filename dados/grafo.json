@@ -1,5 +1,5 @@
 {
-  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) e o arrefecimento (P10.2). Contrato em docs/contratos.md.",
+  "$comentario": "Grafo de interfaces (plano v8): peças (nós), composição (sistema de cada peça), conexões (força, fluido, sinal, torque, fixação) e procedimentos (precedência). Cresce por experimento; hoje cobre o freio dianteiro com ABS, o trem de força, do pistão ao pneu traseiro (F5), o freio traseiro com ABS (P10.1) o arrefecimento (P10.2) e a lubrificação (P10.3). Contrato em docs/contratos.md.",
   "sistemas": [
     {
       "id": "sis.freio_d",
@@ -101,6 +101,14 @@
         "E017"
       ],
       "pagina": "F5-ARREF"
+    },
+    {
+      "id": "sis.lubrificacao",
+      "nome": "Lubrificação: tela, bomba, filtro e galerias",
+      "experimentos": [
+        "E018"
+      ],
+      "pagina": "F5-OLEO"
     }
   ],
   "pecas": [
@@ -887,6 +895,143 @@
       "fatos": [],
       "funcao": "Liga o gargalo do radiador, abaixo da tampa, ao reservatório: vai e volta o líquido da dilatação.",
       "codigo": "JL 6012 14"
+    },
+    {
+      "id": "oleo.tela",
+      "nome": "Tela do óleo (filtro de malha)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.tela_diametro",
+        "oleo.tela_comprimento"
+      ],
+      "funcao": "Primeira barreira: a bomba aspira o óleo do fundo da carcaça através desta malha, que segura as partículas grandes. Limpa-se a cada troca de óleo.",
+      "codigo": "JG 5710 24"
+    },
+    {
+      "id": "oleo.tampa_tela",
+      "nome": "Tampa da tela (bujão de dreno)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.tampa_tela_sextavado"
+      ],
+      "funcao": "Fecha a boca da tela por baixo, do lado esquerdo; é também o dreno do óleo. Sextavado de 18 mm, 8,8 N·m, anel O novo a cada troca.",
+      "codigo": "JA 5410 48"
+    },
+    {
+      "id": "oleo.bomba",
+      "nome": "Bomba de óleo (trocoidal)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.bomba_rotor_diametro",
+        "oleo.pressao_50c",
+        "motor.rot_marcha_lenta"
+      ],
+      "funcao": "Bomba de deslocamento: o rotor interno gira dentro do externo e cada volta empurra um volume fixo. A vazão sobe com a rotação; a pressão sai da resistência que as folgas dos mancais oferecem (E018).",
+      "codigo": "JU 5710 00"
+    },
+    {
+      "id": "oleo.valvula_alivio",
+      "nome": "Válvula de alívio de pressão",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Embutida no corpo da bomba: um pistão com mola abre e devolve óleo ao cárter quando a pressão passa do limite (óleo frio e giro alto). Não se desmonta; o manual não dá a pressão de abertura."
+    },
+    {
+      "id": "oleo.engrenagem_bomba",
+      "nome": "Engrenagem da bomba de óleo",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.bomba_engrenagem_diametro"
+      ],
+      "funcao": "Recebe o giro da engrenagem da carcaça da embreagem e o passa ao rotor interno. Presa por anel elástico; engrena com a carcaça da embreagem na montagem."
+    },
+    {
+      "id": "oleo.filtro",
+      "nome": "Filtro de óleo (papel)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.filtro_diametro",
+        "oleo.filtro_comprimento"
+      ],
+      "funcao": "Filtro fino: todo o óleo que a bomba manda passa pelo papel antes de chegar aos mancais. Troca-se a cada troca de óleo (10 000 km).",
+      "codigo": "JG 5710 14"
+    },
+    {
+      "id": "oleo.tampa_filtro",
+      "nome": "Tampa do filtro de óleo",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Fecha o filtro do lado direito, com anel O e 2 parafusos (6,9 N·m). Por ela o óleo filtrado segue para a tampa da embreagem.",
+      "codigo": "JL 5710 01"
+    },
+    {
+      "id": "oleo.galeria_succao",
+      "nome": "Galeria de sucção (da tela à bomba)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Furo da carcaça por onde a bomba puxa o óleo que passou pela tela. Sem pressão: aqui o óleo está abaixo da pressão do cárter."
+    },
+    {
+      "id": "oleo.galeria_recalque",
+      "nome": "Galeria de recalque (da bomba ao filtro)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.pressao_50c"
+      ],
+      "funcao": "Furo da carcaça direita que leva o óleo sob pressão da bomba ao filtro (manual 7-4, a → b → c)."
+    },
+    {
+      "id": "oleo.galeria_virabrequim",
+      "nome": "Passagem ao virabrequim (pela tampa da embreagem)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Do filtro, o óleo vai pela tampa da embreagem à ponta do virabrequim e, por dentro dele, ao mancal da biela (manual 7-4, d → e → f). O retentor do virabrequim na tampa segura a pressão."
+    },
+    {
+      "id": "oleo.galeria_cabecote",
+      "nome": "Passagem ao cabeçote (cilindro acima)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Sobe pela carcaça e pelo cilindro até o cabeçote, onde lubrifica o comando de válvulas; o interruptor de pressão fica no fim deste caminho (manual 7-4, g)."
+    },
+    {
+      "id": "oleo.galeria_cambio",
+      "nome": "Passagem ao câmbio (carcaça esquerda)",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Atravessa para a carcaça esquerda e leva o óleo aos eixos do câmbio, que o espalham pelas engrenagens, e ao bico do pistão (manual 7-5, h → i → j)."
+    },
+    {
+      "id": "oleo.bico_pistao",
+      "nome": "Bico de óleo do pistão",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Esguicha óleo na parte de baixo do pistão para resfriá-lo e lubrificar o pino.",
+      "codigo": "JG 5410 74"
+    },
+    {
+      "id": "oleo.interruptor",
+      "nome": "Interruptor de pressão do óleo",
+      "sistema": "sis.lubrificacao",
+      "nivel": "L1",
+      "fatos": [
+        "oleo.pressao_alerta"
+      ],
+      "funcao": "Contato que fecha com pouca pressão e acende a luz de óleo no painel. Rosqueado no cabeçote (13 N·m); no lugar dele se liga o manômetro para o teste do manual.",
+      "codigo": "DK 1012 25"
     }
   ],
   "conexoes": [
@@ -1617,6 +1762,153 @@
       "para": "arref.reservatorio",
       "tipo": "fluido",
       "descricao": "O líquido dilatado chega ao reservatório; ao esfriar, volta pelo mesmo caminho."
+    },
+    {
+      "id": "lu.tela_tampa",
+      "de": "oleo.tampa_tela",
+      "para": "oleo.tela",
+      "tipo": "fixacao",
+      "descricao": "A tampa sextavada segura a tela na boca da carcaça esquerda."
+    },
+    {
+      "id": "lu.tela_succao",
+      "de": "oleo.tela",
+      "para": "oleo.galeria_succao",
+      "tipo": "fluido",
+      "descricao": "O óleo do cárter passa pela malha e entra na galeria de sucção."
+    },
+    {
+      "id": "lu.carcaca_tela",
+      "de": "motor.carcaca",
+      "para": "oleo.tela",
+      "tipo": "fluido",
+      "descricao": "O cárter (fundo da carcaça, 1,2 L) é o reservatório de onde a tela aspira."
+    },
+    {
+      "id": "lu.succao_bomba",
+      "de": "oleo.galeria_succao",
+      "para": "oleo.bomba",
+      "tipo": "fluido",
+      "descricao": "A bomba aspira o óleo filtrado pela tela."
+    },
+    {
+      "id": "lu.embreagem_engrenagem",
+      "de": "embreagem.cesta",
+      "para": "oleo.engrenagem_bomba",
+      "tipo": "torque",
+      "descricao": "A engrenagem da carcaça da embreagem gira a engrenagem da bomba."
+    },
+    {
+      "id": "lu.engrenagem_bomba",
+      "de": "oleo.engrenagem_bomba",
+      "para": "oleo.bomba",
+      "tipo": "torque",
+      "descricao": "Pelo eixo, a engrenagem gira o rotor interno."
+    },
+    {
+      "id": "lu.bomba_valvula",
+      "de": "oleo.bomba",
+      "para": "oleo.valvula_alivio",
+      "tipo": "fluido",
+      "descricao": "A válvula sente a pressão de saída e devolve o excesso ao cárter."
+    },
+    {
+      "id": "lu.valvula_carcaca",
+      "de": "oleo.valvula_alivio",
+      "para": "motor.carcaca",
+      "tipo": "fluido",
+      "descricao": "O óleo aliviado volta ao cárter."
+    },
+    {
+      "id": "lu.bomba_recalque",
+      "de": "oleo.bomba",
+      "para": "oleo.galeria_recalque",
+      "tipo": "fluido",
+      "descricao": "A bomba empurra o óleo sob pressão para a galeria."
+    },
+    {
+      "id": "lu.recalque_filtro",
+      "de": "oleo.galeria_recalque",
+      "para": "oleo.filtro",
+      "tipo": "fluido",
+      "descricao": "O óleo entra por fora do papel do filtro e sai pelo centro."
+    },
+    {
+      "id": "lu.tampa_filtro",
+      "de": "oleo.tampa_filtro",
+      "para": "oleo.filtro",
+      "tipo": "fixacao",
+      "descricao": "A tampa, com o anel O, prende o filtro na carcaça direita."
+    },
+    {
+      "id": "lu.filtro_virabrequim",
+      "de": "oleo.filtro",
+      "para": "oleo.galeria_virabrequim",
+      "tipo": "fluido",
+      "descricao": "Do centro do filtro para a tampa da embreagem."
+    },
+    {
+      "id": "lu.galeria_virabrequim",
+      "de": "oleo.galeria_virabrequim",
+      "para": "motor.virabrequim",
+      "tipo": "fluido",
+      "descricao": "Pela ponta, o óleo entra no virabrequim e chega ao mancal da biela."
+    },
+    {
+      "id": "lu.filtro_cabecote",
+      "de": "oleo.filtro",
+      "para": "oleo.galeria_cabecote",
+      "tipo": "fluido",
+      "descricao": "Ramo que sobe ao cabeçote."
+    },
+    {
+      "id": "lu.galeria_cilindro",
+      "de": "oleo.galeria_cabecote",
+      "para": "motor.cilindro",
+      "tipo": "fluido",
+      "descricao": "Lubrifica o comando no cabeçote e escorre de volta ao cárter pelo túnel da corrente."
+    },
+    {
+      "id": "lu.galeria_interruptor",
+      "de": "oleo.galeria_cabecote",
+      "para": "oleo.interruptor",
+      "tipo": "fluido",
+      "descricao": "O interruptor sente a pressão no fim do caminho do cabeçote."
+    },
+    {
+      "id": "lu.filtro_cambio",
+      "de": "oleo.filtro",
+      "para": "oleo.galeria_cambio",
+      "tipo": "fluido",
+      "descricao": "Ramo que atravessa para a carcaça esquerda."
+    },
+    {
+      "id": "lu.galeria_eixo",
+      "de": "oleo.galeria_cambio",
+      "para": "cambio.eixo_entrada",
+      "tipo": "fluido",
+      "descricao": "O óleo entra pelo eixo de entrada e sai pelos furos, nas engrenagens."
+    },
+    {
+      "id": "lu.galeria_bico",
+      "de": "oleo.galeria_cambio",
+      "para": "oleo.bico_pistao",
+      "tipo": "fluido",
+      "descricao": "Alimenta o bico do pistão."
+    },
+    {
+      "id": "lu.bico_pistao",
+      "de": "oleo.bico_pistao",
+      "para": "motor.pistao",
+      "tipo": "fluido",
+      "descricao": "O jato resfria o fundo do pistão."
+    },
+    {
+      "id": "lu.virabrequim_biela",
+      "de": "motor.virabrequim",
+      "para": "motor.biela",
+      "tipo": "fluido",
+      "descricao": "O óleo sai pelo moente e lubrifica o mancal da biela."
     }
   ],
   "procedimentos": [
@@ -2153,6 +2445,144 @@
       "montagem": [
         "Com o termostato frio a válvula deve estar fechada; se estiver aberta, trocar.",
         "Parafusos da tampa com trava-rosca, 9,8 N·m."
+      ]
+    },
+    {
+      "id": "proc.filtro_oleo",
+      "nome": "Trocar o filtro de óleo",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-26 (Oil Filter Replacement) e cap. 7 (p. 7-8)",
+      "passos": [
+        {
+          "id": "lf1",
+          "texto": "Drenar o óleo; tirar os 2 parafusos e a tampa do filtro (lado direito).",
+          "pecas": [
+            "oleo.tampa_filtro"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.1
+          }
+        },
+        {
+          "id": "lf2",
+          "texto": "Puxar o filtro com o alicate de anel externo (57001-144).",
+          "pecas": [
+            "oleo.filtro"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.12
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "lf1",
+          "lf2"
+        ]
+      ],
+      "montagem": [
+        "Filtro novo (não se limpa nem se reaproveita).",
+        "Anel O da tampa novo, com graxa.",
+        "Parafusos da tampa com trava-rosca: 6,9 N·m.",
+        "Funcionar em marcha lenta alguns minutos para encher o filtro, desligar e conferir o nível no visor."
+      ]
+    },
+    {
+      "id": "proc.tela_oleo",
+      "nome": "Limpar a tela do óleo",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-26 (Engine Oil Change e Oil Strainer Cleaning)",
+      "passos": [
+        {
+          "id": "lt1",
+          "texto": "Com a moto em pé, tirar a tampa da tela (bujão de dreno, 18 mm, lado esquerdo, embaixo) e deixar o óleo escorrer.",
+          "pecas": [
+            "oleo.tampa_tela"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.1
+          }
+        },
+        {
+          "id": "lt2",
+          "texto": "Puxar a tela.",
+          "pecas": [
+            "oleo.tela"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.14
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "lt1",
+          "lt2"
+        ]
+      ],
+      "montagem": [
+        "Lavar a malha com solvente de ponto de fulgor alto e soprar de dentro para fora (contra o fluxo).",
+        "Anéis O da tela e da tampa novos, com graxa.",
+        "Tampa da tela: 8,8 N·m.",
+        "Abastecer 1,2 L de SAE 20W-50 (1,4 L com o motor seco)."
+      ]
+    },
+    {
+      "id": "proc.bomba_oleo",
+      "nome": "Retirar a bomba de óleo",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Engine Lubrication System 7-11 e 7-12 (Oil Pump Removal, Installation, Inspection)",
+      "passos": [
+        {
+          "id": "lb1",
+          "texto": "Drenar o óleo e tirar a tampa da embreagem; tirar o anel elástico e a engrenagem da bomba.",
+          "pecas": [
+            "oleo.engrenagem_bomba"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.1
+          }
+        },
+        {
+          "id": "lb2",
+          "texto": "Tirar os 3 parafusos M6 × 30 e o corpo da bomba (com a válvula de alívio embutida) e os 2 pinos-guia.",
+          "pecas": [
+            "oleo.bomba",
+            "oleo.valvula_alivio"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": 0.08
+          }
+        },
+        {
+          "id": "lb3",
+          "texto": "Conferir a válvula de alívio: empurrada com um palito, desliza e volta pela mola (não desmontar).",
+          "pecas": [
+            "oleo.valvula_alivio"
+          ],
+          "movimento": {
+            "direcao": "radial",
+            "distancia": 0.05
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "lb1",
+          "lb2"
+        ],
+        [
+          "lb2",
+          "lb3"
+        ]
+      ],
+      "montagem": [
+        "Rotores com as marcas para fora.",
+        "Parafusos com trava-rosca: 11 N·m.",
+        "A engrenagem da bomba tem de engrenar com a da carcaça da embreagem; anel elástico novo."
       ]
     }
   ]

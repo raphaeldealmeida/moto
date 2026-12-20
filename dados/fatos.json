@@ -4250,6 +4250,139 @@
       },
       "variante": "Pulsar NS200",
       "nota": "Os 750 a 780 ml \"no radiador\" incluem o motor (o sistema é cheio pela tampa do radiador)."
+    },
+    {
+      "id": "oleo.filtro_diametro",
+      "nome": "Filtro de óleo (cartucho de papel): diâmetro externo",
+      "valor": 0.041,
+      "unidade": "m",
+      "faixa": [
+        0.038,
+        0.045
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://http2.mlstatic.com/D_NQ_NP_2X_919151-MLB87253211864_072025-F-filtro-de-oleo-hiflo-hf155-dominar-200-250-400-duke-250.webp",
+        "local": "Imagem de anúncio do Mercado Livre Brasil (\"filtro de óleo Hiflo HF155 Dominar 200/250/400, Duke 250\", vista em 2026-12-20, versionada em lab/public/catalogo/fotos/JG571014-mlb-hf155-1.webp): desenho cotado do HF155, \"Ø41\". Confere com a ficha do HF155 na Parts Europe (https://www.partseurope.eu/en/product/oil-filter/HF155: largura 41 mm) e com um anúncio de atacado para a Pulsar 200 NS (https://pt.accio.com/plp/empaque-filtro-de-aceite-ns-200: \"41mm-H69mm\")"
+      },
+      "variante": "Pulsar 200 NS (código JG571014, prancha 11, item 24)",
+      "nota": "A equivalência JG571014 = HF155 é dos anúncios (dois, um deles cita a Dominar 200), não da Bajaj. Só desenha o filtro (P10.3); não entra em conta."
+    },
+    {
+      "id": "oleo.filtro_comprimento",
+      "nome": "Filtro de óleo (cartucho de papel): comprimento",
+      "valor": 0.069,
+      "unidade": "m",
+      "faixa": [
+        0.062,
+        0.072
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://http2.mlstatic.com/D_NQ_NP_2X_919151-MLB87253211864_072025-F-filtro-de-oleo-hiflo-hf155-dominar-200-250-400-duke-250.webp",
+        "local": "Mesmo desenho cotado do HF155 (Mercado Livre Brasil, Dominar 200): \"69\". Confere com a Parts Europe (comprimento 69 mm) e com o anúncio de atacado (\"H69mm\")"
+      },
+      "variante": "Pulsar 200 NS (código JG571014, prancha 11, item 24)",
+      "nota": "Só desenha o filtro (P10.3)."
+    },
+    {
+      "id": "oleo.tampa_tela_sextavado",
+      "nome": "Tampa da tela do óleo (bujão de dreno): medida do sextavado",
+      "valor": 0.018,
+      "unidade": "m",
+      "faixa": [
+        0.018,
+        0.018
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "tabela de torques e chaves: \"Tapón Colador Aceite (18 mm A/F)\""
+      },
+      "variante": "Pulsar 200 NS FI",
+      "nota": "Medida entre faces (A/F). Só desenha a tampa (P10.3)."
+    },
+    {
+      "id": "oleo.tela_diametro",
+      "nome": "Tela do óleo (filtro de malha): diâmetro",
+      "valor": 0.03,
+      "unidade": "m",
+      "faixa": [
+        0.022,
+        0.036
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota nos manuais. Proporção da prancha 12 (item 14) e da vista explodida do manual de serviço (p. 7-2), sem escala; menor que a boca da tampa sextavada de 18 mm A/F só no sextavado"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha a tela (P10.3). Cota de anúncio é a P15."
+    },
+    {
+      "id": "oleo.tela_comprimento",
+      "nome": "Tela do óleo (filtro de malha): comprimento",
+      "valor": 0.1,
+      "unidade": "m",
+      "faixa": [
+        0.08,
+        0.12
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota nos manuais. Na prancha 12 (item 14) e no manual de serviço (p. 7-2) a tela tem ~3 a 4 diâmetros de comprimento; tem de caber na meia largura da carcaça (0,11 m)"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha a tela (P10.3)."
+    },
+    {
+      "id": "oleo.bomba_rotor_diametro",
+      "nome": "Bomba de óleo: diâmetro externo do rotor externo",
+      "valor": 0.032,
+      "unidade": "m",
+      "faixa": [
+        0.025,
+        0.04
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota nos manuais (o de serviço não traz folgas dos rotores). Proporção da foto da bomba no manual de serviço (p. 7-11) e da prancha 14, sem escala; tamanho típico de bomba trocoidal de motor de 200 cm³"
+      },
+      "variante": "NS200",
+      "nota": "Só desenha a bomba (P10.3); a E018 não usa a vazão da bomba, só a calibração do manual."
+    },
+    {
+      "id": "oleo.bomba_engrenagem_diametro",
+      "nome": "Bomba de óleo: diâmetro primitivo da engrenagem",
+      "valor": 0.06,
+      "unidade": "m",
+      "faixa": [
+        0.05,
+        0.07
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem cota nos manuais. Na prancha 14 a engrenagem é ~1,8 vez o corpo da bomba; engrena na engrenagem da carcaça da embreagem (manual de serviço p. 7-12)"
+      },
+      "variante": "NS200",
+      "nota": "Só posiciona e desenha a bomba (P10.3)."
     }
   ]
 }

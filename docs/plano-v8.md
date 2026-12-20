@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 154 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 155 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -494,7 +494,7 @@ O plano passou por quatro rodadas de crítica externa, a última com três avali
 
 ## Andamento
 
-Em 20/12/2026 o laboratório tem os dezenove experimentos, quatro páginas de peças em 3D (F5) e a sensibilidade de todos eles, publicados em [raphaeldealmeida.github.io/moto/lab](https://raphaeldealmeida.github.io/moto/lab/). Pelos critérios de pronto do roteiro: F0 a F4 estão fechadas. F2 fecha pela regra desde que a E005 passou a rodar na moto testada, agora com dois dados de validação (0 a 100 e 0 a 60), com uma ressalva: no Monte Carlo o 0 a 100 publicado ainda fica abaixo do percentil 5. F5 cobre freio dianteiro, trem de força, direção, freio traseiro (P10.1) e arrefecimento (P10.2), e já tem erro de reprojeção registrado em 7 peças, na foto lateral do manual BR. Os pneus e o disco fecham dentro de 2 %; o garfo (2,8 %) e a tampa da embreagem falham; a pinça a foto não resolve; a balança foi calibrada nessa foto. F6 está pronta pelo critério: Monte Carlo com distribuições pela fonte, o D3 plano (E010, agachamento e mergulho) e o D3 em 3D (E011: direção revoluta, garfo, balança, monoshock pela foto e pneus como força, conferido contra Whipple no limite de pneu rígido) respondendo a perguntas de estudo, e a versão estável v1.0 marcada no Git.
+Em 20/12/2026 o laboratório tem os dezenove experimentos, cinco páginas de peças em 3D (F5) e a sensibilidade de todos eles, publicados em [raphaeldealmeida.github.io/moto/lab](https://raphaeldealmeida.github.io/moto/lab/). Pelos critérios de pronto do roteiro: F0 a F4 estão fechadas. F2 fecha pela regra desde que a E005 passou a rodar na moto testada, agora com dois dados de validação (0 a 100 e 0 a 60), com uma ressalva: no Monte Carlo o 0 a 100 publicado ainda fica abaixo do percentil 5. F5 cobre freio dianteiro, trem de força, direção, freio traseiro (P10.1), arrefecimento (P10.2) e lubrificação (P10.3), e já tem erro de reprojeção registrado em 7 peças, na foto lateral do manual BR. Os pneus e o disco fecham dentro de 2 %; o garfo (2,8 %) e a tampa da embreagem falham; a pinça a foto não resolve; a balança foi calibrada nessa foto. F6 está pronta pelo critério: Monte Carlo com distribuições pela fonte, o D3 plano (E010, agachamento e mergulho) e o D3 em 3D (E011: direção revoluta, garfo, balança, monoshock pela foto e pneus como força, conferido contra Whipple no limite de pneu rígido) respondendo a perguntas de estudo, e a versão estável v1.0 marcada no Git.
 
 | Data | Commit | Entrega |
 | --- | --- | --- |
@@ -568,7 +568,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
 
-Cada pendência tem um código (P01 a P23). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
+Cada pendência tem um código (P01 a P24). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
 
 - [ ] P01 · E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
 - [ ] P02 · E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
@@ -576,11 +576,10 @@ Cada pendência tem um código (P01 a P23). O escopo executável, os arquivos a 
 - [ ] P04 · E010: achar a altura do pinhão (`trans.angulo_balanca`). Ela decide se a traseira sobe ou abaixa na largada: a faixa vai de −23,5 a +9,7 mm, e o anti-agachamento da base é de 130 %.
 - [ ] P05 · Monoshock: a montagem direta está confirmada (prancha 28 do catálogo), e o desenho põe o olhal de baixo a \~12 cm do pivô, o que faz a suspensão traseira amolecer 28 % ao comprimir. Mas aí o amortecedor só percorreria 26 mm e a mola teria \~460 N/mm, valores incomuns. Falta o curso do amortecedor ou uma foto da balança sem carenagem. O curso traseiro de 120 mm está em três fontes Bajaj.
 - [ ] P06 · E010 × E015: decidir a altura do pinhão. A folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (\~7,8°), não nos 3,4° estimados. Nessa altura, a traseira abaixa na largada em vez de subir. O achado depende do modelo de fio da folga e do pivô medido na foto.
-- [ ] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável.
+- [ ] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável. Pista achada na P10.3: o Service Station Manual (Anexo F do manual consolidado, diagnóstico) diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm, ou seja, a luz não é um limite fixo de pressão em marcha lenta.
 - [ ] P08 · E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
 - [ ] P09 · F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
-- [ ] P10 · 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum, e a E018 aponta para uma página que não mostra as peças dela. Modelar em L1, com explosão (o freio traseiro, P10.1, e o arrefecimento, P10.2, foram feitos em 20/12/2026):
-  - P10.3 · lubrificação: bomba e filtro de óleo (pranchas 11 e 12);
+- [ ] P10 · 3D explodido nos sistemas que ainda não têm peças em 3D. Hoje a E012 não liga a 3D nenhum. Modelar em L1, com explosão (o freio traseiro, P10.1, o arrefecimento, P10.2, e a lubrificação, P10.3, foram feitos em 20/12/2026):
   - P10.4 · elétrica: estator, regulador/retificador e bateria (pranchas 24 e 56);
   - P10.5 · injeção: corpo de borboleta, injetor e bomba de combustível.
 - [ ] P11 · F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
@@ -606,6 +605,7 @@ Cada pendência tem um código (P01 a P23). O escopo executável, os arquivos a 
 - [ ] P21 · Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
 - [ ] P22 · Freio traseiro: o eixo do pedal fica 6 cm mais alto na figura do Anexo C que na foto BR; pinça, mestre e reservatório só têm a figura como fonte. Faltam uma foto do lado direito com a pinça visível e os códigos da versão com ABS (2 mangueiras, roda fônica e sensor traseiros).
 - [ ] P23 · Arrefecimento: o tamanho do radiador e da ventoinha e a posição do radiador e do reservatório são suposições (nenhum manual dá cota; nenhum anúncio com medidas achado). Faltam um anúncio com medidas ou escala, uma foto do lado direito sem a carenagem e os códigos da versão FI (o termostato e a ventoinha quase coincidem na leitura das pranchas).
+- [ ] P24 · Lubrificação: a tela, os rotores e a engrenagem da bomba não têm cota (suposições); a posição do filtro e o lado do interruptor no cabeçote são supostos; a equivalência do filtro JG571014 com o HF155 (Ø41 × 69 mm) vem de anúncios, não da Bajaj; a válvula de alívio não tem pressão de abertura publicada.
 
 ## Fontes
 

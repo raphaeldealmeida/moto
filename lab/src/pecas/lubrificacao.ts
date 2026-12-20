@@ -1,0 +1,195 @@
+// Geometria L1 da lubrificação (P10.3), gerada a partir dos fatos: tela do óleo no fundo da carcaça (entra pela esquerda,
+// com a tampa sextavada), bomba trocoidal atrás da embreagem (rotores interno e externo, válvula de alívio embutida e a
+// engrenagem tocada pela engrenagem da carcaça da embreagem), filtro de papel embaixo, à direita, com a tampa, as galerias
+// (sucção, recalque até o filtro, virabrequim pela tampa da embreagem, subida ao cabeçote e o lado do câmbio), o bico que
+// esguicha óleo no pistão e o interruptor de pressão no cabeçote.
+// Referencial ISO 8855 da base: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
+// Arranjo: vista explodida e fluxograma do óleo do manual de serviço (cap. 7, p. 7-2, 7-4 e 7-5) e pranchas 3, 11, 12 e 14
+// do catálogo de peças. As galerias são furos da carcaça (não são peças de comprar): o desenho só mostra o caminho.
+// Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
+import { valor, type Subst } from '../parametros';
+import { comY, esc, soma, type Geometria, type V3 } from './freio-d';
+import { refTrem } from './trem-forca';
+
+const Y: V3 = [0, 1, 0];
+
+// Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
+const DIREITA = -1;             // bomba, filtro, tampa da embreagem: lado direito (y < 0), manual 7-4
+const ESQUERDA = 1;             // tela: entra pela carcaça esquerda, por baixo (manual 7-2 e 7-5)
+const ANG_BOMBA = -1.92;        // rad: a bomba fica abaixo e um pouco atrás do eixo da embreagem (foto do 7-4)
+const DENTES_ENGRENAGEM = 34;   // dentes desenhados (a prancha 14 não conta)
+const LOBOS_ROTOR = 4;          // rotor interno trocoidal: 4 lobos (desenho; o manual só mostra a foto)
+const Y_CARCACA = 0.11;         // meia largura da carcaça que o trem de força desenha (0,22 m)
+
+export interface RefOleo {
+  /** Centros (no plano da peça) e o lado (sinal de y) de cada grupo. */
+  bomba: V3; engrenagem: V3; raioEngrenagem: number; raioRotor: number;
+  filtro: V3; raioFiltro: number; comprimentoFiltro: number; tampaFiltro: V3;
+  tela: V3; raioTela: number; comprimentoTela: number; tampaTela: V3; sextavado: number;
+  interruptor: V3; eixoInterruptor: V3; bico: V3;
+  virabrequim: V3; embreagem: V3; cabecote: V3; e: V3; f: V3;
+}
+
+export function refOleo(s: Subst = {}): RefOleo {
+  const tr = refTrem(s);
+  const K = tr.virabrequim, I = tr.eixoEntrada, e = tr.cilindro;
+  const f: V3 = [e[2], 0, -e[0]];                         // perpendicular ao cilindro, para a frente
+  // Engrenagem da carcaça da embreagem (primária movida) e a engrenagem da bomba engrenada nela.
+  const zpm = valor('trans.z_primaria_motora', s), zpv = valor('trans.z_primaria_movida', s);
+  const rpv = (tr.distPrimaria * zpv) / (zpm + zpv);
+  const raioEngrenagem = valor('oleo.bomba_engrenagem_diametro', s) / 2;
+  const d = rpv + raioEngrenagem;
+  const engrenagem: V3 = [I[0] + d * Math.cos(ANG_BOMBA), tr.yPrimaria, I[2] + d * Math.sin(ANG_BOMBA)];
+  const bomba = comY(engrenagem, tr.yPrimaria - DIREITA * 0.022);      // corpo por dentro da engrenagem
+  const raioFiltro = valor('oleo.filtro_diametro', s) / 2;
+  const comprimentoFiltro = valor('oleo.filtro_comprimento', s);
+  // Filtro: embaixo, entre o virabrequim e a embreagem, logo atrás da bomba d'água; o elemento entra de fora para dentro.
+  const filtroXZ: V3 = [K[0] - 0.038, 0, K[2] - 0.086];
+  const filtro = comY(filtroXZ, DIREITA * (Y_CARCACA - comprimentoFiltro / 2));
+  const tampaFiltro = comY(filtroXZ, DIREITA * (Y_CARCACA + 0.006));
+  const raioTela = valor('oleo.tela_diametro', s) / 2;
+  const comprimentoTela = valor('oleo.tela_comprimento', s);
+  const telaXZ: V3 = [(K[0] + I[0]) / 2 - 0.03, 0, K[2] - 0.095];
+  const tela = comY(telaXZ, ESQUERDA * (Y_CARCACA - comprimentoTela / 2));
+  const tampaTela = comY(telaXZ, ESQUERDA * (Y_CARCACA + 0.008));
+  // Cabeçote: o mesmo centro que o trem de força e o arrefecimento desenham. O interruptor fica atrás, no alto
+  // (para medir a pressão no lugar dele o manual manda tirar o tanque e a caixa do filtro de ar, p. 7-13).
+  const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.08));
+  const eixoInterruptor = esc(f, -1);
+  const interruptor = comY(soma(soma(cabecote, esc(f, -0.075 - 0.012)), esc(e, 0.015)), -DIREITA * 0.03);
+  const bico = comY(soma(soma(K, esc(e, tr.manivela + 0.035)), esc(f, -0.04)), ESQUERDA * 0.03);
+  return {
+    bomba, engrenagem, raioEngrenagem, raioRotor: valor('oleo.bomba_rotor_diametro', s) / 2,
+    filtro, raioFiltro, comprimentoFiltro, tampaFiltro,
+    tela, raioTela, comprimentoTela, tampaTela, sextavado: valor('oleo.tampa_tela_sextavado', s),
+    interruptor, eixoInterruptor, bico, virabrequim: K, embreagem: I, cabecote, e, f,
+  };
+}
+
+/** As peças da lubrificação (o contexto, carcaça, cilindro, virabrequim e embreagem, vem do trem de força). */
+export function geometriaOleo(s: Subst = {}): Geometria[] {
+  const r = refOleo(s);
+  const { e, f } = r;
+  const Yd: V3 = [0, DIREITA, 0], Ye: V3 = [0, ESQUERDA, 0];
+  const g: Geometria[] = [];
+
+  // Tela (filtro de malha): cilindro vazado de malha, com o anel O na boca; a tampa sextavada (18 mm) fecha por fora.
+  g.push({
+    id: 'oleo.tela', cor: '#8c6d3f', explosao: esc(Ye, 0.22), rotulo: soma(r.tela, [0, 0, -0.06]),
+    formas: [
+      { tipo: 'anel', centro: r.tela, eixo: Y, raioExt: r.raioTela, raioInt: r.raioTela - 0.002, espessura: r.comprimentoTela, furos: 0 },
+      { tipo: 'toro', centro: comY(r.tela, r.tela[1] + ESQUERDA * (r.comprimentoTela / 2 - 0.004)), eixo: Y, raio: r.raioTela + 0.001, secao: 0.002 },
+    ],
+  });
+  g.push({
+    id: 'oleo.tampa_tela', cor: '#7d8590', explosao: esc(Ye, 0.32), rotulo: soma(r.tampaTela, [0, ESQUERDA * 0.02, -0.04]),
+    formas: [
+      { tipo: 'engrenagem', centro: comY(r.tampaTela, r.tampaTela[1] + ESQUERDA * 0.004), eixo: Y, raio: r.sextavado / 2, dentes: 6, largura: 0.01 },
+      { tipo: 'cilindro', centro: r.tampaTela, eixo: Y, raio: r.raioTela + 0.004, comprimento: 0.005 },
+    ],
+  });
+
+  // Bomba trocoidal: corpo, rotor externo (anel) e interno (lobos); a válvula de alívio, embutida, é peça à parte no desenho.
+  const B = r.bomba;
+  g.push({
+    id: 'oleo.bomba', cor: '#4f7fb8', explosao: esc(Yd, 0.2), rotulo: soma(B, [-0.03, DIREITA * 0.03, -0.05]),
+    formas: [
+      { tipo: 'cilindro', centro: B, eixo: Y, raio: r.raioRotor + 0.008, comprimento: 0.02 },
+      { tipo: 'anel', centro: comY(B, B[1] + DIREITA * 0.011), eixo: Y, raioExt: r.raioRotor, raioInt: r.raioRotor * 0.62, espessura: 0.008, furos: 0 },
+      { tipo: 'engrenagem', centro: comY(B, B[1] + DIREITA * 0.011), eixo: Y, raio: r.raioRotor * 0.5, dentes: LOBOS_ROTOR, largura: 0.008, furo: 0.004 },
+      { tipo: 'caixa', centro: soma(B, [0.03, 0, 0.012]), ex: [1, 0, 0], dims: [0.035, 0.016, 0.022] },   // braço com a válvula
+    ],
+  });
+  g.push({
+    id: 'oleo.valvula_alivio', cor: '#c9a227', explosao: soma(esc(Yd, 0.12), [0.06, 0, 0]), rotulo: soma(B, [0.06, 0, 0.04]),
+    formas: [
+      { tipo: 'cilindro', centro: soma(B, [0.032, 0, 0.012]), eixo: [1, 0, 0], raio: 0.005, comprimento: 0.014 },          // pistão (a página o move)
+      { tipo: 'toro', centro: soma(B, [0.042, 0, 0.012]), eixo: [1, 0, 0], raio: 0.004, secao: 0.0012 },                // mola
+    ],
+  });
+  g.push({
+    id: 'oleo.engrenagem_bomba', cor: '#b8a23a', explosao: esc(Yd, 0.3), rotulo: soma(r.engrenagem, [0, DIREITA * 0.02, -r.raioEngrenagem - 0.03]),
+    formas: [
+      { tipo: 'engrenagem', centro: r.engrenagem, eixo: Y, raio: r.raioEngrenagem, dentes: DENTES_ENGRENAGEM, largura: 0.008, furo: 0.005 },
+      { tipo: 'cilindro', centro: comY(r.engrenagem, (r.engrenagem[1] + B[1]) / 2), eixo: Y, raio: 0.005, comprimento: Math.abs(r.engrenagem[1] - B[1]) },
+    ],
+  });
+
+  // Filtro de papel (cartucho) e a tampa com o anel O e os 2 parafusos.
+  g.push({
+    id: 'oleo.filtro', cor: '#e2d6a8', explosao: esc(Yd, 0.2), rotulo: soma(r.filtro, [0, 0, -0.05]),
+    formas: [
+      { tipo: 'anel', centro: r.filtro, eixo: Y, raioExt: r.raioFiltro, raioInt: r.raioFiltro * 0.45, espessura: r.comprimentoFiltro, furos: 0 },
+      { tipo: 'cilindro', centro: comY(r.filtro, r.filtro[1] + DIREITA * (r.comprimentoFiltro / 2 - 0.001)), eixo: Y, raio: r.raioFiltro, comprimento: 0.002 },   // tampa do cartucho, dentro dos 69 mm
+    ],
+  });
+  g.push({
+    id: 'oleo.tampa_filtro', cor: '#9aa3ad', explosao: esc(Yd, 0.32), rotulo: soma(r.tampaFiltro, [0.03, DIREITA * 0.02, -0.04]),
+    formas: [
+      { tipo: 'cilindro', centro: r.tampaFiltro, eixo: Y, raio: r.raioFiltro + 0.008, comprimento: 0.012 },
+      { tipo: 'caixa', centro: r.tampaFiltro, ex: [1, 0, 0], dims: [2 * r.raioFiltro + 0.04, 0.008, 0.016] },            // orelhas dos 2 parafusos
+      { tipo: 'toro', centro: comY(r.tampaFiltro, r.tampaFiltro[1] - DIREITA * 0.006), eixo: Y, raio: r.raioFiltro + 0.003, secao: 0.0015 },
+    ],
+  });
+
+  // Galerias (furos da carcaça, do cilindro e do cabeçote): só o caminho do óleo.
+  const rg = 0.004;
+  const fimTela = comY(r.tela, ESQUERDA * (Y_CARCACA - r.comprimentoTela));
+  g.push({
+    id: 'oleo.galeria_succao', cor: '#6b4a1e', explosao: [0, 0, -0.08], rotulo: soma(esc(soma(fimTela, B), 0.5), [0, 0, -0.05]),
+    formas: [{ tipo: 'tubo', raio: rg * 1.4, pontos: [fimTela, soma(fimTela, [0, -ESQUERDA * 0.02, -0.004]), comY(soma(esc(soma(fimTela, B), 0.5), [0, 0, -0.01]), -0.03), comY(B, B[1] - DIREITA * 0.012), B] }],
+  });
+  const dentroFiltro = comY(r.filtro, DIREITA * (Y_CARCACA - r.comprimentoFiltro));
+  g.push({
+    id: 'oleo.galeria_recalque', cor: '#a0522d', explosao: [0, 0, -0.12], rotulo: soma(esc(soma(B, dentroFiltro), 0.5), [0, 0, 0.05]),
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [soma(B, [0.045, 0, 0.012]), soma(B, [0.06, -DIREITA * 0.01, 0.0]), comY(soma(dentroFiltro, [-0.02, 0, 0.0]), dentroFiltro[1] - DIREITA * 0.008), dentroFiltro] }],
+  });
+  // Pelo centro do filtro até a tampa da embreagem, que leva o óleo à ponta do virabrequim (manual 7-4, e → f).
+  const yTampa = DIREITA * (Y_CARCACA + 0.002);
+  const pontaVira = comY(r.virabrequim, DIREITA * 0.09);
+  g.push({
+    id: 'oleo.galeria_virabrequim', cor: '#a0522d', explosao: soma(esc(Yd, 0.1), [0, 0, 0.04]), rotulo: soma(pontaVira, [0.04, DIREITA * 0.03, 0.03]),
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * (Y_CARCACA - 0.004)), comY(soma(r.filtro, [-0.012, 0, 0.03]), yTampa), comY(soma(r.virabrequim, [-0.02, 0, -0.03]), yTampa), comY(r.virabrequim, yTampa), pontaVira] }],
+  });
+  // Sobe pela carcaça e pelo cilindro (ao lado da camisa) até o cabeçote: comando de válvulas e o interruptor (7-4, g).
+  const base = comY(soma(soma(r.virabrequim, esc(e, 0.05)), esc(f, -0.06)), DIREITA * 0.045);
+  const alto = comY(soma(soma(r.cabecote, esc(e, 0.0)), esc(f, -0.06)), DIREITA * 0.045);
+  g.push({
+    id: 'oleo.galeria_cabecote', cor: '#a0522d', explosao: soma(esc(e, 0.12), esc(f, -0.08)), rotulo: soma(esc(soma(base, alto), 0.5), soma(esc(f, -0.05), [0, DIREITA * 0.03, 0])),
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(soma(r.filtro, [-0.01, 0, 0.025]), DIREITA * 0.07), soma(base, esc(e, -0.03)), base, alto, comY(soma(r.interruptor, esc(r.eixoInterruptor, -0.012)), -DIREITA * 0.01), soma(r.interruptor, esc(r.eixoInterruptor, -0.006))] }],
+  });
+  // Lado esquerdo: atravessa a carcaça até os eixos do câmbio e o bico do pistão (7-5, h → i → j).
+  const yCambio = ESQUERDA * 0.085;
+  const travessia = comY(soma(r.filtro, [-0.02, 0, 0.012]), ESQUERDA * 0.06);
+  g.push({
+    id: 'oleo.galeria_cambio', cor: '#a0522d', explosao: esc(Ye, 0.14), rotulo: soma(comY(r.embreagem, yCambio), [0, 0, -0.05]),
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * 0.07), comY(r.filtro, 0), travessia, comY(soma(r.embreagem, [0.02, 0, -0.03]), yCambio), comY(r.embreagem, yCambio)] }],
+  });
+  // Bico (jet) que esguicha óleo por baixo do pistão, alimentado pela galeria do câmbio.
+  g.push({
+    id: 'oleo.bico_pistao', cor: '#3c8f5a', explosao: soma(esc(e, -0.05), esc(Ye, 0.12)), rotulo: soma(r.bico, soma(esc(f, -0.05), [0, 0, 0.02])),
+    formas: [
+      { tipo: 'cilindro', centro: r.bico, eixo: e, raio: 0.0035, comprimento: 0.014 },
+      { tipo: 'tubo', raio: 0.0025, pontos: [travessia, comY(soma(travessia, [0, 0, 0.04]), r.bico[1]), soma(r.bico, esc(e, -0.007))] },
+    ],
+  });
+
+  // Interruptor de pressão, rosqueado no cabeçote (prancha 3, item 14), com o terminal do fio para fora.
+  const S = r.interruptor, n = r.eixoInterruptor;
+  g.push({
+    id: 'oleo.interruptor', cor: '#d6402e', explosao: esc(n, 0.12), rotulo: soma(S, soma(esc(n, 0.05), [0, 0, 0.04])),
+    formas: [
+      { tipo: 'cilindro', centro: S, eixo: n, raio: 0.005, comprimento: 0.012 },                                       // rosca PT 1/8
+      { tipo: 'engrenagem', centro: soma(S, esc(n, 0.01)), eixo: n, raio: 0.0095, dentes: 6, largura: 0.008 },          // sextavado
+      { tipo: 'cilindro', centro: soma(S, esc(n, 0.02)), eixo: n, raio: 0.0075, comprimento: 0.012 },                 // corpo do contato
+      { tipo: 'cilindro', centro: soma(S, esc(n, 0.029)), eixo: n, raio: 0.002, comprimento: 0.006 },                 // terminal
+    ],
+  });
+  return g;
+}
+
+/** Galerias em ordem do caminho do óleo (a página anima o óleo por elas). */
+export const CAMINHO_OLEO = ['oleo.galeria_succao', 'oleo.galeria_recalque', 'oleo.galeria_virabrequim', 'oleo.galeria_cabecote', 'oleo.galeria_cambio'];
+/** Quantas formas da bomba giram (os dois rotores, a 2ª e a 3ª formas). */
+export const FORMAS_ROTORES = [1, 2];
+export { DIREITA as LADO_BOMBA, ESQUERDA as LADO_TELA };

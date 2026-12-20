@@ -19,7 +19,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
 | P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
 | P10.2 | 3D explodido: arrefecimento | 3D | feito (2026-12-20) |
-| P10.3 | 3D explodido: lubrificação | 3D | aberta |
+| P10.3 | 3D explodido: lubrificação | 3D | feito (2026-12-20) |
 | P10.4 | 3D explodido: elétrica | 3D | aberta |
 | P10.5 | 3D explodido: injeção | 3D | aberta |
 | P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | aberta |
@@ -37,6 +37,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
 | P22 | Freio traseiro: conferir o arranjo tirado da figura do Anexo C e achar os códigos da versão ABS | dado | aberta |
 | P23 | Arrefecimento: cotas do radiador e da ventoinha, posição do reservatório e códigos da versão FI | dado | aberta |
+| P24 | Lubrificação: cotas da tela e da bomba, equivalência do filtro e pressão da válvula de alívio | dado | aberta |
 
 ---
 
@@ -70,6 +71,8 @@ Experimento: E017. Peças: radiador, ventoinha, termostato (prancha 15). Tempera
 ### P10.3 Lubrificação
 Experimento: E018. Peças: bomba e filtro de óleo (pranchas 11 e 12).
 
+**Feito (2026-12-20).** 14 peças L1 em `lab/src/pecas/lubrificacao.ts` (tela e tampa, bomba trocoidal, válvula de alívio, engrenagem da bomba, filtro e tampa, 5 galerias, bico do pistão e interruptor de pressão), sistema `sis.lubrificacao` no grafo com 21 conexões e 3 procedimentos (filtro, tela e bomba, manual de serviço 2-26 e 7-11), fichas em `dados/catalogo/lubrificacao.json` com as pranchas 3, 11, 12 e 14, e página `#F5-OLEO`, que mostra a pressão e a luz do painel pelo modelo da E018 (temperatura e rotação) e anima o óleo e os rotores. Peças também em `#MOTO`; a E018 aponta para a página. Arranjo pelo fluxograma do óleo do manual de serviço (p. 7-4 e 7-5); 7 fatos novos (filtro Ø41 × 69 mm do desenho cotado do HF155 em anúncio que cita a Dominar 200, achado pelo dono; sextavado de 18 mm da tampa da tela; 4 suposições). Perguntas do 3D no caderno da E018. P24 aberta.
+
 ### P10.4 Elétrica
 Experimento: E012. Peças: estator, regulador/retificador e bateria (pranchas 24 e 56).
 
@@ -78,7 +81,7 @@ Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo d
 
 ---
 
-## P01 a P08, P15 a P19, P21 a P23: pendências de dado
+## P01 a P08, P15 a P19, P21 a P24: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -88,7 +91,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P04** E010: altura do pinhão (`trans.angulo_balanca`). A faixa vai de −23,5 a +9,7 mm e decide se a traseira sobe ou abaixa na largada. Anúncio de pinhão com a tampa ajuda (P15).
 - **P05** Monoshock: com o olhal de baixo a ~12 cm do pivô, o amortecedor só percorreria 26 mm e a mola teria ~460 N/mm. Falta o curso do amortecedor ou foto da balança sem carenagem. O curso traseiro de 120 mm está em 3 fontes Bajaj.
 - **P06** (decisão, bloqueada por P04) E010 × E015: a folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (~7,8°), não nos 3,4° estimados. Apresente a decisão ao dono com os dois cenários; não decida sozinho.
-- **P07** E018: pressão em que o interruptor de óleo fecha. Com o limite suposto de 30 kPa o modelo acende o alerta no quente, o que não ocorre numa moto saudável.
+- **P07** E018: pressão em que o interruptor de óleo fecha. Com o limite suposto de 30 kPa o modelo acende o alerta no quente, o que não ocorre numa moto saudável. Pista (achada na P10.3): o diagnóstico do Service Station Manual (Anexo F do `manuais/NS200-manual-consolidado.md`, "Luz de óleo piscando") diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm; confira no PDF e veja se muda a regra do alerta da E018.
 - **P08** E016: diâmetros do cilindro mestre e da pinça traseira e alavanca do pedal (anúncio de peça ou catálogo).
 - **P15** Procurar em Mercado Livre, eBay, AliExpress, Boodmo e Amazon peças isoladas com cotas ou escala: amortecedor traseiro (comprimento olho a olho e curso), balança (foto lateral), pinhão com a tampa, tubos do garfo invertido de 33 mm. Cada cota vira fato com o link do anúncio e confiança média. Resolve P04, P05 e parte da P10.
 - **P16** E019: um teste de consumo com a velocidade declarada, para a validação deixar de ser fraca (hoje: Autocar India 2012, 41,1 km/l na estrada e 35,9 km/l na cidade).
@@ -97,6 +100,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P19** E008 e E009: cáster e trail da versão com garfo invertido (o manual do proprietário indiano de 2026 não traz).
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
 - **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
+- **P24** Lubrificação (surgiu na P10.3): a tela (`oleo.tela_*`), o rotor e a engrenagem da bomba (`oleo.bomba_*`) são suposições sem cota; a posição do filtro e o lado do interruptor no cabeçote também. O filtro (Ø41 × 69 mm) vem do HF155, que anúncios dão para a Dominar 200 e a Pulsar 200 NS: falta confirmar a equivalência com o JG571014 numa fonte da Bajaj ou do fabricante. A pressão de abertura da válvula de alívio não é publicada. Procure anúncio da tela JG571024 e da bomba JU571000 com medidas (P15).
 - **P23** Arrefecimento (surgiu na P10.2): o tamanho do núcleo do radiador (260 × 180 × 22 mm), a hélice da ventoinha (170 mm) e a posição do radiador e do reservatório são suposições (`arrefecimento.radiador_*`, `arrefecimento.ventoinha_diametro`); nenhum manual dá cota e a busca pelo código JL601200 não achou anúncio com medidas. Procure anúncio do radiador ou da ventoinha com medidas ou escala (P15) e uma foto do lado direito com o radiador sem a carenagem. Confira também os códigos: na leitura das pranchas, o termostato (prancha 3, JL601237) e a ventoinha (prancha 15, JG601237) quase coincidem, e a versão FI pode ter outros (catálogo local é da carburada).
 
 ---

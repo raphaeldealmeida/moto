@@ -6,6 +6,7 @@ import { geometriaFreioD, referencias, norma, sub, type Forma, type Geometria, t
 import { geometriaDirecao } from '../src/pecas/direcao';
 import { geometriaFreioT } from '../src/pecas/freio-t';
 import { geometriaArref } from '../src/pecas/arrefecimento';
+import { geometriaOleo } from '../src/pecas/lubrificacao';
 import { bielaEm, comprimentoTrajeto, elosParaDistancia, geometriaTrem, raioCoroa, refTrem, trajetoCorrente } from '../src/pecas/trem-forca';
 
 const geos = geometriaFreioD();
@@ -29,14 +30,14 @@ describe('grafo de interfaces', () => {
   });
 
   it('cada peça do grafo tem geometria (numa das páginas), e cada geometria é uma peça do grafo', () => {
-    const todas = [...geos, ...geometriaTrem(), ...geometriaDirecao(), ...geometriaFreioT(), ...geometriaArref()].map((g) => g.id);
+    const todas = [...geos, ...geometriaTrem(), ...geometriaDirecao(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo()].map((g) => g.id);
     expect(new Set(todas).size).toBe(todas.length);
     expect(new Set(todas)).toEqual(new Set(grafo.pecas.map((p) => p.id)));
   });
 
   it('cada peça aparece na página 3D do seu sistema', () => {
     const freioEDirecao = new Set([...geos, ...geometriaDirecao()].map((g) => g.id));
-    const naPagina = { F5: freioEDirecao, E009: freioEDirecao, 'F5-TREM': new Set(geometriaTrem().map((g) => g.id)), 'F5-FREIOT': new Set(geometriaFreioT().map((g) => g.id)), 'F5-ARREF': new Set(geometriaArref().map((g) => g.id)) } as Record<string, Set<string>>;
+    const naPagina = { F5: freioEDirecao, E009: freioEDirecao, 'F5-TREM': new Set(geometriaTrem().map((g) => g.id)), 'F5-FREIOT': new Set(geometriaFreioT().map((g) => g.id)), 'F5-ARREF': new Set(geometriaArref().map((g) => g.id)), 'F5-OLEO': new Set(geometriaOleo().map((g) => g.id)) } as Record<string, Set<string>>;
     for (const p of grafo.pecas) {
       const pag = grafo.sistemas.find((s) => s.id === p.sistema)!.pagina;
       expect(naPagina[pag].has(p.id), `${p.id} em ${pag}`).toBe(true);
@@ -162,7 +163,7 @@ describe('geometria do freio dianteiro, a partir dos fatos', () => {
   it('os passos dos procedimentos movem peças que têm geometria', () => {
     for (const pr of grafo.procedimentos) for (const p of pr.passos) {
       expect(Number.isFinite(p.movimento.distancia)).toBe(true);
-      const todas = [...geos, ...geometriaTrem(), ...geometriaDirecao(), ...geometriaFreioT(), ...geometriaArref()];
+      const todas = [...geos, ...geometriaTrem(), ...geometriaDirecao(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo()];
       for (const id of p.pecas) expect(todas.find((g) => g.id === id)).toBeDefined();
     }
   });

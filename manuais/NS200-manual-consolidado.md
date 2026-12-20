@@ -6752,7 +6752,7 @@ Regra: plaqueta *n* (1–39) está na página **14 + n** do PDF. Depois vêm as 
 | 11 | Motor completo / carcaça direita (RH) e filtro de óleo | 25 | 21–22 | ![](img/pecas/p11-carcaca-direita-filtro-oleo.jpg) |
 | 12 | Carcaça esquerda (LH) e tela do óleo | 26 | 23–24 | ![](img/pecas/p12-carcaca-esquerda-tela-oleo.jpg) |
 | 13 | Engrenagem do balanceiro / bomba d'água | 27 | 25–26 | |
-| 14 | Bomba de óleo | 28 | 27–28 | |
+| 14 | Bomba de óleo | 28 | 27–28 | ![](img/pecas/p14-bomba-oleo.jpg) |
 | 15 | Radiador | 29 | 29–30 | ![](img/pecas/p15-radiador.jpg) |
 | 16 | Tampa da embreagem | 30 | 31–32 | ![](img/pecas/p16-tampa-embreagem.jpg) |
 | 17 | Tampa do magneto | 31 | 33–34 | |
