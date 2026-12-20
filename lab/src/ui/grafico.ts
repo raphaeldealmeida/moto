@@ -91,10 +91,21 @@ export function grafico(alvo: HTMLElement, o: OpcoesGrafico): void {
     });
     add('path', { d, fill: 'none', stroke: s.cor, 'stroke-width': s.largura ?? 2, 'stroke-dasharray': s.tracejado ? '6 4' : 'none', 'clip-path': `url(#${id})`, 'stroke-linejoin': 'round' });
   }
+  // Rótulos de marcadores verticais próximos não se sobrepõem: cada um desce para a primeira linha livre.
+  const fimDaLinha: number[] = [];
+  const verticais = (o.marcadores ?? []).filter((mk) => mk.x !== undefined && mk.x >= x0 && mk.x <= x1).sort((a, b) => a.x! - b.x!);
+  const linhaDe = new Map<Marcador, number>();
+  for (const mk of verticais) {
+    const ini = X(mk.x!) + 4, larg = mk.rotulo.length * 6.2;
+    let l = fimDaLinha.findIndex((fim) => ini > fim + 6);
+    if (l < 0) { l = fimDaLinha.length; fimDaLinha.push(0); }
+    fimDaLinha[l] = ini + larg;
+    linhaDe.set(mk, l);
+  }
   for (const mk of o.marcadores ?? []) {
     if (mk.x !== undefined && mk.x >= x0 && mk.x <= x1) {
       add('line', { x1: X(mk.x), x2: X(mk.x), y1: m.t, y2: H - m.b, stroke: mk.cor ?? 'var(--suave)', 'stroke-dasharray': '3 3' });
-      add('text', { x: X(mk.x) + 4, y: m.t + 12, class: 'g-rotulo', fill: mk.cor ?? 'var(--suave)' }, mk.rotulo);
+      add('text', { x: X(mk.x) + 4, y: m.t + 12 + 14 * (linhaDe.get(mk) ?? 0), class: 'g-rotulo', fill: mk.cor ?? 'var(--suave)' }, mk.rotulo);
     }
     if (mk.y !== undefined && mk.y >= y0 && mk.y <= y1) {
       add('line', { x1: m.e, x2: W - m.d, y1: Y(mk.y), y2: Y(mk.y), stroke: mk.cor ?? 'var(--suave)', 'stroke-dasharray': '3 3' });
