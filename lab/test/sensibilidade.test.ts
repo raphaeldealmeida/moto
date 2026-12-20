@@ -73,9 +73,9 @@ describe('Monte Carlo', () => {
   it('é reproduzível com a mesma semente, e fatos inteiros saem inteiros', () => {
     const a = monteCarlo('E002', 200), b = monteCarlo('E002', 200);
     expect(a.valores).toEqual(b.valores);
-    // Os pistões da pinça foram fechados em 2 (duas fontes); o inteiro que ainda varia é a coroa, na E010.
+    // Os pistões da pinça foram fechados em 2 (duas fontes); a coroa foi conferida na moto (40); o inteiro que ainda varia é o pinhão, na E010.
     const s = sortear('E010', gerador(SEMENTE));
-    expect(Number.isInteger(s['trans.z_coroa'])).toBe(true);
+    expect(Number.isInteger(s['trans.z_pinhao'])).toBe(true);
   });
 
   it('o intervalo de 90 % fica dentro do pior caso, para os modelos rápidos', () => {

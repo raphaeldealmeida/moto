@@ -1492,7 +1492,7 @@
         "local": "Anexo C: garfo USD Ø33 mm"
       },
       "variante": "FI USD (Anexo C)",
-      "nota": "20/12/2026: a Motoo (motoo.com.br, lançamento da Dominar NS200 2026) confirma 33 mm invertido na BR. A safra lançada na Índia em nov/2026 e no Brasil em dez/2026 passou a 37 mm (evoindia.com, motonline.com.br): conferir qual garfo tem a moto."
+      "nota": "20/12/2026: a Motoo (motoo.com.br, lançamento da Dominar NS200 2026) confirma 33 mm invertido na BR. A safra lançada na Índia em nov/2026 e no Brasil em dez/2026 passou a 37 mm (evoindia.com, motonline.com.br): conferir qual garfo tem a moto. Conferido pelo dono na própria moto (20/12/2026): 33 mm, invertido. A moto é da safra anterior à de 37 mm."
     },
     {
       "id": "garfo.distancia_tubos",
@@ -1916,18 +1916,18 @@
       "valor": 40,
       "unidade": "1",
       "faixa": [
-        39,
+        40,
         40
       ],
       "status": "oficial",
-      "confianca": "media",
+      "confianca": "alta",
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
         "local": "Especificações técnicas, p. 22: relação final 40/14"
       },
       "variante": "LatAm FI",
-      "nota": "Manual Kawasaki (carburada): 39."
+      "nota": "Manual Kawasaki (carburada): 39. 20/12/2026: 40 dentes conferidos pelo dono na própria moto (Dominar NS200 BR), sem desmontar. Faixa fechada em 40."
     },
     {
       "id": "corrente.passo",

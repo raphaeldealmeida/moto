@@ -54,7 +54,7 @@ Página: aba **E010** do laboratório. O modelo é [`ref/modelos/arfagem.py`](..
 - **Saída medida:** o agachamento traseiro 1,2 s depois de soltar a embreagem.
 - **Base:** −9,4 mm, ou seja, a traseira sobe.
 - **Faixa RSS:** de −23,5 a +9,7 mm.
-- **Monte Carlo pela fonte, intervalo de 90 %:** de −18,8 a +9,1 mm, mediana −4,5 mm.
+- **Monte Carlo pela fonte, intervalo de 90 %:** de −19,9 a +8,5 mm, mediana −3,9 mm. Desde 20/12/2026, com a coroa conferida na moto (40 dentes), ela não é mais sorteada; antes, de −18,8 a +9,1 mm.
 
 O sinal **não está garantido**. O fato que mais pesa é a altura do pinhão (`trans.angulo_balanca`, estimado), que move o resultado de −21 a +8 mm. Depois vêm a mola traseira e a altura do pivô. A pergunta 1 só fecha com o pinhão localizado de verdade.
 
