@@ -386,7 +386,7 @@
       "catalogo/fotos/JL131232-mlmx-1.webp",
       "catalogo/fotos/JL131232-ml-1.webp"
      ],
-     "nota": "6 segmentos em V soltos, ligados só pelas linguetas em ponte (topo quase quadrado, laterais em trapézio); cada V tem um bloco com furo e rebaixo, a parede em U mais baixa e a ponta do V à vista; abertura central em forma de hexágono, como na foto. Raio externo 71,5 mm (escala da foto), altura 32 mm (37 com a lingueta), parede em U a 72 % da altura: estimados, nada medido. Ainda falta: lingueta mais volumosa, furos maiores com cratera, topo abaulado e linha do molde.",
+     "nota": "6 segmentos em V soltos, ligados só pelas linguetas em ponte (topo quase quadrado, laterais em trapézio); cada V tem um bloco com furo e rebaixo, a parede em U mais baixa e a ponta do V à vista; abertura central em forma de hexágono, como na foto. Raio externo 71,5 mm (escala da foto), altura 32 mm (37 com a lingueta), parede em U a 72 % da altura: estimados, nada medido. Ainda falta: lingueta mais volumosa, furos maiores com cratera, topo abaulado e linha do molde. O modelo simples (o do lugar, na moto) usa o mesmo contorno do segmento, extrudado, com as linguetas em caixa.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/JL131232-ml-1.webp",
@@ -559,7 +559,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "3D detalhado (v9): os 3 juízes da rodada 5 pedem: lingueta mais volumosa e alta (ponte em trapézio de topo plano); furos maiores (1,5 a 2×) com cratera; topo dos blocos abaulado e cantos de borracha (raio 2–3 mm); linha do molde saliente a meia altura; paredes verticais. Conferir de novo com 3 juízes às cegas e com uma foto de cima independente e sem inclinação",
-    "Modelo simples (o do lugar, na moto): ainda é o anel com 6 caixas; refazer a partir do contorno do segmento da v8",
     "Melhorias futuras (v9, outro modelo ou harness, fotos que faltam): ver docs/lotes/melhorias-p36.6.md"
    ],
    "principal": true

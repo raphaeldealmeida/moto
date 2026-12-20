@@ -10,7 +10,9 @@ export type Forma =
   | { tipo: 'caixa'; centro: V3; ex: V3; dims: V3 }          // ex: eixo local x no plano xz; y local = y da moto
   | { tipo: 'tubo'; pontos: V3[]; raio: number; fechado?: boolean }
   | { tipo: 'engrenagem'; centro: V3; eixo: V3; raio: number; dentes: number; largura: number; furo?: number } // raio primitivo
-  | { tipo: 'toro'; centro: V3; eixo: V3; raio: number; secao: number };
+  | { tipo: 'toro'; centro: V3; eixo: V3; raio: number; secao: number }
+  /** Contorno (x, z do referencial ISO, em m, relativo a `centro`) extrudado ao longo de y de `y0` a `y1` (relativos a centro.y). `eixo` é só o de giro da peça (y). */
+  | { tipo: 'prisma'; centro: V3; eixo: V3; contorno: [number, number][]; y0: number; y1: number };
 
 export interface Geometria {
   id: string;            // id da peça no grafo

@@ -54,6 +54,13 @@ function cotasDe(f: Forma): { assinatura: string; cotas: Cota[] } {
         { rotulo: mm(dz), a: canto, b: soma(canto, escV(ez, dz)) },
       ] };
     }
+    case 'prisma': {
+      const ys = f.contorno.map(([x, z]) => z), xs = f.contorno.map(([x]) => x);
+      const p0 = soma(f.centro, [Math.min(...xs), f.y0, Math.max(...ys)]);
+      return { assinatura: `prisma ${f.contorno.length} ${mm(f.y1 - f.y0)}`, cotas: [
+        { rotulo: `altura ${mm(f.y1 - f.y0)}`, a: p0, b: soma(p0, [0, f.y1 - f.y0, 0]) },
+      ] };
+    }
     case 'tubo': {
       let L = 0; for (let i = 1; i < f.pontos.length; i++) L += norma(sub(f.pontos[i], f.pontos[i - 1]));
       return { assinatura: `tubo ${mm(f.raio)}`, cotas: [{ rotulo: `Ø ${mm(2 * f.raio)}, comprimento ≈ ${mm(L)}`, a: f.pontos[0], b: f.pontos[0] }] };
@@ -75,6 +82,7 @@ function extremos(f: Forma): V3[] {
     return out;
   }
   if (f.tipo === 'tubo') return f.pontos;
+  if (f.tipo === 'prisma') return f.contorno.flatMap(([x, z]) => [soma(f.centro, [x, f.y0, z]), soma(f.centro, [x, f.y1, z])] as V3[]);
   const [p, q] = perps(f.eixo), e = un(f.eixo);
   const r = f.tipo === 'anel' ? f.raioExt : f.tipo === 'toro' ? f.raio + f.secao : f.raio;
   const h = f.tipo === 'anel' ? f.espessura : f.tipo === 'cilindro' ? f.comprimento : f.tipo === 'engrenagem' ? f.largura : 2 * f.secao;

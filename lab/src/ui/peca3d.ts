@@ -79,7 +79,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
     new GLTFLoader().load(`${import.meta.env.BASE_URL}${detalhado.arquivo}`, (gltf) => {
       det = new THREE.Group();
       gltf.scene.rotation.y = Math.PI / 2;           // GLB em ISO (z para cima), como a casca
-      det.add(gltf.scene); det.position.copy(new THREE.Box3().setFromObject(simples).getCenter(new THREE.Vector3()));
+      det.add(gltf.scene); det.position.copy(eixoDa(g) ? v3(eixoDa(g)!.centro) : new THREE.Box3().setFromObject(simples).getCenter(new THREE.Vector3()));   // a origem do GLB é o eixo da peça
       cena.add(det); escolher();
     });
   }

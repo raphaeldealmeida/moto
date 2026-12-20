@@ -71,6 +71,7 @@ export function amostrar(f: Forma, n = 48): V3[] {
     case 'cilindro': return [...circulo(f.centro, f.eixo, f.raio, f.comprimento / 2, n), ...circulo(f.centro, f.eixo, f.raio, -f.comprimento / 2, n)];
     case 'engrenagem': return [...circulo(f.centro, f.eixo, f.raio, f.largura / 2, n), ...circulo(f.centro, f.eixo, f.raio, -f.largura / 2, n)];
     case 'tubo': return f.pontos;
+    case 'prisma': return f.contorno.flatMap(([x, z]) => [[f.centro[0] + x, f.centro[1] + f.y0, f.centro[2] + z], [f.centro[0] + x, f.centro[1] + f.y1, f.centro[2] + z]] as V3[]);
     case 'caixa': {
       const ex = f.ex, ez: V3 = [-ex[2], 0, ex[0]];
       const pts: V3[] = [];

@@ -56,6 +56,22 @@ export function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
       m.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(ex, ey, ez));
       m.position.copy(v3(f.centro)); break;
     }
+    case 'prisma': {
+      // Forma extrudada em (X, Y, Z local) = (x ISO, z ISO, y ISO − y0); depois cada vértice vai para o Three.js por v3 (reflexão: troca o sentido das faces).
+      const s = new THREE.Shape(f.contorno.map(([x, z]) => new THREE.Vector2(x, z)));
+      geo = new THREE.ExtrudeGeometry(s, { depth: f.y1 - f.y0, bevelEnabled: false });
+      const pos = geo.attributes.position as THREE.BufferAttribute;
+      for (let i = 0; i < pos.count; i++) {
+        const p = v3([pos.getX(i), f.y0 + pos.getZ(i), pos.getY(i)]);
+        pos.setXYZ(i, p.x, p.y, p.z);
+      }
+      for (let i = 0; i + 2 < pos.count; i += 3) {   // triângulos: troca dois vértices
+        const ax = pos.getX(i + 1), ay = pos.getY(i + 1), az = pos.getZ(i + 1);
+        pos.setXYZ(i + 1, pos.getX(i + 2), pos.getY(i + 2), pos.getZ(i + 2)); pos.setXYZ(i + 2, ax, ay, az);
+      }
+      geo.computeVertexNormals();
+      m.position.copy(v3(f.centro)); break;
+    }
     case 'tubo': {
       const curva = new THREE.CatmullRomCurve3(f.pontos.map(v3), f.fechado === true, 'centripetal');
       geo = new THREE.TubeGeometry(curva, Math.max(120, f.pontos.length * 2), f.raio, 10, f.fechado === true);

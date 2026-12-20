@@ -71,6 +71,15 @@ Ideias para um harness ou modelo diferente:
 
 ## Pendências relacionadas
 
-- Refazer o **modelo simples** (o que fica no lugar, na moto) a partir do contorno do segmento da v8; hoje é um anel com 6 caixas.
-- **Plano v8** (Claude Docs): registrar as rodadas 4 e 5 e esta lista; a cópia `docs/plano-v8.md` está na rev. 117.
-- **Conferir a ficha da v8 no navegador** (vista de frente e de trás, medidas, seletor simples/detalhado): a conferência desta rodada foi só por testes, build e resposta do servidor, porque as ferramentas de navegador saíram da sessão.
+- ~~Refazer o modelo simples a partir do contorno da v8~~ **feito** (21/12/2026): `lab/src/pecas/lote01.ts` extruda o mesmo segmento (nova forma `prisma`) e põe as linguetas em caixa; medidas Ø 139,7 mm e 37 mm de altura total, coerentes com o GLB (teste em `lab/test/lote01.test.ts`).
+- ~~Conferir a ficha da v8 no navegador~~ **feito**: ficha e moto inteira conferidas com o Chrome sem interface (`ref/navegador/captura.mjs`); sem erros de console além do `favicon.ico` do servidor local.
+- **Plano v8** (Claude Docs): registrar as rodadas 4 e 5, o método e esta lista. A cópia local está na rev. 117. O texto pronto para colar está em `docs/lotes/plano-pendente.md`. As ferramentas do Claude Docs não estavam na sessão de 21/12/2026.
+
+## Conferir o site sem as ferramentas de navegador
+
+```bash
+cd lab && npx vite build && npx vite preview --port 4173 &       # servidor local
+node ref/navegador/captura.mjs "http://localhost:4173/#CAT/p36.6" .tmp-borracha/ficha.png --largura 1100 --altura 900 \
+  --js "document.querySelector('input[name=modelo3d][value=simples]').click(); 1" --selecionar ".palco-peca"
+```
+A imagem tem de ficar dentro da pasta do projeto para o Claude Code abri-la. O auxiliar lista erros do console no fim.

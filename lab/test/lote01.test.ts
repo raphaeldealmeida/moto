@@ -1,6 +1,7 @@
 // Lote 1 da F8: as peças A da geometria têm ficha com nível A, cotas com fonte, e explosão ao longo do eixo da peça.
 import { describe, it, expect } from 'vitest';
 import { geometriaLote01, COTAS_LOTE01 } from '../src/pecas/lote01';
+import { medidas } from '../src/pecas/medidas';
 import { catalogo, ficha } from '../src/catalogo';
 
 describe('lote 1 (trem de força)', () => {
@@ -25,5 +26,15 @@ describe('lote 1 (trem de força)', () => {
       expect(f.modelo3d.nivel !== null || f.pendencias.some((p) => p.startsWith('3D:')), `3D ${f.id}`).toBe(true);
       expect(f.compra.length > 0 || f.pendencias.some((p) => p.startsWith('loja:')), `loja ${f.id}`).toBe(true);
     }
+  });
+  it('borracha da coroa (p36.6): o modelo simples tem as medidas da v8 (Ø ≈ 138 mm, altura 32 mm, 37 com a lingueta)', () => {
+    const geo = g.find((x) => x.id === 'p36.6')!;
+    const grupos = medidas(geo);
+    const env = grupos[0].cotas.map((c) => c.rotulo);
+    const num = (s: string) => parseFloat(s.replace(/[^\d,]/g, '').replace(',', '.'));
+    const diam = num(env.find((r) => r.startsWith('Ø total'))!), alt = num(env.find((r) => r.startsWith('altura total'))!);
+    expect(diam).toBeGreaterThan(134); expect(diam).toBeLessThan(142);
+    expect(alt).toBeGreaterThan(35.5); expect(alt).toBeLessThan(38);
+    expect(geo.formas.filter((f) => f.tipo === 'prisma')).toHaveLength(6);   // 6 segmentos soltos
   });
 });
