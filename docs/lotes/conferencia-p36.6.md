@@ -48,3 +48,25 @@ O dono pediu: vista de frente mostrando a face detalhada; lingueta quase quadrad
 - **Divergência com o dono:** os juízes veem a lingueta como barra grande, no sentido do raio; o dono a viu quase quadrada. Vale a leitura do dono até uma foto resolver.
 - Outros pontos: furos maiores (5–6 mm) com rebaixo; linha do molde como friso fino; arestas de cima com arredondamento pequeno, mantendo as pontas vivas.
 - Meta de 3,5 ainda não alcançada.
+
+## Rodada 4: correções do dono e as versões v6 e v7 (20/12/2026): nenhuma substituiu a v4
+
+**O que o dono viu nas fotos (vale como fonte, acima da leitura dos juízes até uma foto resolver):**
+- A lingueta é **quase quadrada**; as laterais perdem altura até igualar o corpo, em **perfil de trapézio**. Por isso, de cima, parece um retângulo (visto na `JL131232-mlmx-1`).
+- Na `JL131232-ml-1`, a peça parece **seis segmentos ligados pelas linguetas**. Cada segmento lembra um **V com a base quadrada e uma ala lateral**, e a **ponta do V ainda aparece**.
+- As pontas dos contornos são vivas, como numa engrenagem (já na v4).
+
+**O que a ampliação das fotos mostra (conferido por mim em recortes ampliados):** 12 blocos em 6 pares; dentro de cada par, uma fenda estreita atravessada pela lingueta em ponte; entre pares, um canal largo com a parede fina em U no fundo (a ponta do V); só 6 furos, num bloco de cada par, a ~0,80 do raio, com rebaixo; a lingueta fica a ~0,70 do raio e ~15° do furo, no sentido anti-horário visto de cima; há uma aba clara embaixo, contínua. Isso coincide com o que o 2º juiz da rodada 1 e o dono descreveram.
+
+| Versão | Como | Juiz (às cegas, 1 só) | IoU ml-1 / mlmx |
+|---|---|---|---|
+| v4 (no site) | 6 módulos com cavidade, lingueta quase quadrada | **3,5** | 0,68 / 0,62 |
+| v6 | 12 blocos em 6 pares, fenda estreita, canal largo, lingueta em trapézio sobre a fenda | **2** (leu 8 segmentos; lingueta pequena; miolo em anel) | 0,68 / 0,60 |
+| v7 | v6 com a ponta do V avançando para o furo central e lingueta maior | não enviada: o furo virou hexágono, claramente pior à vista | — |
+
+**Leitura honesta:**
+1. A estrutura da v6 está certa segundo as fotos e o dono, mas o desenho ficou grosso e geométrico demais; o juiz só viu "8 pontas" e um anel. Acertar a **estrutura** não bastou: a **forma de cada bloco** (contorno irregular, em V com asa) precisa vir da foto.
+2. A nota da v4 varia de 2,5 a 3,5 entre juízes: o ruído de um juiz só é da ordem de 1 ponto. Decisões por menos que isso precisam de 3 juízes.
+3. O método "chutar a forma a partir da memória da foto" parou de convergir (v5, v6, v7). Candidatas guardadas em `ref/blender/candidatas/` e vistas em `lab/public/pecas/detalhado/vistas/`.
+
+**Próximo método proposto (não executado):** traçar **um** segmento (60°) sobre a foto ampliada com grade, **com vértices escolhidos à mão** (contorno simplificado, sem serrilhado), e dar altura por regiões: aba de baixo, corpo, parede em U mais baixa, lingueta em trapézio. Repetir 6 vezes. Não é a extrusão do contorno inteiro da foto (rejeitada): é um polígono limpo, por região, com alturas diferentes. Conferir com 3 juízes às cegas.
