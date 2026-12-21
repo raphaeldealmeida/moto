@@ -1,0 +1,242 @@
+{
+ "sistema": "sis.freio_t",
+ "nome": "Freio traseiro: pastilhas, disco, fluido, pedal e interruptor",
+ "pecas": [
+  "freio.t.pedal",
+  "freio.t.pinca",
+  "freio.t.pastilha_pistao",
+  "freio.t.disco",
+  "freio.t.cilindro_mestre",
+  "freio.t.reservatorio",
+  "freio.t.pistao",
+  "p38.5"
+ ],
+ "valores": [
+  {
+   "nome": "Pastilha traseira, espessura",
+   "valor": 0.009,
+   "faixa": [
+    0.004,
+    0.009
+   ],
+   "unidade": "m",
+   "texto": "9 mm nova; limite de serviço 4–4,5 mm (trocar o par)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 3, Brake pad thickness, Rear"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Disco traseiro, espessura",
+   "valor": 0.004,
+   "faixa": [
+    0.0035,
+    0.004
+   ],
+   "unidade": "m",
+   "texto": "4,0 mm novo; limite 3,5 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 2, Brake disc thickness, Rear"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Empeno do disco traseiro",
+   "valor": 0.00025,
+   "faixa": [
+    0.00025,
+    0.00025
+   ],
+   "unidade": "m",
+   "texto": "0,25 mm no máximo, medido com a roda montada (0,15 mm só no disco)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 1, Brake disc run out"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Comprimento da haste do cilindro mestre traseiro",
+   "fato": "freio.t.haste_comprimento",
+   "texto": "31,5 ± 3 mm (ajuste da posição do pedal)"
+  },
+  {
+   "nome": "Disco traseiro e roda fônica, torque",
+   "valor": 9.8,
+   "faixa": [
+    8.8,
+    10.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,9–1,1 kgf·m (9–11 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Rear disc mtg bolt\" e \"Rear Sensor disc bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pinça traseira, torque dos parafusos",
+   "valor": 13.7,
+   "faixa": [
+    11.8,
+    15.7
+   ],
+   "unidade": "N·m",
+   "texto": "1,2–1,6 kgf·m (12–16 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Rear Caliper mounting bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Cilindro mestre traseiro, torque",
+   "valor": 8.8,
+   "faixa": [
+    7.8,
+    9.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,8–1,0 kgf·m (8–10 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Rear Master cylinder mtg bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafuso do pedal do freio traseiro, torque",
+   "valor": 16,
+   "faixa": [
+    14.7,
+    17.7
+   ],
+   "unidade": "N·m",
+   "texto": "1,5–1,8 kgf·m (15–18 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Rear brake pedal bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porca do eixo traseiro, torque",
+   "valor": 88,
+   "faixa": [
+    78,
+    98
+   ],
+   "unidade": "N·m",
+   "texto": "8,0–10,0 kgf·m (78–98 N·m); o manual BR dá 10 kgf·m (98,1 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Rear axle nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Pastilhas: verificar o desgaste e trocar",
+   "intervalo": 15000000,
+   "texto": "verificar em toda revisão; trocar a cada 15.000 km (4ª revisão) ou ao chegar no limite",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 33 (pastilhas de freio, limite de desgaste)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Freios: vazamentos, flexíveis e nível do fluido",
+   "intervalo": 5000000,
+   "texto": "em toda revisão (fluido DOT 4)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Fluido de freio e reparo dos cilindros mestre e pinças: trocar",
+   "intervalo": 30000000,
+   "texto": "a cada 30.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34 (trocar fluido e reparos a cada 30.000 km)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Folga do pedal do freio traseiro e interruptor da luz de freio: verificar e ajustar",
+   "intervalo": 5000000,
+   "texto": "em toda revisão",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 17 (cabos e pedal do freio traseiro / folga)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Trocar as pastilhas traseiras",
+   "passos": [
+    "Moto no cavalete, roda traseira livre.",
+    "Tirar o contrapino e o pino das pastilhas (item 14 e 16 da prancha 37) e as pastilhas da pinça.",
+    "Empurrar o pistão de volta com cuidado (o nível do reservatório sobe).",
+    "Montar o par novo de pastilhas (item 13) e o pino com contrapino novo; conferir o nível do reservatório.",
+    "Pisar o pedal várias vezes até firmar antes de rodar, e testar o freio em baixa velocidade."
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 37 (itens 13, 14 e 16, ordem das peças); passos resumidos pelo projeto, sem o texto do manual de serviço da FI"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada), pinça de 1 pistão"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Pedal esponjoso ou longo",
+   "causas": [
+    "ar no fluido (sangrar pelo parafuso sangrador, item 10 da prancha 37)",
+    "fluido velho ou nível baixo",
+    "vedação do pistão ou do cilindro mestre gasta (kits de reparo, itens 12, 17 e 18)"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Luz de freio acesa o tempo todo ou que não acende",
+   "causas": [
+    "interruptor do freio traseiro (item 5 da prancha 38) desajustado",
+    "mola do interruptor (item 8) solta ou quebrada"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 38, itens 5, 7 e 8; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Rangido ou vibração ao frear",
+   "causas": [
+    "pastilha no limite ou vitrificada",
+    "disco abaixo de 3,5 mm ou empenado mais de 0,25 mm"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linhas 1 a 3; causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E016",
+   "texto": "O modelo do freio traseiro diz que a roda trava com cerca de 0,35 g de desaceleração e uns 150 N no pedal (só verificação, plausível). Os diâmetros do cilindro mestre e do pistão da pinça traseira não são publicados (P08), então a força de frenagem em função do pedal ainda é estimada."
+  }
+ ]
+}

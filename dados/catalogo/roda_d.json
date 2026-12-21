@@ -7,11 +7,21 @@
    "sistema": "sis.roda_d",
    "funcao": "Transforma o torque do disco em força no solo: F = T / raio.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL131004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 1"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 33,
-    "item": null,
-    "quantidade": null
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -35,8 +45,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 33"
-   ]
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "roda.d.eixo",
@@ -44,11 +55,21 @@
    "sistema": "sis.roda_d",
    "funcao": "Liga a roda ao garfo; porca de 8–10 kgf·m.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL131001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 14"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 33,
-    "item": null,
-    "quantidade": null
+    "item": "14",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -72,8 +93,582 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 33"
-   ]
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p33.2",
+   "nome": "Espaçador do cubo dianteiro",
+   "sistema": "sis.roda_d",
+   "funcao": "Espaçador entre os rolamentos.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG131001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.3",
+   "nome": "Rolamento de esferas do cubo",
+   "sistema": "sis.roda_d",
+   "funcao": "Apoia o cubo no eixo (2 rolamentos).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39224120",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p33.4",
+   "nome": "Retentor do cubo",
+   "sistema": "sis.roda_d",
+   "funcao": "Veda o rolamento do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG151005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.6",
+   "nome": "Parafuso especial M8 do disco",
+   "sistema": "sis.roda_d",
+   "funcao": "Prende o disco no cubo (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD131811",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 6 (M8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "6",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.7",
+   "nome": "Anel espaçador (collar)",
+   "sistema": "sis.roda_d",
+   "funcao": "Espaçador do lado da caixa do velocímetro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.8",
+   "nome": "Caixa do velocímetro (sem sensor)",
+   "sistema": "sis.roda_d",
+   "funcao": "Caixa do acionamento do velocímetro, no lado esquerdo da roda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC151020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 8 (sem sensor)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.10",
+   "nome": "Trava do sensor",
+   "sistema": "sis.roda_d",
+   "funcao": "Fixação do sensor de velocidade.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC201046",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 10 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.11",
+   "nome": "Anel O do sensor",
+   "sistema": "sis.roda_d",
+   "funcao": "Veda o sensor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59210019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 11 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.12",
+   "nome": "Arruela de pressão do sensor",
+   "sistema": "sis.roda_d",
+   "funcao": "Arruela da fixação do sensor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39090012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 12 (não ilustrado)"
+     }
+    },
+    {
+     "codigo": "KDDB0408",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 12 (arruela de pressão fina; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.13",
+   "nome": "Parafuso de cabeça panela M4 do sensor",
+   "sistema": "sis.roda_d",
+   "funcao": "Prende o sensor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39084001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 13 (M4; não ilustrado)"
+     }
+    },
+    {
+     "codigo": "KBBA0408",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 13 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.15",
+   "nome": "Arruela do eixo dianteiro",
+   "sistema": "sis.roda_d",
+   "funcao": "Arruela da porca do eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDB00029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p33.16",
+   "nome": "Porca em U M14 do eixo dianteiro",
+   "sistema": "sis.roda_d",
+   "funcao": "Prende o eixo dianteiro (78–98 N·m).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCJ00002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 33, item 16 (M14)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 33,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p33-cubo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 33 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

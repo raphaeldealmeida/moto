@@ -47,7 +47,8 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "razão do pedal e comprimento do braço sem cota publicada (P08)",
-    "eixo, espaçador, mola e interruptor da luz de freio (prancha 38, itens 3 a 9) ainda sem ficha"
+    "eixo, espaçador, mola e interruptor da luz de freio (prancha 38, itens 3 a 9) ainda sem ficha",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -105,7 +106,8 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "diâmetro do cilindro mestre sem cota publicada (P08)",
-    "kits maior e menor (DK151073, DK151074) não ilustrados"
+    "kits maior e menor (DK151073, DK151074) não ilustrados",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -122,15 +124,6 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 5"
-     }
-    },
-    {
-     "codigo": "JL131220",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 37, item 6"
      }
     }
    ],
@@ -161,7 +154,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ]
   },
   {
    "id": "freio.t.mangueira_mestre_abs",
@@ -344,7 +339,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "1 pistão é suposição: conferir em foto de anúncio (P08, P15)"
+    "1 pistão é suposição: conferir em foto de anúncio (P08, P15)",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -361,15 +357,6 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 11"
-     }
-    },
-    {
-     "codigo": "DK151089",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 37, item 12"
      }
     }
    ],
@@ -401,7 +388,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "diâmetro do pistão sem cota publicada (P08)"
+    "diâmetro do pistão sem cota publicada (P08)",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -447,8 +435,10 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": []
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ]
   },
   {
    "id": "freio.t.pastilha_fixa",
@@ -494,7 +484,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ]
   },
   {
    "id": "freio.t.pino",
@@ -510,15 +502,6 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 14"
-     }
-    },
-    {
-     "codigo": "39080808",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 37, item 16"
      }
     }
    ],
@@ -565,15 +548,6 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 10"
-     }
-    },
-    {
-     "codigo": "DE151047",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 37, item 9"
      }
     }
    ],
@@ -739,6 +713,1183 @@
    "pendencias": [
     "código: o catálogo local é da carburada sem ABS"
    ]
+  },
+  {
+   "id": "p37.3",
+   "nome": "Mangueira do freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Leva o fluido do mestre à pinça (na BR passa pela unidade ABS).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131803",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p37.6",
+   "nome": "Mangueira do reservatório",
+   "sistema": "sis.freio_t",
+   "funcao": "Liga o reservatório ao cilindro mestre.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.7",
+   "nome": "Presilha (clip)",
+   "sistema": "sis.freio_t",
+   "funcao": "Presilha da mangueira ou da tampa do reservatório (a observação do catálogo, 'Cap Reservoir (N.I.)', está desalinhada da tabela).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.8",
+   "nome": "Arruela de cobre do banjo",
+   "sistema": "sis.freio_t",
+   "funcao": "Veda os parafusos banjo (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.9",
+   "nome": "Capa do sangrador",
+   "sistema": "sis.freio_t",
+   "funcao": "Capa de proteção do sangrador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE151047",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.12",
+   "nome": "Kit das vedações do pistão da pinça",
+   "sistema": "sis.freio_t",
+   "funcao": "Vedação de pistão e guarda-pó.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151089",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.15",
+   "nome": "Arruela lisa",
+   "sistema": "sis.freio_t",
+   "funcao": "Arruela do pino.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39019811",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 15"
+     }
+    },
+    {
+     "codigo": "LDB00018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 15 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.16",
+   "nome": "Contrapino",
+   "sistema": "sis.freio_t",
+   "funcao": "Trava do pino das pastilhas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39080808",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.17",
+   "nome": "Kit de reparo maior do cilindro mestre",
+   "sistema": "sis.freio_t",
+   "funcao": "Reparo do mestre (pistão, vedações).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151073",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 17 (kit maior; não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.18",
+   "nome": "Kit de reparo menor do cilindro mestre",
+   "sistema": "sis.freio_t",
+   "funcao": "Reparo menor do mestre.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151074",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 18 (kit menor; não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.19",
+   "nome": "Braçadeira (clamp)",
+   "sistema": "sis.freio_t",
+   "funcao": "Prende a mangueira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131877",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.20",
+   "nome": "Tampa do reservatório do freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Fecha o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151045",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.21",
+   "nome": "Reservatório com tampa",
+   "sistema": "sis.freio_t",
+   "funcao": "Conjunto do reservatório com a tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JG0018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 21 (kit; não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.22",
+   "nome": "Suporte de fixação do reservatório",
+   "sistema": "sis.freio_t",
+   "funcao": "Suporte do reservatório no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131841",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.23",
+   "nome": "Suporte da tampa do reservatório",
+   "sistema": "sis.freio_t",
+   "funcao": "Suporte da tampa do reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131878",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "23",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.24",
+   "nome": "Parafuso do suporte",
+   "sistema": "sis.freio_t",
+   "funcao": "Fixação do suporte do reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39169801",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 24"
+     }
+    },
+    {
+     "codigo": "KBBA0512",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 24 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "24",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p37.25",
+   "nome": "Kit isolante",
+   "sistema": "sis.freio_t",
+   "funcao": "Kit isolante do freio traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151090",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 25 (kit; não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "25",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.2",
+   "nome": "Parafuso flangeado M8 do pedal",
+   "sistema": "sis.freio_t",
+   "funcao": "Prende o pedal no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59040048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 2 (M8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.3",
+   "nome": "Eixo do pedal (conjunto)",
+   "sistema": "sis.freio_t",
+   "funcao": "Eixo em que o pedal gira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p38.4",
+   "nome": "Espaçador do eixo do pedal",
+   "sistema": "sis.freio_t",
+   "funcao": "Espaçador do eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH191013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.5",
+   "nome": "Interruptor do freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Acende a luz de freio quando o pedal é pisado.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "31201079",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p38.6",
+   "nome": "Parafuso sextavado",
+   "sistema": "sis.freio_t",
+   "funcao": "Fixação do suporte do interruptor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39247504",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.7",
+   "nome": "Suporte do interruptor do freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Suporte do interruptor no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113033",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.8",
+   "nome": "Mola do interruptor do freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Mola do interruptor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p38.9",
+   "nome": "Mola de retorno do pedal",
+   "sistema": "sis.freio_t",
+   "funcao": "Devolve o pedal.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH191006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 38, item 9 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 38,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p38-pedal-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 38 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "3668ac6eddca488faaf75469abc13ba938ee9441672a61d59d41c38a98a9995e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

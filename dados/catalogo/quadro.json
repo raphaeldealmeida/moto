@@ -610,6 +610,968 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p51.1",
+   "nome": "Para-brisa (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Pequeno para-brisa do farol.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.2",
+   "nome": "Porca cega M5 × 16",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG181236",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 2 (M5 × 16L)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.3",
+   "nome": "Arruela especial",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG181235",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.4",
+   "nome": "Parafuso M5 × 20",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBS00002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 4 (M5 × 20 × 4,8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.5",
+   "nome": "Passa-fio do para-brisa",
+   "sistema": "sis.quadro",
+   "funcao": "Coxim da fixação do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181247",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.6",
+   "nome": "Carenagem do farol",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem frontal em que o farol se encaixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181203",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p51.7",
+   "nome": "Arruela lisa pequena",
+   "sistema": "sis.quadro",
+   "funcao": "Arruela de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KDBA0512",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "7",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.8",
+   "nome": "Parafuso autoatarraxante Ø5",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação da carenagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBR00002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 8 (Ø5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "8",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.14",
+   "nome": "Suporte inferior de fixação do farol",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte de baixo do farol.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181236",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.16",
+   "nome": "Suporte superior de fixação do farol",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte de cima do farol.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181237",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.18",
+   "nome": "Parafuso de pivô da massa (mass carrier)",
+   "sistema": "sis.quadro",
+   "funcao": "Pivô de fixação do farol (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACH0835",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "18",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.19",
+   "nome": "Kit de fixação do para-brisa",
+   "sistema": "sis.quadro",
+   "funcao": "Peças de fixação do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 19 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.22",
+   "nome": "Suporte do para-brisa",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte do para-brisa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181283",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.23",
+   "nome": "Luva da carenagem",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de fixação da carenagem (4).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181257",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "23",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.24",
+   "nome": "Luva de fixação da carenagem",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de fixação (4).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "PA181293",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 24"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "24",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.25",
+   "nome": "Passa-fio de fixação da carenagem",
+   "sistema": "sis.quadro",
+   "funcao": "Coxim da carenagem (4).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "PA181292",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "25",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.26",
+   "nome": "Tira de espuma",
+   "sistema": "sis.quadro",
+   "funcao": "Vedação de espuma.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181263",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 26"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "26",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.27",
+   "nome": "Máscara lateral direita",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem lateral direita do farol.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181234",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 27"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "27",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.28",
+   "nome": "Máscara lateral esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem lateral esquerda do farol.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181233",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 28"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "28",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p51.29",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação da máscara.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUA0616",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 51, item 29"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 51,
+    "item": "29",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p51-farol-carenagem-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 51 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+   ],
+   "principal": false
   }
  ]
 }
