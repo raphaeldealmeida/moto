@@ -253,4 +253,4 @@ table.catalogo th button.ordenar { all: unset; cursor: pointer; font-weight: inh
 table.catalogo th button.ordenar:hover, table.catalogo th button.ordenar:focus-visible { text-decoration: underline; }
 table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descending"] { color: var(--diant); }
 
-.selo-nivel.n-det { background: transparent; color: var(--ok); border-color: var(--ok); }
+.ic-det { display: inline-flex; vertical-align: middle; color: var(--ok); margin-left: 4px; }

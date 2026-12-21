@@ -11,7 +11,7 @@ const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const nomeSistema = (id: string) => grafo.sistemas.find((s) => s.id === id)?.nome ?? id;
 const seloDetalhado = (f: Ficha) => f.modelo3d.detalhado
-  ? ' <span class="selo-nivel n-det" title="tem modelo 3D detalhado, feito das fotos (além do paramétrico)">detalhado</span>' : '';
+  ? ' <span class="ic-det" role="img" aria-label="modelo 3D detalhado" title="Tem modelo 3D detalhado, feito das fotos (além do paramétrico)"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z M2 4.8 8 8.1l6-3.3 M8 8.1v6.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></span>' : '';
 const seloNivel = (f: Ficha) => f.modelo3d.nivel
   ? `<span class="selo-nivel n-${f.modelo3d.nivel}" title="${esc(NIVEIS[f.modelo3d.nivel])}">${f.modelo3d.nivel}</span>`
   : '<span class="selo-nivel n-sem" title="sem modelo 3D ainda">sem 3D</span>';
