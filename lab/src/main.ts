@@ -90,6 +90,7 @@ abas.append(alternar);
 let menuAberto = true;
 function aplicarMenu() {
   nav.hidden = !menuAberto;
+  document.querySelector('header')!.classList.toggle('compacto', !menuAberto);
   alternar.setAttribute('aria-expanded', String(menuAberto));
   alternar.textContent = menuAberto ? '▲ Recolher menu' : '☰ Menu';
 }

@@ -240,3 +240,10 @@ tr.linha-destaque { background: rgba(217, 119, 6, 0.22); outline: 2px solid #d97
 .abas { position: sticky; top: 0; z-index: 20; background: var(--fundo, var(--papel)); align-items: flex-end; }
 .abas .alternar-menu { margin-left: auto; border-radius: 8px; border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
 nav#experimentos[hidden] { display: none; }
+
+/* cabeçalho enxuto: com o menu recolhido, só título pequeno e abas; aberto, a grade rola em até 40% da tela */
+header.compacto { padding-top: 6px; }
+header.compacto h1 { font-size: 1.05rem; margin: 0; }
+header.compacto > p { display: none; }
+header.compacto .abas { margin-top: 4px; }
+nav#experimentos { max-height: 40vh; overflow-y: auto; }
