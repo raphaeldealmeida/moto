@@ -1023,6 +1023,100 @@
       "variante": "BR 2026"
     },
     {
+      "id": "motor.massa_pistao",
+      "nome": "Massa do pistão completo (pistão, anéis, pino e travas)",
+      "valor": 0.2,
+      "unidade": "kg",
+      "faixa": [
+        0.15,
+        0.26
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza para pistão de 72 mm de motor de 4 válvulas de rua (cerca de 0,4 a 0,7 g por cm³ do diâmetro ao cubo)"
+      },
+      "variante": "BR 2026",
+      "nota": "Busca em 20/12/2026 (P11.1): nada nos manuais (pdftotext dos PDFs e manuais/NS200-manual-consolidado.md só trazem diâmetros do pé, 17 mm, e da cabeça, 33 mm) nem em anúncios de kit de pistão e de virabrequim da NS200 (sem peso informado)."
+    },
+    {
+      "id": "motor.massa_biela",
+      "nome": "Massa da biela completa (com capa, parafusos e bronzinas)",
+      "valor": 0.22,
+      "unidade": "kg",
+      "faixa": [
+        0.16,
+        0.3
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza para biela de ~95 mm entre centros, pé de 17 mm e cabeça de 33 mm (manual de serviço FI ABS)"
+      },
+      "variante": "BR 2026",
+      "nota": "Busca em 20/12/2026 (P11.1): nada nos manuais (pdftotext dos PDFs e manuais/NS200-manual-consolidado.md só trazem diâmetros do pé, 17 mm, e da cabeça, 33 mm) nem em anúncios de kit de pistão e de virabrequim da NS200 (sem peso informado)."
+    },
+    {
+      "id": "motor.fracao_biela_alternada",
+      "nome": "Fração da massa da biela que conta como alternada (no pé)",
+      "valor": 0.33,
+      "unidade": "1",
+      "faixa": [
+        0.25,
+        0.4
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Regra usual de modelo de duas massas: cerca de 1/3 da biela no pé e 2/3 na cabeça; a divisão certa sai do centro de massa da peça, que não temos"
+      },
+      "variante": "genérico"
+    },
+    {
+      "id": "motor.pressao_pico",
+      "nome": "Pressão de pico no cilindro a plena carga",
+      "valor": 6000000.0,
+      "unidade": "Pa",
+      "faixa": [
+        4500000.0,
+        8000000.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Ordem de grandeza de motor a gasolina aspirado, taxa 11:1, a plena carga (algumas dezenas de bar); sem dado da NS200 e sem diagrama p × V no modelo do ciclo da E014"
+      },
+      "variante": "genérico",
+      "nota": "Usada só para comparar com a força de inércia (P11.1). Pressão relativa ao cárter, sem a pressão embaixo do pistão."
+    },
+    {
+      "id": "motor.vp_media_serie_max",
+      "nome": "Velocidade média do pistão na rotação máxima de projeto, motores de série (faixa de referência)",
+      "valor": 15.0,
+      "unidade": "m/s",
+      "faixa": [
+        8.0,
+        15.0
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 2, seção 2.2 (geometria do motor): valores típicos de 8 a 15 m/s na rotação máxima de projeto; motores de carro na ponta de cima"
+      },
+      "variante": "genérico",
+      "nota": "Referência de comparação, não validação. O valor é o teto da faixa. Motores de competição passam de ~20 m/s (a F1 de 2009 a 2013, com 2,4 L em V8, diâmetro de até 98 mm e 18.000 rpm, dá ~24 m/s pela mesma conta)."
+    },
+    {
       "id": "trans.primaria",
       "nome": "Redução primária",
       "valor": 3.272,

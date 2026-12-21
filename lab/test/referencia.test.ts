@@ -20,7 +20,7 @@ import e018 from '../../dados/casos/e018-lubrificacao.json';
 import e019 from '../../dados/casos/e019-consumo.json';
 import parametrosCasos from '../../dados/casos/parametros.json';
 import { cadeiaFreio, desaceleracaoEquivalente, distanciaParada, limitesFrenagem } from '../src/modelos/freio';
-import { bielaManivela, cadeiaTorque, interpolar } from '../src/modelos/trem';
+import { aceleracaoPistao, bielaManivela, cadeiaTorque, inerciaPistao, interpolar } from '../src/modelos/trem';
 import { arrancada, calibrarCda, velocidadeMaxima } from '../src/modelos/aceleracao';
 import { eDaRazao, frenagemRoda, mu } from '../src/modelos/roda';
 import { autovalores, faixaEstavel, matrizes, simular } from '../src/modelos/whipple';
@@ -68,6 +68,8 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
   biela: (c) => bielaManivela({ curso: c.entrada.curso, biela: c.entrada.biela }, c.entrada.theta, c.entrada.forcaPistao),
   cadeia: (c) => cadeiaTorque(c.entrada.trem, c.entrada.marcha, c.entrada.torqueMotor, c.entrada.omegaMotor),
   interpolar: (c) => ({ y: interpolar(c.entrada.pontos, c.entrada.x) }),
+  inercia: (c) => inerciaPistao(c.entrada.e),
+  acelPistao: (c) => ({ a: aceleracaoPistao(c.entrada.curso, c.entrada.biela, c.entrada.theta, c.entrada.omega) }),
   calibrar: (c) => ({ cda: calibrarCda(c.entrada.e, c.entrada.vAlvo) }),
   vmax: (c) => velocidadeMaxima(c.entrada.e),
   arrancada: (c) => { const r = arrancada(c.entrada.e); return { ...r, nTrocas: r.trocas.length }; },
@@ -154,6 +156,7 @@ describe('parâmetros montados dos fatos', () => {
     vento: () => P.entradaVento(),
     oleo: () => P.entradaOleo(),
     consumo: () => P.entradaConsumo(),
+    inercia: () => P.entradaInercia(),
   };
   for (const c of lista(parametrosCasos)) it(c.nome, () => confere(montar[c.tipo!](), c.saida, c.nome));
 });

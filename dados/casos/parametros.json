@@ -658,6 +658,18 @@
     "v": 22.222,
     "tanque": 0.012
    }
+  },
+  {
+   "tipo": "inercia",
+   "nome": "entradaInercia()",
+   "saida": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "omega": 1099.56,
+    "massaAlternada": 0.2726,
+    "area": 0.0040715040790523715,
+    "pressaoPico": 6000000.0
+   }
   }
  ]
 }

@@ -1,5 +1,6 @@
-import { bielaManivela, cadeiaTorque, interpolar } from '../modelos/trem';
-import { curvaTorque, trem, valor } from '../parametros';
+import { bielaManivela, cadeiaTorque, inerciaPistao, interpolar } from '../modelos/trem';
+import { fato } from '../fatos';
+import { curvaTorque, entradaInercia, trem, valor, type Subst } from '../parametros';
 import { cabecalho, caixa, doFato, h, layout, leituras, num, painel, rpm, tabelaFatos } from './comum';
 import { grafico } from './grafico';
 
@@ -10,6 +11,7 @@ export function montarE004(alvo: HTMLElement) {
     'Em que ângulo do virabrequim a mesma força no pistão gera mais torque: 30°, 75° ou 120° depois do ponto morto superior?',
     'Em 1ª marcha a 8.000 rpm, qual a força de tração no pneu traseiro, em newtons?',
     'Quanto torque chega à roda em 1ª comparado com a 6ª (razão)?',
+    'Outra pergunta (P11.1): no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
   const cena = h('div', { class: 'biela' });
@@ -25,6 +27,7 @@ export function montarE004(alvo: HTMLElement) {
   ], desenhar);
   const gTheta = caixa(graficos);
   const gCurva = caixa(graficos);
+  const inercia = secaoInercia(alvo);
   tabelaFatos(alvo, 'E004');
 
   function desenhar() {
@@ -78,8 +81,82 @@ export function montarE004(alvo: HTMLElement) {
       ],
       marcadores: [{ x: (valor('motor.rot_limite') * 30) / Math.PI, rotulo: `corte ${rpm(valor('motor.rot_limite'))}` }],
     });
+    inercia(s, p.v('rpm'));
   }
   desenhar();
+}
+
+/** Fatos que entram na faixa da P11.1 (um por vez nas pontas, juntos pela raiz da soma dos quadrados). */
+const FATOS_INERCIA = ['motor.massa_pistao', 'motor.massa_biela', 'motor.fracao_biela_alternada', 'motor.biela', 'motor.rot_limite', 'motor.pressao_pico'];
+type ChaveInercia = 'vMedia' | 'vMax' | 'aPms' | 'forcaPms' | 'forca1' | 'forca2' | 'razaoGas';
+
+/** Faixa RSS no corte, com a mesma regra da sensibilidade (docs/margens.md). */
+function faixaInercia(s: Subst, k: ChaveInercia): [number, number, number] {
+  const base = inerciaPistao(entradaInercia(s))[k];
+  let qMais = 0, qMenos = 0;
+  for (const id of FATOS_INERCIA) {
+    if (id in s) continue;   // o controle da página fixa esse fato
+    const [a, b] = fato(id).faixa.map((v) => inerciaPistao(entradaInercia({ ...s, [id]: v }))[k] - base);
+    qMais += Math.max(0, a, b) ** 2;
+    qMenos += Math.max(0, -a, -b) ** 2;
+  }
+  return [base, base - Math.sqrt(qMenos), base + Math.sqrt(qMais)];
+}
+
+/** Seção "Outras perguntas" (P11.1): pistão e biela no corte de giro. Só verificação. */
+function secaoInercia(alvo: HTMLElement) {
+  const sec = h('section', { class: 'outras-perguntas' });
+  sec.append(h('h3', {}, 'Outras perguntas · pistão e biela no corte de giro (P11.1)'));
+  sec.append(h('p', { class: 'selo-validacao peq' }, 'Só verificação: não há dado publicado desta moto que a conta preveja (nem massa do pistão ou da biela). '
+    + 'As massas e a pressão de pico são suposições com faixa; a faixa de 8 a 15 m/s de motores de série (Heywood) é referência de comparação, não validação.'));
+  const dl = h('dl', { class: 'leituras' });
+  const graf = h('div', { class: 'graficos' });
+  const gV = caixa(graf), gF = caixa(graf);
+  sec.append(dl, graf);
+  alvo.append(sec);
+  return (s: Subst, rpmAgora: number) => {
+    const corte = inerciaPistao(entradaInercia(s));
+    const agora = inerciaPistao(entradaInercia(s, (rpmAgora * Math.PI) / 30));
+    const nCorte = (valor('motor.rot_limite', s) * 30) / Math.PI;
+    const ref = fato('motor.vp_media_serie_max');
+    const fx = (k: ChaveInercia, f: (v: number) => string) => { const [b, a, c] = faixaInercia(s, k); return `${f(b)} (faixa ${f(a)} a ${f(c)})`; };
+    const g = valor('const.g');
+    leituras(dl, [
+      [`Velocidade média do pistão no corte (${num(nCorte, 0)} rpm)`, `${fx('vMedia', (v) => `${num(v, 1)} m/s`)}: ${corte.vMedia > ref.faixa[1] ? 'acima' : 'dentro'} da faixa de motores de série (${num(ref.faixa[0], 0)} a ${num(ref.faixa[1], 0)} m/s, Heywood)`],
+      ['Velocidade máxima do pistão no corte', `${fx('vMax', (v) => `${num(v, 1)} m/s`)}, a ${num((corte.thetaVMax * 180) / Math.PI, 0)}° do PMS (λ = r/l = ${num(corte.lambda, 3)})`],
+      ['Aceleração do pistão no PMS, no corte', `${fx('aPms', (v) => `${num(v / 1000, 1)} km/s²`)} ≈ ${num(corte.aPms / g, 0)} g`],
+      ['Força de inércia na biela no PMS, no corte', `${fx('forcaPms', (v) => `${num(v / 1000, 1)} kN`)} (massa alternada ${num(entradaInercia(s).massaAlternada * 1000, 0)} g); no PMS do escape, sem gás para compensar, ela puxa a biela`],
+      ['Parcelas de 1ª e 2ª ordem no corte', `${num(corte.forca1 / 1000, 2)} kN + ${num(corte.forca2 / 1000, 2)} kN (a 2ª é λ vezes a 1ª e gira ao dobro da rotação)`],
+      ['Inércia no PMS ÷ força dos gases no pico', `${fx('razaoGas', (v) => `${num(v * 100, 0)} %`)} (pico suposto de ${num(valor('motor.pressao_pico', s) / 1e5, 0)} bar: ${num(corte.forcaGas / 1000, 1)} kN)`],
+      [`Na rotação do controle (${num(rpmAgora, 0)} rpm)`, `média ${num(agora.vMedia, 1)} m/s · máxima ${num(agora.vMax, 1)} m/s · inércia no PMS ${num(agora.forcaPms / 1000, 2)} kN`],
+    ]);
+    const rpms: number[] = [];
+    for (let x = 1000; x <= 11000; x += 100) rpms.push(x);
+    const em = (x: number) => inerciaPistao(entradaInercia(s, (x * Math.PI) / 30));
+    grafico(gV, {
+      titulo: 'Velocidade do pistão pela rotação',
+      eixoX: { rotulo: 'rotação (rpm)', min: 1000, max: 11000 },
+      eixoY: { rotulo: 'velocidade (m/s)', min: 0 },
+      series: [
+        { nome: 'média', cor: 'var(--diant)', pontos: rpms.map((x) => [x, em(x).vMedia]) },
+        { nome: 'máxima', cor: 'var(--tras)', pontos: rpms.map((x) => [x, em(x).vMax]) },
+      ],
+      marcadores: [{ x: nCorte, rotulo: 'corte' }, { y: ref.faixa[1], rotulo: `${num(ref.faixa[1], 0)} m/s: teto de série (Heywood)` }],
+      pontos: [{ x: nCorte, y: corte.vMedia, cor: 'var(--erro)' }],
+    });
+    grafico(gF, {
+      titulo: 'Força de inércia alternada no PMS pela rotação (cresce com o quadrado)',
+      eixoX: { rotulo: 'rotação (rpm)', min: 1000, max: 11000 },
+      eixoY: { rotulo: 'força (kN)', min: 0 },
+      series: [
+        { nome: 'total no PMS', cor: 'var(--diant)', pontos: rpms.map((x) => [x, em(x).forcaPms / 1000]) },
+        { nome: '1ª ordem', cor: 'var(--tras)', tracejado: true, pontos: rpms.map((x) => [x, em(x).forca1 / 1000]) },
+        { nome: '2ª ordem', cor: 'var(--ok)', tracejado: true, pontos: rpms.map((x) => [x, em(x).forca2 / 1000]) },
+      ],
+      marcadores: [{ x: nCorte, rotulo: 'corte' }],
+      pontos: [{ x: nCorte, y: corte.forcaPms / 1000, cor: 'var(--erro)' }],
+    });
+  };
 }
 
 function desenharBiela(alvo: HTMLElement, bm: { curso: number; biela: number }, th: number, torque: number) {

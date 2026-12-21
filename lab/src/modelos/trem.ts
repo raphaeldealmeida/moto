@@ -54,3 +54,53 @@ export function cadeiaTorque(t: Trem, marcha: number, torqueMotor: number, omega
     velocidade: (omegaMotor / G) * t.raioRoda, // m/s
   };
 }
+
+// ---------- P11.1: pistão e biela em alta rotação (inércia alternada). Espelha inercia_pistao em ref/modelos/trem.py. ----------
+
+/** dx/dθ da posição do pino do pistão (medida do centro do virabrequim). */
+function dx(r: number, l: number, th: number): number {
+  const R = Math.sqrt(l * l - r * r * Math.sin(th) ** 2);
+  return -r * Math.sin(th) - (r * r * Math.sin(th) * Math.cos(th)) / R;
+}
+
+/** d²x/dθ²: com ω constante, a aceleração do pistão é ω² vezes isto. */
+function d2x(r: number, l: number, th: number): number {
+  const R = Math.sqrt(l * l - r * r * Math.sin(th) ** 2);
+  return -r * Math.cos(th) - (r * r * Math.cos(2 * th)) / R - (r ** 4 * Math.sin(th) ** 2 * Math.cos(th) ** 2) / R ** 3;
+}
+
+/** Aceleração do pistão (m/s², positiva para fora do virabrequim) com ω constante. */
+export const aceleracaoPistao = (curso: number, biela: number, theta: number, omega: number) => omega * omega * d2x(curso / 2, biela, theta);
+
+export interface EntradaInercia { curso: number; biela: number; omega: number; massaAlternada: number; area: number; pressaoPico: number }
+
+/**
+ * Velocidades, acelerações e força de inércia alternada a ω constante (cinemática exata).
+ * A velocidade máxima fica onde a aceleração zera, entre 0 e 90°: achada por bissecção (200 passos).
+ * Força de inércia no PMS = massa alternada × aceleração; parcelas de 1ª (m·r·ω²) e 2ª ordem (m·r·ω²·λ).
+ */
+export function inerciaPistao(e: EntradaInercia) {
+  const r = e.curso / 2, l = e.biela, w = e.omega, m = e.massaAlternada;
+  const lambda = r / l;
+  let a = 0, b = Math.PI / 2;
+  for (let i = 0; i < 200; i++) {
+    const c = 0.5 * (a + b);
+    if (d2x(r, l, c) < 0) a = c; else b = c;
+  }
+  const thetaVMax = 0.5 * (a + b);
+  const aPms = -aceleracaoPistao(e.curso, l, 0, w);       // módulo, para dentro
+  const aPmi = aceleracaoPistao(e.curso, l, Math.PI, w);  // módulo, para fora
+  const forca1 = m * r * w * w;
+  const forcaGas = e.pressaoPico * e.area;
+  return {
+    lambda,
+    vMedia: (e.curso * w) / Math.PI,        // m/s
+    vMax: Math.abs(dx(r, l, thetaVMax)) * w, // m/s
+    thetaVMax,                              // rad
+    aPms, aPmi,                             // m/s²
+    forcaPms: m * aPms, forcaPmi: m * aPmi, // N (no PMS, a biela é puxada)
+    forca1, forca2: forca1 * lambda,        // N
+    forcaGas,                               // N
+    razaoGas: (m * aPms) / forcaGas,
+  };
+}

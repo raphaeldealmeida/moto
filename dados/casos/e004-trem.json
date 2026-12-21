@@ -735,6 +735,196 @@
    "saida": {
     "y": 14.0
    }
+  },
+  {
+   "tipo": "inercia",
+   "nome": "inércia no corte",
+   "entrada": {
+    "e": {
+     "curso": 0.049,
+     "biela": 0.095,
+     "omega": 1099.56,
+     "massaAlternada": 0.2726,
+     "area": 0.0040715040790523715,
+     "pressaoPico": 6000000.0
+    }
+   },
+   "saida": {
+    "lambda": 0.2578947368421053,
+    "vMedia": 17.150040104160194,
+    "vMax": 27.82408326497441,
+    "thetaVMax": 1.3327710079430162,
+    "aPms": 37260.46320855158,
+    "aPmi": 21982.114277848417,
+    "forcaPms": 10157.20227065116,
+    "forcaPmi": 5992.324352141479,
+    "forca1": 8074.763311396319,
+    "forca2": 2082.4389592548405,
+    "forcaGas": 24429.02447431423,
+    "razaoGas": 0.4157841947938158
+   }
+  },
+  {
+   "tipo": "inercia",
+   "nome": "inércia a 9750 rpm",
+   "entrada": {
+    "e": {
+     "curso": 0.049,
+     "biela": 0.095,
+     "omega": 1021.0176124166828,
+     "massaAlternada": 0.2726,
+     "area": 0.0040715040790523715,
+     "pressaoPico": 6000000.0
+    }
+   },
+   "saida": {
+    "lambda": 0.2578947368421053,
+    "vMedia": 15.925,
+    "vMax": 25.83658832886532,
+    "thetaVMax": 1.3327710079430162,
+    "aPms": 32127.49404088095,
+    "aPmi": 18953.877237507168,
+    "forcaPms": 8757.954875544146,
+    "forcaPmi": 5166.8269349444545,
+    "forca1": 6962.3909052443,
+    "forca2": 1795.5639702998458,
+    "forcaGas": 24429.02447431423,
+    "razaoGas": 0.3585061239245412
+   }
+  },
+  {
+   "tipo": "inercia",
+   "nome": "inércia biela curta, massas altas",
+   "entrada": {
+    "e": {
+     "curso": 0.049,
+     "biela": 0.085,
+     "omega": 1099.56,
+     "massaAlternada": 0.359,
+     "area": 0.0040715040790523715,
+     "pressaoPico": 6000000.0
+    }
+   },
+   "saida": {
+    "lambda": 0.28823529411764703,
+    "vMedia": 17.150040104160194,
+    "vMax": 28.04241351901055,
+    "thetaVMax": 1.3094747959392339,
+    "aPms": 38159.18961623999,
+    "aPmi": 21083.387870159997,
+    "forcaPms": 13699.149072230157,
+    "forcaPmi": 7568.936245387438,
+    "forca1": 10634.0426588088,
+    "forca2": 3065.10641342136,
+    "forcaGas": 24429.02447431423,
+    "razaoGas": 0.5607734801950056
+   }
+  },
+  {
+   "tipo": "inercia",
+   "nome": "inércia biela longa, massas baixas",
+   "entrada": {
+    "e": {
+     "curso": 0.049,
+     "biela": 0.105,
+     "omega": 1099.56,
+     "massaAlternada": 0.205,
+     "area": 0.0040715040790523715,
+     "pressaoPico": 6000000.0
+    }
+   },
+   "saida": {
+    "lambda": 0.23333333333333336,
+    "vMedia": 17.150040104160194,
+    "vMax": 27.66477005110005,
+    "thetaVMax": 1.3525222749545613,
+    "aPms": 36532.92278328,
+    "aPmi": 22709.654703119995,
+    "forcaPms": 7489.2491705724,
+    "forcaPmi": 4655.479214139598,
+    "forca1": 6072.364192355999,
+    "forca2": 1416.8849782164,
+    "forcaGas": 24429.02447431423,
+    "razaoGas": 0.306571765829083
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=0",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 0.0,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": -37260.46320855158
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=30",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 0.5235987755982988,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": -29602.223512324385
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=76",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 1.3264502315156905,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": -230.25375102633478
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=90",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 1.5707963267948966,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": 7906.631945494062
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=180",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 3.141592653589793,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": 21982.114277848417
+   }
+  },
+  {
+   "tipo": "acelPistao",
+   "nome": "aceleração theta=270",
+   "entrada": {
+    "curso": 0.049,
+    "biela": 0.095,
+    "theta": 4.71238898038469,
+    "omega": 1099.56
+   },
+   "saida": {
+    "a": 7906.631945494069
+   }
   }
  ]
 }

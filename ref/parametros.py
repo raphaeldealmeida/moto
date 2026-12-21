@@ -73,6 +73,16 @@ def trem(s=None):
     }
 
 
+def entrada_inercia(s=None, omega=None):
+    """E004 · P11.1: pistão e biela na rotação dada (padrão: o corte). Massa alternada = pistão + fração da biela."""
+    import math
+    D = valor("motor.diametro", s)
+    return {"curso": valor("motor.curso", s), "biela": valor("motor.biela", s),
+            "omega": valor("motor.rot_limite", s) if omega is None else omega,
+            "massaAlternada": valor("motor.massa_pistao", s) + valor("motor.fracao_biela_alternada", s) * valor("motor.massa_biela", s),
+            "area": math.pi / 4 * D * D, "pressaoPico": valor("motor.pressao_pico", s)}
+
+
 def curva_torque(s=None):
     f = _F["motor.curva_torque"]
     escala = valor("motor.curva_torque", s) / f["valor"]

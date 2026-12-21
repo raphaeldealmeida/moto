@@ -3,7 +3,7 @@
 import { fato } from './fatos';
 import type { Corpo } from './modelos/carga';
 import type { EntradaCadeia } from './modelos/freio';
-import type { Trem } from './modelos/trem';
+import type { EntradaInercia, Trem } from './modelos/trem';
 import type { EntradaAceleracao } from './modelos/aceleracao';
 import { eDaRazao, type EntradaRoda, type FormulaMagica, type ParametrosAbs } from './modelos/roda';
 import type { ParametrosWhipple } from './modelos/whipple';
@@ -64,6 +64,17 @@ export function trem(s: Subst = {}): Trem {
     final: valor('trans.final', s),
     eficiencia: valor('trans.eficiencia', s),
     raioRoda: raioDinT(s),
+  };
+}
+
+/** E004 · P11.1: pistão e biela na rotação dada (padrão: o corte). Massa alternada = pistão + fração da biela. */
+export function entradaInercia(s: Subst = {}, omega?: number): EntradaInercia {
+  const D = valor('motor.diametro', s);
+  return {
+    curso: valor('motor.curso', s), biela: valor('motor.biela', s),
+    omega: omega ?? valor('motor.rot_limite', s),
+    massaAlternada: valor('motor.massa_pistao', s) + valor('motor.fracao_biela_alternada', s) * valor('motor.massa_biela', s),
+    area: (Math.PI / 4) * D * D, pressaoPico: valor('motor.pressao_pico', s),
   };
 }
 

@@ -7,7 +7,7 @@ import parametros as P
 from modelos.aceleracao import arrancada, calibrar_cda, velocidade_maxima
 from modelos.freio import cadeia_freio, desaceleracao_equivalente, distancia_parada, limites_frenagem
 from modelos.roda import e_da_razao, frenagem_roda, mu
-from modelos.trem import biela_manivela, cadeia_torque, interpolar
+from modelos.trem import aceleracao_pistao, biela_manivela, cadeia_torque, inercia_pistao, interpolar
 from modelos.direcao import compressao_frenagem, esterco, esterco_maximo, mergulho, offset, raio_de_giro
 from modelos.whipple import BENCHMARK, autovalores, faixa_estavel, matrizes, simular
 from modelos import arfagem as ARF
@@ -73,6 +73,16 @@ def e004():
     curva = P.curva_torque()
     for x in (0.0, 157.08, 500.0, 837.76, 1021.02, 1300.0):
         out.append({"tipo": "interpolar", "nome": f"x={x}", "entrada": {"pontos": curva, "x": x}, "saida": {"y": interpolar(curva, x)}})
+    # P11.1: pistão e biela em alta rotação (corte, potência máxima e pontas das faixas).
+    for nome, s, w in (("inércia no corte", None, None), ("inércia a 9750 rpm", None, 9750 * math.pi / 30),
+                       ("inércia biela curta, massas altas", {"motor.biela": 0.085, "motor.massa_pistao": 0.26, "motor.massa_biela": 0.30}, None),
+                       ("inércia biela longa, massas baixas", {"motor.biela": 0.105, "motor.massa_pistao": 0.15, "motor.fracao_biela_alternada": 0.25}, None)):
+        e = P.entrada_inercia(s, w)
+        out.append({"tipo": "inercia", "nome": nome, "entrada": {"e": e}, "saida": inercia_pistao(e)})
+    for graus in (0, 30, 76, 90, 180, 270):
+        e = {"curso": curso, "biela": biela, "theta": math.radians(graus), "omega": 1099.56}
+        out.append({"tipo": "acelPistao", "nome": f"aceleração theta={graus}", "entrada": e,
+                    "saida": {"a": aceleracao_pistao(e["curso"], e["biela"], e["theta"], e["omega"])}})
     return out
 
 
@@ -332,6 +342,7 @@ def parametros():
         {"tipo": "vento", "nome": "entradaVento()", "saida": P.entrada_vento()},
         {"tipo": "oleo", "nome": "entradaOleo()", "saida": P.entrada_oleo()},
         {"tipo": "consumo", "nome": "entradaConsumo()", "saida": P.entrada_consumo()},
+        {"tipo": "inercia", "nome": "entradaInercia()", "saida": P.entrada_inercia()},
     ]
 
 

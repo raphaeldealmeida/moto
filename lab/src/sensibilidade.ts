@@ -70,6 +70,8 @@ export const SAIDAS: Record<string, Saida> = {
   },
   E004: {
     rotulo: 'Força no pneu traseiro em 1ª a 8.000 rpm', unidade: 'N', casas: 0,
+    // Fatos da seção "Outras perguntas" (P11.1, inércia no corte): não mexem na força no pneu; a página calcula a faixa deles.
+    excluir: ['motor.rot_limite', 'motor.massa_pistao', 'motor.massa_biela', 'motor.fracao_biela_alternada', 'motor.pressao_pico', 'motor.vp_media_serie_max'],
     f: (s) => { const w = (8000 * Math.PI) / 30; return cadeiaTorque(trem(s), 1, interpolar(curvaTorque(s), w), w).forcaPneu; },
   },
   E005: {

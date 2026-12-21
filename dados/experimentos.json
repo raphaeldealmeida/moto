@@ -110,7 +110,13 @@
         "trans.final",
         "trans.eficiencia",
         "pneu.t.raio",
-        "pneu.fator_raio_dinamico"
+        "pneu.fator_raio_dinamico",
+        "motor.rot_limite",
+        "motor.massa_pistao",
+        "motor.massa_biela",
+        "motor.fracao_biela_alternada",
+        "motor.pressao_pico",
+        "motor.vp_media_serie_max"
       ],
       "calibra": [],
       "valida": []
