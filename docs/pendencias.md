@@ -43,7 +43,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P26 | Injeção: furo da borboleta, vazão e código do injetor, posição da bomba e dos códigos da FI | dado | aberta |
 | P27 | Arrefecimento: dissipação do radiador (decide a E017 parada e a P11.2 em velocidade) | dado | aberta |
 | P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
-| P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | aberta |
+| P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
 
 ---
 
@@ -114,6 +114,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
   - **Rodada 5 (21/12/2026), eBay depois que o dono abriu o site:** abre no Chrome do dono. Buscas por monoshock, balança, radiador, ventoinha, caliper e código JL122006: só acessórios da NS200 e peças da KTM Duke 200 (quadro diferente); as fichas não trazem cota. Sem fato novo.
   - **Rodada 6 (21/12/2026), fóruns:** Reddit é recusado pela ferramenta; Team-BHP, xBhp e DuckDuckGo abrem no Chrome do dono. Sem cota nova de monoshock, balança, pistão, injetor, radiador ou garfo. Só dois pontos: (1) revisão de dono no Team-BHP cita 90 mm de curso traseiro, contra 120 mm dos manuais (relato único, não muda o fato); (2) o Team-BHP diz que a NS200 2026 da Índia troca o garfo de 33 mm por um de 37 mm; o dono esclareceu que a do Brasil é de 33 mm e a de 37 mm (lançada em dezembro de 2026, painel TFT) ainda não chegou, então os fatos do garfo seguem em 33 mm (P18, P19). Fio de 1.700 páginas do xBhp não deu para varrer.
   - **Rodada 7 (21/12/2026), refazendo os 403/429 no Chrome do dono:** eauto.co.in e topgearauto.in abrem, mas as fichas do amortecedor Endurance da NS200 só têm foto e compatibilidade (sem comprimento, curso nem peso); Boodmo segue em manutenção; Reddit e Amazon.in continuam recusados pela ferramenta (não é CAPTCHA). Sem fato novo.
+  - **Rodada 8 (21/12/2026), Reddit e Amazon via navegador embutido (P29):** `www.reddit.com` abriu sem login (`old.reddit.com` pediu login; `r/Dominar` banido), `amazon.com.mx` abriu completo, `amazon.in` retornou verificação anti-bot HTTP 202 e `amazon.com` bloqueou páginas `/dp/` (não contornados). Achados registrados em `docs/fontes-sites.md` (sem alterar `dados/fatos.json`): monoshock Endurance `S3C0100101` (`amazon.com.mx/dp/B0HB7LFLXM`) lista `32 cm` estendido e `3 kg` (dentro da faixa 0,29–0,34 m já existente em `monoshock.comprimento`, sem curso); ventoinha YUEHISY `102 mm / 363 g` conflita com o tamanho típico e com o anúncio ML de 19 cm (baixa confiança); pinças dianteiras genéricas `85 mm` entre furos M8 e `762 g` (sem Ø de pistão); Reddit trouxe código `36DH4179` (kit de pino da pinça USD 2023) e relatos qualitativos (USD 33 mm; monoshock Dominar mais curto). Nada de balança, offset, peso isolado de pistão/biela, vazão de injetor ou radiador.
   - **Próximo passo:** o Mercado Livre e o eBay pedem você com um navegador de verdade. Busque por JL122006, JL122013, DK151088, DJ151075, DJ191056, DK151031, 36JL0007, JF531007, "mesa NS200 invertida", "radiador NS200", e mande os links ou capturas (escala conhecida: entre-eixos 1363 mm); o agente registra as cotas como fatos. Pode também procurar a prancha "Chain Case" no `manuais/bajaj-pulsar-ns200-parts-manual.pdf` para a tampa do pinhão.
 - **P16** E019: um teste de consumo com a velocidade declarada, para a validação deixar de ser fraca (hoje: Autocar India 2012, 41,1 km/l na estrada e 35,9 km/l na cidade).
 - **P17** E011: o wobble depende quase só do amortecimento da direção, que é suposto; a faixa dele leva o limite de 125 a 235 km/h.
@@ -149,7 +150,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 
 **Não fazer:** contornar o bloqueio; inventar número; tratar peso de envio como peso da peça; chamar de "validado" algo que só foi verificação.
 
-**Pedir à Anthropic e ao Reddit (fora do repositório, é decisão e ação do dono):** a liberação do acesso vem da política da ferramenta e da posição do Reddit sobre o rastreador da Anthropic, e não de configuração do projeto. O agente não escreve a eles.
+**Feito (2026-12-21).** Consulta executada pelo navegador embutido: `www.reddit.com` abriu sem login (`old.reddit.com` pediu login; `r/Dominar` banido), `amazon.com.mx` abriu buscas e `/dp/`, `amazon.in` bloqueou com verificação anti-bot (HTTP 202) e `amazon.com` bloqueou `/dp/` com anti-bot (não contornados). Achados registrados com URL, vendedor/autor, data e confiança em `docs/fontes-sites.md` e na Rodada 8 da P15; nenhum fato novo em `dados/fatos.json` (o monoshock Endurance `32 cm` estendido apenas corrobora a faixa 0,29–0,34 m já cadastrada, e as demais cotas são placeholder, conflitantes ou não resolvem as pendências abertas).
 
 ---
 
