@@ -1,0 +1,248 @@
+{
+ "sistema": "sis.transmissao",
+ "nome": "Câmbio, suportes do motor e escapamento",
+ "pecas": [
+  "p09.1",
+  "p09.7",
+  "p09.8",
+  "p10.1",
+  "p10.10",
+  "p22.1",
+  "p22.2",
+  "p26.1",
+  "p26.2",
+  "p49.1"
+ ],
+ "valores": [
+  {
+   "nome": "Pino-guia do garfo seletor, diâmetro",
+   "valor": 0.00447,
+   "faixa": [
+    0.0044,
+    0.00449
+   ],
+   "unidade": "m",
+   "texto": "4,45–4,49 mm; limite 4,40 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha 22, Gear shift fork guide pin diameter"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Ranhura do tambor seletor, largura",
+   "valor": 0.004625,
+   "faixa": [
+    0.00455,
+    0.00475
+   ],
+   "unidade": "m",
+   "texto": "4,55–4,7 mm; limite 4,75 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha 23, Gear shift drum groove width"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Eixo do garfo seletor (saída), diâmetro externo",
+   "valor": 0.011975,
+   "faixa": [
+    0.01195,
+    0.011984
+   ],
+   "unidade": "m",
+   "texto": "11,966–11,984 mm; limite 11,95 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha 27, Shaft fork shift outer diameter"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Garfo seletor, diâmetro interno",
+   "valor": 0.0120135,
+   "faixa": [
+    0.012,
+    0.0124
+   ],
+   "unidade": "m",
+   "texto": "12,0–12,027 mm; limite 12,4 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha 28, Fork shift inner diameter"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Fixação do motor, parafuso dianteiro de cima, torque",
+   "valor": 25.5,
+   "faixa": [
+    24.5,
+    26.5
+   ],
+   "unidade": "N·m",
+   "texto": "2,5–2,7 kgf·m (25–27 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Engine mounting bolt Front top\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Fixação do motor, parafusos dianteiro de baixo e traseiro, torque",
+   "valor": 45,
+   "faixa": [
+    44,
+    46
+   ],
+   "unidade": "N·m",
+   "texto": "4,5–4,7 kgf·m (44–46 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Engine mounting bolt front bottom\" e \"rear\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Suportes do motor (engine stay), parafusos de cima, torque",
+   "valor": 25.5,
+   "faixa": [
+    24.5,
+    26.5
+   ],
+   "unidade": "N·m",
+   "texto": "2,5–2,7 kgf·m (25–27 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"LH/RH Engine Stay Upper Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Suportes do motor (engine stay), parafusos de baixo, torque",
+   "valor": 27.5,
+   "faixa": [
+    24.5,
+    31.4
+   ],
+   "unidade": "N·m",
+   "texto": "2,5–3,2 kgf·m (25–31 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"LH/RH Engine Stay Lower Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porca de junção do silencioso, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Silencer Joining Nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Coxins (silent blocks) do motor: verificar e trocar",
+   "intervalo": 10000000,
+   "texto": "na 3ª, 5ª e 7ª revisões (10.000, 20.000 e 30.000 km)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 16"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Furo de dreno do silencioso: limpar",
+   "intervalo": 5000000,
+   "texto": "a partir da 2ª revisão e depois a cada revisão",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 17"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Troca de marchas: conferir se é suave",
+   "intervalo": 0,
+   "texto": "na pré-entrega e sempre que a marcha entrar com tranco",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Pre-Delivery Inspection, Gear Shifting: smooth operation"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Conferir o desgaste dos garfos seletores",
+   "passos": [
+    "Com o motor aberto, tirar o tambor seletor e os garfos (entrada e saída) e os eixos dos garfos.",
+    "Medir o diâmetro do pino-guia de cada garfo, a largura da ranhura do tambor, o diâmetro externo do eixo do garfo de saída e o diâmetro interno dos garfos.",
+    "Trocar a peça que passou do limite de serviço (valores acima); com marcha pulando, conferir também os dentes das engrenagens e a mola do trinco."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linhas 22, 23, 27 e 28; Dismantling & Assembling, Shift Fork Shaft (ordem dos garfos: entrada e saída); passos resumidos pelo projeto"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Marcha pula ou não engata",
+   "causas": [
+    "garfo seletor gasto ou torto",
+    "ranhura do tambor alargada",
+    "mola do trinco ou do tambor cansada",
+    "regulagem do pedal de câmbio"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linhas 22 a 28; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Vibração ou batida do motor no quadro",
+   "causas": [
+    "coxins (silent blocks) do motor gastos",
+    "parafusos de fixação do motor ou dos suportes frouxos"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame (fixação do motor); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Barulho de escapamento batendo ou escape solto",
+   "causas": [
+    "buchas e coxins do silencioso gastos",
+    "porca de junção ou braçadeira frouxa",
+    "junta do tubo de escape vazando"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 22, itens 3, 6, 7, 8 e 10; causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E004",
+   "texto": "A cadeia de torque passa pelas seis marchas do câmbio antes da corrente: a relação de cada marcha (e o torque na roda) vem das engrenagens da prancha 8, e o tambor e os garfos da prancha 9 só escolhem qual par engata."
+  },
+  {
+   "experimento": "E011",
+   "texto": "O motor é parte da rigidez do quadro e dos pontos de apoio: os suportes e a fixação do motor (prancha 26) entram na massa e no centro de gravidade que a E001 usa, mas o quadro é rígido no modelo."
+  }
+ ]
+}

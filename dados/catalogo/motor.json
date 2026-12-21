@@ -5666,6 +5666,748 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p22.1",
+   "nome": "Silencioso (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Câmara que abafa o ruído e passa os gases do escape.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591052",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 1"
+     }
+    },
+    {
+     "codigo": "JL591196",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 1 (BS IV Nepal/Bangladesh)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p22.2",
+   "nome": "Tubo de escape A (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Tubo que leva os gases do cabeçote ao silencioso (com conversor catalítico).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 2"
+     }
+    },
+    {
+     "codigo": "JL591226",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 2 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p22.3",
+   "nome": "Braçadeira de fita",
+   "sistema": "sis.motor",
+   "funcao": "Une o tubo ao silencioso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG591038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.4",
+   "nome": "Proteção do conversor catalítico",
+   "sistema": "sis.motor",
+   "funcao": "Protetor térmico do conversor catalítico.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591144",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.5",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.motor",
+   "funcao": "Fixa a proteção (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101607",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "5",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.6",
+   "nome": "Junta do tubo de escape A (silencioso)",
+   "sistema": "sis.motor",
+   "funcao": "Veda a união do tubo ao silencioso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG591039",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.7",
+   "nome": "Bucha de fixação do silencioso",
+   "sistema": "sis.motor",
+   "funcao": "Bucha de borracha da fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG591096",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "7",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.8",
+   "nome": "Coxim de fixação do silencioso",
+   "sistema": "sis.motor",
+   "funcao": "Borracha que isola o silencioso do quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG591097",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.9",
+   "nome": "Protetor térmico (heat shield)",
+   "sistema": "sis.motor",
+   "funcao": "Protege o piloto do calor do silencioso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591075",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.10",
+   "nome": "Junta do escape (cabeçote)",
+   "sistema": "sis.motor",
+   "funcao": "Veda o tubo de escape no cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG591070",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.11",
+   "nome": "Parafuso sextavado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação do escapamento.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADA0510",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.12",
+   "nome": "Parafuso escalonado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação do silencioso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591086",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 12 (escalonado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.13",
+   "nome": "Parafuso sextavado flangeado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação do escapamento (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591148",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "13",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.14",
+   "nome": "Parafuso",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39230404",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 14 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "14",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p22.15",
+   "nome": "Luva de baixo",
+   "sistema": "sis.motor",
+   "funcao": "Luva de fixação (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL591157",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 22, item 15 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 22,
+    "item": "15",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p22-escapamento.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 22 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "34f0ca76f76486aa169e0cde379690de06fddb043f79e17e616b449152519806"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
+   ],
+   "principal": false
   }
  ]
 }

@@ -1572,6 +1572,426 @@
     "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
    ],
    "principal": false
+  },
+  {
+   "id": "p26.1",
+   "nome": "Suporte do motor esquerdo (engine stay LH)",
+   "sistema": "sis.quadro",
+   "funcao": "Braço que liga o motor ao quadro, do lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "56JL0601",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p26.2",
+   "nome": "Suporte do motor direito (engine stay RH)",
+   "sistema": "sis.quadro",
+   "funcao": "Braço que liga o motor ao quadro, do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "56JL0701",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p26.3",
+   "nome": "Parafuso flangeado pequeno",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação dos suportes (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39195604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "3",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.4",
+   "nome": "Parafuso da fixação dianteira do motor",
+   "sistema": "sis.quadro",
+   "funcao": "Parafuso longo da fixação dianteira do motor (2,5–2,7 kgf·m na parte de cima).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL111054",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.5",
+   "nome": "Parafuso flangeado M10 × 110",
+   "sistema": "sis.quadro",
+   "funcao": "Parafusos de fixação do motor (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JA113403",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 5 (M10 × 110)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.6",
+   "nome": "Porca flangeada M10",
+   "sistema": "sis.quadro",
+   "funcao": "Porca dos parafusos de fixação do motor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39272315",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 6 (M10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.7",
+   "nome": "Suporte inferior do radiador (esquerdo)",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte de baixo do radiador no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL111092",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.8",
+   "nome": "Suporte inferior do radiador (direito)",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte de baixo do radiador no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL111093",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p26.9",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação dos suportes (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39106204",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 26, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 26,
+    "item": "9",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p26-suportes-motor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 26 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }
