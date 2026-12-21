@@ -27,7 +27,7 @@ describe('lote 14 (códigos Euro IV do catálogo da bajaj.by)', () => {
       const c = catalogo.find((x) => x.id === id)!.codigos.find((k) => k.codigo === cod);
       expect(c, `${id} ${cod}`).toBeTruthy();
       expect(c!.status).toBe('a confirmar');
-      expect(c!.fonte.documento).toContain('bajaj.by');
+      expect(c!.fonte.documento).toContain('euro3-4-parts-catalogue');
     }
   });
   it('as pernas K16A-ABS são do garfo convencional (pendência de variante resolvida)', () => {

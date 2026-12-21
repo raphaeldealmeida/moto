@@ -1,7 +1,7 @@
 """Lote 14 da F8: códigos da versão Euro IV com injeção e ABS, lidos no catálogo de peças "Spare Parts Catalogue Pulsar 200 NS, Euro III / IV,
 rev. jan/2019" (https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf, 90 páginas, texto pesquisável), aberto a pedido do dono em 21/12/2026.
 Esse catálogo traz o que o catálogo local (BS IV carburada) não tem: unidade ABS, cubos e pinças com ABS, corpo de borboleta, injetor, ECU.
-Cada código entra na ficha que já existe, com a variante "Euro IV (FI, ABS)", status "a confirmar" e a prancha DAQUELE catálogo (a numeração
+Cópia local em manuais/ (origem: https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf). Cada código entra na ficha que já existe, com a variante "Euro IV (FI, ABS)", status "a confirmar" e a prancha DAQUELE catálogo (a numeração
 dele é outra: 18 corpo de borboleta, 19 filtro de ar, 33 cubo dianteiro ABS, 34 mestre dianteiro, 35 pinça dianteira, 36 ABS, 38 cubo traseiro ABS,
 39 freio traseiro, 45 bomba de combustível, 55 elétrica). Não é cota: o catálogo não traz medidas das peças.
 
@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-DOC = "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf"
+DOC = "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf"
 VAR = "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019"
 
 # (ficha, arquivo, [(código, prancha, item, descrição)])
