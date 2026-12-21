@@ -205,3 +205,31 @@ small.fonte { display: block; color: var(--texto-2, #8a919b); margin-top: .2rem;
 .vistas-peca button { margin-left: .3rem; font-size: .8rem; }
 .selo-destaque { position: absolute; top: 8px; left: 8px; font-size: 12px; color: var(--tinta); background: color-mix(in srgb, var(--papel) 80%, transparent); border: 1px solid var(--linha); border-radius: 4px; padding: 2px 8px; pointer-events: none; }
 .selo-destaque .ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #19d3ff; margin-right: 6px; vertical-align: middle; }
+
+/* Catálogo por prancha (modelo: catálogo da BikeAparts) */
+.faixa-catalogo { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 8px 12px; margin: 8px 0; border: 1px solid var(--linha); border-radius: 8px; background: #f4f6fb; font-size: 0.85rem; }
+.faixa-catalogo b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 0.75rem; font-weight: 600; }
+.catalogo-pranchas { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; }
+.barra-pranchas { position: sticky; top: 8px; max-height: 80vh; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; padding: 8px; background: var(--papel); }
+.barra-pranchas input { width: 100%; box-sizing: border-box; font: inherit; padding: 5px 8px; border: 1px solid var(--linha); border-radius: 6px; margin-bottom: 6px; }
+.barra-pranchas ol { list-style: none; margin: 0; padding: 0; }
+.barra-pranchas li { padding: 4px 6px; border-radius: 6px; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 6px; }
+.barra-pranchas li.atual { background: #2563eb; }
+.barra-pranchas li.atual a, .barra-pranchas li.atual small { color: #fff; }
+.barra-pranchas small { color: var(--suave); }
+.miolo-prancha h3 { margin: 0 0 8px; }
+.miolo-prancha h3 small { font-weight: 400; color: var(--suave); }
+.prancha-duas { display: grid; grid-template-columns: minmax(260px, 1fr) minmax(0, 1.4fr); gap: 14px; align-items: start; }
+.figura-prancha { margin: 0; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: #fff; }
+.figura-prancha img { width: 100%; display: block; }
+.figura-prancha figcaption { font-size: 0.75rem; color: #333; padding: 6px 8px; background: #f4f4f5; }
+.tabela-prancha { overflow-x: auto; }
+tr.linha-destaque { background: #fef3c7; outline: 2px solid #d97706; }
+.selo-obs { display: inline-block; font-size: 0.7rem; padding: 0 6px; border-radius: 10px; border: 1px solid var(--linha); }
+.selo-obs.troca { background: #fee2e2; border-color: #fca5a5; }
+.selo-obs.variante { background: #fef3c7; border-color: #fcd34d; }
+.selo-obs.loja { background: #dcfce7; border-color: #86efac; }
+@media (max-width: 900px) { .catalogo-pranchas, .prancha-duas { grid-template-columns: 1fr; } .barra-pranchas { position: static; max-height: 240px; } }
+.tabela-prancha .selo-nivel, .tabela-prancha .selo-obs { white-space: nowrap; }
+.figura-prancha { position: sticky; top: 8px; }
+@media (max-width: 900px) { .figura-prancha { position: static; } }

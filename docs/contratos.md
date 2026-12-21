@@ -75,3 +75,16 @@ Uma ficha por peça, um arquivo por sistema, para que lotes em paralelo mexam em
 | `trocaObrigatoria`, `pendencias[]` | do manual; o que falta para a ficha |
 
 Fotos de anúncio são baixadas e versionadas com a proveniência (decisão do dono, 20/12/2026).
+
+## Catálogo por prancha (dados/pranchas.json)
+
+Segunda forma de ler o catálogo de peças (a primeira é a lista por sistema, em `#CAT/lista`), no estilo do catálogo da Bajaj e do da BikeAparts: barra de pranchas à esquerda, a figura e a tabela de itens ao lado, busca no catálogo todo e a faixa de fatos (moto, catálogo, documento). Rotas: `#CAT` (primeira prancha), `#CAT/prancha-28`, `#CAT/prancha-40A/27` (a linha do item 27 em destaque) e `#CAT/<id>` (ficha).
+
+| Campo de `dados/pranchas.json` | Regra |
+|---|---|
+| `catalogo`, `documento` | versão da moto a que a numeração pertence (hoje o catálogo local, Pulsar 200 NS/AS BS IV, carburada) |
+| `pranchas[].chave` | número da prancha como texto; "40A" e "56A" são pranchas próprias |
+| `pranchas[].titulo`, `titulo_pt` | título do catálogo (inglês) e em português |
+| `pranchas[].imagem` | arquivo em `lab/public/catalogo/fotos/` (a imagem extraída do PDF) |
+
+Os itens vêm das fichas: `catalogo.prancha` e `catalogo.item` (o item de 40 A e 56 A leva o sufixo "(prancha 40 A)"; a página o tira). Teste: `lab/test/pranchas.test.ts` (imagem existe, toda ficha com prancha e item cai numa prancha definida, nenhuma prancha vazia). Os catálogos Euro III/IV em `manuais/` têm outra numeração: seus códigos entram nas fichas como variante, não como outro conjunto de pranchas.

@@ -1,0 +1,331 @@
+{
+ "catalogo": "Pulsar 200 NS/AS BS IV (carburada)",
+ "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+ "nota": "Numeração e títulos do catálogo local (carburada BS IV). Ficam de fora as pranchas só das versões AS (45, 46, 52 e 55). Os catálogos Euro III/IV (bajaj.by e motosqro, em manuais/) têm outra numeração, com injeção e ABS; os códigos deles entram nas fichas como variante.",
+ "pranchas": [
+  {
+   "chave": "1",
+   "titulo": "Cover Cylinder Head",
+   "titulo_pt": "Tampa do cabeçote",
+   "imagem": "catalogo/fotos/p01-tampa-cabecote.jpg"
+  },
+  {
+   "chave": "2",
+   "titulo": "SAI System",
+   "titulo_pt": "SAI (ar secundário no escape)",
+   "imagem": "catalogo/fotos/p02-sai.jpg"
+  },
+  {
+   "chave": "3",
+   "titulo": "Cylinder Head",
+   "titulo_pt": "Cabeçote",
+   "imagem": "catalogo/fotos/p03-cabecote.jpg"
+  },
+  {
+   "chave": "4",
+   "titulo": "Valve",
+   "titulo_pt": "Válvulas e balancins",
+   "imagem": "catalogo/fotos/p04-valvulas.jpg"
+  },
+  {
+   "chave": "5",
+   "titulo": "Camshaft / Tensioner",
+   "titulo_pt": "Comando e tensor",
+   "imagem": "catalogo/fotos/p05-comando-tensor.jpg"
+  },
+  {
+   "chave": "6",
+   "titulo": "Cylinder and Piston",
+   "titulo_pt": "Cilindro e pistão",
+   "imagem": "catalogo/fotos/p06-cilindro-pistao.jpg"
+  },
+  {
+   "chave": "7",
+   "titulo": "Crankshaft",
+   "titulo_pt": "Virabrequim e biela",
+   "imagem": "catalogo/fotos/p07-virabrequim.jpg"
+  },
+  {
+   "chave": "8",
+   "titulo": "Transmission",
+   "titulo_pt": "Câmbio: eixos e engrenagens",
+   "imagem": "catalogo/fotos/p08-transmissao.jpg"
+  },
+  {
+   "chave": "9",
+   "titulo": "Change Drum / Shift Fork",
+   "titulo_pt": "Tambor e garfos seletores",
+   "imagem": "catalogo/fotos/p09-tambor-garfos.jpg"
+  },
+  {
+   "chave": "10",
+   "titulo": "Gear Change Mechanism",
+   "titulo_pt": "Mecanismo de troca de marchas",
+   "imagem": "catalogo/fotos/p10-mecanismo-cambio.jpg"
+  },
+  {
+   "chave": "11",
+   "titulo": "Engine Assembly / Crankcase RH",
+   "titulo_pt": "Carcaça direita e filtro de óleo",
+   "imagem": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg"
+  },
+  {
+   "chave": "12",
+   "titulo": "Crankcase LH",
+   "titulo_pt": "Carcaça esquerda e tela de óleo",
+   "imagem": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg"
+  },
+  {
+   "chave": "13",
+   "titulo": "Balancer Idler Gear / Water Pump",
+   "titulo_pt": "Balanceador e bomba d'água",
+   "imagem": "catalogo/fotos/p13-balanceador-bomba-agua.jpg"
+  },
+  {
+   "chave": "14",
+   "titulo": "Oil Pump",
+   "titulo_pt": "Bomba de óleo",
+   "imagem": "catalogo/fotos/p14-bomba-oleo.jpg"
+  },
+  {
+   "chave": "15",
+   "titulo": "Radiator",
+   "titulo_pt": "Radiador e reservatório",
+   "imagem": "catalogo/fotos/p15-radiador.jpg"
+  },
+  {
+   "chave": "16",
+   "titulo": "Cover Clutch",
+   "titulo_pt": "Tampa da embreagem",
+   "imagem": "catalogo/fotos/p16-tampa-embreagem.jpg"
+  },
+  {
+   "chave": "17",
+   "titulo": "Cover Magneto",
+   "titulo_pt": "Tampa do magneto",
+   "imagem": "catalogo/fotos/p17-tampa-magneto.jpg"
+  },
+  {
+   "chave": "18",
+   "titulo": "Clutch Assly",
+   "titulo_pt": "Embreagem",
+   "imagem": "catalogo/fotos/p18-embreagem.jpg"
+  },
+  {
+   "chave": "19",
+   "titulo": "Carburettor",
+   "titulo_pt": "Carburador",
+   "imagem": "catalogo/fotos/p19-carburador.jpg"
+  },
+  {
+   "chave": "20",
+   "titulo": "Air Cleaner Complete",
+   "titulo_pt": "Caixa do filtro de ar",
+   "imagem": "catalogo/fotos/p20-filtro-ar.jpg"
+  },
+  {
+   "chave": "21",
+   "titulo": "EVAP Mechanism",
+   "titulo_pt": "EVAP (vapores do tanque)",
+   "imagem": "catalogo/fotos/p21-evap.jpg"
+  },
+  {
+   "chave": "22",
+   "titulo": "Silencer Assembly",
+   "titulo_pt": "Escapamento",
+   "imagem": "catalogo/fotos/p22-escapamento.jpg"
+  },
+  {
+   "chave": "23",
+   "titulo": "Starter Assembly",
+   "titulo_pt": "Partida e estator",
+   "imagem": "catalogo/fotos/p23-partida-estator.jpg"
+  },
+  {
+   "chave": "24",
+   "titulo": "Magneto, CDI & H.T. Coil",
+   "titulo_pt": "Ignição: CDI, bobinas e regulador",
+   "imagem": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg"
+  },
+  {
+   "chave": "25",
+   "titulo": "Seat Assembly / Seat Lock",
+   "titulo_pt": "Banco e fechadura",
+   "imagem": "catalogo/fotos/p25-banco.jpg"
+  },
+  {
+   "chave": "26",
+   "titulo": "Engine Mountings",
+   "titulo_pt": "Suportes do motor",
+   "imagem": "catalogo/fotos/p26-suportes-motor.jpg"
+  },
+  {
+   "chave": "27",
+   "titulo": "Frame and Frame Fittings",
+   "titulo_pt": "Quadro e acessórios",
+   "imagem": "catalogo/fotos/p27-chassi.jpg"
+  },
+  {
+   "chave": "28",
+   "titulo": "Swing Arm / Rear Shock Absorber",
+   "titulo_pt": "Balança e amortecedor traseiro",
+   "imagem": "catalogo/fotos/p28-balanca-amortecedor.jpg"
+  },
+  {
+   "chave": "29",
+   "titulo": "Pillion Foot Rest / Holder",
+   "titulo_pt": "Pedaleiras do piloto e do garupa",
+   "imagem": "catalogo/fotos/p29-pedaleira-garupa.jpg"
+  },
+  {
+   "chave": "30",
+   "titulo": "Mudguard - Front & Rear",
+   "titulo_pt": "Para-lamas",
+   "imagem": "catalogo/fotos/p30-paralamas.jpg"
+  },
+  {
+   "chave": "31",
+   "titulo": "Stand Assembly",
+   "titulo_pt": "Cavaletes",
+   "imagem": "catalogo/fotos/p31-cavaletes.jpg"
+  },
+  {
+   "chave": "32",
+   "titulo": "Tube / Tyre / Rim",
+   "titulo_pt": "Pneus e aros",
+   "imagem": "catalogo/fotos/p32-pneu-aro.jpg"
+  },
+  {
+   "chave": "33",
+   "titulo": "Front Hub",
+   "titulo_pt": "Cubo dianteiro",
+   "imagem": "catalogo/fotos/p33-cubo-dianteiro.jpg"
+  },
+  {
+   "chave": "34",
+   "titulo": "Front Master Cylinder",
+   "titulo_pt": "Cilindro mestre dianteiro",
+   "imagem": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg"
+  },
+  {
+   "chave": "35",
+   "titulo": "Front Disc Brake",
+   "titulo_pt": "Freio a disco dianteiro",
+   "imagem": "catalogo/fotos/p35-freio-dianteiro.jpg"
+  },
+  {
+   "chave": "36",
+   "titulo": "Rear Hub",
+   "titulo_pt": "Cubo traseiro e relação final",
+   "imagem": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg"
+  },
+  {
+   "chave": "37",
+   "titulo": "Rear Disc Brake System",
+   "titulo_pt": "Freio a disco traseiro",
+   "imagem": "catalogo/fotos/p37-freio-traseiro.jpg"
+  },
+  {
+   "chave": "38",
+   "titulo": "Rear Brake Pedal",
+   "titulo_pt": "Pedal do freio traseiro",
+   "imagem": "catalogo/fotos/p38-pedal-freio-traseiro.jpg"
+  },
+  {
+   "chave": "39",
+   "titulo": "Handle Bar Assly",
+   "titulo_pt": "Guidão e comandos",
+   "imagem": "catalogo/fotos/p39-guidao.jpg"
+  },
+  {
+   "chave": "40",
+   "titulo": "Front Fork",
+   "titulo_pt": "Garfo dianteiro",
+   "imagem": "catalogo/fotos/p40-garfo-dianteiro.jpg"
+  },
+  {
+   "chave": "40A",
+   "titulo": "Front Fork (continuação)",
+   "titulo_pt": "Garfo dianteiro (continuação)",
+   "imagem": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg"
+  },
+  {
+   "chave": "41",
+   "titulo": "Radiator Covers",
+   "titulo_pt": "Tampas do radiador",
+   "imagem": "catalogo/fotos/p41-tampas-radiador.jpg"
+  },
+  {
+   "chave": "42",
+   "titulo": "Petrol Tank, Cap Tank and Gauge Fuel",
+   "titulo_pt": "Tanque, tampa e medidor",
+   "imagem": "catalogo/fotos/p42-tanque.jpg"
+  },
+  {
+   "chave": "43",
+   "titulo": "Fittings - Petrol Tank Cover, Side Covers & Cover Seat",
+   "titulo_pt": "Tampa do tanque e laterais",
+   "imagem": "catalogo/fotos/p43-tampas-tanque-laterais.jpg"
+  },
+  {
+   "chave": "44",
+   "titulo": "Fittings - Cover Seat Pulsar 200 NS",
+   "titulo_pt": "Tampas do banco (NS)",
+   "imagem": "catalogo/fotos/p44-tampas-banco-ns.jpg"
+  },
+  {
+   "chave": "47",
+   "titulo": "Meter Assembly",
+   "titulo_pt": "Painel",
+   "imagem": "catalogo/fotos/p47-painel.jpg"
+  },
+  {
+   "chave": "48",
+   "titulo": "Control Cables",
+   "titulo_pt": "Cabos de comando",
+   "imagem": "catalogo/fotos/p48-cabos-comando.jpg"
+  },
+  {
+   "chave": "49",
+   "titulo": "Chain Case and Hugger Assly",
+   "titulo_pt": "Protetor da corrente e paralama traseiro",
+   "imagem": "catalogo/fotos/p49-protetor-corrente.jpg"
+  },
+  {
+   "chave": "50",
+   "titulo": "Belly Pan Mounting BS IV",
+   "titulo_pt": "Protetor inferior",
+   "imagem": "catalogo/fotos/p50-protetor-inferior.jpg"
+  },
+  {
+   "chave": "51",
+   "titulo": "Head Lamp & Fairing - Pulsar 200 NS",
+   "titulo_pt": "Farol e carenagem",
+   "imagem": "catalogo/fotos/p51-farol-carenagem-ns.jpg"
+  },
+  {
+   "chave": "53",
+   "titulo": "Indicator Light Assembly",
+   "titulo_pt": "Piscas",
+   "imagem": "catalogo/fotos/p53-indicadores.jpg"
+  },
+  {
+   "chave": "54",
+   "titulo": "Tail Lamp Assly / Front Number Plate - Pulsar 200 NS",
+   "titulo_pt": "Lanterna traseira e placa",
+   "imagem": "catalogo/fotos/p54-lanterna-traseira-ns.jpg"
+  },
+  {
+   "chave": "56",
+   "titulo": "Electrical Equipments",
+   "titulo_pt": "Elétrica: chicote, buzina, bateria",
+   "imagem": "catalogo/fotos/p56-equipamentos-eletricos.jpg"
+  },
+  {
+   "chave": "56A",
+   "titulo": "Electrical Equipments (continuação)",
+   "titulo_pt": "Elétrica: bateria, fusíveis e relé",
+   "imagem": "catalogo/fotos/p56a-bateria-fusiveis.jpg"
+  }
+ ]
+}

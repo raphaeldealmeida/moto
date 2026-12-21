@@ -5,6 +5,7 @@ import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 import { manutencoes } from '../manutencao';
 import { geometriaDe } from '../pecas/todas';
+import { chaveDaFicha, itemLimpo } from '../pranchas';
 
 const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -18,7 +19,10 @@ const codigos = (f: Ficha) => [...new Set(f.codigos.map((c) => c.codigo))].map((
 }).join(' ') || '<small>sem código ainda</small>';
 
 export function montarCatalogo(alvo: HTMLElement, id?: string) {
-  if (id) { montarFicha(alvo, id); return; }
+  // #CAT e #CAT/prancha-N[/item]: catálogo por prancha (como o da Bajaj); #CAT/lista: lista por sistema; #CAT/<id da peça>: ficha.
+  if (!id || id.startsWith('prancha-')) { void import('./prancha').then((m) => m.montarPranchas(alvo, id)); return; }
+  if (id !== 'lista') { montarFicha(alvo, id); return; }
+  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Ver por prancha (como o catálogo da Bajaj)</a>'));
   alvo.append(h('h2', {}, 'Catálogo de peças'));
   alvo.append(h('p', { class: 'peq' }, `${catalogo.length} peças catalogadas até agora. Cada ficha diz de onde vem cada código, o nível do modelo 3D (L0 casca de terceiros, L1 paramétrico, A aproximado, M medido), as fotos de referência com a proveniência e onde comprar. O catálogo cresce em lotes, prancha a prancha do catálogo da Bajaj.`));
   const controles = h('div', { class: 'controles-catalogo' });
@@ -53,6 +57,8 @@ function montarFicha(alvo: HTMLElement, id: string) {
   sec('Códigos', f.codigos.length ? `<ul>${f.codigos.map((c) => `<li><code>${c.codigo}</code> · ${esc(c.variante)} · <strong>${c.status}</strong><br><small>${esc(c.fonte.local)} — ${/^https?:/.test(c.fonte.documento) ? `<a href="${esc(c.fonte.documento)}" target="_blank" rel="noopener">fonte</a>` : esc(c.fonte.documento)}</small></li>`).join('')}</ul>` : '<p class="peq">Sem código ainda.</p>');
 
   const onde: string[] = [`Sistema: ${esc(nomeSistema(f.sistema))}`];
+  const chavePr = chaveDaFicha(f);
+  if (chavePr) onde.push(`<a href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha ${chavePr}, com a figura</a>`);
   if (f.catalogo?.prancha) onde.push(`Catálogo de peças da Bajaj, prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? `, ${f.catalogo.quantidade} unid.` : ''}`);
   const geo = geometriaDe(f.id);
   if (geo) onde.push(`<a href="#MOTO/${f.id}">Ver no lugar, na moto inteira, com a peça destacada</a>`);
