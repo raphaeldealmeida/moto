@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 168 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 169 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -588,7 +588,7 @@ Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito)
 9. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 7).
 10. **P19 de novo**: o service manual em inglês da FI USD, da UG2 ou da Kawasaki Rouser NS200 FI, que costuma trazer cáster e trail.
 
-Fora desta lista por ora: P01, P03 e P17 (dado raro), P14 (refinamento artístico), P12 (lotes do catálogo, longa; boa para subagentes em paralelo), P20 a P26 (vão sendo resolvidas pela P15 e pela 10).
+Fora desta lista por ora: P29 (Reddit e Amazon, bloqueados para o agente; roda quando o acesso for liberado ou o dono trouxer os textos), P01, P03 e P17 (dado raro), P14 (refinamento artístico), P12 (lotes do catálogo, longa; boa para subagentes em paralelo), P20 a P26 (vão sendo resolvidas pela P15 e pela 10).
 
 ### Lista por efeito
 

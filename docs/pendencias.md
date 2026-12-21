@@ -43,6 +43,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P26 | Injeção: furo da borboleta, vazão e código do injetor, posição da bomba e dos códigos da FI | dado | aberta |
 | P27 | Arrefecimento: dissipação do radiador (decide a E017 parada e a P11.2 em velocidade) | dado | aberta |
 | P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
+| P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | aberta |
 
 ---
 
@@ -128,6 +129,27 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P26** Injeção (surgiu na P10.5): o furo do corpo de borboleta (`injecao.borboleta_diametro`, suposto igual aos 33 mm do carburador), a flange da bomba e as posições da bomba e da caixa do filtro são suposições; os manuais da FI não dão cota e a busca por anúncio (20/12/2026) só achou o código da bomba, JL171856, de vendedor (FridayParts), sem medidas. Faltam o código e a vazão estática do injetor (com ela, a página converteria os ~14 mm³ por ciclo da E019 em tempo de abertura e conferiria contra os 1,5 a 10 ms do manual), os códigos da FI do corpo de borboleta, do TPS, do TMAP, da ECU e da caixa do filtro, e a confirmação de dois pontos: a bomba entra pelo fundo do tanque? há filtro na linha (o manual de 2014 cita, a nota de 2023 mede a pressão direto na bomba)? A pressão (2,5–2,9 bar em 2014; "3,5 bar" e "2,5 kg/cm²" na nota de 2023) e a vazão (180 ou 110 ml em 10 s) discordam entre os documentos.
 - **P25** Elétrica (surgiu na P10.4): o catálogo local é da carburada (estator JL351038, 0,8 Ω); a FI tem 0,4 a 0,6 Ω e outro código (anúncio dá JG351005, DT351006 e DT351008; regulador DT402004): confirmar numa fonte da Bajaj. Faltam cotas de peça original do rotor (`eletrica.rotor_diametro`), do regulador (`eletrica.regulador_lado`) e do motor de partida; o estator de Ø100 mm vem de peça de reposição. O anúncio da bateria repete 10,5 cm no comprimento e na altura (o padrão de 8 a 9 Ah é 150 × 87 × 105 mm): achar outra fonte. A posição sob o banco (`eletrica.bateria_x`, `_z`) foi lida a olho na figura do chicote. Por fim, o diagrama de carga da FI desenha o estator em triângulo e a E012 o trata em estrela (`Rph` = metade da resistência entre fases): conferir se a calibração muda (é modelo, não geometria).
 - **P23** Arrefecimento (surgiu na P10.2): o tamanho do núcleo do radiador (260 × 180 × 22 mm), a hélice da ventoinha (170 mm) e a posição do radiador e do reservatório são suposições (`arrefecimento.radiador_*`, `arrefecimento.ventoinha_diametro`); nenhum manual dá cota e a busca pelo código JL601200 não achou anúncio com medidas. Procure anúncio do radiador ou da ventoinha com medidas ou escala (P15) e uma foto do lado direito com o radiador sem a carenagem. Confira também os códigos: na leitura das pranchas, o termostato (prancha 3, JL601237) e a ventoinha (prancha 15, JG601237) quase coincidem, e a versão FI pode ter outros (catálogo local é da carburada).
+
+---
+
+## P29: busca em Reddit e Amazon (rodar quando o acesso for liberado)
+
+**Por que existe.** Na P15 (21/12/2026) o Reddit e a Amazon.in foram recusados pela ferramenta do Chrome ("Claude cannot access this site"), e a busca da web exclui o Reddit (erro 400, "domains are not accessible to our user agent"). Não é CAPTCHA: é política da ferramenta. Não contorne (nem por outro navegador, proxy ou espelho). Rode esta pendência quando um destes valer: (a) a ferramenta passar a acessar os dois sites; (b) o dono colar os textos aqui; (c) o dono rodar com outro agente que tenha acesso e trouxer os resultados.
+
+**Ler antes:** `AGENTS.md`, `docs/fontes-sites.md` (estado dos sites e códigos da NS200 FI USD), a entrada da P15 em `docs/pendencias.md` (o que já foi procurado e não achado) e a lista de pendências abertas (P01 a P28).
+
+**Fazer:**
+1. Reddit: buscar em r/IndianBikes, r/BajajPulsar, r/pulsar, r/MotoBR, r/motorcycles e r/Dominar (e o que mais aparecer), em inglês, português e hindi transliterado. Termos: NS200 rear shock/monoshock length, travel, stroke, replacement; swingarm length, pivot, extended swingarm; triple clamp/yoke offset, rake, trail, USD fork 33 mm; fork oil level/volume/spring rate; piston/conrod weight, 72 mm; injector flow cc/min, throttle body 33 mm; radiator/fan size; master cylinder/caliper piston size; sprocket cover; dyno torque curve; códigos Bajaj JF122134, JL121032, JL122013, JL611205, JG611007, JL521200.
+2. Amazon (amazon.in, amazon.com, amazon.com.br, amazon.com.mx): anúncios com cotas e fotos com escala de: amortecedor traseiro, balança, mesas do garfo, tubos do garfo invertido, radiador, ventoinha, kit pistão e biela (com peso do produto, não de envio), injetor, corpo de borboleta, mestres e pinças, tampa e pinhão. Olhe "Product information", "Item dimensions", "Item weight", perguntas e respostas e avaliações com medidas.
+3. Para cada achado: URL, data de acesso, autor ou vendedor, modelo declarado, como a cota foi obtida (especificação escrita, desenho cotado, foto com escala conhecida, relato de dono) e confiança. Relato de dono em fórum é confiança baixa; anúncio com especificação escrita, média.
+4. Cota que passa para fato entra em `dados/fatos.json` (método "documento" ou "foto-calibrada", faixa, fonte {documento, local}), só se resolver uma pendência aberta e não conflitar com manual (conflito: anote e deixe o manual valer). Atualize `docs/fontes-sites.md` (estado do Reddit e da Amazon) e a entrada da P15.
+5. Garfo: a moto do dono é a do Brasil, com **33 mm**; ignore dados do garfo de 37 mm lançado na Índia em dezembro de 2026.
+
+**Pronto quando:** os dois sites foram consultados (ou o motivo de não terem sido está escrito), cada achado está registrado com fonte e confiança, e `docs/fontes-sites.md` e a P15 foram atualizados. Se nada útil for achado, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta.
+
+**Não fazer:** contornar o bloqueio; inventar número; tratar peso de envio como peso da peça; chamar de "validado" algo que só foi verificação.
+
+**Pedir à Anthropic e ao Reddit (fora do repositório, é decisão e ação do dono):** a liberação do acesso vem da política da ferramenta e da posição do Reddit sobre o rastreador da Anthropic, e não de configuração do projeto. O agente não escreve a eles.
 
 ---
 
