@@ -1,9 +1,12 @@
 // Catálogo por prancha: barra de pranchas, figura, tabela de itens e busca no catálogo todo (modelo: catálogo da BikeAparts).
 import { NIVEIS, catalogo, type Ficha } from '../catalogo';
-import { catalogoDaPrancha, chaveDaFicha, fichasDaPrancha, itemLimpo, pranchas, rotuloPrancha } from '../pranchas';
+import { catalogoPadrao, catalogosDePranchas, chaveDaFicha, fichaDoItemUg2, fichasDaPrancha, itemLimpo, rotuloPrancha, type IdCatalogo, type ItemUg2 } from '../pranchas';
+import ug2Json from '../../../dados/catalogo-ug2.json';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 
+const ug2 = (ug2Json as unknown as { pranchas: { numero: string; itens: ItemUg2[] }[] }).pranchas;
+const itensUg2 = (chave: string) => ug2.find((p) => p.numero === chave)?.itens ?? [];
 const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const nomeSistema = (id: string) => grafo.sistemas.find((s) => s.id === id)?.nome ?? id;
@@ -32,25 +35,36 @@ function observacoes(f: Ficha) {
 }
 
 export function montarPranchas(alvo: HTMLElement, arg?: string) {
-  // arg: "prancha-28" ou "prancha-28/3" (a linha do item 3 fica em destaque); sem arg, a primeira prancha.
-  const m = /^prancha-([0-9]+A?)(?:\/(.+))?$/i.exec(arg ?? '');
-  const chave = m ? m[1].toUpperCase() : pranchas[0].chave;
-  const destaque = m?.[2];
+  // arg: "ug2", "ug2/prancha-37", "ug2/prancha-37/7" (a linha do item 7 em destaque), "prancha-28" ou "carburada/prancha-28/3"; sem arg, a UG2.
+  const m = /^(?:(ug2|carburada)\/?)?(?:prancha-([0-9]+A?)(?:\/(.+))?)?$/i.exec(arg ?? '');
+  const idCat: IdCatalogo = m?.[1] ? (m[1].toLowerCase() as IdCatalogo) : m?.[2] ? 'carburada' : catalogoPadrao;
+  const dadosCat = catalogosDePranchas[idCat];
+  const pranchas = dadosCat.pranchas;
+  const chave = m?.[2] ? m[2].toUpperCase() : pranchas[0].chave;
+  const destaque = m?.[3];
   const atual = pranchas.find((p) => p.chave === chave) ?? pranchas[0];
+  const rota = (c: string, it?: string) => (idCat === 'ug2' ? `#CAT/ug2/prancha-${c}` : `#CAT/prancha-${c}`) + (it ? `/${encodeURIComponent(it)}` : '');
+  const nItens = (c: string) => (idCat === 'ug2' ? itensUg2(c).length : fichasDaPrancha(c).length);
 
-  const nFichas = (c: string) => fichasDaPrancha(c).length;
   alvo.append(h('h2', {}, 'Catálogo de peças'));
-  alvo.append(h('p', { class: 'peq' }, `<a href="#CAT/lista">Ver como lista por sistema</a> · ${catalogo.length} peças catalogadas em ${pranchas.length} pranchas.`));
+  alvo.append(h('p', { class: 'peq' }, `<a href="#CAT/lista">Ver como lista por sistema</a> · ${catalogo.length} peças catalogadas · ${pranchas.length} pranchas neste catálogo.`));
 
-  // Faixa de fatos do catálogo (versão, documento, revisão): deixa claro de que moto é o código.
+  // Seletor de catálogo + faixa de fatos (versão, documento): deixa claro de que moto é o código.
+  const seletor = h('div', { class: 'seletor-catalogo', role: 'tablist', 'aria-label': 'Catálogo' });
+  seletor.innerHTML = (['ug2', 'carburada'] as IdCatalogo[]).map((id) => {
+    const on = id === idCat;
+    return `<a role="tab" aria-selected="${on}" class="${on ? 'ativo' : ''}" href="${id === 'ug2' ? '#CAT/ug2' : '#CAT/carburada'}">${esc(catalogosDePranchas[id].rotulo)}${id === catalogoPadrao ? ' <small>(padrão)</small>' : ''}</a>`;
+  }).join('');
+  alvo.append(seletor);
   const faixa = h('div', { class: 'faixa-catalogo' });
-  faixa.innerHTML = `<span><b>Moto</b> Bajaj Pulsar NS200 / Dominar NS200</span><span><b>Catálogo</b> ${esc(catalogoDaPrancha.catalogo)}</span>`
-    + `<span><b>Documento</b> <small>${esc(catalogoDaPrancha.documento.split('/').pop()!)}</small></span>`
-    + '<span title="Códigos da versão com injeção e ABS (Euro IV) vêm dos catálogos de 2019 em manuais/ e entram nas fichas como variante"><b>Euro IV (FI, ABS)</b> códigos nas fichas</span>';
+  faixa.innerHTML = `<span><b>Moto</b> Bajaj Pulsar NS200 / Dominar NS200</span><span><b>Catálogo</b> ${esc(dadosCat.catalogo)}</span>`
+    + `<span><b>Documento</b> <small>${esc(dadosCat.documento.split('/').pop()!)}</small></span>`
+    + (idCat === 'ug2' ? '<span title="Numeração das pranchas e dos itens da própria Bajaj, de 27/03/2026. A carburada tem outra numeração: cada ficha mostra as duas."><b>Numeração</b> a da UG2</span>'
+      : '<span title="Este catálogo é da carburada, sem ABS, com garfo convencional. A moto do dono é da UG2: use o catálogo da UG2."><b>Referência</b> não é da geração da moto</span>');
   alvo.append(faixa);
 
   const busca = h('div', { class: 'controles-catalogo' });
-  busca.innerHTML = '<input type="search" placeholder="Buscar no catálogo todo por nome ou código (tecle / para focar)" aria-label="Buscar no catálogo todo">';
+  busca.innerHTML = '<input type="search" placeholder="Buscar nos dois catálogos por nome (português ou inglês) ou código (tecle / para focar)" aria-label="Buscar no catálogo todo">';
   alvo.append(busca);
   const entrada = busca.querySelector('input')!;
 
@@ -67,41 +81,53 @@ export function montarPranchas(alvo: HTMLElement, arg?: string) {
     const q = filtro.value.trim().toLowerCase();
     listaP.innerHTML = pranchas
       .filter((p) => !q || `${p.chave} ${p.titulo} ${p.titulo_pt}`.toLowerCase().includes(q))
-      .map((p) => `<li${p.chave === atual.chave ? ' class="atual"' : ''}><a href="#CAT/prancha-${p.chave}">${esc(rotuloPrancha(p))}</a> <small>${nFichas(p.chave)}</small></li>`).join('');
+      .map((p) => `<li${p.chave === atual.chave ? ' class="atual"' : ''}><a href="${rota(p.chave)}">${esc(rotuloPrancha(p))}</a> <small>${nItens(p.chave)}</small></li>`).join('');
   }
   filtro.addEventListener('input', desenharBarra);
   desenharBarra();
   const liAtual = listaP.querySelector<HTMLElement>('li.atual');
   if (liAtual) barra.scrollTop = Math.max(0, liAtual.offsetTop - barra.offsetTop - 60);   // a prancha atual aparece na barra sem mexer na página
 
+  /** Linhas da prancha atual: {ficha, rótulo do item, quantidade, descrição Bajaj, observação}. */
+  function linhasDaPrancha() {
+    if (idCat === 'carburada') return fichasDaPrancha(atual.chave).map((f) => ({ f, it: itemLimpo(f), qtd: f.catalogo?.quantidade ?? '', desc: '', obs: '' }));
+    return itensUg2(atual.chave).map((it) => ({ f: fichaDoItemUg2(atual.chave, it), it: it.item, qtd: it.qtd as number | string, desc: it.descricao, obs: it.obs }));
+  }
   function prancha() {
-    const itens = fichasDaPrancha(atual.chave);
-    const com3d = itens.filter((f) => f.modelo3d.nivel).length, comLoja = itens.filter((f) => f.compra.length).length;
-    const linhas = itens.map((f) => {
-      const it = itemLimpo(f), alvoLinha = destaque !== undefined && it.toLowerCase() === destaque.toLowerCase();
-      return `<tr id="item-${esc(f.id)}"${alvoLinha ? ' class="linha-destaque"' : ''}><td>${esc(it) || '<small>—</small>'}</td><td>${codigos(f)}</td>`
-        + `<td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${f.catalogo?.quantidade ?? ''}</td><td>${selo(f)}</td><td>${observacoes(f)}</td></tr>`;
+    const linhasP = linhasDaPrancha();
+    const fs = linhasP.map((l) => l.f).filter((f): f is Ficha => !!f);
+    const com3d = fs.filter((f) => f.modelo3d.nivel).length, comLoja = fs.filter((f) => f.compra.length).length;
+    const linhas = linhasP.map(({ f, it, qtd, desc, obs }, k) => {
+      const alvoLinha = destaque !== undefined && it.toLowerCase() === decodeURIComponent(destaque).toLowerCase();
+      const nome = f ? `<a href="#CAT/${f.id}">${esc(f.nome)}</a>` : '<small>sem ficha</small>';
+      return `<tr id="item-${k}"${alvoLinha ? ' class="linha-destaque"' : ''}><td>${esc(it) || '<small>—</small>'}</td><td>${f ? codigos(f) : ''}</td>`
+        + `<td>${nome}${desc ? `<br><small class="desc-en">${esc(desc)}${obs ? ` · ${esc(obs)}` : ''}</small>` : ''}</td><td>${qtd}</td><td>${f ? selo(f) : ''}</td><td>${f ? observacoes(f) : ''}</td></tr>`;
     }).join('');
     miolo.innerHTML = `<h3>${esc(rotuloPrancha(atual))} <small>· ${esc(atual.titulo)}</small></h3>`
       + `<div class="prancha-duas"><figure class="figura-prancha"><a href="${BASE}${atual.imagem}" target="_blank" rel="noopener"><img src="${BASE}${atual.imagem}" alt="Prancha ${esc(atual.chave)}: ${esc(atual.titulo)}" loading="lazy"></a>`
-      + `<figcaption>Prancha ${esc(atual.chave)} do catálogo de peças da Bajaj. Clique para ampliar.</figcaption></figure>`
-      + `<div class="tabela-prancha"><p class="peq">${itens.length} itens · ${com3d} com 3D · ${comLoja} com loja</p>`
+      + `<figcaption>Prancha ${esc(atual.chave)} do catálogo de peças da Bajaj (${esc(dadosCat.rotulo)}). Clique para ampliar.</figcaption></figure>`
+      + `<div class="tabela-prancha"><p class="peq">${linhasP.length} itens · ${com3d} com 3D · ${comLoja} com loja</p>`
       + `<table class="catalogo"><thead><tr><th>Ref</th><th>Código</th><th>Peça</th><th>Qtd</th><th>3D</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`
-      + (itens.length ? '' : '<p class="peq">Nenhuma ficha nesta prancha ainda.</p>') + '</div></div>'
+      + (linhasP.length ? '' : '<p class="peq">Nenhuma ficha nesta prancha ainda.</p>') + '</div></div>'
       + `<p class="peq">${pranchaAnterior()} · ${pranchaSeguinte()}</p>`;
     miolo.querySelector('.linha-destaque')?.scrollIntoView({ block: 'center' });
   }
   const idx = pranchas.findIndex((p) => p.chave === atual.chave);
-  const pranchaAnterior = () => idx > 0 ? `<a href="#CAT/prancha-${pranchas[idx - 1].chave}">← ${esc(rotuloPrancha(pranchas[idx - 1]))}</a>` : '';
-  const pranchaSeguinte = () => idx < pranchas.length - 1 ? `<a href="#CAT/prancha-${pranchas[idx + 1].chave}">${esc(rotuloPrancha(pranchas[idx + 1]))} →</a>` : '';
+  const pranchaAnterior = () => idx > 0 ? `<a href="${rota(pranchas[idx - 1].chave)}">← ${esc(rotuloPrancha(pranchas[idx - 1]))}</a>` : '';
+  const pranchaSeguinte = () => idx < pranchas.length - 1 ? `<a href="${rota(pranchas[idx + 1].chave)}">${esc(rotuloPrancha(pranchas[idx + 1]))} →</a>` : '';
+
+  // Descrição em inglês da UG2 por ficha, para a busca achar "bolt" além de "parafuso"
+  const descEn = new Map<string, string>();
+  for (const p of ug2) for (const it of p.itens) { const f = fichaDoItemUg2(p.numero, it); if (f) descEn.set(f.id, `${descEn.get(f.id) ?? ''} ${it.descricao}`); }
 
   function resultadosBusca(q: string) {
-    const achados = catalogo.filter((f) => [f.nome, f.id, ...f.codigos.map((c) => c.codigo)].join(' ').toLowerCase().includes(q)).slice(0, 80);
-    miolo.innerHTML = `<h3>Busca: “${esc(q)}”</h3><p class="peq">${achados.length === 80 ? 'Primeiros 80 resultados. ' : `${achados.length} resultado(s). `}Clique para ir à prancha, com a linha em destaque.</p>`
-      + (achados.length ? `<table class="catalogo"><thead><tr><th>Prancha</th><th>Ref</th><th>Código</th><th>Peça</th><th>Sistema</th></tr></thead><tbody>${achados.map((f) => {
+    const achados = catalogo.filter((f) => [f.nome, f.id, descEn.get(f.id) ?? '', ...f.codigos.map((c) => c.codigo)].join(' ').toLowerCase().includes(q)).slice(0, 80);
+    miolo.innerHTML = `<h3>Busca: “${esc(q)}”</h3><p class="peq">${achados.length === 80 ? 'Primeiros 80 resultados. ' : `${achados.length} resultado(s). `}Clique na prancha para ir à figura, com a linha em destaque.</p>`
+      + (achados.length ? `<table class="catalogo"><thead><tr><th>UG2</th><th>Carburada</th><th>Código</th><th>Peça</th><th>Sistema</th></tr></thead><tbody>${achados.map((f) => {
+        const u = f.catalogoUg2 ? `<a href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">${esc(f.catalogoUg2.prancha)}/${esc(f.catalogoUg2.item)}</a>` : '<small>—</small>';
         const ch = chaveDaFicha(f);
-        const p = ch ? `<a href="#CAT/prancha-${ch}/${encodeURIComponent(itemLimpo(f))}">${esc(ch)}</a>` : '<small>—</small>';
-        return `<tr><td>${p}</td><td>${esc(itemLimpo(f))}</td><td>${codigos(f)}</td><td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${esc(nomeSistema(f.sistema))}</td></tr>`;
+        const c = ch ? `<a href="#CAT/prancha-${ch}/${encodeURIComponent(itemLimpo(f))}">${esc(ch)}/${esc(itemLimpo(f))}</a>` : '<small>—</small>';
+        return `<tr><td>${u}</td><td>${c}</td><td>${codigos(f)}</td><td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${esc(nomeSistema(f.sistema))}</td></tr>`;
       }).join('')}</tbody></table>` : '');
   }
   entrada.addEventListener('input', () => { const q = entrada.value.trim().toLowerCase(); if (q.length >= 2) resultadosBusca(q); else prancha(); });

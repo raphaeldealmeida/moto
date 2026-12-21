@@ -21,7 +21,7 @@ describe('lote 8 (roda dianteira, freio traseiro, farol e carenagem)', () => {
   });
   it('as fichas do disco e da carenagem avisam a variante', () => {
     expect(catalogo.find((f) => f.id === 'freio.d.disco')!.pendencias.some((p) => p.startsWith('variante:'))).toBe(true);
-    for (const f of lote.filter((x) => x.catalogo!.prancha === 51 && x.id !== 'eletrica.farol')) expect(f.pendencias.some((p) => p.startsWith('variante:')), f.id).toBe(true);
+    for (const f of lote.filter((x) => x.catalogo!.prancha === 51 && x.id !== 'eletrica.farol')) expect(f.pendencias.some((p) => (p.startsWith('variante:') || p.startsWith('vale para a UG2'))), f.id).toBe(true);
   });
   it('peça principal tem 3D ou pendência de 3D, e loja ou pendência de loja', () => {
     const principais = lote.filter((f) => f.principal);

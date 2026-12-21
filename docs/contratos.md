@@ -67,8 +67,9 @@ Uma ficha por peça, um arquivo por sistema, para que lotes em paralelo mexam em
 |---|---|
 | `id` | único em todo o catálogo; as peças do grafo usam o mesmo id do grafo, e todas as do grafo têm ficha |
 | `sistema` | um sistema do grafo (`dados/grafo.json`) |
-| `codigos[]` | código Bajaj de 8 letras ou dígitos, sem espaço (ex.: JL402425, 39215811, LAE00017), variante, status (`confirmado` ou `a confirmar`) e fonte (documento e local) |
-| `catalogo` | prancha, item e quantidade no catálogo de peças da Bajaj (pode ser `null`) |
+| `codigos[]` | código Bajaj de 8 letras ou dígitos, sem espaço (ex.: JL402425, 39215811, LAE00017; exceção: código de terceiro com um hífen, como a bateria BAT-MTX9A), variante, status (`confirmado` ou `a confirmar`) e fonte (documento e local) |
+| `catalogo` | prancha, item e quantidade no catálogo local da Bajaj, o da **carburada** BS IV (pode ser `null`) |
+| `catalogoUg2` | opcional: `{prancha, item, quantidade}` (textos e número) no catálogo da **UG2 FI ABS** de 27/03/2026. Numeração própria: nunca misturar com `catalogo`. A ficha guarda o primeiro item da UG2 que usa o código; o mesmo código pode aparecer em outros itens (a página liga cada item à ficha pelo código). Fichas criadas pela P30 têm id `u<prancha>.<item>` (sufixo a, b… quando o mesmo item tem várias cores/versões), nome traduzido automaticamente e a pendência `traduzir: revisar` |
 | `modelo3d.nivel` | `L0` casca de terceiros, `L1` paramétrico (fatos), `A` aproximado (artístico), `M` medido, ou `null` |
 | `fotos[]` | arquivo em `lab/public/catalogo/fotos/`, tipo (`catalogo`, `anuncio`, `manual`), data, sha256; de anúncio: URL, loja e vendedor; de documento: documento e local |
 | `compra[]` | URL https, loja, país, título, data e se a página foi aberta e conferida (`verificado`) |
@@ -78,13 +79,14 @@ Fotos de anúncio são baixadas e versionadas com a proveniência (decisão do d
 
 ## Catálogo por prancha (dados/pranchas.json)
 
-Segunda forma de ler o catálogo de peças (a primeira é a lista por sistema, em `#CAT/lista`), no estilo do catálogo da Bajaj e do da BikeAparts: barra de pranchas à esquerda, a figura e a tabela de itens ao lado, busca no catálogo todo e a faixa de fatos (moto, catálogo, documento). Rotas: `#CAT` (primeira prancha), `#CAT/prancha-28`, `#CAT/prancha-40A/27` (a linha do item 27 em destaque) e `#CAT/<id>` (ficha).
+Segunda forma de ler o catálogo de peças (a primeira é a lista por sistema, em `#CAT/lista`), no estilo do catálogo da Bajaj e do da BikeAparts: seletor de catálogo, barra de pranchas à esquerda, a figura e a tabela de itens ao lado, busca nos dois catálogos e a faixa de fatos. Desde a P30 há **dois catálogos**; o padrão é o da UG2 (a geração da moto do dono). Rotas: `#CAT` e `#CAT/ug2` (UG2, primeira prancha), `#CAT/ug2/prancha-37/7` (a linha do item 7 em destaque), `#CAT/carburada`, `#CAT/prancha-28` e `#CAT/prancha-40A/27` (carburada) e `#CAT/<id>` (ficha).
 
 | Campo de `dados/pranchas.json` | Regra |
 |---|---|
-| `catalogo`, `documento` | versão da moto a que a numeração pertence (hoje o catálogo local, Pulsar 200 NS/AS BS IV, carburada) |
-| `pranchas[].chave` | número da prancha como texto; "40A" e "56A" são pranchas próprias |
+| `padrao` | `ug2` |
+| `catalogos.ug2`, `catalogos.carburada` | cada um com `rotulo` (texto do seletor), `catalogo`, `documento`, `nota` e `pranchas[]` |
+| `pranchas[].chave` | número da prancha como texto; na carburada "40A" e "56A" são pranchas próprias |
 | `pranchas[].titulo`, `titulo_pt` | título do catálogo (inglês) e em português |
-| `pranchas[].imagem` | arquivo em `lab/public/catalogo/fotos/` (a imagem extraída do PDF) |
+| `pranchas[].imagem` | arquivo em `lab/public/catalogo/fotos/` (`ug2-NN.jpg` na UG2, 1400 × 990, a página do PDF; cópia em `manuais/img/ug2/`) |
 
-Os itens vêm das fichas: `catalogo.prancha` e `catalogo.item` (o item de 40 A e 56 A leva o sufixo "(prancha 40 A)"; a página o tira). Teste: `lab/test/pranchas.test.ts` (imagem existe, toda ficha com prancha e item cai numa prancha definida, nenhuma prancha vazia). Os catálogos Euro III/IV em `manuais/` têm outra numeração: seus códigos entram nas fichas como variante, não como outro conjunto de pranchas.
+Itens da **carburada** vêm das fichas (`catalogo.prancha` e `catalogo.item`; o sufixo "(prancha 40 A)" a página tira). Itens da **UG2** vêm de `dados/catalogo-ug2.json` (gerado por `ref/catalogo/ug2.py extrair`, que lê o PDF página a página pelas colunas do cabeçalho: descrição e observação em várias linhas, códigos que não têm 8 caracteres e linhas sem linha em branco entre elas; 55 pranchas, 969 itens) e cada item é ligado a uma ficha pelo código (`fichaDoItemUg2`). `python3 ref/catalogo/ug2.py base` (idempotente) monta o `pranchas.json`, grava `catalogoUg2` nas fichas, cria as fichas dos itens sem ficha e troca a pendência `variante:` por "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)" quando o código do catálogo local consta igual na UG2. O `catalogo-ug2.json` só é carregado na página do catálogo. Testes: `lab/test/pranchas.test.ts` (imagem existe nos dois catálogos, cada item da UG2 cai numa ficha com o código, fichas novas passam em `problemasDoCatalogo`). Os catálogos Euro III/IV em `manuais/` têm outra numeração: seus códigos entram nas fichas como variante.

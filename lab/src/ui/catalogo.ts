@@ -23,8 +23,8 @@ const codigos = (f: Ficha) => [...new Set(f.codigos.map((c) => c.codigo))].map((
 }).join(' ') || '<small>sem código ainda</small>';
 
 export function montarCatalogo(alvo: HTMLElement, id?: string) {
-  // #CAT e #CAT/prancha-N[/item]: catálogo por prancha (como o da Bajaj); #CAT/lista: lista por sistema; #CAT/<id da peça>: ficha.
-  if (!id || id.startsWith('prancha-')) { void import('./prancha').then((m) => m.montarPranchas(alvo, id)); return; }
+  // #CAT e #CAT/ug2/prancha-N[/item]: catálogo por prancha da UG2 (padrão); #CAT/prancha-N[/item] e #CAT/carburada: a carburada (referência); #CAT/lista: lista por sistema; #CAT/<id da peça>: ficha.
+  if (!id || /^((ug2|carburada)(\/|$)|prancha-)/.test(id)) { void import('./prancha').then((m) => m.montarPranchas(alvo, id)); return; }
   if (id !== 'lista') { montarFicha(alvo, id); return; }
   alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Ver por prancha (como o catálogo da Bajaj)</a>'));
   alvo.append(h('h2', {}, 'Catálogo de peças'));
@@ -130,8 +130,9 @@ function montarFicha(alvo: HTMLElement, id: string) {
     + `<h2>${esc(f.nome)}</h2><p class="funcao">${esc(f.funcao)}</p>`
     + (chave.length ? `<div class="chaves">${chave.map((k) => `<div><b>${esc(k.valor)}</b><small>${esc(k.rotulo)}</small></div>`).join('')}</div>` : '')
     + `<div class="cod-principal">${principal ? `<code>${esc(principal.codigo)}</code> <span class="pilula ${principal.status === 'confirmado' ? 'ok' : 'conferir'}">${principal.status}</span>` : '<small>sem código ainda</small>'}`
-    + `${f.catalogo?.prancha ? `<small>Prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
-    + `<div class="acoes">${geo ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha</a>` : ''}</div>`;
+    + `${f.catalogoUg2 ? `<small>UG2: prancha ${esc(f.catalogoUg2.prancha)}, item ${esc(f.catalogoUg2.item)} · ${f.catalogoUg2.quantidade} unid.</small>` : ''}`
+    + `${f.catalogo?.prancha ? `<small>Carburada: prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
+    + `<div class="acoes">${geo ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
   hero.append(visual, id2);
   alvo.append(hero);
 
@@ -143,7 +144,8 @@ function montarFicha(alvo: HTMLElement, id: string) {
     : '<p class="peq">Sem código ainda.</p>'));
 
   const onde: string[] = [];
-  if (chavePr) onde.push(`<a class="chip" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Prancha ${chavePr}, com a figura</a>`);
+  if (f.catalogoUg2) onde.push(`<a class="chip" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Prancha ${f.catalogoUg2.prancha} da UG2, com a figura</a>`);
+  if (chavePr) onde.push(`<a class="chip" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Prancha ${chavePr} da carburada, com a figura</a>`);
   if (geo) onde.push(`<a class="chip" href="#MOTO/${f.id}">Na moto inteira, destacada</a>`);
   if (geo?.pagina) onde.push(`<a class="chip" href="#${geo.pagina}">Página do sistema e desmontagem</a>`);
   if (!geo) onde.push('<a class="chip" href="#MOTO">Moto inteira</a>');

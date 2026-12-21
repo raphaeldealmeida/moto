@@ -20,7 +20,7 @@ describe('lote 12 (tanque, tampas, banco e lanternas)', () => {
     expect(cod('p54.1')).toContain('JL401002');
   });
   it('as fichas do tanque avisam que ele é o da carburada', () => {
-    for (const f of lote.filter((x) => x.catalogo!.prancha === 42)) expect(f.pendencias.some((p) => p.startsWith('variante:')), f.id).toBe(true);
+    for (const f of lote.filter((x) => x.catalogo!.prancha === 42)) expect(f.pendencias.some((p) => (p.startsWith('variante:') || p.startsWith('vale para a UG2'))), f.id).toBe(true);
   });
   it('peça principal tem 3D ou pendência de 3D, e loja ou pendência de loja', () => {
     const principais = lote.filter((f) => f.principal);

@@ -128,7 +128,12 @@
    "pendencias": [
     "cotas sem fonte (P26: anúncio do módulo JL171856 com medidas)",
     "confirmar se a bomba entra pelo fundo do tanque (a remoção do tanque solta os conectores por baixo) e o código numa fonte da Bajaj"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "41",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.tela_bomba",
@@ -307,7 +312,12 @@
    "pendencias": [
     "código e cotas do injetor (busca em anúncio sem resultado em 20/12/2026; P26)",
     "vazão estática do injetor: sem ela, a página não converte o combustível por ciclo em tempo de abertura"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.corpo_borboleta",
@@ -417,7 +427,12 @@
    "trocaObrigatoria": false,
    "pendencias": [
     "diâmetro do furo e código do corpo de borboleta da FI (P26)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.borboleta",
@@ -526,7 +541,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "o código é do TPS do carburador; a FI tem outro"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.tmap",
@@ -567,7 +587,12 @@
    "trocaObrigatoria": false,
    "pendencias": [
     "código do TMAP"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.motor_passo",
@@ -617,7 +642,12 @@
    "trocaObrigatoria": false,
    "pendencias": [
     "código do motor de passo"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "5",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.coletor",
@@ -750,7 +780,12 @@
    "pendencias": [
     "cotas e código da caixa da FI (o catálogo local é da carburada)",
     "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.ecu",
@@ -830,7 +865,12 @@
    "trocaObrigatoria": false,
    "pendencias": [
     "código da ECU (Bosch ou Varroc) da versão BR"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "13",
+    "quantidade": 1
+   }
   },
   {
    "id": "injecao.cabo_acelerador",
@@ -2818,7 +2858,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "20",
+    "item": "8",
+    "quantidade": 2
+   }
   },
   {
    "id": "p21.2",
@@ -3545,7 +3590,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": false
   },
@@ -4320,6 +4365,1056 @@
     "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
    ],
    "principal": false
+  },
+  {
+   "id": "u18.3",
+   "nome": "Tampa injetor-conector rápido",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL611001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 3: CAP INJECTOR-CONNECTOR QUICK"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAP INJECTOR-CONNECTOR QUICK)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u18.4",
+   "nome": "Fixação parafuso",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581424",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 4: FIXING SCREW"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "4",
+    "quantidade": 5
+   }
+  },
+  {
+   "id": "u18.7",
+   "nome": "Fixação parafuso",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581437",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 7: FIXING SCREW"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "7",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u18.9",
+   "nome": "Plugue - banco trava cabo",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS161156",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 9: PLUG - SEAT LOCK CABLE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLUG - SEAT LOCK CABLE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u18.10",
+   "nome": "Presilha injetor presilha",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG611006",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 10: CLIP INJECTOR CLIP"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLIP INJECTOR CLIP)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u18.11",
+   "nome": "Suporte borboleta cabo",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581419",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 11: BRACKET THROTTLE CABLE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET THROTTLE CABLE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u18.12",
+   "nome": "Fixação parafuso_M4X13",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581423",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 12: FIXING SCREW_M4X13"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW_M4X13)"
+   ],
+   "catalogoUg2": {
+    "prancha": "18",
+    "item": "12",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u19.2",
+   "nome": "Parafuso abaulado",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUA0630",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 2: SCREW TRUSS"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "2",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u19.3",
+   "nome": "Filtro elemento",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT581062",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 3: FILTER ELEMENT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FILTER ELEMENT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u19.4",
+   "nome": "Retentor superior tampa",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT581028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 4: SEAL TOP COVER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAL TOP COVER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "4",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u19.5",
+   "nome": "Respiro tubo conjunto",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT581048",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 5: BREATHER TUBE ASSEMBLY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BREATHER TUBE ASSEMBLY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u19.6",
+   "nome": "Respiro tubo",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT581049",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 6: BREATHER TUBE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BREATHER TUBE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u19.7",
+   "nome": "Abraçadeira",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY581028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 7: CLAMP"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "7",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u19.8",
+   "nome": "Abraçadeira de ligação tubo",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU581006",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 8: CLAMP CONNECTING TUBE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP CONNECTING TUBE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "8",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u19.9",
+   "nome": "Tubo dreno (H101)",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "GL581026",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 9: TUBE DRAIN (H101)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TUBE DRAIN (H101))"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u19.10",
+   "nome": "Abraçadeira (respiro tubo)",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581056",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 10: CLAMP (BREATHER TUBE)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP (BREATHER TUBE))"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u19.11",
+   "nome": "Tubo de ligação",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581046",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 11: TUBE CONNECTING"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TUBE CONNECTING)"
+   ],
+   "catalogoUg2": {
+    "prancha": "19",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.1",
+   "nome": "Conjunto bateria caixa K10",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "52JF0327",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 1: ASSEMBLY BATTERY CASE K10"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSEMBLY BATTERY CASE K10)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.2",
+   "nome": "Luva bateria caixa-vertical ECU",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT181316",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 2: SLEEVE BATTERY CASE-VERT ECU"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SLEEVE BATTERY CASE-VERT ECU)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "2",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u50.3",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEA0622",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 3: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "3",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u50.4",
+   "nome": "Passa-fio bateria caixa-vertical ECU",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT181317",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 4: GROMMET BATTERY CASE-VERT ECU"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET BATTERY CASE-VERT ECU)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "4",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u50.5",
+   "nome": "Borracha bateria caixa -K10",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF181308",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 5: RUBBER BATTERY CASE -K10"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RUBBER BATTERY CASE -K10)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.6",
+   "nome": "Bateria 8AH VRLA seca sem ácido frasco",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "BAT-MTX9A",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 6: BATTERY 8AH VRLA DRY WITHOUT ACID BOTTLE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BATTERY 8AH VRLA DRY WITHOUT ACID BOTTLE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.7",
+   "nome": "Cinta bateria caixa",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT181022",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 7: BAND BATTERY CASE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND BATTERY CASE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "7",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.8",
+   "nome": "Cinta bateria caixa-vertical ECU",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113825",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 8: BAND BATTERY CASE-VERT ECU"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND BATTERY CASE-VERT ECU)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "8",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.9",
+   "nome": "Porca sextavado flangeado",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KCGA0606",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 9: NUT HEX FLANGED"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "9",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u50.10",
+   "nome": "Suporte ECU",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113869",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 10: BRACKET ECU"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET ECU)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.11",
+   "nome": "Amortecedor",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113872",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 11: DAMPER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.12",
+   "nome": "Amortecedor",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113871",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 12: DAMPER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "12",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u50.14",
+   "nome": "Coxim",
+   "sistema": "sis.injecao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113870",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 14: PAD"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PAD)"
+   ],
+   "catalogoUg2": {
+    "prancha": "50",
+    "item": "14",
+    "quantidade": 1
+   }
   }
  ]
 }

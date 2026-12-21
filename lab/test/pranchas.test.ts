@@ -1,19 +1,25 @@
 // Catálogo por prancha: cada prancha tem título e imagem existente; toda ficha com prancha e item cai numa prancha definida; sem prancha vazia.
 import { describe, it, expect } from 'vitest';
 import { catalogo } from '../src/catalogo';
-import { chaveDaFicha, fichasDaPrancha, itemLimpo, pranchas } from '../src/pranchas';
+import { catalogosDePranchas, chaveDaFicha, fichaDoItemUg2, fichasDaPrancha, itemLimpo, pranchas, pranchasUg2, type ItemUg2 } from '../src/pranchas';
+import { problemasDoCatalogo } from '../src/catalogo';
+import ug2Json from '../../dados/catalogo-ug2.json';
+
+const ug2 = (ug2Json as unknown as { pranchas: { numero: string; itens: ItemUg2[] }[] }).pranchas;
 
 // Arquivos existentes em lab/public/catalogo/fotos (só as chaves; o conteúdo não é carregado)
 const existentes = new Set(Object.keys(import.meta.glob('../public/catalogo/fotos/*', { query: '?url', import: 'default' })).map((k) => k.replace('../public/', '')));
 
 describe('catálogo por prancha', () => {
-  it('cada prancha tem título, chave única e imagem existente em lab/public', () => {
+  it('cada prancha (dos dois catálogos) tem título, chave única e imagem existente em lab/public', () => {
+    for (const cat of Object.values(catalogosDePranchas)) {
     const chaves = new Set<string>();
-    for (const p of pranchas) {
+    for (const p of cat.pranchas) {
       expect(p.titulo && p.titulo_pt, p.chave).toBeTruthy();
       expect(chaves.has(p.chave), `chave repetida ${p.chave}`).toBe(false);
       chaves.add(p.chave);
       expect(existentes.has(p.imagem), `${p.chave}: ${p.imagem}`).toBe(true);
+    }
     }
   });
   it('toda ficha com prancha e item cai numa prancha definida, e toda prancha tem ao menos uma ficha', () => {
@@ -35,5 +41,34 @@ describe('catálogo por prancha', () => {
     const it = fichasDaPrancha('18').map(itemLimpo).filter(Boolean);
     const nums = it.map((s) => parseInt(s, 10));
     expect(nums).toEqual([...nums].sort((a, b) => a - b));
+  });
+  it('UG2: 55 pranchas, uma por prancha do catálogo, e a imagem de cada uma existe', () => {
+    expect(pranchasUg2.length).toBe(55);
+    expect(ug2.map((p) => p.numero)).toEqual(pranchasUg2.map((p) => p.chave));
+  });
+  it('UG2: cada item do catálogo aparece numa ficha que guarda o código dele', () => {
+    let n = 0;
+    for (const p of ug2) for (const it of p.itens) {
+      n++;
+      const f = fichaDoItemUg2(p.numero, it);
+      expect(f, `prancha ${p.numero} item ${it.item} (${it.codigo}) sem ficha`).toBeTruthy();
+      expect(f!.codigos.some((c) => c.codigo === it.codigo), `${f!.id} não tem o código ${it.codigo}`).toBe(true);
+    }
+    expect(n).toBe(969);
+  });
+  it('UG2: todo item de uma ficha com catalogoUg2 existe naquela prancha, e os ids novos u<prancha>.<item> passam no contrato', () => {
+    for (const f of catalogo.filter((x) => x.catalogoUg2)) {
+      const c = f.catalogoUg2!;
+      expect(ug2.find((p) => p.numero === c.prancha)?.itens.some((i) => i.item === c.item), f.id).toBe(true);
+    }
+    const novas = catalogo.filter((f) => /^u\d+\./.test(f.id));
+    expect(novas.length).toBe(478);
+    for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('traduzir: revisar')), f.id).toBe(true);
+    expect(problemasDoCatalogo()).toEqual([]);
+  });
+  it('a numeração da carburada não se mistura com a da UG2 (catalogo e catalogoUg2 são campos separados)', () => {
+    const f = catalogo.find((x) => x.id === 'freio.t.mangueira_mestre_abs')!;
+    expect(f.catalogoUg2?.prancha).toBe('37');
+    expect(f.catalogo).toBeNull();
   });
 });

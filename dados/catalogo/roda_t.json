@@ -142,7 +142,12 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "quadro.balanca",
@@ -245,7 +250,12 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.1",
@@ -444,7 +454,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.6",
@@ -676,7 +691,12 @@
     "3D detalhado (v9): os 3 juízes da rodada 5 pedem: lingueta mais volumosa e alta (ponte em trapézio de topo plano); furos maiores (1,5 a 2×) com cratera; topo dos blocos abaulado e cantos de borracha (raio 2–3 mm); linha do molde saliente a meia altura; paredes verticais. Conferir de novo com 3 juízes às cegas e com uma foto de cima independente e sem inclinação",
     "Melhorias futuras (v9, outro modelo ou harness, fotos que faltam): ver docs/lotes/melhorias-p36.6.md"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "12",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.7",
@@ -733,7 +753,12 @@
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "9",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.8",
@@ -852,7 +877,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.10",
@@ -907,7 +937,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "10",
+    "quantidade": 6
+   }
   },
   {
    "id": "p36.11",
@@ -1054,7 +1089,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "11",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.15",
@@ -1109,7 +1149,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.17",
@@ -1210,7 +1255,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "11",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.19",
@@ -1265,7 +1315,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "12",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.20",
@@ -1320,7 +1375,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "23",
+    "quantidade": 1
+   }
   },
   {
    "id": "p36.21",
@@ -1375,7 +1435,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "22",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.1",
@@ -1508,7 +1573,12 @@
    "pendencias": [
     "3D: a geometria do monoshock depende dos olhais (P05, decidir depois); sem cota de olhal não há como fazer nível A"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.2",
@@ -1563,7 +1633,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "2",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.4",
@@ -1618,7 +1693,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "4",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.5",
@@ -1676,7 +1756,12 @@
     "3D: rolamento de agulhas do pivô, sem cota no catálogo; Ø e largura não publicados",
     "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "5",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.6",
@@ -1731,7 +1816,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "6",
+    "quantidade": 4
+   }
   },
   {
    "id": "p28.7",
@@ -1786,7 +1876,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "7",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.8",
@@ -1841,7 +1936,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.9",
@@ -1896,7 +1996,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "9",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.10",
@@ -1951,7 +2056,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "10",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.11",
@@ -2006,7 +2116,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "11",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.12",
@@ -2107,7 +2222,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "13",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.14",
@@ -2162,7 +2282,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "14",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.15",
@@ -2217,7 +2342,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.16",
@@ -2272,7 +2402,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "16",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.17",
@@ -2339,7 +2474,12 @@
     "3D: eixo do pivô sem cota publicada (comprimento e Ø); a posição do pivô já é fato da balança",
     "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "17",
+    "quantidade": 1
+   }
   },
   {
    "id": "p28.18",
@@ -2403,7 +2543,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "18",
+    "quantidade": 2
+   }
   },
   {
    "id": "p28.19",
@@ -2500,6 +2645,286 @@
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
+  },
+  {
+   "id": "u26.12",
+   "nome": "Parafuso autoatarraxante sextavado chato CROS-reto3.5XL13",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 26, Balança e amortecedor traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBRB3513",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 12: SCREW TAPPING PAN CROS-ST3.5XL13"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TAPPING PAN CROS-ST3.5XL13)"
+   ],
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "12",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u26.19",
+   "nome": "Porca",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 26, Balança e amortecedor traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG171017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 19: NUT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "26",
+    "item": "19",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u34.5",
+   "nome": "Porca U flange-M8X1.25XHT8.5XBRT",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCL00004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 5: NUT U FLANGE-M8X1.25XHT8.5XBRT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT U FLANGE-M8X1.25XHT8.5XBRT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "5",
+    "quantidade": 6
+   }
+  },
+  {
+   "id": "u34.8",
+   "nome": "Rolamento esfera comum folga",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KPAC6005",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 8: BEARING BALL ORDINARY CLEARANCE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING BALL ORDINARY CLEARANCE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "8",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u34.16",
+   "nome": "Rolamento-esfera-C3 folga",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KPBC6302",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 16: BEARING-BALL-C3 CLEARANCE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING-BALL-C3 CLEARANCE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "16",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u34.19",
+   "nome": "Parafuso -soquete cabeçote:- PRE-revestido (M6 X 20)",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH151040",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 19: BOLT -SOCKET HEAD:- PRE-COATED (M6 X 20)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT -SOCKET HEAD:- PRE-COATED (M6 X 20))"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "19",
+    "quantidade": 6
+   }
+  },
+  {
+   "id": "u34.21",
+   "nome": "Parafuso sextavado chato cruzada-M6X1XL12XPRECOAT",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG131220",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 21: SCREW PAN CROSS-M6X1XL12XPRECOAT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW PAN CROSS-M6X1XL12XPRECOAT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "21",
+    "quantidade": 3
+   }
+  },
+  {
+   "id": "u34.25",
+   "nome": "Kit corrente pinhão",
+   "sistema": "sis.roda_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0196",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 25: KIT CHAIN SPROCKET"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT CHAIN SPROCKET)"
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "25",
+    "quantidade": 1
+   }
   }
  ]
 }

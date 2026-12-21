@@ -20,7 +20,7 @@ describe('lote 9 (freio dianteiro e EVAP)', () => {
     expect(cod('p34.9')).toContain('DJ201109');
   });
   it('as fichas dos freios avisam a variante (sem ABS, disco de 260 mm)', () => {
-    for (const f of lote.filter((x) => [34, 35].includes(x.catalogo!.prancha ?? 0))) expect(f.pendencias.some((p) => p.startsWith('variante:')), f.id).toBe(true);
+    for (const f of lote.filter((x) => [34, 35].includes(x.catalogo!.prancha ?? 0))) expect(f.pendencias.some((p) => (p.startsWith('variante:') || p.startsWith('vale para a UG2'))), f.id).toBe(true);
   });
   it('peça principal tem 3D ou pendência de 3D, e loja ou pendência de loja', () => {
     const principais = lote.filter((f) => f.principal);

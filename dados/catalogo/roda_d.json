@@ -74,7 +74,12 @@
    "pendencias": [
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "30",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "roda.d.eixo",
@@ -149,7 +154,12 @@
    "pendencias": [
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "p33.2",
@@ -204,7 +214,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "5",
+    "quantidade": 1
+   }
   },
   {
    "id": "p33.3",
@@ -308,7 +323,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p33.6",
@@ -363,7 +383,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "9",
+    "quantidade": 6
+   }
   },
   {
    "id": "p33.7",
@@ -872,9 +897,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "30",
+    "item": "2",
+    "quantidade": 2
+   }
   },
   {
    "id": "p32.3",
@@ -925,6 +955,181 @@
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
+  },
+  {
+   "id": "u30.4",
+   "nome": "K17 traseiro roda JR131246 fosco ardósia cinza",
+   "sistema": "sis.roda_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 30, Pneu, câmara e aro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "56JR9B1Y",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 30 (Tube / Tyre / Rim) do catálogo UG2, item 4: K17 REAR WHEEL JR131246 MATT SLATE GREY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K17 REAR WHEEL JR131246 MATT SLATE GREY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "30",
+    "item": "4",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u31.2",
+   "nome": "Espaçador conjunto roda dianteiro",
+   "sistema": "sis.roda_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 2: COLLAR ASSEMBLY WHEEL FRONT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR ASSEMBLY WHEEL FRONT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "2",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u31.3",
+   "nome": "Rolamento-esfera-C3 folga",
+   "sistema": "sis.roda_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KPBC6202",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 3: BEARING-BALL-C3 CLEARANCE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING-BALL-C3 CLEARANCE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "3",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u31.10",
+   "nome": "Espaçador",
+   "sistema": "sis.roda_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131011",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 10: COLLAR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u31.15",
+   "nome": "Abraçadeira W ABS mangueira-sensor de velocidade",
+   "sistema": "sis.roda_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131878",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 15: CLAMP W ABS HOSE-SPEED SENSOR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP W ABS HOSE-SPEED SENSOR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "15",
+    "quantidade": 1
+   }
   }
  ]
 }

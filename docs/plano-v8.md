@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 198 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 199 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -575,7 +575,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 ### Próximas tarefas (ordem sugerida em 20/12/2026)
 
-**Nova (21/12/2026): P30**, o catálogo da UG2 como base do catálogo por prancha. Roteiro pronto em `docs/pendencias.md`; é uma sessão própria (página e dados, sem mexer nos modelos), de esforço médio.
+**P30 feita (21/12/2026)**, o catálogo da UG2 como base do catálogo por prancha. Resta revisar as 478 traduções automáticas (pendência `traduzir: revisar` nas fichas `u*`).
 
 Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito). Critério: primeiro o que já tem dado na mão ou destrava outras; depois a rodada de anúncios, que alimenta várias de uma vez; por último o que é longo ou depende de dado raro. Para começar uma sessão, diga ao agente o código ("faça a P05" ou `/pendencia P05`). Ao terminar uma, risque-a aqui e atualize a ordem.
 
@@ -637,7 +637,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P26 · Injeção: o furo da borboleta (suposto igual aos 33 mm do carburador), a flange da bomba e as posições da bomba e da caixa do filtro são suposições; só a bomba tem código (JL171856, de anúncio, sem medidas). Faltam o código e a vazão do injetor (para converter a gasolina por ciclo em tempo de abertura), os códigos da FI das outras peças e confirmar se a bomba entra pelo fundo do tanque e se há filtro na linha. Pressão e vazão da bomba discordam entre o manual de 2014 e a nota de 2023.
 - [ ] P27 · Arrefecimento: achar a dissipação do radiador (anúncio ou ficha de reposição, kW por diferença de temperatura e vazão de ar, ou a vazão da ventoinha). Hoje a troca suposta da ventoinha decide a E017 parada e a P11.2 em velocidade e as puxa para lados opostos. Conferir também a página do Heywood usada no calor ao líquido.
 - [ ] P28 · Motor: massas do pistão e da biela (anúncio com balança ou catálogo) e a pressão de pico por um diagrama p × V no modelo do ciclo; hoje as três são suposições na P11.1.
-- [ ] P30 · Catálogo por prancha: trocar a base pelo catálogo da Bajaj da UG2 FI ABS (27/03/2026, a geração da BR: injeção, ABS de dois canais, garfo invertido). Hoje `#CAT` usa a numeração e as figuras do catálogo da carburada, e a UG2 só entra como códigos "confirmado" nas fichas. Falta: conferir o extrator (967 itens), extrair as 55 figuras, `dados/pranchas.json` com dois catálogos, campo `catalogoUg2` nas fichas, fichas novas para os itens sem ficha, seletor de catálogo na página. Roteiro em `docs/pendencias.md`.
+- [x] P30 · feito (21/12/2026): `#CAT` abre o catálogo da UG2 FI ABS (55 pranchas, 969 itens, figuras `ug2-NN.jpg`), com seletor para a carburada; campo `catalogoUg2` nas fichas e 478 fichas novas (`u<prancha>.<item>`, nomes traduzidos por glossário, todos com `traduzir: revisar`). Falta: revisar as traduções.
 
 ## Fontes
 

@@ -113,7 +113,7 @@ let eraFicha = false;
 function abrir() {
   const { id, arg } = rota();
   // Ao entrar na ficha de uma peça o menu começa recolhido (sem reabrir a cada troca de ficha para ficha).
-  const ehFicha = id === 'CAT' && !!arg && arg !== 'lista' && !arg.startsWith('prancha-');
+  const ehFicha = id === 'CAT' && !!arg && arg !== 'lista' && !/^((ug2|carburada)(\/|$)|prancha-)/.test(arg);
   if (ehFicha && !eraFicha) menuAberto = false;
   eraFicha = ehFicha;
   const montar = MONTAR[id] ?? MONTAR.E001;

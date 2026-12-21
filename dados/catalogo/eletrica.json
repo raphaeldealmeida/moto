@@ -228,7 +228,12 @@
     "conferir o código no catálogo de peças da Bajaj da versão FI (o catálogo local é da carburada)",
     "variante: painel da carburada (velocímetro, códigos JL4024xx); a BR tem painel LCD com Bluetooth (JL402425, ficha original)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "eletrica.estator",
@@ -541,7 +546,12 @@
     "cotas sem fonte (P15: anúncio do DT402004 com medidas)",
     "posição exata sob o banco",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "eletrica.bateria",
@@ -726,7 +736,12 @@
    "pendencias": [
     "código do fusível de 30 A da FI",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "13",
+    "quantidade": 1
+   }
   },
   {
    "id": "eletrica.cabo_carga",
@@ -900,7 +915,12 @@
    "pendencias": [
     "cotas e posição sem fonte (P15)",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "eletrica.chicote",
@@ -1098,7 +1118,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "p17.3",
@@ -1153,7 +1178,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p17.4",
@@ -1355,7 +1385,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p17.8",
@@ -1419,7 +1454,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "p17.9",
@@ -1566,7 +1606,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "14",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.3",
@@ -1621,7 +1666,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "17",
+    "quantidade": 2
+   }
   },
   {
    "id": "p23.4",
@@ -1676,7 +1726,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.5",
@@ -1731,7 +1786,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.6",
@@ -1786,7 +1846,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.7",
@@ -1841,7 +1906,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.8",
@@ -1945,7 +2015,12 @@
     "3D: roda livre da partida, sem cota publicada (Ø e largura); só o rotor tem L1",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "10",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.11",
@@ -2046,7 +2121,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "8",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p23.13",
@@ -2285,7 +2365,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "3",
+    "quantidade": 3
+   }
   },
   {
    "id": "p23.18",
@@ -2389,7 +2474,12 @@
     "3D: vela de ignição, peça comercial padrão (RG6HC): modelar com a rosca e o hexágono da especificação, sem cota no catálogo",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "17",
+    "quantidade": 2
+   }
   },
   {
    "id": "p24.2",
@@ -2456,7 +2546,12 @@
     "3D: idem a vela principal",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "10",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.3",
@@ -2569,7 +2664,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "12",
+    "quantidade": 3
+   }
   },
   {
    "id": "p24.5",
@@ -2624,7 +2724,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "13",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.6",
@@ -2679,7 +2784,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "14",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.7",
@@ -2832,7 +2942,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "9",
+    "quantidade": 2
+   }
   },
   {
    "id": "p24.10",
@@ -2887,7 +3002,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.11",
@@ -2942,7 +3062,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "16",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.12",
@@ -2997,7 +3122,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "p24.13",
@@ -3199,7 +3329,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "2",
+    "quantidade": 9
+   }
   },
   {
    "id": "p56.3",
@@ -3254,7 +3389,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p56.4",
@@ -3401,7 +3541,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "9",
+    "quantidade": 1
+   }
   },
   {
    "id": "p56.9",
@@ -3870,7 +4015,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "16",
+    "quantidade": 1
+   }
   },
   {
    "id": "p56a.20",
@@ -4295,9 +4445,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "p51.12",
@@ -4352,9 +4507,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "46",
+    "item": "12",
+    "quantidade": 2
+   }
   },
   {
    "id": "p51.13",
@@ -4409,7 +4569,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": false
   },
@@ -4466,9 +4626,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça do farol e da carenagem da NS200 carburada; a Dominar BR 2026 tem farol e carenagem diferentes (conferir)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "46",
+    "item": "16",
+    "quantidade": 1
+   }
   },
   {
    "id": "p51.17",
@@ -4734,7 +4899,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "18",
+    "quantidade": 1
+   }
   },
   {
    "id": "p39.18",
@@ -4792,7 +4962,12 @@
     "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "19",
+    "quantidade": 1
+   }
   },
   {
    "id": "p39.19",
@@ -4954,7 +5129,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "2",
+    "quantidade": 3
+   }
   },
   {
    "id": "p47.3",
@@ -5018,7 +5198,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "4",
+    "quantidade": 3
+   }
   },
   {
    "id": "p47.4",
@@ -5073,7 +5258,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p47.5",
@@ -5192,7 +5382,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "5",
+    "quantidade": 4
+   }
   },
   {
    "id": "p47.7",
@@ -5247,7 +5442,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "3",
+    "quantidade": 3
+   }
   },
   {
    "id": "p47.8",
@@ -5357,11 +5557,16 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)",
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "41",
+    "item": "10",
+    "quantidade": 1
+   }
   },
   {
    "id": "p42.6a",
@@ -5416,9 +5621,14 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "41",
+    "item": "20",
+    "quantidade": 1
+   }
   },
   {
    "id": "p42.7",
@@ -5766,7 +5976,12 @@
     "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p54.2",
@@ -6322,6 +6537,1764 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "u16.1",
+   "nome": "Conjunto magneto tampa acetinado preto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0230",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 16 (Cover Magneto) do catálogo UG2, item 1: ASSLY MAG COVER SATIN BLACK"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSLY MAG COVER SATIN BLACK)"
+   ],
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u16.5",
+   "nome": "Junta tampa magneto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541211",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 16 (Cover Magneto) do catálogo UG2, item 5: GASKET COVER MAGNETO"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GASKET COVER MAGNETO)"
+   ],
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u16.9",
+   "nome": "Etiqueta engrenagem troca 6 velocidade",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF233036",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 16 (Cover Magneto) do catálogo UG2, item 9: LABEL GEAR SHIFT 6 SPEED"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LABEL GEAR SHIFT 6 SPEED)"
+   ],
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u16.10",
+   "nome": "Adesivo tampa magneto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF233310",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 16 (Cover Magneto) do catálogo UG2, item 10: DECAL COVER MAGNETO"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL COVER MAGNETO)"
+   ],
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u16.11",
+   "nome": "Gicleur óleo estator",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT541210",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 16 (Cover Magneto) do catálogo UG2, item 11: JET OIL STATOR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: JET OIL STATOR)",
+    "observação do catálogo UG2: N.I."
+   ],
+   "catalogoUg2": {
+    "prancha": "16",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u21.8",
+   "nome": "Arruela lisa-diâmetro interno 10.3XOD29XT3.2XBR",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDB00010",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 8: WASHER PLAIN-ID 10.3XOD29XT3.2XBR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN-ID 10.3XOD29XT3.2XBR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "8",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u21.9",
+   "nome": "Parafuso flange-M10X1.25XL50XPRECOAT",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00055",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 9: BOLT FLANGE-M10X1.25XL50XPRECOAT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE-M10X1.25XL50XPRECOAT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u21.11",
+   "nome": "Embreagem uma via conjunto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY551402",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 11: CLUTCH ONE WAY ASSLY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLUTCH ONE WAY ASSLY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u21.12",
+   "nome": "Arruela dentada-diâmetro interno 6.4XOD11XT 0.7",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDF00001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 12: WASHER TOOTHED-ID 6.4XOD11XT 0.7"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER TOOTHED-ID 6.4XOD11XT 0.7)"
+   ],
+   "catalogoUg2": {
+    "prancha": "21",
+    "item": "12",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u22.1",
+   "nome": "Rotor conjunto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU351004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 1: ROTOR ASSEMBLY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ROTOR ASSEMBLY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u22.2",
+   "nome": "Estator conjunto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351059",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 2: STATOR ASSEMBLY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STATOR ASSEMBLY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "2",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u22.4",
+   "nome": "Parafuso flangeado M5X0.8",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0508",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 4: BOLT FLANGED M5X0.8"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M5X0.8)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "4",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u22.5",
+   "nome": "Suporte chicote",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541223",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 5: BRACKET HARNESS"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HARNESS)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u22.6",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0620",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 6: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "6",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u22.7",
+   "nome": "Alta tensão bobina 1",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JE351256",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 7: HT COIL 1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HT COIL 1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "7",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u22.11",
+   "nome": "Alta tensão bobina 2",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351252",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 11: HT COIL 2"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HT COIL 2)"
+   ],
+   "catalogoUg2": {
+    "prancha": "22",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u43.1",
+   "nome": "Instrumento painel",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL402421",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 43 (Meter Assembly) do catálogo UG2, item 1: INSTRUMENT CLUSTER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INSTRUMENT CLUSTER)",
+    "observação do catálogo UG2: Old"
+   ],
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u43.6",
+   "nome": "Aba conjunto instrumento painel",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181712",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 43 (Meter Assembly) do catálogo UG2, item 6: FLAP ASSEMBLY INSTRUMENT CLUSTER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FLAP ASSEMBLY INSTRUMENT CLUSTER)",
+    "observação do catálogo UG2: Ref IB-Cir-97 (New)"
+   ],
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u43.8",
+   "nome": "Parafuso soquete M8X1.25",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACC0835",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 43 (Meter Assembly) do catálogo UG2, item 8: BOLT SOCKET M8X1.25"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M8X1.25)"
+   ],
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "8",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u43.9",
+   "nome": "Espuma",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF181349",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 43 (Meter Assembly) do catálogo UG2, item 9: FOAM"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FOAM)"
+   ],
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "9",
+    "quantidade": 6
+   }
+  },
+  {
+   "id": "u43.10",
+   "nome": "Soquete carregador",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL403403",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 43 (Meter Assembly) do catálogo UG2, item 10: SOCKET CHARGER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SOCKET CHARGER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "43",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u47.1",
+   "nome": "Pisca traseiro dir.",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY401025",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 1: INDICATOR REAR RH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR REAR RH)",
+    "observação do catálogo UG2: Ref IB-Cir-97"
+   ],
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u47.2",
+   "nome": "Pisca traseiro esq.",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY401024",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 2: INDICATOR REAR LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR REAR LH)",
+    "observação do catálogo UG2: Ref IB-Cir-97"
+   ],
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "2",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u47.5",
+   "nome": "Pisca dianteiro esq.",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JP401018",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 5: INDICATOR FRONT LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR FRONT LH)",
+    "observação do catálogo UG2: Ref IB-Cir-97"
+   ],
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u47.6",
+   "nome": "Pisca dianteiro dir.",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JP401019",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 6: INDICATOR FRONT RH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR FRONT RH)",
+    "observação do catálogo UG2: Ref IB-Cir-97"
+   ],
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u47.8",
+   "nome": "Parafuso abaulado M5",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUA0514",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 8: SCREW TRUSS M5"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS M5)"
+   ],
+   "catalogoUg2": {
+    "prancha": "47",
+    "item": "8",
+    "quantidade": 3
+   }
+  },
+  {
+   "id": "u49.1",
+   "nome": "Chicote elétrico",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL402305",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 1: HARNESS WIRING"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HARNESS WIRING)",
+    "observação do catálogo UG2: Ref IB-Cir-97"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.4",
+   "nome": "Fusível 15A (lâmina tipo)",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG402229",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 4: FUSE 15A (BLADE TYPE)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FUSE 15A (BLADE TYPE))"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "4",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u49.5",
+   "nome": "Fusível 7.5A mini",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT402226",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 5: FUSE 7.5A MINI"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FUSE 7.5A MINI)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "5",
+    "quantidade": 3
+   }
+  },
+  {
+   "id": "u49.6",
+   "nome": "Unidade diodo supressor",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK201188",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 6: UNIT TRANSIL"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: UNIT TRANSIL)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.8",
+   "nome": "Unidade terminal",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL403201",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 8: UNIT TERMINATION"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: UNIT TERMINATION)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "8",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.10",
+   "nome": "Arruela lisa",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KDBB0818",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 10: WASHER PLAIN"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "10",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.11",
+   "nome": "Parafuso flangeado M8X1.25",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADF0814",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 11: BOLT FLANGED M8X1.25"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.12",
+   "nome": "Cabo relé-motor",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "PA402207",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 12: CABLE RELAY-MOTOR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CABLE RELAY-MOTOR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "12",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.14",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADA0625",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 14: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "14",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u49.17",
+   "nome": "Cinta",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD402216",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 17: BAND"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "17",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u49.18",
+   "nome": "Cinta(comprimento 200MM)",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD402212",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 18: BAND(LENGTH 200MM)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND(LENGTH 200MM))"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "18",
+    "quantidade": 17
+   }
+  },
+  {
+   "id": "u49.19",
+   "nome": "Cinta(L 150)",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD402217",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 19: BAND(L 150)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND(L 150))"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "19",
+    "quantidade": 7
+   }
+  },
+  {
+   "id": "u49.20",
+   "nome": "Parafuso soquete M6X1",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACF0612",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 20: BOLT SOCKET M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "20",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u49.21",
+   "nome": "Suporte sensor rolo sobre",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF113842",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 21: BRACKET SENSOR ROLL OVER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET SENSOR ROLL OVER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "21",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.23",
+   "nome": "Sensor rolo sobre",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY403604",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 23: SENSOR ROLL OVER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SENSOR ROLL OVER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "23",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.24",
+   "nome": "Porca autotravante",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KCHA0608",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 24: NUT NYLOC"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT NYLOC)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "24",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u49.25",
+   "nome": "Cinta cabo",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF171064",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 25: BAND CABLE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND CABLE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "25",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.27",
+   "nome": "Amortecedor relé partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JP403002",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 27: DAMPER RELAY STARTER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER RELAY STARTER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "27",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.28",
+   "nome": "Conector válvula purga",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF402251",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 28: CONNECTOR VALVE PURGE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CONNECTOR VALVE PURGE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "28",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.29",
+   "nome": "Diodo unidade AHO",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "BF401443",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 29: DIODE UNIT AHO"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DIODE UNIT AHO)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "29",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.30",
+   "nome": "LED pisca (K8)",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT402008",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 30: LED FLASHER (K8)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LED FLASHER (K8))"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "30",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.31",
+   "nome": "Capacitor conjunto",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT402003",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 31: CAPACITOR ASSEMBLY"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAPACITOR ASSEMBLY)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "31",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.32",
+   "nome": "Suporte acoplador",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY113901",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 32: HOLDER COUPLER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOLDER COUPLER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "32",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u49.33",
+   "nome": "Parafuso botão cabeçote-M6X1XL12XBLACK",
+   "sistema": "sis.eletrica",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY113821",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 33: SCREW BUTTON HEAD-M6X1XL12XBLACK"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW BUTTON HEAD-M6X1XL12XBLACK)"
+   ],
+   "catalogoUg2": {
+    "prancha": "49",
+    "item": "33",
+    "quantidade": 1
+   }
   }
  ]
 }

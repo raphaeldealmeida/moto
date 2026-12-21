@@ -44,7 +44,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P27 | Arrefecimento: dissipação do radiador (decide a E017 parada e a P11.2 em velocidade) | dado | aberta |
 | P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
 | P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
-| P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | aberta |
+| P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | feito (21/12/2026) |
+| P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | aberta |
 
 ---
 
@@ -224,3 +225,9 @@ A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo
 **Não fazer:** apagar fichas ou o catálogo da carburada; mexer em `dados/fatos.json` (os diâmetros dos mestres já vêm da UG2); inventar tradução técnica sem a marca `traduzir: revisar`; baixar de novo o PDF da UG2 (já está em `manuais/`); dar "validado" a nada (isto é catálogo, não modelo).
 
 **Riscos.** (a) A numeração dos catálogos diverge: um erro de mistura levaria a um item na prancha errada, por isso o campo novo. (b) O catálogo da UG2 usa códigos que também estão em outras gerações (por exemplo o monoshock JF122134 serve à NS160): "confirmado para a UG2" não quer dizer "só da UG2". (c) A moto do dono é da UG2? O chassi manda: confirmar antes de chamar o catálogo de "da BR".
+
+**Feito (21/12/2026).** `ref/catalogo/ug2.py` (extrair, base) e `glossario_ug2.py`: extrator por colunas conferido (967 → 969 itens: achou o item 14 da prancha 11 e a bateria BAT-MTX9A da 50; a prancha 30 tem mesmo só 3 itens, o PDF tem linhas em branco), 55 figuras em `manuais/img/ug2/` e `lab/public/catalogo/fotos/ug2-NN.jpg` (número impresso conferido por subagente de leitura independente: 55 de 55; contagem de linhas bate nas pranchas 30, 43 e 54), `dados/pranchas.json` com os dois catálogos, `catalogoUg2` em 871 fichas, 478 fichas novas, 52 pendências `variante:` resolvidas (só onde o código do catálogo local consta igual na UG2), página com seletor e rotas `#CAT/ug2/...`. Código com hífen (BAT-MTX9A) aceito no contrato. Risco (c) não resolvido: o chassi da moto do dono não foi conferido; o catálogo está rotulado "UG2 FI ABS", não "da BR".
+
+## P31: revisar as traduções das fichas u*
+
+As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a palavra (`ref/catalogo/glossario_ug2.py`), com ordem de palavras do inglês ("Cobre arruela"). Todas levam a pendência `traduzir: revisar (...)` com o original. **Fazer:** reescrever os nomes em português corrente (ou melhorar o glossário e rodar de novo), tirar a pendência. **Pronto quando** nenhuma ficha `u*` tem `traduzir: revisar`. **Não fazer:** inventar função técnica sem fonte.

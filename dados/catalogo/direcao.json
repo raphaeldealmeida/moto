@@ -75,7 +75,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 40"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "direcao.guidao",
@@ -143,7 +148,12 @@
    "pendencias": [
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "direcao.coluna",
@@ -1498,7 +1508,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "26",
+    "quantidade": 4
+   }
   },
   {
    "id": "p39.3",
@@ -1599,7 +1614,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "4",
+    "quantidade": 2
+   }
   },
   {
    "id": "p39.5",
@@ -1654,7 +1674,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "5",
+    "quantidade": 2
+   }
   },
   {
    "id": "p39.6",
@@ -1767,7 +1792,12 @@
     "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p39.8",
@@ -1868,7 +1898,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "9",
+    "quantidade": 2
+   }
   },
   {
    "id": "p39.10",
@@ -2211,7 +2246,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "22",
+    "quantidade": 1
+   }
   },
   {
    "id": "p39.22",
@@ -2266,7 +2306,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "23",
+    "quantidade": 1
+   }
   },
   {
    "id": "p39.23",
@@ -2643,6 +2688,1128 @@
     "variante: no catálogo Euro III/IV de jan/2019 (bajaj.by, prancha 42) as pernas K16A-ABS (JL121007 e JL121006) fazem parte do garfo CONVENCIONAL da versão FI com ABS, com tubos externos DT121052 e DT121053; a Dominar BR tem garfo invertido de 33 mm (2023 em diante), então estes códigos não valem para ela (P18, P19)"
    ],
    "principal": true
+  },
+  {
+   "id": "u38.2",
+   "nome": "Guidão suporte esq. NS200 BRAZ tapete.pinhão preto",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "56JF31Y9",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 2: HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "2",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.3",
+   "nome": "Arruela lisa",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KDBA0818",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 3: WASHER PLAIN"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "3",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u38.6",
+   "nome": "Guidão suporte dir. NS200 BRAZ tapete.pinhão preto",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "56JF32Y9",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 6: HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.8",
+   "nome": "Parafuso soquete M8X1.25",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00059",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 8: BOLT SOCKET M8X1.25"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M8X1.25)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "8",
+    "quantidade": 4
+   }
+  },
+  {
+   "id": "u38.10",
+   "nome": "Parafuso soquete M6X1",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACG0645",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 10: BOLT SOCKET M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "10",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u38.11",
+   "nome": "Conjunto alavanca-suporte esq.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161016",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 11: ASSEMBLY LEVER-HOLDER LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSEMBLY LEVER-HOLDER LH)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.12",
+   "nome": "Alavanca esq.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG161008",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 12: LEVER LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER LH)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "12",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.13",
+   "nome": "Interruptor embreagem (VB)",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG401416",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 13: SWITCH CLUTCH (VB)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CLUTCH (VB))"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "13",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.14",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0625",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 14: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "14",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.15",
+   "nome": "Manopla esq.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH191067",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 15: GRIP LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRIP LH)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "15",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.16",
+   "nome": "Manopla dir.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH191068",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 16: GRIP RH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRIP RH)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "16",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.17",
+   "nome": "Tubo borboleta",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG151022",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 17: PIPE THROTTLE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIPE THROTTLE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "17",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.20",
+   "nome": "Interruptor comando esq. modo condução",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401418",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 20: SWITCH CONTROL LH modo Manejo"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CONTROL LH modo Manejo)",
+    "observação do catálogo UG2: Ref IB-Cir-97 JF401416 JL401420"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "20",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.21",
+   "nome": "Interruptor comando dir.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF401417",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 21: SWITCH CONTROL RH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CONTROL RH)",
+    "observação do catálogo UG2: Con switch de luces"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "21",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.24",
+   "nome": "Parafuso sextavado chato cruzada M3X0.5",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBU00012",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 24: SCREW PAN CROSS M3X0.5"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW PAN CROSS M3X0.5)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "24",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u38.27",
+   "nome": "Suporte alavanca esq.",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161014",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 27: HOLDER LEVER LH"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOLDER LEVER LH)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "27",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.28",
+   "nome": "Cabo ajuste.kit - CT 100",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DU1901",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 28: CABLE ADJ.KIT - CT 100"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CABLE ADJ.KIT - CT 100)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "28",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u38.29",
+   "nome": "Alavanca pivô parafuso",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JZ161028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 29: LEVER PIVOT BOLT"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER PIVOT BOLT)"
+   ],
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "29",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u39.2",
+   "nome": "Óleo retentor",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22015",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 2: Oil Seal"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Oil Seal)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "2",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.3",
+   "nome": "Poeira retentor",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG181021",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 3: Dust Seal"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Dust Seal)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "3",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.4",
+   "nome": "Esq. tubo interno com eixo abraçadeira",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22011",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 4: LH Pipe Inner with Axle Clamp"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LH Pipe Inner with Axle Clamp)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "4",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u39.5",
+   "nome": "Dir. tubo interno com eixo abraçadeira",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22012",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 5: RH Pipe Inner with Axle Clamp"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RH Pipe Inner with Axle Clamp)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "5",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.6",
+   "nome": "Garfo superior parafuso",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 6: Fork top bolt"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Fork top bolt)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "6",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.7",
+   "nome": "Garfo externo tubo conjunto",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22013",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 7: Fork outer tube assembly"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Fork outer tube assembly)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "7",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.8",
+   "nome": "Arruela lisa",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG181023",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 8: Washer plain"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Washer plain)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "8",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u39.10",
+   "nome": "Óleo retentor batente",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22014",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 10: Oil Seal Stopper"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Oil Seal Stopper)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "10",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.12",
+   "nome": "Tampa garfo tubo",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL121025",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 12: Cover Fork Tube"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Cover Fork Tube)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "12",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.13",
+   "nome": "Banco tubo conjunto",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22019",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 13: Seat Pipe assembly"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Seat Pipe assembly)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "13",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.14",
+   "nome": "Trava porca",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22016",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 14: Lock Nut"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Lock Nut)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "14",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.15",
+   "nome": "Principal mola & espaçador conjunto",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "YJL22018",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 15: Main Spring & Spacer Assly"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Main Spring & Spacer Assly)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "15",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u39.16",
+   "nome": "Suporte conjunto inferior",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF121093",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 16: Bracket Assembly Under"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Bracket Assembly Under)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "16",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u39.17",
+   "nome": "Parafuso soquete - M8",
+   "sistema": "sis.direcao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY121011",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 17: Bolt socket - M8"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Bolt socket - M8)"
+   ],
+   "catalogoUg2": {
+    "prancha": "39",
+    "item": "17",
+    "quantidade": 4
+   }
   }
  ]
 }

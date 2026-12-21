@@ -296,3 +296,8 @@ table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descendin
 .cartao details { margin-top: 6px; }
 .cartao summary { cursor: pointer; font-size: 0.85rem; color: var(--diant); }
 @media (max-width: 760px) { .ficha-hero, .ficha-grade { grid-template-columns: 1fr; } .ficha-visual .palco3d.palco-peca { height: 300px; } }
+.seletor-catalogo { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.seletor-catalogo a { padding: 6px 14px; border: 1px solid var(--linha); border-radius: 18px; color: var(--tinta); text-decoration: none; font-size: 0.9rem; background: var(--papel); }
+.seletor-catalogo a.ativo { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+.seletor-catalogo a small { opacity: 0.8; }
+.desc-en { color: var(--suave); }

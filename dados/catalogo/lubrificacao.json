@@ -105,7 +105,12 @@
    "pendencias": [
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "11",
+    "item": "15",
+    "quantidade": 1
+   }
   },
   {
    "id": "oleo.bomba",
@@ -163,7 +168,12 @@
    "pendencias": [
     "rotores sem cota publicada (o manual não traz folgas); anúncio da bomba JU571000 com medidas (P15)",
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "oleo.valvula_alivio",
@@ -355,7 +365,12 @@
    "pendencias": [
     "confirmar a equivalência JG571014 = HF155 numa fonte da Bajaj ou do fabricante do filtro",
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "10",
+    "item": "24",
+    "quantidade": 1
+   }
   },
   {
    "id": "oleo.tampa_filtro",
@@ -421,7 +436,12 @@
    "pendencias": [
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "10",
+    "item": "26",
+    "quantidade": 1
+   }
   },
   {
    "id": "oleo.galeria_succao",
@@ -720,7 +740,12 @@
    "pendencias": [
     "pressão em que o contato fecha (P07)",
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "2",
+    "item": "5",
+    "quantidade": 1
+   }
   },
   {
    "id": "p11.25",
@@ -775,7 +800,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "10",
+    "item": "25",
+    "quantidade": 1
+   }
   },
   {
    "id": "p11.27",
@@ -885,7 +915,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "11",
+    "item": "17",
+    "quantidade": 1
+   }
   },
   {
    "id": "p14.2",
@@ -986,7 +1021,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "5",
+    "quantidade": 2
+   }
   },
   {
    "id": "p14.4",
@@ -1041,7 +1081,117 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "6",
+    "quantidade": 3
+   }
+  },
+  {
+   "id": "u13.2",
+   "nome": "Eixo óleo bomba conjunto KTM125 EXP",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JG0004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 2: SHAFT OIL PUMP ASSEMBLY KTM125 EXP"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT OIL PUMP ASSEMBLY KTM125 EXP)"
+   ],
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "2",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u13.3",
+   "nome": "Engrenagem óleo bomba acionamento",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG571018",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 3: GEAR OIL PUMP DRIVE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR OIL PUMP DRIVE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u13.4",
+   "nome": "Trava elástica externo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KEAB1010",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 4: CIRCLIP EXTERNAL"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CIRCLIP EXTERNAL)"
+   ],
+   "catalogoUg2": {
+    "prancha": "13",
+    "item": "4",
+    "quantidade": 1
+   }
   }
  ]
 }

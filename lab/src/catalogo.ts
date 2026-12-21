@@ -23,6 +23,8 @@ export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; orige
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;
   codigos: Codigo[]; catalogo: { prancha: number | null; item: number | string | null; quantidade: number | null } | null;
+  /** Prancha e item no catálogo da UG2 (numeração própria; não misturar com `catalogo`, que é a da carburada). */
+  catalogoUg2?: { prancha: string; item: string; quantidade: number };
   principal?: boolean;
   modelo3d: Modelo3d; fotos: Foto[]; compra: Compra[]; trocaObrigatoria: boolean | null; pendencias: string[];
 }
@@ -55,7 +57,7 @@ export function problemasDoCatalogo(lista: Ficha[] = catalogo, porArquivo: Recor
     if (!sistemas.has(f.sistema)) erros.push(`${f.id}: sistema desconhecido ${f.sistema}`);
     if (!f.nome || !f.funcao) erros.push(`${f.id}: sem nome ou função`);
     for (const c of f.codigos) {
-      if (!/^[A-Z0-9]{8}$/.test(c.codigo)) erros.push(`${f.id}: código fora do padrão Bajaj (8 letras ou dígitos, sem espaço): ${c.codigo}`);
+      if (!/^([A-Z0-9]{8}|[A-Z0-9]{3,5}-[A-Z0-9]{3,6})$/.test(c.codigo)) erros.push(`${f.id}: código fora do padrão Bajaj (8 letras ou dígitos, sem espaço; só um hífen, em código de terceiros como a bateria BAT-MTX9A): ${c.codigo}`);
       if (!['confirmado', 'a confirmar'].includes(c.status)) erros.push(`${f.id}: status de código inválido ${c.status}`);
       if (!c.fonte?.documento || !c.fonte?.local) erros.push(`${f.id}: código ${c.codigo} sem fonte`);
       if (!c.variante) erros.push(`${f.id}: código ${c.codigo} sem variante`);

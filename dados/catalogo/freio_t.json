@@ -201,7 +201,12 @@
    "pendencias": [
     "diâmetro do cilindro mestre sem cota publicada (P08)",
     "kits maior e menor (DK151073, DK151074) não ilustrados"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.reservatorio",
@@ -267,7 +272,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "5",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.mangueira_mestre_abs",
@@ -320,7 +330,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "código da BR: o catálogo local é da carburada sem ABS, que tem uma mangueira só (JL131803, prancha 37, item 3)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "18",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.mangueira_abs_pinca",
@@ -373,7 +388,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "código da BR: o catálogo local é da carburada sem ABS, que tem uma mangueira só (JL131803, prancha 37, item 3)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "14",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.banjo",
@@ -430,7 +450,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "arruelas de cobre DE191010 (prancha 37, item 8, 4 unidades) sem ficha própria"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "11",
+    "quantidade": 4
+   }
   },
   {
    "id": "freio.t.pinca",
@@ -637,7 +662,12 @@
    "pendencias": [
     "1 pistão é suposição: conferir em foto de anúncio (P08, P15)",
     "variante: os resultados do Google de 21/12/2026 (99rpm, Under The Hood, Mercado Libre México, Alibaba) listam o DK151083 só para versões sem ABS; a BR tem ABS, e o código da pinça traseira com ABS ainda não foi achado (P22)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.pistao",
@@ -749,7 +779,12 @@
    "pendencias": [
     "diâmetro do pistão sem cota publicada (P08)",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "11",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.pastilha_pistao",
@@ -815,7 +850,12 @@
    "trocaObrigatoria": true,
    "pendencias": [
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "13",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.pastilha_fixa",
@@ -964,7 +1004,12 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [],
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.t.disco",
@@ -1057,7 +1102,12 @@
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "18",
+    "quantidade": 1
+   }
   },
   {
    "id": "abs.fonica_t",
@@ -1119,7 +1169,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "código e número de dentes: o catálogo local é da carburada sem ABS"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "34",
+    "item": "20",
+    "quantidade": 1
+   }
   },
   {
    "id": "abs.sensor_t",
@@ -1190,7 +1245,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "código: o catálogo local é da carburada sem ABS"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "13",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.3",
@@ -1294,7 +1354,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.7",
@@ -1395,7 +1460,12 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "10",
+    "quantidade": 4
+   }
   },
   {
    "id": "p37.9",
@@ -1450,7 +1520,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.12",
@@ -1560,7 +1635,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "27",
+    "item": "18",
+    "quantidade": 3
+   }
   },
   {
    "id": "p37.16",
@@ -1753,7 +1833,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "24",
+    "quantidade": 2
+   }
   },
   {
    "id": "p37.20",
@@ -1808,7 +1893,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "19",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.21",
@@ -1909,7 +1999,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "22",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.23",
@@ -1964,7 +2059,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p37.24",
@@ -2215,7 +2315,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "4",
+    "quantidade": 1
+   }
   },
   {
    "id": "p38.5",
@@ -2365,7 +2470,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "27",
+    "item": "4",
+    "quantidade": 1
+   }
   },
   {
    "id": "p38.8",
@@ -2420,7 +2530,12 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "p38.9",
@@ -2475,7 +2590,399 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.3",
+   "nome": "Mangueira freio traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131907",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 3: HOSE BRAKE REAR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOSE BRAKE REAR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.14",
+   "nome": "Pino",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LHA00001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 14: PIN"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN)"
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "14",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.16",
+   "nome": "Pino trava",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KHAA2015",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 16: PIN SNAP"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN SNAP)"
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "16",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.17",
+   "nome": "MJR kit - traseiro M/ cilindro-(Ø14)",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DT0039",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 17: MJR KIT - REAR M/ CYL-(Ø14)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MJR KIT - REAR M/ CYL-(Ø14))",
+    "observação do catálogo UG2: N.I."
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "17",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.18",
+   "nome": "Menor kit - traseiro M/ cilindro-(Ø14)",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DT0040",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 18: MINOR KIT - REAR M/ CYL-(Ø14)"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MINOR KIT - REAR M/ CYL-(Ø14))",
+    "observação do catálogo UG2: N.I."
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "18",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.20",
+   "nome": "Kit freio fluido reservatório",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JG0083",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 20: KIT BRAKE FLUID RESERVOIR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT BRAKE FLUID RESERVOIR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "20",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u35.21",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADT0612",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 21: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "35",
+    "item": "21",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u36.1",
+   "nome": "Pedal freio",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 36 (Rear Brake Pedal) do catálogo UG2, item 1: PEDAL BRAKE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PEDAL BRAKE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "1",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u36.3",
+   "nome": "Eixo conjunto freio",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131928",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 36 (Rear Brake Pedal) do catálogo UG2, item 3: SHAFT ASSEMBLY BRAKE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT ASSEMBLY BRAKE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u36.5",
+   "nome": "Freio interruptor-traseiro",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401406",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 36 (Rear Brake Pedal) do catálogo UG2, item 5: BRAKE SWITCH-REAR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRAKE SWITCH-REAR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "5",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u36.6",
+   "nome": "Parafuso flange",
+   "sistema": "sis.freio_t",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JA621206",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 36 (Rear Brake Pedal) do catálogo UG2, item 6: BOLT FLANGE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "36",
+    "item": "6",
+    "quantidade": 1
+   }
   }
  ]
 }

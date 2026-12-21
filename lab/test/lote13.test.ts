@@ -21,7 +21,7 @@ describe('lote 13 (SAI, banco, pedaleiras, para-lamas, cavaletes, tampas do radi
     expect(cod('p50.1')).toContain('JL181307');
   });
   it('as fichas do SAI avisam a variante', () => {
-    for (const f of lote.filter((x) => x.id.startsWith('p02.'))) expect(f.pendencias.some((p) => p.startsWith('variante:')), f.id).toBe(true);
+    for (const f of lote.filter((x) => x.id.startsWith('p02.'))) expect(f.pendencias.some((p) => (p.startsWith('variante:') || p.startsWith('vale para a UG2'))), f.id).toBe(true);
   });
   it('peça principal tem 3D ou pendência de 3D, e loja ou pendência de loja', () => {
     const principais = lote.filter((f) => f.principal);

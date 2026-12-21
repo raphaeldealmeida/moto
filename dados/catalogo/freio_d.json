@@ -77,7 +77,12 @@
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
     "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.cilindro_mestre",
@@ -183,7 +188,12 @@
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.mangueira_mestre_abs",
@@ -257,7 +267,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 35"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "12",
+    "quantidade": 1
+   }
   },
   {
    "id": "abs.unidade",
@@ -426,7 +441,12 @@
     "variante: o JL131929 é a unidade de UM canal da NS200 BS4 2017–19 (99rpm). O catálogo da BikeAparts da NS200 2025 BS6 dá a unidade de DOIS canais, JR131984 (prancha 41), que vem com o garfo invertido, o chicote JL380603 e o sensor de roda JR403608: é a candidata para a Dominar BR; falta anúncio de loja que a cite com a Dominar ou a NS200 de 2 canais",
     "variante: a 99rpm descreve o JL131929 como \"Abs Unit K16A (1Ch ABS)\" da NS200 BS4 2017–19, isto é, ABS de UM canal; a Dominar BR tem ABS de DOIS canais (2023 em diante), com outra unidade: achar o código dela",
     "variante: a Crosland (Peru) lista o JR131983 como unidade ABS da \"Pulsar 200 NS TD FI UG2\" e a Mittal (Índia) lista o JR131984 como \"From USD Fork (Apr24)\"; o catálogo da Bajaj de março de 2026 traz só o JR131984. Os dois códigos existem para a UG2: o JR131984 parece ser o mais novo (a partir de abr/2024), mas isso não está dito em fonte"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.mangueira_abs_pinca",
@@ -491,7 +511,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 35"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.presilha",
@@ -594,7 +619,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": false
   },
@@ -747,7 +772,12 @@
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "1",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.suporte",
@@ -906,7 +936,12 @@
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
     "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.pastilha_pistao",
@@ -973,7 +1008,12 @@
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
     "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "5",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.pastilha_fixa",
@@ -1293,7 +1333,12 @@
     "variante: disco da carburada (260 mm, sem ABS); a Dominar BR tem disco de 300 mm com roda fônica",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "abs.fonica_d",
@@ -1367,7 +1412,12 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 35"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "31",
+    "item": "8",
+    "quantidade": 1
+   }
   },
   {
    "id": "abs.sensor_d",
@@ -1496,9 +1546,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.3",
@@ -1553,9 +1608,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.4",
@@ -1610,9 +1670,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "4",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.5",
@@ -1667,9 +1732,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "5",
+    "quantidade": 2
+   }
   },
   {
    "id": "p34.6",
@@ -1724,9 +1794,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.7",
@@ -1781,9 +1856,14 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "7",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.9",
@@ -1838,11 +1918,16 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)",
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": true
+   "principal": true,
+   "catalogoUg2": {
+    "prancha": "38",
+    "item": "25",
+    "quantidade": 1
+   }
   },
   {
    "id": "p34.10",
@@ -1897,7 +1982,7 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": false
   },
@@ -2157,7 +2242,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": false
   },
@@ -2214,9 +2299,14 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+    "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "4",
+    "quantidade": 1
+   }
   },
   {
    "id": "p35.5",
@@ -2313,6 +2403,531 @@
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": false
+  },
+  {
+   "id": "u32.9",
+   "nome": "Interruptor kit - dianteiro mestre",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DT0036",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 9: SWITCH KIT - FR MASTER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH KIT - FR MASTER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "9",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u32.13",
+   "nome": "Parafuso flangeado M8X1.25",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0830",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 13: BOLT FLANGED M8X1.25"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "13",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u32.14",
+   "nome": "MJR kit # dianteiro mestre cilindro (Ø13",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DT0034",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 14: MJR KIT # FR MASTER CYL (Ø13"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MJR KIT # FR MASTER CYL (Ø13)"
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "14",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u32.15",
+   "nome": "Kit abraçadeira kit mestre cilindro",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JF0081",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 15: KIT CLAMP KIT MAST CYL"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT CLAMP KIT MAST CYL)"
+   ],
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "15",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.2",
+   "nome": "Abraçadeira",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131875",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 2: CLAMP"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "2",
+    "quantidade": 2
+   }
+  },
+  {
+   "id": "u37.3",
+   "nome": "Parafuso-KAA reto-A diâmetro-06 L-20",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAAA0620",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 3: BOLT-KAA ST-A DIA-06 L-20"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-KAA ST-A DIA-06 L-20)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "3",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.4",
+   "nome": "Parafuso banjo",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "GL131827",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 4: BOLT BANJO"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT BANJO)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "4",
+    "quantidade": 8
+   }
+  },
+  {
+   "id": "u37.5",
+   "nome": "Cobre arruela",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191026",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 5: COPPER WASHER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COPPER WASHER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "5",
+    "quantidade": 16
+   }
+  },
+  {
+   "id": "u37.6",
+   "nome": "Guia mangueira",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF131975",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 6: GUIDE HOSE"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GUIDE HOSE)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "6",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.11",
+   "nome": "Lisa arruela",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JB113007",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 11: PLAIN WASHER"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLAIN WASHER)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "11",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.12",
+   "nome": "Parafuso flangeado M6X1",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00021",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 12: BOLT FLANGED M6X1"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "12",
+    "quantidade": 3
+   }
+  },
+  {
+   "id": "u37.13",
+   "nome": "Suporte unidade ABS",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF113852",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 13: BRACKET UNIT ABS"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET UNIT ABS)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "13",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.15",
+   "nome": "Suporte mangueira freio traseiro",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131992",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 15: BRACKET HOSE BRAKE REAR"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HOSE BRAKE REAR)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "15",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.16",
+   "nome": "Porca sextavado flangeado",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KCGC0606",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 16: NUT HEX FLANGED"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "16",
+    "quantidade": 1
+   }
+  },
+  {
+   "id": "u37.17",
+   "nome": "Parafuso-flange-KAE reto-F diâmetro-06 L-22",
+   "sistema": "sis.freio_d",
+   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEF0622",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 17: BOLT-FLANGE-KAE ST-F DIA-06 L-22"
+     }
+    }
+   ],
+   "catalogo": null,
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null
+   },
+   "fotos": [],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-FLANGE-KAE ST-F DIA-06 L-22)"
+   ],
+   "catalogoUg2": {
+    "prancha": "37",
+    "item": "17",
+    "quantidade": 1
+   }
   }
  ]
 }

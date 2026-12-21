@@ -365,7 +365,7 @@
     {
      "item": "14",
      "codigo": "DH101392",
-     "descricao": "",
+     "descricao": "PRECOATED TENSIONER PIVOT BOLT - DH10101",
      "qtd": 1,
      "obs": ""
     },
@@ -857,7 +857,7 @@
     {
      "item": "3",
      "codigo": "52JL2033",
-     "descricao": "",
+     "descricao": "K4 BS6 ASSEMBLY TIE ROD(JL561412)WITHNUT",
      "qtd": 1,
      "obs": ""
     },
@@ -885,7 +885,7 @@
     {
      "item": "7",
      "codigo": "52JL2034",
-     "descricao": "",
+     "descricao": "K4BS6 ASSLYLEVER COMPCHANGEGEAR JL561413",
      "qtd": 1,
      "obs": ""
     },
@@ -1017,7 +1017,7 @@
     {
      "item": "7",
      "codigo": "52JL1890",
-     "descricao": "",
+     "descricao": "BALANCER ASSEMBLY-JL531205 WITH DOME NUT",
      "qtd": 1,
      "obs": ""
     },
@@ -1280,6 +1280,13 @@
      "obs": ""
     },
     {
+     "item": "14",
+     "codigo": "JY571030",
+     "descricao": "MESH STRAINER ASSLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
      "item": "15",
      "codigo": "JA541048",
      "descricao": "STRAINER CAP WITH O-RING",
@@ -1337,7 +1344,7 @@
     {
      "item": "1",
      "codigo": "52JL1890",
-     "descricao": "",
+     "descricao": "BALANCER ASSEMBLY-JL531205 WITH DOME NUT",
      "qtd": 1,
      "obs": ""
     },
@@ -1901,7 +1908,7 @@
     {
      "item": "22",
      "codigo": "DH101388",
-     "descricao": "",
+     "descricao": "PRECOATED FLANGED BOLT M5X10 - 39220804",
      "qtd": 5,
      "obs": ""
     },
@@ -3212,7 +3219,7 @@
     {
      "item": "12",
      "codigo": "56JL4J4X",
-     "descricao": "",
+     "descricao": "STEP HOLDER PILLON LH JL113013 SATIN BLK",
      "qtd": 1,
      "obs": ""
     },
@@ -3240,7 +3247,7 @@
     {
      "item": "16",
      "codigo": "56JL4K4X",
-     "descricao": "",
+     "descricao": "STEP HOLDER PILLON RH JL113015 SATIN BLK",
      "qtd": 1,
      "obs": ""
     },
@@ -3629,14 +3636,14 @@
     {
      "item": "3",
      "codigo": "56JR9A1Y",
-     "descricao": "",
+     "descricao": "K17 FRONT WHEEL JR131040 MATT SLATE GREY",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "4",
      "codigo": "56JR9B1Y",
-     "descricao": "",
+     "descricao": "K17 REAR WHEEL JR131246 MATT SLATE GREY",
      "qtd": 1,
      "obs": ""
     }
@@ -3670,7 +3677,7 @@
     {
      "item": "4",
      "codigo": "56JR9A1Y",
-     "descricao": "",
+     "descricao": "K17 FRONT WHEEL JR131040 MATT SLATE GREY",
      "qtd": 1,
      "obs": ""
     },
@@ -4010,7 +4017,7 @@
     {
      "item": "14",
      "codigo": "56JR9B1Y",
-     "descricao": "",
+     "descricao": "K17 REAR WHEEL JR131246 MATT SLATE GREY",
      "qtd": 1,
      "obs": ""
     },
@@ -4045,7 +4052,7 @@
     {
      "item": "19",
      "codigo": "DH151040",
-     "descricao": "",
+     "descricao": "BOLT -SOCKET HEAD:- PRE-COATED (M6 X 20)",
      "qtd": 6,
      "obs": ""
     },
@@ -4496,7 +4503,7 @@
     {
      "item": "2",
      "codigo": "56JF31Y9",
-     "descricao": "",
+     "descricao": "HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK",
      "qtd": 1,
      "obs": ""
     },
@@ -4524,7 +4531,7 @@
     {
      "item": "6",
      "codigo": "56JF32Y9",
-     "descricao": "",
+     "descricao": "HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK",
      "qtd": 1,
      "obs": ""
     },
@@ -4624,7 +4631,7 @@
      "codigo": "JL401418",
      "descricao": "SWITCH CONTROL LH modo Manejo",
      "qtd": 1,
-     "obs": "JF401416"
+     "obs": "Ref IB-Cir-97 JF401416 JL401420"
     },
     {
      "item": "21",
@@ -5347,7 +5354,7 @@
      "codigo": "JL402425",
      "descricao": "INSTRUMENT CLUSTER",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir-97 (New)"
     },
     {
      "item": "2",
@@ -5387,9 +5394,9 @@
     {
      "item": "6",
      "codigo": "JL181712",
-     "descricao": "",
+     "descricao": "FLAP ASSEMBLY INSTRUMENT CLUSTER",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir-97 (New)"
     },
     {
      "item": "7",
@@ -5617,7 +5624,7 @@
      "codigo": "JL184000",
      "descricao": "WINDSHIELD",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir- 97"
     },
     {
      "item": "2",
@@ -5636,7 +5643,7 @@
     {
      "item": "4",
      "codigo": "LBS00002",
-     "descricao": "",
+     "descricao": "SCREW CSK-SOCKET HD- M5XL20XBLACK",
      "qtd": 2,
      "obs": ""
     },
@@ -5673,7 +5680,7 @@
      "codigo": "JL401029",
      "descricao": "LAMP HEAD",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir- 97"
     },
     {
      "item": "10",
@@ -5879,7 +5886,7 @@
     {
      "item": "1",
      "codigo": "56JLBP4X",
-     "descricao": "",
+     "descricao": "BRAC. INDICATOR REAR JF232842 SATIN BLAK",
      "qtd": 1,
      "obs": ""
     },
@@ -5902,7 +5909,7 @@
      "codigo": "JY401025",
      "descricao": "INDICATOR REAR RH",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir- 97"
     },
     {
      "item": "5",
@@ -5944,7 +5951,7 @@
      "codigo": "JY401024",
      "descricao": "INDICATOR REAR LH",
      "qtd": 1,
-     "obs": ""
+     "obs": "Ref IB-Cir- 97"
     },
     {
      "item": "11",
@@ -6295,6 +6302,13 @@
      "obs": ""
     },
     {
+     "item": "6",
+     "codigo": "BAT-MTX9A",
+     "descricao": "BATTERY 8AH VRLA DRY WITHOUT ACID BOTTLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
      "item": "7",
      "codigo": "DT181022",
      "descricao": "BAND BATTERY CASE",
@@ -6552,84 +6566,84 @@
     {
      "item": "1",
      "codigo": "56JL1R42",
-     "descricao": "",
+     "descricao": "K4 2CH TCVR TOPASLY PEARL METALLIC WHITE",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "1",
      "codigo": "56JL222V",
-     "descricao": "",
+     "descricao": "K4 2CH TCVR TOPASLY COCKTAIL WINE RED",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "1",
      "codigo": "56JL2232",
      "descricao": "K4 2CH TCVR TOPASLY PEWTER GREY",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "1",
      "codigo": "56JL227T",
      "descricao": "TANK COVER TO JL171825 EBONY BLACK",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "2",
      "codigo": "52JL2567",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE LH PEARL MET WHITE+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "2",
      "codigo": "52JL2620",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE LH COCKTAIL W RED+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "2",
      "codigo": "52JL2633",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE LH PWTR GREY+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "2",
      "codigo": "52JL2574",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE LH EBONY BLACK+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "3",
      "codigo": "52JL2568",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE RH PEARL MET WHITE+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "3",
      "codigo": "52JL2621",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE RH COCKTAIL W RED+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "3",
      "codigo": "52JL2634",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE RH PWTR GREY+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "3",
      "codigo": "52JL2575",
-     "descricao": "",
+     "descricao": "TANK COVER SIDE RH EBONY BLACK+DECAL",
      "qtd": 1,
      "obs": ""
     },
@@ -6678,44 +6692,44 @@
     {
      "item": "6",
      "codigo": "52JL2570",
-     "descricao": "",
+     "descricao": "SEAT COWL ASSY JL181005 P MET WHITE+ RD",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "6",
      "codigo": "52JL2577",
-     "descricao": "",
+     "descricao": "SEAT COWL ASSY JL181005 EBONY BLACK+ B D",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "6",
      "codigo": "52JL2623",
-     "descricao": "",
+     "descricao": "SEAT COWL ASSY JL181005 COCKTAIL W RED+D",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "6",
      "codigo": "52JL2636",
-     "descricao": "",
+     "descricao": "SEAT COWL ASSY JL181005 PWTR GREY+DECAL",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "7",
      "codigo": "56JL384X",
-     "descricao": "",
+     "descricao": "BELLY PAN LH (JL181305) K4E SATIN BLACK",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "8",
      "codigo": "56JL394X",
-     "descricao": "",
+     "descricao": "BELLY PAN RH (JL181306) K4E SATIN BLACK",
      "qtd": 1,
-     "obs": ""
+     "obs": "Without Decal"
     },
     {
      "item": "9",
@@ -6978,14 +6992,14 @@
     {
      "item": "1",
      "codigo": "52JL2033",
-     "descricao": "",
+     "descricao": "K4 BS6 ASSEMBLY TIE ROD(JL561412)WITHNUT",
      "qtd": 1,
      "obs": "N.I."
     },
     {
      "item": "2",
      "codigo": "52JL2034",
-     "descricao": "",
+     "descricao": "K4BS6 ASSLYLEVER COMPCHANGEGEAR JL561413",
      "qtd": 1,
      "obs": "N.I."
     },
@@ -6999,7 +7013,7 @@
     {
      "item": "4",
      "codigo": "56JLBP4X",
-     "descricao": "",
+     "descricao": "BRACKET INDICATOR REAR JL232892 SATIN BLACK",
      "qtd": 1,
      "obs": ""
     },
@@ -7034,14 +7048,14 @@
     {
      "item": "9",
      "codigo": "56JF31Y9",
-     "descricao": "",
+     "descricao": "HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "10",
      "codigo": "56JF32Y9",
-     "descricao": "",
+     "descricao": "HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK",
      "qtd": 1,
      "obs": ""
     },
@@ -7090,14 +7104,14 @@
     {
      "item": "17",
      "codigo": "56JL4J4X",
-     "descricao": "",
+     "descricao": "STEP HOLDER PILLON LH JL113013 SATIN BLK",
      "qtd": 1,
      "obs": ""
     },
     {
      "item": "18",
      "codigo": "56JL4K4X",
-     "descricao": "",
+     "descricao": "STEP HOLDER PILLON RH JL113015 SATIN BLK",
      "qtd": 1,
      "obs": ""
     }
