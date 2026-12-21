@@ -513,6 +513,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 15: REGULATOR"
      }
+    },
+    {
+     "codigo": "PD402006",
+     "variante": "Dominar 200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/regulador-do-estator-bajaj-dominar-200-original-209",
+      "local": "anúncio da Rota Peças (BR): \"Regulador do Estator Bajaj Dominar 200 Original\", código PD402006 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -538,14 +547,33 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    },
+    {
+     "arquivo": "catalogo/fotos/PD402006-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/17_08_53_950_b03a12a5698584219ac38c82748d4d38.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/regulador-do-estator-bajaj-dominar-200-original-209",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "707d6b3641f51d5026eb5a367098f84546bead64ef68273fead1a09695ecc9fe"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/regulador-do-estator-bajaj-dominar-200-original-209",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Regulador do Estator Bajaj Dominar 200 Original (PD402006)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "cotas sem fonte (P15: anúncio do DT402004 com medidas)",
-    "posição exata sob o banco",
-    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+    "posição exata sob o banco"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -704,6 +732,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 13: RELAY STARTER"
      }
+    },
+    {
+     "codigo": "DH201124",
+     "variante": "Dominar 160/200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/rele-de-partida-bajaj-dominar-160-200-ns400z-original-308",
+      "local": "anúncio da Rota Peças (BR): \"Relé de Partida Bajaj Dominar 160/200/NS400Z Original\", código DH201124 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -729,13 +766,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    },
+    {
+     "arquivo": "catalogo/fotos/DH201124-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/04/25/12_11_00_428_729f113a93f96fa33174bdfec778b28d.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/rele-de-partida-bajaj-dominar-160-200-ns400z-original-308",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "21248d79faa06ddf13a80449df4b5647b225bbfbd9e27aae119d3a03dff5887d"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/rele-de-partida-bajaj-dominar-160-200-ns400z-original-308",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Relé de Partida Bajaj Dominar 160/200/NS400Z Original (DH201124)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "código do fusível de 30 A da FI",
-    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+    "código do fusível de 30 A da FI"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -883,6 +939,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 1: MOTOR STARTER"
      }
+    },
+    {
+     "codigo": "JL351600",
+     "variante": "Dominar 200 e NS 200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/motor-de-partida-original-bajaj-dominar-200-e-ns-200-610",
+      "local": "anúncio da Rota Peças (BR): \"Motor de Partida Original Bajaj Dominar 200 e NS 200\", código JL351600 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -908,13 +973,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL351600-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/06/10/11_12_22_224_c7f4f24a4278c38476c73a5f4b9ba149.png",
+     "documento": "https://www.pecasrota.com.br/produto/motor-de-partida-original-bajaj-dominar-200-e-ns-200-610",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "9b5732baedb292efda4d9a0afdb9df8ac51dc2fb1f76922e335b8a763943fb24"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/motor-de-partida-original-bajaj-dominar-200-e-ns-200-610",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Motor de Partida Original Bajaj Dominar 200 e NS 200 (JL351600)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "cotas e posição sem fonte (P15)",
-    "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
+    "cotas e posição sem fonte (P15)"
    ],
    "catalogoUg2": {
     "prancha": "21",
@@ -2442,6 +2526,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 17: SPARK PLUG RG6HCC"
      }
+    },
+    {
+     "codigo": "DK111028",
+     "variante": "Dominar 200/400 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-400-original-240",
+      "local": "anúncio da Rota Peças (BR): \"Vela de Ignição Bajaj Dominar 200/400 Original\", código DK111028 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -2466,13 +2559,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK111028-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/17_14_15_966_6fef2c4ff16bdfd520d0d4fa834fc7c4.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-400-original-240",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "a0630e9d5cd2bc3562526947645da3de581017697e6d64c4b7494e4c96991c85"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-400-original-240",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Vela de Ignição Bajaj Dominar 200/400 Original (DK111028)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: vela de ignição, peça comercial padrão (RG6HC): modelar com a rosca e o hexágono da especificação, sem cota no catálogo",
-    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: vela de ignição, peça comercial padrão (RG6HC): modelar com a rosca e o hexágono da especificação, sem cota no catálogo"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -2514,6 +2626,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 22 (Magneto, CDI & H.T. Coil) do catálogo UG2, item 10: PLUG SPARK"
      }
+    },
+    {
+     "codigo": "JL351218",
+     "variante": "Dominar 200/250/400 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-250-400-original-239",
+      "local": "anúncio da Rota Peças (BR): \"Vela de Ignição Bajaj Dominar 200/250/400 Original\", código JL351218 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -2538,13 +2659,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL351218-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/17_14_09_795_6a830b068a28290a07cd6998995f482d.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-250-400-original-239",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "f0104fc13ac939885279c1d1f60e769ed3b7bb60d25428b490412bd7083740cd"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/vela-de-ignicao-bajaj-dominar-200-250-400-original-239",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Vela de Ignição Bajaj Dominar 200/250/400 Original (JL351218)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: idem a vela principal",
-    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: idem a vela principal"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -5944,6 +6084,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 47 (Indicator Light & Tail Lamp Assembly) do catálogo UG2, item 7: LAMP TAIL ASSY"
      }
+    },
+    {
+     "codigo": "JL401002",
+     "variante": "Dominar 160/200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/lanterna-traseira-bajaj-dominar-160-200-original-125",
+      "local": "anúncio da Rota Peças (BR): \"Lanterna Traseira Bajaj Dominar 160/200 Original\", código JL401002 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -5968,13 +6117,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/16_49_48_612_2658c22dc1994b458c79f3799365b3af.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/lanterna-traseira-bajaj-dominar-160-200-original-125",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "52c566d0cba871e1acc2183151c62d7b763464f37d074d84e167ed820dc59311"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/lanterna-traseira-bajaj-dominar-160-200-original-125",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Lanterna Traseira Bajaj Dominar 160/200 Original (JL401002)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {

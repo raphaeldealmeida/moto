@@ -46,7 +46,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
 | P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | feito (21/12/2026) |
 | P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
-| P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | aberta |
+| P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
+| P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | aberta |
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | aberta |
 
 ---
@@ -253,6 +254,12 @@ As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a
 **Pronto quando:** toda ficha principal da UG2 tem loja verificada ou uma pendência dizendo por que não tem; as fotos têm hash e passam em `python3 -m unittest discover -s ref`; `npx vitest run`, `tsc` e `vite build` passam; o andamento está na P12 e o plano está atualizado.
 
 **Não fazer:** gravar loja sem abrir a página; marcar "confirmado" por anúncio que não cita a variante; baixar foto que não seja do anúncio verificado; guardar o chassi do dono em arquivo (o repositório é público).
+
+**Andamento (21/12/2026, parcial).** Rota Peças: busca pelo código em `/busca?q=CÓDIGO` para os 79 códigos UG2 confirmados das fichas não-`u` com pendência `loja:`; 17 códigos tinham anúncio com o código no texto (o site aceita busca sem CAPTCHA). Gravados em `ref/catalogo/lote15_rota.py` (+ `lote15_rota.txt`): compra verificada, foto real do anúncio (`<CÓDIGO>-rota-1.*`, sha256, conferida em folha de miniaturas) e entrada `confirmado` por variante nos anúncios que citam Dominar 200 / NS200 / NS 160/200 (exceto JR131827, só NS400Z). Kits com vários códigos (pastilhas, 3 velas) e o conjunto manete/embreagem ficaram de fora. Crosland (API VTEX por código): só o JL571001, e é da Dominar 250/400, não gravado. Mercado Libre, Google e outras lojas não foram rodados: ficam na P34. A fila não está zerada: a pendência `loja:` continua nas demais fichas principais.
+
+## P34: resto da rodada de lojas
+
+**Fazer:** para as fichas principais que ainda têm `loja:` (liste por script: `principal` e pendência `loja:`), buscar o código UG2 entre aspas no Google e em Mercado Libre (CO, MX, BR), Crosland, 99rpm, BikeAparts e MySpareMarket, no Chrome do dono, como no `lote14_lojas.py`/`lote15_rota.py`. **Pronto quando** toda principal tem loja verificada ou a pendência diz o que foi procurado. **Não fazer:** gravar sem abrir a página; contornar CAPTCHA.
 
 ---
 

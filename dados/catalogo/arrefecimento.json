@@ -135,6 +135,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 17: PRESSURE CAP RADIATOR"
      }
+    },
+    {
+     "codigo": "JG601235",
+     "variante": "Dominar 200, 250, 400 e NS400Z (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/tampa-radiador-bajaj-dominar-200-250-400-ns400z-original-849",
+      "local": "anúncio da Rota Peças (BR): \"Tampa Radiador Bajaj Dominar 200/ 250/ 400/ NS400Z Original\", código JG601235 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -160,13 +169,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG601235-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/10/20/16_26_01_90_5f315d03b858c7e298b0d1c0e93796b5.png",
+     "documento": "https://www.pecasrota.com.br/produto/tampa-radiador-bajaj-dominar-200-250-400-ns400z-original-849",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d325189415f53a9117e097d7ac82bedeb54712f1a4193cba204b38f020592f2c"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/tampa-radiador-bajaj-dominar-200-250-400-ns400z-original-849",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Tampa Radiador Bajaj Dominar 200/ 250/ 400/ NS400Z Original (JG601235)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "14",
     "item": "17",
@@ -391,6 +418,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 7: SENSOR TEMPERATURE"
      }
+    },
+    {
+     "codigo": "JG351400",
+     "variante": "Dominar/NS 200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/sensor-de-temperatura-bajaj-dominar-ns-200-ns-250-ns-400-419",
+      "local": "anúncio da Rota Peças (BR): \"Sensor de Temperatura Bajaj Dominar/NS 200/NS 250/NS 400\", código JG351400 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -416,13 +452,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG351400-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/05/05/10_06_18_475_54fbcc874334848d0c6bbc04f98d585a.png",
+     "documento": "https://www.pecasrota.com.br/produto/sensor-de-temperatura-bajaj-dominar-ns-200-ns-250-ns-400-419",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6397b266c0b12b51c3598dfc07461285f04d6525b308f9e131bff370bcfac935"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/sensor-de-temperatura-bajaj-dominar-ns-200-ns-250-ns-400-419",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Sensor de Temperatura Bajaj Dominar/NS 200/NS 250/NS 400 (JG351400)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "posição exata no cabeçote sem fonte",
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+    "posição exata no cabeçote sem fonte"
    ],
    "catalogoUg2": {
     "prancha": "2",
@@ -739,6 +794,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 29: TANK ASSEMBLY EXPANSION"
      }
+    },
+    {
+     "codigo": "JL601235",
+     "variante": "Dominar 200 e NS200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/conjunto-reservatorio-de-expansao-bajaj-dominar-200-e-ns200-original-353",
+      "local": "anúncio da Rota Peças (BR): \"Conjunto Reservatório de Expansão Bajaj Dominar 200 e NS200 Original\", código JL601235 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -764,13 +828,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601235-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/04/25/12_14_47_350_4271f7e0046dedd8aa05b9e7a0da779f.png",
+     "documento": "https://www.pecasrota.com.br/produto/conjunto-reservatorio-de-expansao-bajaj-dominar-200-e-ns200-original-353",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "5d45e59cc6588f3b968da84e25c5d8a93da1fdd97988a1de445627e7eb4f9ffb"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/conjunto-reservatorio-de-expansao-bajaj-dominar-200-e-ns200-original-353",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Conjunto Reservatório de Expansão Bajaj Dominar 200 e NS200 Original (JL601235)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "forma e posição exatas sem cota",
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+    "forma e posição exatas sem cota"
    ],
    "catalogoUg2": {
     "prancha": "14",

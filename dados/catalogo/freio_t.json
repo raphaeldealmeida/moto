@@ -241,6 +241,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 5: RESERVOIR REAR BRAKE"
      }
+    },
+    {
+     "codigo": "JG131821",
+     "variante": "Dominar 200 NS200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/reservatorio-freio-traseiro-sem-tampa-bajaj-dominar-200-ns200-original-299",
+      "local": "anúncio da Rota Peças (BR): \"Reservatório Freio Traseiro Sem Tampa Bajaj Dominar 200 NS200 Original\", código JG131821 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -266,13 +275,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG131821-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/04/25/12_10_53_232_9f974a5100984b567f71928534409be0.png",
+     "documento": "https://www.pecasrota.com.br/produto/reservatorio-freio-traseiro-sem-tampa-bajaj-dominar-200-ns200-original-299",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "7d5584dece0a9f8d7fe82f89a32ec56b9b9fbf53d1a45ff52057c3b2affa107d"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/reservatorio-freio-traseiro-sem-tampa-bajaj-dominar-200-ns200-original-299",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Reservatório Freio Traseiro Sem Tampa Bajaj Dominar 200 NS200 Original (JG131821)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "35",
     "item": "5",
@@ -819,6 +846,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 13: DISC PAD SET REAR CALIPER ENDU"
      }
+    },
+    {
+     "codigo": "36DH4174",
+     "variante": "Dominar e NS 160/200/400 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/par-pastilhas-freio-traseiras-bajaj-dominar-e-ns-160-200-400-146",
+      "local": "anúncio da Rota Peças (BR): \"Par Pastilhas Freio Traseiras Bajaj Dominar e NS 160/200/400\", código 36DH4174 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -844,13 +880,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/36DH4174-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/16_59_23_646_0ac171b8406c44043431a6cb38d9f93f.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/par-pastilhas-freio-traseiras-bajaj-dominar-e-ns-160-200-400-146",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "f2e131084a60b661fab75831959940000890a64ca721570e184e33e95b944bbe"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": true,
-   "pendencias": [
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/par-pastilhas-freio-traseiras-bajaj-dominar-e-ns-160-200-400-146",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Par Pastilhas Freio Traseiras Bajaj Dominar e NS 160/200/400 (36DH4174)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": true,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "35",
     "item": "13",

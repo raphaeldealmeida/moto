@@ -106,6 +106,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 1: TUBE ASSEMBLY HANDLEBAR LH"
      }
+    },
+    {
+     "codigo": "JL151021",
+     "variante": "Dominar e NS 160/200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-esquerdo-bajaj-dominar-e-ns-160-200-original-336",
+      "local": "anúncio da Rota Peças (BR): \"Semi Guidão Tubo Esquerdo Bajaj Dominar e NS 160/200 Original\", código JL151021 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -141,13 +150,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL151021-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/04/25/12_13_29_438_4a6d8a04e0611c6d68e5dbe6e37bc726.png",
+     "documento": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-esquerdo-bajaj-dominar-e-ns-160-200-original-336",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "021392482c27ed7b7bdf1944842b96789996b28c539b9b7be95f9493313f01c3"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-esquerdo-bajaj-dominar-e-ns-160-200-original-336",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Semi Guidão Tubo Esquerdo Bajaj Dominar e NS 160/200 Original (JL151021)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "38",
@@ -1760,6 +1787,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 7: TUBE ASSEMBLY HANDLEBAR RH"
      }
+    },
+    {
+     "codigo": "JL151034",
+     "variante": "Dominar e NS 160/200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-direito-bajaj-dominar-e-ns-160-200-original-367",
+      "local": "anúncio da Rota Peças (BR): \"Semi Guidão Tubo Direito Bajaj Dominar e NS 160/200 Original\", código JL151034 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -1784,13 +1820,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL151034-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/04/25/12_14_59_262_b97f1e8e455d0d6c8061b528d9acd295.png",
+     "documento": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-direito-bajaj-dominar-e-ns-160-200-original-367",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "c91fc949d6272defb850e21944f079c53c1bc662febc9fa252d5bfa48bf91e91"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/semi-guidao-tubo-direito-bajaj-dominar-e-ns-160-200-original-367",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Semi Guidão Tubo Direito Bajaj Dominar e NS 160/200 Original (JL151034)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {

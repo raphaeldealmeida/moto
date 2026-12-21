@@ -34,6 +34,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 1: BRAKE LEVER FRONT"
      }
+    },
+    {
+     "codigo": "JG161010",
+     "variante": "Dominar 160/200/250/400 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/manete-de-freio-bajaj-dominar-160-200-250-400-original-129",
+      "local": "anúncio da Rota Peças (BR): \"Manete De Freio Bajaj Dominar 160/200/250/400 Original\", código JG161010 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -69,13 +78,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG161010-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/16_50_10_40_3e22319bf47c11beeca60b1fca83348a.png",
+     "documento": "https://www.pecasrota.com.br/produto/manete-de-freio-bajaj-dominar-160-200-250-400-original-129",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "ca559ff833ff34fe3691d1c85e766f638a5c3429c803b60320a850b5cbccdc67"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/manete-de-freio-bajaj-dominar-160-200-250-400-original-129",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Manete De Freio Bajaj Dominar 160/200/250/400 Original (JG161010)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1000,13 +1028,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131827-rota-1.jpeg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/05/05/10_57_13_214_d2471acf6ed496c9c0f2e03c9a198e55.jpeg",
+     "documento": "https://www.pecasrota.com.br/produto/pastilha-de-freio-dianteira-bajaj-dominar-ns-400z-original-145",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6fc54cf49b0d282cbbd137241db1661c11fdb71acbaae104548079e09a70a1f7"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/pastilha-de-freio-dianteira-bajaj-dominar-ns-400z-original-145",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Pastilha de Freio Dianteira Bajaj Dominar NS 400Z Original (JR131827)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1290,6 +1337,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 31 (Front Hub) do catálogo UG2, item 7: DISC BRAKE DIA 300"
      }
+    },
+    {
+     "codigo": "JR131026",
+     "variante": "Dominar NS 160/200, 2024 em diante (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/disco-freio-dianteiro-dominar-ns-160-200-2024-em-diante-481",
+      "local": "anúncio da Rota Peças (BR): \"Disco Freio Dianteiro Dominar NS 160/200 2024 em diante\", código JR131026 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -1325,13 +1381,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131026-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/05/19/16_31_00_962_a47509b2f4994f85b582c4d730690be3.png",
+     "documento": "https://www.pecasrota.com.br/produto/disco-freio-dianteiro-dominar-ns-160-200-2024-em-diante-481",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "c02979766cdb8a7f3930003199062ac93e68f9cc708cb16bbca02980fc1a0b10"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/disco-freio-dianteiro-dominar-ns-160-200-2024-em-diante-481",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Disco Freio Dianteiro Dominar NS 160/200 2024 em diante (JR131026)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: disco da carburada (260 mm, sem ABS); a Dominar BR tem disco de 300 mm com roda fônica",
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: disco da carburada (260 mm, sem ABS); a Dominar BR tem disco de 300 mm com roda fônica"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1889,6 +1964,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 25: SWITCH BRAKE"
      }
+    },
+    {
+     "codigo": "DJ201109",
+     "variante": "Dominar/Pulsar NS (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/interruptor-de-freio-dianteiro-bajaj-dominar-pulsar-ns-original-860",
+      "local": "anúncio da Rota Peças (BR): \"Interruptor de Freio Dianteiro Bajaj Dominar / Pulsar NS Original\", código DJ201109 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -1913,13 +1997,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    },
+    {
+     "arquivo": "catalogo/fotos/DJ201109-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/10/23/16_34_22_176_062e2c863df71b5e6bb90fb43850f2a0.png",
+     "documento": "https://www.pecasrota.com.br/produto/interruptor-de-freio-dianteiro-bajaj-dominar-pulsar-ns-original-860",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "7514de56709353099d42949682795a3dc637630c8ac62d65ea63ea79812211f8"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/interruptor-de-freio-dianteiro-bajaj-dominar-pulsar-ns-original-860",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Interruptor de Freio Dianteiro Bajaj Dominar / Pulsar NS Original (DJ201109)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)",
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": true,
