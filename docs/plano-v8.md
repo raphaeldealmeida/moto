@@ -9,6 +9,8 @@ Dec 20, 2026 · @Raphael de Almeida
 
 ## Objetivo e perguntas de estudo
 
+**A moto do dono é da geração UG2 (21/12/2026, declaração do dono).** Pulsar/Dominar NS200 UG2 FI: injeção, ABS de dois canais, garfo invertido de 33 mm, painel LCD com Bluetooth, ano-modelo 2027 (o chassi não é registrado no repositório, que é público). O catálogo de peças da Bajaj dessa geração (27/03/2026) é a fonte principal de códigos: `manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf`, extraído em `dados/catalogo-ug2.json`. O catálogo local (carburada BS IV) e os de 2017–2019 (Euro III/IV) ficam como referência, e os códigos deles são de outra geração. Não foi conferida a etiqueta da unidade ABS (`JR131984` ou `JR131983`), que seria a prova física.
+
 O projeto é um laboratório pessoal: uma ferramenta web e uma base de dados da Bajaj Dominar NS200 brasileira para estudar e experimentar. O aprendizado vem de usar a ferramenta e também de construí-la.
 
 Não é um trabalho acadêmico a submeter. O rigor de fontes, incerteza e verificação fica porque faz parte do aprendizado, e não para convencer ninguém.
