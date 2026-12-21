@@ -49,9 +49,29 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL121032-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_974624-MCO83057996131_032025-O-suspension-completa-invertida-pulsar-ns-200ug-original-bajaj.webp",
+     "documento": "https://www.mercadolibre.com.co/suspension-completa-invertida-pulsar-ns-200ug-original-bajaj/up/MCOU3068716370",
+     "local": "foto principal do anúncio (o par de pernas do garfo invertido, na caixa)",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "3e2228cb7df6820314c79d614478d0a259f3302be24ba6907825c777c34b492c"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/suspension-completa-invertida-pulsar-ns-200ug-original-bajaj/up/MCOU3068716370",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Suspensión Completa Invertida Pulsar Ns 200ug Original Bajaj (JL121032)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 40"

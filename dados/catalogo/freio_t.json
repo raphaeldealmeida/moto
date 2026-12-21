@@ -102,6 +102,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 2: CYLINDER ASSEMBLY MASTER REAR"
      }
+    },
+    {
+     "codigo": "JL131990",
+     "variante": "Dominar 200, 2024 em diante (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/cilindro-mestre-traseiro-bajaj-dominar-200-24-25-original-535",
+      "local": "anúncio da Rota Peças (BR): \"Cilindro Mestre Traseiro Bajaj Dominar 200 24-25 Original\", compatível com a \"Bajaj Dominar 200 – Ano 2024 em diante\"; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -149,6 +158,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "7daf1db7dc2aee72625717969e9c36d03064edf47ffd9b171e5fbc0a16e84522"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131990-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/05/27/15_59_08_814_d03b86952ae18a4b18234da9ca8487bc.png",
+     "documento": "https://www.pecasrota.com.br/produto/cilindro-mestre-traseiro-bajaj-dominar-200-24-25-original-535",
+     "local": "foto principal do anúncio (mestre traseiro com mangueira e reservatório)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "980f5d0790d87d89e263589f55d211ddb89631e78eb1d41930c5f8adc93d957b"
     }
    ],
    "compra": [
@@ -165,6 +185,14 @@
      "loja": "Parts on Bike",
      "pais": "IN",
      "titulo": "Bajaj REAR MASTER CYLINDER ASSEMBLY P.NO DT131866 PULSAR-RS 200/NS-160/NS-200 BS-4/BS-6 2017-2025",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.pecasrota.com.br/produto/cilindro-mestre-traseiro-bajaj-dominar-200-24-25-original-535",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Cilindro Mestre Traseiro Bajaj Dominar 200 24-25 Original (JL131990)",
      "data": "2026-12-21",
      "verificado": true
     }
@@ -464,6 +492,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 1: CALIPER ASSEMBLY REAR"
      }
+    },
+    {
+     "codigo": "JR131883",
+     "variante": "Dominar NS200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/conjunto-de-pinca-traseira-bajaj-ns-200-ns-400z-original-515",
+      "local": "anúncio da Rota Peças (BR): \"Conjunto Pinça de Freio Original Bajaj para Dominar NS200 e Dominar NS400Z\", código JR131883; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -533,6 +570,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "0633cf4d7c45367d3f686c7298f11f07fb9036fcb3e1ac3fde2644aef7b4fdcf"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131883-rota-1.png",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2026/05/22/08_39_32_510_c35d47218dad402d70b66cfba46096ab.png",
+     "documento": "https://www.pecasrota.com.br/produto/conjunto-de-pinca-traseira-bajaj-ns-200-ns-400z-original-515",
+     "local": "foto principal do anúncio (pinça traseira JR131883 sobre a caixa Bajaj, com a etiqueta)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4e2f46e20a9989077364d5123768a924281985b13bacb8b6445a41ec8706ef5b"
     }
    ],
    "compra": [
@@ -573,6 +621,14 @@
      "loja": "Mototarz",
      "pais": "TR",
      "titulo": "Bajaj Pulsar NS 200 Arka Fren Alt Merkez DT131826",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.pecasrota.com.br/produto/conjunto-de-pinca-traseira-bajaj-ns-200-ns-400z-original-515",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Conjunto de Pinça Traseira Bajaj Ns 200 / Ns 400z Original (JR131883; Dominar NS200 e NS400Z)",
      "data": "2026-12-21",
      "verificado": true
     }

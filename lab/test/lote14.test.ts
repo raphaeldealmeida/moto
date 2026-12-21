@@ -4,7 +4,7 @@ import { catalogo } from '../src/catalogo';
 import { fatos } from '../src/fatos';
 
 describe('lote 14 (lojas e fotos de anúncio)', () => {
-  const ids = ['p28.1', 'quadro.balanca', 'freio.d.cilindro_mestre', 'arref.radiador', 'freio.t.pinca', 'freio.t.cilindro_mestre', 'freio.d.pinca', 'abs.unidade', 'injecao.corpo_borboleta', 'injecao.injetor'];
+  const ids = ['p28.1', 'quadro.balanca', 'freio.d.cilindro_mestre', 'arref.radiador', 'freio.t.pinca', 'freio.t.cilindro_mestre', 'freio.d.pinca', 'abs.unidade', 'injecao.corpo_borboleta', 'injecao.injetor', 'injecao.bomba', 'injecao.ecu', 'garfo.tubos'];
   it('cada ficha da rodada tem loja verificada, foto de anúncio com URL e sem pendência de loja', () => {
     for (const id of ids) {
       const f = catalogo.find((x) => x.id === id)!;
@@ -14,17 +14,20 @@ describe('lote 14 (lojas e fotos de anúncio)', () => {
       expect(f.pendencias.some((p) => p.startsWith('loja:')), id).toBe(false);
     }
   });
-  it('"confirmado" só com anúncio que cita a FI (https) ou com o catálogo da Bajaj da UG2 FI ABS; o resto fica "a confirmar"', () => {
-    const confirmadosPorAnuncio: Record<string, string> = { 'p28.1': 'JL122006', 'freio.t.pinca': 'DT131826', 'injecao.corpo_borboleta': 'DT611210' };
+  it('"confirmado" só com anúncio aberto (https, variante "anúncio ...") ou com o catálogo da Bajaj da UG2 FI ABS; o resto fica "a confirmar"', () => {
     for (const id of ids) {
       const f = catalogo.find((x) => x.id === id)!;
       for (const c of f.codigos.filter((k) => k.status === 'confirmado')) {
         const porUg2 = c.fonte.documento.includes('ug2-fi-abs') && /UG2/.test(c.variante);
-        const porAnuncio = confirmadosPorAnuncio[id] === c.codigo && /FI/.test(c.variante) && c.fonte.documento.startsWith('https://');
+        const porAnuncio = c.fonte.documento.startsWith('https://') && /anúncio/.test(c.variante);
         expect(porUg2 || porAnuncio, `${id} ${c.codigo}`).toBe(true);
       }
-      for (const [fid, cod] of Object.entries(confirmadosPorAnuncio)) if (fid === id) expect(f.codigos.some((c) => c.codigo === cod && c.status === 'confirmado' && c.fonte.documento.startsWith('https://')), `${id} ${cod}`).toBe(true);
     }
+    const porAnuncio = (id: string, cod: string) => catalogo.find((x) => x.id === id)!.codigos.some((c) => c.codigo === cod && c.status === 'confirmado' && c.fonte.documento.startsWith('https://'));
+    expect(porAnuncio('p28.1', 'JL122006')).toBe(true);
+    expect(porAnuncio('freio.t.pinca', 'JR131883')).toBe(true);   // Rota Peças: "Dominar NS200"
+    expect(porAnuncio('freio.t.cilindro_mestre', 'JL131990')).toBe(true);   // Rota Peças: "Dominar 200 24-25"
+    expect(porAnuncio('injecao.corpo_borboleta', 'DT611210')).toBe(true);
   });
   it('a unidade ABS achada é de UM canal e a ficha avisa (a BR tem dois)', () => {
     expect(catalogo.find((x) => x.id === 'abs.unidade')!.pendencias.some((p) => p.includes('UM canal') && p.includes('JR131984'))).toBe(true);

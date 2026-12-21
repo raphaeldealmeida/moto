@@ -90,6 +90,48 @@ LOTE = [
     ], [
         ("JG611007-mysparemarket-1.png", "https://mysparemarket.com/cdn/shop/files/SHOPIFYNEWUPLOADS_62.png", "https://mysparemarket.com/products/fuel-injector-white-dot-jg611007", "MySpareMarket", "imagem do anúncio (arte da loja com o código JG611007 e a logomarca KTM; o injetor serve também a Duke e RC 200)"),
     ], {}),
+    # --- Terceira rodada (21/12/2026): códigos da UG2 FI ABS (catálogo Bajaj de 27/03/2026), lojas do Brasil, Peru e México ---
+    ("freio.t.pinca", "freio_t", [
+        ("https://www.pecasrota.com.br/produto/conjunto-de-pinca-traseira-bajaj-ns-200-ns-400z-original-515", "Rota Peças", "BR", "Conjunto de Pinça Traseira Bajaj Ns 200 / Ns 400z Original (JR131883; Dominar NS200 e NS400Z)"),
+    ], [
+        ("JR131883-rota-1.png", "https://cdn.vnda.com.br/pecasrota/2026/05/22/08_39_32_510_c35d47218dad402d70b66cfba46096ab.png", "https://www.pecasrota.com.br/produto/conjunto-de-pinca-traseira-bajaj-ns-200-ns-400z-original-515", "Rota Peças", "foto principal do anúncio (pinça traseira JR131883 sobre a caixa Bajaj, com a etiqueta)"),
+    ], {"confirma": ("JR131883", "Dominar NS200 (anúncio Rota Peças, Brasil)", "anúncio da Rota Peças (BR): \"Conjunto Pinça de Freio Original Bajaj para Dominar NS200 e Dominar NS400Z\", código JR131883; confirmação do vendedor, não da Bajaj", 0)}),
+    ("freio.t.cilindro_mestre", "freio_t", [
+        ("https://www.pecasrota.com.br/produto/cilindro-mestre-traseiro-bajaj-dominar-200-24-25-original-535", "Rota Peças", "BR", "Cilindro Mestre Traseiro Bajaj Dominar 200 24-25 Original (JL131990)"),
+    ], [
+        ("JL131990-rota-1.png", "https://cdn.vnda.com.br/pecasrota/2026/05/27/15_59_08_814_d03b86952ae18a4b18234da9ca8487bc.png", "https://www.pecasrota.com.br/produto/cilindro-mestre-traseiro-bajaj-dominar-200-24-25-original-535", "Rota Peças", "foto principal do anúncio (mestre traseiro com mangueira e reservatório)"),
+    ], {"confirma": ("JL131990", "Dominar 200, 2024 em diante (anúncio Rota Peças, Brasil)", "anúncio da Rota Peças (BR): \"Cilindro Mestre Traseiro Bajaj Dominar 200 24-25 Original\", compatível com a \"Bajaj Dominar 200 – Ano 2024 em diante\"; confirmação do vendedor, não da Bajaj", 0)}),
+    ("injecao.bomba", "injecao", [
+        ("https://www.pecasrota.com.br/produto/bomba-de-combustivel-bajaj-dominar-e-ns-160-200-original-17", "Rota Peças", "BR", "Bomba De Combustível Bajaj Dominar e NS 160/200 Original (AA201375)"),
+        ("https://www.croslandrepuestos.pe/bomba-para-combustible-aa201375/p", "Crosland Repuestos", "PE", "BOMBA PARA COMBUSTIBLE - AA201375 - PULSAR 200 NS FI 2023, 2023 NEW, 200 NS TD FI UG2"),
+    ], [
+        ("AA201375-rota-1.jpg", "https://cdn.vnda.com.br/pecasrota/2025/12/17/16_16_17_395_e304b3a31273dd7561a4a117b3055215.jpg", "https://www.pecasrota.com.br/produto/bomba-de-combustivel-bajaj-dominar-e-ns-160-200-original-17", "Rota Peças", "foto principal do anúncio (módulo da bomba de combustível)"),
+        ("AA201375-crosland-1.jpg", "https://croslandpe.vtexassets.com/arquivos/ids/174908/AA201375_2.jpg", "https://www.croslandrepuestos.pe/bomba-para-combustible-aa201375/p", "Crosland Repuestos", "foto principal do anúncio"),
+    ], {"confirma": [("AA201375", "Dominar e NS 160/200 (anúncio Rota Peças, Brasil)", "anúncio da Rota Peças (BR): \"Bomba De Combustível Bajaj Dominar e NS 160/200 Original\", código AA201375; confirmação do vendedor, não da Bajaj", 0), ("AA201375", "Pulsar 200 NS TD FI UG2 (anúncio Crosland, Peru)", "anúncio da Crosland (Peru): bomba AA201375 para \"Pulsar 200 NS FI 2023\" e \"Pulsar 200 NS TD FI UG2\"; confirmação do vendedor, não da Bajaj", 1)]}),
+    ("injecao.ecu", "injecao", [
+        ("https://www.croslandrepuestos.pe/ecu-pd351425/p", "Crosland Repuestos", "PE", "ECU - PD351425 - PULSAR 200 NS FI 2023, 200 NS TD FI UG2"),
+    ], [
+        ("PD351425-crosland-1.jpg", "https://croslandpe.vtexassets.com/arquivos/ids/167760/PD351425_2.jpg", "https://www.croslandrepuestos.pe/ecu-pd351425/p", "Crosland Repuestos", "foto principal do anúncio (ECU com a etiqueta Bajaj PD 35 1425)"),
+    ], {}),
+    ("p28.1", "roda_t", [
+        ("https://www.croslandrepuestos.pe/amortiguador-jf122134/p", "Crosland Repuestos", "PE", "AMORTIGUADOR - JF122134 - PULSAR 200 NS FI 2023 NEW, 200 NS TD FI UG2"),
+    ], [
+        ("JF122134-crosland-1.jpg", "https://croslandpe.vtexassets.com/arquivos/ids/176171/JF122134_2.jpg", "https://www.croslandrepuestos.pe/amortiguador-jf122134/p", "Crosland Repuestos", "foto principal do anúncio (monoshock com mola vermelha, o da UG2)"),
+    ], {}),
+    ("garfo.tubos", "direcao", [
+        ("https://www.mercadolibre.com.co/suspension-completa-invertida-pulsar-ns-200ug-original-bajaj/up/MCOU3068716370", "Mercado Libre", "CO", "Suspensión Completa Invertida Pulsar Ns 200ug Original Bajaj (JL121032)"),
+    ], [
+        ("JL121032-mlco-1.webp", "https://http2.mlstatic.com/D_NQ_NP_974624-MCO83057996131_032025-O-suspension-completa-invertida-pulsar-ns-200ug-original-bajaj.webp", "https://www.mercadolibre.com.co/suspension-completa-invertida-pulsar-ns-200ug-original-bajaj/up/MCOU3068716370", "Mercado Libre", "foto principal do anúncio (o par de pernas do garfo invertido, na caixa)"),
+    ], {}),
+    ("freio.d.pinca", "freio_d", [
+        ("https://articulo.mercadolibre.com.mx/MLM-3688167185-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug-_JM", "Mercado Libre", "MX", "Caliper De Freno Delantero Bajaj Original / Ns400z/ Ns200 Ug (JL132013)"),
+    ], [
+        ("JL132013-mlmx-1.webp", "https://http2.mlstatic.com/D_NQ_NP_629415-MLA118303677312_102026-O-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug.webp", "https://articulo.mercadolibre.com.mx/MLM-3688167185-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug-_JM", "Mercado Libre", "foto principal do anúncio (pinça dianteira na caixa Bajaj)"),
+    ], {"confirma": ("JL132013", "Pulsar NS200 UG (anúncio Mercado Libre México)", "anúncio do Mercado Libre México: \"Caliper de freno delantero Bajaj original / Ns400z / Ns200 Ug\", com o código JL132013; confirmação do vendedor, não da Bajaj", 0)}),
+    ("abs.unidade", "freio_d", [
+        ("https://www.croslandrepuestos.pe/unidad-abs-jr131983/p", "Crosland Repuestos", "PE", "UNIDAD ABS - JR131983 - PULSAR 160 NS TD FI UG2, 200 NS TD FI UG2"),
+        ("https://mittalautospares.in/p/368639/unit-abs-wet-from-usd-fork-apr24-jr131984", "Mittal Auto Spares", "IN", "Unit ABS Wet [From USD Fork (Apr24)] – JR131984 for BAJAJ PULSAR N 160cc 2025"),
+    ], [], {"pendencia": "variante: a Crosland (Peru) lista o JR131983 como unidade ABS da \"Pulsar 200 NS TD FI UG2\" e a Mittal (Índia) lista o JR131984 como \"From USD Fork (Apr24)\"; o catálogo da Bajaj de março de 2026 traz só o JR131984. Os dois códigos existem para a UG2: o JR131984 parece ser o mais novo (a partir de abr/2024), mas isso não está dito em fonte", "codigo_extra": ("JR131983", "Pulsar 200 NS TD FI UG2 (anúncio Crosland, Peru)", "anúncio da Crosland (Peru): \"Unidad ABS - JR131983 - Pulsar 160 NS TD FI UG2, Pulsar 200 NS TD FI UG2\"; confirmação do vendedor, não da Bajaj", 0)}),
 ]
 
 
@@ -110,10 +152,15 @@ def main():
             ficha["fotos"].append({"arquivo": f"catalogo/fotos/{arquivo}", "tipo": "anuncio", "url": url_img, "documento": pagina, "local": local,
                                    "loja": loja, "vendedor": None, "data": DATA, "sha256": h})
         if "confirma" in extra:
-            cod, var, local, idx = extra["confirma"]
-            if not any(c["variante"] == var and c["codigo"] == cod for c in ficha["codigos"]):
-                ficha["codigos"].append({"codigo": cod, "variante": var, "status": "confirmado", "fonte": {"documento": compras[idx][0], "local": local}})
+            conf = extra["confirma"]
+            for cod, var, local, idx in (conf if isinstance(conf, list) else [conf]):
+                if not any(c["variante"] == var and c["codigo"] == cod for c in ficha["codigos"]):
+                    ficha["codigos"].append({"codigo": cod, "variante": var, "status": "confirmado", "fonte": {"documento": compras[idx][0], "local": local}})
         ficha["pendencias"] = [p for p in ficha["pendencias"] if not p.startswith("loja:")]
+        if "codigo_extra" in extra:
+            cod, var, local, idx = extra["codigo_extra"]
+            if not any(c["codigo"] == cod and c["variante"] == var for c in ficha["codigos"]):
+                ficha["codigos"].append({"codigo": cod, "variante": var, "status": "confirmado", "fonte": {"documento": compras[idx][0], "local": local}})
         pend = extra.get("pendencia")
         if pend and pend not in ficha["pendencias"]:
             ficha["pendencias"].append(pend)

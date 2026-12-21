@@ -310,6 +310,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 7: WET UNIT ABS"
      }
+    },
+    {
+     "codigo": "JR131983",
+     "variante": "Pulsar 200 NS TD FI UG2 (anúncio Crosland, Peru)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.croslandrepuestos.pe/unidad-abs-jr131983/p",
+      "local": "anúncio da Crosland (Peru): \"Unidad ABS - JR131983 - Pulsar 160 NS TD FI UG2, Pulsar 200 NS TD FI UG2\"; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -393,12 +402,30 @@
      "titulo": "Bajaj Pulsar NS200 (BS4, 2017-19): ABS System (Abs Unit-K16A, 1Ch Abs, JL131926 | JL131929)",
      "data": "2026-12-21",
      "verificado": true
+    },
+    {
+     "url": "https://www.croslandrepuestos.pe/unidad-abs-jr131983/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "UNIDAD ABS - JR131983 - PULSAR 160 NS TD FI UG2, 200 NS TD FI UG2",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://mittalautospares.in/p/368639/unit-abs-wet-from-usd-fork-apr24-jr131984",
+     "loja": "Mittal Auto Spares",
+     "pais": "IN",
+     "titulo": "Unit ABS Wet [From USD Fork (Apr24)] – JR131984 for BAJAJ PULSAR N 160cc 2025",
+     "data": "2026-12-21",
+     "verificado": true
     }
    ],
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 35",
-    "variante: o JL131929 é a unidade de UM canal da NS200 BS4 2017–19 (99rpm). O catálogo da BikeAparts da NS200 2025 BS6 dá a unidade de DOIS canais, JR131984 (prancha 41), que vem com o garfo invertido, o chicote JL380603 e o sensor de roda JR403608: é a candidata para a Dominar BR; falta anúncio de loja que a cite com a Dominar ou a NS200 de 2 canais"
+    "variante: o JL131929 é a unidade de UM canal da NS200 BS4 2017–19 (99rpm). O catálogo da BikeAparts da NS200 2025 BS6 dá a unidade de DOIS canais, JR131984 (prancha 41), que vem com o garfo invertido, o chicote JL380603 e o sensor de roda JR403608: é a candidata para a Dominar BR; falta anúncio de loja que a cite com a Dominar ou a NS200 de 2 canais",
+    "variante: a 99rpm descreve o JL131929 como \"Abs Unit K16A (1Ch ABS)\" da NS200 BS4 2017–19, isto é, ABS de UM canal; a Dominar BR tem ABS de DOIS canais (2023 em diante), com outra unidade: achar o código dela",
+    "variante: a Crosland (Peru) lista o JR131983 como unidade ABS da \"Pulsar 200 NS TD FI UG2\" e a Mittal (Índia) lista o JR131984 como \"From USD Fork (Apr24)\"; o catálogo da Bajaj de março de 2026 traz só o JR131984. Os dois códigos existem para a UG2: o JR131984 parece ser o mais novo (a partir de abr/2024), mas isso não está dito em fonte"
    ]
   },
   {
@@ -613,6 +640,24 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 35 do catálogo da BikeAparts, item 1: Caliper Assy Brake Front, Single Channel"
      }
+    },
+    {
+     "codigo": "JL132013",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 1: CALIPER ASSEMBLY FRONT"
+     }
+    },
+    {
+     "codigo": "JL132013",
+     "variante": "Pulsar NS200 UG (anúncio Mercado Libre México)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://articulo.mercadolibre.com.mx/MLM-3688167185-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug-_JM",
+      "local": "anúncio do Mercado Libre México: \"Caliper de freno delantero Bajaj original / Ns400z / Ns200 Ug\", com o código JL132013; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -659,6 +704,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "813e37fa93cf118b25fbc57117c703af88d1266745c30c6ffeab1daa58addf4a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL132013-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_629415-MLA118303677312_102026-O-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug.webp",
+     "documento": "https://articulo.mercadolibre.com.mx/MLM-3688167185-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug-_JM",
+     "local": "foto principal do anúncio (pinça dianteira na caixa Bajaj)",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "5ecf4600a2578cab522f61cc5323966a2d3320948ec1e16257d954f569ca6ab9"
     }
    ],
    "compra": [
@@ -675,6 +731,14 @@
      "loja": "Bike Auto Parts (BikeAparts)",
      "pais": "IN",
      "titulo": "DT131853 - Bike Auto Parts",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://articulo.mercadolibre.com.mx/MLM-3688167185-caliper-de-freno-delantero-bajaj-original-ns400z-ns200-ug-_JM",
+     "loja": "Mercado Libre",
+     "pais": "MX",
+     "titulo": "Caliper De Freno Delantero Bajaj Original / Ns400z/ Ns200 Ug (JL132013)",
      "data": "2026-12-21",
      "verificado": true
     }
@@ -867,6 +931,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 6 (jogo de pastilhas; modelo BS IV)"
+     }
+    },
+    {
+     "codigo": "JR131827",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 5: PAD SET BRAKE FRONT"
      }
     }
    ],

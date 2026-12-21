@@ -1465,6 +1465,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "d6d7d7e2bd3bc2f08b1f79f2c4095d3547a9aad0b4c6520cc05e30874327cb09"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF122134-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/176171/JF122134_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/amortiguador-jf122134/p",
+     "local": "foto principal do anúncio (monoshock com mola vermelha, o da UG2)",
+     "loja": "Crosland Repuestos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "ad98b10034cacf6f4c5dbcf5908cba6e96bfa317d03034514fb8f9ade1595b19"
     }
    ],
    "compra": [
@@ -1481,6 +1492,14 @@
      "loja": "Mercado Libre",
      "pais": "CO",
      "titulo": "Amortiguador Tras Pulsar 200 Ns Bajaj Original Jl122006",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.croslandrepuestos.pe/amortiguador-jf122134/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "AMORTIGUADOR - JF122134 - PULSAR 200 NS FI 2023 NEW, 200 NS TD FI UG2",
      "data": "2026-12-21",
      "verificado": true
     }

@@ -43,6 +43,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 6: PUMP FUEL"
      }
+    },
+    {
+     "codigo": "AA201375",
+     "variante": "Dominar e NS 160/200 (anúncio Rota Peças, Brasil)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.pecasrota.com.br/produto/bomba-de-combustivel-bajaj-dominar-e-ns-160-200-original-17",
+      "local": "anúncio da Rota Peças (BR): \"Bomba De Combustível Bajaj Dominar e NS 160/200 Original\", código AA201375; confirmação do vendedor, não da Bajaj"
+     }
+    },
+    {
+     "codigo": "AA201375",
+     "variante": "Pulsar 200 NS TD FI UG2 (anúncio Crosland, Peru)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.croslandrepuestos.pe/bomba-para-combustible-aa201375/p",
+      "local": "anúncio da Crosland (Peru): bomba AA201375 para \"Pulsar 200 NS FI 2023\" e \"Pulsar 200 NS TD FI UG2\"; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": null,
@@ -64,9 +82,48 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "eb9097fb235b19ad1ec3878ac9d348222d054a4137299c0cd016c0ff5b532fc9"
+    },
+    {
+     "arquivo": "catalogo/fotos/AA201375-rota-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://cdn.vnda.com.br/pecasrota/2025/12/17/16_16_17_395_e304b3a31273dd7561a4a117b3055215.jpg",
+     "documento": "https://www.pecasrota.com.br/produto/bomba-de-combustivel-bajaj-dominar-e-ns-160-200-original-17",
+     "local": "foto principal do anúncio (módulo da bomba de combustível)",
+     "loja": "Rota Peças",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "8eecd4fc5d73a4c8b029a517d4b3789f5d69763faef7b2db844a29fb15363176"
+    },
+    {
+     "arquivo": "catalogo/fotos/AA201375-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/174908/AA201375_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/bomba-para-combustible-aa201375/p",
+     "local": "foto principal do anúncio",
+     "loja": "Crosland Repuestos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "797de1330e5f78d03149a4d148ea9dff43a2ed1586b124a8a20e994eb0ad251c"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.pecasrota.com.br/produto/bomba-de-combustivel-bajaj-dominar-e-ns-160-200-original-17",
+     "loja": "Rota Peças",
+     "pais": "BR",
+     "titulo": "Bomba De Combustível Bajaj Dominar e NS 160/200 Original (AA201375)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.croslandrepuestos.pe/bomba-para-combustible-aa201375/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "BOMBA PARA COMBUSTIBLE - AA201375 - PULSAR 200 NS FI 2023, 2023 NEW, 200 NS TD FI UG2",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": false,
    "pendencias": [
     "cotas sem fonte (P26: anúncio do módulo JL171856 com medidas)",
@@ -284,6 +341,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 18 do catálogo da BikeAparts, item 1: Assembly Throttle Body"
+     }
+    },
+    {
+     "codigo": "JL611204",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 1: BODY THROTTLE ASSEMBLY"
      }
     }
    ],
@@ -719,6 +785,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 54 do catálogo da BikeAparts, item 27: ECU"
      }
+    },
+    {
+     "codigo": "PD351425",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 50 (Battrey & ECU Assembly) do catálogo UG2, item 13: ECU EMS"
+     }
     }
    ],
    "catalogo": null,
@@ -729,8 +804,29 @@
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Caixa de 100 × 80 × 30 mm sob o banco do piloto, em cima da bateria (figura do roteamento do chicote da nota de treinamento da FI: ECU junto da bateria e dos relés); tamanho e lugar exato desenhados. Forma L1, nada medido"
    },
-   "fotos": [],
-   "compra": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/PD351425-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/167760/PD351425_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/ecu-pd351425/p",
+     "local": "foto principal do anúncio (ECU com a etiqueta Bajaj PD 35 1425)",
+     "loja": "Crosland Repuestos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b30794f83a8a0662f3f2ff5aa473c1ddd4a20bfcdcd9e5ea80ac492923950df7"
+    }
+   ],
+   "compra": [
+    {
+     "url": "https://www.croslandrepuestos.pe/ecu-pd351425/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "ECU - PD351425 - PULSAR 200 NS FI 2023, 200 NS TD FI UG2",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": false,
    "pendencias": [
     "código da ECU (Bosch ou Varroc) da versão BR"

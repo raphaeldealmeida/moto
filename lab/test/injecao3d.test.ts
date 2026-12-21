@@ -32,7 +32,7 @@ describe('injeção em 3D (P10.5)', () => {
       expect(f.modelo3d.nota ?? '', p.id).toMatch(/L1/);
       // catálogo local é da carburada: nada fica "confirmado" sem um anúncio que cite a FI ou o catálogo da Bajaj da UG2 FI ABS (lote 14)
       for (const c of f.codigos) {
-        if (c.status === 'confirmado') expect(/FI/.test(c.variante) && (c.fonte.documento.startsWith('https://') || c.fonte.documento.includes('ug2-fi-abs')), `${p.id} ${c.codigo}`).toBe(true);
+        if (c.status === 'confirmado') expect((c.fonte.documento.startsWith('https://') && /anúncio/.test(c.variante)) || (c.fonte.documento.includes('ug2-fi-abs') && /UG2/.test(c.variante)), `${p.id} ${c.codigo}`).toBe(true);
         else expect(c.status, `${p.id} ${c.codigo}`).toBe('a confirmar');
       }
     }

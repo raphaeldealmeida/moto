@@ -38,6 +38,15 @@ def extrair():
     print(len(d["pranchas"]), "pranchas,", sum(len(p["itens"]) for p in d["pranchas"]), "itens")
 
 
+# Códigos da UG2 que trocaram o da geração anterior: ficha, código novo (aparece no catálogo UG2, prancha e item lidos de lá)
+ADICIONAIS = {
+    "injecao.corpo_borboleta": ["JL611204"],       # o JL611205 da BikeAparts 2025 não consta na UG2
+    "injecao.ecu": ["PD351425"],                    # idem JL351478
+    "freio.d.pinca": ["JL132013"],                  # idem JL131960
+    "freio.d.pastilha_pistao": ["JR131827"],
+}
+
+
 def fichas():
     cat = json.loads(SAIDA.read_text())
     idx: dict[str, tuple] = {}
@@ -48,7 +57,11 @@ def fichas():
     n = 0
     for a in arqs.values():
         for f in a["pecas"]:
+            for extra in ADICIONAIS.get(f["id"], []):
+                if not any(c["codigo"] == extra for c in f["codigos"]) and extra in idx:
+                    f["codigos"].append({"codigo": extra, "variante": VAR, "status": "a confirmar", "fonte": {"documento": PDF, "local": "(será confirmado abaixo)"}})
             for cod in dict.fromkeys(c["codigo"] for c in f["codigos"]):
+                f["codigos"] = [c for c in f["codigos"] if not (c["codigo"] == cod and c["variante"] == VAR and c["status"] == "a confirmar")] if cod in idx and cod in ADICIONAIS.get(f["id"], []) else f["codigos"]
                 if cod in idx and not any(c["codigo"] == cod and c["variante"] == VAR for c in f["codigos"]):
                     pr, tit, item, desc = idx[cod]
                     f["codigos"].append({"codigo": cod, "variante": VAR, "status": "confirmado",
