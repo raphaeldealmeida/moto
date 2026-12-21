@@ -17,6 +17,9 @@ export interface Marca {
 }
 export interface Foto {
   id: string; arquivo: string; publico: string; fonte: string; variante: string;
+  /** Lado da moto que a foto mostra (padrão: direito). Foto do lado esquerdo = foto do lado direito de uma moto espelhada (y → −y) e invertida em u. */
+  lado?: 'direito' | 'esquerdo';
+  /** Sinal imposto à guinada (+1 ou −1) quando as âncoras são simétricas em y e não decidem: a foto fica com o pior dos dois. */
   largura: number; altura: number; suposicoes: string[]; marcas: Marca[];
   /** Marcas que ajustam a câmera na regra das âncoras. */
   ancoras: string[];
@@ -33,6 +36,13 @@ export function projetar(c: Camera, p: V3): P2 {
   const z2 = y1 * Math.sin(th) + p[2] * Math.cos(th);
   const a = x1, b = -z2;
   return [u0 + s * (a * Math.cos(phi) - b * Math.sin(phi)), v0 + s * (a * Math.sin(phi) + b * Math.cos(phi))];
+}
+
+/** Projeção com o lado da foto: no lado esquerdo, o modelo é espelhado (y → −y) e u troca de sentido. */
+export function projetarM(c: Camera, p: V3, espelho: boolean): P2 {
+  if (!espelho) return projetar(c, p);
+  const q = projetar(c, [p[0], -p[1], p[2]]);
+  return [-q[0], q[1]];
 }
 
 // ---------- amostragem das formas e casco convexo ----------
@@ -109,17 +119,20 @@ export function distanciaBorda(poli: P2[], q: P2): number {
 // ---------- o que o modelo diz de cada marca ----------
 
 export interface Modelo {
+  /** Foto do lado esquerdo: projetar com `projetarM(..., true)`. */
+  espelho: boolean;
   geo: Map<string, Geometria>;
   pontos: Record<string, V3>;
   retas: Record<string, { p: V3; d: V3 }>;
 }
 
-export function modelo(s: Subst = {}): Modelo {
+export function modelo(s: Subst = {}, espelho = false): Modelo {
   const geo = new Map<string, Geometria>();
   for (const g of [...geometriaFreioD(s), ...geometriaTrem(s)]) geo.set(g.id, g);
   const r = referencias(s), t = refTrem(s);
   const dg = valor('garfo.distancia_tubos', s);
   return {
+    espelho,
     geo,
     pontos: {
       'pinca.centro': r.centroPinca,
@@ -144,18 +157,18 @@ export function comprimentoPeca(g: Geometria): number {
 /** Resíduos de uma marca em pixels (sem peso). Contorno e reta: um por ponto; ponto: dois (u e v). */
 export function residuosMarca(c: Camera, m: Marca, mod: Modelo): number[] {
   if (m.tipo === 'ponto') {
-    const q = projetar(c, mod.pontos[m.modelo!]);
+    const q = projetarM(c, mod.pontos[m.modelo!], mod.espelho);
     return [q[0] - m.pontos[0][0], q[1] - m.pontos[0][1]];
   }
   if (m.tipo === 'reta') {
     const { p, d } = mod.retas[m.modelo!];
-    const a = projetar(c, p), b = projetar(c, [p[0] + d[0], p[1] + d[1], p[2] + d[2]]);
+    const a = projetarM(c, p, mod.espelho), b = projetarM(c, [p[0] + d[0], p[1] + d[1], p[2] + d[2]], mod.espelho);
     const n: P2 = [-(b[1] - a[1]), b[0] - a[0]]; const k = Math.hypot(...n);
     return m.pontos.map((q) => ((q[0] - a[0]) * n[0] + (q[1] - a[1]) * n[1]) / k);
   }
   const g = mod.geo.get(m.peca);
   if (!g) throw new Error(`peça sem geometria: ${m.peca}`);
-  const poli = casco(amostrar(g.formas[m.forma ?? 0]).map((p) => projetar(c, p)));
+  const poli = casco(amostrar(g.formas[m.forma ?? 0]).map((p) => projetarM(c, p, mod.espelho)));
   return m.pontos.map((q) => distanciaBorda(poli, q));
 }
 
@@ -207,7 +220,7 @@ function lm(c0: Camera, marcas: Marca[], mod: Modelo): { c: Camera; custo: numbe
 }
 
 /** Ajusta a câmera às marcas. Começa da escala e do centro que os pontos sugerem, nos quatro ramos de (ψ, θ). */
-export function ajustarCamera(marcas: Marca[], mod: Modelo): { c: Camera; custo: number } {
+export function ajustarCamera(marcas: Marca[], mod: Modelo, sinalGuinada = 0): { c: Camera; custo: number } {
   // Centro de cada marca na foto e no modelo (plano lateral), para a escala e a translação iniciais.
   const pares = marcas.map((m) => {
     const obs = m.pontos.reduce<P2>((a, q) => [a[0] + q[0] / m.pontos.length, a[1] + q[1] / m.pontos.length], [0, 0]);
@@ -215,7 +228,7 @@ export function ajustarCamera(marcas: Marca[], mod: Modelo): { c: Camera; custo:
     if (m.tipo === 'ponto') p = mod.pontos[m.modelo!];
     else if (m.tipo === 'reta') p = mod.retas[m.modelo!].p;
     else { const f = mod.geo.get(m.peca)!.formas[m.forma ?? 0]; p = 'centro' in f ? f.centro : f.pontos[0]; }
-    return { obs, mod: [p[0], -p[2]] as P2 };
+    return { obs, mod: [mod.espelho ? -p[0] : p[0], -p[2]] as P2 };
   });
   const mo = pares.reduce<P2>((a, q) => [a[0] + q.obs[0] / pares.length, a[1] + q.obs[1] / pares.length], [0, 0]);
   const mm = pares.reduce<P2>((a, q) => [a[0] + q.mod[0] / pares.length, a[1] + q.mod[1] / pares.length], [0, 0]);
@@ -224,7 +237,11 @@ export function ajustarCamera(marcas: Marca[], mod: Modelo): { c: Camera; custo:
   const s0 = Math.sqrt(so / sm);
   let melhor: { c: Camera; custo: number } | null = null;
   for (const [psi, th] of [[0.2, 0.2], [-0.2, 0.2], [0.2, -0.2], [-0.2, -0.2]]) {
+    if (sinalGuinada && Math.sign(psi) !== Math.sign(sinalGuinada)) continue;
     const r = lm([s0, psi, th, 0, mo[0] - s0 * mm[0], mo[1] - s0 * mm[1]], marcas, mod);
+    // ângulos no intervalo (−π, π]; ramo com a moto de ponta-cabeça ou de costas (|ψ| ou |θ| > 90°) não é foto de moto em pé
+    for (const k of [1, 2, 3]) r.c[k] = Math.atan2(Math.sin(r.c[k]), Math.cos(r.c[k]));
+    if (Math.abs(r.c[1]) > Math.PI / 2 || Math.abs(r.c[2]) > Math.PI / 2) continue;
     if (!melhor || r.custo < melhor.custo) melhor = r;
   }
   return melhor!;
@@ -246,15 +263,15 @@ const rms = (r: number[]) => Math.sqrt(r.reduce((a, x) => a + x * x, 0) / r.leng
  * - 'ancoras' (revista depois da 1ª rodada): a câmera sai só das âncoras (pneus e disco, de medida oficial); as âncoras
  *   mostram o erro do próprio ajuste, as peças calibradas nesta foto não são julgadas por ela, e as demais são julgadas.
  */
-export function avaliarFoto(foto: Foto, s: Subst = {}, regra: Regra = 'ancoras'): Resultado {
-  const mod = modelo(s);
+export function avaliarFoto(foto: Foto, s: Subst = {}, regra: Regra = 'ancoras', sinalGuinada = 0): Resultado {
+  const mod = modelo(s, foto.lado === 'esquerdo');
   const ancoras = foto.marcas.filter((m) => foto.ancoras.includes(m.id));
-  const global = ajustarCamera(regra === 'ancoras' ? ancoras : foto.marcas, mod);
+  const global = ajustarCamera(regra === 'ancoras' ? ancoras : foto.marcas, mod, sinalGuinada);
   const rmsPx: Record<string, number> = {};
   for (const m of foto.marcas) rmsPx[m.id] = rms(residuosMarca(global.c, m, mod));
   const pecas = [...new Set(foto.marcas.map((m) => m.peca))].map((peca) => {
     const dela = foto.marcas.filter((m) => m.peca === peca);
-    const cam = regra === 'ancoras' ? global.c : ajustarCamera(foto.marcas.filter((m) => m.peca !== peca), mod).c;
+    const cam = regra === 'ancoras' ? global.c : ajustarCamera(foto.marcas.filter((m) => m.peca !== peca), mod, sinalGuinada).c;
     const erro = rms(dela.flatMap((m) => residuosMarca(cam, m, mod))) / cam[0];
     const comprimento = comprimentoPeca(mod.geo.get(peca)!);
     const sigma = Math.max(...dela.map((m) => m.sigma_px)) / cam[0];

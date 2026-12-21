@@ -2000,6 +2000,701 @@
      ]
     }
    ]
+  },
+  {
+   "id": "dono-lado-direito",
+   "arquivo": "manuais/img/dono/moto-lado-direito.jpg",
+   "publico": "pecas/dono-lado-direito.jpg",
+   "fonte": "Foto do dono, 21/12/2026 (celular, ~5 m, moto no cavalete central, cabo de vassoura de 1,20 m no chão); reduzida a 1600 × 1200, sem metadados, placa traseira (de lado) borrada",
+   "variante": "BR, UG2 (foto do dono, lado direito)",
+   "lado": "direito",
+   "largura": 1600,
+   "altura": 1200,
+   "suposicoes": [
+    "Câmera longe: perspectiva fraca (ortográfica com escala); foto de ~5 m com lente de 49 a 52 mm equivalente, então a profundidade da moto muda a escala em cerca de 15 %",
+    "Esterço zero (guidão reto, conferido a olho)",
+    "Moto no cavalete central, sem piloto; a roda traseira fica no ar, então a atitude difere da moto no chão",
+    "Foto da moto do dono (BR, UG2): vale como réplica independente, não como validação (as fotos não foram usadas para montar o modelo)"
+   ],
+   "ancoras": [
+    "pneu-traseiro",
+    "pneu-dianteiro",
+    "disco-dianteiro"
+   ],
+   "marcas": [
+    {
+     "id": "pneu-traseiro",
+     "tipo": "contorno",
+     "peca": "roda.t",
+     "forma": 0,
+     "sigma_px": 1.5,
+     "pontos": [
+      [
+       568.0,
+       746.0
+      ],
+      [
+       567.9,
+       753.7
+      ],
+      [
+       568.0,
+       761.5
+      ],
+      [
+       564.6,
+       784.5
+      ],
+      [
+       562.7,
+       792.1
+      ],
+      [
+       561.9,
+       799.8
+      ],
+      [
+       556.7,
+       814.4
+      ],
+      [
+       554.6,
+       821.9
+      ],
+      [
+       551.8,
+       829.2
+      ],
+      [
+       548.4,
+       836.1
+      ],
+      [
+       540.7,
+       849.5
+      ],
+      [
+       527.6,
+       868.5
+      ],
+      [
+       503.9,
+       898.5
+      ],
+      [
+       497.4,
+       902.8
+      ],
+      [
+       480.2,
+       917.8
+      ],
+      [
+       473.8,
+       922.0
+      ],
+      [
+       448.3,
+       938.5
+      ],
+      [
+       441.3,
+       941.5
+      ],
+      [
+       434.7,
+       945.2
+      ],
+      [
+       406.0,
+       955.1
+      ],
+      [
+       383.8,
+       960.2
+      ],
+      [
+       376.3,
+       961.4
+      ],
+      [
+       361.2,
+       963.0
+      ],
+      [
+       353.6,
+       963.9
+      ],
+      [
+       300.2,
+       961.7
+      ],
+      [
+       292.9,
+       959.0
+      ],
+      [
+       270.4,
+       953.7
+      ],
+      [
+       249.1,
+       944.6
+      ],
+      [
+       222.1,
+       929.6
+      ],
+      [
+       216.1,
+       924.8
+      ],
+      [
+       193.2,
+       904.3
+      ],
+      [
+       183.6,
+       892.2
+      ],
+      [
+       169.2,
+       874.4
+      ],
+      [
+       165.3,
+       867.9
+      ],
+      [
+       161.1,
+       861.5
+      ],
+      [
+       157.6,
+       854.8
+      ]
+     ]
+    },
+    {
+     "id": "pneu-dianteiro",
+     "tipo": "contorno",
+     "peca": "roda.d",
+     "forma": 0,
+     "sigma_px": 1.5,
+     "pontos": [
+      [
+       1473.1,
+       644.0
+      ],
+      [
+       1480.4,
+       656.2
+      ],
+      [
+       1484.4,
+       662.1
+      ],
+      [
+       1489.5,
+       667.5
+      ],
+      [
+       1492.2,
+       674.2
+      ],
+      [
+       1502.2,
+       693.4
+      ],
+      [
+       1505.5,
+       707.6
+      ],
+      [
+       1510.9,
+       728.5
+      ],
+      [
+       1512.0,
+       735.7
+      ],
+      [
+       1511.2,
+       779.0
+      ],
+      [
+       1512.0,
+       786.3
+      ],
+      [
+       1510.9,
+       793.5
+      ],
+      [
+       1506.2,
+       807.2
+      ],
+      [
+       1503.0,
+       821.2
+      ],
+      [
+       1499.8,
+       827.7
+      ],
+      [
+       1498.8,
+       835.0
+      ],
+      [
+       1494.2,
+       840.9
+      ],
+      [
+       1491.8,
+       847.6
+      ],
+      [
+       1481.7,
+       866.6
+      ],
+      [
+       1478.8,
+       873.2
+      ],
+      [
+       1469.3,
+       884.1
+      ],
+      [
+       1465.7,
+       890.3
+      ],
+      [
+       1460.0,
+       894.8
+      ],
+      [
+       1451.3,
+       906.3
+      ],
+      [
+       1446.2,
+       911.3
+      ],
+      [
+       1434.7,
+       919.9
+      ],
+      [
+       1428.8,
+       923.9
+      ],
+      [
+       1417.9,
+       933.3
+      ],
+      [
+       1411.1,
+       935.9
+      ],
+      [
+       1393.5,
+       948.6
+      ],
+      [
+       1386.3,
+       950.2
+      ],
+      [
+       1379.6,
+       952.9
+      ],
+      [
+       1373.4,
+       956.7
+      ],
+      [
+       1366.8,
+       959.9
+      ],
+      [
+       1359.3,
+       960.0
+      ],
+      [
+       1331.5,
+       968.9
+      ],
+      [
+       1324.3,
+       969.7
+      ],
+      [
+       1316.9,
+       969.2
+      ],
+      [
+       1309.7,
+       971.0
+      ],
+      [
+       1302.4,
+       970.0
+      ],
+      [
+       1295.1,
+       969.7
+      ],
+      [
+       1287.7,
+       970.2
+      ],
+      [
+       1280.5,
+       968.4
+      ],
+      [
+       1231.5,
+       955.2
+      ],
+      [
+       1218.5,
+       948.6
+      ],
+      [
+       1212.0,
+       945.4
+      ]
+     ]
+    },
+    {
+     "id": "disco-dianteiro",
+     "tipo": "contorno",
+     "peca": "freio.d.disco",
+     "forma": 0,
+     "sigma_px": 3,
+     "pontos": [
+      [
+       1414,
+       755
+      ],
+      [
+       1390,
+       700
+      ],
+      [
+       1380,
+       835
+      ],
+      [
+       1297,
+       874
+      ],
+      [
+       1200,
+       787
+      ]
+     ]
+    },
+    {
+     "id": "pinca-centro",
+     "tipo": "ponto",
+     "peca": "freio.d.pinca",
+     "modelo": "pinca.centro",
+     "sigma_px": 8,
+     "pontos": [
+      [
+       1207,
+       736
+      ]
+     ]
+    },
+    {
+     "id": "garfo-eixo",
+     "tipo": "reta",
+     "peca": "garfo.tubos",
+     "modelo": "garfo.eixo_direito",
+     "sigma_px": 4,
+     "pontos": [
+      [
+       1203,
+       547
+      ],
+      [
+       1227,
+       583
+      ],
+      [
+       1273,
+       700
+      ],
+      [
+       1299,
+       747
+      ]
+     ]
+    },
+    {
+     "id": "fonica-dianteira",
+     "tipo": "ponto",
+     "peca": "abs.fonica_d",
+     "modelo": "fonica.centro",
+     "sigma_px": 4,
+     "pontos": [
+      [
+       1313,
+       774
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dono-lado-esquerdo",
+   "arquivo": "manuais/img/dono/moto-lado-esquerdo.jpg",
+   "publico": "pecas/dono-lado-esquerdo.jpg",
+   "fonte": "Foto do dono, 21/12/2026 (celular, ~5 m, moto no cavalete central, cabo de vassoura de 1,20 m no chão); reduzida a 1600 × 1200, sem metadados, placa traseira (de lado) borrada",
+   "variante": "BR, UG2 (foto do dono, lado esquerdo, modelo espelhado)",
+   "lado": "esquerdo",
+   "largura": 1600,
+   "altura": 1200,
+   "suposicoes": [
+    "Câmera longe: perspectiva fraca (ortográfica com escala); foto de ~5 m com lente de 49 a 52 mm equivalente, então a profundidade da moto muda a escala em cerca de 15 %",
+    "Esterço zero (guidão reto, conferido a olho)",
+    "Moto no cavalete central, sem piloto; a roda traseira fica no ar, então a atitude difere da moto no chão",
+    "Foto da moto do dono (BR, UG2): vale como réplica independente, não como validação (as fotos não foram usadas para montar o modelo)"
+   ],
+   "ancoras": [
+    "pneu-traseiro",
+    "pneu-dianteiro",
+    "disco-dianteiro"
+   ],
+   "marcas": [
+    {
+     "id": "pneu-traseiro",
+     "tipo": "contorno",
+     "peca": "roda.t",
+     "forma": 0,
+     "sigma_px": 1.5,
+     "pontos": [
+      [
+       1447.9,
+       706.2
+      ],
+      [
+       1448.4,
+       729.9
+      ],
+      [
+       1447.0,
+       737.7
+      ],
+      [
+       1447.3,
+       745.7
+      ],
+      [
+       1443.7,
+       777.3
+      ],
+      [
+       1437.2,
+       800.3
+      ],
+      [
+       1406.9,
+       856.3
+      ],
+      [
+       1392.2,
+       875.2
+      ],
+      [
+       1387.4,
+       881.8
+      ],
+      [
+       1381.1,
+       886.7
+      ],
+      [
+       1375.9,
+       892.9
+      ],
+      [
+       1364.2,
+       904.0
+      ],
+      [
+       1293.1,
+       940.7
+      ],
+      [
+       1270.2,
+       948.9
+      ],
+      [
+       1254.3,
+       951.7
+      ],
+      [
+       1238.1,
+       951.9
+      ],
+      [
+       1230.1,
+       953.9
+      ],
+      [
+       1222.0,
+       954.0
+      ],
+      [
+       1213.9,
+       953.9
+      ],
+      [
+       1205.9,
+       952.9
+      ],
+      [
+       1197.8,
+       952.2
+      ],
+      [
+       1189.7,
+       951.7
+      ],
+      [
+       1173.8,
+       948.9
+      ],
+      [
+       1166.0,
+       946.6
+      ],
+      [
+       1158.1,
+       945.0
+      ],
+      [
+       1150.3,
+       942.6
+      ],
+      [
+       1142.8,
+       939.5
+      ],
+      [
+       1128.2,
+       932.6
+      ],
+      [
+       1106.2,
+       922.5
+      ],
+      [
+       1099.3,
+       918.3
+      ],
+      [
+       1093.7,
+       912.3
+      ],
+      [
+       1058.4,
+       880.0
+      ],
+      [
+       1048.1,
+       867.9
+      ],
+      [
+       1042.7,
+       862.1
+      ],
+      [
+       1037.9,
+       855.7
+      ],
+      [
+       1025.4,
+       835.5
+      ]
+     ]
+    },
+    {
+     "id": "pneu-dianteiro",
+     "tipo": "contorno",
+     "peca": "roda.d",
+     "forma": 0,
+     "sigma_px": 2,
+     "pontos": [
+      [
+       447.6,
+       893.5
+      ],
+      [
+       378.6,
+       960.7
+      ],
+      [
+       358.9,
+       974.8
+      ],
+      [
+       258.0,
+       999.4
+      ],
+      [
+       170.7,
+       988.0
+      ],
+      [
+       33.4,
+       848.8
+      ],
+      [
+       29.9,
+       723.2
+      ],
+      [
+       31.2,
+       715.4
+      ],
+      [
+       33.7,
+       708.0
+      ]
+     ]
+    },
+    {
+     "id": "disco-dianteiro",
+     "tipo": "contorno",
+     "peca": "freio.d.disco",
+     "forma": 0,
+     "sigma_px": 4,
+     "pontos": [
+      [
+       149,
+       760
+      ],
+      [
+       197,
+       676
+      ],
+      [
+       287,
+       859
+      ],
+      [
+       357,
+       775
+      ]
+     ]
+    }
+   ]
   }
  ]
 }

@@ -3,7 +3,7 @@
 import { geometriaDirecao } from '../pecas/direcao';
 import { geometriaFreioD } from '../pecas/freio-d';
 import { peca as pecaGrafo } from '../pecas/grafo';
-import { amostrar, avaliarFoto, casco, fotos, modelo, projetar, type Camera, type P2, type ResultadoPeca } from '../pecas/reprojecao';
+import { amostrar, avaliarFoto, casco, fotos, modelo, projetarM, type Camera, type P2, type ResultadoPeca } from '../pecas/reprojecao';
 import { geometriaTrem } from '../pecas/trem-forca';
 import { h, num } from './comum';
 
@@ -30,7 +30,7 @@ export function montarF5Foto(el: HTMLElement, idx = 0) {
   }
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de olhar, responda no caderno</strong> (<code>experimentos/F5-reprojecao.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
-    + '<p class="nota">A foto é a do manual do proprietário (' + foto.variante + '). Os contornos dos pneus e do disco foram tirados por programa, e os outros pontos foram marcados à mão. '
+    + '<p class="nota">Foto: ' + foto.variante + '. Os contornos dos pneus foram tirados por programa; o disco (nas fotos do dono) e os outros pontos foram marcados à mão. '
     + 'Uma câmera de perspectiva fraca é ajustada <strong>só nas âncoras</strong>: os dois pneus e o disco, que têm medida oficial. Com ela, cada peça do modelo é projetada na foto. '
     + 'O erro é a distância entre a marca e a peça, em metros, dividida pelo tamanho da peça. A margem é 2 %.</p>';
   el.append(av);
@@ -68,14 +68,14 @@ export function montarF5Foto(el: HTMLElement, idx = 0) {
   visual.prepend(controles);
 
   const geos = [...geometriaFreioD(), ...geometriaTrem(), ...geometriaDirecao()];
-  const mod = modelo();
+  const mod = modelo({}, foto.lado === 'esquerdo');
   const desenhar = () => {
     const partes: string[] = [`<image href="${base}${foto.publico}" x="0" y="0" width="${W}" height="${H}" class="foto" />`];
     if (estado.pecas) {
       for (const g of geos) {
         const forte = estado.destaque === g.id;
         for (const f of g.formas) {
-          const pol = casco(amostrar(f, 32).map((p) => projetar(c, p)));
+          const pol = casco(amostrar(f, 32).map((p) => projetarM(c, p, mod.espelho)));
           partes.push(`<path d="${path(pol)}" fill="${g.cor}" fill-opacity="${forte ? 0.55 : g.contexto ? 0.08 : estado.opacidade * 0.5}" stroke="${g.cor}" stroke-opacity="${forte ? 1 : 0.6}" stroke-width="${forte ? 1.6 : 0.6}"><title>${nomePeca(g.id)}</title></path>`);
         }
       }
@@ -86,13 +86,13 @@ export function montarF5Foto(el: HTMLElement, idx = 0) {
       const cor = COR[res.veredito];
       if (m.tipo === 'contorno') {
         const f = mod.geo.get(m.peca)!.formas[m.forma ?? 0];
-        partes.push(`<path d="${path(casco(amostrar(f).map((p) => projetar(c, p))))}" fill="none" stroke="${cor}" stroke-width="1.4" />`);
+        partes.push(`<path d="${path(casco(amostrar(f).map((p) => projetarM(c, p, mod.espelho))))}" fill="none" stroke="${cor}" stroke-width="1.4" />`);
       } else if (m.tipo === 'reta') {
         const { p, d } = mod.retas[m.modelo!];
-        const a = projetar(c, [p[0] - d[0] * 0.1, p[1], p[2] - d[2] * 0.1]), b = projetar(c, [p[0] + d[0] * 0.8, p[1] + d[1] * 0.8, p[2] + d[2] * 0.8]);
+        const a = projetarM(c, [p[0] - d[0] * 0.1, p[1], p[2] - d[2] * 0.1], mod.espelho), b = projetarM(c, [p[0] + d[0] * 0.8, p[1] + d[1] * 0.8, p[2] + d[2] * 0.8], mod.espelho);
         partes.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${cor}" stroke-width="1.4" stroke-dasharray="6 3" />`);
       } else {
-        const q = projetar(c, mod.pontos[m.modelo!]);
+        const q = projetarM(c, mod.pontos[m.modelo!], mod.espelho);
         const o = m.pontos[0];
         partes.push(`<line x1="${o[0]}" y1="${o[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${cor}" stroke-width="1.6" />`
           + `<circle cx="${q[0]}" cy="${q[1]}" r="4" fill="none" stroke="${cor}" stroke-width="1.6"><title>${nomePeca(m.peca)}: onde o modelo põe</title></circle>`

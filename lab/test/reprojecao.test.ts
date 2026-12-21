@@ -184,3 +184,30 @@ describe('rodada 2: foto independente (manual da Índia, BS6), mesma regra de do
     expect(de2('abs.fonica_d').veredito).toBe('a foto não resolve');
   });
 });
+
+describe('rodada 3: fotos do dono (BR, UG2), mesma regra de docs/margens.md', () => {
+  const dir = fotos.find((f) => f.id === 'dono-lado-direito')!;
+  const esq = fotos.find((f) => f.id === 'dono-lado-esquerdo')!;
+  const rd = avaliarFoto(dir), re = avaliarFoto(esq);
+  const de = (r: typeof rd, id: string) => r.pecas.find((p) => p.peca === id)!;
+
+  it('as marcas apontam para peças com geometria e ficam dentro da foto', () => {
+    const mod = modelo();
+    for (const f of [dir, esq]) for (const m of f.marcas) {
+      expect(mod.geo.has(m.peca)).toBe(true);
+      if (m.tipo === 'ponto') expect(mod.pontos[m.modelo!]).toBeDefined();
+      for (const [u, v] of m.pontos) { expect(u).toBeGreaterThanOrEqual(0); expect(u).toBeLessThanOrEqual(f.largura); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(f.altura); }
+    }
+  });
+
+  it('os pneus fecham a menos de 2 % nas duas fotos; o disco, à mão, não fecha (3,4 % e 6,4 %): nenhuma peça é julgada', () => {
+    for (const r of [rd, re]) { expect(de(r, 'roda.t').erroRel).toBeLessThan(0.02); expect(de(r, 'roda.d').erroRel).toBeLessThan(0.02); }
+    expect(de(rd, 'freio.d.disco').veredito).toBe('âncora ruim');
+    expect(de(re, 'freio.d.disco').veredito).toBe('âncora ruim');
+  });
+
+  it('a foto do lado direito dá escala de 700 a 715 px/m (pneu de 592 mm = ~415 px); o espelho da esquerda converge (escala de 720 a 735 px/m)', () => {
+    expect(rd.global.c[0]).toBeGreaterThan(700); expect(rd.global.c[0]).toBeLessThan(715);
+    expect(re.global.c[0]).toBeGreaterThan(720); expect(re.global.c[0]).toBeLessThan(735);
+  });
+});
