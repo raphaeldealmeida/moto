@@ -48,7 +48,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
 | P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
 | P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
-| P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | aberta |
+| P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta sem cota nova; falta o Chrome do dono |
 
 ---
 
@@ -283,3 +283,11 @@ As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a
 **Pronto quando:** cada alvo tem cota achada, com fonte, ou a pendência diz o que foi procurado e onde; os testes passam; os efeitos nos modelos estão no plano.
 
 **Não fazer:** chamar de "validado" um modelo que usou a cota para se montar; trocar um fato sem rodar `gerar_casos.py`; tratar peso de envio como peso de peça; contornar CAPTCHA.
+
+**Andamento (21/12/2026, parcial: nenhuma cota achada, nenhum fato trocado).** Busca na web aberta (buscador + leitura de páginas), por código e por modelo (NS200/Pulsar, KTM Duke 200 como pista), para todos os alvos. Resultado por alvo:
+- **P05 (monoshock):** `JF122134` e `DT122029` não aparecem em nenhuma página. Anúncios da Endurance/Kalpurze para a NS200 (códigos Bajaj JF122000/JF122012/JL122006) não trazem comprimento, curso do amortecedor nem constante da mola. Só reaparece o curso de **roda** de 120 mm (Bajaj Sri Lanka, "Nitrox monoshock with 120mm"), que já é o fato `balanca.curso`. A decisão A ou B do monoshock continua sem dado novo.
+- **P26 (injeção):** nada para `JG611007` nem `JL611204`; a vazão do injetor da Duke 200 não está publicada (só do Duke 390: 251,8 cm³/min a 3 bar, outro motor, não usado); furo da borboleta sem fonte (o buscador só devolve borboletas de pós-venda de outras motos); bomba `AA201375` sem vazão.
+- **P27 (arrefecimento):** nenhum anúncio com dimensão do núcleo, diâmetro ou potência da ventoinha para `JL601234`/`JP601235`.
+- **P28 (motor):** nenhum peso de pistão ou biela publicado (anúncios de kit 72 mm e 77 mm só dão pino de 17 mm x 49 mm de comprimento, de kit de pós-venda; virabrequim completo ~3 kg, que não separa a biela). Wiseco/Vertex/Athena não listam peso.
+- **P02/P08:** nenhuma página dá o Ø dos pistões das pinças (anúncios de pastilhas e de kit de reparo não trazem cota).
+Bloqueios: Autodoc e eauto devolvem 403/vazio ao robô; Mercado Livre, Crosland e o resto não foram abertos nesta rodada. **Falta:** repetir no Chrome do dono (Claude in Chrome), código entre aspas no Mercado Livre BR/CO/MX e em fichas de kit de pistão (Wiseco/Vertex 72 mm com "weight"), sem contornar CAPTCHA. Efeito nos modelos: nenhum (nenhum fato mudou, `gerar_casos.py` não precisou rodar).
