@@ -2721,10 +2721,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2742,7 +2742,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: o CDI é uma caixa lacrada sem cota publicada",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2950,10 +2949,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2971,7 +2970,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: bobina de ignição sem cota publicada",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2999,10 +2997,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -3020,7 +3018,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: bobina de ignição sem cota publicada",
     "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -4947,10 +4944,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -4968,7 +4965,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5074,10 +5070,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5095,7 +5091,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -5128,10 +5123,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5149,7 +5144,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5186,10 +5180,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5207,7 +5201,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5837,10 +5830,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5858,7 +5851,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5886,10 +5878,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5907,7 +5899,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5935,10 +5926,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5956,7 +5947,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5984,10 +5974,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6005,7 +5995,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -6097,10 +6086,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6137,9 +6126,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: sem cota publicada para o nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "47",
@@ -6630,10 +6617,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote19.ts (lote 19)",
+    "nota": "L1 simples: caixa ou cilindro de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6651,7 +6638,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

@@ -10,6 +10,7 @@ import { geometriaTrem } from './trem-forca';
 import { geometriaLote01 } from './lote01';
 import { geometriaLote17 } from './lote17';
 import { geometriaLote18 } from './lote18';
+import { geometriaLote19 } from './lote19';
 
 /** Página 3D de sistema que desenha cada grupo (as peças A dos lotes só aparecem na moto inteira). */
 export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
@@ -25,6 +26,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
     ...geometriaLote01().map((g) => ({ g, pagina: null })),
     ...geometriaLote17().map((g) => ({ g, pagina: null })),
     ...geometriaLote18().map((g) => ({ g, pagina: null })),
+    ...geometriaLote19().map((g) => ({ g, pagina: null })),
   ];
 }
 export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);
