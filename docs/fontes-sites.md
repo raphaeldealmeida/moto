@@ -1,0 +1,75 @@
+# Sites com produtos e informações da Bajaj (NS200 / Dominar 200)
+
+Lista viva, criada em 21/12/2026 na rodada de anúncios da P15. Para cada site: o que traz, se abre e o que já se aprendeu. Acrescente sites e atualize o estado ao usar. Cota só vira fato com URL, data e confiança (AGENTS.md); nada daqui foi usado como fato ainda.
+
+Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bloqueia o agente), **bloqueado** (a ferramenta recusa o site).
+
+## Lojas e catálogos de peças originais
+
+| Site | O que traz | Acesso (21/12/2026) | O que já se achou |
+|---|---|---|---|
+| [bajajmatriz.com](https://bajajmatriz.com/) (loja Bajaj, México) | peças com SKU Bajaj, compatibilidade por modelo e versão (NS200, NS200 FI, UG, RS/AS200, Dominar 250/400, KTM Duke 200); busca `?s=termo&post_type=product` | abre | sem cotas nem pesos nas fichas. Ventoinha SKU JP601235 serve NS200 (BS4 e FI), AS200, RS200, Dominar 250 e 400 e Duke 200 (código antigo JY601235); ventoinha JP601240 para AS200 e Duke 200. Kit bloco, pistão e anéis 36JL0007 serve NS200 BS4, FI e UG. "Manuais de Partes" só tem Dominar 400 |
+| [99rpm.com](https://www.99rpm.com/) (Índia) | peças originais por versão (BS4 2017-19, BS6 2020, BS6 2021-23, USD Fork 2023, LED DRL 2024); códigos por item e "Discontinued"; filtro `?bajaj_vehicle_type=580` (USD 2023), 557, 558, 497, 597 | abre | balança BS6: conjunto JL122013, JL122014 ou DT122029, eixo JL122026, rolamentos DG171018, buchas DG171016. Radiador: núcleo JL601234, tampa JG601235. Sem cotas. Categorias: `/bajaj/parts/suspension/shockabsorbers.html`, `/brakes/caliper.html`, `/brakes/brake-hydraulics.html`, `/powertrain/engine.html` |
+| [reypiston.com](https://reypiston.com/wp-content/uploads/2024/09/Pulsar-NS200-BSIII-BSIV.pdf) | catálogo de peças em PDF (carburada BS III/IV), 148 p. | abre | códigos do pistão e da biela (36JL0007, JF531007, 36JU0036) |
+| fridayparts.com | bomba de combustível JL171856 | abre (via busca) | só código |
+| upmotos.com (PDF do manual NS200 2026-27 UG2 FI ABS) | catálogo da UG2 FI | não aberto (tamanho) | pode ter injetor e corpo de borboleta; baixar exige autorização do dono |
+| underthehood.co.in, eauto.co.in, topgearauto.in, nvagencies.co.in, lrlmotors.com | peças Bajaj e Endurance (Índia) | 403/429 no agente | códigos citados nos resultados de busca |
+
+## Marketplaces
+
+| Site | Acesso | Observação |
+|---|---|---|
+| Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
+| AliExpress | abre no navegador do app | busca devolve peças universais |
+| Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
+| eBay | 403 no app e no Chrome | não contornar |
+| Amazon.in | bloqueado pela ferramenta | não tentar de novo |
+| Boodmo | 403 e "manutenção" | tentar outro dia |
+| Scribd, SlideShare | exigem login | catálogos Pulsar NS200 FI e AS200 só em resumo |
+
+## Fabricantes, lojas de reposição e fichas técnicas
+
+| Site | O que traz |
+|---|---|
+| kalpurze.com | amortecedor Endurance RSABP200 (referências JL122006, JF122000, JF122012), sem cotas |
+| nmwracing.com | radiador "racing" NMWP14644 para NS200 e Duke 200; pistão forjado 76 a 78 mm |
+| motorgenic.com | kit 72 mm com pino de 17 mm |
+| maxiscoot.com | filtro HF155 (Ø41 × 69 mm) |
+| latinafy.com | radiador original Rouser NS200 (JL601200), revenda de anúncio do Mercado Livre Argentina |
+| Fras-le, Vesrah, EBC | pastilhas para NS200 e Dominar (sem μ publicado) |
+
+## Documentos Bajaj e de terceiros (para ler)
+
+- Training Note da NS200 FI ABS USD (hubspot, 10 MB, já em `manuais/Training Notes pulsar ns200.pdf`).
+- Service manual da Rouser 200 NS (roadsafetymoris.org.in, versão carburada).
+- Sites de ficha: bikez.com, BikeWale, Autocar India, Rushlane (dão curso, entre-eixos, peso; trail e cáster da USD não apareceram).
+
+## Códigos da versão FI com garfo invertido (NS200 USD, produção a partir de março de 2023)
+
+Fonte: 99rpm.com, páginas "Pulsar NS200 (USD Fork, 2023)" lidas em 21/12/2026 pelo Chrome do dono (peças "Bajaj Genuine", sem cotas nem pesos; os códigos vêm do catálogo da Bajaj que a loja repete). Confiança: alta para o código, nenhuma para dimensão. Servem para preencher os códigos "a confirmar" das fichas (P22 a P26) e para buscar cotas por código em outros sites.
+
+| Peça | Código |
+|---|---|
+| Garfo invertido completo | JL121032 |
+| Monoshock traseiro (carburada era JL122006) | JF122134, parafusos M10 × 1,25 × 55 LAC00019 |
+| Balança (BS6 2021-23) | JL122013 ou JL122014 ou DT122029, eixo JL122026 |
+| Mestre dianteiro / traseiro | JL131994 / JL131990 |
+| Pinça dianteira / traseira | JL131960 / JR131883 (suporte 36DH4180) |
+| Unidade ABS | JL131993 (suporte JF113852) |
+| Mangueiras ABS: mestre dianteiro, pinça dianteira, mestre traseiro, pinça traseira | 36JL0242, 36JL0243, 36JL0244, 36JL0245 |
+| Interruptor do freio dianteiro | 36DT0036 |
+| Radiador (núcleo), tampa | JL601234, JG601235 |
+| Ventoinha | JG601237 / JG601400 / JF601401 / JP601235 (alternativos, um item) |
+| Kit bloco e pistão, pistão completo, pino, anéis | 36JL0007, JL521200, JU521210, 36JU0001 |
+| Virabrequim completo | 36JU0036 (JU531027) |
+| Kit de transmissão (corrente e 2 rodas dentadas) | 36JL0009 |
+| Corpo de borboleta, injetor, motor de passo (IACV), TMAP, TPS | JL611205, JG611007, JG611206, JG351805, DT351803 |
+| Módulo da bomba de combustível FI | AA201375 (JL171856 vem de anúncio) |
+
+Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) não acharam vazão, curso, peso nem cotas. Falta ainda no 99rpm: tampa do pinhão, mesas do garfo (categoria Handle Bar/Steering) e fotos de peça isolada.
+
+## Como usar
+
+1. Procure pelo código Bajaj (catálogo em `dados/catalogo/*.json`) e pelo nome, em português, inglês e espanhol (amortiguador, balancín, horquilla, ventilador).
+2. Registre a URL, a data, o modelo declarado e como a cota foi obtida.
+3. Sites que bloqueiam: não contorne CAPTCHA; use o Chrome do dono ou peça links ao dono.
