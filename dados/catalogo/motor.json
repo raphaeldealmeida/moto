@@ -49,13 +49,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0007-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_757686-CBT109601453355_032026-O-pistao-bajaj-pulsar-rs200-ns200-as200-36jl0007.webp",
+     "documento": "https://www.mercadolivre.com.br/pistao-bajaj-pulsar-rs200-ns200-as200-36jl0007/up/MLBU6239608603",
+     "local": "foto principal do anúncio (kit pistão, pino, travas e anéis; peça de reposição)",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "8ddf612e4909ad00206a7b87c458d55650d6fa94bc3efe29ea892e52e79a71e5"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/pistao-bajaj-pulsar-rs200-ns200-as200-36jl0007/up/MLBU6239608603",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Pistão Bajaj Pulsar Rs200 Ns200 As200 36jl0007 (36JL0007)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "5",
@@ -173,13 +191,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JU0036-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_975116-CBT115473659012_082026-O-virabrequim-bajaj-pulsar-ns200-bs3-bs4-36ju0036-biela.webp",
+     "documento": "https://www.mercadolivre.com.br/virabrequim-bajaj-pulsar-ns200-bs3-bs4-36ju0036-biela/up/MLBU5415895701",
+     "local": "foto principal do anúncio (virabrequim com biela; peça de reposição)",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "5eba498a20a4aee402c77229c89fbf05ab7496a17f1c9b6153b83fa736adcf48"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/virabrequim-bajaj-pulsar-ns200-bs3-bs4-36ju0036-biela/up/MLBU5415895701",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Virabrequim Bajaj Pulsar Ns200 Bs3 Bs4 36ju0036 Biela (36JU0036)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "6",

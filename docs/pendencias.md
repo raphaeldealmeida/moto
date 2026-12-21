@@ -47,7 +47,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | feito (21/12/2026) |
 | P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
 | P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
-| P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | aberta |
+| P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | aberta |
 
 ---
@@ -260,6 +260,8 @@ As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a
 ## P34: resto da rodada de lojas
 
 **Fazer:** para as fichas principais que ainda têm `loja:` (liste por script: `principal` e pendência `loja:`), buscar o código UG2 entre aspas no Google e em Mercado Libre (CO, MX, BR), Crosland, 99rpm, BikeAparts e MySpareMarket, no Chrome do dono, como no `lote14_lojas.py`/`lote15_rota.py`. **Pronto quando** toda principal tem loja verificada ou a pendência diz o que foi procurado. **Não fazer:** gravar sem abrir a página; contornar CAPTCHA.
+
+**Andamento (21/12/2026, parcial).** Mercado Livre BR, no Chrome do dono: os 62 códigos UG2 confirmados das fichas principais ainda sem loja foram buscados um a um (`lista.mercadolivre.com.br/<código>`, sem CAPTCHA); só 3 têm anúncio com o código no texto (36JL0007 pistão, 36JU0036 virabrequim, JG571014 filtro de óleo). Gravados em `ref/catalogo/lote16_ml.py`: compra verificada e foto do anúncio (sha256, conferida em miniatura), 3 fichas. Os anúncios dizem "Pulsar NS200/RS200", não Dominar: sem entrada `confirmado` nova. **Não rodados:** Mercado Libre CO e MX, Google (costuma pedir CAPTCHA, não contornar), Crosland, 99rpm, BikeAparts, MySpareMarket. Restam 150 fichas principais com `loja:` (muitas sem código UG2 confirmado: precisam do código antes). A P34 continua aberta para essas lojas.
 
 ---
 

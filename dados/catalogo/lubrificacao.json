@@ -358,13 +358,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "66139733b6d07eebe912195a2b26cb5e5ec8c8ac66c138c57f82c4e210c590e8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG571014-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_612471-CBT123622058093_122026-O-filtro-de-oleo-para-bajaj-pulsar-ns200-rs200-jg571014.webp",
+     "documento": "https://www.mercadolivre.com.br/filtro-de-oleo-para-bajaj-pulsar-ns200-rs200-jg571014/up/MLBU6234071649",
+     "local": "foto principal do anúncio (filtro de papel; peça de reposição)",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "791e62cbe395cdf64ef26ea4d1281b86dc3b2e97496b5ec2e961996c8873f448"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/filtro-de-oleo-para-bajaj-pulsar-ns200-rs200-jg571014/up/MLBU6234071649",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Filtro De Óleo Para Bajaj Pulsar Ns200 Rs200 Jg571014 (JG571014)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": true,
    "pendencias": [
-    "confirmar a equivalência JG571014 = HF155 numa fonte da Bajaj ou do fabricante do filtro",
-    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+    "confirmar a equivalência JG571014 = HF155 numa fonte da Bajaj ou do fabricante do filtro"
    ],
    "catalogoUg2": {
     "prancha": "10",
