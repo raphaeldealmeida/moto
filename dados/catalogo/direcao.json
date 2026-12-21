@@ -44,11 +44,21 @@
    "sistema": "sis.direcao",
    "funcao": "Onde ficam a manete e o cilindro mestre (lado direito).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL151021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 1"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 40,
-    "item": null,
-    "quantidade": null
+    "prancha": 39,
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -57,6 +67,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    },
     {
      "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
      "tipo": "catalogo",
@@ -72,8 +93,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 40"
-   ]
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "direcao.coluna",
@@ -155,11 +177,21 @@
    "sistema": "sis.direcao",
    "funcao": "Prende os tubos embaixo e tem os batentes que limitam o esterço (~36°).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL151037",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 22"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 40,
-    "item": null,
-    "quantidade": null
+    "item": "22 (prancha 40 A)",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -168,6 +200,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    },
     {
      "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
      "tipo": "catalogo",
@@ -183,8 +226,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 40"
-   ]
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "direcao.rolamentos",
@@ -1297,6 +1341,1197 @@
     "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
    ],
    "principal": false
+  },
+  {
+   "id": "p39.2",
+   "nome": "Suporte do guidão esquerdo (holder)",
+   "sistema": "sis.direcao",
+   "funcao": "Prende o semiguidão esquerdo à mesa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 2"
+     }
+    },
+    {
+     "codigo": "56JL315X",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 2 (preto fosco; Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.2a",
+   "nome": "Anel O do suporte do guidão",
+   "sistema": "sis.direcao",
+   "funcao": "Vedação (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 2A"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "2A",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.3",
+   "nome": "Arruela lisa",
+   "sistema": "sis.direcao",
+   "funcao": "Arruela do parafuso do suporte.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39118011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.4",
+   "nome": "Parafuso Allen M8 × 1,25 × 55",
+   "sistema": "sis.direcao",
+   "funcao": "Prende o suporte do guidão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 4 (M8 × 1,25 × 55)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.5",
+   "nome": "Tampão do suporte do guidão",
+   "sistema": "sis.direcao",
+   "funcao": "Acabamento do suporte.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.6",
+   "nome": "Suporte do guidão direito (holder)",
+   "sistema": "sis.direcao",
+   "funcao": "Prende o semiguidão direito à mesa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151030",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 6"
+     }
+    },
+    {
+     "codigo": "56JL325X",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 6 (preto fosco; Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.7",
+   "nome": "Tubo do guidão direito (conjunto)",
+   "sistema": "sis.direcao",
+   "funcao": "Semiguidão direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151034",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p39.8",
+   "nome": "Parafuso Allen",
+   "sistema": "sis.direcao",
+   "funcao": "Fixação do suporte do guidão (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG181008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.9",
+   "nome": "Contrapeso do guidão",
+   "sistema": "sis.direcao",
+   "funcao": "Peso na ponta que reduz a vibração.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151035",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.10",
+   "nome": "Parafuso Allen M6 do contrapeso",
+   "sistema": "sis.direcao",
+   "funcao": "Prende o contrapeso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39242704",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 10 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.11",
+   "nome": "Manete da embreagem com suporte (conjunto)",
+   "sistema": "sis.direcao",
+   "funcao": "Alavanca da embreagem no lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191082",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 11 (conjunto)"
+     }
+    },
+    {
+     "codigo": "JL161013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 11 (conjunto; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p39.12",
+   "nome": "Manete da embreagem (para o novo interruptor)",
+   "sistema": "sis.direcao",
+   "funcao": "Alavanca da embreagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191083",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 12 (com o novo interruptor da embreagem)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.14",
+   "nome": "Manopla esquerda",
+   "sistema": "sis.direcao",
+   "funcao": "Punho esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.15",
+   "nome": "Manopla do acelerador (conjunto)",
+   "sistema": "sis.direcao",
+   "funcao": "Punho direito, que gira para acelerar.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.16",
+   "nome": "Tubo do acelerador (throttle pipe)",
+   "sistema": "sis.direcao",
+   "funcao": "Tubo interno do punho do acelerador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH191017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 16 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.21",
+   "nome": "Retrovisor direito (conjunto)",
+   "sistema": "sis.direcao",
+   "funcao": "Espelho do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL231601",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.22",
+   "nome": "Retrovisor esquerdo (conjunto)",
+   "sistema": "sis.direcao",
+   "funcao": "Espelho do lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL231600",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p39.23",
+   "nome": "Coifa da manete esquerda",
+   "sistema": "sis.direcao",
+   "funcao": "Borracha da manete.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS191052",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 39, item 23 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 39,
+    "item": "23",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p39-guidao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 39 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.21",
+   "nome": "Cobertura de borracha (Cove Trail B)",
+   "sistema": "sis.direcao",
+   "funcao": "Cobertura do garfo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC181022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "21 (prancha 40 A)",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.23",
+   "nome": "Arruela de pressão",
+   "sistema": "sis.direcao",
+   "funcao": "Fixação da mesa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "23 (prancha 40 A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.24",
+   "nome": "Parafuso",
+   "sistema": "sis.direcao",
+   "funcao": "Fixação da mesa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 24"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "24 (prancha 40 A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.25",
+   "nome": "Parafuso Allen",
+   "sistema": "sis.direcao",
+   "funcao": "Fixação da mesa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG181008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "25 (prancha 40 A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.26",
+   "nome": "Parafuso superior da direção (steering top bolt)",
+   "sistema": "sis.direcao",
+   "funcao": "Prende a mesa superior na coluna.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 26"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "26 (prancha 40 A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p40a.27",
+   "nome": "Perna esquerda do garfo (conjunto, versão ABS)",
+   "sistema": "sis.direcao",
+   "funcao": "Perna do garfo da versão com ABS (a prancha não diz se é convencional ou invertida).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL121007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 27 (perna esquerda K16A-ABS; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "27 (prancha 40 A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: perna do garfo \"K16A-ABS\" da versão BS IV com ABS; a prancha não diz se é convencional ou invertida, e a BR tem garfo invertido de 33 mm: conferir (P19, P18)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40a.28",
+   "nome": "Perna direita do garfo (conjunto, versão ABS)",
+   "sistema": "sis.direcao",
+   "funcao": "Perna do garfo da versão com ABS.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL121006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40 A, item 28 (perna direita K16A-ABS; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "28 (prancha 40 A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40a-garfo-dianteiro-b.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f3f828aca9cc5091e71e4f3e531a1a11ac6d2c3cf7b29bda6c5a2a0f555a3902"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: perna do garfo \"K16A-ABS\" da versão BS IV com ABS; a prancha não diz se é convencional ou invertida, e a BR tem garfo invertido de 33 mm: conferir (P19, P18)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }

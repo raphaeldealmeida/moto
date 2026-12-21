@@ -1,0 +1,261 @@
+{
+ "sistema": "sis.roda_d",
+ "nome": "Rodas, pneus e guidão",
+ "pecas": [
+  "roda.d",
+  "roda.d.eixo",
+  "roda.t",
+  "p32.1",
+  "p32.5",
+  "direcao.guidao",
+  "p39.18",
+  "p39.19",
+  "p39.20",
+  "eletrica.painel"
+ ],
+ "valores": [
+  {
+   "nome": "Pressão do pneu dianteiro",
+   "valor": 172000,
+   "faixa": [
+    172000,
+    172000
+   ],
+   "unidade": "Pa",
+   "texto": "25 psi (1,75 kgf/cm²)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications, Chassis: \"Tyre Pressure Front - 1.75 Kg/cm² (25 PSI)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pressão do pneu traseiro, só piloto",
+   "valor": 196000,
+   "faixa": [
+    196000,
+    196000
+   ],
+   "unidade": "Pa",
+   "texto": "28 psi (2,00 kgf/cm²)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications, Chassis: \"Rear (Solo) - 2.00 Kg/cm² (28.4 PSI)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pressão do pneu traseiro, com garupa",
+   "valor": 221000,
+   "faixa": [
+    221000,
+    221000
+   ],
+   "unidade": "Pa",
+   "texto": "32 psi (2,25 kgf/cm²)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Pre-Delivery Inspection, Tyre Pressure: \"Rear (with pillion): 32 PSI (2.25 Kg/cm2)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Profundidade do sulco, dianteiro",
+   "valor": 0.0045,
+   "faixa": [
+    0.0042,
+    0.0048
+   ],
+   "unidade": "m",
+   "texto": "4,5 ± 0,3 mm novo; trocar ao chegar na marca de desgaste (TWI)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 11, Tyre tread depth, Front"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Profundidade do sulco, traseiro",
+   "valor": 0.006,
+   "faixa": [
+    0.0057,
+    0.0063
+   ],
+   "unidade": "m",
+   "texto": "6 ± 0,3 mm novo; trocar ao chegar na marca de desgaste (TWI)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 11, Tyre tread depth, Rear"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Empeno da roda, radial",
+   "valor": 0.0008,
+   "faixa": [
+    0.0008,
+    0.002
+   ],
+   "unidade": "m",
+   "texto": "até 0,8 mm (TIR); limite de serviço 2,0 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 6, Radial wheel run out"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Empeno da roda, axial",
+   "valor": 0.001,
+   "faixa": [
+    0.001,
+    0.002
+   ],
+   "unidade": "m",
+   "texto": "até 1,0 mm (TIR); limite de serviço 2,0 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 5, Axial wheel run out"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porca do eixo dianteiro, torque",
+   "valor": 88,
+   "faixa": [
+    78,
+    98
+   ],
+   "unidade": "N·m",
+   "texto": "8,0–10,0 kgf·m (78–98 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Front axle nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Suportes do guidão, torque",
+   "valor": 18.6,
+   "faixa": [
+    17.7,
+    19.6
+   ],
+   "unidade": "N·m",
+   "texto": "1,8–2,0 kgf·m (18–20 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Handlebar holder bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Contrapeso do guidão, torque",
+   "valor": 8.8,
+   "faixa": [
+    7.8,
+    9.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,8–1,0 kgf·m (8–10 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Weight handlebar bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Pressão e cortes dos pneus: verificar",
+   "intervalo": 0,
+   "texto": "verificação diária, com os pneus frios",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (pressão e cortes nos pneus)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Sulco dos pneus e empeno das rodas: verificar",
+   "intervalo": 5000000,
+   "texto": "em toda revisão",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart (pneus e rodas); Service Limits - Frame, linhas 5, 6 e 11"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Folga da direção: verificar",
+   "intervalo": 0,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 28"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Ajustar a pressão dos pneus",
+   "passos": [
+    "Medir com os pneus frios (a moto não rodou mais que um quilômetro).",
+    "Dianteiro: 25 psi (1,75 kgf/cm²). Traseiro: 28 psi (2,00 kgf/cm²) só com o piloto, 32 psi (2,25 kgf/cm²) com garupa.",
+    "Conferir o sulco: trocar ao chegar na marca de desgaste e olhar cortes e bolhas nas laterais."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications, Chassis, e Pre-Delivery Inspection, Tyre Pressure"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Moto pesada de dirigir ou instável em curva",
+   "causas": [
+    "pressão de pneu fora do valor",
+    "pneu com sulco no limite",
+    "rolamentos da coluna de direção com folga ou aperto"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, itens 28 e 29; verificações diárias (pneus); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Vibração no guidão",
+   "causas": [
+    "roda empenada (acima de 0,8 mm radial)",
+    "roda desbalanceada",
+    "contrapeso do guidão solto"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linhas 5 e 6; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Embreagem sem partida elétrica",
+   "causas": [
+    "interruptor da embreagem (6 A com diodo) ou o chicote com defeito"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 39, item 13 (Clutch Switch, 6 Amp Diode); causa de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E006",
+   "texto": "O pneu da E006 usa o modelo de pneu (fórmula mágica) com o fator E medido por Lambourn e Wesley (SAE 2010-01-0054); a pressão e o sulco do pneu real não entram, mas a medida 100/80-17 e 130/70-17 vêm da prancha 32."
+  },
+  {
+   "experimento": "E011",
+   "texto": "As rigidezes e o raio dinâmico dos pneus (100/80-17 na frente e 130/70-17 atrás) entram na estabilidade lateral; o wobble (142 km/h no modelo) depende do amortecimento da direção, que é suposto (P17)."
+  }
+ ]
+}

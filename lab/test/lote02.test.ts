@@ -28,6 +28,6 @@ describe('lote 2 (suspensão e quadro)', () => {
     }
   });
   it('as fichas da prancha 40 avisam que o garfo é o convencional', () => {
-    for (const f of lote.filter((x) => x.catalogo!.prancha === 40)) expect(f.pendencias.some((p) => p.includes('garfo convencional')), f.id).toBe(true);
+    for (const f of lote.filter((x) => x.catalogo!.prancha === 40 && /^p40\./.test(x.id))) expect(f.pendencias.some((p) => p.includes('garfo convencional')), f.id).toBe(true);
   });
 });

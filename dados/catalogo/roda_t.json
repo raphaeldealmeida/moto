@@ -7,11 +7,21 @@
    "sistema": "sis.roda_t",
    "funcao": "Transforma o torque em força no solo: F = T / raio de rolamento.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL131209",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 32, item 4 (aro 3,5 × 17)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 36,
-    "item": null,
-    "quantidade": null
+    "prancha": 32,
+    "item": "4",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -20,6 +30,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p32-pneu-aro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 32 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1f6b98f56ffe0de88946dc310789227291688c36278d90bd2a18b3522daea863"
+    },
     {
      "arquivo": "catalogo/fotos/p36-cubo-traseiro-relacao.jpg",
      "tipo": "catalogo",
@@ -35,8 +56,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 36"
-   ]
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "roda.t.eixo",
@@ -2037,6 +2059,56 @@
    "trocaObrigatoria": true,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p32.5",
+   "nome": "Pneu traseiro 130/70-17",
+   "sistema": "sis.roda_t",
+   "funcao": "Pneu traseiro da NS200 (62P).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131222",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 32, item 5 (130/70-17)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 32,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p32-pneu-aro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 32 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1f6b98f56ffe0de88946dc310789227291688c36278d90bd2a18b3522daea863"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }

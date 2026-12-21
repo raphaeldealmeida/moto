@@ -56,6 +56,7 @@ const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálog
   + '<a href="#MAN/freio_traseiro" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Freio traseiro: pastilhas, disco, fluido e pedal</span></a>'
   + '<a href="#MAN/freio_dianteiro" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Freio dianteiro e ABS: pastilhas, disco, fluido e pinça</span></a>'
   + '<a href="#MAN/cambio_escape" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Câmbio, suportes do motor e escapamento</span></a>'
+  + '<a href="#MAN/rodas_guidao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Rodas, pneus e guidão</span></a>'
   + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'

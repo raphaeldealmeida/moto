@@ -669,6 +669,154 @@
    "trocaObrigatoria": true,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p32.1",
+   "nome": "Pneu dianteiro 100/80-17 (sem câmara)",
+   "sistema": "sis.roda_d",
+   "funcao": "Pneu dianteiro da NS200 (52P); referência do modelo de pneu das páginas E006 e E007.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT131018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 32, item 1 (100/80-17, sem câmara)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 32,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p32-pneu-aro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 32 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1f6b98f56ffe0de88946dc310789227291688c36278d90bd2a18b3522daea863"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p32.2",
+   "nome": "Válvula do pneu sem câmara",
+   "sistema": "sis.roda_d",
+   "funcao": "Bico de enchimento (1 em cada roda).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK151026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 32, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 32,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p32-pneu-aro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 32 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1f6b98f56ffe0de88946dc310789227291688c36278d90bd2a18b3522daea863"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p32.3",
+   "nome": "Aro dianteiro 2,5 × 17",
+   "sistema": "sis.roda_d",
+   "funcao": "Aro de liga leve da roda dianteira (o mesmo código da roda completa da prancha 33).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 32, item 3 (aro 2,5 × 17)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 32,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p32-pneu-aro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 32 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1f6b98f56ffe0de88946dc310789227291688c36278d90bd2a18b3522daea863"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }
