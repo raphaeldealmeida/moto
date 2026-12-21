@@ -119,11 +119,21 @@
    "sistema": "sis.roda_t",
    "funcao": "Braço que liga o eixo traseiro ao quadro e oscila com o monoamortecedor; o pivô fica perto do pinhão para a corrente variar pouco.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL122013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 3 (conjunto)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 28,
-    "item": null,
-    "quantidade": null
+    "item": "3",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -147,8 +157,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 28"
-   ]
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   ],
+   "principal": true
   },
   {
    "id": "p36.1",
@@ -1169,6 +1180,861 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.1",
+   "nome": "Amortecedor traseiro (monoshock)",
+   "sistema": "sis.roda_t",
+   "funcao": "Mola e amortecedor a gás (Nitrox) entre o quadro e a balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: a geometria do monoshock depende dos olhais (P05, decidir depois); sem cota de olhal não há como fazer nível A",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p28.2",
+   "nome": "Parafuso com soquete M10 × 1,25 × 55",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende os olhais do amortecedor ao quadro e à balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 2 (M10 × 1,25 × 55)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.4",
+   "nome": "Luva",
+   "sistema": "sis.roda_t",
+   "funcao": "Luva interna do pivô da balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG171016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.5",
+   "nome": "Rolamento de agulhas",
+   "sistema": "sis.roda_t",
+   "funcao": "Rolamento do pivô da balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG171018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: rolamento de agulhas do pivô, sem cota no catálogo; Ø e largura não publicados",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p28.6",
+   "nome": "Retentor",
+   "sistema": "sis.roda_t",
+   "funcao": "Veda os rolamentos do pivô (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG171019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 6 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "6",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.7",
+   "nome": "Tampa do tubo da balança",
+   "sistema": "sis.roda_t",
+   "funcao": "Fecha as pontas do tubo do pivô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.8",
+   "nome": "Esticador da corrente (esquerdo)",
+   "sistema": "sis.roda_t",
+   "funcao": "Ajusta a folga da corrente movendo o eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.9",
+   "nome": "Esticador da corrente (direito)",
+   "sistema": "sis.roda_t",
+   "funcao": "Ajusta a folga da corrente movendo o eixo traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.10",
+   "nome": "Deslizador da corrente",
+   "sistema": "sis.roda_t",
+   "funcao": "Protege a balança do atrito da corrente.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.11",
+   "nome": "Arruela lisa",
+   "sistema": "sis.roda_t",
+   "funcao": "Calço do parafuso do deslizador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39045411",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.12",
+   "nome": "Parafuso autoatarraxante",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende o deslizador da corrente.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39055302",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.13",
+   "nome": "Espaçador do esticador da corrente",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador entre o esticador e a balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "13",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.14",
+   "nome": "Espaçador central da balança",
+   "sistema": "sis.roda_t",
+   "funcao": "Espaçador dentro do tubo do pivô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL122008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "14",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.15",
+   "nome": "Passa-fio I",
+   "sistema": "sis.roda_t",
+   "funcao": "Guia de chicote ou cabo na balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181224",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.16",
+   "nome": "Passa-fio II",
+   "sistema": "sis.roda_t",
+   "funcao": "Guia de chicote ou cabo na balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.17",
+   "nome": "Eixo do pivô da balança",
+   "sistema": "sis.roda_t",
+   "funcao": "Eixo que atravessa o quadro e a balança: é o pivô em torno do qual ela gira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG171015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 17"
+     }
+    },
+    {
+     "codigo": "JL122026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 17 (Ref. Cir. IB-173)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: eixo do pivô sem cota publicada (comprimento e Ø); a posição do pivô já é fato da balança",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p28.18",
+   "nome": "Tampa do pivô da balança",
+   "sistema": "sis.roda_t",
+   "funcao": "Tampa nas pontas do eixo do pivô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL111109",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 18"
+     }
+    },
+    {
+     "codigo": "DT113848",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 18 (Ref. Cir. IB-173)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "18",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p28.19",
+   "nome": "Porca do eixo do pivô",
+   "sistema": "sis.roda_t",
+   "funcao": "Prende o eixo do pivô da balança.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39105315",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 28, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 28,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p28-balanca-amortecedor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 28 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
    "pendencias": [],
    "principal": false
   }

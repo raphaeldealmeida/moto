@@ -192,17 +192,95 @@
    "sistema": "sis.direcao",
    "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JG0011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 27, item 7 (kit)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 40,
-    "item": null,
-    "quantidade": null
+    "prancha": 27,
+    "item": "7",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
     "nota": "geometria paramétrica a partir dos fatos"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p27-chassi.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 27 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b8ca10b5eed98fd4e3940b2045315828818dce020b6e6192e8f9ad512a7381c9"
+    },
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.1",
+   "nome": "Garfo dianteiro (conjunto, convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Garfo telescópico convencional da carburada (37 mm): não é o da Dominar BR, que é invertido.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151024",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 1 (conjunto)"
+     }
+    },
+    {
+     "codigo": "JL121005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 1 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
    },
    "fotos": [
     {
@@ -220,8 +298,1005 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 40"
-   ]
+    "3D: garfo convencional da carburada, que não é o da Dominar BR (invertido de 33 mm); o 3D da BR é o garfo.tubos",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.2",
+   "nome": "Tubo externo esquerdo (convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Tubo externo do lado esquerdo, preso nas mesas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 2 (esquerdo)"
+     }
+    },
+    {
+     "codigo": "DT121048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 2 (esquerdo)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: tubo convencional, não é o da BR",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.3",
+   "nome": "Tubo externo direito (convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Tubo externo do lado direito, preso nas mesas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 3 (direito)"
+     }
+    },
+    {
+     "codigo": "DT121040",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 3 (direito)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: tubo convencional, não é o da BR",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.4",
+   "nome": "Parafuso com soquete M10 × 1,5 × 35",
+   "sistema": "sis.direcao",
+   "funcao": "Parafuso do fundo do tubo, que prende o amortecedor interno.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 4 (M10 × 1,5 × 35)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.5",
+   "nome": "Arruela de cobre",
+   "sistema": "sis.direcao",
+   "funcao": "Veda o parafuso do fundo do tubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.6",
+   "nome": "Guarda-pó interno",
+   "sistema": "sis.direcao",
+   "funcao": "Limpa o tubo deslizante.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.7",
+   "nome": "Arruela do retentor",
+   "sistema": "sis.direcao",
+   "funcao": "Apoio do retentor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.8",
+   "nome": "Retentor de óleo",
+   "sistema": "sis.direcao",
+   "funcao": "Veda o óleo do garfo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "8",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.9",
+   "nome": "Bucha guia",
+   "sistema": "sis.direcao",
+   "funcao": "Guia do tubo deslizante dentro do tubo externo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.10",
+   "nome": "Batente do retentor",
+   "sistema": "sis.direcao",
+   "funcao": "Trava o retentor no tubo externo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.11",
+   "nome": "Arruela",
+   "sistema": "sis.direcao",
+   "funcao": "Arruela do conjunto interno.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.12",
+   "nome": "Tubo espaçador",
+   "sistema": "sis.direcao",
+   "funcao": "Espaçador sobre a haste do amortecedor, junto da mola.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.13",
+   "nome": "Tubo deslizante do garfo (convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Tubo interno que desliza no tubo externo e leva o eixo da roda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 13"
+     }
+    },
+    {
+     "codigo": "JL121008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 13 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "13",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: tubo convencional, não é o da BR",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.14",
+   "nome": "Cartucho amortecedor do garfo (peças)",
+   "sistema": "sis.direcao",
+   "funcao": "Haste, pistão, mola de retorno e buchas que dão o amortecimento do garfo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 14 (tampa de trava do óleo)"
+     }
+    },
+    {
+     "codigo": "DK181010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 14 (assento do tubo)"
+     }
+    },
+    {
+     "codigo": "DK181012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 14 (anel do pistão)"
+     }
+    },
+    {
+     "codigo": "DK181013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 14 (mola de retorno)"
+     }
+    },
+    {
+     "codigo": "DK181011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 14 (bucha lateral)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "14",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: peças internas do amortecedor do garfo convencional, sem cota",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.15",
+   "nome": "Mola principal do garfo (convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Mola que sustenta a moto na frente (uma por perna).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL121001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "15",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: mola do garfo convencional; a BR tem mola de 370 mm livres (Training Notes), mas sem diâmetro de arame",
+    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)",
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p40.16",
+   "nome": "Parafuso da tampa do garfo",
+   "sistema": "sis.direcao",
+   "funcao": "Fecha o topo do tubo e dá pré-carga na mola.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "16",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.17",
+   "nome": "Anel O da tampa do garfo",
+   "sistema": "sis.direcao",
+   "funcao": "Veda a tampa do garfo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK181023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.18",
+   "nome": "Mesa superior (convencional)",
+   "sistema": "sis.direcao",
+   "funcao": "Mesa de cima, que prende os dois tubos e o guidão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL151032",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 18"
+     }
+    },
+    {
+     "codigo": "56JL335X",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 18 (preta; Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.19",
+   "nome": "Conjunto da carenagem do farol",
+   "sistema": "sis.direcao",
+   "funcao": "Carenagem do farol, presa no garfo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181235",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p40.20",
+   "nome": "Coxim de cobertura",
+   "sistema": "sis.direcao",
+   "funcao": "Borracha de cobertura (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC181023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 40, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 40,
+    "item": "20",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p40-garfo-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 40 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5430b79b9ad04840c05e5f45b0ffb2d0fe8a22806a33e269f99869ecac2a9c9c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça do garfo convencional (carburada); a Dominar BR tem garfo invertido de 33 mm (código JL121032 na bajajmatriz.com, sem cota): achar o equivalente"
+   ],
+   "principal": false
   }
  ]
 }
