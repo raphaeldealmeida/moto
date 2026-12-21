@@ -1,9 +1,10 @@
 // Catálogo por prancha: cada prancha tem título e imagem existente; toda ficha com prancha e item cai numa prancha definida; sem prancha vazia.
 import { describe, it, expect } from 'vitest';
-import { existsSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { catalogo } from '../src/catalogo';
 import { chaveDaFicha, fichasDaPrancha, itemLimpo, pranchas } from '../src/pranchas';
+
+// Arquivos existentes em lab/public/catalogo/fotos (só as chaves; o conteúdo não é carregado)
+const existentes = new Set(Object.keys(import.meta.glob('../public/catalogo/fotos/*', { query: '?url', import: 'default' })).map((k) => k.replace('../public/', '')));
 
 describe('catálogo por prancha', () => {
   it('cada prancha tem título, chave única e imagem existente em lab/public', () => {
@@ -12,7 +13,7 @@ describe('catálogo por prancha', () => {
       expect(p.titulo && p.titulo_pt, p.chave).toBeTruthy();
       expect(chaves.has(p.chave), `chave repetida ${p.chave}`).toBe(false);
       chaves.add(p.chave);
-      expect(existsSync(resolve(__dirname, '../public', p.imagem)), `${p.chave}: ${p.imagem}`).toBe(true);
+      expect(existentes.has(p.imagem), `${p.chave}: ${p.imagem}`).toBe(true);
     }
   });
   it('toda ficha com prancha e item cai numa prancha definida, e toda prancha tem ao menos uma ficha', () => {
