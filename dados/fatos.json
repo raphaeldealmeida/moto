@@ -5032,6 +5032,348 @@
       },
       "variante": "Pulsar 200 NS FI ABS (2014) e carburada",
       "nota": "3500 rpm."
+    },
+    {
+      "id": "motor.valvula_admissao_haste",
+      "nome": "Válvula de admissão: diâmetro da haste",
+      "valor": 0.0044825,
+      "unidade": "m",
+      "faixa": [
+        0.004465,
+        0.00449
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Stem Diameter, Intake, 4.475 ∼ 4.490 mm (limite de serviço 4.465 mm)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.valvula_escape_haste",
+      "nome": "Válvula de escape: diâmetro da haste",
+      "valor": 0.0044625,
+      "unidade": "m",
+      "faixa": [
+        0.004445,
+        0.00447
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Stem Diameter, Exhaust, 4.455 ∼ 4.470 mm (limite 4.445 mm)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.valvula_sede_diametro",
+      "nome": "Válvula: diâmetro externo da superfície de assento",
+      "valor": 0.0235,
+      "unidade": "m",
+      "faixa": [
+        0.0234,
+        0.0236
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Seating Surface, Outside Diameter, 23.4 ∼ 23.6 mm (admissão e escape)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.valvula_mola_comprimento_livre",
+      "nome": "Mola de válvula: comprimento livre",
+      "valor": 0.0389,
+      "unidade": "m",
+      "faixa": [
+        0.0379,
+        0.0389
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Spring Free Length, 38.9 mm (limite de serviço 37.9 mm), admissão e escape"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.comando_ressalto_admissao",
+      "nome": "Comando: altura do ressalto da admissão",
+      "valor": 0.03034,
+      "unidade": "m",
+      "faixa": [
+        0.03029,
+        0.03034
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Cam Height, Intake, 30.34 mm (limite 30.29 mm)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.comando_ressalto_escape",
+      "nome": "Comando: altura do ressalto do escape",
+      "valor": 0.03029,
+      "unidade": "m",
+      "faixa": [
+        0.03024,
+        0.03029
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Cam Height, Exhaust, 30.29 mm (limite 30.24 mm)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.balancim_eixo_diametro",
+      "nome": "Balancim: diâmetro do eixo",
+      "valor": 0.0099805,
+      "unidade": "m",
+      "faixa": [
+        0.00996,
+        0.009987
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Rocker Shaft Diameter, 9.974 ∼ 9.987 mm (limite 9.96 mm); furo do balancim 10.000 ∼ 10.012 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.folga_valvula_admissao",
+      "nome": "Folga de válvula, admissão (a frio)",
+      "valor": 5e-05,
+      "unidade": "m",
+      "faixa": [
+        4e-05,
+        6e-05
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Clearance, Intake, 0.04 ∼ 0.06 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Valor do manual da NS carburada; confirmar no manual da BR antes de regular a moto. Não entra em modelo."
+    },
+    {
+      "id": "motor.folga_valvula_escape",
+      "nome": "Folga de válvula, escape (a frio)",
+      "valor": 8e-05,
+      "unidade": "m",
+      "faixa": [
+        7e-05,
+        9e-05
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Valve Clearance, Exhaust, 0.07 ∼ 0.09 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Valor do manual da NS carburada; confirmar no manual da BR antes de regular a moto. Não entra em modelo."
+    },
+    {
+      "id": "motor.cilindro_diametro_interno",
+      "nome": "Cilindro: diâmetro interno",
+      "valor": 0.0720095,
+      "unidade": "m",
+      "faixa": [
+        0.072006,
+        0.072043
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Cylinder Inside Diameter, 72.006 ∼ 72.013 mm (limite 72.043 mm)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.pistao_diametro_medido",
+      "nome": "Pistão: diâmetro (medido na saia)",
+      "valor": 0.07197,
+      "unidade": "m",
+      "faixa": [
+        0.071964,
+        0.071976
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-6): Piston Diameter, 71.964 ∼ 71.976 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.pino_pistao_diametro",
+      "nome": "Pino do pistão: diâmetro",
+      "valor": 0.0169945,
+      "unidade": "m",
+      "faixa": [
+        0.016992,
+        0.016997
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-7): Piston Pin Diameter, 16.992 ∼ 16.997 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.anel_espessura",
+      "nome": "Anéis de compressão e segundo anel: espessura",
+      "valor": 0.00098,
+      "unidade": "m",
+      "faixa": [
+        0.00097,
+        0.00099
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-7): Piston Ring Thickness, Top e Second, 0.97 ∼ 0.99 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "motor.anel_ranhura_largura",
+      "nome": "Ranhuras dos anéis de compressão e segundo: largura",
+      "valor": 0.00102,
+      "unidade": "m",
+      "faixa": [
+        0.00101,
+        0.00103
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Engine Top End, Specifications (manual p. 5-7): Piston Ring Groove Width, Top e Second, 1.01 ∼ 1.03 mm"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do manual da Pulsar 200 NS carburada; o manual de serviço da NS200 FI ABS (BR) não traz esta cota, e o motor tem o mesmo diâmetro e curso. Só desenha as peças no 3D (lotes 17 e 18); nenhum modelo usa."
+    },
+    {
+      "id": "eletrica.vela_chave_lateral",
+      "nome": "Vela lateral: chave de vela (sextavado)",
+      "valor": 0.016,
+      "unidade": "m",
+      "faixa": [
+        0.016,
+        0.016
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Periodic Maintenance, Spark Plug Replacement (manual p. 2-46): Side: 16 mm (0.63 in.) plug wrench"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Medida do sextavado da vela lateral (Champion P-RG6HCC na NS carburada; a BR usa RG6HCC, mesmo código DK111028 no catálogo da UG2). A rosca não é publicada. Só desenha a vela no 3D (lote 17)."
+    },
+    {
+      "id": "eletrica.vela_chave_central",
+      "nome": "Vela central: chave de vela (sextavado)",
+      "valor": 0.014,
+      "unidade": "m",
+      "faixa": [
+        0.014,
+        0.014
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Periodic Maintenance, Spark Plug Replacement (manual p. 2-46): Central: 14 mm (0.55 in.) plug wrench"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Vela central Bosch VR5NE (NS carburada) ou YR5NE/VR5NE (NS200 FI ABS). Só desenha a vela no 3D (lote 17)."
+    },
+    {
+      "id": "eletrica.vela_torque",
+      "nome": "Vela de ignição: torque de aperto",
+      "valor": 14.0,
+      "unidade": "N·m",
+      "faixa": [
+        14.0,
+        14.0
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "Periodic Maintenance, Torque and Locking Agent (manual p. 2-9 e 2-46): Spark Plugs 14 N·m (1.4 kgf·m, 10 ft·lb)"
+      },
+      "variante": "Pulsar 200 NS (carburada, manual de serviço Bajaj; motor de 72 × 49 mm, o mesmo da BR)",
+      "nota": "Valor do manual da NS carburada; vale para a manutenção (E-página de manutenção), não entra em modelo."
+    },
+    {
+      "id": "eletrica.vela_folga",
+      "nome": "Vela de ignição: folga dos eletrodos",
+      "valor": 0.00085,
+      "unidade": "m",
+      "faixa": [
+        0.0007,
+        0.0009
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "Manual de serviço NS200 FI ABS (BR): \"Luz del electrodo 0.8 ~ 0.9 mm\"; o manual do proprietário NS200 BS VI (Pulsar_NS200_JL31.pdf) também diz 0.8 ~ 0.9 mm"
+      },
+      "variante": "Pulsar 200 NS FI ABS",
+      "nota": "O manual de serviço da NS carburada diz 0,7 a 0,8 mm (Spark Plug Gap, p. 2-47); para a BR vale 0,8 a 0,9 mm. Não entra em modelo."
     }
   ]
 }

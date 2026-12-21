@@ -21,11 +21,13 @@ describe('lote 17 (rolamentos e velas, L1)', () => {
     expect(aneis).toHaveLength(2);                       // quantidade 2 na prancha
     for (const f of aneis) if (f.tipo === 'anel') { expect(f.raioExt).toBeCloseTo(0.0175, 9); expect(f.raioInt).toBeCloseTo(0.0075, 9); expect(f.espessura).toBeCloseTo(0.011, 9); }
   });
-  it('as velas laterais são 2 (quantidade da prancha 24) e a central 1; rosca de 14 mm', () => {
+  it('as velas laterais são 2 (quantidade da prancha 24) e a central 1; sextavado igual à chave de vela do manual (16 e 14 mm)', () => {
     const v = g.find((x) => x.id === 'p24.1')!;
     expect(v.formas.length).toBe(6);                     // 2 velas × (rosca, sextavado, isolador)
-    const rosca = v.formas[0];
-    if (rosca.tipo === 'cilindro') expect(2 * rosca.raio).toBeCloseTo(0.014, 9);
+    const sext = v.formas[1];
+    if (sext.tipo === 'cilindro') expect(2 * sext.raio).toBeCloseTo(0.016, 9);
+    const cen = g.find((x) => x.id === 'p24.2')!.formas[1];
+    if (cen.tipo === 'cilindro') expect(2 * cen.raio).toBeCloseTo(0.014, 9);
     expect(g.find((x) => x.id === 'p24.2')!.formas.length).toBe(3);
   });
   it('as peças cobertas por outra geometria dizem por qual', () => {

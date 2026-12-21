@@ -9,17 +9,17 @@ const Y: V3 = [0, 1, 0];
 const MS = 'manual de serviço (manuais/bajaj_pulsar_200_nsServiceManual.pdf, Engine Top End, especificações 5-6 e 5-7)';
 
 export const COTAS_LOTE18: Record<string, string> = {
-  'p04.2': `2 válvulas de admissão: haste Ø 4,475 a 4,490 mm e sede Ø 23,4 a 23,6 mm (${MS}). Cabeça Ø 25 mm (sede + 1,5), comprimento total 82 mm e posição no cabeçote são suposição; admissão atrás (a janela da injeção está na face de trás)`,
-  'p04.3': `2 válvulas de escape: haste Ø 4,455 a 4,470 mm e sede Ø 23,4 a 23,6 mm (${MS}). Cabeça Ø 25 mm, comprimento total 82 mm e posição são suposição; escape à frente`,
-  'p04.10': `4 molas de válvula (uma por válvula, quantidade da prancha 4): comprimento livre 38,9 mm (${MS}). Diâmetro médio 17 mm e fio de 2 mm são suposição`,
-  'p04.4': `balancim duplo da admissão: eixo Ø 10 mm (diâmetro do eixo 9,974 a 9,987 mm, furo 10,000 a 10,012 mm, ${MS}); o corpo do balancim (34 × 58 × 12 mm) é suposição de layout`,
+  'p04.2': `2 válvulas de admissão: haste Ø 4,475 a 4,490 mm e sede Ø 23,4 a 23,6 mm (${MS}; fatos motor.valvula_admissao_haste e motor.valvula_sede_diametro). Cabeça Ø 25 mm (sede + 1,5), comprimento total 82 mm e posição no cabeçote são suposição; admissão atrás (a janela da injeção está na face de trás)`,
+  'p04.3': `2 válvulas de escape: haste Ø 4,455 a 4,470 mm e sede Ø 23,4 a 23,6 mm (${MS}; fatos motor.valvula_escape_haste e motor.valvula_sede_diametro). Cabeça Ø 25 mm, comprimento total 82 mm e posição são suposição; escape à frente`,
+  'p04.10': `4 molas de válvula (uma por válvula, quantidade da prancha 4): comprimento livre 38,9 mm (${MS}; fato motor.valvula_mola_comprimento_livre). Diâmetro médio 17 mm e fio de 2 mm são suposição`,
+  'p04.4': `balancim duplo da admissão: eixo Ø 10 mm (diâmetro do eixo 9,974 a 9,987 mm, furo 10,000 a 10,012 mm, ${MS}; fato motor.balancim_eixo_diametro); o corpo do balancim (34 × 58 × 12 mm) é suposição de layout`,
   'p04.5': `balancim duplo do escape: mesmo eixo Ø 10 mm do manual; corpo 34 × 58 × 12 mm é suposição de layout`,
-  'p05.1': `eixo de comando (um só, os balancins são duplos): altura do ressalto 30,34 mm na admissão e 30,29 mm no escape (${MS}); aqui 30,3 mm nos dois. Ø do eixo 18 mm, comprimento 120 mm, círculo-base e largura dos ressaltos são suposição; 2 ressaltos (1 por balancim)`,
+  'p05.1': `eixo de comando (um só, os balancins são duplos): altura do ressalto 30,34 mm na admissão e 30,29 mm no escape (${MS}); fatos motor.comando_ressalto_admissao e _escape (altura total do calcanhar ao nariz, aqui atravessando o eixo). Ø do eixo 18 mm, comprimento 120 mm, círculo-base de Ø 21,4 mm e largura dos ressaltos são suposição; 2 ressaltos (1 por balancim)`,
   'p05.6': 'roda dentada do comando: 36 dentes (2 × os 18 do virabrequim, razão 2:1 do quatro tempos) e passo de 8 mm de corrente silenciosa são suposição (nenhuma fonte traz o número de dentes nem o passo); raio primitivo = passo / (2·sen(π/z)) = 45,9 mm; lado esquerdo (suposição)',
   'p07.8': 'roda dentada do virabrequim: 18 dentes (metade dos 36 do comando) e passo de 8 mm são suposição; raio primitivo 23,0 mm; lado esquerdo (suposição)',
   'p05.8': 'corrente do comando: laço fechado tangente às duas rodas dentadas (fecho convexo), elo de 2,5 mm de raio; comprimento e número de elos não publicados',
   'p05.9': 'tensor da corrente: 12 × 14 × 90 mm no lado frouxo (atrás), suposição de layout; o manual manda ajustar a tensão por um parafuso, sem cotas',
-  'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
+  'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
   'p03.6': 'junta do cabeçote: placa de 90 × 110 × 1,5 mm entre o cilindro e o cabeçote: suposição (a de verdade é uma folha de aço com os furos do cilindro e dos prisioneiros)',
   'p01.1': 'tampa do cabeçote: caixa de 135 × 185 × 30 mm sobre o comando: suposição de layout (a caixa do cabeçote da moto L1 tem 150 × 200 mm)',
   'p01.2': 'junta da tampa do cabeçote (borracha): moldura de 135 × 185 mm com 3 mm de altura: suposição de layout',
@@ -45,19 +45,21 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   const g: Geometria[] = [];
   const YV = [0.022, -0.022], FA = -0.017, FE = 0.017;     // admissão atrás, escape à frente
   const tSede = 0.038, Lv = 0.082;
-  const valvula = (fy: number): Forma[] => YV.flatMap((y): Forma[] => [
-    cil(P(tSede + 0.001, fy, y), e, 0.0125, 0.002),
-    cil(P(tSede + Lv / 2, fy, y), e, 0.00224, Lv),
+  const rCabeca = valor('motor.valvula_sede_diametro', s) / 2 + 0.00075;      // cabeça = sede + 1,5 mm (suposição)
+  const valvula = (fy: number, haste: number): Forma[] => YV.flatMap((y): Forma[] => [
+    cil(P(tSede + 0.001, fy, y), e, rCabeca, 0.002),
+    cil(P(tSede + Lv / 2, fy, y), e, haste / 2, Lv),
   ]);
-  g.push({ id: 'p04.2', cor: '#b9c0c9', explosao: esc(e, 0.05), rotulo: P(tSede + Lv, FA, 0), formas: valvula(FA) });
-  g.push({ id: 'p04.3', cor: '#9c8f7a', explosao: esc(e, 0.05), rotulo: P(tSede + Lv, FE, 0), formas: valvula(FE) });
+  g.push({ id: 'p04.2', cor: '#b9c0c9', explosao: esc(e, 0.05), rotulo: P(tSede + Lv, FA, 0), formas: valvula(FA, valor('motor.valvula_admissao_haste', s)) });
+  g.push({ id: 'p04.3', cor: '#9c8f7a', explosao: esc(e, 0.05), rotulo: P(tSede + Lv, FE, 0), formas: valvula(FE, valor('motor.valvula_escape_haste', s)) });
 
   // Molas: hélice de 38,9 mm, 7 espiras, em volta de cada haste.
   const mola = (fy: number, y: number): Forma => {
     const pts: V3[] = [];
     const n = 7 * 12;
+    const Lm = valor('motor.valvula_mola_comprimento_livre', s);
     for (let i = 0; i <= n; i++) {
-      const a = (i / 12) * 2 * Math.PI, t = 0.063 + (0.0389 * i) / n;
+      const a = (i / 12) * 2 * Math.PI, t = 0.063 + (Lm * i) / n;
       pts.push(soma(P(t, fy, y), soma(esc(f, 0.0085 * Math.cos(a)), esc(Y, 0.0085 * Math.sin(a)))));
     }
     return { tipo: 'tubo', pontos: pts, raio: 0.001 };
@@ -68,17 +70,21 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   // Balancins: eixo Ø 10 mm ao longo de y e corpo sobre as duas hastes.
   const balancim = (id: string, fy: number, cor: string): Geometria => ({
     id, cor, explosao: esc(e, 0.2), rotulo: P(0.12, fy * 2, 0),
-    formas: [cil(P(0.116, fy * 2), Y, 0.005, 0.07), caixa(P(0.121, fy * 0.5), [0.034, 0.058, 0.012])] });
+    formas: [cil(P(0.116, fy * 2), Y, valor('motor.balancim_eixo_diametro', s) / 2, 0.07), caixa(P(0.121, fy * 0.5), [0.034, 0.058, 0.012])] });
   g.push(balancim('p04.4', FA, '#8c6bb1'));
   g.push(balancim('p04.5', FE, '#a9885b'));
 
   // Eixo de comando e a roda dentada, no lado esquerdo.
-  const tCam = 0.128, rCirc = 0.009, ylado = 0.067;
-  const lobo = (y: number): Forma => caixa(P(tCam - (0.01515 + rCirc) / 2 + 0.0015, 0, y), [0.016, 0.008, 0.01515 + rCirc]);
+  const tCam = 0.128, rCirc = 0.0107, ylado = 0.067;          // círculo-base Ø 21,4 mm: suposição (o manual dá só a altura total do ressalto)
+  // Ressalto: círculo-base e nariz; altura total (calcanhar ao nariz) = fato comando_ressalto_*, atravessando o eixo.
+  const lobo = (y: number, alt: number): Forma[] => [
+    cil(P(tCam, 0, y), Y, rCirc, 0.008),
+    caixa(P(tCam - (alt - rCirc) / 2, 0, y), [0.016, 0.008, alt - rCirc]),
+  ];
   const dentesC = 36, passo = 0.008, dentesV = 18;
   const rC = passo / (2 * Math.sin(Math.PI / dentesC)), rV = passo / (2 * Math.sin(Math.PI / dentesV));
   g.push({ id: 'p05.1', cor: '#c0a060', explosao: esc(e, 0.24), rotulo: P(tCam, 0, 0.06),
-    formas: [cil(P(tCam), Y, 0.009, 0.12), lobo(0.022), lobo(-0.022)] });
+    formas: [cil(P(tCam), Y, 0.009, 0.12), ...lobo(0.022, valor('motor.comando_ressalto_admissao', s)), ...lobo(-0.022, valor('motor.comando_ressalto_escape', s))] });
   const centroC = P(tCam, 0, ylado), centroV = comY(K, ylado);
   g.push({ id: 'p05.6', cor: '#7fa36b', explosao: [0, 0.12, 0], rotulo: centroC,
     formas: [{ tipo: 'engrenagem', centro: centroC, eixo: Y, raio: rC, dentes: dentesC, largura: 0.006, furo: 0.011 }] });
@@ -98,9 +104,10 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   // Anéis no pistão (o pistão L1 tem Ø 72 mm e 45 mm de altura, centrado 12 mm acima do pino).
   const { pino } = bielaEm(r, 0);
   const topoPistao = soma(pino, esc(e, 0.012 + 0.0225));
+  const eAnel = valor('motor.anel_espessura', s);
   const anel = (d: number, esp: number, prof: number): Forma => ({ tipo: 'anel', centro: soma(topoPistao, esc(e, -d)), eixo: e, raioExt: D / 2 + 0.0004, raioInt: D / 2 - prof, espessura: esp });
   g.push({ id: 'p06.2', cor: '#2f343b', explosao: esc(e, 0.26), rotulo: soma(topoPistao, esc(e, -0.01)),
-    formas: [anel(0.0045, 0.00098, 0.0035), anel(0.0095, 0.00098, 0.0035), anel(0.0165, 0.0025, 0.0035)] });
+    formas: [anel(0.0045, eAnel, 0.0035), anel(0.0095, eAnel, 0.0035), anel(0.0165, 0.0025, 0.0035)] });
 
   // Junta do cabeçote e tampa.
   g.push({ id: 'p03.6', cor: '#d9d3c2', explosao: esc(e, 0.1), rotulo: P(0.0345, 0, 0), formas: [caixa(P(0.0345), [0.09, 0.11, 0.0015])] });
