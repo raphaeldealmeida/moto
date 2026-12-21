@@ -150,6 +150,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 3 (conjunto)"
      }
+    },
+    {
+     "codigo": "DT122029",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 27 do catálogo da BikeAparts, item 3: Assembly Swing Arm Comp"
+     }
     }
    ],
    "catalogo": {
@@ -1265,6 +1274,15 @@
      "fonte": {
       "documento": "https://www.promart.pe/amortiguador-posterior-pulsar-200-ns-fi-jl122006-1001576601/p",
       "local": "anúncio da Promart (Peru): título \"Amortiguador posterior Pulsar 200 NS FI\" com o código JL122006 no texto; confirmação do vendedor, não da Bajaj"
+     }
+    },
+    {
+     "codigo": "JF122134",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 27 do catálogo da BikeAparts, item 1: Shock Absorber Mono"
      }
     }
    ],

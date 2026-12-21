@@ -25,7 +25,7 @@ describe('lote 14 (lojas e fotos de anúncio)', () => {
     }
   });
   it('a unidade ABS achada é de UM canal e a ficha avisa (a BR tem dois)', () => {
-    expect(catalogo.find((x) => x.id === 'abs.unidade')!.pendencias.some((p) => p.includes('UM canal'))).toBe(true);
+    expect(catalogo.find((x) => x.id === 'abs.unidade')!.pendencias.some((p) => p.includes('UM canal') && p.includes('JR131984'))).toBe(true);
   });
 });
 
@@ -52,6 +52,18 @@ describe('lote 14 (folha de emendas do catálogo de dezembro de 2019)', () => {
       expect(c, `${id} ${cod}`).toBeTruthy();
       expect(c!.status).toBe('a confirmar');
       expect(c!.fonte.documento).toContain('motosqro');
+    }
+  });
+});
+
+describe('lote 14 (catálogo da BikeAparts, NS200 2025 BS6)', () => {
+  it('os códigos de 2 canais, garfo invertido e injeção BS6 entram nas fichas, a confirmar, com a fonte da BikeAparts', () => {
+    const quer: [string, string][] = [['abs.unidade', 'JR131984'], ['abs.sensor_t', 'JR403608'], ['freio.d.pinca', 'JL131960'], ['freio.t.pinca', 'JR131883'], ['garfo.tubos', 'JL121032'],
+      ['injecao.corpo_borboleta', 'JL611205'], ['injecao.ecu', 'JL351478'], ['injecao.bomba', 'AA201375'], ['p28.1', 'JF122134'], ['arref.ventoinha', 'JP601235']];
+    for (const [id, cod] of quer) {
+      const c = catalogo.find((x) => x.id === id)!.codigos.find((k) => k.codigo === cod && k.fonte.documento.includes('bikeaparts.com/catalog'));
+      expect(c, `${id} ${cod}`).toBeTruthy();
+      expect(c!.status).toBe('a confirmar');
     }
   });
 });

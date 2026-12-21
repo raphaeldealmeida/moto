@@ -84,6 +84,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 39 desse catálogo, item 2: Assembly Master Cyl. Rear, EURO IV"
      }
+    },
+    {
+     "codigo": "JL131990",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 37 do catálogo da BikeAparts, item 3: Master Cylinder Assembly"
+     }
     }
    ],
    "catalogo": {
@@ -172,6 +181,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 5"
      }
+    },
+    {
+     "codigo": "36JL0260",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 37 do catálogo da BikeAparts, item 5: Reservoir With Cap & Diaphragm"
+     }
     }
    ],
    "catalogo": {
@@ -211,7 +229,17 @@
    "sistema": "sis.freio_t",
    "funcao": "Leva a pressão do mestre até a entrada do canal traseiro do ABS (Anexo C, roteamento das mangueiras).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0244",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 41 do catálogo da BikeAparts, item 10: Hose Rear M Cylinder To ABS Unit (2 canais)"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {
@@ -245,7 +273,17 @@
    "sistema": "sis.freio_t",
    "funcao": "Leva a pressão modulada do canal traseiro até a pinça, presa por abraçadeira, presilha metálica e guias na balança (Anexo C).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0245",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 41 do catálogo da BikeAparts, item 11: Hose ABS Unit To Rear Caliper (2 canais)"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {
@@ -362,6 +400,15 @@
      "fonte": {
       "documento": "https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447",
       "local": "anúncios que citam o código DT131826 com \"Pulsar Ns Fi\" (Mercado Libre Colômbia) e \"Pulsar Ns200/fi ... Dominar 250/400\" (El Garage de mi Moto, México); confirmação do vendedor, não da Bajaj"
+     }
+    },
+    {
+     "codigo": "JR131883",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 38 do catálogo da BikeAparts, item 1: Caliper Assembly Rear"
      }
     }
    ],
@@ -515,6 +562,33 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 39 desse catálogo, item 12: Minor Kit Caliper Assly Rear, EURO IV"
      }
+    },
+    {
+     "codigo": "36DH4175",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 38 do catálogo da BikeAparts, item 3: Major Kit Rear Caliper"
+     }
+    },
+    {
+     "codigo": "36DH4177",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 38 do catálogo da BikeAparts, item 4: Kit Minor Rear Caliper"
+     }
+    },
+    {
+     "codigo": "36DH4176",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 38 do catálogo da BikeAparts, item 5: Kit Piston Seal Rear Caliper"
+     }
     }
    ],
    "catalogo": {
@@ -563,6 +637,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 13"
+     }
+    },
+    {
+     "codigo": "36DH4174",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 38 do catálogo da BikeAparts, item 2: Disc Pad Set Rear Caliper"
      }
     }
    ],
@@ -770,6 +853,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 16 (a partir de jul/2016)"
      }
+    },
+    {
+     "codigo": "DK151097",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 36 do catálogo da BikeAparts, item 18: Disc Rear Dia 230 mm, Usd Fork"
+     }
+    },
+    {
+     "codigo": "JL131930",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 36 do catálogo da BikeAparts, item 18: Disc Rear Dia 230 mm (garfo convencional)"
+     }
     }
    ],
    "catalogo": {
@@ -818,6 +919,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 38 desse catálogo, item 23: Sensor Disc Rear, ABS"
      }
+    },
+    {
+     "codigo": "JU131802",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 36 do catálogo da BikeAparts, item 20: Sensor Disc Rear"
+     }
     }
    ],
    "catalogo": null,
@@ -861,6 +971,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 38 desse catálogo, item 22: Wheel Speed Sensor (ABS), dianteiro e traseiro"
+     }
+    },
+    {
+     "codigo": "JR403608",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 36 do catálogo da BikeAparts, item 1: Sensor Speed Wheel, Twin Channel ABS"
+     }
+    },
+    {
+     "codigo": "DK201164",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 36 do catálogo da BikeAparts, item 1: Sensor Speed Wheel (1 canal)"
      }
     }
    ],

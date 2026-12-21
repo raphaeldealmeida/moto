@@ -16,6 +16,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 1"
      }
+    },
+    {
+     "codigo": "56JR9A1Y",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 4: Front Wheel Slate Gray, Usd Fork"
+     }
+    },
+    {
+     "codigo": "56JL2Z1Y",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 4: Front Wheel Slate Gray"
+     }
     }
    ],
    "catalogo": {
@@ -63,6 +81,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 14"
+     }
+    },
+    {
+     "codigo": "JL131034",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 1: Axle, Usd Fork"
+     }
+    },
+    {
+     "codigo": "JL131001",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 1: Axle (garfo convencional)"
      }
     }
    ],

@@ -16,6 +16,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 1"
      }
+    },
+    {
+     "codigo": "JG161010",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 34 do catálogo da BikeAparts, item 1: Lever Front Brake"
+     }
     }
    ],
    "catalogo": {
@@ -84,6 +93,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 34 desse catálogo, item 8: Master Cylinder with lever, EURO IV"
+     }
+    },
+    {
+     "codigo": "JL131994",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 34 do catálogo da BikeAparts, item 8: Master Cylinder With Lever"
      }
     }
    ],
@@ -164,6 +182,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 34 desse catálogo, item 11: Hose Master Cyl to ABS"
      }
+    },
+    {
+     "codigo": "36JL0242",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 41 do catálogo da BikeAparts, item 2: Hose Front M Cylinder To ABS Unit (2 canais)"
+     }
+    },
+    {
+     "codigo": "36JL0199",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 40 do catálogo da BikeAparts, item 2: Hose Kit Fr Master Cyl To ABS (1 canal)"
+     }
     }
    ],
    "catalogo": {
@@ -219,6 +255,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
       "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Unit ABS Wet K16A: código anterior, substituído pelo JL131929 em 29.01.19"
+     }
+    },
+    {
+     "codigo": "JR131984",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 41 do catálogo da BikeAparts, item 1: ABS Unit Wet, Twin Channel ABS (2 canais)"
+     }
+    },
+    {
+     "codigo": "JL131974",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 40 do catálogo da BikeAparts, item 1: Unit ABS Wet, Single Channel ABS (1 canal)"
      }
     }
    ],
@@ -308,7 +362,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "ler o código e o item na prancha 35",
-    "variante: a 99rpm descreve o JL131929 como \"Abs Unit K16A (1Ch ABS)\" da NS200 BS4 2017–19, isto é, ABS de UM canal; a Dominar BR tem ABS de DOIS canais (2023 em diante), com outra unidade: achar o código dela"
+    "variante: o JL131929 é a unidade de UM canal da NS200 BS4 2017–19 (99rpm). O catálogo da BikeAparts da NS200 2025 BS6 dá a unidade de DOIS canais, JR131984 (prancha 41), que vem com o garfo invertido, o chicote JL380603 e o sensor de roda JR403608: é a candidata para a Dominar BR; falta anúncio de loja que a cite com a Dominar ou a NS200 de 2 canais"
    ]
   },
   {
@@ -317,7 +371,26 @@
    "sistema": "sis.freio_d",
    "funcao": "Leva a pressão modulada até a pinça; passa por uma presilha com ilhó de borracha no garfo (Anexo C, p. 126).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0243",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 41 do catálogo da BikeAparts, item 3: Hose ABS Unit To Front Caliper (2 canais)"
+     }
+    },
+    {
+     "codigo": "36JR0096",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 40 do catálogo da BikeAparts, item 3: Hose Kit Fr Cali. To ABS Hose (1 canal)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 35,
     "item": null,
@@ -467,6 +540,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 35 desse catálogo, item 1: Caliper Assy Brake Front, EURO IV"
+     }
+    },
+    {
+     "codigo": "JL131960",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 35 do catálogo da BikeAparts, item 1: Caliper Assy Brake Front, Usd Fork Twin Channel"
+     }
+    },
+    {
+     "codigo": "DT131905",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 35 do catálogo da BikeAparts, item 1: Caliper Assy Brake Front, Single Channel"
      }
     }
    ],
@@ -637,6 +728,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 35 desse catálogo, item 6: Minor Kit-Caliper, EURO IV"
+     }
+    },
+    {
+     "codigo": "JL131830",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 35 do catálogo da BikeAparts, item 7: Major Kit"
+     }
+    },
+    {
+     "codigo": "JL131831",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 35 do catálogo da BikeAparts, item 6: Minor Kit"
      }
     }
    ],
@@ -978,6 +1087,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 33 desse catálogo, item 5: Disc Front, EURO IV"
      }
+    },
+    {
+     "codigo": "JR131026",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 7A: Disc 300 Mm, Usd Fork"
+     }
+    },
+    {
+     "codigo": "DT131802",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 7: Disc 300 Mm (garfo convencional)"
+     }
     }
    ],
    "catalogo": {
@@ -1038,6 +1165,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 33 desse catálogo, item 9: Sensor Disc Front, ABS"
      }
+    },
+    {
+     "codigo": "JR131041",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 8: Sensor Disc Front, Usd Fork"
+     }
+    },
+    {
+     "codigo": "JU131801",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 8: Sensor Disc Front (garfo convencional)"
+     }
     }
    ],
    "catalogo": {
@@ -1084,6 +1229,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 33 desse catálogo, item 8: Wheel Speed Sensor (ABS), dianteiro e traseiro"
+     }
+    },
+    {
+     "codigo": "JR403608",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 13: Sensor Speed Wheel, For Twin Channel ABS"
+     }
+    },
+    {
+     "codigo": "DK201164",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 33 do catálogo da BikeAparts, item 13: Sensor Speed Wheel (1 canal)"
      }
     }
    ],

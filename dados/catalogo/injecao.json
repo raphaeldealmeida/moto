@@ -25,6 +25,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 45 desse catálogo, item 1: Fuel Pump Assly"
      }
+    },
+    {
+     "codigo": "AA201375",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 46 do catálogo da BikeAparts, item 8: Pump Fuel (bomba de combustível)"
+     }
     }
    ],
    "catalogo": null,
@@ -61,7 +70,17 @@
    "sistema": "sis.injecao",
    "funcao": "Bolsa de tela na entrada da bomba, no chão do tanque: segura a sujeira antes da bomba. Troca só se a vazão cair abaixo da especificada.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "YAU02001",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 46 do catálogo da BikeAparts, item 18: Strainer Fuel Pump"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": false,
    "modelo3d": {
@@ -95,7 +114,17 @@
    "sistema": "sis.injecao",
    "funcao": "Boia num braço que gira um potenciômetro: o painel lê o nível e calcula a autonomia (DTE).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL402602",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 46 do catálogo da BikeAparts, item 2: Fuel Level Sensor"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": false,
    "modelo3d": {
@@ -147,6 +176,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 18 desse catálogo, item 5: Fuel Injector"
+     }
+    },
+    {
+     "codigo": "JG611007",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 18 do catálogo da BikeAparts, item 2: Fuel Injector"
      }
     }
    ],
@@ -210,6 +248,15 @@
      "fonte": {
       "documento": "https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p",
       "local": "anúncio da Crosland Repuestos (Peru): \"Cuerpo de aceleración - DT611210 - Pulsar 200 NS FI\"; confirmação do vendedor, não da Bajaj"
+     }
+    },
+    {
+     "codigo": "JL611205",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 18 do catálogo da BikeAparts, item 1: Assembly Throttle Body"
      }
     }
    ],
@@ -326,6 +373,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 19, item 17"
      }
+    },
+    {
+     "codigo": "DT351803",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 18 do catálogo da BikeAparts, item 8: Sensor Throttle Position"
+     }
     }
    ],
    "catalogo": {
@@ -376,7 +432,17 @@
    "sistema": "sis.injecao",
    "funcao": "Lê a pressão e a temperatura do ar depois da borboleta: com a rotação, a ECU estima a massa de ar por ciclo e calcula o tempo de injeção.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JG351805",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 18 do catálogo da BikeAparts, item 6: Sensor TMAP"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": false,
    "modelo3d": {
@@ -406,6 +472,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 18 desse catálogo, item 6: Motor Stepper"
+     }
+    },
+    {
+     "codigo": "JG611206",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 18 do catálogo da BikeAparts, item 5: Stepper Motor (IACV)"
      }
     }
    ],
@@ -505,6 +580,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 19 desse catálogo, item 1: Air Filter Assly, EURO IV"
      }
+    },
+    {
+     "codigo": "DT581064",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 19 do catálogo da BikeAparts, item 1: Assembly Air Filter"
+     }
     }
    ],
    "catalogo": {
@@ -562,6 +646,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
       "local": "Amendment Sheet (páginas 133 e 134 do catálogo): código anterior da ECU EPM44 MTB, substituído pelo JF351404 em 15.12.17"
+     }
+    },
+    {
+     "codigo": "JL351478",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 54 do catálogo da BikeAparts, item 27: ECU"
      }
     }
    ],
@@ -643,6 +736,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 21, item 1 (BS IV)"
      }
+    },
+    {
+     "codigo": "TA171609",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 20 do catálogo da BikeAparts, item 12: Canister"
+     }
     }
    ],
    "catalogo": {
@@ -692,6 +794,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 21, item 15 (BS IV)"
+     }
+    },
+    {
+     "codigo": "JU171606",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 20 do catálogo da BikeAparts, item 1: Valve Purge"
      }
     }
    ],

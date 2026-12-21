@@ -7,7 +7,17 @@
    "sistema": "sis.direcao",
    "funcao": "Segura a roda e a pinça, paralelo ao eixo de direção; comprime até 130 mm. Comprimindo na freada, o quadro abaixa a frente e o cáster e o trail diminuem (E009).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL121032",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 44 do catálogo da BikeAparts, item 1: Fork Front (garfo invertido, USD)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 40,
     "item": null,

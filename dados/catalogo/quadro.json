@@ -34,6 +34,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 42, item 1 (com torneira; BS IV Nepal/Bangladesh)"
      }
+    },
+    {
+     "codigo": "JL171111",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 46 do catálogo da BikeAparts, item 1: Tank Assembly Fuel"
+     }
     }
    ],
    "catalogo": {
