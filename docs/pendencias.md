@@ -44,6 +44,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P27 | Arrefecimento: dissipação do radiador (decide a E017 parada e a P11.2 em velocidade) | dado | aberta |
 | P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
 | P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
+| P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | aberta |
 
 ---
 
@@ -200,3 +201,26 @@ Meça os olhais do amortecedor na casca de terceiros (o amortecedor aparece inte
 ## P20 F5: lado esquerdo e peças que faltam
 
 A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) não resolveu: pneu traseiro sob o para-lama e corrente sob o protetor. Falta foto melhor para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS). Procure foto em anúncio (P15). **Pronto quando** as peças novas passam pela reprojeção com erro anotado em `lab/src/pecas/reprojecao.ts`.
+
+---
+
+## P30: catálogo da UG2 como base do catálogo por prancha
+
+**Por que existe.** O catálogo local (`manuais/bajaj-pulsar-ns200-parts-manual.pdf`) é da Pulsar NS200 **carburada BS IV**, sem ABS, com garfo convencional e disco de 260 mm. A moto do dono é da geração **UG2 FI ABS** (injeção, ABS de dois canais, garfo invertido de 33 mm), e em 21/12/2026 achamos o catálogo de peças da própria Bajaj dela: `manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf` (27/03/2026, 55 pranchas, 967 itens, já extraído para `dados/catalogo-ug2.json`). Hoje a página `#CAT` (catálogo por prancha, feita em 21/12/2026 a partir da ideia do catálogo da BikeAparts) usa a numeração e as figuras do catálogo da carburada, e a UG2 só entra como **códigos** a mais nas fichas (422 "confirmado", `ref/catalogo/ug2.py fichas`). O que falta é a UG2 ser a base: as pranchas, as figuras e a numeração dela, com a carburada como referência.
+
+**Ler antes:** `AGENTS.md`; em `docs/contratos.md`, as seções "Catálogo de peças" e "Catálogo por prancha"; `lab/src/pranchas.ts`, `lab/src/ui/prancha.ts`, `lab/src/ui/catalogo.ts`, `dados/pranchas.json`, `dados/catalogo-ug2.json`, `ref/catalogo/ug2.py`, `lab/test/pranchas.test.ts` e `lab/test/lote14.test.ts`; a entrada "CATÁLOGO DA BAJAJ DA UG2" na P15 de `docs/pendencias.md` (o que mudou nos fatos e nos modelos) e `docs/lotes/lote-01-trem-de-forca.md` (como as imagens das pranchas foram tiradas e conferidas).
+
+**Fazer:**
+1. **Conferir o extrator.** `ug2.py extrair` leu 967 itens com uma expressão regular; compare a contagem de itens de 6 pranchas escolhidas (uma de motor, uma de freio, a 49 elétrica, a 54 de partes pintadas) com o PDF e corrija o que faltar (itens com observação em duas linhas, códigos que não têm 8 caracteres, a prancha repetida em duas páginas). Registre a contagem final.
+2. **Figuras das 55 pranchas.** Extraia a imagem de cada prancha do PDF (`pdftoppm`; a página não é prancha + 14: ache a regra por amostra e **leia o número impresso na imagem**, porque na prancha 49 do catálogo local a extração saiu com a prancha errada). Um subagente de leitura independente confere o número de cada imagem. Grave em `manuais/img/ug2/` e `lab/public/catalogo/fotos/ug2-NN.jpg` (1400 × 990).
+3. **`dados/pranchas.json` com dois catálogos** (`ug2`, padrão, e `carburada`), cada um com título em inglês, título em português e imagem; atualize o contrato em `docs/contratos.md`.
+4. **Fichas.** Cada item da UG2 tem de cair numa ficha: se o código já tem ficha (416 têm), use-a; senão crie uma ficha nova por script (`ug2.py`, idempotente), com id `u<prancha>.<item>`, sistema pelo título da prancha, nome em português (traduza a descrição; marque as traduções automáticas com a pendência `traduzir: revisar`), código com status "confirmado" da variante UG2 e a prancha e o item de lá. **Não misture as numerações:** hoje `catalogo.prancha` e `catalogo.item` são os do catálogo local; acrescente um campo `catalogoUg2 { prancha, item, quantidade }` ao contrato (`lab/src/catalogo.ts`, `docs/contratos.md`) e mantenha o antigo.
+5. **Página.** Seletor de catálogo na faixa do topo ("NS200 UG2 FI ABS, 27/03/2026", padrão, e "NS200 carburada BS IV, referência"); rotas `#CAT/ug2/prancha-37/7` para a UG2, e as de hoje (`#CAT/prancha-28`) continuam abrindo a carburada; a busca cobre os dois; a ficha mostra as duas pranchas quando tiver as duas. Carregue o `dados/catalogo-ug2.json` só na página do catálogo (ele pesa 130 kB; as ~550 fichas novas pesam mais: se o pacote inicial crescer demais, carregue as fichas sob demanda).
+6. **Pendências de variante que a UG2 resolve:** nas fichas de freio, escapamento, garfo, painel e injeção, tire a pendência `variante:` quando o código da UG2 existir, ou troque o texto por "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)".
+7. Testes: cada item da UG2 aparece numa ficha; cada prancha UG2 tem imagem existente; a ficha nova passa em `problemasDoCatalogo`; `npx vitest run`, `tsc`, `vite build`, `python3 -m unittest discover -s ref`. Abra a página com `ref/navegador/captura.mjs`, nos temas claro e escuro, e confira o console.
+
+**Pronto quando:** `#CAT` abre a UG2 por padrão, com as 55 pranchas e figuras dela; os 967 itens (ou o total conferido no passo 1) aparecem nas tabelas, cada um ligado a uma ficha; a carburada continua acessível; os testes, o tipo e o build passam; o contrato e o plano estão atualizados (rev. do cabeçalho do `docs/plano-v8.md`).
+
+**Não fazer:** apagar fichas ou o catálogo da carburada; mexer em `dados/fatos.json` (os diâmetros dos mestres já vêm da UG2); inventar tradução técnica sem a marca `traduzir: revisar`; baixar de novo o PDF da UG2 (já está em `manuais/`); dar "validado" a nada (isto é catálogo, não modelo).
+
+**Riscos.** (a) A numeração dos catálogos diverge: um erro de mistura levaria a um item na prancha errada, por isso o campo novo. (b) O catálogo da UG2 usa códigos que também estão em outras gerações (por exemplo o monoshock JF122134 serve à NS160): "confirmado para a UG2" não quer dizer "só da UG2". (c) A moto do dono é da UG2? O chassi manda: confirmar antes de chamar o catálogo de "da BR".
