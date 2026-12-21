@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 167 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 168 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -614,7 +614,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P12 · F8, catálogo de peças e modelo 3D completo: F8.0 (base) feita em 20/12/2026, commit c134439. Faltam 15 a 20 lotes por sistema, que podem ir para outros agentes. O lote 1 (trem de força) está feito. O freio dianteiro ficou para depois: o catálogo local é da carburada e não tem ABS, garfo invertido nem disco de 300 mm. Detalhes na seção Fases e ordem.
 - [x] P13 · Feito em 20/12/2026: a casca não modela os olhais nem a balança junto do pivô; a ponta de baixo do amortecedor fica a 0,19 m do pivô (0,16 a 0,22), 9 cm acima da linha pivô–eixo, eixo a 61° (3 fatos foto-calibrados, confiança baixa). Pende para os ~20 cm; a decisão fica na P05. Texto original: Medir os olhais do monoshock na casca de terceiros: o amortecedor aparece inteiro, com a mola vermelha. Isso pode resolver o conflito do olhal de baixo (12 cm pelo catálogo contra \~20 cm pela plausibilidade). Antes, conferir a fidelidade da casca contra a foto do manual BR.
 - [ ] P14 · Borracha da coroa v9: lingueta mais volumosa e alta; furos 1,5 a 2 vezes maiores, com cratera; topo abaulado e cantos de borracha (2 a 3 mm); linha do molde saliente a meia altura e paredes verticais; abertura central menos hexagonal. Faltam fotos da face de baixo e de cima sem inclinação, e uma medição com paquímetro. Detalhes em docs/lotes/melhorias-p36.6.md.
-- [ ] P15 · Buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
+- [ ] P15 · Rodada 1 em 21/12/2026 (5 buscas paralelas na web, ~130 leituras): sem cota nova; só códigos de peça e pistas (detalhe em `docs/pendencias.md`). Mercado Livre, eBay e Scribd bloqueiam o agente; a rodada 2 pede você com navegador de verdade. Escopo original: buscar em marketplaces (Mercado Livre, eBay, AliExpress, Boodmo, Amazon) anúncios com peças isoladas da NS200 que tragam cotas ou fotos com escala:
   - amortecedor traseiro: comprimento olho a olho e curso;
   - balança: foto lateral, para ver onde prende o olhal de baixo;
   - pinhão com a tampa;
