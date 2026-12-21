@@ -95,6 +95,7 @@ const porTipo: Record<string, (c: Caso) => unknown> = {
   corrente: (c) => ({ resumo: CO.resumo(c.entrada.e), curva: CO.aoLongo(c.entrada.e, 20), esticador: CO.recuoEsticador(c.entrada.e) }),
   pedal: (c) => { const e = c.entrada.e; return pedalParaTravar(cadeiaF(e.cadeia), e.g, e.L, e.x, e.h, e.mu); },
   arrefecimento: (c) => AR.simular(c.entrada.e, 2400, 1, 60),
+  vento: (c) => AR.vento(c.entrada.e, 12),
   oleo: (c) => ({ resumo: LU.resumo(c.entrada.e), curva: LU.curva(c.entrada.e, 10) }),
   consumo: (c) => ({ resumo: CS.resumo(c.entrada.e), curva: CS.curva(c.entrada.e, 10) }),
   derivadas3d: (c) => M3.derivadas(c.entrada.e, c.entrada.t, c.entrada.y),
@@ -150,6 +151,7 @@ describe('parâmetros montados dos fatos', () => {
     corrente: () => P.entradaCorrente(),
     pedal: () => P.entradaPedal(),
     arrefecimento: () => P.entradaArrefecimento(),
+    vento: () => P.entradaVento(),
     oleo: () => P.entradaOleo(),
     consumo: () => P.entradaConsumo(),
   };

@@ -288,6 +288,11 @@ def e017():
         e = P.entrada_arrefecimento(s)
         r = AR.simular(e, 2400.0, 1.0, 60)
         out.append({"tipo": "arrefecimento", "nome": nome, "entrada": {"e": e}, "saida": r})
+    # P11.2: o vento de marcha contra o calor de plena carga, sem a ventoinha.
+    for nome, s in (("vento: base", None), ("vento: núcleo com metade do vento e 40 °C de ar", {"arrefecimento.fracao_vento_nucleo": 0.25, "ar.temperatura_quente": 313.15}),
+                    ("vento: radiador forte e pouco calor", {"arrefecimento.ua_ventoinha": 100.0, "arrefecimento.calor_por_potencia_plena": 0.6})):
+        e = P.entrada_vento(s)
+        out.append({"tipo": "vento", "nome": nome, "entrada": {"e": e}, "saida": AR.vento(e, 12)})
     return out
 
 
@@ -324,6 +329,7 @@ def parametros():
         {"tipo": "corrente", "nome": "entradaCorrente()", "saida": P.entrada_corrente()},
         {"tipo": "pedal", "nome": "entradaPedal()", "saida": P.entrada_pedal()},
         {"tipo": "arrefecimento", "nome": "entradaArrefecimento()", "saida": P.entrada_arrefecimento()},
+        {"tipo": "vento", "nome": "entradaVento()", "saida": P.entrada_vento()},
         {"tipo": "oleo", "nome": "entradaOleo()", "saida": P.entrada_oleo()},
         {"tipo": "consumo", "nome": "entradaConsumo()", "saida": P.entrada_consumo()},
     ]

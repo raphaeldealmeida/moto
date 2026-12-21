@@ -2,7 +2,7 @@
 import * as AR from '../modelos/arrefecimento';
 import { cadeiaFreio, pedalParaTravar } from '../modelos/freio';
 import * as LU from '../modelos/lubrificacao';
-import { entradaArrefecimento, entradaOleo, entradaPedal } from '../parametros';
+import { entradaArrefecimento, entradaOleo, entradaPedal, entradaVento } from '../parametros';
 import { cabecalho, caixa, doFato, G, h, layout, leituras, num, painel, tabelaFatos } from './comum';
 import { grafico } from './grafico';
 
@@ -63,8 +63,20 @@ export function montarE017(alvo: HTMLElement) {
     doFato('arrefecimento.fracao_calor', 'Fração que vai para o líquido', 0.01, (v) => `${num(v * 100, 0)} %`),
     doFato('arrefecimento.ua_radiador_parado', 'Radiador sem vento', 0.5, (v) => `${num(v, 1)} W/K`),
     doFato('arrefecimento.ua_ventoinha', 'Radiador com a ventoinha', 1, (v) => `${num(v, 0)} W/K`),
-  ], desenhar);
+  ], () => { desenhar(); desenharVento(); });
   const g = caixa(graficos);
+
+  // P11.2 · Outras perguntas: o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha?
+  alvo.append(h('h3', {}, 'Outras perguntas · o vento sozinho segura o motor em plena carga, sem a ventoinha?'));
+  const v2 = layout(alvo);
+  selo(v2.visual, 'Só verificação (P11.2): nenhum teste publicado mede a temperatura do líquido em velocidade. O radiador com o vento (fração do vento no núcleo, ar da ventoinha, expoente das aletas) e o calor ao líquido em plena carga (razão do livro de Heywood) são suposições; o radiador é ancorado no fato da ventoinha. Os controles de cima (ar, ventoinha) também valem aqui.');
+  const p2 = painel(v2.lado, [
+    doFato('arrefecimento.fracao_vento_nucleo', 'Fração do vento que passa no núcleo', 0.01, (v) => `${num(v * 100, 0)} %`),
+    doFato('arrefecimento.calor_por_potencia_plena', 'Calor ao líquido ÷ potência no eixo', 0.01, (v) => num(v, 2)),
+    doFato('arrefecimento.velocidade_ar_ventoinha', 'Ar pelo núcleo com a ventoinha', 0.1, (v) => `${num(v, 1)} m/s`),
+    doFato('arrefecimento.expoente_aletas', 'Expoente das aletas (UA ∝ vⁿ)', 0.01, (v) => num(v, 2)),
+  ], desenharVento);
+  const gT = caixa(v2.graficos), gQ = caixa(v2.graficos);
   tabelaFatos(alvo, 'E017');
 
   function desenhar() {
@@ -86,7 +98,43 @@ export function montarE017(alvo: HTMLElement) {
       ['Nos últimos 10 min, ventoinha ligada', `${num(r.fracaoLigada * 100, 0)} % do tempo`],
     ]);
   }
+
+  function desenharVento() {
+    const e = entradaVento({ ...p.subst(), ...p2.subst() });
+    const r = AR.vento(e, 60), c = r.curva, kmh = (v: number) => v * 3.6;
+    const nomes: Record<AR.CasoVento, string> = { sexta: 'plena carga em 6ª (subida)', maxima: 'potência máxima (qualquer marcha)', plana: 'estrada plana (carga parcial)' };
+    const cores: Record<AR.CasoVento, string> = { sexta: 'var(--tinta)', maxima: 'var(--erro)', plana: 'var(--ok)' };
+    const vmp = kmh(r.vMaxPlana);
+    grafico(gT, {
+      titulo: 'Temperatura de equilíbrio do líquido sem a ventoinha, conforme a velocidade', eixoX: { rotulo: 'km/h', min: 0, max: kmh(r.vMax) }, eixoY: { rotulo: '°C', min: 20, max: 160 },
+      series: AR.CASOS_VENTO.map((k) => ({ nome: nomes[k], cor: cores[k], tracejado: k === 'plana', pontos: c.v.map((v, i) => [kmh(v), C(c['T_' + k][i])] as [number, number]).filter(([x]) => k !== 'plana' || x <= vmp + 1e-9) })),
+      marcadores: [{ y: C(e.tLiga), rotulo: 'ventoinha liga (98 °C)' }, { y: C(e.tAlerta), rotulo: 'alerta (115 °C)' }, { x: vmp, rotulo: 'máxima em plano' }],
+    });
+    const tira = c.v.map((v, i) => [kmh(v), ((e.uaMotor + AR.abertura(e, e.tLiga) * c.radiador[i]) * (e.tLiga - e.tAr)) / 1000] as [number, number]);
+    grafico(gQ, {
+      titulo: 'Calor que entra no líquido e o que o ar tira com ele a 98 °C', eixoX: { rotulo: 'km/h', min: 0, max: kmh(r.vMax) }, eixoY: { rotulo: 'kW', min: 0 },
+      series: [
+        { nome: 'o ar tira (motor + radiador, 98 °C)', cor: 'var(--diant)', largura: 3, pontos: tira },
+        ...AR.CASOS_VENTO.map((k) => ({ nome: `entra: ${nomes[k]}`, cor: cores[k], tracejado: k === 'plana', pontos: c.v.map((v, i) => [kmh(v), c['calor_' + k][i] / 1000] as [number, number]).filter(([x]) => k !== 'plana' || x <= vmp + 1e-9) })),
+      ],
+      marcadores: [{ x: vmp, rotulo: 'máxima em plano' }],
+    });
+    const faixa = (fs: [number, number][]) => fs.length ? fs.map(([a, b]) => `${num(kmh(a), 0)} a ${num(kmh(b), 0)} km/h`).join(' e ') : 'nenhuma';
+    const resp = (k: AR.CasoVento) => {
+      const a = r.aPartirDe[k];
+      return a === null ? `não há: não segura no fim do eixo (${num(kmh(r.vMax), 0)} km/h)` : a === 0 ? 'segura em qualquer velocidade' : `a partir de ${num(kmh(a), 0)} km/h${kmh(a) > vmp ? ' (acima da máxima em plano: só em descida)' : ''}`;
+    };
+    leituras(v2.dl, [
+      ['Plena carga em 6ª: segura abaixo de 98 °C em', faixa(r.faixas.sexta)],
+      ['Plena carga em 6ª: a partir de que velocidade?', resp('sexta')],
+      ['Potência máxima, qualquer marcha: segura em', faixa(r.faixas.maxima)],
+      ['Estrada plana: segura em', `${faixa(r.faixas.plana)} (a máxima em plano é ${num(vmp, 0)} km/h)`],
+      ['Em 6ª a 100 km/h, sem ventoinha, equilibra em', `${num(C(r.T100sexta), 1)} °C`],
+      ['Calor ao líquido com a potência máxima', `${num(c.calor_maxima[0] / 1000, 1)} kW`],
+    ]);
+  }
   desenhar();
+  desenharVento();
 }
 
 export function montarE018(alvo: HTMLElement) {

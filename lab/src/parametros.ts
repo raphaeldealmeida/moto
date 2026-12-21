@@ -14,7 +14,7 @@ import { calibrar as calibrarEletrica, type EntradaEletrica } from './modelos/el
 import type { EntradaEmbreagem } from './modelos/embreagem';
 import type { EntradaCiclo } from './modelos/ciclo';
 import type { EntradaCorrente } from './modelos/corrente';
-import type { EntradaArrefecimento } from './modelos/arrefecimento';
+import type { EntradaArrefecimento, EntradaVento } from './modelos/arrefecimento';
 import type { EntradaOleo } from './modelos/lubrificacao';
 import type { EntradaConsumo } from './modelos/consumo';
 import { calibrarCda as calibrarCdaConsumo } from './modelos/aceleracao';
@@ -337,6 +337,20 @@ export function entradaArrefecimento(s: Subst = {}): EntradaArrefecimento {
     uaVentoinha: valor('arrefecimento.ua_ventoinha', s), tAbre: valor('arrefecimento.termostato_abre', s),
     tLiga: valor('arrefecimento.ventoinha_liga', s), tDesliga: valor('arrefecimento.ventoinha_desliga', s),
     tAlerta: valor('arrefecimento.alerta', s), tAr: valor('ar.temperatura_quente', s),
+  };
+}
+
+/** E017, P11.2: a E017 mais o radiador com o vento de marcha e o calor ao líquido em plena carga (moto BR). */
+export function entradaVento(s: Subst = {}): EntradaVento {
+  const ea = entradaAceleracao(s), t = ea.trem;
+  return {
+    ...entradaArrefecimento(s),
+    k: valor('arrefecimento.calor_por_potencia_plena', s), fracaoVento: valor('arrefecimento.fracao_vento_nucleo', s),
+    vVentoinha: valor('arrefecimento.velocidade_ar_ventoinha', s), expoente: valor('arrefecimento.expoente_aletas', s),
+    area: valor('arrefecimento.radiador_largura', s) * valor('arrefecimento.radiador_altura', s),
+    rhoAr: ea.rho, curva: ea.curva, omegaLimite: ea.omegaLimite, raio: t.raioRoda,
+    reducao6: t.primaria * t.marchas[5] * t.final, eta: t.eficiencia,
+    massa: ea.massa, g: ea.g, crr: ea.crr, cda: ea.cda,
   };
 }
 

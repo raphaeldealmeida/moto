@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import * as AR from '../src/modelos/arrefecimento';
 import * as LU from '../src/modelos/lubrificacao';
 import { cadeiaFreio, limitesFrenagem, pedalParaTravar } from '../src/modelos/freio';
-import { entradaArrefecimento, entradaOleo, entradaPedal } from '../src/parametros';
+import { entradaArrefecimento, entradaOleo, entradaPedal, entradaVento } from '../src/parametros';
 
 describe('E016 freio traseiro', () => {
   it('a desaceleração de travamento é a da E003 (só traseiro) e a força no pé é linear no ganho da cadeia', () => {
@@ -37,6 +37,36 @@ describe('E017 arrefecimento', () => {
     expect(r.alerta).toBe(false);
     expect(r.tMax).toBeLessThan(e.tLiga + 1);
     expect(r.fracaoLigada).toBeGreaterThan(0);
+  });
+});
+
+describe('E017 · P11.2: o vento contra a plena carga, sem a ventoinha', () => {
+  const e = entradaVento();
+
+  it('parada, a moto volta ao radiador sem vento da E017; com o ar da ventoinha no núcleo, à troca da ventoinha', () => {
+    expect(AR.radiadorVento(e, 0)).toBe(e.uaRadiador);
+    expect(AR.radiadorVento(e, e.vVentoinha / e.fracaoVento)).toBeCloseTo(e.uaVentoinha, 9);
+  });
+
+  it('a troca cresce com a velocidade, mas mais devagar que a vazão de ar (efetividade cai)', () => {
+    const a = AR.radiadorVento(e, 20), b = AR.radiadorVento(e, 40);
+    expect(b).toBeGreaterThan(a);
+    expect(b / a).toBeLessThan(2);
+  });
+
+  it('as faixas que seguram batem com o equilíbrio: dentro, abaixo de 98 °C; fora, acima', () => {
+    const r = AR.vento(e, 12);
+    for (const k of AR.CASOS_VENTO) {
+      for (const [a, b] of r.faixas[k]) expect(AR.equilibrioVento(e, 0.5 * (a + b), k)).toBeLessThan(e.tLiga);
+    }
+    // Base: em 6ª a 115 km/h (entre as faixas) passa de 98 °C; na potência máxima, o calor é constante.
+    expect(AR.equilibrioVento(e, 115 / 3.6, 'sexta')).toBeGreaterThan(e.tLiga);
+    expect(new Set(r.curva.calor_maxima).size).toBe(1);
+  });
+
+  it('a velocidade máxima em plano fica perto dos 125 km/h do teste (o CdA foi calibrado nele)', () => {
+    expect(AR.vMaxPlana(e) * 3.6).toBeGreaterThan(115);
+    expect(AR.vMaxPlana(e) * 3.6).toBeLessThan(135);
   });
 });
 

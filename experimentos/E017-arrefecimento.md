@@ -45,6 +45,23 @@ Responda antes de abrir a página. Ela mostra o circuito da E017 nas peças: a v
 
 **Leitura:** pelo modelo, parada em marcha lenta, a moto fica no limite entre ligar ou não a ventoinha. Na prática, os donos relatam a ventoinha ligando no trânsito parado, o que aponta para calor maior ou radiador sem vento mais fraco que a base.
 
+## Outras perguntas (acrescentadas em 20/12/2026, P11.2)
+
+**A pergunta:** a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C (quando a ventoinha liga) em plena carga, sem a ventoinha? Responda antes de abrir a seção "Outras perguntas" da aba **E017**. Rótulo: **só verificação** (regra em `docs/margens.md`, escrita antes de rodar): nenhum teste publicado mede a temperatura do líquido em velocidade.
+
+**Modelo novo (suposições com faixa em `dados/fatos.json`):**
+- O ar atravessa o núcleo a uma fração da velocidade da moto (`arrefecimento.fracao_vento_nucleo`, 40 %, de 25 a 60 %). O radiador fica atrás da roda dianteira e entre as carenagens (veja na página **F5-ARREF**).
+- Do lado do ar, a troca cresce com a velocidade do ar no núcleo elevada a 0,6 (`arrefecimento.expoente_aletas`). Ela é ancorada no fato da ventoinha da E017 (60 W/K com o ar a 2,5 m/s, `arrefecimento.velocidade_ar_ventoinha`). A troca efetiva é ε·ṁ·cp, com ε = 1 − e^(−NTU). A face do núcleo é a do radiador desenhado na P10.2 (0,26 × 0,18 m).
+- Calor ao líquido = 0,8 × a potência no eixo (`arrefecimento.calor_por_potencia_plena`, de 0,6 a 1,05; balanço de energia a plena carga no livro de Heywood).
+- **"Plena carga"** é o acelerador todo aberto. Em plano, isso só dá velocidade constante na máxima; abaixo dela é uma subida que segura a velocidade. A 6ª é o caso mais favorável: numa marcha mais baixa, à mesma velocidade, o motor gira mais e dá mais potência com o mesmo vento. Três casos: plena carga em 6ª, potência máxima em qualquer marcha (pior caso) e estrada plana (só comparação, carga parcial).
+
+7. **Em plena carga em 6ª, a partir de que velocidade o vento segura o líquido abaixo de 98 °C?** (pode ser uma faixa, nenhuma, ou "só abaixo de X")
+   - Previsão: ___
+8. **E com a potência máxima do motor (24 CV, numa marcha mais baixa, subindo uma serra)?**
+   - Previsão: ___
+9. **O que mais decide a resposta: o calor do motor, o tamanho do radiador ou quanto do vento chega ao núcleo?**
+   - Previsão: ___
+
 ---
 
 ## Verificação do Claude (não leia antes de responder)
@@ -57,5 +74,20 @@ Responda antes de abrir a página. Ela mostra o circuito da E017 nas peças: a v
 4. **Só pelo motor, pela derivação (by-pass):** cabeçote → derivação → tubo em T → bomba → camisa do cilindro → cabeçote. O radiador fica parado e não tira calor; o pouco líquido que circula (cerca de 1 L no total, menos o que está parado no radiador) e o metal esquentam juntos. Na página, as bolinhas só correm na derivação até ~86 °C.
 5. **Puxa.** Ela fica entre o núcleo e o motor e suga o ar pela frente do radiador. Andando, o vento da frente já passa pelo núcleo com muito mais vazão do que a ventoinha dá; por isso a E017 olha o caso parado.
 6. **Porque o sistema está pressurizado** (a tampa segura até 137 kPa, manual de serviço p. 4-5), e o líquido acima de 100 °C ferveria de uma vez ao perder a pressão. O que dilata passa pela válvula da tampa e vai pela mangueira até o reservatório de expansão (220 a 230 ml); quando esfria, volta. Por isso se completa pelo reservatório, com o motor frio.
+
+
+**Outras perguntas (P11.2; só verificação; base com 30 °C de ar):**
+
+7. **Não há uma velocidade "a partir de".** Em 6ª o vento segura **até ~100 km/h** (de 0 a 99,8 km/h). Ali o motor ainda gira baixo (7600 rpm a 100 km/h) e dá pouca potência. Entre **100 e 132 km/h** o equilíbrio passa de 98 °C (~100 a 101 °C), e a ventoinha ligaria. Só volta abaixo de 98 °C **acima de 132 km/h**, quando o motor passa do pico de potência; isso fica acima da máxima em plano (126 km/h no modelo), então só acontece em descida. A 100 km/h a conta fica no fio: entram 11,76 kW, e o ar tira 11,75 kW com o líquido a 98 °C (equilíbrio em 98,1 °C).
+8. **Nenhuma velocidade alcançável.** Com a potência máxima vão ~14,1 kW ao líquido. O vento só tira isso **acima de 134 km/h**, mais que a máxima da moto. Subindo uma serra com tudo aberto e sem a ventoinha, o líquido passaria de 98 °C (a 100 km/h, ~112 °C). Em **estrada plana** (comparação, carga parcial) segura **até 124 km/h**; só perto da máxima, com tudo aberto, chega a ~100 °C.
+9. **O tamanho do radiador e quanto vento chega a ele**, depois o calor:
+   - **Sensibilidade** (faixa RSS da temperatura de equilíbrio em 6ª a 100 km/h): de **75 a 162 °C**, base 98,1 °C. Ou seja, a resposta é indeterminada com as suposições de hoje.
+   - Pesam, nesta ordem: a troca do radiador com a ventoinha (a âncora; de 35 a 100 W/K leva de 149 a 89 °C), a fração do vento no núcleo, a razão calor ÷ potência, a velocidade do ar da ventoinha e a temperatura do ar.
+   - **Nas pontas:**
+     - com a ventoinha a 100 W/K, ou o calor a 0,6 da potência, ou 60 % do vento no núcleo, a 6ª segura em qualquer velocidade;
+     - com 35 W/K, só até 52 km/h;
+     - com 40 °C de ar, até 83 km/h.
+   - **Expectativa escrita antes:** "não segura em nenhuma velocidade em plena carga; em plano, até perto de 100 km/h". Acertou na potência máxima e errou na 6ª, que segura até 100 km/h porque o motor dá pouca potência em rotação baixa. Em plano, errou por baixo: segura até 124 km/h.
+   - **Conflito com a prática, relatado e não usado como validação:** motos de rua não costumam ferver na estrada nem subindo serra. Isso indica que o radiador suposto, ancorado nos 60 W/K da ventoinha (E017), está fraco, ou que o calor ao líquido está alto. Esse fato da ventoinha já empurrava a E017 para o lado frio, e agora os dois puxam para lados opostos: um radiador mais forte ajudaria aqui e deixaria a E017 ainda mais fria, longe do relato dos donos de que a ventoinha liga no trânsito. Falta uma cota de dissipação do radiador (kW por ΔT e vazão) para fechar os dois.
 
 </details>

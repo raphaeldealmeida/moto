@@ -336,6 +336,20 @@ def entrada_arrefecimento(s=None):
             "tAlerta": valor("arrefecimento.alerta", s), "tAr": valor("ar.temperatura_quente", s)}
 
 
+def entrada_vento(s=None):
+    """E017, P11.2: a E017 mais o radiador com o vento de marcha e o calor ao líquido em plena carga (moto BR)."""
+    e = entrada_arrefecimento(s)
+    ea = entrada_aceleracao(s)
+    t = ea["trem"]
+    e.update({"k": valor("arrefecimento.calor_por_potencia_plena", s), "fracaoVento": valor("arrefecimento.fracao_vento_nucleo", s),
+              "vVentoinha": valor("arrefecimento.velocidade_ar_ventoinha", s), "expoente": valor("arrefecimento.expoente_aletas", s),
+              "area": valor("arrefecimento.radiador_largura", s) * valor("arrefecimento.radiador_altura", s),
+              "rhoAr": ea["rho"], "curva": ea["curva"], "omegaLimite": ea["omegaLimite"], "raio": t["raioRoda"],
+              "reducao6": t["primaria"] * t["marchas"][5] * t["final"], "eta": t["eficiencia"],
+              "massa": ea["massa"], "g": ea["g"], "crr": ea["crr"], "cda": ea["cda"]})
+    return e
+
+
 def entrada_oleo(s=None):
     """E018: calibração do manual (50 °C, ~1400 rpm), viscosidades do 20W-50 e o cenário quente em marcha lenta."""
     import math

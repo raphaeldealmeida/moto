@@ -100,5 +100,19 @@ class TestMoto3d(unittest.TestCase):
                 self.assertLess(math.hypot(a[0] - b[0], a[1] - b[1]) / max(1.0, math.hypot(*b)), 1e-3)
 
 
+class TestVentoP112(unittest.TestCase):
+    """E017, P11.2: o radiador com o vento volta às pontas da E017 e as faixas batem com o equilíbrio."""
+
+    def test_ancoras_e_faixas(self):
+        from modelos import arrefecimento as AR
+        e = P.entrada_vento()
+        self.assertEqual(AR.radiador_vento(e, 0.0), e["uaRadiador"])
+        self.assertAlmostEqual(AR.radiador_vento(e, e["vVentoinha"] / e["fracaoVento"]), e["uaVentoinha"], places=9)
+        r = AR.vento(e, 8)
+        for k in AR.CASOS_VENTO:
+            for a, b in r["faixas"][k]:
+                self.assertLess(AR.equilibrio_vento(e, 0.5 * (a + b), k), e["tLiga"])
+
+
 if __name__ == "__main__":
     unittest.main()

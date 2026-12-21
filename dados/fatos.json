@@ -3657,6 +3657,82 @@
       "variante": "NS200"
     },
     {
+      "id": "arrefecimento.fracao_vento_nucleo",
+      "nome": "Fração da velocidade da moto com que o ar atravessa o núcleo do radiador",
+      "valor": 0.4,
+      "unidade": "1",
+      "faixa": [
+        0.25,
+        0.6
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Sem dado publicado. O núcleo fica atrás da roda dianteira e entre as carenagens laterais (manual de serviço, p. 4-4 e 4-11): o ar perde velocidade na frente das aletas e parte desvia por fora"
+      },
+      "variante": "NS200",
+      "nota": "P11.2: liga a velocidade da moto à vazão de ar pelo radiador."
+    },
+    {
+      "id": "arrefecimento.velocidade_ar_ventoinha",
+      "nome": "Velocidade do ar pelo núcleo com a ventoinha ligada, moto parada",
+      "valor": 2.5,
+      "unidade": "m/s",
+      "faixa": [
+        2.0,
+        3.5
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "A mesma suposição do fato arrefecimento.ua_ventoinha (2 a 3 m/s pelas aletas); sem cota de vazão da ventoinha nos manuais"
+      },
+      "variante": "NS200",
+      "nota": "P11.2: ancora a troca do núcleo com o vento no fato da ventoinha (a mesma face e o mesmo núcleo)."
+    },
+    {
+      "id": "arrefecimento.expoente_aletas",
+      "nome": "Expoente da troca do lado do ar com a velocidade (UA ∝ v^n)",
+      "valor": 0.6,
+      "unidade": "1",
+      "faixa": [
+        0.5,
+        0.8
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Forma típica das correlações de convecção forçada em aletas e tubos (coeficiente de troca ∝ Re^0,5 a Re^0,8); sem correlação deste núcleo"
+      },
+      "variante": "genérico",
+      "nota": "P11.2."
+    },
+    {
+      "id": "arrefecimento.calor_por_potencia_plena",
+      "nome": "Calor ao líquido ÷ potência no eixo, a plena carga",
+      "valor": 0.8,
+      "unidade": "1",
+      "faixa": [
+        0.6,
+        1.05
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
+        "local": "cap. 12, balanço de energia de motores de ignição por centelha a plena carga: ~17 a 26 % da energia do combustível vai ao líquido e ~25 a 28 % sai no eixo; a razão fica entre 0,6 e 1,04"
+      },
+      "variante": "genérico",
+      "nota": "P11.2. Números do balanço de energia citados de memória do livro, sem a página conferida nesta sessão. Em carga parcial a razão é maior (o eixo perde mais que o líquido), então a curva de estrada plana fica otimista."
+    },
+    {
       "id": "arrefecimento.termostato_abre",
       "nome": "Temperatura de abertura do termostato",
       "valor": 361.15,
@@ -4042,7 +4118,7 @@
         "local": "Nenhum manual nem anúncio achado dá a cota (busca de 2026-12-20, código JL601200). Coerente com a face de ~0,05 m² suposta em arrefecimento.ua_ventoinha"
       },
       "variante": "NS200",
-      "nota": "Só desenha o radiador (P10.2); não entra em conta. Cota de anúncio é a P15."
+      "nota": "Desenha o radiador (P10.2) e dá a face do núcleo na troca com o vento da E017 (P11.2). Cota de anúncio é a P15."
     },
     {
       "id": "arrefecimento.radiador_altura",
@@ -4061,7 +4137,7 @@
         "local": "Sem cota publicada; 0,26 × 0,18 m dá a face de ~0,05 m² suposta em arrefecimento.ua_ventoinha"
       },
       "variante": "NS200",
-      "nota": "Só desenha o radiador (P10.2)."
+      "nota": "Desenha o radiador (P10.2) e dá a face do núcleo na troca com o vento da E017 (P11.2)."
     },
     {
       "id": "arrefecimento.radiador_espessura",
