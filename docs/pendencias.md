@@ -46,6 +46,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
 | P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | feito (21/12/2026) |
 | P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
+| P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | aberta |
+| P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | aberta |
 
 ---
 
@@ -233,3 +235,42 @@ A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo
 As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a palavra (`ref/catalogo/glossario_ug2.py`), com ordem de palavras do inglês ("Cobre arruela"). Todas levam a pendência `traduzir: revisar (...)` com o original. **Fazer:** reescrever os nomes em português corrente (ou melhorar o glossário e rodar de novo), tirar a pendência. **Pronto quando** nenhuma ficha `u*` tem `traduzir: revisar`. **Não fazer:** inventar função técnica sem fonte.
 
 **Feito (21/12/2026).** Os 478 nomes foram reescritos em português corrente por um subagente (regras e dicionário de frases, não item a item à mão; `ref/catalogo/nomes_ug2.json`, usado por `ug2.py base`). A pendência `traduzir: revisar` saiu; o original fica em `nome original no catálogo UG2: ...`. Restam siglas de cota de arruela (ID/OD/THK) e sufixos de parafuso (BRIGHT, PRECOAT, DACRO) sem tradução, e uns poucos nomes duvidosos (ex.: "Seat Pipe assembly"). Ninguém do ramo conferiu: o dono pode corrigir direto em `nomes_ug2.json`.
+
+---
+
+## P32: rodada de lojas com a lista da UG2 (Rota Peças primeiro)
+
+**Por que existe.** Em 21/12/2026 a primeira rodada de lojas (P12, lote 14, `ref/catalogo/lote14_lojas.py`) cobriu só 19 das cerca de 100 peças principais, e as demais fichas principais ainda têm a pendência `loja:`. A moto é da UG2 (plano, rev. 199) e o catálogo da Bajaj dela está em `dados/catalogo-ug2.json`, com os códigos de cada peça. A **Rota Peças** (`pecasrota.com.br`, Brasil) foi a única loja que escreveu "Dominar NS200" e "Dominar 200 24-25" nos anúncios (pinça traseira JR131883, mestre traseiro JL131990, bomba AA201375), abre sem bloqueio no Chrome do dono e dá foto real: é por onde começar.
+
+**Ler antes:** `AGENTS.md`; `ref/catalogo/lote14_lojas.py` (o formato das compras e fotos e a regra do "confirmado"); em `docs/pendencias.md`, as entradas "Rodada de lojas", "Segunda rodada" e "Terceira rodada" na P15 (o que já foi achado e o que falhou: Mercado Libre México devolve página genérica ao robô, Moveparts e Under The Hood falharam).
+
+**Fazer:**
+1. Liste as fichas com código da UG2 "confirmado" e pendência `loja:` (principais primeiro; filtre por script). Para cada uma, busque no Chrome do dono (Claude in Chrome) pelo **código entre aspas** no Google e na própria Rota Peças; use também Crosland (Peru) e Mercado Libre (CO, MX, BR). Abra o anúncio e confira que o **código está no texto da página**; só então grave.
+2. Grave a compra (URL https, loja, país, título, data, `verificado`) e até 3 fotos (imagem principal do anúncio, `og:image`), baixadas em `lab/public/catalogo/fotos/<CÓDIGO>-<loja>-<n>.<ext>`, com URL da imagem, página, loja e sha256. **O dono já autorizou baixar as fotos** (21/12/2026). Confira cada foto numa folha de miniaturas; se for renderização ou diagrama, diga isso no campo `local`.
+3. Quando o anúncio citar a **Dominar NS200** ou a **NS200 FI/UG2**, acrescente a entrada de código `confirmado` com a variante "... (anúncio <loja>)" e a nota "confirmação do vendedor, não da Bajaj", como no lote 14.
+4. Registre o que não deu (página bloqueada, sem código no texto) em `docs/pendencias.md`, sem contornar CAPTCHA: se aparecer, pare e peça ao dono.
+
+**Pronto quando:** toda ficha principal da UG2 tem loja verificada ou uma pendência dizendo por que não tem; as fotos têm hash e passam em `python3 -m unittest discover -s ref`; `npx vitest run`, `tsc` e `vite build` passam; o andamento está na P12 e o plano está atualizado.
+
+**Não fazer:** gravar loja sem abrir a página; marcar "confirmado" por anúncio que não cita a variante; baixar foto que não seja do anúncio verificado; guardar o chassi do dono em arquivo (o repositório é público).
+
+---
+
+## P33: cotas das peças que alimentam modelos, pelos códigos da UG2
+
+**Por que existe.** Vários modelos ainda usam suposição onde uma cota de peça resolveria, e nenhum anúncio aberto até agora trouxe cota (só os diâmetros dos mestres, saídos do catálogo da UG2). Com os códigos certos da UG2, vale procurar **ficha técnica, peso e medida** pelo código, no fabricante, em lojas de reposição e em fóruns.
+
+**Alvos, com o código da UG2 e a pendência que fecham:**
+- **P05 (monoshock):** `JF122134` (monoshock, Endurance) e `DT122029` (balança): comprimento olho a olho, curso do amortecedor, distância dos olhais ao pivô, constante da mola. Destrava a decisão A ou B do monoshock (`docs/lotes/p05-cenarios-monoshock.md`).
+- **P26 (injeção):** `JL611204` (corpo de borboleta): diâmetro do furo da borboleta; `JG611007` (injetor): **vazão estática em cc/min**, resistência, nº de furos (o mesmo injetor serve à Duke 200 e à RC 200: fichas de KTM e de injetores equivalentes valem como pista); `AA201375` (bomba): vazão e pressão.
+- **P27 (arrefecimento):** `JL601234` (núcleo do radiador) e `JP601235` (ventoinha): dimensões do núcleo, diâmetro e potência da ventoinha, kW de dissipação.
+- **P28 (motor):** massa do kit de pistão e da biela. Ache os códigos do kit de bloco e pistão e da biela no `dados/catalogo-ug2.json` (pranchas "Cylinder Block and Piston" e "Crankshaft") e busque anúncios com **peso do produto** (não de envio) ou ficha de pistão de reposição (Wiseco, Vertex, Athena para 72 mm).
+- **P02 e P08:** Ø dos pistões das pinças (`JL132013`, `JR131883`) e relação da manete e do pedal.
+
+**Ler antes:** `AGENTS.md` (regra "Fontes em marketplaces": cota achada vira fato com método "documento" ou "foto-calibrada", confiança média, com a URL; foto de anúncio só vira medida com escala conhecida na imagem; não invente número); `dados/fatos.json` (os fatos que cada alvo substitui e o contrato); `docs/margens.md` (**regra de validação**: escreva a regra antes de rodar qualquer modelo; só vale como validado o dado publicado que o modelo previu sem ter sido usado para montá-lo; especificação de peça usada para montar o modelo não valida nada).
+
+**Fazer:** para cada alvo, procure como na P32 (Chrome do dono, código entre aspas, página aberta). Quando achar cota: troque o fato (valor, faixa, `metodo`, fonte com URL e trecho, `confianca`), rode `python3 ref/gerar_casos.py`, `npx vitest run`, e **diga o efeito** nos experimentos que usam o fato (como foi feito com os mestres: E002 e E016), no plano e no caderno.
+
+**Pronto quando:** cada alvo tem cota achada, com fonte, ou a pendência diz o que foi procurado e onde; os testes passam; os efeitos nos modelos estão no plano.
+
+**Não fazer:** chamar de "validado" um modelo que usou a cota para se montar; trocar um fato sem rodar `gerar_casos.py`; tratar peso de envio como peso de peça; contornar CAPTCHA.

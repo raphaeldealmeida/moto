@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 200 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 201 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -640,6 +640,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P27 · Arrefecimento: achar a dissipação do radiador (anúncio ou ficha de reposição, kW por diferença de temperatura e vazão de ar, ou a vazão da ventoinha). Hoje a troca suposta da ventoinha decide a E017 parada e a P11.2 em velocidade e as puxa para lados opostos. Conferir também a página do Heywood usada no calor ao líquido.
 - [ ] P28 · Motor: massas do pistão e da biela (anúncio com balança ou catálogo) e a pressão de pico por um diagrama p × V no modelo do ciclo; hoje as três são suposições na P11.1.
 - [x] P30 · feito (21/12/2026): `#CAT` abre o catálogo da UG2 FI ABS (55 pranchas, 969 itens, figuras `ug2-NN.jpg`), com seletor para a carburada; campo `catalogoUg2` nas fichas e 478 fichas novas (`u<prancha>.<item>`, nomes traduzidos por glossário, todos com `traduzir: revisar`). Traduções reescritas na P31 (sem a marca `traduzir: revisar`).
+- [ ] P32 · Rodada de lojas com a lista da UG2: as fichas principais ainda sem loja (cerca de 80), começando pela Rota Peças (Brasil), que escreve "Dominar NS200" nos anúncios; foto e compra verificadas, `confirmado` só com anúncio que cita a variante. Roteiro em `docs/pendencias.md`.
+- [ ] P33 · Cotas pelos códigos da UG2 das peças que alimentam modelos: monoshock e balança (P05), furo da borboleta e vazão do injetor (P26), radiador e ventoinha (P27), peso de pistão e biela (P28), Ø dos pistões das pinças (P02, P08). Roteiro em `docs/pendencias.md`.
 
 ## Fontes
 
