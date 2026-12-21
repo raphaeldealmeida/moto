@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 174 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 175 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -577,7 +577,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito). Critério: primeiro o que já tem dado na mão ou destrava outras; depois a rodada de anúncios, que alimenta várias de uma vez; por último o que é longo ou depende de dado raro. Para começar uma sessão, diga ao agente o código ("faça a P05" ou `/pendencia P05`). Ao terminar uma, risque-a aqui e atualize a ordem.
 
-1. **P05 · decisão sua.** O agente monta dois cenários do monoshock (olhal de baixo a 12 cm, como hoje, e a ~19 cm e 9 cm acima da linha, pela casca da P13) com o efeito na E010, na E011 e no curso e na mola, e você escolhe. Não mude a física sem a sua escolha.
+1. **P05 · decisão sua (cenários prontos em `docs/lotes/p05-cenarios-monoshock.md`, 21/12/2026).** O agente monta dois cenários do monoshock (olhal de baixo a 12 cm, como hoje, e a ~19 cm e 9 cm acima da linha, pela casca da P13) com o efeito na E010, na E011 e no curso e na mola, e você escolhe. Não mude a física sem a sua escolha.
 2. **P18** rigidez e curso do garfo invertido de 33 mm (E009): manuais da FI USD e da UG2 e fichas publicadas. Esforço baixo. Pode correr em paralelo com a 7.
 3. **P15** rodada de anúncios, com uma lista única: pinhão e tampa (P04), cilindros mestres e pinças (P02, P08), mesas do garfo com o offset (P19), radiador ou ventoinha com medidas (P27), pistão e biela com peso (P28), injetor e corpo de borboleta (P26), balança ou amortecedor com os olhais (P05). O Mercado Livre bloqueia navegador automático: essa rodada pede você com um navegador de verdade.
 4. **P04, depois a P06 · decisão sua.** A altura do pinhão sai da P15; o agente monta os dois cenários da E010 × E015 e você decide.
