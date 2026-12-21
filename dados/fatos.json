@@ -4480,7 +4480,7 @@
         "local": "cap. 4 Cooling System, Specifications (p. 4-5): \"Radiator Cap Relief Pressure 137 kPa (1.4 kgf/cm², 20 psi)\""
       },
       "variante": "Pulsar 200NS carburada (Kawasaki)",
-      "nota": "Pressão relativa. Acima dela a tampa abre e o líquido vai para o reservatório."
+      "nota": "Pressão relativa. Acima dela a tampa abre e o líquido vai para o reservatório. Conferida na tampa da NS200 FI ABS do dono (UG2): o texto impresso diz \"PRESSURISED SYSTEM 1.4 bar\" (21/12/2026, foto de detalhe não versionada); 1,4 bar é o valor arredondado de 137 kPa, então o valor da carburada vale também na UG2. O valor do fato não mudou."
     },
     {
       "id": "arrefecimento.termostato_curso",
@@ -5393,6 +5393,120 @@
       },
       "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
       "nota": "Achado na P33 (21/12/2026). É a resistência elétrica da bobina, não a vazão: não substitui a vazão estática (cc/min), que segue sem fonte. Não entra em modelo."
+    },
+    {
+      "id": "eletrica.fusivel_f1",
+      "nome": "Caixa de fusíveis, F1: corrente nominal (painel de instrumentos, antes da ignição)",
+      "valor": 7.5,
+      "unidade": "A",
+      "faixa": [
+        7.5,
+        7.5
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F1: 7.5 A, painel de instrumentos, antes da ignição (\"ELE. CLUSTER (BEFORE IGN)\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "eletrica.fusivel_f2",
+      "nome": "Caixa de fusíveis, F2: corrente nominal (bomba de combustível, relé e bobina de ignição)",
+      "valor": 15.0,
+      "unidade": "A",
+      "faixa": [
+        15.0,
+        15.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F2: 15 A, bomba de combustível, relé e bobina de ignição (\"FUEL PUMP RELAY + HT COIL\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "eletrica.fusivel_f3",
+      "nome": "Caixa de fusíveis, F3: corrente nominal (iluminação)",
+      "valor": 15.0,
+      "unidade": "A",
+      "faixa": [
+        15.0,
+        15.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F3: 15 A, iluminação (\"LIGHTING\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "eletrica.fusivel_f4",
+      "nome": "Caixa de fusíveis, F4: corrente nominal (chave de corte do motor)",
+      "valor": 15.0,
+      "unidade": "A",
+      "faixa": [
+        15.0,
+        15.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F4: 15 A, chave de corte do motor (\"KILL SWITCH\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "eletrica.fusivel_f5",
+      "nome": "Caixa de fusíveis, F5: corrente nominal (ECU do ABS e interface CAN)",
+      "valor": 7.5,
+      "unidade": "A",
+      "faixa": [
+        7.5,
+        7.5
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F5: 7.5 A, ECU do ABS e interface CAN (\"ABS ECU + CAN INTERFACE\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "eletrica.fusivel_f6",
+      "nome": "Caixa de fusíveis, F6: corrente nominal (ventoinha do radiador)",
+      "valor": 15.0,
+      "unidade": "A",
+      "faixa": [
+        15.0,
+        15.0
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+        "local": "etiqueta da caixa de fusíveis sob o banco, linha F6: 15 A, ventoinha do radiador (\"RADIATOR FAN\")"
+      },
+      "variante": "NS200 FI ABS USD (UG2), moto do dono",
+      "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
     }
   ]
 }

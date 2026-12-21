@@ -1010,7 +1010,7 @@
    "id": "eletrica.chicote",
    "nome": "Chicote principal e caixa de fusíveis",
    "sistema": "sis.eletrica",
-   "funcao": "Distribui a corrente da bateria (pela caixa de fusíveis de 7,5 e 15 A) aos consumidores: ECU, injeção, ignição, bomba, ABS, painel, luzes e ventoinha.",
+   "funcao": "Distribui a corrente da bateria (pela caixa de fusíveis de 7,5 e 15 A) aos consumidores: ECU, injeção, ignição, bomba, ABS, painel, luzes e ventoinha. Na UG2 (foto do dono): F1 7,5 A painel; F2 15 A bomba, relé e bobina; F3 15 A iluminação; F4 15 A chave de corte; F5 7,5 A ECU do ABS e CAN; F6 15 A ventoinha (fatos eletrica.fusivel_f1 a f6).",
    "noGrafo": true,
    "codigos": [
     {
