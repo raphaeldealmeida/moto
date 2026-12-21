@@ -1,0 +1,235 @@
+{
+ "sistema": "sis.freio_d",
+ "nome": "Freio dianteiro e ABS: pastilhas, disco, fluido, mestre e pinça",
+ "pecas": [
+  "freio.d.manete",
+  "freio.d.cilindro_mestre",
+  "freio.d.pinca",
+  "freio.d.pastilha_pistao",
+  "freio.d.pistoes",
+  "freio.d.disco",
+  "freio.d.sangrador",
+  "abs.unidade",
+  "abs.fonica_d",
+  "abs.sensor_d",
+  "p34.9"
+ ],
+ "valores": [
+  {
+   "nome": "Número de pistões da pinça dianteira",
+   "fato": "freio.d.n_pistoes",
+   "texto": "2 (catálogo BS IV e ficha da ZigWheels da versão FI ABS)"
+  },
+  {
+   "nome": "Pastilha dianteira, espessura",
+   "valor": 0.00935,
+   "faixa": [
+    0.004,
+    0.00935
+   ],
+   "unidade": "m",
+   "texto": "9,35 mm nova; limite de serviço 4–4,5 mm (trocar o par)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 3, Brake pad thickness, Front"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Disco dianteiro, espessura",
+   "valor": 0.005,
+   "faixa": [
+    0.0045,
+    0.005
+   ],
+   "unidade": "m",
+   "texto": "5,0 mm novo; limite 4,5 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 2, Brake disc thickness, Front"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Empeno do disco dianteiro",
+   "valor": 0.00015,
+   "faixa": [
+    0.00015,
+    0.00015
+   ],
+   "unidade": "m",
+   "texto": "0,15 mm no máximo (só o disco)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linha 1, Brake disc run out"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Disco dianteiro e roda fônica, torque",
+   "valor": 29.4,
+   "faixa": [
+    26.5,
+    32.4
+   ],
+   "unidade": "N·m",
+   "texto": "2,7–3,3 kgf·m (26–32 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Front disc mtg bolt\" e \"Front Sensor disc bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pinça dianteira, torque dos parafusos",
+   "valor": 24.5,
+   "faixa": [
+    21.6,
+    27.5
+   ],
+   "unidade": "N·m",
+   "texto": "2,2–2,8 kgf·m (22–27 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Front Caliper mtg bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Unidade ABS, torque dos parafusos",
+   "valor": 6.4,
+   "faixa": [
+    5.9,
+    6.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,6–0,7 kgf·m (6–7 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"ABS mounting bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porca do eixo dianteiro, torque",
+   "valor": 88,
+   "faixa": [
+    78,
+    98
+   ],
+   "unidade": "N·m",
+   "texto": "8,0–10,0 kgf·m (78–98 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Front axle nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Pastilhas: verificar o desgaste e trocar",
+   "intervalo": 15000000,
+   "texto": "verificar em toda revisão; trocar a cada 15.000 km ou ao chegar no limite",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 33"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Freios: vazamentos, flexíveis, nível do fluido e funcionamento da manete",
+   "intervalo": 5000000,
+   "texto": "em toda revisão (fluido DOT 4)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Fluido de freio e reparo do mestre e das pinças: trocar",
+   "intervalo": 30000000,
+   "texto": "a cada 30.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Nível do fluido nos dois reservatórios: conferir antes de rodar",
+   "intervalo": 0,
+   "texto": "verificação diária, acima de MIN",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (fluido de freio acima de MIN nos dois reservatórios)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Trocar as pastilhas dianteiras",
+   "passos": [
+    "Moto no cavalete, roda dianteira livre.",
+    "Soltar os parafusos da pinça e tirá-la do disco, sem puxar a mangueira.",
+    "Tirar as pastilhas e a mola das pastilhas (item 9 da prancha 35); empurrar os pistões de volta (o nível do reservatório sobe).",
+    "Montar o par novo e a mola, com a pinça sobre o disco; apertar os parafusos com 22–27 N·m (valor das Training Notes).",
+    "Puxar a manete várias vezes até firmar antes de rodar; conferir o nível; testar o freio em baixa velocidade. Com ABS, não desmontar a mangueira da unidade ABS sem ferramenta de sangria."
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 35 (ordem das peças); torque em manuais/Training Notes pulsar ns200.pdf, Tightening Torque - Frame; passos resumidos pelo projeto, sem o texto do manual de serviço da FI"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada), pinça de 2 pistões"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Manete esponjosa ou longa",
+   "causas": [
+    "ar no fluido (sangrar pelo parafuso sangrador)",
+    "fluido velho ou nível baixo",
+    "vedações do pistão ou do cilindro mestre gastas (kits de reparo)"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Luz do ABS acesa",
+   "causas": [
+    "sensor de velocidade sujo ou com folga errada",
+    "roda fônica danificada",
+    "falha da unidade ABS ou do chicote"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "ABS: a luz do ABS permanece acesa com falha do sistema; causas de diagnóstico geral (o manual de serviço da FI traz a tabela completa de códigos)"
+   }
+  },
+  {
+   "sintoma": "Vibração na manete ao frear forte",
+   "causas": [
+    "pulsação do ABS atuando (normal)",
+    "disco empenado acima de 0,15 mm ou abaixo de 4,5 mm"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Frame, linhas 1 e 2; pulsação na manete como comportamento normal do ABS (manual BR, p. do ABS)"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E002",
+   "texto": "O número de pistões da pinça (2), os diâmetros do mestre e dos pistões e a relação da manete decidem a frenagem. Sem os diâmetros e a relação da manete (P02), a E002 usa estimativas; a E003 (80 a 0 km/h) passou na validação com o dado publicado."
+  },
+  {
+   "experimento": "E006",
+   "texto": "O ABS didático do laboratório reduz a pressão quando a roda escorrega: a velocidade de referência cai na desaceleração estimada pela pressão em que a roda escorregou. Com μ alto a página avisa do stoppie (a roda traseira sai do chão) em vez de deixar a carga passar do peso total."
+  }
+ ]
+}

@@ -498,20 +498,48 @@
    "sistema": "sis.injecao",
    "funcao": "Carvão ativado que retém o vapor de gasolina do tanque; com o motor ligado, o vapor é sugado para a admissão pela válvula de purga.",
    "noGrafo": true,
-   "codigos": [],
-   "catalogo": null,
-   "principal": false,
+   "codigos": [
+    {
+     "codigo": "JY171077",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 1 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "1",
+    "quantidade": 1
+   },
+   "principal": true,
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Cilindro de Ø60 × 120 mm do lado direito, atrás do motor; tamanho e lugar desenhados. Ligações pelo esquema do EVAP da nota de treinamento da FI (p. 56–57). Forma L1, nada medido"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
    "compra": [],
-   "trocaObrigatoria": false,
+   "trocaObrigatoria": null,
    "pendencias": [
-    "posição real do cânister na versão BR"
+    "posição real do cânister na versão BR",
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -520,19 +548,48 @@
    "sistema": "sis.injecao",
    "funcao": "Válvula unidirecional entre o cânister e o corpo de borboleta: deixa o vácuo da admissão sugar o vapor do cânister.",
    "noGrafo": true,
-   "codigos": [],
-   "catalogo": null,
-   "principal": false,
+   "codigos": [
+    {
+     "codigo": "PD171616",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 15 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "15",
+    "quantidade": 1
+   },
+   "principal": true,
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Cilindro pequeno entre o cânister e o corpo de borboleta; tamanho e lugar desenhados. Ligações pelo esquema do EVAP da nota de treinamento da FI. Forma L1, nada medido"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
    "compra": [],
-   "trocaObrigatoria": false,
-   "pendencias": []
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ]
   },
   {
    "id": "p19.1",
@@ -2346,6 +2403,918 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p21.2",
+   "nome": "Cinta do cânister",
+   "sistema": "sis.injecao",
+   "funcao": "Prende o cânister.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JZ171055",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 2 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.3",
+   "nome": "Suporte do cânister",
+   "sistema": "sis.injecao",
+   "funcao": "Suporte do cânister no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113830",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 3 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.4",
+   "nome": "Parafuso flangeado pequeno",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação do suporte do cânister.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEA0612",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 4 (BS IV; flangeado pequeno)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.5",
+   "nome": "Abraçadeira de mola 9 × 8,4",
+   "sistema": "sis.injecao",
+   "funcao": "Aperta as mangueiras do EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY171070",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 5 (9 × 8,4; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.6",
+   "nome": "Tubo do conector Y ao cânister",
+   "sistema": "sis.injecao",
+   "funcao": "Liga o conector Y ao cânister.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171837",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 6 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.7",
+   "nome": "Abraçadeira de mola 13 × 12",
+   "sistema": "sis.injecao",
+   "funcao": "Aperta as mangueiras do EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY171090",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 7 (13 × 12; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "7",
+    "quantidade": 5
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.8",
+   "nome": "Conector em Y",
+   "sistema": "sis.injecao",
+   "funcao": "Junta as linhas do tanque, do cânister e da válvula.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY113842",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 8 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.9",
+   "nome": "Tubo do conector ao bujão",
+   "sistema": "sis.injecao",
+   "funcao": "Liga o conector ao bujão de dreno.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF171607",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 9 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.10",
+   "nome": "Bujão de dreno do combustível",
+   "sistema": "sis.injecao",
+   "funcao": "Fecha o dreno do EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY171825",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 10 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.11",
+   "nome": "Abraçadeira de mola 15 × 10",
+   "sistema": "sis.injecao",
+   "funcao": "Aperta as mangueiras do EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY171069",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 11 (15 × 10; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.12",
+   "nome": "Tubo do cânister ao conector",
+   "sistema": "sis.injecao",
+   "funcao": "Liga o cânister ao conector.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF171804",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 12 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.13",
+   "nome": "Suporte da válvula de purga",
+   "sistema": "sis.injecao",
+   "funcao": "Suporte da válvula de purga.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF113838",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 13 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.14",
+   "nome": "Coxim da válvula de purga",
+   "sistema": "sis.injecao",
+   "funcao": "Borracha da válvula de purga.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JH171048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 14 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.16",
+   "nome": "Tubo de dreno do cânister",
+   "sistema": "sis.injecao",
+   "funcao": "Dreno do cânister.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF171807",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 16 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.17",
+   "nome": "Abraçadeira de mola 11,5 × 8,4",
+   "sistema": "sis.injecao",
+   "funcao": "Aperta as mangueiras do EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG171029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 17 (11,5 × 8,4; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.18",
+   "nome": "Tubo da válvula de purga ao carburador",
+   "sistema": "sis.injecao",
+   "funcao": "Leva os vapores à admissão (na BR, ao corpo de borboleta).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171607",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 18 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.19",
+   "nome": "Tubo do tanque ao conector Y",
+   "sistema": "sis.injecao",
+   "funcao": "Leva os vapores do tanque ao EVAP.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF171806",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 19 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.20",
+   "nome": "Bucha de borracha da tampa do EVAP",
+   "sistema": "sis.injecao",
+   "funcao": "Vedação de borracha.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD171059",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 20 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p21.21",
+   "nome": "Cinta",
+   "sistema": "sis.injecao",
+   "funcao": "Cinta de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113849",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 21, item 21 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 21,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p21-evap.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 21 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bc907a76fb44b0f49b918f209f4007e7f15e632d797991573f6c68a17f409a4c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
+   ],
    "principal": false
   }
  ]

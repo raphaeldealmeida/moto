@@ -9,19 +9,19 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "DJ191056",
+     "codigo": "DJ191057",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"DJ 1910 56 (cilindro mestre com manete, NS carburada)\""
+      "local": "prancha 34, item 1"
      }
     }
    ],
    "catalogo": {
-    "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "prancha": 34,
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -30,6 +30,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    },
     {
      "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
      "tipo": "catalogo",
@@ -44,7 +55,11 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "freio.d.cilindro_mestre",
@@ -59,23 +74,14 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"DJ 1910 56; kit maior DJ 1910 23\""
-     }
-    },
-    {
-     "codigo": "DJ191023",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"DJ 1910 56; kit maior DJ 1910 23\""
+      "local": "prancha 34, item 8 (com manete)"
      }
     }
    ],
    "catalogo": {
-    "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "prancha": 34,
+    "item": "8",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -84,6 +90,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    },
     {
      "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
      "tipo": "catalogo",
@@ -98,7 +115,11 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "freio.d.mangueira_mestre_abs",
@@ -254,11 +275,21 @@
    "sistema": "sis.freio_d",
    "funcao": "Conecta a mangueira à pinça; o fluido passa por dentro do parafuso. Arruelas de cobre trocadas a cada desmontagem.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "DK151069",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 11"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "prancha": 34,
+    "item": "11",
+    "quantidade": 2
    },
    "modelo3d": {
     "nivel": "L1",
@@ -267,6 +298,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    },
     {
      "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
      "tipo": "catalogo",
@@ -282,8 +324,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 35"
-   ]
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
   },
   {
    "id": "freio.d.pinca",
@@ -298,14 +341,14 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"JL 1318 04\""
+      "local": "prancha 35, item 1"
      }
     }
    ],
    "catalogo": {
     "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -328,7 +371,11 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "freio.d.suporte",
@@ -417,14 +464,14 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"kit maior DJ 1510 75\""
+      "local": "prancha 35, item 8 (kit maior)"
      }
     }
    ],
    "catalogo": {
     "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "item": "8",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -446,8 +493,12 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": []
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "freio.d.pastilha_pistao",
@@ -462,14 +513,23 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"JL 1318 05\""
+      "local": "prancha 35, item 6"
+     }
+    },
+    {
+     "codigo": "JL131832",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 35, item 6 (jogo de pastilhas; modelo BS IV)"
      }
     }
    ],
    "catalogo": {
     "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "item": "6",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -491,8 +551,12 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": []
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "freio.d.pastilha_fixa",
@@ -626,14 +690,14 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"JL 1318 25\""
+      "local": "prancha 35, item 9"
      }
     }
    ],
    "catalogo": {
     "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "item": "9",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -656,7 +720,10 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
   },
   {
    "id": "freio.d.sangrador",
@@ -671,14 +738,14 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "grafo da F5: \"JL 1318 06\""
+      "local": "prancha 35, item 2"
      }
     }
    ],
    "catalogo": {
     "prancha": 35,
-    "item": null,
-    "quantidade": null
+    "item": "2",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -701,7 +768,10 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
   },
   {
    "id": "freio.d.disco",
@@ -845,6 +915,787 @@
    "pendencias": [
     "ler o código e o item na prancha 35"
    ]
+  },
+  {
+   "id": "p34.2",
+   "nome": "Parafuso do pivô da manete",
+   "sistema": "sis.freio_d",
+   "funcao": "Pivô da manete no suporte.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.3",
+   "nome": "Porca do pivô da manete",
+   "sistema": "sis.freio_d",
+   "funcao": "Porca do pivô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191030",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.4",
+   "nome": "Kit do visor de nível do fluido",
+   "sistema": "sis.freio_d",
+   "funcao": "Visor da janela do reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36DH1902",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 4 (kit; impresso \"36 Dh19 02\")"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.5",
+   "nome": "Parafuso da tampa do reservatório",
+   "sistema": "sis.freio_d",
+   "funcao": "Prende a tampa do reservatório (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191031",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.6",
+   "nome": "Tampa do reservatório do mestre",
+   "sistema": "sis.freio_d",
+   "funcao": "Fecha o reservatório do fluido.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.7",
+   "nome": "Diafragma do reservatório",
+   "sistema": "sis.freio_d",
+   "funcao": "Borracha que acompanha o nível do fluido e veda o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.9",
+   "nome": "Interruptor do freio dianteiro",
+   "sistema": "sis.freio_d",
+   "funcao": "Acende a luz de freio quando a manete é puxada.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ201109",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p34.10",
+   "nome": "Arruela de cobre do banjo",
+   "sistema": "sis.freio_d",
+   "funcao": "Veda os parafusos banjo (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "10",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.12",
+   "nome": "Mangueira do freio dianteiro (conjunto, carburada)",
+   "sistema": "sis.freio_d",
+   "funcao": "Leva o fluido do mestre à pinça; na BR a linha passa pela unidade ABS (duas mangueiras).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131802",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 12"
+     }
+    },
+    {
+     "codigo": "JL131919",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 12 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p34.13",
+   "nome": "Parafuso flangeado M8 × 50",
+   "sistema": "sis.freio_d",
+   "funcao": "Prende a braçadeira do mestre ao guidão (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00037",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 13 (M8 × 1 × 50)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "13",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.14",
+   "nome": "Kit de reparo maior do mestre",
+   "sistema": "sis.freio_d",
+   "funcao": "Pistão, molas e vedações do mestre.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ191023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 14 (kit maior M-1)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p34.15",
+   "nome": "Braçadeira do mestre (lado direito)",
+   "sistema": "sis.freio_d",
+   "funcao": "Prende o cilindro mestre ao guidão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191033",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 34, item 15 (braçadeira direita)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 34,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p34-cilindro-mestre-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 34 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "5d1f2d33ffe8f073eb7c34b67e6d26e004d40a84a0fd37a8bdce1a99b450edf7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p35.3",
+   "nome": "Capa do sangrador",
+   "sistema": "sis.freio_d",
+   "funcao": "Capa de proteção.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE151047",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 35, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p35.4",
+   "nome": "Coifa (boot)",
+   "sistema": "sis.freio_d",
+   "funcao": "Protege o pino de deslizamento da pinça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131807",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 35, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p35.5",
+   "nome": "Mola do pino da pinça",
+   "sistema": "sis.freio_d",
+   "funcao": "Mola do conjunto de pino (o catálogo repete o código da braçadeira do mestre).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DE191033",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 35, item 5 (mola)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p35.7",
+   "nome": "Kit de reparo menor da pinça",
+   "sistema": "sis.freio_d",
+   "funcao": "Vedações menores.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ151074",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 35, item 7 (kit menor)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 35,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p35-freio-dianteiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 35 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
+   ],
+   "principal": false
   }
  ]
 }
