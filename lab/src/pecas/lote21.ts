@@ -1,0 +1,64 @@
+// Lote 21 da F8 (P12, grupo C): manete e cabo da embreagem, tambor e garfos seletores, pedal de câmbio e protetor da corrente, em L1.
+// Nenhuma tem cota publicada: tamanho típico e posição ancorada nos eixos do câmbio, no guidão e na corrente do modelo
+// (suposição declarada em cada ficha). Nada entra em conta.
+import { valor, type Subst } from '../parametros';
+import { comY, esc, norma, referencias, soma, sub, unit, type Forma, type Geometria, type V3 } from './freio-d';
+import { refTrem } from './trem-forca';
+
+const Y: V3 = [0, 1, 0];
+const SUP = 'suposição de tamanho típico';
+
+export const COTAS_LOTE21: Record<string, string> = {
+  'p39.11': `manete da embreagem com suporte: suporte 40 × 30 × 25 mm e alavanca de Ø 9 mm e 110 mm (${SUP}) na extremidade esquerda do semiguidão do modelo, mais para dentro que os comandos (suposição de posição)`,
+  'p48.2': 'cabo da embreagem: tubo Ø 6 mm da manete esquerda, pela frente da coluna de direção, ao acionador no lado direito do motor; o caminho (3 pontos intermediários) é suposição, o comprimento e a bainha não são publicados',
+  'p09.1': `tambor seletor: cilindro Ø 40 × 100 mm (${SUP}) abaixo e entre os eixos do câmbio (suposição de posição); as ranhuras dos garfos não foram desenhadas`,
+  'p09.7': `garfo seletor da entrada: placa 50 × 6 × 30 mm (${SUP}) no pacote de engrenagens do eixo primário (suposição de posição)`,
+  'p09.8': `garfos seletores da saída (2 peças): duas placas 50 × 6 × 30 mm (${SUP}) no pacote do eixo secundário (suposição de posição)`,
+  'p10.10': `eixo do câmbio: cilindro Ø 14 mm, de y = −30 a +115 mm (${SUP}), atrás do tambor, saindo pelo lado da corrente; o trinco e a mola não foram desenhados. A ficha tem duas versões do mecanismo no catálogo (a BR usa uma delas, não confirmada)`,
+  'p10.1': `pedal de câmbio: tubo Ø 10 mm de 70 mm com sapata de 30 × 20 × 12 mm (${SUP}), do eixo do câmbio para a frente, no lado da corrente (suposição de posição). Duas versões do mecanismo no catálogo; a da BR não está confirmada`,
+  'p49.1': `protetor da corrente: placa 30 mm de largura × 4 mm de espessura (${SUP}), sobre o ramo de cima da corrente, entre o pinhão e a coroa, por fora (suposição de forma; a de verdade cobre também o pinhão)`,
+};
+
+export function geometriaLote21(s: Subst = {}): Geometria[] {
+  const r = refTrem(s), fr = referencias(s);
+  const I = r.eixoEntrada, O = r.pinhao, A = r.eixoTraseiro, lc = r.ladoCorrente;
+  const dg = valor('garfo.distancia_tubos', s);
+  const g: Geometria[] = [];
+  const cx = (c: V3, dims: V3, ex: V3 = [1, 0, 0]): Forma => ({ tipo: 'caixa', centro: c, ex, dims });
+
+  // Guidão: mesmo ponto da extremidade do semiguidão esquerdo usado no lote 19.
+  const H = fr.guidao;
+  const ponta = (de: number): V3 => soma(comY(soma(H, [-0.03, 0, -0.01]), dg / 2 + 0.13), esc(unit([-0.12, 1, -0.06]), de));
+  const perch = ponta(0.17);
+  g.push({ id: 'p39.11', cor: '#8c6bb1', explosao: [0.06, 0.06, 0], rotulo: perch,
+    formas: [cx(perch, [0.04, 0.03, 0.025]), { tipo: 'tubo', pontos: [soma(perch, [0.015, 0, -0.005]), soma(perch, [0.075, 0.008, -0.02]), soma(perch, [0.12, 0.012, -0.035])], raio: 0.0045 }] });
+  // Cabo: da manete, pela frente da coluna, ao acionador do lado oposto à corrente.
+  const acionador: V3 = [I[0] + 0.03, -lc * 0.11, I[2] + 0.01];
+  g.push({ id: 'p48.2', cor: '#2f343b', explosao: [0.05, -0.05, 0.03], rotulo: soma(perch, [0.1, 0, -0.25]),
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.12, 0.012, -0.035]), [fr.topoGarfo[0] + 0.02, 0.05, fr.topoGarfo[2] - 0.06], [0.95, -0.07, 0.62], [0.78, -lc * 0.1, 0.46], acionador] }] });
+
+  // Tambor e garfos seletores, abaixo e entre os eixos do câmbio.
+  const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2;
+  g.push({ id: 'p09.1', cor: '#8c6bb1', explosao: [0, 0, -0.1], rotulo: [xT, 0, zT],
+    formas: [{ tipo: 'cilindro', centro: [xT, 0, zT], eixo: Y, raio: 0.02, comprimento: 0.1 }] });
+  const garfo = (c: V3): Forma => cx(c, [0.05, 0.006, 0.03]);
+  g.push({ id: 'p09.7', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [I[0], r.yPares[2], I[2] - 0.04], formas: [garfo([I[0], r.yPares[2], I[2] - 0.04])] });
+  g.push({ id: 'p09.8', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [O[0], r.yPares[3], O[2] - 0.04],
+    formas: [garfo([O[0], r.yPares[1], O[2] - 0.04]), garfo([O[0], r.yPares[4], O[2] - 0.04])] });
+
+  // Eixo e pedal do câmbio, no lado da corrente.
+  const xS = O[0] - 0.045, zS = zT + 0.0;
+  g.push({ id: 'p10.10', cor: '#9aa3ad', explosao: [0, lc * 0.1, 0], rotulo: [xS, lc * 0.06, zS],
+    formas: [{ tipo: 'cilindro', centro: [xS, lc * 0.0425, zS], eixo: Y, raio: 0.007, comprimento: 0.145 }] });
+  const ponta1: V3 = [xS, lc * 0.12, zS], ponta2: V3 = [xS + 0.07, lc * 0.128, zS - 0.015];
+  g.push({ id: 'p10.1', cor: '#c9a227', explosao: [0.06, lc * 0.12, -0.03], rotulo: ponta2,
+    formas: [{ tipo: 'tubo', pontos: [ponta1, ponta2], raio: 0.005 }, cx(soma(ponta2, [0.005, 0, 0]), [0.03, 0.02, 0.012])] });
+
+  // Protetor da corrente: placa sobre o ramo de cima, por fora.
+  const u = unit(sub(A, O)), L = norma(sub(A, O));
+  const perp: V3 = [-u[2], 0, u[0]];                  // para cima, perpendicular à corrente
+  const mid = soma(esc(soma(O, A), 0.5), esc(perp, 0.045));
+  g.push({ id: 'p49.1', cor: '#6b7480', explosao: [0, lc * 0.1, 0.03], rotulo: comY(mid, lc * 0.12),
+    formas: [cx(comY(mid, r.yCorrente + lc * 0.02), [L * 0.75, 0.03, 0.004], u)] });
+  return g;
+}

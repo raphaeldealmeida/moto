@@ -4284,10 +4284,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -4305,7 +4305,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -4347,10 +4346,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -4368,7 +4367,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -4691,10 +4689,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -4712,7 +4710,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -4745,10 +4742,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -4766,7 +4763,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5043,10 +5039,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5065,7 +5061,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: o catálogo traz duas versões do mecanismo (até nov/2015 e desde dez/2015); qual a BR usa não está confirmado",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5509,10 +5504,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5531,7 +5526,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: o catálogo traz duas versões do mecanismo (até nov/2015 e desde dez/2015); qual a BR usa não está confirmado",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -5921,10 +5915,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote21.ts (lote 21)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5943,7 +5937,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "P04: procurar anúncio do protetor da corrente ou da tampa do pinhão com cotas: ajuda a achar a altura do pinhão",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
