@@ -158,8 +158,29 @@
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Cilindro de Ø16 × 50 mm apontado para a janela de admissão, depois da borboleta; tamanho desenhado. Posição pela localização das peças do manual da FI (p. 46) e pela ordem da remoção (sai depois da caixa do filtro). Forma L1, nada medido"
    },
-   "fotos": [],
-   "compra": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JG611007-mysparemarket-1.png",
+     "tipo": "anuncio",
+     "url": "https://mysparemarket.com/cdn/shop/files/SHOPIFYNEWUPLOADS_62.png",
+     "documento": "https://mysparemarket.com/products/fuel-injector-white-dot-jg611007",
+     "local": "imagem do anúncio (arte da loja com o código JG611007 e a logomarca KTM; o injetor serve também a Duke e RC 200)",
+     "loja": "MySpareMarket",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "91db6725713d5fa39d682a1d0d4ea34e07f79f1d045c6ddd879df3f1bb39aaac"
+    }
+   ],
+   "compra": [
+    {
+     "url": "https://mysparemarket.com/products/fuel-injector-white-dot-jg611007",
+     "loja": "MySpareMarket",
+     "pais": "IN",
+     "titulo": "FUEL INJECTOR WHITE DOT-JG611007",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": false,
    "pendencias": [
     "código e cotas do injetor (busca em anúncio sem resultado em 20/12/2026; P26)",
@@ -180,6 +201,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 18 desse catálogo, item 1: Throttle Body, EURO IV"
+     }
+    },
+    {
+     "codigo": "DT611210",
+     "variante": "Pulsar 200 NS FI (anúncio Crosland)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p",
+      "local": "anúncio da Crosland Repuestos (Peru): \"Cuerpo de aceleración - DT611210 - Pulsar 200 NS FI\"; confirmação do vendedor, não da Bajaj"
      }
     }
    ],
@@ -202,9 +232,48 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "7783a437fc3b8b79a99bb5e733050bb06914e007ad2f13fa121ad9b841d8023b"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT611210-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/185959/DT611210_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p",
+     "local": "foto principal do anúncio (corpo de borboleta com TPS, motor de passo e mangueira do EVAP)",
+     "loja": "Crosland Repuestos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6a76a6be8aab02fe5c2aea9b179710f9675f8bfaeb560116c1376cef5528c4b2"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT611210-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/t/h/throttle_body_pulsar_rs_200_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/throttle-body-pulsar-rs200-bsiv.html",
+     "local": "imagem do anúncio: diagrama do corpo de borboleta com motor de passo, sensor MAP e TPS, não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "8f12aea792add00b9b3ceaee6a0df7e13992c39e9b51e1310e6edec0996d9d49"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "CUERPO DE ACELERACION - DT611210 - PULSAR 200 NS FI",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/throttle-body-pulsar-rs200-bsiv.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar RS200 BS4 DTSi: Throttle Body (Assly Throttle Body Evap Phase-III DT611210)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": false,
    "pendencias": [
     "diâmetro do furo e código do corpo de borboleta da FI (P26)"

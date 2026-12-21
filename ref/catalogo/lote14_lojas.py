@@ -20,7 +20,7 @@ LOTE = [
     ], [
         ("JL122006-promart-1.jpg", "https://promart.vteximg.com.br/arquivos/ids/11359810-1000-1000/imageUrl_1.jpg", "https://www.promart.pe/amortiguador-posterior-pulsar-200-ns-fi-jl122006-1001576601/p", "Promart", "foto principal do anúncio (arte da loja com a etiqueta Bajaj JL122006 e \"Pulsar 200 NS FI\")"),
         ("JL122006-mlco-1.webp", "https://http2.mlstatic.com/D_NQ_NP_831097-MCO118118482635_092026-O-amortiguador-tras-pulsar-200-ns-bajaj-original-jl122006.webp", "https://www.mercadolibre.com.co/amortiguador-tras-pulsar-200-ns-bajaj-original-jl122006/up/MCOU2415011096", "Mercado Libre", "foto principal do anúncio"),
-    ], {"confirma": ("Pulsar 200 NS FI (anúncio Promart)", "anúncio da Promart (Peru): título \"Amortiguador posterior Pulsar 200 NS FI\" com o código JL122006 no texto; confirmação do vendedor, não da Bajaj")}),
+    ], {"confirma": ("JL122006", "Pulsar 200 NS FI (anúncio Promart)", "anúncio da Promart (Peru): título \"Amortiguador posterior Pulsar 200 NS FI\" com o código JL122006 no texto; confirmação do vendedor, não da Bajaj", 0)}),
     ("freio.t.pinca", "freio_t", [
         ("https://www.karkiautoparts.com.np/rear-break-caliper-pul220-ns200-dk151083", "Karki Auto Parts", "NP", "REAR BREAK CALIPER PUL220/ NS200 (DK151083)"),
         ("https://www.99rpm.com/bajaj/brake-caliper-rear-pulsar-200ns.html", "99rpm", "IN", "Bajaj Pulsar 200NS: Rear Brake Caliper (DK151083)"),
@@ -47,6 +47,49 @@ LOTE = [
         ("JL601200-fasmotos-1.webp", "https://acdn-us.mitiendanube.com/stores/006/853/968/products/d_941670-mla31116216400_062019-b-06a624fe8539f96b0817627905054164-640-0.webp", "https://fasmotos.com.ar/productos/radiador-bajaj-rouser-ns-200-original-jl601200-en-fas-motos/", "Fas Motos", "foto principal do anúncio"),
         ("JL601200-99rpm-1.jpg", "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/p/u/pulsar_200ns_radiator_1_1.jpg", "https://www.99rpm.com/bajaj/radiator-pulsar-200ns.html", "99rpm", "imagem do anúncio: diagrama explodido do radiador e do reservatório, não é foto da peça"),
     ], {}),
+    # --- Segunda rodada (21/12/2026): códigos Euro IV (FI, ABS) do catálogo da bajaj.by ---
+    ("freio.t.pinca", "freio_t", [
+        ("https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447", "Mercado Libre", "CO", "Mordaza Freno Trasero Dominar 400 Ug / Pulsar Ns Fi Bajaj Ori (DT131826)"),
+        ("https://elgaragedemimoto.com/calipers-de-frenos/1044-caliper-trasero-bajaj-pulsar-ns200-fi-rs200-dominar-250-400.html", "El Garage de mi Moto", "MX", "Caliper Trasero Bajaj Pulsar Ns200/fi Rs200 Dominar 250/400 DT131826"),
+        ("https://www.mototarz.com/bajaj-pulsar-ns-200-arka-fren-alt-merkez-dt131826-4249", "Mototarz", "TR", "Bajaj Pulsar NS 200 Arka Fren Alt Merkez DT131826"),
+    ], [
+        ("DT131826-mlco-1.webp", "https://http2.mlstatic.com/D_NQ_NP_655468-MLA82433741568_022025-O-mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori.webp", "https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447", "Mercado Libre", "foto principal do anúncio (pinça traseira DT131826 sobre a caixa Bajaj)"),
+    ], {"confirma": ("DT131826", "Pulsar NS200 FI (anúncios Mercado Libre Colômbia e El Garage de mi Moto)", "anúncios que citam o código DT131826 com \"Pulsar Ns Fi\" (Mercado Libre Colômbia) e \"Pulsar Ns200/fi ... Dominar 250/400\" (El Garage de mi Moto, México); confirmação do vendedor, não da Bajaj", 0)}),
+    ("freio.t.cilindro_mestre", "freio_t", [
+        ("https://www.mercadolibre.com.co/bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866/up/MCOU3111511341", "Mercado Libre", "CO", "Bomba De Freno Trasero Pulsar Ns 200 Original Bajaj Dt131866"),
+        ("https://partsonbike.com/product/bajaj-rear-master-cylinder-assembly-p-no-dt131866-pulsar-rs-200-ns-160-ns-200-bs-4-bs-6-2017-2025/", "Parts on Bike", "IN", "Bajaj REAR MASTER CYLINDER ASSEMBLY P.NO DT131866 PULSAR-RS 200/NS-160/NS-200 BS-4/BS-6 2017-2025"),
+    ], [
+        ("DT131866-mlco-1.webp", "https://http2.mlstatic.com/D_NQ_NP_725423-MCO83349033628_042025-O-bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866.webp", "https://www.mercadolibre.com.co/bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866/up/MCOU3111511341", "Mercado Libre", "foto principal do anúncio (mestre traseiro com reservatório e caixa Bajaj)"),
+        ("DT131866-partsonbike-1.webp", "https://partsonbike.com/wp-content/uploads/DT131866-1748848970232-32640401.webp", "https://partsonbike.com/product/bajaj-rear-master-cylinder-assembly-p-no-dt131866-pulsar-rs-200-ns-160-ns-200-bs-4-bs-6-2017-2025/", "Parts on Bike", "foto principal do anúncio"),
+    ], {}),
+    ("freio.d.pinca", "freio_d", [
+        ("https://www.99rpm.com/bajaj/front-caliper-pulsar-rs200-bsiv.html", "99rpm", "IN", "Bajaj Pulsar RS200 BS4 DTSi: Front Caliper (DT131853 \"for vehicles with ABS\")"),
+        ("https://bikeaparts.com/product/dt131853/", "Bike Auto Parts (BikeAparts)", "IN", "DT131853 - Bike Auto Parts"),
+    ], [
+        ("DT131853-99rpm-1.jpg", "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/f/r/front_caliper_pulsar_rs_200_2.jpg", "https://www.99rpm.com/bajaj/front-caliper-pulsar-rs200-bsiv.html", "99rpm", "imagem do anúncio: renderização da pinça dianteira com a etiqueta Bajaj Genuine Parts, não é foto da peça"),
+        ("DT131853-bikeaparts-1.webp", "https://bikeaparts.com/wp-content/uploads/2025/08/Caliper-Assly.webp", "https://bikeaparts.com/product/dt131853/", "Bike Auto Parts (BikeAparts)", "imagem do anúncio: renderização \"Image for Display Purpose Only\", não é foto da peça"),
+    ], {}),
+    ("abs.unidade", "freio_d", [
+        ("https://www.mercadolibre.com.co/unidad-abs-pulsar-ns-200-original-jl131929/up/MCOU3131351791", "Mercado Libre", "CO", "Unidad Abs Pulsar Ns 200 Original Jl131929"),
+        ("https://www.croslandrepuestos.pe/unidad-abs-jl131929/p", "Crosland Repuestos", "PE", "UNIDAD ABS (JL131929)"),
+        ("https://www.99rpm.com/bajaj/abs-system-pulsar-ns200-bsiv.html", "99rpm", "IN", "Bajaj Pulsar NS200 (BS4, 2017-19): ABS System (Abs Unit-K16A, 1Ch Abs, JL131926 | JL131929)"),
+    ], [
+        ("JL131929-mlco-1.webp", "https://http2.mlstatic.com/D_NQ_NP_732351-MCO83897979359_042025-O-unidad-abs-pulsar-ns-200-original-jl131929.webp", "https://www.mercadolibre.com.co/unidad-abs-pulsar-ns-200-original-jl131929/up/MCOU3131351791", "Mercado Libre", "foto principal do anúncio (unidade ABS na caixa Bajaj)"),
+        ("JL131929-crosland-1.jpg", "https://croslandpe.vtexassets.com/arquivos/ids/174706/JL131929_2.jpg", "https://www.croslandrepuestos.pe/unidad-abs-jl131929/p", "Crosland Repuestos", "foto principal do anúncio"),
+        ("JL131929-99rpm-1.jpg", "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/a/b/abs_system_pulsar_ns200_bsiv.jpg", "https://www.99rpm.com/bajaj/abs-system-pulsar-ns200-bsiv.html", "99rpm", "imagem do anúncio: diagrama do ABS com as mangueiras e os parafusos banjo, não é foto da peça"),
+    ], {"pendencia": "variante: a 99rpm descreve o JL131929 como \"Abs Unit K16A (1Ch ABS)\" da NS200 BS4 2017–19, isto é, ABS de UM canal; a Dominar BR tem ABS de DOIS canais (2023 em diante), com outra unidade: achar o código dela"}),
+    ("injecao.corpo_borboleta", "injecao", [
+        ("https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p", "Crosland Repuestos", "PE", "CUERPO DE ACELERACION - DT611210 - PULSAR 200 NS FI"),
+        ("https://www.99rpm.com/bajaj/throttle-body-pulsar-rs200-bsiv.html", "99rpm", "IN", "Bajaj Pulsar RS200 BS4 DTSi: Throttle Body (Assly Throttle Body Evap Phase-III DT611210)"),
+    ], [
+        ("DT611210-crosland-1.jpg", "https://croslandpe.vtexassets.com/arquivos/ids/185959/DT611210_2.jpg", "https://www.croslandrepuestos.pe/cuerpo-de-aceleracion-dt611210/p", "Crosland Repuestos", "foto principal do anúncio (corpo de borboleta com TPS, motor de passo e mangueira do EVAP)"),
+        ("DT611210-99rpm-1.jpg", "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/t/h/throttle_body_pulsar_rs_200_1.jpg", "https://www.99rpm.com/bajaj/throttle-body-pulsar-rs200-bsiv.html", "99rpm", "imagem do anúncio: diagrama do corpo de borboleta com motor de passo, sensor MAP e TPS, não é foto da peça"),
+    ], {"confirma": ("DT611210", "Pulsar 200 NS FI (anúncio Crosland)", "anúncio da Crosland Repuestos (Peru): \"Cuerpo de aceleración - DT611210 - Pulsar 200 NS FI\"; confirmação do vendedor, não da Bajaj", 0)}),
+    ("injecao.injetor", "injecao", [
+        ("https://mysparemarket.com/products/fuel-injector-white-dot-jg611007", "MySpareMarket", "IN", "FUEL INJECTOR WHITE DOT-JG611007"),
+    ], [
+        ("JG611007-mysparemarket-1.png", "https://mysparemarket.com/cdn/shop/files/SHOPIFYNEWUPLOADS_62.png", "https://mysparemarket.com/products/fuel-injector-white-dot-jg611007", "MySpareMarket", "imagem do anúncio (arte da loja com o código JG611007 e a logomarca KTM; o injetor serve também a Duke e RC 200)"),
+    ], {}),
 ]
 
 
@@ -67,10 +110,9 @@ def main():
             ficha["fotos"].append({"arquivo": f"catalogo/fotos/{arquivo}", "tipo": "anuncio", "url": url_img, "documento": pagina, "local": local,
                                    "loja": loja, "vendedor": None, "data": DATA, "sha256": h})
         if "confirma" in extra:
-            var, local = extra["confirma"]
-            cod = ficha["codigos"][0]["codigo"]
-            if not any(c["variante"] == var for c in ficha["codigos"]):
-                ficha["codigos"].append({"codigo": cod, "variante": var, "status": "confirmado", "fonte": {"documento": compras[0][0], "local": local}})
+            cod, var, local, idx = extra["confirma"]
+            if not any(c["variante"] == var and c["codigo"] == cod for c in ficha["codigos"]):
+                ficha["codigos"].append({"codigo": cod, "variante": var, "status": "confirmado", "fonte": {"documento": compras[idx][0], "local": local}})
         ficha["pendencias"] = [p for p in ficha["pendencias"] if not p.startswith("loja:")]
         pend = extra.get("pendencia")
         if pend and pend not in ficha["pendencias"]:

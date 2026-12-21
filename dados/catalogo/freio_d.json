@@ -235,12 +235,71 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131929-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_732351-MCO83897979359_042025-O-unidad-abs-pulsar-ns-200-original-jl131929.webp",
+     "documento": "https://www.mercadolibre.com.co/unidad-abs-pulsar-ns-200-original-jl131929/up/MCOU3131351791",
+     "local": "foto principal do anúncio (unidade ABS na caixa Bajaj)",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "cc8b807654375b58ef92d3da96678723584d8309e3e35d12497b66de775ac464"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131929-crosland-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://croslandpe.vtexassets.com/arquivos/ids/174706/JL131929_2.jpg",
+     "documento": "https://www.croslandrepuestos.pe/unidad-abs-jl131929/p",
+     "local": "foto principal do anúncio",
+     "loja": "Crosland Repuestos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "e355b1efffc51081cad704c1d0f3be971612bd6ddc67f78c002e36b7a350e35f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL131929-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/a/b/abs_system_pulsar_ns200_bsiv.jpg",
+     "documento": "https://www.99rpm.com/bajaj/abs-system-pulsar-ns200-bsiv.html",
+     "local": "imagem do anúncio: diagrama do ABS com as mangueiras e os parafusos banjo, não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "ac1d68f098d184fb3db355d36ebd0f9d55ca266a74c6987d66518398905dd2fa"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/unidad-abs-pulsar-ns-200-original-jl131929/up/MCOU3131351791",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Unidad Abs Pulsar Ns 200 Original Jl131929",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.croslandrepuestos.pe/unidad-abs-jl131929/p",
+     "loja": "Crosland Repuestos",
+     "pais": "PE",
+     "titulo": "UNIDAD ABS (JL131929)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/abs-system-pulsar-ns200-bsiv.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar NS200 (BS4, 2017-19): ABS System (Abs Unit-K16A, 1Ch Abs, JL131926 | JL131929)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 35"
+    "ler o código e o item na prancha 35",
+    "variante: a 99rpm descreve o JL131929 como \"Abs Unit K16A (1Ch ABS)\" da NS200 BS4 2017–19, isto é, ABS de UM canal; a Dominar BR tem ABS de DOIS canais (2023 em diante), com outra unidade: achar o código dela"
    ]
   },
   {
@@ -424,13 +483,51 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT131853-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/f/r/front_caliper_pulsar_rs_200_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/front-caliper-pulsar-rs200-bsiv.html",
+     "local": "imagem do anúncio: renderização da pinça dianteira com a etiqueta Bajaj Genuine Parts, não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "c661bba85f77b4f74c8667133506bcaab33e2c9ad47cacff5524199229fa6636"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT131853-bikeaparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://bikeaparts.com/wp-content/uploads/2025/08/Caliper-Assly.webp",
+     "documento": "https://bikeaparts.com/product/dt131853/",
+     "local": "imagem do anúncio: renderização \"Image for Display Purpose Only\", não é foto da peça",
+     "loja": "Bike Auto Parts (BikeAparts)",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "813e37fa93cf118b25fbc57117c703af88d1266745c30c6ffeab1daa58addf4a"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/front-caliper-pulsar-rs200-bsiv.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar RS200 BS4 DTSi: Front Caliper (DT131853 \"for vehicles with ABS\")",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://bikeaparts.com/product/dt131853/",
+     "loja": "Bike Auto Parts (BikeAparts)",
+     "pais": "IN",
+     "titulo": "DT131853 - Bike Auto Parts",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": true
   },

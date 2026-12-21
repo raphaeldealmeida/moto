@@ -3,7 +3,7 @@ import { describe, it, expect } from 'vitest';
 import { catalogo } from '../src/catalogo';
 
 describe('lote 14 (lojas e fotos de anúncio)', () => {
-  const ids = ['p28.1', 'quadro.balanca', 'freio.d.cilindro_mestre', 'arref.radiador', 'freio.t.pinca'];
+  const ids = ['p28.1', 'quadro.balanca', 'freio.d.cilindro_mestre', 'arref.radiador', 'freio.t.pinca', 'freio.t.cilindro_mestre', 'freio.d.pinca', 'abs.unidade', 'injecao.corpo_borboleta', 'injecao.injetor'];
   it('cada ficha da rodada tem loja verificada, foto de anúncio com URL e sem pendência de loja', () => {
     for (const id of ids) {
       const f = catalogo.find((x) => x.id === id)!;
@@ -13,10 +13,19 @@ describe('lote 14 (lojas e fotos de anúncio)', () => {
       expect(f.pendencias.some((p) => p.startsWith('loja:')), id).toBe(false);
     }
   });
-  it('só o anúncio que cita a variante (Promart: "Pulsar 200 NS FI") confirma o código do monoshock', () => {
-    const f = catalogo.find((x) => x.id === 'p28.1')!;
-    expect(f.codigos.some((c) => c.status === 'confirmado' && c.variante.includes('FI'))).toBe(true);
-    for (const id of ids.filter((i) => i !== 'p28.1')) expect(catalogo.find((x) => x.id === id)!.codigos.every((c) => c.status === 'a confirmar'), id).toBe(true);
+  it('só o anúncio que cita a variante (FI) confirma o código; os outros ficam "a confirmar"', () => {
+    const confirmados: Record<string, string> = { 'p28.1': 'JL122006', 'freio.t.pinca': 'DT131826', 'injecao.corpo_borboleta': 'DT611210' };
+    for (const id of ids) {
+      const f = catalogo.find((x) => x.id === id)!;
+      const conf = f.codigos.filter((c) => c.status === 'confirmado');
+      if (confirmados[id]) {
+        expect(conf.length, id).toBeGreaterThan(0);
+        expect(conf.every((c) => c.codigo === confirmados[id] && /FI/.test(c.variante) && c.fonte.documento.startsWith('https://')), id).toBe(true);
+      } else expect(conf.length, id).toBe(0);
+    }
+  });
+  it('a unidade ABS achada é de UM canal e a ficha avisa (a BR tem dois)', () => {
+    expect(catalogo.find((x) => x.id === 'abs.unidade')!.pendencias.some((p) => p.includes('UM canal'))).toBe(true);
   });
 });
 

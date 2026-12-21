@@ -30,7 +30,11 @@ describe('injeção em 3D (P10.5)', () => {
       expect(f.noGrafo, p.id).toBe(true);
       expect(f.modelo3d.nivel, p.id).toBe('L1');
       expect(f.modelo3d.nota ?? '', p.id).toMatch(/L1/);
-      for (const c of f.codigos) expect(c.status, `${p.id} ${c.codigo}`).toBe('a confirmar');   // catálogo local é da carburada
+      // catálogo local é da carburada: nada fica "confirmado" sem um anúncio que cite a FI (lote 14: corpo de borboleta DT611210, Crosland)
+      for (const c of f.codigos) {
+        if (c.status === 'confirmado') expect(/FI/.test(c.variante) && c.fonte.documento.startsWith('https://'), `${p.id} ${c.codigo}`).toBe(true);
+        else expect(c.status, `${p.id} ${c.codigo}`).toBe('a confirmar');
+      }
     }
   });
 

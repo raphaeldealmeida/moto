@@ -109,14 +109,52 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT131866-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_725423-MCO83349033628_042025-O-bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866.webp",
+     "documento": "https://www.mercadolibre.com.co/bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866/up/MCOU3111511341",
+     "local": "foto principal do anúncio (mestre traseiro com reservatório e caixa Bajaj)",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "ac5aa08cc8b808e1419fb9057a11c817cf8e01a79e21965685a8cac8af2066a4"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT131866-partsonbike-1.webp",
+     "tipo": "anuncio",
+     "url": "https://partsonbike.com/wp-content/uploads/DT131866-1748848970232-32640401.webp",
+     "documento": "https://partsonbike.com/product/bajaj-rear-master-cylinder-assembly-p-no-dt131866-pulsar-rs-200-ns-160-ns-200-bs-4-bs-6-2017-2025/",
+     "local": "foto principal do anúncio",
+     "loja": "Parts on Bike",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "7daf1db7dc2aee72625717969e9c36d03064edf47ffd9b171e5fbc0a16e84522"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/bomba-de-freno-trasero-pulsar-ns-200-original-bajaj-dt131866/up/MCOU3111511341",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Bomba De Freno Trasero Pulsar Ns 200 Original Bajaj Dt131866",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://partsonbike.com/product/bajaj-rear-master-cylinder-assembly-p-no-dt131866-pulsar-rs-200-ns-160-ns-200-bs-4-bs-6-2017-2025/",
+     "loja": "Parts on Bike",
+     "pais": "IN",
+     "titulo": "Bajaj REAR MASTER CYLINDER ASSEMBLY P.NO DT131866 PULSAR-RS 200/NS-160/NS-200 BS-4/BS-6 2017-2025",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "diâmetro do cilindro mestre sem cota publicada (P08)",
-    "kits maior e menor (DK151073, DK151074) não ilustrados",
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+    "kits maior e menor (DK151073, DK151074) não ilustrados"
    ]
   },
   {
@@ -316,6 +354,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 39 desse catálogo, item 1: Assembly Caliper, EURO IV"
      }
+    },
+    {
+     "codigo": "DT131826",
+     "variante": "Pulsar NS200 FI (anúncios Mercado Libre Colômbia e El Garage de mi Moto)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447",
+      "local": "anúncios que citam o código DT131826 com \"Pulsar Ns Fi\" (Mercado Libre Colômbia) e \"Pulsar Ns200/fi ... Dominar 250/400\" (El Garage de mi Moto, México); confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -374,6 +421,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "0e39f3636079066c64d2191c27cbd969bbb7ce506f451d05a82d1abde1877389"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT131826-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_655468-MLA82433741568_022025-O-mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori.webp",
+     "documento": "https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447",
+     "local": "foto principal do anúncio (pinça traseira DT131826 sobre a caixa Bajaj)",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "0633cf4d7c45367d3f686c7298f11f07fb9036fcb3e1ac3fde2644aef7b4fdcf"
     }
    ],
    "compra": [
@@ -390,6 +448,30 @@
      "loja": "99rpm",
      "pais": "IN",
      "titulo": "Bajaj Pulsar 200NS: Rear Brake Caliper (DK151083)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.mercadolibre.com.co/mordaza-freno-trasero-dominar-400-ug-pulsar-ns-fi-bajaj-ori/up/MCOU3035109447",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Mordaza Freno Trasero Dominar 400 Ug / Pulsar Ns Fi Bajaj Ori (DT131826)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://elgaragedemimoto.com/calipers-de-frenos/1044-caliper-trasero-bajaj-pulsar-ns200-fi-rs200-dominar-250-400.html",
+     "loja": "El Garage de mi Moto",
+     "pais": "MX",
+     "titulo": "Caliper Trasero Bajaj Pulsar Ns200/fi Rs200 Dominar 250/400 DT131826",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.mototarz.com/bajaj-pulsar-ns-200-arka-fren-alt-merkez-dt131826-4249",
+     "loja": "Mototarz",
+     "pais": "TR",
+     "titulo": "Bajaj Pulsar NS 200 Arka Fren Alt Merkez DT131826",
      "data": "2026-12-21",
      "verificado": true
     }
