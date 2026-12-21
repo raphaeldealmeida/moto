@@ -22,7 +22,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P10.3 | 3D explodido: lubrificação | 3D | feito (2026-12-20) |
 | P10.4 | 3D explodido: elétrica | 3D | feito (2026-12-20) |
 | P10.5 | 3D explodido: injeção | 3D | feito (2026-12-20) |
-| P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | aberta |
+| P11.1 | Pergunta E004/E014: pistão e biela no corte de giro | modelo | feito (2026-12-20) |
 | P11.2 | Pergunta E017: vento sem ventoinha | modelo | feito (2026-12-20) |
 | P11.3 | Pergunta E019: velocidade mais econômica por marcha | modelo | aberta |
 | P12 | F8.1 em diante: lotes de catálogo por sistema | 3D | aberta |
@@ -41,6 +41,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P25 | Elétrica: códigos da FI, cotas de peça original, comprimento da bateria e ligação do estator | dado | aberta |
 | P26 | Injeção: furo da borboleta, vazão e código do injetor, posição da bomba e dos códigos da FI | dado | aberta |
 | P27 | Arrefecimento: dissipação do radiador (decide a E017 parada e a P11.2 em velocidade) | dado | aberta |
+| P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
 
 ---
 
@@ -88,7 +89,7 @@ Experimento: o de alimentação/consumo (E019, página `leva3`). Peças: corpo d
 
 ---
 
-## P01 a P08, P15 a P19, P21 a P27: pendências de dado
+## P01 a P08, P15 a P19, P21 a P28: pendências de dado
 
 Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em testes publicados, catálogo e anúncios (AGENTS.md, fontes em marketplaces). Cada valor achado entra em `dados/fatos.json` com unidade SI, faixa, método, fonte {documento, local} e confiança. Depois: `ref/gerar_casos.py`, testes, e registre o efeito na sensibilidade e na `docs/margens.md` se a margem mudar. **Pronto quando** o fato novo está com fonte, os testes passam e o experimento afetado foi reexecutado com o resultado anotado (antes e depois). **Se não achar**, escreva em 3 linhas o que foi procurado e onde, e deixe a pendência aberta; não invente.
 
@@ -112,6 +113,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P21** Páginas do catálogo carburado que valem para a versão injetada; vídeos de retífica. Baixa prioridade.
 - **P22** Freio traseiro (surgiu na P10.1): a posição do eixo do pedal discorda 6 cm em altura entre a figura do Anexo C e a foto BR retroprojetada (`freio.t.pedal_z`); a pinça, o mestre e o reservatório só têm a figura de CAD como fonte. Procure foto do lado direito com a pinça visível (anúncio, P15) e os códigos da versão com ABS: as 2 mangueiras, a roda fônica e o sensor traseiros não estão no catálogo local (é da carburada sem ABS). A espessura da pastilha nova também diverge entre manuais (9,0; 7,3; 6,0 mm).
 - **P24** Lubrificação (surgiu na P10.3): a tela (`oleo.tela_*`), o rotor e a engrenagem da bomba (`oleo.bomba_*`) são suposições sem cota; a posição do filtro e o lado do interruptor no cabeçote também. O filtro (Ø41 × 69 mm) vem do HF155, que anúncios dão para a Dominar 200 e a Pulsar 200 NS: falta confirmar a equivalência com o JG571014 numa fonte da Bajaj ou do fabricante. A pressão de abertura da válvula de alívio não é publicada. Procure anúncio da tela JG571024 e da bomba JU571000 com medidas (P15).
+- **P28** Motor (surgiu na P11.1): achar a massa do pistão (com pino e anéis) e da biela da NS200 (anúncio com balança ou catálogo; os manuais só dão os diâmetros do pé, 17 mm, e da cabeça, 33 mm) para trocar as suposições `motor.massa_pistao` (0,15 a 0,26 kg) e `motor.massa_biela` (0,16 a 0,30 kg); e tirar a pressão de pico (`motor.pressao_pico`, 45 a 80 bar, suposta) de um diagrama p × V no modelo do ciclo da E014, o que também ajuda a P11.3.
 - **P27** Arrefecimento (surgiu na P11.2): achar um dado de dissipação do radiador da NS200 ou de um equivalente (kW por diferença de temperatura e vazão de ar, ou a vazão da ventoinha), em anúncio ou ficha de reposição, e conferir a página do Heywood (cap. 12) do fato `arrefecimento.calor_por_potencia_plena`. Hoje a troca suposta da ventoinha (`arrefecimento.ua_ventoinha`, 35 a 100 W/K) decide a E017 parada e a P11.2 em velocidade, e as puxa para lados opostos: um radiador mais forte esfriaria demais a moto parada; um mais fraco a faria ferver na estrada, o que motos de rua não fazem.
 - **P26** Injeção (surgiu na P10.5): o furo do corpo de borboleta (`injecao.borboleta_diametro`, suposto igual aos 33 mm do carburador), a flange da bomba e as posições da bomba e da caixa do filtro são suposições; os manuais da FI não dão cota e a busca por anúncio (20/12/2026) só achou o código da bomba, JL171856, de vendedor (FridayParts), sem medidas. Faltam o código e a vazão estática do injetor (com ela, a página converteria os ~14 mm³ por ciclo da E019 em tempo de abertura e conferiria contra os 1,5 a 10 ms do manual), os códigos da FI do corpo de borboleta, do TPS, do TMAP, da ECU e da caixa do filtro, e a confirmação de dois pontos: a bomba entra pelo fundo do tanque? há filtro na linha (o manual de 2014 cita, a nota de 2023 mede a pressão direto na bomba)? A pressão (2,5–2,9 bar em 2014; "3,5 bar" e "2,5 kg/cm²" na nota de 2023) e a vazão (180 ou 110 ml em 10 s) discordam entre os documentos.
 - **P25** Elétrica (surgiu na P10.4): o catálogo local é da carburada (estator JL351038, 0,8 Ω); a FI tem 0,4 a 0,6 Ω e outro código (anúncio dá JG351005, DT351006 e DT351008; regulador DT402004): confirmar numa fonte da Bajaj. Faltam cotas de peça original do rotor (`eletrica.rotor_diametro`), do regulador (`eletrica.regulador_lado`) e do motor de partida; o estator de Ø100 mm vem de peça de reposição. O anúncio da bateria repete 10,5 cm no comprimento e na altura (o padrão de 8 a 9 Ah é 150 × 87 × 105 mm): achar outra fonte. A posição sob o banco (`eletrica.bateria_x`, `_z`) foi lida a olho na figura do chicote. Por fim, o diagrama de carga da FI desenha o estator em triângulo e a E012 o trata em estrela (`Rph` = metade da resistência entre fases): conferir se a calibração muda (é modelo, não geometria).
@@ -130,6 +132,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 
 Cada uma é uma seção nova no experimento existente. Siga a validação por dado publicado: procure primeiro um dado que a resposta preveja; sem ele, rotule "só verificação".
 - **P11.1** E004/E014: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio)
+  - **Feito (2026-12-20), só verificação.** Seção "Outras perguntas" da E004 (a cinemática biela–manivela já estava nela). Modelo `inercia_pistao`/`inerciaPistao` em `trem` (Python e TypeScript, casos novos). No corte: velocidade média de 17,2 m/s, acima dos 8 a 15 m/s de motores de série (Heywood, cap. 2) e abaixo de competição; máxima de 27,8 m/s; aceleração no PMS de 37 km/s² (~3800 g); força de inércia de 10,2 kN (8,0 a 12,7), ~42 % da força dos gases no pico. Massas e pressão de pico são suposições (P28).
 - **P11.2** E017: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? (esforço médio; radiador × velocidade do ar é suposição nova)
   - **Feito (2026-12-20), só verificação.** A E017 ganhou "Outras perguntas": radiador × vento de marcha, ancorado no fato da ventoinha, e calor ao líquido = 0,8 × potência no eixo (4 fatos novos com faixa). Base a 30 °C: em plena carga em 6ª o vento segura até 100 km/h, falha de 100 a 132 km/h e só volta acima da máxima em plano; com a potência máxima não segura em nenhuma velocidade alcançável; em plano, até 124 km/h. Faixa RSS de 75 a 162 °C a 100 km/h: decide o radiador suposto (P27). O fato `arrefecimento.calor_por_potencia_plena` cita o Heywood (cap. 12) sem a página conferida. Modelo em `ref/modelos/arrefecimento.py` e `lab/src/modelos/arrefecimento.ts`, página em `lab/src/ui/leva2.ts`.
 - **P11.3** E019: qual a velocidade mais econômica, por marcha? (esforço alto: pede consumo específico variando com carga e rotação, do modelo do ciclo da E014; validação fraca. Veja P16.)

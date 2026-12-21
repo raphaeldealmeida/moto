@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 165 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 166 (20/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -498,6 +498,7 @@ Em 20/12/2026 o laboratório tem os dezenove experimentos, sete páginas de peç
 
 | Data | Commit | Entrega |
 | --- | --- | --- |
+| 20/12/2026 | 446e253 | P11.1: pistão e biela no corte de giro, nova seção da E004 (só verificação, regra escrita antes): velocidade média do pistão de 17,2 m/s, acima do típico de série (8 a 15 m/s, Heywood); força de inércia de 10,2 kN (8,0 a 12,7), ~42 % da dos gases; massas e pressão de pico supostas (P28) |
 | 20/12/2026 | 0402e39 | P13: olhais do monoshock procurados por script na casca de terceiros: ela não modela os olhais; 3 fatos foto-calibrados (ponta de baixo a 0,19 m do pivô, 9 cm acima da linha, eixo a 61°) pendem para os ~20 cm. Só verificação; a decisão fica na P05 |
 | 20/12/2026 | 8f5e2e4 | P11.2: a E017 responde se o vento sozinho segura o líquido abaixo de 98 °C em plena carga sem a ventoinha (só verificação, regra escrita antes em a9ba404): em 6ª segura até 100 km/h, falha de 100 a 132 km/h; com a potência máxima, em nenhuma velocidade alcançável; em plano, até 124 km/h. A incerteza é toda do radiador suposto (P27) |
 | 20/12/2026 | fe0c64c | P07: luz de óleo da E018 pela lógica do painel dos manuais (interruptor em ~0,9 a 1,1 bar, ícone só acima de 3500 rpm com o líquido entre 50 e 60 °C); o alerta no quente em marcha lenta deixou de acender. Validação fraca (regra escrita antes): 131 kPa a 60 °C e 3500 rpm, faixa RSS de 90,6 a 163,8 kPa contra 0,9 bar, passa por pouco |
@@ -574,7 +575,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 As pendências estão em ordem de efeito: as primeiras são os fatos que a sensibilidade apontou como os que mais mudam os resultados. Os itens marcados já foram feitos.
 
-Cada pendência tem um código (P01 a P27). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
+Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a ler e o critério de pronto de cada uma estão em `docs/pendencias.md` do repositório, e as regras para qualquer agente estão em `AGENTS.md`. Para executar uma, aponte o código ao agente: “faça a P10.1” (no Claude Code, `/pendencia P10.1`).
 
 - [ ] P01 · E006 e E007: achar dados medidos do pneu de rua da NS200 (o estudo usado é de pneus esportivos); hoje o atrito de pico no seco e a razão travada/pico são os fatos que mais mudam as duas.
 - [ ] P02 · E002: relação da alavanca da manete, diâmetros do cilindro mestre e dos pistões da pinça, atrito típico da pastilha.
@@ -587,7 +588,7 @@ Cada pendência tem um código (P01 a P27). O escopo executável, os arquivos a 
 - [ ] P09 · F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). Detalhes na seção Fases e ordem.
 - [x] P10 · 3D explodido nos sistemas que ainda não tinham peças em 3D, em L1, com explosão: freio traseiro (P10.1), arrefecimento (P10.2), lubrificação (P10.3), elétrica (P10.4) e injeção (P10.5), feitos em 20/12/2026. O que ficou sem fonte em cada um está na P22 a P26.
 - [ ] P11 · F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
-  - P11.1 · E004/E014, motor: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
+  - [x] P11.1 · E004/E014, motor: feito em 20/12/2026 (só verificação), seção nova da E004: no corte, velocidade média do pistão de 17,2 m/s (acima dos 8 a 15 m/s de série, Heywood) e força de inércia de 10,2 kN (8,0 a 12,7), ~42 % da dos gases; massas e pressão de pico supostas (P28). Pergunta original: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)
   - [x] P11.2 · E017, arrefecimento: a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha? Feito em 20/12/2026 (só verificação): em 6ª segura até 100 km/h e falha de 100 a 132 km/h; com a potência máxima, em nenhuma velocidade alcançável; a faixa (75 a 162 °C a 100 km/h) é decidida pelo radiador suposto (P27).
   - P11.3 · E019, consumo: qual a velocidade mais econômica, por marcha? (esforço alto: pede o consumo específico variando com carga e rotação, tirado do modelo do ciclo da E014; validação fraca)
   - Páginas N1 de freio traseiro, lubrificação e alimentação: já estão na leva M1 aprovada.
@@ -613,6 +614,7 @@ Cada pendência tem um código (P01 a P27). O escopo executável, os arquivos a 
 - [ ] P25 · Elétrica: o catálogo local é da carburada (estator de 0,8 Ω); faltam os códigos da FI (estator, regulador, fusível de 30 A, chicote) e cotas de peça original do rotor, do regulador e do motor de partida; o comprimento da bateria (105 ou 150 mm) e as posições sob o banco são incertos. A E012 trata o estator como ligado em estrela, e o diagrama de carga da nota de treinamento da FI desenha um triângulo: conferir se muda a calibração.
 - [ ] P26 · Injeção: o furo da borboleta (suposto igual aos 33 mm do carburador), a flange da bomba e as posições da bomba e da caixa do filtro são suposições; só a bomba tem código (JL171856, de anúncio, sem medidas). Faltam o código e a vazão do injetor (para converter a gasolina por ciclo em tempo de abertura), os códigos da FI das outras peças e confirmar se a bomba entra pelo fundo do tanque e se há filtro na linha. Pressão e vazão da bomba discordam entre o manual de 2014 e a nota de 2023.
 - [ ] P27 · Arrefecimento: achar a dissipação do radiador (anúncio ou ficha de reposição, kW por diferença de temperatura e vazão de ar, ou a vazão da ventoinha). Hoje a troca suposta da ventoinha decide a E017 parada e a P11.2 em velocidade e as puxa para lados opostos. Conferir também a página do Heywood usada no calor ao líquido.
+- [ ] P28 · Motor: massas do pistão e da biela (anúncio com balança ou catálogo) e a pressão de pico por um diagrama p × V no modelo do ciclo; hoje as três são suposições na P11.1.
 
 ## Fontes
 
