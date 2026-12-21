@@ -34,7 +34,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P17 | Amortecimento da direção (E011) | dado | aberta |
 | P18 | Rigidez e curso do garfo invertido (E009) | dado | aberta (procurada em 21/12/2026; sem constante nem curso do USD) |
 | P19 | Cáster e trail do garfo invertido (E008, E009) | dado | aberta |
-| P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | aberta |
+| P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | parcial (21/12/2026): 2ª foto do lado direito; lado esquerdo sem foto boa |
 | P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
 | P22 | Freio traseiro: conferir o arranjo tirado da figura do Anexo C e achar os códigos da versão ABS | dado | aberta |
 | P23 | Arrefecimento: cotas do radiador e da ventoinha, posição do reservatório e códigos da versão FI | dado | aberta |
@@ -205,6 +205,8 @@ Meça os olhais do amortecedor na casca de terceiros (o amortecedor aparece inte
 ## P20 F5: lado esquerdo e peças que faltam
 
 A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) não resolveu: pneu traseiro sob o para-lama e corrente sob o protetor. Falta foto melhor para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS). Procure foto em anúncio (P15). **Pronto quando** as peças novas passam pela reprojeção com erro anotado em `lab/src/pecas/reprojecao.ts`.
+
+**Andamento (21/12/2026, parcial).** **Lado esquerdo: sem solução com as fotos que existem.** Achei duas fotos do lado esquerdo no manual da BR (`manuais/manual-dominar-ns200.pdf`, p. 1 e 2, com piloto): as duas são vistas em 3/4, com guinada grande (a elipse do pneu dianteiro dá razão 0,937 e o traseiro sai muito mais fechado), o piloto cobre a corrente, o pinhão e o câmbio, e a câmera de perspectiva fraca não vale (profundidades diferentes). Coroa, pinhão e câmbio seguem sem foto que os julgue; precisaria de uma câmera com perspectiva e de uma foto lateral limpa do lado esquerdo (anúncio, P15). **Lado direito: segunda foto independente.** A página 5 do manual da Índia (BS6, garfo invertido, quase de perfil) entrou como `om-india-lado-direito` em `dados/fotos.json`, com a regra escrita antes em `docs/margens.md`: âncoras 0,3 a 0,7 %; **garfo passa (0,7 %)**, ao contrário da foto BR; pinça, tampa da embreagem e **anel dentado do ABS** (peça nova) ficam em "a foto não resolve". Nenhum fato mudou. A página F5 · Foto tem agora um seletor de foto; testes novos em `lab/test/reprojecao.test.ts`. **Falta:** foto limpa do lado esquerdo e perspectiva na câmera (coroa, pinhão, câmbio, ABS traseiro); resolver a tampa da embreagem (~2 cm) e a pinça com um ponto melhor que o olho.
 
 ---
 

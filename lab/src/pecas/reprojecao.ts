@@ -125,6 +125,7 @@ export function modelo(s: Subst = {}): Modelo {
       'pinca.centro': r.centroPinca,
       'balanca.pivo': comY(t.pivo, -0.12),            // face direita da chapa do quadro
       'embreagem.tampa': comY(t.eixoEntrada, -0.13),  // face da tampa da embreagem, lado direito
+      'fonica.centro': (geo.get('abs.fonica_d')!.formas[0] as { centro: V3 }).centro, // centro do anel dentado do ABS dianteiro
       // mola do monoshock, no plano do meio: ponto calibrado na própria foto (fatos monoshock.x_foto e z_foto)
       'monoshock.foto': [t.eixoTraseiro[0] + valor('monoshock.x_foto', s), 0, t.eixoTraseiro[2] + valor('monoshock.z_foto', s)],
     },

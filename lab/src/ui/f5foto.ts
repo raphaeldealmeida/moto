@@ -19,12 +19,18 @@ const PERGUNTAS = [
 const nomePeca = (id: string) => { try { return pecaGrafo(id).nome.replace(/\s*\([^)]*\)\s*$/, ''); } catch { return id; } };
 const path = (pts: P2[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join('') + 'Z';
 
-export function montarF5Foto(el: HTMLElement) {
-  const foto = fotos[0];
+export function montarF5Foto(el: HTMLElement, idx = 0) {
+  const foto = fotos[idx] ?? fotos[0];
   el.append(h('h2', {}, 'F5 · O modelo sobre a foto da moto'));
+  if (fotos.length > 1) {
+    const sel = h('select', { 'aria-label': 'Foto usada na reprojeção' }) as HTMLSelectElement;
+    fotos.forEach((f, i) => { const o = h('option', { value: String(i) }, `${f.variante}: ${f.id}`) as HTMLOptionElement; o.selected = f === foto; sel.append(o); });
+    sel.addEventListener('change', () => { el.replaceChildren(); montarF5Foto(el, Number(sel.value)); });
+    const pf = h('p', {}, 'Foto: '); pf.append(sel); el.append(pf);
+  }
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de olhar, responda no caderno</strong> (<code>experimentos/F5-reprojecao.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
-    + '<p class="nota">A foto é a do manual do proprietário BR. Os contornos dos pneus e do disco foram tirados por programa, e os outros pontos foram marcados à mão. '
+    + '<p class="nota">A foto é a do manual do proprietário (' + foto.variante + '). Os contornos dos pneus e do disco foram tirados por programa, e os outros pontos foram marcados à mão. '
     + 'Uma câmera de perspectiva fraca é ajustada <strong>só nas âncoras</strong>: os dois pneus e o disco, que têm medida oficial. Com ela, cada peça do modelo é projetada na foto. '
     + 'O erro é a distância entre a marca e a peça, em metros, dividida pelo tamanho da peça. A margem é 2 %.</p>';
   el.append(av);

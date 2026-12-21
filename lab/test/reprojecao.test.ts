@@ -155,3 +155,32 @@ describe('rodada 1, com a regra escrita antes (registro)', () => {
     expect(r.pecas.find((p) => p.peca === 'quadro.balanca')!.erro).toBeGreaterThan(0.06);
   }, 60000);
 });
+
+describe('rodada 2: foto independente (manual da Índia, BS6), mesma regra de docs/margens.md', () => {
+  const f2 = fotos.find((f) => f.id === 'om-india-lado-direito')!;
+  const r2 = avaliarFoto(f2);
+  const de2 = (id: string) => r2.pecas.find((p) => p.peca === id)!;
+
+  it('as marcas apontam para peças com geometria e ficam dentro da foto', () => {
+    const mod = modelo();
+    for (const m of f2.marcas) {
+      expect(mod.geo.has(m.peca)).toBe(true);
+      if (m.tipo === 'ponto') expect(mod.pontos[m.modelo!]).toBeDefined();
+      for (const [u, v] of m.pontos) { expect(u).toBeGreaterThanOrEqual(0); expect(u).toBeLessThanOrEqual(f2.largura); expect(v).toBeGreaterThanOrEqual(0); expect(v).toBeLessThanOrEqual(f2.altura); }
+    }
+  });
+
+  it('as âncoras fecham dentro da margem de 2 % e a foto é de lado (escala ~450 px/m, guinada pequena)', () => {
+    for (const id of ['roda.t', 'roda.d', 'freio.d.disco']) { expect(de2(id).veredito).toBe('âncora'); expect(de2(id).erroRel).toBeLessThan(0.02); }
+    const [s, psi] = r2.global.c;
+    expect(s).toBeGreaterThan(430); expect(s).toBeLessThan(480);
+    expect(Math.abs(psi / graus)).toBeLessThan(15);
+  });
+
+  it('vereditos da rodada 2 (registrados em docs/pendencias.md, P20)', () => {
+    expect(de2('garfo.tubos').veredito).toBe('passa');
+    expect(de2('freio.d.pinca').veredito).toBe('a foto não resolve');
+    expect(de2('embreagem.cesta').veredito).toBe('a foto não resolve');
+    expect(de2('abs.fonica_d').veredito).toBe('a foto não resolve');
+  });
+});
