@@ -47,6 +47,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
 const PECAS = new Set(['CAT', 'MOTO', 'MAN', 'F5', 'F5-TREM', 'F5-FREIOT', 'F5-ARREF', 'F5-OLEO', 'F5-ELET', 'F5-INJ', 'F5-FOTO']);
 const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálogo</strong><span>Fichas das peças: código, 3D, fotos e onde comprar</span></a>'
   + '<a href="#MAN/trem_forca" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Trem de força: valores, quando, como e sintomas</span></a>'
+  + '<a href="#MAN/suspensao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Suspensão e quadro: garfo, direção, balança e amortecedor</span></a>'
   + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
