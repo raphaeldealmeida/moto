@@ -91,6 +91,14 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **Regra:** passa se o publicado cair na faixa RSS.
   - **Por que é fraca:** o teste não diz a velocidade nem o método, e o consumo específico é de livro. Um "passa" aqui vale pouco.
   - **Expectativa escrita antes:** o modelo dá algo entre 35 e 50 km/l a 80 km/h.
+- **P11.2 · E017, vento contra plena carga (escrito antes de rodar, 20/12/2026; só verificação):**
+  - **Pergunta:** a partir de que velocidade o vento sozinho, sem a ventoinha, segura o líquido abaixo de 98 °C (quando ela liga) em plena carga, com 30 °C de ar.
+  - **Previsão:** as faixas de velocidade em que o equilíbrio sem ventoinha fica abaixo de 98 °C, em três casos: plena carga em 6ª (subida que segura a velocidade), potência máxima em qualquer marcha (pior caso) e estrada plana em velocidade constante (só comparação, carga parcial).
+  - **Suposições novas:** a fração do vento da moto que chega ao núcleo, a velocidade do ar da ventoinha pelo núcleo (que ancora o radiador no fato da ventoinha da E017), o expoente da convecção nas aletas com a velocidade e a razão calor ao líquido ÷ potência no eixo a plena carga (literatura). Tudo vira fato com faixa.
+  - **Por que só verificação:** os manuais só trazem limiares (ventoinha 98/92 °C, alerta 115 °C, termostato) e nenhum teste publicado mede a temperatura do líquido ou a ventoinha em velocidade. Não há número que a resposta preveja.
+  - **Conferências (sim ou não):** com a moto parada o modelo devolve o radiador sem vento da E017; na velocidade de ar da ventoinha, a troca do núcleo é a do fato da ventoinha; a troca cresce com a velocidade, mais devagar que a vazão de ar; Python e TypeScript a 1e-6.
+  - **Sensibilidade:** faixa RSS (mesma regra das outras saídas) da temperatura de equilíbrio em plena carga em 6ª a 100 km/h, e a velocidade de corte nas pontas das faixas.
+  - **Expectativa escrita antes:** pela conta de cabeça (radiador de ~0,05 m² ancorado nos 60 W/K da ventoinha; ~12 kW ao líquido em 6ª a 100 km/h contra ~9 kW que o núcleo tira), a base **não segura em nenhuma velocidade em plena carga**, e em estrada plana segura até perto de 100 km/h. Se sair assim, é um conflito com a prática (motos de rua não fervem na estrada com a ventoinha desligada) e aponta o radiador suposto como fraco demais; o conflito é relatado, não usado como validação.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
 
