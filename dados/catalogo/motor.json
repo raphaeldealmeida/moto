@@ -219,11 +219,30 @@
    "sistema": "sis.motor",
    "funcao": "Segura os rolamentos do virabrequim e dos dois eixos do câmbio; guarda o óleo (1,4 L).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 1 (kit)"
+     }
+    },
+    {
+     "codigo": "36DT0080",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 1 (BS IV)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 11,
-    "item": null,
-    "quantidade": null
+    "prancha": 12,
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -232,6 +251,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    },
     {
      "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
      "tipo": "catalogo",
@@ -247,8 +277,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 11"
-   ]
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "p13.1",
@@ -3292,6 +3323,2349 @@
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
+  },
+  {
+   "id": "p01.1",
+   "nome": "Tampa do cabeçote",
+   "sistema": "sis.motor",
+   "funcao": "Fecha o topo do cabeçote sobre o comando e os balancins.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 1, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 1,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p01-tampa-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 1 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f6f22f0057cda48e6cdb424826ba9efb29d0755fc9eab42f6cee3db5a24d6ecd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p01.2",
+   "nome": "Junta da tampa do cabeçote (borracha)",
+   "sistema": "sis.motor",
+   "funcao": "Veda a tampa do cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 1, item 2 (borracha)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 1,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p01-tampa-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 1 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f6f22f0057cda48e6cdb424826ba9efb29d0755fc9eab42f6cee3db5a24d6ecd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p01.3",
+   "nome": "Arruela da tampa do cabeçote",
+   "sistema": "sis.motor",
+   "funcao": "Arruela dos parafusos da tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG511021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 1, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 1,
+    "item": "3",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p01-tampa-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 1 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f6f22f0057cda48e6cdb424826ba9efb29d0755fc9eab42f6cee3db5a24d6ecd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p01.4",
+   "nome": "Parafuso especial da tampa do cabeçote",
+   "sistema": "sis.motor",
+   "funcao": "Prende a tampa do cabeçote (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG511022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 1, item 4 (especial)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 1,
+    "item": "4",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p01-tampa-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 1 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f6f22f0057cda48e6cdb424826ba9efb29d0755fc9eab42f6cee3db5a24d6ecd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p01.5",
+   "nome": "Parafuso flangeado (tampa do cabeçote)",
+   "sistema": "sis.motor",
+   "funcao": "Fixação extra da tampa (versão BS IV).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00129",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 1, item 5 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 1,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p01-tampa-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 1 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "f6f22f0057cda48e6cdb424826ba9efb29d0755fc9eab42f6cee3db5a24d6ecd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.1",
+   "nome": "Motor (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Motor completo montado.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL501003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 1 (não ilustrado)"
+     }
+    },
+    {
+     "codigo": "JL501014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 1 (para a Argentina)"
+     }
+    },
+    {
+     "codigo": "JL501063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 1 (BS IV Nepal/Bangladesh)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.2",
+   "nome": "Kit da carcaça direita (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Metade direita da carcaça do motor, com mancais e canais de óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 2 (kit)"
+     }
+    },
+    {
+     "codigo": "36DT0079",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 2 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A; a carcaça é fundida complexa (no máximo uma caixa com selo A, o resto é modelagem à mão do dono)",
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p11.3",
+   "nome": "Rolamento de esferas 28 × 68 × 18",
+   "sistema": "sis.motor",
+   "funcao": "Mancal principal do virabrequim, lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39193120",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 3 (28 × 68 × 18)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.4",
+   "nome": "Retentor do rolamento do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Trava o rolamento do balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541046",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 4"
+     }
+    },
+    {
+     "codigo": "JY541047",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 4 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.5",
+   "nome": "Parafuso flangeado M6 × 16",
+   "sistema": "sis.motor",
+   "funcao": "Fixação na carcaça direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00077",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 5 (M6 × 16)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.6",
+   "nome": "Anel de vedação de eixo especial",
+   "sistema": "sis.motor",
+   "funcao": "Veda eixos na carcaça direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JI0039",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 6 (como impresso (segundo caractere parece I; pode ser L); anel de vedação de eixo, óleo)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "conferir o código: a prancha imprime \"36 JI00 39\" (o segundo caractere parece I, mas os outros kits são 36JL…)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p11.7",
+   "nome": "Anel elástico interno",
+   "sistema": "sis.motor",
+   "funcao": "Trava de rolamento.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LEB00001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 7 (interno)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.8",
+   "nome": "Rolamento de esferas 6202",
+   "sistema": "sis.motor",
+   "funcao": "Rolamento do eixo na carcaça direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39260220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 8 (6202/HN3)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.9",
+   "nome": "Parafuso pré-revestido",
+   "sistema": "sis.motor",
+   "funcao": "Fixação da placa do rolamento.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AA101437",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.10",
+   "nome": "Placa de trava do rolamento do tambor",
+   "sistema": "sis.motor",
+   "funcao": "Trava o rolamento do tambor seletor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541059",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.11",
+   "nome": "Rolamento de esferas 61905",
+   "sistema": "sis.motor",
+   "funcao": "Mancal do eixo da carcaça direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39260120",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 11 (61905, 25 × 42 × 9)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.12",
+   "nome": "Parafuso de cabeça panela",
+   "sistema": "sis.motor",
+   "funcao": "Fixação da placa do respiro (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBB00006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "12",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.13",
+   "nome": "Placa do respiro",
+   "sistema": "sis.motor",
+   "funcao": "Placa do respiro do cárter.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU541005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.14",
+   "nome": "Rolamento de esferas (carcaça direita)",
+   "sistema": "sis.motor",
+   "funcao": "Mancal do tambor seletor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59200028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.15",
+   "nome": "Parafuso do trinco do tambor",
+   "sistema": "sis.motor",
+   "funcao": "Prende o trinco do tambor seletor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG561204",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.16",
+   "nome": "Arruela do trinco do tambor",
+   "sistema": "sis.motor",
+   "funcao": "Calço do parafuso do trinco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG561205",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.17",
+   "nome": "Trinco do tambor (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Trava o tambor seletor em cada marcha.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG561009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p11.18",
+   "nome": "Arruela",
+   "sistema": "sis.motor",
+   "funcao": "Calço do trinco do tambor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39200511",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.19",
+   "nome": "Mola do trinco do tambor",
+   "sistema": "sis.motor",
+   "funcao": "Mola que empurra o trinco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG561226",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.20",
+   "nome": "Rolamento de agulhas 13 × 19 × 12",
+   "sistema": "sis.motor",
+   "funcao": "Mancal do eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39256220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 20 (13 × 19 × 12)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.21",
+   "nome": "Parafuso de cabeça panela cruzada M6",
+   "sistema": "sis.motor",
+   "funcao": "Fixação na carcaça direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39074601",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 21 (M6)"
+     }
+    },
+    {
+     "codigo": "LBB00007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 21 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.22",
+   "nome": "Retentor do rolamento do eixo primário",
+   "sistema": "sis.motor",
+   "funcao": "Trava o rolamento do eixo primário.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541045",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.23",
+   "nome": "Parafuso do seletor de marcha",
+   "sistema": "sis.motor",
+   "funcao": "Prende o seletor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DP101191",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "23",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.28",
+   "nome": "Anel elástico interno",
+   "sistema": "sis.motor",
+   "funcao": "Trava.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39059417",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 28 (interno)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "28",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.29",
+   "nome": "Retentor de lábio duplo da água",
+   "sistema": "sis.motor",
+   "funcao": "Veda o eixo da bomba d'água contra o óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 29 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "29",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.2",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação na carcaça esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.3",
+   "nome": "Parafuso de cabeça panela pré-revestido",
+   "sistema": "sis.motor",
+   "funcao": "Fixação na carcaça esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101381",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.4",
+   "nome": "Suporte superior do chicote",
+   "sistema": "sis.motor",
+   "funcao": "Suporte do chicote do motor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 4"
+     }
+    },
+    {
+     "codigo": "JU541018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 4 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.5",
+   "nome": "Suporte inferior do chicote",
+   "sistema": "sis.motor",
+   "funcao": "Suporte do chicote do motor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541044",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.6",
+   "nome": "Parafuso M5 × 16",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39177304",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 6 (M5 × 16)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.7",
+   "nome": "Interruptor do indicador de ponto morto",
+   "sistema": "sis.motor",
+   "funcao": "Acende a luz verde N do painel quando o câmbio está em neutro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351800",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p12.8",
+   "nome": "Retentor do eixo da alavanca de câmbio",
+   "sistema": "sis.motor",
+   "funcao": "Veda o eixo da alavanca.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39104319",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 8 (alavanca de câmbio)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.9",
+   "nome": "Anel elástico interno (eixo de saída)",
+   "sistema": "sis.motor",
+   "funcao": "Trava o rolamento do eixo de saída.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KEBA3715",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 9 (interno, eixo de saída)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.10",
+   "nome": "Retentor do eixo de saída",
+   "sistema": "sis.motor",
+   "funcao": "Veda o eixo de saída do câmbio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG101456",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 10 (eixo de saída)"
+     }
+    },
+    {
+     "codigo": "JY541058",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 10 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.11",
+   "nome": "Rolamento de esferas (eixo de saída)",
+   "sistema": "sis.motor",
+   "funcao": "Mancal do eixo de saída.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59200006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 11 (eixo de saída)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.12",
+   "nome": "Rolamento de agulhas (tambor)",
+   "sistema": "sis.motor",
+   "funcao": "Mancal do tambor seletor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 12 (tambor)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.13",
+   "nome": "Rolamento de agulhas",
+   "sistema": "sis.motor",
+   "funcao": "Mancal na carcaça esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39256220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 13"
+     }
+    },
+    {
+     "codigo": "BF561020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 13 (bucha lisa; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.16",
+   "nome": "Junta da carcaça",
+   "sistema": "sis.motor",
+   "funcao": "Veda a junção das duas metades da carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541041",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.17",
+   "nome": "Kit de juntas do motor",
+   "sistema": "sis.motor",
+   "funcao": "Conjunto de juntas para a retífica.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 17 (kit, não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.18",
+   "nome": "Protetor da corrente (chain guard)",
+   "sistema": "sis.motor",
+   "funcao": "Protege a corrente do comando na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541058",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.19",
+   "nome": "Parafuso de cabeça panela",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBBG0612",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 19 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "19",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.21",
+   "nome": "Parafuso flangeado M6 × 40",
+   "sistema": "sis.motor",
+   "funcao": "Une as duas metades da carcaça (10 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEQ0640",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "21",
+    "quantidade": 10
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.22",
+   "nome": "Parafuso flangeado pré-revestido",
+   "sistema": "sis.motor",
+   "funcao": "Fixação na carcaça esquerda (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00081",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 22 (pré-revestido)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "22",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.23",
+   "nome": "Pino guia oco",
+   "sistema": "sis.motor",
+   "funcao": "Centra as metades da carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39218106",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 23 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "23",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

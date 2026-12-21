@@ -1,0 +1,203 @@
+{
+ "sistema": "sis.lubrificacao",
+ "nome": "Lubrificação: óleo, filtro, tela e bomba",
+ "pecas": [
+  "oleo.filtro",
+  "oleo.tela",
+  "oleo.tampa_tela",
+  "oleo.bomba",
+  "oleo.interruptor",
+  "oleo.bico_pistao",
+  "oleo.tampa_filtro",
+  "p11.17"
+ ],
+ "valores": [
+  {
+   "nome": "Óleo do motor, quantidade na troca",
+   "valor": 0.0012,
+   "faixa": [
+    0.0012,
+    0.0014
+   ],
+   "unidade": "m³",
+   "texto": "1.200 ml na troca de óleo e filtro; 1.400 ml com o motor desmontado",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications / Recommended Quantity: \"Refill at servicing: 1200 ml; During engine overhaul: 1400 ml\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pressão do óleo medida (60 a 100 kPa a baixa temperatura)",
+   "fato": "oleo.pressao_50c",
+   "texto": "60–100 kPa nas condições do manual de serviço da carburada"
+  },
+  {
+   "nome": "Pressão que apaga a luz do painel",
+   "fato": "oleo.pressao_alerta",
+   "texto": "o ícone pisca se a pressão estiver baixa com o líquido a 50–60 °C e acima de 3.500 rpm"
+  },
+  {
+   "nome": "Filtro de óleo, diâmetro",
+   "fato": "oleo.filtro_diametro",
+   "texto": "Ø41 mm (filtro equivalente HF155, dado por anúncio; equivalência com JG571014 não confirmada pela Bajaj)"
+  },
+  {
+   "nome": "Filtro de óleo, comprimento",
+   "fato": "oleo.filtro_comprimento",
+   "texto": "69 mm"
+  },
+  {
+   "nome": "Tampa da tela do óleo / dreno, torque",
+   "valor": 8.8,
+   "faixa": [
+    7.8,
+    9.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,8–1,0 kgf·m (8–10 N·m); chave de 18 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Oil Strainer Cap (18 mm A/F)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos da tampa do filtro de óleo, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Cap Oil Filter Cover Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos da bomba de óleo, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Oil Pump Mounting Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Óleo do motor: trocar",
+   "intervalo": 5000000,
+   "texto": "na 1ª revisão e depois a cada 5.000 km; completar a cada 2.500 km (o texto do manual BR chega a 10.000 km com o óleo da Bajaj, mas a tabela de manutenção pede 5.000 km)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 2; Training Notes, Recommended Oil, Replacement Frequency"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Filtro de óleo (papel): trocar",
+   "intervalo": 5000000,
+   "texto": "na 1ª revisão e depois a cada 5.000 km (a cada troca de óleo)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 3"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Tela do óleo (filtro de malha): limpar",
+   "intervalo": 10000000,
+   "texto": "limpar a cada troca de óleo; no manual BR a tabela marca a 1ª, 3ª, 5ª e 7ª revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 4"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Visor do nível de óleo: limpar",
+   "intervalo": 10000000,
+   "texto": "a cada 10.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 2 (limpar visor a cada 10.000 km)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Luz de pressão de óleo: conferir depois da partida",
+   "intervalo": 5000000,
+   "texto": "deve apagar logo após a partida; acima de 4.000 rpm nenhum ícone",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 24"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Trocar o óleo, o filtro e limpar a tela",
+   "passos": [
+    "Escolher o óleo: o manual BR manda 10W50 sintético (BGO 10W50, API SN JASO MA2) ou 20W50; o catálogo e as Training Notes citam 20W50 API SL JASO MA. Os documentos divergem: conferir a especificação na tampa do bocal ou com a concessionária.",
+    "Aquecer o motor um pouco, com a moto na vertical e em piso plano; esvaziar o cárter pelo bujão (tampa da tela, chave de 18 mm). Não reusar o óleo velho; descartar em local autorizado.",
+    "Soltar a tampa do filtro (2 parafusos M8 pelo lado direito, acima do escapamento), tirar o filtro de papel e trocar por um novo com o anel O novo.",
+    "Lavar a tela do óleo (malha) com solvente e secar; recolocar com o anel O e a tampa, apertando com 8–10 N·m.",
+    "Apertar a tampa do filtro com 10–12 N·m.",
+    "Encher com 1.200 ml do óleo recomendado, esperar alguns minutos e conferir o nível no visor entre as marcas superior e inferior; completar se faltar.",
+    "Ligar, ver se a luz de pressão apaga e conferir vazamentos."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOPs, Engine Oil Level Checking e Oil Filter Replacement SOP; quantidade em Recommended Quantity; torques em Tightening Torque - Engine; sequência resumida pelo projeto; especificação do óleo em manuais/NS200-manual-consolidado.md, Parte I, tabela de lubrificantes e item 2 da tabela de manutenção do manual BR"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Luz de pressão de óleo pisca com o motor quente em rotação média",
+   "causas": [
+    "nível de óleo baixo",
+    "óleo muito fino ou velho (a pressão cai com a temperatura)",
+    "tela entupida ou bomba gasta",
+    "interruptor de pressão com defeito"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo F, diagnóstico \"Luz de óleo piscando\" (pressão abaixo de 1 bar com o líquido a 55–65 °C e acima de 3.500 rpm); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Óleo escuro e com cheiro de gasolina ou com aspecto de leite",
+   "causas": [
+    "gasolina diluindo o óleo (percurso curto)",
+    "água do arrefecimento entrando (retentor de lábio duplo da bomba d'água)"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 11, item 29 (retentor de lábio duplo da água) e item 24 (filtro); causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E018",
+   "texto": "O modelo da pressão do óleo (E018) é só verificação: dá 11 kPa com o óleo a 110 °C, fora da janela do painel, e 131 kPa a 60 °C e 3.500 rpm, acima dos 0,9 bar do ícone por pouco. A pressão de abertura da válvula de alívio não é publicada (P07 e P24)."
+  },
+  {
+   "experimento": "E014",
+   "texto": "O bico de óleo do pistão (prancha 12, item 20) e o óleo da carcaça fazem parte da refrigeração do pistão que o ciclo da E014 supõe."
+  }
+ ]
+}

@@ -8,6 +8,7 @@ describe('manutenção (N1)', () => {
     expect(Object.keys(manutencoes)).toContain('eletrica');
     expect(Object.keys(manutencoes)).toContain('arrefecimento');
     expect(Object.keys(manutencoes)).toContain('motor');
+    expect(Object.keys(manutencoes)).toContain('lubrificacao');
     expect(problemasDaManutencao()).toEqual([]);
   });
   it('acusa número sem fonte e unidade fora do SI', () => {

@@ -14,22 +14,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 12, item 14 (Mesh Oil Filter Assy., 200 NS)"
-     }
-    },
-    {
-     "codigo": "LJA00004",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 12, item 14a (anel O da tela, não ilustrado)"
+      "local": "prancha 12, item 14"
      }
     }
    ],
    "catalogo": {
     "prancha": 12,
-    "item": 14,
+    "item": "14",
     "quantidade": 1
    },
    "principal": true,
@@ -72,13 +63,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 12, item 15 (Strainer Cap with 'O' Ring)"
+      "local": "prancha 12, item 15 (com anel O)"
      }
     }
    ],
    "catalogo": {
     "prancha": 12,
-    "item": 15,
+    "item": "15",
     "quantidade": 1
    },
    "modelo3d": {
@@ -104,7 +95,8 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "principal": false
   },
   {
    "id": "oleo.bomba",
@@ -119,13 +111,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 14, item 1 (Oil Pump Assy Comp: corpo, rotores, válvula e engrenagem)"
+      "local": "prancha 14, item 1 (conjunto completo)"
      }
     }
    ],
    "catalogo": {
     "prancha": 14,
-    "item": 1,
+    "item": "1",
     "quantidade": 1
    },
    "principal": true,
@@ -273,22 +265,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 11, item 24 (Oil Filter, 200 NS e 200 AS)"
-     }
-    },
-    {
-     "codigo": "JG571016",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 11, item 25 (anel O)"
+      "local": "prancha 11, item 24"
      }
     }
    ],
    "catalogo": {
     "prancha": 11,
-    "item": 24,
+    "item": "24",
     "quantidade": 1
    },
    "principal": true,
@@ -337,27 +320,27 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "JL571001",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 11, item 26 (Cap Oil Filter, BS IV)"
-     }
-    },
-    {
      "codigo": "JE541218",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 11, item 26 (Cap Oil Filter MAGD3, Ref. Cir. IB-82)"
+      "local": "prancha 11, item 26 (MAGD3; Ref. Cir. IB-82)"
+     }
+    },
+    {
+     "codigo": "JL571001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 26 (BS IV)"
      }
     }
    ],
    "catalogo": {
     "prancha": 11,
-    "item": 26,
+    "item": "26",
     "quantidade": 1
    },
    "modelo3d": {
@@ -383,7 +366,8 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "principal": false
   },
   {
    "id": "oleo.galeria_succao",
@@ -573,13 +557,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 12, item 20 (Oil Nozzle)"
+      "local": "prancha 12, item 20 (não ilustrado)"
      }
     }
    ],
    "catalogo": {
     "prancha": 12,
-    "item": 20,
+    "item": "20",
     "quantidade": 1
    },
    "modelo3d": {
@@ -605,7 +589,8 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "principal": false
   },
   {
    "id": "oleo.interruptor",
@@ -655,6 +640,291 @@
     "pressão em que o contato fecha (P07)",
     "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
    ]
+  },
+  {
+   "id": "p11.25",
+   "nome": "Anel O do filtro de óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Veda o filtro na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG571016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "25",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p11.27",
+   "nome": "Parafuso da tampa do filtro",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Prende a tampa do filtro (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADP0516",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 27 (sextavado flangeado)"
+     }
+    },
+    {
+     "codigo": "KAEQ0616",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 11, item 27 (flange pequeno; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 11,
+    "item": "27",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p11-carcaca-direita-filtro-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 11 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p12.14a",
+   "nome": "Anel O da tela do óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Veda a tela na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LJA00004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 12, item 14a (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 12,
+    "item": "14a",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p12-carcaca-esquerda-tela-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 12 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "494794e57f9ddf287529539d5bc42350ce54c80cd66399a1b5bb4d06da0a2929"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p14.2",
+   "nome": "Anel elástico da bomba de óleo",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Trava a engrenagem da bomba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KEAA1010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p14.3",
+   "nome": "Pino guia oco",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Centra a bomba na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39099906",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p14.4",
+   "nome": "Parafuso flangeado M6 × 30 (bomba)",
+   "sistema": "sis.lubrificacao",
+   "funcao": "Prende a bomba de óleo (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 14, item 4 (M6 × 1 × 30L, pré-revestido)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 14,
+    "item": "4",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p14-bomba-oleo.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 14 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }
