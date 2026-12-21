@@ -27,6 +27,17 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | Boodmo | 403 e "manutenção" | tentar outro dia |
 | Scribd, SlideShare | exigem login | catálogos Pulsar NS200 FI e AS200 só em resumo |
 
+## Fóruns e comunidades (21/12/2026)
+
+| Site | Acesso | O que se achou |
+|---|---|---|
+| Reddit | a ferramenta de navegador recusa o site; a busca da web também o exclui | não consultado |
+| Team-BHP (team-bhp.com) | abre no Chrome do dono (passa a verificação do Cloudflare sozinha em ~5 s) | página de especificações (alesagem 72, curso 49, taxa 11:1, disco 300 e 230 mm, 158 kg, folga 168 mm), sem rake nem trail. Uma revisão de dono diz 90 mm de curso traseiro (um relato, contra 120 mm dos manuais). Notícia do modelo 2026: garfo invertido de **37 mm** no lugar dos 33 mm, pneu traseiro radial 130/70-17, corpo de borboleta eletrônico, 25,15 cv |
+| xBhp (xbhp.com) | abre | fio "Pulsar 200 NS Owners Review" com ~1.700 páginas (p. 18 fala de troca da suspensão traseira); relato de que a biela da 200 tem 16 mm de espessura contra 14 mm da 150. Nada de cota útil nas partes lidas |
+| DuckDuckGo (html.duckduckgo.com) | abre no Chrome do dono, sem CAPTCHA | serve para busca `site:` em fóruns; o link do resultado vem embrulhado (a ferramenta bloqueia a leitura do href; use o texto do endereço) |
+
+Aviso para o modelo: o Team-BHP aponta que a NS200 2026 da Índia tem garfo de 37 mm. O fato `garfo.diametro_tubo` (33 mm) vem de documento da versão USD 2023; confira em qual geração está a moto vendida no Brasil antes de usar cota do garfo de 2026.
+
 ## Fabricantes, lojas de reposição e fichas técnicas
 
 | Site | O que traz |
