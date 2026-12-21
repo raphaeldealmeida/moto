@@ -36,7 +36,7 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | xBhp (xbhp.com) | abre | fio "Pulsar 200 NS Owners Review" com ~1.700 páginas (p. 18 fala de troca da suspensão traseira); relato de que a biela da 200 tem 16 mm de espessura contra 14 mm da 150. Nada de cota útil nas partes lidas |
 | DuckDuckGo (html.duckduckgo.com) | abre no Chrome do dono, sem CAPTCHA | serve para busca `site:` em fóruns; o link do resultado vem embrulhado (a ferramenta bloqueia a leitura do href; use o texto do endereço) |
 
-Aviso para o modelo: o Team-BHP aponta que a NS200 2026 da Índia tem garfo de 37 mm. O fato `garfo.diametro_tubo` (33 mm) vem de documento da versão USD 2023; confira em qual geração está a moto vendida no Brasil antes de usar cota do garfo de 2026.
+Decisão do dono (21/12/2026): a moto do Brasil tem garfo de **33 mm**. A NS200 de 37 mm foi lançada na Índia em dezembro de 2026 (painel TFT, corpo de borboleta eletrônico) e ainda não chegou ao Brasil; dado dela não entra nos fatos do garfo.
 
 ## Fabricantes, lojas de reposição e fichas técnicas
 
