@@ -5090,6 +5090,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 19: SWITCH IGNITION"
      }
+    },
+    {
+     "codigo": "JL401403",
+     "variante": "Pulsar NS200 FI (anúncio Mercado Libre Colombia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolibre.com.co/switch-pulsar-ns-150-ns-200-fi-original-bajaj-original/up/MCOU3675965472",
+      "local": "anúncio do Mercado Libre Colombia: \"Switch (chave de ignição) Pulsar NS 150 / NS 200 / FI original Bajaj\", código JL401403 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -5114,13 +5123,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401403-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_993881-MLA100581870224_122025-O-switch-pulsar-ns-150-ns-200-fi-original-bajaj-original.webp",
+     "documento": "https://www.mercadolibre.com.co/switch-pulsar-ns-150-ns-200-fi-original-bajaj-original/up/MCOU3675965472",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Mercado Libre Colombia",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d789cb2fb158a8c1cfd939b94c41e7dd3690390a00613a1a4e90a5e326bca700"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.co/switch-pulsar-ns-150-ns-200-fi-original-bajaj-original/up/MCOU3675965472",
+     "loja": "Mercado Libre Colombia",
+     "pais": "CO",
+     "titulo": "Switch (chave de ignição) Pulsar NS 150 / NS 200 / FI original Bajaj (JL401403)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "38",

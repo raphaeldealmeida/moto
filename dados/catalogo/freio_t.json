@@ -774,6 +774,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 12: MINOR KIT CALIPER ASSLY REAR"
      }
+    },
+    {
+     "codigo": "YJL04005",
+     "variante": "Pulsar NS200 (anúncio Mercado Libre México)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolibre.com.mx/kit-de-reparacion-mayor-de-caliper-trasero-pulsar-ns200rs200-dominar400250-original-bajaj/up/MLMU4394452132",
+      "local": "anúncio do Mercado Libre México: \"Kit de reparación mayor de caliper trasero Pulsar NS200/RS200/Dominar 400/250 original Bajaj\", código YJL04005 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -799,13 +808,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/YJL04005-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_841226-MLA114928530749_072026-O-kit-de-reparacion-mayor-de-caliper-trasero-pulsar-ns200rs200-dominar400250-original-bajaj.webp",
+     "documento": "https://www.mercadolibre.com.mx/kit-de-reparacion-mayor-de-caliper-trasero-pulsar-ns200rs200-dominar400250-original-bajaj/up/MLMU4394452132",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Mercado Libre México",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b5fc03bc5138e4f5edf99fbbcc6427b7da311dbbe4b60033d9a188217e5882a0"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.mx/kit-de-reparacion-mayor-de-caliper-trasero-pulsar-ns200rs200-dominar400250-original-bajaj/up/MLMU4394452132",
+     "loja": "Mercado Libre México",
+     "pais": "MX",
+     "titulo": "Kit de reparación mayor de caliper trasero Pulsar NS200/RS200/Dominar 400/250 original Bajaj (YJL04005)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "diâmetro do pistão sem cota publicada (P08)",
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+    "diâmetro do pistão sem cota publicada (P08)"
    ],
    "catalogoUg2": {
     "prancha": "35",

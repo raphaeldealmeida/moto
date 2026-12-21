@@ -105,6 +105,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 6 (Crankshaft) do catálogo UG2, item 15: KIT BIELA"
      }
+    },
+    {
+     "codigo": "JF531007",
+     "variante": "Pulsar NS200 FI / UG (anúncio Mercado Libre México)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.mercadolibre.com.mx/biela-bajaj-original-pulsar-ns-200-as-200-rs200-jf531007/up/MLMU3742163187",
+      "local": "anúncio do Mercado Libre México: \"Biela Bajaj original Pulsar NS 200/AS 200/RS200\", código JF531007 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -129,13 +138,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF531007-mlmx-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_948070-MLM105480984819_012026-O-biela-bajaj-original-pulsar-ns-200-as-200-rs200-jf531007.webp",
+     "documento": "https://www.mercadolibre.com.mx/biela-bajaj-original-pulsar-ns-200-as-200-rs200-jf531007/up/MLMU3742163187",
+     "local": "foto principal do anúncio (peça real)",
+     "loja": "Mercado Libre México",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "7633dc641e3b1f522ba22fe13483e4e796a7eb4ba6f945c926e0750eac77531c"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.mx/biela-bajaj-original-pulsar-ns-200-as-200-rs200-jf531007/up/MLMU3742163187",
+     "loja": "Mercado Libre México",
+     "pais": "MX",
+     "titulo": "Biela Bajaj original Pulsar NS 200/AS 200/RS200 (JF531007)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "6",
