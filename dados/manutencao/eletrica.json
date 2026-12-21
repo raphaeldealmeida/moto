@@ -1,0 +1,233 @@
+{
+ "sistema": "sis.eletrica",
+ "nome": "Elétrica: bateria, carga, partida e ignição",
+ "pecas": [
+  "eletrica.bateria",
+  "eletrica.caixa_bateria",
+  "eletrica.regulador",
+  "eletrica.estator",
+  "eletrica.rotor",
+  "eletrica.motor_partida",
+  "eletrica.rele_partida",
+  "eletrica.chicote",
+  "p24.3",
+  "p24.7",
+  "p24.1"
+ ],
+ "valores": [
+  {
+   "nome": "Tensão regulada da carga",
+   "fato": "eletrica.tensao_regulada",
+   "texto": "14,4 ± 0,2 V"
+  },
+  {
+   "nome": "Resistência da bobina de carga (estator)",
+   "fato": "eletrica.resistencia_estator",
+   "texto": "0,4–0,6 Ω (medir entre fases, com o conector solto)"
+  },
+  {
+   "nome": "Corrente de carga a 4.000 rpm",
+   "fato": "eletrica.corrente_4000",
+   "texto": "17,2 ± 0,5 A (valor do manual de serviço)"
+  },
+  {
+   "nome": "Capacidade da bateria",
+   "fato": "eletrica.bateria_carga",
+   "texto": "12 V 8 Ah VRLA (28.800 C)"
+  },
+  {
+   "nome": "Tensão de repouso da bateria boa",
+   "valor": 12.8,
+   "faixa": [
+    12.8,
+    12.8
+   ],
+   "unidade": "V",
+   "texto": "12,8 V com testador de bateria, nas verificações de pré-entrega",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Pre-Delivery Inspection (PDI), Battery: \"Terminal voltage 12.8 V DC for VRLA Battery using battery tester\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Tensão de carga da bateria no carregador",
+   "valor": 14.5,
+   "faixa": [
+    14.3,
+    14.7
+   ],
+   "unidade": "V",
+   "texto": "14,5 + 0,2 V; corrente de carga 4,0 A (carregador com opção de 2 A ou 4 A)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical, VRLA Battery Initial Filling, Battery Technical Specification (p. 121 impressa)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Folga da vela",
+   "valor": 0.00085,
+   "faixa": [
+    0.0008,
+    0.0009
+   ],
+   "unidade": "m",
+   "texto": "0,8–0,9 mm; vela RG6HC (3 velas, sistema Triple Spark)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications, Engine: \"Spark plug gap 0.8 ~ 0.9 mm\"; vela na prancha 24, item 1 do catálogo de peças"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Fusíveis de lâmina",
+   "valor": 20,
+   "faixa": [
+    10,
+    20
+   ],
+   "unidade": "A",
+   "texto": "20 A (2), 15 A (2) e 10 A (2, versão BS IV); o catálogo não diz qual protege qual circuito",
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 56A, itens 17, 18 e 18A"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada)"
+  },
+  {
+   "nome": "Rotor do magneto, porca, torque",
+   "valor": 59,
+   "faixa": [
+    58,
+    60
+   ],
+   "unidade": "N·m",
+   "texto": "5,9–6,1 kgf·m (58–60 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Magneto Rotor Mounting Nut 5.9 - 6.1\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Bateria: verificar terminais, saúde com testador e passar vaselina nos terminais",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões (1ª, a 500–750 km, e depois a cada 5.000 km)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 18 (Battery, connection & health by load tester)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Conexões elétricas, chicote e conduítes: verificar e apertar",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 17 (wiring harness connections, routing, tie bands & clamps)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Velas: limpar e ajustar a folga; trocar",
+   "intervalo": 10000000,
+   "texto": "limpar e ajustar aos 10.000 e 20.000 km; trocar aos 30.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 8 (velas)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Luz de pressão de óleo e luzes do painel: conferir após a partida",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 24 (luz de pressão de óleo após a partida)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Carregar a bateria VRLA (fora da moto)",
+   "passos": [
+    "Tirar a bateria da moto e limpar bem.",
+    "Ligar o carregador à rede de 230 V e à bateria: fio vermelho no positivo, preto no negativo. Se o LED vermelho de polaridade acender, a ligação está invertida.",
+    "Escolher a corrente de 2 A ou 4 A (a especificada é 4,0 A) e se a bateria é nova ou usada.",
+    "Deixar até o indicador de carga completa (LED verde) acender; a tensão de carga é 14,5 ± 0,2 V.",
+    "Bateria nova: encher só com o eletrólito que acompanha (frasco com 6 selos nos 6 furos, 30 minutos, sem perfurar os selos à mão), fechar com a tira de plugues e carregar; nunca acrescentar eletrólito."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical, VRLA Battery Initial Filling e VRLA Battery Charger & its Charging SOP (p. 121–123 impressas)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "titulo": "Conferir a carga do alternador",
+   "passos": [
+    "Bateria carregada (12,8 V em repouso). Ligar o motor e levar a 4.000 rpm.",
+    "Medir a tensão nos terminais da bateria: tem de estar em 14,4 ± 0,2 V (regulador).",
+    "Sem tensão regulada ou com corrente baixa: medir a resistência entre as fases do estator (0,4–0,6 Ω) para separar estator de regulador."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure (14,4 ± 0,2 V; 17,2 ± 0,5 A a 4.000 rpm; bobina de carga 0,4–0,6 Ω: os mesmos fatos da página); a sequência de medição foi resumida pelo projeto"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (valores); sequência: projeto"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Luz de bateria baixa no painel ou partida fraca",
+   "causas": [
+    "bateria no fim da vida (tensão de repouso abaixo de 12,8 V mesmo carregada)",
+    "carga insuficiente: estator ou regulador defeituoso",
+    "terminais soltos ou oxidados (por isso a vaselina)"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 18; indicador de bateria baixa na descrição do painel"
+   }
+  },
+  {
+   "sintoma": "Motor de partida gira devagar ou só faz clique",
+   "causas": [
+    "bateria com pouca carga",
+    "relé de partida com contato queimado",
+    "cabo do relé ao motor ou cabo de terra com mau contato"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 56/56A: relé de partida (item 16), cabo do relé ao motor (item 5) e cabo de terra (item 6); causas de diagnóstico geral, não citadas no catálogo"
+   }
+  },
+  {
+   "sintoma": "Moto falha em marcha lenta ou não pega com a bateria boa",
+   "causas": [
+    "vela com folga fora de 0,8–0,9 mm ou gasta",
+    "capa da vela ou bobina de ignição com defeito"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 8 (velas); causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E012",
+   "texto": "O modelo do alternador e da bateria diz em que rotação a carga passa a cobrir o consumo. A faixa dessa rotação cruza 1.500 rpm por 23 rpm, então a validação é inconclusiva (só verificação); o ponto sensível é a resistência do estator e a ligação dele em estrela ou triângulo (P25)."
+  },
+  {
+   "experimento": "E019",
+   "texto": "A bomba de combustível e o injetor puxam corrente da bateria; o consumo base (suposto) entra no saldo da E012."
+  }
+ ]
+}
