@@ -26,7 +26,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P11.2 | Pergunta E017: vento sem ventoinha | modelo | feito (2026-12-20) |
 | P11.3 | Pergunta E019: velocidade mais econômica por marcha | modelo | aberta |
 | P12 | F8.1 em diante: lotes de catálogo por sistema | 3D | aberta |
-| P13 | Medir os olhais do monoshock na casca | 3D | aberta |
+| P13 | Medir os olhais do monoshock na casca | 3D | feito (2026-12-20) |
 | P14 | Borracha da coroa v9 | 3D | aberta |
 | P15 | Marketplaces: cotas de peças isoladas | dado | aberta |
 | P16 | Consumo: teste com velocidade declarada (E019) | dado | aberta |
@@ -97,6 +97,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P03** E005: massa do piloto do teste, curva de torque, tempo de troca, inércia do motor (em 1ª ≈ 63 kg). Não há curva de dinamômetro publicada da NS200 atual.
 - **P04** E010: altura do pinhão (`trans.angulo_balanca`). A faixa vai de −23,5 a +9,7 mm e decide se a traseira sobe ou abaixa na largada. Anúncio de pinhão com a tampa ajuda (P15).
 - **P05** Monoshock: com o olhal de baixo a ~12 cm do pivô, o amortecedor só percorreria 26 mm e a mola teria ~460 N/mm. Falta o curso do amortecedor ou foto da balança sem carenagem. O curso traseiro de 120 mm está em 3 fontes Bajaj.
+  - Pista da P13 (2026-12-20, só verificação): a casca não modela os olhais, mas a ponta de baixo do amortecedor fica a 0,19 m do pivô (0,16 a 0,22) e 9 cm acima da linha pivô–eixo, com o eixo a 61° e o topo para a frente (`monoshock.*_casca`, foto-calibrada, confiança baixa). Com isso: relação ≈ 0,38 (0,30 a 0,45), curso de ≈ 45 mm (36 a 54) e mola de ≈ 155 N/mm (107 a 245), perto do comum; com 0,12 m eram 26 mm e ~460 N/mm. A altura de 9 cm passa da faixa de `monoshock.altura_balanca` (0 a 6 cm). Decidir aqui se a E010 e a E011 passam a usar esses valores (e refazer o sinal da progressividade); falta foto ou anúncio da balança ou do amortecedor com os olhais e escala (P15).
 - **P06** (decisão, bloqueada por P04) E010 × E015: a folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (~7,8°), não nos 3,4° estimados. Apresente a decisão ao dono com os dois cenários; não decida sozinho.
 - **P07** E018: pressão em que o interruptor de óleo fecha. Com o limite suposto de 30 kPa o modelo acende o alerta no quente, o que não ocorre numa moto saudável. Pista (achada na P10.3): o diagnóstico do Service Station Manual (Anexo F do `manuais/NS200-manual-consolidado.md`, "Luz de óleo piscando") diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm; confira no PDF e veja se muda a regra do alerta da E018.
   - **Feito (2026-12-20).** Conferido no PDF (Service Station Manual, p. 215 impressa) e achado o mesmo no manual da FI de 2014 (PDF p. 140): interruptor em 0,9–1,1 bar; o ícone pisca abaixo de 0,9 bar só acima de 3500 rpm com o líquido entre 50 e 60 °C. `oleo.pressao_alerta` passou de 30 kPa suposto a 90 kPa de documento, com 3 fatos novos da janela (`oleo.alerta_*`); a E018 (Python e TypeScript) acende o alerta só dentro da janela. Antes: alerta no quente em marcha lenta; depois: o interruptor indica pressão baixa, mas o painel não pisca. Validação fraca (regra escrita antes): 131 kPa a 60 °C e 3500 rpm, faixa RSS de 90,6 a 163,8 kPa, passa por 0,6 kPa. Páginas E018, F5-OLEO e Sensibilidade atualizadas.
@@ -143,6 +144,8 @@ Cada uma é uma seção nova no experimento existente. Siga a validação por da
 ## P13 Olhais do monoshock na casca
 
 Meça os olhais do amortecedor na casca de terceiros (o amortecedor aparece inteiro, com a mola vermelha) e confira a fidelidade da casca contra a foto do manual BR antes. Resolve o conflito do olhal de baixo (12 cm pelo catálogo contra ~20 cm por plausibilidade) e alimenta P05. **Pronto quando** a cota sai com a incerteza da escala da casca (entre-eixos +1,6 %, raio traseiro +3,8 %) e entra como fato "foto-calibrada".
+
+**Feito (2026-12-20).** A casca não modela os olhais (topo da mola no vazio, ponta de baixo num bloco liso) nem a balança junto do pivô: não há cota de olhal nem olho a olho. Ficaram 3 fatos foto-calibrados de confiança baixa: eixo a 61° com o topo para a frente, ponta de baixo a 0,19 m do pivô (0,16 a 0,22) e 9 cm acima da linha pivô–eixo. Erro da casca contra a foto BR: mola a 5 mm, pivô a 19–21 mm. O conflito pende para ~0,2 m (só verificação; decisão na P05). Script em `ref/casca/olhais_monoshock.py`, laudo em `docs/lotes/laudo-p13.md`.
 
 ## P14 Borracha da coroa v9
 
