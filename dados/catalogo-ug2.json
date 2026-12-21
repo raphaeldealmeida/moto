@@ -1,0 +1,7107 @@
+{
+ "titulo": "Pulsar NS-200 UG2 FI ABS: catálogo de peças (Bajaj), 27 de março de 2026",
+ "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+ "origem": "https://upmotos.com/wp-content/uploads/2026/09/Manual-PULSAR-NS200-2026-2027-UG2-FI-ABS-DOBLE-CANAL-BARRA-INVERTIDA.pdf",
+ "nota": "Catálogo do NS200 UG2 com injeção, ABS de dois canais e garfo invertido (a geração da Dominar NS200 BR). Extraído do texto do PDF por ref/catalogo/ug2.py; 55 pranchas e 967 itens (itens sem código de 8 caracteres não entram). A numeração das pranchas é a dele, diferente da do catálogo local.",
+ "pranchas": [
+  {
+   "numero": "1",
+   "titulo": "Cover Cylinder Head",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JG511022",
+     "descricao": "BOLT SPECIAL",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG511021",
+     "descricao": "WASHER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL511041",
+     "descricao": "COVER CYLINDER HEAD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL511042",
+     "descricao": "GASKET HEAD COVER",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "2",
+   "titulo": "Cylinder Head",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JG541068",
+     "descricao": "BOLT FLANGED STEP M10X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "LDA00008",
+     "descricao": "WASHER PLAIN",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL511009",
+     "descricao": "M6 STUD BOLT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DT511097",
+     "descricao": "HEAD CYLINDER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DK101225",
+     "descricao": "SWITCH PRESSURE OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DK101340",
+     "descricao": "O RING (OIL COOLER PIPE)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG351400",
+     "descricao": "SENSOR TEMPERATURE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JG511046",
+     "descricao": "BOLT STUD M8X1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KAEQ0620",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL20XDACRO",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL511029",
+     "descricao": "COVER THERMOSTAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JP601213",
+     "descricao": "UNIT THERMOSTAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "39260801",
+     "descricao": "SCREW - GRUB :- M5 X 0.8 X 7",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL511112",
+     "descricao": "SLEEVE SPARK PLUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KJAC1824",
+     "descricao": "O RING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "39128321",
+     "descricao": "RING - O",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL511022",
+     "descricao": "GASKET HEAD CYLINDER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "LBC00002",
+     "descricao": "SCREW CSK CROSS M6X1",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JL581039",
+     "descricao": "PIPE INTAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JG581407",
+     "descricao": "RING O",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "3",
+   "titulo": "Valve",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "39201719",
+     "descricao": "SEAL - OIL",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL511010",
+     "descricao": "VALVE INTAKE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL511011",
+     "descricao": "VALVE EXHAUST",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DT511261",
+     "descricao": "ROCKER ARM ASSEMBLY INTAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DT511262",
+     "descricao": "ROCKER ARM ASSEMBLY EXHAUST",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL511114",
+     "descricao": "SHAFT ROCKER ARM",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL511115",
+     "descricao": "PLATE STOPPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "LAE00042",
+     "descricao": "BOLT FLANGED-M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DG101029",
+     "descricao": "COLLET",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "36JL0011",
+     "descricao": "KIT VALVE REPAIRE-P200",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DH101295",
+     "descricao": "WASHER - WAVE (ROCKER ARM)",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "39244011",
+     "descricao": "WASHER (SPRING STEEL)",
+     "qtd": 4,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "4",
+   "titulo": "Camshaft / Tensioner",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL511271",
+     "descricao": "CAMSHAFT ASSEMBLY",
+     "qtd": 1,
+     "obs": "JL511241"
+    },
+    {
+     "item": "2",
+     "codigo": "36JL0001",
+     "descricao": "KIT CHAIN GUIDE-P200",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL531003",
+     "descricao": "PLATE GUIDE CHAIN SLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KEBB3515",
+     "descricao": "CIRCLIP INTERNAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JL511250",
+     "descricao": "SPACER CAMSHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL511231",
+     "descricao": "SPROCKET CAMSHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG511269",
+     "descricao": "BOLT FLANGED M8X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL511230",
+     "descricao": "SILENT CHAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JC101034",
+     "descricao": "TENSIONER ASSEMBLY (JC)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "39266921",
+     "descricao": "RING - O (ID 10.15 X 1.5)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KAEQ0620",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL20XDACRO",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "CS101128",
+     "descricao": "Gasket",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JG511270",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "DH101392",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "LPB00004",
+     "descricao": "BEARING BALL-15X35X11-C3L",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "LPB00007",
+     "descricao": "BEARING BALL ID12XOD28XT8",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "5",
+   "titulo": "Cylinder Block and Piston",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JL0007",
+     "descricao": "KIT BLOCK & PISTON-P200",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL521200",
+     "descricao": "PISTON ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JU521210",
+     "descricao": "PIN PISTON",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JU521212",
+     "descricao": "RING SNAP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "39218106",
+     "descricao": "PIN - HOLLOW DOWEL :- 14 X 20",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG521008",
+     "descricao": "GASKET BLOCK CYLINDER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "36JU0001",
+     "descricao": "KIT RING SET KTM 200",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "6",
+   "titulo": "Crankshaft",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JU0036",
+     "descricao": "KIT CRANK SHAFT ASSLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "39193120",
+     "descricao": "BEARING - BALL :- 28 X 68 X 18",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "39220307",
+     "descricao": "PIN - PARALLEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG531040",
+     "descricao": "NUT M28X1.5",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LDH00002",
+     "descricao": "WASHER CONICAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG531041",
+     "descricao": "BALANCER DRIVE GEAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "LCD00001",
+     "descricao": "NUT SPROCKET DRIVE LOCK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "39220011",
+     "descricao": "WASHER - PLAIN (PRIMARY DRIVE GEAR)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL531006",
+     "descricao": "SPROCKET CRANKSHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "36JU0136",
+     "descricao": "CLUTCH HOUSING ASSEMBLY KIT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JG531031",
+     "descricao": "SPACER CRANKSHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KFAB4050",
+     "descricao": "KEY WOODRUFF",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF531014",
+     "descricao": "BOLT CONROD",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JU531021",
+     "descricao": "BUSH BIG END",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JF531007",
+     "descricao": "KIT BIELA",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "7",
+   "titulo": "Transmission",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JG551027",
+     "descricao": "SHAFT INPUT T/M COMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "39215811",
+     "descricao": "WASHER - PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JG551213",
+     "descricao": "GEAR 6TH DRIVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG551013",
+     "descricao": "BUSH 6TH DRIVE / BUSH 2ND DRIVEN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JP551012",
+     "descricao": "WASHER -ID 16XOD 26XTHK 1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "BF551037",
+     "descricao": "RING SNAP OUTPUT",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG551214",
+     "descricao": "GEAR THIRD-FOURTH DRIVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JG551220",
+     "descricao": "GEAR FIFTH DRIVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JG551227",
+     "descricao": "GEAR 2ND DRIVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG551022",
+     "descricao": "WASHER PLAIN 2ND GEAR I/P SHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JU551003",
+     "descricao": "SHAFT OUTPUT-PLUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DH101235",
+     "descricao": "CIRCLIP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DH101336",
+     "descricao": "WASHER - SPECIAL :- 20.2 X 27 X 1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JU551201",
+     "descricao": "GEAR DRIVEN SECOND",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JP551225",
+     "descricao": "GEAR FIFTH DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JP551224",
+     "descricao": "GEAR THIRD DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JP551011",
+     "descricao": "COLLAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JG551215",
+     "descricao": "GEAR 4TH DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JP551226",
+     "descricao": "GEAR SIXTH DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JG551225",
+     "descricao": "GEAR 1ST DRIVEN (G2)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JG551000",
+     "descricao": "BUSH IST DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "39215911",
+     "descricao": "WASHER - PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "JG551031",
+     "descricao": "COLLAR SPROCKET",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "DK101352",
+     "descricao": "O-RING SPROCKET COLLAR(17.5*1.5)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "36JL0184",
+     "descricao": "KIT CHAIN SPROCKET EUIV",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "JG551019",
+     "descricao": "PLATE DRIVE SPROCKET",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "LAE00017",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "8",
+   "titulo": "Change Drum / Shift Fork",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JG561011",
+     "descricao": "DRUM COMPLETE GEAR SHIFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "EC561023",
+     "descricao": "SPRING GEAR SWITCH INDICATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "39260607",
+     "descricao": "PIN - PARALLEL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG561010",
+     "descricao": "SPACER-GUIDE GEAR SHIFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG561222",
+     "descricao": "GUIDE GEAR SHIFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DH101389",
+     "descricao": "PRECOATED PAN SCREW M6 X 20 - 39119704",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG561012",
+     "descricao": "FORK GEAR SHIFT INPUT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JP561003",
+     "descricao": "FORK GEAR SHIFT OUTPUT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JG561016",
+     "descricao": "SHAFT GEAR SHIFT FORK_G2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG561225",
+     "descricao": "SHAFT GEAR SHIFT FORK OUTPUT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JG561215",
+     "descricao": "COMPRESSION SPRING",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JG561008",
+     "descricao": "GEAR INDICATOR PIN",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "9",
+   "titulo": "Gear Change Mechanism",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL561222",
+     "descricao": "LEVER ASSEMBLY CHANGE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL561414",
+     "descricao": "ARM ASSEMBLY CHANGE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "52JL2033",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KCAC0605",
+     "descricao": "NUT HEX THICK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LCA00026",
+     "descricao": "NUT HEX M6X1 LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DH101509",
+     "descricao": "DAMPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "52JL2034",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL561409",
+     "descricao": "BOLT GEAR CHANGE LEVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "01100905",
+     "descricao": "RING - O",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL561410",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DT561206",
+     "descricao": "LEVER GEAR SHIFT ASSLY COMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JG561215",
+     "descricao": "COMPRESSION SPRING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JG561217",
+     "descricao": "BUSH-TORSION SPRING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JG561232",
+     "descricao": "SPRING TORSION.",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JG561216",
+     "descricao": "WASHER 14X30X1.5",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JG113078",
+     "descricao": "COVER DUST TIE ROD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "DT561419",
+     "descricao": "JOINT BALL LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "DT561420",
+     "descricao": "JOINT BALL RH",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "10",
+   "titulo": "Engine Assembly / Crankcase RH",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL501129",
+     "descricao": "ENGINE ASSEMBLY",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "2",
+     "codigo": "52JL1822",
+     "descricao": "CRANKCASE RH ASSLY (JL541025)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "39193120",
+     "descricao": "BEARING - BALL :- 28 X 68 X 18",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JY541047",
+     "descricao": "STOPPER I/P SHAFT BEARING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LAD00077",
+     "descricao": "BOLT FLANGE-M6X1XL16XBLKXPRECOAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG601007",
+     "descricao": "SEAL OIL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "52JL1890",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "39260220",
+     "descricao": "BEARING - BALL 6202/HN3",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "AA101437",
+     "descricao": "SCREW :- PRE-COATED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG541059",
+     "descricao": "PLATE STOPPER BEARING DRUM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "39260120",
+     "descricao": "BEARING - BALL :- 61905 (25 X 42 X 9)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "LBB00006",
+     "descricao": "SCREW PAN CROSS-M5X0.8XL 10XBRT",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JU541005",
+     "descricao": "PLATE BREATHER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "59200028",
+     "descricao": "BALANCER RH BEARING 6204N (20*47*14)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JG561204",
+     "descricao": "BOLT STOPPER DRUM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JG561205",
+     "descricao": "WASHER DRUM STOPPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JG561009",
+     "descricao": "STOPPER DRUM COMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "LDB00050",
+     "descricao": "WASHER PLAIN-ID 6XOD 14XTHK 1.2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JG561226",
+     "descricao": "SPRING STOPPER DRUM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "39256220",
+     "descricao": "BEARING - NEEDLE ROLLER :- 13 X 19 X 12",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "LBB00007",
+     "descricao": "SCREW PAN CROSS M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JG541045",
+     "descricao": "PLATE STOPPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "DP101191",
+     "descricao": "BOLT (M8 X 1.25 X LENGTH = 15.5)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "JG571014",
+     "descricao": "OIL FILTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "JG571016",
+     "descricao": "RING O",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "JL571001",
+     "descricao": "CAP OIL FILTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "56JL1X4X",
+     "descricao": "CAP OIL FILTER JL571001 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "LAE00055",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL16XDACRO",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "JL601010",
+     "descricao": "WATER SEAL_DOUBLE LIP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "BF561020",
+     "descricao": "BEARING PLAIN",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "11",
+   "titulo": "Crankcase LH",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36DT0085",
+     "descricao": "KIT CRANKCASE LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "AA101437",
+     "descricao": "SCREW :- PRE-COATED",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "LBB00007",
+     "descricao": "SCREW PAN CROSS M6X1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JU541018",
+     "descricao": "BRACKET HARNESS UPPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG541044",
+     "descricao": "BRACKET HARNESS LOWER_G2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LAD00081",
+     "descricao": "BOLT FLANGED M6X1X60L-PRECOATED",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "59210023",
+     "descricao": "RING - O",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "39104319",
+     "descricao": "SEAL - OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KEBA3715",
+     "descricao": "CIRCLIP INTERNAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JY541058",
+     "descricao": "OIL SEAL OUTPUT SHAFT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "59200006",
+     "descricao": "BEARING - BALL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JG541015",
+     "descricao": "BEARING NEEDLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "39256220",
+     "descricao": "BEARING - NEEDLE ROLLER :- 13 X 19 X 12",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JA541048",
+     "descricao": "STRAINER CAP WITH O-RING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JG541041",
+     "descricao": "GASKET CRANKCASE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "LJA00004",
+     "descricao": "STRAINER O RING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JG541058",
+     "descricao": "CHAIN GUARD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "BF561020",
+     "descricao": "BEARING PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "KAEQ0640",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL40XDACRO",
+     "qtd": 10,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JL351808",
+     "descricao": "SWICHE NEUTRA",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "12",
+   "titulo": "Balancer Idler Gear / Water Pump",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "52JL1890",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KPBF6203",
+     "descricao": "BEARING-BALL-C3 CLEARANCE-HN3",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL531203",
+     "descricao": "SLEEVE BALANCER DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG531229",
+     "descricao": "RING O",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG531215",
+     "descricao": "WASHER 2.5MM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG601005",
+     "descricao": "NUT DOMED CAP M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG531207",
+     "descricao": "GEAR BALANCER DRIVEN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DS101154",
+     "descricao": "KEY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "LDB00051",
+     "descricao": "WASHER PLAIN-ID 8.2XOD 26XTHK 3",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAC00086",
+     "descricao": "BOLT SOCKET-M8X1XL40",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "36JL0039",
+     "descricao": "KIT WATER PUMP ROTOR & SEAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL601008",
+     "descricao": "WATER PUMP COVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JG601012",
+     "descricao": "O-RING (WATER PUMP COVER)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KAEW0622",
+     "descricao": "BOLT FLANGE SMAL-M6X1XL22XBRIGHT",
+     "qtd": 5,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "39166511",
+     "descricao": "WASHER - SEAL :- 6",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "39260607",
+     "descricao": "PIN - PARALLEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "LAE00017",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "13",
+   "titulo": "Oil Pump",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JU571000",
+     "descricao": "PUMP OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "36JG0004",
+     "descricao": "SHAFT OIL PUMP ASSEMBLY KTM125 EXP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JG571018",
+     "descricao": "GEAR OIL PUMP DRIVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KEAB1010",
+     "descricao": "CIRCLIP EXTERNAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "39099906",
+     "descricao": "PIN - HOLLOW DOWEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LAE00018",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 3,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "14",
+   "titulo": "Radiator",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL601210",
+     "descricao": "COWL RADIATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DJ181065",
+     "descricao": "NUT - CLIP :- M6",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL181256",
+     "descricao": "GROMMET FOR RADIATOR COWL",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL601231",
+     "descricao": "SLEEVE COWL MOUNTING",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KADA0616",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL601000",
+     "descricao": "HOSE THERMOSTAT TO RADIATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG601234",
+     "descricao": "CLAMP DIA 23",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL601221",
+     "descricao": "CLAMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL601212",
+     "descricao": "CLAMP RADIATOR DIA 19",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL601220",
+     "descricao": "COOLANT HOSE RADIATOR TO T",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL601001",
+     "descricao": "HOSE BY PASS TO PUMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "BF601013",
+     "descricao": "CLAMP HOSE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL601228",
+     "descricao": "PIPE COOLANT \"T\" ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "LJA00005",
+     "descricao": "PIPE COOLANT \"\"T\"\" O-RING\"",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "LAE00041",
+     "descricao": "BOLT FLNG-M6X1XL14XDACROXPRECOAT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL601234",
+     "descricao": "RADIATOR CORE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JG601235",
+     "descricao": "PRESSURE CAP RADIATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JY601238",
+     "descricao": "BRACKET FAN ASSLY A",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JY601239",
+     "descricao": "BRACKET FAN ASSLY B",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JY601240",
+     "descricao": "BRACKET FAN ASSLY C",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JP601235",
+     "descricao": "FAN RADIATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JY601241",
+     "descricao": "FLANGE NUT",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "LCL00002",
+     "descricao": "NUT HEX FLANGED M6X1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "KDDB0612",
+     "descricao": "WASHER SPRING THIN",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "39270411",
+     "descricao": "WASHER (SPRING STEEL)",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "JL601216",
+     "descricao": "RUBBER DAMPER RADIATOR MOUNTING",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "JG601211",
+     "descricao": "CAP EXPANSION TANK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "JG601230",
+     "descricao": "EXPANSION TANK O RING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "JL601235",
+     "descricao": "TANK ASSEMBLY EXPANSION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "30",
+     "codigo": "JL601215",
+     "descricao": "CLAMP -EXPANSION TANK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "31",
+     "codigo": "JG171029",
+     "descricao": "SPRING BAND CLAMP 11.5 x 8.4",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "32",
+     "codigo": "KAED0616",
+     "descricao": "BOLT-FLANGE-KAE ST-D DIA-06 L-16",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "33",
+     "codigo": "JL601213",
+     "descricao": "HOSE -EXPANSION TANK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "34",
+     "codigo": "JG601213",
+     "descricao": "TUBE DRAIN - EXPANSION TANK",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "15",
+   "titulo": "Cover Clutch",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JL0227",
+     "descricao": "KIT ASSLY CL COVER SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "39199020",
+     "descricao": "BEARING - NEEDLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "LDB00020",
+     "descricao": "WASHER 12.5X24X0.8T",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG551017",
+     "descricao": "SPRING (LEVER CLUTCH)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DT541019",
+     "descricao": "SHAFT ASSEMBLY CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JU551401",
+     "descricao": "ROD PUSH_G2 (FINAL)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG541230",
+     "descricao": "CAP OIL FILLING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL541227",
+     "descricao": "WINDOW OIL GUAGE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DS101215",
+     "descricao": "CLIP - WIRE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "39104119",
+     "descricao": "SEAL - OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "39099906",
+     "descricao": "PIN - HOLLOW DOWEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL541277",
+     "descricao": "GASKET COVER CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DT541018",
+     "descricao": "BRACKET CLUTCH CABLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KAEQ0630",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL30XDACRO",
+     "qtd": 11,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "39104619",
+     "descricao": "SEAL - OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JG541231",
+     "descricao": "PLATE -POSITION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "AA101437",
+     "descricao": "SCREW :- PRE-COATED",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JL541222",
+     "descricao": "DECAL TRIPLE SPARK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JL541218",
+     "descricao": "JET OIL COVER CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JL541230",
+     "descricao": "DAMPER CLUTCH COVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JL541231",
+     "descricao": "PLATE DAMPER CLUTCH COVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "DH101388",
+     "descricao": "",
+     "qtd": 5,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "KJAA1424",
+     "descricao": "O RING",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "16",
+   "titulo": "Cover Magneto",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JL0230",
+     "descricao": "ASSLY MAG COVER SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL541245",
+     "descricao": "CAP TDC FINDER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "30101195",
+     "descricao": "RING - O",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "39099906",
+     "descricao": "PIN - HOLLOW DOWEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG541211",
+     "descricao": "GASKET COVER MAGNETO",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "KAEQ0630",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL30XDACRO",
+     "qtd": 9,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL541203",
+     "descricao": "COVER LH RR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KAEQ0645",
+     "descricao": "BOLT FLANGE SMALL-M6X1XL45XDACRO",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JF233036",
+     "descricao": "LABEL GEAR SHIFT 6 SPEED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JF233310",
+     "descricao": "DECAL COVER MAGNETO",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DT541210",
+     "descricao": "JET OIL STATOR",
+     "qtd": 1,
+     "obs": "N.I."
+    }
+   ]
+  },
+  {
+   "numero": "17",
+   "titulo": "Clutch Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL551424",
+     "descricao": "Clutch Assy Comp",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DT551412",
+     "descricao": "Collared Bush",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "36DT0055",
+     "descricao": "Kit Gear Primary Drive + Driven",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG551428",
+     "descricao": "Washer Clutch",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "YJP88014",
+     "descricao": "Plate Clutch Pressure",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "36JP0149",
+     "descricao": "Kit Friction Plate",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "YJR05012",
+     "descricao": "Clutch Plate",
+     "qtd": 5,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "YJR05019",
+     "descricao": "Clutch Lifter Plate",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "YJP88009",
+     "descricao": "Center Clutch",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "YJP88015",
+     "descricao": "SPRING, CLUTCH",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "YJP88019",
+     "descricao": "Bolt 6*22",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL551407",
+     "descricao": "Spring Belliville",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DH101648",
+     "descricao": "Nut Clutch Center Lock",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JG551423",
+     "descricao": "Clutch Lifter Bearing",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "YJR05017",
+     "descricao": "Seat Judder Spring",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "YJR05018",
+     "descricao": "Spring Judder",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "18",
+   "titulo": "Throttle Body",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL611204",
+     "descricao": "BODY THROTTLE ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG611007",
+     "descricao": "FUEL INJECTOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL611001",
+     "descricao": "CAP INJECTOR-CONNECTOR QUICK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG581424",
+     "descricao": "FIXING SCREW",
+     "qtd": 5,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG611206",
+     "descricao": "MOTOR STEPPER (IACV)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG351805",
+     "descricao": "SENSOR TMAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG581437",
+     "descricao": "FIXING SCREW",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DT351803",
+     "descricao": "SENSOR THROTTLE POSITION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DS161156",
+     "descricao": "PLUG - SEAT LOCK CABLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG611006",
+     "descricao": "CLIP INJECTOR CLIP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JG581419",
+     "descricao": "BRACKET THROTTLE CABLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JG581423",
+     "descricao": "FIXING SCREW_M4X13",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "19",
+   "titulo": "Air Cleaner Complete",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "DT581064",
+     "descricao": "ASSEMBLY AIR FILTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KBUA0630",
+     "descricao": "SCREW TRUSS",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DT581062",
+     "descricao": "FILTER ELEMENT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DT581028",
+     "descricao": "SEAL TOP COVER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DT581048",
+     "descricao": "BREATHER TUBE ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DT581049",
+     "descricao": "BREATHER TUBE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JY581028",
+     "descricao": "CLAMP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JU581006",
+     "descricao": "CLAMP CONNECTING TUBE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "GL581026",
+     "descricao": "TUBE DRAIN (H101)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG581056",
+     "descricao": "CLAMP (BREATHER TUBE)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL581046",
+     "descricao": "TUBE CONNECTING",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "20",
+   "titulo": "Silencer Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "LCG00006",
+     "descricao": "NUT HEX FLANGED M8*1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JP591106",
+     "descricao": "GASKET EXHAUST",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL591412",
+     "descricao": "PIPE ASSEMBLY A",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG591039",
+     "descricao": "GASKET MUFFLER PIPE-A",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG591038",
+     "descricao": "BAND CLIP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL591342",
+     "descricao": "ASSEMBLY MUFFLER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL591148",
+     "descricao": "BOLT HEXAGONAL FLANGE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KADA0630",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL591165",
+     "descricao": "DAMPER SILENCER MOUNTING LOWER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL591156",
+     "descricao": "SLEEVE TOP",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL591157",
+     "descricao": "SLEEVE BOTTOM",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DH101607",
+     "descricao": "SCREW - TRUSS",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL591392",
+     "descricao": "SHIELD MUFFLER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JB591098",
+     "descricao": "SENSOR OXYGEN",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "21",
+   "titulo": "Starter Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL351600",
+     "descricao": "MOTOR STARTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG621413",
+     "descricao": "GEAR ASSEMBLY STARTER COUNTER II",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JG621412",
+     "descricao": "GEAR STARTER COUNTER 1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG531041",
+     "descricao": "BALANCER DRIVE GEAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LDH00002",
+     "descricao": "WASHER CONICAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JG531040",
+     "descricao": "NUT M28X1.5",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JG621417",
+     "descricao": "ASSEMBLY GEAR STARTER CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "LDB00010",
+     "descricao": "WASHER PLAIN-ID 10.3XOD29XT3.2XBR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "LAD00055",
+     "descricao": "BOLT FLANGE-M10X1.25XL50XPRECOAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG351019",
+     "descricao": "BODY STARTER CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JY551402",
+     "descricao": "CLUTCH ONE WAY ASSLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "LDF00001",
+     "descricao": "WASHER TOOTHED-ID 6.4XOD11XT 0.7",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DH101389",
+     "descricao": "PRECOATED PAN SCREW M6 X 20 - 39119704",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JA351627",
+     "descricao": "O-RING SPIGOT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JG541043",
+     "descricao": "RETAINER GEAR STARTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "LAE00042",
+     "descricao": "BOLT FLANGED-M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "KADQ0625",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "22",
+   "titulo": "Magneto, CDI & H.T. Coil",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JU351004",
+     "descricao": "ROTOR ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL351059",
+     "descricao": "STATOR ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DK101284",
+     "descricao": "HEX SOCKET HEAD SCREW(M5X0.8X35)",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KADD0508",
+     "descricao": "BOLT FLANGED M5X0.8",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG541223",
+     "descricao": "BRACKET HARNESS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "KADD0620",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JE351256",
+     "descricao": "HT COIL 1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DK111011",
+     "descricao": "CAP SPARK PLUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DH111013",
+     "descricao": "GROMMET - SPARK PLUG",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL351218",
+     "descricao": "PLUG SPARK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL351252",
+     "descricao": "HT COIL 2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DD111012",
+     "descricao": "GROMMET FOR H. T. CABLE",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JD351207",
+     "descricao": "SPARK PLUG CAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "AN111015",
+     "descricao": "SPARK PLUG CAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "DH111016",
+     "descricao": "GROMMET - SLEEVE :- SPARK PLUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "DD111011",
+     "descricao": "GROMMET - SPARK PLUG CAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "DK111028",
+     "descricao": "SPARK PLUG RG6HCC",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "23",
+   "titulo": "Seat Assembly / Seat Lock",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL191001",
+     "descricao": "SEAT ASSEMBLY FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL191017",
+     "descricao": "SEAT DAMPER FRONT",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DK211007",
+     "descricao": "DAMPER SEAT FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG191008",
+     "descricao": "COLLAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "FD211006",
+     "descricao": "GROMMET - SEAT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DS161287",
+     "descricao": "FLANGE BOLT - M6",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL191004",
+     "descricao": "SEAT ASSEMBLY PILLION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JD191006",
+     "descricao": "DAMPER ROUND",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DT232605",
+     "descricao": "LATCH ASSEMBLY SEAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JG232606",
+     "descricao": "SEAT LOCK CABLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KADD0622",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL232604",
+     "descricao": "COVER LATCH SEAT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DK211009",
+     "descricao": "DAMPER FOR SEAT",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "24",
+   "titulo": "Engine Mountings",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "56JL0601",
+     "descricao": "ENG STAY LH WITH BLACK COLOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "56JL0701",
+     "descricao": "ENG STAY RH WITH BLACK COLOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "LAE00060",
+     "descricao": "BOLT FLANGE-M8X1.25XL23XCL8.8XBR",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LAJ00018",
+     "descricao": "BOLT STUD-M10X1.25XL 144XBRIGHT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JA113403",
+     "descricao": "FLANGED BOLT M10X110",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "KCGD1010",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL111092",
+     "descricao": "BRACKET RADIATOR LOWER LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL111093",
+     "descricao": "BRACKET RADIATOR LOWER MTG RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KAED0612",
+     "descricao": "BOLT-FLANGE-KAE ST-D DIA-06 L-12",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAA00051",
+     "descricao": "BOLT -M8X1.25XL 14XCL 8.8XBLACK",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KDDB1018",
+     "descricao": "WASHER SPRING THIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KDAA1018",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL601216",
+     "descricao": "RUBBER DAMPER RADIATOR MOUNTING",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "25",
+   "titulo": "Frame and Frame Fittings",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "52JL1045",
+     "descricao": "FRAME ASSEMBLY - K14 EURO IV CKD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL111103",
+     "descricao": "CAP TUBE END",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL111254",
+     "descricao": "BRACKET HORN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "36DK0159",
+     "descricao": "KIT ST. CONE WITH GREASE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG581014",
+     "descricao": "SILENT BLOCK(M6)",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "KADD0608",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "DK181075",
+     "descricao": "NUT STEERING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DK181076",
+     "descricao": "CUP STEERING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL113809",
+     "descricao": "GROMMET AIR FILTER RESTING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DT181323",
+     "descricao": "PLUG 2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JG113841",
+     "descricao": "TAPE ANTIABRASIVE",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "12",
+     "codigo": "KAED0616",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF113859",
+     "descricao": "BRACKET VALVE PURGE-RELAY INTERLOCK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "DS161166",
+     "descricao": "TAPE - II :- FRAME",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL113841",
+     "descricao": "CLAMP TIE CABLE",
+     "qtd": 10,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "DS211004",
+     "descricao": "DAMPER - SEAT :- I",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "DK181050",
+     "descricao": "CAGE BEARING STEERING TOP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "DK181051",
+     "descricao": "CAGE BEARING STEERING BOTTOM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "DT111106",
+     "descricao": "FRAME RUBER PAD LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "DT111107",
+     "descricao": "FRAME RUBER PAD RH",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "26",
+   "titulo": "Swing Arm / Rear Shock Absorber",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JF122134",
+     "descricao": "SHOCKABSORBER REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "LAC00019",
+     "descricao": "BOLT SOCKET M10X1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DT122029",
+     "descricao": "ARM ASSEMBLY SWING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DG171016",
+     "descricao": "SLEEVE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DG171018",
+     "descricao": "BEARING - NEEDLE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DG171019",
+     "descricao": "SEAL - OIL",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL122002",
+     "descricao": "CAP SWING ARM TUBE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL122001",
+     "descricao": "ADJUSTER CHAIN LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL122009",
+     "descricao": "ADJUSTER CHAIN RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL122003",
+     "descricao": "SLIDER CHAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "39045411",
+     "descricao": "WASHER - PLAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KBRB3513",
+     "descricao": "SCREW TAPPING PAN CROS-ST3.5XL13",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL122004",
+     "descricao": "SPACER CHAIN ADJUSTER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JL122008",
+     "descricao": "SPACER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL181224",
+     "descricao": "GROMMET I",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL181225",
+     "descricao": "GROMMET II",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JL122026",
+     "descricao": "SHAFT SWING ARM ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "DT113848",
+     "descricao": "CAP SWING ARM PIVOT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "DG171017",
+     "descricao": "NUT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JG113841",
+     "descricao": "TAPE ANTIABRASIVE",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "27",
+   "titulo": "Pillion Foot Rest / Holder",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "56JL5F4X",
+     "descricao": "STEP HOLDER RH JL113060 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "56JF3T4X",
+     "descricao": "STEP RIDER RH JF113006 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL113012",
+     "descricao": "SPRING TORSION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL113033",
+     "descricao": "BRACKET REAR BRAKE SWITCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KADD0610",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LAC00045",
+     "descricao": "BOLT SOCKET-M8X1.25XL20XPRE-COAT",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "56JL3X4X",
+     "descricao": "STEP HOLDER LH (JL113057) SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "56JL3S4X",
+     "descricao": "STEP RIDER LH JL113009 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "36JL0241",
+     "descricao": "KIT MAIN STEP HARDWARE-P200",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LDA00013",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "GF161143",
+     "descricao": "SPRING :- PILLION FOOTREST",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "56JL4J4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF113007",
+     "descricao": "DAMPER FOOTREST (K11)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "56JL184X",
+     "descricao": "STEP PILLION LH JL113014 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "56JL194X",
+     "descricao": "STEP PILLION RH JL113016 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "56JL4K4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "KDAA0816",
+     "descricao": "WASHER-KDA-OD/ID/THK-16/8.5/1.2",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "LDB00018",
+     "descricao": "WASHER -PLAIN",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JL113038",
+     "descricao": "STEP BOLT-SPL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "LCL00001",
+     "descricao": "NUT HEX FLANGE-M10X1.25XHT.10XBR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JZ113061",
+     "descricao": "RUBBER PAD STEP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JL113036",
+     "descricao": "DAMPER STEP PILLION",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "DT113014",
+     "descricao": "PLATE LOCK LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "DT113015",
+     "descricao": "PLATE LOCK RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "JL113043",
+     "descricao": "TAPE STEP HOLDER RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "JL113006",
+     "descricao": "RUBBER MAIN STEP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "JL113035",
+     "descricao": "BOLT M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "JL113037",
+     "descricao": "PIN CLEVIS DIA 8",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "KHAA2520",
+     "descricao": "PIN COTTER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "30",
+     "codigo": "JF113008",
+     "descricao": "LOCK PLATE FOOTREST (K11)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "31",
+     "codigo": "36JF0318",
+     "descricao": "KIT MIAN STEP HARDWARE RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "32",
+     "codigo": "KMAA0800",
+     "descricao": "BALL STEEL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "33",
+     "codigo": "30141031",
+     "descricao": "RING - O",
+     "qtd": 4,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "28",
+   "titulo": "Mudguard - Front & Rear",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JF181500",
+     "descricao": "FENDER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JF181504",
+     "descricao": "FLAP FENDER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KBBC0512",
+     "descricao": "SCREW PAN CROSS M5X0.8",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KDAA0510",
+     "descricao": "WASHER PLAIN SMALL",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "39032615",
+     "descricao": "NUT NYLOC M5X0.8",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LAC00071",
+     "descricao": "BOLT SOCKET M6X1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JF181473",
+     "descricao": "COLLAR",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JF181497",
+     "descricao": "PROTECTOR FORK LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JF181498",
+     "descricao": "PROTECTOR FORK RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KADD0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL181209",
+     "descricao": "FENDER REAR FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL181325",
+     "descricao": "PLUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL181221",
+     "descricao": "FOAM-REAR FENDER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "LDB00023",
+     "descricao": "WASHER PLAIN",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "29",
+   "titulo": "Stand Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JL0025",
+     "descricao": "KIT STAND CENTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DG161124",
+     "descricao": "DAMPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL113210",
+     "descricao": "BUSH STAND MAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LAD00134",
+     "descricao": "BOLT FLANGE-M8X1.25XL60XCL12.9XDC",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KADF0812",
+     "descricao": "BOLT FLANGED M8X1.25",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LAD00135",
+     "descricao": "BOLT FLANGE-M8X1.25XL70XCL12.9XDC",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL113207",
+     "descricao": "SPRING TENSION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL113212",
+     "descricao": "COVER SPRING MAIN STAND",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL113201",
+     "descricao": "STAND SIDE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JF401405",
+     "descricao": "SIDE STAND SWITCH - K10",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "LCH00001",
+     "descricao": "NUT NYLOC-M10X1.25XHT.11XCL6XBRT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DF161102",
+     "descricao": "BOLT FOR SIDE STAND MOUNTING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "KADS0516",
+     "descricao": "BOLT FLANGED M5X0.8",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "JZ403601",
+     "descricao": "HOLDER MAGNET",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL113209",
+     "descricao": "SPRING TENSION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "DH161146",
+     "descricao": "COVER - SPRING :- SIDE STAND",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "DT113205",
+     "descricao": "BRACKET STAND SIDE_OKAYFERN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "52JL0072",
+     "descricao": "Bkt Side Stand w/o Powder Coating AFT ED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JL113818",
+     "descricao": "COVER SWITCH STAND SIDE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JL113206",
+     "descricao": "SPRING MAIN STAND WITH COVER",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "30",
+   "titulo": "Tube / Tyre / Rim",
+   "itens": [
+    {
+     "item": "2",
+     "codigo": "DK151026",
+     "descricao": "VALVE TUBELESS TYRE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "56JR9A1Y",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "56JR9B1Y",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "31",
+   "titulo": "Front Hub",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL131034",
+     "descricao": "AXLE DIA 15",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DT131017",
+     "descricao": "COLLAR ASSEMBLY WHEEL FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KPBC6202",
+     "descricao": "BEARING-BALL-C3 CLEARANCE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "56JR9A1Y",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG131001",
+     "descricao": "SLEEVE ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DG151005",
+     "descricao": "SEAL - OIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JR131026",
+     "descricao": "DISC BRAKE DIA 300",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JR131041",
+     "descricao": "DISC SENSOR SPEED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JD131811",
+     "descricao": "SCREW SOCKET STEP M8X1.25",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DT131011",
+     "descricao": "COLLAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "LDB00029",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "LCJ00002",
+     "descricao": "NUT U M14X1.5",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DK201164",
+     "descricao": "SENSOR SPEED WHEEL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KADD0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "DT131878",
+     "descricao": "CLAMP W ABS HOSE-SPEED SENSOR",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "32",
+   "titulo": "Front Master Cylinder",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JG161010",
+     "descricao": "BRAKE LEVER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DJ191029",
+     "descricao": "BOLT - FR BRAKE LEVR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DJ191030",
+     "descricao": "NUT - FR BRAKE LEVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "36DH1902",
+     "descricao": "O Ring Kit Master Cyl.Pulsar DTS-I",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DJ191031",
+     "descricao": "SCREW",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DE191029",
+     "descricao": "COVER - RESERVOIR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "DE191028",
+     "descricao": "DIAPHRAGM",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL131994",
+     "descricao": "CYLINDER ASSEMBLY MASTER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "36DT0036",
+     "descricao": "SWITCH KIT - FR MASTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DE191010",
+     "descricao": "WASHER - COPPER :- KBX",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DK151069",
+     "descricao": "BOLT -M10X1XL 19XCL 8.8XBRIGHT",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "36JL0242",
+     "descricao": "KIT HOSE CYL MASTER FR-UNIT ABS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "KADD0830",
+     "descricao": "BOLT FLANGED M8X1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36DT0034",
+     "descricao": "MJR KIT # FR MASTER CYL (Ø13",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "36JF0081",
+     "descricao": "KIT CLAMP KIT MAST CYL",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "33",
+   "titulo": "Front Disc Brake",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL132013",
+     "descricao": "CALIPER ASSEMBLY FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DE151046",
+     "descricao": "SCREW - BLEEDER :- KBX",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DE151047",
+     "descricao": "CAP - BLEEDER :- KBX",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL131807",
+     "descricao": "BOOT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JR131827",
+     "descricao": "PAD SET BRAKE FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "YJL04004",
+     "descricao": "MINOR KIT CALIPER FRONT",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "34",
+   "titulo": "Rear Hub",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "DK201164",
+     "descricao": "SENSOR SPEED WHEEL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KADD0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL131203",
+     "descricao": "AXLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LDB00029",
+     "descricao": "WASHER PLAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LCL00004",
+     "descricao": "NUT U FLANGE-M8X1.25XHT8.5XBRT",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL131211",
+     "descricao": "SPACER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "DK151012",
+     "descricao": "SEAL_OIL COUPLING 47X28X7",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KPAC6005",
+     "descricao": "BEARING BALL ORDINARY CLEARANCE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL131225",
+     "descricao": "COUPLING -6 LUG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAA00019",
+     "descricao": "BOLT D-M8X1.25XL50XCL 10.9XBLACK",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DK151015",
+     "descricao": "SLEEVE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL131232",
+     "descricao": "DAMPER COUPLING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "KPBC6202",
+     "descricao": "BEARING-BALL-C3 CLEARANCE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "56JR9B1Y",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL131216",
+     "descricao": "SPACER ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "KPBC6302",
+     "descricao": "BEARING-BALL-C3 CLEARANCE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "30151082",
+     "descricao": "SEAL OIL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "DK151097",
+     "descricao": "DISC BRAKE DIA 230",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "DH151040",
+     "descricao": "",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JU131802",
+     "descricao": "SENSOR DISC REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JG131220",
+     "descricao": "SCREW PAN CROSS-M6X1XL12XPRECOAT",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "DK151082",
+     "descricao": "SPACER II",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "DK151081",
+     "descricao": "SPACER I",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "LCJ00002",
+     "descricao": "NUT U M14X1.5",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "36JL0196",
+     "descricao": "KIT CHAIN SPROCKET",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "35",
+   "titulo": "Rear Disc Brake System",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JR131883",
+     "descricao": "CALIPER ASSEMBLY REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL131990",
+     "descricao": "CYLINDER ASSEMBLY MASTER REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL131907",
+     "descricao": "HOSE BRAKE REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DK151069",
+     "descricao": "BOLT -M10X1XL 19XCL 8.8XBRIGHT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JG131821",
+     "descricao": "RESERVOIR REAR BRAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL131220",
+     "descricao": "HOSE -RESEVOIR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL131878",
+     "descricao": "BRACKET -RESERVOIR CAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DE191010",
+     "descricao": "WASHER - COPPER :- KBX",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DE151047",
+     "descricao": "CAP - BLEEDER :- KBX",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DE151046",
+     "descricao": "SCREW - BLEEDER :- KBX",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "YJL04005",
+     "descricao": "MAJOR KIT CALIPER ASSLY REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "YJL04006",
+     "descricao": "MINOR KIT CALIPER ASSLY REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "36DH4174",
+     "descricao": "DISC PAD SET REAR CALIPER ENDU",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "LHA00001",
+     "descricao": "PIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "KDAA0611",
+     "descricao": "WASHER PLAIN SMALL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "KHAA2015",
+     "descricao": "PIN SNAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "36DT0039",
+     "descricao": "MJR KIT - REAR M/ CYL-(Ø14)",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "18",
+     "codigo": "36DT0040",
+     "descricao": "MINOR KIT - REAR M/ CYL-(Ø14)",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "19",
+     "codigo": "DK151045",
+     "descricao": "REAR MASTER CYLINDER CAP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "36JG0083",
+     "descricao": "KIT BRAKE FLUID RESERVOIR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "KADT0612",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JL131841",
+     "descricao": "BRACKET RESERVOIR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "KADD0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "JL131877",
+     "descricao": "CLAMP HOSE RESERVOIR",
+     "qtd": 2,
+     "obs": "N.I."
+    }
+   ]
+  },
+  {
+   "numero": "36",
+   "titulo": "Rear Brake Pedal",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL161017",
+     "descricao": "PEDAL BRAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KADD0610",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL131928",
+     "descricao": "SHAFT ASSEMBLY BRAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DH191013",
+     "descricao": "SPACER FOR BRAKE SHAFT ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JL401406",
+     "descricao": "BRAKE SWITCH-REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JA621206",
+     "descricao": "BOLT FLANGE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL113033",
+     "descricao": "BRACKET REAR BRAKE SWITCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL161006",
+     "descricao": "SPRING REAR BRAKE SWITCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DH191006",
+     "descricao": "SPRING - BRAKE PEDAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KJAA1424",
+     "descricao": "O RING",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "37",
+   "titulo": "Anti Brake Lock System",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "36JL0243",
+     "descricao": "KIT HOSE UNIT ABS-CALIPER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DT131875",
+     "descricao": "CLAMP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KAAA0620",
+     "descricao": "BOLT-KAA ST-A DIA-06 L-20",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "GL131827",
+     "descricao": "BOLT BANJO",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DJ191026",
+     "descricao": "COPPER WASHER",
+     "qtd": 16,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JF131975",
+     "descricao": "GUIDE HOSE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JR131984",
+     "descricao": "WET UNIT ABS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL181256",
+     "descricao": "GROMMET FOR RADIATOR COWL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL601231",
+     "descricao": "SLEEVE COWL MOUNTING",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAE00042",
+     "descricao": "BOLT FLANGED-M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JB113007",
+     "descricao": "PLAIN WASHER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "LAE00021",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF113852",
+     "descricao": "BRACKET UNIT ABS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36JL0245",
+     "descricao": "KIT HOSE UNIT ABS-CALIPER REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL131992",
+     "descricao": "BRACKET HOSE BRAKE REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "KCGC0606",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "KAEF0622",
+     "descricao": "BOLT-FLANGE-KAE ST-F DIA-06 L-22",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "36JL0244",
+     "descricao": "KIT HOSE CYL MASTER RR-UNIT ABS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "36JL0242",
+     "descricao": "KIT HOSE CYL MASTER FR-UNIT ABS",
+     "qtd": 1,
+     "obs": "N.I."
+    }
+   ]
+  },
+  {
+   "numero": "38",
+   "titulo": "Handle Bar Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL151021",
+     "descricao": "TUBE ASSEMBLY HANDLEBAR LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "56JF31Y9",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KDBA0818",
+     "descricao": "WASHER PLAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LAC00020",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JL151028",
+     "descricao": "PLUG HANDLE HOLDER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "56JF32Y9",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL151034",
+     "descricao": "TUBE ASSEMBLY HANDLEBAR RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "LAC00059",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL151035",
+     "descricao": "HANDLEBAR WEIGHT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KACG0645",
+     "descricao": "BOLT SOCKET M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL161016",
+     "descricao": "ASSEMBLY LEVER-HOLDER LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JG161008",
+     "descricao": "LEVER LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JG401416",
+     "descricao": "SWITCH CLUTCH (VB)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KADD0625",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "DH191067",
+     "descricao": "GRIP LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "DH191068",
+     "descricao": "GRIP RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JG151022",
+     "descricao": "PIPE THROTTLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JL151023",
+     "descricao": "LOCK SET 3 IN 1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JL401403",
+     "descricao": "SWITCH IGNITION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JL401418",
+     "descricao": "SWITCH CONTROL LH modo Manejo",
+     "qtd": 1,
+     "obs": "JF401416"
+    },
+    {
+     "item": "21",
+     "codigo": "JF401417",
+     "descricao": "SWITCH CONTROL RH",
+     "qtd": 1,
+     "obs": "Con switch de luces"
+    },
+    {
+     "item": "22",
+     "codigo": "JL231601",
+     "descricao": "MIRROR ASSY RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "JL231600",
+     "descricao": "MIRROR ASSY LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "LBU00012",
+     "descricao": "SCREW PAN CROSS M3X0.5",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "DJ201109",
+     "descricao": "SWITCH BRAKE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "JL151038",
+     "descricao": "O RING",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "JL161014",
+     "descricao": "HOLDER LEVER LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "36DU1901",
+     "descricao": "CABLE ADJ.KIT - CT 100",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "JZ161028",
+     "descricao": "LEVER PIVOT BOLT",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "39",
+   "titulo": "Front Fork",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL121032",
+     "descricao": "FORK FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "YJL22015",
+     "descricao": "Oil Seal",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "DG181021",
+     "descricao": "Dust Seal",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "YJL22011",
+     "descricao": "LH Pipe Inner with Axle Clamp",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "YJL22012",
+     "descricao": "RH Pipe Inner with Axle Clamp",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "YJL22017",
+     "descricao": "Fork top bolt",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "YJL22013",
+     "descricao": "Fork outer tube assembly",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DG181023",
+     "descricao": "Washer plain",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JF181497",
+     "descricao": "Protector fork LH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "YJL22014",
+     "descricao": "Oil Seal Stopper",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JF181498",
+     "descricao": "Protector fork RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL121025",
+     "descricao": "Cover Fork Tube",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "YJL22019",
+     "descricao": "Seat Pipe assembly",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "YJL22016",
+     "descricao": "Lock Nut",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "YJL22018",
+     "descricao": "Main Spring & Spacer Assly",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JF121093",
+     "descricao": "Bracket Assembly Under",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JY121011",
+     "descricao": "Bolt socket - M8",
+     "qtd": 4,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "40",
+   "titulo": "Radiator Covers",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL181019",
+     "descricao": "SHROUD ASSEMBLY RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KBUA0512",
+     "descricao": "SCREW TRUSS",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JW181236",
+     "descricao": "CLIP NUT M5",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KBUA0612",
+     "descricao": "Mushroom Head screw - M6-L12",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KAED0616",
+     "descricao": "BOLT-FLANGE-KAE ST-D DIA-06 L-16",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL181232",
+     "descricao": "SHROUD MTG BKT RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "39214124",
+     "descricao": "WASHER NYLON 5.3X11.5X1.5",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DJ181065",
+     "descricao": "NUT - CLIP :- M6",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL181017",
+     "descricao": "SHROUD ASSEMBLY LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JB181223",
+     "descricao": "BEADING SPEEDO FLAP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KBRA4813",
+     "descricao": "SCREW TAPPING PAN CROSS",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KDBA0512",
+     "descricao": "WASHER PLAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "PD591100",
+     "descricao": "WASHER SHIELD",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "41",
+   "titulo": "Petrol Tank, Cap Tank and Fuel Pump",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL171116",
+     "descricao": "TANK ASSEMBLY FUEL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL151023",
+     "descricao": "LOCK SET 3 IN 1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KACF0516",
+     "descricao": "BOLT SOCKET M5X0.8",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL171049",
+     "descricao": "DAMPER RING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "36JL0288",
+     "descricao": "KIT TANK DAMPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "AA201375",
+     "descricao": "PUMP FUEL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JR171820",
+     "descricao": "PLATE PRESSURE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KACG0610",
+     "descricao": "BOLT SOCKET M6X1",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL171063",
+     "descricao": "PIPE DRAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL402602",
+     "descricao": "FUEL LEVEL SENSOR(JNS)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JH171803",
+     "descricao": "GASKET FUEL PUMP MTG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL171073",
+     "descricao": "DAMPER TANK CVR RESTIG RR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "LAD00151",
+     "descricao": "BOLT FLANGED M8X1.25",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "DT171075",
+     "descricao": "COLLAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL171018",
+     "descricao": "GROMMET TANK MTG FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL171019",
+     "descricao": "COLLAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JL171020",
+     "descricao": "GROMMET TANK MTG REAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JH171017",
+     "descricao": "O RING FUEL GAUGE",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "19",
+     "codigo": "KCGA0505",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "DK141028",
+     "descricao": "O RING (ID 38.5X6)",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "42",
+   "titulo": "Fittings - Petrol Tank Cover, Side Covers & Cover Seat",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL171057",
+     "descricao": "DAMPER -TANK SIDECOVER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL171022",
+     "descricao": "BRACKET SIDE COVER MTG LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KADA0516",
+     "descricao": "BOLT FLANGED M5X0.8",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG171031",
+     "descricao": "NUT CLIP M5",
+     "qtd": 16,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JL171024",
+     "descricao": "DAMPER STRUCTURE MTG",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL171048",
+     "descricao": "COVER ASSLY TANK MIDDLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "KBRA4213",
+     "descricao": "SCREW TAPPING PAN CROSS",
+     "qtd": 12,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KADD0514",
+     "descricao": "BOLT FLANGED M5X0.8",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "31161078",
+     "descricao": "WASHER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAC00022",
+     "descricao": "BOLT SOCKET-SPECIAL HEAD",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "39214124",
+     "descricao": "WASHER NYLON 5.3X11.5X1.5",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DH161158",
+     "descricao": "GROMMET - SIDE COVER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "KBUA0612",
+     "descricao": "Mushroom Head screw - M6-L12",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "59020001",
+     "descricao": "SCREW SELF TAPPING 3.5X9.5",
+     "qtd": 10,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL171062",
+     "descricao": "GRILL -TANK SIDE COVER RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL171061",
+     "descricao": "GRILL-TANK SIDE COVER LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "KADT0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "LAC00063",
+     "descricao": "BOLT SOCKET-M6X1XL22XCL 8.8XBRT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "LDA00018",
+     "descricao": "WASHER 6.2X20X1.5 Black",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JL181336",
+     "descricao": "FOAM",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "DJ201173",
+     "descricao": "GROMMET FOR CABLES- REAR FENDER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JL181220",
+     "descricao": "GROMMET -2 SEAT COWL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "JL181214",
+     "descricao": "SEAT COWL CENTRAL INNER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "JL171099",
+     "descricao": "BRACKET SIDE COVER MTG RH (K14",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "JF113843",
+     "descricao": "BRACKET HARNESS HOLDING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "36JL0290",
+     "descricao": "KIT Tank Cover",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "JZ171124",
+     "descricao": "GROMMET",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "KADD0616",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "JL181288",
+     "descricao": "SCREW STEPPED M6 X 14",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "30",
+     "codigo": "JL191008",
+     "descricao": "SEAT TAPE LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "31",
+     "codigo": "JL191009",
+     "descricao": "SEAT TAPE RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "32",
+     "codigo": "JL171078",
+     "descricao": "PAD TANK COVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "33",
+     "codigo": "JF113887",
+     "descricao": "BRACKET ASSEMBLY COVER TANK SIDE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "34",
+     "codigo": "JD171018",
+     "descricao": "DUAL LOCK TAPE 3M - SIZE 10X20",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "35",
+     "codigo": "JL171823",
+     "descricao": "ADD-ON BKT LH TANK TOP COVER (K16)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "36",
+     "codigo": "JL171824",
+     "descricao": "ADD-ON BKT RH TANK TOP COVER (K16)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "37",
+     "codigo": "JL171040",
+     "descricao": "COLLAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "38",
+     "codigo": "LAC00034",
+     "descricao": "BOLT M6 X 20",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "43",
+   "titulo": "Meter Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL402421",
+     "descricao": "INSTRUMENT CLUSTER",
+     "qtd": 1,
+     "obs": "Old"
+    },
+    {
+     "item": "1",
+     "codigo": "JL402425",
+     "descricao": "INSTRUMENT CLUSTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG181238",
+     "descricao": "GROMMET DASHBOARD",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "LDB00007",
+     "descricao": "WASHER PLAIN",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "KCAA0504",
+     "descricao": "X THICK (Nut)",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KACH0514",
+     "descricao": "BOLT SOCKET M5X0.8",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL181241",
+     "descricao": "FLAP ASSEMBLY SPEEDOMETER",
+     "qtd": 1,
+     "obs": "Old"
+    },
+    {
+     "item": "6",
+     "codigo": "JL181712",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JB181223",
+     "descricao": "BEADING SPEEDO FLAP",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KACC0835",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JF181349",
+     "descricao": "FOAM",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JL403403",
+     "descricao": "SOCKET CHARGER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL181257",
+     "descricao": "COLLAR",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "PA181293",
+     "descricao": "COLLER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "PA181292",
+     "descricao": "GROMMET FAIRING MTG",
+     "qtd": 4,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "44",
+   "titulo": "Control Cables",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL161205",
+     "descricao": "THROTLE CABLE (K14)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL161200",
+     "descricao": "CABLE CLUTCH",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "45",
+   "titulo": "Chain Case & Under Belly Pan",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL181205",
+     "descricao": "COVER ASSLY CHAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG122028",
+     "descricao": "EXTRUDED WASHER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KAED0608",
+     "descricao": "BOLT-FLANGED-SMALL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DT181416",
+     "descricao": "ASSEMBLY REAR HUGGER COMP(K8)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DT181000",
+     "descricao": "TUBE HUGGER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DT181415",
+     "descricao": "COVER TUBE HUGGER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL181408",
+     "descricao": "COVER 2-HUGGER REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KBUF0408",
+     "descricao": "SCREW TRUSS-M4X0.7XL 8XBLACK",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "LAC00037",
+     "descricao": "SCREW BUTN HD-M6X1XL8XBLXPRECOAT",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KDDF0815",
+     "descricao": "WASHER SPRING-ID8.1XOD14.8XT2XBL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "LAC00128",
+     "descricao": "BOLT SOKET-M8X1.25XL42XBLXPRECOT",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL181410",
+     "descricao": "COLLAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JL181253",
+     "descricao": "CHAIN COVER SIDE RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "LAC00054",
+     "descricao": "BOLT SOCKET-M6X1XL16XBLKXFL.HEAD",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL181297",
+     "descricao": "COLLAR",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL181307",
+     "descricao": "BRACKET BELLY PAN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JY181255",
+     "descricao": "WASHER END CAP",
+     "qtd": 8,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "LBU00077",
+     "descricao": "SCREW TRUSS-M6X1XL 20XCL 4.8XBRT",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "LAD00205",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "KADD0612",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "46",
+   "titulo": "Head Lamp & Fairing",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL184000",
+     "descricao": "WINDSHIELD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JG181236",
+     "descricao": "WELL NUT - M5 X 16 LC",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JG181235",
+     "descricao": "WASHER SPECIAL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LBS00002",
+     "descricao": "",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JL181247",
+     "descricao": "GROMMET WIND SCREEN MOUNTING",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JL181704",
+     "descricao": "CARRIER MASK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "KDBA0512",
+     "descricao": "WASHER PLAIN",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "LBR00002",
+     "descricao": "SCREW TAPPING PAN DIA 5",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JL401029",
+     "descricao": "LAMP HEAD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KADT0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL181245",
+     "descricao": "GROMMET NUMBER PLATE MOUNTING",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KBUA0516",
+     "descricao": "SCREW TRUSS",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "39214124",
+     "descricao": "WASHER NYLON 5.3X11.5X1.5",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KBUA0616",
+     "descricao": "SCREW TRUS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "JL181236",
+     "descricao": "BRACKET LOWER MTG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "JL181249",
+     "descricao": "DAMPER HEAD LAMP",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JL181237",
+     "descricao": "BRACKET UPPER MTG",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JF181759",
+     "descricao": "STRUCTURE FAIRING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "KACH0835",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JL181257",
+     "descricao": "COLLAR",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JL181284",
+     "descricao": "STEP BOLT",
+     "qtd": 2,
+     "obs": "N.I."
+    },
+    {
+     "item": "22",
+     "codigo": "JL181283",
+     "descricao": "BRACKET WIND SHIELD",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "PA181292",
+     "descricao": "GROMMET FAIRING MTG",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "PA181293",
+     "descricao": "COLLER",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "KDAA0611",
+     "descricao": "WASHER PLAIN SMALL",
+     "qtd": 3,
+     "obs": "N.I."
+    },
+    {
+     "item": "26",
+     "codigo": "JL181934",
+     "descricao": "CARRIER MASK LAMP HEAD LH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "27",
+     "codigo": "JL181935",
+     "descricao": "CARRIER MASK LAMP HEAD RH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    }
+   ]
+  },
+  {
+   "numero": "47",
+   "titulo": "Indicator Light & Tail Lamp Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JY401025",
+     "descricao": "INDICATOR REAR RH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "2",
+     "codigo": "JY401024",
+     "descricao": "INDICATOR REAR LH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "3",
+     "codigo": "KCGD1010",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "LCL00001",
+     "descricao": "NUT HEX FLANGE-M10X1.25XHT.10XBR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JP401018",
+     "descricao": "INDICATOR FRONT LH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "6",
+     "codigo": "JP401019",
+     "descricao": "INDICATOR FRONT RH",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "7",
+     "codigo": "JL401002",
+     "descricao": "LAMP TAIL ASSY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "KBUA0514",
+     "descricao": "SCREW TRUSS M5",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JG171031",
+     "descricao": "NUT CLIP M5",
+     "qtd": 3,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "48",
+   "titulo": "Bracket Assly Number Plate",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "56JLBP4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "LAD00149",
+     "descricao": "BOLT FLANGED M8X1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "PA402204",
+     "descricao": "BAND(LENGTH 110MM)",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JY401025",
+     "descricao": "INDICATOR REAR RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LCL00001",
+     "descricao": "NUT HEX FLANGE-M10X1.25XHT.10XBR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "JY401042",
+     "descricao": "REFLECTOR REFLEX",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "KCAC0605",
+     "descricao": "NUT HEX M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "PF181416",
+     "descricao": "COLLAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KCGC0606",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "JY401024",
+     "descricao": "INDICATOR REAR LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KBUC0510",
+     "descricao": "SCREW TRUSS M5X0.8",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JR232818",
+     "descricao": "GROMMET",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF232844",
+     "descricao": "BRACKET PLATE NUMBER REAR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KCGC0505",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "DF161252",
+     "descricao": "PLATE - NUMBER :- REAR IN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "KADD0610",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JU401024",
+     "descricao": "REFLECTOR REFLEX",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JZ232805",
+     "descricao": "FOAM REAR NUMBER PLATE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JR401019",
+     "descricao": "LAMP PLATE NUMBER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JL232896",
+     "descricao": "EXTENSION STRUCTURE PLATE NO RR",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "49",
+   "titulo": "Electrical Equipments",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL402305",
+     "descricao": "HARNESS WIRING",
+     "qtd": 1,
+     "obs": "Ref IB-Cir-97"
+    },
+    {
+     "item": "2",
+     "codigo": "JL403000",
+     "descricao": "RELAY INTERLOCK",
+     "qtd": 9,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "30191048",
+     "descricao": "BAND",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JG402229",
+     "descricao": "FUSE 15A (BLADE TYPE)",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "DT402226",
+     "descricao": "FUSE 7.5A MINI",
+     "qtd": 3,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "DK201188",
+     "descricao": "UNIT TRANSIL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "JL402219",
+     "descricao": "PIGTAIL OIL PRESSURE SWITCH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL403201",
+     "descricao": "UNIT TERMINATION",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "JG401601",
+     "descricao": "HORN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "KDBB0818",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "KADF0814",
+     "descricao": "BOLT FLANGED M8X1.25",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "PA402207",
+     "descricao": "CABLE RELAY-MOTOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "DH201124",
+     "descricao": "RELAY STARTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "KADA0625",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "PD402006",
+     "descricao": "REGULATOR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "DS201025",
+     "descricao": "FLASHER - D. C. :- SOLID STATE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "JD402216",
+     "descricao": "BAND",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "JD402212",
+     "descricao": "BAND(LENGTH 200MM)",
+     "qtd": 17,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "JD402217",
+     "descricao": "BAND(L 150)",
+     "qtd": 7,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "KACF0612",
+     "descricao": "BOLT SOCKET M6X1",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "JF113842",
+     "descricao": "BRACKET SENSOR ROLL OVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "LAC00008",
+     "descricao": "SCREW BUTTON HEAD-M6X1XL20XBLACK",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "23",
+     "codigo": "JY403604",
+     "descricao": "SENSOR ROLL OVER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "24",
+     "codigo": "KCHA0608",
+     "descricao": "NUT NYLOC",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "25",
+     "codigo": "JF171064",
+     "descricao": "BAND CABLE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "26",
+     "codigo": "KADD0616",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "27",
+     "codigo": "JP403002",
+     "descricao": "DAMPER RELAY STARTER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "28",
+     "codigo": "JF402251",
+     "descricao": "CONNECTOR VALVE PURGE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "29",
+     "codigo": "BF401443",
+     "descricao": "DIODE UNIT AHO",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "30",
+     "codigo": "DT402008",
+     "descricao": "LED FLASHER (K8)",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "31",
+     "codigo": "DT402003",
+     "descricao": "CAPACITOR ASSEMBLY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "32",
+     "codigo": "JY113901",
+     "descricao": "HOLDER COUPLER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "33",
+     "codigo": "JY113821",
+     "descricao": "SCREW BUTTON HEAD-M6X1XL12XBLACK",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "50",
+   "titulo": "Battrey & ECU Assembly",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "52JF0327",
+     "descricao": "ASSEMBLY BATTERY CASE K10",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DT181316",
+     "descricao": "SLEEVE BATTERY CASE-VERT ECU",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "KAEA0622",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "DT181317",
+     "descricao": "GROMMET BATTERY CASE-VERT ECU",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "JF181308",
+     "descricao": "RUBBER BATTERY CASE -K10",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "DT181022",
+     "descricao": "BAND BATTERY CASE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "JL113825",
+     "descricao": "BAND BATTERY CASE-VERT ECU",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KCGA0606",
+     "descricao": "NUT HEX FLANGED",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DT113869",
+     "descricao": "BRACKET ECU",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "DT113872",
+     "descricao": "DAMPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "DT113871",
+     "descricao": "DAMPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "PD351425",
+     "descricao": "ECU EMS",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "DT113870",
+     "descricao": "PAD",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "51",
+   "titulo": "Fittings - Side Cover & Seat Cowl",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL181288",
+     "descricao": "SCREW STEPPED M6 X 14",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "KBUA0612",
+     "descricao": "Mushroom Head screw - M6-L12",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL181219",
+     "descricao": "GROMMET -1 SEAT COWL",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL181214",
+     "descricao": "SEAT COWL CENTRAL INNER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "KADT0614",
+     "descricao": "BOLT FLANGED M6X1",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "LDB00023",
+     "descricao": "WASHER PLAIN",
+     "qtd": 6,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "LDA00018",
+     "descricao": "WASHER 6.2X20X1.5 Black",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "DJ201173",
+     "descricao": "GROMMET FOR CABLES- REAR FENDER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "DH161158",
+     "descricao": "GROMMET - SIDE COVER",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "LAC00035",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "JL181220",
+     "descricao": "GROMMET -2 SEAT COWL",
+     "qtd": 2,
+     "obs": "N.I."
+    }
+   ]
+  },
+  {
+   "numero": "52",
+   "titulo": "Tool Kit",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "DJ221019",
+     "descricao": "TOOLKIT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "DK221024",
+     "descricao": "BAND TOOL KIT",
+     "qtd": 2,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "53",
+   "titulo": "Accessories / Grab Handle",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "JL231213",
+     "descricao": "GUARD LEG LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "JL231214",
+     "descricao": "GUARD LEG RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "JL231404",
+     "descricao": "GRAB HANDLE ASSY LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "JL231405",
+     "descricao": "GRAB HANDLE ASSY RH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "LAC00035",
+     "descricao": "BOLT SOCKET M8X1.25",
+     "qtd": 4,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "KDDB1018",
+     "descricao": "WASHER SPRING THIN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "LAJ00018",
+     "descricao": "BOLT STUD-M10X1.25XL 144XBRIGHT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "LAC00087",
+     "descricao": "BOLT SOCKET-M8X1XL40XPHOSPHATISE",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "KDBA0613",
+     "descricao": "WASHER PLAIN",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "DH161245",
+     "descricao": "NUT - U :- M8 X 1.25",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "LAA00051",
+     "descricao": "BOLT -M8X1.25XL 14XCL 8.8XBLACK",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "KDAA1018",
+     "descricao": "WASHER PLAIN",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "54",
+   "titulo": "Painted Parts & Decals",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "56JL1R42",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "1",
+     "codigo": "56JL222V",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "1",
+     "codigo": "56JL2232",
+     "descricao": "K4 2CH TCVR TOPASLY PEWTER GREY",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "1",
+     "codigo": "56JL227T",
+     "descricao": "TANK COVER TO JL171825 EBONY BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "52JL2567",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "52JL2620",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "52JL2633",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "2",
+     "codigo": "52JL2574",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "52JL2568",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "52JL2621",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "52JL2634",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "3",
+     "codigo": "52JL2575",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "52JL2580",
+     "descricao": "SIDE MASK LH SATIN BLACK+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "52JL2627",
+     "descricao": "SIDE MASK LH COCKTAIL W RED+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "52JL2640",
+     "descricao": "SIDE MASK LH PEWTER GREY+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "52JL2628",
+     "descricao": "SIDE MASK RH COCKTAIL W RED+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "52JL2581",
+     "descricao": "SIDE MASK RH SATIN BLACK+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "52JL2641",
+     "descricao": "SIDE MASK RH PEWTER GREY+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "52JL2570",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "52JL2577",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "52JL2623",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "52JL2636",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "56JL384X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "56JL394X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "52JL1940",
+     "descricao": "SIDE COVER LH SATIN BLACK+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "52JL2019",
+     "descricao": "SIDE COVER RH SATIN BLACK+DECAL",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "52JL2584",
+     "descricao": "K4 TC FRONT FENDER ASSLY_JF181500_DEC",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "JL233002",
+     "descricao": "B LOGO DECAL FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "JF233611",
+     "descricao": "DECAL PULSAR",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36JL0250",
+     "descricao": "KIT TANK LH SIDE DECAL BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36JL0265",
+     "descricao": "KIT DCL TANK SIDE COVER LH-RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36JL0271",
+     "descricao": "KIT DCL TANK SIDE COVER LH-BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "36JL0249",
+     "descricao": "KIT TANK LH SIDE DECAL WHITE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "36JL0272",
+     "descricao": "KIT DCL TANK SIDE COVER RH-BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "36JL0266",
+     "descricao": "KIT DCL TANK SIDE COVER RH-RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "36JL0251",
+     "descricao": "KIT TANK RH SIDE DECAL WHITE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "36JL0252",
+     "descricao": "KIT TANK RH SIDE DECAL BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "36JL0247",
+     "descricao": "KIT DECAL FAIRING",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "36JL0263",
+     "descricao": "KIT FAIRING DECAL RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "36JL0269",
+     "descricao": "KIT FAIRING DECAL BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "36JL0270",
+     "descricao": "KIT TANK COVER TOP DCL BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "36JL0264",
+     "descricao": "KIT TANK COVER TOP DCL RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "36JL0248",
+     "descricao": "KIT DECAL TANK UPPER",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "36JL0255",
+     "descricao": "KIT DECAL BELLY PAN",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "36JL0274",
+     "descricao": "KIT BELLY PAN DCL-BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "36JL0268",
+     "descricao": "KIT BELLY PAN DCL-RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "36JL0256",
+     "descricao": "KIT BELLY PAN DCL-BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "36JL0261",
+     "descricao": "KIT SEAT COWL DCL-WHITE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "36JL0262",
+     "descricao": "KIT SEAT COWL DCL-BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "36JL0267",
+     "descricao": "KIT SEAT COWL DCL-NS200-RED",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "19",
+     "codigo": "36JL0273",
+     "descricao": "KIT SEAT COWL DCL-NS200-BLUE",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233603",
+     "descricao": "DECAL WHEEL LH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233636",
+     "descricao": "DECAL WHEEL C WINE RED WHITE LH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233652",
+     "descricao": "DECAL WHEEL PEWTER GREY BLUE LH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233604",
+     "descricao": "DECAL WHEEL RH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233637",
+     "descricao": "DECAL WHEEL C WINE RED WHITE RH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "20",
+     "codigo": "JF233653",
+     "descricao": "DECAL WHEEL PEWTER GREY BLUE RH",
+     "qtd": 2,
+     "obs": ""
+    },
+    {
+     "item": "21",
+     "codigo": "36JL0257",
+     "descricao": "KIT DECAL FENDER FRONT",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JF233288",
+     "descricao": "DECAL FUEL INJECTION LH",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "22",
+     "codigo": "JF233289",
+     "descricao": "DECAL FUEL INJECTION RH",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  },
+  {
+   "numero": "55",
+   "titulo": "Painted Casting Parts",
+   "itens": [
+    {
+     "item": "1",
+     "codigo": "52JL2033",
+     "descricao": "",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "2",
+     "codigo": "52JL2034",
+     "descricao": "",
+     "qtd": 1,
+     "obs": "N.I."
+    },
+    {
+     "item": "3",
+     "codigo": "56JF33Y9",
+     "descricao": "NS 200 BRKT UPP. JF151067 MAT.SPRNT BLK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "4",
+     "codigo": "56JLBP4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "5",
+     "codigo": "52JL0156",
+     "descricao": "ENG STAY ASSLY LH WITH BLACK COLOUR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "6",
+     "codigo": "52JL0157",
+     "descricao": "ENG STAY ASSLY RH WITH BLACK COLOUR",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "7",
+     "codigo": "56JL5F4X",
+     "descricao": "STEP HOLDER RH JL113060 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "8",
+     "codigo": "56JL244X",
+     "descricao": "SHROUD INNER LH JL181018 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "9",
+     "codigo": "56JF31Y9",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "10",
+     "codigo": "56JF32Y9",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "11",
+     "codigo": "56JL184X",
+     "descricao": "STEP PILLION LH JL113014 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "12",
+     "codigo": "56JL194X",
+     "descricao": "STEP PILLION RH JL113016 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "13",
+     "codigo": "56JL254X",
+     "descricao": "SHROUD INNER RH JL181020 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "14",
+     "codigo": "56JL3S4X",
+     "descricao": "STEP RIDER LH JL113009 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "15",
+     "codigo": "56JF3T4X",
+     "descricao": "STEP RIDER RH JF113006 SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "16",
+     "codigo": "56JL3X4X",
+     "descricao": "STEP HOLDER LH (JL113057) SATIN BLACK",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "17",
+     "codigo": "56JL4J4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    },
+    {
+     "item": "18",
+     "codigo": "56JL4K4X",
+     "descricao": "",
+     "qtd": 1,
+     "obs": ""
+    }
+   ]
+  }
+ ]
+}

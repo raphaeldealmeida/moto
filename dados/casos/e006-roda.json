@@ -213,7 +213,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 4872090.094649858,
+     "pressaoMax": 5650471.352374982,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -225,13 +225,13 @@
     }
    },
    "saida": {
-    "distancia": 31.331067764217142,
-    "tempo": 2.7304000000013375,
+    "distancia": 27.59776438407089,
+    "tempo": 2.384300000000607,
     "travou": false,
     "tempoTravado": 0.0,
-    "desacMedia": 8.138815639544145,
+    "desacMedia": 9.320229091228688,
     "ciclosAbs": 0,
-    "traseiraLevantou": false
+    "traseiraLevantou": true
    }
   },
   {
@@ -254,7 +254,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 8120150.157749763,
+     "pressaoMax": 9417452.253958303,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -266,11 +266,11 @@
     }
    },
    "saida": {
-    "distancia": 44.38595368168352,
-    "tempo": 4.134500000003703,
+    "distancia": 44.44483938480554,
+    "tempo": 4.140800000003688,
     "travou": true,
-    "tempoTravado": 3.6866000000033554,
-    "desacMedia": 5.374826997751196,
+    "tempoTravado": 3.723400000003433,
+    "desacMedia": 5.366649493383507,
     "ciclosAbs": 0,
     "traseiraLevantou": true
    }
@@ -295,7 +295,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 8120150.157749763,
+     "pressaoMax": 9417452.253958303,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -307,11 +307,11 @@
     }
    },
    "saida": {
-    "distancia": 83.59714715505345,
-    "tempo": 7.899599999994928,
+    "distancia": 83.63413221796428,
+    "tempo": 7.903499999994919,
     "travou": true,
-    "tempoTravado": 7.36659999999617,
-    "desacMedia": 2.813081956331522,
+    "tempoTravado": 7.387199999996122,
+    "desacMedia": 2.8116938346601517,
     "ciclosAbs": 0,
     "traseiraLevantou": false
    }

@@ -25,6 +25,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 14 do catálogo da BikeAparts, item 16: Radiator Core"
      }
+    },
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 16: RADIATOR CORE"
+     }
     }
    ],
    "catalogo": {
@@ -112,6 +121,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 17 (metálica)"
      }
+    },
+    {
+     "codigo": "JG601235",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 17: PRESSURE CAP RADIATOR"
+     }
     }
    ],
    "catalogo": {
@@ -177,6 +195,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 14 do catálogo da BikeAparts, item 21: Fan Radiator"
+     }
+    },
+    {
+     "codigo": "JP601235",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 21: FAN RADIATOR"
      }
     }
    ],
@@ -278,6 +305,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 3, item 11"
      }
+    },
+    {
+     "codigo": "JL511029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 10: COVER THERMOSTAT"
+     }
     }
    ],
    "catalogo": {
@@ -325,6 +361,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 3, item 13"
+     }
+    },
+    {
+     "codigo": "JG351400",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 7: SENSOR TEMPERATURE"
      }
     }
    ],
@@ -375,6 +420,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 6"
      }
+    },
+    {
+     "codigo": "JL601000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 6: HOSE THERMOSTAT TO RADIATOR"
+     }
     }
    ],
    "catalogo": {
@@ -423,6 +477,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 9"
      }
+    },
+    {
+     "codigo": "JL601220",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 10: COOLANT HOSE RADIATOR TO T"
+     }
     }
    ],
    "catalogo": {
@@ -470,6 +533,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 12"
+     }
+    },
+    {
+     "codigo": "JL601228",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 13: PIPE COOLANT \"T\" ASSEMBLY"
      }
     }
    ],
@@ -618,6 +690,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 21"
      }
+    },
+    {
+     "codigo": "JL601235",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 29: TANK ASSEMBLY EXPANSION"
+     }
     }
    ],
    "catalogo": {
@@ -762,6 +843,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 13, item 6"
      }
+    },
+    {
+     "codigo": "JG601005",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 12 (Balancer Idler Gear / Water Pump) do catálogo UG2, item 6: NUT DOMED CAP M6X1"
+     }
     }
    ],
    "catalogo": {
@@ -857,6 +947,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 13, item 13"
      }
+    },
+    {
+     "codigo": "JG601012",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 12 (Balancer Idler Gear / Water Pump) do catálogo UG2, item 13: O-RING (WATER PUMP COVER)"
+     }
     }
    ],
    "catalogo": {
@@ -902,6 +1001,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 13, item 14"
+     }
+    },
+    {
+     "codigo": "KAEQ0620",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 9: BOLT FLANGE SMALL-M6X1XL20XDACRO"
      }
     }
    ],
@@ -949,6 +1057,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 13, item 15 (6 mm)"
      }
+    },
+    {
+     "codigo": "39166511",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 12 (Balancer Idler Gear / Water Pump) do catálogo UG2, item 15: WASHER - SEAL :- 6"
+     }
     }
    ],
    "catalogo": {
@@ -994,6 +1111,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 13, item 16 (não ilustrado)"
+     }
+    },
+    {
+     "codigo": "39260607",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 3: PIN - PARALLEL"
      }
     }
    ],
@@ -1087,6 +1213,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 1"
      }
+    },
+    {
+     "codigo": "JL601210",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 1: COWL RADIATOR"
+     }
     }
    ],
    "catalogo": {
@@ -1132,6 +1267,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 2 (porca de pressão M6)"
+     }
+    },
+    {
+     "codigo": "DJ181065",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 2: NUT - CLIP :- M6"
      }
     }
    ],
@@ -1179,6 +1323,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 3"
      }
+    },
+    {
+     "codigo": "JL181256",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 3: GROMMET FOR RADIATOR COWL"
+     }
     }
    ],
    "catalogo": {
@@ -1224,6 +1377,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 4"
+     }
+    },
+    {
+     "codigo": "JL601231",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 4: SLEEVE COWL MOUNTING"
      }
     }
    ],
@@ -1317,6 +1479,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 7"
      }
+    },
+    {
+     "codigo": "JG601234",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 7: CLAMP DIA 23"
+     }
     }
    ],
    "catalogo": {
@@ -1409,6 +1580,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 11 (Ø19)"
      }
+    },
+    {
+     "codigo": "JL601212",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 9: CLAMP RADIATOR DIA 19"
+     }
     }
    ],
    "catalogo": {
@@ -1454,6 +1634,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 13"
+     }
+    },
+    {
+     "codigo": "LJA00005",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 14: PIPE COOLANT \"\"T\"\" O-RING\""
      }
     }
    ],
@@ -1510,6 +1699,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 14 (parafuso flangeado; BS IV)"
      }
+    },
+    {
+     "codigo": "LAE00041",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 15: BOLT FLNG-M6X1XL14XDACROXPRECOAT"
+     }
     }
    ],
    "catalogo": {
@@ -1555,6 +1753,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 18"
+     }
+    },
+    {
+     "codigo": "JG601211",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 27: CAP EXPANSION TANK"
      }
     }
    ],
@@ -1602,6 +1809,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 19"
      }
+    },
+    {
+     "codigo": "JL601215",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 30: CLAMP -EXPANSION TANK"
+     }
     }
    ],
    "catalogo": {
@@ -1648,6 +1864,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 20 (abraçadeira de mola 10 mm)"
      }
+    },
+    {
+     "codigo": "JG171029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 31: SPRING BAND CLAMP 11.5 x 8.4"
+     }
     }
    ],
    "catalogo": {
@@ -1693,6 +1918,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 22 (porca de pressão M6)"
+     }
+    },
+    {
+     "codigo": "DJ181065",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 2: NUT - CLIP :- M6"
      }
     }
    ],
@@ -1878,6 +2112,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 27 (arruela de mola)"
      }
+    },
+    {
+     "codigo": "39270411",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 25: WASHER (SPRING STEEL)"
+     }
     }
    ],
    "catalogo": {
@@ -1923,6 +2166,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 28"
+     }
+    },
+    {
+     "codigo": "JG581014",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 25 (Frame and Frame Fittings) do catálogo UG2, item 5: SILENT BLOCK(M6)"
      }
     }
    ],
@@ -1970,6 +2222,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 29"
      }
+    },
+    {
+     "codigo": "JG601230",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 28: EXPANSION TANK O RING"
+     }
     }
    ],
    "catalogo": {
@@ -2015,6 +2276,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 30 (arruela lisa)"
+     }
+    },
+    {
+     "codigo": "39270411",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 25: WASHER (SPRING STEEL)"
      }
     }
    ],
@@ -2062,6 +2332,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 31"
      }
+    },
+    {
+     "codigo": "JL601216",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 26: RUBBER DAMPER RADIATOR MOUNTING"
+     }
     }
    ],
    "catalogo": {
@@ -2107,6 +2386,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 32"
+     }
+    },
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 16: RADIATOR CORE"
      }
     }
    ],

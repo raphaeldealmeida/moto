@@ -16,6 +16,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 44 do catálogo da BikeAparts, item 1: Fork Front (garfo invertido, USD)"
      }
+    },
+    {
+     "codigo": "JL121032",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 39 (Front Fork) do catálogo UG2, item 1: FORK FRONT"
+     }
     }
    ],
    "catalogo": {
@@ -62,6 +71,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 1"
+     }
+    },
+    {
+     "codigo": "JL151021",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 1: TUBE ASSEMBLY HANDLEBAR LH"
      }
     }
    ],
@@ -1422,6 +1440,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 2A"
      }
+    },
+    {
+     "codigo": "JL151038",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 26: O RING"
+     }
     }
    ],
    "catalogo": {
@@ -1514,6 +1541,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 4 (M8 × 1,25 × 55)"
      }
+    },
+    {
+     "codigo": "LAC00020",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 4: BOLT SOCKET M8X1.25"
+     }
     }
    ],
    "catalogo": {
@@ -1559,6 +1595,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 5"
+     }
+    },
+    {
+     "codigo": "JL151028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 5: PLUG HANDLE HOLDER"
      }
     }
    ],
@@ -1661,6 +1706,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 7"
      }
+    },
+    {
+     "codigo": "JL151034",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 7: TUBE ASSEMBLY HANDLEBAR RH"
+     }
     }
    ],
    "catalogo": {
@@ -1755,6 +1809,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 9"
+     }
+    },
+    {
+     "codigo": "JL151035",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 9: HANDLEBAR WEIGHT"
      }
     }
    ],
@@ -2090,6 +2153,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 21"
      }
+    },
+    {
+     "codigo": "JL231601",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 22: MIRROR ASSY RH"
+     }
     }
    ],
    "catalogo": {
@@ -2135,6 +2207,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 39, item 22"
+     }
+    },
+    {
+     "codigo": "JL231600",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 23: MIRROR ASSY LH"
      }
     }
    ],

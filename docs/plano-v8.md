@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 195 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 196 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -555,7 +555,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 | Elétrica | N2 | E012 | validação inconclusiva: a faixa cruza 1500 rpm por 23 rpm; a base concorda |
 | Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço |
 | Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô |
-| Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~150 N no pé (plausível) |
+| Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~178 N no pé (era 147 N com o mestre suposto de 12,7 mm; o catálogo UG2 dá Ø14 mm); ainda plausível, mas já no alto; a razão do pedal e o Ø do pistão da pinça seguem supostos |
 | Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 29 % dos cenários) e ela dá conta |
 | Lubrificação | N2 | E018 | validação fraca (P07): 11 kPa com o óleo a 110 °C, fora da janela do painel (alerta apagado); 131 kPa a 60 °C e 3500 rpm, acima dos 0,9 bar do ícone por pouco |
 | Alimentação | N2 | E019 | validação fraca: 31,7 km/l a 80 km/h; os 41,1 km/l da Autocar ficam na ponta da faixa |

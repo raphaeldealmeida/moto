@@ -25,6 +25,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 34 do catálogo da BikeAparts, item 1: Lever Front Brake"
      }
+    },
+    {
+     "codigo": "JG161010",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 1: BRAKE LEVER FRONT"
+     }
     }
    ],
    "catalogo": {
@@ -102,6 +111,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 34 do catálogo da BikeAparts, item 8: Master Cylinder With Lever"
+     }
+    },
+    {
+     "codigo": "JL131994",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 8: CYLINDER ASSEMBLY MASTER FRONT"
      }
     }
    ],
@@ -200,6 +218,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 40 do catálogo da BikeAparts, item 2: Hose Kit Fr Master Cyl To ABS (1 canal)"
      }
+    },
+    {
+     "codigo": "36JL0242",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 12: KIT HOSE CYL MASTER FR-UNIT ABS"
+     }
     }
    ],
    "catalogo": {
@@ -273,6 +300,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 40 do catálogo da BikeAparts, item 1: Unit ABS Wet, Single Channel ABS (1 canal)"
+     }
+    },
+    {
+     "codigo": "JR131984",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 7: WET UNIT ABS"
      }
     }
    ],
@@ -389,6 +425,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 40 do catálogo da BikeAparts, item 3: Hose Kit Fr Cali. To ABS Hose (1 canal)"
      }
+    },
+    {
+     "codigo": "36JL0243",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 37 (Anti Brake Lock System) do catálogo UG2, item 1: KIT HOSE UNIT ABS-CALIPER FRONT"
+     }
     }
    ],
    "catalogo": {
@@ -472,6 +517,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 11"
+     }
+    },
+    {
+     "codigo": "DK151069",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 11: BOLT -M10X1XL 19XCL 8.8XBRIGHT"
      }
     }
    ],
@@ -746,6 +800,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 35 do catálogo da BikeAparts, item 6: Minor Kit"
+     }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 6: MINOR KIT CALIPER FRONT"
      }
     }
    ],
@@ -1105,6 +1168,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 33 do catálogo da BikeAparts, item 7: Disc 300 Mm (garfo convencional)"
      }
+    },
+    {
+     "codigo": "JR131026",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 7: DISC BRAKE DIA 300"
+     }
     }
    ],
    "catalogo": {
@@ -1183,6 +1255,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 33 do catálogo da BikeAparts, item 8: Sensor Disc Front (garfo convencional)"
      }
+    },
+    {
+     "codigo": "JR131041",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 8: DISC SENSOR SPEED"
+     }
     }
    ],
    "catalogo": {
@@ -1248,6 +1329,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 33 do catálogo da BikeAparts, item 13: Sensor Speed Wheel (1 canal)"
      }
+    },
+    {
+     "codigo": "DK201164",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 13: SENSOR SPEED WHEEL"
+     }
     }
    ],
    "catalogo": {
@@ -1294,6 +1384,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 2"
+     }
+    },
+    {
+     "codigo": "DJ191029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 2: BOLT - FR BRAKE LEVR"
      }
     }
    ],
@@ -1343,6 +1442,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 3"
      }
+    },
+    {
+     "codigo": "DJ191030",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 3: NUT - FR BRAKE LEVER"
+     }
     }
    ],
    "catalogo": {
@@ -1390,6 +1498,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 4 (kit; impresso \"36 Dh19 02\")"
+     }
+    },
+    {
+     "codigo": "36DH1902",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 4: O Ring Kit Master Cyl.Pulsar DTS-I"
      }
     }
    ],
@@ -1439,6 +1556,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 5"
      }
+    },
+    {
+     "codigo": "DJ191031",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 5: SCREW"
+     }
     }
    ],
    "catalogo": {
@@ -1486,6 +1612,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 6"
+     }
+    },
+    {
+     "codigo": "DE191029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 6: COVER - RESERVOIR"
      }
     }
    ],
@@ -1535,6 +1670,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 7"
      }
+    },
+    {
+     "codigo": "DE191028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 7: DIAPHRAGM"
+     }
     }
    ],
    "catalogo": {
@@ -1582,6 +1726,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 9"
+     }
+    },
+    {
+     "codigo": "DJ201109",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 38 (Handle Bar Assembly) do catálogo UG2, item 25: SWITCH BRAKE"
      }
     }
    ],
@@ -1632,6 +1785,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 10"
+     }
+    },
+    {
+     "codigo": "DE191010",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 10: WASHER - COPPER :- KBX"
      }
     }
    ],
@@ -1884,6 +2046,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 3"
      }
+    },
+    {
+     "codigo": "DE151047",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 3: CAP - BLEEDER :- KBX"
+     }
     }
    ],
    "catalogo": {
@@ -1931,6 +2102,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 4"
+     }
+    },
+    {
+     "codigo": "JL131807",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 4: BOOT"
      }
     }
    ],

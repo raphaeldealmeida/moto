@@ -21,7 +21,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 8120150.157749763,
+     "pressaoMax": 9417452.253958303,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -46,12 +46,12 @@
     }
    },
    "saida": {
-    "distancia": 31.64380274646461,
-    "tempo": 3.54190000000305,
+    "distancia": 30.892384477321972,
+    "tempo": 3.015000000001938,
     "travou": true,
-    "tempoTravado": 0.005500000000000001,
-    "desacMedia": 6.274096451679348,
-    "ciclosAbs": 50,
+    "tempoTravado": 0.03660000000000002,
+    "desacMedia": 7.370554634231488,
+    "ciclosAbs": 19,
     "traseiraLevantou": true
    }
   },
@@ -75,7 +75,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 12992240.25239962,
+     "pressaoMax": 15067923.606333286,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -100,18 +100,18 @@
     }
    },
    "saida": {
-    "distancia": 31.28654604662731,
-    "tempo": 3.6080000000031895,
+    "distancia": 30.710611261104575,
+    "tempo": 3.5394000000030448,
     "travou": true,
-    "tempoTravado": 0.029599999999999876,
-    "desacMedia": 6.15915250061047,
-    "ciclosAbs": 69,
+    "tempoTravado": 0.03890000000000009,
+    "desacMedia": 6.278528061875771,
+    "ciclosAbs": 66,
     "traseiraLevantou": true
    }
   },
   {
    "tipo": "frenagem",
-   "nome": "com ABS F=200.0 molhado",
+   "nome": "com ABS F=180.0 molhado",
    "entrada": {
     "e": {
      "g": 9.80665,
@@ -129,7 +129,7 @@
      },
      "sigma": 0.1,
      "torquePorPascal": 0.00011574777158736013,
-     "pressaoMax": 6496120.12619981,
+     "pressaoMax": 6780565.6228499785,
      "tSubida": 0.25,
      "rho": 1.2,
      "cda": 0.565,
@@ -154,12 +154,12 @@
     }
    },
    "saida": {
-    "distancia": 59.680636303388304,
-    "tempo": 6.526499999998128,
+    "distancia": 60.017952700989284,
+    "tempo": 6.603699999997948,
     "travou": false,
     "tempoTravado": 0.0,
-    "desacMedia": 3.4049218144838114,
-    "ciclosAbs": 92,
+    "desacMedia": 3.365116862096874,
+    "ciclosAbs": 98,
     "traseiraLevantou": false
    }
   }

@@ -25,6 +25,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
       "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Kit Cl Housing & Primary Gear, substitui o 36DT0033 desde jul/2017 (IB-288)"
      }
+    },
+    {
+     "codigo": "36DT0055",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 17 (Clutch Assembly) do catálogo UG2, item 3: Kit Gear Primary Drive + Driven"
+     }
     }
    ],
    "catalogo": {
@@ -224,6 +233,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 2"
+     }
+    },
+    {
+     "codigo": "JG551027",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 1: SHAFT INPUT T/M COMP"
      }
     }
    ],
@@ -582,6 +600,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 3"
      }
+    },
+    {
+     "codigo": "39215811",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 2: WASHER - PLAIN"
+     }
     }
    ],
    "catalogo": {
@@ -628,6 +655,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 4"
      }
+    },
+    {
+     "codigo": "JG551013",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 4: BUSH 6TH DRIVE / BUSH 2ND DRIVEN"
+     }
     }
    ],
    "catalogo": {
@@ -673,6 +709,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 5"
+     }
+    },
+    {
+     "codigo": "JG551213",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 3: GEAR 6TH DRIVE"
      }
     }
    ],
@@ -769,6 +814,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 7"
      }
+    },
+    {
+     "codigo": "BF551037",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 6: RING SNAP OUTPUT"
+     }
     }
    ],
    "catalogo": {
@@ -814,6 +868,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 8"
+     }
+    },
+    {
+     "codigo": "JG551214",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 7: GEAR THIRD-FOURTH DRIVE"
      }
     }
    ],
@@ -864,6 +927,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 9"
      }
+    },
+    {
+     "codigo": "JG551220",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 8: GEAR FIFTH DRIVE"
+     }
     }
    ],
    "catalogo": {
@@ -913,6 +985,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 10"
      }
+    },
+    {
+     "codigo": "JG551227",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 9: GEAR 2ND DRIVE"
+     }
     }
    ],
    "catalogo": {
@@ -961,6 +1042,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 11"
+     }
+    },
+    {
+     "codigo": "JG551022",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 10: WASHER PLAIN 2ND GEAR I/P SHAFT"
      }
     }
    ],
@@ -1053,6 +1143,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 14"
+     }
+    },
+    {
+     "codigo": "DH101235",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 12: CIRCLIP"
      }
     }
    ],
@@ -1194,6 +1293,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 17"
+     }
+    },
+    {
+     "codigo": "BF551037",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 6: RING SNAP OUTPUT"
      }
     }
    ],
@@ -1431,6 +1539,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 22"
      }
+    },
+    {
+     "codigo": "JG551215",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 18: GEAR 4TH DRIVEN"
+     }
     }
    ],
    "catalogo": {
@@ -1529,6 +1646,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 24"
      }
+    },
+    {
+     "codigo": "JG551000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 21: BUSH IST DRIVEN"
+     }
     }
    ],
    "catalogo": {
@@ -1574,6 +1700,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 25"
+     }
+    },
+    {
+     "codigo": "JG551225",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 20: GEAR 1ST DRIVEN (G2)"
      }
     }
    ],
@@ -1670,6 +1805,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 27 (17,5 × 1,5)"
      }
+    },
+    {
+     "codigo": "DK101352",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 24: O-RING SPROCKET COLLAR(17.5*1.5)"
+     }
     }
    ],
    "catalogo": {
@@ -1724,6 +1868,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 28 (BS IV)"
+     }
+    },
+    {
+     "codigo": "JG551031",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 23: COLLAR SPROCKET"
      }
     }
    ],
@@ -1816,6 +1969,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 8, item 31 (M6 × 10, com trava pré-aplicada)"
+     }
+    },
+    {
+     "codigo": "LAE00017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 27: BOLT FLANGED M6X1"
      }
     }
    ],
@@ -1930,6 +2092,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 2"
      }
+    },
+    {
+     "codigo": "39199020",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 2: BEARING - NEEDLE"
+     }
     }
    ],
    "catalogo": {
@@ -1976,6 +2147,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 3 (12,5 × 24 × 0,8)"
      }
+    },
+    {
+     "codigo": "LDB00020",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 3: WASHER 12.5X24X0.8T"
+     }
     }
    ],
    "catalogo": {
@@ -2021,6 +2201,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 4"
+     }
+    },
+    {
+     "codigo": "JG551017",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 4: SPRING (LEVER CLUTCH)"
      }
     }
    ],
@@ -2117,6 +2306,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 6"
      }
+    },
+    {
+     "codigo": "JU551401",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 6: ROD PUSH_G2 (FINAL)"
+     }
     }
    ],
    "catalogo": {
@@ -2165,6 +2363,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 7"
+     }
+    },
+    {
+     "codigo": "JG541230",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 7: CAP OIL FILLING"
      }
     }
    ],
@@ -2304,6 +2511,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 9"
      }
+    },
+    {
+     "codigo": "DS101215",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 9: CLIP - WIRE"
+     }
     }
    ],
    "catalogo": {
@@ -2350,6 +2566,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 10"
      }
+    },
+    {
+     "codigo": "39104119",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 10: SEAL - OIL"
+     }
     }
    ],
    "catalogo": {
@@ -2395,6 +2620,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 11"
+     }
+    },
+    {
+     "codigo": "39099906",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 5: PIN - HOLLOW DOWEL"
      }
     }
    ],
@@ -2580,6 +2814,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 15"
      }
+    },
+    {
+     "codigo": "39104619",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 15: SEAL - OIL"
+     }
     }
    ],
    "catalogo": {
@@ -2625,6 +2868,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 16"
+     }
+    },
+    {
+     "codigo": "JG541231",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 16: PLATE -POSITION"
      }
     }
    ],
@@ -2672,6 +2924,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 17"
      }
+    },
+    {
+     "codigo": "AA101437",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 10 (Engine Assembly / Crankcase RH) do catálogo UG2, item 9: SCREW :- PRE-COATED"
+     }
     }
    ],
    "catalogo": {
@@ -2717,6 +2978,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 18"
+     }
+    },
+    {
+     "codigo": "JL541222",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 18: DECAL TRIPLE SPARK"
      }
     }
    ],
@@ -2764,6 +3034,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 19"
      }
+    },
+    {
+     "codigo": "JL541230",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 20: DAMPER CLUTCH COVER"
+     }
     }
    ],
    "catalogo": {
@@ -2809,6 +3088,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 20"
+     }
+    },
+    {
+     "codigo": "JL541231",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 21: PLATE DAMPER CLUTCH COVER"
      }
     }
    ],
@@ -2856,6 +3144,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 21 (M5 × 10)"
      }
+    },
+    {
+     "codigo": "DH101388",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 22: "
+     }
     }
    ],
    "catalogo": {
@@ -2901,6 +3198,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 16, item 22"
+     }
+    },
+    {
+     "codigo": "JL541218",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 19: JET OIL COVER CLUTCH"
      }
     }
    ],
@@ -2993,6 +3299,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 18, item 4"
+     }
+    },
+    {
+     "codigo": "JG551428",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 17 (Clutch Assembly) do catálogo UG2, item 4: Washer Clutch"
      }
     }
    ],
@@ -3454,6 +3769,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 18, item 12"
      }
+    },
+    {
+     "codigo": "39220011",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 6 (Crankshaft) do catálogo UG2, item 8: WASHER - PLAIN (PRIMARY DRIVE GEAR)"
+     }
     }
    ],
    "catalogo": {
@@ -3500,6 +3824,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 18, item 13 (com trava pré-aplicada)"
      }
+    },
+    {
+     "codigo": "DH101648",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 17 (Clutch Assembly) do catálogo UG2, item 13: Nut Clutch Center Lock"
+     }
     }
    ],
    "catalogo": {
@@ -3545,6 +3878,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 18, item 14"
+     }
+    },
+    {
+     "codigo": "JG551423",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 17 (Clutch Assembly) do catálogo UG2, item 14: Clutch Lifter Bearing"
      }
     }
    ],
@@ -3750,6 +4092,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 48, item 2"
      }
+    },
+    {
+     "codigo": "JL161200",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 44 (Control Cables) do catálogo UG2, item 2: CABLE CLUTCH"
+     }
     }
    ],
    "catalogo": {
@@ -3798,6 +4149,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 1"
+     }
+    },
+    {
+     "codigo": "JG561011",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 1: DRUM COMPLETE GEAR SHIFT"
      }
     }
    ],
@@ -3848,6 +4208,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 2"
      }
+    },
+    {
+     "codigo": "EC561023",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 2: SPRING GEAR SWITCH INDICATOR"
+     }
     }
    ],
    "catalogo": {
@@ -3893,6 +4262,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 3"
+     }
+    },
+    {
+     "codigo": "39260607",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 3: PIN - PARALLEL"
      }
     }
    ],
@@ -3940,6 +4318,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 4"
      }
+    },
+    {
+     "codigo": "JG561010",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 4: SPACER-GUIDE GEAR SHIFT"
+     }
     }
    ],
    "catalogo": {
@@ -3985,6 +4372,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 5"
+     }
+    },
+    {
+     "codigo": "JG561222",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 5: GUIDE GEAR SHIFT"
      }
     }
    ],
@@ -4077,6 +4473,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 7"
+     }
+    },
+    {
+     "codigo": "JG561012",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 7: FORK GEAR SHIFT INPUT"
      }
     }
    ],
@@ -4176,6 +4581,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 9"
      }
+    },
+    {
+     "codigo": "JG561016",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 9: SHAFT GEAR SHIFT FORK_G2"
+     }
     }
    ],
    "catalogo": {
@@ -4221,6 +4635,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 10"
+     }
+    },
+    {
+     "codigo": "JG561225",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 10: SHAFT GEAR SHIFT FORK OUTPUT"
      }
     }
    ],
@@ -4268,6 +4691,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 11"
      }
+    },
+    {
+     "codigo": "JG561215",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 11: COMPRESSION SPRING"
+     }
     }
    ],
    "catalogo": {
@@ -4313,6 +4745,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 9, item 12"
+     }
+    },
+    {
+     "codigo": "JG561008",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 12: GEAR INDICATOR PIN"
      }
     }
    ],
@@ -4475,6 +4916,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 3"
+     }
+    },
+    {
+     "codigo": "DH101509",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 9 (Gear Change Mechanism) do catálogo UG2, item 6: DAMPER"
      }
     }
    ],
@@ -4871,6 +5321,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 11"
      }
+    },
+    {
+     "codigo": "JG561215",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 11: COMPRESSION SPRING"
+     }
     }
    ],
    "catalogo": {
@@ -4967,6 +5426,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 13"
      }
+    },
+    {
+     "codigo": "JG561217",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 9 (Gear Change Mechanism) do catálogo UG2, item 13: BUSH-TORSION SPRING"
+     }
     }
    ],
    "catalogo": {
@@ -5014,6 +5482,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 14"
+     }
+    },
+    {
+     "codigo": "JL561409",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 9 (Gear Change Mechanism) do catálogo UG2, item 8: BOLT GEAR CHANGE LEVER"
      }
     }
    ],
@@ -5063,6 +5540,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 15"
      }
+    },
+    {
+     "codigo": "JL561410",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 9 (Gear Change Mechanism) do catálogo UG2, item 10: WASHER PLAIN"
+     }
     }
    ],
    "catalogo": {
@@ -5111,6 +5597,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 10, item 16"
      }
+    },
+    {
+     "codigo": "01100905",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 9 (Gear Change Mechanism) do catálogo UG2, item 9: RING - O"
+     }
     }
    ],
    "catalogo": {
@@ -5158,6 +5653,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 1"
+     }
+    },
+    {
+     "codigo": "JL181205",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 1: COVER ASSLY CHAIN"
      }
     }
    ],
@@ -5208,6 +5712,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 2"
+     }
+    },
+    {
+     "codigo": "JG122028",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 2: EXTRUDED WASHER"
      }
     }
    ],
@@ -5368,6 +5881,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 5 (desde out/2014)"
      }
+    },
+    {
+     "codigo": "DT181000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 5: TUBE HUGGER"
+     }
     }
    ],
    "catalogo": {
@@ -5423,6 +5945,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 6 (desde out/2014)"
      }
+    },
+    {
+     "codigo": "DT181415",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 6: COVER TUBE HUGGER"
+     }
     }
    ],
    "catalogo": {
@@ -5468,6 +5999,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 7"
+     }
+    },
+    {
+     "codigo": "JL181408",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 7: COVER 2-HUGGER REAR"
      }
     }
    ],
@@ -5561,6 +6101,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 9 (cabeça especial)"
      }
+    },
+    {
+     "codigo": "LAC00037",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 9: SCREW BUTN HD-M6X1XL8XBLXPRECOAT"
+     }
     }
    ],
    "catalogo": {
@@ -5653,6 +6202,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 11 (soquete especial)"
      }
+    },
+    {
+     "codigo": "LAC00054",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 14: BOLT SOCKET-M6X1XL16XBLKXFL.HEAD"
+     }
     }
    ],
    "catalogo": {
@@ -5699,6 +6257,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 12"
      }
+    },
+    {
+     "codigo": "JL181410",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 12: COLLAR"
+     }
     }
    ],
    "catalogo": {
@@ -5744,6 +6311,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 13"
+     }
+    },
+    {
+     "codigo": "JL181253",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 13: CHAIN COVER SIDE RH"
      }
     }
    ],
@@ -5799,6 +6375,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 49, item 14 (segunda linha)"
+     }
+    },
+    {
+     "codigo": "LAC00008",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 22: SCREW BUTTON HEAD-M6X1XL20XBLACK"
+     }
+    },
+    {
+     "codigo": "LAC00054",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 14: BOLT SOCKET-M6X1XL16XBLKXFL.HEAD"
      }
     }
    ],

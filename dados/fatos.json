@@ -592,20 +592,21 @@
     {
       "id": "freio.d.cilindro_mestre_diametro",
       "nome": "Diâmetro do pistão do cilindro mestre dianteiro",
-      "valor": 0.014,
+      "valor": 0.013,
       "unidade": "m",
       "faixa": [
-        0.0127,
-        0.0159
+        0.0128,
+        0.0135
       ],
-      "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Tamanhos comerciais típicos: 1/2\", 14 mm, 5/8\". Nenhuma fonte da NS200 encontrada"
+        "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+        "local": "prancha 32 (Front Master Cylinder), item 14: \"MJR KIT # FR MASTER CYL (Ø13\" (o texto do PDF corta depois do 13)"
       },
-      "variante": "BR 2026"
+      "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+      "nota": "21/12/2026: o kit de reparo maior do mestre dianteiro da UG2 (36DT0034) é do pistão de Ø13 mm. O texto do catálogo é cortado no \"13\": o valor pode ter décimos (faixa até 13,5 mm). Era suposição de 14 mm (faixa 12,7 a 15,9). Mudou a E002 e a E016 (relação de pressão)."
     },
     {
       "id": "freio.d.pistao_pinca_diametro",
@@ -3409,20 +3410,21 @@
     {
       "id": "freio.t.cilindro_mestre_diametro",
       "nome": "Diâmetro do cilindro mestre traseiro",
-      "valor": 0.0127,
+      "valor": 0.014,
       "unidade": "m",
       "faixa": [
-        0.011,
-        0.014
+        0.0139,
+        0.0141
       ],
-      "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Não cotado; 1/2\" é o tamanho mais comum em freio traseiro de moto"
+        "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+        "local": "prancha 35 (Rear Disc Brake System), itens 17 e 18: \"MJR KIT - REAR M/ CYL-(Ø14)\" e \"MINOR KIT - REAR M/ CYL-(Ø14)\""
       },
-      "variante": "NS200"
+      "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+      "nota": "21/12/2026: os kits de reparo do mestre traseiro da UG2 (36DT0039 e 36DT0040) são do pistão de Ø14 mm. Era suposição de 12,7 mm (1/2 pol; faixa 11 a 14)."
     },
     {
       "id": "freio.t.pistao_pinca_diametro",

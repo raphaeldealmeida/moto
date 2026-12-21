@@ -34,6 +34,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 46 do catálogo da BikeAparts, item 8: Pump Fuel (bomba de combustível)"
      }
+    },
+    {
+     "codigo": "AA201375",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 6: PUMP FUEL"
+     }
     }
    ],
    "catalogo": null,
@@ -123,6 +132,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 46 do catálogo da BikeAparts, item 2: Fuel Level Sensor"
      }
+    },
+    {
+     "codigo": "JL402602",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 10: FUEL LEVEL SENSOR(JNS)"
+     }
     }
    ],
    "catalogo": null,
@@ -185,6 +203,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 18 do catálogo da BikeAparts, item 2: Fuel Injector"
+     }
+    },
+    {
+     "codigo": "JG611007",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 2: FUEL INJECTOR"
      }
     }
    ],
@@ -382,6 +409,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 18 do catálogo da BikeAparts, item 8: Sensor Throttle Position"
      }
+    },
+    {
+     "codigo": "DT351803",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 8: SENSOR THROTTLE POSITION"
+     }
     }
    ],
    "catalogo": {
@@ -441,6 +477,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 18 do catálogo da BikeAparts, item 6: Sensor TMAP"
      }
+    },
+    {
+     "codigo": "JG351805",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 6: SENSOR TMAP"
+     }
     }
    ],
    "catalogo": null,
@@ -481,6 +526,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 18 do catálogo da BikeAparts, item 5: Stepper Motor (IACV)"
+     }
+    },
+    {
+     "codigo": "JG611206",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 18 (Throttle Body) do catálogo UG2, item 5: MOTOR STEPPER (IACV)"
      }
     }
    ],
@@ -588,6 +642,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 19 do catálogo da BikeAparts, item 1: Assembly Air Filter"
+     }
+    },
+    {
+     "codigo": "DT581064",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 1: ASSEMBLY AIR FILTER"
      }
     }
    ],
@@ -2621,6 +2684,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 20, item 19 (M6 × 33)"
      }
+    },
+    {
+     "codigo": "KADA0630",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 20 (Silencer Assembly) do catálogo UG2, item 8: BOLT FLANGED M6X1"
+     }
     }
    ],
    "catalogo": {
@@ -3338,6 +3410,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 21, item 17 (11,5 × 8,4; BS IV)"
+     }
+    },
+    {
+     "codigo": "JG171029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 14 (Radiator) do catálogo UG2, item 31: SPRING BAND CLAMP 11.5 x 8.4"
      }
     }
    ],

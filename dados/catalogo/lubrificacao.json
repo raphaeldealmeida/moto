@@ -65,6 +65,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 12, item 15 (com anel O)"
      }
+    },
+    {
+     "codigo": "JA541048",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 11 (Crankcase LH) do catálogo UG2, item 15: STRAINER CAP WITH O-RING"
+     }
     }
    ],
    "catalogo": {
@@ -112,6 +121,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 14, item 1 (conjunto completo)"
+     }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
      }
     }
    ],
@@ -161,6 +179,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 14, item 1 (vem no conjunto da bomba; não é vendida à parte)"
+     }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
      }
     }
    ],
@@ -219,6 +246,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 14, item 2 (anel elástico, 200 NS)"
      }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
+     }
     }
    ],
    "catalogo": {
@@ -266,6 +302,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 11, item 24"
+     }
+    },
+    {
+     "codigo": "JG571014",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 10 (Engine Assembly / Crankcase RH) do catálogo UG2, item 24: OIL FILTER"
      }
     }
    ],
@@ -335,6 +380,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 11, item 26 (BS IV)"
+     }
+    },
+    {
+     "codigo": "JL571001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 10 (Engine Assembly / Crankcase RH) do catálogo UG2, item 26: CAP OIL FILTER"
      }
     }
    ],
@@ -616,6 +670,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
       "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Pigtail Oil Pressure Switch, adicionado em 13.09.19"
      }
+    },
+    {
+     "codigo": "DK101225",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 5: SWITCH PRESSURE OIL"
+     }
+    },
+    {
+     "codigo": "JL402219",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 7: PIGTAIL OIL PRESSURE SWITCH"
+     }
     }
    ],
    "catalogo": {
@@ -664,6 +736,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 11, item 25"
+     }
+    },
+    {
+     "codigo": "JG571016",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 10 (Engine Assembly / Crankcase RH) do catálogo UG2, item 25: RING O"
      }
     }
    ],
@@ -766,6 +847,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 12, item 14a (não ilustrado)"
      }
+    },
+    {
+     "codigo": "LJA00004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 11 (Crankcase LH) do catálogo UG2, item 17: STRAINER O RING"
+     }
     }
    ],
    "catalogo": {
@@ -858,6 +948,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 14, item 3"
      }
+    },
+    {
+     "codigo": "39099906",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 5: PIN - HOLLOW DOWEL"
+     }
     }
    ],
    "catalogo": {
@@ -903,6 +1002,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 14, item 4 (M6 × 1 × 30L, pré-revestido)"
+     }
+    },
+    {
+     "codigo": "LAE00018",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 13 (Oil Pump) do catálogo UG2, item 6: BOLT FLANGED M6X1"
      }
     }
    ],

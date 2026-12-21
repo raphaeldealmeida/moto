@@ -7,7 +7,7 @@
    "saida": {
     "forcaMao": 100.0,
     "razaoManete": 5.0,
-    "dMestre": 0.014,
+    "dMestre": 0.013,
     "dPistaoPinca": 0.027,
     "nPistoes": 2,
     "eficiencia": 0.95,
@@ -129,7 +129,7 @@
     },
     "sigma": 0.1,
     "torquePorPascal": 0.00011574777158736013,
-    "pressaoMax": 8120150.157749763,
+    "pressaoMax": 9417452.253958303,
     "tSubida": 0.25,
     "rho": 1.2,
     "cda": 0.565,
@@ -251,7 +251,7 @@
     "mu": 1.0,
     "cenario": {
      "tipo": "freada",
-     "forca": 1964.7678807223515,
+     "forca": 2278.6657078200055,
      "tSubida": 0.25,
      "t0": 0.3
     },
@@ -506,7 +506,7 @@
     "cadeia": {
      "forcaMao": 1.0,
      "razaoManete": 4.0,
-     "dMestre": 0.0127,
+     "dMestre": 0.014,
      "dPistaoPinca": 0.03,
      "nPistoes": 1,
      "eficiencia": 0.95,

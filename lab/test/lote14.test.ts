@@ -1,6 +1,7 @@
 // Lote 14 da F8: primeira rodada de lojas e fotos de anúncio (21/12/2026).
 import { describe, it, expect } from 'vitest';
 import { catalogo } from '../src/catalogo';
+import { fatos } from '../src/fatos';
 
 describe('lote 14 (lojas e fotos de anúncio)', () => {
   const ids = ['p28.1', 'quadro.balanca', 'freio.d.cilindro_mestre', 'arref.radiador', 'freio.t.pinca', 'freio.t.cilindro_mestre', 'freio.d.pinca', 'abs.unidade', 'injecao.corpo_borboleta', 'injecao.injetor'];
@@ -13,15 +14,16 @@ describe('lote 14 (lojas e fotos de anúncio)', () => {
       expect(f.pendencias.some((p) => p.startsWith('loja:')), id).toBe(false);
     }
   });
-  it('só o anúncio que cita a variante (FI) confirma o código; os outros ficam "a confirmar"', () => {
-    const confirmados: Record<string, string> = { 'p28.1': 'JL122006', 'freio.t.pinca': 'DT131826', 'injecao.corpo_borboleta': 'DT611210' };
+  it('"confirmado" só com anúncio que cita a FI (https) ou com o catálogo da Bajaj da UG2 FI ABS; o resto fica "a confirmar"', () => {
+    const confirmadosPorAnuncio: Record<string, string> = { 'p28.1': 'JL122006', 'freio.t.pinca': 'DT131826', 'injecao.corpo_borboleta': 'DT611210' };
     for (const id of ids) {
       const f = catalogo.find((x) => x.id === id)!;
-      const conf = f.codigos.filter((c) => c.status === 'confirmado');
-      if (confirmados[id]) {
-        expect(conf.length, id).toBeGreaterThan(0);
-        expect(conf.every((c) => c.codigo === confirmados[id] && /FI/.test(c.variante) && c.fonte.documento.startsWith('https://')), id).toBe(true);
-      } else expect(conf.length, id).toBe(0);
+      for (const c of f.codigos.filter((k) => k.status === 'confirmado')) {
+        const porUg2 = c.fonte.documento.includes('ug2-fi-abs') && /UG2/.test(c.variante);
+        const porAnuncio = confirmadosPorAnuncio[id] === c.codigo && /FI/.test(c.variante) && c.fonte.documento.startsWith('https://');
+        expect(porUg2 || porAnuncio, `${id} ${c.codigo}`).toBe(true);
+      }
+      for (const [fid, cod] of Object.entries(confirmadosPorAnuncio)) if (fid === id) expect(f.codigos.some((c) => c.codigo === cod && c.status === 'confirmado' && c.fonte.documento.startsWith('https://')), `${id} ${cod}`).toBe(true);
     }
   });
   it('a unidade ABS achada é de UM canal e a ficha avisa (a BR tem dois)', () => {
@@ -65,5 +67,19 @@ describe('lote 14 (catálogo da BikeAparts, NS200 2025 BS6)', () => {
       expect(c, `${id} ${cod}`).toBeTruthy();
       expect(c!.status).toBe('a confirmar');
     }
+  });
+});
+
+describe('lote 14 (catálogo UG2 FI ABS da Bajaj, 27/03/2026)', () => {
+  it('os diâmetros dos cilindros mestres vêm do catálogo da UG2 (Ø13 mm na frente, Ø14 mm atrás), como "documento"', () => {
+    const f = fatos.find((x) => x.id === 'freio.d.cilindro_mestre_diametro')!, t = fatos.find((x) => x.id === 'freio.t.cilindro_mestre_diametro')!;
+    expect(f.valor).toBeCloseTo(0.013, 6); expect(t.valor).toBeCloseTo(0.014, 6);
+    for (const x of [f, t]) { expect(x.metodo).toBe('documento'); expect(x.fonte.documento).toContain('ug2-fi-abs'); }
+  });
+  it('as fichas ganharam códigos "confirmado" da UG2 com a prancha e o item do catálogo dela', () => {
+    const c = catalogo.find((x) => x.id === 'abs.unidade')!.codigos.find((k) => k.codigo === 'JR131984' && /UG2/.test(k.variante))!;
+    expect(c.status).toBe('confirmado');
+    expect(c.fonte.local).toMatch(/prancha 37/);
+    expect(catalogo.filter((f) => f.codigos.some((k) => /UG2/.test(k.variante) && k.status === 'confirmado')).length).toBeGreaterThan(300);
   });
 });

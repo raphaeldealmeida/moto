@@ -84,6 +84,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 13"
      }
+    },
+    {
+     "codigo": "JL131203",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 3: AXLE"
+     }
     }
    ],
    "catalogo": {
@@ -158,6 +167,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 27 do catálogo da BikeAparts, item 3: Assembly Swing Arm Comp"
+     }
+    },
+    {
+     "codigo": "DT122029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 3: ARM ASSEMBLY SWING"
      }
     }
    ],
@@ -388,6 +406,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 5"
      }
+    },
+    {
+     "codigo": "JL131216",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 15: SPACER ASSEMBLY"
+     }
     }
    ],
    "catalogo": {
@@ -442,6 +469,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 6"
+     }
+    },
+    {
+     "codigo": "JL131232",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 12: DAMPER COUPLING"
      }
     }
    ],
@@ -657,6 +693,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 7"
      }
+    },
+    {
+     "codigo": "JL131225",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 9: COUPLING -6 LUG"
+     }
     }
    ],
    "catalogo": {
@@ -760,6 +805,24 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 9 (BS IV)"
      }
+    },
+    {
+     "codigo": "DK151012",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 7: SEAL_OIL COUPLING 47X28X7"
+     }
+    },
+    {
+     "codigo": "30151082",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 17: SEAL OIL"
+     }
     }
    ],
    "catalogo": {
@@ -805,6 +868,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 10"
+     }
+    },
+    {
+     "codigo": "LAA00019",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 10: BOLT D-M8X1.25XL50XCL 10.9XBLACK"
      }
     }
    ],
@@ -944,6 +1016,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 14"
      }
+    },
+    {
+     "codigo": "DK151015",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 11: SLEEVE"
+     }
     }
    ],
    "catalogo": {
@@ -989,6 +1070,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 15"
+     }
+    },
+    {
+     "codigo": "JL131211",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 6: SPACER"
      }
     }
    ],
@@ -1082,6 +1172,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 18"
      }
+    },
+    {
+     "codigo": "LDB00029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 11: WASHER PLAIN"
+     }
     }
    ],
    "catalogo": {
@@ -1127,6 +1226,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 19"
+     }
+    },
+    {
+     "codigo": "LCJ00002",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 12: NUT U M14X1.5"
      }
     }
    ],
@@ -1174,6 +1282,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 20"
      }
+    },
+    {
+     "codigo": "DK151081",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 23: SPACER I"
+     }
     }
    ],
    "catalogo": {
@@ -1219,6 +1336,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 36, item 21"
+     }
+    },
+    {
+     "codigo": "DK151082",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 34 (Rear Hub) do catálogo UG2, item 22: SPACER II"
      }
     }
    ],
@@ -1283,6 +1409,15 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 27 do catálogo da BikeAparts, item 1: Shock Absorber Mono"
+     }
+    },
+    {
+     "codigo": "JF122134",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 1: SHOCKABSORBER REAR"
      }
     }
    ],
@@ -1371,6 +1506,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 2 (M10 × 1,25 × 55)"
      }
+    },
+    {
+     "codigo": "LAC00019",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 2: BOLT SOCKET M10X1.25"
+     }
     }
    ],
    "catalogo": {
@@ -1417,6 +1561,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 4"
      }
+    },
+    {
+     "codigo": "DG171016",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 4: SLEEVE"
+     }
     }
    ],
    "catalogo": {
@@ -1462,6 +1615,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 5"
+     }
+    },
+    {
+     "codigo": "DG171018",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 5: BEARING - NEEDLE"
      }
     }
    ],
@@ -1512,6 +1674,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 6 (não ilustrado)"
      }
+    },
+    {
+     "codigo": "DG171019",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 6: SEAL - OIL"
+     }
     }
    ],
    "catalogo": {
@@ -1557,6 +1728,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 7"
+     }
+    },
+    {
+     "codigo": "JL122002",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 7: CAP SWING ARM TUBE"
      }
     }
    ],
@@ -1604,6 +1784,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 8"
      }
+    },
+    {
+     "codigo": "JL122001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 8: ADJUSTER CHAIN LH"
+     }
     }
    ],
    "catalogo": {
@@ -1649,6 +1838,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 9"
+     }
+    },
+    {
+     "codigo": "JL122009",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 9: ADJUSTER CHAIN RH"
      }
     }
    ],
@@ -1696,6 +1894,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 10"
      }
+    },
+    {
+     "codigo": "JL122003",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 10: SLIDER CHAIN"
+     }
     }
    ],
    "catalogo": {
@@ -1741,6 +1948,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 11"
+     }
+    },
+    {
+     "codigo": "39045411",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 11: WASHER - PLAIN"
      }
     }
    ],
@@ -1834,6 +2050,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 13"
      }
+    },
+    {
+     "codigo": "JL122004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 13: SPACER CHAIN ADJUSTER"
+     }
     }
    ],
    "catalogo": {
@@ -1879,6 +2104,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 14"
+     }
+    },
+    {
+     "codigo": "JL122008",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 14: SPACER"
      }
     }
    ],
@@ -1926,6 +2160,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 15"
      }
+    },
+    {
+     "codigo": "JL181224",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 15: GROMMET I"
+     }
     }
    ],
    "catalogo": {
@@ -1971,6 +2214,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 16"
+     }
+    },
+    {
+     "codigo": "JL181225",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 16: GROMMET II"
      }
     }
    ],
@@ -2026,6 +2278,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 17 (Ref. Cir. IB-173)"
+     }
+    },
+    {
+     "codigo": "JL122026",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 17: SHAFT SWING ARM ASSEMBLY"
      }
     }
    ],
@@ -2084,6 +2345,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 18 (Ref. Cir. IB-173)"
+     }
+    },
+    {
+     "codigo": "DT113848",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 18: CAP SWING ARM PIVOT"
      }
     }
    ],

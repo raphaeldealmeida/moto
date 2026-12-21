@@ -34,6 +34,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 33 do catálogo da BikeAparts, item 4: Front Wheel Slate Gray"
      }
+    },
+    {
+     "codigo": "56JR9A1Y",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 30 (Tube / Tyre / Rim) do catálogo UG2, item 3: "
+     }
     }
    ],
    "catalogo": {
@@ -100,6 +109,15 @@
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 33 do catálogo da BikeAparts, item 1: Axle (garfo convencional)"
      }
+    },
+    {
+     "codigo": "JL131034",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 1: AXLE DIA 15"
+     }
     }
    ],
    "catalogo": {
@@ -147,6 +165,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 2"
+     }
+    },
+    {
+     "codigo": "JG131001",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 5: SLEEVE ASSEMBLY"
      }
     }
    ],
@@ -243,6 +270,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 4"
      }
+    },
+    {
+     "codigo": "DG151005",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 6: SEAL - OIL"
+     }
     }
    ],
    "catalogo": {
@@ -288,6 +324,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 6 (M8)"
+     }
+    },
+    {
+     "codigo": "JD131811",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 9: SCREW SOCKET STEP M8X1.25"
      }
     }
    ],
@@ -629,6 +674,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 15"
      }
+    },
+    {
+     "codigo": "LDB00029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 11: WASHER PLAIN"
+     }
     }
    ],
    "catalogo": {
@@ -674,6 +728,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 16 (M14)"
+     }
+    },
+    {
+     "codigo": "LCJ00002",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 31 (Front Hub) do catálogo UG2, item 12: NUT U M14X1.5"
      }
     }
    ],
@@ -770,6 +833,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 32, item 2"
+     }
+    },
+    {
+     "codigo": "DK151026",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 30 (Tube / Tyre / Rim) do catálogo UG2, item 2: VALVE TUBELESS TYRE"
      }
     }
    ],
