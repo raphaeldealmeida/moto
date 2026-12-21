@@ -2084,10 +2084,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote24.ts (lote 24)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2124,9 +2124,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: roda livre da partida, sem cota publicada (Ø e largura); só o rotor tem L1"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "21",
@@ -5770,7 +5768,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por injecao.boia (L1; a boia e o braço são o sensor de nível dentro do tanque, a ficha não tem forma própria)",
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": true,

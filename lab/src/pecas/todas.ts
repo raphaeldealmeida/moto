@@ -14,6 +14,7 @@ import { geometriaLote19 } from './lote19';
 import { geometriaLote20 } from './lote20';
 import { geometriaLote21 } from './lote21';
 import { geometriaLote22 } from './lote22';
+import { geometriaLote24 } from './lote24';
 
 /** Página 3D de sistema que desenha cada grupo (as peças A dos lotes só aparecem na moto inteira). */
 export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
@@ -33,6 +34,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
     ...geometriaLote20().map((g) => ({ g, pagina: null })),
     ...geometriaLote21().map((g) => ({ g, pagina: null })),
     ...geometriaLote22().map((g) => ({ g, pagina: null })),
+    ...geometriaLote24().map((g) => ({ g, pagina: null })),
   ];
 }
 export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);
