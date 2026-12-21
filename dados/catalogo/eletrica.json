@@ -2067,6 +2067,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 21 (Starter Assembly) do catálogo UG2, item 10: BODY STARTER CLUTCH"
      }
+    },
+    {
+     "codigo": "JG351019",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/starter-clutch-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Body Starter Clutch| JG351019\", código JG351019 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2091,13 +2100,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-starter-clutch.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_starter_clutch_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/starter-clutch-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"starter-clutch\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "85143e60df7e0a0db9af0f00e94ddffc69cce61c88c27e9acd6573c1366125d9"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/starter-clutch-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Body Starter Clutch| JG351019 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: roda livre da partida, sem cota publicada (Ø e largura); só o rotor tem L1",
-    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: roda livre da partida, sem cota publicada (Ø e largura); só o rotor tem L1"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -5657,6 +5685,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 10: FUEL LEVEL SENSOR(JNS)"
      }
+    },
+    {
+     "codigo": "JL402602",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Fuel Level Sensor(Jns)| JL402602\", código JL402602 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -5681,13 +5718,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-fuel-pump.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_fuel_pump_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"fuel-pump\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "9591260bf611734ac2591dc96feeb7361da40395963539daf0c124961218709b"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Fuel Level Sensor(Jns)| JL402602 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)",
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": true,

@@ -34,6 +34,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 16: RADIATOR CORE"
      }
+    },
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Radiator Core| JL601234\", código JL601234 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -81,6 +90,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "832dda2f16d79cf2d4811cf3de7c14b0f49aeb69a9b4489cd30366ff05fce24b"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
     }
    ],
    "compra": [
@@ -97,6 +117,14 @@
      "loja": "99rpm",
      "pais": "IN",
      "titulo": "Bajaj Pulsar 200NS: Radiator",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Radiator Core| JL601234 (página do conjunto, Pulsar NS200 USD Fork 2023)",
      "data": "2026-12-21",
      "verificado": true
     }
@@ -242,6 +270,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 21: FAN RADIATOR"
      }
+    },
+    {
+     "codigo": "JP601235",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-fan-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Fan Radiator| JG601237| JG601400| JF601401| JP601235\", código JP601235 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -267,14 +304,33 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator-fan.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator_fan.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-fan-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator-fan\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "25d814762b54a1c4261fd0bd522baf03a01912ec4595b4495d949600a9e1f310"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-fan-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Fan Radiator| JG601237| JG601400| JF601401| JP601235 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "diâmetro da hélice sem cota publicada",
-    "corrente do motor da ventoinha sem cota (eletrica.ventoinha é suposição)",
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+    "corrente do motor da ventoinha sem cota (eletrica.ventoinha é suposição)"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -356,6 +412,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 10: COVER THERMOSTAT"
      }
+    },
+    {
+     "codigo": "JL511029",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Cover Thermostat| JL511029\", código JL511029 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -381,13 +446,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-cylinder-head.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_cylinder_head_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"cylinder-head\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "157e2fbf3e921a0cb28d694a4d42e53c4e3b426c37a3d64589e15af768030240"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Cover Thermostat| JL511029 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "2",
     "item": "10",
@@ -509,6 +592,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 6: HOSE THERMOSTAT TO RADIATOR"
      }
+    },
+    {
+     "codigo": "JL601000",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Hose Thermostat To Radiator| JL601000\", código JL601000 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -534,13 +626,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Hose Thermostat To Radiator| JL601000 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "14",
     "item": "6",
@@ -571,6 +681,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 10: COOLANT HOSE RADIATOR TO T"
      }
+    },
+    {
+     "codigo": "JL601220",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Hose Coolant (Rad To Co Pump)| JL601220\", código JL601220 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -596,13 +715,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Hose Coolant (Rad To Co Pump)| JL601220 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "catalogoUg2": {
     "prancha": "14",
     "item": "10",
@@ -633,6 +770,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 13: PIPE COOLANT \"T\" ASSEMBLY"
      }
+    },
+    {
+     "codigo": "JL601228",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Pipe Coolant ''T'' Assembly| JL601228| JL601208\", código JL601228 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -658,13 +804,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Pipe Coolant ''T'' Assembly| JL601228| JL601208 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "anel O LJA00005 (prancha 15, item 13) não desenhado",
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+    "anel O LJA00005 (prancha 15, item 13) não desenhado"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2624,6 +2789,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 14 (Radiator) do catálogo UG2, item 16: RADIATOR CORE"
      }
+    },
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Radiator Core| JL601234\", código JL601234 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2648,13 +2822,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Radiator Core| JL601234 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: coberta por arref.radiador (L1 existente; a ficha não tem forma própria)",
-    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: coberta por arref.radiador (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },

@@ -1880,6 +1880,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 24 (Engine Mountings) do catálogo UG2, item 1: ENG STAY LH WITH BLACK COLOR"
      }
+    },
+    {
+     "codigo": "56JL0601",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Eng Stay Lh With Black Color| 56JL0601\", código 56JL0601 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1904,13 +1913,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-mount.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_mount.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-mount\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "3ac729f27a1599925672cb88cbd1b208d3d63ecd153cc587a2d6f719fd4aa1d0"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Eng Stay Lh With Black Color| 56JL0601 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1943,6 +1971,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 24 (Engine Mountings) do catálogo UG2, item 2: ENG STAY RH WITH BLACK COLOR"
      }
+    },
+    {
+     "codigo": "56JL0701",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Eng Stay Rh With Black Color| 56JL0701\", código 56JL0701 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1967,13 +2004,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-mount.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_mount.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-mount\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "3ac729f27a1599925672cb88cbd1b208d3d63ecd153cc587a2d6f719fd4aa1d0"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-mount-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Eng Stay Rh With Black Color| 56JL0701 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -4136,6 +4192,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 42 (Fittings - Petrol Tank Cover, Side Covers & Cover Seat) do catálogo UG2, item 6: COVER ASSLY TANK MIDDLE"
      }
+    },
+    {
+     "codigo": "JL171048",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/grey-blue-painted-parts-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Tank Cover Central| JL171048\", código JL171048 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -4160,13 +4225,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-grey-blue-painted-parts.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_grey-blue_painted_parts_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/grey-blue-painted-parts-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"grey-blue-painted-parts\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4c796d65480355c202783d0a6ea6e6d8f8c02f05e1615ba6e00704dce588e777"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/grey-blue-painted-parts-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Tank Cover Central| JL171048 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -4715,6 +4799,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 42 (Fittings - Petrol Tank Cover, Side Covers & Cover Seat) do catálogo UG2, item 23: SEAT COWL CENTRAL INNER"
      }
+    },
+    {
+     "codigo": "JL181214",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/seat-cowl-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Seat Cowl Central Inner| JL181214\", código JL181214 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -4739,13 +4832,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-seat-cowl.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_seat_cowl.jpg",
+     "documento": "https://www.99rpm.com/bajaj/seat-cowl-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"seat-cowl\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "79a49ea9fa11c47b73e7ce8b0041a0e2ed63eb6020a7ff3a240070005d61ff68"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/seat-cowl-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Seat Cowl Central Inner| JL181214 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -5330,6 +5442,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 23 (Seat Assembly / Seat Lock) do catálogo UG2, item 1: SEAT ASSEMBLY FRONT"
      }
+    },
+    {
+     "codigo": "JL191001",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/front-seat-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Seat Assy Comp Front| JL191001\", código JL191001 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -5354,13 +5475,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-front-seat.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_front_seat.jpg",
+     "documento": "https://www.99rpm.com/bajaj/front-seat-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"front-seat\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6cb0f646db07b19ceb901ec167a84b6ef79c8f4c3f463e6540798c809cab034a"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/front-seat-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Seat Assy Comp Front| JL191001 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -5679,6 +5819,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 23 (Seat Assembly / Seat Lock) do catálogo UG2, item 7: SEAT ASSEMBLY PILLION"
      }
+    },
+    {
+     "codigo": "JL191004",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/rear-seat-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Seat Assy Comp Rear| JL191004\", código JL191004 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -5703,13 +5852,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-rear-seat.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_rear_seat.jpg",
+     "documento": "https://www.99rpm.com/bajaj/rear-seat-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"rear-seat\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "52221913cdb195c75eea3c2204ad388b572804f5e55a77d9a69eabc06be6741c"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/rear-seat-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Seat Assy Comp Rear| JL191004 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -7931,6 +8099,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 29 (Stand Assembly) do catálogo UG2, item 1: KIT STAND CENTER"
      }
+    },
+    {
+     "codigo": "36JL0025",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/center-stand-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Kit Center Stand-P200 Ns| 36JL0025| JL113215\", código 36JL0025 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -7955,13 +8132,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-center-stand.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_center_stand.jpg",
+     "documento": "https://www.99rpm.com/bajaj/center-stand-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"center-stand\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "711819b5dfc0e4436bd1f5946d25d767e6075c612b2331a479b981516b376688"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/center-stand-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Kit Center Stand-P200 Ns| 36JL0025| JL113215 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "29",
@@ -8371,6 +8566,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 29 (Stand Assembly) do catálogo UG2, item 9: STAND SIDE"
      }
+    },
+    {
+     "codigo": "JL113201",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/side-stand-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Side Stand| JL113201\", código JL113201 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -8395,13 +8599,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-side-stand.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_side_stand.jpg",
+     "documento": "https://www.99rpm.com/bajaj/side-stand-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"side-stand\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "01a04f38ffc7dd91c214528c89be6927b0581e4f37e14cd1b0af54b39857d3e6"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/side-stand-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Side Stand| JL113201 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "29",
@@ -8774,6 +8996,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 40 (Radiator Covers) do catálogo UG2, item 1: SHROUD ASSEMBLY RH"
      }
+    },
+    {
+     "codigo": "JL181019",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Shroud Assly Rh| JL181019| JL181229| JL181452| JL181318\", código JL181019 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -8798,13 +9029,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator-fairing.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator_grill.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator-fairing\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4635a38fe925c093c1b0c516e994ff6ed53206b8e036ce34c03351c2ebbb99ad"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Shroud Assly Rh| JL181019| JL181229| JL181452| JL181318 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -9178,6 +9428,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 40 (Radiator Covers) do catálogo UG2, item 9: SHROUD ASSEMBLY LH"
      }
+    },
+    {
+     "codigo": "JL181017",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Radiator Shroud Lh (K16)| JL181017| JL181451| JL181226\", código JL181017 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -9202,13 +9461,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-radiator-fairing.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_radiator_grill.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"radiator-fairing\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4635a38fe925c093c1b0c516e994ff6ed53206b8e036ce34c03351c2ebbb99ad"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-fairing-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Radiator Shroud Lh (K16)| JL181017| JL181451| JL181226 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -9356,6 +9634,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 16: BRACKET BELLY PAN"
      }
+    },
+    {
+     "codigo": "JL181307",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/belly-pan-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Bracket Belly Pan| JL181307\", código JL181307 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -9380,13 +9667,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-belly-pan.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_belly_pan.jpg",
+     "documento": "https://www.99rpm.com/bajaj/belly-pan-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"belly-pan\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "226caad3fd5f056d8335dc47dc783e8b4d0d89237216ad54497f10a0af9f2c8c"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/belly-pan-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Bracket Belly Pan| JL181307 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+    "3D: sem cota publicada para o nível A"
    ],
    "principal": true,
    "catalogoUg2": {

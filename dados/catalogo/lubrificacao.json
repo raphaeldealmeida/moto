@@ -136,6 +136,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
      }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Oil Pump| JU571000\", código JU571000 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -161,13 +170,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-oil-pump.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_oil_pump.jpg",
+     "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"oil-pump\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "81eb7ec93caac22dc1c39cbc14aa007ac453d4bd5ba994db349f6feda58e9ca4"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Oil Pump| JU571000 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "rotores sem cota publicada (o manual não traz folgas); anúncio da bomba JU571000 com medidas (P15)",
-    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+    "rotores sem cota publicada (o manual não traz folgas); anúncio da bomba JU571000 com medidas (P15)"
    ],
    "catalogoUg2": {
     "prancha": "13",
@@ -199,6 +227,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
      }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Oil Pump| JU571000\", código JU571000 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -223,13 +260,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-oil-pump.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_oil_pump.jpg",
+     "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"oil-pump\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "81eb7ec93caac22dc1c39cbc14aa007ac453d4bd5ba994db349f6feda58e9ca4"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Oil Pump| JU571000 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "pressão de abertura não publicada; a E018 não modela a válvula",
-    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+    "pressão de abertura não publicada; a E018 não modela a válvula"
    ]
   },
   {
@@ -265,6 +321,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 13 (Oil Pump) do catálogo UG2, item 1: PUMP OIL"
      }
+    },
+    {
+     "codigo": "JU571000",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Oil Pump| JU571000\", código JU571000 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -289,13 +354,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1b0695360ff11a7b4ae969e2f68cbfd02b6187d7b19ea34823a1c20a9446b59e"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-oil-pump.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_oil_pump.jpg",
+     "documento": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"oil-pump\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "81eb7ec93caac22dc1c39cbc14aa007ac453d4bd5ba994db349f6feda58e9ca4"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/oil-pump-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Oil Pump| JU571000 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "número de dentes e diâmetro sem cota publicada",
-    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+    "número de dentes e diâmetro sem cota publicada"
    ]
   },
   {
@@ -727,6 +811,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 49 (Electrical Equipments) do catálogo UG2, item 7: PIGTAIL OIL PRESSURE SWITCH"
      }
+    },
+    {
+     "codigo": "DK101225",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Switch Oil Pressure| DK101225\", código DK101225 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -752,13 +845,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-cylinder-head.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_cylinder_head_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"cylinder-head\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "157e2fbf3e921a0cb28d694a4d42e53c4e3b426c37a3d64589e15af768030240"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Switch Oil Pressure| DK101225 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "pressão em que o contato fecha (P07)",
-    "loja: não buscada (P10.3 cobriu forma e posição); buscar pelo código"
+    "pressão em que o contato fecha (P07)"
    ],
    "catalogoUg2": {
     "prancha": "2",

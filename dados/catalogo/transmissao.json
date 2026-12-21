@@ -34,6 +34,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 17 (Clutch Assembly) do catálogo UG2, item 3: Kit Gear Primary Drive + Driven"
      }
+    },
+    {
+     "codigo": "36DT0055",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/crankshaft-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Kit Cl Housing &amp; Primary Gear| 36DT0055\", código 36DT0055 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -69,13 +78,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-crankshaft.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_crankshaft.jpg",
+     "documento": "https://www.99rpm.com/bajaj/crankshaft-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"crankshaft\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "eaaa8f87b033a74bf0e7a5a1f4b1520913d4e57e3780f8138a3cd65e67b79196"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/crankshaft-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Kit Cl Housing &amp; Primary Gear| 36DT0055 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "17",
@@ -739,6 +766,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 3: GEAR 6TH DRIVE"
      }
+    },
+    {
+     "codigo": "JG551213",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear 6Th Drive| JG551213\", código JG551213 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -763,12 +799,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear 6Th Drive| JG551213 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -908,6 +963,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 7: GEAR THIRD-FOURTH DRIVE"
      }
+    },
+    {
+     "codigo": "JG551214",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear Drive Multiple 3&amp;4| JG551214\", código JG551214 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -932,12 +996,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear Drive Multiple 3&amp;4| JG551214 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -971,6 +1054,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 8: GEAR FIFTH DRIVE"
      }
+    },
+    {
+     "codigo": "JG551220",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear 5Th Drive (G2)| JG551220\", código JG551220 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -995,12 +1087,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear 5Th Drive (G2)| JG551220 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -1034,6 +1145,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 9: GEAR 2ND DRIVE"
      }
+    },
+    {
+     "codigo": "JG551227",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear 2Nd Drive| JG551227\", código JG551227 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1058,12 +1178,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear 2Nd Drive| JG551227 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -1603,6 +1742,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 18: GEAR 4TH DRIVEN"
      }
+    },
+    {
+     "codigo": "JG551215",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear 4Th Driven| JG551215\", código JG551215 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1627,12 +1775,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear 4Th Driven| JG551215 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -1775,6 +1942,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 7 (Transmission) do catálogo UG2, item 20: GEAR 1ST DRIVEN (G2)"
      }
+    },
+    {
+     "codigo": "JG551225",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear 1St Driven (G2)| JG551225\", código JG551225 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1799,12 +1975,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-transmission-gears.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_transmission_gears.jpg",
+     "documento": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"transmission-gears\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "64e08d7a79d3a886660a162e7e4f79fdd2ec28226652cd4049e7f70cea228413"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/transmission-gears-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear 1St Driven (G2)| JG551225 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
@@ -2415,6 +2610,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 15 (Cover Clutch) do catálogo UG2, item 6: ROD PUSH_G2 (FINAL)"
      }
+    },
+    {
+     "codigo": "JU551401",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/clutch-cover-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Rod Push_G2 (Final)| JU551401\", código JU551401 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2439,12 +2643,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "cbd2841d5dd0927641e49b5c228e140ac3009487b7e3d95c0f481d67ff66ee76"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-clutch-cover.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_clutch_cover_3.jpg",
+     "documento": "https://www.99rpm.com/bajaj/clutch-cover-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"clutch-cover\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d15312073bd61454e2f0f4ea1b47e1bb91d7628ccfb465a5e4f4366e6fcba3e5"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/clutch-cover-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Rod Push_G2 (Final)| JU551401 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
     "3D: haste fina dentro do eixo primário; fica para quando a tampa tiver 3D"
    ],
    "principal": true,
@@ -4276,6 +4499,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 44 (Control Cables) do catálogo UG2, item 2: CABLE CLUTCH"
      }
+    },
+    {
+     "codigo": "JL161200",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/control-cable-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Cable Clutch| JL161200\", código JL161200 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -4300,13 +4532,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "2c04aaaf37972ab2fb32deff6c0b484a24c725716736a455f95f5e1bfa345080"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-control-cable.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_cable.jpg",
+     "documento": "https://www.99rpm.com/bajaj/control-cable-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"control-cable\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "fda9c744fbdece1788b0504bd548248c356bd6b05b42bf818e1a40fb04a97b9f"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/control-cable-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Cable Clutch| JL161200 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "44",
@@ -4338,6 +4588,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 1: DRUM COMPLETE GEAR SHIFT"
      }
+    },
+    {
+     "codigo": "JG561011",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Drum Complete Gear Shift| JG561011\", código JG561011 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -4362,13 +4621,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "9a01a2bc23e4f804985951fbdb0f80647a81c48af35dcf34d417bc8a38afe8e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-gear-drum.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_gear_drum.jpg",
+     "documento": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"gear-drum\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b7500620547402cb0418155e684b2964e89cf5244b7817173e53bc2720db76fd"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Drum Complete Gear Shift| JG561011 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "8",
@@ -4681,6 +4958,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 8 (Change Drum / Shift Fork) do catálogo UG2, item 7: FORK GEAR SHIFT INPUT"
      }
+    },
+    {
+     "codigo": "JG561012",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Fork Gear Shift Input| JG561012\", código JG561012 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -4705,13 +4991,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "9a01a2bc23e4f804985951fbdb0f80647a81c48af35dcf34d417bc8a38afe8e6"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-gear-drum.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_gear_drum.jpg",
+     "documento": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"gear-drum\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "b7500620547402cb0418155e684b2964e89cf5244b7817173e53bc2720db76fd"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/gear-drum-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Fork Gear Shift Input| JG561012 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "8",
@@ -5907,6 +6211,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 45 (Chain Case & Under Belly Pan) do catálogo UG2, item 1: COVER ASSLY CHAIN"
      }
+    },
+    {
+     "codigo": "JL181205",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/chain-cover-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Cover Assly Chain| JL181205\", código JL181205 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -5931,13 +6244,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "7a0227dda7b8a29234c4317aa922c9c6a66e3fdbda1506f089f0af4490f7cb7f"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-chain-cover.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_chain_cover.jpg",
+     "documento": "https://www.99rpm.com/bajaj/chain-cover-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"chain-cover\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "549c8e820d6c05b80dc4e4bb138a1f707eabbba05c4d526a9c26bc63bb7484e0"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/chain-cover-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Cover Assly Chain| JL181205 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "P04: procurar anúncio do protetor da corrente ou da tampa do pinhão com cotas: ajuda a achar a altura do pinhão",
-    "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
+    "P04: procurar anúncio do protetor da corrente ou da tampa do pinhão com cotas: ajuda a achar a altura do pinhão"
    ],
    "principal": true,
    "catalogoUg2": {

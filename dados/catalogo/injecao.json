@@ -203,6 +203,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 10: FUEL LEVEL SENSOR(JNS)"
      }
+    },
+    {
+     "codigo": "JL402602",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Fuel Level Sensor(Jns)| JL402602\", código JL402602 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": null,
@@ -213,8 +222,29 @@
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Base, braço de 140 mm e boia desenhados; posição no tanque suposta (o manual só diz que o conector do medidor sai por baixo do tanque). A página gira o braço com o nível. Forma L1, nada medido"
    },
-   "fotos": [],
-   "compra": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/99rpm-fuel-pump.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_fuel_pump_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"fuel-pump\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "9591260bf611734ac2591dc96feeb7361da40395963539daf0c124961218709b"
+    }
+   ],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/fuel-pump-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Fuel Level Sensor(Jns)| JL402602 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": false,
    "pendencias": [
     "código e forma do sensor de nível da FI (o catálogo local é da carburada)"
@@ -748,6 +778,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 19 (Air Cleaner Complete) do catálogo UG2, item 1: ASSEMBLY AIR FILTER"
      }
+    },
+    {
+     "codigo": "DT581064",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/air-cleaner-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Air Filter| DT581064\", código DT581064 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -773,13 +812,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-air-cleaner.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_air_cleaner_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/air-cleaner-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"air-cleaner\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6897da212b076f4a9307afb5a24db7f267bb1bd7f6231804c51a6bcf7dc1431a"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/air-cleaner-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Air Filter| DT581064 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "cotas e código da caixa da FI (o catálogo local é da carburada)",
-    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+    "cotas e código da caixa da FI (o catálogo local é da carburada)"
    ],
    "catalogoUg2": {
     "prancha": "19",

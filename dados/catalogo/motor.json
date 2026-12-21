@@ -661,6 +661,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 12 (Balancer Idler Gear / Water Pump) do catálogo UG2, item 7: GEAR BALANCER DRIVEN"
      }
+    },
+    {
+     "codigo": "JG531207",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/balancer-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gear Balancer Driven| JG531207\", código JG531207 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -685,13 +694,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-balancer.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_balancer.jpg",
+     "documento": "https://www.99rpm.com/bajaj/balancer-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"balancer\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "bdaae153923aa6fcdffba2cd7f0856e1f1f2d426b6cfd38b7634b243c3828b2b"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/balancer-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gear Balancer Driven| JG531207 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "12",
@@ -1161,6 +1188,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 2 (Cylinder Head) do catálogo UG2, item 16: GASKET HEAD CYLINDER"
      }
+    },
+    {
+     "codigo": "JL511022",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Gasket Cylinder Head| JL511022\", código JL511022 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1185,13 +1221,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-cylinder-head.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_cylinder_head_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"cylinder-head\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "157e2fbf3e921a0cb28d694a4d42e53c4e3b426c37a3d64589e15af768030240"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": true,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/cylinder-head-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Gasket Cylinder Head| JL511022 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": true,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "2",
@@ -1647,6 +1701,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 3 (Valve) do catálogo UG2, item 2: VALVE INTAKE"
      }
+    },
+    {
+     "codigo": "JL511010",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"2 x Valve Intake| JL511010\", código JL511010 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1671,13 +1734,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-valve.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_valves.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-valve\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "56a38ec8c6a890e2e9bf355fe87548bc4dabd547398bb3b627927a3fb14ab923"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "2 x Valve Intake| JL511010 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "3",
@@ -1709,6 +1790,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 3 (Valve) do catálogo UG2, item 3: VALVE EXHAUST"
      }
+    },
+    {
+     "codigo": "JL511011",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"2 x Valve Exhaust| JL511011\", código JL511011 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1733,13 +1823,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-valve.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_valves.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-valve\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "56a38ec8c6a890e2e9bf355fe87548bc4dabd547398bb3b627927a3fb14ab923"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "2 x Valve Exhaust| JL511011 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "3",
@@ -1771,6 +1879,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 3 (Valve) do catálogo UG2, item 4: ROCKER ARM ASSEMBLY INTAKE"
      }
+    },
+    {
+     "codigo": "DT511261",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assembly Rocker Arm Intake| DT511261| JL511006| DT511242\", código DT511261 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1795,13 +1912,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-valve.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_valves.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-valve\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "56a38ec8c6a890e2e9bf355fe87548bc4dabd547398bb3b627927a3fb14ab923"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assembly Rocker Arm Intake| DT511261| JL511006| DT511242 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "3",
@@ -1833,6 +1968,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 3 (Valve) do catálogo UG2, item 5: ROCKER ARM ASSEMBLY EXHAUST"
      }
+    },
+    {
+     "codigo": "DT511262",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Assly Rocker Arm Exhaust| DT511262| JL511007| DT511243\", código DT511262 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1857,13 +2001,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-valve.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_valves.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-valve\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "56a38ec8c6a890e2e9bf355fe87548bc4dabd547398bb3b627927a3fb14ab923"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Assly Rocker Arm Exhaust| DT511262| JL511007| DT511243 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "3",
@@ -2116,6 +2278,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 3 (Valve) do catálogo UG2, item 10: KIT VALVE REPAIRE-P200"
      }
+    },
+    {
+     "codigo": "36JL0011",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Kit Valve Repaire-P200| 36JL0011\", código 36JL0011 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2140,13 +2311,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-engine-valve.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_engine_valves.jpg",
+     "documento": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"engine-valve\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "56a38ec8c6a890e2e9bf355fe87548bc4dabd547398bb3b627927a3fb14ab923"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/engine-valve-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Kit Valve Repaire-P200| 36JL0011 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "3",
@@ -2557,6 +2746,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 4 (Camshaft / Tensioner) do catálogo UG2, item 6: SPROCKET CAMSHAFT"
      }
+    },
+    {
+     "codigo": "JL511231",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/camshaft-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Sprocket Camshaft Silent Chain| JL511220| JL511231\", código JL511231 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2581,13 +2779,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-camshaft.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_camshaft_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/camshaft-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"camshaft\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d914fd990aa652971bd7dce1a78e6a9dc9358edfa5a3282640b215a16c0585fe"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/camshaft-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Sprocket Camshaft Silent Chain| JL511220| JL511231 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "4",
@@ -2713,6 +2929,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 4 (Camshaft / Tensioner) do catálogo UG2, item 9: TENSIONER ASSEMBLY (JC)"
      }
+    },
+    {
+     "codigo": "JC101034",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/timing-chain-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Tensioner Assembly (Jc)| JC101034| PD511225\", código JC101034 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2737,13 +2962,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-timing-chain.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_timing_chain.jpg",
+     "documento": "https://www.99rpm.com/bajaj/timing-chain-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"timing-chain\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "bce35e0f0de41e47d293d26b849584ee455052e9cc8e6d0780b93d896aedeea5"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/timing-chain-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Tensioner Assembly (Jc)| JC101034| PD511225 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "4",
@@ -3121,6 +3364,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 5 (Cylinder Block and Piston) do catálogo UG2, item 7: KIT RING SET KTM 200"
      }
+    },
+    {
+     "codigo": "36JU0001",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/cylinder-block-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Kit Ring Set Ktm 200| 36JU0001| JU521207| JU521208| JU521206\", código 36JU0001 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -3145,13 +3397,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-cylinder-block.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_cylinder_block_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/cylinder-block-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"cylinder-block\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "8284caba10e1f0e6fe881524f9f31c442a633d8a91cb4363df57096119ec4358"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/cylinder-block-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Kit Ring Set Ktm 200| 36JU0001| JU521207| JU521208| JU521206 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "5",
@@ -5192,6 +5462,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 10 (Engine Assembly / Crankcase RH) do catálogo UG2, item 17: STOPPER DRUM COMP"
      }
+    },
+    {
+     "codigo": "JG561009",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/crankcase-rh-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Stopper Drum Comp| JG561009\", código JG561009 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -5216,13 +5495,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "c979c3aaf6e3fc5bb3d5116fe8cf08c906fa848a9112be0c6d16e9f190a66f9a"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-crankcase-rh.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_crankcase_rh_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/crankcase-rh-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"crankcase-rh\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "1168290d6ef0ff52808536702dee255a27c03fdb36a848a5414e49797fb2779f"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/crankcase-rh-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Stopper Drum Comp| JG561009 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "10",

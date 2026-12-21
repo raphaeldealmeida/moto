@@ -932,6 +932,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 6: MINOR KIT CALIPER FRONT"
      }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/front-caliper-components-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Minor Kit- Caliper| Jl131831| YJL04004\", código YJL04004 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -956,13 +965,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-front-caliper-components.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_caliper_components.jpg",
+     "documento": "https://www.99rpm.com/bajaj/front-caliper-components-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"front-caliper-components\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "bdae142ba87fa3ecc790dfb91e7b9e5b7d02a82c57044659a89ee14d29856fc1"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/front-caliper-components-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Minor Kit- Caliper| Jl131831| YJL04004 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": true,
    "catalogoUg2": {

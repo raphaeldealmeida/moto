@@ -43,6 +43,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 30 (Tube / Tyre / Rim) do catálogo UG2, item 3: "
      }
+    },
+    {
+     "codigo": "56JR9A1Y",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/wheel-rim-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x K17 Front Wheel Jr131040 Matt Slate Grey| 56JR9A1Y\", código 56JR9A1Y no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -67,13 +76,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-wheel-rim.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_wheels.jpg",
+     "documento": "https://www.99rpm.com/bajaj/wheel-rim-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"wheel-rim\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "44c7763b1ffda6b7d5b53b6aa35bd04413543ca6ac83fcc68a39b3812e22c9d8"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/wheel-rim-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x K17 Front Wheel Jr131040 Matt Slate Grey| 56JR9A1Y (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "30",
@@ -123,6 +150,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 31 (Front Hub) do catálogo UG2, item 1: AXLE DIA 15"
      }
+    },
+    {
+     "codigo": "JL131034",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/front-axle-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Axle Dia 15| JL131034\", código JL131034 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -147,13 +183,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-front-axle.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_front_axle_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/front-axle-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"front-axle\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "2b86f3fe18dee46194288216461105ef40b8edfe28cc5bcaa49e1e8584daf335"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/front-axle-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Axle Dia 15| JL131034 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "31",

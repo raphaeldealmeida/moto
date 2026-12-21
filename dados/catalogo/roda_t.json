@@ -720,6 +720,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 34 (Rear Hub) do catálogo UG2, item 9: COUPLING -6 LUG"
      }
+    },
+    {
+     "codigo": "JL131225",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/rear-axle-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Coupling -6 Lug| JL131225| JL131200\", código JL131225 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -744,13 +753,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-rear-axle.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_rear_axle.jpg",
+     "documento": "https://www.99rpm.com/bajaj/rear-axle-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"rear-axle\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "67e3e088de1cb34c5dc8d4f5f1be2dd211e04f49be0cc68157cf0d1c412daf00"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/rear-axle-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Coupling -6 Lug| JL131225| JL131200 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "34",
@@ -1722,6 +1749,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 5: BEARING - NEEDLE"
      }
+    },
+    {
+     "codigo": "DG171018",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"2 x Bearing - Needle| DG171018\", código DG171018 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -1746,13 +1782,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-swing-arm.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_swing_arm_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"swing-arm\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4c2829c81cfbb85006ee5be168faefe4552f0a79adfcf92b11e62eb149920163"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "2 x Bearing - Needle| DG171018 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "26",
@@ -2439,6 +2493,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
       "local": "prancha 26 (Swing Arm / Rear Shock Absorber) do catálogo UG2, item 17: SHAFT SWING ARM ASSEMBLY"
      }
+    },
+    {
+     "codigo": "JL122026",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Shaft Swing Arm Assembly| JL122026\", código JL122026 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
+     }
     }
    ],
    "catalogo": {
@@ -2463,13 +2526,31 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    },
+    {
+     "arquivo": "catalogo/fotos/99rpm-swing-arm.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns_200_usd_swing_arm_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+     "local": "imagem de catálogo do conjunto \"swing-arm\": vista explodida em 3D com a marca da 99rpm (renderização, não foto da peça real)",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "4c2829c81cfbb85006ee5be168faefe4552f0a79adfcf92b11e62eb149920163"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   "compra": [
+    {
+     "url": "https://www.99rpm.com/bajaj/swing-arm-pulsar-ns200-usd-fork-2023.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "1 x Shaft Swing Arm Assembly| JL122026 (página do conjunto, Pulsar NS200 USD Fork 2023)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "26",
