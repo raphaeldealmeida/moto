@@ -1171,10 +1171,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -1192,7 +1192,6 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -1658,10 +1657,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -1679,7 +1678,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -1721,10 +1719,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -1742,7 +1740,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -1784,10 +1781,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -1805,7 +1802,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -1847,10 +1843,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -1868,7 +1864,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -2131,10 +2126,10 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -2152,7 +2147,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -2323,10 +2317,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -2344,7 +2338,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2574,10 +2567,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -2595,7 +2588,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -2674,10 +2666,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -2695,7 +2687,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2732,10 +2723,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -2753,7 +2744,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -3141,10 +3131,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -3162,7 +3152,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -3619,10 +3608,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -3640,7 +3629,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -3975,7 +3963,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "3D: coberta por trans.primaria_motora (L1; a ficha não tem forma própria)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -4003,10 +3991,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -4024,7 +4012,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -4052,10 +4039,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
    },
    "fotos": [
     {
@@ -4073,7 +4060,6 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

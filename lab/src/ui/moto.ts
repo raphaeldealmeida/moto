@@ -14,6 +14,7 @@ import { geometriaOleo } from '../pecas/lubrificacao';
 import { geometriaTrem } from '../pecas/trem-forca';
 import { geometriaLote01 } from '../pecas/lote01';
 import { geometriaLote17 } from '../pecas/lote17';
+import { geometriaLote18 } from '../pecas/lote18';
 import { valor } from '../parametros';
 import { h, num } from './comum';
 import { malha, v3 } from './tres';
@@ -58,7 +59,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3 }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
-  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17()]) {
+  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17(), ...geometriaLote18()]) {
     if (g.contexto) continue;
     const obj = new THREE.Group();
     for (const f of g.formas) {
