@@ -185,6 +185,462 @@
    "pendencias": [
     "ler o código e o item na prancha 11"
    ]
+  },
+  {
+   "id": "p13.1",
+   "nome": "Balanceador (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Eixo com contrapeso que anula parte da vibração do pistão; gira acionado pelo virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL531213",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 1 (não vendido separado (N.S.))"
+     }
+    },
+    {
+     "codigo": "JL531205",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 1 (balanceador integral; Ref. Cir. IB-214)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: balanceador (motor) sem cota publicada e fora do escopo do arrefecimento",
+    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p13.2",
+   "nome": "Rolamento do balanceador (6203)",
+   "sistema": "sis.motor",
+   "funcao": "Apoia o eixo do balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59200036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 2 (rolamento 6203/HN3C3D8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.3",
+   "nome": "Bucha da engrenagem movida do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Bucha sob a engrenagem movida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531211",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 3"
+     }
+    },
+    {
+     "codigo": "JL531203",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 3 (Ref. Cir. IB-214)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.4",
+   "nome": "Anel O da engrenagem movida do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Veda a bucha da engrenagem movida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531212",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.5",
+   "nome": "Arruela de 2,5 mm do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Calço axial no eixo do balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 5 (2,5 mm)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.7",
+   "nome": "Engrenagem movida do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Engrenagem que recebe o movimento do virabrequim e gira o balanceador e a bomba d'água.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: balanceador (motor) sem cota publicada e fora do escopo do arrefecimento",
+    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p13.8",
+   "nome": "Chaveta",
+   "sistema": "sis.motor",
+   "funcao": "Trava a engrenagem no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS101154",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.9",
+   "nome": "Arruela especial (eixo de comando)",
+   "sistema": "sis.motor",
+   "funcao": "Arruela de trava da engrenagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 9"
+     }
+    },
+    {
+     "codigo": "LDB00051",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 9 (arruela lisa; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.10",
+   "nome": "Parafuso Allen M8 × 40 pré-revestido",
+   "sistema": "sis.motor",
+   "funcao": "Prende o balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK101386",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 10 (M8 × 40, pré-revestido)"
+     }
+    },
+    {
+     "codigo": "LAC00086",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 10 (parafuso sextavado interno; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

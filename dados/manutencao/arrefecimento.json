@@ -1,0 +1,173 @@
+{
+ "sistema": "sis.arrefecimento",
+ "nome": "Arrefecimento a líquido: radiador, ventoinha, termostato, bomba e reservatório",
+ "pecas": [
+  "arref.radiador",
+  "arref.tampa",
+  "arref.ventoinha",
+  "arref.termostato",
+  "arref.tampa_termostato",
+  "arref.sensor_temperatura",
+  "arref.bomba",
+  "arref.reservatorio",
+  "arref.tubo_t",
+  "arref.mangueira_termostato_radiador"
+ ],
+ "valores": [
+  {
+   "nome": "Líquido, quantidade total",
+   "fato": "arrefecimento.volume_liquido",
+   "texto": "1.000 ml (750–780 ml no radiador e 220–230 ml no reservatório de expansão)"
+  },
+  {
+   "nome": "Termostato começa a abrir",
+   "fato": "arrefecimento.termostato_abre",
+   "texto": "86–90 °C (manual de serviço da carburada)"
+  },
+  {
+   "nome": "Termostato todo aberto",
+   "fato": "arrefecimento.termostato_pleno",
+   "texto": "94–98 °C, curso de 6 mm"
+  },
+  {
+   "nome": "Ventoinha liga",
+   "fato": "arrefecimento.ventoinha_liga",
+   "texto": "98 °C"
+  },
+  {
+   "nome": "Ventoinha desliga",
+   "fato": "arrefecimento.ventoinha_desliga",
+   "texto": "92 °C"
+  },
+  {
+   "nome": "Pressão de abertura da tampa do radiador",
+   "fato": "arrefecimento.tampa_pressao",
+   "texto": "137 kPa (1,4 kgf/cm²)"
+  },
+  {
+   "nome": "Luz de temperatura do líquido",
+   "fato": "arrefecimento.alerta",
+   "texto": "pisca acima de 115 °C nas Training Notes da FI USD; o manual BR diz que acende acima de 110 °C (divergência de 5 °C entre documentos)"
+  },
+  {
+   "nome": "Fusível do relé da ventoinha",
+   "valor": 7.5,
+   "faixa": [
+    7.5,
+    7.5
+   ],
+   "unidade": "A",
+   "texto": "7,5 A (F7), segundo o diagrama do Anexo",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de fusíveis (linha F7: relé do ventilador do radiador)"
+   },
+   "variante": "Pulsar NS200 FI ABS"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Nível do líquido no reservatório e abraçadeiras: verificar",
+   "intervalo": 5000000,
+   "texto": "a partir da 2ª revisão e depois a cada revisão; completar só pelo reservatório, com motor frio",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 14 (resumo de manuais/manual-dominar-ns200.pdf, p. 40–41 e 66–72)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Aletas do radiador: verificar; trocar o radiador se mais de 30 % estiver danificado",
+   "intervalo": 5000000,
+   "texto": "a cada revisão",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 27 (Radiator Fins)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Líquido de arrefecimento e mangueiras: trocar",
+   "intervalo": 30000000,
+   "texto": "a cada 30.000 km ou 3 anos, o que vier primeiro",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 26 (Coolant hose damage/clamps/leakage: replacement every 30000 km or 3 years)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Vedações da bomba d'água: trocar",
+   "intervalo": 40000000,
+   "texto": "a cada 40.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Parte I, tabela de intervalos comparados (vedações da bomba d'água)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Completar o líquido de arrefecimento",
+   "passos": [
+    "Moto na vertical, no cavalete, motor frio, com as duas rodas no chão.",
+    "Olhar o visor do reservatório de expansão: o nível tem de ficar entre as marcas MIN e MAX.",
+    "Se faltar, completar só pela tampa do reservatório (nunca pela tampa do radiador), com o líquido pronto para uso 50:50 (Mobil Permazone) e luvas nitrílicas.",
+    "Nunca abrir a tampa do radiador com o motor quente: o sistema está sob pressão (a tampa alivia a 137 kPa)."
+   ],
+   "fonte": {
+    "documento": "manuais/manual-dominar-ns200.pdf",
+    "local": "Refrigerante, p. 40–41 (resumo em manuais/NS200-manual-consolidado.md, Parte I, \"Refrigerante\")"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Luz de temperatura acesa ou ventoinha ligando toda hora",
+   "causas": [
+    "nível do líquido baixo",
+    "aletas do radiador amassadas ou entupidas",
+    "ventoinha, relé ou fusível de 7,5 A com defeito",
+    "tampa de pressão que não segura a pressão"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, itens 25 a 27; tabela de falhas (P0692: controle do ventilador do radiador, motor superaquece e pode travar)"
+   }
+  },
+  {
+   "sintoma": "Motor demora a esquentar ou nunca chega à temperatura",
+   "causas": [
+    "termostato preso aberto"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+    "local": "cap. 4 Cooling System, Thermostat (abertura em 86–90 °C); causa de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Vazamento de líquido sob a moto ou mangueira inchada",
+   "causas": [
+    "abraçadeira frouxa",
+    "mangueira ressecada (trocar a cada 30.000 km ou 3 anos)",
+    "vedação da bomba d'água gasta"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 26 (mangueiras, abraçadeiras e vazamento)"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E017",
+   "texto": "O modelo do circuito diz quando o termostato abre e a ventoinha liga. Parado em marcha lenta a moto fica no limite de ligar a ventoinha (liga em 29 % dos cenários) e ela dá conta; a dissipação do radiador e da ventoinha é suposta (P27)."
+  },
+  {
+   "experimento": "E018",
+   "texto": "A mesma bomba d'água é acionada pela engrenagem do balanceador (prancha 13), na mesma carcaça do óleo: a temperatura do líquido muda a do óleo, e com ela a pressão que a E018 calcula."
+  }
+ ]
+}

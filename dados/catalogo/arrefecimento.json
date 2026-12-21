@@ -16,20 +16,11 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 15"
      }
-    },
-    {
-     "codigo": "JL601234",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 15, item 32 (só o núcleo)"
-     }
     }
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 15,
+    "item": "15",
     "quantidade": 1
    },
    "principal": true,
@@ -78,7 +69,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 17,
+    "item": "17",
     "quantidade": 1
    },
    "principal": true,
@@ -126,7 +117,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 16,
+    "item": "16",
     "quantidade": 1
    },
    "principal": true,
@@ -176,7 +167,7 @@
    ],
    "catalogo": {
     "prancha": 3,
-    "item": 12,
+    "item": "12",
     "quantidade": 1
    },
    "principal": true,
@@ -226,7 +217,7 @@
    ],
    "catalogo": {
     "prancha": 3,
-    "item": 11,
+    "item": "11",
     "quantidade": 1
    },
    "principal": true,
@@ -274,7 +265,7 @@
    ],
    "catalogo": {
     "prancha": 3,
-    "item": 13,
+    "item": "13",
     "quantidade": 1
    },
    "principal": true,
@@ -323,7 +314,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 6,
+    "item": "6",
     "quantidade": 1
    },
    "principal": true,
@@ -371,7 +362,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 9,
+    "item": "9",
     "quantidade": 1
    },
    "principal": true,
@@ -419,7 +410,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 12,
+    "item": "12",
     "quantidade": 1
    },
    "principal": true,
@@ -468,7 +459,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 10,
+    "item": "10",
     "quantidade": 1
    },
    "principal": true,
@@ -506,36 +497,18 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "JL601005",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 13, item 12 (tampa)"
-     }
-    },
-    {
      "codigo": "JG601013",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 13, item 11 (rotor)"
-     }
-    },
-    {
-     "codigo": "JG601012",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 13, item 13 (anel O da tampa)"
+      "local": "prancha 13, item 11 (rotor da bomba d'água)"
      }
     }
    ],
    "catalogo": {
     "prancha": 13,
-    "item": "11 e 12",
+    "item": "11",
     "quantidade": 1
    },
    "principal": true,
@@ -584,7 +557,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 21,
+    "item": "21",
     "quantidade": 1
    },
    "principal": true,
@@ -633,7 +606,7 @@
    ],
    "catalogo": {
     "prancha": 15,
-    "item": 25,
+    "item": "25",
     "quantidade": 1
    },
    "principal": true,
@@ -662,6 +635,1447 @@
     "mangueira de ladrão do reservatório (JL601227, item 24) não desenhada",
     "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
    ]
+  },
+  {
+   "id": "p03.12a",
+   "nome": "Vedação do termostato",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Veda o termostato na caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 12A (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "12A",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.6",
+   "nome": "Porca de cúpula (eixo da bomba d'água)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Prende o rotor da bomba d'água no eixo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.12",
+   "nome": "Tampa da bomba d'água",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Caixa da bomba, com as bocas de entrada e saída.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: a tampa da bomba já está no L1 da bomba d'água (arref.bomba); sem cota separada",
+    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p13.13",
+   "nome": "Anel O da tampa da bomba d'água",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Veda a tampa da bomba na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.14",
+   "nome": "Parafuso sextavado M6 × 20 (tampa da bomba)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Prende a tampa da bomba d'água (5 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEQ0620",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "14",
+    "quantidade": 5
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.15",
+   "nome": "Arruela de vedação 6 mm",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Veda o parafuso do dreno.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39166511",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 15 (6 mm)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.16",
+   "nome": "Pino paralelo",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Centra a tampa da bomba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39260607",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 16 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "16",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p13.17",
+   "nome": "Parafuso flangeado M6 (dreno da bomba)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Dreno do líquido na tampa da bomba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0606",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 13, item 17 (flangeado, pré-revestido)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 13,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p13-balanceador-bomba-agua.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 13 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "22357bc7377801933ef72262495ff7db7b8b930db324d0c293453da81cc0a9d2"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.1",
+   "nome": "Carenagem do radiador (cowl)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Carenagem de plástico que conduz o ar ao radiador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601210",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.2",
+   "nome": "Porca de pressão M6",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fixa a carenagem do radiador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ181065",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 2 (porca de pressão M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "2",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.3",
+   "nome": "Passa-fio da carenagem do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Coxim de borracha da fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181256",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "3",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.4",
+   "nome": "Luva de fixação da carenagem",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Luva de montagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601231",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "4",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.5",
+   "nome": "Parafuso flangeado Ø6 × 12",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fixa a carenagem do radiador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194404",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 5 (Ø6 × 12)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "5",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.7",
+   "nome": "Abraçadeira da mangueira do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Aperta as mangueiras.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601234",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.8",
+   "nome": "Abraçadeira Ø19,8",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Aperta as mangueiras.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601209",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 8 (Ø19,8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "8",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.11",
+   "nome": "Abraçadeira Ø19",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Aperta as mangueiras.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601212",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 11 (Ø19)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.13",
+   "nome": "Anel O do tubo de líquido",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Veda o tubo em T na bomba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LJA00005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.14",
+   "nome": "Parafuso sextavado do tubo em T",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Prende o tubo em T.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ101302",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 14 (alternativo)"
+     }
+    },
+    {
+     "codigo": "LAE00041",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 14 (parafuso flangeado; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "14",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.18",
+   "nome": "Tampa do reservatório de expansão",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fecha o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601211",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.19",
+   "nome": "Abraçadeira do reservatório",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Aperta as mangueiras do reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "19",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.20",
+   "nome": "Abraçadeira de mola 10 mm",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Aperta as mangueiras do reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG171029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 20 (abraçadeira de mola 10 mm)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "20",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.22",
+   "nome": "Porca de pressão M6 (reservatório)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fixa o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ181065",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 22 (porca de pressão M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "22",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.23",
+   "nome": "Parafuso flangeado do reservatório",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Prende o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADF0616",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "23",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.24",
+   "nome": "Mangueira do reservatório",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Liga o reservatório ao radiador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601227",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 24"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "24",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.26",
+   "nome": "Parafuso flangeado M6",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Fixação do radiador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00040",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 26 (M6 × 6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "26",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.27",
+   "nome": "Arruela de mola",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Trava de parafuso.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39270411",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 27 (arruela de mola)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "27",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.28",
+   "nome": "Silent block (coxim)",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Coxim de borracha da fixação do radiador (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG581014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 28"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "28",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.29",
+   "nome": "Anel O do reservatório",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Veda o reservatório.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG601230",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 29"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "29",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.30",
+   "nome": "Arruela lisa",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Calço de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39270411",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 30 (arruela lisa)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "30",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.31",
+   "nome": "Coxim de borracha do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Amortece a fixação do radiador no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601216",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 31"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "31",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p15.32",
+   "nome": "Núcleo do radiador",
+   "sistema": "sis.arrefecimento",
+   "funcao": "Colmeia de tubos e aletas (peça de reposição do radiador).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL601234",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 15, item 32"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 15,
+    "item": "32",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p15-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 15 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: o núcleo é a colmeia do L1 do radiador; sem cota própria",
+    "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }
