@@ -235,3 +235,8 @@ tr.linha-destaque { background: rgba(217, 119, 6, 0.22); outline: 2px solid #d97
 .tabela-prancha .selo-nivel, .tabela-prancha .selo-obs { white-space: nowrap; }
 .figura-prancha { position: sticky; top: 8px; }
 @media (max-width: 900px) { .figura-prancha { position: static; } }
+
+/* menu recolhível: botão à direita das abas; barra de abas fica no topo ao rolar */
+.abas { position: sticky; top: 0; z-index: 20; background: var(--fundo, var(--papel)); align-items: flex-end; }
+.abas .alternar-menu { margin-left: auto; border-radius: 8px; border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
+nav#experimentos[hidden] { display: none; }

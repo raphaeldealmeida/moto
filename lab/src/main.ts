@@ -81,8 +81,24 @@ abas.className = 'abas';
 abas.setAttribute('role', 'tablist');
 abas.innerHTML = '<button type="button" role="tab" data-aba="exp">Experimentos</button><button type="button" role="tab" data-aba="pecas">Peças</button>';
 nav.before(abas);
+const alternar = document.createElement('button');
+alternar.type = 'button';
+alternar.className = 'alternar-menu';
+alternar.setAttribute('aria-controls', 'experimentos');
+abas.append(alternar);
+// Menu aberto na primeira visita e ao trocar de aba; recolhe ao escolher uma página.
+let menuAberto = true;
+function aplicarMenu() {
+  nav.hidden = !menuAberto;
+  alternar.setAttribute('aria-expanded', String(menuAberto));
+  alternar.textContent = menuAberto ? '▲ Recolher menu' : '☰ Menu';
+}
+alternar.addEventListener('click', () => { menuAberto = !menuAberto; aplicarMenu(); });
+nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) { menuAberto = false; aplicarMenu(); } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto && nav.contains(document.activeElement)) { menuAberto = false; aplicarMenu(); } });
 abas.addEventListener('click', (e) => {
   const aba = (e.target as HTMLElement).closest('button')?.dataset.aba;
+  if (aba) menuAberto = true;
   if (aba === 'exp' && PECAS.has(rota().id)) location.hash = '#E001';
   if (aba === 'pecas' && !PECAS.has(rota().id)) location.hash = '#CAT';
 });
@@ -98,8 +114,9 @@ function abrir() {
   const naPecas = PECAS.has(id);
   nav.innerHTML = naPecas ? LINKS_PECAS : LINKS_EXPERIMENTOS;
   nav.setAttribute('aria-label', naPecas ? 'Peças' : 'Experimentos');
-  abas.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.aba === 'pecas') === naPecas)));
+  abas.querySelectorAll<HTMLButtonElement>('button[data-aba]').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.aba === 'pecas') === naPecas)));
   nav.querySelectorAll('a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.id === id));
+  aplicarMenu();
   const secao = document.createElement('section');
   secao.className = 'experimento';
   conteudo.replaceChildren(secao);
