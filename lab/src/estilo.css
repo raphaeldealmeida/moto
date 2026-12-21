@@ -247,3 +247,8 @@ header.compacto h1 { font-size: 1.05rem; margin: 0; }
 header.compacto > p { display: none; }
 header.compacto .abas { margin-top: 4px; }
 nav#experimentos { max-height: 40vh; overflow-y: auto; }
+
+/* cabeçalhos clicáveis para ordenar a lista do catálogo */
+table.catalogo th button.ordenar { all: unset; cursor: pointer; font-weight: inherit; color: inherit; white-space: nowrap; }
+table.catalogo th button.ordenar:hover, table.catalogo th button.ordenar:focus-visible { text-decoration: underline; }
+table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descending"] { color: var(--diant); }

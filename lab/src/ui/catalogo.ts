@@ -33,14 +33,51 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
   alvo.append(lista);
   const busca = controles.querySelector('input')!, sistema = controles.querySelector('select')!;
 
+  // Ordenação por clique no título da coluna: 1º clique ascendente, 2º descendente, 3º volta à ordem original.
+  type Col = { chave: string; rotulo: string; valor: (f: Ficha) => string | number };
+  const COLUNAS: Col[] = [
+    { chave: 'nome', rotulo: 'Peça', valor: (f) => f.nome },
+    { chave: 'codigo', rotulo: 'Código', valor: (f) => f.codigos[0]?.codigo ?? '' },
+    { chave: 'sistema', rotulo: 'Sistema', valor: (f) => nomeSistema(f.sistema) },
+    { chave: 'nivel', rotulo: '3D', valor: (f) => f.modelo3d.nivel ?? '' },
+    { chave: 'fotos', rotulo: 'Fotos', valor: (f) => f.fotos.length },
+    { chave: 'lojas', rotulo: 'Lojas', valor: (f) => f.compra.length },
+  ];
+  let ordem: { chave: string; dir: 1 | -1 } | null = null;
+  const comparar = (a: string | number, b: string | number) => typeof a === 'number' && typeof b === 'number'
+    ? a - b : String(a).localeCompare(String(b), 'pt-BR', { numeric: true, sensitivity: 'base' });
+
   function desenhar() {
     const q = busca.value.trim().toLowerCase(), s = sistema.value;
     const itens = catalogo.filter((f) => (!s || f.sistema === s)
       && (!q || [f.nome, f.id, nomeSistema(f.sistema), ...f.codigos.map((c) => c.codigo)].join(' ').toLowerCase().includes(q)));
-    lista.innerHTML = `<table class="catalogo"><thead><tr><th>Peça</th><th>Código</th><th>Sistema</th><th>3D</th><th>Fotos</th><th>Lojas</th></tr></thead><tbody>`
+    const col = ordem && COLUNAS.find((c) => c.chave === ordem!.chave);
+    if (col && ordem) {
+      // Vazios (sem código, sem 3D) vão sempre para o fim, em qualquer direção.
+      const d = ordem.dir;
+      itens.sort((a, b) => {
+        const x = col.valor(a), y = col.valor(b);
+        if (x === '' || y === '') return x === y ? 0 : x === '' ? 1 : -1;
+        return d * comparar(x, y);
+      });
+    }
+    const cab = COLUNAS.map((c) => {
+      const ativa = ordem?.chave === c.chave;
+      const sel = ativa ? (ordem!.dir === 1 ? 'ascending' : 'descending') : 'none';
+      const seta = ativa ? (ordem!.dir === 1 ? ' ▲' : ' ▼') : '';
+      return `<th aria-sort="${sel}"><button type="button" class="ordenar" data-col="${c.chave}" title="Ordenar por ${c.rotulo}">${c.rotulo}${seta}</button></th>`;
+    }).join('');
+    lista.innerHTML = `<table class="catalogo"><thead><tr>${cab}</tr></thead><tbody>`
       + itens.map((f) => `<tr><td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${codigos(f)}</td><td>${esc(nomeSistema(f.sistema))}</td><td>${selo(f)}</td><td>${f.fotos.length || ''}</td><td>${f.compra.length || ''}</td></tr>`).join('')
       + '</tbody></table>' + (itens.length ? '' : '<p class="peq">Nenhuma peça com esse filtro.</p>');
   }
+  lista.addEventListener('click', (e) => {
+    const chave = (e.target as HTMLElement).closest<HTMLElement>('button.ordenar')?.dataset.col;
+    if (!chave) return;
+    ordem = ordem?.chave !== chave ? { chave, dir: 1 } : ordem.dir === 1 ? { chave, dir: -1 } : null;
+    desenhar();
+    lista.querySelector<HTMLElement>(`button.ordenar[data-col="${chave}"]`)?.focus();
+  });
   busca.addEventListener('input', desenhar);
   sistema.addEventListener('change', desenhar);
   desenhar();
