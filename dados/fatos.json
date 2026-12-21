@@ -2334,7 +2334,7 @@
         "local": "General Specifications, Front Suspension: Wheel Travel 130 mm"
       },
       "variante": "carburada (garfo convencional)",
-      "nota": "O garfo invertido da versão BR pode ter outro curso."
+      "nota": "O garfo invertido da versão BR pode ter outro curso. 21/12/2026 (P18): procurado nas Training Notes da FI USD (2023), no MU UG2 2025, no manual da Dominar BR, no folheto BR e em fichas da Bajaj e de revistas: nenhum publica o curso do USD; o 130 mm só aparece para o garfo convencional (Training note 200NS, service station manual)."
     },
     {
       "id": "balanca.curso",
@@ -2687,7 +2687,45 @@
         "local": "Molas típicas de garfo de 200 cm³ (5 a 10 N/mm por perna), sem pré-carga nem progressividade"
       },
       "variante": "BR 2026",
-      "nota": "Sem fonte da NS200. Pré-carga, amortecimento e o ar do garfo ficam de fora."
+      "nota": "Sem fonte da NS200. Pré-carga, amortecimento e o ar do garfo ficam de fora. 21/12/2026 (P18): as Training Notes (2023) só dão o comprimento livre da mola (370 mm) e o óleo (210 ml por perna), sem constante, diâmetro de arame nem espiras; a rigidez segue suposta. Ver garfo.mola_comprimento_livre."
+    },
+    {
+      "id": "garfo.mola_comprimento_livre",
+      "nome": "Comprimento livre da mola do garfo USD (por perna)",
+      "valor": 0.37,
+      "unidade": "m",
+      "faixa": [
+        0.36,
+        0.38
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Service data, tabela de limites de serviço (p. 91): Front fork spring free length 370, limite NA"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "Só o comprimento livre; sem constante da mola. Não alimenta nenhum modelo ainda (serve de teto: o curso mais a folga de montagem cabe nos 370 mm)."
+    },
+    {
+      "id": "garfo.oleo_volume",
+      "nome": "Volume de óleo do garfo USD por perna (PRF-001)",
+      "valor": 0.00021,
+      "unidade": "m³",
+      "faixa": [
+        0.00021,
+        0.00021
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "Service data (p. 91): Fork Oil Quantity (PRF-001) 210 ml / leg"
+      },
+      "variante": "FI USD (Anexo C)",
+      "nota": "Define a câmara de ar (progressividade), que o modelo linear de garfo não usa."
     },
     {
       "id": "teste.raio_giro_minimo",

@@ -32,7 +32,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P15 | Marketplaces: cotas de peças isoladas | dado | aberta |
 | P16 | Consumo: teste com velocidade declarada (E019) | dado | aberta |
 | P17 | Amortecimento da direção (E011) | dado | aberta |
-| P18 | Rigidez e curso do garfo invertido (E009) | dado | aberta |
+| P18 | Rigidez e curso do garfo invertido (E009) | dado | aberta (procurada em 21/12/2026; sem constante nem curso do USD) |
 | P19 | Cáster e trail do garfo invertido (E008, E009) | dado | aberta |
 | P20 | F5: reprojeção do lado esquerdo e peças que faltam | 3D | aberta |
 | P21 | Depois: catálogo carburado para a versão injetada, vídeos de retífica | dado | aberta |
@@ -119,6 +119,7 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 - **P16** E019: um teste de consumo com a velocidade declarada, para a validação deixar de ser fraca (hoje: Autocar India 2012, 41,1 km/l na estrada e 35,9 km/l na cidade).
 - **P17** E011: o wobble depende quase só do amortecimento da direção, que é suposto; a faixa dele leva o limite de 125 a 235 km/h.
 - **P18** E009: rigidez do garfo invertido e curso real (hoje 14 N/mm estimado e 130 mm do garfo convencional).
+  - **Procurado em 21/12/2026, sem achar (continua aberta).** `pdftotext` nos manuais locais (Training Notes FI USD, MU UG2 2025, manual da Dominar, folheto BR, service manual FI 2014, Training note 200NS, service station) e busca na web (Bajaj Tailândia/Nepal/Sri Lanka, Autocar India, ZigWheels, YourStory): nenhum publica o curso nem a constante da mola do USD; os 130 mm são do garfo convencional. Só saiu o que as Training Notes (p. 91) dão: mola de 370 mm livres e 210 ml de óleo por perna, agora fatos novos `garfo.mola_comprimento_livre` e `garfo.oleo_volume` (documento, confiança média; nenhum modelo os usa). `garfo.rigidez` e `garfo.curso` seguem suposto e do convencional, com nota. Sem diâmetro de arame e espiras não há como derivar k. Próximos: service manual em inglês da FI USD ou da Rouser NS200 FI; anúncio da mola do garfo com peso, arame ou constante (P15); fórum que cite o curso do USD.
 - **P19** E008 e E009: cáster e trail da versão com garfo invertido (o manual do proprietário indiano de 2026 não traz).
   - **Procurado em 20/12/2026, sem achar (continua aberta).** Manuais locais (`pdftotext`: caster, castor, trail, rake, cáster, ángulo de dirección, avance, lanzamiento, head angle): só o service manual da carburada traz o dado (26°, 85 mm, os fatos de hoje); o MU UG2 2025, o manual da Dominar, as Training Notes, o manual da FI ABS, o service station manual e o folheto BR não trazem. Web: sites da Bajaj (Índia, Sri Lanka, Nepal, Tailândia, Argentina), Autocar India, BikeWale, ZigWheels, Bike India, DriveSpark, Rushlane, Wikipedia, bikez, soymotero, mundomotero, motos0km, Motonline, motorradundreisen e TopGear PH: nenhum publica o da versão USD 2023+.
   - Pista (não é prova): o entre-eixos de 1363 mm é igual nas duas gerações, o que sugere o mesmo quadro; o trail ainda depende do offset das mesas do garfo invertido. Próximos passos: o service manual em inglês da FI USD ou da UG2, ou o da Kawasaki Rouser NS200 FI (Filipinas), que costuma trazer cáster e trail; e anúncio das mesas do garfo de 33 mm com o offset (P15).

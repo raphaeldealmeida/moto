@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 170 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 171 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -623,7 +623,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
   Cada cota achada entra como fato com o link do anúncio e confiança média. É o que resolve o conflito do monoshock e a altura do pinhão (E010).
 - [ ] P16 · F7, alimentação: consumo publicado achado (Autocar India 2012: 41,1 km/l na estrada, 35,9 km/l na cidade) e usado na E019. Falta um teste com a velocidade declarada, para a validação deixar de ser fraca.
 - [ ] P17 · E011: o wobble depende quase só do amortecimento da direção, que é suposto. A faixa dele leva o limite de 125 a 235 km/h.
-- [ ] P18 · E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional).
+- [ ] P18 · E009: rigidez do garfo invertido e curso real dele (hoje: 14 N/mm estimado e 130 mm do garfo convencional). Procurado em 21/12/2026 nos manuais locais e na web: sem constante nem curso do USD; só mola de 370 mm livres e 210 ml de óleo por perna (fatos novos, sem uso em modelo).
 - [ ] P19 · E008 e E009: confirmar cáster e trail da versão com garfo invertido. Procurado em 20/12/2026 nos manuais locais e em ~20 fontes na web, sem achar; os 26° e 85 mm seguem da carburada. Próximo: service manual em inglês da FI USD, da UG2 ou da Rouser NS200 FI, ou o offset das mesas do garfo (P15).
 - [ ] P20 · F5: reprojeção feita em 7 peças visíveis do lado direito. A foto do lado esquerdo (manual da Colômbia) foi tentada e não resolve: o pneu traseiro fica sob o para-lama e a sombra, e a corrente sob o protetor. Faltam uma foto melhor, para separar as duas explicações do garfo e conferir a tampa da embreagem, e as peças que a foto direita não mostra (coroa, pinhão, câmbio, ABS).
 - [ ] P21 · Depois: páginas do catálogo carburado que valem para a versão injetada, vídeos de retífica.
