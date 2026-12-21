@@ -99,7 +99,7 @@ nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a'
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto && nav.contains(document.activeElement)) { menuAberto = false; aplicarMenu(); } });
 abas.addEventListener('click', (e) => {
   const aba = (e.target as HTMLElement).closest('button')?.dataset.aba;
-  if (aba) menuAberto = true;
+  if (aba) { menuAberto = true; aplicarMenu(); }
   if (aba === 'exp' && PECAS.has(rota().id)) location.hash = '#E001';
   if (aba === 'pecas' && !PECAS.has(rota().id)) location.hash = '#CAT';
 });
