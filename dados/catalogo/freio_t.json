@@ -1350,7 +1350,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por freio.t.mangueira_mestre_abs e freio.t.mangueira_abs_pinca (L1; a BR tem duas mangueiras com o ABS no meio)",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2311,7 +2311,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por freio.t.pedal (L1; o cilindro do pivô do pedal é o eixo)",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2399,10 +2399,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote20.ts (lote 20)",
+    "nota": "L1 simples: caixa de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2420,7 +2420,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

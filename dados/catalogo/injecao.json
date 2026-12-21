@@ -2199,7 +2199,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por injecao.caixa_filtro_ar (L1; o snorkel é o duto de entrada, tubo na própria caixa)",
     "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2340,7 +2340,7 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por injecao.caixa_filtro_ar (L1; o elemento é a placa dentro da caixa)",
     "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

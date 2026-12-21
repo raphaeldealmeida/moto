@@ -1981,10 +1981,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote20.ts (lote 20)",
+    "nota": "L1 simples: caixa de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2022,7 +2022,6 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": true,
@@ -2143,7 +2142,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por freio.d.mangueira_mestre_abs e freio.d.mangueira_abs_pinca (L1; a BR tem duas mangueiras com o ABS no meio, a ficha é a mangueira única da carburada)",
     "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
