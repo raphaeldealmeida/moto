@@ -58,6 +58,7 @@ const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálog
   + '<a href="#MAN/cambio_escape" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Câmbio, suportes do motor e escapamento</span></a>'
   + '<a href="#MAN/rodas_guidao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Rodas, pneus e guidão</span></a>'
   + '<a href="#MAN/tanque_luzes" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Tanque, tampas, banco e luzes</span></a>'
+  + '<a href="#MAN/cavaletes_banco" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Cavaletes, pedaleiras, banco e protetores</span></a>'
   + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'

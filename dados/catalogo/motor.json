@@ -6408,6 +6408,922 @@
     "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir"
    ],
    "principal": false
+  },
+  {
+   "id": "p02.1",
+   "nome": "Tubo do SAI com mangueira e braçadeira (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Leva ar fresco à porta de escape para queimar o que sobrou.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511060",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 1 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p02.2",
+   "nome": "Parafuso flangeado M6 × 16",
+   "sistema": "sis.motor",
+   "funcao": "Fixação do tubo do SAI.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAD00077",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 2 (M6 × 16)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.3",
+   "nome": "Suporte do tubo do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Suporte do tubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511061",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.4",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADM0508",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.5",
+   "nome": "Unidade do SAI (válvula de ar secundário)",
+   "sistema": "sis.motor",
+   "funcao": "Válvula de palheta que deixa o ar entrar no escape só quando há vácuo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "PA581038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p02.6",
+   "nome": "Mangueira da unidade do SAI ao coletor de admissão",
+   "sistema": "sis.motor",
+   "funcao": "Leva o sinal de vácuo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL582402",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.7",
+   "nome": "Braçadeira",
+   "sistema": "sis.motor",
+   "funcao": "Prende a mangueira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "33141008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.8",
+   "nome": "Presilha com espaçador giratório",
+   "sistema": "sis.motor",
+   "funcao": "Presilha da mangueira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AA141067",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.9",
+   "nome": "Braçadeira do tubo do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Aperta o tubo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581066",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.10",
+   "nome": "Mangueira da unidade do SAI à porta de escape",
+   "sistema": "sis.motor",
+   "funcao": "Leva o ar ao escape.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511058",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.11",
+   "nome": "Mangueira da unidade do SAI à caixa do filtro de ar",
+   "sistema": "sis.motor",
+   "funcao": "Entrada de ar do SAI.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL582400",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.12",
+   "nome": "Braçadeira da mangueira (saída)",
+   "sistema": "sis.motor",
+   "funcao": "Braçadeira de fita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JE581039",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.13",
+   "nome": "Braçadeira da mangueira do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Braçadeira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581065",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.14",
+   "nome": "Coxim da unidade do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Borracha da unidade.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD113814",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.15",
+   "nome": "Luva da unidade do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Luva de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD113815",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.16",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADF0630",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.17",
+   "nome": "Porca sextavada flangeada",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KCGF0606",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.18",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.motor",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0635",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p02.19",
+   "nome": "Suporte da unidade do SAI",
+   "sistema": "sis.motor",
+   "funcao": "Suporte da unidade no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113827",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 2, item 19 (solto)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 2,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p02-sai.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 2 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "25406674e58aa162fc290faf432f8e2d7fb5e56b42891f65ae886da20f7b2c27"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir"
+   ],
+   "principal": false
   }
  ]
 }

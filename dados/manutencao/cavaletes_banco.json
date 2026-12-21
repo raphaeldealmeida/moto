@@ -1,0 +1,156 @@
+{
+ "sistema": "sis.quadro",
+ "nome": "Cavaletes, pedaleiras, banco e protetores",
+ "pecas": [
+  "p31.1",
+  "p31.9",
+  "p31.10",
+  "p29.2",
+  "p29.10",
+  "p25.1",
+  "p25.9",
+  "p41.1",
+  "p50.1",
+  "p30.2"
+ ],
+ "valores": [
+  {
+   "nome": "Suportes das pedaleiras (footrest holder), torque",
+   "valor": 19.6,
+   "faixa": [
+    17.7,
+    21.6
+   ],
+   "unidade": "N·m",
+   "texto": "1,8–2,2 kgf·m (18–22 N·m), esquerda e direita",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"LH Stay (Footrest Holder) bolt\" e \"RH Stay (Footrest Holder) bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafuso do cavalete lateral, torque",
+   "valor": 19.6,
+   "faixa": [
+    17.7,
+    21.6
+   ],
+   "unidade": "N·m",
+   "texto": "1,8–2,2 kgf·m (18–22 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Side stand mounting bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos do para-lama dianteiro, torque",
+   "valor": 6.4,
+   "faixa": [
+    5.9,
+    6.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,6–0,7 kgf·m (6–7 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Front fender bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos do protetor da corrente, torque",
+   "valor": 8.8,
+   "faixa": [
+    7.8,
+    9.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,8–1,0 kgf·m (8–10 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Chain cover bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Pinos dos cavaletes central e lateral: limpar e lubrificar (graxa AP)",
+   "intervalo": 20000000,
+   "texto": "na 5ª revisão (20.000 km); no manual da UG2, a cada revisão a partir da 2ª",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 27"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Retorno dos cavaletes e interruptor do cavalete lateral: verificar",
+   "intervalo": 0,
+   "texto": "verificação diária (o cavalete tem de recolher sozinho)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (retorno dos descansos)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Conferir o retorno e o interruptor do cavalete lateral",
+   "passos": [
+    "Com a moto no cavalete central, abaixar o cavalete lateral e ver se a mola o recolhe com firmeza.",
+    "Com o cavalete lateral abaixado e uma marcha engatada, o motor não pode pegar nem continuar ligado: é o interruptor (prancha 31, item 10) cortando a ignição.",
+    "Se não corta: conferir o ímã do interruptor (item 14), o conector e o chicote."
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 31, itens 9, 10, 14 e 15 (peças e posição); comportamento de segurança da partida no manual BR (neutro ou embreagem puxada); passos resumidos pelo projeto"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Cavalete lateral não recolhe ou raspa na curva",
+   "causas": [
+    "mola do cavalete esticada ou quebrada",
+    "pino sem graxa"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 31, itens 15 e 16; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Banco do garupa não abre ou abre sozinho",
+   "causas": [
+    "cabo da fechadura solto ou preso",
+    "fechadura gasta"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 25, itens 9 e 10; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Barulho de plástico no radiador ou no protetor inferior",
+   "causas": [
+    "parafusos Truss e porcas de clipe frouxos",
+    "borracha de acabamento solta"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "pranchas 41 e 50; causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E001",
+   "texto": "A massa do piloto e do garupa se apoia nos bancos e nas pedaleiras: a posição das pedaleiras e dos bancos entra no centro de gravidade total da E001 (a altura do CG vira o `h` das transferências de carga)."
+  }
+ ]
+}

@@ -4676,6 +4676,3787 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p25.1",
+   "nome": "Banco do piloto (conjunto dianteiro)",
+   "sistema": "sis.quadro",
+   "funcao": "Assento do piloto.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL191001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p25.2",
+   "nome": "Kit de coxins do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Borrachas de apoio do banco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 2 (kit; ver a página 107 do catálogo)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.3",
+   "nome": "Coxim dianteiro do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha da frente do banco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK211007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.4",
+   "nome": "Luva do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG191008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.5",
+   "nome": "Passa-fio do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "FD211006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.6",
+   "nome": "Parafuso flangeado M6",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do banco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS161287",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 6 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.7",
+   "nome": "Banco do garupa (conjunto traseiro)",
+   "sistema": "sis.quadro",
+   "funcao": "Assento do garupa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL191004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p25.8",
+   "nome": "Coxim redondo",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha do banco traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD191006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "8",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.9",
+   "nome": "Fechadura do banco traseiro",
+   "sistema": "sis.quadro",
+   "funcao": "Trava do banco, aberta pela chave.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG232601",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p25.10",
+   "nome": "Cabo da fechadura do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Cabo que liga a chave à fechadura.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG232606",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p25.11",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do banco do garupa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39191304",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 11"
+     }
+    },
+    {
+     "codigo": "KADE0620",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 25, item 11 (Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 25,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p25-banco.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 25 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "6a92f200fc061c9ac2402335521c25695c900be498bf365dedeb31db4b5eefb7"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.1",
+   "nome": "Suporte da pedaleira direita (holder)",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da pedaleira do piloto, lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.2",
+   "nome": "Pedaleira do piloto direita (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Apoio do pé do piloto, lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "52JL0159",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 2 (pedaleira principal direita, cor metálica)"
+     }
+    },
+    {
+     "codigo": "JF113009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 2 (pedaleira direita; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p29.3",
+   "nome": "Mola de torção da pedaleira",
+   "sistema": "sis.quadro",
+   "funcao": "Dobra a pedaleira de volta.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.4",
+   "nome": "Kit de ferragens da pedaleira do piloto",
+   "sistema": "sis.quadro",
+   "funcao": "Ferragens da pedaleira principal.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JI0041",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 4 (kit; impresso como 36 JI00 41)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.5",
+   "nome": "Borracha da pedaleira do piloto",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.6",
+   "nome": "Parafuso Allen Ø8 × 20",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACA0820",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 6 (Allen Ø8 × 20)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "6",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.7",
+   "nome": "Suporte da pedaleira do garupa, direito",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.8",
+   "nome": "Parafuso Allen M8 × 35",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do suporte (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 8 (M8 × 35)"
+     }
+    },
+    {
+     "codigo": "LAC00046",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 8 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.9",
+   "nome": "Kit de ferragens da pedaleira do garupa",
+   "sistema": "sis.quadro",
+   "funcao": "Pino, mola e contrapino da pedaleira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 9 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.10",
+   "nome": "Pedaleira do garupa direita (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Apoio do pé do garupa, lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 10"
+     }
+    },
+    {
+     "codigo": "56JL0201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 10 (prata Moon Light)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p29.11",
+   "nome": "Aba do suporte da pedaleira direita",
+   "sistema": "sis.quadro",
+   "funcao": "Proteção de plástico.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113027",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.12",
+   "nome": "Parafuso flangeado pequeno",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADE0610",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 12 (flangeado pequeno)"
+     }
+    },
+    {
+     "codigo": "KAET0610",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 12 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "12",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.13",
+   "nome": "Placa de trava direita",
+   "sistema": "sis.quadro",
+   "funcao": "Trava da pedaleira direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.14",
+   "nome": "Pedaleira do piloto esquerda (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Apoio do pé do piloto, lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "52JL0158",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 14 (pedaleira principal esquerda, cor metálica)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p29.15",
+   "nome": "Suporte da pedaleira esquerda (holder)",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da pedaleira do piloto, lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113034",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 15"
+     }
+    },
+    {
+     "codigo": "JL113057",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 15 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.16",
+   "nome": "Suporte da pedaleira do garupa, esquerdo",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte do lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.17",
+   "nome": "Pedaleira do garupa esquerda (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Apoio do pé do garupa, lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 17"
+     }
+    },
+    {
+     "codigo": "56JL0101",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 17 (prata Moon Light; Ref. Cir. IB-82)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p29.18",
+   "nome": "Placa de trava esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Trava da pedaleira esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT113014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.19",
+   "nome": "Aba do suporte da pedaleira esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Proteção de plástico.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.20",
+   "nome": "Suporte do interruptor do freio traseiro",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte do interruptor do pedal.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113033",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.21",
+   "nome": "Parafuso da pedaleira",
+   "sistema": "sis.quadro",
+   "funcao": "Parafuso de pivô da pedaleira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.22",
+   "nome": "Porca sextavada com flange M10",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39105515",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 22 (M10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p29.23",
+   "nome": "Borracha de apoio da pedaleira",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio do pé.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JZ113061",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 29, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 29,
+    "item": "23",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p29-pedaleira-garupa.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 29 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "d85fe79fe9f7e469f7c2e774fea14e5716891ffaaf46779d37712254115dff12"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.1",
+   "nome": "Suporte da braçadeira da mangueira",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da mangueira do freio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113834",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.2",
+   "nome": "Paralama dianteiro (mud flap front)",
+   "sistema": "sis.quadro",
+   "funcao": "Cobre a roda dianteira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181405",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p30.3",
+   "nome": "Parafuso de cabeça panela cruzada",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do paralama (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBBA0512",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "3",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.4",
+   "nome": "Porca Nyloc",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do paralama (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39032615",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "4",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.5",
+   "nome": "Guia de cabo",
+   "sistema": "sis.quadro",
+   "funcao": "Guia do cabo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS161125",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.6",
+   "nome": "Prego da guia de cabo",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação da guia.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS161069",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.7",
+   "nome": "Suporte de reforço do paralama",
+   "sistema": "sis.quadro",
+   "funcao": "Reforço do paralama dianteiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181402",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 7"
+     }
+    },
+    {
+     "codigo": "JL181464",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 7 (suporte do paralama; Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.8",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do paralama (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.9",
+   "nome": "Arruela-copo da fixação do paralama",
+   "sistema": "sis.quadro",
+   "funcao": "Arruela de apoio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181411",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 9"
+     }
+    },
+    {
+     "codigo": "DT181434",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 9 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.10",
+   "nome": "Parafuso Allen",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do paralama.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KACH0616",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 10"
+     }
+    },
+    {
+     "codigo": "KACA0520",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 10 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.11",
+   "nome": "Braçadeira da mangueira do freio",
+   "sistema": "sis.quadro",
+   "funcao": "Prende a mangueira ao paralama.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL131812",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.12",
+   "nome": "Arruela lisa",
+   "sistema": "sis.quadro",
+   "funcao": "Calço (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39024211",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 12 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "12",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.13",
+   "nome": "Luva do paralama dianteiro",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181468",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 13 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "13",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.14",
+   "nome": "Passa-fio do paralama dianteiro",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ161091",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 14 (Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "14",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p30.15",
+   "nome": "Passa-fio do paralama dianteiro",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT181435",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 30, item 15 (não ilustrado; Ref. Cir. IB-266)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 30,
+    "item": "15",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p30-paralamas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 30 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e521a7c9535cc78aa6f3d984aec00c749a4700d56f4b4cad373ce9f99ca82e2e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.1",
+   "nome": "Cavalete central (kit)",
+   "sistema": "sis.quadro",
+   "funcao": "Cavalete central (acessório da NS200).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 1 (kit; como acessório)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p31.2",
+   "nome": "Amortecedor do cavalete central",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha do cavalete.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG161124",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.3",
+   "nome": "Bucha do cavalete central esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Bucha do pivô.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113210",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.4",
+   "nome": "Parafuso flangeado M8",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194104",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 4 (M8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.5",
+   "nome": "Parafuso sextavado M8 × 1,25",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 5 (M8 × 1,25)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.6",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39246904",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.7",
+   "nome": "Mola do cavalete central",
+   "sistema": "sis.quadro",
+   "funcao": "Recolhe o cavalete.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.8",
+   "nome": "Capa da mola do cavalete central",
+   "sistema": "sis.quadro",
+   "funcao": "Capa da mola.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113212",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.9",
+   "nome": "Cavalete lateral (conjunto)",
+   "sistema": "sis.quadro",
+   "funcao": "Apoia a moto de lado; recolhe com mola.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p31.11",
+   "nome": "Porca Nyloc M10",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39042215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 11 (Nyloc M10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.12",
+   "nome": "Parafuso de fixação do cavalete lateral",
+   "sistema": "sis.quadro",
+   "funcao": "Prende o suporte do cavalete lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DF161102",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.13",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39206004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.15",
+   "nome": "Mola do cavalete lateral",
+   "sistema": "sis.quadro",
+   "funcao": "Recolhe o cavalete lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113209",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.16",
+   "nome": "Capa da mola do cavalete lateral",
+   "sistema": "sis.quadro",
+   "funcao": "Capa da mola.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH161146",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p31.17",
+   "nome": "Suporte do cavalete lateral",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "52JL0072",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.1",
+   "nome": "Tampa do radiador direita (shroud)",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem lateral do radiador, lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 1"
+     }
+    },
+    {
+     "codigo": "JL181229",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 1 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p41.2",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUB0512",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "2",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.3",
+   "nome": "Porca de clipe M5",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JW181236",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 3 (M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "3",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.4",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUA0612",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "4",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.5",
+   "nome": "Parafuso flangeado M6 × 16",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39167204",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 5 (M6 × 16)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.6",
+   "nome": "Suporte da tampa do radiador, direito",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181232",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.7",
+   "nome": "Arruela redonda não metálica",
+   "sistema": "sis.quadro",
+   "funcao": "Calço (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39214124",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 7 (não metálica)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "7",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.8",
+   "nome": "Tampa do radiador esquerda (shroud)",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem lateral do radiador, lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181017",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 8"
+     }
+    },
+    {
+     "codigo": "JL181226",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 8 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p41.9",
+   "nome": "Porca de clipe M5",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ181065",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 9 (M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "9",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p41.10",
+   "nome": "Borracha de acabamento",
+   "sistema": "sis.quadro",
+   "funcao": "Acabamento da moldura.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JB181223",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 41, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 41,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p41-tampas-radiador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 41 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "fed4fefd53ac8ed3dcb242003890ebfa2e1610b78fb3be748ac7cb1024085127"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p50.1",
+   "nome": "Suporte do protetor inferior (belly pan)",
+   "sistema": "sis.quadro",
+   "funcao": "Estrutura de tubo que prende o protetor inferior sob o motor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181307",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 50, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 50,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p50-protetor-inferior.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 50 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p50.2",
+   "nome": "Arruela de tampa de ponta",
+   "sistema": "sis.quadro",
+   "funcao": "Arruela de acabamento (8 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JY181255",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 50, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 50,
+    "item": "2",
+    "quantidade": 8
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p50-protetor-inferior.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 50 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p50.3",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do protetor (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUA0620",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 50, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 50,
+    "item": "3",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p50-protetor-inferior.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 50 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p50.4",
+   "nome": "Parafuso flangeado M6 × 12",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do suporte (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADF0612",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 50, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 50,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p50-protetor-inferior.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 50 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p50.5",
+   "nome": "Parafuso flangeado M6 × 80",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do suporte.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADF0680",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 50, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 50,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p50-protetor-inferior.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 50 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "1156471fc2a15457d1c9beba99a46099ee02dcde2ec4272d0eff3cc55b3e223b"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

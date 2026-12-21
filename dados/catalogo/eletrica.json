@@ -5750,6 +5750,101 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p31.10",
+   "nome": "Interruptor do cavalete lateral",
+   "sistema": "sis.eletrica",
+   "funcao": "Corta a partida com o cavalete abaixado e a marcha engatada.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401402",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p31.14",
+   "nome": "Ímã (magnet) do interruptor",
+   "sistema": "sis.eletrica",
+   "funcao": "Ímã que aciona o interruptor do cavalete lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL403600",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 31, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 31,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p31-cavaletes.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 31 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2a59570d00be6637f45b19b7b7fe14479aa4f7c04a220a868530690747fe1e53"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }
