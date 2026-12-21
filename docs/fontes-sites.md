@@ -15,7 +15,8 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | upmotos.com (PDF do manual NS200 2026-27 UG2 FI ABS) | catálogo da UG2 FI | não aberto (tamanho) | pode ter injetor e corpo de borboleta; baixar exige autorização do dono |
 | eauto.co.in, topgearauto.in | peças Bajaj e Endurance (Índia) | abrem no Chrome do dono (topgearauto passa o Cloudflare em ~10 s) | amortecedor Endurance para NS200: só foto, marca e compatibilidade (200 NS, AS, RS, 160 NS/AS, 150 NS/AS); sem comprimento, curso nem peso |
 | underthehood.co.in | peças Royal Enfield e Bajaj (Varanasi) | abre, mas a página do DK151083 redirecionou para a inicial | sem dado |
-| nvagencies.co.in, lrlmotors.com | peças de reposição | não refeitos | — |
+| lrlmotors.com | peças de reposição | abre | mestre RCB "S1" de 14 mm é de pós-venda (pistão de 14 mm), não é o original da NS200; nenhuma cota do original |
+| nvagencies.co.in | peças de reposição | não refeito | — |
 
 ## Marketplaces
 
@@ -27,7 +28,7 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |
 | Amazon.in | bloqueado pela ferramenta | não tentar de novo |
 | Boodmo | "manutenção programada" também no Chrome do dono | tentar outro dia |
-| Scribd, SlideShare | exigem login | catálogos Pulsar NS200 FI e AS200 só em resumo |
+| Scribd, SlideShare | abrem no Chrome do dono (visor do PDF); texto extraível é só o índice | catálogo "Pulsar NS-200 FI (2019) UMA" (90 p., scribd.com/document/701448099): códigos como o 99rpm, sem cotas; não varrido página a página |
 
 ## Fóruns e comunidades (21/12/2026)
 
