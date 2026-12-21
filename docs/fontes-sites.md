@@ -13,7 +13,9 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | [reypiston.com](https://reypiston.com/wp-content/uploads/2024/09/Pulsar-NS200-BSIII-BSIV.pdf) | catálogo de peças em PDF (carburada BS III/IV), 148 p. | abre | códigos do pistão e da biela (36JL0007, JF531007, 36JU0036) |
 | fridayparts.com | bomba de combustível JL171856 | abre (via busca) | só código |
 | upmotos.com (PDF do manual NS200 2026-27 UG2 FI ABS) | catálogo da UG2 FI | não aberto (tamanho) | pode ter injetor e corpo de borboleta; baixar exige autorização do dono |
-| underthehood.co.in, eauto.co.in, topgearauto.in, nvagencies.co.in, lrlmotors.com | peças Bajaj e Endurance (Índia) | 403/429 no agente | códigos citados nos resultados de busca |
+| eauto.co.in, topgearauto.in | peças Bajaj e Endurance (Índia) | abrem no Chrome do dono (topgearauto passa o Cloudflare em ~10 s) | amortecedor Endurance para NS200: só foto, marca e compatibilidade (200 NS, AS, RS, 160 NS/AS, 150 NS/AS); sem comprimento, curso nem peso |
+| underthehood.co.in | peças Royal Enfield e Bajaj (Varanasi) | abre, mas a página do DK151083 redirecionou para a inicial | sem dado |
+| nvagencies.co.in, lrlmotors.com | peças de reposição | não refeitos | — |
 
 ## Marketplaces
 
@@ -24,7 +26,7 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
 | eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |
 | Amazon.in | bloqueado pela ferramenta | não tentar de novo |
-| Boodmo | 403 e "manutenção" | tentar outro dia |
+| Boodmo | "manutenção programada" também no Chrome do dono | tentar outro dia |
 | Scribd, SlideShare | exigem login | catálogos Pulsar NS200 FI e AS200 só em resumo |
 
 ## Fóruns e comunidades (21/12/2026)
