@@ -4424,6 +4424,25 @@
       "nota": "Só desenha a ventoinha (P10.2)."
     },
     {
+      "id": "arrefecimento.mangueira_reservatorio_comprimento",
+      "nome": "Mangueira do reservatório de expansão: comprimento",
+      "valor": 0.255,
+      "unidade": "m",
+      "faixa": [
+        0.255,
+        0.32
+      ],
+      "status": "oficial",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-200ns.html",
+        "local": "nota da loja: \"The Coolant Tank Hose has been modified with new Hose Length from 320mm to 255mm\" (Hose Coolant Tank, Length-255mm New Type; Length-320mm Old Type); consultado em 21/12/2026"
+      },
+      "variante": "Pulsar 200NS (tipo novo 255 mm; antigo 320 mm)",
+      "nota": "Primeira cota de peça achada pela rodada de lojas (lote 14 da P12). Vem da loja 99rpm, não da Bajaj; nenhum modelo usa este fato."
+    },
+    {
       "id": "arrefecimento.mangueira_diametro",
       "nome": "Mangueiras do radiador: diâmetro externo",
       "valor": 0.0195,

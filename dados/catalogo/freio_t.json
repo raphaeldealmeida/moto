@@ -334,13 +334,52 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "84a103bd9eafc745e3bec294b2e6d632e28536de89c33352756ace6b7d36d8f1"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151083-karki-1.jpg",
+     "tipo": "anuncio",
+     "url": "http://backend.karkiautoparts.com.np/uploads/product/compressed/images/DK151083.jpg",
+     "documento": "https://www.karkiautoparts.com.np/rear-break-caliper-pul220-ns200-dk151083",
+     "local": "foto principal do anúncio: pinça traseira na caixa Bajaj com a etiqueta DK151083 (ASSEMBLY CALIPER RR)",
+     "loja": "Karki Auto Parts",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d3b0fc6abd31977b8563dd6817912b3d2058be3d965ff37ab6711c7d07cd6123"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151083-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/r/e/rear_brake_caliper_pulsar_200ns_2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/brake-caliper-rear-pulsar-200ns.html",
+     "local": "imagem do anúncio: diagrama do kit de reparo da pinça (vedações, pistão, sangrador, mola), não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "0e39f3636079066c64d2191c27cbd969bbb7ce506f451d05a82d1abde1877389"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.karkiautoparts.com.np/rear-break-caliper-pul220-ns200-dk151083",
+     "loja": "Karki Auto Parts",
+     "pais": "NP",
+     "titulo": "REAR BREAK CALIPER PUL220/ NS200 (DK151083)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/brake-caliper-rear-pulsar-200ns.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar 200NS: Rear Brake Caliper (DK151083)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
     "1 pistão é suposição: conferir em foto de anúncio (P08, P15)",
-    "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: os resultados do Google de 21/12/2026 (99rpm, Under The Hood, Mercado Libre México, Alibaba) listam o DK151083 só para versões sem ABS; a BR tem ABS, e o código da pinça traseira com ABS ainda não foi achado (P22)"
    ]
   },
   {

@@ -174,13 +174,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL122013-bikeaparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://bikeaparts.com/wp-content/uploads/2025/08/Swing-Arm-Assly.webp",
+     "documento": "https://bikeaparts.com/product/jl122013/",
+     "local": "imagem do anúncio: renderização \"Image for Display Purpose Only\", não é foto da peça",
+     "loja": "Bike Auto Parts (BikeAparts)",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "70abd4c1ba8c20cf7e5c336d0f74dfa790a49d293176737eb688a786fdbd3906"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL122013-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/s/w/swing_arm_14.jpg",
+     "documento": "https://www.99rpm.com/bajaj/swing-arm-pulsar-200ns-pnf.html",
+     "local": "imagem do anúncio: diagrama explodido da balança com os nomes das peças, não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "7aa9d2e521bb4510307358dd3d7f1d2af612ece4e0ab03a8dbd6767e9287d931"
     }
    ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+   "compra": [
+    {
+     "url": "https://bikeaparts.com/product/jl122013/",
+     "loja": "Bike Auto Parts (BikeAparts)",
+     "pais": "IN",
+     "titulo": "JL122013: ARM ASSEMBLY SWING",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/swing-arm-pulsar-200ns-pnf.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar 200NS: Swing Arm (JL122013)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
    ],
+   "trocaObrigatoria": null,
+   "pendencias": [],
    "principal": true
   },
   {
@@ -1220,6 +1257,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 28, item 1"
      }
+    },
+    {
+     "codigo": "JL122006",
+     "variante": "Pulsar 200 NS FI (anúncio Promart)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.promart.pe/amortiguador-posterior-pulsar-200-ns-fi-jl122006-1001576601/p",
+      "local": "anúncio da Promart (Peru): título \"Amortiguador posterior Pulsar 200 NS FI\" com o código JL122006 no texto; confirmação do vendedor, não da Bajaj"
+     }
     }
    ],
    "catalogo": {
@@ -1244,13 +1290,51 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "1e3876ca39741a9a348972ba35fc9ec1ded190f5987f7a4654e1b4b35db00cab"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL122006-promart-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://promart.vteximg.com.br/arquivos/ids/11359810-1000-1000/imageUrl_1.jpg",
+     "documento": "https://www.promart.pe/amortiguador-posterior-pulsar-200-ns-fi-jl122006-1001576601/p",
+     "local": "foto principal do anúncio (arte da loja com a etiqueta Bajaj JL122006 e \"Pulsar 200 NS FI\")",
+     "loja": "Promart",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "45b565aa19c5c1e90e22c2320b0ade14eb25a1f5d6306b07d380bf293fd680f6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL122006-mlco-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_831097-MCO118118482635_092026-O-amortiguador-tras-pulsar-200-ns-bajaj-original-jl122006.webp",
+     "documento": "https://www.mercadolibre.com.co/amortiguador-tras-pulsar-200-ns-bajaj-original-jl122006/up/MCOU2415011096",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "d6d7d7e2bd3bc2f08b1f79f2c4095d3547a9aad0b4c6520cc05e30874327cb09"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.promart.pe/amortiguador-posterior-pulsar-200-ns-fi-jl122006-1001576601/p",
+     "loja": "Promart",
+     "pais": "PE",
+     "titulo": "AMORTIGUADOR POSTERIOR PULSAR 200 NS FI (JL122006)",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.mercadolibre.com.co/amortiguador-tras-pulsar-200-ns-bajaj-original-jl122006/up/MCOU2415011096",
+     "loja": "Mercado Libre",
+     "pais": "CO",
+     "titulo": "Amortiguador Tras Pulsar 200 Ns Bajaj Original Jl122006",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: a geometria do monoshock depende dos olhais (P05, decidir depois); sem cota de olhal não há como fazer nível A",
-    "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
+    "3D: a geometria do monoshock depende dos olhais (P05, decidir depois); sem cota de olhal não há como fazer nível A"
    ],
    "principal": true
   },

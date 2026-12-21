@@ -41,13 +41,51 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601200-fasmotos-1.webp",
+     "tipo": "anuncio",
+     "url": "https://acdn-us.mitiendanube.com/stores/006/853/968/products/d_941670-mla31116216400_062019-b-06a624fe8539f96b0817627905054164-640-0.webp",
+     "documento": "https://fasmotos.com.ar/productos/radiador-bajaj-rouser-ns-200-original-jl601200-en-fas-motos/",
+     "local": "foto principal do anúncio",
+     "loja": "Fas Motos",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "1c5a171c0dba28ebab9ed3c9bc33f144b41271d309d37e2d7002cf44997d9988"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601200-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/p/u/pulsar_200ns_radiator_1_1.jpg",
+     "documento": "https://www.99rpm.com/bajaj/radiator-pulsar-200ns.html",
+     "local": "imagem do anúncio: diagrama explodido do radiador e do reservatório, não é foto da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "832dda2f16d79cf2d4811cf3de7c14b0f49aeb69a9b4489cd30366ff05fce24b"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://fasmotos.com.ar/productos/radiador-bajaj-rouser-ns-200-original-jl601200-en-fas-motos/",
+     "loja": "Fas Motos",
+     "pais": "AR",
+     "titulo": "Radiador Bajaj Rouser Ns 200 Original Jl601200",
+     "data": "2026-12-21",
+     "verificado": true
+    },
+    {
+     "url": "https://www.99rpm.com/bajaj/radiator-pulsar-200ns.html",
+     "loja": "99rpm",
+     "pais": "IN",
+     "titulo": "Bajaj Pulsar 200NS: Radiator",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "tamanho do núcleo sem cota publicada (P15: procurar anúncio com medidas)",
-    "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
+    "tamanho do núcleo sem cota publicada (P15: procurar anúncio com medidas)"
    ]
   },
   {

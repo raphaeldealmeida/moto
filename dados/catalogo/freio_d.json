@@ -111,13 +111,32 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/DJ191056-mlb-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_939672-MLM114688189659_072026-O-bomba-de-freio-pulsar-135-180-ns-as200-v15-dominar-400.webp",
+     "documento": "https://www.mercadolivre.com.br/bomba-de-freio-pulsar-135-180-ns-as200-v15-dominar-400/up/MLBU5992327258",
+     "local": "foto principal do anúncio (reposição genérica compatível, não é peça original Bajaj)",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-21",
+     "sha256": "6eb272fbfc928042146f8219b23ac62d73c9b0c2aa34edcaf6c01087ce0b4f78"
     }
    ],
-   "compra": [],
+   "compra": [
+    {
+     "url": "https://www.mercadolivre.com.br/bomba-de-freio-pulsar-135-180-ns-as200-v15-dominar-400/up/MLBU5992327258",
+     "loja": "Mercado Livre",
+     "pais": "BR",
+     "titulo": "Bomba De Freio Pulsar 135 180 Ns As200 V15 Dominar 400 (DJ191056; peça de reposição genérica)",
+     "data": "2026-12-21",
+     "verificado": true
+    }
+   ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)",
-    "loja: não buscada no lote 9 (busca por código no Chrome do dono ainda por fazer)"
+    "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
    "principal": true
   },
