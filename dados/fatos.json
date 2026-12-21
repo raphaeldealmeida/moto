@@ -2390,7 +2390,7 @@
         "local": "vista explodida: o olhal de baixo do amortecedor (item 1) prende num suporte em cima da balança, logo atrás do pivô; ~12 cm medidos na proporção do desenho (pivô → eixo = 0,553 m), em perspectiva"
       },
       "variante": "NS200",
-      "nota": "Até 20/12/2026 era suposição (0,22 m, faixa 0,12–0,32). É o fato que decide se a suspensão traseira endurece ou amolece ao comprimir: perto de 0,12 m ela amolece; acima de ~0,17 m, endurece. Medida num desenho em perspectiva: faixa larga. Conflito de plausibilidade: com 0,12 m, o amortecedor teria só 26 mm de curso para os 120 mm da roda e mola de ~460 N/mm, fora do comum (40–60 mm e 100–200 N/mm); valores comuns pedem b ≥ ~0,2 m. Por isso a faixa vai até 0,25 m."
+      "nota": "Até 20/12/2026 era suposição (0,22 m, faixa 0,12–0,32). É o fato que decide se a suspensão traseira endurece ou amolece ao comprimir: perto de 0,12 m ela amolece; acima de ~0,17 m, endurece. Medida num desenho em perspectiva: faixa larga. Conflito de plausibilidade: com 0,12 m, o amortecedor teria só 26 mm de curso para os 120 mm da roda e mola de ~460 N/mm, fora do comum (40–60 mm e 100–200 N/mm); valores comuns pedem b ≥ ~0,2 m. Por isso a faixa vai até 0,25 m. Conflito (P13, 20/12/2026): na casca de terceiros, a ponta de baixo do amortecedor fica a ~0,19 m do pivô (0,16 a 0,22) e ~9 cm acima da linha pivô–eixo, e o eixo da casca prolongado corta a balança a 0,22 a 0,27 m; a casca não tem olhais (fatos monoshock.ponta_baixo_casca_*, inclinacao_casca). Pende para o lado dos ~0,2 m."
     },
     {
       "id": "monoshock.altura_balanca",
@@ -2427,7 +2427,64 @@
         "local": "https://oumurs.en.made-in-china.com/product/ljFxPmbybLWE/China-Motorcycle-Part-Rear-Monoshock-Shock-Absorber-for-Pulsar200-Ns.html"
       },
       "variante": "Pulsar NS200 (peça de reposição)",
-      "nota": "Pesa pouco: com o ponto da foto fixo, o comprimento só muda onde fica o olhal de cima. Correção de 20/12/2026: os \"301,6 ∼ 302,1 mm\" que pareciam o comprimento do amortecedor são o comprimento de 20 pinos da corrente (tabela de desgaste do manual de serviço FI ABS, \"19 eslabones\"), e deixaram de ser citados aqui."
+      "nota": "Pesa pouco: com o ponto da foto fixo, o comprimento só muda onde fica o olhal de cima. Correção de 20/12/2026: os \"301,6 ∼ 302,1 mm\" que pareciam o comprimento do amortecedor são o comprimento de 20 pinos da corrente (tabela de desgaste do manual de serviço FI ABS, \"19 eslabones\"), e deixaram de ser citados aqui. P13: na casca, o amortecedor visível tem 0,237 m (escala da ficha) sem olhais e sem nada acima da mola até 6 cm; não confere o comprimento."
+    },
+    {
+      "id": "monoshock.inclinacao_casca",
+      "nome": "Monoshock na casca: inclinação do eixo acima da horizontal (topo para a frente)",
+      "valor": 1.0675,
+      "unidade": "rad",
+      "faixa": [
+        0.96,
+        1.17
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "lab/public/pecas/terceiros/ns200-casca.glb (casca L0 de terceiros, Pulsar NS200, CC BY-NC; ver CREDITOS.md)",
+        "local": "ref/casca/olhais_monoshock.py: PCA dos vértices da mola (objeto Circle, material \"rojo\"), plano lateral; laudo em docs/lotes/laudo-p13.md"
+      },
+      "variante": "Pulsar NS200 (casca de artista)",
+      "nota": "P13, 20/12/2026. 61,2° na malha (±0,5° de isolamento); a faixa de ±6° é suposição sobre a fidelidade da artista, que não modelou os olhais. Conferência: o eixo passa a 5 mm (2 px) do ponto da mola na foto BR (monoshock.x_foto/z_foto), que não entrou na medida. A escala não muda o ângulo. Não é nível M."
+    },
+    {
+      "id": "monoshock.ponta_baixo_casca_dist_pivo",
+      "nome": "Monoshock na casca: ponta de baixo do corpo, distância do pivô ao longo da balança",
+      "valor": 0.19,
+      "unidade": "m",
+      "faixa": [
+        0.16,
+        0.22
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "lab/public/pecas/terceiros/ns200-casca.glb (casca L0 de terceiros, Pulsar NS200, CC BY-NC; ver CREDITOS.md)",
+        "local": "ref/casca/olhais_monoshock.py: ponta do corpo \"oro\" (Cylinder.147) no eixo da mola, levada à escala da ficha pelo entre-eixos (×0,984) e medida contra o pivô da foto BR (balanca.comprimento/angulo_pivo)"
+      },
+      "variante": "Pulsar NS200 (casca de artista)",
+      "nota": "P13, 20/12/2026. NÃO é o olhal: a casca não tem olhais (o topo da mola termina no vazio e a ponta de baixo encosta num bloco liso de 5 × 8 × 5 cm, sem furo); a balança também não está modelada entre x ≈ 0,30 m e o pivô. O olhal de baixo fica nesta ponta ou um pouco abaixo dela, no eixo. Faixa (RSS ≈ 30 mm): escala da casca (entre-eixos +1,6 % contra raio +3,8 %: 2,2 %, ±8 mm), pivô da foto (±15 mm) e onde o olhal fica dentro do bloco (±25 mm; o centro do bloco dá 0,17 m). Prolongando o eixo da casca até a linha pivô–eixo erguida 0 a 6 cm, dá 0,27 a 0,22 m."
+    },
+    {
+      "id": "monoshock.ponta_baixo_casca_altura",
+      "nome": "Monoshock na casca: ponta de baixo do corpo, altura acima da linha pivô–eixo",
+      "valor": 0.09,
+      "unidade": "m",
+      "faixa": [
+        0.06,
+        0.12
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "lab/public/pecas/terceiros/ns200-casca.glb (casca L0 de terceiros, Pulsar NS200, CC BY-NC; ver CREDITOS.md)",
+        "local": "ref/casca/olhais_monoshock.py: mesma ponta do fato monoshock.ponta_baixo_casca_dist_pivo"
+      },
+      "variante": "Pulsar NS200 (casca de artista)",
+      "nota": "P13, 20/12/2026. A ponta do corpo fica a 0,10 m e o centro do bloco liso embaixo dela a 0,08 m; a faixa soma escala, pivô e isolamento. Fica acima da faixa suposta em monoshock.altura_balanca (0 a 6 cm): se a casca estiver certa, o suporte do olhal é alto."
     },
     {
       "id": "suspensao.amortecimento",
