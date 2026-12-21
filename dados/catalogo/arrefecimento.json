@@ -1060,7 +1060,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: a tampa da bomba já está no L1 da bomba d'água (arref.bomba); sem cota separada",
+    "3D: coberta por arref.bomba (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2653,7 +2653,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: o núcleo é a colmeia do L1 do radiador; sem cota própria",
+    "3D: coberta por arref.radiador (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

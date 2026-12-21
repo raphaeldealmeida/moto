@@ -1,0 +1,35 @@
+// Lote 17 da F8 (grupo B da P12): rolamentos e velas em L1, e peças já cobertas por outra geometria.
+import { describe, it, expect } from 'vitest';
+import { geometriaLote17, COTAS_LOTE17, ROLAMENTOS } from '../src/pecas/lote17';
+import { catalogo, ficha } from '../src/catalogo';
+
+describe('lote 17 (rolamentos e velas, L1)', () => {
+  const g = geometriaLote17();
+  it('cada peça tem ficha L1 com origem no lote, cotas e sem pendência de 3D', () => {
+    for (const x of g) {
+      const f = ficha(x.id)!;
+      expect(f.modelo3d.nivel, x.id).toBe('L1');
+      expect(f.modelo3d.origem, x.id).toContain('lote17');
+      expect(COTAS_LOTE17[x.id], x.id).toBeTruthy();
+      expect(f.pendencias.some((p) => p.startsWith('3D:')), x.id).toBe(false);
+    }
+    expect(catalogo.filter((f) => f.modelo3d.origem?.includes('lote17')).map((f) => f.id).sort()).toEqual(g.map((x) => x.id).sort());
+  });
+  it('os rolamentos têm as medidas ISO da designação (6202: 15 × 35 × 11)', () => {
+    expect(ROLAMENTOS['6202']).toEqual([15, 35, 11]);
+    const aneis = g.find((x) => x.id === 'p33.3')!.formas;
+    expect(aneis).toHaveLength(2);                       // quantidade 2 na prancha
+    for (const f of aneis) if (f.tipo === 'anel') { expect(f.raioExt).toBeCloseTo(0.0175, 9); expect(f.raioInt).toBeCloseTo(0.0075, 9); expect(f.espessura).toBeCloseTo(0.011, 9); }
+  });
+  it('as velas laterais são 2 (quantidade da prancha 24) e a central 1; rosca de 14 mm', () => {
+    const v = g.find((x) => x.id === 'p24.1')!;
+    expect(v.formas.length).toBe(6);                     // 2 velas × (rosca, sextavado, isolador)
+    const rosca = v.formas[0];
+    if (rosca.tipo === 'cilindro') expect(2 * rosca.raio).toBeCloseTo(0.014, 9);
+    expect(g.find((x) => x.id === 'p24.2')!.formas.length).toBe(3);
+  });
+  it('as peças cobertas por outra geometria dizem por qual', () => {
+    for (const id of ['p08.5', 'p08.25', 'p13.12', 'p15.32', 'p18.8', 'p32.1', 'p32.3', 'p32.5'])
+      expect(ficha(id)!.pendencias.some((p) => p.startsWith('3D: coberta por ')), id).toBe(true);
+  });
+});

@@ -769,7 +769,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo primário L1"
+    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -938,7 +938,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo primário L1"
+    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1001,7 +1001,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo primário L1"
+    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1064,7 +1064,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo primário L1"
+    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1330,7 +1330,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },
@@ -1434,7 +1434,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },
@@ -1529,7 +1529,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },
@@ -1633,7 +1633,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -1687,7 +1687,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },
@@ -1805,7 +1805,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: dentro do eixo secundário L1"
+    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true,
    "catalogoUg2": {
@@ -3714,7 +3714,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: representado junto com o cubo G2 (p18.9): a prancha não deixa separar as duas formas"
+    "3D: coberta por p18.9 (nível A) (L1 existente; a ficha não tem forma própria)"
    ],
    "principal": true
   },

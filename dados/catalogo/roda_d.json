@@ -244,10 +244,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote17.ts (lote 17)",
+    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha"
    },
    "fotos": [
     {
@@ -265,7 +265,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -839,7 +838,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por roda.d (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -951,7 +950,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
-    "3D: sem cota publicada para o nível A",
+    "3D: coberta por roda.d (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

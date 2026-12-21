@@ -2543,10 +2543,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote17.ts (lote 17)",
+    "nota": "L1 simples: rosca Ø 14 mm (manual de serviço), sextavado e isolador por suposição de vela de 14 mm; posição no cabeçote por suposição"
    },
    "fotos": [
     {
@@ -2583,9 +2583,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: vela de ignição, peça comercial padrão (RG6HC): modelar com a rosca e o hexágono da especificação, sem cota no catálogo"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "22",
@@ -2643,10 +2641,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote17.ts (lote 17)",
+    "nota": "L1 simples: rosca Ø 14 mm (manual de serviço), sextavado e isolador por suposição de vela de 14 mm; posição no cabeçote por suposição"
    },
    "fotos": [
     {
@@ -2683,9 +2681,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: idem a vela principal"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "22",

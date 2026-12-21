@@ -1,0 +1,56 @@
+// Lote 17 da F8 (P12, grupo B): peças de especificação padronizada, em L1.
+// Rolamentos de esferas (designação ISO lida nos catálogos da Bajaj) e velas (rosca do manual de serviço).
+// Nada aqui entra em conta; as cotas e de onde vêm estão em COTAS_LOTE17.
+import { type Subst } from '../parametros';
+import { comY, esc, soma, type Forma, type Geometria, type V3 } from './freio-d';
+import { referencias } from './freio-d';
+import { refTrem } from './trem-forca';
+
+const Y: V3 = [0, 1, 0];
+
+/** Rolamentos de esferas de série ISO: furo × diâmetro externo × largura, em mm. */
+export const ROLAMENTOS: Record<string, [number, number, number]> = { '6202': [15, 35, 11], '6302': [15, 42, 13], '6005': [25, 47, 12] };
+
+export const COTAS_LOTE17: Record<string, string> = {
+  'p33.3': 'dois rolamentos 6202 (15 × 35 × 11 mm, medidas da série ISO 6202), no cubo dianteiro: o catálogo da UG2 (prancha do cubo dianteiro, item 3) diz KPBC6202, quantidade 2, e o eixo é Ø 15 (JL131034); lados do cubo a ±38 mm do plano médio, suposição (o espaçador DT131017 separa os dois)',
+  'p36.3': 'rolamento do cubo traseiro, lado esquerdo. O catálogo da UG2 (prancha do cubo traseiro) lista um 6202 (15 × 35 × 11) e um 6302 (15 × 42 × 13) no cubo; qual fica de cada lado a prancha não diz: aqui o 6202 vai no lado esquerdo e o 6302 no direito (suposição, a trocar se aparecer fonte). Posição a ±40 mm do plano médio, suposição',
+  'p36.4': 'rolamento do cubo traseiro, lado direito: 6302 (15 × 42 × 13 mm, série ISO), ver p36.3 (qual lado leva qual é suposição). Posição a ±40 mm do plano médio, suposição',
+  'p24.1': 'vela Champion RG6HCC (manual de serviço da Bajaj: P-RG6HCC): rosca Ø 14 mm (tabela de torques do manual de serviço: vela 14 mm, 1,4 kgf·m) e folga 0,8 a 0,9 mm (manual do proprietário). Alcance da rosca (19 mm), sextavado (21 mm) e comprimento do isolador são suposição de vela de 14 mm (faixa 16 a 22 mm de sextavado); posição no cabeçote, lateral ao centro e paralela ao eixo do cilindro, é suposição: nenhuma fonte diz onde ficam',
+  'p24.2': 'vela central (Triple Spark, 3 velas, JL351218 "Ignition Spark Plug"): mesma forma da vela lateral, no centro do cabeçote; as cotas são as da vela lateral (suposição), ver p24.1',
+};
+
+function rolamento(c: V3, desig: string, y: number, extra = 1): Forma[] {
+  const [d, D, B] = ROLAMENTOS[desig];
+  return [{ tipo: 'anel', centro: comY(c, y), eixo: Y, raioExt: D / 2000, raioInt: d / 2000, espessura: (B / 1000) * extra, furos: 0 }];
+}
+
+export function geometriaLote17(s: Subst = {}): Geometria[] {
+  const fr = referencias(s);
+  const r = refTrem(s);
+  const g: Geometria[] = [];
+  const A = fr.eixoRoda;
+  g.push({ id: 'p33.3', cor: '#c0c4ca', explosao: [0, 0.14, 0], rotulo: comY(A, 0.06),
+    formas: [...rolamento(A, '6202', -0.038), ...rolamento(A, '6202', 0.038)] });
+  const T = r.eixoTraseiro, lc = r.ladoCorrente;
+  // Lado esquerdo = y positivo na moto (o freio dianteiro e a elétrica usam ESQUERDA = +1).
+  g.push({ id: 'p36.3', cor: '#c0c4ca', explosao: [0, 0.2, 0], rotulo: comY(T, 0.06), formas: rolamento(T, '6202', 0.04) });
+  g.push({ id: 'p36.4', cor: '#c0c4ca', explosao: [0, -0.2, 0], rotulo: comY(T, -0.06), formas: rolamento(T, '6302', -0.04) });
+  void lc;
+
+  // Velas: rosca Ø 14 mm, sextavado ≈ 21 mm, isolador; no topo do cabeçote, paralelas ao eixo do cilindro.
+  const K = r.virabrequim, e = r.cilindro;
+  const topo = soma(K, esc(e, r.manivela + r.biela + 0.1));
+  const vela = (id: string, ys: number[]): Geometria => {
+    const bases = ys.map((y) => comY(topo, y));
+    const at = (base: V3, t: number) => soma(base, esc(e, t));
+    return { id, cor: '#d8d2c4', explosao: [e[0] * 0.18, 0, e[2] * 0.18], rotulo: at(bases[0], 0.06),
+      formas: bases.flatMap((base): Forma[] => [
+        { tipo: 'cilindro', centro: at(base, -0.0095), eixo: e, raio: 0.007, comprimento: 0.019 },     // rosca Ø 14, alcance 19
+        { tipo: 'cilindro', centro: at(base, 0.006), eixo: e, raio: 0.0105, comprimento: 0.012 },      // sextavado ≈ 21
+        { tipo: 'cilindro', centro: at(base, 0.0375), eixo: e, raio: 0.0045, comprimento: 0.051 },     // isolador
+      ]) };
+  };
+  g.push(vela('p24.1', [0.022, -0.022]));
+  g.push(vela('p24.2', [0]));
+  return g;
+}
