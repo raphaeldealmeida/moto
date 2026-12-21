@@ -200,14 +200,22 @@ describe('rodada 3: fotos do dono (BR, UG2), mesma regra de docs/margens.md', ()
     }
   });
 
-  it('os pneus fecham a menos de 2 % nas duas fotos; o disco, à mão, não fecha (3,4 % e 6,4 %): nenhuma peça é julgada', () => {
-    for (const r of [rd, re]) { expect(de(r, 'roda.t').erroRel).toBeLessThan(0.02); expect(de(r, 'roda.d').erroRel).toBeLessThan(0.02); }
-    expect(de(rd, 'freio.d.disco').veredito).toBe('âncora ruim');
+  it('rodada 3b (disco por programa): direita fecha as três âncoras; esquerda reprova (pneu dianteiro e disco)', () => {
+    for (const id of ['roda.t', 'roda.d', 'freio.d.disco']) { expect(de(rd, id).veredito).toBe('âncora'); expect(de(rd, id).erroRel).toBeLessThan(0.02); }
+    expect(de(re, 'roda.t').veredito).toBe('âncora');
+    expect(de(re, 'roda.d').veredito).toBe('âncora ruim');
     expect(de(re, 'freio.d.disco').veredito).toBe('âncora ruim');
   });
 
-  it('a foto do lado direito dá escala de 700 a 715 px/m (pneu de 592 mm = ~415 px); o espelho da esquerda converge (escala de 720 a 735 px/m)', () => {
-    expect(rd.global.c[0]).toBeGreaterThan(700); expect(rd.global.c[0]).toBeLessThan(715);
-    expect(re.global.c[0]).toBeGreaterThan(720); expect(re.global.c[0]).toBeLessThan(735);
+  it('vereditos da foto do lado direito (registrados em docs/pendencias.md, P20)', () => {
+    expect(de(rd, 'garfo.tubos').veredito).toBe('passa');
+    expect(de(rd, 'freio.d.pinca').veredito).toBe('a foto não resolve');
+    expect(de(rd, 'abs.fonica_d').veredito).toBe('a foto não resolve');
+  });
+
+  it('escala de 695 a 710 px/m na direita; o espelho da esquerda converge para escala positiva (710 a 730 px/m) e câmera de moto em pé', () => {
+    expect(rd.global.c[0]).toBeGreaterThan(695); expect(rd.global.c[0]).toBeLessThan(710);
+    expect(re.global.c[0]).toBeGreaterThan(710); expect(re.global.c[0]).toBeLessThan(730);
+    expect(Math.abs(re.global.c[1] / graus)).toBeLessThan(15); expect(Math.abs(re.global.c[3] / graus)).toBeLessThan(15);
   });
 });

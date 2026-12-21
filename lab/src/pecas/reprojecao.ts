@@ -238,10 +238,11 @@ export function ajustarCamera(marcas: Marca[], mod: Modelo, sinalGuinada = 0): {
   let melhor: { c: Camera; custo: number } | null = null;
   for (const [psi, th] of [[0.2, 0.2], [-0.2, 0.2], [0.2, -0.2], [-0.2, -0.2]]) {
     if (sinalGuinada && Math.sign(psi) !== Math.sign(sinalGuinada)) continue;
-    const r = lm([s0, psi, th, 0, mo[0] - s0 * mm[0], mo[1] - s0 * mm[1]], marcas, mod);
-    // ângulos no intervalo (−π, π]; ramo com a moto de ponta-cabeça ou de costas (|ψ| ou |θ| > 90°) não é foto de moto em pé
+    const u0 = mo[0] - s0 * mm[0];  // no espelho, u = −(s·x + u0): o deslocamento inicial troca de sinal
+    const r = lm([s0, psi, th, 0, mod.espelho ? -u0 : u0, mo[1] - s0 * mm[1]], marcas, mod);
+    // ângulos no intervalo (−π, π]; ramo com escala negativa, moto de ponta-cabeça ou de costas (|ψ|, |θ| ou |φ| > 90°) não é foto de moto em pé
     for (const k of [1, 2, 3]) r.c[k] = Math.atan2(Math.sin(r.c[k]), Math.cos(r.c[k]));
-    if (Math.abs(r.c[1]) > Math.PI / 2 || Math.abs(r.c[2]) > Math.PI / 2) continue;
+    if (r.c[0] <= 0 || Math.abs(r.c[1]) > Math.PI / 2 || Math.abs(r.c[2]) > Math.PI / 2 || Math.abs(r.c[3]) > Math.PI / 2) continue;
     if (!melhor || r.custo < melhor.custo) melhor = r;
   }
   return melhor!;
