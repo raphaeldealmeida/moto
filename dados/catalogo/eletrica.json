@@ -4844,6 +4844,912 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p42.6",
+   "nome": "Sensor de nível de combustível",
+   "sistema": "sis.eletrica",
+   "funcao": "Boia que mede o nível para o painel.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL402600",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 6"
+     }
+    },
+    {
+     "codigo": "JL402602",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 6 (a partir de chassi MD2A36FZ2DCD99502)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p42.6a",
+   "nome": "Anel O do sensor de nível",
+   "sistema": "sis.eletrica",
+   "funcao": "Veda o sensor no tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK141028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 6A"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "6A",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.7",
+   "nome": "Porca flangeada M5",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação do sensor (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39248415",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 7 (M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "7",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p53.1",
+   "nome": "Pisca dianteiro esquerdo",
+   "sistema": "sis.eletrica",
+   "funcao": "Seta dianteira esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401005",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 53, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 53,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p53-indicadores.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 53 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c7ebf910abc81913042e2970a027ea69c227ac4a39b329516d974811b287b6f5"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p53.2",
+   "nome": "Pisca dianteiro direito",
+   "sistema": "sis.eletrica",
+   "funcao": "Seta dianteira direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 53, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 53,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p53-indicadores.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 53 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c7ebf910abc81913042e2970a027ea69c227ac4a39b329516d974811b287b6f5"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p53.3",
+   "nome": "Pisca traseiro direito",
+   "sistema": "sis.eletrica",
+   "funcao": "Seta traseira direita.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 53, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 53,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p53-indicadores.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 53 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c7ebf910abc81913042e2970a027ea69c227ac4a39b329516d974811b287b6f5"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p53.4",
+   "nome": "Pisca traseiro esquerdo",
+   "sistema": "sis.eletrica",
+   "funcao": "Seta traseira esquerda.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 53, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 53,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p53-indicadores.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 53 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c7ebf910abc81913042e2970a027ea69c227ac4a39b329516d974811b287b6f5"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p53.5",
+   "nome": "Porca sextavada com flange M10",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação dos piscas (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39122515",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 53, item 5 (M10 com flange)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 53,
+    "item": "5",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p53-indicadores.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 53 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c7ebf910abc81913042e2970a027ea69c227ac4a39b329516d974811b287b6f5"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.1",
+   "nome": "Lanterna traseira (conjunto)",
+   "sistema": "sis.eletrica",
+   "funcao": "Luz de posição e de freio de LED.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p54.2",
+   "nome": "Suporte dos piscas traseiros",
+   "sistema": "sis.eletrica",
+   "funcao": "Suporte do pisca traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113800",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.3",
+   "nome": "Parafuso de cabeça panela cruzada",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBBA0514",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.4",
+   "nome": "Lâmpada da placa traseira",
+   "sistema": "sis.eletrica",
+   "funcao": "Ilumina a placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD401007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.5",
+   "nome": "Porca sextavada flangeada",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KCGD0606",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.6",
+   "nome": "Suporte do refletor",
+   "sistema": "sis.eletrica",
+   "funcao": "Suporte do refletor traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113803",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.7",
+   "nome": "Suporte da iluminação da placa",
+   "sistema": "sis.eletrica",
+   "funcao": "Suporte da lâmpada da placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113810",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.8",
+   "nome": "Passa-fio do suporte da iluminação",
+   "sistema": "sis.eletrica",
+   "funcao": "Borracha do suporte.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113810",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 8 (mesmo código do item 7)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "8",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.9",
+   "nome": "Luva",
+   "sistema": "sis.eletrica",
+   "funcao": "Luva de fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113812",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.14",
+   "nome": "Refletor",
+   "sistema": "sis.eletrica",
+   "funcao": "Refletor traseiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DD201002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.22",
+   "nome": "Tampa da lâmpada da placa",
+   "sistema": "sis.eletrica",
+   "funcao": "Cobre a lâmpada da placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

@@ -7,11 +7,39 @@
    "sistema": "sis.quadro",
    "funcao": "Contexto: a unidade ABS fica abaixo do tanque.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "52JL0047",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 1"
+     }
+    },
+    {
+     "codigo": "JL171081",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 1 (a partir de chassi D2A36FZ2DCD99502)"
+     }
+    },
+    {
+     "codigo": "JL171810",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 1 (com torneira; BS IV Nepal/Bangladesh)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 27,
-    "item": null,
-    "quantidade": null
+    "prancha": 42,
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -20,6 +48,17 @@
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    },
     {
      "arquivo": "catalogo/fotos/p27-chassi.jpg",
      "tipo": "catalogo",
@@ -35,8 +74,10 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 27"
-   ]
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "p27.1",
@@ -1986,6 +2027,2649 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p42.2",
+   "nome": "Tampa do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Tampa de abastecimento, com chave.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171600",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 2"
+     }
+    },
+    {
+     "codigo": "56JL0401",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 2 (prata Moon Light; Ref. Cir. IB-82)"
+     }
+    },
+    {
+     "codigo": "JL171604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 2 (BS IV Nepal/Bangladesh)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p42.3",
+   "nome": "Parafuso Allen M5",
+   "sistema": "sis.quadro",
+   "funcao": "Prende a tampa do tanque (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39238104",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 3 (Allen M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "3",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.4",
+   "nome": "Coxim do anel da tampa do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha sob a tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171049",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.5",
+   "nome": "Kit de coxins do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Borrachas de apoio do tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 5 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.8",
+   "nome": "Tubo de respiro do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Respiro do tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171037",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.9",
+   "nome": "Tubo de dreno",
+   "sistema": "sis.quadro",
+   "funcao": "Dreno da tampa do tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.18",
+   "nome": "Parafuso de fixação dianteira do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Prende o tanque na frente.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194604",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.19",
+   "nome": "Luva da fixação dianteira do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de borracha (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "19",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.20",
+   "nome": "Coxim da fixação dianteira do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 20 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.21",
+   "nome": "Parafuso",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação do tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194304",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "21",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.22",
+   "nome": "Arruela lisa",
+   "sistema": "sis.quadro",
+   "funcao": "Calço da fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39105411",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 22"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "22",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.23",
+   "nome": "Coxim da fixação traseira do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio traseira (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 23"
+     }
+    },
+    {
+     "codigo": "JL113809",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 23 (coxim do apoio do filtro de ar; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "23",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.26",
+   "nome": "Coxim da tampa central do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio da tampa central.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171073",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 26"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "26",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.27",
+   "nome": "Arruela não metálica",
+   "sistema": "sis.quadro",
+   "funcao": "Calço.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39074011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 27 (não metálica; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "27",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.29",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0612",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 29 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "29",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.30",
+   "nome": "Moldura lateral do tanque (esquerda)",
+   "sistema": "sis.quadro",
+   "funcao": "Acabamento lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 30 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "30",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p43.1",
+   "nome": "Suporte da lateral direita",
+   "sistema": "sis.quadro",
+   "funcao": "Prende a lateral direita ao quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171099",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.2",
+   "nome": "Suporte da lateral esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Prende a lateral esquerda ao quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.3",
+   "nome": "Coxim (damper)",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio das tampas (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171057",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "3",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.4",
+   "nome": "Luva da tampa do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Luva de fixação (8 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171071",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "4",
+    "quantidade": 8
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.5",
+   "nome": "Coxim da estrutura",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha de apoio da estrutura (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171024",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.6",
+   "nome": "Passa-fio de borracha",
+   "sistema": "sis.quadro",
+   "funcao": "Passa-fio de fixação (8 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171070",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "6",
+    "quantidade": 8
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.7",
+   "nome": "Parafuso Allen M6",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação dos suportes (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 7 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.8",
+   "nome": "Tampa de malha direita",
+   "sistema": "sis.quadro",
+   "funcao": "Tampa de malha do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171062",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.9",
+   "nome": "Tampa de malha esquerda",
+   "sistema": "sis.quadro",
+   "funcao": "Tampa de malha do lado esquerdo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171061",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.10",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADB0516",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.11",
+   "nome": "Porca de clipe M5",
+   "sistema": "sis.quadro",
+   "funcao": "Porcas de clipe das tampas (16 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ161229",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 11 (M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "11",
+    "quantidade": 16
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.12",
+   "nome": "Parafuso Allen de cabeça especial",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação das tampas (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "12",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.13",
+   "nome": "Parafuso Truss",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação das tampas (8 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBUB0516",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "13",
+    "quantidade": 8
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.14",
+   "nome": "Parafuso Truss cruzado M5",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação das tampas (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADA0512",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 14 (Truss M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "14",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.15",
+   "nome": "Almofada da tampa do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Pad de apoio da tampa do tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171078",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.16",
+   "nome": "Suporte da lateral",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte das tampas laterais.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL111102",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p43.17",
+   "nome": "Tampa central do tanque",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem de plástico sobre o tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p43.18",
+   "nome": "Parafuso M6 × 20",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00034",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 43, item 18 (M6 × 20)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 43,
+    "item": "18",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p43-tampas-tanque-laterais.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 43 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "e34fc0bcf813cba539fd8e142c7481e86704eaeddafb513e530d690f4379158e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.1",
+   "nome": "Passa-fio da lateral dianteira",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha da lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS141012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "1",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.2",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação das tampas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194304",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "2",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.3",
+   "nome": "Arruela lisa",
+   "sistema": "sis.quadro",
+   "funcao": "Calço.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39023911",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.4",
+   "nome": "Arruela",
+   "sistema": "sis.quadro",
+   "funcao": "Calço.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39072211",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.5",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADE0614",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.6",
+   "nome": "Parafuso de cabeça redonda",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39178101",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "6",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.7",
+   "nome": "Passa-fio da lateral traseira",
+   "sistema": "sis.quadro",
+   "funcao": "Borracha da lateral.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH161158",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "7",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.8",
+   "nome": "Parafuso Allen",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAC00035",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "8",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.9",
+   "nome": "Passa-fio dos cabos do paralama traseiro",
+   "sistema": "sis.quadro",
+   "funcao": "Passa-fio dos cabos.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ201173",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p44.10",
+   "nome": "Tampa central interna do banco (seat cowl)",
+   "sistema": "sis.quadro",
+   "funcao": "Carenagem sob o banco do piloto e do garupa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181214",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p44.11",
+   "nome": "Kit de passa-fios da carenagem do banco",
+   "sistema": "sis.quadro",
+   "funcao": "Passa-fios da tampa do banco.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 44, item 11 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 44,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p44-tampas-banco-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 44 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "84903ecbc651ef566504b4651d7e848f09b07fa1ea2d835dc7403faa118168f6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.10",
+   "nome": "Suporte da placa traseira",
+   "sistema": "sis.quadro",
+   "funcao": "Prende a placa de licença.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL232808",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.11",
+   "nome": "Placa de licença (suporte da placa)",
+   "sistema": "sis.quadro",
+   "funcao": "Placa traseira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DP161145",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.12",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADD0510",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.13",
+   "nome": "Porca flangeada",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39248415",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.15",
+   "nome": "Parafuso Truss cruzado",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39190701",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "15",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.16",
+   "nome": "Porca de clipe",
+   "sistema": "sis.quadro",
+   "funcao": "Porca de clipe.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ161229",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "16",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.17",
+   "nome": "Placa dianteira (front number plate)",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da placa dianteira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU232800",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "17",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.18",
+   "nome": "Parafuso cabeça cogumelo",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação da placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBU00009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "18",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.19",
+   "nome": "Suporte da placa",
+   "sistema": "sis.quadro",
+   "funcao": "Suporte da placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL232805",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.20",
+   "nome": "Parafuso flangeado M8",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "59040048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 20 (M8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p54.21",
+   "nome": "Porca",
+   "sistema": "sis.quadro",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCA00008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 54, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 54,
+    "item": "21",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p54-lanterna-traseira-ns.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 54 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "332389e9f54ca18c8aae5f57c2b5d714cb3e5419d69e7abe2f3599463feed951"
     }
    ],
    "compra": [],

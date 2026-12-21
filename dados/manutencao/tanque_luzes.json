@@ -1,0 +1,206 @@
+{
+ "sistema": "sis.quadro",
+ "nome": "Tanque, tampas, banco e luzes",
+ "pecas": [
+  "quadro.tanque",
+  "p42.2",
+  "p42.6",
+  "p43.17",
+  "p44.10",
+  "p53.1",
+  "p53.3",
+  "p54.1",
+  "eletrica.farol"
+ ],
+ "valores": [
+  {
+   "nome": "Capacidade do tanque",
+   "fato": "moto.tanque",
+   "texto": "12 litros (o manual BR não separa reserva; a luz de reserva pisca com 1 barra ou menos)"
+  },
+  {
+   "nome": "Parafuso de fixação do tanque, torque",
+   "valor": 19.6,
+   "faixa": [
+    17.7,
+    21.6
+   ],
+   "unidade": "N·m",
+   "texto": "1,8–2,2 kgf·m (18–22 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Tank mounting bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos da bomba de combustível, torque",
+   "valor": 7.1,
+   "faixa": [
+    6.4,
+    7.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,65–0,8 kgf·m (6–8 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Fuel pump mounting bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porcas e parafusos do farol, torque",
+   "valor": 3.9,
+   "faixa": [
+    2.9,
+    4.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Headlight mounting nuts/bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porcas do painel, torque",
+   "valor": 3.9,
+   "faixa": [
+    2.9,
+    4.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Speedometer mounting nuts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafuso do protetor da corrente, torque",
+   "valor": 8.8,
+   "faixa": [
+    7.8,
+    9.8
+   ],
+   "unidade": "N·m",
+   "texto": "0,8–1,0 kgf·m (8–10 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Chain cover bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Lâmpada do farol",
+   "fato": "eletrica.farol",
+   "texto": "H4 12 V 60/55 W (as lâmpadas de posição são de 5 W)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Combustível: conferir o nível e vazamentos",
+   "intervalo": 0,
+   "texto": "verificação diária, antes de rodar",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (combustível e vazamentos)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Luzes (farol, lanterna, freio, setas) e buzina: verificar",
+   "intervalo": 0,
+   "texto": "verificação diária",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (luzes e buzina)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Mangueiras do EVAP e de combustível (engate rápido): verificar trincas e trocar se preciso",
+   "intervalo": 10000000,
+   "texto": "mangueiras do EVAP a partir da 3ª revisão (10.000 km); mangueiras de náilon do filtro de combustível na 5ª (20.000 km)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, itens 7 e 12"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Limpeza geral (sem jogar água no tanque, na parte elétrica e no escape)",
+   "intervalo": 5000000,
+   "texto": "em toda revisão; detergente sem soda cáustica",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 1"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Tirar a tampa central e as laterais do tanque (acesso ao tanque e ao filtro de ar)",
+   "passos": [
+    "Tirar o banco do piloto (chave) para ter acesso aos parafusos traseiros.",
+    "Soltar os parafusos Truss e Allen das laterais (prancha 43, itens 12 a 14) e puxar as laterais pelos clipes.",
+    "Tirar a tampa central do tanque (item 17) soltando as porcas de clipe; guardar as borrachas (luvas e passa-fios).",
+    "Na volta, apertar o parafuso de fixação do tanque com 18–22 N·m."
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 43 (ordem das peças e parafusos); torque em manuais/Training Notes pulsar ns200.pdf; sequência resumida pelo projeto, sem o texto do manual de serviço da FI"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Luz de reserva pisca cedo ou o marcador de combustível é impreciso",
+   "causas": [
+    "boia (sensor de nível) presa ou com defeito",
+    "conector do sensor oxidado"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 42, item 6 (sensor de nível); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Ruídos de plástico (estalos) nas laterais e na tampa do tanque",
+   "causas": [
+    "coxins, luvas e passa-fios gastos ou faltando",
+    "parafusos de fixação frouxos"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 43, itens 3 a 6; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Setas ou luz de freio não acendem",
+   "causas": [
+    "lâmpada ou conector",
+    "relé pisca (flasher) com defeito",
+    "fusível (20, 15 ou 10 A)"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "pranchas 53 e 54 e prancha 56A, itens 17 a 19; causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E001",
+   "texto": "A carga da moto (peso do piloto, 12 L de gasolina, centro de gravidade) vem desta parte: o tanque cheio tem cerca de 9 kg de gasolina (densidade de 745 kg/m³) e a massa do conjunto entra no CG da E001."
+  },
+  {
+   "experimento": "E019",
+   "texto": "O tanque de 12 L e o consumo da E019 dão a autonomia; na BR o tanque guarda a bomba de combustível (módulo Aisan), que a prancha 42 da carburada não tem."
+  }
+ ]
+}

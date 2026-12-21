@@ -3316,6 +3316,586 @@
     "variante: EVAP da carburada BS IV, que leva os vapores ao carburador; a BR liga o EVAP ao corpo de borboleta (a ficha da P10.5 vale para a BR)"
    ],
    "principal": false
+  },
+  {
+   "id": "p42.10",
+   "nome": "Filtro de combustível em linha",
+   "sistema": "sis.injecao",
+   "funcao": "Retém sujeira da gasolina.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171802",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p42.11",
+   "nome": "Mangueira de combustível (ao carburador)",
+   "sistema": "sis.injecao",
+   "funcao": "Leva a gasolina da torneira ao carburador (carburada).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 11 (carburador)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.12",
+   "nome": "Mangueira de combustível (no tanque)",
+   "sistema": "sis.injecao",
+   "funcao": "Liga a torneira ao filtro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171035",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 12 (tanque)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.13",
+   "nome": "Torneira de combustível (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Abre e fecha a saída de gasolina (carburada; a BR tem bomba).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171800",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p42.14",
+   "nome": "Anel O do botão da torneira",
+   "sistema": "sis.injecao",
+   "funcao": "Veda o botão da torneira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171060",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.15",
+   "nome": "Pino de trava do botão",
+   "sistema": "sis.injecao",
+   "funcao": "Pino do botão da torneira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171803",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.16",
+   "nome": "Botão da torneira",
+   "sistema": "sis.injecao",
+   "funcao": "Botão de ON, RES e PRI da torneira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171801",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.17",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação da torneira (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DD141022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.24",
+   "nome": "Mola da mangueira de combustível",
+   "sistema": "sis.injecao",
+   "funcao": "Mola que protege a mangueira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171085",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 24 (desde mar/2013)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "24",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.25",
+   "nome": "Anel de vedação da torneira",
+   "sistema": "sis.injecao",
+   "funcao": "Veda a torneira no tanque.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL171096",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 25"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "25",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.28",
+   "nome": "Braçadeira",
+   "sistema": "sis.injecao",
+   "funcao": "Prende a mangueira.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG141028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 28 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "28",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p42.31",
+   "nome": "Presilha do tubo",
+   "sistema": "sis.injecao",
+   "funcao": "Presilhas das mangueiras (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "BA122003",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 42, item 31 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 42,
+    "item": "31",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p42-tanque.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 42 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "49179a7bf505eed1ad94f7465bd7c83556f7906d172dea6cab42f969e4053b86"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+   ],
+   "principal": false
   }
  ]
 }
