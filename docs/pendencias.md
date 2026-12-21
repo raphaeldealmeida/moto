@@ -48,7 +48,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
 | P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
 | P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
-| P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta sem cota nova; falta o Chrome do dono |
+| P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta e no Chrome do dono; 1 fato novo (resistência do injetor), nenhuma cota de geometria |
 
 ---
 
@@ -291,3 +291,11 @@ As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a
 - **P28 (motor):** nenhum peso de pistão ou biela publicado (anúncios de kit 72 mm e 77 mm só dão pino de 17 mm x 49 mm de comprimento, de kit de pós-venda; virabrequim completo ~3 kg, que não separa a biela). Wiseco/Vertex/Athena não listam peso.
 - **P02/P08:** nenhuma página dá o Ø dos pistões das pinças (anúncios de pastilhas e de kit de reparo não trazem cota).
 Bloqueios: Autodoc e eauto devolvem 403/vazio ao robô; Mercado Livre, Crosland e o resto não foram abertos nesta rodada. **Falta:** repetir no Chrome do dono (Claude in Chrome), código entre aspas no Mercado Livre BR/CO/MX e em fichas de kit de pistão (Wiseco/Vertex 72 mm com "weight"), sem contornar CAPTCHA. Efeito nos modelos: nenhum (nenhum fato mudou, `gerar_casos.py` não precisou rodar).
+
+**Rodada 2 (21/12/2026, Chrome do dono, Google com o código entre aspas + páginas abertas + manuais locais).** Resultado: **1 fato novo, nenhuma cota de geometria.**
+- **Achado:** resistência do injetor 12 ± 0,6 Ω a 20 °C (Training Notes, p. 135) → fato `eletrica.injetor_resistencia` (documento, alta). É elétrica, não a vazão; nenhum modelo muda; `gerar_casos.py` rodado sem diferença nos casos.
+- **Injetor `JG611007`:** achado em Mittal, Triggi, Mercado Livre, Peças Rota e blink2bike (que o lista também para KTM), mas nenhuma página traz vazão em cc/min. **Corpo de borboleta `JL611204`:** Crosland (Peru), Mi moto (México) e 99rpm só vendem; nenhum dá o furo. **Bomba `AA201375`:** anúncios do Brasil, Alibaba, AliExpress e Amazon.in sem vazão; a pressão e o volume já são fatos (`injecao.bomba_pressao`, `injecao.bomba_volume_10s`; a nota da p. 49–50 dá "3.5 Bar" e "2.5 Kg/cm2", incoerentes entre si, já registrado).
+- **Ventoinha `JP601235`:** Shopee e Mercado Libre MX só preço, sem diâmetro nem watts. **Núcleo `JL601234`:** nada. **Monoshock `JF122134`/`DT122029`:** nada; os manuais só trazem a pressão de gás como item de revisão.
+- **Pistão e biela:** anúncios dão só peso de caixa/envio (0,25 kg e 308 g do conjunto de pós-venda; 0,88 lb do kit no eBay), que não é peso de peça: **não usado**. **Pinças (`JL132013`, `JR131883`):** os manuais só dizem que os pistões vêm no kit de reparo; os "35 mm" achados são de outra moto (Nissan).
+- **Manuais locais conferidos** (`Training Notes`, `Training note 200NS`, serviço FI ABS, serviço da carburada, estação de serviço): nenhuma cota para os alvos acima além da resistência.
+- **Falta:** nenhum desses alvos tem fonte pública achável por busca; só uma ficha de fabricante (injetor Bosch/Delphi equivalente, borboleta) ou medida do dono resolveria, e o dono não vai medir. Sugestão: manter o monoshock como cenário A/B e a vazão do injetor como suposição com faixa.

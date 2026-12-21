@@ -5374,6 +5374,25 @@
       },
       "variante": "Pulsar 200 NS FI ABS",
       "nota": "O manual de serviço da NS carburada diz 0,7 a 0,8 mm (Spark Plug Gap, p. 2-47); para a BR vale 0,8 a 0,9 mm. Não entra em modelo."
+    },
+    {
+      "id": "eletrica.injetor_resistencia",
+      "nome": "Injetor de combustível: resistência da bobina",
+      "valor": 12.0,
+      "unidade": "Ω",
+      "faixa": [
+        11.4,
+        12.6
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "cap. 6 Electrical, tabela \"Electrical Checking Procedure\" (p. 135): \"Fuel Injector resistance 12 ± 0.6 Ohms @ 20 C\""
+      },
+      "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
+      "nota": "Achado na P33 (21/12/2026). É a resistência elétrica da bobina, não a vazão: não substitui a vazão estática (cc/min), que segue sem fonte. Não entra em modelo."
     }
   ]
 }
