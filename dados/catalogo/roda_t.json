@@ -2648,7 +2648,7 @@
   },
   {
    "id": "u26.12",
-   "nome": "Parafuso autoatarraxante sextavado chato CROS-reto3.5XL13",
+   "nome": "Parafuso autoatarraxante cabeça panela Phillips ST3.5xL13",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 26, Balança e amortecedor traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2673,7 +2673,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TAPPING PAN CROS-ST3.5XL13)"
+    "nome original no catálogo UG2: SCREW TAPPING PAN CROS-ST3.5XL13"
    ],
    "catalogoUg2": {
     "prancha": "26",
@@ -2708,7 +2708,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT)"
+    "nome original no catálogo UG2: NUT"
    ],
    "catalogoUg2": {
     "prancha": "26",
@@ -2718,7 +2718,7 @@
   },
   {
    "id": "u34.5",
-   "nome": "Porca U flange-M8X1.25XHT8.5XBRT",
+   "nome": "Porca U flangeada M8x1.25xHT8.5xBRT",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2743,7 +2743,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT U FLANGE-M8X1.25XHT8.5XBRT)"
+    "nome original no catálogo UG2: NUT U FLANGE-M8X1.25XHT8.5XBRT"
    ],
    "catalogoUg2": {
     "prancha": "34",
@@ -2753,7 +2753,7 @@
   },
   {
    "id": "u34.8",
-   "nome": "Rolamento esfera comum folga",
+   "nome": "Rolamento de esferas (folga normal)",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2778,7 +2778,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING BALL ORDINARY CLEARANCE)"
+    "nome original no catálogo UG2: BEARING BALL ORDINARY CLEARANCE"
    ],
    "catalogoUg2": {
     "prancha": "34",
@@ -2788,7 +2788,7 @@
   },
   {
    "id": "u34.16",
-   "nome": "Rolamento-esfera-C3 folga",
+   "nome": "Rolamento de esferas (folga C3)",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2813,7 +2813,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING-BALL-C3 CLEARANCE)"
+    "nome original no catálogo UG2: BEARING-BALL-C3 CLEARANCE"
    ],
    "catalogoUg2": {
     "prancha": "34",
@@ -2823,7 +2823,7 @@
   },
   {
    "id": "u34.19",
-   "nome": "Parafuso -soquete cabeçote:- PRE-revestido (M6 X 20)",
+   "nome": "Parafuso Allen PRE-COATED (M6x20)",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2848,7 +2848,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT -SOCKET HEAD:- PRE-COATED (M6 X 20))"
+    "nome original no catálogo UG2: BOLT -SOCKET HEAD:- PRE-COATED (M6 X 20)"
    ],
    "catalogoUg2": {
     "prancha": "34",
@@ -2858,7 +2858,7 @@
   },
   {
    "id": "u34.21",
-   "nome": "Parafuso sextavado chato cruzada-M6X1XL12XPRECOAT",
+   "nome": "Parafuso cabeça panela Phillips M6x1xL12xPRECOAT",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2883,7 +2883,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW PAN CROSS-M6X1XL12XPRECOAT)"
+    "nome original no catálogo UG2: SCREW PAN CROSS-M6X1XL12XPRECOAT"
    ],
    "catalogoUg2": {
     "prancha": "34",
@@ -2893,7 +2893,7 @@
   },
   {
    "id": "u34.25",
-   "nome": "Kit corrente pinhão",
+   "nome": "Kit de transmissão (corrente e coroa/pinhão)",
    "sistema": "sis.roda_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 34, Cubo traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2918,7 +2918,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT CHAIN SPROCKET)"
+    "nome original no catálogo UG2: KIT CHAIN SPROCKET"
    ],
    "catalogoUg2": {
     "prancha": "34",

@@ -45,7 +45,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P28 | Motor: massas do pistão e da biela e pressão de pico do ciclo | dado | aberta |
 | P29 | Busca em Reddit e Amazon (bloqueados para o agente na P15) | dado | feito (2026-12-21) |
 | P30 | Catálogo da UG2 (a geração da BR) como base do catálogo por prancha | página | feito (21/12/2026) |
-| P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | aberta |
+| P31 | Revisar as 478 traduções automáticas das fichas `u*` (catálogo UG2) | dados | feito (21/12/2026) |
 
 ---
 
@@ -231,3 +231,5 @@ A reprojeção cobre 7 peças visíveis do lado direito. A foto do lado esquerdo
 ## P31: revisar as traduções das fichas u*
 
 As 478 fichas `u<prancha>.<item>` têm o nome traduzido por glossário palavra a palavra (`ref/catalogo/glossario_ug2.py`), com ordem de palavras do inglês ("Cobre arruela"). Todas levam a pendência `traduzir: revisar (...)` com o original. **Fazer:** reescrever os nomes em português corrente (ou melhorar o glossário e rodar de novo), tirar a pendência. **Pronto quando** nenhuma ficha `u*` tem `traduzir: revisar`. **Não fazer:** inventar função técnica sem fonte.
+
+**Feito (21/12/2026).** Os 478 nomes foram reescritos em português corrente por um subagente (regras e dicionário de frases, não item a item à mão; `ref/catalogo/nomes_ug2.json`, usado por `ug2.py base`). A pendência `traduzir: revisar` saiu; o original fica em `nome original no catálogo UG2: ...`. Restam siglas de cota de arruela (ID/OD/THK) e sufixos de parafuso (BRIGHT, PRECOAT, DACRO) sem tradução, e uns poucos nomes duvidosos (ex.: "Seat Pipe assembly"). Ninguém do ramo conferiu: o dono pode corrigir direto em `nomes_ug2.json`.

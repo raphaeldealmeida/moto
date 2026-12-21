@@ -2577,7 +2577,7 @@
   },
   {
    "id": "u14.5",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2602,7 +2602,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2637,7 +2637,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP)"
+    "nome original no catálogo UG2: CLAMP"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2647,7 +2647,7 @@
   },
   {
    "id": "u14.11",
-   "nome": "Mangueira BY passagem para bomba",
+   "nome": "Mangueira de by-pass para a bomba",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2672,7 +2672,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOSE BY PASS TO PUMP)"
+    "nome original no catálogo UG2: HOSE BY PASS TO PUMP"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2682,7 +2682,7 @@
   },
   {
    "id": "u14.12",
-   "nome": "Abraçadeira mangueira",
+   "nome": "Abraçadeira da mangueira",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2707,7 +2707,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP HOSE)"
+    "nome original no catálogo UG2: CLAMP HOSE"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2717,7 +2717,7 @@
   },
   {
    "id": "u14.18",
-   "nome": "Suporte ventoinha conjunto A",
+   "nome": "Suporte da ventoinha (conjunto) A",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2742,7 +2742,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET FAN ASSLY A)"
+    "nome original no catálogo UG2: BRACKET FAN ASSLY A"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2752,7 +2752,7 @@
   },
   {
    "id": "u14.19",
-   "nome": "Suporte ventoinha conjunto B",
+   "nome": "Suporte da ventoinha (conjunto) B",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2777,7 +2777,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET FAN ASSLY B)"
+    "nome original no catálogo UG2: BRACKET FAN ASSLY B"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2787,7 +2787,7 @@
   },
   {
    "id": "u14.20",
-   "nome": "Suporte ventoinha conjunto C",
+   "nome": "Suporte da ventoinha (conjunto) C",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2812,7 +2812,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET FAN ASSLY C)"
+    "nome original no catálogo UG2: BRACKET FAN ASSLY C"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2822,7 +2822,7 @@
   },
   {
    "id": "u14.22",
-   "nome": "Flange porca",
+   "nome": "Porca flangeada",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2847,7 +2847,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FLANGE NUT)"
+    "nome original no catálogo UG2: FLANGE NUT"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2857,7 +2857,7 @@
   },
   {
    "id": "u14.23",
-   "nome": "Porca sextavado flangeado M6X1",
+   "nome": "Porca sextavada flangeada M6x1",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2882,7 +2882,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED M6X1)"
+    "nome original no catálogo UG2: NUT HEX FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2892,7 +2892,7 @@
   },
   {
    "id": "u14.24",
-   "nome": "Arruela mola fina",
+   "nome": "Arruela de pressão fina",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2917,7 +2917,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER SPRING THIN)"
+    "nome original no catálogo UG2: WASHER SPRING THIN"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2927,7 +2927,7 @@
   },
   {
    "id": "u14.32",
-   "nome": "Parafuso-flange-KAE reto-D diâmetro-06 L-16",
+   "nome": "Parafuso flangeado KAE ST-D DIA-06 L-16",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2952,7 +2952,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-FLANGE-KAE ST-D DIA-06 L-16)"
+    "nome original no catálogo UG2: BOLT-FLANGE-KAE ST-D DIA-06 L-16"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2962,7 +2962,7 @@
   },
   {
    "id": "u14.33",
-   "nome": "Mangueira -expansão tanque",
+   "nome": "Mangueira do reservatório de expansão",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2987,7 +2987,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOSE -EXPANSION TANK)"
+    "nome original no catálogo UG2: HOSE -EXPANSION TANK"
    ],
    "catalogoUg2": {
     "prancha": "14",
@@ -2997,7 +2997,7 @@
   },
   {
    "id": "u14.34",
-   "nome": "Tubo dreno - expansão tanque",
+   "nome": "Tubo de dreno do reservatório de expansão",
    "sistema": "sis.arrefecimento",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3022,7 +3022,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TUBE DRAIN - EXPANSION TANK)"
+    "nome original no catálogo UG2: TUBE DRAIN - EXPANSION TANK"
    ],
    "catalogoUg2": {
     "prancha": "14",

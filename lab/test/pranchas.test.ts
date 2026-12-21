@@ -63,7 +63,8 @@ describe('catálogo por prancha', () => {
     }
     const novas = catalogo.filter((f) => /^u\d+\./.test(f.id));
     expect(novas.length).toBe(478);
-    for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('traduzir: revisar')), f.id).toBe(true);
+    for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('nome original no catálogo UG2')), f.id).toBe(true);
+    for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('traduzir: revisar')), f.id).toBe(false);
     expect(problemasDoCatalogo()).toEqual([]);
   });
   it('a numeração da carburada não se mistura com a da UG2 (catalogo e catalogoUg2 são campos separados)', () => {

@@ -2406,7 +2406,7 @@
   },
   {
    "id": "u32.9",
-   "nome": "Interruptor kit - dianteiro mestre",
+   "nome": "Kit do interruptor do cilindro mestre dianteiro",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2431,7 +2431,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH KIT - FR MASTER)"
+    "nome original no catálogo UG2: SWITCH KIT - FR MASTER"
    ],
    "catalogoUg2": {
     "prancha": "32",
@@ -2441,7 +2441,7 @@
   },
   {
    "id": "u32.13",
-   "nome": "Parafuso flangeado M8X1.25",
+   "nome": "Parafuso flangeado M8x1.25",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2466,7 +2466,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+    "nome original no catálogo UG2: BOLT FLANGED M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "32",
@@ -2476,7 +2476,7 @@
   },
   {
    "id": "u32.14",
-   "nome": "MJR kit # dianteiro mestre cilindro (Ø13",
+   "nome": "Kit principal do cilindro mestre dianteiro (Ø13",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2501,7 +2501,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MJR KIT # FR MASTER CYL (Ø13)"
+    "nome original no catálogo UG2: MJR KIT # FR MASTER CYL (Ø13"
    ],
    "catalogoUg2": {
     "prancha": "32",
@@ -2511,7 +2511,7 @@
   },
   {
    "id": "u32.15",
-   "nome": "Kit abraçadeira kit mestre cilindro",
+   "nome": "Kit de abraçadeira do cilindro mestre",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 32, Cilindro mestre dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2536,7 +2536,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT CLAMP KIT MAST CYL)"
+    "nome original no catálogo UG2: KIT CLAMP KIT MAST CYL"
    ],
    "catalogoUg2": {
     "prancha": "32",
@@ -2571,7 +2571,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP)"
+    "nome original no catálogo UG2: CLAMP"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2581,7 +2581,7 @@
   },
   {
    "id": "u37.3",
-   "nome": "Parafuso-KAA reto-A diâmetro-06 L-20",
+   "nome": "Parafuso KAA ST-A DIA-06 L-20",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2606,7 +2606,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-KAA ST-A DIA-06 L-20)"
+    "nome original no catálogo UG2: BOLT-KAA ST-A DIA-06 L-20"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2641,7 +2641,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT BANJO)"
+    "nome original no catálogo UG2: BOLT BANJO"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2651,7 +2651,7 @@
   },
   {
    "id": "u37.5",
-   "nome": "Cobre arruela",
+   "nome": "Arruela de cobre",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2676,7 +2676,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COPPER WASHER)"
+    "nome original no catálogo UG2: COPPER WASHER"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2686,7 +2686,7 @@
   },
   {
    "id": "u37.6",
-   "nome": "Guia mangueira",
+   "nome": "Guia da mangueira",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2711,7 +2711,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GUIDE HOSE)"
+    "nome original no catálogo UG2: GUIDE HOSE"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2721,7 +2721,7 @@
   },
   {
    "id": "u37.11",
-   "nome": "Lisa arruela",
+   "nome": "Arruela lisa",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2746,7 +2746,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLAIN WASHER)"
+    "nome original no catálogo UG2: PLAIN WASHER"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2756,7 +2756,7 @@
   },
   {
    "id": "u37.12",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2781,7 +2781,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2791,7 +2791,7 @@
   },
   {
    "id": "u37.13",
-   "nome": "Suporte unidade ABS",
+   "nome": "Suporte da unidade ABS",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2816,7 +2816,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET UNIT ABS)"
+    "nome original no catálogo UG2: BRACKET UNIT ABS"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2826,7 +2826,7 @@
   },
   {
    "id": "u37.15",
-   "nome": "Suporte mangueira freio traseiro",
+   "nome": "Suporte da mangueira do freio traseiro",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2851,7 +2851,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HOSE BRAKE REAR)"
+    "nome original no catálogo UG2: BRACKET HOSE BRAKE REAR"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2861,7 +2861,7 @@
   },
   {
    "id": "u37.16",
-   "nome": "Porca sextavado flangeado",
+   "nome": "Porca sextavada flangeada",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2886,7 +2886,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+    "nome original no catálogo UG2: NUT HEX FLANGED"
    ],
    "catalogoUg2": {
     "prancha": "37",
@@ -2896,7 +2896,7 @@
   },
   {
    "id": "u37.17",
-   "nome": "Parafuso-flange-KAE reto-F diâmetro-06 L-22",
+   "nome": "Parafuso flangeado KAE ST-F DIA-06 L-22",
    "sistema": "sis.freio_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 37, Sistema ABS); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2921,7 +2921,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-FLANGE-KAE ST-F DIA-06 L-22)"
+    "nome original no catálogo UG2: BOLT-FLANGE-KAE ST-F DIA-06 L-22"
    ],
    "catalogoUg2": {
     "prancha": "37",

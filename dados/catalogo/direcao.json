@@ -2691,7 +2691,7 @@
   },
   {
    "id": "u38.2",
-   "nome": "Guidão suporte esq. NS200 BRAZ tapete.pinhão preto",
+   "nome": "Suporte do guidão esquerdo NS200 BRAZ preto fosco",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2716,7 +2716,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK)"
+    "nome original no catálogo UG2: HANDLE HOLDERLH NS200 BRAZ MAT.SPRNT BLK"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2751,7 +2751,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2761,7 +2761,7 @@
   },
   {
    "id": "u38.6",
-   "nome": "Guidão suporte dir. NS200 BRAZ tapete.pinhão preto",
+   "nome": "Suporte do guidão direito NS200 BRAZ preto fosco",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2786,7 +2786,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK)"
+    "nome original no catálogo UG2: HANDLE HOLDERRH NS200 BRAZ MAT.SPRNT BLK"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2796,7 +2796,7 @@
   },
   {
    "id": "u38.8",
-   "nome": "Parafuso soquete M8X1.25",
+   "nome": "Parafuso Allen M8x1.25",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2821,7 +2821,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M8X1.25)"
+    "nome original no catálogo UG2: BOLT SOCKET M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2831,7 +2831,7 @@
   },
   {
    "id": "u38.10",
-   "nome": "Parafuso soquete M6X1",
+   "nome": "Parafuso Allen M6x1",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2856,7 +2856,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+    "nome original no catálogo UG2: BOLT SOCKET M6X1"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2866,7 +2866,7 @@
   },
   {
    "id": "u38.11",
-   "nome": "Conjunto alavanca-suporte esq.",
+   "nome": "Conjunto manete e suporte esquerdo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2891,7 +2891,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSEMBLY LEVER-HOLDER LH)"
+    "nome original no catálogo UG2: ASSEMBLY LEVER-HOLDER LH"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2901,7 +2901,7 @@
   },
   {
    "id": "u38.12",
-   "nome": "Alavanca esq.",
+   "nome": "Manete esquerda",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2926,7 +2926,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER LH)"
+    "nome original no catálogo UG2: LEVER LH"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2936,7 +2936,7 @@
   },
   {
    "id": "u38.13",
-   "nome": "Interruptor embreagem (VB)",
+   "nome": "Interruptor da embreagem (VB)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2961,7 +2961,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CLUTCH (VB))"
+    "nome original no catálogo UG2: SWITCH CLUTCH (VB)"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -2971,7 +2971,7 @@
   },
   {
    "id": "u38.14",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2996,7 +2996,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3006,7 +3006,7 @@
   },
   {
    "id": "u38.15",
-   "nome": "Manopla esq.",
+   "nome": "Manopla esquerda",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3031,7 +3031,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRIP LH)"
+    "nome original no catálogo UG2: GRIP LH"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3041,7 +3041,7 @@
   },
   {
    "id": "u38.16",
-   "nome": "Manopla dir.",
+   "nome": "Manopla direita",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3066,7 +3066,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRIP RH)"
+    "nome original no catálogo UG2: GRIP RH"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3076,7 +3076,7 @@
   },
   {
    "id": "u38.17",
-   "nome": "Tubo borboleta",
+   "nome": "Tubo do acelerador (punho)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3101,7 +3101,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIPE THROTTLE)"
+    "nome original no catálogo UG2: PIPE THROTTLE"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3111,7 +3111,7 @@
   },
   {
    "id": "u38.20",
-   "nome": "Interruptor comando esq. modo condução",
+   "nome": "Comando do guidão esquerdo modo manejo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3136,7 +3136,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CONTROL LH modo Manejo)",
+    "nome original no catálogo UG2: SWITCH CONTROL LH modo Manejo",
     "observação do catálogo UG2: Ref IB-Cir-97 JF401416 JL401420"
    ],
    "catalogoUg2": {
@@ -3147,7 +3147,7 @@
   },
   {
    "id": "u38.21",
-   "nome": "Interruptor comando dir.",
+   "nome": "Comando do guidão direito",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3172,7 +3172,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SWITCH CONTROL RH)",
+    "nome original no catálogo UG2: SWITCH CONTROL RH",
     "observação do catálogo UG2: Con switch de luces"
    ],
    "catalogoUg2": {
@@ -3183,7 +3183,7 @@
   },
   {
    "id": "u38.24",
-   "nome": "Parafuso sextavado chato cruzada M3X0.5",
+   "nome": "Parafuso cabeça panela Phillips M3x0.5",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3208,7 +3208,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW PAN CROSS M3X0.5)"
+    "nome original no catálogo UG2: SCREW PAN CROSS M3X0.5"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3218,7 +3218,7 @@
   },
   {
    "id": "u38.27",
-   "nome": "Suporte alavanca esq.",
+   "nome": "Suporte da manete esquerda",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3243,7 +3243,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOLDER LEVER LH)"
+    "nome original no catálogo UG2: HOLDER LEVER LH"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3253,7 +3253,7 @@
   },
   {
    "id": "u38.28",
-   "nome": "Cabo ajuste.kit - CT 100",
+   "nome": "Kit regulador de cabo CT 100",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3278,7 +3278,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CABLE ADJ.KIT - CT 100)"
+    "nome original no catálogo UG2: CABLE ADJ.KIT - CT 100"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3288,7 +3288,7 @@
   },
   {
    "id": "u38.29",
-   "nome": "Alavanca pivô parafuso",
+   "nome": "Parafuso pivô da manete",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 38, Guidão e comandos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3313,7 +3313,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER PIVOT BOLT)"
+    "nome original no catálogo UG2: LEVER PIVOT BOLT"
    ],
    "catalogoUg2": {
     "prancha": "38",
@@ -3323,7 +3323,7 @@
   },
   {
    "id": "u39.2",
-   "nome": "Óleo retentor",
+   "nome": "Retentor de óleo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3348,7 +3348,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Oil Seal)"
+    "nome original no catálogo UG2: Oil Seal"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3358,7 +3358,7 @@
   },
   {
    "id": "u39.3",
-   "nome": "Poeira retentor",
+   "nome": "Guarda-pó",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3383,7 +3383,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Dust Seal)"
+    "nome original no catálogo UG2: Dust Seal"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3393,7 +3393,7 @@
   },
   {
    "id": "u39.4",
-   "nome": "Esq. tubo interno com eixo abraçadeira",
+   "nome": "Tubo interno esquerdo com fixação do eixo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3418,7 +3418,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LH Pipe Inner with Axle Clamp)"
+    "nome original no catálogo UG2: LH Pipe Inner with Axle Clamp"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3428,7 +3428,7 @@
   },
   {
    "id": "u39.5",
-   "nome": "Dir. tubo interno com eixo abraçadeira",
+   "nome": "Tubo interno direito com fixação do eixo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3453,7 +3453,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RH Pipe Inner with Axle Clamp)"
+    "nome original no catálogo UG2: RH Pipe Inner with Axle Clamp"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3463,7 +3463,7 @@
   },
   {
    "id": "u39.6",
-   "nome": "Garfo superior parafuso",
+   "nome": "Parafuso superior do garfo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3488,7 +3488,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Fork top bolt)"
+    "nome original no catálogo UG2: Fork top bolt"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3498,7 +3498,7 @@
   },
   {
    "id": "u39.7",
-   "nome": "Garfo externo tubo conjunto",
+   "nome": "Tubo externo do garfo (conjunto)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3523,7 +3523,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Fork outer tube assembly)"
+    "nome original no catálogo UG2: Fork outer tube assembly"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3558,7 +3558,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Washer plain)"
+    "nome original no catálogo UG2: Washer plain"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3568,7 +3568,7 @@
   },
   {
    "id": "u39.10",
-   "nome": "Óleo retentor batente",
+   "nome": "Batente do retentor de óleo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3593,7 +3593,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Oil Seal Stopper)"
+    "nome original no catálogo UG2: Oil Seal Stopper"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3603,7 +3603,7 @@
   },
   {
    "id": "u39.12",
-   "nome": "Tampa garfo tubo",
+   "nome": "Cobertura do tubo do garfo",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3628,7 +3628,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Cover Fork Tube)"
+    "nome original no catálogo UG2: Cover Fork Tube"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3638,7 +3638,7 @@
   },
   {
    "id": "u39.13",
-   "nome": "Banco tubo conjunto",
+   "nome": "Assento do tubo (conjunto)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3663,7 +3663,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Seat Pipe assembly)"
+    "nome original no catálogo UG2: Seat Pipe assembly"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3673,7 +3673,7 @@
   },
   {
    "id": "u39.14",
-   "nome": "Trava porca",
+   "nome": "Contraporca",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3698,7 +3698,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Lock Nut)"
+    "nome original no catálogo UG2: Lock Nut"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3708,7 +3708,7 @@
   },
   {
    "id": "u39.15",
-   "nome": "Principal mola & espaçador conjunto",
+   "nome": "Mola principal e espaçador (conjunto)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3733,7 +3733,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Main Spring & Spacer Assly)"
+    "nome original no catálogo UG2: Main Spring & Spacer Assly"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3743,7 +3743,7 @@
   },
   {
    "id": "u39.16",
-   "nome": "Suporte conjunto inferior",
+   "nome": "Suporte inferior (conjunto)",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3768,7 +3768,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Bracket Assembly Under)"
+    "nome original no catálogo UG2: Bracket Assembly Under"
    ],
    "catalogoUg2": {
     "prancha": "39",
@@ -3778,7 +3778,7 @@
   },
   {
    "id": "u39.17",
-   "nome": "Parafuso soquete - M8",
+   "nome": "Parafuso Allen M8",
    "sistema": "sis.direcao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -3803,7 +3803,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Bolt socket - M8)"
+    "nome original no catálogo UG2: Bolt socket - M8"
    ],
    "catalogoUg2": {
     "prancha": "39",

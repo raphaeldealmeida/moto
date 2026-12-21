@@ -6540,7 +6540,7 @@
   },
   {
    "id": "u16.1",
-   "nome": "Conjunto magneto tampa acetinado preto",
+   "nome": "Tampa do magneto (conjunto) preto fosco",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6565,7 +6565,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSLY MAG COVER SATIN BLACK)"
+    "nome original no catálogo UG2: ASSLY MAG COVER SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "16",
@@ -6575,7 +6575,7 @@
   },
   {
    "id": "u16.5",
-   "nome": "Junta tampa magneto",
+   "nome": "Junta da tampa do magneto",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6600,7 +6600,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GASKET COVER MAGNETO)"
+    "nome original no catálogo UG2: GASKET COVER MAGNETO"
    ],
    "catalogoUg2": {
     "prancha": "16",
@@ -6610,7 +6610,7 @@
   },
   {
    "id": "u16.9",
-   "nome": "Etiqueta engrenagem troca 6 velocidade",
+   "nome": "Etiqueta de câmbio de 6 marchas",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6635,7 +6635,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LABEL GEAR SHIFT 6 SPEED)"
+    "nome original no catálogo UG2: LABEL GEAR SHIFT 6 SPEED"
    ],
    "catalogoUg2": {
     "prancha": "16",
@@ -6645,7 +6645,7 @@
   },
   {
    "id": "u16.10",
-   "nome": "Adesivo tampa magneto",
+   "nome": "Adesivo da tampa do magneto",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6670,7 +6670,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL COVER MAGNETO)"
+    "nome original no catálogo UG2: DECAL COVER MAGNETO"
    ],
    "catalogoUg2": {
     "prancha": "16",
@@ -6680,7 +6680,7 @@
   },
   {
    "id": "u16.11",
-   "nome": "Gicleur óleo estator",
+   "nome": "Giclê de óleo do estator",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 16, Tampa do magneto); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6705,7 +6705,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: JET OIL STATOR)",
+    "nome original no catálogo UG2: JET OIL STATOR",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -6716,7 +6716,7 @@
   },
   {
    "id": "u21.8",
-   "nome": "Arruela lisa-diâmetro interno 10.3XOD29XT3.2XBR",
+   "nome": "Arruela lisa ID 10.3XOD29XT3.2xBR",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6741,7 +6741,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN-ID 10.3XOD29XT3.2XBR)"
+    "nome original no catálogo UG2: WASHER PLAIN-ID 10.3XOD29XT3.2XBR"
    ],
    "catalogoUg2": {
     "prancha": "21",
@@ -6751,7 +6751,7 @@
   },
   {
    "id": "u21.9",
-   "nome": "Parafuso flange-M10X1.25XL50XPRECOAT",
+   "nome": "Parafuso flangeado M10x1.25xL50xPRECOAT",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6776,7 +6776,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE-M10X1.25XL50XPRECOAT)"
+    "nome original no catálogo UG2: BOLT FLANGE-M10X1.25XL50XPRECOAT"
    ],
    "catalogoUg2": {
     "prancha": "21",
@@ -6786,7 +6786,7 @@
   },
   {
    "id": "u21.11",
-   "nome": "Embreagem uma via conjunto",
+   "nome": "Embreagem unidirecional (conjunto)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6811,7 +6811,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLUTCH ONE WAY ASSLY)"
+    "nome original no catálogo UG2: CLUTCH ONE WAY ASSLY"
    ],
    "catalogoUg2": {
     "prancha": "21",
@@ -6821,7 +6821,7 @@
   },
   {
    "id": "u21.12",
-   "nome": "Arruela dentada-diâmetro interno 6.4XOD11XT 0.7",
+   "nome": "Arruela dentada ID 6.4XOD11XT 0.7",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 21, Motor de partida); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6846,7 +6846,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER TOOTHED-ID 6.4XOD11XT 0.7)"
+    "nome original no catálogo UG2: WASHER TOOTHED-ID 6.4XOD11XT 0.7"
    ],
    "catalogoUg2": {
     "prancha": "21",
@@ -6856,7 +6856,7 @@
   },
   {
    "id": "u22.1",
-   "nome": "Rotor conjunto",
+   "nome": "Rotor (conjunto)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6881,7 +6881,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ROTOR ASSEMBLY)"
+    "nome original no catálogo UG2: ROTOR ASSEMBLY"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -6891,7 +6891,7 @@
   },
   {
    "id": "u22.2",
-   "nome": "Estator conjunto",
+   "nome": "Estator (conjunto)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6916,7 +6916,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STATOR ASSEMBLY)"
+    "nome original no catálogo UG2: STATOR ASSEMBLY"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -6926,7 +6926,7 @@
   },
   {
    "id": "u22.4",
-   "nome": "Parafuso flangeado M5X0.8",
+   "nome": "Parafuso flangeado M5x0.8",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6951,7 +6951,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M5X0.8)"
+    "nome original no catálogo UG2: BOLT FLANGED M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -6961,7 +6961,7 @@
   },
   {
    "id": "u22.5",
-   "nome": "Suporte chicote",
+   "nome": "Suporte do chicote",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6986,7 +6986,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HARNESS)"
+    "nome original no catálogo UG2: BRACKET HARNESS"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -6996,7 +6996,7 @@
   },
   {
    "id": "u22.6",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7021,7 +7021,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -7031,7 +7031,7 @@
   },
   {
    "id": "u22.7",
-   "nome": "Alta tensão bobina 1",
+   "nome": "Bobina de ignição 1",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7056,7 +7056,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HT COIL 1)"
+    "nome original no catálogo UG2: HT COIL 1"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -7066,7 +7066,7 @@
   },
   {
    "id": "u22.11",
-   "nome": "Alta tensão bobina 2",
+   "nome": "Bobina de ignição 2",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 22, Magneto, CDI e bobina de ignição); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7091,7 +7091,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HT COIL 2)"
+    "nome original no catálogo UG2: HT COIL 2"
    ],
    "catalogoUg2": {
     "prancha": "22",
@@ -7101,7 +7101,7 @@
   },
   {
    "id": "u43.1",
-   "nome": "Instrumento painel",
+   "nome": "Painel de instrumentos",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7126,7 +7126,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INSTRUMENT CLUSTER)",
+    "nome original no catálogo UG2: INSTRUMENT CLUSTER",
     "observação do catálogo UG2: Old"
    ],
    "catalogoUg2": {
@@ -7137,7 +7137,7 @@
   },
   {
    "id": "u43.6",
-   "nome": "Aba conjunto instrumento painel",
+   "nome": "Aba do painel de instrumentos (conjunto)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7162,7 +7162,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FLAP ASSEMBLY INSTRUMENT CLUSTER)",
+    "nome original no catálogo UG2: FLAP ASSEMBLY INSTRUMENT CLUSTER",
     "observação do catálogo UG2: Ref IB-Cir-97 (New)"
    ],
    "catalogoUg2": {
@@ -7173,7 +7173,7 @@
   },
   {
    "id": "u43.8",
-   "nome": "Parafuso soquete M8X1.25",
+   "nome": "Parafuso Allen M8x1.25",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7198,7 +7198,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M8X1.25)"
+    "nome original no catálogo UG2: BOLT SOCKET M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "43",
@@ -7233,7 +7233,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FOAM)"
+    "nome original no catálogo UG2: FOAM"
    ],
    "catalogoUg2": {
     "prancha": "43",
@@ -7243,7 +7243,7 @@
   },
   {
    "id": "u43.10",
-   "nome": "Soquete carregador",
+   "nome": "Tomada de carregador",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 43, Painel); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7268,7 +7268,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SOCKET CHARGER)"
+    "nome original no catálogo UG2: SOCKET CHARGER"
    ],
    "catalogoUg2": {
     "prancha": "43",
@@ -7278,7 +7278,7 @@
   },
   {
    "id": "u47.1",
-   "nome": "Pisca traseiro dir.",
+   "nome": "Pisca traseiro direito",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7303,7 +7303,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR REAR RH)",
+    "nome original no catálogo UG2: INDICATOR REAR RH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -7314,7 +7314,7 @@
   },
   {
    "id": "u47.2",
-   "nome": "Pisca traseiro esq.",
+   "nome": "Pisca traseiro esquerdo",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7339,7 +7339,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR REAR LH)",
+    "nome original no catálogo UG2: INDICATOR REAR LH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -7350,7 +7350,7 @@
   },
   {
    "id": "u47.5",
-   "nome": "Pisca dianteiro esq.",
+   "nome": "Pisca dianteiro esquerdo",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7375,7 +7375,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR FRONT LH)",
+    "nome original no catálogo UG2: INDICATOR FRONT LH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -7386,7 +7386,7 @@
   },
   {
    "id": "u47.6",
-   "nome": "Pisca dianteiro dir.",
+   "nome": "Pisca dianteiro direito",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7411,7 +7411,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: INDICATOR FRONT RH)",
+    "nome original no catálogo UG2: INDICATOR FRONT RH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -7422,7 +7422,7 @@
   },
   {
    "id": "u47.8",
-   "nome": "Parafuso abaulado M5",
+   "nome": "Parafuso cabeça abaulada M5",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 47, Piscas e lanterna traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7447,7 +7447,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS M5)"
+    "nome original no catálogo UG2: SCREW TRUSS M5"
    ],
    "catalogoUg2": {
     "prancha": "47",
@@ -7482,7 +7482,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HARNESS WIRING)",
+    "nome original no catálogo UG2: HARNESS WIRING",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -7493,7 +7493,7 @@
   },
   {
    "id": "u49.4",
-   "nome": "Fusível 15A (lâmina tipo)",
+   "nome": "Fusível 15A (tipo lâmina)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7518,7 +7518,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FUSE 15A (BLADE TYPE))"
+    "nome original no catálogo UG2: FUSE 15A (BLADE TYPE)"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7528,7 +7528,7 @@
   },
   {
    "id": "u49.5",
-   "nome": "Fusível 7.5A mini",
+   "nome": "Fusível 7,5A mini",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7553,7 +7553,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FUSE 7.5A MINI)"
+    "nome original no catálogo UG2: FUSE 7.5A MINI"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7563,7 +7563,7 @@
   },
   {
    "id": "u49.6",
-   "nome": "Unidade diodo supressor",
+   "nome": "Unidade Transil",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7588,7 +7588,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: UNIT TRANSIL)"
+    "nome original no catálogo UG2: UNIT TRANSIL"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7598,7 +7598,7 @@
   },
   {
    "id": "u49.8",
-   "nome": "Unidade terminal",
+   "nome": "Unidade de terminação",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7623,7 +7623,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: UNIT TERMINATION)"
+    "nome original no catálogo UG2: UNIT TERMINATION"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7658,7 +7658,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7668,7 +7668,7 @@
   },
   {
    "id": "u49.11",
-   "nome": "Parafuso flangeado M8X1.25",
+   "nome": "Parafuso flangeado M8x1.25",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7693,7 +7693,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+    "nome original no catálogo UG2: BOLT FLANGED M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7703,7 +7703,7 @@
   },
   {
    "id": "u49.12",
-   "nome": "Cabo relé-motor",
+   "nome": "Cabo do relé do motor de partida",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7728,7 +7728,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CABLE RELAY-MOTOR)"
+    "nome original no catálogo UG2: CABLE RELAY-MOTOR"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7738,7 +7738,7 @@
   },
   {
    "id": "u49.14",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7763,7 +7763,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7798,7 +7798,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND)"
+    "nome original no catálogo UG2: BAND"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7808,7 +7808,7 @@
   },
   {
    "id": "u49.18",
-   "nome": "Cinta(comprimento 200MM)",
+   "nome": "Cinta (comprimento 200 mm)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7833,7 +7833,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND(LENGTH 200MM))"
+    "nome original no catálogo UG2: BAND(LENGTH 200MM)"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7843,7 +7843,7 @@
   },
   {
    "id": "u49.19",
-   "nome": "Cinta(L 150)",
+   "nome": "Cinta (comprimento 150)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7868,7 +7868,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND(L 150))"
+    "nome original no catálogo UG2: BAND(L 150)"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7878,7 +7878,7 @@
   },
   {
    "id": "u49.20",
-   "nome": "Parafuso soquete M6X1",
+   "nome": "Parafuso Allen M6x1",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7903,7 +7903,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+    "nome original no catálogo UG2: BOLT SOCKET M6X1"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7913,7 +7913,7 @@
   },
   {
    "id": "u49.21",
-   "nome": "Suporte sensor rolo sobre",
+   "nome": "Suporte do sensor de tombamento",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7938,7 +7938,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET SENSOR ROLL OVER)"
+    "nome original no catálogo UG2: BRACKET SENSOR ROLL OVER"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7948,7 +7948,7 @@
   },
   {
    "id": "u49.23",
-   "nome": "Sensor rolo sobre",
+   "nome": "Sensor de tombamento",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7973,7 +7973,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SENSOR ROLL OVER)"
+    "nome original no catálogo UG2: SENSOR ROLL OVER"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -7983,7 +7983,7 @@
   },
   {
    "id": "u49.24",
-   "nome": "Porca autotravante",
+   "nome": "Porca autotravante (nylon)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8008,7 +8008,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT NYLOC)"
+    "nome original no catálogo UG2: NUT NYLOC"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8018,7 +8018,7 @@
   },
   {
    "id": "u49.25",
-   "nome": "Cinta cabo",
+   "nome": "Cinta de cabos",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8043,7 +8043,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND CABLE)"
+    "nome original no catálogo UG2: BAND CABLE"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8053,7 +8053,7 @@
   },
   {
    "id": "u49.27",
-   "nome": "Amortecedor relé partida",
+   "nome": "Coxim do relé de partida",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8078,7 +8078,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER RELAY STARTER)"
+    "nome original no catálogo UG2: DAMPER RELAY STARTER"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8088,7 +8088,7 @@
   },
   {
    "id": "u49.28",
-   "nome": "Conector válvula purga",
+   "nome": "Conector da válvula de purga",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8113,7 +8113,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CONNECTOR VALVE PURGE)"
+    "nome original no catálogo UG2: CONNECTOR VALVE PURGE"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8123,7 +8123,7 @@
   },
   {
    "id": "u49.29",
-   "nome": "Diodo unidade AHO",
+   "nome": "Unidade de diodo AHO",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8148,7 +8148,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DIODE UNIT AHO)"
+    "nome original no catálogo UG2: DIODE UNIT AHO"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8158,7 +8158,7 @@
   },
   {
    "id": "u49.30",
-   "nome": "LED pisca (K8)",
+   "nome": "Pisca-pisca LED (K8)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8183,7 +8183,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LED FLASHER (K8))"
+    "nome original no catálogo UG2: LED FLASHER (K8)"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8193,7 +8193,7 @@
   },
   {
    "id": "u49.31",
-   "nome": "Capacitor conjunto",
+   "nome": "Capacitor (conjunto)",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8218,7 +8218,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAPACITOR ASSEMBLY)"
+    "nome original no catálogo UG2: CAPACITOR ASSEMBLY"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8228,7 +8228,7 @@
   },
   {
    "id": "u49.32",
-   "nome": "Suporte acoplador",
+   "nome": "Suporte do conector",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8253,7 +8253,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOLDER COUPLER)"
+    "nome original no catálogo UG2: HOLDER COUPLER"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -8263,7 +8263,7 @@
   },
   {
    "id": "u49.33",
-   "nome": "Parafuso botão cabeçote-M6X1XL12XBLACK",
+   "nome": "Parafuso cabeça botão M6x1xL12xBLACK",
    "sistema": "sis.eletrica",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 49, Equipamentos elétricos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8288,7 +8288,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW BUTTON HEAD-M6X1XL12XBLACK)"
+    "nome original no catálogo UG2: SCREW BUTTON HEAD-M6X1XL12XBLACK"
    ],
    "catalogoUg2": {
     "prancha": "49",

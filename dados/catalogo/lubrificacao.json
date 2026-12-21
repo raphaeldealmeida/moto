@@ -1090,7 +1090,7 @@
   },
   {
    "id": "u13.2",
-   "nome": "Eixo óleo bomba conjunto KTM125 EXP",
+   "nome": "Eixo da bomba de óleo (conjunto) KTM125 EXP",
    "sistema": "sis.lubrificacao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1115,7 +1115,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT OIL PUMP ASSEMBLY KTM125 EXP)"
+    "nome original no catálogo UG2: SHAFT OIL PUMP ASSEMBLY KTM125 EXP"
    ],
    "catalogoUg2": {
     "prancha": "13",
@@ -1125,7 +1125,7 @@
   },
   {
    "id": "u13.3",
-   "nome": "Engrenagem óleo bomba acionamento",
+   "nome": "Engrenagem de acionamento da bomba de óleo",
    "sistema": "sis.lubrificacao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1150,7 +1150,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR OIL PUMP DRIVE)"
+    "nome original no catálogo UG2: GEAR OIL PUMP DRIVE"
    ],
    "catalogoUg2": {
     "prancha": "13",
@@ -1160,7 +1160,7 @@
   },
   {
    "id": "u13.4",
-   "nome": "Trava elástica externo",
+   "nome": "Anel elástico externo",
    "sistema": "sis.lubrificacao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 13, Bomba de óleo); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1185,7 +1185,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CIRCLIP EXTERNAL)"
+    "nome original no catálogo UG2: CIRCLIP EXTERNAL"
    ],
    "catalogoUg2": {
     "prancha": "13",

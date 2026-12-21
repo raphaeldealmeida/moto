@@ -6727,7 +6727,7 @@
   },
   {
    "id": "u7.5",
-   "nome": "Arruela -diâmetro interno 16XOD 26XTHK 1",
+   "nome": "Arruela ID 16XOD 26XTHK 1",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6752,7 +6752,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER -ID 16XOD 26XTHK 1)"
+    "nome original no catálogo UG2: WASHER -ID 16XOD 26XTHK 1"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6762,7 +6762,7 @@
   },
   {
    "id": "u7.11",
-   "nome": "Eixo saída-plugue",
+   "nome": "Eixo de saída (bujão)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6787,7 +6787,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT OUTPUT-PLUG)"
+    "nome original no catálogo UG2: SHAFT OUTPUT-PLUG"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6797,7 +6797,7 @@
   },
   {
    "id": "u7.13",
-   "nome": "Arruela - especial :- 20.2 X 27 X 1",
+   "nome": "Arruela especial 20.2 X 27 X 1",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6822,7 +6822,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER - SPECIAL :- 20.2 X 27 X 1)"
+    "nome original no catálogo UG2: WASHER - SPECIAL :- 20.2 X 27 X 1"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6832,7 +6832,7 @@
   },
   {
    "id": "u7.14",
-   "nome": "Engrenagem movida segunda",
+   "nome": "Engrenagem movida de 2ª",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6857,7 +6857,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR DRIVEN SECOND)"
+    "nome original no catálogo UG2: GEAR DRIVEN SECOND"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6867,7 +6867,7 @@
   },
   {
    "id": "u7.15",
-   "nome": "Engrenagem quinta movida",
+   "nome": "Engrenagem movida de 5ª",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6892,7 +6892,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR FIFTH DRIVEN)"
+    "nome original no catálogo UG2: GEAR FIFTH DRIVEN"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6902,7 +6902,7 @@
   },
   {
    "id": "u7.16",
-   "nome": "Engrenagem terceira movida",
+   "nome": "Engrenagem movida de 3ª",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6927,7 +6927,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR THIRD DRIVEN)"
+    "nome original no catálogo UG2: GEAR THIRD DRIVEN"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6962,7 +6962,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -6972,7 +6972,7 @@
   },
   {
    "id": "u7.19",
-   "nome": "Engrenagem sexta movida",
+   "nome": "Engrenagem movida de 6ª",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -6997,7 +6997,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GEAR SIXTH DRIVEN)"
+    "nome original no catálogo UG2: GEAR SIXTH DRIVEN"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -7007,7 +7007,7 @@
   },
   {
    "id": "u7.22",
-   "nome": "Arruela - lisa",
+   "nome": "Arruela lisa",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7032,7 +7032,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER - PLAIN)"
+    "nome original no catálogo UG2: WASHER - PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -7042,7 +7042,7 @@
   },
   {
    "id": "u7.25",
-   "nome": "Kit corrente pinhão EUIV",
+   "nome": "Kit de transmissão (corrente e coroa/pinhão) EUIV",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7067,7 +7067,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT CHAIN SPROCKET EUIV)"
+    "nome original no catálogo UG2: KIT CHAIN SPROCKET EUIV"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -7077,7 +7077,7 @@
   },
   {
    "id": "u7.26",
-   "nome": "Placa acionamento pinhão",
+   "nome": "Placa do pinhão",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7102,7 +7102,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLATE DRIVE SPROCKET)"
+    "nome original no catálogo UG2: PLATE DRIVE SPROCKET"
    ],
    "catalogoUg2": {
     "prancha": "7",
@@ -7112,7 +7112,7 @@
   },
   {
    "id": "u8.8",
-   "nome": "Garfo engrenagem troca saída",
+   "nome": "Garfo de câmbio (saída)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 8, Tambor seletor e garfos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7137,7 +7137,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FORK GEAR SHIFT OUTPUT)"
+    "nome original no catálogo UG2: FORK GEAR SHIFT OUTPUT"
    ],
    "catalogoUg2": {
     "prancha": "8",
@@ -7147,7 +7147,7 @@
   },
   {
    "id": "u9.1",
-   "nome": "Alavanca conjunto troca",
+   "nome": "Alavanca de câmbio (conjunto)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7172,7 +7172,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER ASSEMBLY CHANGE)"
+    "nome original no catálogo UG2: LEVER ASSEMBLY CHANGE"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7182,7 +7182,7 @@
   },
   {
    "id": "u9.2",
-   "nome": "Braço conjunto troca",
+   "nome": "Braço de câmbio (conjunto)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7207,7 +7207,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ARM ASSEMBLY CHANGE)"
+    "nome original no catálogo UG2: ARM ASSEMBLY CHANGE"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7217,7 +7217,7 @@
   },
   {
    "id": "u9.3",
-   "nome": "K4 BS6 conjunto terminal(JL561412)com porca",
+   "nome": "Tirante (conjunto) K4 BS6 (JL561412) com porca",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7242,7 +7242,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4 BS6 ASSEMBLY TIE ROD(JL561412)WITHNUT)"
+    "nome original no catálogo UG2: K4 BS6 ASSEMBLY TIE ROD(JL561412)WITHNUT"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7252,7 +7252,7 @@
   },
   {
    "id": "u9.4",
-   "nome": "Porca sextavado espessura",
+   "nome": "Porca sextavada grossa",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7277,7 +7277,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX THICK)"
+    "nome original no catálogo UG2: NUT HEX THICK"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7287,7 +7287,7 @@
   },
   {
    "id": "u9.5",
-   "nome": "Porca sextavado M6X1 esq.",
+   "nome": "Porca sextavada M6x1 esquerda",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7312,7 +7312,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX M6X1 LH)"
+    "nome original no catálogo UG2: NUT HEX M6X1 LH"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7322,7 +7322,7 @@
   },
   {
    "id": "u9.7",
-   "nome": "K4BS6 conjunto alavanca completo troca de marcha JL561413",
+   "nome": "Alavanca de câmbio (conjunto) K4 BS6 JL561413",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7347,7 +7347,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4BS6 ASSLYLEVER COMPCHANGEGEAR JL561413)"
+    "nome original no catálogo UG2: K4BS6 ASSLYLEVER COMPCHANGEGEAR JL561413"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7357,7 +7357,7 @@
   },
   {
    "id": "u9.11",
-   "nome": "Alavanca engrenagem troca conjunto completo",
+   "nome": "Alavanca de câmbio (conjunto completo)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7382,7 +7382,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LEVER GEAR SHIFT ASSLY COMP)"
+    "nome original no catálogo UG2: LEVER GEAR SHIFT ASSLY COMP"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7392,7 +7392,7 @@
   },
   {
    "id": "u9.14",
-   "nome": "Mola torção.",
+   "nome": "Mola de torção",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7417,7 +7417,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SPRING TORSION.)"
+    "nome original no catálogo UG2: SPRING TORSION."
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7427,7 +7427,7 @@
   },
   {
    "id": "u9.15",
-   "nome": "Arruela 14X30X1.5",
+   "nome": "Arruela 14x30x1.5",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7452,7 +7452,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER 14X30X1.5)"
+    "nome original no catálogo UG2: WASHER 14X30X1.5"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7462,7 +7462,7 @@
   },
   {
    "id": "u9.16",
-   "nome": "Tampa poeira terminal",
+   "nome": "Capa de pó do tirante",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7487,7 +7487,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COVER DUST TIE ROD)"
+    "nome original no catálogo UG2: COVER DUST TIE ROD"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7497,7 +7497,7 @@
   },
   {
    "id": "u9.17",
-   "nome": "Junta esfera esq.",
+   "nome": "Junta esférica (rótula) esquerda",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7522,7 +7522,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: JOINT BALL LH)"
+    "nome original no catálogo UG2: JOINT BALL LH"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7532,7 +7532,7 @@
   },
   {
    "id": "u9.17b",
-   "nome": "Junta esfera dir.",
+   "nome": "Junta esférica (rótula) direita",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 9, Mecanismo de troca de marcha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7557,7 +7557,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: JOINT BALL RH)"
+    "nome original no catálogo UG2: JOINT BALL RH"
    ],
    "catalogoUg2": {
     "prancha": "9",
@@ -7567,7 +7567,7 @@
   },
   {
    "id": "u15.1",
-   "nome": "Kit conjunto CL tampa acetinado preto",
+   "nome": "Kit da tampa da embreagem (conjunto) preto fosco",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7592,7 +7592,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT ASSLY CL COVER SATIN BLACK)"
+    "nome original no catálogo UG2: KIT ASSLY CL COVER SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7602,7 +7602,7 @@
   },
   {
    "id": "u15.5",
-   "nome": "Eixo conjunto embreagem",
+   "nome": "Eixo da embreagem (conjunto)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7627,7 +7627,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT ASSEMBLY CLUTCH)"
+    "nome original no catálogo UG2: SHAFT ASSEMBLY CLUTCH"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7637,7 +7637,7 @@
   },
   {
    "id": "u15.8",
-   "nome": "Visor óleo medidor",
+   "nome": "Visor do nível de óleo",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7662,7 +7662,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WINDOW OIL GUAGE)"
+    "nome original no catálogo UG2: WINDOW OIL GUAGE"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7672,7 +7672,7 @@
   },
   {
    "id": "u15.12",
-   "nome": "Junta tampa embreagem",
+   "nome": "Junta da tampa da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7697,7 +7697,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GASKET COVER CLUTCH)"
+    "nome original no catálogo UG2: GASKET COVER CLUTCH"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7707,7 +7707,7 @@
   },
   {
    "id": "u15.13",
-   "nome": "Suporte embreagem cabo",
+   "nome": "Suporte do cabo da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7732,7 +7732,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET CLUTCH CABLE)"
+    "nome original no catálogo UG2: BRACKET CLUTCH CABLE"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7742,7 +7742,7 @@
   },
   {
    "id": "u15.14",
-   "nome": "Parafuso flange pequena-M6X1XL30XDACRO",
+   "nome": "Parafuso flangeado pequeno M6x1xL30xDACRO",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7767,7 +7767,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE SMALL-M6X1XL30XDACRO)"
+    "nome original no catálogo UG2: BOLT FLANGE SMALL-M6X1XL30XDACRO"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7802,7 +7802,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: O RING)"
+    "nome original no catálogo UG2: O RING"
    ],
    "catalogoUg2": {
     "prancha": "15",
@@ -7812,7 +7812,7 @@
   },
   {
    "id": "u17.1",
-   "nome": "Embreagem conjunto completo",
+   "nome": "Embreagem (conjunto completo)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7837,7 +7837,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Clutch Assy Comp)"
+    "nome original no catálogo UG2: Clutch Assy Comp"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -7847,7 +7847,7 @@
   },
   {
    "id": "u17.2",
-   "nome": "Com colar bucha",
+   "nome": "Bucha com colar",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7872,7 +7872,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Collared Bush)"
+    "nome original no catálogo UG2: Collared Bush"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -7882,7 +7882,7 @@
   },
   {
    "id": "u17.5",
-   "nome": "Placa embreagem pressão",
+   "nome": "Platô da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7907,7 +7907,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Plate Clutch Pressure)"
+    "nome original no catálogo UG2: Plate Clutch Pressure"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -7917,7 +7917,7 @@
   },
   {
    "id": "u17.6",
-   "nome": "Kit fricção placa",
+   "nome": "Kit de discos de fricção",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7942,7 +7942,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Kit Friction Plate)"
+    "nome original no catálogo UG2: Kit Friction Plate"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -7952,7 +7952,7 @@
   },
   {
    "id": "u17.7",
-   "nome": "Embreagem placa",
+   "nome": "Disco de embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -7977,7 +7977,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Clutch Plate)"
+    "nome original no catálogo UG2: Clutch Plate"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -7987,7 +7987,7 @@
   },
   {
    "id": "u17.8",
-   "nome": "Embreagem levantador placa",
+   "nome": "Placa levantadora da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8012,7 +8012,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Clutch Lifter Plate)"
+    "nome original no catálogo UG2: Clutch Lifter Plate"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8022,7 +8022,7 @@
   },
   {
    "id": "u17.9",
-   "nome": "Central embreagem",
+   "nome": "Cubo central da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8047,7 +8047,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Center Clutch)"
+    "nome original no catálogo UG2: Center Clutch"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8057,7 +8057,7 @@
   },
   {
    "id": "u17.10",
-   "nome": "Mola, embreagem",
+   "nome": "Mola da embreagem",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8082,7 +8082,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SPRING, CLUTCH)"
+    "nome original no catálogo UG2: SPRING, CLUTCH"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8092,7 +8092,7 @@
   },
   {
    "id": "u17.11",
-   "nome": "Parafuso 6*22",
+   "nome": "Parafuso 6x22",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8117,7 +8117,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Bolt 6*22)"
+    "nome original no catálogo UG2: Bolt 6*22"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8127,7 +8127,7 @@
   },
   {
    "id": "u17.12",
-   "nome": "Mola prato",
+   "nome": "Mola prato (Belleville)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8152,7 +8152,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Spring Belliville)"
+    "nome original no catálogo UG2: Spring Belliville"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8162,7 +8162,7 @@
   },
   {
    "id": "u17.15",
-   "nome": "Banco amortecedor de torção mola",
+   "nome": "Assento da mola amortecedora",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8187,7 +8187,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Seat Judder Spring)"
+    "nome original no catálogo UG2: Seat Judder Spring"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8197,7 +8197,7 @@
   },
   {
    "id": "u17.16",
-   "nome": "Mola amortecedor de torção",
+   "nome": "Mola amortecedora",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8222,7 +8222,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: Spring Judder)"
+    "nome original no catálogo UG2: Spring Judder"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8232,7 +8232,7 @@
   },
   {
    "id": "u44.1",
-   "nome": "Borboleta cabo (K14)",
+   "nome": "Cabo do acelerador (K14)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 44, Cabos de comando); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8257,7 +8257,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: THROTLE CABLE (K14))"
+    "nome original no catálogo UG2: THROTLE CABLE (K14)"
    ],
    "catalogoUg2": {
     "prancha": "44",
@@ -8267,7 +8267,7 @@
   },
   {
    "id": "u45.3",
-   "nome": "Parafuso-flangeado-pequena",
+   "nome": "Parafuso flangeado pequeno",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8292,7 +8292,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-FLANGED-SMALL)"
+    "nome original no catálogo UG2: BOLT-FLANGED-SMALL"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8302,7 +8302,7 @@
   },
   {
    "id": "u45.4",
-   "nome": "Conjunto traseiro protetor completo(K8)",
+   "nome": "Protetor traseiro da corrente (conjunto) (K8)",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8327,7 +8327,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSEMBLY REAR HUGGER COMP(K8))"
+    "nome original no catálogo UG2: ASSEMBLY REAR HUGGER COMP(K8)"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8337,7 +8337,7 @@
   },
   {
    "id": "u45.8",
-   "nome": "Parafuso abaulado-M4X0.7XL 8XBLACK",
+   "nome": "Parafuso cabeça abaulada M4x0.7xL 8xBLACK",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8362,7 +8362,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS-M4X0.7XL 8XBLACK)"
+    "nome original no catálogo UG2: SCREW TRUSS-M4X0.7XL 8XBLACK"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8372,7 +8372,7 @@
   },
   {
    "id": "u45.10",
-   "nome": "Arruela mola-diâmetro interno8.1XOD14.8XT2XBL",
+   "nome": "Arruela de pressão ID8.1XOD14.8XT2xBL",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8397,7 +8397,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER SPRING-ID8.1XOD14.8XT2XBL)"
+    "nome original no catálogo UG2: WASHER SPRING-ID8.1XOD14.8XT2XBL"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8407,7 +8407,7 @@
   },
   {
    "id": "u45.11",
-   "nome": "Parafuso soquete-M8X1.25XL42XBLXPRECOT",
+   "nome": "Parafuso Allen M8x1.25xL42xBLXPRECOT",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8432,7 +8432,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOKET-M8X1.25XL42XBLXPRECOT)"
+    "nome original no catálogo UG2: BOLT SOKET-M8X1.25XL42XBLXPRECOT"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8467,7 +8467,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8477,7 +8477,7 @@
   },
   {
    "id": "u45.18",
-   "nome": "Parafuso abaulado-M6X1XL 20XCL 4.8XBRT",
+   "nome": "Parafuso cabeça abaulada M6x1xL 20xCL 4.8xBRT",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8502,7 +8502,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS-M6X1XL 20XCL 4.8XBRT)"
+    "nome original no catálogo UG2: SCREW TRUSS-M6X1XL 20XCL 4.8XBRT"
    ],
    "catalogoUg2": {
     "prancha": "45",
@@ -8512,7 +8512,7 @@
   },
   {
    "id": "u45.19",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.transmissao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 45, Protetor da corrente e quilha); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -8537,7 +8537,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "45",

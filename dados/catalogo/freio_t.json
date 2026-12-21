@@ -2599,7 +2599,7 @@
   },
   {
    "id": "u35.3",
-   "nome": "Mangueira freio traseiro",
+   "nome": "Mangueira do freio traseiro",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2624,7 +2624,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOSE BRAKE REAR)"
+    "nome original no catálogo UG2: HOSE BRAKE REAR"
    ],
    "catalogoUg2": {
     "prancha": "35",
@@ -2659,7 +2659,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN)"
+    "nome original no catálogo UG2: PIN"
    ],
    "catalogoUg2": {
     "prancha": "35",
@@ -2694,7 +2694,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN SNAP)"
+    "nome original no catálogo UG2: PIN SNAP"
    ],
    "catalogoUg2": {
     "prancha": "35",
@@ -2704,7 +2704,7 @@
   },
   {
    "id": "u35.17",
-   "nome": "MJR kit - traseiro M/ cilindro-(Ø14)",
+   "nome": "Kit principal do cilindro mestre traseiro (Ø14)",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2729,7 +2729,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MJR KIT - REAR M/ CYL-(Ø14))",
+    "nome original no catálogo UG2: MJR KIT - REAR M/ CYL-(Ø14)",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -2740,7 +2740,7 @@
   },
   {
    "id": "u35.18",
-   "nome": "Menor kit - traseiro M/ cilindro-(Ø14)",
+   "nome": "Kit menor do cilindro mestre traseiro (Ø14)",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2765,7 +2765,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: MINOR KIT - REAR M/ CYL-(Ø14))",
+    "nome original no catálogo UG2: MINOR KIT - REAR M/ CYL-(Ø14)",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -2776,7 +2776,7 @@
   },
   {
    "id": "u35.20",
-   "nome": "Kit freio fluido reservatório",
+   "nome": "Kit do reservatório de fluido de freio",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2801,7 +2801,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT BRAKE FLUID RESERVOIR)"
+    "nome original no catálogo UG2: KIT BRAKE FLUID RESERVOIR"
    ],
    "catalogoUg2": {
     "prancha": "35",
@@ -2811,7 +2811,7 @@
   },
   {
    "id": "u35.21",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2836,7 +2836,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "35",
@@ -2846,7 +2846,7 @@
   },
   {
    "id": "u36.1",
-   "nome": "Pedal freio",
+   "nome": "Pedal do freio",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2871,7 +2871,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PEDAL BRAKE)"
+    "nome original no catálogo UG2: PEDAL BRAKE"
    ],
    "catalogoUg2": {
     "prancha": "36",
@@ -2881,7 +2881,7 @@
   },
   {
    "id": "u36.3",
-   "nome": "Eixo conjunto freio",
+   "nome": "Eixo do freio (conjunto)",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2906,7 +2906,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHAFT ASSEMBLY BRAKE)"
+    "nome original no catálogo UG2: SHAFT ASSEMBLY BRAKE"
    ],
    "catalogoUg2": {
     "prancha": "36",
@@ -2916,7 +2916,7 @@
   },
   {
    "id": "u36.5",
-   "nome": "Freio interruptor-traseiro",
+   "nome": "Interruptor do freio traseiro",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2941,7 +2941,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRAKE SWITCH-REAR)"
+    "nome original no catálogo UG2: BRAKE SWITCH-REAR"
    ],
    "catalogoUg2": {
     "prancha": "36",
@@ -2951,7 +2951,7 @@
   },
   {
    "id": "u36.6",
-   "nome": "Parafuso flange",
+   "nome": "Parafuso flangeado",
    "sistema": "sis.freio_t",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 36, Pedal do freio traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -2976,7 +2976,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE)"
+    "nome original no catálogo UG2: BOLT FLANGE"
    ],
    "catalogoUg2": {
     "prancha": "36",

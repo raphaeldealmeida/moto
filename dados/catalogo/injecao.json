@@ -4368,7 +4368,7 @@
   },
   {
    "id": "u18.3",
-   "nome": "Tampa injetor-conector rápido",
+   "nome": "Capa do conector rápido do injetor",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4393,7 +4393,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAP INJECTOR-CONNECTOR QUICK)"
+    "nome original no catálogo UG2: CAP INJECTOR-CONNECTOR QUICK"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4403,7 +4403,7 @@
   },
   {
    "id": "u18.4",
-   "nome": "Fixação parafuso",
+   "nome": "Parafuso de fixação",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4428,7 +4428,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW)"
+    "nome original no catálogo UG2: FIXING SCREW"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4438,7 +4438,7 @@
   },
   {
    "id": "u18.7",
-   "nome": "Fixação parafuso",
+   "nome": "Parafuso de fixação",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4463,7 +4463,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW)"
+    "nome original no catálogo UG2: FIXING SCREW"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4473,7 +4473,7 @@
   },
   {
    "id": "u18.9",
-   "nome": "Plugue - banco trava cabo",
+   "nome": "Bujão do cabo da trava do banco",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4498,7 +4498,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLUG - SEAT LOCK CABLE)"
+    "nome original no catálogo UG2: PLUG - SEAT LOCK CABLE"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4508,7 +4508,7 @@
   },
   {
    "id": "u18.10",
-   "nome": "Presilha injetor presilha",
+   "nome": "Presilha do injetor",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4533,7 +4533,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLIP INJECTOR CLIP)"
+    "nome original no catálogo UG2: CLIP INJECTOR CLIP"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4543,7 +4543,7 @@
   },
   {
    "id": "u18.11",
-   "nome": "Suporte borboleta cabo",
+   "nome": "Suporte do cabo do acelerador",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4568,7 +4568,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET THROTTLE CABLE)"
+    "nome original no catálogo UG2: BRACKET THROTTLE CABLE"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4578,7 +4578,7 @@
   },
   {
    "id": "u18.12",
-   "nome": "Fixação parafuso_M4X13",
+   "nome": "Parafuso de fixação M4x13",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 18, Corpo de borboleta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4603,7 +4603,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FIXING SCREW_M4X13)"
+    "nome original no catálogo UG2: FIXING SCREW_M4X13"
    ],
    "catalogoUg2": {
     "prancha": "18",
@@ -4613,7 +4613,7 @@
   },
   {
    "id": "u19.2",
-   "nome": "Parafuso abaulado",
+   "nome": "Parafuso cabeça abaulada",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4638,7 +4638,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS)"
+    "nome original no catálogo UG2: SCREW TRUSS"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4648,7 +4648,7 @@
   },
   {
    "id": "u19.3",
-   "nome": "Filtro elemento",
+   "nome": "Elemento do filtro de ar",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4673,7 +4673,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FILTER ELEMENT)"
+    "nome original no catálogo UG2: FILTER ELEMENT"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4683,7 +4683,7 @@
   },
   {
    "id": "u19.4",
-   "nome": "Retentor superior tampa",
+   "nome": "Vedação da tampa superior",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4708,7 +4708,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAL TOP COVER)"
+    "nome original no catálogo UG2: SEAL TOP COVER"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4718,7 +4718,7 @@
   },
   {
    "id": "u19.5",
-   "nome": "Respiro tubo conjunto",
+   "nome": "Tubo do respiro (conjunto)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4743,7 +4743,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BREATHER TUBE ASSEMBLY)"
+    "nome original no catálogo UG2: BREATHER TUBE ASSEMBLY"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4753,7 +4753,7 @@
   },
   {
    "id": "u19.6",
-   "nome": "Respiro tubo",
+   "nome": "Tubo do respiro",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4778,7 +4778,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BREATHER TUBE)"
+    "nome original no catálogo UG2: BREATHER TUBE"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4813,7 +4813,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP)"
+    "nome original no catálogo UG2: CLAMP"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4823,7 +4823,7 @@
   },
   {
    "id": "u19.8",
-   "nome": "Abraçadeira de ligação tubo",
+   "nome": "Abraçadeira do tubo de ligação",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4848,7 +4848,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP CONNECTING TUBE)"
+    "nome original no catálogo UG2: CLAMP CONNECTING TUBE"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4858,7 +4858,7 @@
   },
   {
    "id": "u19.9",
-   "nome": "Tubo dreno (H101)",
+   "nome": "Tubo de dreno (H101)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4883,7 +4883,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TUBE DRAIN (H101))"
+    "nome original no catálogo UG2: TUBE DRAIN (H101)"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4893,7 +4893,7 @@
   },
   {
    "id": "u19.10",
-   "nome": "Abraçadeira (respiro tubo)",
+   "nome": "Abraçadeira (tubo do respiro)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4918,7 +4918,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP (BREATHER TUBE))"
+    "nome original no catálogo UG2: CLAMP (BREATHER TUBE)"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4953,7 +4953,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TUBE CONNECTING)"
+    "nome original no catálogo UG2: TUBE CONNECTING"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -4963,7 +4963,7 @@
   },
   {
    "id": "u50.1",
-   "nome": "Conjunto bateria caixa K10",
+   "nome": "Caixa da bateria (conjunto) K10",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -4988,7 +4988,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ASSEMBLY BATTERY CASE K10)"
+    "nome original no catálogo UG2: ASSEMBLY BATTERY CASE K10"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -4998,7 +4998,7 @@
   },
   {
    "id": "u50.2",
-   "nome": "Luva bateria caixa-vertical ECU",
+   "nome": "Luva da caixa da bateria (ECU vertical)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5023,7 +5023,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SLEEVE BATTERY CASE-VERT ECU)"
+    "nome original no catálogo UG2: SLEEVE BATTERY CASE-VERT ECU"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5033,7 +5033,7 @@
   },
   {
    "id": "u50.3",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5058,7 +5058,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5068,7 +5068,7 @@
   },
   {
    "id": "u50.4",
-   "nome": "Passa-fio bateria caixa-vertical ECU",
+   "nome": "Ilhós da caixa da bateria (ECU vertical)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5093,7 +5093,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET BATTERY CASE-VERT ECU)"
+    "nome original no catálogo UG2: GROMMET BATTERY CASE-VERT ECU"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5103,7 +5103,7 @@
   },
   {
    "id": "u50.5",
-   "nome": "Borracha bateria caixa -K10",
+   "nome": "Borracha da caixa da bateria K10",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5128,7 +5128,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RUBBER BATTERY CASE -K10)"
+    "nome original no catálogo UG2: RUBBER BATTERY CASE -K10"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5138,7 +5138,7 @@
   },
   {
    "id": "u50.6",
-   "nome": "Bateria 8AH VRLA seca sem ácido frasco",
+   "nome": "Bateria 8Ah VRLA seca, sem frasco de ácido",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5163,7 +5163,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BATTERY 8AH VRLA DRY WITHOUT ACID BOTTLE)"
+    "nome original no catálogo UG2: BATTERY 8AH VRLA DRY WITHOUT ACID BOTTLE"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5173,7 +5173,7 @@
   },
   {
    "id": "u50.7",
-   "nome": "Cinta bateria caixa",
+   "nome": "Cinta da caixa da bateria",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5198,7 +5198,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND BATTERY CASE)"
+    "nome original no catálogo UG2: BAND BATTERY CASE"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5208,7 +5208,7 @@
   },
   {
    "id": "u50.8",
-   "nome": "Cinta bateria caixa-vertical ECU",
+   "nome": "Cinta da caixa da bateria (ECU vertical)",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5233,7 +5233,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND BATTERY CASE-VERT ECU)"
+    "nome original no catálogo UG2: BAND BATTERY CASE-VERT ECU"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5243,7 +5243,7 @@
   },
   {
    "id": "u50.9",
-   "nome": "Porca sextavado flangeado",
+   "nome": "Porca sextavada flangeada",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5268,7 +5268,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+    "nome original no catálogo UG2: NUT HEX FLANGED"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5278,7 +5278,7 @@
   },
   {
    "id": "u50.10",
-   "nome": "Suporte ECU",
+   "nome": "Suporte da ECU",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5303,7 +5303,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET ECU)"
+    "nome original no catálogo UG2: BRACKET ECU"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5313,7 +5313,7 @@
   },
   {
    "id": "u50.11",
-   "nome": "Amortecedor",
+   "nome": "Coxim",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5338,7 +5338,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER)"
+    "nome original no catálogo UG2: DAMPER"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5348,7 +5348,7 @@
   },
   {
    "id": "u50.12",
-   "nome": "Amortecedor",
+   "nome": "Coxim",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5373,7 +5373,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER)"
+    "nome original no catálogo UG2: DAMPER"
    ],
    "catalogoUg2": {
     "prancha": "50",
@@ -5383,7 +5383,7 @@
   },
   {
    "id": "u50.14",
-   "nome": "Coxim",
+   "nome": "Almofada",
    "sistema": "sis.injecao",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 50, Bateria e ECU); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -5408,7 +5408,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PAD)"
+    "nome original no catálogo UG2: PAD"
    ],
    "catalogoUg2": {
     "prancha": "50",

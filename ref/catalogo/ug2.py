@@ -141,6 +141,7 @@ def base():
     sys.path.insert(0, str(Path(__file__).parent))
     from glossario_ug2 import TITULOS_PT, traduzir
     cat = json.loads(SAIDA.read_text())
+    NOMES = json.loads((Path(__file__).parent / "nomes_ug2.json").read_text())   # nomes revisados (P31) por id de ficha
     arqs = {fn.stem: json.loads(fn.read_text()) for fn in (RAIZ / "dados" / "catalogo").glob("*.json")}
     fichas_ = [f for a in arqs.values() for f in a["pecas"]]
     por_cod: dict[str, list] = {}
@@ -177,10 +178,10 @@ def base():
                 k = sufixo[(p["numero"], it["item"])]
                 fid = f"u{p['numero']}.{it['item'].lower()}" + ("" if k == 1 else chr(96 + k))
                 sis = sist_pr[p["numero"]]
-                pend = ["traduzir: revisar (nome traduzido automaticamente do catálogo UG2: " + it["descricao"] + ")"]
+                pend = ["nome original no catálogo UG2: " + it["descricao"]]
                 if it["obs"]:
                     pend.append("observação do catálogo UG2: " + it["obs"])
-                f = {"id": fid, "nome": traduzir(it["descricao"]) or it["descricao"], "sistema": sis,
+                f = {"id": fid, "nome": NOMES.get(fid) or traduzir(it["descricao"]) or it["descricao"], "sistema": sis,
                      "funcao": f"Peça do catálogo de peças da Bajaj da UG2 (prancha {p['numero']}, {TITULOS_PT[p['numero']]}); a função ainda não foi descrita.",
                      "noGrafo": False,
                      "codigos": [{"codigo": it["codigo"], "variante": VAR, "status": "confirmado",

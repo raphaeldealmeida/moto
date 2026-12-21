@@ -958,7 +958,7 @@
   },
   {
    "id": "u30.4",
-   "nome": "K17 traseiro roda JR131246 fosco ardósia cinza",
+   "nome": "Roda traseira K17 JR131246 cinza ardósia fosco",
    "sistema": "sis.roda_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 30, Pneu, câmara e aro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -983,7 +983,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K17 REAR WHEEL JR131246 MATT SLATE GREY)"
+    "nome original no catálogo UG2: K17 REAR WHEEL JR131246 MATT SLATE GREY"
    ],
    "catalogoUg2": {
     "prancha": "30",
@@ -993,7 +993,7 @@
   },
   {
    "id": "u31.2",
-   "nome": "Espaçador conjunto roda dianteiro",
+   "nome": "Espaçador da roda dianteira (conjunto)",
    "sistema": "sis.roda_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1018,7 +1018,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR ASSEMBLY WHEEL FRONT)"
+    "nome original no catálogo UG2: COLLAR ASSEMBLY WHEEL FRONT"
    ],
    "catalogoUg2": {
     "prancha": "31",
@@ -1028,7 +1028,7 @@
   },
   {
    "id": "u31.3",
-   "nome": "Rolamento-esfera-C3 folga",
+   "nome": "Rolamento de esferas (folga C3)",
    "sistema": "sis.roda_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1053,7 +1053,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BEARING-BALL-C3 CLEARANCE)"
+    "nome original no catálogo UG2: BEARING-BALL-C3 CLEARANCE"
    ],
    "catalogoUg2": {
     "prancha": "31",
@@ -1088,7 +1088,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "31",
@@ -1098,7 +1098,7 @@
   },
   {
    "id": "u31.15",
-   "nome": "Abraçadeira W ABS mangueira-sensor de velocidade",
+   "nome": "Abraçadeira com mangueira ABS e sensor de velocidade",
    "sistema": "sis.roda_d",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 31, Cubo dianteiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -1123,7 +1123,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP W ABS HOSE-SPEED SENSOR)"
+    "nome original no catálogo UG2: CLAMP W ABS HOSE-SPEED SENSOR"
    ],
    "catalogoUg2": {
     "prancha": "31",

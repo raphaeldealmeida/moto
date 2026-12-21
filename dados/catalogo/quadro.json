@@ -9601,7 +9601,7 @@
   },
   {
    "id": "u23.2",
-   "nome": "Banco amortecedor dianteiro",
+   "nome": "Coxim dianteiro do banco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 23, Banco e trava do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9626,7 +9626,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT DAMPER FRONT)"
+    "nome original no catálogo UG2: SEAT DAMPER FRONT"
    ],
    "catalogoUg2": {
     "prancha": "23",
@@ -9636,7 +9636,7 @@
   },
   {
    "id": "u23.9",
-   "nome": "Trinco conjunto banco",
+   "nome": "Trava do banco (conjunto)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 23, Banco e trava do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9661,7 +9661,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LATCH ASSEMBLY SEAT)"
+    "nome original no catálogo UG2: LATCH ASSEMBLY SEAT"
    ],
    "catalogoUg2": {
     "prancha": "23",
@@ -9671,7 +9671,7 @@
   },
   {
    "id": "u23.11",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 23, Banco e trava do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9696,7 +9696,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "23",
@@ -9706,7 +9706,7 @@
   },
   {
    "id": "u23.12",
-   "nome": "Tampa trinco banco",
+   "nome": "Capa da trava do banco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 23, Banco e trava do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9731,7 +9731,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COVER LATCH SEAT)"
+    "nome original no catálogo UG2: COVER LATCH SEAT"
    ],
    "catalogoUg2": {
     "prancha": "23",
@@ -9741,7 +9741,7 @@
   },
   {
    "id": "u23.13",
-   "nome": "Amortecedor para banco",
+   "nome": "Coxim do banco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 23, Banco e trava do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9766,7 +9766,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER FOR SEAT)"
+    "nome original no catálogo UG2: DAMPER FOR SEAT"
    ],
    "catalogoUg2": {
     "prancha": "23",
@@ -9776,7 +9776,7 @@
   },
   {
    "id": "u24.3",
-   "nome": "Parafuso flange-M8X1.25XL23XCL8.8XBR",
+   "nome": "Parafuso flangeado M8x1.25xL23xCL8.8xBR",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9801,7 +9801,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE-M8X1.25XL23XCL8.8XBR)"
+    "nome original no catálogo UG2: BOLT FLANGE-M8X1.25XL23XCL8.8XBR"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -9811,7 +9811,7 @@
   },
   {
    "id": "u24.4",
-   "nome": "Parafuso prisioneiro-M10X1.25XL 144brilhante",
+   "nome": "Prisioneiro M10x1.25xL 144xBRIGHT",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9836,7 +9836,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT STUD-M10X1.25XL 144XBRIGHT)"
+    "nome original no catálogo UG2: BOLT STUD-M10X1.25XL 144XBRIGHT"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -9846,7 +9846,7 @@
   },
   {
    "id": "u24.6",
-   "nome": "Porca sextavado flangeado",
+   "nome": "Porca sextavada flangeada",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9871,7 +9871,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+    "nome original no catálogo UG2: NUT HEX FLANGED"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -9881,7 +9881,7 @@
   },
   {
    "id": "u24.9",
-   "nome": "Parafuso-flange-KAE reto-D diâmetro-06 L-12",
+   "nome": "Parafuso flangeado KAE ST-D DIA-06 L-12",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9906,7 +9906,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT-FLANGE-KAE ST-D DIA-06 L-12)"
+    "nome original no catálogo UG2: BOLT-FLANGE-KAE ST-D DIA-06 L-12"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -9916,7 +9916,7 @@
   },
   {
    "id": "u24.10",
-   "nome": "Parafuso -M8X1.25XL 14XCL 8.8XBLACK",
+   "nome": "Parafuso M8x1.25xL 14xCL 8.8xBLACK",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9941,7 +9941,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT -M8X1.25XL 14XCL 8.8XBLACK)"
+    "nome original no catálogo UG2: BOLT -M8X1.25XL 14XCL 8.8XBLACK"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -9951,7 +9951,7 @@
   },
   {
    "id": "u24.11",
-   "nome": "Arruela mola fina",
+   "nome": "Arruela de pressão fina",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 24, Suportes do motor); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -9976,7 +9976,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER SPRING THIN)"
+    "nome original no catálogo UG2: WASHER SPRING THIN"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -10011,7 +10011,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "24",
@@ -10021,7 +10021,7 @@
   },
   {
    "id": "u25.1",
-   "nome": "Quadro conjunto - K14 Euro IV CKD",
+   "nome": "Quadro (conjunto) K14 EURO IV CKD",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10046,7 +10046,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FRAME ASSEMBLY - K14 EURO IV CKD)"
+    "nome original no catálogo UG2: FRAME ASSEMBLY - K14 EURO IV CKD"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10056,7 +10056,7 @@
   },
   {
    "id": "u25.3",
-   "nome": "Suporte buzina",
+   "nome": "Suporte da buzina",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10081,7 +10081,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HORN)"
+    "nome original no catálogo UG2: BRACKET HORN"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10091,7 +10091,7 @@
   },
   {
    "id": "u25.4",
-   "nome": "Kit reto. cone com graxa",
+   "nome": "Kit de cone da direção com graxa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10116,7 +10116,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT ST. CONE WITH GREASE)"
+    "nome original no catálogo UG2: KIT ST. CONE WITH GREASE"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10126,7 +10126,7 @@
   },
   {
    "id": "u25.6",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10151,7 +10151,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10161,7 +10161,7 @@
   },
   {
    "id": "u25.8",
-   "nome": "Copo direção",
+   "nome": "Capa da pista da direção",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10186,7 +10186,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CUP STEERING)"
+    "nome original no catálogo UG2: CUP STEERING"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10196,7 +10196,7 @@
   },
   {
    "id": "u25.10",
-   "nome": "Plugue 2",
+   "nome": "Bujão 2",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10221,7 +10221,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLUG 2)"
+    "nome original no catálogo UG2: PLUG 2"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10231,7 +10231,7 @@
   },
   {
    "id": "u25.11",
-   "nome": "Fita antiabrasivo",
+   "nome": "Fita antiabrasiva",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10256,7 +10256,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TAPE ANTIABRASIVE)",
+    "nome original no catálogo UG2: TAPE ANTIABRASIVE",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -10267,7 +10267,7 @@
   },
   {
    "id": "u25.13",
-   "nome": "Suporte válvula purga-relé intertravamento",
+   "nome": "Suporte da válvula de purga e relé de intertravamento",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10292,7 +10292,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET VALVE PURGE-RELAY INTERLOCK)"
+    "nome original no catálogo UG2: BRACKET VALVE PURGE-RELAY INTERLOCK"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10302,7 +10302,7 @@
   },
   {
    "id": "u25.14",
-   "nome": "Fita - II :- quadro",
+   "nome": "Fita II do quadro",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10327,7 +10327,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TAPE - II :- FRAME)"
+    "nome original no catálogo UG2: TAPE - II :- FRAME"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10337,7 +10337,7 @@
   },
   {
    "id": "u25.15",
-   "nome": "Abraçadeira amarra cabo",
+   "nome": "Abraçadeira de cabos",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10362,7 +10362,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CLAMP TIE CABLE)"
+    "nome original no catálogo UG2: CLAMP TIE CABLE"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10372,7 +10372,7 @@
   },
   {
    "id": "u25.16",
-   "nome": "Amortecedor - banco :- I",
+   "nome": "Coxim do banco I",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10397,7 +10397,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER - SEAT :- I)"
+    "nome original no catálogo UG2: DAMPER - SEAT :- I"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10407,7 +10407,7 @@
   },
   {
    "id": "u25.17",
-   "nome": "Gaiola rolamento direção superior",
+   "nome": "Gaiola do rolamento superior da direção",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10432,7 +10432,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAGE BEARING STEERING TOP)"
+    "nome original no catálogo UG2: CAGE BEARING STEERING TOP"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10442,7 +10442,7 @@
   },
   {
    "id": "u25.18",
-   "nome": "Gaiola rolamento direção inferior",
+   "nome": "Gaiola do rolamento inferior da direção",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10467,7 +10467,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CAGE BEARING STEERING BOTTOM)"
+    "nome original no catálogo UG2: CAGE BEARING STEERING BOTTOM"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10477,7 +10477,7 @@
   },
   {
    "id": "u25.19",
-   "nome": "Quadro borracha coxim esq.",
+   "nome": "Coxim de borracha do quadro esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10502,7 +10502,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FRAME RUBER PAD LH)"
+    "nome original no catálogo UG2: FRAME RUBER PAD LH"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10512,7 +10512,7 @@
   },
   {
    "id": "u25.20",
-   "nome": "Quadro borracha coxim dir.",
+   "nome": "Coxim de borracha do quadro direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10537,7 +10537,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FRAME RUBER PAD RH)"
+    "nome original no catálogo UG2: FRAME RUBER PAD RH"
    ],
    "catalogoUg2": {
     "prancha": "25",
@@ -10547,7 +10547,7 @@
   },
   {
    "id": "u27.1",
-   "nome": "Degrau suporte dir. JL113060 acetinado preto",
+   "nome": "Suporte da pedaleira direito JL113060 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10572,7 +10572,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP HOLDER RH JL113060 SATIN BLACK)"
+    "nome original no catálogo UG2: STEP HOLDER RH JL113060 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10582,7 +10582,7 @@
   },
   {
    "id": "u27.2",
-   "nome": "Degrau piloto dir. JF113006 acetinado preto",
+   "nome": "Pedaleira do piloto direita JF113006 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10607,7 +10607,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP RIDER RH JF113006 SATIN BLACK)"
+    "nome original no catálogo UG2: STEP RIDER RH JF113006 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10617,7 +10617,7 @@
   },
   {
    "id": "u27.5",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10642,7 +10642,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10652,7 +10652,7 @@
   },
   {
    "id": "u27.6",
-   "nome": "Parafuso soquete-M8X1.25XL20XPRE",
+   "nome": "Parafuso Allen M8x1.25xL20xPRE-COAT",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10677,7 +10677,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET-M8X1.25XL20XPRE-COAT)"
+    "nome original no catálogo UG2: BOLT SOCKET-M8X1.25XL20XPRE-COAT"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10687,7 +10687,7 @@
   },
   {
    "id": "u27.7",
-   "nome": "Degrau suporte esq. (JL113057) acetinado preto",
+   "nome": "Suporte da pedaleira esquerdo (JL113057) preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10712,7 +10712,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP HOLDER LH (JL113057) SATIN BLACK)"
+    "nome original no catálogo UG2: STEP HOLDER LH (JL113057) SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10722,7 +10722,7 @@
   },
   {
    "id": "u27.8",
-   "nome": "Degrau piloto esq. JL113009 acetinado preto",
+   "nome": "Pedaleira do piloto esquerda JL113009 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10747,7 +10747,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP RIDER LH JL113009 SATIN BLACK)"
+    "nome original no catálogo UG2: STEP RIDER LH JL113009 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10757,7 +10757,7 @@
   },
   {
    "id": "u27.9",
-   "nome": "Kit principal degrau ferragens-P200",
+   "nome": "Kit de fixação da pedaleira principal P200",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10782,7 +10782,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT MAIN STEP HARDWARE-P200)"
+    "nome original no catálogo UG2: KIT MAIN STEP HARDWARE-P200"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10817,7 +10817,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10827,7 +10827,7 @@
   },
   {
    "id": "u27.11",
-   "nome": "Mola :- garupa pedaleira",
+   "nome": "Mola da pedaleira do garupa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10852,7 +10852,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SPRING :- PILLION FOOTREST)"
+    "nome original no catálogo UG2: SPRING :- PILLION FOOTREST"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10862,7 +10862,7 @@
   },
   {
    "id": "u27.12",
-   "nome": "Degrau suporte garupa esq. JL113013 acetinado preto",
+   "nome": "Suporte da pedaleira do garupa esquerdo JL113013 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10887,7 +10887,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP HOLDER PILLON LH JL113013 SATIN BLK)"
+    "nome original no catálogo UG2: STEP HOLDER PILLON LH JL113013 SATIN BLK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10897,7 +10897,7 @@
   },
   {
    "id": "u27.13",
-   "nome": "Amortecedor pedaleira (K11)",
+   "nome": "Coxim da pedaleira (K11)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10922,7 +10922,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DAMPER FOOTREST (K11))"
+    "nome original no catálogo UG2: DAMPER FOOTREST (K11)"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10932,7 +10932,7 @@
   },
   {
    "id": "u27.14",
-   "nome": "Degrau garupa esq. JL113014 acetinado preto",
+   "nome": "Pedaleira do garupa esquerda JL113014 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10957,7 +10957,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP PILLION LH JL113014 SATIN BLACK)"
+    "nome original no catálogo UG2: STEP PILLION LH JL113014 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -10967,7 +10967,7 @@
   },
   {
    "id": "u27.15",
-   "nome": "Degrau garupa dir. JL113016 acetinado preto",
+   "nome": "Pedaleira do garupa direita JL113016 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -10992,7 +10992,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP PILLION RH JL113016 SATIN BLACK)"
+    "nome original no catálogo UG2: STEP PILLION RH JL113016 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11002,7 +11002,7 @@
   },
   {
    "id": "u27.16",
-   "nome": "Degrau suporte garupa dir. JL113015 acetinado preto",
+   "nome": "Suporte da pedaleira do garupa direito JL113015 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11027,7 +11027,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP HOLDER PILLON RH JL113015 SATIN BLK)"
+    "nome original no catálogo UG2: STEP HOLDER PILLON RH JL113015 SATIN BLK"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11037,7 +11037,7 @@
   },
   {
    "id": "u27.17",
-   "nome": "Arruela-KDA-diâmetro externo/diâmetro interno/espessura-16/8.5/1.2",
+   "nome": "Arruela KDA OD/ID/THK-16/8.5/1.2",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11062,7 +11062,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER-KDA-OD/ID/THK-16/8.5/1.2)"
+    "nome original no catálogo UG2: WASHER-KDA-OD/ID/THK-16/8.5/1.2"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11072,7 +11072,7 @@
   },
   {
    "id": "u27.20",
-   "nome": "Porca sextavado flange-M10X1.25XHT.10XBR",
+   "nome": "Porca sextavada flangeada M10x1.25xHT.10xBR",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11097,7 +11097,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGE-M10X1.25XHT.10XBR)"
+    "nome original no catálogo UG2: NUT HEX FLANGE-M10X1.25XHT.10XBR"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11107,7 +11107,7 @@
   },
   {
    "id": "u27.25",
-   "nome": "Fita degrau suporte dir.",
+   "nome": "Fita do suporte da pedaleira direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11132,7 +11132,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TAPE STEP HOLDER RH)"
+    "nome original no catálogo UG2: TAPE STEP HOLDER RH"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11142,7 +11142,7 @@
   },
   {
    "id": "u27.26",
-   "nome": "Borracha principal degrau",
+   "nome": "Borracha da pedaleira principal",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11167,7 +11167,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RUBBER MAIN STEP)"
+    "nome original no catálogo UG2: RUBBER MAIN STEP"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11177,7 +11177,7 @@
   },
   {
    "id": "u27.27",
-   "nome": "Parafuso M6X1",
+   "nome": "Parafuso M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11202,7 +11202,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT M6X1)"
+    "nome original no catálogo UG2: BOLT M6X1"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11212,7 +11212,7 @@
   },
   {
    "id": "u27.28",
-   "nome": "Pino garfo de pino diâmetro 8",
+   "nome": "Pino de forquilha DIA 8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11237,7 +11237,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN CLEVIS DIA 8)"
+    "nome original no catálogo UG2: PIN CLEVIS DIA 8"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11247,7 +11247,7 @@
   },
   {
    "id": "u27.29",
-   "nome": "Pino contrapino",
+   "nome": "Cupilha",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11272,7 +11272,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PIN COTTER)"
+    "nome original no catálogo UG2: PIN COTTER"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11282,7 +11282,7 @@
   },
   {
    "id": "u27.30",
-   "nome": "Trava placa pedaleira (K11)",
+   "nome": "Placa de trava da pedaleira (K11)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11307,7 +11307,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LOCK PLATE FOOTREST (K11))"
+    "nome original no catálogo UG2: LOCK PLATE FOOTREST (K11)"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11317,7 +11317,7 @@
   },
   {
    "id": "u27.31",
-   "nome": "Kit MIAN degrau ferragens dir.",
+   "nome": "Kit de fixação da pedaleira principal direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11342,7 +11342,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT MIAN STEP HARDWARE RH)"
+    "nome original no catálogo UG2: KIT MIAN STEP HARDWARE RH"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11352,7 +11352,7 @@
   },
   {
    "id": "u27.32",
-   "nome": "Esfera aço",
+   "nome": "Esfera de aço",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11377,7 +11377,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BALL STEEL)"
+    "nome original no catálogo UG2: BALL STEEL"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11387,7 +11387,7 @@
   },
   {
    "id": "u27.33",
-   "nome": "Anel - O",
+   "nome": "Anel O",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 27, Pedaleira do garupa e suportes); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11412,7 +11412,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: RING - O)"
+    "nome original no catálogo UG2: RING - O"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -11447,7 +11447,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FENDER FRONT)"
+    "nome original no catálogo UG2: FENDER FRONT"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11457,7 +11457,7 @@
   },
   {
    "id": "u28.2",
-   "nome": "Aba paralama dianteiro",
+   "nome": "Aba do paralama dianteiro",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11482,7 +11482,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FLAP FENDER FRONT)"
+    "nome original no catálogo UG2: FLAP FENDER FRONT"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11492,7 +11492,7 @@
   },
   {
    "id": "u28.3",
-   "nome": "Parafuso sextavado chato cruzada M5X0.8",
+   "nome": "Parafuso cabeça panela Phillips M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11517,7 +11517,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW PAN CROSS M5X0.8)"
+    "nome original no catálogo UG2: SCREW PAN CROSS M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11552,7 +11552,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN SMALL)"
+    "nome original no catálogo UG2: WASHER PLAIN SMALL"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11562,7 +11562,7 @@
   },
   {
    "id": "u28.6",
-   "nome": "Parafuso soquete M6X1",
+   "nome": "Parafuso Allen M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11587,7 +11587,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+    "nome original no catálogo UG2: BOLT SOCKET M6X1"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11622,7 +11622,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11632,7 +11632,7 @@
   },
   {
    "id": "u28.8",
-   "nome": "Protetor garfo esq.",
+   "nome": "Protetor do garfo esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11657,7 +11657,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PROTECTOR FORK LH)"
+    "nome original no catálogo UG2: PROTECTOR FORK LH"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11667,7 +11667,7 @@
   },
   {
    "id": "u28.9",
-   "nome": "Protetor garfo dir.",
+   "nome": "Protetor do garfo direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11692,7 +11692,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PROTECTOR FORK RH)"
+    "nome original no catálogo UG2: PROTECTOR FORK RH"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11702,7 +11702,7 @@
   },
   {
    "id": "u28.10",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11727,7 +11727,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11737,7 +11737,7 @@
   },
   {
    "id": "u28.11",
-   "nome": "Paralama traseiro dianteiro",
+   "nome": "Paralama traseiro (parte dianteira)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11762,7 +11762,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FENDER REAR FRONT)"
+    "nome original no catálogo UG2: FENDER REAR FRONT"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11772,7 +11772,7 @@
   },
   {
    "id": "u28.12",
-   "nome": "Plugue",
+   "nome": "Bujão",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11797,7 +11797,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLUG)"
+    "nome original no catálogo UG2: PLUG"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11807,7 +11807,7 @@
   },
   {
    "id": "u28.13",
-   "nome": "Espuma-paralama traseiro dianteiro",
+   "nome": "Espuma do paralama traseiro (parte dianteira)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 28, Paralamas dianteiro e traseiro); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11832,7 +11832,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FOAM-REAR FENDER FRONT)"
+    "nome original no catálogo UG2: FOAM-REAR FENDER FRONT"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11867,7 +11867,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "28",
@@ -11877,7 +11877,7 @@
   },
   {
    "id": "u29.4",
-   "nome": "Parafuso flange-M8X1.25XL60XCL12.9XDC",
+   "nome": "Parafuso flangeado M8x1.25xL60xCL12.9xDC",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11902,7 +11902,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE-M8X1.25XL60XCL12.9XDC)"
+    "nome original no catálogo UG2: BOLT FLANGE-M8X1.25XL60XCL12.9XDC"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -11912,7 +11912,7 @@
   },
   {
    "id": "u29.5",
-   "nome": "Parafuso flangeado M8X1.25",
+   "nome": "Parafuso flangeado M8x1.25",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11937,7 +11937,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+    "nome original no catálogo UG2: BOLT FLANGED M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -11947,7 +11947,7 @@
   },
   {
    "id": "u29.6",
-   "nome": "Parafuso flange-M8X1.25XL70XCL12.9XDC",
+   "nome": "Parafuso flangeado M8x1.25xL70xCL12.9xDC",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -11972,7 +11972,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGE-M8X1.25XL70XCL12.9XDC)"
+    "nome original no catálogo UG2: BOLT FLANGE-M8X1.25XL70XCL12.9XDC"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -11982,7 +11982,7 @@
   },
   {
    "id": "u29.10",
-   "nome": "Cavalete lateral interruptor - K10",
+   "nome": "Interruptor do cavalete lateral K10",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12007,7 +12007,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE STAND SWITCH - K10)"
+    "nome original no catálogo UG2: SIDE STAND SWITCH - K10"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12017,7 +12017,7 @@
   },
   {
    "id": "u29.11",
-   "nome": "Porca autotravante-M10X1.25XHT.11XCL6XBRT",
+   "nome": "Porca autotravante (nylon) M10x1.25xHT.11xCL6xBRT",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12042,7 +12042,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT NYLOC-M10X1.25XHT.11XCL6XBRT)"
+    "nome original no catálogo UG2: NUT NYLOC-M10X1.25XHT.11XCL6XBRT"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12052,7 +12052,7 @@
   },
   {
    "id": "u29.13",
-   "nome": "Parafuso flangeado M5X0.8",
+   "nome": "Parafuso flangeado M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12077,7 +12077,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M5X0.8)"
+    "nome original no catálogo UG2: BOLT FLANGED M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12087,7 +12087,7 @@
   },
   {
    "id": "u29.14",
-   "nome": "Suporte ímã",
+   "nome": "Suporte do ímã",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12112,7 +12112,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: HOLDER MAGNET)"
+    "nome original no catálogo UG2: HOLDER MAGNET"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12122,7 +12122,7 @@
   },
   {
    "id": "u29.17",
-   "nome": "Suporte cavalete lateral_OKAYFERN",
+   "nome": "Suporte do cavalete lateral (OKAYFERN)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12147,7 +12147,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET STAND SIDE_OKAYFERN)"
+    "nome original no catálogo UG2: BRACKET STAND SIDE_OKAYFERN"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12157,7 +12157,7 @@
   },
   {
    "id": "u29.18",
-   "nome": "Tampa interruptor cavalete lateral",
+   "nome": "Capa do interruptor do cavalete lateral",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12182,7 +12182,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COVER SWITCH STAND SIDE)"
+    "nome original no catálogo UG2: COVER SWITCH STAND SIDE"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12192,7 +12192,7 @@
   },
   {
    "id": "u29.19",
-   "nome": "Mola cavalete central com tampa",
+   "nome": "Mola do cavalete central com capa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 29, Cavalete e pezinho); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12217,7 +12217,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SPRING MAIN STAND WITH COVER)"
+    "nome original no catálogo UG2: SPRING MAIN STAND WITH COVER"
    ],
    "catalogoUg2": {
     "prancha": "29",
@@ -12227,7 +12227,7 @@
   },
   {
    "id": "u40.2",
-   "nome": "Parafuso abaulado",
+   "nome": "Parafuso cabeça abaulada",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 40, Carenagens do radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12252,7 +12252,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS)"
+    "nome original no catálogo UG2: SCREW TRUSS"
    ],
    "catalogoUg2": {
     "prancha": "40",
@@ -12262,7 +12262,7 @@
   },
   {
    "id": "u40.11",
-   "nome": "Parafuso autoatarraxante sextavado chato cruzada",
+   "nome": "Parafuso autoatarraxante cabeça panela Phillips",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 40, Carenagens do radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12287,7 +12287,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TAPPING PAN CROSS)"
+    "nome original no catálogo UG2: SCREW TAPPING PAN CROSS"
    ],
    "catalogoUg2": {
     "prancha": "40",
@@ -12297,7 +12297,7 @@
   },
   {
    "id": "u40.13",
-   "nome": "Arruela protetor",
+   "nome": "Arruela de proteção",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 40, Carenagens do radiador); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12322,7 +12322,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER SHIELD)"
+    "nome original no catálogo UG2: WASHER SHIELD"
    ],
    "catalogoUg2": {
     "prancha": "40",
@@ -12332,7 +12332,7 @@
   },
   {
    "id": "u41.1",
-   "nome": "Tanque conjunto combustível",
+   "nome": "Tanque de combustível (conjunto)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12357,7 +12357,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK ASSEMBLY FUEL)"
+    "nome original no catálogo UG2: TANK ASSEMBLY FUEL"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12367,7 +12367,7 @@
   },
   {
    "id": "u41.3",
-   "nome": "Parafuso soquete M5X0.8",
+   "nome": "Parafuso Allen M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12392,7 +12392,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M5X0.8)"
+    "nome original no catálogo UG2: BOLT SOCKET M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12402,7 +12402,7 @@
   },
   {
    "id": "u41.5",
-   "nome": "Kit tanque amortecedor",
+   "nome": "Kit de coxins do tanque",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12427,7 +12427,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK DAMPER)"
+    "nome original no catálogo UG2: KIT TANK DAMPER"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12437,7 +12437,7 @@
   },
   {
    "id": "u41.7",
-   "nome": "Placa pressão",
+   "nome": "Placa de pressão",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12462,7 +12462,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLATE PRESSURE)"
+    "nome original no catálogo UG2: PLATE PRESSURE"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12472,7 +12472,7 @@
   },
   {
    "id": "u41.8",
-   "nome": "Parafuso soquete M6X1",
+   "nome": "Parafuso Allen M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12497,7 +12497,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET M6X1)"
+    "nome original no catálogo UG2: BOLT SOCKET M6X1"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12507,7 +12507,7 @@
   },
   {
    "id": "u41.11",
-   "nome": "Junta bomba de combustível fixação",
+   "nome": "Junta de fixação da bomba de combustível",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12532,7 +12532,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GASKET FUEL PUMP MTG)"
+    "nome original no catálogo UG2: GASKET FUEL PUMP MTG"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12542,7 +12542,7 @@
   },
   {
    "id": "u41.13",
-   "nome": "Parafuso flangeado M8X1.25",
+   "nome": "Parafuso flangeado M8x1.25",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12567,7 +12567,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+    "nome original no catálogo UG2: BOLT FLANGED M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12602,7 +12602,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12612,7 +12612,7 @@
   },
   {
    "id": "u41.18",
-   "nome": "Anel O combustível medidor",
+   "nome": "Anel O do medidor de combustível",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12637,7 +12637,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: O RING FUEL GAUGE)",
+    "nome original no catálogo UG2: O RING FUEL GAUGE",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -12648,7 +12648,7 @@
   },
   {
    "id": "u41.19",
-   "nome": "Porca sextavado flangeado",
+   "nome": "Porca sextavada flangeada",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12673,7 +12673,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+    "nome original no catálogo UG2: NUT HEX FLANGED"
    ],
    "catalogoUg2": {
     "prancha": "41",
@@ -12683,7 +12683,7 @@
   },
   {
    "id": "u42.3",
-   "nome": "Parafuso flangeado M5X0.8",
+   "nome": "Parafuso flangeado M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12708,7 +12708,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M5X0.8)"
+    "nome original no catálogo UG2: BOLT FLANGED M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12718,7 +12718,7 @@
   },
   {
    "id": "u42.4",
-   "nome": "Porca presilha M5",
+   "nome": "Porca de clipe M5",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12743,7 +12743,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT CLIP M5)"
+    "nome original no catálogo UG2: NUT CLIP M5"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12753,7 +12753,7 @@
   },
   {
    "id": "u42.7",
-   "nome": "Parafuso autoatarraxante sextavado chato cruzada",
+   "nome": "Parafuso autoatarraxante cabeça panela Phillips",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12778,7 +12778,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TAPPING PAN CROSS)"
+    "nome original no catálogo UG2: SCREW TAPPING PAN CROSS"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12788,7 +12788,7 @@
   },
   {
    "id": "u42.8",
-   "nome": "Parafuso flangeado M5X0.8",
+   "nome": "Parafuso flangeado M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12813,7 +12813,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M5X0.8)"
+    "nome original no catálogo UG2: BOLT FLANGED M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12848,7 +12848,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER)"
+    "nome original no catálogo UG2: WASHER"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12858,7 +12858,7 @@
   },
   {
    "id": "u42.14",
-   "nome": "Parafuso auto autoatarraxante 3.5X9.5",
+   "nome": "Parafuso autoatarraxante 3.5x9.5",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12883,7 +12883,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW SELF TAPPING 3.5X9.5)"
+    "nome original no catálogo UG2: SCREW SELF TAPPING 3.5X9.5"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12893,7 +12893,7 @@
   },
   {
    "id": "u42.17",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12918,7 +12918,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12928,7 +12928,7 @@
   },
   {
    "id": "u42.19",
-   "nome": "Arruela 6.2X20X1.5 preto",
+   "nome": "Arruela 6.2x20x1.5 preto",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -12953,7 +12953,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER 6.2X20X1.5 Black)"
+    "nome original no catálogo UG2: WASHER 6.2X20X1.5 Black"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12988,7 +12988,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FOAM)"
+    "nome original no catálogo UG2: FOAM"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -12998,7 +12998,7 @@
   },
   {
    "id": "u42.22",
-   "nome": "Passa-fio -2 rabeta do banco",
+   "nome": "Ilhós 2 da rabeta do banco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13023,7 +13023,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET -2 SEAT COWL)"
+    "nome original no catálogo UG2: GROMMET -2 SEAT COWL"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13033,7 +13033,7 @@
   },
   {
    "id": "u42.25",
-   "nome": "Suporte chicote retenção",
+   "nome": "Suporte de fixação do chicote",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13058,7 +13058,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET HARNESS HOLDING)"
+    "nome original no catálogo UG2: BRACKET HARNESS HOLDING"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13068,7 +13068,7 @@
   },
   {
    "id": "u42.26",
-   "nome": "Kit tampa do tanque",
+   "nome": "Kit da tampa do tanque",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13093,7 +13093,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT Tank Cover)"
+    "nome original no catálogo UG2: KIT Tank Cover"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13103,7 +13103,7 @@
   },
   {
    "id": "u42.27",
-   "nome": "Passa-fio",
+   "nome": "Ilhós",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13128,7 +13128,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET)"
+    "nome original no catálogo UG2: GROMMET"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13138,7 +13138,7 @@
   },
   {
    "id": "u42.28",
-   "nome": "Parafuso flangeado M6X1",
+   "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13163,7 +13163,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M6X1)"
+    "nome original no catálogo UG2: BOLT FLANGED M6X1"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13173,7 +13173,7 @@
   },
   {
    "id": "u42.29",
-   "nome": "Parafuso escalonado M6 X 14",
+   "nome": "Parafuso escalonado M6x14",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13198,7 +13198,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW STEPPED M6 X 14)"
+    "nome original no catálogo UG2: SCREW STEPPED M6 X 14"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13208,7 +13208,7 @@
   },
   {
    "id": "u42.30",
-   "nome": "Banco fita esq.",
+   "nome": "Fita do banco esquerda",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13233,7 +13233,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT TAPE LH)"
+    "nome original no catálogo UG2: SEAT TAPE LH"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13243,7 +13243,7 @@
   },
   {
    "id": "u42.31",
-   "nome": "Banco fita dir.",
+   "nome": "Fita do banco direita",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13268,7 +13268,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT TAPE RH)"
+    "nome original no catálogo UG2: SEAT TAPE RH"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13278,7 +13278,7 @@
   },
   {
    "id": "u42.33",
-   "nome": "Suporte conjunto tampa tanque lateral",
+   "nome": "Suporte da tampa lateral do tanque (conjunto)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13303,7 +13303,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET ASSEMBLY COVER TANK SIDE)"
+    "nome original no catálogo UG2: BRACKET ASSEMBLY COVER TANK SIDE"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13313,7 +13313,7 @@
   },
   {
    "id": "u42.34",
-   "nome": "Duplo trava fita 3M - tamanho 10X20",
+   "nome": "Fita Dual Lock 3M SIZE 10x20",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13338,7 +13338,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DUAL LOCK TAPE 3M - SIZE 10X20)",
+    "nome original no catálogo UG2: DUAL LOCK TAPE 3M - SIZE 10X20",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -13349,7 +13349,7 @@
   },
   {
    "id": "u42.35",
-   "nome": "Adicional- suporte esq. tanque superior tampa (K16)",
+   "nome": "Suporte adicional esquerdo da tampa superior do tanque (K16)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13374,7 +13374,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ADD-ON BKT LH TANK TOP COVER (K16))"
+    "nome original no catálogo UG2: ADD-ON BKT LH TANK TOP COVER (K16)"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13384,7 +13384,7 @@
   },
   {
    "id": "u42.36",
-   "nome": "Adicional- suporte dir. tanque superior tampa (K16)",
+   "nome": "Suporte adicional direito da tampa superior do tanque (K16)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 42, Tampas do tanque, laterais e do banco); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13409,7 +13409,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ADD-ON BKT RH TANK TOP COVER (K16))"
+    "nome original no catálogo UG2: ADD-ON BKT RH TANK TOP COVER (K16)"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13444,7 +13444,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "42",
@@ -13454,7 +13454,7 @@
   },
   {
    "id": "u46.1",
-   "nome": "Bolha",
+   "nome": "Para-brisa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13479,7 +13479,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WINDSHIELD)",
+    "nome original no catálogo UG2: WINDSHIELD",
     "observação do catálogo UG2: Ref IB-Cir- 97"
    ],
    "catalogoUg2": {
@@ -13490,7 +13490,7 @@
   },
   {
    "id": "u46.6",
-   "nome": "Suporte máscara",
+   "nome": "Suporte da máscara",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13515,7 +13515,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CARRIER MASK)"
+    "nome original no catálogo UG2: CARRIER MASK"
    ],
    "catalogoUg2": {
     "prancha": "46",
@@ -13525,7 +13525,7 @@
   },
   {
    "id": "u46.9",
-   "nome": "Lâmpada cabeçote",
+   "nome": "Farol",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13550,7 +13550,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LAMP HEAD)",
+    "nome original no catálogo UG2: LAMP HEAD",
     "observação do catálogo UG2: Ref IB-Cir- 97"
    ],
    "catalogoUg2": {
@@ -13561,7 +13561,7 @@
   },
   {
    "id": "u46.11",
-   "nome": "Passa-fio placa fixação",
+   "nome": "Ilhós de fixação da placa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13586,7 +13586,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET NUMBER PLATE MOUNTING)"
+    "nome original no catálogo UG2: GROMMET NUMBER PLATE MOUNTING"
    ],
    "catalogoUg2": {
     "prancha": "46",
@@ -13596,7 +13596,7 @@
   },
   {
    "id": "u46.18",
-   "nome": "Estrutura carenagem",
+   "nome": "Estrutura da carenagem",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13621,7 +13621,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STRUCTURE FAIRING)"
+    "nome original no catálogo UG2: STRUCTURE FAIRING"
    ],
    "catalogoUg2": {
     "prancha": "46",
@@ -13631,7 +13631,7 @@
   },
   {
    "id": "u46.21",
-   "nome": "Degrau parafuso",
+   "nome": "Parafuso de degrau",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13656,7 +13656,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: STEP BOLT)",
+    "nome original no catálogo UG2: STEP BOLT",
     "observação do catálogo UG2: N.I."
    ],
    "catalogoUg2": {
@@ -13667,7 +13667,7 @@
   },
   {
    "id": "u46.26",
-   "nome": "Suporte máscara lâmpada cabeçote esq.",
+   "nome": "Suporte da máscara do farol esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13692,7 +13692,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CARRIER MASK LAMP HEAD LH)",
+    "nome original no catálogo UG2: CARRIER MASK LAMP HEAD LH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -13703,7 +13703,7 @@
   },
   {
    "id": "u46.27",
-   "nome": "Suporte máscara lâmpada cabeçote dir.",
+   "nome": "Suporte da máscara do farol direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13728,7 +13728,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: CARRIER MASK LAMP HEAD RH)",
+    "nome original no catálogo UG2: CARRIER MASK LAMP HEAD RH",
     "observação do catálogo UG2: Ref IB-Cir-97"
    ],
    "catalogoUg2": {
@@ -13739,7 +13739,7 @@
   },
   {
    "id": "u48.1",
-   "nome": "Suporte. pisca traseiro JF232842 acetinado preto",
+   "nome": "Suporte do pisca traseiro JF232842 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13764,7 +13764,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRAC. INDICATOR REAR JF232842 SATIN BLAK)"
+    "nome original no catálogo UG2: BRAC. INDICATOR REAR JF232842 SATIN BLAK"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13774,7 +13774,7 @@
   },
   {
    "id": "u48.2",
-   "nome": "Parafuso flangeado M8X1.25",
+   "nome": "Parafuso flangeado M8x1.25",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13799,7 +13799,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT FLANGED M8X1.25)"
+    "nome original no catálogo UG2: BOLT FLANGED M8X1.25"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13809,7 +13809,7 @@
   },
   {
    "id": "u48.3",
-   "nome": "Cinta(comprimento 110MM)",
+   "nome": "Cinta (comprimento 110 mm)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13834,7 +13834,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND(LENGTH 110MM))"
+    "nome original no catálogo UG2: BAND(LENGTH 110MM)"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13844,7 +13844,7 @@
   },
   {
    "id": "u48.6",
-   "nome": "Refletor refletor",
+   "nome": "Refletor",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13869,7 +13869,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: REFLECTOR REFLEX)"
+    "nome original no catálogo UG2: REFLECTOR REFLEX"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13904,7 +13904,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: COLLAR)"
+    "nome original no catálogo UG2: COLLAR"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13914,7 +13914,7 @@
   },
   {
    "id": "u48.11",
-   "nome": "Parafuso abaulado M5X0.8",
+   "nome": "Parafuso cabeça abaulada M5x0.8",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13939,7 +13939,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SCREW TRUSS M5X0.8)"
+    "nome original no catálogo UG2: SCREW TRUSS M5X0.8"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13949,7 +13949,7 @@
   },
   {
    "id": "u48.12",
-   "nome": "Passa-fio",
+   "nome": "Ilhós",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -13974,7 +13974,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET)"
+    "nome original no catálogo UG2: GROMMET"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -13984,7 +13984,7 @@
   },
   {
    "id": "u48.13",
-   "nome": "Suporte placa número traseiro",
+   "nome": "Suporte da placa traseira",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14009,7 +14009,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BRACKET PLATE NUMBER REAR)"
+    "nome original no catálogo UG2: BRACKET PLATE NUMBER REAR"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14019,7 +14019,7 @@
   },
   {
    "id": "u48.14",
-   "nome": "Porca sextavado flangeado",
+   "nome": "Porca sextavada flangeada",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14044,7 +14044,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT HEX FLANGED)"
+    "nome original no catálogo UG2: NUT HEX FLANGED"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14054,7 +14054,7 @@
   },
   {
    "id": "u48.15",
-   "nome": "Placa - número :- traseiro em preto",
+   "nome": "Placa traseira (preta)",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14079,7 +14079,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: PLATE - NUMBER :- REAR IN BLACK)"
+    "nome original no catálogo UG2: PLATE - NUMBER :- REAR IN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14089,7 +14089,7 @@
   },
   {
    "id": "u48.17",
-   "nome": "Refletor refletor",
+   "nome": "Refletor",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14114,7 +14114,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: REFLECTOR REFLEX)"
+    "nome original no catálogo UG2: REFLECTOR REFLEX"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14124,7 +14124,7 @@
   },
   {
    "id": "u48.18",
-   "nome": "Espuma traseiro placa",
+   "nome": "Espuma da placa traseira",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14149,7 +14149,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: FOAM REAR NUMBER PLATE)"
+    "nome original no catálogo UG2: FOAM REAR NUMBER PLATE"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14159,7 +14159,7 @@
   },
   {
    "id": "u48.19",
-   "nome": "Lâmpada placa número",
+   "nome": "Lanterna da placa",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14184,7 +14184,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: LAMP PLATE NUMBER)"
+    "nome original no catálogo UG2: LAMP PLATE NUMBER"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14194,7 +14194,7 @@
   },
   {
    "id": "u48.20",
-   "nome": "Extensão estrutura placa nº traseiro",
+   "nome": "Extensão da estrutura da placa traseira",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 48, Suporte da placa); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14219,7 +14219,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: EXTENSION STRUCTURE PLATE NO RR)"
+    "nome original no catálogo UG2: EXTENSION STRUCTURE PLATE NO RR"
    ],
    "catalogoUg2": {
     "prancha": "48",
@@ -14229,7 +14229,7 @@
   },
   {
    "id": "u51.3",
-   "nome": "Passa-fio -1 rabeta do banco",
+   "nome": "Ilhós 1 da rabeta do banco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 51, Tampas laterais e rabeta); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14254,7 +14254,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GROMMET -1 SEAT COWL)"
+    "nome original no catálogo UG2: GROMMET -1 SEAT COWL"
    ],
    "catalogoUg2": {
     "prancha": "51",
@@ -14289,7 +14289,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TOOLKIT)"
+    "nome original no catálogo UG2: TOOLKIT"
    ],
    "catalogoUg2": {
     "prancha": "52",
@@ -14299,7 +14299,7 @@
   },
   {
    "id": "u52.2",
-   "nome": "Cinta ferramenta kit",
+   "nome": "Cinta do kit de ferramentas",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 52, Kit de ferramentas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14324,7 +14324,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BAND TOOL KIT)"
+    "nome original no catálogo UG2: BAND TOOL KIT"
    ],
    "catalogoUg2": {
     "prancha": "52",
@@ -14334,7 +14334,7 @@
   },
   {
    "id": "u53.1",
-   "nome": "Protetor perna esq.",
+   "nome": "Protetor de perna esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14359,7 +14359,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GUARD LEG LH)"
+    "nome original no catálogo UG2: GUARD LEG LH"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14369,7 +14369,7 @@
   },
   {
    "id": "u53.2",
-   "nome": "Protetor perna dir.",
+   "nome": "Protetor de perna direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14394,7 +14394,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GUARD LEG RH)"
+    "nome original no catálogo UG2: GUARD LEG RH"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14404,7 +14404,7 @@
   },
   {
    "id": "u53.3",
-   "nome": "Alça guidão conjunto esq.",
+   "nome": "Alça traseira (conjunto) esquerda",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14429,7 +14429,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRAB HANDLE ASSY LH)"
+    "nome original no catálogo UG2: GRAB HANDLE ASSY LH"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14439,7 +14439,7 @@
   },
   {
    "id": "u53.4",
-   "nome": "Alça guidão conjunto dir.",
+   "nome": "Alça traseira (conjunto) direita",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14464,7 +14464,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: GRAB HANDLE ASSY RH)"
+    "nome original no catálogo UG2: GRAB HANDLE ASSY RH"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14474,7 +14474,7 @@
   },
   {
    "id": "u53.8",
-   "nome": "Parafuso soquete-M8X1XL40XPHOSPHATISE",
+   "nome": "Parafuso Allen M8x1xL40xPHOSPHATISE",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14499,7 +14499,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BOLT SOCKET-M8X1XL40XPHOSPHATISE)"
+    "nome original no catálogo UG2: BOLT SOCKET-M8X1XL40XPHOSPHATISE"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14534,7 +14534,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: WASHER PLAIN)"
+    "nome original no catálogo UG2: WASHER PLAIN"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14544,7 +14544,7 @@
   },
   {
    "id": "u53.10",
-   "nome": "Porca - U :- M8 X 1.25",
+   "nome": "Porca U M8x1.25",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 53, Acessórios e alça traseira); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14569,7 +14569,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NUT - U :- M8 X 1.25)"
+    "nome original no catálogo UG2: NUT - U :- M8 X 1.25"
    ],
    "catalogoUg2": {
     "prancha": "53",
@@ -14579,7 +14579,7 @@
   },
   {
    "id": "u54.1",
-   "nome": "K4 2canal tampa do tanque TOPASLY pérola metálico branco",
+   "nome": "Tampa superior do tanque (conjunto) K4 2CH branco pérola metálico",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14604,7 +14604,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4 2CH TCVR TOPASLY PEARL METALLIC WHITE)",
+    "nome original no catálogo UG2: K4 2CH TCVR TOPASLY PEARL METALLIC WHITE",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -14615,7 +14615,7 @@
   },
   {
    "id": "u54.1b",
-   "nome": "K4 2canal tampa do tanque TOPASLY vinho vinho vermelho",
+   "nome": "Tampa superior do tanque (conjunto) K4 2CH vermelho vinho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14640,7 +14640,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4 2CH TCVR TOPASLY COCKTAIL WINE RED)",
+    "nome original no catálogo UG2: K4 2CH TCVR TOPASLY COCKTAIL WINE RED",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -14651,7 +14651,7 @@
   },
   {
    "id": "u54.1c",
-   "nome": "K4 2canal tampa do tanque TOPASLY estanho cinza",
+   "nome": "Tampa superior do tanque (conjunto) K4 2CH cinza estanho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14676,7 +14676,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4 2CH TCVR TOPASLY PEWTER GREY)",
+    "nome original no catálogo UG2: K4 2CH TCVR TOPASLY PEWTER GREY",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -14687,7 +14687,7 @@
   },
   {
    "id": "u54.1d",
-   "nome": "Tampa do tanque para JL171825 ébano preto",
+   "nome": "Tampa superior do tanque JL171825 preto ébano",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14712,7 +14712,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER TO JL171825 EBONY BLACK)",
+    "nome original no catálogo UG2: TANK COVER TO JL171825 EBONY BLACK",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -14723,7 +14723,7 @@
   },
   {
    "id": "u54.2",
-   "nome": "Tampa do tanque lateral esq. pérola metálico branco+adesivo",
+   "nome": "Tampa lateral do tanque esquerda branco pérola metálico com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14748,7 +14748,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE LH PEARL MET WHITE+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE LH PEARL MET WHITE+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14758,7 +14758,7 @@
   },
   {
    "id": "u54.2b",
-   "nome": "Tampa do tanque lateral esq. vinho W vermelho+adesivo",
+   "nome": "Tampa lateral do tanque esquerda vermelho vinho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14783,7 +14783,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE LH COCKTAIL W RED+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE LH COCKTAIL W RED+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14793,7 +14793,7 @@
   },
   {
    "id": "u54.2c",
-   "nome": "Tampa do tanque lateral esq. estanho cinza+adesivo",
+   "nome": "Tampa lateral do tanque esquerda cinza estanho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14818,7 +14818,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE LH PWTR GREY+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE LH PWTR GREY+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14828,7 +14828,7 @@
   },
   {
    "id": "u54.2d",
-   "nome": "Tampa do tanque lateral esq. ébano preto+adesivo",
+   "nome": "Tampa lateral do tanque esquerda preto ébano com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14853,7 +14853,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE LH EBONY BLACK+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE LH EBONY BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14863,7 +14863,7 @@
   },
   {
    "id": "u54.3",
-   "nome": "Tampa do tanque lateral dir. pérola metálico branco+adesivo",
+   "nome": "Tampa lateral do tanque direita branco pérola metálico com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14888,7 +14888,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE RH PEARL MET WHITE+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE RH PEARL MET WHITE+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14898,7 +14898,7 @@
   },
   {
    "id": "u54.3b",
-   "nome": "Tampa do tanque lateral dir. vinho W vermelho+adesivo",
+   "nome": "Tampa lateral do tanque direita vermelho vinho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14923,7 +14923,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE RH COCKTAIL W RED+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE RH COCKTAIL W RED+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14933,7 +14933,7 @@
   },
   {
    "id": "u54.3c",
-   "nome": "Tampa do tanque lateral dir. estanho cinza+adesivo",
+   "nome": "Tampa lateral do tanque direita cinza estanho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14958,7 +14958,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE RH PWTR GREY+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE RH PWTR GREY+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -14968,7 +14968,7 @@
   },
   {
    "id": "u54.3d",
-   "nome": "Tampa do tanque lateral dir. ébano preto+adesivo",
+   "nome": "Tampa lateral do tanque direita preto ébano com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -14993,7 +14993,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: TANK COVER SIDE RH EBONY BLACK+DECAL)"
+    "nome original no catálogo UG2: TANK COVER SIDE RH EBONY BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15003,7 +15003,7 @@
   },
   {
    "id": "u54.4",
-   "nome": "Lateral máscara esq. acetinado preto+adesivo",
+   "nome": "Máscara lateral esquerda preto fosco com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15028,7 +15028,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK LH SATIN BLACK+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK LH SATIN BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15038,7 +15038,7 @@
   },
   {
    "id": "u54.4b",
-   "nome": "Lateral máscara esq. vinho W vermelho+adesivo",
+   "nome": "Máscara lateral esquerda vermelho vinho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15063,7 +15063,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK LH COCKTAIL W RED+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK LH COCKTAIL W RED+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15073,7 +15073,7 @@
   },
   {
    "id": "u54.4c",
-   "nome": "Lateral máscara esq. estanho cinza+adesivo",
+   "nome": "Máscara lateral esquerda cinza estanho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15098,7 +15098,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK LH PEWTER GREY+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK LH PEWTER GREY+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15108,7 +15108,7 @@
   },
   {
    "id": "u54.5",
-   "nome": "Lateral máscara dir. vinho W vermelho+adesivo",
+   "nome": "Máscara lateral direita vermelho vinho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15133,7 +15133,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK RH COCKTAIL W RED+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK RH COCKTAIL W RED+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15143,7 +15143,7 @@
   },
   {
    "id": "u54.5b",
-   "nome": "Lateral máscara dir. acetinado preto+adesivo",
+   "nome": "Máscara lateral direita preto fosco com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15168,7 +15168,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK RH SATIN BLACK+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK RH SATIN BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15178,7 +15178,7 @@
   },
   {
    "id": "u54.5c",
-   "nome": "Lateral máscara dir. estanho cinza+adesivo",
+   "nome": "Máscara lateral direita cinza estanho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15203,7 +15203,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE MASK RH PEWTER GREY+DECAL)"
+    "nome original no catálogo UG2: SIDE MASK RH PEWTER GREY+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15213,7 +15213,7 @@
   },
   {
    "id": "u54.6",
-   "nome": "Rabeta do banco conjunto JL181005 P metálico branco+ vermelho",
+   "nome": "Rabeta do banco (conjunto) JL181005 branco pérola metálico+ RD",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15238,7 +15238,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT COWL ASSY JL181005 P MET WHITE+ RD)"
+    "nome original no catálogo UG2: SEAT COWL ASSY JL181005 P MET WHITE+ RD"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15248,7 +15248,7 @@
   },
   {
    "id": "u54.6b",
-   "nome": "Rabeta do banco conjunto JL181005 ébano preto+ B D",
+   "nome": "Rabeta do banco (conjunto) JL181005 preto ébano+ B D",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15273,7 +15273,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT COWL ASSY JL181005 EBONY BLACK+ B D)"
+    "nome original no catálogo UG2: SEAT COWL ASSY JL181005 EBONY BLACK+ B D"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15283,7 +15283,7 @@
   },
   {
    "id": "u54.6c",
-   "nome": "Rabeta do banco conjunto JL181005 vinho W vermelho+D",
+   "nome": "Rabeta do banco (conjunto) JL181005 vermelho vinho+D",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15308,7 +15308,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT COWL ASSY JL181005 COCKTAIL W RED+D)"
+    "nome original no catálogo UG2: SEAT COWL ASSY JL181005 COCKTAIL W RED+D"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15318,7 +15318,7 @@
   },
   {
    "id": "u54.6d",
-   "nome": "Rabeta do banco conjunto JL181005 estanho cinza+adesivo",
+   "nome": "Rabeta do banco (conjunto) JL181005 cinza estanho com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15343,7 +15343,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SEAT COWL ASSY JL181005 PWTR GREY+DECAL)"
+    "nome original no catálogo UG2: SEAT COWL ASSY JL181005 PWTR GREY+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15353,7 +15353,7 @@
   },
   {
    "id": "u54.7",
-   "nome": "Quilha esq. (JL181305) K4E acetinado preto",
+   "nome": "Quilha esquerda (JL181305) K4E preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15378,7 +15378,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BELLY PAN LH (JL181305) K4E SATIN BLACK)",
+    "nome original no catálogo UG2: BELLY PAN LH (JL181305) K4E SATIN BLACK",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -15389,7 +15389,7 @@
   },
   {
    "id": "u54.8",
-   "nome": "Quilha dir. (JL181306) K4E acetinado preto",
+   "nome": "Quilha direita (JL181306) K4E preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15414,7 +15414,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: BELLY PAN RH (JL181306) K4E SATIN BLACK)",
+    "nome original no catálogo UG2: BELLY PAN RH (JL181306) K4E SATIN BLACK",
     "observação do catálogo UG2: Without Decal"
    ],
    "catalogoUg2": {
@@ -15425,7 +15425,7 @@
   },
   {
    "id": "u54.9",
-   "nome": "Tampa lateral esq. acetinado preto+adesivo",
+   "nome": "Tampa lateral esquerda preto fosco com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15450,7 +15450,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE COVER LH SATIN BLACK+DECAL)"
+    "nome original no catálogo UG2: SIDE COVER LH SATIN BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15460,7 +15460,7 @@
   },
   {
    "id": "u54.10",
-   "nome": "Tampa lateral dir. acetinado preto+adesivo",
+   "nome": "Tampa lateral direita preto fosco com adesivo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15485,7 +15485,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SIDE COVER RH SATIN BLACK+DECAL)"
+    "nome original no catálogo UG2: SIDE COVER RH SATIN BLACK+DECAL"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15495,7 +15495,7 @@
   },
   {
    "id": "u54.11",
-   "nome": "K4 tampa do tanque paralama dianteiro conjunto_JF181500_adesivo",
+   "nome": "Paralama dianteiro (conjunto) K4 JF181500 DEC",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15520,7 +15520,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: K4 TC FRONT FENDER ASSLY_JF181500_DEC)"
+    "nome original no catálogo UG2: K4 TC FRONT FENDER ASSLY_JF181500_DEC"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15530,7 +15530,7 @@
   },
   {
    "id": "u54.12",
-   "nome": "B logotipo adesivo dianteiro",
+   "nome": "Adesivo do logotipo B dianteiro",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15555,7 +15555,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: B LOGO DECAL FRONT)"
+    "nome original no catálogo UG2: B LOGO DECAL FRONT"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15590,7 +15590,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL PULSAR)"
+    "nome original no catálogo UG2: DECAL PULSAR"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15600,7 +15600,7 @@
   },
   {
    "id": "u54.14",
-   "nome": "Kit tanque esq. lateral adesivo preto",
+   "nome": "Kit de adesivo lateral esquerdo do tanque preto",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15625,7 +15625,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK LH SIDE DECAL BLACK)"
+    "nome original no catálogo UG2: KIT TANK LH SIDE DECAL BLACK"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15635,7 +15635,7 @@
   },
   {
    "id": "u54.14b",
-   "nome": "Kit adesivo tanque tampa lateral esq.-vermelho",
+   "nome": "Kit de adesivo da tampa lateral esquerda do tanque vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15660,7 +15660,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DCL TANK SIDE COVER LH-RED)"
+    "nome original no catálogo UG2: KIT DCL TANK SIDE COVER LH-RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15670,7 +15670,7 @@
   },
   {
    "id": "u54.14c",
-   "nome": "Kit adesivo tanque tampa lateral esq.-azul",
+   "nome": "Kit de adesivo da tampa lateral esquerda do tanque azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15695,7 +15695,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DCL TANK SIDE COVER LH-BLUE)"
+    "nome original no catálogo UG2: KIT DCL TANK SIDE COVER LH-BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15705,7 +15705,7 @@
   },
   {
    "id": "u54.14d",
-   "nome": "Kit tanque esq. lateral adesivo branco",
+   "nome": "Kit de adesivo lateral esquerdo do tanque branco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15730,7 +15730,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK LH SIDE DECAL WHITE)"
+    "nome original no catálogo UG2: KIT TANK LH SIDE DECAL WHITE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15740,7 +15740,7 @@
   },
   {
    "id": "u54.15",
-   "nome": "Kit adesivo tanque tampa lateral dir.-azul",
+   "nome": "Kit de adesivo da tampa lateral direita do tanque azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15765,7 +15765,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DCL TANK SIDE COVER RH-BLUE)"
+    "nome original no catálogo UG2: KIT DCL TANK SIDE COVER RH-BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15775,7 +15775,7 @@
   },
   {
    "id": "u54.15b",
-   "nome": "Kit adesivo tanque tampa lateral dir.-vermelho",
+   "nome": "Kit de adesivo da tampa lateral direita do tanque vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15800,7 +15800,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DCL TANK SIDE COVER RH-RED)"
+    "nome original no catálogo UG2: KIT DCL TANK SIDE COVER RH-RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15810,7 +15810,7 @@
   },
   {
    "id": "u54.15c",
-   "nome": "Kit tanque dir. lateral adesivo branco",
+   "nome": "Kit de adesivo lateral direito do tanque branco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15835,7 +15835,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK RH SIDE DECAL WHITE)"
+    "nome original no catálogo UG2: KIT TANK RH SIDE DECAL WHITE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15845,7 +15845,7 @@
   },
   {
    "id": "u54.15d",
-   "nome": "Kit tanque dir. lateral adesivo preto",
+   "nome": "Kit de adesivo lateral direito do tanque preto",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15870,7 +15870,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK RH SIDE DECAL BLACK)"
+    "nome original no catálogo UG2: KIT TANK RH SIDE DECAL BLACK"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15880,7 +15880,7 @@
   },
   {
    "id": "u54.16",
-   "nome": "Kit adesivo carenagem",
+   "nome": "Kit de adesivo da carenagem",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15905,7 +15905,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DECAL FAIRING)"
+    "nome original no catálogo UG2: KIT DECAL FAIRING"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15915,7 +15915,7 @@
   },
   {
    "id": "u54.16b",
-   "nome": "Kit carenagem adesivo vermelho",
+   "nome": "Kit de adesivo da carenagem vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15940,7 +15940,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT FAIRING DECAL RED)"
+    "nome original no catálogo UG2: KIT FAIRING DECAL RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15950,7 +15950,7 @@
   },
   {
    "id": "u54.16c",
-   "nome": "Kit carenagem adesivo azul",
+   "nome": "Kit de adesivo da carenagem azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -15975,7 +15975,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT FAIRING DECAL BLUE)"
+    "nome original no catálogo UG2: KIT FAIRING DECAL BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -15985,7 +15985,7 @@
   },
   {
    "id": "u54.17",
-   "nome": "Kit tampa do tanque superior adesivo azul",
+   "nome": "Kit de adesivo da tampa superior do tanque azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16010,7 +16010,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK COVER TOP DCL BLUE)"
+    "nome original no catálogo UG2: KIT TANK COVER TOP DCL BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16020,7 +16020,7 @@
   },
   {
    "id": "u54.17b",
-   "nome": "Kit tampa do tanque superior adesivo vermelho",
+   "nome": "Kit de adesivo da tampa superior do tanque vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16045,7 +16045,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT TANK COVER TOP DCL RED)"
+    "nome original no catálogo UG2: KIT TANK COVER TOP DCL RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16055,7 +16055,7 @@
   },
   {
    "id": "u54.17c",
-   "nome": "Kit adesivo tanque superior",
+   "nome": "Kit de adesivo superior do tanque",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16080,7 +16080,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DECAL TANK UPPER)"
+    "nome original no catálogo UG2: KIT DECAL TANK UPPER"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16090,7 +16090,7 @@
   },
   {
    "id": "u54.18",
-   "nome": "Kit adesivo quilha",
+   "nome": "Kit de adesivo da quilha",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16115,7 +16115,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DECAL BELLY PAN)"
+    "nome original no catálogo UG2: KIT DECAL BELLY PAN"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16125,7 +16125,7 @@
   },
   {
    "id": "u54.18b",
-   "nome": "Kit quilha adesivo-azul",
+   "nome": "Kit de adesivo da quilha azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16150,7 +16150,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT BELLY PAN DCL-BLUE)"
+    "nome original no catálogo UG2: KIT BELLY PAN DCL-BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16160,7 +16160,7 @@
   },
   {
    "id": "u54.18c",
-   "nome": "Kit quilha adesivo-vermelho",
+   "nome": "Kit de adesivo da quilha vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16185,7 +16185,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT BELLY PAN DCL-RED)"
+    "nome original no catálogo UG2: KIT BELLY PAN DCL-RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16195,7 +16195,7 @@
   },
   {
    "id": "u54.18d",
-   "nome": "Kit quilha adesivo-preto",
+   "nome": "Kit de adesivo da quilha preto",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16220,7 +16220,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT BELLY PAN DCL-BLACK)"
+    "nome original no catálogo UG2: KIT BELLY PAN DCL-BLACK"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16230,7 +16230,7 @@
   },
   {
    "id": "u54.19",
-   "nome": "Kit rabeta do banco adesivo-branco",
+   "nome": "Kit de adesivo da rabeta do banco branco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16255,7 +16255,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT SEAT COWL DCL-WHITE)"
+    "nome original no catálogo UG2: KIT SEAT COWL DCL-WHITE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16265,7 +16265,7 @@
   },
   {
    "id": "u54.19b",
-   "nome": "Kit rabeta do banco adesivo-preto",
+   "nome": "Kit de adesivo da rabeta do banco preto",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16290,7 +16290,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT SEAT COWL DCL-BLACK)"
+    "nome original no catálogo UG2: KIT SEAT COWL DCL-BLACK"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16300,7 +16300,7 @@
   },
   {
    "id": "u54.19c",
-   "nome": "Kit rabeta do banco adesivo-NS200-vermelho",
+   "nome": "Kit de adesivo da rabeta do banco NS200-vermelho",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16325,7 +16325,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT SEAT COWL DCL-NS200-RED)"
+    "nome original no catálogo UG2: KIT SEAT COWL DCL-NS200-RED"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16335,7 +16335,7 @@
   },
   {
    "id": "u54.19d",
-   "nome": "Kit rabeta do banco adesivo-NS200-azul",
+   "nome": "Kit de adesivo da rabeta do banco NS200-azul",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16360,7 +16360,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT SEAT COWL DCL-NS200-BLUE)"
+    "nome original no catálogo UG2: KIT SEAT COWL DCL-NS200-BLUE"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16370,7 +16370,7 @@
   },
   {
    "id": "u54.20",
-   "nome": "Adesivo roda esq.",
+   "nome": "Adesivo da roda esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16395,7 +16395,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL LH)"
+    "nome original no catálogo UG2: DECAL WHEEL LH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16405,7 +16405,7 @@
   },
   {
    "id": "u54.20b",
-   "nome": "Adesivo roda C vinho vermelho branco esq.",
+   "nome": "Adesivo da roda vermelho vinho e branco esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16430,7 +16430,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL C WINE RED WHITE LH)"
+    "nome original no catálogo UG2: DECAL WHEEL C WINE RED WHITE LH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16440,7 +16440,7 @@
   },
   {
    "id": "u54.20c",
-   "nome": "Adesivo roda estanho cinza azul esq.",
+   "nome": "Adesivo da roda cinza estanho e azul esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16465,7 +16465,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL PEWTER GREY BLUE LH)"
+    "nome original no catálogo UG2: DECAL WHEEL PEWTER GREY BLUE LH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16475,7 +16475,7 @@
   },
   {
    "id": "u54.20d",
-   "nome": "Adesivo roda dir.",
+   "nome": "Adesivo da roda direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16500,7 +16500,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL RH)"
+    "nome original no catálogo UG2: DECAL WHEEL RH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16510,7 +16510,7 @@
   },
   {
    "id": "u54.20e",
-   "nome": "Adesivo roda C vinho vermelho branco dir.",
+   "nome": "Adesivo da roda vermelho vinho e branco direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16535,7 +16535,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL C WINE RED WHITE RH)"
+    "nome original no catálogo UG2: DECAL WHEEL C WINE RED WHITE RH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16545,7 +16545,7 @@
   },
   {
    "id": "u54.20f",
-   "nome": "Adesivo roda estanho cinza azul dir.",
+   "nome": "Adesivo da roda cinza estanho e azul direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16570,7 +16570,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL WHEEL PEWTER GREY BLUE RH)"
+    "nome original no catálogo UG2: DECAL WHEEL PEWTER GREY BLUE RH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16580,7 +16580,7 @@
   },
   {
    "id": "u54.21",
-   "nome": "Kit adesivo paralama dianteiro",
+   "nome": "Kit de adesivo do paralama dianteiro",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16605,7 +16605,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: KIT DECAL FENDER FRONT)"
+    "nome original no catálogo UG2: KIT DECAL FENDER FRONT"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16615,7 +16615,7 @@
   },
   {
    "id": "u54.22",
-   "nome": "Adesivo combustível injeção esq.",
+   "nome": "Adesivo injeção eletrônica esquerdo",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16640,7 +16640,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL FUEL INJECTION LH)"
+    "nome original no catálogo UG2: DECAL FUEL INJECTION LH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16650,7 +16650,7 @@
   },
   {
    "id": "u54.22b",
-   "nome": "Adesivo combustível injeção dir.",
+   "nome": "Adesivo injeção eletrônica direito",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 54, Peças pintadas e adesivos); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16675,7 +16675,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: DECAL FUEL INJECTION RH)"
+    "nome original no catálogo UG2: DECAL FUEL INJECTION RH"
    ],
    "catalogoUg2": {
     "prancha": "54",
@@ -16685,7 +16685,7 @@
   },
   {
    "id": "u55.3",
-   "nome": "NS 200 suporte superior. JF151067 tapete.pinhão preto",
+   "nome": "Suporte superior NS 200 JF151067 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16710,7 +16710,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: NS 200 BRKT UPP. JF151067 MAT.SPRNT BLK)"
+    "nome original no catálogo UG2: NS 200 BRKT UPP. JF151067 MAT.SPRNT BLK"
    ],
    "catalogoUg2": {
     "prancha": "55",
@@ -16720,7 +16720,7 @@
   },
   {
    "id": "u55.5",
-   "nome": "Motor estai conjunto esq. com preto cor",
+   "nome": "Suporte do motor (conjunto) esquerdo na cor preta",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16745,7 +16745,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ENG STAY ASSLY LH WITH BLACK COLOUR)"
+    "nome original no catálogo UG2: ENG STAY ASSLY LH WITH BLACK COLOUR"
    ],
    "catalogoUg2": {
     "prancha": "55",
@@ -16755,7 +16755,7 @@
   },
   {
    "id": "u55.6",
-   "nome": "Motor estai conjunto dir. com preto cor",
+   "nome": "Suporte do motor (conjunto) direito na cor preta",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16780,7 +16780,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: ENG STAY ASSLY RH WITH BLACK COLOUR)"
+    "nome original no catálogo UG2: ENG STAY ASSLY RH WITH BLACK COLOUR"
    ],
    "catalogoUg2": {
     "prancha": "55",
@@ -16790,7 +16790,7 @@
   },
   {
    "id": "u55.8",
-   "nome": "Carenagem interno esq. JL181018 acetinado preto",
+   "nome": "Defletor interno esquerdo JL181018 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16815,7 +16815,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHROUD INNER LH JL181018 SATIN BLACK)"
+    "nome original no catálogo UG2: SHROUD INNER LH JL181018 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "55",
@@ -16825,7 +16825,7 @@
   },
   {
    "id": "u55.13",
-   "nome": "Carenagem interno dir. JL181020 acetinado preto",
+   "nome": "Defletor interno direito JL181020 preto fosco",
    "sistema": "sis.quadro",
    "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
    "noGrafo": false,
@@ -16850,7 +16850,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "traduzir: revisar (nome traduzido automaticamente do catálogo UG2: SHROUD INNER RH JL181020 SATIN BLACK)"
+    "nome original no catálogo UG2: SHROUD INNER RH JL181020 SATIN BLACK"
    ],
    "catalogoUg2": {
     "prancha": "55",
