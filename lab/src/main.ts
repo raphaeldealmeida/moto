@@ -50,6 +50,7 @@ const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálog
   + '<a href="#MAN/suspensao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Suspensão e quadro: garfo, direção, balança e amortecedor</span></a>'
   + '<a href="#MAN/eletrica" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Elétrica: bateria, carga, partida e ignição</span></a>'
   + '<a href="#MAN/arrefecimento" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Arrefecimento: líquido, termostato, ventoinha e radiador</span></a>'
+  + '<a href="#MAN/motor" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Motor: válvulas, compressão, cilindro, pistão e torques</span></a>'
   + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
   + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
   + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'

@@ -1,0 +1,327 @@
+{
+ "sistema": "sis.motor",
+ "nome": "Motor: cabeçote, válvulas, comando, cilindro, pistão e virabrequim",
+ "pecas": [
+  "motor.cilindro",
+  "motor.pistao",
+  "motor.biela",
+  "motor.virabrequim",
+  "p04.2",
+  "p04.3",
+  "p04.4",
+  "p05.1",
+  "p05.8",
+  "p05.9",
+  "p06.2"
+ ],
+ "valores": [
+  {
+   "nome": "Folga das válvulas (a frio)",
+   "valor": 5e-05,
+   "faixa": [
+    5e-05,
+    8e-05
+   ],
+   "unidade": "m",
+   "texto": "admissão 0,05 mm e escape 0,08 mm, motor frio, pistão no fim da compressão (marcas da engrenagem do comando paralelas à face do cabeçote); girar uma volta e conferir de novo",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOP's, 1. Tappet Setting; Service Limits - Engine, linha 2"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Pressão de compressão",
+   "valor": 1177000,
+   "faixa": [
+    931000,
+    1274000
+   ],
+   "unidade": "Pa",
+   "texto": "padrão 11–13 kgf/cm² (10,8–12,7 bar); limite de serviço 9,5 kgf/cm² (9,3 bar). Motor aquecido (1 km), vela direita fora, acelerador todo aberto, 6 s de partida, média de 3 leituras",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOP's, 2. SOP for compression pressure checking (Dry Test)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Diâmetro do cilindro",
+   "valor": 0.0720155,
+   "faixa": [
+    0.072012,
+    0.072043
+   ],
+   "unidade": "m",
+   "texto": "72,012–72,019 mm; limite 72,043 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Cylinder inside diameter\" (limite em manuais/NS200-manual-consolidado.md §7.2)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Folga pistão–cilindro",
+   "valor": 4.55e-05,
+   "faixa": [
+    3.6e-05,
+    0.0001
+   ],
+   "unidade": "m",
+   "texto": "0,036–0,055 mm; limite 0,10 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Cylinder - piston clearance\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Mola da válvula, comprimento livre",
+   "valor": 0.0389,
+   "faixa": [
+    0.0379,
+    0.0389
+   ],
+   "unidade": "m",
+   "texto": "38,9 mm; limite 37,9 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Valve spring free length\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Corrente do comando, 20 elos",
+   "valor": 0.1294,
+   "faixa": [
+    0.1294,
+    0.12985
+   ],
+   "unidade": "m",
+   "texto": "129,4 mm; limite 129,85 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Cam chain 20 links length\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Altura da cama do comando, admissão",
+   "valor": 0.03033,
+   "faixa": [
+    0.03028,
+    0.03033
+   ],
+   "unidade": "m",
+   "texto": "30,33 mm; limite 30,28 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Cam lobe height (intake)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Altura da cama do comando, escape",
+   "valor": 0.03029,
+   "faixa": [
+    0.03024,
+    0.03029
+   ],
+   "unidade": "m",
+   "texto": "30,29 mm; limite 30,24 mm",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linha \"Cam lobe height (Exhaust)\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Vela de ignição, torque",
+   "valor": 13.7,
+   "faixa": [
+    12.7,
+    14.7
+   ],
+   "unidade": "N·m",
+   "texto": "1,3–1,5 kgf·m (13–15 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Spark Plug\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos da tampa do cabeçote, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Cylinder Head Cover Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafuso da roda dentada do comando, torque",
+   "valor": 24.5,
+   "faixa": [
+    24.5,
+    24.5
+   ],
+   "unidade": "N·m",
+   "texto": "2,5 kgf·m (25 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Cam Shaft Sprocket Bolt\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos do tensor da corrente, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Chain Tensioner Mounting Bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porca da engrenagem primária, torque",
+   "valor": 58.8,
+   "faixa": [
+    57.9,
+    59.8
+   ],
+   "unidade": "N·m",
+   "texto": "5,9–6,1 kgf·m (58–60 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Primary Gear Nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos grandes do cabeçote (M10), torque",
+   "valor": 44,
+   "faixa": [
+    43,
+    45
+   ],
+   "unidade": "N·m",
+   "texto": "4,4–4,6 kgf·m (43–45 N·m)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "§7.1, torques mais usados (Anexo C)"
+   },
+   "variante": "Pulsar NS200 FI ABS"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Folga das válvulas: verificar e ajustar",
+   "intervalo": 15000000,
+   "texto": "na 4ª e na 7ª revisões (15.000 e 30.000 km) pelo manual BR; as Training Notes da FI com garfo invertido dizem a cada 20.000 km (divergência entre documentos)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 9 (folga de válvulas, sem valor no manual BR); Training Notes, Periodic Service Chart, item 9 (a cada 20.000 km)"
+   },
+   "variante": "Dominar NS200 BR 2026 (intervalo); valor das Training Notes"
+  },
+  {
+   "operacao": "Velas: limpar e ajustar a folga (0,8–0,9 mm); trocar",
+   "intervalo": 10000000,
+   "texto": "limpar e ajustar aos 10.000 e 20.000 km; trocar aos 30.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 8"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Compressão: medir (diagnóstico)",
+   "intervalo": 0,
+   "texto": "quando houver perda de potência, fumaça ou consumo de óleo; não é item de revisão",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOP's, 2. compression pressure checking"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Conferir a folga das válvulas",
+   "passos": [
+    "Motor frio. Tirar as tampas necessárias e a tampa do cabeçote.",
+    "Girar o motor até o pistão estar no fim da compressão, com as marcas da engrenagem do comando paralelas à face do cabeçote e os dois balancins livres.",
+    "Medir com lâmina a folga de admissão (0,05 mm) e de escape (0,08 mm) e ajustar.",
+    "Dar uma volta no virabrequim e conferir de novo; se estiver errado, ajustar outra vez."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOP's, 1. Tappet Setting"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "titulo": "Medir a compressão (teste a seco)",
+   "passos": [
+    "Aquecer o motor rodando cerca de 1 km e estacionar em piso plano.",
+    "Desconectar as capas das velas e tirar a vela do lado direito.",
+    "Montar o adaptador do manômetro, abrir o acelerador todo e dar partida por 6 segundos.",
+    "Anotar a leitura; fazer 3 leituras e tirar a média. Padrão 11–13 kgf/cm²; abaixo de 9,5 kgf/cm² é limite de serviço."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Key Periodic Service SOP's, 2. SOP for compression pressure checking (Dry Test)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Barulho de batidinha metálica vindo do cabeçote, que aumenta com a rotação",
+   "causas": [
+    "folga das válvulas grande demais",
+    "corrente do comando esticada além do limite ou tensor sem curso",
+    "balancim ou cama gasta"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine (folga das válvulas, corrente de 20 elos, altura da cama); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Perda de potência, partida difícil ou fumaça azul",
+   "causas": [
+    "compressão abaixo de 9,5 kgf/cm² (anéis, cilindro ou válvula vazando)",
+    "folga pistão–cilindro acima de 0,10 mm",
+    "retentores de haste de válvula gastos (óleo entrando na câmara)"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Service Limits - Engine, linhas 1, 13 e 32; prancha 4 do catálogo (retentores, item 1); causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E014",
+   "texto": "No corte de 10.500 rpm a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua. As massas do pistão e da biela são suposição (P28): o catálogo só traz os códigos do kit do pistão (36JL0007) e da biela (JF531007), sem peso."
+  },
+  {
+   "experimento": "E004",
+   "texto": "O pistão, a biela e o virabrequim abrem a cadeia de torque até o pneu; o curso de 49 mm e o diâmetro de 72 mm vêm das mesmas fichas."
+  }
+ ]
+}

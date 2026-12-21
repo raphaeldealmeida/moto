@@ -7,11 +7,21 @@
    "sistema": "sis.motor",
    "funcao": "Recebe a pressão da combustão: força = pressão × área (40,7 cm²). Sobe e desce 49 mm.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 6, item 1 (kit bloco e pistão)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 6,
-    "item": null,
-    "quantidade": null
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -35,8 +45,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 6"
-   ]
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "motor.biela",
@@ -44,11 +55,21 @@
    "sistema": "sis.motor",
    "funcao": "Liga o pistão ao moente do virabrequim; inclinada, transforma o vai e vem em giro (E004).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JF531007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 2"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 7,
-    "item": null,
-    "quantidade": null
+    "item": "2",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -72,8 +93,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 7"
-   ]
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "motor.virabrequim",
@@ -81,11 +103,21 @@
    "sistema": "sis.motor",
    "funcao": "Gira com o torque da biela; o braço efetivo muda com o ângulo e é máximo perto de 77° depois do PMS (E004).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JU0036",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 1 (kit)"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 7,
-    "item": null,
-    "quantidade": null
+    "item": "1",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -109,8 +141,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 7"
-   ]
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "motor.cilindro",
@@ -118,11 +151,30 @@
    "sistema": "sis.motor",
    "funcao": "Guia o pistão; inclinado para a frente. 3 velas, 4 válvulas, refrigeração líquida.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 4 (cabeçote)"
+     }
+    },
+    {
+     "codigo": "JL511053",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 4 (conjunto do cabeçote; BS IV)"
+     }
+    }
+   ],
    "catalogo": {
-    "prancha": 6,
-    "item": null,
-    "quantidade": null
+    "prancha": 3,
+    "item": "4",
+    "quantidade": 1
    },
    "modelo3d": {
     "nivel": "L1",
@@ -132,6 +184,17 @@
    },
    "fotos": [
     {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    },
+    {
      "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
      "tipo": "catalogo",
      "url": null,
@@ -146,8 +209,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "ler o código e o item na prancha 6"
-   ]
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   },
   {
    "id": "motor.carcaca",
@@ -641,6 +705,2593 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p03.1",
+   "nome": "Parafuso sextavado flangeado M10 do cabeçote",
+   "sistema": "sis.motor",
+   "funcao": "Prende o cabeçote ao cilindro e à carcaça (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541068",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 1 (M10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "1",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.2",
+   "nome": "Arruela 11,2 × 20 × 2",
+   "sistema": "sis.motor",
+   "funcao": "Arruela dos parafusos M10 do cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LDA00008",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 2 (11,2 × 20 × 2)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "2",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.3",
+   "nome": "Prisioneiro M6",
+   "sistema": "sis.motor",
+   "funcao": "Prisioneiro do cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 3 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.5",
+   "nome": "Prisioneiro M8 × 1,25",
+   "sistema": "sis.motor",
+   "funcao": "Prisioneiro do cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG511046",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 5 (M8 × 1,25)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.6",
+   "nome": "Junta do cabeçote",
+   "sistema": "sis.motor",
+   "funcao": "Veda o cabeçote contra o cilindro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p03.7",
+   "nome": "Luva da vela",
+   "sistema": "sis.motor",
+   "funcao": "Tubo que leva a vela ao centro da câmara.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511219",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.8",
+   "nome": "Anel O da luva da vela (em cima)",
+   "sistema": "sis.motor",
+   "funcao": "Veda a luva da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39262921",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 8 (lado de cima)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.9",
+   "nome": "Anel O da luva da vela (embaixo)",
+   "sistema": "sis.motor",
+   "funcao": "Veda a luva da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39128321",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 9 (lado de baixo)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.10",
+   "nome": "Parafuso flangeado M6",
+   "sistema": "sis.motor",
+   "funcao": "Fixação no cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39167304",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 10 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "10",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.15",
+   "nome": "Parafuso sem cabeça (grub screw)",
+   "sistema": "sis.motor",
+   "funcao": "Tampão roscado de galeria.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39260801",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.16",
+   "nome": "Anel O",
+   "sistema": "sis.motor",
+   "funcao": "Vedação no cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39269920",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p03.17",
+   "nome": "Porca sextavada flangeada",
+   "sistema": "sis.motor",
+   "funcao": "Prende os prisioneiros do cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCG00006",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 3, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 3,
+    "item": "17",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p03-cabecote.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 3 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "bbe3952fe1c2f58dcc912f25f9af19a3553cc6b7288cf6546cbfc25e9df894eb"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.1",
+   "nome": "Retentor de haste de válvula",
+   "sistema": "sis.motor",
+   "funcao": "Veda a haste da válvula contra o óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39201719",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "1",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.2",
+   "nome": "Válvula de admissão",
+   "sistema": "sis.motor",
+   "funcao": "Abre e fecha a entrada de mistura (2 por cilindro).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "2",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p04.3",
+   "nome": "Válvula de escape",
+   "sistema": "sis.motor",
+   "funcao": "Abre e fecha a saída dos gases (2 por cilindro).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p04.4",
+   "nome": "Balancim da admissão (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Balancim duplo que a cama do comando empurra para abrir as válvulas de admissão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT511261",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p04.5",
+   "nome": "Balancim do escape (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Balancim duplo das válvulas de escape.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DT511262",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p04.6",
+   "nome": "Eixo do balancim",
+   "sistema": "sis.motor",
+   "funcao": "Eixo em que os balancins giram.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511205",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.7",
+   "nome": "Placa de trava dos balancins",
+   "sistema": "sis.motor",
+   "funcao": "Trava axial dos eixos dos balancins.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF511207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.8",
+   "nome": "Parafuso flangeado M5 (placa dos balancins)",
+   "sistema": "sis.motor",
+   "funcao": "Prende a placa de trava.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 8 (M5 × 0,8 × 6L, pré-revestido)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.9",
+   "nome": "Trava de válvula (cotter, 8 peças)",
+   "sistema": "sis.motor",
+   "funcao": "Meias-luas que prendem o prato da mola à haste da válvula.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG101029",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "9",
+    "quantidade": 8
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.10",
+   "nome": "Kit de reparo de válvula (molas e pratos)",
+   "sistema": "sis.motor",
+   "funcao": "Molas, prato e assento da mola, uma por válvula.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 10 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "10",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p04.11",
+   "nome": "Arruela ondulada",
+   "sistema": "sis.motor",
+   "funcao": "Pré-carga dos eixos dos balancins.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101295",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p04.12",
+   "nome": "Arruela lisa",
+   "sistema": "sis.motor",
+   "funcao": "Calço dos eixos dos balancins.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39244011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 4, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 4,
+    "item": "12",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p04-valvulas.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 4 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "51f87a2a2b6bdc35edbd01a0853954cd5c3e6e236383e24f432180d2310127b8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.1",
+   "nome": "Eixo de comando (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Eixo com os ressaltos que abrem as válvulas, acionado pela corrente do comando a metade da rotação do virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF511228",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 1"
+     }
+    },
+    {
+     "codigo": "DT511239",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 1 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p05.2",
+   "nome": "Rolamento de esferas 6202",
+   "sistema": "sis.motor",
+   "funcao": "Apoia o eixo de comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 2 (rolamento 6202/HN3)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.3",
+   "nome": "Rolamento de esferas 12 × 28 × 8",
+   "sistema": "sis.motor",
+   "funcao": "Apoia a outra ponta do eixo de comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AP101236",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 3 (12 × 28 × 8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.4",
+   "nome": "Anel elástico interno",
+   "sistema": "sis.motor",
+   "funcao": "Trava o rolamento no cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LEB00001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 4 (interno)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.5",
+   "nome": "Espaçador do eixo de comando",
+   "sistema": "sis.motor",
+   "funcao": "Espaçador entre a engrenagem e o rolamento.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511221",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.6",
+   "nome": "Engrenagem do comando (roda dentada)",
+   "sistema": "sis.motor",
+   "funcao": "Recebe o movimento da corrente do comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511220",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 6"
+     }
+    },
+    {
+     "codigo": "JL511231",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 6 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p05.7",
+   "nome": "Parafuso especial flangeado do comando",
+   "sistema": "sis.motor",
+   "funcao": "Prende a roda dentada no eixo de comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DU101225",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.8",
+   "nome": "Corrente do comando",
+   "sistema": "sis.motor",
+   "funcao": "Liga o virabrequim ao eixo de comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL511222",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p05.9",
+   "nome": "Tensor da corrente do comando (conjunto)",
+   "sistema": "sis.motor",
+   "funcao": "Mantém a corrente do comando esticada.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC101034",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p05.10",
+   "nome": "Anel O do parafuso do tensor",
+   "sistema": "sis.motor",
+   "funcao": "Veda o parafuso do tensor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39266921",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 10 (não ilustrado)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.11",
+   "nome": "Parafuso sextavado do tensor",
+   "sistema": "sis.motor",
+   "funcao": "Prende o tensor (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0620",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "11",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.12",
+   "nome": "Junta do tensor",
+   "sistema": "sis.motor",
+   "funcao": "Veda o tensor no cilindro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "CS101128",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.13",
+   "nome": "Parafuso flangeado especial",
+   "sistema": "sis.motor",
+   "funcao": "Fixa a guia da corrente.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG511270",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 13 (M6 × 1 × 6L, especial)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.14",
+   "nome": "Parafuso do pivô da guia da corrente",
+   "sistema": "sis.motor",
+   "funcao": "Pivô da guia móvel da corrente do comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101392",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p05.15",
+   "nome": "Kit das guias da corrente do comando",
+   "sistema": "sis.motor",
+   "funcao": "Guia fixa e guia móvel que conduzem a corrente.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 5, item 15 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 5,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p05-comando-tensor.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 5 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "13406ce846c12cab01d1827166d18aa74bad9e019347164753487c866f1af03c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p06.2",
+   "nome": "Kit de anéis do pistão",
+   "sistema": "sis.motor",
+   "funcao": "Anéis de compressão e de óleo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JU0001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 6, item 2 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 6,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p06.3",
+   "nome": "Pino guia oco 14 × 20",
+   "sistema": "sis.motor",
+   "funcao": "Centra o cilindro na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39218106",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 6, item 3 (14 × 20)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 6,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p06.4",
+   "nome": "Junta do bloco do cilindro",
+   "sistema": "sis.motor",
+   "funcao": "Veda o cilindro na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL521002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 6, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 6,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p06.5",
+   "nome": "Anel elástico do pino do pistão",
+   "sistema": "sis.motor",
+   "funcao": "Trava o pino do pistão (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39213217",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 6, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 6,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p06-cilindro-pistao.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 6 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "779223cfa03d95869f13869434fa512f4c5fe8098e80020b4a077951b798bc99"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.3",
+   "nome": "Parafuso da biela",
+   "sistema": "sis.motor",
+   "funcao": "Prende a capa da biela (2 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JF531014",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "3",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.4",
+   "nome": "Casquilho da cabeça da biela",
+   "sistema": "sis.motor",
+   "funcao": "Mancal liso da cabeça da biela (2 meias-luas).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL531021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.5",
+   "nome": "Pino paralelo",
+   "sistema": "sis.motor",
+   "funcao": "Centra as peças do virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39220307",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "5",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.6",
+   "nome": "Rolamento de esferas 28 × 68 × 18",
+   "sistema": "sis.motor",
+   "funcao": "Mancais principais do virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39193120",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 6 (28 × 68 × 18)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "6",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.7",
+   "nome": "Chaveta Woodruff (lado da embreagem)",
+   "sistema": "sis.motor",
+   "funcao": "Trava as engrenagens no eixo do virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "31101173",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 7 (não faz parte do conjunto)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "7",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.8",
+   "nome": "Roda dentada do virabrequim",
+   "sistema": "sis.motor",
+   "funcao": "Aciona a corrente do comando.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531027",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p07.9",
+   "nome": "Espaçador do virabrequim",
+   "sistema": "sis.motor",
+   "funcao": "Espaçador entre o rolamento e a roda dentada.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531031",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.10",
+   "nome": "Porca de trava da roda dentada",
+   "sistema": "sis.motor",
+   "funcao": "Prende a roda dentada do comando no virabrequim.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LCD00001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.11",
+   "nome": "Engrenagem de acionamento do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Gira o balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531041",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.12",
+   "nome": "Arruela Belleville",
+   "sistema": "sis.motor",
+   "funcao": "Mola de pressão da porca.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531039",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.13",
+   "nome": "Porca de trava da engrenagem do balanceador",
+   "sistema": "sis.motor",
+   "funcao": "Prende a engrenagem do balanceador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG531040",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p07.14",
+   "nome": "Engrenagem motora da primária",
+   "sistema": "sis.motor",
+   "funcao": "Engrenagem de saída do virabrequim (22 dentes), que aciona a embreagem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG551216",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 7, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 7,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p07-virabrequim.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 7 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "b035aaff1e351f981e7f111c1ea444fa038810f84d0b506ccc0ac29e989f957d"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A (o catálogo e os manuais não trazem as dimensões desta peça)",
+    "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }
