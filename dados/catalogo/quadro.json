@@ -5271,6 +5271,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 29, item 2 (pedaleira direita; BS IV)"
      }
+    },
+    {
+     "codigo": "52DT0501",
+     "variante": "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
+      "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Step Assly Main RH Slate Grey, atualização de 13.3.18"
+     }
     }
    ],
    "catalogo": {
@@ -5855,6 +5864,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 29, item 14 (pedaleira principal esquerda, cor metálica)"
+     }
+    },
+    {
+     "codigo": "52DT0503",
+     "variante": "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
+      "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Step Assly Main LH Slate Grey, atualização de 13.3.18"
      }
     }
    ],

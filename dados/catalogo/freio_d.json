@@ -211,6 +211,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 36 desse catálogo, item 1: Unit ABS Wet - K16A"
      }
+    },
+    {
+     "codigo": "JL131926",
+     "variante": "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
+      "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Unit ABS Wet K16A: código anterior, substituído pelo JL131929 em 29.01.19"
+     }
     }
    ],
    "catalogo": {

@@ -38,6 +38,24 @@ L = [
 ]
 
 
+# Folha de emendas (Amendment Sheet) do catálogo de dezembro de 2019 (motosqro.com): código antigo → novo, com data
+DOC2 = "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf"
+VAR2 = "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)"
+L2 = [
+    ("embreagem.cesta", "transmissao", [("DT551409", "Clutch Assy Comp, substitui o DT551400 desde jul/2017 (IB-288)")]),
+    ("embreagem.discos", "transmissao", [("36DT0084", "Kit Friction Plate, substitui JG551448 e JG551455 em 28.11.18")]),
+    ("trans.primaria_motora", "transmissao", [("36DT0055", "Kit Cl Housing & Primary Gear, substitui o 36DT0033 desde jul/2017 (IB-288)")]),
+    ("injecao.ecu", "injecao", [("JL351411", "código anterior da ECU EPM44 MTB, substituído pelo JF351404 em 15.12.17")]),
+    ("arref.ventoinha", "arrefecimento", [("JP601235", "Fan Radiator, adicionado em 22.08.19 (Ref. Cir. IB-371)")]),
+    ("oleo.interruptor", "lubrificacao", [("JL402219", "Pigtail Oil Pressure Switch, adicionado em 13.09.19")]),
+    ("p04.6", "motor", [("JL511114", "Shaft Rocker Arm, adicionado em 14.10.19")]),
+    ("p05.1", "motor", [("JL511241", "Camshaft Assembly, substitui o JF511228 em 27.11.17 (Ref. Cir. IB:303)")]),
+    ("p29.2", "quadro", [("52DT0501", "Step Assly Main RH Slate Grey, atualização de 13.3.18")]),
+    ("p29.14", "quadro", [("52DT0503", "Step Assly Main LH Slate Grey, atualização de 13.3.18")]),
+    ("abs.unidade", "freio_d", [("JL131926", "Unit ABS Wet K16A: código anterior, substituído pelo JL131929 em 29.01.19")]),
+]
+
+
 def main():
     arqs = {fn.stem: json.loads(fn.read_text()) for fn in (RAIZ / "dados" / "catalogo").glob("*.json")}
     n = 0
@@ -48,6 +66,14 @@ def main():
                 continue
             f["codigos"].append({"codigo": cod, "variante": VAR, "status": "a confirmar",
                                  "fonte": {"documento": DOC, "local": f"prancha {pr} desse catálogo, item {it}: {desc}"}})
+            n += 1
+    for fid, arq, cods in L2:
+        f = next(x for x in arqs[arq]["pecas"] if x["id"] == fid)
+        for cod, desc in cods:
+            if any(c["codigo"] == cod and c["variante"] == VAR2 for c in f["codigos"]):
+                continue
+            f["codigos"].append({"codigo": cod, "variante": VAR2, "status": "a confirmar",
+                                 "fonte": {"documento": DOC2, "local": f"Amendment Sheet (páginas 133 e 134 do catálogo): {desc}"}})
             n += 1
     for nome, a in arqs.items():
         (RAIZ / "dados" / "catalogo" / f"{nome}.json").write_text(json.dumps(a, ensure_ascii=False, indent=1) + "\n")

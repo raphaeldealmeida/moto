@@ -554,6 +554,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
       "local": "prancha 55 desse catálogo, item 7: EPM44 MTB Series For Prodn, Non Flashed (ECU)"
      }
+    },
+    {
+     "codigo": "JL351411",
+     "variante": "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
+      "local": "Amendment Sheet (páginas 133 e 134 do catálogo): código anterior da ECU EPM44 MTB, substituído pelo JF351404 em 15.12.17"
+     }
     }
    ],
    "catalogo": null,

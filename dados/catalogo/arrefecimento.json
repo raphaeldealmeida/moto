@@ -151,6 +151,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 15, item 16"
      }
+    },
+    {
+     "codigo": "JP601235",
+     "variante": "Pulsar 200 NS Euro III/IV, folha de emendas do catálogo (rev. dez/2019)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019-12-motosqro.pdf",
+      "local": "Amendment Sheet (páginas 133 e 134 do catálogo): Fan Radiator, adicionado em 22.08.19 (Ref. Cir. IB-371)"
+     }
     }
    ],
    "catalogo": {

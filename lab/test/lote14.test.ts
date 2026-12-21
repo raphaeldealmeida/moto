@@ -43,3 +43,15 @@ describe('lote 14 (códigos Euro IV do catálogo da bajaj.by)', () => {
     for (const id of ['p40a.27', 'p40a.28']) expect(catalogo.find((x) => x.id === id)!.pendencias.some((p) => p.includes('CONVENCIONAL')), id).toBe(true);
   });
 });
+
+describe('lote 14 (folha de emendas do catálogo de dezembro de 2019)', () => {
+  it('os códigos novos e substituídos entram nas fichas, como "a confirmar", com a fonte local', () => {
+    const quer: [string, string][] = [['embreagem.cesta', 'DT551409'], ['embreagem.discos', '36DT0084'], ['arref.ventoinha', 'JP601235'], ['oleo.interruptor', 'JL402219'], ['abs.unidade', 'JL131926'], ['injecao.ecu', 'JL351411']];
+    for (const [id, cod] of quer) {
+      const c = catalogo.find((x) => x.id === id)!.codigos.find((k) => k.codigo === cod);
+      expect(c, `${id} ${cod}`).toBeTruthy();
+      expect(c!.status).toBe('a confirmar');
+      expect(c!.fonte.documento).toContain('motosqro');
+    }
+  });
+});
