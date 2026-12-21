@@ -168,24 +168,6 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "JL351038",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 23, item 19 (Stator Assy Compl.)"
-     }
-    },
-    {
-     "codigo": "JL351032",
-     "variante": "Pulsar 200 NS carburada (Argentina)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 23, item 19 (Stator Assy Compl., for Argentina)"
-     }
-    },
-    {
      "codigo": "JG351005",
      "variante": "Pulsar NS200 BS6 (FI), anúncio",
      "status": "a confirmar",
@@ -193,11 +175,29 @@
       "documento": "https://www.walmart.com/ip/6135713344",
       "local": "kit de reposição (estator, regulador e junta) para a Pulsar NS200 BS6 2020–2023: \"Replacement Part Number: Stator Assy: JG351005, DT351006, DT351008\" (visto em 20/12/2026)"
      }
+    },
+    {
+     "codigo": "JL351038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 19"
+     }
+    },
+    {
+     "codigo": "JL351032",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 19 (para a Argentina)"
+     }
     }
    ],
    "catalogo": {
     "prancha": 23,
-    "item": 19,
+    "item": "19",
     "quantidade": 1
    },
    "principal": true,
@@ -241,13 +241,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 23, item 10 (Rotor Assy W/O Clutch)"
+      "local": "prancha 23, item 10"
      }
     }
    ],
    "catalogo": {
     "prancha": 23,
-    "item": 10,
+    "item": "10",
     "quantidade": 1
    },
    "principal": true,
@@ -290,7 +290,7 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 17, item 1 (Cover Magneto, 200 NS)"
+      "local": "prancha 17, item 1"
      }
     },
     {
@@ -299,13 +299,31 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 17, item 1 (Cover Magneto, semiacabada MAGD3, Ref. Cir. IB-82)"
+      "local": "prancha 17, item 1 (semiacabada; Ref. Cir. IB-82)"
+     }
+    },
+    {
+     "codigo": "JL541244",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 1 (para a Argentina)"
+     }
+    },
+    {
+     "codigo": "56JL1W3V",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 1 (conjunto da tampa)"
      }
     }
    ],
    "catalogo": {
     "prancha": 17,
-    "item": 1,
+    "item": "1",
     "quantidade": 1
    },
    "principal": true,
@@ -368,24 +386,6 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "JL402001",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 24, item 14 (Regulator Assy)"
-     }
-    },
-    {
-     "codigo": "JL402007",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 24, item 14 (Regulator Assy, BS IV)"
-     }
-    },
-    {
      "codigo": "DT402004",
      "variante": "Pulsar NS200 e RS200 (FI), anúncio",
      "status": "a confirmar",
@@ -393,11 +393,38 @@
       "documento": "https://amotopart.com/products/bajaj-pulsar-ns-200-pulsar-rs-200-regulator-rectifier-jl402003-dt402004",
       "local": "anúncio \"Bajaj Pulsar NS 200 Pulsar RS 200 Regulator Rectifier JL402003 DT402004\": a DT402004 substitui a JL402003 e a DT402009 (visto em 20/12/2026)"
      }
+    },
+    {
+     "codigo": "JL402001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 14"
+     }
+    },
+    {
+     "codigo": "JL402007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 14 (BS IV)"
+     }
+    },
+    {
+     "codigo": "JL402002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 14 (para a Argentina)"
+     }
     }
    ],
    "catalogo": {
     "prancha": 24,
-    "item": 14,
+    "item": "14",
     "quantidade": 1
    },
    "principal": true,
@@ -441,7 +468,7 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56A, item 15 (12V 8Ah VRLA Battery W/o acid Bottle)"
+      "local": "prancha 56A, item 15 (12 V 8 Ah VRLA, sem frasco de ácido)"
      }
     }
    ],
@@ -491,22 +518,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56, item 11 (Battery Case)"
-     }
-    },
-    {
-     "codigo": "JL401801",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56A, item 13 (Battery Band)"
+      "local": "prancha 56, item 11"
      }
     }
    ],
    "catalogo": {
     "prancha": 56,
-    "item": 11,
+    "item": "11",
     "quantidade": 1
    },
    "principal": false,
@@ -559,16 +577,7 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56A, item 16 (Starter Relay- With Grommet)"
-     }
-    },
-    {
-     "codigo": "JL402208",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56A, item 17 (Fuse - 20A, Blade Type, N.I.): na carburada o fusível principal é de 20 A; no diagrama de carga da FI é de 30 A, no relé"
+      "local": "prancha 56A, item 16 (com passa-fio)"
      }
     }
    ],
@@ -637,13 +646,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56, item 5 (Cable Assy Relay To Motor, N.I.)"
+      "local": "prancha 56, item 5 (não ilustrado)"
      }
     }
    ],
    "catalogo": {
     "prancha": 56,
-    "item": 5,
+    "item": "5",
     "quantidade": 1
    },
    "principal": false,
@@ -653,7 +662,19 @@
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
     "nota": "Não ilustrado no catálogo; caminho desenhado do relé ao borne do motor de partida. Forma L1 (tubo), nada medido"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -673,13 +694,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56, item 6 (Cable Earth, N.I.)"
+      "local": "prancha 56, item 6 (não ilustrado)"
      }
     }
    ],
    "catalogo": {
     "prancha": 56,
-    "item": 6,
+    "item": "6",
     "quantidade": 1
    },
    "principal": false,
@@ -689,7 +710,19 @@
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
     "nota": "Não ilustrado no catálogo; caminho desenhado do borne − à carcaça, perto do motor de partida. Forma L1 (tubo), nada medido"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -709,13 +742,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 23, item 1 (Starter Motor Assy)"
+      "local": "prancha 23, item 1"
      }
     }
    ],
    "catalogo": {
     "prancha": 23,
-    "item": 1,
+    "item": "1",
     "quantidade": 1
    },
    "principal": true,
@@ -758,7 +791,25 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56, item 1 (Harness Wiring)"
+      "local": "prancha 56, item 1"
+     }
+    },
+    {
+     "codigo": "JL402229",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 1 (Ref. Cir. IB-194)"
+     }
+    },
+    {
+     "codigo": "JL402210",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 1 (para a Argentina)"
      }
     },
     {
@@ -767,13 +818,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 56, item 1 (Wiring Harness AHO, Model BS IV)"
+      "local": "prancha 56, item 1 (chicote AHO; modelo BS IV)"
      }
     }
    ],
    "catalogo": {
     "prancha": 56,
-    "item": 1,
+    "item": "1",
     "quantidade": 1
    },
    "principal": true,
@@ -799,7 +850,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "o chicote da FI ABS é outro (o catálogo local é da carburada)"
+    "o chicote da FI ABS é outro (o catálogo local é da carburada)",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -847,6 +899,2820 @@
     "código do farol da Dominar NS200 BR",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
    ]
+  },
+  {
+   "id": "p17.2",
+   "nome": "Tampa do visor do ponto morto superior (TDC)",
+   "sistema": "sis.eletrica",
+   "funcao": "Tampa do furo por onde se vê a marca do PMS no rotor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541245",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.3",
+   "nome": "Anel O da tampa do visor",
+   "sistema": "sis.eletrica",
+   "funcao": "Veda a tampa do visor do PMS.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "30101195",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.4",
+   "nome": "Pino guia oco",
+   "sistema": "sis.eletrica",
+   "funcao": "Centra a tampa do magneto na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39099906",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.5",
+   "nome": "Junta da tampa do magneto",
+   "sistema": "sis.eletrica",
+   "funcao": "Veda a tampa do magneto contra a carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541208",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.6",
+   "nome": "Parafuso flangeado M6 × 30 (tampa)",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende a tampa do magneto (9 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0630",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "6",
+    "quantidade": 9
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.7",
+   "nome": "Tampa lateral esquerda traseira (Cover LH RR)",
+   "sistema": "sis.eletrica",
+   "funcao": "Cobertura do lado esquerdo atrás da tampa do magneto, na região do pinhão.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541203",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.8",
+   "nome": "Parafuso sextavado flangeado M6 × 45",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende a cobertura lateral esquerda (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0645",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 8"
+     }
+    },
+    {
+     "codigo": "KAEQ0645",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 8 (BS IV, flange pequeno)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "8",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.9",
+   "nome": "Etiqueta do padrão de marchas (6 marchas)",
+   "sistema": "sis.eletrica",
+   "funcao": "Adesivo do esquema de câmbio.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL233015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p17.10",
+   "nome": "Emblema Bajaj da tampa",
+   "sistema": "sis.eletrica",
+   "funcao": "Adesivo com o logo da Bajaj na tampa do magneto.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL541223",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 17, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 17,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p17-tampa-magneto.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 17 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "8c374c5fa73464b1e57ed806553a6ab6c82be0bbd41123ce9f00815bb16ceba8"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.2",
+   "nome": "Anel O do motor de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Veda o motor de partida na carcaça.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JA351627",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.3",
+   "nome": "Parafuso M6 do motor de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o motor de partida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADQ0625",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 3 (M6)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.4",
+   "nome": "Engrenagem de partida, contra-eixo 2 (conjunto)",
+   "sistema": "sis.eletrica",
+   "funcao": "Segunda engrenagem da redução entre o motor de partida e o rotor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG621413",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.5",
+   "nome": "Engrenagem de partida, contra-eixo 1",
+   "sistema": "sis.eletrica",
+   "funcao": "Primeira engrenagem da redução da partida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG621412",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.6",
+   "nome": "Conjunto da engrenagem da embreagem de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Engrenagem movida pela partida, acoplada ao rotor pela roda livre.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG621417",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.7",
+   "nome": "Retentor da engrenagem de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Trava axial da engrenagem de partida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG541043",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.8",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o retentor da engrenagem de partida.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39167204",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.9",
+   "nome": "Corpo completo da embreagem de partida",
+   "sistema": "sis.eletrica",
+   "funcao": "Roda livre (sprag) que engata a partida no rotor e solta quando o motor pega.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG351019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: roda livre da partida, sem cota publicada (Ø e largura); só o rotor tem L1",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p23.11",
+   "nome": "Arruela de pressão dentada",
+   "sistema": "sis.eletrica",
+   "funcao": "Trava os parafusos da embreagem de partida no rotor (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39084914",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "11",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.12",
+   "nome": "Parafuso pré-revestido",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o corpo da embreagem de partida ao rotor (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101389",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "12",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.13",
+   "nome": "Arruela lisa",
+   "sistema": "sis.eletrica",
+   "funcao": "Calço do rotor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39216511",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.14",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação no conjunto do estator.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101396",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.15",
+   "nome": "Parafuso flangeado M5 × 13",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o conjunto do estator.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 15 (M5 × 13)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.16",
+   "nome": "Placa de trava do chicote do estator",
+   "sistema": "sis.eletrica",
+   "funcao": "Segura os fios do estator.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH101199",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.17",
+   "nome": "Parafuso Allen do estator",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o estator na tampa (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK101284",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "17",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p23.18",
+   "nome": "Parafuso flangeado M5 × 13 (sensor)",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o sensor de pulso e a placa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LAE00010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 23, item 18 (M5 × 13)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 23,
+    "item": "18",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p23-partida-estator.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 23 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "74b23fb19ab97bd8930324bf980c2cb4f4697fb9b9e9d937f0f6c3b7400456c3"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.1",
+   "nome": "Vela RG6HC",
+   "sistema": "sis.eletrica",
+   "funcao": "Vela de ignição (2 do conjunto de 3 do tipo Triple Spark).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK111028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 1 (RG6HC)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "1",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: vela de ignição, peça comercial padrão (RG6HC): modelar com a rosca e o hexágono da especificação, sem cota no catálogo",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p24.2",
+   "nome": "Vela de ignição (central)",
+   "sistema": "sis.eletrica",
+   "funcao": "Vela de ignição do cilindro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG351209",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 2"
+     }
+    },
+    {
+     "codigo": "JL351218",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 2 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: idem a vela principal",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p24.3",
+   "nome": "CDI DC com conector selado",
+   "sistema": "sis.eletrica",
+   "funcao": "Módulo de ignição por descarga capacitiva (corrente contínua): comanda a bobina de ignição.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351200",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 3 (CDI DC com conector selado)"
+     }
+    },
+    {
+     "codigo": "JL361246",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 3 (CDI sem TPS; BS IV Nepal/Bangladesh)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: o CDI é uma caixa lacrada sem cota publicada",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p24.4",
+   "nome": "Passa-fio do cabo de alta tensão",
+   "sistema": "sis.eletrica",
+   "funcao": "Guia de borracha do cabo de vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DD111012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "4",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.5",
+   "nome": "Capa da vela",
+   "sistema": "sis.eletrica",
+   "funcao": "Capa de borracha com o conector da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JD351207",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.6",
+   "nome": "Capa da vela",
+   "sistema": "sis.eletrica",
+   "funcao": "Segunda capa de vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AN111015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.7",
+   "nome": "Bobina de ignição com cabo (esquerda)",
+   "sistema": "sis.eletrica",
+   "funcao": "Bobina de saída dupla que alimenta as velas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 7 (saída dupla)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: bobina de ignição sem cota publicada",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p24.8",
+   "nome": "Bobina de ignição com cabo (direita)",
+   "sistema": "sis.eletrica",
+   "funcao": "Bobina que alimenta a vela do outro lado.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351202",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: bobina de ignição sem cota publicada",
+    "loja: não buscada no lote 3 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p24.9",
+   "nome": "Coxim da vela",
+   "sistema": "sis.eletrica",
+   "funcao": "Borracha de vedação da vela no cabeçote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH111013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "9",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.10",
+   "nome": "Coxim da luva da vela",
+   "sistema": "sis.eletrica",
+   "funcao": "Borracha da luva da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH111016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.11",
+   "nome": "Coxim da capa da vela",
+   "sistema": "sis.eletrica",
+   "funcao": "Borracha da capa da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DD111011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.12",
+   "nome": "Capa da vela (metálica)",
+   "sistema": "sis.eletrica",
+   "funcao": "Capa externa da vela.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK111011",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.13",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o regulador e as bobinas (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194404",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 13"
+     }
+    },
+    {
+     "codigo": "KADF0610",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada) · BS IV",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 13 (BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "13",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.15",
+   "nome": "Suporte solto do CDI",
+   "sistema": "sis.eletrica",
+   "funcao": "Suporte do CDI no quadro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL113836",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p24.16",
+   "nome": "Kit da bobina de alta tensão",
+   "sistema": "sis.eletrica",
+   "funcao": "Kit de bobina de alta tensão (modelo BS IV).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL351219",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 24, item 16 (modelo BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 24,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p24-ignicao-cdi-bobina.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 24 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c79f21af0bc3fbc0807e0aaa007e425d6b9b7924677bab757ce5f487c24e841c"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.2",
+   "nome": "Relé do bloqueio da partida (inter-lock)",
+   "sistema": "sis.eletrica",
+   "funcao": "Só deixa a partida funcionar com a embreagem puxada ou em neutro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL403000",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.3",
+   "nome": "Abraçadeira de plástico (grande)",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o chicote (5 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "30191048",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "3",
+    "quantidade": 5
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.4",
+   "nome": "Abraçadeira de plástico (pequena)",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende o chicote (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "30201064",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "4",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.7",
+   "nome": "Unidade de controle do farol",
+   "sistema": "sis.eletrica",
+   "funcao": "Controla o farol ligado quando o motor roda (AHO).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JZ401013",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 7 (modelo Ve)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.8",
+   "nome": "Buzina",
+   "sistema": "sis.eletrica",
+   "funcao": "Buzina elétrica.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG401601",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.9",
+   "nome": "Arruela lisa da buzina",
+   "sistema": "sis.eletrica",
+   "funcao": "Calço da fixação da buzina.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39150711",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.10",
+   "nome": "Parafuso sextavado flangeado M8",
+   "sistema": "sis.eletrica",
+   "funcao": "Prende a buzina.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39220504",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 10 (M8)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.12",
+   "nome": "Espuma do fundo da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Espuma que apoia a bateria no fundo da caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401803",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 12 (6 e 8 Ah)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "12",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.13",
+   "nome": "Cinta da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Segura a bateria na caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401801",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "13 (prancha 56A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.14",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.eletrica",
+   "funcao": "Fixação da caixa da bateria (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39194404",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "14 (prancha 56A)",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.15a",
+   "nome": "Frasco de ácido da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Ácido que se coloca na bateria nova.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JU401802",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 15a"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "15a (prancha 56A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.17",
+   "nome": "Fusível 20 A (lâmina)",
+   "sistema": "sis.eletrica",
+   "funcao": "Protege o circuito principal (não ilustrado).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL402208",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 17 (20 A, lâmina)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "17 (prancha 56A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.18",
+   "nome": "Fusível 15 A (lâmina)",
+   "sistema": "sis.eletrica",
+   "funcao": "Protege um circuito (não ilustrado).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AP201025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 18 (15 A, lâmina)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "18 (prancha 56A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.18a",
+   "nome": "Fusível 10 A (lâmina)",
+   "sistema": "sis.eletrica",
+   "funcao": "Protege um circuito (versão BS IV).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AK201012",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 18A (10 A, lâmina; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "18A (prancha 56A)",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.19",
+   "nome": "Pisca (flasher) eletrônico DC",
+   "sistema": "sis.eletrica",
+   "funcao": "Faz as setas piscarem.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS201025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "19 (prancha 56A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.20",
+   "nome": "Luva da caixa da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Luva de borracha da caixa (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL181264",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "20 (prancha 56A)",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.21",
+   "nome": "Tampa da caixa da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Fecha a caixa da bateria.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401805",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "21 (prancha 56A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.22",
+   "nome": "Cabo do interruptor do freio dianteiro",
+   "sistema": "sis.eletrica",
+   "funcao": "Leva o sinal do freio dianteiro ao chicote.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DJ201052",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 22 (não ilustrado; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "22 (prancha 56A)",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56a.23",
+   "nome": "Espuma lateral da bateria",
+   "sistema": "sis.eletrica",
+   "funcao": "Espuma que aperta a bateria pelos lados (3 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL401804",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56A, item 23"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "23 (prancha 56A)",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56a-bateria-fusiveis.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56A (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dc8db06d5ad352804919d2f65f09febe4afb6b80c54399620d732b1fac1a0c38"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p56.12b",
+   "nome": "Espuma do fundo da bateria (6 peças)",
+   "sistema": "sis.eletrica",
+   "funcao": "Espuma do fundo da bateria, 6 unidades (o catálogo não numera a linha).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JG401808",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 56, item 12b (linha sem número, abaixo do item 12)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 56,
+    "item": "12b",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p56-equipamentos-eletricos.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 56 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "dcf8b42c5f43eb3e8eaa4a2e3cd434ce530eab98312563dcc306bc6f591deccd"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }
