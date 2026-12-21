@@ -2,6 +2,7 @@
 
 Regras gerais em `AGENTS.md`. Para executar: "faça a P10.1" (ou `/pendencia P10.1` no Claude Code).
 Os mesmos códigos aparecem no `docs/plano-v8.md` (seção Pendências). Texto completo de cada item: lá. Aqui ficam o escopo executável e o critério de pronto.
+**Por onde continuar:** a ordem sugerida de execução está em `docs/plano-v8.md`, seção Pendências, "Próximas tarefas" (a próxima é a P05, que é decisão do dono).
 
 Tipos: **dado** (achar valor com fonte), **3D** (peças L1/A com explosão), **página** (UI), **modelo** (física), **decisão** (do dono).
 Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
