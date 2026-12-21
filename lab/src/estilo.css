@@ -252,3 +252,5 @@ nav#experimentos { max-height: 40vh; overflow-y: auto; }
 table.catalogo th button.ordenar { all: unset; cursor: pointer; font-weight: inherit; color: inherit; white-space: nowrap; }
 table.catalogo th button.ordenar:hover, table.catalogo th button.ordenar:focus-visible { text-decoration: underline; }
 table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descending"] { color: var(--diant); }
+
+.selo-nivel.n-det { background: transparent; color: var(--ok); border-color: var(--ok); }

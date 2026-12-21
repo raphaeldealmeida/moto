@@ -8,9 +8,12 @@ const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const nomeSistema = (id: string) => grafo.sistemas.find((s) => s.id === id)?.nome ?? id;
 
-const selo = (f: Ficha) => f.modelo3d.nivel
+const seloDetalhado = (f: Ficha) => f.modelo3d.detalhado
+  ? ' <span class="selo-nivel n-det" title="tem modelo 3D detalhado, feito das fotos (além do paramétrico)">detalhado</span>' : '';
+const seloNivel = (f: Ficha) => f.modelo3d.nivel
   ? `<span class="selo-nivel n-${f.modelo3d.nivel}" title="${esc(NIVEIS[f.modelo3d.nivel])}">${f.modelo3d.nivel}</span>`
   : '<span class="selo-nivel n-sem" title="sem modelo 3D ainda">sem 3D</span>';
+const selo = (f: Ficha) => seloNivel(f) + seloDetalhado(f);
 
 function codigos(f: Ficha) {
   return [...new Set(f.codigos.map((c) => c.codigo))].map((c) => {

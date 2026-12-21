@@ -10,9 +10,12 @@ import { chaveDaFicha, itemLimpo } from '../pranchas';
 const BASE = import.meta.env.BASE_URL;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const nomeSistema = (id: string) => grafo.sistemas.find((s) => s.id === id)?.nome ?? id;
-const selo = (f: Ficha) => f.modelo3d.nivel
+const seloDetalhado = (f: Ficha) => f.modelo3d.detalhado
+  ? ' <span class="selo-nivel n-det" title="tem modelo 3D detalhado, feito das fotos (além do paramétrico)">detalhado</span>' : '';
+const seloNivel = (f: Ficha) => f.modelo3d.nivel
   ? `<span class="selo-nivel n-${f.modelo3d.nivel}" title="${esc(NIVEIS[f.modelo3d.nivel])}">${f.modelo3d.nivel}</span>`
   : '<span class="selo-nivel n-sem" title="sem modelo 3D ainda">sem 3D</span>';
+const selo = (f: Ficha) => seloNivel(f) + seloDetalhado(f);
 const codigos = (f: Ficha) => [...new Set(f.codigos.map((c) => c.codigo))].map((c) => {
   const ok = f.codigos.some((x) => x.codigo === c && x.status === 'confirmado');
   return `<code class="${ok ? 'cod-ok' : 'cod-conferir'}" title="${ok ? 'confirmado' : 'a confirmar'}">${c}</code>`;
@@ -39,7 +42,7 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
     { chave: 'nome', rotulo: 'Peça', valor: (f) => f.nome },
     { chave: 'codigo', rotulo: 'Código', valor: (f) => f.codigos[0]?.codigo ?? '' },
     { chave: 'sistema', rotulo: 'Sistema', valor: (f) => nomeSistema(f.sistema) },
-    { chave: 'nivel', rotulo: '3D', valor: (f) => f.modelo3d.nivel ?? '' },
+    { chave: 'nivel', rotulo: '3D', valor: (f) => (f.modelo3d.nivel ?? '') && `${f.modelo3d.detalhado ? 0 : 1}${f.modelo3d.nivel}` },
     { chave: 'fotos', rotulo: 'Fotos', valor: (f) => f.fotos.length },
     { chave: 'lojas', rotulo: 'Lojas', valor: (f) => f.compra.length },
   ];
