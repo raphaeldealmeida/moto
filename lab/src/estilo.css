@@ -254,3 +254,45 @@ table.catalogo th button.ordenar:hover, table.catalogo th button.ordenar:focus-v
 table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descending"] { color: var(--diant); }
 
 .ic-det { display: inline-flex; vertical-align: middle; color: var(--ok); margin-left: 4px; }
+
+/* Ficha da peça: destaque (3D + identidade) e cartões em grade */
+.cartao { background: var(--papel); border: 1px solid var(--linha); border-radius: 12px; padding: 12px 14px; }
+.cartao h3 { margin: 0 0 8px; font-size: 0.8rem; font-weight: 600; color: var(--suave); }
+.ficha-hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; margin: 10px 0 12px; }
+.ficha-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.ficha-grade .larga { grid-column: 1 / -1; }
+.ficha-visual { padding: 8px; }
+.ficha-visual .palco3d.palco-peca { max-width: none; height: 360px; border-radius: 8px; }
+.ficha-visual .controles-peca { padding: 2px 6px; }
+.ficha-sem3d { min-height: 260px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--suave); }
+.ficha-id { display: flex; flex-direction: column; }
+.ficha-id h2 { margin: 8px 0 0; font-size: 1.35rem; line-height: 1.2; }
+.ficha-id .funcao { margin: 6px 0 0; color: var(--suave); }
+.ficha-id .selos { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.chaves { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 12px 0; }
+.chaves div { background: var(--fundo); border-radius: 8px; padding: 6px 8px; }
+.chaves b { display: block; font-size: 1.05rem; font-weight: 600; }
+.chaves small { color: var(--suave); font-size: 0.72rem; }
+.cod-principal { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
+.cod-principal code { font-size: 1.05rem; }
+.cod-principal small { flex-basis: 100%; color: var(--suave); }
+.acoes { display: flex; gap: 8px; margin-top: 12px; }
+.botao { flex: 1; text-align: center; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; text-decoration: none; color: var(--tinta); background: var(--fundo); font-size: 0.9rem; }
+.botao:hover { border-color: var(--diant); }
+.pilula { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; padding: 1px 8px; border-radius: 99px; border: 1px solid transparent; white-space: nowrap; }
+.pilula.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.pilula.conferir { color: var(--tras); background: color-mix(in srgb, var(--tras) 16%, transparent); }
+.pilula.loja { color: var(--diant); background: color-mix(in srgb, var(--diant) 14%, transparent); }
+.cartao .linha { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; padding: 6px 0; border-top: 1px solid var(--linha); font-size: 0.88rem; }
+.cartao .linha:first-of-type { border-top: 0; }
+.cartao .linha .dir { white-space: nowrap; }
+.cartao small.fonte { display: block; color: var(--suave); font-size: 0.72rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.82rem; padding: 3px 10px; border: 1px solid var(--linha); border-radius: 99px; text-decoration: none; }
+.chip:hover { border-color: var(--diant); }
+.sistema { margin: 0 0 8px; color: var(--suave); }
+.fotos-faixa { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+.fotos-faixa img { height: 110px; }
+.cartao details { margin-top: 6px; }
+.cartao summary { cursor: pointer; font-size: 0.85rem; color: var(--diant); }
+@media (max-width: 760px) { .ficha-hero, .ficha-grade { grid-template-columns: 1fr; } .ficha-visual .palco3d.palco-peca { height: 300px; } }

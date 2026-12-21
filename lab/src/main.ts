@@ -109,8 +109,13 @@ function rota() {
   return { id: (cab || 'E001').toUpperCase(), arg: resto.join('/') || undefined };
 }
 
+let eraFicha = false;
 function abrir() {
   const { id, arg } = rota();
+  // Ao entrar na ficha de uma peça o menu começa recolhido (sem reabrir a cada troca de ficha para ficha).
+  const ehFicha = id === 'CAT' && !!arg && arg !== 'lista' && !arg.startsWith('prancha-');
+  if (ehFicha && !eraFicha) menuAberto = false;
+  eraFicha = ehFicha;
   const montar = MONTAR[id] ?? MONTAR.E001;
   const naPecas = PECAS.has(id);
   nav.innerHTML = naPecas ? LINKS_PECAS : LINKS_EXPERIMENTOS;

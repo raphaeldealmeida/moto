@@ -5,6 +5,7 @@ import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 import { manutencoes } from '../manutencao';
 import { geometriaDe } from '../pecas/todas';
+import { medidas } from '../pecas/medidas';
 import { chaveDaFicha, itemLimpo } from '../pranchas';
 
 const BASE = import.meta.env.BASE_URL;
@@ -86,42 +87,89 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
   desenhar();
 }
 
+const CUBO = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z M2 4.8 8 8.1l6-3.3 M8 8.1v6.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const dataBr = (d: string) => d.split('-').reverse().join('/');
+
+/** Números-chave do 3D (envelope e formas repetidas), tirados das cotas da geometria; vazio se a peça não tem 3D. */
+function numerosChave(id: string): { valor: string; rotulo: string }[] {
+  const geo = geometriaDe(id);
+  if (!geo) return [];
+  const grupos = medidas(geo.g);
+  const env = grupos[0]?.cotas.filter((c) => /^(Ø total|altura total)/.test(c.rotulo)) ?? [];
+  const r = env.map((c) => { const m = c.rotulo.match(/^(.*?)\s*(\d[\d.,]*\s*mm)$/); return m ? { valor: m[2], rotulo: m[1].trim() } : { valor: c.rotulo, rotulo: '' }; });
+  const rep = Math.max(...grupos.map((g) => g.n), 1);
+  if (rep > 1) r.push({ valor: `${rep}`, rotulo: 'formas iguais' });
+  return r.slice(0, 3);
+}
+
 function montarFicha(alvo: HTMLElement, id: string) {
   const f = ficha(id);
   if (!f) { alvo.append(h('h2', {}, 'Peça não encontrada'), h('p', {}, `Não há ficha "${esc(id)}". <a href="#CAT">Voltar ao catálogo</a>.`)); return; }
-    alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Catálogo de peças</a>'));
-  alvo.append(h('h2', {}, `${esc(f.nome)} ${selo(f)}`));
-  alvo.append(h('p', {}, esc(f.funcao)));
-  const sec = (titulo: string, html: string) => { const s = h('section', { class: 'ficha-secao' }); s.innerHTML = `<h3>${titulo}</h3>${html}`; alvo.append(s); };
-
-  sec('Códigos', f.codigos.length ? `<ul>${f.codigos.map((c) => `<li><code>${c.codigo}</code> · ${esc(c.variante)} · <strong>${c.status}</strong><br><small>${esc(c.fonte.local)} — ${/^https?:/.test(c.fonte.documento) ? `<a href="${esc(c.fonte.documento)}" target="_blank" rel="noopener">fonte</a>` : esc(c.fonte.documento)}</small></li>`).join('')}</ul>` : '<p class="peq">Sem código ainda.</p>');
-
-  const onde: string[] = [`Sistema: ${esc(nomeSistema(f.sistema))}`];
-  const chavePr = chaveDaFicha(f);
-  if (chavePr) onde.push(`<a href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha ${chavePr}, com a figura</a>`);
-  if (f.catalogo?.prancha) onde.push(`Catálogo de peças da Bajaj, prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? `, ${f.catalogo.quantidade} unid.` : ''}`);
+  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Catálogo de peças</a>'));
   const geo = geometriaDe(f.id);
-  if (geo) onde.push(`<a href="#MOTO/${f.id}">Ver no lugar, na moto inteira, com a peça destacada</a>`);
-  if (geo?.pagina) onde.push(`<a href="#${geo.pagina}">Ver na página do sistema, com os procedimentos de desmontagem</a>`);
-  if (!geo) onde.push('<a href="#MOTO">Ver a moto inteira</a> <small>(esta peça ainda não tem 3D)</small>');
-  sec('Onde fica', `<p>${onde.join(' · ')}</p>`);
+  const chavePr = chaveDaFicha(f);
+  const cartao = (titulo: string, html: string, extra = '') => { const c = h('section', { class: `cartao ${extra}`.trim() }); c.innerHTML = `<h3>${titulo}</h3>${html}`; return c; };
 
-  sec('Modelo 3D', `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : `Ainda sem modelo 3D.${(() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? ` Motivo: ${esc(p.slice(3).trim())}.` : ''; })()}`}${f.modelo3d.nivel && f.modelo3d.nota ? `<br><small>${esc(f.modelo3d.nota)}</small>` : ''}${COTAS_LOTE01[f.id] ? `<br><small>Cotas: ${esc(COTAS_LOTE01[f.id])}.</small>` : ''}</p>`);
+  // Destaque: o 3D à esquerda; à direita, quem é a peça, os números-chave e o código principal.
+  const hero = h('div', { class: 'ficha-hero' });
+  const visual = h('div', { class: 'cartao ficha-visual' });
+  const det = f.modelo3d.detalhado;
+  const ctl = h('div', { class: 'controles-peca' });
+  const lista = h('div', { class: 'peq' });
   if (geo) {
     const palco = h('div', { class: 'palco3d palco-peca' });
-    const ctl = h('div', { class: 'controles-peca' });
-    const lista = h('div', { class: 'peq' });
-    const det = f.modelo3d.detalhado;
-    alvo.lastElementChild!.append(ctl, palco, h('p', { class: 'peq' }, `A peça sozinha: arraste para girar, role para aproximar. As medidas são as do modelo ${f.modelo3d.nivel === 'L1' ? '(L1: saem dos fatos do laboratório)' : '(A: estimadas, ver as cotas acima)'}.${det ? ` Modelo detalhado: ${esc(det.nota)}` : ''}`), lista);
+    visual.append(palco, ctl);
     void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det));
+  } else {
+    visual.append(h('div', { class: 'ficha-sem3d' }, `<strong>Ainda sem modelo 3D</strong><p>${esc((() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? p.slice(3).trim() : 'a peça ainda não foi modelada'; })())}.</p><a href="#MOTO">Ver a moto inteira</a>`));
   }
+  const principal = f.codigos.find((c) => c.status === 'confirmado') ?? f.codigos[0];
+  const chave = numerosChave(f.id);
+  const id2 = h('div', { class: 'cartao ficha-id' });
+  id2.innerHTML = `<div class="selos">${seloNivel(f)}${det ? `<span class="pilula ok">${CUBO} 3D detalhado</span>` : ''}</div>`
+    + `<h2>${esc(f.nome)}</h2><p class="funcao">${esc(f.funcao)}</p>`
+    + (chave.length ? `<div class="chaves">${chave.map((k) => `<div><b>${esc(k.valor)}</b><small>${esc(k.rotulo)}</small></div>`).join('')}</div>` : '')
+    + `<div class="cod-principal">${principal ? `<code>${esc(principal.codigo)}</code> <span class="pilula ${principal.status === 'confirmado' ? 'ok' : 'conferir'}">${principal.status}</span>` : '<small>sem código ainda</small>'}`
+    + `${f.catalogo?.prancha ? `<small>Prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
+    + `<div class="acoes">${geo ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha</a>` : ''}</div>`;
+  hero.append(visual, id2);
+  alvo.append(hero);
 
-  sec('Fotos de referência', f.fotos.length ? `<div class="fotos-catalogo">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · vendedor ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${ft.data} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>` : '<p class="peq">Sem fotos ainda.</p>');
+  const grade = h('div', { class: 'ficha-grade' });
+  alvo.append(grade);
 
-  sec('Onde comprar', f.compra.length ? `<ul>${f.compra.map((c) => `<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a> · ${esc(c.loja)} (${c.pais}) · visto em ${c.data}${c.verificado ? '' : ' · <em>não verificado</em>'}</li>`).join('')}</ul>` : '<p class="peq">Nenhuma loja registrada ainda.</p>');
+  grade.append(cartao('Códigos por versão', f.codigos.length
+    ? f.codigos.map((c) => `<div class="linha"><div><span>${esc(c.variante)}</span><small class="fonte">${esc(c.fonte.local)} — ${/^https?:/.test(c.fonte.documento) ? `<a href="${esc(c.fonte.documento)}" target="_blank" rel="noopener">fonte</a>` : esc(c.fonte.documento)}</small></div><span class="dir"><code>${esc(c.codigo)}</code> <span class="pilula ${c.status === 'confirmado' ? 'ok' : 'conferir'}">${c.status}</span></span></div>`).join('')
+    : '<p class="peq">Sem código ainda.</p>'));
 
-  const man = Object.entries(manutencoes).filter(([, m]) => m.pecas.includes(f.id));
-  if (man.length) sec('Manutenção', `<ul>${man.map(([a, m]) => `<li><a href="#MAN/${a}">${esc(m.nome)}</a></li>`).join('')}</ul>`);
-  if (f.trocaObrigatoria !== null) sec('Troca obrigatória ao desmontar', `<p>${f.trocaObrigatoria ? 'Sim' : 'Não'}</p>`);
-  if (f.pendencias.length) sec('Pendências', `<ul>${f.pendencias.map((p) => `<li>${esc(p)}</li>`).join('')}</ul>`);
+  const onde: string[] = [];
+  if (chavePr) onde.push(`<a class="chip" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Prancha ${chavePr}, com a figura</a>`);
+  if (geo) onde.push(`<a class="chip" href="#MOTO/${f.id}">Na moto inteira, destacada</a>`);
+  if (geo?.pagina) onde.push(`<a class="chip" href="#${geo.pagina}">Página do sistema e desmontagem</a>`);
+  if (!geo) onde.push('<a class="chip" href="#MOTO">Moto inteira</a>');
+  for (const [a, m] of Object.entries(manutencoes).filter(([, m]) => m.pecas.includes(f.id))) onde.push(`<a class="chip" href="#MAN/${a}">Manutenção: ${esc(m.nome)}</a>`);
+  grade.append(cartao('Onde fica', `<p class="sistema">${esc(nomeSistema(f.sistema))}</p><div class="chips">${onde.join('')}</div>`
+    + (f.trocaObrigatoria !== null ? `<p class="peq">Troca obrigatória ao desmontar: <strong>${f.trocaObrigatoria ? 'sim' : 'não'}</strong></p>` : '')));
+
+  grade.append(cartao(`Fotos de referência · ${f.fotos.length}`, f.fotos.length
+    ? `<div class="fotos-catalogo fotos-faixa">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${dataBr(ft.data)} · <a href="${esc(ft.url ?? ft.documento ?? '#')}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>`
+    : '<p class="peq">Sem fotos ainda.</p>', 'larga'));
+
+  grade.append(cartao(`Onde comprar · ${f.compra.length}`, f.compra.length
+    ? f.compra.map((c) => `<div class="linha"><div><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a><small class="fonte">${esc(c.loja)} · visto em ${dataBr(c.data)}${c.verificado ? '' : ' · <em>não verificado</em>'}</small></div><span class="pilula loja">${esc(c.pais)}</span></div>`).join('')
+    : '<p class="peq">Nenhuma loja registrada ainda.</p>'));
+
+  const cotas = COTAS_LOTE01[f.id];
+  const comoFeito = [
+    `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}</p>`,
+    f.modelo3d.nivel && f.modelo3d.nota ? `<p class="peq">${esc(f.modelo3d.nota)}</p>` : '',
+    cotas ? `<details><summary>Cotas e fontes</summary><p class="peq">${esc(cotas)}.</p></details>` : '',
+    geo ? `<details><summary>Medidas no modelo</summary></details>` : '',
+    det ? `<details><summary>Modelo detalhado: o que falta</summary><p class="peq">${esc(det.nota)}</p></details>` : '',
+  ].join('');
+  const cm = cartao('Como o 3D foi feito', comoFeito);
+  if (geo) { const d = [...cm.querySelectorAll('details')].find((x) => x.querySelector('summary')?.textContent === 'Medidas no modelo'); d?.append(lista); }
+  grade.append(cm);
+
+  if (f.pendencias.length) grade.append(cartao('Pendências', `<details><summary>${f.pendencias.length} ${f.pendencias.length > 1 ? 'itens' : 'item'}</summary><ul>${f.pendencias.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></details>`));
 }
