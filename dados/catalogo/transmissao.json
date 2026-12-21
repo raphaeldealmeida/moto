@@ -3707,6 +3707,55 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p48.2",
+   "nome": "Cabo da embreagem",
+   "sistema": "sis.transmissao",
+   "funcao": "Liga a manete da embreagem ao acionador na tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL161200",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 48, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 48,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p48-cabos-comando.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 48 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2c04aaaf37972ab2fb32deff6c0b484a24c725716736a455f95f5e1bfa345080"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
   }
  ]
 }

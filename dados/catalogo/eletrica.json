@@ -3713,6 +3713,98 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "principal": false
+  },
+  {
+   "id": "p48.3",
+   "nome": "Sensor de velocidade (conjunto)",
+   "sistema": "sis.eletrica",
+   "funcao": "Leva o sinal de velocidade da roda ao painel.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JC151019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 48, item 3"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 48,
+    "item": "3",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p48-cabos-comando.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 48 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2c04aaaf37972ab2fb32deff6c0b484a24c725716736a455f95f5e1bfa345080"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p48.4",
+   "nome": "Sensor de velocidade (speedo sensor)",
+   "sistema": "sis.eletrica",
+   "funcao": "Sensor do velocímetro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK201098",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 48, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 48,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p48-cabos-comando.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 48 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2c04aaaf37972ab2fb32deff6c0b484a24c725716736a455f95f5e1bfa345080"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }

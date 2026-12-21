@@ -1,0 +1,160 @@
+{
+ "sistema": "sis.injecao",
+ "nome": "Alimentação: filtro de ar, borboleta, bomba e injetor",
+ "pecas": [
+  "injecao.caixa_filtro_ar",
+  "p20.8",
+  "injecao.corpo_borboleta",
+  "injecao.tps",
+  "injecao.injetor",
+  "injecao.bomba",
+  "injecao.cabo_acelerador",
+  "injecao.coletor"
+ ],
+ "valores": [
+  {
+   "nome": "Folga do cabo do acelerador",
+   "valor": 0.0025,
+   "faixa": [
+    0.002,
+    0.003
+   ],
+   "unidade": "m",
+   "texto": "2–3 mm na manopla; retorno suave",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Pre-Delivery Inspection, \"Clutch / Throttle Cable: Free play - 2 ~ 3 mm\" (também em manuais/NS200-manual-consolidado.md, verificações diárias do manual BR)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Vazão da bomba de combustível em 10 s",
+   "fato": "injecao.bomba_volume_10s",
+   "texto": "110 ml em 10 s, com a bomba ligada direto numa bateria de 12 V (teste do bico do chicote de teste)"
+  },
+  {
+   "nome": "Pressão da bomba de combustível",
+   "fato": "injecao.bomba_pressao",
+   "texto": "2,5–2,9 bar no manual de 2014; o manual da FI com garfo invertido (2023) cita \"3,5 bar\" e 2,5 kgf/cm² (os documentos divergem; P26)"
+  },
+  {
+   "nome": "Relação estequiométrica da gasolina C",
+   "fato": "combustivel.estequiometrica",
+   "texto": "valor de literatura, usado pela E019 (não é item de manutenção)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Filtro de ar: trocar",
+   "intervalo": 20000000,
+   "texto": "a cada 20.000 km (a linha específica da NS200 do manual BR; a linha genérica da Dominar diz 15.000 km)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Parte I, tabela de intervalos comparados, filtro de ar, e nota da tabela de manutenção do manual BR (item 5)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Tubo de dreno da caixa do filtro de ar: limpar",
+   "intervalo": 20000000,
+   "texto": "a cada 20.000 km",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Periodic Service Chart, item 7 (Air filter drain tube: clean at every 20000 kms)"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "operacao": "Duto de borracha do corpo de borboleta: verificar e trocar se endurecido",
+   "intervalo": 15000000,
+   "texto": "a partir da 4ª revisão (15.000 km)",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 10"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Filtro de gasolina em linha: trocar",
+   "intervalo": 15000000,
+   "texto": "a cada 15.000 km (4ª revisão); mangueiras de náilon de engate rápido: verificar e trocar se preciso na 5ª",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, itens 6 e 7"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Cabo do acelerador: verificar a folga e o retorno",
+   "intervalo": 0,
+   "texto": "verificação diária, antes de rodar",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (folga do acelerador 2–3 mm)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Conferir a vazão da bomba de combustível",
+   "passos": [
+    "Com o tanque em piso plano, ligar o chicote de teste (pigtail) no conector da bomba e as garras numa bateria de 12 V externa.",
+    "Segurar uma proveta limpa na saída da mangueira.",
+    "Ligar a chave do chicote: ele corta sozinho depois de 10 segundos.",
+    "Medir o volume: o esperado é 110 ml em 10 s. Valor menor sugere filtro de sucção entupido, bomba gasta ou tensão baixa."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Fuel System, SOP's, Fuel Pump Delivery Inspection (p. 48 impressa); causas do valor baixo: leitura do projeto"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "titulo": "Trocar o elemento do filtro de ar",
+   "passos": [
+    "Soltar a tampa de cima da caixa (6 parafusos de cabeça panela).",
+    "Tirar o elemento do filtro (item 8 da prancha 20), bater para ver o estado e trocar por um novo; não lavar o de papel.",
+    "Conferir a vedação da tampa e o duto de entrada; limpar o tubo de dreno.",
+    "Fechar a tampa, apertando os parafusos em cruz."
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 20 (ordem das peças e parafusos); sequência resumida pelo projeto, sem o texto do manual de serviço da FI"
+   },
+   "variante": "Pulsar 200 NS/AS BS IV (carburada), caixa do filtro"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Perda de potência e consumo maior",
+   "causas": [
+    "filtro de ar entupido",
+    "filtro de gasolina entupido ou pressão da bomba baixa",
+    "TPS ou sensor de temperatura e pressão do ar (TMAP) com defeito (a ECU entra em modo de emergência)"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "tabela de códigos de falha (P0122/P0123: sensor de posição da borboleta; drivability afetada); causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Marcha lenta instável ou borboleta presa",
+   "causas": [
+    "acúmulo de sujeira no corpo de borboleta",
+    "duto de borracha da admissão rachado (ar falso)",
+    "cabo do acelerador sem folga ou duro"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, itens 10 e verificações diárias do acelerador; causas de diagnóstico geral"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E019",
+   "texto": "A página converte o consumo da E019 em vazão do injetor e em gasolina por ciclo. A validação é fraca: 31,7 km/l a 80 km/h, e os 41,1 km/l da Autocar India ficam na ponta da faixa. O injetor, o furo da borboleta e a vazão estática não têm cota publicada (P26)."
+  }
+ ]
+}

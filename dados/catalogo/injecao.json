@@ -226,13 +226,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 19, item 17 (TPS Assy, no carburador)"
+      "local": "prancha 19, item 17"
      }
     }
    ],
    "catalogo": {
     "prancha": 19,
-    "item": 17,
+    "item": "17",
     "quantidade": 1
    },
    "principal": false,
@@ -267,7 +267,7 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": false,
+   "trocaObrigatoria": null,
    "pendencias": [
     "o código é do TPS do carburador; a FI tem outro"
    ]
@@ -329,13 +329,13 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 19, item 3 (Insulator Rubber, entre o carburador e o cabeçote)"
+      "local": "prancha 19, item 3"
      }
     }
    ],
    "catalogo": {
     "prancha": 19,
-    "item": 3,
+    "item": "3",
     "quantidade": 1
    },
    "principal": false,
@@ -359,7 +359,7 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": false,
+   "trocaObrigatoria": null,
    "pendencias": [
     "o código é da luva da carburada; conferir a da FI"
    ]
@@ -377,13 +377,22 @@
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 20, item 1 (Air Filter Assembly)"
+      "local": "prancha 20, item 1"
+     }
+    },
+    {
+     "codigo": "JL581050",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 1 (com ar secundário (SAI); BS IV)"
      }
     }
    ],
    "catalogo": {
     "prancha": 20,
-    "item": 1,
+    "item": "1",
     "quantidade": 1
    },
    "principal": true,
@@ -407,9 +416,10 @@
     }
    ],
    "compra": [],
-   "trocaObrigatoria": false,
+   "trocaObrigatoria": null,
    "pendencias": [
-    "cotas e código da caixa da FI (o catálogo local é da carburada)"
+    "cotas e código da caixa da FI (o catálogo local é da carburada)",
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
    ]
   },
   {
@@ -440,19 +450,47 @@
    "sistema": "sis.injecao",
    "funcao": "Da manopla direita à polia do corpo de borboleta: o piloto abre a borboleta diretamente (não é acelerador eletrônico).",
    "noGrafo": true,
-   "codigos": [],
-   "catalogo": null,
-   "principal": false,
+   "codigos": [
+    {
+     "codigo": "JL161201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 48, item 1"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 48,
+    "item": "1",
+    "quantidade": 1
+   },
+   "principal": true,
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
     "nota": "Caminho desenhado da manopla direita à polia do corpo de borboleta. Forma L1 (tubo), nada medido"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p48-cabos-comando.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 48 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "2c04aaaf37972ab2fb32deff6c0b484a24c725716736a455f95f5e1bfa345080"
+    }
+   ],
    "compra": [],
-   "trocaObrigatoria": false,
-   "pendencias": []
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   ]
   },
   {
    "id": "injecao.canister",
@@ -495,6 +533,1820 @@
    "compra": [],
    "trocaObrigatoria": false,
    "pendencias": []
+  },
+  {
+   "id": "p19.1",
+   "nome": "Carburador (conjunto, carburada)",
+   "sistema": "sis.injecao",
+   "funcao": "Mistura ar e gasolina na carburada; na Dominar BR é substituído pelo corpo de borboleta e pelo injetor.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581201",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 1"
+     }
+    },
+    {
+     "codigo": "JL581215",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 1 (versão EVAP sem TPS; BS IV Nepal/Bangladesh)"
+     }
+    },
+    {
+     "codigo": "JL581217",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 1 (sem EVAP e sem TPS; BS IV)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "1",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota",
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p19.2",
+   "nome": "Abraçadeira do duto do carburador",
+   "sistema": "sis.injecao",
+   "funcao": "Prende o carburador ao filtro de ar.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581300",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.4",
+   "nome": "Abraçadeira da luva",
+   "sistema": "sis.injecao",
+   "funcao": "Prende a luva de borracha.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581027",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.5",
+   "nome": "Kit de giclês P200",
+   "sistema": "sis.injecao",
+   "funcao": "Giclês do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0019",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 5 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.6",
+   "nome": "Kit do parafuso VC P200",
+   "sistema": "sis.injecao",
+   "funcao": "Parafuso de controle de vácuo.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0020",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 6 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.7",
+   "nome": "Kit do parafuso da marcha lenta",
+   "sistema": "sis.injecao",
+   "funcao": "Regula a mistura da marcha lenta.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0021",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 7 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.8",
+   "nome": "Kit da válvula de pistão P200",
+   "sistema": "sis.injecao",
+   "funcao": "Válvula de pistão (slide) do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 8 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.9",
+   "nome": "Kit da agulha do giclê (peças)",
+   "sistema": "sis.injecao",
+   "funcao": "Agulha e peças do giclê.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0024",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 9 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "9",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.10",
+   "nome": "Kit de juntas e anéis O P200",
+   "sistema": "sis.injecao",
+   "funcao": "Juntas do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JL0023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 10 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.11",
+   "nome": "Parafuso de dreno",
+   "sistema": "sis.injecao",
+   "funcao": "Dreno da cuba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JA581314",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.12",
+   "nome": "Parafuso da cuba",
+   "sistema": "sis.injecao",
+   "funcao": "Prende a cuba do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "CB121042",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.13",
+   "nome": "Parafuso do eixo da agulha",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação da agulha.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH121064",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "13",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.14",
+   "nome": "Agulha da boia",
+   "sistema": "sis.injecao",
+   "funcao": "Fecha a entrada de gasolina quando a cuba enche.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DH121063",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.15",
+   "nome": "Agulha (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Conjunto da agulha.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK121047",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.16",
+   "nome": "Parafuso de cabeça panela M5",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "39178001",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 16 (M5)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "16",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.18",
+   "nome": "Alavanca do afogador (choke)",
+   "sistema": "sis.injecao",
+   "funcao": "Alavanca do afogador do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581204",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 18"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.19",
+   "nome": "Tubo de dreno do carburador",
+   "sistema": "sis.injecao",
+   "funcao": "Mangueira de dreno da cuba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581205",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 19"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.20",
+   "nome": "Tubo de respiro",
+   "sistema": "sis.injecao",
+   "funcao": "Mangueira de respiro do carburador.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581206",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 20"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "20",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.21",
+   "nome": "Boia (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Boia que controla o nível de gasolina na cuba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DK121045",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 21"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "21",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p19.22",
+   "nome": "Kit de anel O e junta",
+   "sistema": "sis.injecao",
+   "funcao": "Anel O e junta da cuba.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "36JE0022",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 19, item 22 (kit)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 19,
+    "item": "22",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p19-carburador.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 19 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "797c2e66005f5381a4f35804fd010c92a23751825006d121873d5ad81d0794ed"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "variante: peça da carburada; a Dominar BR é injetada e a peça equivalente (corpo de borboleta JL611205, injetor JG611007 na bajajmatriz.com) está sem cota"
+   ],
+   "principal": false
+  },
+  {
+   "id": "p20.2",
+   "nome": "Tampa de cima da caixa (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Fecha a caixa por cima.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581023",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 2"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "2",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.3",
+   "nome": "Parafuso Phillips de cabeça panela",
+   "sistema": "sis.injecao",
+   "funcao": "Prende a tampa de cima (6 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "LBB00004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 3 (Bt6 × 11L)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "3",
+    "quantidade": 6
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.4",
+   "nome": "Vedação da tampa de cima",
+   "sistema": "sis.injecao",
+   "funcao": "Veda a tampa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 4"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "4",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.5",
+   "nome": "Duto de entrada de ar",
+   "sistema": "sis.injecao",
+   "funcao": "Leva o ar externo à caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581007",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 5"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "5",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p20.6",
+   "nome": "Tampa de baixo da caixa (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Parte de baixo da caixa do filtro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581024",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 6"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "6",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.7",
+   "nome": "Placa de fixação do filtro",
+   "sistema": "sis.injecao",
+   "funcao": "Prende o elemento do filtro na caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581018",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 7"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "7",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.8",
+   "nome": "Elemento do filtro de ar",
+   "sistema": "sis.injecao",
+   "funcao": "Elemento filtrante de papel.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581009",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 8"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "8",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [
+    "3D: sem cota publicada para o nível A",
+    "loja: não buscada no lote 7 (busca por código no Chrome do dono ainda por fazer)"
+   ],
+   "principal": true
+  },
+  {
+   "id": "p20.9",
+   "nome": "Parafuso flangeado",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação da placa do filtro (4 unidades).",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KAEM0622",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 9"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "9",
+    "quantidade": 4
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.10",
+   "nome": "Tubo do respiro (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Respiro do cárter para a caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581016",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 10"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "10",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.11",
+   "nome": "Tubo de dreno (conjunto)",
+   "sistema": "sis.injecao",
+   "funcao": "Dreno da caixa do filtro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581015",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 11"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "11",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.12",
+   "nome": "Abraçadeira",
+   "sistema": "sis.injecao",
+   "funcao": "Prende os tubos de dreno e respiro.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DG121002",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 12"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "12",
+    "quantidade": 2
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.13",
+   "nome": "Bujão",
+   "sistema": "sis.injecao",
+   "funcao": "Fecha o dreno.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "DS121126",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 13"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "13",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.14",
+   "nome": "Tubo de ligação",
+   "sistema": "sis.injecao",
+   "funcao": "Liga a caixa ao carburador ou ao corpo de borboleta.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581010",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.15",
+   "nome": "Abraçadeira do tubo de ligação",
+   "sistema": "sis.injecao",
+   "funcao": "Prende o tubo de ligação.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "AP121064",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 15"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "15",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.16",
+   "nome": "Corta-chamas (flame arrester)",
+   "sistema": "sis.injecao",
+   "funcao": "Evita retorno de chama à caixa.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "JL581004",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 16"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "16",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.17",
+   "nome": "Parafuso autoatarraxante de cabeça panela",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação do corta-chamas.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KBQA3506",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 17"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "17",
+    "quantidade": 3
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.18",
+   "nome": "Parafuso flangeado M6 × 10 (fixação direita)",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADM0610",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 18 (M6 × 10)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "18",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
+  },
+  {
+   "id": "p20.19",
+   "nome": "Parafuso flangeado M6 × 33 (fixação direita)",
+   "sistema": "sis.injecao",
+   "funcao": "Fixação do lado direito.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "KADA0630",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 20, item 19 (M6 × 33)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 20,
+    "item": "19",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p20-filtro-ar.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 20 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "635e0e60fc1b3911048223f2d512e9e06043b5857cf799e66ec87f14fee9ebd9"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false
   }
  ]
 }
