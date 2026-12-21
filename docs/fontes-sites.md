@@ -22,7 +22,7 @@ Estado do acesso: **abre** (Chrome do dono ou navegador do app), **403/429** (bl
 | Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
 | AliExpress | abre no navegador do app | busca devolve peças universais |
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
-| eBay | 403 no app e no Chrome | não contornar |
+| eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |
 | Amazon.in | bloqueado pela ferramenta | não tentar de novo |
 | Boodmo | 403 e "manutenção" | tentar outro dia |
 | Scribd, SlideShare | exigem login | catálogos Pulsar NS200 FI e AS200 só em resumo |
