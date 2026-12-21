@@ -6,6 +6,7 @@ import { COTAS_LOTE18 } from '../pecas/lote18';
 import { COTAS_LOTE19 } from '../pecas/lote19';
 import { COTAS_LOTE20 } from '../pecas/lote20';
 import { COTAS_LOTE21 } from '../pecas/lote21';
+import { COTAS_LOTE22 } from '../pecas/lote22';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 import { manutencoes } from '../manutencao';
@@ -166,7 +167,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     ? f.compra.map((c) => `<div class="linha"><div><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a><small class="fonte">${esc(c.loja)} · visto em ${dataBr(c.data)}${c.verificado ? '' : ' · <em>não verificado</em>'}</small></div><span class="pilula loja">${esc(c.pais)}</span></div>`).join('')
     : '<p class="peq">Nenhuma loja registrada ainda.</p>'));
 
-  const cotas = COTAS_LOTE01[f.id] ?? COTAS_LOTE17[f.id] ?? COTAS_LOTE18[f.id] ?? COTAS_LOTE19[f.id] ?? COTAS_LOTE20[f.id] ?? COTAS_LOTE21[f.id];
+  const cotas = COTAS_LOTE01[f.id] ?? COTAS_LOTE17[f.id] ?? COTAS_LOTE18[f.id] ?? COTAS_LOTE19[f.id] ?? COTAS_LOTE20[f.id] ?? COTAS_LOTE21[f.id] ?? COTAS_LOTE22[f.id];
   const comoFeito = [
     `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}</p>`,
     f.modelo3d.nivel && f.modelo3d.nota ? `<p class="peq">${esc(f.modelo3d.nota)}</p>` : '',

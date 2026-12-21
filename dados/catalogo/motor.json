@@ -391,10 +391,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -412,7 +412,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: balanceador (motor) sem cota publicada e fora do escopo do arrefecimento",
     "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -670,10 +669,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -691,7 +690,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: balanceador (motor) sem cota publicada e fora do escopo do arrefecimento",
     "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -5202,10 +5200,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -5223,7 +5221,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true,
@@ -5984,10 +5981,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6005,7 +6002,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 6 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -6816,10 +6812,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6838,7 +6834,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -6875,10 +6870,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -6897,7 +6892,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: escapamento da carburada BS IV (com conversor catalítico); a Dominar BR tem escapamento BS VI com outro código: conferir",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 10 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -7619,10 +7613,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -7641,7 +7635,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -7822,10 +7815,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -7844,7 +7837,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: SAI (ar secundário) só consta na BS IV da carburada; a Dominar BR 2026 (BS VI, injetada) não usa este sistema do mesmo jeito: conferir",
-    "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 13 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true

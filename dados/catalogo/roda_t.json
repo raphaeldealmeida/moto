@@ -1730,10 +1730,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -1751,7 +1751,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: rolamento de agulhas do pivô, sem cota no catálogo; Ø e largura não publicados",
     "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
    ],
    "principal": true,
@@ -2448,10 +2447,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
+    "nivel": "L1",
     "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "origem": "lab/src/pecas/lote22.ts (lote 22)",
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
    },
    "fotos": [
     {
@@ -2469,7 +2468,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: eixo do pivô sem cota publicada (comprimento e Ø); a posição do pivô já é fato da balança",
     "loja: não buscada no lote 2 (a rodada de anúncios da P15 não achou cotas; falta busca por código no Chrome do dono)"
    ],
    "principal": true,

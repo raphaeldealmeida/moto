@@ -1,0 +1,69 @@
+// Lote 22 da F8 (P12, grupo C): resto do motor (escape, SAI, balanceador, interruptor de neutro, trinco do tambor)
+// e o eixo e os rolamentos do pivô da balança, em L1. Nenhuma tem cota publicada: tamanho típico e posição ancorada no
+// cabeçote, no virabrequim, no tambor seletor e no pivô do modelo (suposição declarada em cada ficha). Nada entra em conta.
+import { type Subst } from '../parametros';
+import { comY, esc, soma, type Forma, type Geometria, type V3 } from './freio-d';
+import { refTrem } from './trem-forca';
+
+const Y: V3 = [0, 1, 0];
+const SUP = 'suposição de tamanho típico';
+
+export const COTAS_LOTE22: Record<string, string> = {
+  'p22.2': `tubo de escape (coletor): tubo Ø 38 mm (${SUP}) que sai da face da frente do cabeçote, desce pela frente do motor, passa por baixo do cárter e sobe pelo lado direito até o silencioso; o caminho (6 pontos) é suposição de forma e posição. A BR é BS VI e tem conversor catalítico, que não foi desenhado`,
+  'p22.1': `silencioso: cilindro Ø 110 × 430 mm (${SUP}) ao lado direito da roda traseira, inclinado para cima para trás (suposição de forma e posição); não tem cota publicada`,
+  'p02.5': `unidade do SAI (válvula de ar secundário): caixa 50 × 40 × 35 mm (${SUP}) sobre a tampa do cabeçote, atrás (suposição de posição); a unidade da BR BS VI pode ser outra`,
+  'p02.1': `tubo do SAI com mangueira e braçadeira: tubo Ø 10 mm (${SUP}) da unidade do SAI à face da frente do cabeçote (suposição de caminho)`,
+  'p13.1': `balanceador: eixo Ø 30 × 120 mm com contrapeso (setor de Ø 70 × 30 mm fora do centro) (${SUP}); posição 100 mm à frente e 40 mm abaixo do virabrequim é suposição; os rolamentos do balanceador são 6203 e 6204N (20 × 47 × 14), do catálogo da UG2, e não foram desenhados; a massa e o ângulo do contrapeso não são publicados`,
+  'p13.7': `engrenagem movida do balanceador: 40 dentes, raio primitivo 32 mm e largura 8 mm (suposição: nenhuma fonte dá o número de dentes), no eixo do balanceador`,
+  'p12.7': `interruptor do indicador de ponto morto: cilindro Ø 16 × 20 mm (${SUP}) na lateral do cárter, no lado da corrente, no nível do tambor seletor (suposição de posição)`,
+  'p11.17': `trinco do tambor: caixa 30 × 10 × 30 mm (${SUP}) na ponta do tambor seletor, do lado oposto à corrente (suposição de posição); a mola e o rolete não foram desenhados`,
+  'p28.17': `eixo do pivô da balança: cilindro Ø 18 × 260 mm (${SUP}), no pivô do modelo (fato balanca.comprimento e balanca.angulo_pivo, foto-calibrados); diâmetro e comprimento são suposição`,
+  'p28.5': `rolamentos de agulhas do pivô (quantidade 2): anéis de 22 × 16 × 16 mm (${SUP}; o catálogo não dá a medida do DG171018) a ±100 mm do plano médio, no eixo do pivô (suposição de posição)`,
+};
+
+export function geometriaLote22(s: Subst = {}): Geometria[] {
+  const r = refTrem(s);
+  const K = r.virabrequim, e = r.cilindro, I = r.eixoEntrada, O = r.pinhao, lc = r.ladoCorrente;
+  const f: V3 = [e[2], 0, -e[0]];                              // para a frente, perpendicular ao cilindro
+  const deck = r.manivela + r.biela;
+  const cab = (t: number, fy = 0, y = 0): V3 => comY(soma(soma(K, esc(e, deck + t)), esc(f, fy)), y);
+  const g: Geometria[] = [];
+  const cx = (c: V3, dims: V3, ex: V3 = [1, 0, 0]): Forma => ({ tipo: 'caixa', centro: c, ex, dims });
+
+  // Escape: coletor e silencioso.
+  const porta = cab(0.095, 0.075, 0);
+  const tubo: V3[] = [porta, soma(porta, [0.07, -0.01, -0.06]), [1.0, -0.04, 0.3], [0.93, -0.11, 0.16], [0.7, -0.13, 0.14], [0.45, -0.17, 0.22]];
+  g.push({ id: 'p22.2', cor: '#9c8f7a', explosao: [0.1, -0.08, -0.04], rotulo: tubo[2], formas: [{ tipo: 'tubo', pontos: tubo, raio: 0.019 }] });
+  const sIni: V3 = [0.42, -0.17, 0.22], sFim: V3 = [-0.01, -0.17, 0.36];
+  const sMeio = esc(soma(sIni, sFim), 0.5);
+  const sEixo: V3 = [(sFim[0] - sIni[0]), 0, sFim[2] - sIni[2]];
+  const sn = Math.hypot(...sEixo);
+  g.push({ id: 'p22.1', cor: '#6b7480', explosao: [-0.12, -0.1, 0], rotulo: sMeio,
+    formas: [{ tipo: 'cilindro', centro: sMeio, eixo: esc(sEixo, 1 / sn), raio: 0.055, comprimento: 0.43 }] });
+
+  // SAI: unidade sobre a tampa do cabeçote, atrás, e o tubo até a face da frente do cabeçote.
+  const uSai = cab(0.17, -0.04, -0.05);
+  g.push({ id: 'p02.5', cor: '#3b6fb6', explosao: [-0.04, -0.04, 0.1], rotulo: uSai, formas: [cx(uSai, [0.05, 0.04, 0.035], f)] });
+  g.push({ id: 'p02.1', cor: '#2f343b', explosao: [0.04, -0.04, 0.12], rotulo: cab(0.15, 0, -0.06),
+    formas: [{ tipo: 'tubo', raio: 0.005, pontos: [soma(uSai, [0, 0, 0.02]), cab(0.185, 0, -0.05), cab(0.185, 0.07, -0.05), cab(0.12, 0.078, -0.04)] }] });
+
+  // Balanceador: eixo com contrapeso e a engrenagem movida.
+  const B: V3 = soma(K, [0.1, 0, -0.04]);
+  g.push({ id: 'p13.1', cor: '#9aa3ad', explosao: [0.1, 0, -0.08], rotulo: B,
+    formas: [{ tipo: 'cilindro', centro: B, eixo: Y, raio: 0.015, comprimento: 0.12 }, { tipo: 'cilindro', centro: soma(B, [0.012, 0, 0]), eixo: Y, raio: 0.035, comprimento: 0.03 }] });
+  g.push({ id: 'p13.7', cor: '#7fa36b', explosao: [0.1, -lc * 0.1, -0.08], rotulo: comY(B, -lc * 0.05),
+    formas: [{ tipo: 'engrenagem', centro: comY(B, -lc * 0.05), eixo: Y, raio: 0.032, dentes: 40, largura: 0.008, furo: 0.015 }] });
+
+  // Tambor seletor (mesmo ponto do lote 21): interruptor de neutro e trinco.
+  const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2;
+  g.push({ id: 'p12.7', cor: '#8c6bb1', explosao: [0, lc * 0.1, 0], rotulo: [xT, lc * 0.09, zT],
+    formas: [{ tipo: 'cilindro', centro: [xT, lc * 0.09, zT], eixo: Y, raio: 0.008, comprimento: 0.02 }] });
+  g.push({ id: 'p11.17', cor: '#8c6bb1', explosao: [0, -lc * 0.1, -0.03], rotulo: [xT + 0.02, -lc * 0.07, zT + 0.02], formas: [cx([xT + 0.02, -lc * 0.07, zT + 0.02], [0.03, 0.01, 0.03])] });
+
+  // Pivô da balança: eixo e dois rolamentos de agulhas.
+  const P = r.pivo;
+  g.push({ id: 'p28.17', cor: '#9aa3ad', explosao: [0, 0, -0.1], rotulo: soma(P, [0, 0.14, 0]), formas: [{ tipo: 'cilindro', centro: P, eixo: Y, raio: 0.009, comprimento: 0.26 }] });
+  g.push({ id: 'p28.5', cor: '#c0c4ca', explosao: [0, 0, -0.1], rotulo: comY(P, 0.1),
+    formas: [0.1, -0.1].map((y): Forma => ({ tipo: 'anel', centro: comY(P, y), eixo: Y, raioExt: 0.011, raioInt: 0.008, espessura: 0.016 })) });
+  return g;
+}
