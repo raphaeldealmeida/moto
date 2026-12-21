@@ -19,6 +19,8 @@ export interface Foto {
   id: string; arquivo: string; publico: string; fonte: string; variante: string;
   /** Lado da moto que a foto mostra (padrão: direito). Foto do lado esquerdo = foto do lado direito de uma moto espelhada (y → −y) e invertida em u. */
   lado?: 'direito' | 'esquerdo';
+  /** Câmera com perspectiva simples (7º parâmetro κ = 1/distância, em 1/m): a escala varia com a profundidade. Padrão: perspectiva fraca. */
+  perspectiva?: boolean;
   /** Sinal imposto à guinada (+1 ou −1) quando as âncoras são simétricas em y e não decidem: a foto fica com o pior dos dois. */
   largura: number; altura: number; suposicoes: string[]; marcas: Marca[];
   /** Marcas que ajustam a câmera na regra das âncoras. */
@@ -26,15 +28,17 @@ export interface Foto {
 }
 export const fotos = (fotosJson as unknown as { fotos: Foto[] }).fotos;
 
-/** Parâmetros da câmera: [s, ψ, θ, φ, u0, v0]. */
-export type Camera = [number, number, number, number, number, number];
+/** Parâmetros da câmera: [s, ψ, θ, φ, u0, v0] e, com perspectiva, κ (1/m): escala × 1/(1 − κ·proximidade), proximidade em m para o lado da câmera. */
+export type Camera = [number, number, number, number, number, number] | [number, number, number, number, number, number, number];
 
 export function projetar(c: Camera, p: V3): P2 {
   const [s, psi, th, phi, u0, v0] = c;
   const x1 = p[0] * Math.cos(psi) - p[1] * Math.sin(psi);
   const y1 = p[0] * Math.sin(psi) + p[1] * Math.cos(psi);
   const z2 = y1 * Math.sin(th) + p[2] * Math.cos(th);
-  const a = x1, b = -z2;
+  const k = c[6] ?? 0;
+  const f = k ? 1 / (1 - k * -(y1 * Math.cos(th) - p[2] * Math.sin(th))) : 1;  // a câmera fica do lado y < 0 (direito) do modelo
+  const a = x1 * f, b = -z2 * f;
   return [u0 + s * (a * Math.cos(phi) - b * Math.sin(phi)), v0 + s * (a * Math.sin(phi) + b * Math.cos(phi))];
 }
 
@@ -191,7 +195,7 @@ function resolver(A: number[][], b: number[]): number[] {
 /** Levenberg–Marquardt com jacobiano numérico (diferença central). */
 function lm(c0: Camera, marcas: Marca[], mod: Modelo): { c: Camera; custo: number } {
   let c = [...c0] as Camera, r = residuos(c, marcas, mod), f = custo(r), mu = 1e-3;
-  const passo = [1e-3 * c0[0], 1e-6, 1e-6, 1e-6, 1e-3, 1e-3];
+  const passo = [1e-3 * c0[0], 1e-6, 1e-6, 1e-6, 1e-3, 1e-3, 1e-6].slice(0, c0.length);
   for (let it = 0; it < 200; it++) {
     const J = passo.map((h, j) => {
       const a = [...c] as Camera, b = [...c] as Camera; a[j] += h; b[j] -= h;
@@ -220,7 +224,7 @@ function lm(c0: Camera, marcas: Marca[], mod: Modelo): { c: Camera; custo: numbe
 }
 
 /** Ajusta a câmera às marcas. Começa da escala e do centro que os pontos sugerem, nos quatro ramos de (ψ, θ). */
-export function ajustarCamera(marcas: Marca[], mod: Modelo, sinalGuinada = 0): { c: Camera; custo: number } {
+export function ajustarCamera(marcas: Marca[], mod: Modelo, sinalGuinada = 0, perspectiva = false): { c: Camera; custo: number } {
   // Centro de cada marca na foto e no modelo (plano lateral), para a escala e a translação iniciais.
   const pares = marcas.map((m) => {
     const obs = m.pontos.reduce<P2>((a, q) => [a[0] + q[0] / m.pontos.length, a[1] + q[1] / m.pontos.length], [0, 0]);
@@ -239,7 +243,9 @@ export function ajustarCamera(marcas: Marca[], mod: Modelo, sinalGuinada = 0): {
   for (const [psi, th] of [[0.2, 0.2], [-0.2, 0.2], [0.2, -0.2], [-0.2, -0.2]]) {
     if (sinalGuinada && Math.sign(psi) !== Math.sign(sinalGuinada)) continue;
     const u0 = mo[0] - s0 * mm[0];  // no espelho, u = −(s·x + u0): o deslocamento inicial troca de sinal
-    const r = lm([s0, psi, th, 0, mod.espelho ? -u0 : u0, mo[1] - s0 * mm[1]], marcas, mod);
+    const ini = [s0, psi, th, 0, mod.espelho ? -u0 : u0, mo[1] - s0 * mm[1]];
+    const r = lm((perspectiva ? [...ini, 0.05] : ini) as Camera, marcas, mod);
+    if (perspectiva && (r.c[6]! < 0 || r.c[6]! > 0.5)) continue;  // distância de 2 m a infinito
     // ângulos no intervalo (−π, π]; ramo com escala negativa, moto de ponta-cabeça ou de costas (|ψ|, |θ| ou |φ| > 90°) não é foto de moto em pé
     for (const k of [1, 2, 3]) r.c[k] = Math.atan2(Math.sin(r.c[k]), Math.cos(r.c[k]));
     if (r.c[0] <= 0 || Math.abs(r.c[1]) > Math.PI / 2 || Math.abs(r.c[2]) > Math.PI / 2 || Math.abs(r.c[3]) > Math.PI / 2) continue;
@@ -267,12 +273,12 @@ const rms = (r: number[]) => Math.sqrt(r.reduce((a, x) => a + x * x, 0) / r.leng
 export function avaliarFoto(foto: Foto, s: Subst = {}, regra: Regra = 'ancoras', sinalGuinada = 0): Resultado {
   const mod = modelo(s, foto.lado === 'esquerdo');
   const ancoras = foto.marcas.filter((m) => foto.ancoras.includes(m.id));
-  const global = ajustarCamera(regra === 'ancoras' ? ancoras : foto.marcas, mod, sinalGuinada);
+  const global = ajustarCamera(regra === 'ancoras' ? ancoras : foto.marcas, mod, sinalGuinada, !!foto.perspectiva);
   const rmsPx: Record<string, number> = {};
   for (const m of foto.marcas) rmsPx[m.id] = rms(residuosMarca(global.c, m, mod));
   const pecas = [...new Set(foto.marcas.map((m) => m.peca))].map((peca) => {
     const dela = foto.marcas.filter((m) => m.peca === peca);
-    const cam = regra === 'ancoras' ? global.c : ajustarCamera(foto.marcas.filter((m) => m.peca !== peca), mod, sinalGuinada).c;
+    const cam = regra === 'ancoras' ? global.c : ajustarCamera(foto.marcas.filter((m) => m.peca !== peca), mod, sinalGuinada, !!foto.perspectiva).c;
     const erro = rms(dela.flatMap((m) => residuosMarca(cam, m, mod))) / cam[0];
     const comprimento = comprimentoPeca(mod.geo.get(peca)!);
     const sigma = Math.max(...dela.map((m) => m.sigma_px)) / cam[0];
