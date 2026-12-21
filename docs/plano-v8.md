@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 175 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 176 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -577,16 +577,17 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito). Critério: primeiro o que já tem dado na mão ou destrava outras; depois a rodada de anúncios, que alimenta várias de uma vez; por último o que é longo ou depende de dado raro. Para começar uma sessão, diga ao agente o código ("faça a P05" ou `/pendencia P05`). Ao terminar uma, risque-a aqui e atualize a ordem.
 
-1. **P05 · decisão sua (cenários prontos em `docs/lotes/p05-cenarios-monoshock.md`, 21/12/2026).** O agente monta dois cenários do monoshock (olhal de baixo a 12 cm, como hoje, e a ~19 cm e 9 cm acima da linha, pela casca da P13) com o efeito na E010, na E011 e no curso e na mola, e você escolhe. Não mude a física sem a sua escolha.
-2. **P18** rigidez e curso do garfo invertido de 33 mm (E009): manuais da FI USD e da UG2 e fichas publicadas. Esforço baixo. Pode correr em paralelo com a 7.
-3. **P15** rodada de anúncios, com uma lista única: pinhão e tampa (P04), cilindros mestres e pinças (P02, P08), mesas do garfo com o offset (P19), radiador ou ventoinha com medidas (P27), pistão e biela com peso (P28), injetor e corpo de borboleta (P26), balança ou amortecedor com os olhais (P05). O Mercado Livre bloqueia navegador automático: essa rodada pede você com um navegador de verdade.
-4. **P04, depois a P06 · decisão sua.** A altura do pinhão sai da P15; o agente monta os dois cenários da E010 × E015 e você decide.
-5. **P08 e P02**: diâmetros dos cilindros e pinças e alavancas, com o que a P15 achar; refazer a E016 e a E002.
-6. **P27**: dissipação do radiador; fecha o conflito entre a E017 parada e a P11.2 em velocidade. Conferir também a página do Heywood citada em `arrefecimento.calor_por_potencia_plena`.
-7. **P28**: diagrama p × V no modelo do ciclo da E014 (tira a pressão de pico das suposições) e as massas do pistão e da biela, se a P15 achar. Pode correr em paralelo com a 2.
-8. **P09**: página única de manutenção (levas M1 e M2). Trabalho grande, de maior uso prático; vai depois porque as anteriores melhoram os valores dela.
-9. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 7).
-10. **P19 de novo**: o service manual em inglês da FI USD, da UG2 ou da Kawasaki Rouser NS200 FI, que costuma trazer cáster e trail.
+**Decidir depois (fora da ordem): P05.** Os cenários do monoshock estão prontos em `docs/lotes/p05-cenarios-monoshock.md` (A: olhal a 12 cm, como hoje; B: ~19 cm e 9 cm acima da linha, pela casca da P13). Dono decidiu em 21/12/2026 deixar como está (A) e escolher depois, de preferência com o que a P15 achar. E010 e E011 quase não mudam com a escolha; só a ficha do monoshock (mola ~457 N/mm contra ~154 N/mm). Nenhum fato foi alterado.
+
+1. **P18** rigidez e curso do garfo invertido de 33 mm (E009): manuais da FI USD e da UG2 e fichas publicadas. Esforço baixo. Pode correr em paralelo com a 7.
+2. **P15** rodada de anúncios, com uma lista única: pinhão e tampa (P04), cilindros mestres e pinças (P02, P08), mesas do garfo com o offset (P19), radiador ou ventoinha com medidas (P27), pistão e biela com peso (P28), injetor e corpo de borboleta (P26), balança ou amortecedor com os olhais (P05). O Mercado Livre bloqueia navegador automático: essa rodada pede você com um navegador de verdade.
+3. **P04, depois a P06 · decisão sua.** A altura do pinhão sai da P15; o agente monta os dois cenários da E010 × E015 e você decide.
+4. **P08 e P02**: diâmetros dos cilindros e pinças e alavancas, com o que a P15 achar; refazer a E016 e a E002.
+5. **P27**: dissipação do radiador; fecha o conflito entre a E017 parada e a P11.2 em velocidade. Conferir também a página do Heywood citada em `arrefecimento.calor_por_potencia_plena`.
+6. **P28**: diagrama p × V no modelo do ciclo da E014 (tira a pressão de pico das suposições) e as massas do pistão e da biela, se a P15 achar. Pode correr em paralelo com a 2.
+7. **P09**: página única de manutenção (levas M1 e M2). Trabalho grande, de maior uso prático; vai depois porque as anteriores melhoram os valores dela.
+8. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 7).
+9. **P19 de novo**: o service manual em inglês da FI USD, da UG2 ou da Kawasaki Rouser NS200 FI, que costuma trazer cáster e trail.
 
 Fora desta lista por ora: P01, P03 e P17 (dado raro), P14 (refinamento artístico), P12 (lotes do catálogo, longa; boa para subagentes em paralelo), P20 a P26 (vão sendo resolvidas pela P15 e pela 10). A P29 foi feita em 21/12/2026 (`www.reddit.com` e `amazon.com.mx` consultados; `amazon.in` e `/dp/` de `amazon.com` com anti-bot, achados só em `docs/fontes-sites.md` sem fato novo).
 
