@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 221 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 222 (21/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -580,6 +580,8 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 **P30 feita (21/12/2026)**, o catálogo da UG2 como base do catálogo por prancha. As 478 traduções foram reescritas na P31.
 
 Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito). Critério: primeiro o que já tem dado na mão ou destrava outras; depois a rodada de anúncios, que alimenta várias de uma vez; por último o que é longo ou depende de dado raro. Para começar uma sessão, diga ao agente o código ("faça a P05" ou `/pendencia P05`). Ao terminar uma, risque-a aqui e atualize a ordem.
+
+**Plano para destravar (21/12/2026): `docs/plano-destravar.md`.** As pendências de dado travaram porque o dado não é público. O plano mede pela sensibilidade quanto cada dado que falta pesa (a altura do pinhão decide a E010 e a E015; o peso do dono, 88 % da E001), fecha por sensibilidade o que não muda conclusão e pede ao dono só fotos com folha A4, o peso e o consumo de tanque a tanque. Pede 4 decisões do dono (seção 6).
 
 **Decidir depois (fora da ordem): P05.** Os cenários do monoshock estão prontos em `docs/lotes/p05-cenarios-monoshock.md` (A: olhal a 12 cm, como hoje; B: ~19 cm e 9 cm acima da linha, pela casca da P13). Dono decidiu em 21/12/2026 deixar como está (A) e escolher depois, de preferência com o que a P15 achar. E010 e E011 quase não mudam com a escolha; só a ficha do monoshock (mola ~457 N/mm contra ~154 N/mm). Nenhum fato foi alterado.
 
