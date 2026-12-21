@@ -75,6 +75,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 2 (BS IV)"
      }
+    },
+    {
+     "codigo": "DT131866",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 39 desse catálogo, item 2: Assembly Master Cyl. Rear, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -298,6 +307,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 1 (BS IV)"
      }
+    },
+    {
+     "codigo": "DT131826",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 39 desse catálogo, item 1: Assembly Caliper, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -396,6 +414,24 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 37, item 11"
+     }
+    },
+    {
+     "codigo": "YJL04005",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 39 desse catálogo, item 11: Major Kit Caliper Assly Rear, EURO IV"
+     }
+    },
+    {
+     "codigo": "YJL04006",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 39 desse catálogo, item 12: Minor Kit Caliper Assly Rear, EURO IV"
      }
     }
    ],
@@ -691,7 +727,17 @@
    "sistema": "sis.freio_t",
    "funcao": "Anel dentado que gira com a roda; o sensor conta os dentes.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JU131802",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 38 desse catálogo, item 23: Sensor Disc Rear, ABS"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {
@@ -725,7 +771,17 @@
    "sistema": "sis.freio_t",
    "funcao": "Gera um pulso a cada dente da roda fônica; a ECU do ABS calcula a velocidade da roda traseira.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "DT402404",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 38 desse catálogo, item 22: Wheel Speed Sensor (ABS), dianteiro e traseiro"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {

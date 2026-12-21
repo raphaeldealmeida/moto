@@ -2477,9 +2477,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: perna do garfo \"K16A-ABS\" da versão BS IV com ABS; a prancha não diz se é convencional ou invertida, e a BR tem garfo invertido de 33 mm: conferir (P19, P18)",
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)",
+    "variante: no catálogo Euro III/IV de jan/2019 (bajaj.by, prancha 42) as pernas K16A-ABS (JL121007 e JL121006) fazem parte do garfo CONVENCIONAL da versão FI com ABS, com tubos externos DT121052 e DT121053; a Dominar BR tem garfo invertido de 33 mm (2023 em diante), então estes códigos não valem para ela (P18, P19)"
    ],
    "principal": true
   },
@@ -2527,9 +2527,9 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: perna do garfo \"K16A-ABS\" da versão BS IV com ABS; a prancha não diz se é convencional ou invertida, e a BR tem garfo invertido de 33 mm: conferir (P19, P18)",
     "3D: sem cota publicada para o nível A",
-    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
+    "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)",
+    "variante: no catálogo Euro III/IV de jan/2019 (bajaj.by, prancha 42) as pernas K16A-ABS (JL121007 e JL121006) fazem parte do garfo CONVENCIONAL da versão FI com ABS, com tubos externos DT121052 e DT121053; a Dominar BR tem garfo invertido de 33 mm (2023 em diante), então estes códigos não valem para ela (P18, P19)"
    ],
    "principal": true
   }

@@ -19,3 +19,18 @@ describe('lote 14 (lojas e fotos de anúncio)', () => {
     for (const id of ids.filter((i) => i !== 'p28.1')) expect(catalogo.find((x) => x.id === id)!.codigos.every((c) => c.status === 'a confirmar'), id).toBe(true);
   });
 });
+
+describe('lote 14 (códigos Euro IV do catálogo da bajaj.by)', () => {
+  it('as fichas de ABS, freio e injeção ganharam o código da versão Euro IV, com a fonte do catálogo', () => {
+    const quer: [string, string][] = [['freio.t.pinca', 'DT131826'], ['freio.d.pinca', 'DT131853'], ['abs.unidade', 'JL131929'], ['injecao.corpo_borboleta', 'DT611210'], ['injecao.injetor', 'JG611007'], ['injecao.ecu', 'JF351404']];
+    for (const [id, cod] of quer) {
+      const c = catalogo.find((x) => x.id === id)!.codigos.find((k) => k.codigo === cod);
+      expect(c, `${id} ${cod}`).toBeTruthy();
+      expect(c!.status).toBe('a confirmar');
+      expect(c!.fonte.documento).toContain('bajaj.by');
+    }
+  });
+  it('as pernas K16A-ABS são do garfo convencional (pendência de variante resolvida)', () => {
+    for (const id of ['p40a.27', 'p40a.28']) expect(catalogo.find((x) => x.id === id)!.pendencias.some((p) => p.includes('CONVENCIONAL')), id).toBe(true);
+  });
+});

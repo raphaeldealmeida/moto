@@ -16,6 +16,15 @@
       "documento": "https://www.fridayparts.com/fuel-pump-assembly-jl171856-for-bajaj-motorcycle-pulsar-160ns-fi-200ns-fi",
       "local": "anúncio \"Electric Fuel Pump Assembly JL171856 for Bajaj Motorcycle Pulsar 160NS 200NS Fi\" (FridayParts): \"Replacement Part Number: JL171856\" (visto em 20/12/2026; peça de reposição, número do vendedor, não da Bajaj)"
      }
+    },
+    {
+     "codigo": "JL171856",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 45 desse catálogo, item 1: Fuel Pump Assly"
+     }
     }
    ],
    "catalogo": null,
@@ -130,7 +139,17 @@
    "sistema": "sis.injecao",
    "funcao": "Solenoide de 12 Ω com filtro na entrada: a ECU abre a agulha por 1,5 a 10 ms a cada ciclo e ele pulveriza a gasolina na admissão, contra a válvula. O tempo aberto define quanto combustível entra.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JG611007",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 18 desse catálogo, item 5: Fuel Injector"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {
@@ -153,7 +172,17 @@
    "sistema": "sis.injecao",
    "funcao": "Duto de alumínio com a borboleta, o TPS, o TMAP e o motor de passo: regula quanto ar o motor aspira.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "DT611210",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 18 desse catálogo, item 1: Throttle Body, EURO IV"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {
@@ -300,7 +329,17 @@
    "sistema": "sis.injecao",
    "funcao": "Abre um desvio de ar em volta da borboleta fechada para segurar a marcha lenta (malha aberta, sem sensor de retorno).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JG611206",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 18 desse catálogo, item 6: Motor Stepper"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": false,
    "modelo3d": {
@@ -388,6 +427,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 20, item 1 (com ar secundário (SAI); BS IV)"
      }
+    },
+    {
+     "codigo": "JL581098",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 19 desse catálogo, item 1: Air Filter Assly, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -428,7 +476,17 @@
    "sistema": "sis.injecao",
    "funcao": "Lê a rotação (sensor de ângulo no rotor), o TMAP, o TPS, a temperatura do líquido e a sonda lambda; comanda o injetor, a bomba (pelo relé), as bobinas, o motor de passo e a purga.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JF351404",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 55 desse catálogo, item 7: EPM44 MTB Series For Prodn, Non Flashed (ECU)"
+     }
+    }
+   ],
    "catalogo": null,
    "principal": true,
    "modelo3d": {

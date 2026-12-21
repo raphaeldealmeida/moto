@@ -76,6 +76,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 34, item 8 (com manete)"
      }
+    },
+    {
+     "codigo": "JF131816",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 34 desse catálogo, item 8: Master Cylinder with lever, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -146,7 +155,17 @@
    "sistema": "sis.freio_d",
    "funcao": "Leva a pressão do cilindro mestre até a válvula de entrada do ABS (Anexo C, roteamento p. 126).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "36JL0141",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 34 desse catálogo, item 11: Hose Master Cyl to ABS"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 35,
     "item": null,
@@ -183,7 +202,17 @@
    "sistema": "sis.freio_d",
    "funcao": "Válvula de entrada (aberta normalmente), válvula de saída (fechada normalmente), reservatório temporário e bomba. A ECU lê os sensores de roda e alivia a pressão quando a roda vai travar (E007).",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JL131929",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 36 desse catálogo, item 1: Unit ABS Wet - K16A"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 35,
     "item": null,
@@ -362,6 +391,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 1"
      }
+    },
+    {
+     "codigo": "DT131853",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 35 desse catálogo, item 1: Caliper Assy Brake Front, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -484,6 +522,15 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 8 (kit maior)"
+     }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 35 desse catálogo, item 6: Minor Kit-Caliper, EURO IV"
      }
     }
    ],
@@ -816,6 +863,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 33, item 5 (preto; Ref. Cir. IB-82)"
      }
+    },
+    {
+     "codigo": "DT131802",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 33 desse catálogo, item 5: Disc Front, EURO IV"
+     }
     }
    ],
    "catalogo": {
@@ -867,7 +923,17 @@
    "sistema": "sis.freio_d",
    "funcao": "Anel com janelas que gira com a roda; o sensor conta as janelas.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "JU131801",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 33 desse catálogo, item 9: Sensor Disc Front, ABS"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 35,
     "item": null,
@@ -904,7 +970,17 @@
    "sistema": "sis.freio_d",
    "funcao": "Gera um pulso a cada janela da roda fônica; a ECU do ABS calcula a velocidade da roda.",
    "noGrafo": true,
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "DT402404",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bajaj.by/wp-content/uploads/2019/08/Pulsar-NS_200.pdf",
+      "local": "prancha 33 desse catálogo, item 8: Wheel Speed Sensor (ABS), dianteiro e traseiro"
+     }
+    }
+   ],
    "catalogo": {
     "prancha": 35,
     "item": null,
