@@ -73,6 +73,7 @@ Todas abrem num desenho técnico em SVG (tema creme ou escuro). As aulas 1 a 3 t
 
 | # | Aula | O que mostra |
 |---|---|---|
+| Figura | [Motor monocilíndrico em corte](aulas/motor-monocilindrico.html) | Motor da NS200 em corte isométrico, girado com o mouse, o dedo ou o teclado: pistão, biela, comando, válvulas, chama e pressão nos 720°, com vista separada. Gerada por `node aulas/figuras/monocilindrico/build.mjs` |
 | 1 | [Cilindro e pistão](aulas/01-cilindro-e-pistao.html) | Cilindro, pistão, anéis, biela, virabrequim, cilindrada e taxa de compressão |
 | 2 | [O ciclo de 4 tempos](aulas/02-ciclo-4-tempos.html) | Admissão, compressão, explosão e escape, com válvulas, vela, fluxo de gases, linha do tempo de 720° e diagrama pressão × volume |
 | 3 | [Válvulas e comando](aulas/03-valvulas-e-comando.html) | Molas, balancins e comando SOHC, razão 2:1, tempos de válvula, cruzamento e folga (0,05 mm adm. / 0,08 mm esc., do manual) |

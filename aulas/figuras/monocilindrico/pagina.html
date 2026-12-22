@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- Gerado por aulas/figuras/monocilindrico/build.mjs. Não edite aqui. -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Motor monocilíndrico em corte</title>
+<script src="tema.js"></script>
+<style>/*CSS*/</style>
+</head>
+<body class="iso" data-theme="light">
+<script>document.body.dataset.theme = document.documentElement.dataset.tema === 'escuro' ? 'dark' : 'light';</script>
+<header class="topo"><a href="index.html">← Aulas</a><h1>Motor monocilíndrico em corte</h1></header>
+<main class="pagina">
+<figure class="iso-figure">
+  <div class="iso-plate">
+    <div class="iso-plate-corners" aria-hidden="true">
+      <span class="iso-plate-corner" data-corner="fig">NS200, 4 tempos</span>
+      <span class="iso-plate-corner" data-corner="hint">Arraste para girar</span>
+      <span class="iso-plate-corner" data-corner="readout" data-readout></span>
+    </div>
+    <div class="iso-stage" tabindex="0" role="slider" aria-label="Ângulo do ciclo. Setas giram o virabrequim, espaço pausa, 1 a 4 vão para cada tempo" aria-valuemin="0" aria-valuemax="720" aria-valuenow="60"><!--FIGURA--></div>
+  </div>
+  <figcaption class="iso-legend"><span class="iso-keys">
+    <span class="iso-key"><i style="background:var(--corte)"></i>metal cortado</span>
+    <span class="iso-key"><i style="background:var(--agua)"></i>água de arrefecimento</span>
+    <span class="iso-key"><i style="background:var(--oleo)"></i>óleo</span>
+    <span class="iso-key"><i style="background:var(--fria);opacity:.5"></i>mistura fresca</span>
+    <span class="iso-key"><i style="background:var(--quente);opacity:.7"></i>gás queimando ou queimado</span>
+  </span></figcaption>
+</figure>
+<section class="painel">
+  <div class="fala"><h2 data-titulo>Admissão</h2><p data-texto></p></div>
+  <div class="comandos">
+    <button type="button" data-girar>Pausar</button>
+    <button type="button" data-separar aria-pressed="false">Separar as peças</button>
+    <label>Velocidade <input type="range" data-vel min="0" max="100" value="45" aria-label="Velocidade da câmera lenta"></label>
+  </div>
+  <div>
+    <div class="ciclo" data-ciclo>
+      <svg viewBox="0 0 720 100" preserveAspectRatio="none" role="img" aria-label="Pressão no cilindro e abertura das válvulas ao longo dos 720 graus do ciclo">
+        <line class="g-div" x1="180" x2="180" y1="0" y2="100"/><line class="g-div" x1="360" x2="360" y1="0" y2="100"/><line class="g-div" x1="540" x2="540" y1="0" y2="100"/>
+        <path class="g-adm" d="M{{ADM}}Z"/><path class="g-esc" d="M{{ESC}}Z"/>
+        <line class="g-vela" x1="335" x2="335" y1="70" y2="100"/>
+        <path class="g-p" d="M{{CURVA}}"/>
+        <line class="g-cur" data-cursor x1="60" x2="60" y1="0" y2="100"/>
+      </svg>
+    </div>
+    <div class="tempos">
+      <button type="button" data-ir="0">1 Admissão</button><button type="button" data-ir="180">2 Compressão</button><button type="button" data-ir="360">3 Expansão</button><button type="button" data-ir="540">4 Escape</button>
+    </div>
+    <p class="g-cap"><span><i style="background:var(--anatomy-strong);height:2px;vertical-align:middle"></i>pressão (pico de 60 bar)</span><span><i style="background:var(--fria);opacity:.45"></i>válvula de admissão</span><span><i style="background:var(--quente);opacity:.45"></i>válvula de escape</span><span><i style="background:#d99a00;width:3px"></i>centelha</span></p>
+  </div>
+  <dl class="dados">
+    <div><dt>Virabrequim</dt><dd data-d="giro"></dd></div><div><dt>Comando</dt><dd data-d="came"></dd></div>
+    <div><dt>Pressão</dt><dd data-d="p"></dd></div><div><dt>Volume</dt><dd data-d="v"></dd></div>
+    <div><dt>Válv. admissão</dt><dd data-d="la"></dd></div><div><dt>Válv. escape</dt><dd data-d="le"></dd></div>
+    <div><dt>Pistão desceu</dt><dd data-d="s"></dd></div><div><dt>Torque do gás</dt><dd data-d="t"></dd></div>
+  </dl>
+  <p style="margin:0;font-size:13.5px" data-lento></p>
+  <details><summary>De onde vêm os números e o que foi simplificado</summary><ul>
+    <li><b>Dos manuais:</b> diâmetro 72 mm, curso 49 mm, taxa 11:1, tempos das válvulas (admissão 0°/30°, escape 35°/0°), altura dos ressaltos, hastes das válvulas e eixo dos balancins.</li>
+    <li><b>Suposições do projeto:</b> biela de 95 mm, levantamento de 8 mm, pico de 60 bar, centelha 25° antes do PMS a 8.000 rpm e duração da queima de 55°.</li>
+    <li><b>A pressão é um modelo didático, sem validação.</b> Ele dá 15,8 N·m de torque médio do gás; a ficha técnica anuncia 18,6 N·m no eixo, que ainda desconta atrito. A pressão média do motor real deve ser maior que a do modelo.</li>
+    <li><b>Simplificado no desenho:</b> o corte mostra uma válvula de cada lado (a NS200 tem duas), uma vela de três e o cilindro em pé. Faltam a corrente de comando, a embreagem, o câmbio e o alternador. As formas são aproximadas, não medidas.</li>
+  </ul></details>
+</section>
+</main>
+<script type="module">
+/*SCRIPT*/
+</script>
+</body>
+</html>
