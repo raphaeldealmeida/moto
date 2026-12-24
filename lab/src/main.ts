@@ -1,22 +1,20 @@
+// Um programa, três módulos do site: Laboratório (/moto/lab/), Peças (/moto/pecas/) e Manutenção (/moto/manutencao/).
+// O HTML de cada um diz qual é (data-modulo). Sem rota no endereço, abre a tela de entrada do módulo.
 import { experimentos } from './fatos';
-import { montarE001 } from './ui/e001';
-import { montarE002 } from './ui/e002';
-import { montarE003 } from './ui/e003';
-import { montarE004 } from './ui/e004';
-import { montarE005 } from './ui/e005';
-import { montarRoda } from './ui/e006';
-import { montarE008 } from './ui/e008';
 import { grafo } from './pecas/grafo';
+import { enderecoForaDaqui, GRUPOS_LAB, GRUPOS_MANUTENCAO, GRUPOS_PECAS, lerRota, moduloDaRota, NOME_MODULO, PERGUNTAS_LAB, type Grupo, type Modulo } from './modulos';
+
+const MODULO = (document.documentElement.dataset.modulo ?? 'lab') as Modulo;
 
 const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
-  E001: montarE001,
-  E002: montarE002,
-  E003: montarE003,
-  E004: montarE004,
-  E005: montarE005,
-  E006: (el) => montarRoda(el, false),
-  E007: (el) => montarRoda(el, true),
-  E008: montarE008,
+  E001: (el) => { void import('./ui/e001').then((m) => m.montarE001(el)); },
+  E002: (el) => { void import('./ui/e002').then((m) => m.montarE002(el)); },
+  E003: (el) => { void import('./ui/e003').then((m) => m.montarE003(el)); },
+  E004: (el) => { void import('./ui/e004').then((m) => m.montarE004(el)); },
+  E005: (el) => { void import('./ui/e005').then((m) => m.montarE005(el)); },
+  E006: (el) => { void import('./ui/e006').then((m) => m.montarRoda(el, false)); },
+  E007: (el) => { void import('./ui/e006').then((m) => m.montarRoda(el, true)); },
+  E008: (el) => { void import('./ui/e008').then((m) => m.montarE008(el)); },
   E010: (el) => { void import('./ui/e010').then((m) => m.montarE010(el)); },
   E011: (el) => { void import('./ui/e011').then((m) => m.montarE011(el)); },
   E012: (el) => { void import('./ui/leva1').then((m) => m.montarE012(el)); },
@@ -43,91 +41,99 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   MAN: (el, arg) => { void import('./ui/manutencao').then((m) => m.montarManutencao(el, arg || undefined)); },
 };
 
-// Duas abas no menu: Experimentos (física) e Peças (catálogo, moto inteira e as páginas 3D da F5).
-const PECAS = new Set(['CAT', 'MOTO', 'MAN', 'F5', 'F5-TREM', 'F5-FREIOT', 'F5-ARREF', 'F5-OLEO', 'F5-ELET', 'F5-INJ', 'F5-FOTO']);
-const LINKS_PECAS = '<a href="#CAT" data-id="CAT" class="pecas"><strong>Catálogo</strong><span>Fichas das peças: código, 3D, fotos e onde comprar</span></a>'
-  + '<a href="#MAN/trem_forca" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Trem de força: valores, quando, como e sintomas</span></a>'
-  + '<a href="#MAN/suspensao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Suspensão e quadro: garfo, direção, balança e amortecedor</span></a>'
-  + '<a href="#MAN/eletrica" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Elétrica: bateria, carga, partida e ignição</span></a>'
-  + '<a href="#MAN/arrefecimento" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Arrefecimento: líquido, termostato, ventoinha e radiador</span></a>'
-  + '<a href="#MAN/motor" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Motor: válvulas, compressão, cilindro, pistão e torques</span></a>'
-  + '<a href="#MAN/lubrificacao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Lubrificação: óleo, filtro, tela e bomba</span></a>'
-  + '<a href="#MAN/injecao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Alimentação: filtro de ar, borboleta, bomba e injetor</span></a>'
-  + '<a href="#MAN/freio_traseiro" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Freio traseiro: pastilhas, disco, fluido e pedal</span></a>'
-  + '<a href="#MAN/freio_dianteiro" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Freio dianteiro e ABS: pastilhas, disco, fluido e pinça</span></a>'
-  + '<a href="#MAN/cambio_escape" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Câmbio, suportes do motor e escapamento</span></a>'
-  + '<a href="#MAN/rodas_guidao" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Rodas, pneus e guidão</span></a>'
-  + '<a href="#MAN/tanque_luzes" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Tanque, tampas, banco e luzes</span></a>'
-  + '<a href="#MAN/cavaletes_banco" data-id="MAN" class="pecas"><strong>Manutenção</strong><span>Cavaletes, pedaleiras, banco e protetores</span></a>'
-  + '<a href="#MOTO" data-id="MOTO" class="pecas"><strong>Moto inteira</strong><span>Casca 3D com as peças paramétricas dentro</span></a>'
-  + '<a href="#F5" data-id="F5" class="pecas"><strong>F5 · 3D</strong><span>Freio dianteiro no lugar</span></a>'
-  + '<a href="#F5-TREM" data-id="F5-TREM" class="pecas"><strong>F5 · 3D</strong><span>Do pistão ao pneu</span></a>'
-  + '<a href="#F5-FREIOT" data-id="F5-FREIOT" class="pecas"><strong>F5 · 3D</strong><span>Freio traseiro no lugar</span></a>'
-  + '<a href="#F5-ARREF" data-id="F5-ARREF" class="pecas"><strong>F5 · 3D</strong><span>Arrefecimento no lugar</span></a>'
-  + '<a href="#F5-OLEO" data-id="F5-OLEO" class="pecas"><strong>F5 · 3D</strong><span>Lubrificação no lugar</span></a>'
-  + '<a href="#F5-ELET" data-id="F5-ELET" class="pecas"><strong>F5 · 3D</strong><span>Elétrica no lugar</span></a>'
-  + '<a href="#F5-INJ" data-id="F5-INJ" class="pecas"><strong>F5 · 3D</strong><span>Injeção no lugar</span></a>'
-  + '<a href="#F5-FOTO" data-id="F5-FOTO" class="pecas"><strong>F5 · Foto</strong><span>O modelo sobre a foto</span></a>';
+const GRUPOS: Grupo[] = MODULO === 'pecas' ? GRUPOS_PECAS : MODULO === 'manutencao' ? GRUPOS_MANUTENCAO : [
+  ...GRUPOS_LAB.map((g) => ({ titulo: g.titulo, itens: g.ids.map((id) => ({ rota: id, titulo: PERGUNTAS_LAB[id], texto: `${id} · ${experimentos.find((x) => x.id === id)!.titulo}` })) })),
+  { titulo: 'Quanto confiar', itens: [{ rota: 'SENS', titulo: 'Sensibilidade', texto: 'O que mais pesa em cada resultado e o que passou na validação.' }] },
+];
+const APRESENTACAO: Record<Modulo, string> = {
+  lab: 'Experimentos de física da Dominar NS200. Mexa nos valores e veja o que acontece. Cada número mostra de onde veio e quanto se confia nele.',
+  pecas: 'Veja a moto montada, desmonte um sistema ou procure uma peça.',
+  manutencao: 'O que os manuais mandam medir, quando e como fazer, e o que cada sintoma pode ser.',
+};
+const OUTROS: Record<Modulo, string> = { lab: 'Outros experimentos', pecas: 'Outras telas de Peças', manutencao: 'Outros guias' };
 
-const nav = document.querySelector<HTMLElement>('#experimentos')!;
+const tituloDe = new Map(experimentos.map((x) => [x.id, x.titulo]));
+const cabecalho = document.querySelector<HTMLElement>('#cabecalho')!;
 const conteudo = document.querySelector<HTMLElement>('#conteudo')!;
 
-const LINKS_EXPERIMENTOS = experimentos
-  .map((x) => `<a href="#${x.id}" data-id="${x.id}"><strong>${x.id}</strong><span>${x.titulo}</span></a>`)
-  .join('')
-  + '<a href="#SENS" data-id="SENS" class="pecas"><strong>Sensibilidade</strong><span>Tornados e validação</span></a>';
-const abas = document.createElement('div');
-abas.className = 'abas';
-abas.setAttribute('role', 'tablist');
-abas.innerHTML = '<button type="button" role="tab" data-aba="exp">Experimentos</button><button type="button" role="tab" data-aba="pecas">Peças</button>';
-nav.before(abas);
-const alternar = document.createElement('button');
-alternar.type = 'button';
-alternar.className = 'alternar-menu';
-alternar.setAttribute('aria-controls', 'experimentos');
-abas.append(alternar);
-// Menu aberto na primeira visita e ao trocar de aba; recolhe ao escolher uma página.
-let menuAberto = true;
-function aplicarMenu() {
-  nav.hidden = !menuAberto;
-  document.querySelector('header')!.classList.toggle('compacto', !menuAberto);
-  alternar.setAttribute('aria-expanded', String(menuAberto));
-  alternar.textContent = menuAberto ? '▲ Recolher menu' : '☰ Menu';
-}
-alternar.addEventListener('click', () => { menuAberto = !menuAberto; aplicarMenu(); });
-nav.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) { menuAberto = false; aplicarMenu(); } });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuAberto && nav.contains(document.activeElement)) { menuAberto = false; aplicarMenu(); } });
-abas.addEventListener('click', (e) => {
-  const aba = (e.target as HTMLElement).closest('button')?.dataset.aba;
-  if (aba) { menuAberto = true; aplicarMenu(); }
-  if (aba === 'exp' && PECAS.has(rota().id)) location.hash = '#E001';
-  if (aba === 'pecas' && !PECAS.has(rota().id)) location.hash = '#CAT';
-});
+const listaDeGrupos = (atual?: string) => GRUPOS.map((g) => `<section><h2>${g.titulo}</h2><ul>${g.itens.map((i) =>
+  `<li><a href="#${i.rota}"${i.rota === atual ? ' aria-current="page"' : ''}><strong>${i.titulo}</strong>${i.texto ? `<span>${i.texto}</span>` : ''}</a></li>`).join('')}</ul></section>`).join('');
 
-function rota() {
-  const [cab, ...resto] = location.hash.slice(1).split('/');
-  return { id: (cab || 'E001').toUpperCase(), arg: resto.join('/') || undefined };
+/** Item do menu que corresponde à rota: o exato (`MAN/motor`) ou, nas fichas e pranchas, o do catálogo. */
+function itemDaRota(id: string, arg?: string) {
+  const todos = GRUPOS.flatMap((g) => g.itens.map((item) => ({ grupo: g.titulo, item })));
+  return todos.find((x) => x.item.rota.toUpperCase() === `${id}${arg ? `/${arg}` : ''}`.toUpperCase()) ?? todos.find((x) => x.item.rota === id);
 }
 
-let eraFicha = false;
+function telaDeEntrada() {
+  cabecalho.className = '';
+  cabecalho.innerHTML = `<h1>${NOME_MODULO[MODULO]}</h1><p>${APRESENTACAO[MODULO]}</p>`;
+  const entrada = document.createElement('div');
+  entrada.className = 'entrada';
+  entrada.innerHTML = listaDeGrupos();
+  conteudo.replaceChildren(entrada);
+  document.title = `${NOME_MODULO[MODULO]} · Dominar NS200`;
+}
+
+/** Trilha (módulo › grupo › página) e o menu do módulo, fechado até a pessoa pedir. */
+function trilha(id: string, arg?: string) {
+  const onde = itemDaRota(id, arg);
+  const ficha = id === 'CAT' && !!arg && arg !== 'lista' && !/^((ug2|carburada)(\/|$)|prancha-)/.test(arg);
+  const nome = tituloDe.get(id) ?? onde?.item.titulo ?? id;
+  cabecalho.className = 'fixo';
+  cabecalho.innerHTML = `<div class="trilha"><nav aria-label="Onde você está"><a href="#">${NOME_MODULO[MODULO]}</a> <span aria-hidden="true">›</span> `
+    + (ficha ? '<a href="#CAT/lista">Catálogo</a> <span aria-hidden="true">›</span> <span>Ficha da peça</span>'
+      : `${onde && onde.grupo !== nome ? `<span class="grupo">${onde.grupo} <span aria-hidden="true">›</span> </span>` : ''}<span aria-current="page">${nome}</span>`)
+    + `</nav><button type="button" aria-expanded="false" aria-controls="menu-modulo">${OUTROS[MODULO]} ▾</button></div>`
+    + `<div id="menu-modulo" class="entrada" hidden>${listaDeGrupos(ficha ? undefined : onde?.item.rota)}</div>`;
+  const botao = cabecalho.querySelector('button')!, menu = cabecalho.querySelector<HTMLElement>('#menu-modulo')!;
+  const abrirMenu = (sim: boolean) => { menu.hidden = !sim; botao.setAttribute('aria-expanded', String(sim)); botao.textContent = sim ? 'Fechar ▴' : `${OUTROS[MODULO]} ▾`; };
+  botao.addEventListener('click', () => abrirMenu(!!menu.hidden));
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) abrirMenu(false); });
+  cabecalho.onkeydown = (e) => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); botao.focus(); } };
+  document.title = `${ficha ? 'Ficha da peça' : nome} · ${NOME_MODULO[MODULO]} · Dominar NS200`;
+}
+
+/** Fim da página: anterior e próxima do mesmo módulo e a lista, para não precisar rolar tudo de volta. */
+function fimDaPagina(id: string, arg?: string) {
+  const nav = document.createElement('nav');
+  nav.className = 'fim-pagina';
+  nav.setAttribute('aria-label', 'Continuar');
+  const itens = GRUPOS.flatMap((g) => g.itens), i = itens.findIndex((x) => x.rota === itemDaRota(id, arg)?.item.rota);
+  const link = (x: { rota: string; titulo: string } | undefined, seta: (t: string) => string) => (x ? `<a href="#${x.rota}">${seta(x.titulo)}</a>` : '');
+  const vizinhos = id !== 'CAT' && i >= 0;
+  nav.innerHTML = (vizinhos ? link(itens[i - 1], (t) => `‹ ${t}`) : '') + `<a href="#">${NOME_MODULO[MODULO]}: ver tudo</a>` + (vizinhos ? link(itens[i + 1], (t) => `${t} ›`) : '');
+  return nav;
+}
+
+// Links para rota de outro módulo (por exemplo, #E017 numa página de Peças) viram o endereço completo dele.
+function acertarLinks(raiz: ParentNode) {
+  raiz.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((a) => {
+    const hash = a.getAttribute('href')!;
+    const fora = enderecoForaDaqui(hash, MODULO);
+    if (fora) a.setAttribute('href', fora);
+    const t = tituloDe.get(lerRota(hash).id);
+    if (t && !a.title) a.title = t;
+  });
+}
+new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) acertarLinks(m.target as Element); }).observe(document.body, { childList: true, subtree: true });
+
 function abrir() {
-  const { id, arg } = rota();
-  // Ao entrar na ficha de uma peça o menu começa recolhido (sem reabrir a cada troca de ficha para ficha).
-  const ehFicha = id === 'CAT' && !!arg && arg !== 'lista' && !/^((ug2|carburada)(\/|$)|prancha-)/.test(arg);
-  if (ehFicha && !eraFicha) menuAberto = false;
-  eraFicha = ehFicha;
-  const montar = MONTAR[id] ?? MONTAR.E001;
-  const naPecas = PECAS.has(id);
-  nav.innerHTML = naPecas ? LINKS_PECAS : LINKS_EXPERIMENTOS;
-  nav.setAttribute('aria-label', naPecas ? 'Peças' : 'Experimentos');
-  abas.querySelectorAll<HTMLButtonElement>('button[data-aba]').forEach((b) => b.setAttribute('aria-selected', String((b.dataset.aba === 'pecas') === naPecas)));
-  nav.querySelectorAll('a').forEach((a) => a.toggleAttribute('aria-current', a.dataset.id === id));
-  aplicarMenu();
+  const { id, arg } = lerRota(location.hash);
+  // Endereços antigos (/moto/lab/#CAT, #MOTO, #MAN, #F5...) seguem para o módulo certo, com o resto do caminho.
+  const fora = enderecoForaDaqui(location.hash, MODULO);
+  if (fora) { location.replace(fora); return; }
+  const alvoSens = /^SENS-(E\d{3})$/.exec(id);
+  if (alvoSens && document.querySelector('.sens-exp')) { document.getElementById(`sens-${alvoSens[1]}`)?.scrollIntoView(); return; }
+  const rota = alvoSens ? 'SENS' : id;
+  window.scrollTo({ top: 0 });
+  if (moduloDaRota(rota) !== MODULO || !MONTAR[rota] || (rota === 'MAN' && !arg)) { telaDeEntrada(); return; }
+  trilha(rota, arg);
   const secao = document.createElement('section');
   secao.className = 'experimento';
-  conteudo.replaceChildren(secao);
-  montar(secao, arg);
-  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(id) && s.pagina && s.pagina !== id);
+  conteudo.replaceChildren(secao, fimDaPagina(rota, arg));
+  MONTAR[rota](secao, arg);
+  const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(rota) && s.pagina && s.pagina !== rota);
   if (sistemas.length) {
     const p = document.createElement('p');
     p.className = 'ver3d';
@@ -140,8 +146,7 @@ function abrir() {
       obs.observe(secao, { childList: true, subtree: true });
     }
   }
-  document.title = `${id === 'SENS' ? 'Sensibilidade' : id === 'F5' ? 'F5 · Freio em 3D' : id === 'F5-TREM' ? 'F5 · Trem de força em 3D' : id === 'F5-FREIOT' ? 'F5 · Freio traseiro em 3D' : id === 'F5-ARREF' ? 'F5 · Arrefecimento em 3D' : id === 'F5-OLEO' ? 'F5 · Lubrificação em 3D' : id === 'F5-ELET' ? 'F5 · Elétrica em 3D' : id === 'F5-INJ' ? 'F5 · Injeção em 3D' : id === 'F5-FOTO' ? 'F5 · Modelo sobre a foto' : id === 'CAT' ? 'Catálogo de peças' : id === 'MOTO' ? 'Moto inteira em 3D' : id === 'MAN' ? 'Manutenção' : id} · Laboratório NS200`;
 }
 
-window.addEventListener('hashchange', () => { abrir(); window.scrollTo({ top: 0 }); });
+window.addEventListener('hashchange', abrir);
 abrir();

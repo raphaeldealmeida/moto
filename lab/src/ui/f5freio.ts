@@ -18,11 +18,11 @@ const PERGUNTAS = [
 ];
 
 export function montarF5Freio(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Freio dianteiro no lugar, em 3D'));
+  el.append(h('h2', {}, 'Freio dianteiro no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/F5-freio-dianteiro.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (níveis L1/L2 do plano): proporções e posições estimadas, não um modelo medido. '
-    + 'O lado do disco (direito) vem da foto do manual BR (página <a href="#F5-FOTO">F5 · Foto</a>); a posição dos pistões e a do ABS seguem marcadas <em>a conferir</em>. Arraste para girar, role para aproximar (no ponto do cursor), clique numa peça; duplo clique centraliza nela. Os nomes das peças pequenas aparecem de perto.</p>';
+    + 'O lado do disco (direito) vem da foto do manual BR (página <a href="#F5-FOTO">O modelo sobre a foto</a>); a posição dos pistões e a do ABS seguem marcadas <em>a conferir</em>. Arraste para girar, role para aproximar (no ponto do cursor), clique numa peça; duplo clique centraliza nela. Os nomes das peças pequenas aparecem de perto.</p>';
   el.append(av);
 
   const grade = h('div', { class: 'grade f5' });

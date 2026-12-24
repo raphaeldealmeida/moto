@@ -1,20 +1,17 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-modulo="lab">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Laboratório NS200</title>
+  <title>Laboratório · Dominar NS200</title>
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="stylesheet" href="/src/estilo.css" />
 </head>
 <body>
-  <header>
-    <h1>Laboratório NS200</h1>
-    <p>Experimentos de física da Dominar NS200 com dados rastreáveis. Cada número mostra de onde veio e quanto se confia nele. Responda as perguntas no caderno antes de mexer: a página mostra as respostas.</p>
-    <nav id="experimentos" aria-label="Experimentos"></nav>
-  </header>
+  <script vite-ignore src="/moto/comum/barra.js" data-modulo="lab"></script>
+  <header id="cabecalho"></header>
   <main id="conteudo"></main>
   <footer>Referencial ISO 8855 (x para a frente a partir do contato traseiro, z para cima), exceto no E008, que usa o de Meijaard (y para a direita, z para baixo). Unidades SI. Código, dados e cadernos em <a href="https://github.com/raphaeldealmeida/moto">github.com/raphaeldealmeida/moto</a>.</footer>
   <script type="module" src="/src/main.ts"></script>

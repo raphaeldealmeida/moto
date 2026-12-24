@@ -50,9 +50,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
 | P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta e no Chrome do dono; 1 fato novo (resistência do injetor), nenhuma cota de geometria |
-| P35.1 | Navegação do site: início, módulos e barra comum | página | aberta |
-| P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | bloqueada por P35.1 |
-| P35.3 | Navegação do site: seguir um assunto entre os módulos | página | bloqueada por P35.1 |
+| P35.1 | Navegação do site: início, módulos e barra comum | página | feito (24/12/2026) |
+| P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | aberta |
+| P35.3 | Navegação do site: seguir um assunto entre os módulos | página | aberta |
 
 ---
 
@@ -352,6 +352,10 @@ Bloqueios: Autodoc e eauto devolvem 403/vazio ao robô; Mercado Livre, Crosland 
 3. ir de qualquer módulo a outro com um clique, em computador e celular.
 
 E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos chegam ao lugar certo e o console fica sem erros.
+
+**Feito (24/12/2026).** Início em `/moto/inicio/`, barra comum (`comum/barra.js`) em todas as telas, e Peças e Manutenção com endereço próprio (`lab/src/modulos.ts`; montagem em `.github/montar-site.sh`). Os endereços antigos redirecionam. Cada módulo tem tela de entrada, trilha que acompanha a rolagem e saída no fim da página; a busca de peças aceita frase ("pastilha do freio"). `tests/navegacao.mjs` abre 69 telas em computador e celular. Dois juízes sem contexto concluíram as 7 tarefas de cada um sem entrar em módulo errado (computador: início 4, navegação 4; celular: 4 e 3,5, de 5); as correções vieram depois e **não foram julgadas de novo**.
+
+**Apontado pelos juízes e deixado aberto:** textos internos nas telas ("nível L1", "responda no caderno" com nome de arquivo, "peças paramétricas da F5"); ordem das aulas na visão geral (4, 2, 1, 3) e na lista (a 11 antes da 10, a 12 no fim); lista de peças muito longa sem filtro; rótulos sobrepostos no 3D do arrefecimento; as duas pastilhas dianteiras parecem compras separadas. A falta de ligação entre aula, peça, guia e experimento é a P35.3; a tela de Simuladores, a P35.2.
 
 ### P35.2 Simuladores
 

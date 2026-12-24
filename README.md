@@ -1,4 +1,22 @@
-# Simulador de Câmeras — Bajaj Dominar NS200
+# Dominar NS200 por dentro
+
+Site pessoal de estudo sobre a Bajaj Dominar NS200: [raphaeldealmeida.github.io/moto/inicio/](https://raphaeldealmeida.github.io/moto/inicio/)
+
+| A pessoa quer | Módulo | Endereço |
+|---|---|---|
+| Entender como funciona | Aulas | `/moto/aulas/` |
+| Ver a moto por dentro | Peças: 3D e catálogo | `/moto/pecas/` |
+| Cuidar da moto | Manutenção | `/moto/manutencao/` |
+| Testar a física | Laboratório | `/moto/lab/` |
+| Planejar e mexer livremente | Simuladores (câmeras) | `/moto/` |
+
+A barra do topo é uma só para todas as páginas: [`comum/barra.js`](comum/barra.js). Para conferir a navegação do site montado:
+
+```bash
+(cd lab && npx vite build) && bash .github/montar-site.sh /tmp/site-moto && node tests/navegacao.mjs /tmp/site-moto
+```
+
+## Simulador de câmeras
 
 Simulador em vista superior para planejar a posição de câmeras (dashcam / 360°) na moto.
 É um único arquivo HTML, sem build: abra `index.html` no navegador.
@@ -163,16 +181,16 @@ Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plan
 | Pasta | O que tem |
 |---|---|
 | [`dados/`](dados) | Base única: `fatos.json` (valor, unidade SI, faixa, fonte, status, confiança) e `experimentos.json` (o que cada experimento usa). Regras em [`docs/contratos.md`](docs/contratos.md) |
-| [`lab/`](lab) | Ferramenta web em Vite + TypeScript. Publicada em `/moto/lab/` |
+| [`lab/`](lab) | Ferramenta web em Vite + TypeScript. Um programa, três módulos: `/moto/lab/`, `/moto/pecas/` e `/moto/manutencao/` (`lab/src/modulos.ts`) |
 | [`ref/`](ref) | Referência em Python de cada modelo ativo; gera `dados/casos/`, que o TypeScript precisa reproduzir |
 | [`experimentos/`](experimentos) | Caderno: previsão antes, resultado e diagnóstico depois |
 | [`docs/`](docs) | [Referenciais](docs/referenciais.md) (base ISO 8855, simulador canhoto, Three.js, Meijaard) e [margens de aceitação](docs/margens.md) |
 
 ```bash
-cd lab && npm ci && npm run dev        # http://localhost:5173
+cd lab && npm ci && npm run dev        # http://localhost:5173/moto/inicio/ (o site inteiro)
 npm test && npm run typecheck          # o mesmo que o CI roda
 python3 -m unittest discover -s ref    # na raiz: testes da referência
 python3 ref/gerar_casos.py             # na raiz: regenera os casos depois de mudar um modelo ou um fato
 ```
 
-O CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda os testes Python, confere que os casos versionados batem com a referência e roda tipos, testes e build do laboratório. O [`pages.yml`](.github/workflows/pages.yml) publica o site inteiro (simulador, aulas, manuais e laboratório).
+O CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) roda os testes Python, confere que os casos versionados batem com a referência e roda tipos, testes e build do laboratório. O [`pages.yml`](.github/workflows/pages.yml) publica o site inteiro, montado por [`montar-site.sh`](.github/montar-site.sh).

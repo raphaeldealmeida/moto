@@ -1,5 +1,6 @@
 // Catálogo por prancha: barra de pranchas, figura, tabela de itens e busca no catálogo todo (modelo: catálogo da BikeAparts).
 import { NIVEIS, catalogo, type Ficha } from '../catalogo';
+import { combina, relevancia } from '../busca';
 import { catalogoPadrao, catalogosDePranchas, chaveDaFicha, fichaDoItemUg2, fichasDaPrancha, itemLimpo, rotuloPrancha, type IdCatalogo, type ItemUg2 } from '../pranchas';
 import ug2Json from '../../../dados/catalogo-ug2.json';
 import { grafo } from '../pecas/grafo';
@@ -46,8 +47,8 @@ export function montarPranchas(alvo: HTMLElement, arg?: string) {
   const rota = (c: string, it?: string) => (idCat === 'ug2' ? `#CAT/ug2/prancha-${c}` : `#CAT/prancha-${c}`) + (it ? `/${encodeURIComponent(it)}` : '');
   const nItens = (c: string) => (idCat === 'ug2' ? itensUg2(c).length : fichasDaPrancha(c).length);
 
-  alvo.append(h('h2', {}, 'Catálogo de peças'));
-  alvo.append(h('p', { class: 'peq' }, `<a href="#CAT/lista">Ver como lista por sistema</a> · ${catalogo.length} peças catalogadas · ${pranchas.length} pranchas neste catálogo.`));
+  alvo.append(h('h2', {}, 'Catálogo por desenho'));
+  alvo.append(h('p', { class: 'peq' }, `<a href="#CAT/lista">Buscar por nome ou código</a> · ${catalogo.length} peças catalogadas · ${pranchas.length} pranchas neste catálogo.`));
 
   // Seletor de catálogo + faixa de fatos (versão, documento): deixa claro de que moto é o código.
   const seletor = h('div', { class: 'seletor-catalogo', role: 'tablist', 'aria-label': 'Catálogo' });
@@ -121,7 +122,7 @@ export function montarPranchas(alvo: HTMLElement, arg?: string) {
   for (const p of ug2) for (const it of p.itens) { const f = fichaDoItemUg2(p.numero, it); if (f) descEn.set(f.id, `${descEn.get(f.id) ?? ''} ${it.descricao}`); }
 
   function resultadosBusca(q: string) {
-    const achados = catalogo.filter((f) => [f.nome, f.id, descEn.get(f.id) ?? '', ...f.codigos.map((c) => c.codigo)].join(' ').toLowerCase().includes(q)).slice(0, 80);
+    const achados = catalogo.filter((f) => combina([f.nome, f.id, nomeSistema(f.sistema), descEn.get(f.id) ?? '', ...f.codigos.map((c) => c.codigo)].join(' '), q)).sort((a, b) => relevancia(a.nome, q) - relevancia(b.nome, q)).slice(0, 80);
     miolo.innerHTML = `<h3>Busca: “${esc(q)}”</h3><p class="peq">${achados.length === 80 ? 'Primeiros 80 resultados. ' : `${achados.length} resultado(s). `}Clique na prancha para ir à figura, com a linha em destaque.</p>`
       + (achados.length ? `<table class="catalogo"><thead><tr><th>UG2</th><th>Carburada</th><th>Código</th><th>Peça</th><th>Sistema</th></tr></thead><tbody>${achados.map((f) => {
         const u = f.catalogoUg2 ? `<a href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">${esc(f.catalogoUg2.prancha)}/${esc(f.catalogoUg2.item)}</a>` : '<small>—</small>';
@@ -130,10 +131,12 @@ export function montarPranchas(alvo: HTMLElement, arg?: string) {
         return `<tr><td>${u}</td><td>${c}</td><td>${codigos(f)}</td><td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${esc(nomeSistema(f.sistema))}</td></tr>`;
       }).join('')}</tbody></table>` : '');
   }
-  entrada.addEventListener('input', () => { const q = entrada.value.trim().toLowerCase(); if (q.length >= 2) resultadosBusca(q); else prancha(); });
+  entrada.addEventListener('input', () => { const q = entrada.value.trim().toLowerCase(); quadro.classList.toggle('buscando', q.length >= 2); if (q.length >= 2) resultadosBusca(q); else prancha(); });
   document.addEventListener('keydown', function atalho(e) {
     if (!entrada.isConnected) { document.removeEventListener('keydown', atalho); return; }
     if (e.key === '/' && document.activeElement?.tagName !== 'INPUT') { e.preventDefault(); entrada.focus(); }
   });
   prancha();
+  // Celular: a lista de pranchas fica em cima da figura. Quem escolheu uma prancha quer ver a figura, não a lista de novo.
+  if (m?.[2] && destaque === undefined && matchMedia('(max-width: 900px)').matches) miolo.scrollIntoView({ block: 'start' });
 }

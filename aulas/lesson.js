@@ -77,10 +77,10 @@ export function mountLesson(o) {
   const $ = id => document.getElementById(id);
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   document.title = `Aula ${o.num} — ${o.title}`;
-  const links = ['<a href="../index.html">← Simulador</a>', '<a href="index.html">Aulas</a>']
+  const links = ['<a href="index.html">Todas as aulas</a>']
     .concat(o.prev ? [`<a href="${o.prev}">‹ Aula ${o.num - 1}</a>`] : [], o.next ? [`<a href="${o.next}">Aula ${o.num + 1} ›</a>`] : []).join('');
   const inputs = o.inputs || [], selects = o.selects || [], toggles = o.toggles || [], buttons = o.buttons || [];
-  const wrap = document.createElement('div'); wrap.style.height = '100%';
+  const wrap = document.createElement('div'); wrap.className = 'aula';
   wrap.innerHTML = `
   <header>${links}<h1>Aula ${o.num} · ${o.title}</h1><span class="sub" id="subtitle"></span></header>
   <main>
@@ -111,7 +111,7 @@ export function mountLesson(o) {
       <div id="cfgCard"></div>
     </aside>
   </main>`;
-  document.body.insertBefore(wrap, document.body.firstChild);
+  document.body.insertBefore(wrap, document.getElementById('barra-site')?.nextSibling ?? document.body.firstChild);
 
   const svg = $('sys');
   const S = { t: 0, step: 0, sel: null, playing: true, speed: 0.5, M: {}, E: null };

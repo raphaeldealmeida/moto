@@ -25,6 +25,16 @@ export function mountContexto(num, side) {
     `<div style="margin-top:4px"><a href="glossario.html" target="_blank" rel="noopener" style="color:var(--acc);font-size:13px">📖 Glossário (PMS, cSt, λ, dwell…)</a></div>`;
   side.insertBefore(d, side.firstChild);
   mountCalculos(num, side);
+  mountFim(num, side);
+}
+
+// Fim da aula: anterior, próxima e a lista, para ninguém precisar rolar tudo de volta.
+const ARQUIVOS = ['01-cilindro-e-pistao.html', '02-ciclo-4-tempos.html', '03-valvulas-e-comando.html', '04-alimentacao-e-ignicao.html', '05-lubrificacao.html', '06-arrefecimento.html', '07-embreagem-e-cambio.html', '08-transmissao-final.html', '09-configuracoes-de-cilindros.html', '10-potencia-e-torque.html', '11-dois-e-quatro-tempos.html', '12-diagnostico.html', '13-sistema-eletrico.html', '14-escape.html', '15-freios-e-abs.html', '16-suspensao.html'];
+function mountFim(num, side) {
+  const n = document.createElement('nav'); n.id = 'fim-aula'; n.setAttribute('aria-label', 'Continuar');
+  const a = (i, t) => ARQUIVOS[i - 1] ? `<a href="${ARQUIVOS[i - 1]}">${t}</a>` : '';
+  n.innerHTML = a(num - 1, `‹ Aula ${num - 1}`) + '<a href="index.html">Todas as aulas</a>' + a(num + 1, `Aula ${num + 1} ›`);
+  (side.id === 'side' ? side : side.closest('.wrap') || side).appendChild(n);
 }
 
 // "Como o cálculo funciona": de onde vem cada número mostrado na aula. [nome, fórmula, por quê / origem]

@@ -25,13 +25,13 @@ const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim'
 const RPM = Math.PI / 30;
 
 export function montarF5Elet(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Elétrica no lugar, em 3D'));
+  el.append(h('h2', {}, 'Elétrica no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E012-carga-eletrica.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O arranjo vem das pranchas 17, 23, 24, 56 e 56A do catálogo, do diagrama do circuito de carga e da figura do roteamento do chicote da nota de treinamento da FI ABS (bateria, regulador, fusíveis e relé juntos sob o banco do piloto) e da ordem de desmontagem do manual de serviço da FI (o estator fica na carcaça, dentro do rotor). '
     + 'O estator (Ø100 mm) e a bateria (105 × 87 × 105 mm) têm cotas de anúncio, de confiança baixa; o rotor, o regulador, o motor de partida e as posições sob o banco são suposições. Cabos e chicote só mostram o caminho. '
-    + 'As correntes são as do modelo da <a href="#E012">E012</a> (validação inconclusiva). '
+    + 'As correntes são as do modelo da <a href="#E012">E012 (carga da bateria)</a> (validação inconclusiva). '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 

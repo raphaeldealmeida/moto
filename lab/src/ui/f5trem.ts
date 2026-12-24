@@ -19,7 +19,7 @@ const PERGUNTAS = [
 interface Item { id: string; grupo: THREE.Group; mats: THREE.MeshStandardMaterial[]; rotulo: V3; explosao: V3; extra: THREE.Vector3; contexto: boolean; centro?: V3 }
 
 export function montarF5Trem(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Trem de força no lugar, em 3D: do pistão ao pneu'));
+  el.append(h('h2', {}, 'Trem de força no lugar, em 3D: do pistão ao pneu'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/F5-trem-de-forca.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Os <strong>dentes de todas as engrenagens são oficiais</strong> (manual de serviço) e a distância pinhão–coroa sai da corrente de 108 elos. '

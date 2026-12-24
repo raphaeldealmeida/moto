@@ -24,13 +24,13 @@ const CONTEXTO_FREIO = new Set(['roda.d', 'garfo.tubos']);
 const C = (k: number) => k - 273.15;
 
 export function montarF5Arref(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Arrefecimento no lugar, em 3D'));
+  el.append(h('h2', {}, 'Arrefecimento no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E017-arrefecimento.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O arranjo (radiador à frente do cabeçote, ventoinha atrás do núcleo, termostato no alto do cabeçote, bomba à direita no eixo do balanceador, tampa e reservatório à direita) vem do fluxograma do líquido do manual de serviço (p. 4-4) e das pranchas 3, 13 e 15. '
     + 'O tamanho e a posição do radiador e da ventoinha são suposições (os manuais não dão cota); o diâmetro das mangueiras sai das braçadeiras da prancha 15, e a pressão da tampa e o curso do termostato, do manual. '
-    + 'A temperatura é a da simulação da <a href="#E017">E017</a>, parada em marcha lenta desde o motor frio. '
+    + 'A temperatura é a da simulação da <a href="#E017">E017 (arrefecimento em marcha lenta)</a>, parada em marcha lenta desde o motor frio. '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 

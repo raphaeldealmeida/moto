@@ -26,13 +26,13 @@ const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim'
 const ABERTURA_MAX = (80 * Math.PI) / 180;           // borboleta toda aberta (desenho)
 
 export function montarF5Inj(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Injeção no lugar, em 3D'));
+  el.append(h('h2', {}, 'Injeção no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E019-consumo-na-estrada.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O arranjo vem do manual de serviço da FI ABS (localização das peças e remoção do tanque, do corpo de borboleta e do injetor), da nota de treinamento da FI USD (módulo da bomba Aisan e esquema do EVAP) e das pranchas 19 e 20 do catálogo da carburada. '
     + 'O furo da borboleta (Ø33 mm, como o carburador da carburada), a flange da bomba e as posições são suposições; o catálogo local é da carburada, e só a bomba tem código (JL171856, de anúncio). '
-    + 'Os números vêm do modelo da <a href="#E019">E019</a> (validação fraca): a gasolina por ciclo e o enchimento são contas em cima dele, e o ângulo da borboleta só acompanha o enchimento (desenho, não modelo). '
+    + 'Os números vêm do modelo da <a href="#E019">E019 (consumo na estrada)</a> (validação fraca): a gasolina por ciclo e o enchimento são contas em cima dele, e o ângulo da borboleta só acompanha o enchimento (desenho, não modelo). '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 

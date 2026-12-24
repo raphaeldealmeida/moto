@@ -20,10 +20,6 @@ footer { font-size: 0.85rem; padding: 24px 16px; }
 a { color: var(--diant); }
 code { font-size: 0.85em; }
 
-nav#experimentos { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 6px; margin: 12px 0 4px; }
-nav#experimentos a { display: flex; flex-direction: column; text-decoration: none; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; padding: 6px 9px; font-size: 0.8rem; line-height: 1.25; }
-nav#experimentos a span { color: var(--suave); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-nav#experimentos a[aria-current] { border-color: var(--diant); box-shadow: inset 0 0 0 1px var(--diant); }
 
 .aviso { background: var(--papel); border-left: 4px solid var(--tras); padding: 8px 12px; margin: 0 0 12px; }
 .aviso ol { margin: 6px 0 0; padding-left: 20px; }
@@ -104,7 +100,6 @@ th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom:
 .selo.oficial { color: var(--ok); } .selo.calculado { color: var(--diant); } .selo.estimado { color: var(--tras); }
 
 /* F5: peças em 3D */
-nav#experimentos a.pecas { border-style: dashed; }
 .ver3d { margin: -4px 0 10px; font-size: 0.9rem; }
 .aviso .nota { margin: 6px 0 0; font-size: 0.88rem; color: var(--suave); }
 .grade.f5 { grid-template-columns: minmax(0, 5fr) minmax(280px, 2fr); }
@@ -170,11 +165,7 @@ table.reproj tr[data-peca]:hover { background: var(--papel); }
 .achados ul { padding-left: 18px; }
 .achados li { margin: 0 0 6px; }
 
-/* F8 · abas do menu e catálogo de peças */
-.abas { display: flex; gap: 4px; margin: 12px 0 0; }
-.abas button { font: inherit; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--linha); border-bottom: none; border-radius: 8px 8px 0 0; background: transparent; color: var(--suave); cursor: pointer; }
-.abas button[aria-selected="true"] { background: var(--papel); color: var(--tinta); font-weight: 600; }
-.abas + nav#experimentos { margin-top: 0; padding-top: 8px; border-top: 1px solid var(--linha); }
+/* F8 · catálogo de peças */
 .controles-catalogo { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
 .controles-catalogo input { flex: 1 1 240px; }
 .controles-catalogo input, .controles-catalogo select { font: inherit; padding: 6px 8px; border: 1px solid var(--linha); border-radius: 6px; background: var(--papel); color: var(--tinta); }
@@ -211,7 +202,7 @@ small.fonte { display: block; color: var(--texto-2, #8a919b); margin-top: .2rem;
 .faixa-catalogo small { color: var(--suave); }
 .faixa-catalogo b { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 10px; background: #2563eb; color: #fff; font-size: 0.75rem; font-weight: 600; }
 .catalogo-pranchas { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 14px; align-items: start; }
-.barra-pranchas { position: sticky; top: 8px; max-height: 80vh; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; padding: 8px; background: var(--papel); }
+.barra-pranchas { position: sticky; top: 58px; max-height: 80vh; overflow: auto; border: 1px solid var(--linha); border-radius: 8px; padding: 8px; background: var(--papel); }
 .barra-pranchas input { width: 100%; box-sizing: border-box; font: inherit; padding: 5px 8px; border: 1px solid var(--linha); border-radius: 6px; margin-bottom: 6px; background: var(--papel); color: var(--tinta); }
 .barra-pranchas ol { list-style: none; margin: 0; padding: 0; }
 .barra-pranchas li { padding: 4px 6px; border-radius: 6px; font-size: 0.85rem; display: flex; justify-content: space-between; gap: 6px; }
@@ -233,20 +224,10 @@ tr.linha-destaque { background: rgba(217, 119, 6, 0.22); outline: 2px solid #d97
 .selo-obs.loja { background: rgba(34, 197, 94, 0.2); border-color: #22c55e; }
 @media (max-width: 900px) { .catalogo-pranchas, .prancha-duas { grid-template-columns: 1fr; } .barra-pranchas { position: static; max-height: 240px; } }
 .tabela-prancha .selo-nivel, .tabela-prancha .selo-obs { white-space: nowrap; }
-.figura-prancha { position: sticky; top: 8px; }
+.figura-prancha { position: sticky; top: 58px; }
 @media (max-width: 900px) { .figura-prancha { position: static; } }
 
-/* menu recolhível: botão à direita das abas; barra de abas fica no topo ao rolar */
-.abas { position: sticky; top: 0; z-index: 20; background: var(--fundo, var(--papel)); align-items: flex-end; }
-.abas .alternar-menu { margin-left: auto; border-radius: 8px; border-bottom: 1px solid var(--linha); margin-bottom: 4px; }
-nav#experimentos[hidden] { display: none; }
 
-/* cabeçalho enxuto: com o menu recolhido, só título pequeno e abas; aberto, a grade rola em até 40% da tela */
-header.compacto { padding-top: 6px; }
-header.compacto h1 { font-size: 1.05rem; margin: 0; }
-header.compacto > p { display: none; }
-header.compacto .abas { margin-top: 4px; }
-nav#experimentos { max-height: 40vh; overflow-y: auto; }
 
 /* cabeçalhos clicáveis para ordenar a lista do catálogo */
 table.catalogo th button.ordenar { all: unset; cursor: pointer; font-weight: inherit; color: inherit; white-space: nowrap; }
@@ -301,3 +282,45 @@ table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descendin
 .seletor-catalogo a.ativo { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
 .seletor-catalogo a small { opacity: 0.8; }
 .desc-en { color: var(--suave); }
+
+/* P35 · tela de entrada de cada módulo e trilha das páginas */
+.entrada section { margin: 18px 0 0; }
+.entrada h2 { font-size: 1.1rem; margin: 0 0 8px; }
+.entrada ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 8px; }
+.entrada li { display: flex; }
+.entrada a { flex: 1; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; min-height: 44px; color: var(--tinta); text-decoration: none; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; line-height: 1.3; }
+.entrada a:hover, .entrada a:focus-visible, .entrada a[aria-current] { border-color: var(--diant); }
+.entrada a strong { font-weight: 600; }
+.entrada a span { color: var(--suave); font-size: 0.85rem; }
+.trilha { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; font-size: 0.92rem; }
+.trilha nav { color: var(--suave); }
+.trilha [aria-current] { color: var(--tinta); }
+.trilha button { font: inherit; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); cursor: pointer; }
+#menu-modulo { border-bottom: 1px solid var(--linha); padding-bottom: 16px; }
+#menu-modulo[hidden] { display: none; }
+@media (max-width: 600px) { .trilha .grupo { display: none; } }
+/* celular: tabela larga rola dentro dela mesma, sem empurrar a página */
+@media (max-width: 700px) {
+  main select { max-width: 100%; }
+  main table { display: block; max-width: 100%; overflow-x: auto; }
+  main table.catalogo td { min-width: 104px; }
+  main table.catalogo td:has(.selo-nivel) { min-width: 0; }
+  main .fonte, main code { overflow-wrap: anywhere; }
+  .grade > *, .visual > * { min-width: 0; }
+  .controles-catalogo select, .controles-catalogo input { max-width: 100%; min-width: 0; }
+}
+
+/* trilha sempre à mão ao rolar; índice da página e saída no fim */
+#cabecalho.fixo { position: sticky; top: 0; z-index: 20; padding-top: 8px; padding-bottom: 6px; background: var(--fundo); }
+#cabecalho.fixo .trilha { flex-wrap: nowrap; }
+#cabecalho.fixo .trilha nav { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#cabecalho.fixo .trilha button { flex: none; }
+#menu-modulo { max-height: calc(100vh - 70px); max-height: calc(100dvh - 70px); overflow-y: auto; }
+main section, main h3, .miolo-prancha { scroll-margin-top: 62px; }
+.indice { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.indice button { font: inherit; font-size: 0.9rem; min-height: 40px; padding: 4px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--diant); cursor: pointer; }
+.fim-pagina { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 8px; margin-top: 28px; }
+.fim-pagina a { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: 6px 12px; text-decoration: none; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; }
+.fim-pagina a:hover, .indice button:hover { border-color: var(--diant); }
+@media (max-width: 900px) { .catalogo-pranchas > *, .miolo-prancha > * { min-width: 0; } .catalogo-pranchas, .prancha-duas { grid-template-columns: minmax(0, 1fr); } .barra-pranchas li { padding: 10px 6px; } }
+@media (max-width: 900px) { .catalogo-pranchas.buscando .barra-pranchas { display: none; } }

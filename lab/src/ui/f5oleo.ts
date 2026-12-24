@@ -24,13 +24,13 @@ const C = (k: number) => k - 273.15;
 const RPM = Math.PI / 30;
 
 export function montarF5Oleo(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Lubrificação no lugar, em 3D'));
+  el.append(h('h2', {}, 'Lubrificação no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E018-pressao-do-oleo.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O arranjo (tela no fundo, entrando pela esquerda; bomba atrás da embreagem, tocada pela engrenagem dela; filtro de papel embaixo, à direita; interruptor no cabeçote) vem da vista explodida e do fluxograma do óleo do manual de serviço (cap. 7, p. 7-2, 7-4 e 7-5) e das pranchas 3, 11, 12 e 14. '
     + 'O filtro tem as cotas do HF155 (Ø41 × 69 mm, anúncios que o dão para a Dominar 200 e a Pulsar 200 NS); a tela, os rotores e a engrenagem são suposições. As galerias são furos da carcaça: o desenho só mostra o caminho. '
-    + 'A pressão é a do modelo da <a href="#E018">E018</a> (validação fraca, P07); a luz segue a lógica do painel do manual da FI (abaixo de 0,9 bar, só acima de 3500 rpm e com o líquido entre 50 e 60 °C, tomado igual ao óleo). '
+    + 'A pressão é a do modelo da <a href="#E018">E018 (pressão do óleo)</a> (validação fraca, P07); a luz segue a lógica do painel do manual da FI (abaixo de 0,9 bar, só acima de 3500 rpm e com o líquido entre 50 e 60 °C, tomado igual ao óleo). '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 

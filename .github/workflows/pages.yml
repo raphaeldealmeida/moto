@@ -1,6 +1,6 @@
 name: Pages
 
-# Publica o site inteiro: simulador, aulas e manuais como hoje, mais o laboratório em /moto/lab/.
+# Publica o site inteiro: início, simulador, aulas, peças, manutenção, laboratório e manuais.
 # Exige Settings → Pages → Source = "GitHub Actions".
 on:
   push:
@@ -31,14 +31,9 @@ jobs:
           npm ci
           npm run typecheck
           npm test
-          npx vite build --base=/moto/lab/
+          npx vite build
       - name: Montar o site
-        run: |
-          mkdir _site
-          git archive HEAD | tar -x -C _site
-          rm -rf _site/lab _site/ref _site/tests _site/.github _site/.claude
-          cp -r lab/dist _site/lab
-          touch _site/.nojekyll
+        run: bash .github/montar-site.sh _site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site

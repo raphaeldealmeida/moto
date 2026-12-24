@@ -10,6 +10,7 @@ import { COTAS_LOTE22 } from '../pecas/lote22';
 import { COTAS_LOTE24 } from '../pecas/lote24';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
+import { combina, relevancia } from '../busca';
 import { manutencoes } from '../manutencao';
 import { geometriaDe } from '../pecas/todas';
 import { medidas } from '../pecas/medidas';
@@ -33,8 +34,8 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
   // #CAT e #CAT/ug2/prancha-N[/item]: catálogo por prancha da UG2 (padrão); #CAT/prancha-N[/item] e #CAT/carburada: a carburada (referência); #CAT/lista: lista por sistema; #CAT/<id da peça>: ficha.
   if (!id || /^((ug2|carburada)(\/|$)|prancha-)/.test(id)) { void import('./prancha').then((m) => m.montarPranchas(alvo, id)); return; }
   if (id !== 'lista') { montarFicha(alvo, id); return; }
-  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Ver por prancha (como o catálogo da Bajaj)</a>'));
-  alvo.append(h('h2', {}, 'Catálogo de peças'));
+  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">Catálogo por desenho</a>'));
+  alvo.append(h('h2', {}, 'Buscar por nome ou código'));
   alvo.append(h('p', { class: 'peq' }, `${catalogo.length} peças catalogadas até agora. Cada ficha diz de onde vem cada código, o nível do modelo 3D (L0 casca de terceiros, L1 paramétrico, A aproximado, M medido), as fotos de referência com a proveniência e onde comprar. O catálogo cresce em lotes, prancha a prancha do catálogo da Bajaj.`));
   const controles = h('div', { class: 'controles-catalogo' });
   controles.innerHTML = '<input type="search" placeholder="Buscar por nome, código ou sistema" aria-label="Buscar peça">'
@@ -61,7 +62,8 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
   function desenhar() {
     const q = busca.value.trim().toLowerCase(), s = sistema.value;
     const itens = catalogo.filter((f) => (!s || f.sistema === s)
-      && (!q || [f.nome, f.id, nomeSistema(f.sistema), ...f.codigos.map((c) => c.codigo)].join(' ').toLowerCase().includes(q)));
+      && (!q || combina([f.nome, f.id, nomeSistema(f.sistema), ...f.codigos.map((c) => c.codigo)].join(' '), q)));
+    if (q) itens.sort((a, b) => relevancia(a.nome, q) - relevancia(b.nome, q));
     const col = ordem && COLUNAS.find((c) => c.chave === ordem!.chave);
     if (col && ordem) {
       // Vazios (sem código, sem 3D) vão sempre para o fim, em qualquer direção.
@@ -80,7 +82,7 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
     }).join('');
     lista.innerHTML = `<table class="catalogo"><thead><tr>${cab}</tr></thead><tbody>`
       + itens.map((f) => `<tr><td><a href="#CAT/${f.id}">${esc(f.nome)}</a></td><td>${codigos(f)}</td><td>${esc(nomeSistema(f.sistema))}</td><td>${selo(f)}</td><td>${f.fotos.length || ''}</td><td>${f.compra.length || ''}</td></tr>`).join('')
-      + '</tbody></table>' + (itens.length ? '' : '<p class="peq">Nenhuma peça com esse filtro.</p>');
+      + '</tbody></table>' + (itens.length ? '' : '<p class="peq">Nenhuma peça com essas palavras. Tente menos palavras (só “pastilha”, por exemplo) ou veja o <a href="#CAT">catálogo por desenho</a>.</p>');
   }
   lista.addEventListener('click', (e) => {
     const chave = (e.target as HTMLElement).closest<HTMLElement>('button.ordenar')?.dataset.col;
@@ -112,7 +114,7 @@ function numerosChave(id: string): { valor: string; rotulo: string }[] {
 function montarFicha(alvo: HTMLElement, id: string) {
   const f = ficha(id);
   if (!f) { alvo.append(h('h2', {}, 'Peça não encontrada'), h('p', {}, `Não há ficha "${esc(id)}". <a href="#CAT">Voltar ao catálogo</a>.`)); return; }
-  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT">← Catálogo de peças</a>'));
+  alvo.append(h('p', { class: 'peq' }, '<a href="#CAT/lista">← Buscar outra peça</a>'));
   const geo = geometriaDe(f.id);
   const chavePr = chaveDaFicha(f);
   const cartao = (titulo: string, html: string, extra = '') => { const c = h('section', { class: `cartao ${extra}`.trim() }); c.innerHTML = `<h3>${titulo}</h3>${html}`; return c; };

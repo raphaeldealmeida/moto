@@ -21,7 +21,7 @@ const path = (pts: P2[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)
 
 export function montarF5Foto(el: HTMLElement, idx = 0) {
   const foto = fotos[idx] ?? fotos[0];
-  el.append(h('h2', {}, 'F5 · O modelo sobre a foto da moto'));
+  el.append(h('h2', {}, 'O modelo sobre a foto da moto'));
   if (fotos.length > 1) {
     const sel = h('select', { 'aria-label': 'Foto usada na reprojeção' }) as HTMLSelectElement;
     fotos.forEach((f, i) => { const o = h('option', { value: String(i) }, `${f.variante}: ${f.id}`) as HTMLOptionElement; o.selected = f === foto; sel.append(o); });

@@ -1,6 +1,6 @@
 // Peças comuns das páginas 3D da F5: conversão de referencial, malhas, ficha da peça e procedimento.
 import * as THREE from 'three';
-import { fato } from '../fatos';
+import { experimentos, fato } from '../fatos';
 import type { Forma, V3 } from '../pecas/freio-d';
 import { EXTERNOS, grafo, liberados, peca, type Passo, type Procedimento } from '../pecas/grafo';
 import { num } from './comum';
@@ -107,7 +107,7 @@ export function mostrarFicha(alvo: HTMLElement, id: string, agora: string | null
   const nomeDe = (x: string) => EXTERNOS[x] ?? peca(x).nome;
   alvo.innerHTML = `<h3>${p.nome}</h3><p>${p.funcao}</p>`
     + (agora ? `<p class="agora"><strong>Agora:</strong> ${agora}</p>` : '')
-    + `<p class="meta">Sistema: ${sis.nome}${sis.experimentos.length ? ` · experimentos ${sis.experimentos.map((x) => `<a href="#${x}">${x}</a>`).join(', ')}` : ''} · nível ${p.nivel}${p.codigo ? ` · peça ${p.codigo}` : ''}</p>`
+    + `<p class="meta">Sistema: ${sis.nome}${sis.experimentos.length ? ` · experimentos: ${sis.experimentos.map((x) => `<a href="#${x}">${experimentos.find((e) => e.id === x)?.titulo ?? x} (${x})</a>`).join('; ')}` : ''} · nível ${p.nivel}${p.codigo ? ` · peça ${p.codigo}` : ''}</p>`
     + (p.fatos.length ? `<table><tbody>${p.fatos.map((fid) => { const f = fato(fid); return `<tr><td>${f.nome}</td><td>${num(f.valor, Number.isInteger(f.valor) ? 0 : f.unidade === 'm' ? 4 : 2)} ${f.unidade === '1' ? '' : f.unidade}</td><td><span class="selo ${f.status}">${f.status}</span></td></tr>`; }).join('')}</tbody></table>` : '')
     + `<ul class="conexoes">${con.map((c) => {
       const outro = c.de === p.id ? c.para : c.de; const seta = c.de === p.id ? '→' : '←';

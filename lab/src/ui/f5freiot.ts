@@ -20,12 +20,12 @@ const PERGUNTAS = [
 const CONTEXTO = new Set(['roda.t', 'roda.t.eixo', 'quadro.balanca']);
 
 export function montarF5FreioT(el: HTMLElement) {
-  el.append(h('h2', {}, 'F5 · Freio traseiro no lugar, em 3D'));
+  el.append(h('h2', {}, 'Freio traseiro no lugar, em 3D'));
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E016-freio-traseiro.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
     + 'O disco à direita vem da foto do manual BR; a posição da pinça (no alto do disco, sobre a balança), do eixo do pedal, do mestre e do reservatório vem da figura de roteamento das mangueiras do ABS (Anexo C), com o disco de 230 mm como escala. '
-    + 'A razão do pedal, o cilindro mestre e o pistão da pinça são suposições (pendência P08), as mesmas da <a href="#E016">E016</a>. '
+    + 'A razão do pedal, o cilindro mestre e o pistão da pinça são suposições (pendência P08), as mesmas da <a href="#E016">E016 (freio traseiro)</a>. '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
   el.append(av);
 

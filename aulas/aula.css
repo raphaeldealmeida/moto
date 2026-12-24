@@ -30,7 +30,8 @@
     header a:hover { color: var(--txt); }
     header h1 { font-size: 16px; margin: 0; font-weight: 650; }
     header .sub { color: var(--mut); font-size: 13px; margin-left: auto; text-align: right; }
-    main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: calc(100% - 49px); }
+    main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; height: calc(100% - 49px - var(--barra, 0px)); }
+    .aula { height: 100%; }
     #left { display: flex; flex-direction: column; min-height: 0; }
     #stage { position: relative; flex: 1; min-height: 0; overflow: hidden; touch-action: none; background-color: var(--stage);
       background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: 24px 24px; }
@@ -271,3 +272,8 @@ html[data-tema="escuro"] .org-formula { color: #93c5fd; }
 html[data-tema="escuro"] .org-manual { color: #86efac; }
 html[data-tema="escuro"] .org-modelo { color: #c4b5fd; }
 html[data-tema="escuro"] .org-estimativa { color: #fcd34d; }
+
+/* fim da aula: continuar ou voltar à lista (contexto.js) */
+#fim-aula { order: 99; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 4px; }
+#fim-aula a { flex: 1 1 auto; min-height: 44px; display: flex; align-items: center; justify-content: center; padding: 0 12px; color: var(--acc); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+@media (max-width: 900px) { header a { min-height: 32px; display: inline-flex; align-items: center; } }
