@@ -1,4 +1,6 @@
-# P05: dois cenários do monoshock (para o dono decidir)
+# P05: cenários do monoshock (para o dono decidir)
+
+**Atualizado em 24/12/2026 com um terceiro cenário, C, e recomendação: veja o fim.**
 
 Gerado em 21/12/2026 com o modelo de hoje (`entradaArfagem` e `entradaMoto3d`, trocando só `monoshock.dist_pivo` e `monoshock.altura_balanca`). **Só verificação**: nenhum dado publicado foi previsto, e nenhum fato foi alterado.
 
@@ -39,3 +41,43 @@ Gerado em 21/12/2026 com o modelo de hoje (`entradaArfagem` e `entradaMoto3d`, t
 - **Esperar**: manter A até a P15 achar foto ou anúncio da balança ou do amortecedor com os olhais.
 
 Nada foi aplicado. Reprodução: trocar os dois fatos por `Subst` em `entradaArfagem('arrancada', s)` e `entradaMoto3d(s)`.
+
+## 24/12/2026: cenário C, lido no desenho da balança, e o que separa os três
+
+Só verificação: nenhum dado publicado foi previsto, e nenhum fato foi alterado. A rigidez da mola e o curso do amortecedor não foram achados na web (três buscas). Reprodução: `python3 ref/olhal_desenho.py`.
+
+**De onde vem o C.** Três desenhos de computador da balança (BikeAparts, 99rpm e prancha 26 do catálogo UG2) mostram o suporte do amortecedor com o furo. As linhas paralelas continuam paralelas, então a proporção vale, e a escala sai do comprimento da balança (0,553 m). As três figuras parecem o mesmo modelo de computador: contam como uma fonte, não como três.
+
+| | A (hoje) | B (casca) | C (desenho) |
+|---|---|---|---|
+| Olhal de baixo, distância ao pivô | 0,12 m | 0,19 m | **0,222 m** (0,20 a 0,25) |
+| Altura sobre a linha pivô-eixo | 0,03 m | 0,09 m | **0,083 m** (0,067 a 0,10) |
+| O amortecedor encurta (roda: 120 mm) | 26 mm | 46 mm | **48 mm** (45 a 50) |
+| Roda ÷ amortecedor | 4,6 | 2,6 | **2,5** |
+| Mola | 457 N/mm | 154 N/mm | **139 N/mm** (130 a 158) |
+| Mola, com a taxa de roda na faixa toda (15 a 32 N/mm) | 312 a 665 | não calculada | 94 a 202 |
+| Força da mola com a moto parada | 5.130 N | 2.970 N | **2.820 N** |
+| Força no fim do curso | 13.300 N | 7.900 N | **7.560 N** |
+| Taxa de roda, início e fim | 23 e 17 N/mm (amolece) | 22 e 22 | **22 e 25 (endurece pouco)** |
+| Inclinação do amortecedor | 97° (para trás) | 63° | **54°** (para a frente) |
+
+**Três conferências que não usam a posição do olhal do C**
+
+| Conferência | Resultado | A | B | C |
+|---|---|---|---|---|
+| Mola pelas fotos da JL122006 (arame, diâmetro, voltas) | 105 N/mm (65 a 155) | não bate | no limite | bate |
+| Casca do artista (P13): 0,19 m e 0,09 m | faixas 0,16 a 0,22 e 0,06 a 0,12 | não bate | é a origem do B | no limite da distância; bate na altura |
+| Lado para onde o amortecedor inclina (prancha 26 e casca) | para a frente | não bate | bate | bate |
+
+Para dar 457 N/mm, com o diâmetro e as voltas da foto, o arame teria uns 17 mm; a foto mostra 10 a 14 mm.
+
+**O que segue incerto**
+- A mola fotografada é a da JL122006; a da UG2 é a JF122134, cuja única foto está em perspectiva forte e não foi medida.
+- A conta da mola depende da quarta potência do arame: 10 % de erro no arame viram uns 45 % na rigidez. Ela serve para excluir o A, não para escolher entre B e C.
+- A faixa do C supõe o suporte no meio da moto, com até 20 mm de desvio, e a vertical do desenho igual à da moto.
+- A mola do modelo sai da taxa de roda de 22 N/mm, que é suposta.
+- E010 e E011 não foram rodados com o C. Com o B quase não mudaram, porque a taxa de roda é a mesma.
+
+**Recomendação: C.** É medido na própria peça, inclusive no desenho da UG2. O B fica como conferência.
+
+**Se o dono escolher C (ou B):** mudar `monoshock.dist_pivo` e `monoshock.altura_balanca` (com a faixa nova), regenerar `dados/casos`, rodar E010 e E011, refazer no Blender o suporte, o quadro e a balança de `#F5-SUSPT`, trocar os números dos textos e repetir o teste de peça atravessando peça.
