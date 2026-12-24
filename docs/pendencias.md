@@ -59,6 +59,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P38 | Freio dianteiro como mecanismo vivo: segundo sistema do padrão, para medir o custo | 3D | feito (24/12/2026) |
 | P39 | Freio traseiro como mecanismo vivo, em paralelo com a P40 | 3D | feito (24/12/2026) |
 | P40 | Suspensão traseira como mecanismo vivo (página nova), em paralelo com a P39 | 3D | feito (24/12/2026) |
+| P41 | Lubrificação como mecanismo vivo, em paralelo com a P42 | 3D | aberta (24/12/2026: em andamento) |
+| P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | aberta (24/12/2026: em andamento) |
 
 ---
 
@@ -439,4 +441,9 @@ Pedido do dono (24/12/2026): repetir o padrão da P36 num sistema só, para medi
 
 Pedido do dono (24/12/2026): dois sistemas em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal. Regra escrita antes de modelar em `docs/margens.md` (P39 e P40).
 
-**Feito (24/12/2026):** no ar em `#F5-FREIOT/pinca` e `#F5-SUSPT`, com peças modeladas no Blender, corte, vista explodida e passeio de 6 passos. Os dois passaram nos cinco critérios. Forma por três juízes às cegas, na segunda rodada: freio 3,79 de 5 (a primeira deu 3,31) e suspensão 3,56 (a primeira deu 3,61). Só verificação. Ficaram abaixo de 3,5: suporte da pinça, pedal, balança, esticadores e pontas da balança. O encurtamento do amortecedor (26 mm para 120 mm na roda) depende do ponto suposto da P05. Laudo e custo: `docs/lotes/conferencia-p39-p40.md`.
+**Feito (24/12/2026):** no ar em `#F5-FREIOT/pinca` e `#F5-SUSPT`, com peças modeladas no Blender, corte, vista explodida e passeio de 6 passos. Os dois passaram nos cinco critérios. Forma por três juízes às cegas, na segunda rodada: freio 3,79 de 5 (a primeira deu 3,31) e suspensão 3,56 (a primeira deu 3,61). Só verificação. Ficaram abaixo de 3,5: suporte da pinça, pedal, balança, esticadores e pontas da balança. O encurtamento do amortecedor foi corrigido no mesmo dia pela P05: 48 mm para 120 mm na roda. Laudo e custo: `docs/lotes/conferencia-p39-p40.md`.
+
+## P41 e P42: lubrificação e arrefecimento como mecanismos vivos
+
+Pedido do dono (24/12/2026): os dois em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal. Regra escrita antes de modelar em `docs/margens.md` (P41 e P42).
+
