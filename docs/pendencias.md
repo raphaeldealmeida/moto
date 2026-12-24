@@ -14,7 +14,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P02 | Freio dianteiro: alavanca, cilindro mestre, pinça, atrito (E002) | dado | aberta (mestre Ø13 mm achado em 21/12/2026; faltam pistões da pinça e alavanca) |
 | P03 | Incerteza do 0 a 100 (E005) | dado | aberta |
 | P04 | Altura do pinhão (E010) | dado | aberta |
-| P05 | Monoshock: olhal de baixo e curso | dado | aberta (24/12/2026: três cenários comparados, recomendado o C, 22 cm; falta o dono escolher) |
+| P05 | Monoshock: olhal de baixo e curso | dado | feito (24/12/2026) |
 | P06 | Decidir a altura do pinhão (E010 × E015) | decisão | bloqueada por P04 |
 | P07 | Pressão do interruptor de óleo (E018) | dado | feito (2026-12-20) |
 | P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta (mestre Ø14 mm achado em 21/12/2026; faltam pistão da pinça e pedal) |

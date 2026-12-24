@@ -2471,39 +2471,40 @@
     {
       "id": "monoshock.dist_pivo",
       "nome": "Olhal de baixo do monoshock: distância do pivô ao longo da balança",
-      "valor": 0.12,
+      "valor": 0.222,
       "unidade": "m",
       "faixa": [
-        0.08,
+        0.2,
         0.25
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "documento",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "Catálogo de peças Pulsar 200 NS/AS BS IV (manuais/bajaj-pulsar-ns200-parts-manual.pdf), prancha 28 \"Swing Arm / Rear Shock Absorber\" (manuais/img/pecas/p28-balanca-amortecedor.jpg)",
-        "local": "vista explodida: o olhal de baixo do amortecedor (item 1) prende num suporte em cima da balança, logo atrás do pivô; ~12 cm medidos na proporção do desenho (pivô → eixo = 0,553 m), em perspectiva"
+        "documento": "Desenhos da balança: manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf, prancha 26 (DT122029), e JL122013 em lab/public/catalogo/fotos/ (BikeAparts e 99rpm)",
+        "local": "furo do suporte do amortecedor medido na proporção do desenho (projeção ortográfica, escala por balanca.comprimento): ref/olhal_desenho.py"
       },
-      "variante": "NS200",
-      "nota": "Até 20/12/2026 era suposição (0,22 m, faixa 0,12–0,32). É o fato que decide se a suspensão traseira endurece ou amolece ao comprimir: perto de 0,12 m ela amolece; acima de ~0,17 m, endurece. Medida num desenho em perspectiva: faixa larga. Conflito de plausibilidade: com 0,12 m, o amortecedor teria só 26 mm de curso para os 120 mm da roda e mola de ~460 N/mm, fora do comum (40–60 mm e 100–200 N/mm); valores comuns pedem b ≥ ~0,2 m. Por isso a faixa vai até 0,25 m. Conflito (P13, 20/12/2026): na casca de terceiros, a ponta de baixo do amortecedor fica a ~0,19 m do pivô (0,16 a 0,22) e ~9 cm acima da linha pivô–eixo, e o eixo da casca prolongado corta a balança a 0,22 a 0,27 m; a casca não tem olhais (fatos monoshock.ponta_baixo_casca_*, inclinacao_casca). Pende para o lado dos ~0,2 m."
+      "variante": "Pulsar NS200 UG2 e BS IV (mesmo desenho)",
+      "nota": "Escolha do dono em 24/12/2026 (P05, cenário C); antes 0,12 m, lido na prancha 28 sem corrigir a projeção. Conferências que não usam esta medida: casca de terceiros a 0,19 m (0,16 a 0,22); mola estimada pelas fotos em 105 N/mm (65 a 155), contra 139 N/mm do modelo com 0,222 m e 457 com 0,12 m; amortecedor inclinado para a frente, como na prancha. As três figuras parecem o mesmo modelo de computador: contam como uma fonte. Só verificação. Laudo: docs/lotes/p05-cenarios-monoshock.md."
     },
     {
       "id": "monoshock.altura_balanca",
       "nome": "Olhal de baixo do monoshock: altura acima da linha pivô–eixo",
-      "valor": 0.03,
+      "valor": 0.083,
       "unidade": "m",
       "faixa": [
-        0.0,
-        0.06
+        0.067,
+        0.12
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "Catálogo de peças Pulsar 200 NS/AS BS IV (manuais/bajaj-pulsar-ns200-parts-manual.pdf), prancha 28 \"Swing Arm / Rear Shock Absorber\" (manuais/img/pecas/p28-balanca-amortecedor.jpg)",
-        "local": "o suporte do olhal fica em cima da travessa da balança; altura não cotada (0 a 6 cm)"
+        "documento": "Desenhos da balança: manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf, prancha 26 (DT122029), e JL122013 em lab/public/catalogo/fotos/ (BikeAparts e 99rpm)",
+        "local": "mesma medida de monoshock.dist_pivo: ref/olhal_desenho.py (0,067 a 0,10 m); a faixa vai até 0,12 m por causa da casca (monoshock.ponta_baixo_casca_altura)"
       },
-      "variante": "NS200"
+      "variante": "Pulsar NS200 UG2 e BS IV (mesmo desenho)",
+      "nota": "Escolha do dono em 24/12/2026 (P05, cenário C); antes 0,03 m, suposto."
     },
     {
       "id": "monoshock.comprimento",

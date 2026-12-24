@@ -104,7 +104,7 @@ export const FIO_MOLA = FIO;
 /** Óleo e gás por dentro (mm, no referencial do amortecedor): trechos cheios [de, até] para cada câmara. */
 export function camaras(e: EstadoSusp) {
   const d = e.L - DESENHO;
-  return { baixo: [46.2, 158.9 + d] as const, alto: [171.1 + d, 185.9] as const, reserva: [26.2, 65.9 + recuoGas(e)] as const, gas: [74.1 + recuoGas(e), 92.9] as const };
+  return { baixo: [46.2, 148.9 + d] as const, alto: [161.1 + d, 175.9] as const, reserva: [26.2, 65.9 + recuoGas(e)] as const, gas: [74.1 + recuoGas(e), 92.9] as const };
 }
 
 // ---------- Lomba: traseira da moto em cima da roda, com a força da mola e do óleo do modelo ----------
@@ -144,8 +144,8 @@ export const COTAS_SUSP: Cota[] = [
   { o: 'Balança: do pivô ao eixo da roda', valor: mm('balanca.comprimento'), origem: 'pela foto', fonte: 'foto do manual do proprietário, com a câmera calibrada' },
   { o: 'Proporções do amortecedor e voltas da mola', valor: '9 voltas', origem: 'pela foto', fonte: 'fotos das peças JL122006 e JF122134; as fotos não trazem escala' },
   { o: 'Comprimento do amortecedor, de olhal a olhal', valor: mm('monoshock.comprimento'), origem: 'suposto', fonte: 'anúncios de reposição dão de 290 a 338 mm' },
-  { o: 'Onde o amortecedor prende na balança', valor: `${mm('monoshock.dist_pivo')} do pivô, ${mm('monoshock.altura_balanca')} acima da linha até a roda`, origem: 'suposto', fonte: 'a medida mais incerta da página: outra leitura do projeto dá 190 mm e 90 mm, e o amortecedor encurtaria quase o dobro' },
-  { o: 'Força da mola', valor: `${br(MONO.ks / mil, 0)} N por mm`, origem: 'suposto', fonte: 'calculada para a moto afundar como o esperado; com o ponto de apoio de cima, sai umas 3 vezes mais dura que a de motos parecidas' },
+  { o: 'Onde o amortecedor prende na balança', valor: `${mm('monoshock.dist_pivo')} do pivô, ${mm('monoshock.altura_balanca')} acima da linha até a roda`, origem: 'pela foto', fonte: 'medido na proporção do desenho da balança no catálogo da UG2 (prancha 26); pode ir de 200 a 250 mm. Um modelo 3D de artista dá 190 mm' },
+  { o: 'Força da mola', valor: `${br(MONO.ks / mil, 0)} N por mm`, origem: 'suposto', fonte: 'calculada para a moto afundar como o esperado; pelo arame e pelas voltas da mola nas fotos do JL122006, daria de 65 a 155 N por mm' },
   { o: 'Freio do óleo', valor: `${br(fato('suspensao.amortecimento').valor * 100, 0)} % do amortecimento crítico`, origem: 'suposto', fonte: 'típico de moto de rua' },
   { o: 'Haste, pistão, furos, óleo, gás e canal do reservatório', valor: 'aproximados', origem: 'suposto', fonte: 'nenhuma foto encontrada mostra o interior; é o arranjo comum deste tipo de amortecedor' },
   { o: 'Larguras da balança, quadro e roda', valor: 'aproximados', origem: 'suposto', fonte: 'formas simples; o quadro é só um trecho, para mostrar onde as peças prendem' },

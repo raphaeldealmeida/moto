@@ -1596,7 +1596,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: a geometria do monoshock depende dos olhais (P05, decidir depois); sem cota de olhal não há como fazer nível A"
+    "3D: o olhal de baixo foi medido no desenho da balança (P05, 24/12/2026: 222 mm do pivô); sem cota da peça não há como fazer nível A"
    ],
    "principal": true,
    "catalogoUg2": {

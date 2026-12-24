@@ -50,7 +50,7 @@ describe('suspensão traseira que se mexe (P40)', () => {
     expect(pa[3] - pb[3]).toBeGreaterThan(3 * (pa[8] - pb[8]));                          // os vãos largos fecham mais
   });
   it('a roda sobe 120 mm e o amortecedor encurta bem menos', () => {
-    expect(CURSO_MAX).toBeCloseTo(fato('balanca.curso').valor * 1000, -0.5); expect(RAZAO).toBeGreaterThan(3); expect(estadoSusp(CURSO_MAX).forca).toBeGreaterThan(estadoSusp(0).forca);
+    expect(CURSO_MAX).toBeCloseTo(fato('balanca.curso').valor * 1000, -0.5); expect(RAZAO).toBeGreaterThan(2); expect(estadoSusp(CURSO_MAX).forca).toBeGreaterThan(estadoSusp(0).forca);
   });
   it('lomba: com óleo a traseira assenta em 2 s; sem óleo continua balançando', () => {
     const pico = (o: boolean, de: number) => { const r = passarLomba(o); return Math.max(...r.carroceria.filter((_, i) => r.t[i] > de).map(Math.abs)); };
@@ -60,7 +60,12 @@ describe('suspensão traseira que se mexe (P40)', () => {
     for (const o of [true, false]) { const r = passarLomba(o); r.t.forEach((_, i) => { expect(r.curso[i]).toBeCloseTo(CURSO_PARADA + r.roda[i] - r.carroceria[i], 6); }); }
     const r = passarLomba(false); r.t.forEach((t, i) => { if (t < 0) expect(r.folga[i]).toBe(0); });
   });
-  it('o reservatório sai na direção do parafuso, para o lado direito da moto', () => { const c = centro('tampa_reservatorio', estadoSusp(CURSO_PARADA)), e = estadoSusp(CURSO_PARADA); expect(c[1]).toBeLessThan(-60); expect(Math.abs(c[0] - e.D[0])).toBeLessThan(20); });
+  it('o amortecedor inclina para a frente, como na prancha 26 da UG2, e o suporte fica no ponto do fato', () => {
+    const e = estadoSusp(CURSO_PARADA); expect(e.U[0] - e.D[0]).toBeGreaterThan(100);
+    const s = bruto.get('parafuso_baixo')!; let x = 0, z = 0; for (let i = 0; i < s.length; i += 3) { x += s[i]; z += s[i + 2]; }
+    expect((-3 * x) / s.length).toBeCloseTo(fato('monoshock.dist_pivo').valor * 1000, -0.5); expect((3 * z) / s.length).toBeCloseTo(fato('monoshock.altura_balanca').valor * 1000, -0.5);
+  });
+  it('o reservatório sai na direção do parafuso, para o lado direito da moto', () => { const c = centro('tampa_reservatorio', estadoSusp(CURSO_PARADA)), e = estadoSusp(CURSO_PARADA); expect(c[1]).toBeLessThan(-60); const q = quadroDe('amortecedor', e); expect(Math.abs((c[0] - e.D[0]) * q.x[0] + (c[2] - e.D[2]) * q.x[2])).toBeLessThan(20); });
   it('parada, a moto fica no lugar (o equilíbrio do cenário é o do modelo)', () => { const r = passarLomba(true); r.t.forEach((t, i) => { if (t < 0) expect(Math.abs(r.carroceria[i])).toBeLessThan(0.05); }); });
   it('o que não tem fonte aparece como suposto', () => { expect(COTAS_SUSP.filter((c) => c.origem === 'suposto').length).toBeGreaterThanOrEqual(5); });
 });

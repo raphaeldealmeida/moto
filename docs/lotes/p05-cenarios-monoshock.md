@@ -1,6 +1,6 @@
 # P05: cenários do monoshock (para o dono decidir)
 
-**Atualizado em 24/12/2026 com um terceiro cenário, C, e recomendação: veja o fim.**
+**Decidido em 24/12/2026: o dono escolheu o cenário C (22 cm). O que mudou está no fim.**
 
 Gerado em 21/12/2026 com o modelo de hoje (`entradaArfagem` e `entradaMoto3d`, trocando só `monoshock.dist_pivo` e `monoshock.altura_balanca`). **Só verificação**: nenhum dado publicado foi previsto, e nenhum fato foi alterado.
 
@@ -81,3 +81,34 @@ Para dar 457 N/mm, com o diâmetro e as voltas da foto, o arame teria uns 17 mm;
 **Recomendação: C.** É medido na própria peça, inclusive no desenho da UG2. O B fica como conferência.
 
 **Se o dono escolher C (ou B):** mudar `monoshock.dist_pivo` e `monoshock.altura_balanca` (com a faixa nova), regenerar `dados/casos`, rodar E010 e E011, refazer no Blender o suporte, o quadro e a balança de `#F5-SUSPT`, trocar os números dos textos e repetir o teste de peça atravessando peça.
+
+## Aplicado: cenário C (escolha do dono, 24/12/2026)
+
+| O quê | Antes | Depois |
+|---|---|---|
+| `monoshock.dist_pivo` | 0,12 m (0,08 a 0,25) | 0,222 m (0,20 a 0,25) |
+| `monoshock.altura_balanca` | 0,03 m (0 a 0,06) | 0,083 m (0,067 a 0,12, até a casca) |
+| E010, arrancada: arfagem máxima | 1,70° | 1,71° |
+| E010, arrancada: compressão traseira final | -10,1 mm | -9,7 mm |
+| E010, freada (caso 1 de `dados/casos`): arfagem final | -6,86° | -6,86° |
+| E010, texto do amortecedor | 26 mm, amolece | 48 mm, endurece 13 % |
+| E011, weave e wobble a 10 e 30 m/s | | iguais até a quarta casa |
+
+Na página `#F5-SUSPT`, suporte, travessa e quadro foram refeitos no Blender. O pistão e a guia desceram 10 mm e o batente ficou mais curto, para caber o curso maior (interior suposto). Um teste novo confere o ponto do suporte e que o amortecedor inclina para a frente.
+
+**A forma nova foi julgada de novo** (o suporte e a travessa mudaram), por três juízes às cegas, com as perguntas da P40: 3,57 · 3,57 · 3,50, média **3,55** (mínimo 3,5; era 3,56). Os três explicaram o mecanismo certo.
+
+| Peça | Notas | Média |
+|---|---|---|
+| Mola | 3,5 · 3,5 · 3,5 | 3,50 |
+| Corpo e reservatório | 3,5 · 4,5 · 4 | 4,00 |
+| Haste e olhais | 4 · 4 · 3,5 | 3,83 |
+| Amortecedor inteiro | 4 · 4 · 3,5 | 3,83 |
+| Balança | 3,5 · 3 · 3,5 | 3,33 |
+| Esticadores | 3 · 3,5 · 3 | 3,17 |
+| Pontas da balança | 3,5 · 2,5 · (junto com os esticadores) | 3,00 |
+
+Depois disso mudaram só frases dos passos 1, 4, 5 e 6 e o lugar de três nomes. Ficou: travessa lisa demais, esticadores em gota, nomes amontoados na vista explodida, gráfico da lomba sem escala e o corte do passo 5 sem setas para o óleo.
+
+**Mais uma conferência:** o amortecedor Endurance `S3C0100101` é anunciado com 32 cm estendido (`docs/fontes-sites.md`); o modelo dá 31,4 cm com a roda solta. Isso pesa pouco: o comprimento do modelo já veio de anúncios.
+

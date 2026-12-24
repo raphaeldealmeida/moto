@@ -74,20 +74,20 @@ if QUAL == "amortecedor":
     pronta(menos(solido([(circ(21.2, (0, YR)), 93.05), (circ(21.2, (0, YR)), 98), (circ(19.5, (0, YR)), 100.5)]), cil(4, 98.5, 120, (0, YR), n=6)), "tampa_reservatorio", 0.4)
     pronta(cil(17.9, 66, 74, (0, YR), n=96), "pistao_flutuante", 0.5)
     bucha("baixo", 0)
-    pronta(menos(cil(20, 52.05, 196, n=96), cil(17, 40, 200, n=96)), "tubo", 0.3)
+    pronta(menos(cil(20, 52.05, 186, n=96), cil(17, 40, 200, n=96)), "tubo", 0.3)
     a = menos(solido([(circ(28.5), 60), (circ(33), 61.5), (circ(33), 71), (circ(31), 76)]), cil(20.1, 50, 90, n=96))
     for k in range(8):                                            # entalhes da chave de regulagem
         t = 2 * math.pi * k / 8; menos(a, cil(4, 50, 69, (34 * math.cos(t), 34 * math.sin(t)), n=24))
     pronta(a, "anel_mola", 0.5)
-    pronta(menos(solido([(circ(16.95), 186), (circ(16.95), 194), (circ(14), 195.8)]), cil(6.1, 180, 200, n=48)), "guia_haste", 0.3)
+    pronta(menos(solido([(circ(16.95), 176), (circ(16.95), 184), (circ(14), 185.8)]), cil(6.1, 170, 200, n=48)), "guia_haste", 0.3)
     # Daqui para cima anda com o olhal de cima (desenhado no comprimento de referência).
-    pronta(mais(cil(6, 157, 272, n=48), cil(9.5, 152, 157.9, n=6)), "haste", 0.4)
-    p = menos(cil(16.9, 159, 171, n=96), cil(6.05, 150, 180, n=48))
+    pronta(mais(cil(6, 147, 272, n=48), cil(9.5, 142, 147.9, n=6)), "haste", 0.4)
+    p = menos(cil(16.9, 149, 161, n=96), cil(6.05, 140, 170, n=48))
     for k in range(6):
-        t = 2 * math.pi * (k + 0.5) / 6; furo(p, 2.4, 150, 180, (11.4 * math.cos(t), 11.4 * math.sin(t)), n=24)
-    menos(p, menos(cil(20, 163.4, 166.6, n=96), cil(15.6, 160, 170, n=96))); pronta(p, "pistao", 0.35)
-    pronta(menos(cil(16.95, 163.45, 166.55, n=96), cil(15.65, 160, 170, n=96)), "vedacao_pistao")
-    pronta(menos(solido([(circ(8.5), 226), (circ(12), 230), (circ(10.5), 236), (circ(13.5), 241), (circ(14), 250)]), cil(6.1, 220, 260, n=48)), "batente", 0.4)
+        t = 2 * math.pi * (k + 0.5) / 6; furo(p, 2.4, 140, 170, (11.4 * math.cos(t), 11.4 * math.sin(t)), n=24)
+    menos(p, menos(cil(20, 153.4, 156.6, n=96), cil(15.6, 150, 160, n=96))); pronta(p, "pistao", 0.35)
+    pronta(menos(cil(16.95, 153.45, 156.55, n=96), cil(15.65, 150, 160, n=96)), "vedacao_pistao")
+    pronta(menos(solido([(circ(8.5), 231), (circ(12), 234), (circ(10.5), 238), (circ(13.5), 242), (circ(14), 250)]), cil(6.1, 220, 260, n=48)), "batente", 0.4)
     pronta(menos(solido([(circ(23), 250.05), (circ(23), 252.5), (circ(34.5), 252.5 + 0.01), (circ(34.5), 256.5), (circ(22), 258)]), menos(cil(40, 249, 252.4, n=96), cil(23, 240, 260, n=96)), cil(6.1, 240, 270, n=48)), "prato", 0.4)
     o = mais(cil(17, -LARG, LARG, (L0, 0), "y"), solido([(circ(12.5), 258.05), (circ(12), 262), (circ(9.5), 265), (circ(9.5), 292), (circ(11), 300)]))
     fundido(o, 0.55, 5, 6000); menos(o, caixa(-40, 40, LARG, 40, 280, 340), caixa(-40, 40, -40, -LARG, 280, 340), caixa(-40, 40, -40, 40, 240, 258.1))
@@ -95,6 +95,7 @@ if QUAL == "amortecedor":
     exportar(SAIDA, REL, ["todo o interior: haste, pistão com furos, guia, pistão flutuante e canal até o reservatório", "diâmetro da haste (12 mm) e do tubo por dentro (34 mm)", "largura dos olhais (24 mm)"])
 
 elif QUAL == "balanca":
+    OX, OZ = -222, 83                                             # fatos monoshock.dist_pivo e altura_balanca
     LB = 553                                                      # fato balanca.comprimento
     ret = lambda y, z, l, a, r: anel([(y - l + r, z - a + r, r), (y + l - r, z - a + r, r), (y + l - r, z + a - r, r), (y - l + r, z + a - r, r)], 64)
     b = None
@@ -104,7 +105,7 @@ elif QUAL == "balanca":
         viga = solido([(ret(s * y, z, l, a, 5), x) for x, y, z, l, a in SEC], "x"); mais(viga, cil(23, *sorted((s * 77, s * 107)), eixo="y"))
         b = mais(b, viga) if b else viga
     # Travessa de chapa dobrada entre os braços: em cima, uma chapa que sobe até os braços; atrás, uma parede alta em U para o pneu; por baixo, oca.
-    fr = lambda y: -92 + 66 * (abs(y) / 92) ** 2.2; tr = lambda y: -164 - 200 * max(0.0, (abs(y) - 30) / 62) ** 2.6
+    fr = lambda y: -130 + 104 * (abs(y) / 92) ** 2.2; tr = lambda y: -226 - 160 * max(0.0, (abs(y) - 30) / 62) ** 2.6
     def topo(y):
         u = min(1.0, max(0.0, (abs(y) - 34) / 34)); return 4.5 + 17 * u * u * (3 - 2 * u)
     Y = [-92 + 4 * k for k in range(47)]
@@ -123,19 +124,19 @@ elif QUAL == "balanca":
         menos(b, caixa(-620, -503, *sorted((s * 121.6, s * 140)), -40, 25.5))
     PF = [(0, 0, 27), (-90, 0, 32)]; larg = lambda d: casco([(z, x, r + d) for x, z, r in PF] + [(0, -190, 36 + d)])
     menos(b, menos(prisma(larg(0.8), 80.4, 104.6, "y"), prisma(larg(-4.8), 60, 130, "y"), caixa(-320, -196, 60, 130, -80, 80)))      # vão da guia da corrente
-    menos(b, caixa(-162, -84, -26, 26, 3.9, 60), caixa(-190, -163, -26, 26, -40, 30))
+    menos(b, caixa(-224, -146, -26, 26, 3.9, 60), caixa(-252, -225, -26, 26, -40, 30))
     for x, y, z in ((-330, 106, 45), (-425, 108, 47), (-300, -105, 47), (-400, -107, 50), (-560, -100, 43), (-500, -116, 40), (-486, 100, -46)):
         furo(b, 3.2, y - 9, y + 9, (z, x), "y", 24)
     pronta(b, "balanca")
     # Suporte do amortecedor: base, duas orelhas altas de chapa e as abas que descem pela parede da travessa, do lado do pneu.
-    sp = mais(prisma(casco([(-160, 21, 3), (-160, -21, 3), (-90, 21, 3), (-90, -21, 3)]), 4, 8), caixa(-167.5, -160, -24, 24, -9, 8), caixa(-167.5, -163.1, -24, -8, -25, 0))
+    sp = mais(prisma(casco([(-222, 21, 3), (-222, -21, 3), (-152, 21, 3), (-152, -21, 3)]), 4, 8), caixa(-229.5, -222, -24, 24, -9, 8), caixa(-229.5, -225.1, -24, -8, -25, 0))
     for y in (-16.5, 16.5):
-        mais(sp, prisma(casco([(30, -120, 15), (6, -158, 3), (6, -92, 3)]), y - 3, y + 3, "y"))
-    menos(sp, caixa(-163, -80, -40, 40, -40, 4)); furo(sp, 5.15, -30, 30, (30, -120), "y")
+        mais(sp, prisma(casco([(OZ, OX, 15), (6, -220, 3), (6, -154, 3)]), y - 3, y + 3, "y"))
+    menos(sp, caixa(-225, -142, -40, 40, -40, 4)); furo(sp, 5.15, -30, 30, (OZ, OX), "y")
     for y in (-16.5, 16.5):
-        furo(sp, 5, y - 5, y + 5, (14, -146), "y", 24)            # alívio da chapa
+        furo(sp, 5, y - 5, y + 5, (30, -200), "y", 24)            # alívio da chapa
     pronta(sp, "suporte_amortecedor", 0.6)
-    q = mais(cil(5, -24, 22, (30, -120), "y"), cil(8, -30, -23.9, (30, -120), "y")); furo(q, 4, -31, -26, (30, -120), "y", 6); mais(q, cil(8, 19.6, 27, (30, -120), "y", 6)); pronta(q, "parafuso_baixo", 0.4)
+    q = mais(cil(5, -24, 22, (OZ, OX), "y"), cil(8, -30, -23.9, (OZ, OX), "y")); furo(q, 4, -31, -26, (OZ, OX), "y", 6); mais(q, cil(8, 19.6, 27, (OZ, OX), "y", 6)); pronta(q, "parafuso_baixo", 0.4)
     # Pivô: eixo, luvas, rolamentos e espaçador central.
     ex = mais(cil(8, -134, 134, eixo="y"), cil(12.5, 125.2, 134, eixo="y", n=6)); pronta(ex, "eixo_pivo", 0.6)
     pronta(cil(12.5, -133, -125.2, eixo="y", n=6), "porca_pivo", 0.6); menos(PECAS[-1], cil(8.05, -140, -120, eixo="y"))
@@ -159,12 +160,12 @@ elif QUAL == "balanca":
     # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo.
     PF = [(0, 0, 27), (-90, 0, 32)]; f = prisma(casco([(z, x, r) for x, z, r in PF] + [(0, -190, 36)]), 81, 104, "y"); menos(f, prisma(casco([(z, x, r - 4) for x, z, r in PF] + [(0, -190, 32)]), 60, 130, "y"), caixa(-300, -175, 60, 130, -80, 80))
     pronta(f, "protetor_corrente", 0.8)
-    exportar(SAIDA, REL, ["larguras, alturas e espessuras da balança", "vão entre os braços, pelo pneu de 130 mm", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, confiança baixa)", "rolamentos, luvas e eixo"])
+    exportar(SAIDA, REL, ["larguras, alturas e espessuras da balança", "vão entre os braços, pelo pneu de 130 mm", "posição do suporte do amortecedor (fatos monoshock.dist_pivo e altura_balanca, medidos no desenho da peça, confiança baixa)", "rolamentos, luvas e eixo"])
 
 elif QUAL == "quadro":
-    U = (-161.09, 311.26)                                         # olhal de cima, em relação ao pivô (modelo monoshock)
-    D = (-120.0 / 1, 13); d = Vector((U[0] + 123, 0, U[1] - 13.5)).normalized(); T = (U[0] + 48 * d.x, U[1] + 48 * d.z)
-    CAM = [(0, 0, 34), (22, 70, 30), (22, 150, 27), (-8, 230, 26), (-60, 300, 26), (T[0] - 5, T[1] + 2, 27)]
+    U = (-56.01, 296.29)                                         # olhal de cima, em relação ao pivô (modelo monoshock)
+    d = Vector((math.cos(math.radians(54.3)), 0, math.sin(math.radians(54.3)))); T = (U[0] + 48 * d.x, U[1] + 48 * d.z)
+    CAM = [(0, 0, 34), (22, 70, 30), (36, 150, 27), (34, 232, 26), (10, 292, 26), (T[0] - 5, T[1] + 2, 27)]
     for _ in range(2):                                             # curva suave
         CAM = [CAM[0]] + [tuple(0.75 * a[i] + 0.25 * b[i] for i in range(3)) if k == 0 else tuple(0.25 * a[i] + 0.75 * b[i] for i in range(3)) for a, b in zip(CAM, CAM[1:]) for k in (0, 1)] + [CAM[-1]]
     q = None

@@ -55,6 +55,8 @@ Agentes do tipo Explore, sem contexto da sessão, três novos por rodada e por s
 
 ## O número que pode estar errado
 
+**Corrigido no mesmo dia (P05):** o olhal passou a 22 cm, o amortecedor encurta 48 mm (2,5 para 1) e a mola tem 139 N/mm. Laudo: `docs/lotes/p05-cenarios-monoshock.md`. O texto abaixo é o de antes.
+
 Com os fatos de hoje, a roda sobe 120 mm e o amortecedor encurta 26 mm (4,6 para 1), o que pede uma mola de 457 N/mm. É um valor que parece alto demais: o ponto onde o amortecedor prende é suposto. A página avisa isso, e a escolha segue aberta na P05. O mecanismo está certo; esse número, não se sabe.
 
 ## Custo
