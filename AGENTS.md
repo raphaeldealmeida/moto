@@ -7,7 +7,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele vale sem o dono 
 Laboratório pessoal de estudo: um "gêmeo digital" da Bajaj Dominar NS200 BR. Site: https://raphaeldealmeida.github.io/moto/lab/ (GitHub Pages).
 
 - `lab/`: Vite + TypeScript + Vitest (modelos, páginas, 3D com Three.js). Um programa, três módulos do site: Laboratório, Peças e Manutenção (`lab/src/modulos.ts`).
-- `index.html` (início), `aulas/`, `simuladores/` (uma pasta por simulador, um cartão em `simuladores/index.html`): HTML próprio, sem build. A barra de todas as telas é `comum/barra.js`, que também guarda o tema claro/escuro (`html[data-tema]`; cor nova sempre por variável). Os desenhos animados do início são SVG no HTML com `comum/icones.css`.
+- `index.html` (início), `aulas/`, `simuladores/` (uma pasta por simulador, um cartão em `simuladores/index.html`): HTML próprio, sem build. A barra de todas as telas é `comum/barra.js`, que também guarda o tema claro/escuro (`html[data-tema]`; cor nova sempre por variável). As ligações de um assunto entre aula, peça, manutenção e experimento ficam em `comum/assuntos.js`; aula, guia ou experimento novo entra lá. Os desenhos animados do início são SVG no HTML com `comum/icones.css`.
 - `ref/`: referência em Python 3, só biblioteca padrão. O TypeScript e o Python devem concordar com margem de 1e-6, via `dados/casos/*.json` (`ref/gerar_casos.py`).
 - `dados/`: fatos (`fatos.json`), grafo de peças (`grafo.json`), catálogo (`catalogo/<sistema>.json`), fotos (`fotos.json`), manutenção.
 - `docs/`: `plano-v8.md` (o plano do projeto; é a fonte da verdade), `contratos.md`, `margens.md`, `lotes/` (roteiros e laudos).
@@ -52,6 +52,7 @@ cd lab && npx vite build                  # build
 cd lab && npm run dev                     # servidor local, site inteiro em /moto/ (reinicie se mudar dados/)
 bash .github/montar-site.sh <pasta> && node tests/navegacao.mjs <pasta>   # depois do build: todas as telas, links e celular
 node tests/tema.mjs <pasta>               # tema claro/escuro e desenhos do início
+node tests/assuntos.mjs <pasta>           # links de assunto: cada passo e peça das aulas, destino e volta
 ```
 
 Para conferir uma página sem navegador do agente: `ref/navegador/captura.mjs` (Chrome sem interface; imagem e erros de console). Blender 4.2: `~/.local/bin/blender -b --python ref/blender/<script>.py -- <args>`.

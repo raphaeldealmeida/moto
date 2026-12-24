@@ -1,3 +1,4 @@
+import { AULAS, faixaAssuntos, lembrarPasso, ligarPontos, nomeAula } from '../comum/assuntos.js';
 // Fio condutor: "Na aula anterior / Nesta aula / Na próxima" no topo do painel lateral + link do glossário.
 const FIO = {
   1: ['', 'Medidas do cilindro: diâmetro, curso, cilindrada e taxa de compressão.', 'O que o pistão faz em cada um dos 4 tempos.'],
@@ -29,30 +30,16 @@ export function mountContexto(num, side) {
 }
 
 // Fim da aula: anterior, próxima e a lista, para ninguém precisar rolar tudo de volta.
-const AULAS = [
-  ['01-cilindro-e-pistao.html', 'Cilindro e pistão'],
-  ['02-ciclo-4-tempos.html', 'O ciclo de 4 tempos'],
-  ['03-valvulas-e-comando.html', 'Válvulas e comando'],
-  ['04-alimentacao-e-ignicao.html', 'Alimentação e ignição'],
-  ['05-lubrificacao.html', 'Lubrificação'],
-  ['06-arrefecimento.html', 'Arrefecimento'],
-  ['07-embreagem-e-cambio.html', 'Embreagem e câmbio'],
-  ['08-transmissao-final.html', 'Transmissão final'],
-  ['09-configuracoes-de-cilindros.html', 'Configurações de cilindros'],
-  ['10-potencia-e-torque.html', 'Potência e torque'],
-  ['11-dois-e-quatro-tempos.html', '2 tempos × 4 tempos'],
-  ['12-diagnostico.html', 'Diagnóstico'],
-  ['13-sistema-eletrico.html', 'Sistema elétrico'],
-  ['14-escape.html', 'Escape'],
-  ['15-freios-e-abs.html', 'Freios e ABS'],
-  ['16-suspensao.html', 'Suspensão e geometria'],
-];
 function mountFim(num, side) {
   const n = document.createElement('nav'); n.id = 'fim-aula'; n.setAttribute('aria-label', 'Continuar');
-  const a = (i, t) => AULAS[i - 1] ? `<a href="${AULAS[i - 1][0]}">${t(`Aula ${i}: ${AULAS[i - 1][1]}`)}</a>` : '';
+  const a = (i, t) => AULAS[i] ? `<a href="${AULAS[i][0]}">${t(nomeAula(i))}</a>` : '';
   const antes = num === 1 ? '<a href="motor-monocilindrico.html">‹ Motor em corte</a>' : a(num - 1, t => `‹ ${t}`);
   n.innerHTML = antes + '<a href="index.html">Todas as aulas</a>' + a(num + 1, t => `${t} ›`);
-  (side.id === 'side' ? side : side.closest('.wrap') || side).appendChild(n);
+  const fim = side.id === 'side' ? side : side.closest('.wrap') || side, faixa = faixaAssuntos({ aula: num }, '../');
+  if (faixa) { faixa.style.order = 98; fim.appendChild(faixa); }
+  fim.appendChild(n);
+  ligarPontos(num, '../');
+  lembrarPasso(num);
 }
 
 // "Como o cálculo funciona": de onde vem cada número mostrado na aula. [nome, fórmula, por quê / origem]

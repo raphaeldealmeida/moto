@@ -1,6 +1,7 @@
 // Um programa, três módulos do site: Laboratório (/moto/lab/), Peças (/moto/pecas/) e Manutenção (/moto/manutencao/).
 // O HTML de cada um diz qual é (data-modulo). Sem rota no endereço, abre a tela de entrada do módulo.
 import { experimentos } from './fatos';
+import { enderecoAula, faixaAssuntos, ligacoesDe, nomeAula } from '../../comum/assuntos.js';
 import { grafo } from './pecas/grafo';
 import { enderecoForaDaqui, GRUPOS_LAB, GRUPOS_MANUTENCAO, GRUPOS_PECAS, lerRota, moduloDaRota, NOME_MODULO, PERGUNTAS_LAB, type Grupo, type Modulo } from './modulos';
 
@@ -61,6 +62,7 @@ const listaDeGrupos = (atual?: string) => GRUPOS.map((g) => `<section><h2>${g.ti
 
 /** Item do menu que corresponde à rota: o exato (`MAN/motor`) ou, nas fichas e pranchas, o do catálogo. */
 function itemDaRota(id: string, arg?: string) {
+  if (id === 'MAN') arg = arg?.split('/')[0];   // MAN/motor/como é um trecho de MAN/motor
   const todos = GRUPOS.flatMap((g) => g.itens.map((item) => ({ grupo: g.titulo, item })));
   return todos.find((x) => x.item.rota.toUpperCase() === `${id}${arg ? `/${arg}` : ''}`.toUpperCase()) ?? todos.find((x) => x.item.rota === id);
 }
@@ -133,16 +135,23 @@ function abrir() {
   trilha(rota, arg);
   const secao = document.createElement('section');
   secao.className = 'experimento';
-  conteudo.replaceChildren(secao, fimDaPagina(rota, arg));
+  const onde = arg ? `${rota}/${arg}` : rota, raiz = import.meta.env.BASE_URL.replace(/lab\/$/, '');
+  const faixa = faixaAssuntos(onde, raiz);
+  conteudo.replaceChildren(secao, ...(faixa ? [faixa] : []), fimDaPagina(rota, arg));
   MONTAR[rota](secao, arg);
+  // Logo abaixo do título: as peças em 3D do experimento e o caminho de volta para a aula.
+  const linhas: string[] = [];
+  const aulas = ligacoesDe(onde).aulas;
+  if (aulas.length) linhas.push(`Entenda antes: ${aulas.map((n) => `<a href="${enderecoAula(n, raiz)}">${nomeAula(n)}</a>`).join(' · ')}.`);
   const sistemas = grafo.sistemas.filter((s) => s.experimentos.includes(rota) && s.pagina && s.pagina !== rota);
-  if (sistemas.length) {
+  const paginas = [...new Set(sistemas.map((s) => s.pagina))];
+  if (paginas.length) linhas.push(`Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`);
+  if (linhas.length) {
     const p = document.createElement('p');
     p.className = 'ver3d';
-    const paginas = [...new Set(sistemas.map((s) => s.pagina))];
-    p.innerHTML = `Peças deste experimento no lugar, em 3D: ${paginas.map((pg) => `<a href="#${pg}">${sistemas.filter((s) => s.pagina === pg).map((s) => s.nome).join(', ')}</a>`).join(' · ')}.`;
+    p.innerHTML = linhas.join('<br>');
     // Páginas carregadas sob demanda (import()) ainda não têm o título aqui: espera o h2 aparecer.
-    const pendurar = () => { const t = secao.querySelector('h2'); if (t) t.after(p); return !!t; };
+    const pendurar = () => { const t = secao.querySelector('h2'); if (t) (t.closest('.ficha-hero') ?? t).after(p); return !!t; };
     if (!pendurar()) {
       const obs = new MutationObserver(() => { if (pendurar() || !secao.isConnected) obs.disconnect(); });
       obs.observe(secao, { childList: true, subtree: true });

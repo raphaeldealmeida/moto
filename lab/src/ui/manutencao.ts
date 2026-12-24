@@ -1,4 +1,5 @@
 // N1 · Página de manutenção de um sistema: valores, quando, como, sintomas e o que a física diz. Tudo com fonte.
+import { TRECHOS } from '../../../comum/assuntos.js';
 import { manutencoes, type ValorM } from '../manutencao';
 import { experimentos, fato } from '../fatos';
 import { ficha, NIVEIS } from '../catalogo';
@@ -16,7 +17,8 @@ function linhaValor(v: ValorM): string {
   return `<tr><td>${esc(v.nome)}</td><td>${esc(v.texto)}</td><td>${fonte(v.fonte!, v.variante)}</td></tr>`;
 }
 
-export function montarManutencao(alvo: HTMLElement, arq = 'trem_forca') {
+export function montarManutencao(alvo: HTMLElement, rota = 'trem_forca') {
+  const [arq, trecho] = rota.split('/');
   const m = manutencoes[arq];
   if (!m) { alvo.append(h('p', {}, `Sem página de manutenção para "${esc(arq)}".`)); return; }
   alvo.append(h('h2', {}, `Manutenção · ${esc(m.nome)}`));
@@ -24,7 +26,8 @@ export function montarManutencao(alvo: HTMLElement, arq = 'trem_forca') {
   const indice = h('nav', { class: 'indice', 'aria-label': 'Nesta página' });
   alvo.append(indice);
   const sec = (t: string, html: string) => { const s = h('section', { class: 'ficha-secao' });
-    const b = h('button', { type: 'button' }, t); b.addEventListener('click', () => s.scrollIntoView({ block: 'start' })); indice.append(b); s.innerHTML = `<h3>${t}</h3>${html}`; alvo.append(s); };
+    const b = h('button', { type: 'button' }, t); b.addEventListener('click', () => s.scrollIntoView({ block: 'start' })); indice.append(b); s.innerHTML = `<h3>${t}</h3>${html}`; alvo.append(s);
+    if (trecho && t === TRECHOS[trecho]) setTimeout(() => s.scrollIntoView({ block: 'start' }), 80); };
   sec('Quando fazer', `<table class="catalogo"><thead><tr><th>Operação</th><th>Intervalo</th><th>Fonte</th></tr></thead><tbody>${[...m.quando].sort((a, b) => a.intervalo - b.intervalo).map((q) => `<tr><td>${esc(q.operacao)}</td><td>${esc(q.texto)}<br><small>(${km(q.intervalo)})</small></td><td>${fonte(q.fonte, q.variante)}</td></tr>`).join('')}</tbody></table>`);
   sec('Valores', `<table class="catalogo"><thead><tr><th>Item</th><th>Valor</th><th>Fonte</th></tr></thead><tbody>${m.valores.map(linhaValor).join('')}</tbody></table>`);
   sec('Como fazer', m.como.map((c) => `<h4>${esc(c.titulo)}</h4><ol>${c.passos.map((p) => `<li>${esc(p)}</li>`).join('')}</ol>${fonte(c.fonte, c.variante)}`).join(''));

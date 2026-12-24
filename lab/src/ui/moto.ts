@@ -30,7 +30,7 @@ const CASCA = { entreEixos: 1.3853, raioTraseiro: 0.3188, raioDianteiro: 0.2953 
 export function montarMoto(alvo: HTMLElement, destaque?: string) {
   alvo.append(h('h2', {}, 'A moto inteira em 3D'));
   alvo.append(h('p', { class: 'peq' }, 'Casca translúcida: modelo de terceiros da Pulsar NS200 com painel antigo (nível L0), alinhado pelas rodas e sem logos. Dentro, em cor: as peças paramétricas da F5 (nível L1), geradas a partir dos fatos, e as aproximadas dos lotes do catálogo (nível A: forma artística com medidas aproximadas, cotas na ficha). Clique numa peça colorida para abrir a ficha dela no catálogo.'));
-  const palco = h('div', { class: 'palco3d' });
+  const palco = h('div', { class: 'palco3d palco-moto' });
   alvo.append(palco);
   const ctl = h('div', { class: 'controles-foto' });
   ctl.innerHTML = '<label>Casca <input type="range" min="0" max="1" step="0.05" value="0.45" data-k="op"></label>'
@@ -147,7 +147,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     selo.innerHTML = `<span class="ponto"></span>${f?.nome ?? destacada.g.id}${f?.modelo3d.nivel ? ` <span class="selo-nivel n-${f.modelo3d.nivel}">${f.modelo3d.nivel}</span>` : ''}`;
     palco.style.position = 'relative';
     palco.append(selo);
-    info.innerHTML = `Em destaque, em ciano: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">voltar à ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
+    info.innerHTML = `Em destaque, em ciano: <strong>${f?.nome ?? destacada.g.id}</strong> · <a href="#CAT/${destacada.g.id}">abrir a ficha</a> · <a href="#MOTO">ver sem destaque</a>`;
   } else if (destaque) {
     info.textContent = `A peça "${destaque}" ainda não tem 3D.`;
   }
@@ -191,8 +191,10 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   });
 
   function tamanho() {
-    const w = palco.clientWidth || 700, hh = Math.round(w * 0.6);
-    renderer.setSize(w, hh); camera.aspect = w / hh; camera.updateProjectionMatrix();
+    const w = palco.clientWidth || 700, hh = palco.clientHeight || Math.round(w * 0.6);
+    // Quadro estreito (celular): abre o campo de visão para a moto não ficar cortada dos lados.
+    camera.fov = 2 * Math.atan(Math.tan((32 / 2) * Math.PI / 180) * Math.max(1, 1.5 / (w / hh))) * 180 / Math.PI;
+    renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix();
   }
   new ResizeObserver(tamanho).observe(palco);
   tamanho();

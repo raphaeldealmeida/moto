@@ -53,7 +53,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P35.1 | Navegação do site: início, módulos e barra comum | página | feito (24/12/2026) |
 | P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | feito (24/12/2026) |
 | P35.4 | Tema claro/escuro no site todo e desenhos animados no início | página | feito (24/12/2026) |
-| P35.3 | Navegação do site: seguir um assunto entre os módulos | página | aberta |
+| P35.3 | Navegação do site: seguir um assunto entre os módulos | página | feito (24/12/2026) |
 
 ---
 
@@ -379,6 +379,10 @@ E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos ch
 
 Pares candidatos, tirados só dos títulos (ler o conteúdo antes de ligar): aula 5 e E018 (óleo); aula 6 e E017 (arrefecimento); aula 7 e E013 (embreagem); aula 8 e E015 (corrente); aula 13 e E012 (elétrica); aula 15 e E002 (freios).
 **Pronto quando:** em cada assunto ligado, dá para passar por aula, peça, manutenção e experimento e voltar, sem usar o menu; todo link leva ao assunto prometido; onde não há par, não aparece link.
+
+**Feito (24/12/2026).** 17 assuntos numa lista só, `comum/assuntos.js`, lida pelas aulas e pelo programa do lab. Na aula, o link sai abaixo do texto do passo e, ao tocar numa peça, junto do desenho; em peças, manutenção e laboratório, "Entenda antes: Aula N" abaixo do título; no fim, a faixa "Este assunto em outros módulos". Quem volta à aula cai no passo em que estava, e "Cuidar" abre no trecho do guia. A moto em 3D passou a caber no celular. Conferência em `lab/test/assuntos.test.ts` e `tests/assuntos.mjs`. Um juiz deu 3,5 (seguir o assunto), 4 (links cumprem) e 3,5 (aparência); as falhas principais foram corrigidas depois e não foram julgadas de novo.
+**Sem par, sem link:** aulas 9 e 11, E008 e E011. Assuntos incompletos: ciclo e potência não têm peça nem guia; válvulas, escape e pneus não têm experimento; o diagnóstico só tem guias.
+**Aberto:** a E001 abre com aceleração zero, então a pergunta só se responde ao mexer no controle; o sensor de roda quase some na moto em 3D; o texto da tela da moto é técnico e não fala da peça pedida; a aula 6 diz 110 °C para a luz e a E017 usa 115 °C, e só o guia explica.
 
 ### Nota técnica (P35)
 
