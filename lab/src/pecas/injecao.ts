@@ -1,5 +1,6 @@
 // Geometria L1 da injeção eletrônica (P10.5), gerada a partir dos fatos: o caminho da gasolina (tela de sucção e módulo da
-// bomba no fundo do tanque, com o regulador de pressão embutido → mangueira de alta pressão → injetor), o caminho do ar
+// bomba no fundo do tanque, com o regulador de pressão embutido → mangueira de alta pressão → injetor, preso no corpo de
+// borboleta), o caminho do ar
 // (caixa do filtro → corpo de borboleta com a borboleta, o TPS, o TMAP e o motor de passo da marcha lenta → luva de
 // borracha → janela de admissão do cabeçote), o cabo do acelerador, a ECU sob o banco, a boia do medidor de combustível e
 // o EVAP (cânister e válvula de purga).
@@ -7,6 +8,8 @@
 // Arranjo: manual de serviço da FI ABS (cap. 5: localização das peças, p. 46 impressa; remoção do tanque, do corpo de
 // borboleta e do injetor, p. 69–74 do PDF), nota de treinamento da FI USD (bomba Aisan e filtro de sucção, p. 52–55;
 // esquema do EVAP, p. 56–57) e pranchas 19 e 20 do catálogo (carburada: luva, TPS e caixa do filtro).
+// Lados e lugar do injetor: manual da FI ABS, p. 48 (vista de cima) e fotos do corpo de borboleta (p. 51, 52 e 57), e prancha 18 da
+// UG2: o injetor entra no corpo de borboleta, depois do disco; polia do cabo e motor de passo à esquerda, TPS à direita.
 // O cilindro é inclinado para a frente: a admissão sai do cabeçote para trás e para cima, rumo à caixa do filtro, sob o tanque.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
@@ -16,11 +19,13 @@ import { refTrem } from './trem-forca';
 const Y: V3 = [0, 1, 0];
 
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
-const DIREITA = -1;               // TPS, cabo do acelerador e EVAP: lado direito (acelerador na manopla direita)
-const ESQUERDA = 1;               // motor de passo e boia: lado esquerdo (desenho)
+const DIREITA = -1;               // TPS e EVAP: lado direito (o cabo sai da manopla direita e cruza para a polia)
+const ESQUERDA = 1;               // polia do cabo, motor de passo (manual da FI, p. 48 e 57) e boia (desenho): lado esquerdo
 const SUBIDA_ADMISSAO = 0.1;      // inclinação da admissão: −f + 0,1 e (sai para trás e um pouco para cima)
 const COMPRIMENTO_LUVA = 0.035;   // luva de borracha entre o cabeçote e o corpo de borboleta
 const COMPRIMENTO_CORPO = 0.06;
+const DEPOIS_DO_DISCO = 0.0215;   // o injetor fura o corpo de borboleta esta distância depois do disco (foto da p. 57, escala suposta)
+const PONTA_INJETOR = 0.036;      // do meio do injetor até a ponta do bico
 const ALTURA_TANQUE = 0.2;        // a caixa que o freio dianteiro desenha como tanque (contexto)
 
 export interface RefInjecao {
@@ -28,7 +33,8 @@ export interface RefInjecao {
   janela: V3; d: V3; cima: V3;
   /** Centro do corpo de borboleta (= eixo da borboleta) e raio do furo. */
   corpo: V3; raioFuro: number;
-  injetor: V3; eixoInjetor: V3;
+  /** Ponta do injetor (na parede do corpo de borboleta, depois do disco), meio dele e o rumo do jato. */
+  pontaInjetor: V3; injetor: V3; eixoInjetor: V3;
   caixaFiltro: V3; dimsCaixa: V3;
   /** Tanque (a caixa do contexto): centro, eixo longitudinal, normal do fundo para cima. */
   tanque: V3; exTanque: V3; zTanque: V3;
@@ -47,8 +53,10 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const d = unit(soma(esc(f, -1), esc(e, SUBIDA_ADMISSAO)));
   const cima: V3 = [d[2], 0, -d[0]];                                    // perpendicular a d, para cima
   const corpo = soma(janela, esc(d, COMPRIMENTO_LUVA + COMPRIMENTO_CORPO / 2));
-  const injetor = soma(soma(janela, esc(d, 0.022)), esc(cima, 0.042));
-  const eixoInjetor = unit(sub(janela, injetor));                       // aponta para a válvula de admissão
+  const raioFuro = valor('injecao.borboleta_diametro', s) / 2;
+  const pontaInjetor = soma(soma(corpo, esc(d, -DEPOIS_DO_DISCO)), esc(cima, raioFuro));
+  const eixoInjetor = unit(esc(soma(d, cima), -1));                     // jato a 45°: para baixo e para o cabeçote
+  const injetor = soma(pontaInjetor, esc(eixoInjetor, -PONTA_INJETOR));
   const dimsCaixa: V3 = [0.2, 0.18, 0.16];
   const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, 0.68];
   // Tanque: a mesma caixa inclinada que o freio dianteiro desenha (contexto), para pôr a bomba no fundo dele.
@@ -60,7 +68,7 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const flange = soma(fundo, esc(exTanque, (xb - fundo[0]) / exTanque[0]));
   const pivoBoia: V3 = soma(soma(fundo, esc(exTanque, 0.06)), [0, ESQUERDA * 0.07, 0.02]);
   return {
-    janela, d, cima, corpo, raioFuro: valor('injecao.borboleta_diametro', s) / 2, injetor, eixoInjetor, caixaFiltro, dimsCaixa,
+    janela, d, cima, corpo, raioFuro, pontaInjetor, injetor, eixoInjetor, caixaFiltro, dimsCaixa,
     tanque, exTanque, zTanque, flange, raioFlange: valor('injecao.bomba_flange_diametro', s) / 2, pivoBoia, bracoBoia: 0.14,
     // ECU sob o banco do piloto, junto da bateria (figura do roteamento do chicote, nota de treinamento da FI).
     ecu: [0.42, 0, 0.705],
@@ -100,13 +108,14 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
       { tipo: 'tubo', raio: 0.018, pontos: [soma(C, [0.04, 0, cz / 2]), soma(C, [0.07, 0, cz / 2 + 0.05]), soma(C, [0.12, 0, cz / 2 + 0.07])] },   // snorkel
     ],
   });
-  // Corpo de borboleta: furo de R, eixo da borboleta paralelo ao y; a polia do cabo fica do lado direito.
+  // Corpo de borboleta: furo de R, eixo da borboleta paralelo ao y; a polia do cabo fica do lado esquerdo, longe do furo (a mola de retorno vai no meio).
   g.push({
     id: 'injecao.corpo_borboleta', cor: '#b9bec6', explosao: soma(esc(d, 0.12), [0, 0, 0.05]), rotulo: soma(corpo, esc(cima, R + 0.05)),
     formas: [
       { tipo: 'anel', centro: corpo, eixo: d, raioExt: R + 0.008, raioInt: R, espessura: COMPRIMENTO_CORPO, furos: 0 },
-      { tipo: 'cilindro', centro: [corpo[0], DIREITA * (R + 0.016), corpo[2]], eixo: Y, raio: 0.016, comprimento: 0.006 },   // polia
-      { tipo: 'cilindro', centro: corpo, eixo: Y, raio: 0.003, comprimento: 2 * R + 0.03 },                                 // eixo
+      { tipo: 'cilindro', centro: [corpo[0], ESQUERDA * (R + 0.033), corpo[2]], eixo: Y, raio: 0.0175, comprimento: 0.011 },   // polia
+      { tipo: 'cilindro', centro: [corpo[0], ESQUERDA * (R + 0.017), corpo[2]], eixo: Y, raio: 0.011, comprimento: 0.018 },  // mola de retorno
+      { tipo: 'cilindro', centro: [corpo[0], ESQUERDA * 0.01, corpo[2]], eixo: Y, raio: 0.003, comprimento: 2 * R + 0.058 },                                 // eixo
     ],
   });
   // Borboleta: disco no furo (fechada = de frente para o fluxo); a página gira em volta do eixo, paralelo ao y.
@@ -114,21 +123,21 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.borboleta', cor: '#e0b84a', explosao: soma(esc(d, 0.12), [0, ESQUERDA * 0.1, 0.05]), rotulo: soma(corpo, esc(cima, -R - 0.03)),
     formas: [{ tipo: 'cilindro', centro: corpo, eixo: d, raio: R - 0.0005, comprimento: 0.0015 }],
   });
-  // TPS (potenciômetro na ponta direita do eixo), TMAP (em cima, depois da borboleta), motor de passo (à esquerda).
+  // TPS (potenciômetro na ponta direita do eixo), TMAP (em cima e à direita, depois da borboleta), motor de passo (em cima e à esquerda, inclinado como o injetor).
   const tps: V3 = [corpo[0], DIREITA * (R + 0.022), corpo[2] + 0.005];
   g.push({
     id: 'injecao.tps', cor: '#2b2f35', explosao: [0, DIREITA * 0.12, 0.02], rotulo: soma(tps, [0, DIREITA * 0.02, 0.04]),
     formas: [{ tipo: 'caixa', centro: tps, ex: d, dims: [0.032, 0.014, 0.03] }],
   });
-  const tmap = soma(soma(corpo, esc(d, -0.012)), esc(cima, R + 0.014));
+  const tmap = soma(soma(soma(corpo, esc(d, -0.016)), esc(cima, R + 0.018)), [0, DIREITA * 0.026, 0]);
   g.push({
     id: 'injecao.tmap', cor: '#35393f', explosao: esc(cima, 0.12), rotulo: soma(tmap, [0, 0, 0.04]),
     formas: [{ tipo: 'caixa', centro: tmap, ex: d, dims: [0.03, 0.022, 0.018] }],
   });
-  const passo: V3 = soma([corpo[0], ESQUERDA * (R + 0.02), corpo[2]], esc(cima, -0.004));
+  const passo: V3 = soma(soma(corpo, esc(cima, 0.044)), soma(esc(d, 0.016), [0, ESQUERDA * 0.027, 0]));
   g.push({
     id: 'injecao.motor_passo', cor: '#4a5160', explosao: [0, ESQUERDA * 0.14, 0], rotulo: soma(passo, [0, ESQUERDA * 0.03, 0.04]),
-    formas: [{ tipo: 'cilindro', centro: passo, eixo: Y, raio: 0.013, comprimento: 0.03 }],
+    formas: [{ tipo: 'cilindro', centro: passo, eixo: esc(r.eixoInjetor, -1), raio: 0.014, comprimento: 0.045 }],
   });
   // Luva de borracha entre o corpo de borboleta e o cabeçote (prancha 19, item 3, na carburada).
   g.push({
@@ -172,28 +181,28 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   });
   // Mangueira de alta pressão: saída do módulo → por baixo do tanque → topo do injetor (presilha de engate rápido).
   const saidaBomba = soma(soma(F, esc(zt, -0.02)), [0, DIREITA * 0.02, 0]);
-  const topoInjetor = soma(r.injetor, esc(r.eixoInjetor, -0.035));
+  const topoInjetor = soma(r.injetor, esc(r.eixoInjetor, -0.03));
   g.push({
     id: 'injecao.mangueira_combustivel', cor: '#24272c', explosao: [0, DIREITA * 0.16, 0.04], rotulo: soma(esc(soma(saidaBomba, topoInjetor), 0.5), [0, DIREITA * 0.07, 0.02]),
-    formas: [{ tipo: 'tubo', raio: 0.004, pontos: [saidaBomba, soma(saidaBomba, [0.01, DIREITA * 0.02, -0.03]), [topoInjetor[0] - 0.02, DIREITA * 0.07, topoInjetor[2] + 0.06], soma(topoInjetor, [0, DIREITA * 0.02, 0.025]), topoInjetor] }],
+    formas: [{ tipo: 'tubo', raio: 0.004, pontos: [saidaBomba, soma(saidaBomba, [0.01, DIREITA * 0.02, -0.03]), soma(soma(topoInjetor, esc(r.eixoInjetor, -0.045)), [0.01, DIREITA * 0.025, 0.02]), soma(topoInjetor, esc(r.eixoInjetor, -0.02)), topoInjetor] }],
   });
-  // Injetor: solenoide com filtro na entrada; o bico aponta para a válvula de admissão, depois da borboleta.
+  // Injetor: solenoide com filtro na entrada; preso no corpo de borboleta, depois do disco; o bico aponta para o cabeçote.
   const ei = r.eixoInjetor;
   g.push({
     id: 'injecao.injetor', cor: '#2f8f6b', explosao: esc(ei, -0.12), rotulo: soma(r.injetor, [0.03, 0, 0.05]),
     formas: [
       { tipo: 'cilindro', centro: r.injetor, eixo: ei, raio: 0.008, comprimento: 0.05 },
       { tipo: 'cilindro', centro: soma(r.injetor, esc(ei, 0.03)), eixo: ei, raio: 0.004, comprimento: 0.012 },   // bico
-      { tipo: 'caixa', centro: soma(soma(r.injetor, esc(ei, -0.012)), [0, ESQUERDA * 0.014, 0]), ex: d, dims: [0.016, 0.014, 0.014] },   // conector
+      { tipo: 'caixa', centro: soma(soma(r.injetor, esc(ei, 0.004)), esc(unit(sub(cima, d)), 0.014)), ex: d, dims: [0.016, 0.014, 0.014] },   // conector
     ],
   });
 
   // ---------- Comando ----------
-  // Cabo do acelerador: manopla direita → polia do corpo de borboleta.
-  const polia: V3 = [corpo[0], DIREITA * (R + 0.019), corpo[2] + 0.016];
+  // Cabo do acelerador: manopla direita → por cima do motor, cruzando para a esquerda → polia do corpo de borboleta.
+  const polia: V3 = [corpo[0], ESQUERDA * (R + 0.033), corpo[2] + 0.016];
   g.push({
-    id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, DIREITA * 0.1, 0.05], rotulo: [0.95, DIREITA * 0.2, 0.86],
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, soma(polia, [0.05, DIREITA * 0.02, 0.04]), [0.9, DIREITA * 0.17, 0.82], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
+    id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, ESQUERDA * 0.1, 0.05], rotulo: [0.95, ESQUERDA * 0.03, 0.82],
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, soma(polia, [0.05, ESQUERDA * 0.004, 0.02]), [0.9, ESQUERDA * 0.03, 0.8], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
   });
   // ECU: caixa chata sob o banco do piloto, em cima da bateria.
   g.push({

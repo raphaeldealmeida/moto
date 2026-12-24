@@ -26,7 +26,7 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 
 ### Perguntas do 3D (página **F5 · Elétrica no lugar**, `#F5-ELET`)
 
-Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → fusível no relé de partida → bateria; bateria → chicote → farol, painel e ventoinha) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
+Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → emenda do chicote, de onde saem farol, painel e ventoinha; o que sobra passa pelo fusível no relé de partida e entra na bateria) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
 
 5. **O rotor gira sempre junto com o virabrequim, mas a corrente que o alternador entrega quase para de crescer acima de uns 4000 rpm. O que no estator segura a corrente quando a rotação sobe?**
    - Previsão: ___

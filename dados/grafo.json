@@ -1146,7 +1146,7 @@
         "eletrica.tensao_vazio_4000",
         "eletrica.corrente_4000"
       ],
-      "funcao": "Bobinas trifásicas fixas na carcaça, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
+      "funcao": "Bobinas trifásicas fixas na tampa do magneto, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
       "codigo": "JL 3510 38"
     },
     {
@@ -1223,7 +1223,7 @@
       "sistema": "sis.eletrica",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI) por onde passa a corrente de carga.",
+      "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI), por onde passa a corrente que entra na bateria ou sai dela.",
       "codigo": "JN 3516 04"
     },
     {
@@ -1232,7 +1232,7 @@
       "sistema": "sis.eletrica",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Leva a corrente retificada do regulador (fio W/B) ao fusível principal e ao borne positivo da bateria (fio R)."
+      "funcao": "Leva a corrente retificada do regulador (fio W/B) até a emenda de onde saem as cargas; o que sobra segue pelo fusível principal ao borne positivo da bateria (fio R)."
     },
     {
       "id": "eletrica.cabo_partida",
@@ -2416,11 +2416,11 @@
       "descricao": "Os ímãs do rotor passam pelos polos do estator e induzem a tensão trifásica; a corrente tirada freia o motor de leve (torque de reação)."
     },
     {
-      "id": "el.carcaca_estator",
-      "de": "motor.carcaca",
+      "id": "el.tampa_estator",
+      "de": "eletrica.tampa_magneto",
       "para": "eletrica.estator",
       "tipo": "fixacao",
-      "descricao": "O estator é preso na carcaça esquerda por 3 parafusos Allen M5 (7 a 8 N·m), dentro do rotor."
+      "descricao": "O estator é preso por dentro da tampa do magneto por 3 parafusos Allen M5 (7 a 8 N·m) e entra no rotor quando a tampa fecha (manual de serviço, p. 16-22)."
     },
     {
       "id": "el.carcaca_tampa",
@@ -2455,7 +2455,7 @@
       "de": "eletrica.cabo_carga",
       "para": "eletrica.rele_partida",
       "tipo": "sinal",
-      "descricao": "A corrente de carga passa pelo fusível principal de 30 A, que fica no relé de partida."
+      "descricao": "Só o saldo da bateria (o que entra ou sai dela) passa pelo fusível principal de 30 A, que fica no relé de partida; as cargas saem antes dele."
     },
     {
       "id": "el.cabo_bateria",

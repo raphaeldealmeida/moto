@@ -1,12 +1,12 @@
 // Geometria L1 da elétrica de carga e partida (P10.4), gerada a partir dos fatos: alternador no lado esquerdo do
-// virabrequim (estator preso na carcaça, rotor de ímãs em volta dele, tampa do magneto por fora), os 3 fios do estator,
+// virabrequim (rotor de ímãs na ponta do eixo, estator parafusado por dentro da tampa do magneto), os 3 fios do estator,
 // o regulador/retificador, a bateria na caixa sob o banco do piloto, o relé de partida com o fusível principal, os cabos
 // de carga, de partida e de terra, o motor de partida e, como consumidores da E012, o chicote com a caixa de fusíveis,
 // o farol e o painel.
 // Referencial ISO 8855 da base: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
 // Arranjo: pranchas 17, 23, 24, 56 e 56A do catálogo; diagrama do circuito de carga (Bosch) e figura do roteamento do
-// chicote da nota de treinamento da FI ABS USD (bateria, regulador, fusíveis e relé juntos sob o banco do piloto); ordem
-// de desmontagem do lado do magneto do manual de serviço da FI (o estator sai depois do rotor: fica na carcaça).
+// chicote da nota de treinamento da FI ABS USD (bateria, regulador, fusíveis e relé juntos sob o banco do piloto); manual
+// de serviço, cap. 16, p. 16-22, e fotos da FI, p. 60 e 89: o estator sai junto com a tampa do magneto.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
 import { comY, esc, referencias, soma, unit, type Geometria, type V3 } from './freio-d';
@@ -17,11 +17,21 @@ const Y: V3 = [0, 1, 0];
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
 const ESQUERDA = 1;             // magneto e motor de partida: lado esquerdo (manual: "cárter LE", janela do ponto)
 const DIREITA = -1;             // relé de partida e regulador: à direita da bateria (desenho)
-const POLOS_ESTATOR = 18;       // polos desenhados (o catálogo não conta; 18 é comum em alternadores trifásicos de moto)
-const RESSALTOS_ROTOR = 24;     // 23 ressaltos e uma falha no rotor real (manual de serviço FI); o desenho usa 24 iguais
-const Y_ESTATOR: [number, number] = [0.1, 0.122];   // do lado de dentro (carcaça) para fora
+const POLOS_ESTATOR = 18;       // contados na foto da p. 60 do manual da FI
+const LUGARES_ROTOR = 24;       // 23 ressaltos iguais e uma falha (manual de serviço da FI, p. 60)
+// Aletas do regulador, contadas na foto do PD402006: [altura, largura] em fração do lado; 12 compridas e 3 curtas no meio.
+const ALETAS_REG: [number, number][] = [[0.5, 0.34], [0.44, 0.4], [0.37, 0.45], [0.31, 0.46], [0.24, 0.46], [0.17, 0.46], [0.09, 0.22], [0.025, 0.22], [-0.04, 0.22], [-0.11, 0.47], [-0.18, 0.48], [-0.26, 0.48], [-0.33, 0.48], [-0.41, 0.44], [-0.48, 0.38]];
+const Y_ESTATOR: [number, number] = [0.107, 0.129];   // do lado de dentro (motor) para fora (tampa)
 const Y_ROTOR: [number, number] = [0.097, 0.134];
 const Y_TAMPA: [number, number] = [0.11, 0.152];
+
+const volta = (raio: number, n = 40, c: [number, number] = [0, 0]): [number, number][] => Array.from({ length: n }, (_, i) => [c[0] + raio * Math.cos((2 * Math.PI * i) / n), c[1] + raio * Math.sin((2 * Math.PI * i) / n)]);
+/** Anel com 23 ressaltos em 24 lugares iguais: falta um. */
+function contornoRessaltos(base: number, topo: number): [number, number][] {
+  const p: [number, number][] = [], ponto = (r: number, g: number) => p.push([r * Math.cos((g * Math.PI) / 180), r * Math.sin((g * Math.PI) / 180)]);
+  for (let k = 0; k < LUGARES_ROTOR; k++) { const g = (360 / LUGARES_ROTOR) * k, r = k ? topo : base; ponto(base, g - 4.2); ponto(r, g - 4); ponto(r, g); ponto(r, g + 4); ponto(base, g + 4.2); }
+  return p;
+}
 
 export interface RefEletrica {
   virabrequim: V3; raioEstator: number; raioRotor: number; tampa: V3;
@@ -59,6 +69,16 @@ export function refEletrica(s: Subst = {}): RefEletrica {
   };
 }
 
+const borneMais = (r: RefEletrica): V3 => [r.bateria[0] + r.dimsBateria[0] / 2 - 0.015, DIREITA * (r.dimsBateria[1] / 2 - 0.012), r.bateria[2] + r.dimsBateria[2] / 2 + 0.006];
+/** O cabo de carga em dois trechos: do regulador à emenda passa a corrente do alternador; dela à bateria, pelo fusível, só o saldo. */
+export function trechosDaCarga(s: Subst = {}): { ateEmenda: V3[]; pelaBateria: V3[] } {
+  const r = refEletrica(s), saida = soma(r.regulador, [0.004, 0, -r.ladoRegulador / 2 - 0.012]), emenda = soma(saida, [0.012, 0, -0.024]), mais = borneMais(r);
+  return {
+    ateEmenda: [saida, soma(saida, [0.004, 0, -0.012]), emenda],
+    pelaBateria: [emenda, [r.rele[0] - 0.03, r.rele[1], r.rele[2] - 0.035], soma(r.rele, [0, 0, -0.025]), soma(r.rele, [0.022, 0, 0]), [mais[0] + 0.01, mais[1] - 0.005, mais[2] + 0.02], soma(mais, [0, 0, 0.006])],
+  };
+}
+
 /** As peças da elétrica (o contexto, carcaça e virabrequim, vem do trem de força). */
 export function geometriaEletrica(s: Subst = {}): Geometria[] {
   const r = refEletrica(s);
@@ -67,28 +87,30 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   const yM = (a: number) => ESQUERDA * a;
   const g: Geometria[] = [];
 
-  // Estator: núcleo de chapas com os polos bobinados (trifásico), preso na carcaça por 3 parafusos Allen.
+  // Estator: núcleo de chapas com os polos bobinados (trifásico), preso por dentro da tampa do magneto por 3 parafusos Allen,
+  // com as cabeças viradas para o motor.
   const cEst = comY(K, yM((Y_ESTATOR[0] + Y_ESTATOR[1]) / 2));
   const larguraEst = Y_ESTATOR[1] - Y_ESTATOR[0];
   g.push({
-    id: 'eletrica.estator', cor: '#b5532a', explosao: esc(Ye, 0.12), rotulo: soma(cEst, [0, 0, -r.raioEstator - 0.04]),
+    id: 'eletrica.estator', cor: '#b5532a', explosao: esc(Ye, 0.24), rotulo: soma(cEst, [0, 0, -r.raioEstator - 0.04]),
     formas: [
       { tipo: 'engrenagem', centro: cEst, eixo: Y, raio: r.raioEstator * 0.9, dentes: POLOS_ESTATOR, largura: larguraEst, furo: r.raioEstator * 0.4 },
       { tipo: 'anel', centro: cEst, eixo: Y, raioExt: r.raioEstator * 0.62, raioInt: r.raioEstator * 0.38, espessura: larguraEst * 0.7, furos: 3 },
+      ...[0, 1, 2].map((i) => { const a = (Math.PI / 180) * (90 + 120 * i), R = r.raioEstator * 0.5; return { tipo: 'prisma' as const, centro: cEst, eixo: Y, contorno: volta(0.0045, 20, [R * Math.cos(a), R * Math.sin(a)]), y0: -larguraEst / 2 - 0.004, y1: larguraEst / 2 + 0.012 }; }),
     ],
   });
-  // Rotor (volante): copo de aço com os ímãs por dentro, aberto para a carcaça, preso na ponta cônica do virabrequim;
+  // Rotor (volante): copo de aço com os ímãs por dentro, aberto para a tampa, de onde entra o estator; o fundo fica do lado do motor, preso na ponta cônica do virabrequim;
   // os ressaltos por fora passam na frente do sensor de ângulo do virabrequim.
-  const yFundo = yM(Y_ROTOR[1] - 0.003);
+  const yFundo = yM(Y_ROTOR[0] + 0.003);
   const cRot = comY(K, yM((Y_ROTOR[0] + Y_ROTOR[1]) / 2));
   const larguraRot = Y_ROTOR[1] - Y_ROTOR[0];
   g.push({
-    id: 'eletrica.rotor', cor: '#6e7681', explosao: esc(Ye, 0.24), rotulo: soma(cRot, [0, 0, r.raioRotor + 0.03]),
+    id: 'eletrica.rotor', cor: '#6e7681', explosao: esc(Ye, 0.12), rotulo: soma(cRot, [0, 0, r.raioRotor + 0.03]),
     formas: [
       { tipo: 'anel', centro: cRot, eixo: Y, raioExt: r.raioRotor, raioInt: r.raioRotor - 0.008, espessura: larguraRot, furos: 0 },
       { tipo: 'anel', centro: comY(K, yFundo), eixo: Y, raioExt: r.raioRotor, raioInt: 0.012, espessura: 0.006, furos: 6 },
-      { tipo: 'engrenagem', centro: comY(K, yM(Y_ROTOR[0] + 0.006)), eixo: Y, raio: r.raioRotor + 0.002, dentes: RESSALTOS_ROTOR, largura: 0.006 },
-      { tipo: 'cilindro', centro: comY(K, yM(Y_ROTOR[1] - 0.012)), eixo: Y, raio: 0.016, comprimento: 0.022 },   // cubo cônico
+      { tipo: 'prisma', centro: comY(K, yM(Y_ROTOR[0] + 0.005)), eixo: Y, contorno: contornoRessaltos(r.raioRotor - 0.001, r.raioRotor + 0.002), furos: [volta(r.raioRotor - 0.006, 60)], y0: -0.0035, y1: 0.0035 },
+      { tipo: 'cilindro', centro: comY(K, yM(Y_ROTOR[0] + 0.009)), eixo: Y, raio: 0.016, comprimento: 0.018 },   // cubo cônico
     ],
   });
   // Tampa do magneto (prancha 17): por fora do rotor, 9 parafusos; tampinha do ponto (PMS) no meio.
@@ -99,6 +121,7 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
       { tipo: 'cilindro', centro: comY(K, yM(Y_TAMPA[1] - 0.002)), eixo: Y, raio: r.raioRotor + 0.012, comprimento: 0.004 },
       { tipo: 'cilindro', centro: comY(K, yM(Y_TAMPA[1] + 0.003)), eixo: Y, raio: 0.014, comprimento: 0.006 },             // tampinha do PMS
       { tipo: 'anel', centro: comY(K, yM(Y_TAMPA[0] + 0.003)), eixo: Y, raioExt: r.raioRotor + 0.022, raioInt: r.raioRotor + 0.01, espessura: 0.006, furos: 9 },
+      { tipo: 'anel', centro: comY(K, yM((Y_ESTATOR[1] + Y_TAMPA[1]) / 2)), eixo: Y, raioExt: r.raioEstator * 0.62, raioInt: r.raioEstator * 0.4, espessura: Y_TAMPA[1] - Y_ESTATOR[1], furos: 3 },   // apoio do estator
     ],
   });
   // 3 fios amarelos (Y) do estator ao regulador, pelo conector do magneto, sob o tanque.
@@ -111,10 +134,13 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   });
   // Regulador/retificador: corpo aletado (dissipa como calor o que a bateria não aceita), conectores embaixo.
   const L = r.ladoRegulador;
-  const exAletas: V3 = [0, 0, 1];
-  const formasReg: Geometria['formas'] = [{ tipo: 'caixa', centro: r.regulador, ex: [0, 0, 1], dims: [L, L * 0.85, 0.014] }];
-  for (let i = 0; i < 5; i++) {
-    formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, [-0.012, (i - 2) * L * 0.17, 0]), ex: exAletas, dims: [L * 0.95, 0.003, 0.012] });
+  const formasReg: Geometria['formas'] = [
+    { tipo: 'caixa', centro: r.regulador, ex: [0, 0, 1], dims: [L, L * 0.6, 0.009] },
+    { tipo: 'caixa', centro: r.regulador, ex: [0, 0, 1], dims: [L * 0.18, L * 0.86, 0.009] },                         // orelhas dos parafusos
+  ];
+  for (const [z, meia] of ALETAS_REG) {
+    const curta = meia < 0.3, fundo = curta ? 0.011 : 0.017;
+    formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, [-0.0045 - fundo / 2, 0, -z * L * 0.96]), ex: [0, 0, 1], dims: [0.0016, 2 * meia * L, fundo] });
   }
   formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, [0.004, 0, -L / 2 - 0.006]), ex: [1, 0, 0], dims: [0.016, L * 0.6, 0.012] });
   g.push({ id: 'eletrica.regulador', cor: '#3c4048', explosao: [-0.16, DIREITA * 0.06, 0.04], rotulo: soma(r.regulador, [-0.04, 0, L / 2 + 0.04]), formas: formasReg });
@@ -123,7 +149,7 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   const [bc, bl, ba] = r.dimsBateria;
   const B = r.bateria;
   const topo = B[2] + ba / 2;
-  const bornePos: V3 = [B[0] + bc / 2 - 0.015, DIREITA * (bl / 2 - 0.012), topo + 0.006];
+  const bornePos = borneMais(r);
   const borneNeg: V3 = [B[0] + bc / 2 - 0.015, ESQUERDA * (bl / 2 - 0.012), topo + 0.006];
   g.push({
     id: 'eletrica.bateria', cor: '#d9dadd', explosao: [0, 0, 0.22], rotulo: soma(B, [0, 0, ba / 2 + 0.06]),
@@ -154,11 +180,15 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
     ],
   });
 
-  // Cabo de carga: saída do regulador (W/B) → fusível de 30 A no relé → borne + (R).
-  const saidaReg = soma(r.regulador, [0.004, 0, -L / 2 - 0.012]);
+  // Cabo de carga: saída do regulador (W/B) → emenda, de onde saem as cargas → fusível de 30 A no relé → borne + (R).
+  // Pelo fusível só passa a corrente que entra na bateria ou sai dela.
+  const { ateEmenda, pelaBateria } = trechosDaCarga(s), emenda = pelaBateria[0];
   g.push({
     id: 'eletrica.cabo_carga', cor: '#c0392b', explosao: [0.02, DIREITA * 0.1, 0.12], rotulo: soma(r.rele, [-0.05, DIREITA * 0.04, -0.04]),
-    formas: [{ tipo: 'tubo', raio: 0.0035, pontos: [saidaReg, [saidaReg[0] + 0.02, saidaReg[1], saidaReg[2] - 0.02], [r.rele[0] - 0.03, r.rele[1], r.rele[2] - 0.035], soma(r.rele, [0, 0, -0.025]), soma(r.rele, [0.022, 0, 0]), [bornePos[0] + 0.01, bornePos[1] - 0.005, bornePos[2] + 0.02], soma(bornePos, [0, 0, 0.006])] }],
+    formas: [
+      { tipo: 'tubo', raio: 0.0035, pontos: [...ateEmenda, ...pelaBateria.slice(1)] },
+      { tipo: 'caixa', centro: emenda, ex: [1, 0, 0], dims: [0.014, 0.014, 0.012] },
+    ],
   });
   // Cabo de partida (JL402201): relé → motor de partida, pelo lado esquerdo da carcaça.
   const M = r.motorPartida;
@@ -184,12 +214,12 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
     ],
   });
 
-  // Chicote principal (do lado dos consumidores): caixa de fusíveis (7,5 A e 15 A) → ao longo do quadro, sob o tanque →
+  // Chicote principal (do lado dos consumidores): emenda na saída do regulador → caixa de fusíveis (7,5 A e 15 A) → ao longo do quadro, sob o tanque →
   // farol e painel. O desenho só mostra o caminho da corrente de consumo.
   const CF = r.caixaFusiveis;
-  const caminhoChicote: V3[] = [soma(CF, [0.02, 0, 0]), [B[0] + 0.15, ESQUERDA * 0.05, B[2] + 0.1], [0.75, ESQUERDA * 0.07, 0.8], [0.95, 0.0, 0.83], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [-0.03, 0, -0.03])];
+  const caminhoChicote: V3[] = [emenda, [emenda[0] + 0.005, ESQUERDA * 0.035, emenda[2]], [CF[0] - 0.05, CF[1], CF[2] - 0.03], soma(CF, [0.02, 0, 0]), [B[0] + 0.15, ESQUERDA * 0.05, B[2] + 0.1], [0.75, ESQUERDA * 0.07, 0.8], [0.95, 0.0, 0.83], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [-0.03, 0, -0.03])];
   g.push({
-    id: 'eletrica.chicote', cor: '#2f5fa8', explosao: [0, ESQUERDA * 0.12, 0.08], rotulo: soma(caminhoChicote[2], [0, 0, 0.05]),
+    id: 'eletrica.chicote', cor: '#2f5fa8', explosao: [0, ESQUERDA * 0.12, 0.08], rotulo: soma(caminhoChicote[5], [0, 0, 0.05]),
     formas: [
       { tipo: 'tubo', raio: 0.006, pontos: caminhoChicote },
       { tipo: 'caixa', centro: CF, ex: [1, 0, 0], dims: [0.045, 0.02, 0.035] },

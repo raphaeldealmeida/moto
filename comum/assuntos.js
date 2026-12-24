@@ -26,7 +26,7 @@ export const AULAS = {
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
   F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
-  'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-INJ': 'Injeção em 3D', 'MOTO/p22.1': 'Silencioso na moto',
+  'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-ELET/dentro': 'Alternador por dentro, em 3D', 'F5-INJ': 'Injeção em 3D', 'F5-INJ/dentro': 'Injetor por dentro, em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
   'MAN/lubrificacao': 'Óleo e lubrificação', 'MAN/arrefecimento': 'Arrefecimento', 'MAN/injecao': 'Alimentação', 'MAN/motor': 'Motor por dentro',
@@ -46,7 +46,7 @@ export const ASSUNTOS = [
   { id: 'pistao', aulas: ['motor', 1], pecas: ['F5-TREM'], guias: ['MAN/motor'], testes: ['E004'], fichas: ['motor.', 'p06.2'] },
   { id: 'ciclo', aulas: [2], pecas: [], guias: [], testes: ['E014'], fichas: [] },
   { id: 'valvulas', aulas: ['motor', 3], pecas: ['MOTO/p05.1'], guias: ['MAN/motor'], testes: [], fichas: ['p04.', 'p05.'] },
-  { id: 'injecao', aulas: [4], pecas: ['F5-INJ'], guias: ['MAN/injecao'], testes: ['E019'], fichas: ['injecao.', 'p20.8'] },
+  { id: 'injecao', aulas: [4], pecas: ['F5-INJ/dentro', 'F5-INJ'], guias: ['MAN/injecao'], testes: ['E019'], fichas: ['injecao.', 'p20.8'] },
   { id: 'oleo', aulas: [5], pecas: ['F5-OLEO/dentro', 'F5-OLEO'], guias: ['MAN/lubrificacao'], testes: ['E018'], fichas: ['oleo.'] },
   { id: 'arrefecimento', aulas: [6], pecas: ['F5-ARREF/dentro', 'F5-ARREF'], guias: ['MAN/arrefecimento'], testes: ['E017'], fichas: ['arref.'] },
   { id: 'embreagem', aulas: [7], pecas: ['F5-TREM/embreagem', 'F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E013'], fichas: ['embreagem.', 'trans.primaria_motora', 'p18.', 'u17.', 'p16.6'] },
@@ -54,7 +54,7 @@ export const ASSUNTOS = [
   { id: 'corrente', aulas: [8], pecas: ['F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E015'], fichas: ['trans.pinhao', 'trans.corrente', 'trans.coroa'] },
   { id: 'potencia', aulas: [10], pecas: [], guias: [], testes: ['E014', 'E005', 'E019'], fichas: [] },
   { id: 'diagnostico', aulas: [12], pecas: [], guias: ['MAN/injecao', 'MAN/eletrica', 'MAN/arrefecimento'], testes: [], fichas: [] },
-  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
+  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET/dentro', 'F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
   { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/cambio_escape'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
   { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
@@ -75,7 +75,7 @@ export const PONTOS = {
     pecas: { 'Válvula de admissão': [ver('p04.2', 'Ver a válvula na moto')], 'Válvula de escape': [ver('p04.3', 'Ver a válvula na moto')], Balancins: [ver('p04.4', 'Ver o balancim na moto')], 'Comando de válvulas': [ver('p05.1', 'Ver o comando na moto')] },
   },
   4: {
-    passos: { 2: [ver('injecao.corpo_borboleta', 'Ver o corpo de borboleta na moto')], 3: [ver('injecao.injetor', 'Ver o injetor na moto'), ['E019', 'Testar: quantos quilômetros por litro?']] },
+    passos: { 2: [ver('injecao.corpo_borboleta', 'Ver o corpo de borboleta na moto')], 3: [['F5-INJ/dentro', 'Ver o injetor por dentro, em 3D'], ver('injecao.injetor', 'Ver o injetor na moto'), ['E019', 'Testar: quantos quilômetros por litro?']] },
     pecas: {
       'Sensor da borboleta (TPS)': [ver('injecao.tps', 'Ver o TPS na moto')], 'Pressão e temp. do ar (TMAP)': [ver('injecao.tmap', 'Ver o TMAP na moto')],
       'Temp. do líquido (CTS)': [ver('arref.sensor_temperatura', 'Ver o sensor na moto')], Injetor: [ver('injecao.injetor', 'Ver o injetor na moto')],
@@ -115,7 +115,7 @@ export const PONTOS = {
   },
   10: { passos: { 3: [['E014', 'Testar: a física prevê os 24 cv?']], 5: [['E005', 'Testar: quanto tempo de 0 a 100?']], 6: [['E019', 'Testar: quantos quilômetros por litro?']] }, pecas: {} },
   13: {
-    passos: { 2: [ver('eletrica.estator', 'Ver o estator na moto'), ['E012', 'Testar: em marcha lenta, a bateria carrega?']], 3: [ver('eletrica.regulador', 'Ver o regulador na moto')], 4: [ver('eletrica.bateria', 'Ver a bateria na moto')], 5: [ver('eletrica.motor_partida', 'Ver o motor de partida na moto')], 6: [['MAN/eletrica/como', 'Cuidar: como testar a carga']] },
+    passos: { 2: [['F5-ELET/dentro', 'Ver o alternador por dentro, em 3D'], ver('eletrica.estator', 'Ver o estator na moto'), ['E012', 'Testar: em marcha lenta, a bateria carrega?']], 3: [ver('eletrica.regulador', 'Ver o regulador na moto')], 4: [ver('eletrica.bateria', 'Ver a bateria na moto')], 5: [ver('eletrica.motor_partida', 'Ver o motor de partida na moto')], 6: [['MAN/eletrica/como', 'Cuidar: como testar a carga']] },
     pecas: {
       'Alternador (estator e rotor)': [ver('eletrica.estator', 'Ver o estator na moto')], 'Retificador / regulador': [ver('eletrica.regulador', 'Ver o regulador na moto')], 'Bateria selada 12 V 8 Ah': [ver('eletrica.bateria', 'Ver a bateria na moto'), ['MAN/eletrica', 'Cuidar da bateria']],
       'Motor de partida': [ver('eletrica.motor_partida', 'Ver o motor de partida na moto')], Farol: [ver('eletrica.farol', 'Ver o farol na moto')], 'Ventoinha do radiador': [ver('arref.ventoinha', 'Ver a ventoinha na moto')],

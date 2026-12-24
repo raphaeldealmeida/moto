@@ -239,7 +239,7 @@
    "id": "eletrica.estator",
    "nome": "Estator do alternador (bobina de carga)",
    "sistema": "sis.eletrica",
-   "funcao": "Bobinas trifásicas fixas na carcaça, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
+   "funcao": "Bobinas trifásicas fixas por dentro da tampa do magneto, imersas em óleo: os ímãs do rotor passando pelos polos induzem a tensão alternada que carrega a bateria. Junto vem a bobina de pulso.",
    "noGrafo": true,
    "codigos": [
     {
@@ -280,7 +280,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro externo de 100 mm (eletrica.estator_diametro) de anúncio de placa de estator de reposição da Pulsar 200 NS (Flipkart, cota arredondada a cm, confiança baixa); 18 polos desenhados (o catálogo não conta); posição pela ordem de desmontagem do manual de serviço da FI (o estator sai depois do rotor: fica na carcaça esquerda, dentro do rotor). Forma L1, nada medido"
+    "nota": "Diâmetro externo de 100 mm (eletrica.estator_diametro) de anúncio de placa de estator de reposição da Pulsar 200 NS (Flipkart, cota arredondada a cm, confiança baixa); 18 polos, contados na foto da p. 60 do manual da FI; parafusado por dentro da tampa do magneto, com 3 parafusos Allen (manual de serviço, cap. 16, p. 16-22). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): bobinas em três grupos de seis (ligação suposta), saída dos fios e 4 amarras claras pelas fotos, em lugar aproximado; a carburada tem 12 dentes"
    },
    "fotos": [
     {
@@ -330,7 +330,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 24 ressaltos desenhados (o rotor real tem 23 e uma falha, manual de serviço da FI). Forma L1 (anéis), nada medido"
+    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 23 ressaltos e uma falha (manual de serviço da FI, p. 60); copo aberto para a tampa. Forma L1 (anéis), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): copo com cubo cônico, 6 rebites, 4 furos, 6 janelas, 23 ressaltos e uma falha, pelas fotos dos manuais e pela prancha 22; os 12 ímãs são supostos (nenhuma foto deixa contar)"
    },
    "fotos": [
     {
@@ -406,7 +406,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota: o desenho envolve o rotor com 6 a 12 mm de folga e tem os 9 furos dos parafusos M6 (manual de serviço da FI). Forma L1, nada medido"
+    "nota": "Sem cota: o desenho envolve o rotor com 6 a 12 mm de folga e tem os 9 furos dos parafusos M6 (manual de serviço da FI). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): forma simples e transparente, com as colunas do estator e do sensor em lugar aproximado"
    },
    "fotos": [
     {
@@ -534,7 +534,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; forma (corpo quadrado aletado, conectores embaixo) pela prancha 24 e pelo diagrama de carga. Posição: sob o banco do piloto, com a bateria (figura do roteamento do chicote da nota de treinamento da FI); atrás da bateria e à direita é desenho. Forma L1, nada medido"
+    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; 12 aletas compridas e 3 curtas contadas na foto do PD402006, com os fios virados para baixo no desenho. Posição: sob o banco do piloto, com a bateria (figura do roteamento do chicote da nota de treinamento da FI); atrás da bateria e à direita é desenho. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 12 aletas compridas, 3 curtas e 12 pinos contados na foto do PD402006; os fios saem por cima, como na foto; tamanho suposto"
    },
    "fotos": [
     {
@@ -617,7 +617,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Cotas 105 × 87 × 105 mm (eletrica.bateria_*) de anúncio da Exide XLTZ9 que a dá para a Pulsar NS 200; o comprimento pode ser 150 mm (faixa). Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido"
+    "nota": "Cotas 105 × 87 × 105 mm (eletrica.bateria_*) de anúncio da Exide XLTZ9 que a dá para a Pulsar NS 200; o comprimento pode ser 150 mm (faixa). Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio; o anúncio dá 105 mm de comprimento"
    },
    "fotos": [
     {
@@ -703,7 +703,7 @@
    "id": "eletrica.rele_partida",
    "nome": "Relé de partida (com o fusível principal)",
    "sistema": "sis.eletrica",
-   "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI) por onde passa a corrente de carga.",
+   "funcao": "Liga a bateria ao motor de partida quando se aperta o botão; leva também o fusível principal (30 A na FI), por onde passa só a corrente que entra na bateria ou sai dela.",
    "noGrafo": true,
    "codigos": [
     {
@@ -753,7 +753,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pela figura do chicote (relé com a bateria, sob o banco); o lado direito é desenho. Forma L1, nada medido"
+    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pela figura do chicote (relé com a bateria, sob o banco); o lado direito é desenho. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): placa preta, lata, dois bornes de cobre com porcas e porta-fusível branco pela foto do DH201124; medidas a olho"
    },
    "fotos": [
     {
@@ -803,7 +803,7 @@
    "id": "eletrica.cabo_carga",
    "nome": "Cabo de carga (regulador → fusível → bateria +)",
    "sistema": "sis.eletrica",
-   "funcao": "Leva a corrente retificada do regulador (fio W/B) ao fusível principal e ao borne positivo da bateria (fio R).",
+   "funcao": "Leva a corrente retificada do regulador (fio W/B) à emenda de onde saem as cargas; o que sobra segue pelo fusível principal até o borne positivo da bateria (fio R).",
    "noGrafo": true,
    "codigos": [],
    "catalogo": null,
@@ -812,7 +812,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Faz parte do chicote principal (prancha 56, item 1). Caminho pelo diagrama de carga da FI (regulador W/B → fusível de 30 A → borne + pelo fio R); só o caminho. Forma L1 (tubo), sem cota: nada medido"
+    "nota": "Faz parte do chicote principal (prancha 56, item 1). Caminho pelo diagrama de carga da FI (regulador W/B → emenda de onde saem as cargas → fusível de 30 A → borne + pelo fio R); só o caminho. Forma L1 (tubo), sem cota: nada medido"
    },
    "fotos": [],
    "compra": [],

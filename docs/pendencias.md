@@ -63,8 +63,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | feito (24/12/2026) |
 | P43 | Termostato da E017 abre todo cedo demais (90 °C, e o manual diz 94 a 98 °C) | física | feito (24/12/2026) |
 | P44 | Moto parada: combustível em marcha lenta e radiador sem vento (decidem se a ventoinha liga na E017) | dado | aberta |
-| P45 | Injeção como mecanismo vivo: bomba, injetor e borboleta, em paralelo com a P46 | 3D | aberta (24/12/2026: em andamento) |
-| P46 | Elétrica como mecanismo vivo: alternador, regulador e bateria, em paralelo com a P45 | 3D | aberta (24/12/2026: em andamento) |
+| P45 | Injeção como mecanismo vivo: bomba, injetor e borboleta, em paralelo com a P46 | 3D | feito (24/12/2026) |
+| P46 | Elétrica como mecanismo vivo: alternador, regulador e bateria, em paralelo com a P45 | 3D | feito (24/12/2026) |
+| P47 | Fatos da elétrica e da bomba em que os manuais divergem entre si ou do projeto | dados | aberta |
 
 ---
 
@@ -471,3 +472,17 @@ Surgiu na P27 (24/12/2026). Na E017, o combustível em marcha lenta (`motor.pote
 ## P45 e P46: injeção e elétrica como mecanismos vivos
 
 Pedido do dono (24/12/2026): os dois em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal. Regra escrita antes de modelar em `docs/margens.md` (P45 e P46). O motor de partida com a embreagem dele fica fora da P46.
+
+**Feito (24/12/2026):** no ar em `#F5-INJ/dentro` e `#F5-ELET/dentro`, com peças modeladas no Blender, corte, vista explodida e passeio de 6 passos. Forma por três juízes às cegas: elétrica 3,58 de 5 na primeira rodada; injeção 3,67 na segunda (a primeira deu 3,50). Só verificação. As páginas antigas tinham erros, corrigidos: o estator é preso na tampa do magneto, não na carcaça; só o saldo da bateria passa pelo fusível de 30 A; o injetor fica no corpo de borboleta; a polia do cabo e o motor de passo ficam à esquerda. Laudo e custo: `docs/lotes/conferencia-p45-p46.md`.
+
+## P47: fatos em que os manuais divergem
+
+Achado ao modelar a P45 e a P46; nada foi mudado nos fatos nem nos modelos.
+
+- **Ligação do estator:** o diagrama de carga da nota de treinamento desenha triângulo; o modelo da E012 supõe estrela.
+- **Tensão em vazio (55 V a 4.000 rpm):** é do manual da carburada, de outro estator; a corrente de 17,2 A é da versão com injeção. A E012 junta as duas.
+- **Bateria:** na prancha 50 da UG2 ela parece ter perto de 150 mm de comprimento; o fato usa 105 mm (a faixa vai até 150).
+- **Bomba:** 110 ml em 10 s na nota de treinamento e 180 ml no manual; pressão de 2,5 a 2,9 bar no manual e 3,5 bar na nota.
+- **Fazer:** conferir cada um na fonte, escolher o da UG2, escrever a regra em `docs/margens.md` antes de mudar e refazer os casos da E012 (Python e TypeScript).
+- **Pronto quando:** cada fato tem uma fonte da variante certa ou a divergência escrita nele, e a E012 diz se a conclusão mudou.
+- **Não fazer:** ajustar o modelo para acertar os 17,2 A, que já entram na montagem dele.

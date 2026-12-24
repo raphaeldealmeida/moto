@@ -6,6 +6,7 @@
 // O contexto (carcaça, cilindro, pistão, virabrequim, tanque, bateria e rotor do magneto) vem das outras páginas.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as CS from '../modelos/consumo';
 import { reducaoTotal } from '../modelos/trem';
 import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../parametros';
@@ -14,7 +15,9 @@ import { esc, geometriaFreioD, soma, sub, unit, type Geometria, type V3 } from '
 import { anguloBoia, geometriaInjecao, refInjecao } from '../pecas/injecao';
 import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
+import { ABERTURA_MAX as GRAUS_MAX, CAMINHOS, caminhoCabo, COR_GAS, COTAS_INJ, CURSO, gota, grausPorMs, INDICE_MOLA_INJ, inicioJato, KMH_MAX, KMH_MIN, movimento, noInjetor, PARTES_INJ, posMolaInj, poseInj, regime, tempoDoCiclo, VALVULAS, VAZAO_ABERTO, type ArquivoInj, type P3, type Regime } from '../pecas/inj-viva';
 import { h, num } from './comum';
+import { cortar, materialDeCorte, passeio, seta } from './mecanismo';
 import { girarEmYMoto, malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
 
 const PERGUNTAS = [
@@ -25,12 +28,14 @@ const PERGUNTAS = [
 const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'quadro.tanque', 'eletrica.bateria', 'eletrica.rotor']);
 const ABERTURA_MAX = (80 * Math.PI) / 180;           // borboleta toda aberta (desenho)
 
-export function montarF5Inj(el: HTMLElement) {
+export function montarF5Inj(el: HTMLElement, arg = '') {
+  if (arg.toLowerCase() === 'dentro') return montarDentro(el);
   el.append(h('h2', {}, 'Injeção no lugar, em 3D'));
+  const conv = h('p'); conv.innerHTML = '<a class="convite" style="display:inline-block;text-decoration:none" href="#F5-INJ/dentro">Ver a injeção por dentro, em 6 passos</a>'; el.append(conv);
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E019-consumo-na-estrada.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '
-    + 'O arranjo vem do manual de serviço da FI ABS (localização das peças e remoção do tanque, do corpo de borboleta e do injetor), da nota de treinamento da FI USD (módulo da bomba Aisan e esquema do EVAP) e das pranchas 19 e 20 do catálogo da carburada. '
+    + 'O arranjo vem do manual de serviço da FI ABS (localização das peças e remoção do tanque, do corpo de borboleta e do injetor; o injetor fica no corpo de borboleta, depois do disco, com a polia do cabo e o motor de passo à esquerda e o TPS à direita), da nota de treinamento da FI USD (módulo da bomba Aisan e esquema do EVAP) e das pranchas 19 e 20 do catálogo da carburada. '
     + 'O furo da borboleta (Ø33 mm, como o carburador da carburada), a flange da bomba e as posições são suposições; o catálogo local é da carburada, e só a bomba tem código (JL171856, de anúncio). '
     + 'Os números vêm do modelo da <a href="#E019">E019 (consumo na estrada)</a> (validação fraca): a gasolina por ciclo e o enchimento são contas em cima dele, e o ângulo da borboleta só acompanha o enchimento (desenho, não modelo). '
     + 'Arraste para girar, role para aproximar, clique numa peça; duplo clique centraliza nela.</p>';
@@ -364,4 +369,287 @@ export function montarF5Inj(el: HTMLElement) {
     }
   }, selecionar);
   requestAnimationFrame(quadro);
+}
+
+// ---------- A injeção por dentro (P45): peças das fotos, corte, ciclo em câmera lenta e passeio em 6 passos ----------
+const PERGUNTAS_DENTRO = [
+  'Você gira o acelerador. O que abre primeiro: a passagem do ar ou a da gasolina?',
+  'A gasolina chega ao injetor sempre com a mesma pressão. Como o injetor solta mais ou menos gasolina?',
+  'Quantas vezes o injetor abre enquanto o virabrequim dá duas voltas?',
+];
+const LENTA = 100, COR_AR = 0x2f8fd8, COR_SOLTA = 0xc98a00, COR_PRESSAO = 0xe8590c, PARADA = KMH_MIN - 1;
+type VerInj = 'tudo' | 'injetor' | 'corpo' | 'bomba';
+
+function montarDentro(el: HTMLElement) {
+  el.append(h('h2', {}, 'Injeção por dentro'));
+  const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 passos';
+  topo.append(convite); const volta0 = h('span', { class: 'nota' }); volta0.innerHTML = ' ou veja <a href="#F5-INJ">a injeção na moto inteira</a>.'; topo.append(volta0); el.append(topo);
+  const av = h('div', { class: 'aviso' });
+  av.innerHTML = `<strong>Tente responder antes de mexer</strong>:<ol>${PERGUNTAS_DENTRO.map((p) => `<li>${p}</li>`).join('')}</ol>`
+    + '<p class="nota">As peças foram modeladas a partir das fotos e do corte do injetor que estão no manual de serviço. <strong>Nada foi medido na moto</strong>. A gasolina e o ar por ciclo vêm da conta da <a href="#E019">E019</a>; os tempos do injetor dependem de uma vazão suposta. Arraste para girar, role para aproximar.</p>';
+  el.append(av);
+  const grade = h('div', { class: 'grade f5' }), visual = h('div', { class: 'visual' }), lado = h('div', { class: 'lado' }), palco = h('div', { class: 'palco3d' });
+  const rotulos = h('div', { class: 'rotulos3d guia' }), giros = h('div', { class: 'giros' }), comando = h('div', { class: 'comando3d' });
+  palco.append(rotulos, giros); visual.append(palco, comando); grade.append(visual, lado); el.append(grade);
+
+  // ---------- Cena (a origem é o eixo da borboleta; X para a frente, Y para cima, Z para o lado direito; em metros) ----------
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
+  palco.prepend(renderer.domElement);
+  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.02, 10), ctl = new OrbitControls(camera, renderer.domElement); ctl.enableDamping = true;
+  cena.add(new THREE.HemisphereLight(0xffffff, 0x5a6474, 2.1));
+  const sol = new THREE.DirectionalLight(0xffffff, 2.3); sol.position.set(0.6, 1.4, 1.6); cena.add(sol);
+  const luz2 = new THREE.DirectionalLight(0xffffff, 1.4); luz2.position.set(-1, 0.5, -1); cena.add(luz2);
+  const V = (q: P3) => new THREE.Vector3(q[0] / 1000, q[1] / 1000, q[2] / 1000);
+
+  interface Viva { nome: string; m: THREE.Mesh; mat: THREE.MeshStandardMaterial }
+  const vivas = new Map<string, Viva>(), RISCO = new Set(['inj_sede', 'inj_nucleo', 'inj_carcaca', 'adaptador', 'motor_passo', 'luva', 'bomba_carcaca', 'pistao', 'placa_bomba']);
+  const guardar = (nome: string, geo: THREE.BufferGeometry) => {
+    const p = PARTES_INJ[nome], mat = materialDeCorte(p.cor, { metalness: p.gas || p.borracha ? 0 : 0.2, roughness: p.borracha ? 0.85 : 0.5 }, RISCO.has(nome) ? -1 : 1);
+    if (p.gas) (mat.userData.secao as THREE.Color).set(p.cor);
+    if (p.borracha) (mat.userData.secao as THREE.Color).set(0x4a4e55);
+    const m = new THREE.Mesh(geo, mat); m.frustumCulled = false; cena.add(m); vivas.set(nome, { nome, m, mat });
+  };
+  for (const a of ['injetor', 'corpo', 'bomba', 'motor'] as ArquivoInj[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/inj-${a}.glb`, (g) => {
+    g.scene.traverse((o) => { if (o instanceof THREE.Mesh && PARTES_INJ[o.name]) guardar(o.name, o.geometry as THREE.BufferGeometry); }); aplicar();
+  });
+  // Mola da agulha: refeita quando a agulha anda.
+  const geoMola = new THREE.BufferGeometry(), molaAt = new THREE.BufferAttribute(posMolaInj(0).map((x) => x / 1000), 3); geoMola.setAttribute('position', molaAt); geoMola.setIndex(INDICE_MOLA_INJ); geoMola.computeVertexNormals(); guardar('inj_mola', geoMola);
+  // Cabo do acelerador: refeito quando a borboleta gira.
+  const cabo = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshStandardMaterial({ color: 0x1d9a5a, metalness: 0.1, roughness: 0.5 })), ponta = new THREE.Mesh(new THREE.SphereGeometry(0.0019, 16, 12), cabo.material); cabo.frustumCulled = false; cena.add(cabo, ponta);
+  const poeCabo = (graus: number) => { const c = caminhoCabo(graus).map(V); cabo.geometry.dispose(); cabo.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c), 60, 0.0009, 8); ponta.position.copy(c[c.length - 1]); };
+  // Gasolina no tanque, transparente, atrás do corte.
+  const nivel = new THREE.Mesh(new THREE.BoxGeometry(0.211, 0.046, 0.054), new THREE.MeshBasicMaterial({ color: COR_GAS.solta, transparent: true, opacity: 0.38, depthWrite: false })); nivel.position.copy(V([-6, 198.5, -28])); nivel.renderOrder = 6; cena.add(nivel);
+  // Gotas do jato.
+  const GOTAS = 260, gotas = Array.from({ length: GOTAS }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.0011, 10, 8), new THREE.MeshBasicMaterial({ color: COR_PRESSAO })); cena.add(m); return m; });
+
+  // ---------- Setas que andam: cada caminho leva uma fila de pontas na direção do movimento ----------
+  interface Fila { nome: string; curva: THREE.CatmullRomCurve3; m: THREE.Mesh[]; L: number; f: number; tipo: 'ar' | 'gas' | 'sinal' }
+  const filas: Fila[] = [];
+  const fila = (nome: string, tipo: Fila['tipo'], pts: P3[], cor: number, passo: number, tam: number) => {
+    const curva = new THREE.CatmullRomCurve3(pts.map(V)), L = curva.getLength(), n = Math.max(1, Math.round((L * 1000) / passo));
+    const mat = new THREE.MeshBasicMaterial({ color: cor, depthTest: false, transparent: true }), borda = new THREE.MeshBasicMaterial({ color: 0xffffff, depthTest: false, transparent: true });
+    const m = Array.from({ length: n }, () => { const c = new THREE.Mesh(new THREE.ConeGeometry(tam / 1000, (2.4 * tam) / 1000, 20), mat), b = new THREE.Mesh(new THREE.ConeGeometry((1.4 * tam) / 1000, (3.3 * tam) / 1000, 20), borda); b.renderOrder = 13; c.renderOrder = 14; c.add(b); cena.add(c); return c; });
+    filas.push({ nome, tipo, curva, m, L, f: 0 });
+  };
+  for (const k of ['entrada', 'porCima', 'porBaixo', 'duto', 'cilindro']) fila(k, 'ar', CAMINHOS[k], COR_AR, 17, 3);
+  fila('desvio', 'ar', CAMINHOS.desvio, COR_AR, 11, 1.7);
+  for (const k of ['tela', 'volta']) fila(k, 'gas', CAMINHOS[k], COR_SOLTA, 15, 2.6);
+  for (const k of ['bomba', 'desce', 'regula']) fila(k, 'gas', CAMINHOS[k], COR_PRESSAO, 14, 2.1);
+  fila('mangueira', 'gas', CAMINHOS.mangueira, COR_PRESSAO, 21, 3.2); fila('injetor', 'gas', CAMINHOS.injetor, COR_PRESSAO, 8, 1.1);
+  fila('puxaCabo', 'gas', [[0, 24, -49.5], [14, 24, -49.5], [28, 24, -49.5]], 0x1d7a4a, 13, 2.6);
+
+  // Fios de sinal: roxo do sensor para a central; vermelho da central para o injetor, aceso só enquanto ela manda abrir.
+  const SINAIS: [string, P3[]][] = [['borboleta', [[0, -34, 44], [30, -20, 80], [100, 40, 70], [128, 80, 6]]], ['ar', [[-14, 42, 30], [20, 70, 44], [90, 84, 30], [130, 80, 2]]], ['temperatura', [[144, 57, 0], [143, 66, 6], [141, 74, 4], [140, 80, 0]]],
+    ['virabrequim', [[42, -98, 0], [90, -112, -10], [196, -84, -20], [226, 0, -10], [214, 60, 0], [178, 80, 0]]], ['oxigenio', [[203, 20, 0], [202, 44, 4], [186, 62, 4], [170, 80, 0]]]];
+  const COR_SINAL = 0x7a4fd0, COR_MANDA = 0xd6281e, fios: THREE.Mesh[] = [];
+  const fio = (pts: P3[], cor: number) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V)), 48, 0.00075, 8), new THREE.MeshBasicMaterial({ color: cor, depthTest: false, transparent: true, opacity: 0.85 })); m.renderOrder = 7; cena.add(m); return m; };
+  for (const [k, pts] of SINAIS) { fios.push(fio(pts, COR_SINAL)); fila(`s-${k}`, 'sinal', pts, COR_SINAL, 46, 2.2); }
+  const MANDA: P3[] = [[136, 80, -4], [100, 74, -8], [50, 72, -4], noInjetor(33, 21)], fioManda = fio(MANDA, COR_MANDA); fila('manda', 'sinal', MANDA, COR_MANDA, 26, 2.8);
+  // Forças na agulha: a mola empurra para baixo, a bobina puxa para cima.
+  const fMola = seta(V(noInjetor(20.5, 0, 6)), V(noInjetor(10, 0, 6)), 0.0007, 0xb0122a), fBobina = seta(V(noInjetor(8, 0, 6)), V(noInjetor(21, 0, 6)), 0.0011, 0x0a7a4a); cena.add(fMola, fBobina);
+
+  const AR = ['entrada', 'porCima', 'porBaixo', 'duto', 'cilindro'], BOMBA = ['tela', 'bomba', 'desce', 'regula', 'volta', 'mangueira'];
+  const SETAS_GERAL = [...AR, 'tela', 'mangueira'], SETAS_CORPO = [...AR.slice(0, 4), 'desvio', 'puxaCabo', 'manda', ...SINAIS.map(([k]) => `s-${k}`)];
+
+  // ---------- Estado e controles ----------
+  const estado = { kmh: PARADA, alvo: PARADA, girar: true, fase: 200, ex: 0, exAlvo: 0, corte: true, ver: 'tudo' as VerInj, nomes: true, setas: SETAS_GERAL, modo: 'geral', grafico: false, cartao: 'ciclo' as 'ciclo' | 'borboleta' | 'nada', ciclo: null as [number, number] | null, espera: 5 };
+  const reg = (): Regime => regime(estado.kmh < KMH_MIN ? 0 : Math.round(estado.kmh));
+  const form = h('form', { class: 'controles' }); form.addEventListener('submit', (e) => e.preventDefault());
+  const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void, onde: HTMLElement) => {
+    const lab = h('label'), out = h('output'), i = document.createElement('input'); lab.append(h('span', {}, rot), out, i);
+    Object.assign(i, { type: 'range', min: String(min), max: String(max), step: String(passo) }); i.value = String(v);
+    const mostra = () => { out.textContent = fmt(Number(i.value)); }; i.addEventListener('input', () => { mostra(); aoMudar(Number(i.value)); }); onde.append(lab); mostra();
+    return (x: number) => { i.value = String(x); mostra(); };
+  };
+  const poeKmh = slider('Velocidade mantida, em 6ª marcha (no começo do controle: marcha lenta)', PARADA, KMH_MAX, 1, PARADA, (x) => (x < KMH_MIN ? 'motor ligado, em marcha lenta' : `${num(x, 0)} km/h`), (x) => { estado.kmh = estado.alvo = x; estado.ciclo = null; }, comando);
+  const poeFase = slider('Momento do ciclo (duas voltas do virabrequim)', 0, 720, 1, 200, (x) => tempoDoCiclo(x), (x) => { estado.fase = x; estado.girar = false; poeGirar(false); }, comando);
+  const marca = (rot: string, v: boolean, f: (x: boolean) => void, onde: HTMLElement) => { const lab = h('label', { class: 'marca' }), i = document.createElement('input'); i.type = 'checkbox'; i.checked = v; i.addEventListener('change', () => f(i.checked)); lab.append(i, h('span', {}, rot)); onde.append(lab); return (x: boolean) => { i.checked = x; }; };
+  const poeGirar = marca('Motor girando', true, (x) => { estado.girar = x; }, comando);
+  const frase = h('p', { class: 'frase' }); comando.append(frase);
+  const poeEx = slider('Vista explodida', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { estado.exAlvo = x; estado.corte = x === 0; poeCorte(estado.corte); estado.modo = x > 0 ? (estado.ver === 'injetor' ? 'aberta' : 'tudoAberto') : 'geral'; irPara(x > 0 ? estado.modo : casa()); aplicar(); }, form);
+  marca('Nomes das peças', true, (x) => { estado.nomes = x; }, form);
+  const poeCorte = marca('Cortar ao meio', true, (x) => { estado.corte = x; if (x) { estado.exAlvo = 0; poeEx(0); if (estado.modo.toLowerCase().includes('abert')) estado.modo = 'geral'; } aplicar(); }, form);
+  const casa = () => ({ tudo: 'geral', injetor: 'injetor', corpo: 'corpo', bomba: 'bomba' })[estado.ver];
+  const selVer = (() => { const lab = h('label', { class: 'escolha' }), s = document.createElement('select'); s.innerHTML = [['tudo', 'Tudo'], ['injetor', 'Só o injetor'], ['corpo', 'Borboleta, sensores e central'], ['bomba', 'Bomba no tanque']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+    s.addEventListener('change', () => { estado.ver = s.value as VerInj; estado.exAlvo = 0; poeEx(0); estado.corte = estado.ver !== 'corpo'; poeCorte(estado.corte); estado.modo = casa(); estado.setas = { tudo: SETAS_GERAL, injetor: ['injetor'], corpo: SETAS_CORPO, bomba: BOMBA }[estado.ver]; irPara(casa()); aplicar(); }); lab.append(h('span', {}, 'O que ver'), s); form.append(lab); return s; })();
+  lado.append(form);
+  const leit = h('dl', { class: 'leituras f5' }); lado.append(leit);
+  const liga = h('p', { class: 'nota' }); liga.innerHTML = 'Fichas: <a href="#CAT/injecao.injetor">injetor</a>, <a href="#CAT/injecao.corpo_borboleta">corpo de borboleta</a>, <a href="#CAT/injecao.bomba">bomba</a>.'; lado.append(liga);
+
+  // ---------- Vistas: [para onde olha, de onde] em mm; a terceira medida é a largura que precisa caber ----------
+  const VISTAS: Record<string, [P3, P3, number]> = {
+    geral: [[46, 54, -20], [70, 90, 960], 350], geralEmPe: [[52, 58, -20], [70, 90, 960], 345], tudoAberto: [[40, 175, -20], [-480, 290, 1370], 600], aberta: [[-24, 88, 0], [58, 50, 345], 185], bomba: [[-2, 112, -10], [60, 70, 690], 245], injetor: [[3, 31, 0], [14, 12, 200], 74],
+    corpo: [[78, -12, 0], [-440, 156, -420], 284], grafico: [[82, -66, -10], [30, 40, 640], 215], graficoEmPe: [[88, -62, -10], [40, 60, 700], 238],
+  };
+  let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null, vistaAtual = 'geral';
+  const irPara = (x: string, ja = false) => {
+    vistaAtual = x; const asp = palco.clientWidth / Math.max(1, palco.clientHeight), [a, d, larg] = VISTAS[asp < 1 && VISTAS[`${x}EmPe`] ? `${x}EmPe` : x];
+    const k = Math.max(1, larg / (2 * Math.hypot(...d) * Math.tan((15 * Math.PI) / 180) * asp)), alvo = V(a);
+    camAlvo = { alvo, pos: alvo.clone().add(V([d[0] * k, d[1] * k, d[2] * k])) };
+    if (ja) { ctl.target.copy(camAlvo.alvo); camera.position.copy(camAlvo.pos); camAlvo = null; }
+  };
+  renderer.domElement.addEventListener('pointerdown', () => { camAlvo = null; }); renderer.domElement.addEventListener('wheel', () => { camAlvo = null; }, { passive: true });
+
+  // ---------- Aparência ----------
+  const PLANO = [new THREE.Plane(new THREE.Vector3(0, 0, -1), 0)], INTEIRA = new Set(['inj_agulha', 'inj_mola', 'inj_pinos', 'valvula_admissao', 'valvula_escape', 'regulador_esfera', 'regulador_mola', 'pino_passo', 'sonda', 'sensor_temperatura', 'sensor_virabrequim', 'rotor', 'bomba_roda']);
+  const SO_CORPO = new Set(['central', 'rotor', 'sensor_virabrequim']), VIDRO: Record<string, number> = { corpo_borboleta: 0.34, motor_passo: 0.5, tanque: 0.22, cabecote: 0.2, cilindro: 0.2, tubo_escape: 0.35, luva: 0.3 }, FORA_DO_PASSO5 = new Set(['pistao', 'cilindro', 'valvula_admissao', 'valvula_escape']);
+  function aplicar() {
+    const { corte, ver } = estado, aberta = estado.exAlvo > 0;
+    for (const { nome, m, mat } of vivas.values()) {
+      const { arquivo, gas } = PARTES_INJ[nome];
+      m.visible = (ver === 'tudo' || arquivo === ver || (ver === 'corpo' && arquivo !== 'bomba') || (ver === 'bomba' && arquivo !== 'motor')) && !(aberta && !!gas) && !(ver === 'corpo' && FORA_DO_PASSO5.has(nome)) && !(ver === 'tudo' && corte && SO_CORPO.has(nome));
+      const op = !corte && !aberta ? VIDRO[nome] ?? 1 : 1; mat.opacity = op; mat.depthWrite = op === 1; m.renderOrder = op === 1 ? 0 : 5;
+      cortar(mat, corte && !INTEIRA.has(nome) ? PLANO : null); mat.needsUpdate = true;
+    }
+    cabo.visible = ponta.visible = ver !== 'injetor' && !aberta; nivel.visible = (ver === 'tudo' || ver === 'bomba') && !aberta;
+  }
+
+  // ---------- Nomes ----------
+  /** `em`: ponto na peça (mm); `d`: do ponto até o meio do nome, em pixels; `larga`: só em tela larga. */
+  interface Nome { t: string; parte: string; em: P3; l: string; d: [number, number]; larga?: true }
+  const J = noInjetor, NOMES: Nome[] = [
+    { t: 'Tanque', parte: 'tanque', em: [-100, 254, -30], l: 'geral', d: [10, -34] }, { t: 'Bomba de gasolina', parte: 'bomba_carcaca', em: [-16, 230, 0], l: 'geral', d: [20, -62] }, { t: 'Mangueira', parte: 'mangueira', em: [-44, 100, -20], l: 'geral', d: [-68, -6] }, { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'geral', d: [58, -32] },
+    { t: 'Borboleta', parte: 'disco', em: [0, 0, 0], l: 'geral', d: [-20, 62] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [124, 44, 0], l: 'geral', d: [30, -44] }, { t: 'Pistão', parte: 'pistao', em: [143, -46, 0], l: 'geral', d: [92, 26] },
+    { t: 'Filtro', parte: 'inj_filtro', em: J(44, 0), l: 'aberta', d: [-66, 22] }, { t: 'Mola', parte: 'inj_mola', em: J(26, 0), l: 'aberta', d: [-66, 34] }, { t: 'Agulha', parte: 'inj_agulha', em: J(12, 0), l: 'aberta', d: [-66, 38] }, { t: 'Tubo da agulha', parte: 'inj_tubo', em: J(14, 0), l: 'aberta', d: [-80, 38] }, { t: 'Sede', parte: 'inj_sede', em: J(3, 0), l: 'aberta', d: [-66, 28] }, { t: 'Placa com furinhos', parte: 'inj_placa', em: J(0.5, 0), l: 'aberta', d: [30, 42] },
+    { t: 'Bobina', parte: 'inj_bobina', em: J(22, 4), l: 'aberta', d: [76, -20] }, { t: 'Conector elétrico', parte: 'inj_capa', em: J(30, 21), l: 'aberta', d: [92, -26] }, { t: 'Entrada da mangueira', parte: 'adaptador', em: J(62, 2), l: 'aberta', d: [112, -18] },
+    { t: 'Filtro', parte: 'inj_filtro', em: J(44, 1.6), l: 'injetor', d: [96, -84] }, { t: 'Conector elétrico', parte: 'inj_capa', em: J(31, 22), l: 'injetor', d: [104, -44] }, { t: 'Mola', parte: 'inj_mola', em: J(27, -0.6), l: 'injetor', d: [-196, 96] }, { t: 'Bobina', parte: 'inj_bobina', em: J(20, -5), l: 'injetor', d: [-176, 92] }, { t: 'Agulha', parte: 'inj_agulha', em: J(9, -0.6), l: 'injetor', d: [-116, 88] }, { t: 'Sede', parte: 'inj_sede', em: J(3, 2.2), l: 'injetor', d: [150, -34] },
+    { t: 'Tela', parte: 'bomba_tela', em: [-84, 226, -24], l: 'bomba', d: [-22, -72] }, { t: 'Roda da bomba', parte: 'bomba_roda', em: [-40.8, 226, 0], l: 'bomba', d: [-62, -98], larga: true }, { t: 'Motor elétrico', parte: 'bomba_motor', em: [-16, 222, 0], l: 'bomba', d: [22, -72] }, { t: 'Regulador de pressão', parte: 'regulador', em: [26, 247, 0], l: 'bomba', d: [72, -58] }, { t: 'Gasolina do tanque', parte: 'tanque', em: [80, 186, -10], l: 'bomba', d: [30, 62] },
+    { t: 'Mangueira', parte: 'mangueira', em: [-44, 100, -20], l: 'bomba', d: [-72, 0] }, { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'bomba', d: [66, -24] },
+    { t: 'Central', parte: 'central', em: [160, 118, -11], l: 'corpo', d: [-96, -14] }, { t: 'Injetor', parte: 'inj_capa', em: J(60, 0, 0), l: 'corpo', d: [64, -66] }, { t: 'Motor de passo', parte: 'motor_passo', em: [-24, 54, -32], l: 'corpo', d: [-30, -84] }, { t: 'Sensor do ar', parte: 'tmap', em: [-12, 40, 26], l: 'corpo', d: [84, -22] }, { t: 'Sensor da borboleta', parte: 'tps', em: [0, -20, 46], l: 'corpo', d: [70, 44] },
+    { t: 'Borboleta', parte: 'disco', em: [0, 0, 6], l: 'corpo', d: [70, 82] }, { t: 'Polia do cabo', parte: 'polia', em: [-4, -12, -55], l: 'corpo', d: [-20, 62] }, { t: 'Cabo do acelerador', parte: 'capa_cabo', em: [84, 32, -52], l: 'corpo', d: [-128, 62], larga: true },
+    { t: 'Temperatura do motor', parte: 'sensor_temperatura', em: [144, 44, 0], l: 'corpo', d: [-132, -34], larga: true }, { t: 'Oxigênio do escape', parte: 'sonda', em: [203, 12, 0], l: 'corpo', d: [-96, 10], larga: true }, { t: 'Giro do motor', parte: 'sensor_virabrequim', em: [47, -86, 0], l: 'corpo', d: [-76, 20] },
+    { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'grafico', d: [64, -30] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [124, 36, 0], l: 'grafico', d: [-34, -52] }, { t: 'Pistão', parte: 'pistao', em: [152, -46, 0], l: 'grafico', d: [98, 0] },
+  ];
+  const spans = NOMES.map((n) => { const d = h('span', {}, n.t); d.style.display = 'none'; rotulos.append(d); return d; }), pa = new THREE.Vector3();
+  const tracos = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tracos.setAttribute('class', 'chamadas'); tracos.setAttribute('aria-hidden', 'true'); palco.insertBefore(tracos, rotulos);
+  /** Cada nome perto da peça dele, com um traço curto; se dois se encostam, o segundo sai para o lado de fora. */
+  function nomear(w: number, hh: number) {
+    const parado = Math.abs(estado.ex - estado.exAlvo) < 0.03, k = w < 500 ? 0.74 : 1, postos: [number, number, number, number][] = []; let marcas = '';
+    const fundo = giros.offsetHeight ? hh - giros.offsetHeight - 14 : hh - 6;
+    NOMES.forEach((n, i) => {
+      const el1 = spans[i], viva = vivas.get(n.parte); el1.style.display = 'none';
+      if (!estado.nomes || !parado || n.l !== estado.modo || (n.larga && w < 500) || !viva?.m.visible) return;
+      const e = PARTES_INJ[n.parte].ex, dy = n.parte === 'pistao' ? viva.m.position.y * 1000 : 0; pa.copy(V([n.em[0] + e[0] * estado.ex, n.em[1] + e[1] * estado.ex + dy, n.em[2] + e[2] * estado.ex])).project(camera);
+      const x = ((pa.x + 1) / 2) * w, y = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || x < 0 || x > w || y < 0 || y > fundo) return;
+      el1.style.display = ''; const lw = el1.offsetWidth, lh = 22, passo = n.d[1] < 0 ? -24 : 24; let lx = Math.max(6, Math.min(x + n.d[0] * k - lw / 2, w - lw - 6)), ly = Math.max(6, Math.min(y + n.d[1] * k - lh / 2, fundo - lh));
+      for (let v = 0; v < 5 && postos.some(([a, b, c]) => lx < a + c + 4 && a < lx + lw + 4 && Math.abs(ly - b) < lh + 2); v++) ly = Math.max(6, Math.min(ly + (ly < 32 && passo < 0 ? 24 : passo), fundo - lh));
+      postos.push([lx, ly, lw, lh]); el1.style.transform = `translate(${lx.toFixed(1)}px, ${ly.toFixed(1)}px)`;
+      const px = Math.max(lx + 4, Math.min(x, lx + lw - 4)), py = Math.max(ly + 2, Math.min(y, ly + 18)); marcas += `<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3"/>`;
+    });
+    tracos.innerHTML = marcas;
+  }
+
+  // ---------- Cartões e gráfico ----------
+  const mm3 = (r: Regime) => `${num(r.gasolina, 1)} mm³`, ms = (x: number) => `${num(x, 1)} milissegundos`, quando = (r: Regime) => (r.kmh ? `a ${num(r.kmh, 0)} km/h` : 'em marcha lenta');
+  const gInj = h('div', { class: 'cambio' }), gAr = h('div', { class: 'motor' }), grafico = h('div', { class: 'cambio' }); grafico.style.gridColumn = '1 / -1'; grafico.style.order = '-1'; grafico.style.background = 'var(--papel)'; grafico.hidden = true; giros.append(grafico, gInj, gAr);
+  const GW = 340, GH = 122, gx = (g: number) => 4 + (g / 720) * (GW - 8), TOPO = 15, LINHA = 36;
+  /** Faixa do ciclo (graus); a que cruza o começo da admissão aparece em dois pedaços. */
+  const barra = (a: number, b: number, y: number, cor: string): string => (a < 0 ? barra(a + 720, 720, y, cor) + barra(0, b, y, cor) : b - a < 0.5 ? '' : `<rect x="${gx(a).toFixed(1)}" y="${y}" width="${(gx(b) - gx(a)).toFixed(1)}" height="8" rx="2" fill="${cor}"/>`);
+  const linhaG = (r: Regime, i: number, viva: boolean) => { const y = TOPO + 4 + i * LINHA; return `<g opacity="${viva ? 1 : 0.62}"><text x="6" y="${y + 8}" font-size="9" font-weight="${viva ? 700 : 400}" fill="currentColor">${r.kmh ? `A ${num(r.kmh, 0)} km/h` : 'Marcha lenta'}: aberto ${num(r.tempo, 1)} de ${num(r.ciclo, 0)} milissegundos; jato de ${num(r.gasolina, 1)} mm³</text>${barra(inicioJato(r), inicioJato(r) + r.tempo * grausPorMs(r), y + 12, '#e8590c')}${barra(VALVULAS.adm[0], VALVULAS.adm[1], y + 22, '#2f8fd8')}</g>`; };
+  let graficoDe = NaN;
+  const tracar = (r: Regime) => {
+    if (graficoDe === r.kmh) return; graficoDe = r.kmh; const anda = r.kmh ? r : regime(KMH_MAX), Y = TOPO + 4 + 2 * LINHA;
+    grafico.innerHTML = `<b>Um ciclo do motor: duas voltas do virabrequim</b><svg viewBox="0 0 ${GW} ${GH}" style="display:block;width:100%;max-height:190px" role="img" aria-label="Quando o injetor e a válvula de admissão ficam abertos, em marcha lenta e andando">`
+      + ['Admissão', 'Compressão', 'Queima', 'Escape'].map((t, i) => `<rect x="${gx(i * 180)}" y="0" width="${gx(180) - gx(0)}" height="${Y}" fill="currentColor" opacity="${i % 2 ? 0.05 : 0.12}"/><text x="${gx(i * 180 + 90)}" y="10" text-anchor="middle" font-size="9" fill="currentColor">${t}</text>`).join('')
+      + linhaG(regime(0), 0, !r.kmh) + linhaG(anda, 1, !!r.kmh)
+      + [0, 0.5, 1, 1.5, 2].map((v) => `<line x1="${gx(v * 360)}" x2="${gx(v * 360)}" y1="${Y}" y2="${Y + 4}" stroke="currentColor"/><text x="${gx(v * 360)}" y="${Y + 13}" text-anchor="${v === 0 ? 'start' : v === 2 ? 'end' : 'middle'}" font-size="9" fill="currentColor">${String(v).replace('.', ',')}</text>`).join('') + `<text x="${GW / 2}" y="${GH - 2}" text-anchor="middle" font-size="9" fill="currentColor">voltas do virabrequim</text>`
+      + `<line class="agora" y1="0" y2="${Y}" stroke="currentColor" stroke-width="1.6"/></svg><small><span style="color:#c2480a;font-weight:700">Laranja: injetor aberto.</span> <span style="color:#2f6fd0;font-weight:700">Azul: válvula de admissão aberta.</span> A linha em pé é o momento que você está vendo.</small>`;
+  };
+  /** Borboleta no tubo, desenhada de lado: atravessada fecha, alinhada com o ar abre. */
+  const posicao = (r: Regime, viva: boolean) => {
+    const a = (r.borboleta * Math.PI) / 180, dx = 15 * Math.sin(a), dy = 15 * Math.cos(a), t = 0.5 + 0.9 * Math.min(1, r.enchimento), st = (x: number, y: number) => `<path d="M${x - 5 * t} ${y - 4 * t}L${x + 5 * t} ${y}L${x - 5 * t} ${y + 4 * t}Z" fill="#2f8fd8"/>`;
+    return `<b>${!r.kmh ? 'Quase fechada, em marcha lenta' : `${r.kmh <= (KMH_MIN + KMH_MAX) / 2 ? 'Pouco aberta' : 'Bem aberta'}, a ${num(r.kmh, 0)} km/h`}${viva ? ' (agora)' : ''}</b><svg viewBox="0 0 120 36" style="display:block;width:100%;height:40px" aria-hidden="true"><path d="M4 2H116M4 34H116" stroke="currentColor" stroke-width="2"/>${st(20, 10)}${st(20, 26)}${st(98, 18)}<line x1="${60 - dx}" y1="${18 + dy}" x2="${60 + dx}" y2="${18 - dy}" stroke="#d9a93a" stroke-width="4" stroke-linecap="round"/><circle cx="60" cy="18" r="3" fill="currentColor"/></svg><small>${num(r.ar, 0)} mg de ar; injetor aberto ${num(r.tempo, 1)} ms</small>`;
+  };
+  const pressao = `${num(valor('injecao.bomba_pressao') / 1e5, 1)} bar`, naFaixa = '2,5 a 2,9 bar';
+  const cheia = (x: number) => (x < 0.42 ? 'menos da metade do ar' : x < 0.55 ? 'cerca da metade do ar' : x < 0.68 ? 'mais da metade do ar' : x < 0.85 ? 'cerca de três quartos do ar' : 'quase todo o ar');
+  function mostrar(r: Regime, aberto: boolean) {
+    if (estado.cartao === 'borboleta') {
+      const perto = r.kmh > (KMH_MIN + KMH_MAX) / 2, a = perto ? regime(KMH_MIN) : r, b = perto ? r : regime(KMH_MAX);
+      gInj.innerHTML = posicao(a, !perto); gAr.innerHTML = posicao(b, perto); gInj.style.opacity = perto ? '0.55' : '1'; gAr.style.opacity = perto ? '1' : '0.55';
+    } else {
+      gInj.style.opacity = gAr.style.opacity = '1';
+      gInj.innerHTML = `<b>O injetor fica aberto</b> <strong>${num(r.tempo, 1)} ms por ciclo</strong><small>${quando(r)}. Neste instante: <b style="color:var(--tinta)">${aberto ? 'aberto' : 'fechado'}</b></small>`;
+      gAr.innerHTML = `<b>Entra em cada ciclo</b> <strong>${mm3(r)}</strong><small>de gasolina, com ${num(r.ar, 0)} mg de ar. Animação ${LENTA} vezes mais devagar</small>`;
+    }
+    leit.innerHTML = ([['Rotação do motor', `${num(Math.round(r.rpm / 10) * 10, 0)} voltas/min`], ['Gasolina por ciclo', mm3(r)], ['Ar por ciclo', `${num(r.ar, 0)} mg: ${cheia(r.enchimento)} que caberia no cilindro`], ['Tempo com o injetor aberto (vazão suposta)', ms(r.tempo)], ['Duração de um ciclo (2 voltas)', ms(r.ciclo)], ['Jatos por segundo', num(1000 / r.ciclo, 0)], ['Pressão usada no projeto', pressao]] as const).map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join('');
+    const f = !r.kmh ? 'Marcha lenta: a borboleta está quase fechada, e o ar passa pelo desvio. Pouco ar, pouca gasolina.' : r.enchimento < 0.6 ? 'Velocidade menor pede pouco acelerador: a borboleta deixa passar pouco ar, e a central abre o injetor por pouco tempo.' : 'Velocidade maior pede mais acelerador: entra mais ar, e a central deixa o injetor aberto por mais tempo.';
+    if (frase.textContent !== f) frase.textContent = f;
+    if (estado.grafico) tracar(r);
+  }
+
+  // ---------- Laço ----------
+  let t0 = performance.now(), parada = 0, abAntes = -1, borAntes = -1, bor = 3, ultimo = 0, giroBomba = 0;
+  const cima = new THREE.Vector3(0, 1, 0), tg = new THREE.Vector3(), eixoZ = new THREE.Vector3(0, 0, 1), eixoX = new THREE.Vector3(1, 0, 0), centro = new THREE.Vector3(), lat = new THREE.Vector3();
+  function quadro(agora: number) {
+    if (!el.isConnected) { renderer.dispose(); ctl.dispose(); return; }
+    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.1)); t0 = agora;
+    const w = palco.clientWidth, hh = palco.clientHeight, pr = renderer.getPixelRatio();
+    if (renderer.domElement.width !== Math.round(w * pr) || renderer.domElement.height !== Math.round(hh * pr)) { renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix(); irPara(vistaAtual, true); }
+    if (estado.kmh !== estado.alvo) { const d = estado.alvo - estado.kmh, s = dt * 30; estado.kmh = Math.abs(d) < s ? estado.alvo : estado.kmh + Math.sign(d) * s; poeKmh(Math.round(estado.kmh)); }
+    else if (estado.ciclo && estado.girar) { parada += dt; if (parada > estado.espera) { parada = 0; estado.alvo = estado.ciclo[estado.alvo === estado.ciclo[0] ? 1 : 0]; } }
+    estado.ex += (estado.exAlvo - estado.ex) * Math.min(1, dt * 5); if (Math.abs(estado.ex - estado.exAlvo) < 0.002) estado.ex = estado.exAlvo;
+    const r = reg(), junto = estado.ex < 0.03 && estado.exAlvo === 0, anda = estado.girar && junto;
+    if (anda) { estado.fase = (estado.fase + ((r.rpm * 6) / LENTA) * dt) % 720; giroBomba += dt * 5; }
+    bor += (r.borboleta - bor) * Math.min(1, dt * 5);
+    const m = movimento(estado.fase, r); m.borboleta = bor;
+    for (const { nome, m: malhaDe } of vivas.values()) {
+      const q = poseInj(nome, m, estado.ex, giroBomba); malhaDe.quaternion.setFromAxisAngle(q.eixo === 'z' ? eixoZ : eixoX, q.a);
+      centro.copy(V(q.centro)); malhaDe.position.copy(centro).applyQuaternion(malhaDe.quaternion).multiplyScalar(-1).add(centro).add(V(q.o));
+    }
+    if (Math.abs(m.agulha - abAntes) > 0.002) { abAntes = m.agulha; posMolaInj(m.agulha).forEach((x, i) => { (molaAt.array as Float32Array)[i] = x / 1000; }); molaAt.needsUpdate = true; geoMola.computeVertexNormals(); }
+    if (Math.abs(bor - borAntes) > 0.1) { borAntes = bor; poeCabo(bor); }
+    const aberto = m.agulha > 0.02 && junto, bob = vivas.get('inj_bobina'); if (bob) { bob.mat.emissive.set(aberto ? 0xff7a1a : 0x000000); bob.mat.emissiveIntensity = 0.7; (bob.mat.userData.secao as THREE.Color).set(aberto ? 0xffb347 : 0xb98a68); }
+    const perto = estado.modo === 'injetor' && junto; fMola.visible = perto && !aberto; fBobina.visible = perto && aberto; const sob = CURSO * m.agulha; fBobina.position.copy(V(noInjetor(8 + sob, 0, 6)));
+    const comGotas = junto && ['tudo', 'injetor'].includes(estado.ver) && estado.corte;
+    gotas.forEach((x, i) => { const e = comGotas ? gota(i, GOTAS, estado.fase, r) : null; x.visible = !!e && !(estado.ver === 'injetor' && e.onde !== 'voo'); if (e) { x.position.copy(V(e.em)); x.scale.setScalar(estado.modo === 'injetor' ? 0.55 : e.onde === 'cilindro' ? 0.8 : 1); } });
+    const adm = m.admissao / VALVULAS.curso, cheio = Math.min(1, r.enchimento);
+    for (const f of filas) {
+      let liga = junto && estado.setas.includes(f.nome), vel = 0.05, esc0 = 1;
+      if (f.tipo === 'ar') { vel = 0.16 * adm * (0.4 + cheio); esc0 = f.nome === 'desvio' ? 0.5 + 0.5 * adm : (0.55 + 0.75 * cheio) * (0.45 + 0.55 * adm); if (f.nome === 'desvio') liga &&= !r.kmh; else if (!r.kmh) { esc0 *= 0.7; if (f.nome.startsWith('por')) liga = false; } if (f.nome === 'cilindro') liga &&= adm > 0.05; }
+      if (f.nome === 'manda') liga &&= aberto; if (f.nome === 'puxaCabo') liga &&= bor > 12; if (f.nome === 'injetor') vel = aberto ? 0.03 : 0; if (f.nome === 'puxaCabo') vel = 0.02;
+      if (anda) f.f = (f.f + (vel * dt) / f.L) % 1;
+      f.m.forEach((x, i) => { const t = (i / f.m.length + f.f) % 1; x.visible = liga; if (!liga) return; f.curva.getPointAt(t, x.position); if (f.nome === 'cilindro' && x.position.y * 1000 < 8 - 41.5 - m.pistao) { x.visible = false; return; } x.quaternion.setFromUnitVectors(cima, f.curva.getTangentAt(t, tg)); // Com a válvula de admissão fechada o ar não corre: as setas do duto encolhem até sumir perto dela.
+        const freio = f.nome === 'duto' ? 1 - Math.min(1, 1.5 * t) * (1 - Math.min(1, adm * 1.6)) : 1; if (freio < 0.12) { x.visible = false; return; }
+        x.scale.setScalar(esc0 * freio * (estado.modo === 'geral' ? 1.45 : 1) * Math.min(1, 6 * Math.min(t, 1 - t) + 0.25)); });
+    }
+    const sinais = junto && estado.setas.includes('manda'); fios.forEach((x) => { x.visible = sinais; }); fioManda.visible = sinais; (fioManda.material as THREE.MeshBasicMaterial).opacity = aberto ? 1 : 0.25;
+    if (camAlvo) { ctl.target.lerp(camAlvo.alvo, Math.min(1, dt * 5)); camera.position.lerp(camAlvo.pos, Math.min(1, dt * 5)); if (camera.position.distanceTo(camAlvo.pos) < 5e-4) camAlvo = null; }
+    ctl.update(); camera.updateMatrixWorld(); nomear(w, hh); renderer.render(cena, camera);
+    grafico.hidden = !estado.grafico; gInj.hidden = gAr.hidden = estado.grafico || estado.exAlvo > 0 || estado.cartao === 'nada'; if (agora - ultimo > 100) { ultimo = agora; mostrar(r, aberto); if (anda) poeFase(Math.round(estado.fase)); }
+    if (estado.grafico) { const x = gx(estado.fase % 720).toFixed(1), l = grafico.querySelector('.agora'); l?.setAttribute('x1', x); l?.setAttribute('x2', x); }
+    requestAnimationFrame(quadro);
+  }
+
+  // ---------- Passeio ----------
+  interface Cena1 { vista: string; ver?: VerInj; ex?: number; corte?: boolean; setas: string[]; kmh?: number; ciclo?: [number, number]; grafico?: boolean; cartao?: 'borboleta' | 'nada' }
+  const cena1 = (c: Cena1) => {
+    estado.exAlvo = c.ex ?? 0; poeEx(estado.exAlvo); estado.corte = c.corte ?? true; poeCorte(estado.corte); estado.ver = c.ver ?? 'tudo'; selVer.value = estado.ver; estado.modo = c.vista; estado.setas = c.setas; estado.kmh = estado.alvo = c.ciclo?.[0] ?? c.kmh ?? KMH_MIN; poeKmh(estado.kmh);
+    estado.ciclo = c.ciclo ?? null; parada = 0; estado.grafico = !!c.grafico; estado.cartao = c.cartao ?? 'ciclo'; estado.girar = true; poeGirar(true); irPara(c.vista); aplicar();
+  };
+  const lar = (x: string) => `<b style="color:#c2480a">${x}</b>`, azul = (x: string) => `<b style="color:#2f6fd0">${x}</b>`, roxo = (x: string) => `<b style="color:#7a4fd0">${x}</b>`;
+  const r0 = regime(0), ra = regime(KMH_MIN), rb = regime(KMH_MAX), kA = `${KMH_MIN} km/h`, kB = `${KMH_MAX} km/h`;
+  const volta = passeio([
+    { titulo: 'Dois caminhos, um encontro', texto: `O motor queima ar com gasolina. O ${azul('ar')} vem do filtro, que fica à esquerda, fora do desenho. Ele passa pela borboleta e segue pelo tubo até o motor. A ${lar('gasolina')} sai do tanque, empurrada pela bomba, desce pela mangueira e chega ao injetor. O injetor solta a gasolina em gotas finas dentro do tubo, logo depois da borboleta. É ali que o jato encontra o ar. Os dois seguem juntos e entram no cilindro quando a válvula de admissão abre. O desenho está cortado ao meio, visto do lado direito da moto.`,
+      fazer: () => cena1({ vista: 'geral', setas: SETAS_GERAL, kmh: 90 }) },
+    { titulo: 'O que tem dentro do injetor', texto: 'O injetor desmontado. Na fileira da esquerda estão as peças de dentro. A agulha corre no tubo de metal comprido e fecha a sede, que é o assento com um furo no meio. A mola empurra a agulha contra a sede. A placa na ponta tem furinhos, que partem a gasolina em gotas. O filtro segura a sujeira que ainda vier. Na fileira da direita estão as peças de fora: a bobina, que é um fio de cobre enrolado, o conector elétrico, os anéis de borracha, que não deixam vazar, e a entrada da mangueira.',
+      fazer: () => cena1({ vista: 'aberta', ver: 'injetor', ex: 1, corte: false, setas: [] }) },
+    { titulo: 'A bomba mantém a pressão', texto: `A bomba fica dentro do tanque. O motor elétrico gira a roda verde. A roda puxa a gasolina pela tela e a empurra para a mangueira. Antes da roda, a gasolina está solta no tanque (${`<b style="color:#96700a">amarelo</b>`}). Depois da roda, ela está com pressão (${lar('laranja')}): o manual pede ${naFaixa}. A bomba manda mais gasolina do que o motor gasta. Quando a pressão passa do ponto, ela vence a mola do regulador, e a sobra volta para o tanque. Assim a gasolina chega ao injetor sempre com quase a mesma pressão. O lugar do regulador neste desenho é suposto.`,
+      fazer: () => cena1({ vista: 'bomba', ver: 'bomba', setas: BOMBA, kmh: 90, cartao: 'nada' }) },
+    { titulo: 'A mola fecha, a bobina abre', texto: `O injetor cortado ao meio, cheio de gasolina com pressão. Sem eletricidade, a mola empurra a agulha contra a sede (seta vermelha), e nada passa. Quando a central liga a bobina, a bobina vira um ímã e puxa a agulha para trás, para longe da sede (seta verde). A gasolina sai em jato. A pressão quase não muda, então quem decide a quantidade é o tempo aberto. A ${kA}, o injetor fica aberto ${ms(ra.tempo)} e solta ${mm3(ra)}. A ${kB}, fica aberto ${ms(rb.tempo)} e solta ${mm3(rb)}. Na peça real a agulha anda menos de 0,1 mm; aqui ela anda ${num(CURSO, 1)} mm, para dar para ver. A vazão usada na conta, ${num(VAZAO_ABERTO, 1)} mm³ por milissegundo, é suposta.`,
+      fazer: () => cena1({ vista: 'injetor', setas: ['injetor'], ciclo: [KMH_MIN, KMH_MAX] }) },
+    { titulo: 'O acelerador mexe no ar', texto: `Agora a vista é por trás e pelo lado esquerdo, com o corpo transparente. O cabo do acelerador (verde na ponta, dentro da capa preta) puxa a polia. A polia gira a borboleta. A borboleta regula só o ${azul('ar')}. Atravessada no tubo, ela deixa passar pouco ar. Alinhada com o tubo, deixa passar muito. Quando você solta o acelerador, a mola vermelha fecha a borboleta. Quem cuida da gasolina é a central, o computador da injeção. Os fios ${roxo('roxos')} levam a ela o que os sensores medem: a posição da borboleta, a pressão e a temperatura do ar, a temperatura do motor, o giro do motor e o oxigênio que sobrou no escape. Com isso, a central decide por quanto tempo abrir o injetor (fio ${`<b style="color:#c01f17">vermelho</b>`}). Em marcha lenta, o ar passa por um desvio ao lado da borboleta, e o motor de passo regula esse desvio. Para ver as setas do desvio, leve a velocidade até a marcha lenta.`,
+      fazer: () => cena1({ vista: 'corpo', ver: 'corpo', corte: false, setas: SETAS_CORPO, ciclo: [KMH_MIN, KMH_MAX], cartao: 'borboleta' }) },
+    { titulo: 'Um jato a cada duas voltas', texto: `Um ciclo do motor tem quatro tempos: admissão, compressão, queima e escape. Eles levam duas voltas do virabrequim, o eixo que o pistão faz girar, e nelas o injetor abre uma vez só. Em marcha lenta, com a moto parada e o motor ligado, o jato dura ${ms(r0.tempo)} e solta ${mm3(r0)}. A ${kB}, dura ${ms(rb.tempo)} e solta ${mm3(rb)}. O ciclo também encolhe, de ${num(r0.ciclo, 0)} para ${num(rb.ciclo, 0)} milissegundos: por isso, a ${kB}, o jato ocupa mais da metade do ciclo. Quase todo o jato sai com a válvula de admissão ainda fechada: só o fim dele coincide com a abertura. A gasolina espera no duto, junto à válvula, e entra com o ar quando ela abre. Enquanto a válvula está fechada o ar fica quase parado, e as setas azuis encolhem. A vela, que acende a mistura na queima, não está desenhada. O momento do jato e o das válvulas são supostos. Mexa na velocidade e no momento do ciclo, logo abaixo.`,
+      fazer: () => cena1({ vista: 'grafico', setas: ['duto', 'cilindro', 'entrada', 'porCima', 'porBaixo'], kmh: KMH_MAX, grafico: true }) },
+  ], () => { estado.ciclo = null; estado.grafico = false; estado.cartao = 'ciclo'; estado.exAlvo = 0; poeEx(0); estado.corte = true; poeCorte(true); estado.ver = 'tudo'; selVer.value = 'tudo'; estado.modo = 'geral'; estado.setas = SETAS_GERAL; irPara('geral'); aplicar(); });
+  comando.before(volta.el);
+  convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+
+  const base = import.meta.env.BASE_URL, cotas = h('details', { class: 'fatos' });
+  cotas.innerHTML = '<summary>De onde vem cada medida e cada número (e o que é suposto)</summary><table><tbody>' + COTAS_INJ.map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
+    + '</tbody></table><p class="nota">As cores da borboleta, da agulha, da sede, das molas, da roda da bomba e das válvulas são do desenho. As partes pretas, brancas e de alumínio têm a cor das fotos. O cabeçote, o cilindro, o escape e a central têm forma simples.</p>';
+  const refs = h('details', { class: 'fatos referencias' }), fig = (a: string, l: string) => `<figure><img loading="lazy" src="${base}pecas/${a}" alt="${l}"><figcaption>${l}</figcaption></figure>`;
+  refs.innerHTML = '<summary>Imagens de referência</summary><div class="figs">' + fig('injecao-sensores-atuadores.jpg', 'Manual de serviço da FI ABS, cap. 5: sensores e atuadores') + fig('injecao-bomba-aisan.jpg', 'Nota de treinamento da FI: bomba no tanque e filtro de sucção') + fig('injecao-localizacao.jpg', 'Manual de serviço da FI ABS: onde fica cada peça') + '</div>';
+  visual.append(cotas, refs);
+  aplicar(); irPara('geral', true); requestAnimationFrame(() => volta.comecar()); requestAnimationFrame(quadro);
 }

@@ -69,7 +69,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Flange de Ø90 mm (injecao.bomba_flange_diametro, suposição) no fundo do tanque (injecao.bomba_x, suposição); corpo da bomba Ø38 × 90 mm e regulador são desenho. Forma pela foto do módulo Aisan da nota de treinamento da FI (sem escala). Forma L1, nada medido"
+    "nota": "Flange de Ø90 mm (injecao.bomba_flange_diametro, suposição) no fundo do tanque (injecao.bomba_x, suposição); corpo da bomba Ø38 × 90 mm e regulador são desenho. Forma pela foto do módulo Aisan da nota de treinamento da FI (sem escala). Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): módulo Aisan inteiro (flange, corpo, conector, chicote, placa de 6 parafusos), pela foto do AA201375 e pela prancha 41; interior da bomba e lugar do regulador supostos. Nada medido"
    },
    "fotos": [
     {
@@ -158,7 +158,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Bolsa chata de 75 × 50 × 12 mm no chão do tanque: forma pela foto da nota de treinamento (sem escala), tamanho desenhado. Forma L1, nada medido"
+    "nota": "Bolsa chata de 75 × 50 × 12 mm no chão do tanque: forma pela foto da nota de treinamento (sem escala), tamanho desenhado. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): bolsa com aba e relevos, pela foto do AA201375, na escala da flange suposta. Nada medido"
    },
    "fotos": [
     {
@@ -220,7 +220,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Base, braço de 140 mm e boia desenhados; posição no tanque suposta (o manual só diz que o conector do medidor sai por baixo do tanque). A página gira o braço com o nível. Forma L1, nada medido"
+    "nota": "Base, braço de 140 mm e boia desenhados; posição no tanque suposta (o manual só diz que o conector do medidor sai por baixo do tanque). A página gira o braço com o nível. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma simples, lugar suposto. Nada medido"
    },
    "fotos": [
     {
@@ -263,7 +263,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caminho desenhado da saída do módulo ao topo do injetor, Ø8 mm. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido"
+    "nota": "Caminho desenhado da saída do módulo ao topo do injetor, no corpo de borboleta, Ø8 mm. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): mangueira com engate rápido, percurso suposto. Nada medido"
    },
    "fotos": [],
    "compra": [],
@@ -313,7 +313,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Cilindro de Ø16 × 50 mm apontado para a janela de admissão, depois da borboleta; tamanho desenhado. Posição pela localização das peças do manual da FI (p. 46) e pela ordem da remoção (sai depois da caixa do filtro). Forma L1, nada medido"
+    "nota": "Cilindro de Ø16 × 50 mm preso no corpo de borboleta, depois do disco, apontado para o cabeçote; tamanho desenhado. Posição pelo manual da FI (vista de cima da p. 48, fotos das p. 51, 52 e 57) e pela prancha 18 da UG2. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): por fora pelas fotos (p. 54 do manual de serviço e JG611007), por dentro pelo arranjo do corte da p. 54, que não tem medidas; escala suposta por um anel de 14,6 mm. Nada medido"
    },
    "fotos": [
     {
@@ -399,7 +399,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Furo de Ø33 mm (injecao.borboleta_diametro, suposição: igual ao carburador de 33 mm da carburada), 60 mm de comprimento. Posição: atrás do cabeçote, entre ele e a caixa do filtro (manual da FI, p. 46). Forma L1, nada medido"
+    "nota": "Furo de Ø33 mm (injecao.borboleta_diametro, suposição: igual ao carburador de 33 mm da carburada), 60 mm de comprimento. Posição: atrás do cabeçote, entre ele e a caixa do filtro (manual da FI, p. 46); injetor, polia do cabo e motor de passo como na vista de cima da p. 48: polia e motor de passo à esquerda, TPS à direita. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma pelas fotos da p. 57 e do DT611210, escala pelo furo de 33 mm (suposto); polia à esquerda e TPS à direita, como na foto; desvio de ar suposto por dentro. Nada medido"
    },
    "fotos": [
     {
@@ -477,7 +477,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Disco no furo de Ø33 mm (suposição). Na página, o ângulo é desenho: acompanha o enchimento do cilindro calculado da E019, não é modelo da borboleta. Forma L1, nada medido"
+    "nota": "Disco no furo de Ø33 mm (suposição). Na página, o ângulo é desenho: acompanha o enchimento do cilindro calculado da E019, não é modelo da borboleta. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): disco, eixo com 2 parafusos, polia e mola de retorno pela foto da p. 57. Nada medido"
    },
    "fotos": [
     {
@@ -541,7 +541,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caixa de 32 × 14 × 30 mm na ponta direita do eixo; tamanho desenhado. Tensões de 0,49 V (fechada) e 4,48 V (aberta) da nota de treinamento da FI; o manual de 2014 dá 0,5 e 4,35 V. Forma L1, nada medido"
+    "nota": "Caixa de 32 × 14 × 30 mm na ponta direita do eixo; tamanho desenhado. Tensões de 0,49 V (fechada) e 4,48 V (aberta) da nota de treinamento da FI; o manual de 2014 dá 0,5 e 4,35 V. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma e lado pela foto da p. 57. Nada medido"
    },
    "fotos": [
     {
@@ -610,7 +610,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caixa de 30 × 22 × 18 mm em cima do corpo de borboleta; tamanho e lugar desenhados (o manual só diz \"no coletor\"). Forma L1, nada medido"
+    "nota": "Caixa de 30 × 22 × 18 mm em cima e à direita do corpo de borboleta (foto da p. 57); tamanho desenhado (o manual só diz \"no coletor\"). Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma pela foto da p. 57, com 4 pinos contados. Nada medido"
    },
    "fotos": [],
    "compra": [],
@@ -665,7 +665,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Cilindro de Ø26 × 30 mm do lado esquerdo do corpo; tamanho e lado desenhados. Forma L1, nada medido"
+    "nota": "Cilindro de Ø28 × 45 mm em cima e do lado esquerdo do corpo (manual da FI, p. 48 e 57); tamanho desenhado. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma pela foto da p. 57; ponta cônica e assento supostos. Nada medido"
    },
    "fotos": [],
    "compra": [],
@@ -706,7 +706,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Anel de borracha de 35 mm, com o furo do corpo de borboleta; tamanho desenhado. Forma L1, nada medido"
+    "nota": "Anel de borracha de 35 mm, com o furo do corpo de borboleta; tamanho desenhado. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): luva de borracha com duas abraçadeiras; tamanho suposto. Nada medido"
    },
    "fotos": [
     {
@@ -957,7 +957,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caminho desenhado da manopla direita à polia do corpo de borboleta. Forma L1 (tubo), nada medido"
+    "nota": "Caminho desenhado da manopla direita à polia, que fica do lado esquerdo do corpo de borboleta (manual da FI, p. 48). Forma L1 (tubo), nada medido"
    },
    "fotos": [
     {

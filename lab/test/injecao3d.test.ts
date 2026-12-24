@@ -70,12 +70,16 @@ describe('injeção em 3D (P10.5)', () => {
     expect(dist(disco.centro, r.corpo)).toBeLessThan(1e-12);
   });
 
-  it('o injetor fica acima da admissão, depois da borboleta, e aponta para a janela do cabeçote', () => {
-    const ei = r.eixoInjetor;
-    expect(dist(r.injetor, r.janela)).toBeLessThan(dist(r.corpo, r.janela));
-    const paraJanela = sub(r.janela, r.injetor);
-    expect(Math.abs(ei[0] * paraJanela[2] - ei[2] * paraJanela[0])).toBeLessThan(1e-12);   // colinear
-    expect(ei[2]).toBeLessThan(0);
+  it('o injetor entra no corpo de borboleta, depois do disco, e aponta para o cabeçote (manual da FI, p. 48 e 57)', () => {
+    const rel = sub(r.pontaInjetor, r.corpo), ao = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    expect(dist(r.pontaInjetor, r.janela)).toBeLessThan(dist(r.corpo, r.janela));         // depois do disco
+    expect(ao(rel, r.d)).toBeLessThan(-0.005); expect(ao(rel, r.d)).toBeGreaterThan(-0.03); // ainda dentro do corpo (60 mm)
+    expect(ao(rel, r.cima)).toBeCloseTo(r.raioFuro, 12);                                 // na parede do furo
+    expect(ao(r.eixoInjetor, r.d)).toBeLessThan(0); expect(ao(r.eixoInjetor, r.cima)).toBeLessThan(0);
+    // Polia e motor de passo à esquerda (y > 0); TPS à direita.
+    expect(centro(geo('injecao.corpo_borboleta').formas[1])[1]).toBeGreaterThan(0.03);
+    expect(centro(geo('injecao.motor_passo').formas[0])[1]).toBeGreaterThan(0);
+    expect(centro(geo('injecao.tps').formas[0])[1]).toBeLessThan(0);
   });
 
   it('a bomba fica no fundo do tanque (a flange na posição do fato), e a mangueira vai dela ao injetor', () => {
@@ -91,7 +95,7 @@ describe('injeção em 3D (P10.5)', () => {
     // A ECU fica sob o banco, atrás da caixa do filtro; o cabo vai da manopla direita à polia.
     expect(r.ecu[0]).toBeLessThan(r.caixaFiltro[0] - r.dimsCaixa[0] / 2);
     const cabo = tubo('injecao.cabo_acelerador');
-    expect(cabo[0][1]).toBeLessThan(0);
+    expect(cabo[0][1]).toBeGreaterThan(0);
     expect(dist(cabo.at(-1)!, r.manopla)).toBeLessThan(1e-12);
     expect(r.manopla[1]).toBeLessThan(-0.2);
   });
