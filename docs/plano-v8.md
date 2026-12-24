@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 229 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 230 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -646,6 +646,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P33 (parcial: busca na web sem cota nova, nenhum fato mudou; falta o Chrome do dono) · Cotas pelos códigos da UG2 das peças que alimentam modelos: monoshock e balança (P05), furo da borboleta e vazão do injetor (P26), radiador e ventoinha (P27), peso de pistão e biela (P28), Ø dos pistões das pinças (P02, P08). Roteiro em `docs/pendencias.md`.
 - [x] P35 · Navegação do site, com foco em quem visita (pedido do dono, 24/12/2026): página inicial em `/moto/` e a mesma barra em todas as telas, com Aulas (entender), Peças (ver), Manutenção (cuidar), Laboratório (testar a física) e Simuladores (planejar; câmeras é o primeiro de muitos). Catálogo e manutenção saem do laboratório. P35.1 (início, módulos e barra) e P35.2 (Simuladores, com o início em `/moto/`) e P35.4 (tema claro/escuro no site todo e desenhos animados no início) feitas em 24/12/2026. P35.3 feita no mesmo dia: 17 assuntos ligados entre aula, peça, manutenção e experimento (`comum/assuntos.js`). Roteiro em `docs/pendencias.md`.
 - [x] P36 · Embreagem em 3D movida pela manete, teste do padrão "mecanismo vivo" (24/12/2026): no ar em `#F5-TREM/embreagem`, com corte, vista explodida e passeio. Platô e cubo refeitos no Blender; passou nos cinco critérios, com a forma em 3,67 de 5 por três juízes às cegas (mínimo 3,5). O platô sozinho ficou em 3,17. O padrão pode ser repetido nos outros sistemas quando o dono mandar. Só verificação.
+- [x] P38 · Freio dianteiro como mecanismo vivo (24/12/2026): no ar em `#F5/pinca`. Forma em 3,67 de 5 por três juízes às cegas, na segunda rodada; a manete com cilindro mestre ficou em 3,00. Custo medido para decidir o trabalho em paralelo: cerca de 34 minutos e 7 agentes. Só verificação. Laudo em `docs/lotes/conferencia-p38-freio.md`.
 - [ ] P37 · Raio dos discos da embreagem: a E013 supõe 62 mm e as fotos do manual dão cerca de 55 mm. Achar cota publicada e rever a E013.
 
 ## Fontes

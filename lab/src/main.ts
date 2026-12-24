@@ -29,7 +29,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   // O 3D (Three.js) só é baixado quando a página F5 abre.
   E009: (el) => { void import('./ui/e009').then((m) => m.montarE009(el)); },
   SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },
-  F5: (el) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el)); },
+  F5: (el, arg) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el, arg)); },
   'F5-TREM': (el, arg) => { void import('./ui/f5trem').then((m) => m.montarF5Trem(el, arg)); },
   'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },
   'F5-ARREF': (el) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el)); },

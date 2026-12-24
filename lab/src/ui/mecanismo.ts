@@ -9,7 +9,7 @@ import { h } from './comum';
 export function materialDeCorte(cor: THREE.ColorRepresentation, extra: THREE.MeshStandardMaterialParameters = {}, hachura = 1): THREE.MeshStandardMaterial {
   const mat = new THREE.MeshStandardMaterial({ color: cor, metalness: 0.3, roughness: 0.5, transparent: true, side: THREE.DoubleSide, forceSinglePass: true, ...extra });
   const secao = { value: new THREE.Color(cor).lerp(new THREE.Color(0xffffff), 0.3) }, ligado = { value: 0 }, lado = { value: hachura };
-  mat.userData.corte = ligado;
+  mat.userData.corte = ligado; mat.userData.secao = secao.value;   // dá para trocar a cor da seção depois (fluido)
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uSecao = secao; sh.uniforms.uCorte = ligado; sh.uniforms.uLado = lado;
     sh.fragmentShader = `uniform vec3 uSecao; uniform float uCorte; uniform float uLado;\n${sh.fragmentShader}`

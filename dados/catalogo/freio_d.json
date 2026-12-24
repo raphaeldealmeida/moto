@@ -53,8 +53,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-mestre.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -164,8 +164,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-mestre.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -617,8 +617,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -721,8 +721,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -822,8 +822,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -951,8 +951,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1042,8 +1042,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1115,8 +1115,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1150,8 +1150,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1187,8 +1187,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1234,8 +1234,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1282,8 +1282,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {
@@ -1384,8 +1384,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "origem": "ref/blender/freio_d_ug2.py (freio-d-disco.glb), visto em #F5/pinca",
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
    },
    "fotos": [
     {

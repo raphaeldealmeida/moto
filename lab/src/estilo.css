@@ -114,6 +114,7 @@ th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom:
 html[data-tema="escuro"] { --lado-motor: #f0a35c; --lado-cambio: #86bdf5; }
 .convite, .passeio-nav .principal { background: #2563eb; border: 1px solid #2563eb; color: #fff; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer; }
 .convite { margin: 4px 0 12px; }
+.palco3d { scroll-margin-top: 78px; }   /* a barra fixa não cobre os nomes */
 .comando3d { display: grid; gap: 8px; margin: 10px 0; }
 .comando3d label { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; }
 .comando3d label input[type="range"] { grid-column: 1 / -1; width: 100%; }

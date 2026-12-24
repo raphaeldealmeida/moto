@@ -36,6 +36,9 @@ const Y: V3 = [0, 1, 0];
 export interface Referencias {
   eixoRoda: V3; u: V3; atras: V3; c: V3; t: V3;
   yDisco: number; lado: number; raioDisco: number; raioEfetivo: number;
+  /** Furos do suporte no garfo: [tangencial, radial] a partir do centro da pinça, pela foto da JL132013. */
+  furosGarfo: [number, number][];
+  mestre: V3;
   centroPinca: V3; topoGarfo: V3; guidao: V3; abs: V3; espessuraDisco: number; espessuraPastilha: number;
 }
 
@@ -61,6 +64,8 @@ export function referencias(s: Subst = {}): Referencias {
     raioDisco: valor('freio.d.disco_diametro', s) / 2,
     raioEfetivo,
     centroPinca: comY(soma(eixoRoda, esc(c, raioEfetivo)), yDisco),
+    furosGarfo: [[0.0507, -0.0224], [0.008, -0.0546]],
+    mestre: comY(soma(guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.07)),
     topoGarfo, guidao,
     abs: [valor('abs.x', s), 0, valor('abs.altura', s)],
     espessuraDisco: valor('freio.d.disco_espessura', s),
@@ -115,6 +120,11 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     tubos.push({ tipo: 'cilindro', centro: meio(-0.03, 0.34), eixo: u, raio: dTubo / 2, comprimento: 0.37 });
     tubos.push({ tipo: 'cilindro', centro: meio(0.3, Lg), eixo: u, raio: dTubo / 2 + 0.008, comprimento: Lg - 0.3 });
   }
+  for (const [b, p] of r.furosGarfo) {                       // orelhas do pé do garfo, do lado do disco: da linha do tubo até o furo do suporte
+    const furo = naPinca(r.raioEfetivo + p, b, 0.018), d = sub(comY(furo, 0), comY(A, 0)), ao = d[0] * u[0] + d[2] * u[2];
+    const pe = comY(soma(A, esc(u, ao)), furo[1]), L = norma(sub(furo, pe));
+    tubos.push({ tipo: 'caixa', centro: esc(soma(furo, pe), 0.5), ex: unit(sub(furo, pe)), dims: [L + 0.018, 0.011, 0.018] });
+  }
   g.push({ id: 'garfo.tubos', cor: '#c9a227', explosao: [0, 0, 0], rotulo: comY(soma(A, esc(u, 0.5)), (lado * dg) / 2 + lado * 0.03), formas: tubos });
 
   // Semiguidões presos aos tubos, um pouco abaixo da mesa.
@@ -125,8 +135,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   });
 
   // Cilindro mestre com reservatório, no semiguidão direito (y negativo), e a manete na frente da manopla.
-  const yM = -(dg / 2 + 0.07);
-  const M: V3 = comY(soma(H, [0.005, 0, 0.012]), yM);
+  const M = r.mestre;
   g.push({
     id: 'freio.d.cilindro_mestre', cor: '#2f6fb5', explosao: [0.04, -0.08, 0.04], rotulo: soma(M, [0, 0, 0.08]),
     formas: [
@@ -168,50 +177,52 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
       { tipo: 'caixa', centro: naPinca(rCorpo, 0, -0.015), ex: c, dims: [0.05, 0.012, 0.085] },          // dedo do lado da roda
     ],
   });
-  const pernaGarfo = comY(soma(A, esc(u, 0.06)), (lado * dg) / 2);
-  const baseSuporte = naPinca(rCorpo - 0.01, -0.035, 0.056);
-  const dirSuporte = unit(sub(comY(pernaGarfo, 0), comY(baseSuporte, 0)));
-  const fimSuporte = comY(soma(pernaGarfo, esc(dirSuporte, -0.025)), baseSuporte[1]);
+  // Suporte: da guia de cima aos dois furos do garfo e de volta à guia de baixo, nas proporções da foto da pinça da UG2 (JL132013).
+  const [fa, fb] = r.furosGarfo, noSuporte = (tang: number, rad: number) => naPinca(r.raioEfetivo + rad, tang, 0.0285);
+  const barra = (p: V3, q: V3, larg: number): Forma => ({ tipo: 'caixa', centro: esc(soma(p, q), 0.5), ex: unit(sub(q, p)), dims: [norma(sub(q, p)) + 0.015, 0.009, larg] });
   g.push({
-    id: 'freio.d.suporte', cor: '#8c8f94', explosao: soma(esc(Yl, 0.04), esc(c, 0.03)), rotulo: soma(fimSuporte, [0, lado * 0.03, -0.02]),
-    formas: [{ tipo: 'caixa', centro: esc(soma(baseSuporte, fimSuporte), 0.5), ex: dirSuporte, dims: [norma(sub(fimSuporte, baseSuporte)) + 0.03, 0.012, 0.045] }],
+    id: 'freio.d.suporte', cor: '#8c8f94', explosao: soma(esc(Yl, 0.04), esc(c, 0.03)), rotulo: soma(noSuporte(fa[0], fa[1]), [0, lado * 0.02, 0]),
+    formas: [barra(noSuporte(0.06, 0.005), noSuporte(fa[0], fa[1]), 0.022), barra(noSuporte(fa[0], fa[1]), noSuporte(fb[0], fb[1]), 0.024), barra(noSuporte(fb[0], fb[1]), noSuporte(-0.0126, -0.026), 0.017)],
   });
-  const parafusos: Forma[] = [-1, 1].map((k) => ({
-    tipo: 'cilindro', centro: comY(soma(fimSuporte, esc(u, k * 0.022)), baseSuporte[1] + lado * 0.012), eixo: Y, raio: 0.006, comprimento: 0.04,
-  }) as Forma);
-  g.push({ id: 'freio.d.parafusos_pinca', cor: '#e0e3e8', explosao: esc(Yl, 0.17), rotulo: soma(fimSuporte, [0, lado * 0.06, 0.03]), formas: parafusos });
+  g.push({
+    id: 'freio.d.parafusos_pinca', cor: '#e0e3e8', explosao: esc(Yl, 0.17), rotulo: naPinca(r.raioEfetivo + fb[1], fb[0], 0.05),
+    formas: r.furosGarfo.flatMap(([b, p]) => [
+      { tipo: 'cilindro', centro: naPinca(r.raioEfetivo + p, b, 0.026), eixo: Y, raio: 0.004, comprimento: 0.034 },
+      { tipo: 'cilindro', centro: naPinca(r.raioEfetivo + p, b, 0.0375), eixo: Y, raio: 0.0065, comprimento: 0.007 },
+    ] as Forma[]),
+  });
 
   const yPastilha = ed / 2 + ep / 2;
   g.push({
     id: 'freio.d.pistoes', cor: '#e8e8e8', explosao: soma(esc(Yl, 0.16), esc(c, 0.08)), rotulo: naPinca(rCorpo - 0.04, 0, 0.04),
-    formas: [-1, 1].map((k) => ({ tipo: 'cilindro', centro: naPinca(r.raioEfetivo, k * 0.024, ed / 2 + ep + 0.009), eixo: Y, raio: rPistao, comprimento: 0.018 }) as Forma),
+    formas: [-1, 1].map((k) => ({ tipo: 'cilindro', centro: naPinca(r.raioEfetivo, k * 0.0186, ed / 2 + ep + 0.009), eixo: Y, raio: rPistao, comprimento: 0.018 }) as Forma),
   });
   // Altura radial da pastilha: a maior que cabe no disco centrada no raio efetivo (a borda da pastilha rente à do disco).
   const hPastilha = 2 * (r.raioDisco - r.raioEfetivo) - 0.001;
   const pastilha = (dy: number): Forma => ({ tipo: 'caixa', centro: naPinca(r.raioEfetivo, 0, dy), ex: c, dims: [hPastilha, ep, 0.088] });
   g.push({ id: 'freio.d.pastilha_pistao', cor: '#4d4031', explosao: soma(esc(Yl, 0.07), esc(c, 0.12)), rotulo: naPinca(r.raioEfetivo - 0.03, 0.05, yPastilha), formas: [pastilha(yPastilha)] });
   g.push({ id: 'freio.d.pastilha_fixa', cor: '#4d4031', explosao: soma(esc(Yl, -0.02), esc(c, 0.16)), rotulo: naPinca(r.raioEfetivo - 0.03, 0.05, -yPastilha), formas: [pastilha(-yPastilha)] });
-  const rPino = r.raioDisco + 0.008;
+  const rPino = r.raioEfetivo + 0.0148;
   g.push({
-    id: 'freio.d.pino', cor: '#f0c419', explosao: soma(esc(Yl, 0.22), esc(c, 0.13)), rotulo: naPinca(rPino, 0.03, 0.06),
-    formas: [{ tipo: 'cilindro', centro: naPinca(rPino, 0.02, 0.012), eixo: Y, raio: 0.0025, comprimento: 0.085 }],
+    id: 'freio.d.pino', cor: '#f0c419', explosao: soma(esc(Yl, 0.22), esc(c, 0.13)), rotulo: naPinca(rPino, -0.045, 0.04),
+    formas: [{ tipo: 'cilindro', centro: naPinca(rPino, -0.042, 0.001), eixo: Y, raio: 0.0025, comprimento: 0.058 }],
   });
   g.push({
-    id: 'freio.d.travas', cor: '#2fb08a', explosao: soma(esc(Yl, 0.28), esc(c, 0.15)), rotulo: naPinca(rPino + 0.01, 0.03, 0.07),
-    formas: [-1, 1].map((k) => ({ tipo: 'toro', centro: naPinca(rPino, 0.02, 0.012 + k * 0.04), eixo: t, raio: 0.006, secao: 0.0012 }) as Forma),
+    id: 'freio.d.travas', cor: '#2fb08a', explosao: soma(esc(Yl, 0.28), esc(c, 0.15)), rotulo: naPinca(rPino + 0.01, -0.045, 0.045),
+    formas: [-1, 1].map((k) => ({ tipo: 'toro', centro: naPinca(rPino, -0.042, 0.001 + k * 0.0275), eixo: t, raio: 0.006, secao: 0.0012 }) as Forma),
   });
   g.push({
-    id: 'freio.d.mola', cor: '#2fb08a', explosao: esc(c, 0.22), rotulo: naPinca(rPino + 0.004, -0.04, 0),
-    formas: [{ tipo: 'caixa', centro: naPinca(rPino - 0.004, -0.01, 0), ex: c, dims: [0.002, 0.03, 0.05] }],
+    id: 'freio.d.mola', cor: '#2fb08a', explosao: esc(c, 0.22), rotulo: naPinca(r.raioDisco + 0.012, 0, 0),
+    formas: [{ tipo: 'caixa', centro: naPinca(r.raioDisco + 0.003, 0, 0), ex: c, dims: [0.0012, 0.026, 0.03] }],
   });
   g.push({
-    id: 'freio.d.sangrador', cor: '#f0c419', explosao: soma(esc(Yl, 0.1), esc(c, 0.2)), rotulo: naPinca(rCorpo + 0.06, 0.04, 0.045),
-    formas: [{ tipo: 'cilindro', centro: naPinca(rCorpo + 0.035, 0.035, 0.036), eixo: c, raio: 0.004, comprimento: 0.022 }],
+    id: 'freio.d.sangrador', cor: '#f0c419', explosao: soma(esc(Yl, 0.1), esc(c, 0.2)), rotulo: naPinca(r.raioEfetivo + 0.04, 0.055, 0.02),
+    formas: [{ tipo: 'cilindro', centro: naPinca(r.raioEfetivo + 0.0365, 0.047, 0.012), eixo: soma(esc(t, 0.894), esc(c, 0.447)), raio: 0.004, comprimento: 0.022 }],
   });
-  const banjo = naPinca(rCorpo - 0.01, -0.03, 0.06);
+  const banjo = naPinca(r.raioEfetivo + 0.03, -0.0425, 0.006);
   g.push({
     id: 'freio.d.banjo', cor: '#d98c1f', explosao: soma(esc(Yl, 0.2), esc(c, 0.05)), rotulo: soma(banjo, [0, lado * 0.03, -0.02]),
-    formas: [{ tipo: 'cilindro', centro: banjo, eixo: Y, raio: 0.007, comprimento: 0.022 }],
+    formas: [{ tipo: 'cilindro', centro: banjo, eixo: t, raio: 0.007, comprimento: 0.009 }],
   });
 
   // Disco e roda fônica, presos ao cubo.
@@ -251,7 +262,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, 0.04], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
     formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), comY(soma(H, [-0.07, 0, -0.1]), -0.04), soma(r.abs, [0.05, -0.02, 0.03]), soma(r.abs, [0.045, -0.015, 0])] }],
   });
-  const fimBanjo: V3 = soma(banjo, [0, lado * 0.012, 0]);
+  const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({
     id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, lado * 0.02, 0.03], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
     formas: [{
@@ -260,8 +271,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
         comY(soma(A, soma(esc(u, Lg - 0.2), esc(atras, 0.06))), lado * 0.07),
         comY(soma(A, soma(esc(u, 0.4), esc(atras, 0.045))), (lado * dg) / 2 + lado * 0.02),
         presilha,
-        comY(soma(A, soma(esc(u, 0.12), esc(atras, 0.06))), fimBanjo[1] + lado * 0.01),
-        soma(fimBanjo, [0, lado * 0.02, 0.02]), fimBanjo,
+        naPinca(r.raioEfetivo + 0.075, 0.05, 0.02), naPinca(r.raioEfetivo + 0.07, -0.02, 0.01), naPinca(r.raioEfetivo + 0.045, -0.06, 0.006), fimBanjo,
       ],
     }],
   });
