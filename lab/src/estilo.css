@@ -2,13 +2,12 @@
   --fundo: #f6f2e8; --papel: #fffdf7; --tinta: #1f2328; --suave: #5b6170; --linha: #d8d1c0;
   --diant: #1d6fb8; --tras: #b8641d; --erro: #c0392b; --ok: #2e7d4f; --cg: #1f2328;
   --destaque: #c0392b; --faixa: rgba(184, 100, 29, 0.10); --faixa-ok: rgba(46, 125, 79, 0.13);
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --fundo: #15171b; --papel: #1d2026; --tinta: #e8e6e1; --suave: #a3a7b0; --linha: #343944; --diant: #5aa9ef; --tras: #ef9e5a; --erro: #ef6b5a; --ok: #5cc98a; --cg: #e8e6e1; --destaque: #ef6b5a; --faixa: rgba(239, 158, 90, 0.12); --faixa-ok: rgba(92, 201, 138, 0.14); }
-}
+html[data-tema="escuro"] { --fundo: #15171b; --papel: #1d2026; --tinta: #e8e6e1; --suave: #a3a7b0; --linha: #343944; --diant: #5aa9ef; --tras: #ef9e5a; --erro: #ef6b5a; --ok: #5cc98a; --cg: #e8e6e1; --destaque: #ef6b5a; --faixa: rgba(239, 158, 90, 0.12); --faixa-ok: rgba(92, 201, 138, 0.14);  color-scheme: dark; }
 * { box-sizing: border-box; }
+::placeholder { color: var(--suave); opacity: 1; }
 body { margin: 0; background: var(--fundo); color: var(--tinta); line-height: 1.45; }
 header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
 header { padding-top: 18px; }
@@ -173,7 +172,7 @@ table.catalogo { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
 table.catalogo th, table.catalogo td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--linha); vertical-align: top; }
 code.cod-ok { border-bottom: 2px solid var(--ok); }
 code.cod-conferir { border-bottom: 2px dashed var(--suave); }
-.selo-nivel { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--linha); vertical-align: middle; }
+.selo-nivel { display: inline-block; white-space: nowrap; font-size: 0.72rem; font-weight: 600; padding: 1px 6px; border-radius: 10px; border: 1px solid var(--linha); vertical-align: middle; }
 .selo-nivel.n-L0 { background: #6b7280; color: #fff; }
 .selo-nivel.n-L1 { background: #2563eb; color: #fff; }
 .selo-nivel.n-A { background: #d97706; color: #fff; }

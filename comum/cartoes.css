@@ -1,6 +1,6 @@
 /* Telas de cartões em HTML simples: início (/moto/) e Simuladores. */
-:root { --fundo: #f6f2e8; --papel: #fffdf7; --tinta: #1f2328; --suave: #5b6170; --linha: #d8d1c0; --diant: #1d6fb8; --tras: #b8641d; color-scheme: light dark; }
-@media (prefers-color-scheme: dark) { :root { --fundo: #15171b; --papel: #1d2026; --tinta: #e8e6e1; --suave: #a3a7b0; --linha: #343944; --diant: #5aa9ef; --tras: #ef9e5a; } }
+:root { --fundo: #f6f2e8; --papel: #fffdf7; --tinta: #1f2328; --suave: #5b6170; --linha: #d8d1c0; --diant: #1d6fb8; --tras: #b8641d; color-scheme: light; }
+html[data-tema="escuro"] { --fundo: #15171b; --papel: #1d2026; --tinta: #e8e6e1; --suave: #a3a7b0; --linha: #343944; --diant: #5aa9ef; --tras: #ef9e5a;  color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 main, footer { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
@@ -11,8 +11,7 @@ h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 36px 0 8p
 .modulos li:nth-child(n + 4) { grid-column: span 3; }
 .modulos a { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
 .modulos a:hover, .modulos a:focus-visible { border-color: var(--diant); outline: 2px solid var(--diant); outline-offset: -1px; }
-.modulos svg { display: block; width: 100%; height: 120px; fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; border-bottom: 1px solid var(--linha); }
-.azul { stroke: var(--diant); } .laranja { stroke: var(--tras); } .fraco { stroke: var(--linha); } .cheio { fill: var(--tras); stroke: none; }
+.modulos svg { display: block; width: 100%; height: 168px; fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; border-bottom: 1px solid var(--linha); }
 .texto { padding: 14px 16px 16px; }
 .quero { display: block; font-size: 1.2rem; font-weight: 650; line-height: 1.25; }
 .nome { display: block; color: var(--diant); font-weight: 600; margin: 2px 0 6px; }
@@ -21,7 +20,7 @@ h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 36px 0 8p
 footer { color: var(--suave); font-size: 0.85rem; padding: 28px 16px; }
 footer a { color: var(--diant); }
 @media (max-width: 800px) { .modulos li, .modulos li:nth-child(n + 4) { grid-column: span 3; } .modulos li:last-child { grid-column: span 6; } }
-@media (max-width: 560px) { h1 { margin-top: 22px; } .modulos { gap: 10px; } .modulos li, .modulos li:nth-child(n + 4), .modulos li:last-child { grid-column: span 6; } .modulos a { flex-direction: row; } .modulos svg { width: 104px; height: auto; min-height: 104px; flex: none; border-bottom: 0; border-right: 1px solid var(--linha); } .texto { padding: 10px 12px; } }
+@media (max-width: 560px) { h1 { margin-top: 22px; } .modulos { gap: 10px; } .modulos li, .modulos li:nth-child(n + 4), .modulos li:last-child { grid-column: span 6; } .modulos a { flex-direction: row; } .modulos svg { width: 132px; height: auto; min-height: 104px; flex: none; border-bottom: 0; border-right: 1px solid var(--linha); } .texto { padding: 10px 12px; } }
 
 /* lista de simuladores: cartões do mesmo tamanho, quantos houver */
 .modulos.lista { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }

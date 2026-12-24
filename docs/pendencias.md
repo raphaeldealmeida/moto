@@ -52,6 +52,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta e no Chrome do dono; 1 fato novo (resistência do injetor), nenhuma cota de geometria |
 | P35.1 | Navegação do site: início, módulos e barra comum | página | feito (24/12/2026) |
 | P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | feito (24/12/2026) |
+| P35.4 | Tema claro/escuro no site todo e desenhos animados no início | página | feito (24/12/2026) |
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | aberta |
 
 ---
@@ -363,6 +364,11 @@ E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos ch
 **Pronto quando:** quem usava o simulador em `/moto/` o encontra a partir do início sem procurar; os conjuntos de câmeras que a pessoa salvou continuam lá; ele funciona como antes em 2D, 3D, exportar e importar, também no celular; um simulador novo entra só com um cartão, sem mudar a barra.
 
 **Feito (24/12/2026).** O início está em `/moto/` (`/moto/inicio/` redireciona), a lista em `/moto/simuladores/` e o de câmeras em `/moto/simuladores/cameras/`. As câmeras, o esterço e o conjunto salvos no endereço antigo aparecem iguais no novo; exportar, importar, 2D e 3D conferidos, também no celular simulado. Simulador novo: uma pasta e um `<li>` em `simuladores/index.html`. Um terceiro juiz concluiu 7 de 7 tarefas (computador 4,5 e 4,5; celular 4 e 3,5). Corrigidos depois dele, sem novo julgamento: fim da aula do motor em corte sem saída, link de origem da foto de manual quebrado, ordem da busca, nome da aula nos botões. Ele repetiu dois itens da P35.1 que seguem abertos: a ordem das aulas e as tabelas apertadas no celular.
+
+### P35.4 Tema no site todo e desenhos do início
+
+**Feito (24/12/2026, pedido do dono).** Um botão claro/escuro na barra (`comum/barra.js`), com uma escolha só para todos os módulos; sem escolha, vale o tema do aparelho. O fundo escuro passou a ser o mesmo em todos. Cinco desenhos em SVG no início (`comum/icones.css`): no computador só se mexem com o mouse ou o foco do teclado no cartão, no celular sempre, e ficam parados para quem pede menos movimento. Conferência em `tests/tema.mjs`. Um juiz deu de 3 a 4,5 aos desenhos e 4 a cada tema; os defeitos dos desenhos e o fundo escuro foram corrigidos depois, sem novo julgamento.
+**Aberto:** o mapa do simulador de câmeras segue escuro no tema claro, de propósito (as cores dos campos foram feitas para fundo escuro); na visão geral das aulas, a seta da etapa 5 aponta para o vazio.
 
 ### P35.3 Seguir um assunto entre os módulos
 

@@ -12,13 +12,13 @@
       color-scheme: light;
     }
     html[data-tema="escuro"] {
-      --bg: #0b1220; --panel: #111a2e; --line: #243049; --txt: #e6edf7; --mut: #93a3bd;
+      --bg: #15171b; --panel: #1d2026; --line: #343944; --txt: #e8e6e1; --mut: #a3a7b0;
       --acc: #38bdf8; --acc2: #fbbf24; --ok: #4ade80; --bad: #f87171; --on-acc: #04121f;
-      --card: #0e1626; --tile: #0b1322; --btn: #1b2740; --btn-h: #22304f; --btn-on: #0c4a6e; --code: #172238;
+      --card: #1d2026; --tile: #191c21; --btn: #2a2e36; --btn-h: #363b45; --btn-on: #0c4a6e; --code: #262a31;
       --ok-bg: #0f2e1d; --warn-bg: #3b2f08; --bad-bg: #3a1414; --info-bg: #0c2a44; --violet-bg: #2a1f3d; --violet: #c4b5fd;
-      --ink: #e6edf7; --ink2: #38bdf8; --ink3: #93a3bd;
-      --stage: #0b1220; --grid: rgba(148, 163, 189, .06); --phase-bg: rgba(11, 18, 32, .85); --shadow: rgba(0, 0, 0, .5);
-      --k-ink: #d3dae5; --k-hatch: rgba(211, 218, 229, .35); --k-cav: #0f1a2c; --k-paper: #0b1220;
+      --ink: #e8e6e1; --ink2: #38bdf8; --ink3: #a3a7b0;
+      --stage: #15171b; --grid: rgba(148, 163, 189, .06); --phase-bg: rgba(21, 23, 27, .85); --shadow: rgba(0, 0, 0, .5);
+      --k-ink: #d3dae5; --k-hatch: rgba(211, 218, 229, .35); --k-cav: #1d2026; --k-paper: #15171b;
       --k-water: #10324f; --k-water-line: #3b8cc2; --k-oil: #4a3a12; --k-oil-line: #b7841c;
       color-scheme: dark;
     }
@@ -257,10 +257,6 @@ html:not([data-tema="escuro"]) svg:not(.kit) [stroke="#0b1220"] { stroke: #1f293
 html:not([data-tema="escuro"]) svg:not(.kit) [fill="#0b1220"] { fill: #f6f0e1 !important; }
 html:not([data-tema="escuro"]) svg:not(.kit) [style*="fill:#0b1220"] { fill: #1f2933 !important; }
 
-/* Botão de tema no cabeçalho */
-header .tema { margin-left: auto; padding: 3px 10px; font-size: 12.5px; border-radius: 999px; white-space: nowrap; }
-header .sub + .tema { margin-left: 10px; }
-@media (max-width: 900px) { header .tema { margin-left: auto; } }
 
 /* etiquetas de origem dos números (contexto.js) */
 .org { display: inline-block; font: 600 10.5px/1.5 system-ui; padding: 0 6px; border-radius: 9px; border: 1px solid; vertical-align: 1px; white-space: nowrap; }

@@ -1,0 +1,73 @@
+/* Ícones animados do início e de Simuladores. Só CSS sobre SVG: sem biblioteca. Quem pede menos movimento
+   vê a pose parada, escolhida para o desenho fazer sentido sozinho. */
+:root { --metal: #dcdfe4; --metal2: #b4bac4; --escuro: #3a4150; --ceu: #cfe4f6; --brasa: #f5c9a0; --ceu2: #7db7e6; --brasa2: #f08a3c; --verde: #2f9e5f; --verm: #d64545; --palco: #f1ecdd; }
+html[data-tema="escuro"] { --metal: #59616f; --metal2: #7d8696; --escuro: #2f3540; --ceu: #21425f; --brasa: #6b4022; --ceu2: #3f86c0; --brasa2: #f08a3c; --verde: #4cc484; --verm: #ef6b5a; --palco: #191c21; }
+.icone { background: var(--palco); }
+.icone * { vector-effect: none; }
+.icone .m { fill: var(--metal); } .icone .m2 { fill: var(--metal2); } .icone .e { fill: var(--escuro); }
+.icone .a { fill: var(--ceu2); } .icone .l { fill: var(--brasa2); } .icone .p { fill: var(--papel); } .icone .v { fill: var(--verm); }
+.icone .s0 { stroke: none; } .icone .guia { stroke: var(--suave); stroke-width: 1; stroke-dasharray: 3 4; }
+
+/* 1 · Motor: biela e pistão seguem a conta de verdade (manivela 14, biela 34), dois giros por ciclo de 4 tempos */
+.i-manivela { transform-origin: 100px 92px; transform: rotate(60deg); animation: i-giro 2.6s linear infinite; }
+.i-pistao { transform: translateY(53.24px); animation: i-pistao 5.2s linear infinite; }
+.i-biela { transform-origin: 100px 0; transform: translateY(53.24px) rotate(-20.89deg); animation: i-biela 5.2s linear infinite; }
+.i-gas { fill: var(--ceu); animation: i-gas 5.2s linear infinite; }
+.i-adm { transform: translateY(5px); animation: i-adm 5.2s ease-in-out infinite; }
+.i-esc { animation: i-esc 5.2s ease-in-out infinite; }
+.i-faisca { opacity: 0; transform-origin: 100px 32px; animation: i-faisca 5.2s linear infinite; }
+.i-ar { animation: i-ar 5.2s linear infinite; } .i-fumo { opacity: 0; animation: i-fumo 5.2s linear infinite; }
+@keyframes i-giro { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+@keyframes i-pistao { 0%{transform:translateY(44.00px)}2.083%{transform:translateY(44.67px)}4.167%{transform:translateY(46.60px)}6.25%{transform:translateY(49.57px)}8.333%{transform:translateY(53.24px)}10.42%{transform:translateY(57.18px)}12.5%{transform:translateY(61.02px)}14.58%{transform:translateY(64.43px)}16.67%{transform:translateY(67.24px)}18.75%{transform:translateY(69.37px)}20.83%{transform:translateY(70.85px)}22.92%{transform:translateY(71.72px)}25%{transform:translateY(72.00px)}27.08%{transform:translateY(71.72px)}29.17%{transform:translateY(70.85px)}31.25%{transform:translateY(69.37px)}33.33%{transform:translateY(67.24px)}35.42%{transform:translateY(64.43px)}37.5%{transform:translateY(61.02px)}39.58%{transform:translateY(57.18px)}41.67%{transform:translateY(53.24px)}43.75%{transform:translateY(49.57px)}45.83%{transform:translateY(46.60px)}47.92%{transform:translateY(44.67px)}50%{transform:translateY(44.00px)}52.08%{transform:translateY(44.67px)}54.17%{transform:translateY(46.60px)}56.25%{transform:translateY(49.57px)}58.33%{transform:translateY(53.24px)}60.42%{transform:translateY(57.18px)}62.5%{transform:translateY(61.02px)}64.58%{transform:translateY(64.43px)}66.67%{transform:translateY(67.24px)}68.75%{transform:translateY(69.37px)}70.83%{transform:translateY(70.85px)}72.92%{transform:translateY(71.72px)}75%{transform:translateY(72.00px)}77.08%{transform:translateY(71.72px)}79.17%{transform:translateY(70.85px)}81.25%{transform:translateY(69.37px)}83.33%{transform:translateY(67.24px)}85.42%{transform:translateY(64.43px)}87.5%{transform:translateY(61.02px)}89.58%{transform:translateY(57.18px)}91.67%{transform:translateY(53.24px)}93.75%{transform:translateY(49.57px)}95.83%{transform:translateY(46.60px)}97.92%{transform:translateY(44.67px)}100%{transform:translateY(44.00px)} }
+@keyframes i-biela { 0%{transform:translateY(44.00px) rotate(-0.00deg)}2.083%{transform:translateY(44.67px) rotate(-6.12deg)}4.167%{transform:translateY(46.60px) rotate(-11.88deg)}6.25%{transform:translateY(49.57px) rotate(-16.93deg)}8.333%{transform:translateY(53.24px) rotate(-20.89deg)}10.42%{transform:translateY(57.18px) rotate(-23.44deg)}12.5%{transform:translateY(61.02px) rotate(-24.32deg)}14.58%{transform:translateY(64.43px) rotate(-23.44deg)}16.67%{transform:translateY(67.24px) rotate(-20.89deg)}18.75%{transform:translateY(69.37px) rotate(-16.93deg)}20.83%{transform:translateY(70.85px) rotate(-11.88deg)}22.92%{transform:translateY(71.72px) rotate(-6.12deg)}25%{transform:translateY(72.00px) rotate(-0.00deg)}27.08%{transform:translateY(71.72px) rotate(6.12deg)}29.17%{transform:translateY(70.85px) rotate(11.88deg)}31.25%{transform:translateY(69.37px) rotate(16.93deg)}33.33%{transform:translateY(67.24px) rotate(20.89deg)}35.42%{transform:translateY(64.43px) rotate(23.44deg)}37.5%{transform:translateY(61.02px) rotate(24.32deg)}39.58%{transform:translateY(57.18px) rotate(23.44deg)}41.67%{transform:translateY(53.24px) rotate(20.89deg)}43.75%{transform:translateY(49.57px) rotate(16.93deg)}45.83%{transform:translateY(46.60px) rotate(11.88deg)}47.92%{transform:translateY(44.67px) rotate(6.12deg)}50%{transform:translateY(44.00px) rotate(0.00deg)}52.08%{transform:translateY(44.67px) rotate(-6.12deg)}54.17%{transform:translateY(46.60px) rotate(-11.88deg)}56.25%{transform:translateY(49.57px) rotate(-16.93deg)}58.33%{transform:translateY(53.24px) rotate(-20.89deg)}60.42%{transform:translateY(57.18px) rotate(-23.44deg)}62.5%{transform:translateY(61.02px) rotate(-24.32deg)}64.58%{transform:translateY(64.43px) rotate(-23.44deg)}66.67%{transform:translateY(67.24px) rotate(-20.89deg)}68.75%{transform:translateY(69.37px) rotate(-16.93deg)}70.83%{transform:translateY(70.85px) rotate(-11.88deg)}72.92%{transform:translateY(71.72px) rotate(-6.12deg)}75%{transform:translateY(72.00px) rotate(-0.00deg)}77.08%{transform:translateY(71.72px) rotate(6.12deg)}79.17%{transform:translateY(70.85px) rotate(11.88deg)}81.25%{transform:translateY(69.37px) rotate(16.93deg)}83.33%{transform:translateY(67.24px) rotate(20.89deg)}85.42%{transform:translateY(64.43px) rotate(23.44deg)}87.5%{transform:translateY(61.02px) rotate(24.32deg)}89.58%{transform:translateY(57.18px) rotate(23.44deg)}91.67%{transform:translateY(53.24px) rotate(20.89deg)}93.75%{transform:translateY(49.57px) rotate(16.93deg)}95.83%{transform:translateY(46.60px) rotate(11.88deg)}97.92%{transform:translateY(44.67px) rotate(6.12deg)}100%{transform:translateY(44.00px) rotate(0.00deg)} }
+@keyframes i-gas { 0%, 25% { fill: var(--ceu) } 47% { fill: var(--ceu2) } 52%, 56% { fill: var(--brasa2) } 74% { fill: var(--brasa) } 97% { fill: var(--metal2) } 100% { fill: var(--ceu) } }
+@keyframes i-adm { 0%, 25%, 100% { transform: none } 12% { transform: translateY(6px) } }
+@keyframes i-esc { 0%, 75%, 100% { transform: none } 88% { transform: translateY(6px) } }
+@keyframes i-faisca { 0%, 47%, 57%, 100% { opacity: 0; transform: scale(.3) } 50% { opacity: 1; transform: scale(1) } }
+@keyframes i-ar { 0% { transform: translateX(-14px); opacity: 0 } 8% { opacity: 1 } 24%, 100% { transform: translateX(12px); opacity: 0 } }
+@keyframes i-fumo { 0%, 76% { transform: translateX(-12px); opacity: 0 } 84% { opacity: 1 } 100% { transform: translateX(16px); opacity: 0 } }
+
+/* 2 · Peças: a moto se separa e volta a se montar; parada, fica desmontada */
+.i-parte { transform: translate(var(--x), var(--y)); animation: i-parte 8s cubic-bezier(.6, 0, .25, 1) infinite; }
+.i-raios { animation: i-giro 8s cubic-bezier(.6, 0, .25, 1) infinite; }
+.i-linhas { animation: i-linhas 8s ease infinite; }
+@keyframes i-parte { 0%, 12%, 88%, 100% { transform: none } 34%, 66% { transform: translate(var(--x), var(--y)) } }
+@keyframes i-linhas { 0%, 22%, 76%, 100% { opacity: 0 } 36%, 64% { opacity: 1 } }
+
+/* 3 · Manutenção: a chave gira o bujão do cárter 60° e volta; o óleo pinga na bandeja */
+.i-porca { transform-origin: 96px 60px; animation: i-porca 3.6s ease-in-out infinite; }
+.i-chave { transform-origin: 96px 60px; transform: rotate(-20deg); animation: i-chave 3.6s ease-in-out infinite; }
+.i-gota { transform-origin: 96px 72px; transform: translateY(8px); animation: i-gota 3.6s cubic-bezier(.5, 0, .9, .6) infinite; }
+.i-onda { transform-origin: 96px 98px; animation: i-onda 3.6s ease-out infinite; }
+@keyframes i-porca { 0%, 10% { transform: none } 50%, 100% { transform: rotate(60deg) } }
+@keyframes i-chave { 0%, 10%, 95%, 100% { transform: rotate(-38deg) } 50%, 58% { transform: rotate(22deg) } }
+@keyframes i-gota { 0%, 25% { transform: scale(0) } 50% { transform: scale(1) } 68% { transform: translateY(14px); opacity: 1 } 69%, 100% { transform: translateY(14px); opacity: 0 } }
+@keyframes i-onda { 0%, 67% { transform: scale(.2); opacity: 0 } 70% { opacity: 1 } 97%, 100% { transform: scale(1); opacity: 0 } }
+
+/* 4 · Laboratório: inclinar na curva; a força de lado no pneu cresce para o lado em que a moto deita */
+.i-deita, .i-haste { transform-origin: 100px 106px; }
+.i-deita { transform: rotate(20deg); animation: i-deita 5s linear infinite alternate; }
+.i-haste { animation: i-haste 5s linear infinite alternate; }
+.i-dir { animation: i-dir 5s linear infinite alternate; } .i-esq { opacity: 0; animation: i-esq 5s linear infinite alternate; }
+@keyframes i-deita { 0%{transform:rotate(-25.00deg)}5%{transform:rotate(-24.69deg)}10%{transform:rotate(-23.78deg)}15%{transform:rotate(-22.28deg)}20%{transform:rotate(-20.23deg)}25%{transform:rotate(-17.68deg)}30%{transform:rotate(-14.69deg)}35%{transform:rotate(-11.35deg)}40%{transform:rotate(-7.73deg)}45%{transform:rotate(-3.91deg)}50%{transform:rotate(-0.00deg)}55%{transform:rotate(3.91deg)}60%{transform:rotate(7.73deg)}65%{transform:rotate(11.35deg)}70%{transform:rotate(14.69deg)}75%{transform:rotate(17.68deg)}80%{transform:rotate(20.23deg)}85%{transform:rotate(22.28deg)}90%{transform:rotate(23.78deg)}95%{transform:rotate(24.69deg)}100%{transform:rotate(25.00deg)} }
+@keyframes i-haste { 0%{transform:scaleX(-1.000);opacity:1.00}5%{transform:scaleX(-0.988);opacity:1.00}10%{transform:scaleX(-0.951);opacity:1.00}15%{transform:scaleX(-0.891);opacity:1.00}20%{transform:scaleX(-0.809);opacity:1.00}25%{transform:scaleX(-0.707);opacity:1.00}30%{transform:scaleX(-0.588);opacity:1.00}35%{transform:scaleX(-0.454);opacity:1.00}40%{transform:scaleX(-0.309);opacity:0.55}45%{transform:scaleX(-0.156);opacity:0.00}50%{transform:scaleX(-0.000);opacity:0.00}55%{transform:scaleX(0.156);opacity:0.00}60%{transform:scaleX(0.309);opacity:0.55}65%{transform:scaleX(0.454);opacity:1.00}70%{transform:scaleX(0.588);opacity:1.00}75%{transform:scaleX(0.707);opacity:1.00}80%{transform:scaleX(0.809);opacity:1.00}85%{transform:scaleX(0.891);opacity:1.00}90%{transform:scaleX(0.951);opacity:1.00}95%{transform:scaleX(0.988);opacity:1.00}100%{transform:scaleX(1.000);opacity:1.00} }
+@keyframes i-dir { 0%{transform:translateX(-88.0px);opacity:0.00}5%{transform:translateX(-87.5px);opacity:0.00}10%{transform:translateX(-85.8px);opacity:0.00}15%{transform:translateX(-83.2px);opacity:0.00}20%{transform:translateX(-79.6px);opacity:0.00}25%{transform:translateX(-75.1px);opacity:0.00}30%{transform:translateX(-69.9px);opacity:0.00}35%{transform:translateX(-64.0px);opacity:0.00}40%{transform:translateX(-57.6px);opacity:0.00}45%{transform:translateX(-50.9px);opacity:0.00}50%{transform:translateX(-44.0px);opacity:0.00}55%{transform:translateX(-37.1px);opacity:0.00}60%{transform:translateX(-30.4px);opacity:0.55}65%{transform:translateX(-24.0px);opacity:1.00}70%{transform:translateX(-18.1px);opacity:1.00}75%{transform:translateX(-12.9px);opacity:1.00}80%{transform:translateX(-8.4px);opacity:1.00}85%{transform:translateX(-4.8px);opacity:1.00}90%{transform:translateX(-2.2px);opacity:1.00}95%{transform:translateX(-0.5px);opacity:1.00}100%{transform:translateX(0.0px);opacity:1.00} }
+@keyframes i-esq { 0%{transform:translateX(0.0px);opacity:1.00}5%{transform:translateX(0.5px);opacity:1.00}10%{transform:translateX(2.2px);opacity:1.00}15%{transform:translateX(4.8px);opacity:1.00}20%{transform:translateX(8.4px);opacity:1.00}25%{transform:translateX(12.9px);opacity:1.00}30%{transform:translateX(18.1px);opacity:1.00}35%{transform:translateX(24.0px);opacity:1.00}40%{transform:translateX(30.4px);opacity:0.55}45%{transform:translateX(37.1px);opacity:0.00}50%{transform:translateX(44.0px);opacity:0.00}55%{transform:translateX(50.9px);opacity:0.00}60%{transform:translateX(57.6px);opacity:0.00}65%{transform:translateX(64.0px);opacity:0.00}70%{transform:translateX(69.9px);opacity:0.00}75%{transform:translateX(75.1px);opacity:0.00}80%{transform:translateX(79.6px);opacity:0.00}85%{transform:translateX(83.2px);opacity:0.00}90%{transform:translateX(85.8px);opacity:0.00}95%{transform:translateX(87.5px);opacity:0.00}100%{transform:translateX(88.0px);opacity:0.00} }
+
+/* 5 · Simuladores: o carro só fica verde quando entra no campo de uma câmera */
+.i-carro { transform: translateX(100px); animation: i-carro 7s linear infinite; }
+.i-lataria { fill: var(--verde); animation: i-lataria 7s linear infinite; }
+.i-campo { fill: var(--ceu2); fill-opacity: .28; stroke: var(--diant); }
+.i-ve { fill-opacity: .55; animation: i-ve 7s linear infinite; }
+@keyframes i-carro { from { transform: translateX(-30px) } to { transform: translateX(230px) } }
+@keyframes i-lataria { 0%, 30%, 70%, 100% { fill: var(--verm) } 32%, 68% { fill: var(--verde) } }
+@keyframes i-ve { 0%, 30%, 70%, 100% { fill-opacity: .28 } 32%, 68% { fill-opacity: .65 } }
+
+/* Com mouse, o desenho só anda com o ponteiro (ou o foco do teclado) no cartão e para onde estiver; no toque, anda sempre.
+   --t é o instante em que cada desenho começa: escolhe a pose de quem está parado. */
+.icone * { animation-delay: var(--t, 0s); }
+@media not all and (hover: none) and (pointer: coarse) {
+  .icone * { animation-play-state: paused; }
+  a:hover > .icone *, a:focus-visible > .icone * { animation-play-state: running; }
+}
+@media (prefers-reduced-motion: reduce) { .icone * { animation: none; } }
