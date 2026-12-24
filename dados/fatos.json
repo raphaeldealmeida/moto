@@ -3907,20 +3907,21 @@
     {
       "id": "arrefecimento.ua_ventoinha",
       "nome": "Troca de calor do radiador com a ventoinha ligada",
-      "valor": 60.0,
+      "valor": 110.0,
       "unidade": "W/K",
       "faixa": [
-        35.0,
-        100.0
+        60.0,
+        150.0
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "literatura",
       "fonte": {
-        "documento": null,
-        "local": "Radiador de ~0,05 m² de face com o ar da ventoinha (2 a 3 m/s pelas aletas)"
+        "documento": "Tan, L. e Yuan, Y. J. Xihua Univ. (Nat. Sci.), 2025, 44(4), 73-83, https://doi.org/10.12198/j.issn.1673-159X.5358",
+        "local": "fig. 12 (radiador de moto de 175 cm³ em túnel de vento): 1,96 a 5,69 kW entre 125 e 493 m³/h; a 2,5 m/s de ar, ~2300 W/K por m² de face, vezes a face suposta da NS200 (0,26 × 0,18 m)"
       },
-      "variante": "NS200"
+      "variante": "moto de 175 cm³, um cilindro, a líquido, escalada para a NS200",
+      "nota": "P27. A diferença de temperatura do ensaio não é publicada; usei 60 °C, com 55 a 65 na faixa. A faixa cobre ainda a face e a espessura do núcleo da NS200, a velocidade do ar da ventoinha e a pouca vazão de líquido em marcha lenta. Antes: 60 W/K, suposição sem ensaio."
     },
     {
       "id": "arrefecimento.fracao_vento_nucleo",
@@ -3963,40 +3964,40 @@
     {
       "id": "arrefecimento.expoente_aletas",
       "nome": "Expoente da troca do lado do ar com a velocidade (UA ∝ v^n)",
-      "valor": 0.6,
+      "valor": 0.5,
       "unidade": "1",
       "faixa": [
-        0.5,
-        0.8
-      ],
-      "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
-      "fonte": {
-        "documento": null,
-        "local": "Forma típica das correlações de convecção forçada em aletas e tubos (coeficiente de troca ∝ Re^0,5 a Re^0,8); sem correlação deste núcleo"
-      },
-      "variante": "genérico",
-      "nota": "P11.2."
-    },
-    {
-      "id": "arrefecimento.calor_por_potencia_plena",
-      "nome": "Calor ao líquido ÷ potência no eixo, a plena carga",
-      "valor": 0.8,
-      "unidade": "1",
-      "faixa": [
-        0.6,
-        1.05
+        0.35,
+        0.65
       ],
       "status": "estimado",
       "confianca": "baixa",
       "metodo": "literatura",
       "fonte": {
-        "documento": "Heywood, J. B. Internal Combustion Engine Fundamentals (McGraw-Hill, 1988)",
-        "local": "cap. 12, balanço de energia de motores de ignição por centelha a plena carga: ~17 a 26 % da energia do combustível vai ao líquido e ~25 a 28 % sai no eixo; a razão fica entre 0,6 e 1,04"
+        "documento": "Tan, L. e Yuan, Y. J. Xihua Univ. (Nat. Sci.), 2025, 44(4), 73-83, https://doi.org/10.12198/j.issn.1673-159X.5358",
+        "local": "fig. 12: ajuste da troca do lado do ar entre 2,5 e 8 m/s; 0,37 a 0,52 conforme a diferença de temperatura do ensaio (55 a 65 °C)"
       },
-      "variante": "genérico",
-      "nota": "P11.2. Números do balanço de energia citados de memória do livro, sem a página conferida nesta sessão. Em carga parcial a razão é maior (o eixo perde mais que o líquido), então a curva de estrada plana fica otimista."
+      "variante": "moto de 175 cm³, um cilindro, a líquido",
+      "nota": "P27; antes 0,6, forma típica das correlações."
+    },
+    {
+      "id": "arrefecimento.calor_por_potencia_plena",
+      "nome": "Calor ao líquido ÷ potência no eixo, a plena carga",
+      "valor": 0.45,
+      "unidade": "1",
+      "faixa": [
+        0.37,
+        0.8
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "literatura",
+      "fonte": {
+        "documento": "Tan, L. e Yuan, Y. J. Xihua Univ. (Nat. Sci.), 2025, 44(4), 73-83, https://doi.org/10.12198/j.issn.1673-159X.5358",
+        "local": "fig. 10 (bancada, líquido a 95 °C): 0,37 a 3000 e 6500 rpm, 0,41 a 8000, 0,45 a 8500 e 0,51 a 9000 rpm"
+      },
+      "variante": "moto de 175 cm³, um cilindro, a líquido",
+      "nota": "P27. Média dos pontos de 8000 a 9000 rpm. A ponta de cima (0,8) é o valor usado antes, do balanço de energia do livro de Heywood, citado de memória e nunca conferido na página. Em carga parcial a razão pode ser maior, então a curva de estrada plana fica otimista."
     },
     {
       "id": "arrefecimento.termostato_abre",

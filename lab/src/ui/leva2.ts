@@ -69,7 +69,7 @@ export function montarE017(alvo: HTMLElement) {
   // P11.2 · Outras perguntas: o vento sozinho segura o motor abaixo de 98 °C em plena carga, sem a ventoinha?
   alvo.append(h('h3', {}, 'Outras perguntas · o vento sozinho segura o motor em plena carga, sem a ventoinha?'));
   const v2 = layout(alvo);
-  selo(v2.visual, 'Só verificação (P11.2): nenhum teste publicado mede a temperatura do líquido em velocidade. O radiador com o vento (fração do vento no núcleo, ar da ventoinha, expoente das aletas) e o calor ao líquido em plena carga (razão do livro de Heywood) são suposições; o radiador é ancorado no fato da ventoinha. Os controles de cima (ar, ventoinha) também valem aqui.');
+  selo(v2.visual, 'Só verificação (P11.2 e P27): nenhum teste publicado mede a temperatura do líquido da NS200 em velocidade. A troca do radiador e o calor ao líquido vêm do ensaio publicado de outra moto, de 175 cm³ (Tan e Yuan, 2025), escalado para a NS200. O tamanho do radiador, a fração do vento no núcleo e o ar da ventoinha são suposições. Os controles de cima (ar, ventoinha) também valem aqui.');
   const p2 = painel(v2.lado, [
     doFato('arrefecimento.fracao_vento_nucleo', 'Fração do vento que passa no núcleo', 0.01, (v) => `${num(v * 100, 0)} %`),
     doFato('arrefecimento.calor_por_potencia_plena', 'Calor ao líquido ÷ potência no eixo', 0.01, (v) => num(v, 2)),

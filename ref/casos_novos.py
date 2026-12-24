@@ -300,7 +300,7 @@ def e017():
         out.append({"tipo": "arrefecimento", "nome": nome, "entrada": {"e": e}, "saida": r})
     # P11.2: o vento de marcha contra o calor de plena carga, sem a ventoinha.
     for nome, s in (("vento: base", None), ("vento: núcleo com metade do vento e 40 °C de ar", {"arrefecimento.fracao_vento_nucleo": 0.25, "ar.temperatura_quente": 313.15}),
-                    ("vento: radiador forte e pouco calor", {"arrefecimento.ua_ventoinha": 100.0, "arrefecimento.calor_por_potencia_plena": 0.6})):
+                    ("vento: radiador fraco e muito calor", {"arrefecimento.ua_ventoinha": 60.0, "arrefecimento.calor_por_potencia_plena": 0.8})):
         e = P.entrada_vento(s)
         out.append({"tipo": "vento", "nome": nome, "entrada": {"e": e}, "saida": AR.vento(e, 12)})
     return out

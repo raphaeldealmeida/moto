@@ -22,7 +22,7 @@ Tornado de todos os experimentos (`lab/src/sensibilidade.ts`, um fator por vez, 
 | E009 | Trail a 1 g | 51 a 82 mm | `dir.trail` (da carburada) + rigidez do garfo | 63 + 29 % | P19, P18 |
 | E008 | Velocidade de estabilidade | 5,6 a 8,2 m/s | inércia da roda dianteira | 73 % | (nova) |
 | E019 | Consumo na estrada | 23 a 42 km/l (base 31,7; publicado 41,1) | velocidade de cruzeiro do teste | 55 % | P16 |
-| E017 | Temperatura parada | 88 a 123 °C | potência na lenta + UA do radiador | 40 + 31 % | P27 |
+| E017 | Temperatura parada | 88 a 123 °C | potência na lenta + UA do radiador | 40 + 31 % | P44 |
 | E006/E007 | Freada só dianteira | 31 a 56 m | μ do pneu | 60 % | P01 |
 | E011 | Wobble a 130 km/h | espalhado entre 4 fatos | amortecimento da direção | 24 % | P17 |
 
@@ -53,7 +53,7 @@ O que sai daí:
 | P08 | pistão da pinça traseira e pedal | razão do pedal: foto D de lado com folha A4 (pivô, ponta e haste aparecem sem desmontar); pistão: foto F | D, F |
 | P16 | velocidade do teste de consumo | teste do dono: tanque a tanque a 80 km/h constantes, mais de 150 km, na moto dele (FI); entra como **teste do dono**, se a regra 3 da seção 6 for aceita | E |
 | E001 (nova) | peso do piloto | o dono informa o peso com a roupa de pilotar; vira `piloto.massa_dono`, método documento (declarado pelo dono) | E |
-| P27 + E017 | dissipação do radiador | teste do dono: parado em marcha lenta com o motor quente, em quantos minutos a ventoinha liga (o painel mostra?). O modelo prevê antes; é validação qualitativa | E |
+| P44 + E017 | combustível em marcha lenta e radiador sem vento | teste do dono: parado em marcha lenta com o motor quente, em quantos minutos a ventoinha liga (o painel mostra?). O modelo prevê antes; é validação qualitativa | E |
 | P19, P18 | trail e rigidez do USD | e-mail ao SAC (F); service manual da Rouser NS200 FI (Filipinas); sem isso, G, com a faixa ampliada para cobrir a dúvida do offset | F, G |
 | P01, P17, P03 | μ do pneu, amortecimento da direção, curva de torque | G: fechar com a faixa e o tornado na página | G |
 | P22 a P26, P28 | cotas e posições que não mudam conclusão | A: fechar cada uma com a parte do tornado; o que é só 3D fica como suposição L1 | A |

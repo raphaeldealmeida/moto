@@ -64,8 +64,10 @@ describe('E017 · P11.2: o vento contra a plena carga, sem a ventoinha', () => {
     for (const k of AR.CASOS_VENTO) {
       for (const [a, b] of r.faixas[k]) expect(AR.equilibrioVento(e, 0.5 * (a + b), k)).toBeLessThan(e.tLiga);
     }
-    // Base: em 6ª a 115 km/h (entre as faixas) passa de 98 °C; na potência máxima, o calor é constante.
-    expect(AR.equilibrioVento(e, 115 / 3.6, 'sexta')).toBeGreaterThan(e.tLiga);
+    // Base (P27): em 6ª o vento segura em qualquer velocidade; na potência máxima, devagar demais não segura, e o calor é constante.
+    expect(r.aPartirDe.sexta).toBe(0);
+    expect(r.aPartirDe.maxima! * 3.6).toBeGreaterThan(10);
+    expect(AR.equilibrioVento(e, 10 / 3.6, 'maxima')).toBeGreaterThan(e.tLiga);
     expect(new Set(r.curva.calor_maxima).size).toBe(1);
   });
 
