@@ -449,13 +449,107 @@
     },
     {
       "id": "embreagem.discos",
-      "nome": "Pacote de discos (fricção e separadores) e cubo",
+      "nome": "Discos de fricção (6)",
       "sistema": "sis.transmissao",
       "nivel": "L1",
       "fatos": [
-        "embreagem.espessura_disco"
+        "embreagem.disco_friccao",
+        "embreagem.disco_friccao_limite",
+        "embreagem.altura_pacote",
+        "embreagem.raio_disco_foto"
       ],
-      "funcao": "Com a manete solta, as molas apertam os discos e a cesta arrasta o cubo e o eixo de entrada. Puxando a manete, os discos se separam e o motor fica livre. Embreagem deslizante (slipper) na versão UG2."
+      "funcao": "As abas de fora encaixam nas fendas da cesta: giram sempre com o motor. Apertados contra os discos de aço, arrastam o cubo e o câmbio; soltos, giram em vão."
+    },
+    {
+      "id": "u17.5",
+      "nome": "Platô da embreagem",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "embreagem.curso_afastamento"
+      ],
+      "funcao": "Prato do lado do motor, com 3 colunas que atravessam o cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta."
+    },
+    {
+      "id": "u17.7",
+      "nome": "Discos de aço (5)",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "embreagem.disco_aco",
+        "embreagem.disco_aco_limite"
+      ],
+      "funcao": "Lisos, com dentes por dentro: giram com o cubo. Ficam entre os discos de fricção e recebem o arrasto deles."
+    },
+    {
+      "id": "u17.8",
+      "nome": "Placa levantadora",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Presa às colunas do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada."
+    },
+    {
+      "id": "u17.9",
+      "nome": "Cubo central da embreagem",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "embreagem.altura_cubo"
+      ],
+      "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote."
+    },
+    {
+      "id": "u17.10",
+      "nome": "Molas da embreagem (3)",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [
+        "embreagem.mola_livre",
+        "embreagem.mola_livre_limite",
+        "embreagem.compressao_mola"
+      ],
+      "funcao": "Apoiadas no cubo, empurram a placa levantadora para fora. São elas que apertam os discos: a manete só alivia."
+    },
+    {
+      "id": "u17.11",
+      "nome": "Parafusos da placa (3)",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Prendem a placa levantadora às colunas do platô: os três se movem juntos."
+    },
+    {
+      "id": "u17.16",
+      "nome": "Mola anti-trepidação e assento",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Anéis dentro do último disco de fricção, que é mais estreito. Deixam o começo do aperto suave."
+    },
+    {
+      "id": "p18.13",
+      "nome": "Porca do cubo",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Prende o cubo no eixo de entrada. Rosca esquerda: solta girando para a direita. 69 N·m com trava-rosca."
+    },
+    {
+      "id": "p18.14",
+      "nome": "Rolamento do acionador",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Deixa a haste, que não gira, empurrar a placa, que gira com o câmbio."
+    },
+    {
+      "id": "p16.6",
+      "nome": "Haste do acionador",
+      "sistema": "sis.transmissao",
+      "nivel": "L1",
+      "fatos": [],
+      "funcao": "Movida pelo cabo da manete, empurra o rolamento para dentro."
     },
     {
       "id": "cambio.eixo_entrada",
@@ -1657,11 +1751,88 @@
       "descricao": "Os discos de fricção encaixam nas ranhuras da cesta."
     },
     {
-      "id": "c.discos_eixo",
+      "id": "c.emb_atrito",
       "de": "embreagem.discos",
+      "para": "u17.7",
+      "tipo": "torque",
+      "descricao": "Só com os discos apertados: o atrito nas 12 faces passa o torque."
+    },
+    {
+      "id": "c.emb_aco_cubo",
+      "de": "u17.7",
+      "para": "u17.9",
+      "tipo": "torque",
+      "descricao": "Os dentes de dentro dos discos de aço encaixam nos dentes do cubo."
+    },
+    {
+      "id": "c.emb_cubo_eixo",
+      "de": "u17.9",
       "para": "cambio.eixo_entrada",
       "tipo": "torque",
-      "descricao": "Cubo da embreagem estriado no eixo de entrada; só transmite com os discos apertados."
+      "descricao": "Cubo estriado no eixo de entrada."
+    },
+    {
+      "id": "c.emb_molas_placa",
+      "de": "u17.10",
+      "para": "u17.8",
+      "tipo": "forca",
+      "descricao": "Apoiadas no cubo, empurram a placa para fora."
+    },
+    {
+      "id": "c.emb_cubo_molas",
+      "de": "u17.9",
+      "para": "u17.10",
+      "tipo": "fixacao",
+      "descricao": "As molas se apoiam na alma do cubo."
+    },
+    {
+      "id": "c.emb_placa_paraf",
+      "de": "u17.8",
+      "para": "u17.11",
+      "tipo": "forca",
+      "descricao": "A placa puxa os parafusos."
+    },
+    {
+      "id": "c.emb_paraf_plato",
+      "de": "u17.11",
+      "para": "u17.5",
+      "tipo": "forca",
+      "descricao": "Os parafusos puxam as colunas do platô."
+    },
+    {
+      "id": "c.emb_plato_discos",
+      "de": "u17.5",
+      "para": "embreagem.discos",
+      "tipo": "forca",
+      "descricao": "Aperta o pacote contra a aba do cubo."
+    },
+    {
+      "id": "c.emb_judder",
+      "de": "u17.16",
+      "para": "u17.9",
+      "tipo": "fixacao",
+      "descricao": "Assento apoiado na aba do cubo."
+    },
+    {
+      "id": "c.emb_porca",
+      "de": "p18.13",
+      "para": "u17.9",
+      "tipo": "fixacao",
+      "descricao": "Prende o cubo no eixo; rosca esquerda, 69 N·m."
+    },
+    {
+      "id": "c.emb_haste",
+      "de": "p16.6",
+      "para": "p18.14",
+      "tipo": "forca",
+      "descricao": "Com a manete puxada, empurra o rolamento para dentro."
+    },
+    {
+      "id": "c.emb_rolamento",
+      "de": "p18.14",
+      "para": "u17.8",
+      "tipo": "forca",
+      "descricao": "Empurra a placa contra as molas; separa quem gira de quem não gira."
     },
     {
       "id": "c.cambio",
@@ -3570,6 +3741,80 @@
         "Filtro novo: tirar a tampa de pó só na hora; apoiar o lado do filtro numa chapa e pressionar até folga zero, sem forçar os terminais.",
         "Conferir a vazão (110 ml em 10 s, nota de treinamento da FI 2023; 180 ml no manual de 2014) e a pressão (2,5–2,9 bar).",
         "Não deixar a bomba funcionar a seco."
+      ]
+    },
+    {
+      "id": "proc.embreagem",
+      "nome": "Desmontar o pacote da embreagem",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Clutch 6-8 a 6-11 (versão carburada, 4 molas; na UG2 são 3)",
+      "passos": [
+        {
+          "id": "em1",
+          "texto": "Tirar a tampa da embreagem; a haste e o rolamento do acionador saem.",
+          "pecas": [
+            "p16.6",
+            "p18.14"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": -0.14
+          }
+        },
+        {
+          "id": "em2",
+          "texto": "Segurar a primária com a ferramenta e tirar a porca do cubo (rosca esquerda).",
+          "pecas": [
+            "p18.13"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": -0.12
+          }
+        },
+        {
+          "id": "em3",
+          "texto": "Tirar os parafusos da placa, a placa levantadora e as molas.",
+          "pecas": [
+            "u17.11",
+            "u17.8",
+            "u17.10"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": -0.09
+          }
+        },
+        {
+          "id": "em4",
+          "texto": "Tirar o cubo e, dele, o assento e a mola anti-trepidação.",
+          "pecas": [
+            "u17.9",
+            "u17.16"
+          ],
+          "movimento": {
+            "direcao": "lateral",
+            "distancia": -0.05
+          }
+        }
+      ],
+      "precedencia": [
+        [
+          "em1",
+          "em2"
+        ],
+        [
+          "em2",
+          "em3"
+        ],
+        [
+          "em3",
+          "em4"
+        ]
+      ],
+      "montagem": [
+        "Discos novos: óleo do motor nas faces antes de montar.",
+        "Alternar fricção e aço; as abas do disco de fora entram nas fendas da cesta.",
+        "Parafusos da placa: 11 N·m. Porca do cubo: 69 N·m com trava-rosca, rosca esquerda."
       ]
     }
   ]

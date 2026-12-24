@@ -72,6 +72,7 @@ export function malha(f: Forma, mat: THREE.Material): THREE.Mesh {
     case 'prisma': {
       // Forma extrudada em (X, Y, Z local) = (x ISO, z ISO, y ISO − y0); depois cada vértice vai para o Three.js por v3 (reflexão: troca o sentido das faces).
       const s = new THREE.Shape(f.contorno.map(([x, z]) => new THREE.Vector2(x, z)));
+      for (const fu of f.furos ?? []) s.holes.push(new THREE.Path(fu.map(([x, z]) => new THREE.Vector2(x, z))));
       geo = new THREE.ExtrudeGeometry(s, { depth: f.y1 - f.y0, bevelEnabled: false });
       const pos = geo.attributes.position as THREE.BufferAttribute;
       for (let i = 0; i < pos.count; i++) {

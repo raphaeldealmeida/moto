@@ -2,6 +2,7 @@
 // Referencial ISO 8855: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
 // Tudo é desenhado na posição de θ = 0 (pistão no PMS); a página gira cada eixo em volta do seu centro.
 import { valor, type Subst } from '../parametros';
+import { geometriaEmbreagem } from './embreagem';
 import { comY, esc, soma, sub, norma, unit, type Forma, type Geometria, type V3 } from './freio-d';
 
 const Y: V3 = [0, 1, 0];
@@ -154,7 +155,7 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
   g.push({
     id: 'cambio.eixo_entrada', cor: '#7b8fa6', explosao: [0.05, 0, 0.12], rotulo: soma(comY(I, -lc * 0.09), [0, 0, 0.05]),
     formas: [
-      eixoY(I, -lc * 0.14, lc * 0.06, 0.009),
+      eixoY(I, r.yPrimaria - lc * 0.046, lc * 0.06, 0.009),   // termina logo depois da porca do cubo
       ...r.yPares.map((y, i) => ({ tipo: 'engrenagem', centro: comY(I, y), eixo: Y, raio: parRaio(i).entrada, dentes: r.zEntrada[i], largura: 0.012, furo: 0.01 }) as Forma),
     ],
   });
@@ -168,19 +169,8 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
 
   // Primária e embreagem, do lado oposto à corrente.
   const zpm = valor('trans.z_primaria_motora', s), zpv = valor('trans.z_primaria_movida', s);
-  const rpm = (r.distPrimaria * zpm) / (zpm + zpv), rpv = (r.distPrimaria * zpv) / (zpm + zpv);
-  g.push({
-    id: 'embreagem.cesta', cor: '#b8641d', explosao: [0, -lc * 0.16, 0], rotulo: soma(comY(I, r.yPrimaria - lc * 0.04), [0, 0, rpv + 0.02]),
-    formas: [
-      { tipo: 'engrenagem', centro: comY(I, r.yPrimaria), eixo: Y, raio: rpv, dentes: zpv, largura: 0.012, furo: 0.012 },
-      { tipo: 'anel', centro: comY(I, r.yPrimaria - lc * 0.03), eixo: Y, raioExt: rpv - 0.004, raioInt: rpv - 0.009, espessura: 0.045, furos: 0 },
-    ],
-  });
-  const ed = valor('embreagem.espessura_disco', s);
-  g.push({
-    id: 'embreagem.discos', cor: '#6d4c2f', explosao: [0, -lc * 0.26, 0], rotulo: soma(comY(I, r.yPrimaria - lc * 0.05), [0.02, 0, -0.03]),
-    formas: Array.from({ length: 6 }, (_, k) => ({ tipo: 'anel', centro: comY(I, r.yPrimaria - lc * (0.014 + k * (ed + 0.0035))), eixo: Y, raioExt: rpv - 0.011, raioInt: 0.02, espessura: ed, furos: 0 }) as Forma),
-  });
+  const rpm = (r.distPrimaria * zpm) / (zpm + zpv);
+  g.push(...geometriaEmbreagem(r, s));
   g.push({
     id: 'trans.primaria_motora', cor: '#c9a227', explosao: [0, -lc * 0.09, 0], rotulo: soma(comY(K, r.yPrimaria), [0.03, 0, -0.04]),
     formas: [{ tipo: 'engrenagem', centro: comY(K, r.yPrimaria), eixo: Y, raio: rpm, dentes: zpm, largura: 0.012, furo: 0.006 }],

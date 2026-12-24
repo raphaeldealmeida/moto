@@ -3225,6 +3225,80 @@
       "variante": "NS200"
     },
     {
+      "id": "embreagem.altura_pacote",
+      "nome": "Altura do pacote de discos da embreagem (novo)",
+      "valor": 0.0259,
+      "unidade": "m",
+      "faixa": [
+        0.0254,
+        0.0264
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "tabela de limites de serviço, item 29: altura do pacote 25,4 – 26,4 mm"
+      },
+      "variante": "Pulsar NS200 FI ABS USD",
+      "nota": "6 discos de 3,0 mm + 5 de 1,6 mm = 26,0 mm; com 5 de fricção daria 23,0 mm, fora da faixa: confirma a contagem de 6."
+    },
+    {
+      "id": "embreagem.altura_cubo",
+      "nome": "Altura do cubo da embreagem (parte com dentes)",
+      "valor": 0.0289,
+      "unidade": "m",
+      "faixa": [
+        0.0288,
+        0.029
+      ],
+      "status": "oficial",
+      "confianca": "alta",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "cap. 6, Specifications, Clutch Hub Height: 28,8 a 29,0 mm (limite 28,7)"
+      },
+      "variante": "carburada"
+    },
+    {
+      "id": "embreagem.raio_disco_foto",
+      "nome": "Raio externo da faixa de atrito, tirado das fotos",
+      "valor": 0.055,
+      "unidade": "m",
+      "faixa": [
+        0.051,
+        0.059
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "fotos GF06B656 (p. 6-13, escala: altura do cubo, 28,9 mm; dá 53 a 56 mm) e GF06B644 (p. 6-13, escala: engrenagem de 72 dentes, que depende da distância primária suposta; dá 55 mm)"
+      },
+      "variante": "carburada",
+      "nota": "Fica abaixo da suposição da E013 (embreagem.raio_externo, 62 mm, faixa 58 a 68). Usado só no desenho; a E013 não mudou (P37)."
+    },
+    {
+      "id": "embreagem.curso_afastamento",
+      "nome": "Quanto o platô se afasta com a manete toda puxada",
+      "valor": 0.0015,
+      "unidade": "m",
+      "faixa": [
+        0.001,
+        0.002
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Não cotado nos manuais; ~0,12 mm por face em 12 faces, ordem de grandeza de embreagem multidisco úmida"
+      },
+      "variante": "NS200"
+    },
+    {
       "id": "motor.taxa_compressao",
       "nome": "Taxa de compressão",
       "valor": 11.0,

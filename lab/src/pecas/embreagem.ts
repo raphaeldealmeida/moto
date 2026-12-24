@@ -1,0 +1,204 @@
+// Embreagem da NS200 UG2 (a da moto do dono) em 3D, com cada peça separada e movida pela manete (P36).
+// Arranjo tirado das fotos do manual de serviço (cap. 6, p. 6-9 a 6-13, versão carburada) e da prancha 17 do catálogo UG2:
+//   o platô fica do lado do MOTOR e tem 3 colunas que atravessam o cubo; as molas se apoiam no cubo e empurram a placa
+//   levantadora para FORA; a placa puxa o platô pelas colunas e esmaga os discos contra a aba do cubo.
+//   A manete empurra a placa para dentro: o platô se afasta e os discos soltam.
+// Coordenada s: distância ao plano da engrenagem primária, para fora do motor (y = yPrimaria − lc·s). Metros.
+import { valor, type Subst } from '../parametros';
+import { comY, type Forma, type Geometria, type V3 } from './freio-d';
+import type { RefTrem } from './trem-forca';
+
+const Y: V3 = [0, 1, 0];
+type P2 = [number, number];
+
+/** De onde vem cada medida, para a página. "suposta" = sem fonte: só posiciona ou dá forma, não entra em conta. */
+export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'foto' | 'suposta'; fonte: string }[] = [
+  { o: 'Dentes da primária', valor: '22 e 72', origem: 'manual', fonte: 'manual de serviço' },
+  { o: 'Discos', valor: '6 de atrito (3,0 mm) e 5 de aço (1,6 mm)', origem: 'manual', fonte: 'Training Notes (espessuras) e prancha 17 da UG2 (5 de aço); 6 de atrito é o que fecha a altura publicada do pacote, 25,4 a 26,4 mm' },
+  { o: 'Molas e parafusos', valor: '3 de cada', origem: 'manual', fonte: 'prancha 17 da UG2, itens 10 e 11 (a versão anterior tem 4)' },
+  { o: 'Raio dos discos', valor: '55 mm (51 a 59)', origem: 'foto', fonte: 'fotos do manual, p. 6-13, com a altura do cubo (28,9 mm) como escala' },
+  { o: 'Dentes do cubo, abas dos discos, janelas e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
+  { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
+  { o: 'Mola: quanto fica comprimida', valor: '8 mm', origem: 'suposta', fonte: 'fato da E013, sem fonte' },
+  { o: 'Quanto o platô se afasta', valor: '1,5 mm (1 a 2)', origem: 'suposta', fonte: 'ordem de grandeza; o desenho amplia' },
+  { o: 'Em que ponto da manete começa a soltar', valor: '10 % e 55 % do curso', origem: 'suposta', fonte: 'só a folga de 2 a 3 mm na manete é do manual' },
+  { o: 'Posição ao longo do eixo, espessura do platô, do cubo e da cesta', valor: '—', origem: 'suposta', fonte: 'arranjo do desenho' },
+];
+
+// ---------- A manete ----------
+/** Fração do curso da manete em que as molas começam a ser vencidas e em que os discos ficam livres (supostas). */
+export const MANETE_FOLGA = 0.1, MANETE_LIVRE = 0.55;
+/** Quanto do aperto das molas ainda chega aos discos (1 = manete solta, 0 = discos livres). */
+export const aperto = (manete: number) => Math.min(1, Math.max(0, 1 - (manete - MANETE_FOLGA) / (MANETE_LIVRE - MANETE_FOLGA)));
+/** Afastamento real do platô (m): só começa depois que os discos ficam livres. */
+export const afastamento = (manete: number, curso: number) => Math.max(0, (manete - MANETE_LIVRE) / (1 - MANETE_LIVRE)) * curso;
+/** Quantas vezes o desenho amplia o afastamento, para dar para ver a folga entre os discos. */
+export const AMPLIA = 6;
+
+/** Um passo da rotação do cubo (rad/s): patinando, acelera com o torque que os discos passam; aberta, o freio o segura. */
+export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pedido: number; inercia: number; aberta: boolean; freio: number; neutro: boolean }, dt: number): number {
+  if (e.aberta) return Math.max(0, w - e.freio * dt);                        // moto parada no freio
+  if (e.neutro) return Math.min(wCesta, w + (wCesta / 0.2) * dt);           // sem a moto para empurrar, acompanha logo
+  const passa = Math.min(e.capacidade, e.pedido);                          // o motor não dá mais do que o torque dele
+  const novo = w + (passa / e.inercia) * dt;
+  return novo >= wCesta ? wCesta : novo;
+}
+
+// ---------- Medidas do desenho (m) ----------
+const R_COL = 0.028, N_COL = 3;
+export const M = {
+  ferodo: [0.0480, 0.0550], alma: [0.0476, 0.0553], aba: 0.0604, estreito: 0.0508,
+  aco: [0.0474, 0.0553], acoDente: 0.0453, cuboDente: 0.0470, cuboVale: 0.0450, cuboFuro: 0.0425,
+  cestaInt: 0.0572, cestaExt: 0.0606,
+  sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, espAba: 0.004, sDedo: 0.051,
+} as const;
+export const N_DENTES_CUBO = 36, N_ABAS = 8;
+
+const pol = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
+const circ = (r: number, n = 96, cx = 0, cz = 0): P2[] => Array.from({ length: n }, (_, i) => { const p = pol(r, (i * 2 * Math.PI) / n); return [p[0] + cx, p[1] + cz]; });
+/** Contorno com n dentes: raio `alto` numa fração `frac` do passo (centrada em i·passo + fase) e `baixo` no resto. */
+function dentado(baixo: number, alto: number, n: number, frac: number, fase = 0, seg = 3): P2[] {
+  const passo = (2 * Math.PI) / n, pts: P2[] = [];
+  for (let i = 0; i < n; i++) {
+    const c = i * passo + fase, h = (frac * passo) / 2;
+    for (let k = 0; k <= seg; k++) pts.push(pol(alto, c - h + (2 * h * k) / seg));
+    for (let k = 0; k <= seg; k++) pts.push(pol(baixo, c + h + ((passo - 2 * h) * k) / seg));
+  }
+  return pts;
+}
+/** Setor de coroa circular (janela do cubo, dedo da cesta). */
+function setor(r0: number, r1: number, a0: number, a1: number, n = 14): P2[] {
+  const f = (r: number, de: number, ate: number) => Array.from({ length: n + 1 }, (_, k) => pol(r, de + ((ate - de) * k) / n));
+  return [...f(r1, a0, a1), ...f(r0, a1, a0)];
+}
+const angCol = (k: number) => Math.PI / 2 + (k * 2 * Math.PI) / N_COL;
+
+export interface RefEmbreagem { pilha: number; ef: number; ea: number; nF: number; sPack0: number; sPack1: number; sPlaca: number; molaMontada: number }
+/** Faces do pacote ao longo do eixo, com a embreagem fechada. */
+export function refEmbreagem(s: Subst = {}): RefEmbreagem {
+  const ef = valor('embreagem.disco_friccao', s), ea = valor('embreagem.disco_aco', s), nF = Math.round(valor('embreagem.discos_friccao', s));
+  const pilha = nF * ef + (nF - 1) * ea;
+  const molaMontada = valor('embreagem.mola_livre', s) - valor('embreagem.compressao_mola', s);
+  return { pilha, ef, ea, nF, sPack0: M.sPlato[1], sPack1: M.sPlato[1] + pilha, sPlaca: M.sAlmaFim + molaMontada, molaMontada };
+}
+
+/** Deslocamento (para fora, em m) da forma k de cada peça. `afast` = afastamento desenhado do platô; `ex` = explosão de 0 a 1. */
+export function deslocar(id: string, k: number, afast: number, ex: number, nF: number): number {
+  const n = 2 * nF;                                            // faces em contato: o afastamento se reparte por igual entre elas
+  switch (id) {
+    case 'u17.5': return -afast + ex * 0.045;
+    case 'embreagem.discos': { const i = Math.floor(k / FORMAS_POR_DISCO); return (-afast * (2 * (nF - 1 - i) + 1)) / n + ex * (0.077 + 0.02 * i); }
+    case 'u17.7': return (-afast * 2 * (nF - 1 - k)) / n + ex * (0.087 + 0.02 * k);
+    case 'u17.16': return ex * 0.189;
+    case 'u17.9': return ex * 0.223;
+    case 'u17.10': return ex * 0.263;
+    case 'u17.8': return -afast + ex * 0.289;
+    case 'u17.11': return -afast + ex * 0.324;
+    case 'p18.13': return ex * 0.371;
+    case 'p18.14': return -afast + ex * 0.361;
+    case 'p16.6': return -afast + ex * 0.381;
+    default: return 0;
+  }
+}
+export const FORMAS_POR_DISCO = 3;
+/** Quem gira com o motor, quem gira com o câmbio e quem não gira (o acionador). */
+export const LADO: Record<string, 'motor' | 'cambio' | 'acionador'> = {
+  'embreagem.cesta': 'motor', 'embreagem.discos': 'motor', 'trans.primaria_motora': 'motor',
+  'u17.5': 'cambio', 'u17.7': 'cambio', 'u17.8': 'cambio', 'u17.9': 'cambio', 'u17.10': 'cambio', 'u17.11': 'cambio', 'u17.16': 'cambio', 'p18.13': 'cambio', 'cambio.eixo_entrada': 'cambio',
+  'p18.14': 'acionador', 'p16.6': 'acionador',
+};
+export const PECAS_EMBREAGEM = ['embreagem.cesta', 'u17.5', 'embreagem.discos', 'u17.7', 'u17.16', 'u17.9', 'u17.10', 'u17.8', 'u17.11', 'p18.13', 'p18.14', 'p16.6'];
+
+export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
+  const lc = r.ladoCorrente, I = r.eixoEntrada, e = refEmbreagem(s);
+  const y = (d: number) => r.yPrimaria - lc * d;
+  const zpm = valor('trans.z_primaria_motora', s), zpv = valor('trans.z_primaria_movida', s);
+  const rpv = (r.distPrimaria * zpv) / (zpm + zpv);
+  const centro = comY(I, r.yPrimaria);
+  const placa = (s0: number, s1: number, contorno: P2[], furos: P2[][] = []): Forma => {
+    // 0,01 mm a menos de cada lado: faces de peças encostadas não ficam no mesmo plano, e o corte sai limpo.
+    const a = -lc * (s0 + 1e-5), b = -lc * (s1 - 1e-5);
+    return { tipo: 'prisma', centro, eixo: Y, contorno, furos, y0: Math.min(a, b), y1: Math.max(a, b) };
+  };
+  const disco = (s0: number, s1: number, rExt: number, rInt = 0, cx = 0, cz = 0): Forma => placa(s0, s1, circ(rExt, rExt > 0.03 ? 144 : 36, cx, cz), rInt ? [circ(rInt, rInt > 0.03 ? 144 : 36, cx, cz)] : []);
+  const cols = [0, 1, 2].map((k) => pol(R_COL, angCol(k)));
+  const hex = (raio: number, cx = 0, cz = 0) => circ(raio, 6, cx, cz);
+  const g: Geometria[] = [];
+  const rot = (d: number, alt: number): V3 => [I[0], y(d), I[2] + alt];
+  const mais = (id: string, cor: string, d: number, alt: number, formas: Forma[], cores?: string[]) =>
+    g.push({ id, cor, cores, explosao: [0, -lc * deslocar(id, id === 'embreagem.discos' ? 6 : 2, 0, 1, e.nF), 0], rotulo: rot(d, alt), formas });
+
+  // Lado do motor (tons quentes): cesta com a engrenagem de 72 dentes e 8 dedos; discos de fricção com 8 abas.
+  const pAba = (2 * Math.PI) / N_ABAS, meiaFenda = 0.15;
+  mais('embreagem.cesta', '#c9822f', 0, rpv + 0.012, [
+    { tipo: 'engrenagem', centro, eixo: Y, raio: rpv, dentes: zpv, largura: 0.012, furo: 0.02 },
+    placa(M.sFundo[0], M.sFundo[1], circ(M.cestaExt, 144), [circ(0.02, 48), ...Array.from({ length: 8 }, (_, k) => circ(0.004, 20, ...pol(0.042, (k + 0.5) * pAba)))]),
+    disco(M.sFundo[1], 0.0125, M.cestaExt, M.cestaInt),
+    ...Array.from({ length: N_ABAS }, (_, k) => placa(0.0125, M.sDedo, setor(M.cestaInt, M.cestaExt, k * pAba + meiaFenda, (k + 1) * pAba - meiaFenda))),
+    // Fundo como na foto da prancha 17: 8 rebites e o ressalto do meio, do lado do motor.
+    ...Array.from({ length: 8 }, (_, k) => disco(-0.0085, -0.006, 0.0042, 0, ...pol(0.042, (k + 0.5) * pAba))),
+    disco(-0.009, -0.006, 0.027, 0.02),
+    disco(-0.0095, 0.0085, 0.02 - 2e-5, 0.0145),                     // bucha
+  ], ['#c9822f', '#c9822f', '#c9822f', ...Array<string>(N_ABAS).fill('#d08b3a'), ...Array<string>(8).fill('#7d5226'), '#b0702a', '#d9bd7a']);
+  const discos: Forma[] = [], coresD: string[] = [];
+  for (let i = 0; i < e.nF; i++) {
+    const a = e.sPack0 + i * (e.ef + e.ea), t = e.ef;
+    const ultimo = i === e.nF - 1, ri = ultimo ? M.estreito : M.ferodo[0];  // o de fora é mais estreito: a mola anti-trepidação cabe dentro dele
+    discos.push(
+      placa(a + 0.27 * t, a + 0.73 * t, dentado(M.alma[1], M.aba, N_ABAS, 0.28, 0, 8), [circ(ultimo ? M.estreito : M.alma[0], 144)]),
+      placa(a, a + 0.27 * t, dentado(M.ferodo[1] - 0.0052, M.ferodo[1], 32, 0.8), [circ(ri, 144)]),
+      placa(a + 0.73 * t, a + t, dentado(M.ferodo[1] - 0.0052, M.ferodo[1], 32, 0.8), [circ(ri, 144)]),
+    );
+    coresD.push('#8f6236', '#d9a04c', '#d9a04c');
+  }
+  mais('embreagem.discos', '#a35d28', e.sPack0 + e.pilha / 2, M.aba + 0.006, discos, coresD);
+
+  // Lado do câmbio (tons frios).
+  mais('u17.5', '#2f6db0', M.sPlato[0], -M.aco[1] - 0.004, [
+    // Fundido: chapa com 3 janelas e, do lado do motor, borda e centro salientes (foto da prancha 17, item 5).
+    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.aco[1], 144), [circ(0.02, 48), ...cols.map((_, k) => setor(0.0235, 0.039, angCol(k) + Math.PI / 3 - 0.5, angCol(k) + Math.PI / 3 + 0.5))]),
+    disco(M.sPlato[0], M.sPlato[0] + 0.0022, M.aco[1], 0.0455), disco(M.sPlato[0], M.sPlato[0] + 0.0022, 0.0232, 0.02),
+    ...cols.map(([cx, cz]) => disco(M.sPlato[0], M.sPlato[0] + 0.0022, 0.0078, 0, cx, cz)),
+    ...cols.map(([cx, cz]) => disco(M.sPlato[1], e.sPlaca, 0.006, 0.003, cx, cz)),
+  ]);
+  const passoD = (2 * Math.PI) / N_DENTES_CUBO;
+  mais('u17.7', '#9cc8f2', e.sPack0 + e.pilha / 2, -M.aco[1] - 0.012, Array.from({ length: e.nF - 1 }, (_, i) => {
+    const a = e.sPack0 + e.ef + i * (e.ef + e.ea);
+    return placa(a, a + e.ea, circ(M.aco[1], 144), [dentado(M.aco[0], M.acoDente, N_DENTES_CUBO, 0.42, passoD / 2)]);
+  }));
+  mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, 0.0503, 0.0476), disco(e.sPack1 - 0.001, e.sPack1, 0.0503, 0.0476)]);
+  const janelas = cols.map((_, k) => setor(0.0185, 0.0395, angCol(k) + Math.PI / 3 - 0.5, angCol(k) + Math.PI / 3 + 0.5));
+  mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.aco[1] + 0.006, [
+    placa(M.sAlma, e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.5), [circ(M.cuboFuro, 144)]),
+    placa(M.sAlma, M.sAlmaFim, circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...cols.map(([cx, cz]) => circ(0.0066, 28, cx, cz)), ...janelas]),
+    placa(M.sAlma, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // furo estriado
+    disco(e.sPack1, e.sPack1 + M.espAba, M.aco[1], M.cuboFuro),
+  ]);
+  const fio = 0.0017, rm = 0.0084, voltas = 8;
+  mais('u17.10', '#7fe0ea', (M.sAlmaFim + e.sPlaca) / 2 + 0.012, R_COL + 0.016, cols.map(([cx, cz]) => {
+    const n = voltas * 18, L0 = M.sAlmaFim + fio, L1 = e.sPlaca - fio;
+    const pontos: V3[] = Array.from({ length: n + 1 }, (_, i) => {
+      const v = (i / n) * voltas, a = v * 2 * Math.PI, p = 2 * fio, q = (L1 - L0 - 2 * p) / (voltas - 2);
+      const d = v < 1 ? v * p : v > voltas - 1 ? L1 - L0 - (voltas - v) * p : p + (v - 1) * q;     // pontas assentadas
+      return [I[0] + cx + rm * Math.cos(a), y(L0 + d), I[2] + cz + rm * Math.sin(a)];
+    });
+    return { tipo: 'tubo', pontos, raio: fio } as Forma;
+  }));
+  mais('u17.8', '#3d74bd', e.sPlaca + 0.002, -0.046, [
+    placa(e.sPlaca, e.sPlaca + 0.0024, circ(0.04, 96), [circ(0.0178, 60), ...cols.map(([cx, cz]) => circ(0.0031, 20, cx, cz))]),
+    disco(e.sPlaca, e.sPlaca + 0.0012, 0.0178, 0.0135),
+    disco(e.sPlaca + 0.0024, e.sPlaca + 0.0036, 0.0388, 0.0352), disco(e.sPlaca + 0.0024, e.sPlaca + 0.0036, 0.0222, 0.0195),   // relevos da foto
+  ]);
+  mais('u17.11', '#dfe9f5', e.sPlaca + 0.006, R_COL + 0.004, cols.flatMap(([cx, cz]) => [
+    placa(e.sPlaca + 0.0024, e.sPlaca + 0.0064, hex(0.0052, cx, cz)), disco(e.sPlaca - 0.016, e.sPlaca + 0.0024, 0.0029, 0, cx, cz)]));
+  mais('p18.13', '#93a7bd', 0.04, -0.02, [placa(0.0365, 0.043, hex(0.014), [circ(0.0092, 36)])]);
+
+  // Acionador (cinza): não gira com o câmbio; só empurra.
+  const b0 = e.sPlaca + 0.0012;
+  mais('p18.14', '#b4b8be', b0 + 0.007, -0.022, [
+    disco(b0, b0 + 0.007, 0.0175, 0.014), disco(b0, b0 + 0.007, 0.01, 0.003),
+    ...Array.from({ length: 9 }, (_, k) => disco(b0 + 0.0016, b0 + 0.0054, 0.0019, 0, ...pol(0.012, (k * 2 * Math.PI) / 9))),
+  ]);
+  mais('p16.6', '#8b9098', b0 + 0.014, 0.01, [disco(b0 + 0.007, b0 + 0.018, 0.0045)]);
+  return g;
+}

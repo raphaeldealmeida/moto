@@ -12,12 +12,13 @@ export type Forma =
   | { tipo: 'engrenagem'; centro: V3; eixo: V3; raio: number; dentes: number; largura: number; furo?: number } // raio primitivo
   | { tipo: 'toro'; centro: V3; eixo: V3; raio: number; secao: number }
   /** Contorno (x, z do referencial ISO, em m, relativo a `centro`) extrudado ao longo de y de `y0` a `y1` (relativos a centro.y). `eixo` é só o de giro da peça (y). */
-  | { tipo: 'prisma'; centro: V3; eixo: V3; contorno: [number, number][]; y0: number; y1: number };
+  | { tipo: 'prisma'; centro: V3; eixo: V3; contorno: [number, number][]; furos?: [number, number][][]; y0: number; y1: number };
 
 export interface Geometria {
   id: string;            // id da peça no grafo
   formas: Forma[];
   cor: string;
+  cores?: string[];      // cor de cada forma, quando a peça tem mais de um material
   explosao: V3;          // deslocamento na vista explodida completa (m)
   rotulo: V3;            // onde ancorar o nome
   contexto?: boolean;    // peça de contexto: sempre translúcida

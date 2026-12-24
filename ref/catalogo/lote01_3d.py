@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
-A = ["p18.7", "p18.9", "p18.5", "p18.10", "p18.14", "p36.7", "p36.6"]
+A = ["p36.7", "p36.6"]   # as da embreagem (prancha 18) passaram para lab/src/pecas/embreagem.ts na P36
 # Peças principais sem 3D próprio, e por quê.
 SEM = {
     "p08.5": "dentro do eixo primário L1", "p08.8": "dentro do eixo primário L1", "p08.9": "dentro do eixo primário L1",
@@ -14,7 +14,6 @@ SEM = {
     "p08.25": "dentro do eixo secundário L1",
     "p16.1": "peça fundida de forma livre: fica para modelagem à mão no Blender (dono)",
     "p16.5": "pequena e escondida pela tampa; fica para quando a tampa tiver 3D",
-    "p16.6": "haste fina dentro do eixo primário; fica para quando a tampa tiver 3D",
     "p36.3": "rolamento dentro do cubo da roda (L1 sem cubo detalhado)", "p36.4": "rolamento dentro do cubo da roda (L1 sem cubo detalhado)",
     "p18.8": "representado junto com o cubo G2 (p18.9): a prancha não deixa separar as duas formas",
     "p36.16": "é do freio traseiro: fica para o lote do freio traseiro",

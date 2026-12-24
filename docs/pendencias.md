@@ -54,6 +54,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | feito (24/12/2026) |
 | P35.4 | Tema claro/escuro no site todo e desenhos animados no início | página | feito (24/12/2026) |
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | feito (24/12/2026) |
+| P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | parcial (24/12/2026): funcionamento, folgas e celular passam; a forma ficou em 3,44 (mínimo 3,5) |
+| P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | aberta |
 
 ---
 
@@ -392,3 +394,33 @@ Pares candidatos, tirados só dos títulos (ler o conteúdo antes de ligar): aul
 - O `glossario.html` da raiz tem links relativos para arquivos que só existem em `aulas/`: trocar por redirecionamento para `aulas/glossario.html`.
 - Ao mover o simulador, ajustar `tests/verificar.mjs`, `tests/pacote-juiz.mjs` e o `README.md`.
 - `dados/grafo.json` já liga sistemas, experimentos e páginas 3D: serve de base para os pares da P35.3.
+
+---
+
+## P36: embreagem em 3D movida pela manete (teste do padrão "mecanismo vivo")
+
+Pedido do dono (24/12/2026): testar num sistema e, se ficar bom, repetir nos outros em paralelo. Regra escrita antes de modelar em `docs/margens.md` (P36).
+
+**Feito (24/12/2026).** Em Peças > Trem de força (`#F5-TREM/embreagem`): 12 peças da embreagem da UG2 (`lab/src/pecas/embreagem.ts`), manete de 0 a 100 %, corte de um quarto com seção hachurada, vista explodida, setas de força e passeio de 6 passos. O que serve para outros sistemas está em `lab/src/ui/mecanismo.ts`. O arranjo antigo estava invertido: o platô fica do lado do motor e as molas empurram a placa para fora. São 3 molas na UG2 (4 na carburada).
+
+| Critério da regra | Resultado |
+|---|---|
+| Pilha de discos na altura publicada (25,4 a 26,4 mm) | sim: 26,0 mm (confere a contagem; não valida a física) |
+| Juízes explicam só pelo desenho o que gira, o que para e quem aperta | sim, 4 de 4 nas rodadas 2 e 3 (na rodada 1, um errou o sentido da haste) |
+| Nenhuma peça atravessa outra (manete solta, no meio, puxada, e explodida) | sim, `lab/test/embreagem3d.test.ts` |
+| Forma com média de 3,5 ou mais | **não**: 3,12 na rodada 1, 3,47 na 2, 3,44 na 3 (dois juízes novos em cada) |
+| Medidas supostas marcadas na tela | sim, tabela na página |
+| Celular (390 px) e computador sem erro no console | sim |
+
+Nas rodadas 2 e 3 os juízes também viram as fichas de cada peça isolada e foram avisados de que a cor é um código; na 1, não. Depois da rodada 3 só mudaram frases, a tabela no celular e uma caixa de opção, sem novo julgamento.
+
+**Fazer:** refazer o platô (2,5 a 3,0) e o cubo (2,5 a 3,5) pelo método da F8 (Blender por script), que são as peças que derrubam a média; conferir também os dedos da cesta. Julgar com dois juízes novos.
+**Pronto:** média de 3,5 ou mais. Os outros sistemas só começam depois disso, ou se o dono mudar a regra.
+**Não desenhado:** tampa e alavanca (só a embreagem é cortada), rampas da embreagem deslizante (nenhuma foto mostra com clareza), óleo e calor.
+**A conferir:** a foto da prancha 17 mostra 5 discos de fricção soltos; os 6 vêm do catálogo da carburada e da altura do pacote.
+
+## P37: raio dos discos da embreagem (E013)
+
+As fotos do manual (p. 6-13), com a altura do cubo como escala, dão raio externo de cerca de 55 mm (`embreagem.raio_disco_foto`). A E013 supõe 62 mm, faixa 58 a 68 (`embreagem.raio_externo`), fora do que a foto mostra. Raio menor significa menos torque suportado.
+**Fazer:** achar uma cota publicada do disco (anúncio com medida) ou medir a foto com uma segunda escala; atualizar o fato, rodar a E013 e a sensibilidade de novo.
+**Pronto:** raio com fonte, e a conclusão da E013 revista. **Não fazer:** trocar o valor só pela foto sem registrar a mudança em `docs/margens.md`.

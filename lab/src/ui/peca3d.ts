@@ -24,7 +24,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   cena.add(new THREE.HemisphereLight(0xffffff, 0x5a6478, 2.6));
   const sol = new THREE.DirectionalLight(0xffffff, 2.4); sol.position.set(-2, 3, 2); cena.add(sol);
   const simples = new THREE.Group();
-  for (const f of g.formas) simples.add(malha(f, new THREE.MeshStandardMaterial({ color: g.cor, metalness: 0.25, roughness: 0.55 })));
+  for (const [k, f] of g.formas.entries()) simples.add(malha(f, new THREE.MeshStandardMaterial({ color: g.cores?.[k] ?? g.cor, metalness: 0.25, roughness: 0.55 })));
   cena.add(simples);
 
   // Cotas: linha amarela com traço nas pontas e o valor num rótulo HTML no meio.

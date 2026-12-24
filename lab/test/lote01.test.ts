@@ -14,11 +14,6 @@ describe('lote 1 (trem de força)', () => {
     const fichasA = catalogo.filter((f) => f.modelo3d.origem?.includes('lote01')).map((f) => f.id).sort();
     expect(fichasA).toEqual(g.map((x) => x.id).sort());
   });
-  it('explosão da embreagem na ordem da prancha 18 (cubo, discos de aço, platô, molas, rolamento)', () => {
-    const d = (id: string) => Math.abs(g.find((x) => x.id === id)!.explosao[1]);
-    const ordem = ['p18.9', 'p18.7', 'p18.5', 'p18.10', 'p18.14'].map(d);
-    for (let i = 1; i < ordem.length; i++) expect(ordem[i]).toBeGreaterThan(ordem[i - 1]);
-  });
   it('toda peça principal do lote tem 3D ou pendência de 3D, e loja ou pendência de loja', () => {
     const lote = catalogo.filter((f) => f.catalogo && [8, 16, 18, 36].includes(f.catalogo.prancha ?? 0) && f.principal);
     expect(lote.length).toBeGreaterThan(30);

@@ -153,7 +153,7 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
-    "origem": "lab/src/pecas (F5)",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
@@ -178,9 +178,9 @@
   },
   {
    "id": "embreagem.discos",
-   "nome": "Pacote de discos (fricção e separadores) e cubo",
+   "nome": "Discos de fricção (6)",
    "sistema": "sis.transmissao",
-   "funcao": "Com a manete solta, as molas apertam os discos e a cesta arrasta o cubo e o eixo de entrada. Puxando a manete, os discos se separam e o motor fica livre. Embreagem deslizante (slipper) na versão UG2.",
+   "funcao": "As abas de fora encaixam nas fendas da cesta: giram sempre com o motor. Apertados contra os discos de aço, arrastam o cubo e o câmbio; soltos, giram em vão.",
    "noGrafo": true,
    "codigos": [
     {
@@ -210,7 +210,7 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas (F5)",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
     "nota": "geometria paramétrica a partir dos fatos"
    },
    "fotos": [
@@ -2588,10 +2588,10 @@
   },
   {
    "id": "p16.6",
-   "nome": "Haste de acionamento (push rod)",
+   "nome": "Haste do acionador",
    "sistema": "sis.transmissao",
-   "funcao": "Empurra o rolamento do acionador e levanta o platô.",
-   "noGrafo": false,
+   "funcao": "Movida pelo cabo da manete, empurra o rolamento para dentro.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "JU551401",
@@ -2627,10 +2627,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [
     {
@@ -2667,9 +2667,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: haste fina dentro do eixo primário; fica para quando a tampa tiver 3D"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "15",
@@ -3755,10 +3753,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "A",
+    "nivel": null,
     "detalhe": null,
-    "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "origem": null,
+    "nota": "o 3D é o da versão UG2, em u17.5"
    },
    "fotos": [
     {
@@ -3776,7 +3774,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: anúncio ML MX do platô DT551402 não abriu (página genérica do Mercado Libre); buscar de novo"
+    "loja: anúncio ML MX do platô DT551402 não abriu (página genérica do Mercado Libre); buscar de novo",
+    "3D: coberta por u17.5 (a peça da UG2; esta é da versão de 4 molas e não tem forma própria)"
    ],
    "principal": true
   },
@@ -3821,10 +3820,10 @@
     "quantidade": 5
    },
    "modelo3d": {
-    "nivel": "A",
+    "nivel": null,
     "detalhe": null,
-    "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "origem": null,
+    "nota": "o 3D é o da versão UG2, em u17.7"
    },
    "fotos": [
     {
@@ -3861,7 +3860,9 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "3D: coberta por u17.7 (a peça da UG2; esta é da versão de 4 molas e não tem forma própria)"
+   ],
    "principal": true
   },
   {
@@ -3964,10 +3965,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "A",
+    "nivel": null,
     "detalhe": null,
-    "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "origem": null,
+    "nota": "o 3D é o da versão UG2, em u17.9"
    },
    "fotos": [
     {
@@ -4004,7 +4005,9 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "3D: coberta por u17.9 (a peça da UG2; esta é da versão de 4 molas e não tem forma própria)"
+   ],
    "principal": true
   },
   {
@@ -4048,10 +4051,10 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": "A",
+    "nivel": null,
     "detalhe": null,
-    "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "origem": null,
+    "nota": "o 3D é o da versão UG2, em u17.10"
    },
    "fotos": [
     {
@@ -4088,7 +4091,9 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [],
+   "pendencias": [
+    "3D: coberta por u17.10 (a peça da UG2; esta é da versão de 4 molas e não tem forma própria)"
+   ],
    "principal": true
   },
   {
@@ -4199,10 +4204,10 @@
   },
   {
    "id": "p18.13",
-   "nome": "Porca de trava do cubo da embreagem",
+   "nome": "Porca do cubo",
    "sistema": "sis.transmissao",
-   "funcao": "Prende o cubo no eixo primário.",
-   "noGrafo": false,
+   "funcao": "Prende o cubo no eixo de entrada. Rosca esquerda: solta girando para a direita. 69 N·m com trava-rosca.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "DH101648",
@@ -4229,10 +4234,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [
     {
@@ -4259,10 +4264,10 @@
   },
   {
    "id": "p18.14",
-   "nome": "Rolamento do acionador da embreagem",
+   "nome": "Rolamento do acionador",
    "sistema": "sis.transmissao",
-   "funcao": "Rolamento entre a haste de acionamento e o platô.",
-   "noGrafo": false,
+   "funcao": "Deixa a haste, que não gira, empurrar a placa, que gira com o câmbio.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "JG551423",
@@ -4289,10 +4294,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "A",
-    "detalhe": null,
-    "origem": "lab/src/pecas/lote01.ts (lote 1)",
-    "nota": "aproximado: forma artística com medidas aproximadas; cotas e fontes na ficha"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [
     {
@@ -8209,8 +8214,8 @@
    "id": "u17.5",
    "nome": "Platô da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Prato do lado do motor, com 3 colunas que atravessam o cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJP88014",
@@ -8224,9 +8229,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8277,10 +8283,10 @@
   },
   {
    "id": "u17.7",
-   "nome": "Disco de embreagem",
+   "nome": "Discos de aço (5)",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Lisos, com dentes por dentro: giram com o cubo. Ficam entre os discos de fricção e recebem o arrasto deles.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJR05012",
@@ -8294,9 +8300,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8312,10 +8319,10 @@
   },
   {
    "id": "u17.8",
-   "nome": "Placa levantadora da embreagem",
+   "nome": "Placa levantadora",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Presa às colunas do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJR05019",
@@ -8329,9 +8336,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8349,8 +8357,8 @@
    "id": "u17.9",
    "nome": "Cubo central da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJP88009",
@@ -8364,9 +8372,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8382,10 +8391,10 @@
   },
   {
    "id": "u17.10",
-   "nome": "Mola da embreagem",
+   "nome": "Molas da embreagem (3)",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Apoiadas no cubo, empurram a placa levantadora para fora. São elas que apertam os discos: a manete só alivia.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJP88015",
@@ -8399,9 +8408,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8417,10 +8427,10 @@
   },
   {
    "id": "u17.11",
-   "nome": "Parafuso 6x22",
+   "nome": "Parafusos da placa (3)",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Prendem a placa levantadora às colunas do platô: os três se movem juntos.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJP88019",
@@ -8434,9 +8444,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
@@ -8512,7 +8523,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "nome original no catálogo UG2: Seat Judder Spring"
+    "nome original no catálogo UG2: Seat Judder Spring",
+    "3D: coberta por u17.16 (o anel do lado da aba)"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -8522,10 +8534,10 @@
   },
   {
    "id": "u17.16",
-   "nome": "Mola amortecedora",
+   "nome": "Mola anti-trepidação e assento",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
-   "noGrafo": false,
+   "funcao": "Anéis dentro do último disco de fricção, que é mais estreito. Deixam o começo do aperto suave.",
+   "noGrafo": true,
    "codigos": [
     {
      "codigo": "YJR05018",
@@ -8539,9 +8551,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/embreagem.ts (P36)",
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
    },
    "fotos": [],
    "compra": [],
