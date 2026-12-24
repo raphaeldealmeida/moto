@@ -50,6 +50,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P32 | Rodada de lojas com a lista da UG2, Rota Peças primeiro | dado | parcial (21/12/2026) |
 | P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta e no Chrome do dono; 1 fato novo (resistência do injetor), nenhuma cota de geometria |
+| P35.1 | Navegação do site: início, módulos e barra comum | página | aberta |
+| P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | bloqueada por P35.1 |
+| P35.3 | Navegação do site: seguir um assunto entre os módulos | página | bloqueada por P35.1 |
 
 ---
 
@@ -306,3 +309,70 @@ Bloqueios: Autodoc e eauto devolvem 403/vazio ao robô; Mercado Livre, Crosland 
 
 
 **Rodada 3 (21/12/2026, fotos de detalhe do dono).** Das 25 fotos, olhei as de detalhe (mola e base do monoshock, reservatório, pinça traseira, caixa de fusíveis, tampa do radiador, vista de cima sem o banco do carona). **Cotas de geometria: nenhuma.** Os detalhes não têm escala conhecida na imagem (sem régua, sem peça de medida oficial ao lado; a cabeça de parafuso e a porca não servem, porque o tamanho da chave não tem fonte), e nas fotos de lado o monoshock fica escondido pelo quadro e pela balança. O cabo de 1,20 m só serve para a moto inteira de lado (a ~15 % de erro por perspectiva), então diâmetro de mola, de pistão da pinça e comprimento do amortecedor seguem sem cota. **Fatos: 6 novos**, de texto impresso na própria moto: a etiqueta da caixa de fusíveis (F1 7,5 A painel; F2 15 A bomba, relé e bobina; F3 15 A iluminação; F4 15 A chave de corte; F5 7,5 A ECU do ABS e CAN; F6 15 A ventoinha), `eletrica.fusivel_f1` a `f6`, com a foto versionada em `manuais/img/dono/caixa-fusiveis.jpg` (sem metadados, sem identificador) e a função da ficha `eletrica.chicote` atualizada. **Conferência:** a tampa do radiador da UG2 traz "1.4 bar" impresso, coerente com os 137 kPa da carburada (`arrefecimento.tampa_pressao` ganhou a nota; valor igual). Gravado em `ref/catalogo/lote26_fotos_dono.py`. **Para ter cota de detalhe:** foto com régua ou paquímetro ao lado, no plano da peça (mola do monoshock com o cabo de 1,20 m encostado, pinça com uma régua); a foto 08 (vista de cima) mostra um pé do dono e a 14 o número do motor: não versionadas.
+
+## P35: navegação do site, do ponto de vista de quem visita
+
+**Pedido do dono (24/12/2026).** Unir todas as partes do site com uma página inicial e navegação fluida. **O foco é quem usa o site, não a programação.** Em dúvida entre o que é mais fácil de programar e o que é mais claro para o visitante, vale o segundo.
+
+**O que atrapalha hoje:**
+- Quem chega em `/moto/` cai no simulador de câmeras e não descobre que existe um laboratório.
+- O catálogo e a manutenção estão escondidos dentro do laboratório, onde ninguém os procuraria.
+- O laboratório abre direto no E001, sem dizer o que há ali; o menu de Peças mostra 22 links de uma vez.
+- Quem estuda um assunto (freio, óleo) não tem caminho da aula para a peça, a manutenção ou o experimento.
+
+**Os módulos, pelo que a pessoa quer fazer:**
+
+| A pessoa quer | Módulo | O que encontra ao entrar | Endereço |
+|---|---|---|---|
+| Escolher por onde começar | Início | Um cartão por módulo, com uma frase cada | `/moto/` |
+| Entender como funciona | Aulas | A visão geral "da gasolina à roda" e as aulas, como hoje | `/moto/aulas/` |
+| Ver a moto por dentro | Peças | Moto inteira em 3D, catálogo, 7 sistemas em 3D e o modelo sobre a foto | `/moto/pecas/` |
+| Cuidar da moto | Manutenção | 13 guias em 5 grupos: motor; transmissão e freios; suspensão e rodas; elétrica; tanque, banco e apoios | `/moto/manutencao/` |
+| Testar a física | Laboratório | 19 experimentos em 4 grupos: frear; acelerar e transmitir; motor e elétrica; equilíbrio e suspensão. E a sensibilidade | `/moto/lab/` |
+| Planejar e mexer livremente | Simuladores | Um cartão por simulador; câmeras é o primeiro de muitos | `/moto/simuladores/` |
+
+**Onde entra coisa nova:** se responde a uma pergunta de física, com fontes, é laboratório. Se a pessoa mexe livremente para planejar ou experimentar, é simulador.
+
+**Regras de navegação (valem para todas as telas):**
+- A mesma barra no topo, na mesma ordem: Início, Aulas, Peças, Manutenção, Laboratório, Simuladores. O módulo atual fica marcado.
+- O visitante sempre sabe onde está e volta ao índice do módulo com um clique.
+- Nomes em linguagem comum. Códigos internos (E017, F5, SENS) podem aparecer, mas nunca sozinhos.
+- O link diz o que a pessoa vai encontrar ("Ver o radiador na moto"), não "clique aqui".
+- Link antigo salvo nos favoritos continua chegando ao conteúdo certo.
+- Tudo funciona no celular, no claro e no escuro.
+
+**Não fazer:** encher a página inicial de links para aulas ou experimentos avulsos (isso é papel do índice de cada módulo); ligar assuntos só porque o título é parecido; mexer em física ou fatos.
+
+### P35.1 Início, módulos e barra comum
+
+**Fazer:** a página inicial, a barra comum e a tela de entrada de cada módulo, com catálogo, 3D e manutenção fora do laboratório. Título provisório do início: "Dominar NS200 por dentro". A página inicial só ocupa a raiz junto com a P35.2; até lá fica em `/moto/inicio/`.
+**Pronto quando** alguém sem contexto (juiz subagente, com a página aberta) consegue, partindo do início e sem ajuda:
+1. dizer em poucos segundos o que é o site e o que há em cada módulo;
+2. achar a ficha de uma peça, um guia de manutenção e um experimento sobre frear, sem entrar em módulo errado;
+3. ir de qualquer módulo a outro com um clique, em computador e celular.
+
+E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos chegam ao lugar certo e o console fica sem erros.
+
+### P35.2 Simuladores
+
+**Fazer:** a tela de Simuladores com o cartão "Câmeras"; o simulador atual passa para `/moto/simuladores/cameras/`, com a barra comum, e o início assume `/moto/`. Não anunciar simuladores que ainda não existem.
+**Pronto quando:** quem usava o simulador em `/moto/` o encontra a partir do início sem procurar; os conjuntos de câmeras que a pessoa salvou continuam lá; ele funciona como antes em 2D, 3D, exportar e importar, também no celular; um simulador novo entra só com um cartão, sem mudar a barra.
+
+### P35.3 Seguir um assunto entre os módulos
+
+**Fazer:**
+1. Na aula, o link aparece **no ponto em que o assunto surge**. Exemplo, aula 6: ao falar do radiador, "Ver o radiador na moto"; ao falar da ventoinha, "Testar: ela dá conta em marcha lenta?"; no fim, o guia de manutenção do arrefecimento.
+2. Em peças, manutenção e laboratório, o caminho de volta: "Entenda na aula 6".
+3. No fim das páginas, uma faixa "em outros módulos": Entenda, Veja no lugar, Cuide, Teste.
+
+Pares candidatos, tirados só dos títulos (ler o conteúdo antes de ligar): aula 5 e E018 (óleo); aula 6 e E017 (arrefecimento); aula 7 e E013 (embreagem); aula 8 e E015 (corrente); aula 13 e E012 (elétrica); aula 15 e E002 (freios).
+**Pronto quando:** em cada assunto ligado, dá para passar por aula, peça, manutenção e experimento e voltar, sem usar o menu; todo link leva ao assunto prometido; onde não há par, não aparece link.
+
+### Nota técnica (P35)
+
+- Continua um só workflow de publicação: o `pages.yml` já publica tudo junto. Só muda a base do build e a cópia dos arquivos; a base se repete no `ci.yml`.
+- Peças, Manutenção e Laboratório compartilham o projeto `lab/`; hoje as rotas estão em `lab/src/main.ts` (`#CAT`, `#MOTO`, `#MAN`, `#F5...`), e esses endereços precisam redirecionar.
+- Maior risco: imagens e GLB de `lab/public/`, hoje servidos em `/moto/lab/`. `lab/public/pecas/` tem o mesmo nome do módulo novo.
+- O `glossario.html` da raiz tem links relativos para arquivos que só existem em `aulas/`: trocar por redirecionamento para `aulas/glossario.html`.
+- Ao mover o simulador, ajustar `tests/verificar.mjs`, `tests/pacote-juiz.mjs` e o `README.md`.
+- `dados/grafo.json` já liga sistemas, experimentos e páginas 3D: serve de base para os pares da P35.3.
