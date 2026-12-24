@@ -642,6 +642,7 @@
         "arrefecimento.ua_radiador_parado",
         "arrefecimento.ua_ventoinha",
         "arrefecimento.termostato_abre",
+        "arrefecimento.termostato_pleno",
         "arrefecimento.ventoinha_liga",
         "arrefecimento.ventoinha_desliga",
         "arrefecimento.alerta",

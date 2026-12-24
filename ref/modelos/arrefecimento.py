@@ -2,7 +2,7 @@
 
 C·dT/dt = q − UA(T)·(T − T_ar), com q = fração × potência do combustível. UA soma o motor ao ar (sempre), o
 radiador sem vento (só com o termostato aberto) e a ventoinha (liga a 98 °C, desliga a 92 °C: histerese).
-O termostato abre de forma linear numa janela de 4 K em volta da temperatura de abertura. Euler de 1 s.
+O termostato abre em linha reta (suposta) de tAbre, onde começa, até tPleno, toda aberta (as duas do manual, P43). Euler de 1 s.
 Mesma conta em lab/src/modelos/arrefecimento.ts.
 """
 from __future__ import annotations
@@ -18,7 +18,7 @@ def capacidade(e):
 
 
 def abertura(e, T):
-    a = (T - (e["tAbre"] - 2.0)) / 4.0
+    a = (T - e["tAbre"]) / (e["tPleno"] - e["tAbre"])
     return min(1.0, max(0.0, a))
 
 

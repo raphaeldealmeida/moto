@@ -56,7 +56,7 @@ export function montarE017(alvo: HTMLElement) {
     'O que decide mais: o calor do motor ou o radiador sem vento?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
-  selo(visual, 'Só verificação: os limiares são publicados (termostato 86–90 °C, ventoinha 98/92 °C, alerta 115 °C, 1 L de líquido); o calor e as trocas com o ar são estimados.');
+  selo(visual, 'Só verificação: os limiares são publicados (termostato começa a abrir a 86–90 °C e abre todo a 94–98 °C, ventoinha 98/92 °C, alerta 115 °C, 1 L de líquido); o calor e as trocas com o ar são estimados.');
   const p = painel(lado, [
     doFato('ar.temperatura_quente', 'Temperatura do ar', 1, (v) => `${num(C(v), 0)} °C`),
     doFato('motor.potencia_combustivel_lenta', 'Potência do combustível em marcha lenta', 100, (v) => `${num(v / 1000, 1)} kW`),
@@ -88,7 +88,7 @@ export function montarE017(alvo: HTMLElement) {
         { nome: 'líquido', cor: 'var(--tinta)', pontos: r.serie.t.map((t, i) => [t / 60, C(r.serie.T[i])]) },
         { nome: 'ventoinha ligada (×10 °C)', cor: 'var(--diant)', passos: true, pontos: r.serie.t.map((t, i) => [t / 60, r.serie.ventoinha[i] * 10]) },
       ],
-      marcadores: [{ y: C(e.tLiga), rotulo: 'ventoinha liga (98 °C)' }, { y: C(e.tAbre), rotulo: 'termostato abre' }, { y: C(e.tAlerta), rotulo: 'alerta (115 °C)' }],
+      marcadores: [{ y: C(e.tLiga), rotulo: 'ventoinha liga (98 °C)' }, { y: C(e.tAbre), rotulo: 'termostato começa a abrir (88 °C)' }, { y: C(e.tAlerta), rotulo: 'alerta (115 °C)' }],
     });
     leituras(dl, [
       ['Calor que vai para o líquido', `${num(r.calor, 0)} W`],

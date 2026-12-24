@@ -56,6 +56,7 @@ export const ENTRADA = entradaArrefecimento(), K0 = 273.15;
 export const CURSO = R0.cursoTermostato * 1000;
 /** Levantamento da válvula (mm) para uma temperatura do líquido em °C: a abertura do modelo vezes o curso do manual. */
 export const curso = (Tc: number) => abertura(ENTRADA, Tc + K0) * CURSO;
+export const ABRE = ENTRADA.tAbre - K0, PLENO = ENTRADA.tPleno - K0;
 export const LIGA = ENTRADA.tLiga - K0, DESLIGA = ENTRADA.tDesliga - K0, ALERTA = ENTRADA.tAlerta - K0;
 /** A ventoinha tem memória: liga em cima, só desliga embaixo. */
 export const ventoinha = (Tc: number, ligada: boolean) => (Tc >= LIGA ? true : Tc <= DESLIGA ? false : ligada);
@@ -129,7 +130,8 @@ export const AR_AMENO = ENTRADA.tAr - K0;
 const br = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFractionDigits: casas }), mm = (id: string) => `${br(fato(id).valor * 1000)} mm`;
 export interface Cota { o: string; valor: string; origem: 'manual' | 'pela foto' | 'suposto'; fonte: string }
 export const COTAS_ARREF: Cota[] = [
-  { o: 'Termostato: começa a abrir', valor: '86 a 90 °C', origem: 'manual', fonte: `manual de serviço, p. 4-16. O manual dá a abertura toda entre 94 e 98 °C; a conta da E017, usada aqui, já o abre todo em ${br(ENTRADA.tAbre - K0 + 2)} °C` },
+  { o: 'Termostato: começa a abrir', valor: '86 a 90 °C', origem: 'manual', fonte: `manual de serviço, p. 4-16; aqui, ${br(ABRE)} °C` },
+  { o: 'Termostato: todo aberto', valor: '94 a 98 °C', origem: 'manual', fonte: `manual de serviço, p. 4-5; aqui, ${br(PLENO)} °C. Entre os dois, a válvula abre em linha reta, o que é suposto` },
   { o: 'Termostato: quanto a válvula anda', valor: `${br(CURSO)} mm`, origem: 'manual', fonte: 'curso mínimo com a válvula toda aberta' },
   { o: 'Ventoinha liga e desliga', valor: `${br(LIGA)} °C e ${br(DESLIGA)} °C`, origem: 'manual', fonte: 'nota de treinamento da Pulsar 200 NS, p. 66' },
   { o: 'Tampa de pressão', valor: '137 kPa (1,4 bar)', origem: 'manual', fonte: 'manual de serviço, cap. 4, e a gravação na própria tampa' },

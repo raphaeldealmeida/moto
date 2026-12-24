@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 234 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 235 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -558,7 +558,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 | Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço |
 | Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô |
 | Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~178 N no pé (era 147 N com o mestre suposto de 12,7 mm; o catálogo UG2 dá Ø14 mm); ainda plausível, mas já no alto; a razão do pedal e o Ø do pistão da pinça seguem supostos |
-| Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 29 % dos cenários) e ela dá conta |
+| Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 28 % dos cenários) e ela dá conta |
 | Lubrificação | N2 | E018 | validação fraca (P07): 11 kPa com o óleo a 110 °C, fora da janela do painel (alerta apagado); 131 kPa a 60 °C e 3500 rpm, acima dos 0,9 bar do ícone por pouco |
 | Alimentação | N2 | E019 | validação fraca: 31,7 km/l a 80 km/h; os 41,1 km/l da Autocar ficam na ponta da faixa |
 
@@ -649,7 +649,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P38 · Freio dianteiro como mecanismo vivo (24/12/2026): no ar em `#F5/pinca`. Forma em 3,67 de 5 por três juízes às cegas, na segunda rodada; a manete com cilindro mestre ficou em 3,00. Custo medido para decidir o trabalho em paralelo: cerca de 34 minutos e 7 agentes. Só verificação. Laudo em `docs/lotes/conferencia-p38-freio.md`.
 - [x] P39 e P40 · Freio traseiro e suspensão traseira como mecanismos vivos (24/12/2026): no ar em `#F5-FREIOT/pinca` e `#F5-SUSPT`, feitos ao mesmo tempo por dois agentes e julgados por outros. Forma em 3,79 e 3,56 de 5 por três juízes às cegas. O encurtamento do amortecedor foi corrigido pela P05 no mesmo dia. Só verificação. Laudo e custo em `docs/lotes/conferencia-p39-p40.md`.
 - [x] P41 e P42 · Lubrificação e arrefecimento como mecanismos vivos (24/12/2026): no ar em `#F5-OLEO/dentro` e `#F5-ARREF/dentro`, por dois agentes ao mesmo tempo. Forma em 3,75 e 3,60 de 5 por três juízes às cegas. Só verificação. Laudo e custo em `docs/lotes/conferencia-p41-p42.md`.
-- [ ] P43 · Termostato da E017: o modelo abre a válvula toda a 90 °C, e o manual diz 94 a 98 °C. Usar os dois fatos do manual e rever as conclusões da E017.
+- [x] P43 · Termostato da E017 pelo manual (24/12/2026, só verificação): abre de 88 a 96 °C. O equilíbrio parado subiu de 89,8 para 94,6 °C; se a ventoinha liga, em quantos sorteios e as faixas da P11.2 não mudaram.
 - [ ] P37 · Raio dos discos da embreagem: a E013 supõe 62 mm e as fotos do manual dão cerca de 55 mm. Achar cota publicada e rever a E013.
 
 ## Fontes

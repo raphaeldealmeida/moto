@@ -100,6 +100,16 @@ class TestMoto3d(unittest.TestCase):
                 self.assertLess(math.hypot(a[0] - b[0], a[1] - b[1]) / max(1.0, math.hypot(*b)), 1e-3)
 
 
+class TestTermostatoP43(unittest.TestCase):
+    """E017, P43: a abertura segue as duas temperaturas do manual."""
+
+    def test_abertura(self):
+        from modelos import arrefecimento as AR
+        e = P.entrada_arrefecimento()
+        for t, a in ((80, 0.0), (88, 0.0), (92, 0.5), (96, 1.0), (98, 1.0)):
+            self.assertAlmostEqual(AR.abertura(e, t + 273.15), a, places=9)
+
+
 class TestVentoP112(unittest.TestCase):
     """E017, P11.2: o radiador com o vento volta às pontas da E017 e as faixas batem com o equilíbrio."""
 

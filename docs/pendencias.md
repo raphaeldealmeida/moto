@@ -61,7 +61,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P40 | Suspensão traseira como mecanismo vivo (página nova), em paralelo com a P39 | 3D | feito (24/12/2026) |
 | P41 | Lubrificação como mecanismo vivo, em paralelo com a P42 | 3D | feito (24/12/2026) |
 | P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | feito (24/12/2026) |
-| P43 | Termostato da E017 abre todo cedo demais (90 °C, e o manual diz 94 a 98 °C) | física | aberta |
+| P43 | Termostato da E017 abre todo cedo demais (90 °C, e o manual diz 94 a 98 °C) | física | feito (24/12/2026) |
 
 ---
 
@@ -455,4 +455,6 @@ Pedido do dono (24/12/2026): os dois em paralelo, um agente em cada; o julgament
 Achado na P42 (24/12/2026). O modelo (`abertura` em `lab/src/modelos/arrefecimento.ts` e o par em `ref/`) abre a válvula de 86 a 90 °C. O manual de serviço (p. 4-5 e 4-16) diz que ela **começa** a abrir entre 86 e 90 °C e só fica toda aberta entre 94 e 98 °C. O fato `arrefecimento.termostato_pleno` (96 °C) já existe e não entra no modelo.
 **Fazer:** usar `termostato_abre` e `termostato_pleno` na abertura, no TypeScript e no Python; regerar os casos; rodar a E017 e a sensibilidade; comparar com as conclusões de hoje (temperatura de equilíbrio a 30 °C, quando a ventoinha liga) e com os critérios já julgados em `docs/margens.md`. A página `#F5-ARREF/dentro` segue o modelo e muda junto: conferir textos e gráfico.
 **Pronto:** casos e testes concordando em 1e-6, e a diferença nas conclusões escrita no caderno e no histórico. **Não fazer:** mudar a margem de validação depois de ver o resultado.
+
+**Feito (24/12/2026), só verificação:** a abertura vai de 88 a 96 °C no TypeScript e no Python. Parado a 30 °C, o equilíbrio subiu de 89,8 para 94,6 °C. Não mudaram: a ventoinha não liga na base, liga em 28 % dos sorteios, e as faixas de velocidade da P11.2. Tabela completa em `experimentos/E017-arrefecimento.md`; 3D e textos seguem o modelo novo.
 

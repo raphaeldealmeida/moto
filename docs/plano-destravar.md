@@ -22,7 +22,7 @@ Tornado de todos os experimentos (`lab/src/sensibilidade.ts`, um fator por vez, 
 | E009 | Trail a 1 g | 51 a 82 mm | `dir.trail` (da carburada) + rigidez do garfo | 63 + 29 % | P19, P18 |
 | E008 | Velocidade de estabilidade | 5,6 a 8,2 m/s | inércia da roda dianteira | 73 % | (nova) |
 | E019 | Consumo na estrada | 23 a 42 km/l (base 31,7; publicado 41,1) | velocidade de cruzeiro do teste | 55 % | P16 |
-| E017 | Temperatura parada | 86 a 129 °C | potência na lenta + UA do radiador | 37 + 29 % | P27 |
+| E017 | Temperatura parada | 88 a 123 °C | potência na lenta + UA do radiador | 40 + 31 % | P27 |
 | E006/E007 | Freada só dianteira | 31 a 56 m | μ do pneu | 60 % | P01 |
 | E011 | Wobble a 130 km/h | espalhado entre 4 fatos | amortecimento da direção | 24 % | P17 |
 

@@ -4593,7 +4593,7 @@
         "local": "cap. 4 Cooling System, Specifications (p. 4-5): \"Full open: 94 ∼ 98°C\""
       },
       "variante": "Pulsar 200NS carburada (Kawasaki)",
-      "nota": "96 °C, com faixa de 94 a 98 °C. O modelo da E017 abre o termostato de forma linear em 4 K a partir de 2 K antes da abertura; este fato não entra nele."
+      "nota": "96 °C, com faixa de 94 a 98 °C. Na E017 o termostato abre em linha reta de 88 °C até aqui (P43)."
     },
     {
       "id": "arrefecimento.volume_reservatorio",

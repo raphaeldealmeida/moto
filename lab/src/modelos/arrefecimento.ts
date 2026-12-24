@@ -2,13 +2,14 @@
 import { interpolar } from './trem';
 export interface EntradaArrefecimento {
   potencia: number; fracao: number; volume: number; massaMetal: number; uaMotor: number; uaRadiador: number; uaVentoinha: number;
-  tAbre: number; tLiga: number; tDesliga: number; tAlerta: number; tAr: number;
+  tAbre: number; tPleno: number; tLiga: number; tDesliga: number; tAlerta: number; tAr: number;
 }
 const C_LIQUIDO = 1070.0 * 3400.0;
 const C_ALUMINIO = 900.0;
 
 export const capacidade = (e: EntradaArrefecimento) => e.volume * C_LIQUIDO + e.massaMetal * C_ALUMINIO;
-export const abertura = (e: EntradaArrefecimento, T: number) => Math.min(1, Math.max(0, (T - (e.tAbre - 2.0)) / 4.0));
+/** Termostato: em linha reta (suposta) de `tAbre`, onde começa a abrir, até `tPleno`, toda aberta; as duas pontas são do manual (P43). */
+export const abertura = (e: EntradaArrefecimento, T: number) => Math.min(1, Math.max(0, (T - e.tAbre) / (e.tPleno - e.tAbre)));
 export const ua = (e: EntradaArrefecimento, T: number, ventoinha: boolean) =>
   e.uaMotor + abertura(e, T) * (e.uaRadiador + (ventoinha ? e.uaVentoinha : 0));
 

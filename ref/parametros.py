@@ -342,6 +342,7 @@ def entrada_arrefecimento(s=None):
             "volume": valor("arrefecimento.volume_liquido", s), "massaMetal": valor("arrefecimento.massa_metal", s),
             "uaMotor": valor("arrefecimento.ua_motor", s), "uaRadiador": valor("arrefecimento.ua_radiador_parado", s),
             "uaVentoinha": valor("arrefecimento.ua_ventoinha", s), "tAbre": valor("arrefecimento.termostato_abre", s),
+            "tPleno": valor("arrefecimento.termostato_pleno", s),
             "tLiga": valor("arrefecimento.ventoinha_liga", s), "tDesliga": valor("arrefecimento.ventoinha_desliga", s),
             "tAlerta": valor("arrefecimento.alerta", s), "tAr": valor("ar.temperatura_quente", s)}
 

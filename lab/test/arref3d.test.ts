@@ -35,7 +35,7 @@ const feito = new Set<string>();
 
 describe('arrefecimento que se mexe (P42)', () => {
   it('os GLB trazem exatamente as peças da lista (a mola é gerada em código; as águas são só líquido)', () => { expect([...bruto.keys(), 'mola'].sort()).toEqual([...NOMES, ...AGUAS].sort()); });
-  [[30, 0], [87, 0.21], [88, 0.42], [89, 0.63], [95, 0.84]].forEach(([T, k]) => it(`nada atravessa nada a ${T} °C, com os rotores em ${k} rad`, () => { expect(colisoes({ T, rotor: k, pas: k * 1.5 })).toEqual([]); }));
+  [[30, 0], [90, 0.21], [92, 0.42], [94, 0.63], [97, 0.84]].forEach(([T, k]) => it(`nada atravessa nada a ${T} °C, com os rotores em ${k} rad`, () => { expect(colisoes({ T, rotor: k, pas: k * 1.5 })).toEqual([]); }));
   it('nem na vista explodida', () => { expect(colisoes({ T: 30, rotor: 0, pas: 0 }, 1)).toEqual([]); });
   it('o teste acusa: com o rotor 3 mm de lado, ele entra na carcaça', () => { expect(colisoes({ T: 30, rotor: 0, pas: 0 }, 0, { rotor: [-3, 0, 0] }).join()).toContain('rotor'); });
   it('a válvula desenhada anda o que o modelo manda, com menos de 0,1 mm de erro, de 30 a 115 °C', () => {
@@ -43,13 +43,14 @@ describe('arrefecimento que se mexe (P42)', () => {
     const z0 = alto(30);
     for (let T = 30; T <= 115; T += 1) expect(Math.abs(z0 - alto(T) - abertura(ENTRADA, T + 273.15) * fato('arrefecimento.termostato_curso').valor * 1000)).toBeLessThan(0.1);
   });
+  it('fechada a 88 °C, 3 mm a 92 °C e toda aberta, 6 mm, a 96 °C (temperaturas do manual, P43)', () => { [[88, 0], [92, 3], [96, 6], [110, 6]].forEach(([T, mm]) => expect(curso(T)).toBeCloseTo(mm, 9)); });
   it('fechada, a válvula encosta na sede; toda aberta, o segundo prato encosta no furo da derivação', () => {
     const z = (n: string, f: (a: number, b: number) => number) => { const t = bruto.get(n)!; let m = f === Math.max ? -1e9 : 1e9; for (let i = 0; i < t.length; i += 3) m = f(m, t[i + 2]); return m; };
     expect(z('valvula', Math.max)).toBeCloseTo(-1.05, 1); const t = bruto.get('valvula')!; let prato = 0; for (let i = 0; i < t.length; i += 3) if (Math.hypot(t[i], t[i + 1]) > 11.5 && t[i + 2] < -30) prato = Math.min(prato, t[i + 2]);
     expect(-43.6 - (prato - CURSO)).toBeGreaterThan(-0.3); expect(-43.6 - (prato - CURSO)).toBeLessThan(0.05);
   });
   it('a mola do termostato fica entre o prato e o fundo da gaiola, e as voltas não encostam', () => {
-    for (const T of [30, 88, 95]) { const v = posMola(T); let a = -1e9, b = 1e9; for (let i = 2; i < v.length; i += 3) { a = Math.max(a, v[i]); b = Math.min(b, v[i]); } expect(a).toBeLessThanOrEqual(-3.05 - curso(T)); expect(b).toBeGreaterThan(-23.35); }
+    for (const T of [30, 92, 97]) { const v = posMola(T); let a = -1e9, b = 1e9; for (let i = 2; i < v.length; i += 3) { a = Math.max(a, v[i]); b = Math.min(b, v[i]); } expect(a).toBeLessThanOrEqual(-3.05 - curso(T)); expect(b).toBeGreaterThan(-23.35); }
   });
   it('a ventoinha liga a 98 °C e só desliga a 92 °C', () => { expect([ventoinha(97, false), ventoinha(98, false), ventoinha(95, true), ventoinha(92, true)]).toEqual([false, true, true, false]); expect([LIGA, DESLIGA, ALERTA].map(Math.round)).toEqual([98, 92, 115]); });
   it('o caminho do líquido não tem buraco: cada trecho começa onde o anterior acaba', () => {

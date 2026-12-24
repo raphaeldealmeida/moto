@@ -59,7 +59,7 @@ A regra (3,5 ou mais) já estava cumprida, mas sem folga nenhuma. As peças abai
 
 ## Divergência achada
 
-O modelo da E017 abre o termostato todo a 90 °C; o manual diz de 94 a 98 °C. O desenho segue o modelo, como a regra pede. Virou a P43.
+O modelo da E017 abre o termostato todo a 90 °C; o manual diz de 94 a 98 °C. O desenho segue o modelo, como a regra pede. Virou a P43, corrigida no mesmo dia: agora a válvula abre de 88 a 96 °C, e a 30 °C a temperatura para em 95 °C, não em 90.
 
 ## Críticas que ficaram
 

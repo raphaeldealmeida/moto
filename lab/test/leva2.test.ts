@@ -30,6 +30,11 @@ describe('E017 arrefecimento', () => {
     expect(r.serie.T[r.serie.T.length - 1]).toBeCloseTo(r.tEquilibrioSem, 1);
   });
 
+  it('o termostato abre entre as duas temperaturas do manual: 0 a 88 °C, metade a 92 °C, todo a 96 °C (P43)', () => {
+    const e = entradaArrefecimento();
+    [[80, 0], [88, 0], [92, 0.5], [96, 1], [98, 1]].forEach(([T, a]) => expect(AR.abertura(e, T + 273.15)).toBeCloseTo(a, 9));
+  });
+
   it('com mais calor, a ventoinha liga, o termostato segura a histerese e o alerta não acende', () => {
     const e = { ...entradaArrefecimento(), potencia: 6000 };
     const r = AR.simular(e, 7200, 1, 10);
