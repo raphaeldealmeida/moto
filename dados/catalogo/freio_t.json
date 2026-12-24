@@ -27,8 +27,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: eixo do pedal em freio.t.pedal_x e pedal_z (figura do Anexo C com escala pelo disco, conferida na foto BR); braço de 150 mm (freio.t.pedal_comprimento, suposição); braço curto = comprimento / razão do pedal (freio.t.razao_pedal, suposição da E016); o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-mestre.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na prancha 36 da UG2; cotas de 150 mm e razão 4 supostas. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -122,8 +122,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: diâmetro do pistão freio.t.cilindro_mestre_diametro (12,7 mm, suposição); haste de 31,5 mm (freio.t.haste_comprimento, manual de serviço da carburada, 12-8); posição: atrás do eixo do pedal pelo braço curto; corpo de 70 mm sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-mestre.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JL131990; cota do pistão de 14 mm do catálogo UG2, escala do corpo e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -261,8 +261,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: posição em freio.t.reservatorio_x e _z (figura do Anexo C; o manual BR diz \"atrás da pedaleira direita do garupa\"); Ø 40 × 45 mm sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-reserva.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JG131821, sem cota: escala suposta. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -457,8 +457,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Sem cota: Ø 14 × 22 mm, como o banjo dianteiro; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -564,8 +564,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: lado do disco (freio.t.lado, foto BR), posição em volta do disco (freio.t.angulo_pinca, figura do Anexo C), no raio efetivo (freio.t.raio_efetivo); 1 pistão (freio.t.n_pistoes, suposição); dimensões do corpo sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -794,8 +794,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: diâmetro freio.t.pistao_pinca_diametro (30 mm, suposição); 18 mm de altura sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "cota de 30 mm suposta; interior suposto. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -894,8 +894,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: espessura nova 9 mm (freio.t.pastilha_espessura, Anexo C p. 100); centrada no raio efetivo, com a borda rente à do disco; 58 mm de largura sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -965,8 +965,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: as mesmas da outra pastilha (o jogo DK151085 traz as duas); o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -1013,8 +1013,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Sem cota: Ø 5 × 75 mm; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -1068,8 +1068,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Sem cota: Ø 8 × 20 mm; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {
@@ -1172,8 +1172,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cotas: Ø 230 mm (freio.t.disco_diametro, ficha BR), 4 mm de espessura (freio.t.disco_espessura, Anexo C p. 100), plano a 85 mm do meio (freio.t.disco_y, suposição); pista de 30 mm e 6 parafusos (prancha 36, item 17) sem cota; o resto da forma é L1 (caixas e cilindros), nada medido"
+    "origem": "ref/blender/freio_t_ug2.py (freio-t-disco.glb), visto em #F5-FREIOT/pinca",
+    "nota": "cotas de 230 mm e 4 mm do manual; furos, janelas e abas lidos no desenho da loja 99rpm e na prancha 36, sem cota. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
    },
    "fotos": [
     {

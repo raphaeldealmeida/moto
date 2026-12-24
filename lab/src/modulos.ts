@@ -73,6 +73,7 @@ export const GRUPOS_PECAS: Grupo[] = [
   { titulo: 'Um sistema de cada vez, em 3D', itens: [
     { rota: 'F5', titulo: 'Freio dianteiro', texto: 'Da manete à pinça, com ABS.' },
     { rota: 'F5-FREIOT', titulo: 'Freio traseiro', texto: 'Do pedal à pinça.' },
+    { rota: 'F5-SUSPT', titulo: 'Suspensão traseira', texto: 'A balança, a mola e o amortecedor.' },
     { rota: 'F5-TREM', titulo: 'Trem de força', texto: 'Do pistão ao pneu.' },
     { rota: 'F5-ARREF', titulo: 'Arrefecimento', texto: 'Radiador, ventoinha e o caminho do líquido.' },
     { rota: 'F5-OLEO', titulo: 'Lubrificação', texto: 'O caminho do óleo pelo motor.' },

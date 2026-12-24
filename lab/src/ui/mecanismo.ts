@@ -13,7 +13,9 @@ export function materialDeCorte(cor: THREE.ColorRepresentation, extra: THREE.Mes
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uSecao = secao; sh.uniforms.uCorte = ligado; sh.uniforms.uLado = lado;
     sh.fragmentShader = `uniform vec3 uSecao; uniform float uCorte; uniform float uLado;\n${sh.fragmentShader}`
-      .replace('#include <opaque_fragment>', 'if (uCorte > 0.5 && !gl_FrontFacing) outgoingLight = uSecao * (mod(gl_FragCoord.x + uLado * gl_FragCoord.y, 9.0) < 1.6 ? 0.72 : 1.0);\n#include <opaque_fragment>');
+      .replace('#include <opaque_fragment>', 'if (uCorte > 0.5 && !gl_FrontFacing) outgoingLight = uSecao * (mod(gl_FragCoord.x + uLado * gl_FragCoord.y, 9.0) < 1.6 ? 0.72 : 1.0);\n'
+        // A frente de uma parede vista de raspão empata em profundidade com o avesso dela e riscava a seção: recua um fio.
+        + 'gl_FragDepth = gl_FragCoord.z + (uCorte > 0.5 && gl_FrontFacing ? min(2.0 * fwidth(gl_FragCoord.z), 1e-4) : 0.0);\n#include <opaque_fragment>');
   };
   return mat;
 }

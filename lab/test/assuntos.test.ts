@@ -20,6 +20,7 @@ describe('assuntos ligados', () => {
       else if (dono === 'lab') { expect(GRUPOS_LAB.flatMap((g) => g.ids), r).toContain(r); expect(TITULOS[r], r).toBe(PERGUNTAS_LAB[r]); }
       else if (r === 'F5-TREM/embreagem') expect(TITULOS[r], r).toBe('Embreagem por dentro, em 3D');   // passeio dentro da página do trem
       else if (r === 'F5/pinca') expect(TITULOS[r], r).toBe('Freio por dentro, em 3D');   // idem, na página do freio
+      else if (r === 'F5-FREIOT/pinca') expect(TITULOS[r], r).toBe('Freio traseiro por dentro, em 3D');
       else if (id !== 'CAT') { const [b, trecho] = [r.replace(/^(MAN\/[^/]+)\/.*/, '$1'), r.split('/')[2]]; expect(TITULOS[b], r).toBe(`${titulos.get(b)}${dono === 'pecas' ? ' em 3D' : ''}`); if (trecho) expect(TRECHOS[trecho], r).toBeTruthy(); }
     }
     for (const r of ASSUNTOS.flatMap((a) => a.pecas)) expect(TITULOS[r], r).toBeTruthy();

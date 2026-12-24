@@ -25,7 +25,7 @@ export const AULAS = {
 
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
-  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D',
+  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D',
   'F5-OLEO': 'Lubrificação em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-INJ': 'Injeção em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
@@ -57,8 +57,8 @@ export const ASSUNTOS = [
   { id: 'eletrica', aulas: [13], pecas: ['F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
   { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/cambio_escape'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
-  { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
-  { id: 'suspensao', aulas: [16], pecas: ['MOTO/garfo.tubos'], guias: ['MAN/suspensao'], testes: ['E010', 'E009'], fichas: ['garfo.', 'direcao.', 'p28.1'] },
+  { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
+  { id: 'suspensao', aulas: [16], pecas: ['F5-SUSPT', 'MOTO/garfo.tubos'], guias: ['MAN/suspensao'], testes: ['E010', 'E009'], fichas: ['garfo.', 'direcao.', 'p28.1'] },
   { id: 'pneus', aulas: [16], pecas: ['MOTO/roda.d'], guias: ['MAN/rodas_guidao'], testes: [], fichas: ['roda.'] },
 ];
 
@@ -126,14 +126,14 @@ export const PONTOS = {
     pecas: { 'Coletor de escape': [ver('p22.2', 'Ver o tubo de escape na moto')], 'Silenciador': [ver('p22.1', 'Ver o silencioso na moto')] },
   },
   15: {
-    passos: { 1: [['F5/pinca', 'Ver o freio por dentro, em 3D'], ['E002', 'Testar: quanta força chega ao disco?']], 2: [['F5-FREIOT', 'Ver o freio traseiro em 3D'], ['MAN/freio_dianteiro', 'Cuidar: pastilha, disco e fluido']], 3: [['E003', 'Testar: em quantos metros ela para?'], ['E001', 'Testar: quanto peso vai para a frente?']], 4: [ver('abs.sensor_d', 'Ver o sensor de roda na moto'), ['E006', 'Testar: o que acontece quando a roda trava?']], 5: [ver('abs.unidade', 'Ver a unidade do ABS na moto'), ['E007', 'Testar: o que o ABS faz?']], 6: [['E016', 'Testar: até onde pisar no freio traseiro?']] },
+    passos: { 1: [['F5/pinca', 'Ver o freio por dentro, em 3D'], ['E002', 'Testar: quanta força chega ao disco?']], 2: [['F5-FREIOT/pinca', 'Ver o freio traseiro por dentro, em 3D'], ['MAN/freio_dianteiro', 'Cuidar: pastilha, disco e fluido']], 3: [['E003', 'Testar: em quantos metros ela para?'], ['E001', 'Testar: quanto peso vai para a frente?']], 4: [ver('abs.sensor_d', 'Ver o sensor de roda na moto'), ['E006', 'Testar: o que acontece quando a roda trava?']], 5: [ver('abs.unidade', 'Ver a unidade do ABS na moto'), ['E007', 'Testar: o que o ABS faz?']], 6: [['E016', 'Testar: até onde pisar no freio traseiro?']] },
     pecas: {
       Manete: [ver('freio.d.manete', 'Ver a manete na moto')], 'Cilindro mestre e reservatório': [ver('freio.d.cilindro_mestre', 'Ver o cilindro mestre na moto')], 'Unidade hidráulica do ABS': [ver('abs.unidade', 'Ver a unidade na moto')],
       'Pinça e pastilhas': [ver('freio.d.pastilha_pistao', 'Ver a pastilha na moto'), ['MAN/freio_dianteiro', 'Cuidar: quando trocar']], Disco: [ver('freio.d.disco', 'Ver o disco na moto')], 'Sensor de roda e anel dentado': [ver('abs.sensor_d', 'Ver o sensor na moto')],
     },
   },
   16: {
-    passos: { 1: [ver('garfo.tubos', 'Ver o garfo na moto')], 5: [['E010', 'Testar: por que a frente afunda ao frear?']], 6: [['E009', 'Testar: como a inclinação do garfo afeta a direção?'], ['MAN/suspensao', 'Cuidar: óleo do garfo e folgas']] },
+    passos: { 1: [ver('garfo.tubos', 'Ver o garfo na moto')], 3: [['F5-SUSPT', 'Ver a mola e o amortecedor trabalhando, em 3D']], 5: [['E010', 'Testar: por que a frente afunda ao frear?']], 6: [['E009', 'Testar: como a inclinação do garfo afeta a direção?'], ['MAN/suspensao', 'Cuidar: óleo do garfo e folgas']] },
     pecas: { 'Garfo invertido (USD)': [ver('garfo.tubos', 'Ver o garfo na moto'), ['MAN/suspensao', 'Cuidar: óleo do garfo']], 'Pneu e roda (massa não suspensa)': [ver('roda.d', 'Ver a roda na moto'), ['MAN/rodas_guidao', 'Cuidar: pressão e sulco']], 'Geometria: caster e trail': [['E009', 'Testar: como a inclinação do garfo afeta a direção?']] },
   },
 };

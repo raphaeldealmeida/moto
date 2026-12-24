@@ -55,6 +55,8 @@ node tests/tema.mjs <pasta>               # tema claro/escuro e desenhos do iní
 node tests/assuntos.mjs <pasta>           # links de assunto: cada passo e peça das aulas, destino e volta
 ```
 
+**Arquivos temporários:** use `~/tmp`, não `/tmp` (é memória, com cota). Rode os testes com `export TMPDIR=~/tmp`.
+
 Para conferir uma página sem navegador do agente: `ref/navegador/captura.mjs` (Chrome sem interface; imagem e erros de console). Blender 4.2: `~/.local/bin/blender -b --python ref/blender/<script>.py -- <args>`.
 
 ## Fechamento de uma pendência

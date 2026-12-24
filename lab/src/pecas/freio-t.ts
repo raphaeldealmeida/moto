@@ -45,7 +45,7 @@ export function refFreioT(s: Subst = {}): RefFreioT {
     eixo: A, lado, yDisco, raioDisco: valor('freio.t.disco_diametro', s) / 2, raioEfetivo, c, t,
     centroPinca: comY(soma(A, esc(c, raioEfetivo)), yDisco),
     espessuraDisco: valor('freio.t.disco_espessura', s), espessuraPastilha: valor('freio.t.pastilha_espessura', s),
-    pivoPedal, sapata, bracoHaste, fimBraco, mestre, saidaMestre: soma(mestre, [0, 0, 0.04]),
+    pivoPedal, sapata, bracoHaste, fimBraco, mestre, saidaMestre: soma(fimBraco, [0.014, 0, 0.1094]),
     reservatorio: [A[0] + valor('freio.t.reservatorio_x', s), lado * Y_MESTRE, A[2] + valor('freio.t.reservatorio_z', s)],
     abs: [valor('abs.x', s), 0, valor('abs.altura', s)],
     pivoBalanca: tr.pivo,
@@ -122,7 +122,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     id: 'freio.t.sangrador', cor: '#f0c419', explosao: soma(esc(Yl, 0.1), esc(c, 0.2)), rotulo: naPinca(rCorpo + 0.06, -0.03, 0.04),
     formas: [{ tipo: 'cilindro', centro: naPinca(rCorpo + 0.032, -0.025, 0.032), eixo: c, raio: 0.004, comprimento: 0.02 }],
   });
-  const banjo = naPinca(rCorpo + 0.005, 0.03, 0.05);
+  const banjo = naPinca(r.raioEfetivo + 0.017, -0.0375, 0.048);     // ponta do banjo no desenho detalhado (P39)
   g.push({
     id: 'freio.t.banjo', cor: '#d98c1f', explosao: soma(esc(Yl, 0.2), esc(c, 0.05)), rotulo: soma(banjo, [0.03, lado * 0.03, 0.02]),
     formas: [{ tipo: 'cilindro', centro: banjo, eixo: Y, raio: 0.007, comprimento: 0.022 }],
@@ -159,7 +159,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     formas: [
       { tipo: 'cilindro', centro: R, eixo: Z, raio: 0.02, comprimento: 0.045 },
       { tipo: 'cilindro', centro: soma(R, [0, 0, 0.026]), eixo: Z, raio: 0.022, comprimento: 0.008 },
-      { tipo: 'tubo', raio: 0.004, pontos: [soma(R, [0, 0, -0.022]), soma(R, [0.03, 0, -0.08]), soma(M, [-0.02, 0, 0.06]), soma(M, [-0.012, 0, 0.03])] },
+      { tipo: 'tubo', raio: 0.006, pontos: [soma(R, [0.0235, 0, -0.0316]), soma(R, [0.046, 0, -0.052]), soma(r.fimBraco, [-0.05, 0, 0.135]), soma(r.fimBraco, [-0.0265, 0, 0.1]), soma(r.fimBraco, [-0.0225, 0, 0.074])] },
     ],
   });
 
@@ -168,14 +168,14 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   const absSaida = soma(r.abs, [-0.045, lado * 0.035, -0.02]);
   g.push({
     id: 'freio.t.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, lado * 0.03, 0.05], rotulo: comY(soma(M, [0.15, 0, 0.25]), lado * 0.08),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.02, 0, 0.06]), comY(soma(M, [0.12, 0, 0.22]), lado * 0.09), comY([r.abs[0] - 0.2, 0, r.abs[2] - 0.08], lado * 0.06), absEntrada] }],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, 0, 0.03]), comY(soma(M, [0.12, 0, 0.22]), lado * 0.09), comY([r.abs[0] - 0.2, 0, r.abs[2] - 0.08], lado * 0.06), absEntrada] }],
   });
   g.push({
     id: 'freio.t.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, lado * 0.05, 0.03], rotulo: naBalanca(0.5, 0.07, 0.11),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
         absSaida, comY([r.abs[0] - 0.22, 0, r.abs[2] - 0.12], lado * 0.08), naBalanca(1.0, 0.1, 0.1),
-        naBalanca(0.75, 0.05, 0.11), naBalanca(0.4, 0.045, 0.11), soma(banjo, [0.05, lado * 0.025, 0.03]), soma(banjo, [0, lado * 0.012, 0]),
+        naBalanca(0.75, 0.05, 0.11), naBalanca(0.4, 0.045, 0.11), soma(banjo, [0.035, lado * 0.02, -0.012]), banjo,
       ],
     }],
   });

@@ -193,7 +193,7 @@
     "nivel": "L1",
     "detalhe": "L0",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com larguras supostas"
    },
    "fotos": [
     {
@@ -1520,7 +1520,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "forma aproximada a partir das fotos JL122006 e JF122134 na página F5-SUSPT (ref/blender/susp_t_ug2.py); interior suposto; fora da moto inteira por enquanto"
    },
    "fotos": [
     {

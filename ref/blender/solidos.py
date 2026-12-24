@@ -123,7 +123,7 @@ def _op(a, outros, tipo):
 
 mais = lambda a, *b: _op(a, b, "UNION")
 menos = lambda a, *b: _op(a, b, "DIFFERENCE")
-comum = lambda a, *b: _op(a, b, "INTERSECTION")
+comum = lambda a, *b: _op(a, b, "INTERSECT")
 
 
 def copia(ob):

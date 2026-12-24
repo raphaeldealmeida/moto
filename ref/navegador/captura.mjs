@@ -7,7 +7,8 @@
 // O que o --js devolver é impresso. Erros do console e exceções aparecem no fim (linhas "ERRO").
 // A saída deve ficar dentro da pasta do projeto para o Claude Code poder abrir a imagem (use .tmp-borracha/ ou similar).
 import { spawn } from 'node:child_process';
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 
 const args = process.argv.slice(2);
 const [url, saida] = args;
@@ -17,9 +18,11 @@ const js = opc('js', ''), seletor = opc('selecionar', '');
 if (!url || !saida) { console.error('uso: captura.mjs <url> <saida.png> [opções]'); process.exit(2); }
 
 const porta = 20000 + process.pid % 12000; // pelo pid: duas capturas ao mesmo tempo não disputam a porta
+const perfil = `${process.env.TMPDIR || `${homedir()}/tmp`}/captura-${porta}`; // no home: o /tmp é memória e tem cota
+mkdirSync(perfil, { recursive: true });
 const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, '--use-gl=angle',
   '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', `--window-size=${largura},${altura}`,
-  `--user-data-dir=/tmp/captura-${porta}`, 'about:blank'], { stdio: 'ignore' });
+  `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 const erros = [];
 try {
@@ -52,6 +55,8 @@ try {
   ws.close();
 } finally {
   chrome.kill('SIGKILL');
+  await dorme(300);
+  try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ }   // só o perfil desta captura (até 100 MB)
   for (const e of [...new Set(erros)].slice(0, 12)) console.log(e);
 }
 process.exit(0);

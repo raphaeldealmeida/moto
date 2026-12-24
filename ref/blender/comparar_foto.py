@@ -9,7 +9,7 @@ vista: "frente" (olhando ao longo do eixo de giro, que no laboratório é y) ou 
 4. Procura o giro (e o espelhamento) que mais sobrepõe e mede o IoU = área comum / área total.
 5. Salva a imagem: cinza = os dois; vermelho = só na foto (falta no modelo); azul = só no modelo (sobra no modelo).
 """
-import json
+import json, os
 import math
 import sys
 
@@ -39,9 +39,9 @@ sc.display.shading.light = "FLAT"; sc.display.shading.color_type = "SINGLE"; sc.
 sc.world = bpy.data.worlds.new("w"); sc.world.color = (0, 0, 0)
 sc.display.shading.background_type = "WORLD"
 sc.render.resolution_x = sc.render.resolution_y = N
-sc.render.filepath = "/tmp/_silhueta.png"; sc.view_settings.view_transform = "Standard"
+sc.render.filepath = os.path.join(os.environ.get("TMPDIR") or os.path.expanduser("~/tmp"), "_silhueta.png"); sc.view_settings.view_transform = "Standard"
 bpy.ops.render.render(write_still=True)
-im = bpy.data.images.load("/tmp/_silhueta.png")
+im = bpy.data.images.load(os.path.join(os.environ.get("TMPDIR") or os.path.expanduser("~/tmp"), "_silhueta.png"))
 a = np.array(im.pixels[:]).reshape(N, N, 4)[::-1, :, 0] > 0.5
 
 fo = bpy.data.images.load(foto)
