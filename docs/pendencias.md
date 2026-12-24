@@ -57,6 +57,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | feito (24/12/2026): passou nos cinco critérios; forma em 3,67 às cegas (mínimo 3,5) |
 | P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | aberta |
 | P38 | Freio dianteiro como mecanismo vivo: segundo sistema do padrão, para medir o custo | 3D | feito (24/12/2026) |
+| P39 | Freio traseiro como mecanismo vivo, em paralelo com a P40 | 3D | aberta |
+| P40 | Suspensão traseira como mecanismo vivo (página nova), em paralelo com a P39 | 3D | aberta |
 
 ---
 
@@ -432,3 +434,7 @@ As fotos do manual (p. 6-13), com a altura do cubo como escala, dão raio extern
 Pedido do dono (24/12/2026): repetir o padrão da P36 num sistema só, para medir o custo antes de fazer vários em paralelo. Regra escrita antes de modelar em `docs/margens.md` (P38).
 
 **Feito (24/12/2026):** no ar em `#F5/pinca`: pinça, disco e cilindro da manete modelados no Blender, movidos pela manete, com corte, vista explodida, setas e passeio de 6 passos. Passou nos cinco critérios; forma em 3,67 de 5 por três juízes às cegas, na segunda rodada (a primeira deu 3,44). Só verificação. Custo: cerca de 34 minutos, 7 agentes e 450 mil tokens deles. Ficou abaixo: manete com cilindro mestre, 3,00. Laudo: `docs/lotes/conferencia-p38-freio.md`.
+
+## P39 e P40: freio traseiro e suspensão traseira como mecanismos vivos
+
+Pedido do dono (24/12/2026): dois sistemas em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal. Regra escrita antes de modelar em `docs/margens.md` (P39 e P40).
