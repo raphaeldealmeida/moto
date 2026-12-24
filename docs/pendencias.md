@@ -51,7 +51,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P34 | Resto da rodada de lojas (fichas principais sem loja) | dado | parcial (21/12/2026) |
 | P33 | Cotas das peças que alimentam modelos, buscando pelos códigos da UG2 | dado | parcial (21/12/2026): busca aberta e no Chrome do dono; 1 fato novo (resistência do injetor), nenhuma cota de geometria |
 | P35.1 | Navegação do site: início, módulos e barra comum | página | feito (24/12/2026) |
-| P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | aberta |
+| P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | feito (24/12/2026) |
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | aberta |
 
 ---
@@ -355,12 +355,14 @@ E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos ch
 
 **Feito (24/12/2026).** Início em `/moto/inicio/`, barra comum (`comum/barra.js`) em todas as telas, e Peças e Manutenção com endereço próprio (`lab/src/modulos.ts`; montagem em `.github/montar-site.sh`). Os endereços antigos redirecionam. Cada módulo tem tela de entrada, trilha que acompanha a rolagem e saída no fim da página; a busca de peças aceita frase ("pastilha do freio"). `tests/navegacao.mjs` abre 69 telas em computador e celular. Dois juízes sem contexto concluíram as 7 tarefas de cada um sem entrar em módulo errado (computador: início 4, navegação 4; celular: 4 e 3,5, de 5); as correções vieram depois e **não foram julgadas de novo**.
 
-**Apontado pelos juízes e deixado aberto:** textos internos nas telas ("nível L1", "responda no caderno" com nome de arquivo, "peças paramétricas da F5"); ordem das aulas na visão geral (4, 2, 1, 3) e na lista (a 11 antes da 10, a 12 no fim); lista de peças muito longa sem filtro; rótulos sobrepostos no 3D do arrefecimento; as duas pastilhas dianteiras parecem compras separadas. A falta de ligação entre aula, peça, guia e experimento é a P35.3; a tela de Simuladores, a P35.2.
+**Apontado pelos juízes e deixado aberto:** textos internos nas telas ("nível L1", "responda no caderno" com nome de arquivo, "peças paramétricas da F5"); ordem das aulas na visão geral (4, 2, 1, 3) e na lista (a 11 antes da 10, a 12 no fim); lista de peças muito longa sem filtro; rótulos sobrepostos no 3D do arrefecimento; as duas pastilhas dianteiras parecem compras separadas. A falta de ligação entre aula, peça, guia e experimento é a P35.3.
 
 ### P35.2 Simuladores
 
 **Fazer:** a tela de Simuladores com o cartão "Câmeras"; o simulador atual passa para `/moto/simuladores/cameras/`, com a barra comum, e o início assume `/moto/`. Não anunciar simuladores que ainda não existem.
 **Pronto quando:** quem usava o simulador em `/moto/` o encontra a partir do início sem procurar; os conjuntos de câmeras que a pessoa salvou continuam lá; ele funciona como antes em 2D, 3D, exportar e importar, também no celular; um simulador novo entra só com um cartão, sem mudar a barra.
+
+**Feito (24/12/2026).** O início está em `/moto/` (`/moto/inicio/` redireciona), a lista em `/moto/simuladores/` e o de câmeras em `/moto/simuladores/cameras/`. As câmeras, o esterço e o conjunto salvos no endereço antigo aparecem iguais no novo; exportar, importar, 2D e 3D conferidos, também no celular simulado. Simulador novo: uma pasta e um `<li>` em `simuladores/index.html`. Um terceiro juiz concluiu 7 de 7 tarefas (computador 4,5 e 4,5; celular 4 e 3,5). Corrigidos depois dele, sem novo julgamento: fim da aula do motor em corte sem saída, link de origem da foto de manual quebrado, ordem da busca, nome da aula nos botões. Ele repetiu dois itens da P35.1 que seguem abertos: a ordem das aulas e as tabelas apertadas no celular.
 
 ### P35.3 Seguir um assunto entre os módulos
 

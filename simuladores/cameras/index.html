@@ -1,0 +1,3246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Câmeras na moto · Simuladores · Dominar NS200</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Three.js só é baixado quando a aba "Vista 3D" é aberta (import dinâmico) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      user-select: none;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #1e293b; }
+    ::-webkit-scrollbar-thumb { background: #475569; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+    input[type="range"] { accent-color: #38bdf8; }
+    input[type="text"], input[type="number"] { user-select: text; }
+    #simCanvas { touch-action: none; }
+    /* Celular: o canvas ocupa toda a área; controles ficam na dock inferior e em folhas/menus sob demanda */
+    #mobileDock { touch-action: manipulation; }
+    #dockCams::-webkit-scrollbar, #dockControls::-webkit-scrollbar { display: none; }
+    @media (max-width: 1023px) {
+      body.min-h-screen { min-height: 0; height: 100vh; height: 100dvh; overflow: hidden; }
+      main { min-height: 0; }
+      #viewSection { min-height: 0; }
+      #canvasContainer, #view3d { min-height: 0; }
+      #metricsBar { display: none; }
+      #metricsBar.opts-open {
+        display: flex; position: absolute; left: 0; right: 0; top: 44px; z-index: 30;
+        max-height: 60vh; overflow-y: auto; padding: 12px; background: #0f172a;
+        border-bottom: 1px solid #334155; box-shadow: 0 14px 28px rgba(0, 0, 0, .55);
+      }
+      #metricsBar [role="tablist"] { display: none; }
+      #sheet {
+        display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; max-height: 58vh;
+        border-radius: 16px 16px 0 0; box-shadow: 0 -10px 30px rgba(0, 0, 0, .55);
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      #sheet.open { display: flex; }
+      #camListBlock, #legend { display: none; }
+      #panel3d { display: none; }
+      #panel3d.open { display: flex; top: 48px; }
+    }
+    /* Celular deitado: pouca altura. Cabeçalho e barra viram faixas finas e a dock vai para a lateral direita */
+    @media (max-width: 1023px) and (max-height: 520px) {
+      header { padding-top: 3px !important; padding-bottom: 3px !important; position: static; }
+      header button { padding-top: 3px !important; padding-bottom: 3px !important; }
+      #brand { display: none; }
+      #mobileBar { height: 32px; }
+      #metricsBar.opts-open { top: 32px; max-height: calc(100vh - 80px); }
+      #viewSection { display: grid; grid-template-columns: minmax(0, 1fr) 272px; grid-template-rows: auto minmax(0, 1fr); }
+      #mobileBar { grid-column: 1 / -1; grid-row: 1; }
+      #canvasContainer, #view3d { grid-column: 1; grid-row: 2; }
+      #mobileDock {
+        grid-column: 2; grid-row: 2; overflow-y: auto; border-top: 0; border-left: 1px solid #1e293b;
+      }
+      #dockStrip { flex-wrap: wrap; row-gap: 4px; }
+      #dockLabel { order: 1; flex: 1 1 calc(100% - 100px); width: auto; }
+      #dockNum { order: 2; }
+      #dockUnit { order: 3; }
+      #dockMinus { order: 4; }
+      #dockRange { order: 5; flex: 1 1 100px; min-width: 100px; }
+      #dockPlus { order: 6; }
+      /* Dock recolhida vira um trilho fino: só o botão de expandir */
+      #viewSection.dock-min { grid-template-columns: minmax(0, 1fr) 40px; }
+      #viewSection.dock-min #dockCams { display: none; }
+      #viewSection.dock-min #mobileDock > div:first-child { justify-content: center; padding: 6px 0; }
+      #dockToggle { transform: rotate(-90deg); }
+      #sheet { left: auto; right: 0; top: 0; bottom: 0; width: 340px; max-height: none; border-radius: 0; box-shadow: -10px 0 30px rgba(0, 0, 0, .55); }
+    }
+    kbd {
+      font-family: ui-monospace, monospace;
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 overflow-x-hidden">
+  <script src="../../comum/barra.js" data-modulo="simuladores"></script>
+
+  <!-- Cabeçalho -->
+  <header class="bg-slate-900 border-b border-slate-800 px-3 sm:px-4 py-2 sm:py-3 flex flex-wrap items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30">
+    <div id="brand" class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/>
+          <circle cx="12" cy="13" r="3"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="text-base sm:text-lg font-bold text-white leading-tight"><a href="../" class="font-medium text-sky-300 hover:underline">Simuladores</a> <span aria-hidden="true" class="text-slate-500">›</span> Câmeras na moto</h1>
+        <p class="hidden sm:block text-xs text-slate-400">Vista superior (Top-Down) • Arraste as câmeras na moto ou ajuste os ângulos</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="relative">
+        <button id="btnPresetMenu" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" title="Carregar ou salvar conjuntos de câmeras">
+          Presets ▾
+        </button>
+        <div id="presetMenu" class="hidden absolute left-0 mt-1 w-72 bg-slate-900 border border-slate-700 rounded-xl shadow-xl p-1 text-xs z-40"></div>
+      </div>
+
+      <button id="btnUndo" disabled class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-40 disabled:cursor-not-allowed" title="Desfazer (Ctrl+Z)">
+        ↶<span class="hidden sm:inline"> Desfazer</span>
+      </button>
+
+      <!-- Menu Exportar / Importar -->
+      <div class="relative">
+        <button id="btnExportMenu" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="hidden sm:block w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Exportar<span class="hidden sm:inline"> / Importar</span> ▾
+        </button>
+        <div id="exportMenu" class="hidden absolute right-0 mt-1 w-60 bg-slate-900 border border-slate-700 rounded-xl shadow-xl p-1 text-xs z-40">
+          <button data-export="json" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar JSON <span class="text-slate-500">(reimportável)</span></button>
+          <button data-export="csv" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar CSV <span class="text-slate-500">(Excel / planilha)</span></button>
+          <button data-export="png" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Baixar imagem PNG</button>
+          <button data-export="copy" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Copiar tabela de posições</button>
+          <div class="border-t border-slate-800 my-1"></div>
+          <button data-export="import" class="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800">Importar JSON…</button>
+        </div>
+        <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+      </div>
+
+      <button id="btnAddCamera" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1 shadow-sm">
+        <span class="sm:hidden">+ Câmera</span><span class="hidden sm:inline">+ Nova Câmera</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+
+    <!-- Área do Canvas -->
+    <section id="viewSection" class="relative flex-1 flex flex-col bg-slate-950 min-h-[460px] lg:min-h-[calc(100vh-65px)]">
+
+      <!-- Barra compacta (celular): abas, cobertura e acesso às opções -->
+      <div id="mobileBar" class="lg:hidden flex items-center gap-2 px-3 h-11 shrink-0 bg-slate-900/80 border-b border-slate-800">
+        <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs shrink-0" role="group">
+          <button id="tabTopM" class="px-2.5 py-1 bg-sky-600 text-white">Cima</button>
+          <button id="tab3dM" class="px-2.5 py-1 bg-slate-800 text-slate-300">3D</button>
+        </div>
+        <span id="coverageBadgeM" class="shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
+        <span id="gapInfoM" class="min-w-0 flex-1 truncate text-[11px] text-slate-400"></span>
+        <button id="btnOpts" class="shrink-0 px-2.5 py-1 text-xs rounded-lg bg-slate-800 border border-slate-700 text-slate-200" aria-expanded="false">⚙ Opções</button>
+      </div>
+
+      <div id="metricsBar" class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-slate-900/60 border-b border-slate-800/80 z-10">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <div class="inline-flex rounded-lg border border-slate-700 overflow-hidden text-xs" role="tablist">
+            <button id="tabTop" role="tab" aria-selected="true" class="px-2.5 py-1 bg-sky-600 text-white">Vista de cima</button>
+            <button id="tab3d" role="tab" aria-selected="false" class="px-2.5 py-1 bg-slate-800 text-slate-300 hover:bg-slate-700">Vista 3D</button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-400">Cobertura 360° a</span>
+            <input type="range" id="rangeTestRadius" min="1.5" max="4" step="0.1" value="2.2" class="w-20 cursor-pointer" title="Distância do centro da moto onde a cobertura é medida" />
+            <span id="valTestRadius" class="text-xs font-mono text-slate-300 w-9">2.2m</span>
+            <span class="text-xs text-slate-400">• alvo</span>
+            <select id="targetSelect" class="bg-slate-800 border border-slate-700 rounded-md px-1.5 py-0.5 text-xs text-slate-200 focus:outline-none focus:border-sky-500" title="Altura do que precisa aparecer na imagem para o ponto contar como coberto">
+              <option value="0-5">Chão (0–5 cm)</option>
+              <option value="30-70">Placa / para-choque (30–70 cm)</option>
+              <option value="0-150" selected>Carro (0–150 cm)</option>
+              <option value="0-180">Pessoa (0–180 cm)</option>
+              <option value="custom">Personalizado…</option>
+            </select>
+            <span id="targetCustom" class="hidden items-center gap-1 text-xs text-slate-400">
+              <input type="number" id="targetMin" min="0" max="250" step="5" class="w-12 bg-slate-900 border border-slate-700 rounded-md px-1 py-0.5 text-right text-slate-200 font-mono" />–<input type="number" id="targetMax" min="0" max="250" step="5" class="w-12 bg-slate-900 border border-slate-700 rounded-md px-1 py-0.5 text-right text-slate-200 font-mono" /> cm
+            </span>
+            <span id="coverageBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100%</span>
+          </div>
+          <div class="flex items-center gap-2" title="Gira guidão, farol e roda dianteira. Câmeras marcadas como “presas no guidão” acompanham.">
+            <span class="text-xs text-slate-400">Guidão</span>
+            <input type="range" id="rangeSteer" min="-35" max="35" step="1" value="0" class="w-24 cursor-pointer" />
+            <button id="valSteer" class="text-xs font-mono text-slate-300 hover:text-sky-300 w-12 text-left" title="Centralizar o guidão">0°</button>
+          </div>
+          <div id="gapInfo" class="text-xs text-slate-400"></div>
+          <div class="hidden sm:flex items-center gap-2 text-xs text-slate-400">
+            <span>Câmeras:</span>
+            <strong id="activeCount" class="text-slate-200">0</strong>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="toggleGrid" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Grade / Régua</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="toggleBlindspots" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Pontos Cegos</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300" title="Realça áreas vistas por mais de uma câmera">
+            <input type="checkbox" id="toggleOverlap" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Realçar Sobreposição</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300" title="Carro e pedestres de referência (arraste para mover; Shift+arrastar gira o carro)">
+            <input type="checkbox" id="refObjects" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Carro / pedestres</span>
+          </label>
+          <button id="btnResetRefs" class="text-slate-500 hover:text-sky-300" title="Voltar carro e pedestres às posições iniciais">↺</button>
+          <span class="hidden sm:inline text-slate-700">|</span>
+          <span class="text-slate-500" title="Partes da moto e das pessoas bloqueiam a visão das câmeras que estão na mesma faixa de altura">Oclusão:</span>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occMoto" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Moto</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occPiloto" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Piloto</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer text-slate-300">
+            <input type="checkbox" id="occGarupa" class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Garupa</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="canvasContainer" class="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden">
+        <canvas id="simCanvas" class="block w-full h-full"></canvas>
+
+        <!-- Zoom -->
+        <div class="absolute top-3 right-3 flex flex-col bg-slate-900/90 border border-slate-800 rounded-xl overflow-hidden shadow-lg text-sm">
+          <button id="btnZoomIn" class="w-8 h-8 hover:bg-slate-800" title="Aproximar (roda do mouse)">+</button>
+          <button id="btnZoomReset" class="w-8 h-8 hover:bg-slate-800 text-[10px] text-slate-400 border-y border-slate-800" title="Zoom padrão">1×</button>
+          <button id="btnZoomOut" class="w-8 h-8 hover:bg-slate-800" title="Afastar (roda do mouse)">−</button>
+        </div>
+
+        <div id="legend" class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur-md border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 pointer-events-none flex flex-wrap gap-3 shadow-lg max-w-[calc(100%-24px)]">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span>
+            <span>Arraste a câmera para mover</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block"></span>
+            <span>Arraste a ponta da seta para girar (<kbd>Shift</kbd> = passos de 5°)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/50 border border-rose-500 inline-block"></span>
+            <span>Ponto cego</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>
+            <span>Carro/pedestre: arraste para mover (<kbd>Shift</kbd> gira o carro)</span>
+          </div>
+        </div>
+
+        <!-- Toast -->
+        <div id="toast" class="hidden absolute bottom-16 left-1/2 -translate-x-1/2 bg-slate-800 border border-slate-700 rounded-xl px-4 py-2 text-xs text-slate-100 shadow-xl flex items-center gap-3 z-20">
+          <span id="toastMsg"></span>
+          <button id="toastAction" class="hidden font-semibold text-sky-400 hover:text-sky-300"></button>
+        </div>
+      </div>
+      <!-- Vista 3D (Three.js) -->
+      <div id="view3d" class="hidden relative flex-1 w-full h-full overflow-hidden">
+        <canvas id="canvas3d" class="block w-full h-full"></canvas>
+        <div id="view3dMsg" class="absolute inset-0 flex items-center justify-center text-sm text-slate-400 pointer-events-none">Carregando 3D…</div>
+        <button id="btn3dReset" class="absolute top-3 right-3 z-10 px-2.5 py-1 text-xs rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200" title="Voltar ao enquadramento inicial da vista 3D">⌖ Enquadrar</button>
+        <button id="btn3dOpts" class="lg:hidden absolute top-3 left-3 z-10 px-2.5 py-1 text-xs rounded-lg bg-slate-900/90 border border-slate-700 text-slate-200">Camadas</button>
+        <div id="panel3d" class="absolute top-3 left-3 bg-slate-900/90 border border-slate-800 rounded-xl px-3 py-2 text-[11px] text-slate-300 flex flex-col gap-1.5 shadow-lg max-w-[calc(100%-24px)]">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="showFrustums" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Campos de visão</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer">
+            <input type="checkbox" id="showPreview" checked class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Prévia da câmera selecionada</span>
+          </label>
+          <span class="text-slate-500">Arraste = girar • roda = zoom • botão direito = mover • clique numa câmera = selecionar • arraste carro/pedestre para mover</span>
+        </div>
+        <div id="pipFrame" class="hidden absolute pointer-events-none border-2 rounded-md"></div>
+        <div id="pipBar" class="hidden absolute flex items-center justify-between gap-2 px-2 py-1 bg-slate-900/90 rounded-t-md text-[11px]">
+          <span id="pipLabel" class="truncate text-slate-200"></span>
+          <button id="pipExpand" class="shrink-0 text-sky-400 hover:text-sky-300">Ampliar</button>
+        </div>
+      </div>
+
+      <!-- Dock (celular): câmeras, um controle por vez e acesso aos detalhes -->
+      <div id="mobileDock" class="lg:hidden shrink-0 bg-slate-900 border-t border-slate-800" style="padding-bottom: env(safe-area-inset-bottom)">
+        <div class="flex items-center gap-1 pl-2 pr-1 py-1.5">
+          <div id="dockCams" class="flex-1 min-w-0 flex gap-1.5 overflow-x-auto"></div>
+          <button id="dockToggle" class="shrink-0 w-8 h-8 rounded-lg text-slate-400 hover:text-white" title="Recolher / expandir controles" aria-expanded="true">⌄</button>
+        </div>
+        <div id="dockBody">
+          <div class="flex items-center gap-1.5 px-2 pb-1.5">
+            <div id="dockControls" class="flex-1 min-w-0 flex gap-1.5 overflow-x-auto"></div>
+            <button id="dockMore" class="shrink-0 px-2.5 py-1.5 text-xs rounded-lg bg-slate-800 border border-slate-700 text-sky-300">Mais ⋯</button>
+          </div>
+          <div id="dockStrip" class="flex items-center gap-2 px-3 pb-2">
+            <span id="dockLabel" class="text-[11px] font-medium text-slate-300 w-[68px] shrink-0 leading-tight"></span>
+            <button id="dockMinus" class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-lg leading-none text-slate-200 active:bg-slate-700" aria-label="Diminuir">−</button>
+            <input type="range" id="dockRange" class="flex-1 min-w-0 h-9 cursor-pointer" />
+            <button id="dockPlus" class="w-9 h-9 shrink-0 rounded-lg bg-slate-800 border border-slate-700 text-lg leading-none text-slate-200 active:bg-slate-700" aria-label="Aumentar">+</button>
+            <input type="number" id="dockNum" inputmode="decimal" class="w-14 shrink-0 bg-slate-950 border border-slate-700 rounded-md px-1.5 py-1 text-xs text-right text-sky-400 font-mono" />
+            <span id="dockUnit" class="text-[11px] text-slate-500 w-5 shrink-0"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Painel Lateral (celular: folha inferior aberta por "Mais ⋯") -->
+    <aside id="sheet" class="w-full lg:w-[390px] bg-slate-900 border-t lg:border-t-0 lg:border-l border-slate-800 flex flex-col max-h-[70vh] lg:max-h-[calc(100vh-65px)]">
+      <div class="lg:hidden flex items-center justify-between px-4 py-2 border-b border-slate-800 shrink-0">
+        <span class="text-xs font-semibold text-slate-300">Detalhes da câmera</span>
+        <button id="sheetClose" class="px-2 py-1 text-xs text-sky-400">Fechar ✕</button>
+      </div>
+
+      <div id="camListBlock" class="p-4 border-b border-slate-800">
+        <div class="flex items-center justify-between mb-2.5">
+          <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Câmeras Instaladas</h2>
+          <span class="text-[11px] text-slate-500">Clique para editar • ✕ remove</span>
+        </div>
+        <div id="cameraList" class="grid grid-cols-2 gap-2 max-h-44 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div id="inspectorPanel" class="p-4 flex-1 overflow-y-auto space-y-4">
+        <div class="flex items-center gap-2">
+          <input type="color" id="camColor" class="w-7 h-7 rounded-lg cursor-pointer bg-transparent border-0 p-0 shrink-0" title="Cor da câmera" />
+          <input type="text" id="camName" maxlength="40" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1 text-sm font-semibold text-white w-full focus:outline-none focus:border-sky-500" placeholder="Nome da câmera" />
+          <button id="btnDuplicateCam" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition shrink-0" title="Duplicar câmera (Ctrl+D)">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          </button>
+          <button id="btnDeleteCam" class="p-2 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 transition shrink-0" title="Remover câmera (Delete)">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Direção -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300" for="numAngle">Direção / Apontamento</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numAngle" min="0" max="359" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeAngle" min="0" max="359" step="1" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-[10px] text-slate-500">
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="0">Frente 0°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="90">Direita 90°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="180">Trás 180°</button>
+            <button type="button" class="quick-angle hover:text-sky-400" data-angle="270">Esquerda 270°</button>
+          </div>
+        </div>
+
+        <!-- FOV -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300" for="numFov">Abertura da Lente (FOV horizontal)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numFov" min="40" max="185" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeFov" min="40" max="185" step="1" class="w-full cursor-pointer" />
+          <div class="flex justify-between text-[10px] text-slate-500">
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="90">90° Padrão</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="140">140° Ampla</button>
+            <button type="button" class="quick-fov hover:text-sky-400" data-fov="170">170° Olho de peixe</button>
+          </div>
+        </div>
+
+        <!-- Vertical: inclinação, FOV vertical e vista lateral -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300" for="numTilt" title="Negativo = apontada para baixo">Inclinação (pitch)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numTilt" min="-60" max="30" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeTilt" min="-60" max="30" step="1" class="w-full cursor-pointer" />
+          <div class="flex items-center justify-between pt-1">
+            <label class="text-xs font-medium text-slate-300" for="numVfov">FOV vertical</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numVfov" min="30" max="180" step="1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">°</span>
+            </div>
+          </div>
+          <input type="range" id="rangeVfov" min="30" max="180" step="1" class="w-full cursor-pointer" />
+          <canvas id="sideCanvas" class="w-full h-28 rounded-lg bg-slate-950 border border-slate-800" title="Vista lateral da câmera selecionada (corte no plano da direção dela)"></canvas>
+        </div>
+
+        <!-- Alcance -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-300" for="numRange">Alcance útil de visualização</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numRange" min="1.5" max="8" step="0.1" class="w-16 bg-slate-900 border border-slate-700 rounded-md px-2 py-0.5 text-xs text-right text-sky-400 font-mono" />
+              <span class="text-xs text-slate-500">m</span>
+            </div>
+          </div>
+          <input type="range" id="rangeDist" min="1.5" max="8" step="0.1" class="w-full cursor-pointer" />
+        </div>
+
+        <!-- Posição -->
+        <div class="bg-slate-800/60 p-3 rounded-xl border border-slate-800 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-300">Posição na Moto (cm do centro)</span>
+            <button id="btnMirrorCam" class="text-[11px] text-sky-400 hover:underline" title="Espelha X e o ângulo (esquerda ↔ direita)">Espelhar Lado</button>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <label for="numPosX">Lateral (X)</label>
+                <input type="number" id="numPosX" min="-60" max="60" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
+              </div>
+              <input type="range" id="rangePosX" min="-60" max="60" step="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[9px] text-slate-600"><span>esq</span><span>dir</span></div>
+            </div>
+            <div>
+              <div class="flex items-center justify-between text-[11px] text-slate-400 mb-1">
+                <label for="numPosY">Longitudinal (Y)</label>
+                <input type="number" id="numPosY" min="-120" max="120" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
+              </div>
+              <input type="range" id="rangePosY" min="-120" max="120" step="1" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[9px] text-slate-600"><span>frente</span><span>trás</span></div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-slate-400 pt-1 border-t border-slate-700/50">
+            <label for="numPosZ" title="Altura da lente; entra no cálculo 3D de chão visível e oclusão">Altura do solo (Z)</label>
+            <div class="flex items-center gap-1">
+              <input type="number" id="numPosZ" min="0" max="160" step="1" class="w-14 bg-slate-900 border border-slate-700 rounded-md px-1.5 py-0.5 text-[11px] text-right text-slate-200 font-mono" />
+              <span class="text-slate-500">cm</span>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-[11px] text-slate-300 cursor-pointer" title="A câmera acompanha o esterço do guidão (farol, garfo, guidão e retrovisores giram juntos na NS200)">
+            <input type="checkbox" id="camSteered" class="rounded border-slate-700 bg-slate-800 text-sky-500 focus:ring-0" />
+            <span>Presa no guidão / farol (gira com o esterço)<span id="steerNote" class="text-amber-300"></span></span>
+          </label>
+          <div id="occInfo" class="text-[11px] text-slate-400 leading-snug"></div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-sky-950/40 border border-sky-800/50 text-xs text-sky-200/90 leading-relaxed">
+          <strong class="text-sky-400 block mb-0.5">Dica de Instalação na NS200:</strong>
+          Com lentes de <strong>170°</strong> recuadas sob o banco do carona (Y ≈ +48 cm), os cones laterais se cruzam com a frontal (sob o farol) e a traseira (sob a lanterna), eliminando pontos cegos no corredor sem precisar de hastes expostas.
+        </div>
+
+        <div class="text-[11px] text-slate-500 leading-relaxed">
+          <strong class="text-slate-400">Atalhos:</strong>
+          <kbd>Del</kbd> remover • <kbd>Ctrl+Z</kbd> desfazer • <kbd>Ctrl+D</kbd> duplicar •
+          <kbd>←↑↓→</kbd> mover 1 cm (<kbd>Shift</kbd> 5 cm) • <kbd>Q</kbd>/<kbd>E</kbd> girar 5° •
+          <kbd>Tab</kbd> próxima câmera • <kbd>[</kbd>/<kbd>]</kbd> esterçar guidão
+        </div>
+      </div>
+
+      <div id="emptyPanel" class="hidden p-6 flex-1 flex flex-col items-center justify-center text-center text-slate-400">
+        <p class="text-sm mb-3">Nenhuma câmera selecionada.</p>
+        <button id="btnAddEmpty" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold">
+          + Adicionar Câmera
+        </button>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    /**
+     * Simulador Interativo Top-Down para Bajaj Dominar NS200
+     * Coordenadas da moto em centímetros reais (aprox. 201 cm de comprimento total):
+     * Origem (0, 0) = centro geométrico do tanque/banco do piloto
+     * Y negativo = Frente (Farol ≈ -95 cm)
+     * Y positivo = Traseira (Rabeta/Placa ≈ +102 cm)
+     * X negativo = Esquerda (-X) | X positivo = Direita (+X)
+     * Ângulo: 0° = frente, sentido horário (90° = direita, 180° = trás, 270° = esquerda)
+     */
+
+    const canvas = document.getElementById('simCanvas');
+    const ctx = canvas.getContext('2d');
+    const container = document.getElementById('canvasContainer');
+
+    const STORAGE_KEY = 'simCamerasNS200:v1';
+    const USER_PRESETS_KEY = 'simCamerasNS200:presets:v1';
+    const STEER_LIMIT = 35;
+    const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8], tilt: [-60, 30], vfov: [30, 180], target: [0, 250] };
+    const BG_COLOR = '#020617';
+
+    const CAMERA_COLORS = ['#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#6366f1'];
+
+    // Estado
+    let cameras = [];
+    let selectedId = null;
+    let draggingMode = null; // 'move' | 'rotate' | null
+    let dragSnapshot = null; // estado antes do arraste (para desfazer)
+    let baseScale = 1;
+    let zoom = 1;
+    let scale = 1; // px por cm
+    let originX = 0;
+    let originY = 0;
+    let testRadiusM = 2.2;
+    let lastVisibility = new Map();
+    let target = { hMin: 0, hMax: 150 }; // faixa de altura do alvo (cm) usada na cobertura
+    let dockKey = 'angle'; // controle ativo na dock do celular
+    let dockOpen = true; // dock expandida (controles visíveis)
+    let steerDeg = 0; // esterço do guidão: positivo = para a direita
+    let viewCams = []; // câmeras na posição real (com o esterço aplicado às que estão presas no guidão)
+    let activePresetName = ''; // último preset carregado/salvo (sugestão de nome ao salvar)
+    let savedCam3d = null; // posição da câmera orbital 3D salva, aplicada quando a aba carrega
+
+    // Objetos de referência (cm, coordenadas da moto). rot = giro do carro em graus (horário)
+    const REFS_DEFAULT = {
+      car: { x: -240, y: 30, rot: 0 },
+      peds: [{ x: 0, y: -320 }, { x: 230, y: 60 }, { x: 0, y: 320 }, { x: -140, y: -260 }]
+    };
+    let refs = JSON.parse(JSON.stringify(REFS_DEFAULT));
+    const CAR_W = 180;
+    const CAR_L = 420;
+    const PED_R = 20;
+
+    const PRESETS = {
+      fourCarona: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#38bdf8', steered: true },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 160, vfov: 95, tilt: -10, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Carona)', x: -16, y: 48, z: 75, angle: 265, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Carona)', x: 16, y: 48, z: 75, angle: 95, fov: 170, vfov: 100, tilt: -15, range: 4.0, color: '#a855f7' }
+      ],
+      fourTanque: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#38bdf8', steered: true },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 150, vfov: 90, tilt: -10, range: 4.5, color: '#10b981' },
+        { id: 3, name: 'Lateral Esq (Aleta)', x: -22, y: -28, z: 70, angle: 255, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#f59e0b' },
+        { id: 4, name: 'Lateral Dir (Aleta)', x: 22, y: -28, z: 70, angle: 105, fov: 150, vfov: 90, tilt: -15, range: 3.8, color: '#a855f7' }
+      ],
+      twoStandard: [
+        { id: 1, name: 'Frontal (Farol)', x: 0, y: -92, z: 85, angle: 0, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#38bdf8', steered: true },
+        { id: 2, name: 'Traseira (Lanterna)', x: 0, y: 98, z: 80, angle: 180, fov: 165, vfov: 98, tilt: -10, range: 5.0, color: '#10b981' }
+      ]
+    };
+
+    const PRESET_LABELS = { fourCarona: '4 Câm (170° Carona)', fourTanque: '4 Câm (Aletas Tanque)', twoStandard: '2 Câm (Frente/Trás)' };
+
+    // Referências UI
+    const $ = (id) => document.getElementById(id);
+    const cameraListEl = $('cameraList');
+    const inspectorPanel = $('inspectorPanel');
+    const emptyPanel = $('emptyPanel');
+    const coverageBadge = $('coverageBadge');
+    const gapInfo = $('gapInfo');
+    const activeCountEl = $('activeCount');
+    const camNameInput = $('camName');
+    const camColorInput = $('camColor');
+    const rangeAngle = $('rangeAngle');
+    const numAngle = $('numAngle');
+    const rangeFov = $('rangeFov');
+    const numFov = $('numFov');
+    const rangeDist = $('rangeDist');
+    const numRange = $('numRange');
+    const rangePosX = $('rangePosX');
+    const rangePosY = $('rangePosY');
+    const numPosX = $('numPosX');
+    const numPosY = $('numPosY');
+    const numPosZ = $('numPosZ');
+    const rangeTilt = $('rangeTilt');
+    const numTilt = $('numTilt');
+    const rangeVfov = $('rangeVfov');
+    const numVfov = $('numVfov');
+    const sideCanvas = $('sideCanvas');
+    const sideCtx = sideCanvas.getContext('2d');
+    const toggleGrid = $('toggleGrid');
+    const toggleBlindspots = $('toggleBlindspots');
+    const toggleOverlap = $('toggleOverlap');
+    const occToggles = { moto: $('occMoto'), piloto: $('occPiloto'), garupa: $('occGarupa') };
+    const btnUndo = $('btnUndo');
+    const camSteered = $('camSteered');
+    const rangeSteer = $('rangeSteer');
+
+    // ---------- Utilidades ----------
+    const clamp = (v, [min, max]) => Math.max(min, Math.min(max, v));
+
+    function normalizeAngle(deg) {
+      let a = Math.round(deg) % 360;
+      if (a < 0) a += 360;
+      return a;
+    }
+
+    // 0° = cima/-Y, horário -> radianos do Canvas (0 = direita/+X)
+    function degToCanvasRad(deg) {
+      return ((deg - 90) * Math.PI) / 180;
+    }
+
+    function toCanvasX(cmX) { return originX + cmX * scale; }
+    function toCanvasY(cmY) { return originY + cmY * scale; }
+    function toMotoX(pxX) { return (pxX - originX) / scale; }
+    function toMotoY(pxY) { return (pxY - originY) / scale; }
+
+    function hexToRgba(hex, alpha) {
+      const n = parseInt(hex.replace('#', ''), 16);
+      return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+    }
+
+    // FOV vertical típico quando não informado (sensor 16:9 ≈ 0,6 do horizontal em lentes grande-angulares)
+    const defaultVfov = (fov) => Math.round(Math.min(140, fov * 0.6));
+
+    function sanitizeCamera(raw, fallbackId) {
+      const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
+      const color = /^#[0-9a-f]{6}$/i.test(raw.color) ? raw.color : CAMERA_COLORS[(fallbackId - 1) % CAMERA_COLORS.length];
+      return {
+        id: fallbackId,
+        name: String(raw.name ?? `Câmera ${fallbackId}`).slice(0, 40),
+        x: Math.round(clamp(num(raw.x ?? raw.x_cm, 0), LIMITS.x)),
+        y: Math.round(clamp(num(raw.y ?? raw.y_cm, 0), LIMITS.y)),
+        z: Math.round(clamp(num(raw.z ?? raw.z_cm, 70), LIMITS.z)),
+        angle: normalizeAngle(num(raw.angle ?? raw.angle_deg, 0)),
+        fov: Math.round(clamp(num(raw.fov ?? raw.fov_deg, 160), LIMITS.fov)),
+        vfov: Math.round(clamp(num(raw.vfov ?? raw.vfov_deg, defaultVfov(num(raw.fov ?? raw.fov_deg, 160))), LIMITS.vfov)),
+        tilt: Math.round(clamp(num(raw.tilt ?? raw.tilt_deg, 0), LIMITS.tilt)),
+        range: Math.round(clamp(num(raw.range ?? raw.range_m, 4), LIMITS.range) * 10) / 10,
+        color,
+        steered: Boolean(raw.steered ?? raw.noGuidao ?? false)
+      };
+    }
+
+    // ---------- Histórico (desfazer) ----------
+    const history = [];
+    let lastCkKey = null;
+    let lastCkTime = 0;
+
+    function snapshot() {
+      return JSON.stringify({ cameras, selectedId, refs, steerDeg });
+    }
+
+    // Edições contínuas com a mesma chave (ex.: arrastar um slider) viram um único passo
+    function checkpoint(key = null, snap = snapshot()) {
+      const now = Date.now();
+      if (key && key === lastCkKey && now - lastCkTime < 1200) {
+        lastCkTime = now;
+        return;
+      }
+      history.push(snap);
+      if (history.length > 100) history.shift();
+      lastCkKey = key;
+      lastCkTime = now;
+      btnUndo.disabled = false;
+    }
+
+    function undo() {
+      if (!history.length) return;
+      const s = JSON.parse(history.pop());
+      cameras = s.cameras;
+      selectedId = s.selectedId;
+      if (s.refs) refs = s.refs;
+      if (Number.isFinite(s.steerDeg)) setSteer(s.steerDeg, false);
+      lastCkKey = null;
+      btnUndo.disabled = history.length === 0;
+      commit();
+    }
+
+    // ---------- Persistência ----------
+    let saveTimer = null;
+    function uiState() {
+      return {
+        grid: toggleGrid.checked,
+        blindspots: toggleBlindspots.checked,
+        overlap: toggleOverlap.checked,
+        refObjects: $('refObjects').checked,
+        showFrustums: $('showFrustums').checked,
+        showPreview: $('showPreview').checked,
+        tab3d: view3dActive,
+        zoom,
+        pipExpanded,
+        dockKey,
+        dockOpen,
+        cam3d: three ? { p: three.camera.position.toArray(), t: three.controls.target.toArray() } : savedCam3d
+      };
+    }
+
+    function saveNow() {
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          cameras, selectedId, testRadiusM, target, occlusion: occlusionState(),
+          steerDeg, refs, activePresetName, ui: uiState()
+        }));
+      } catch (_) { /* armazenamento indisponível */ }
+    }
+
+    function scheduleSave() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveNow, 250);
+    }
+    // Garante que a última alteração seja gravada mesmo com F5 logo depois de mexer
+    window.addEventListener('pagehide', () => { if (saveTimer) saveNow(); });
+    window.addEventListener('beforeunload', () => { if (saveTimer) saveNow(); });
+
+    function sanitizeRefs(r) {
+      const n = (v, d) => (Number.isFinite(Number(v)) ? clamp(Number(v), [-1500, 1500]) : d);
+      const out = JSON.parse(JSON.stringify(REFS_DEFAULT));
+      if (!r || typeof r !== 'object') return out;
+      if (r.car) out.car = { x: n(r.car.x, out.car.x), y: n(r.car.y, out.car.y), rot: Number.isFinite(Number(r.car.rot)) ? Number(r.car.rot) % 360 : 0 };
+      if (Array.isArray(r.peds)) out.peds = r.peds.slice(0, 12).map((p, i) => ({ x: n(p?.x, out.peds[i]?.x ?? 0), y: n(p?.y, out.peds[i]?.y ?? 300) }));
+      return out;
+    }
+
+    function applyUiState(ui) {
+      if (!ui || typeof ui !== 'object') return;
+      const boxes = { grid: toggleGrid, blindspots: toggleBlindspots, overlap: toggleOverlap, refObjects: $('refObjects'), showFrustums: $('showFrustums'), showPreview: $('showPreview') };
+      for (const [k, el] of Object.entries(boxes)) if (typeof ui[k] === 'boolean') el.checked = ui[k];
+      if (Number.isFinite(ui.zoom)) {
+        zoom = Math.max(0.5, Math.min(3, ui.zoom));
+        $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
+      }
+      if (typeof ui.pipExpanded === 'boolean') pipExpanded = ui.pipExpanded;
+      if (typeof ui.dockKey === 'string') dockKey = ui.dockKey;
+      if (typeof ui.dockOpen === 'boolean') dockOpen = ui.dockOpen;
+      if (ui.cam3d && Array.isArray(ui.cam3d.p) && Array.isArray(ui.cam3d.t)) savedCam3d = ui.cam3d;
+    }
+
+    function loadSaved() {
+      try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!data || !Array.isArray(data.cameras)) return false;
+        cameras = data.cameras.map((c, i) => sanitizeCamera(c, i + 1));
+        selectedId = cameras.some((c) => c.id === data.selectedId) ? data.selectedId : cameras[0]?.id ?? null;
+        if (Number.isFinite(data.testRadiusM)) testRadiusM = clamp(data.testRadiusM, [1.5, 4]);
+        applyOcclusionState(data.occlusion);
+        applyTarget(data.target);
+        refs = sanitizeRefs(data.refs);
+        if (Number.isFinite(data.steerDeg)) setSteer(data.steerDeg, false);
+        if (typeof data.activePresetName === 'string') activePresetName = data.activePresetName;
+        applyUiState(data.ui);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function commit() {
+      syncUI();
+      draw();
+      scheduleSave();
+    }
+
+    // ---------- Toast ----------
+    let toastTimer = null;
+    function toast(msg, actionLabel, action) {
+      const el = $('toast');
+      const btn = $('toastAction');
+      $('toastMsg').textContent = msg;
+      if (actionLabel) {
+        btn.textContent = actionLabel;
+        btn.classList.remove('hidden');
+        btn.onclick = () => { action(); el.classList.add('hidden'); };
+      } else {
+        btn.classList.add('hidden');
+      }
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), actionLabel ? 6000 : 2500);
+    }
+
+    // ---------- Presets ----------
+    function loadPreset(presetKey) {
+      checkpoint();
+      cameras = JSON.parse(JSON.stringify(PRESETS[presetKey]));
+      selectedId = cameras[0]?.id ?? null;
+      activePresetName = '';
+      commit();
+    }
+
+    function getUserPresets() {
+      try {
+        const list = JSON.parse(localStorage.getItem(USER_PRESETS_KEY));
+        return Array.isArray(list) ? list.filter((p) => p && typeof p.name === 'string' && Array.isArray(p.cameras)) : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function setUserPresets(list) {
+      try {
+        localStorage.setItem(USER_PRESETS_KEY, JSON.stringify(list));
+        return true;
+      } catch (_) {
+        toast('Não foi possível salvar no navegador (armazenamento indisponível)');
+        return false;
+      }
+    }
+
+    function loadUserPreset(name) {
+      const p = getUserPresets().find((x) => x.name === name);
+      if (!p) return;
+      checkpoint();
+      cameras = p.cameras.map((c, i) => sanitizeCamera(c, i + 1));
+      selectedId = cameras[0]?.id ?? null;
+      activePresetName = p.name;
+      commit();
+      toast(`Preset "${p.name}" carregado (${cameras.length} câmera${cameras.length === 1 ? '' : 's'})`, 'Desfazer', undo);
+    }
+
+    function saveUserPreset() {
+      if (!cameras.length) { toast('Não há câmeras para salvar'); return; }
+      const list = getUserPresets();
+      const suggestion = activePresetName || `Meu preset ${list.length + 1}`;
+      const name = (window.prompt(`Nome do preset (${cameras.length} câmera${cameras.length === 1 ? '' : 's'}):`, suggestion) || '').trim().slice(0, 40);
+      if (!name) return;
+      const idx = list.findIndex((p) => p.name === name);
+      if (idx >= 0 && name !== activePresetName && !window.confirm(`Já existe um preset "${name}". Substituir?`)) return;
+      const entry = { name, savedAt: new Date().toISOString(), cameras: JSON.parse(JSON.stringify(cameras)) };
+      if (idx >= 0) list[idx] = entry; else list.push(entry);
+      if (!setUserPresets(list)) return;
+      activePresetName = name;
+      scheduleSave();
+      renderPresetMenu();
+      toast(idx >= 0 ? `Preset "${name}" atualizado` : `Preset "${name}" salvo`);
+    }
+
+    function deleteUserPreset(name) {
+      const list = getUserPresets();
+      const idx = list.findIndex((p) => p.name === name);
+      if (idx < 0) return;
+      const [removed] = list.splice(idx, 1);
+      if (!setUserPresets(list)) return;
+      if (activePresetName === name) { activePresetName = ''; scheduleSave(); }
+      renderPresetMenu();
+      toast(`Preset "${name}" excluído`, 'Desfazer', () => {
+        const cur = getUserPresets();
+        cur.splice(Math.min(idx, cur.length), 0, removed);
+        setUserPresets(cur);
+        renderPresetMenu();
+      });
+    }
+
+    function renderPresetMenu() {
+      const menu = $('presetMenu');
+      menu.replaceChildren();
+      const heading = (txt) => {
+        const h = document.createElement('div');
+        h.className = 'px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-slate-500';
+        h.textContent = txt;
+        menu.appendChild(h);
+      };
+      const item = (label, sub, onClick) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'block w-full flex-1 min-w-0 text-left px-3 py-2 rounded-lg hover:bg-slate-800 truncate';
+        b.textContent = label;
+        if (sub) {
+          const s = document.createElement('span');
+          s.className = 'text-slate-500 ml-1';
+          s.textContent = sub;
+          b.appendChild(s);
+        }
+        b.addEventListener('click', () => { menu.classList.add('hidden'); onClick(); });
+        return b;
+      };
+
+      heading('Padrão');
+      for (const [key, label] of Object.entries(PRESET_LABELS)) {
+        menu.appendChild(item(label, '', () => { loadPreset(key); toast('Preset carregado', 'Desfazer', undo); }));
+      }
+
+      heading('Meus presets');
+      const list = getUserPresets();
+      if (!list.length) {
+        const empty = document.createElement('div');
+        empty.className = 'px-3 py-1.5 text-slate-500';
+        empty.textContent = 'Nenhum salvo ainda';
+        menu.appendChild(empty);
+      }
+      for (const p of list) {
+        const row = document.createElement('div');
+        row.className = 'flex items-center';
+        const n = p.cameras.length;
+        row.appendChild(item(p.name, `${n} câm${p.name === activePresetName ? ' • atual' : ''}`, () => loadUserPreset(p.name)));
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.title = `Excluir "${p.name}"`;
+        del.className = 'shrink-0 w-7 h-7 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10';
+        del.textContent = '✕';
+        del.addEventListener('click', () => deleteUserPreset(p.name));
+        row.appendChild(del);
+        menu.appendChild(row);
+      }
+
+      const sep = document.createElement('div');
+      sep.className = 'border-t border-slate-800 my-1';
+      menu.appendChild(sep);
+      const saveBtn = item(activePresetName ? `Salvar em "${activePresetName}" / como novo…` : 'Salvar configuração atual como preset…', '', saveUserPreset);
+      saveBtn.classList.add('text-emerald-400', 'w-full');
+      menu.appendChild(saveBtn);
+    }
+
+    // ---------- Oclusão ----------
+    /**
+     * Obstáculos em vista superior (cm, mesmas coordenadas da moto) com a faixa de altura que ocupam (z, cm do solo).
+     * Um obstáculo só bloqueia uma câmera se a altura dela (cam.z) estiver dentro da faixa z do obstáculo:
+     * a simulação é 2D, então tratamos os raios da câmera como horizontais na altura de montagem.
+     * Medidas aproximadas da NS200 com piloto/garupa de ~1,75 m sentados.
+     */
+    const rectPts = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    const circlePts = (cx, cy, r, n = 10) =>
+      Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * 2 * Math.PI) * r, cy + Math.sin((i / n) * 2 * Math.PI) * r]);
+    // Faixa (braço) entre dois pontos com largura w
+    function segmentPts(x1, y1, x2, y2, w) {
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      const nx = (-(y2 - y1) / len) * (w / 2);
+      const ny = ((x2 - x1) / len) * (w / 2);
+      return [[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]];
+    }
+    const mirrorX = (pts) => pts.map(([x, y]) => [-x, y]).reverse();
+
+    const LEG_PILOTO = [[-12, 22], [-14, -16], [-23, -13], [-23, 12]];
+    const ARM_PILOTO = segmentPts(-19, -2, -33, -53, 9);
+    const LEG_GARUPA = [[-11, 54], [-12, 36], [-21, 38], [-21, 52]];
+
+    const OBSTACLES = [
+      { group: 'moto', name: 'Pneu dianteiro', steer: true, z: [0, 62], pts: rectPts(-6.5, -103, 13, 36) },
+      { group: 'moto', name: 'Pneu traseiro', z: [0, 62], pts: rectPts(-9, 62, 18, 40) },
+      {
+        group: 'moto', name: 'Chassi / tanque / banco', z: [25, 90],
+        pts: [[-13, -48], [-22, -32], [-19, -12], [-14, 15], [-16, 56], [-9, 86], [9, 86], [16, 56], [14, 15], [19, -12], [22, -32], [13, -48]]
+      },
+      { group: 'moto', name: 'Carenagem do farol', steer: true, z: [70, 112], pts: [[-11, -66], [-7, -86], [0, -90], [7, -86], [11, -66]] },
+      { group: 'moto', name: 'Guidão', steer: true, z: [92, 108], pts: [[-38, -50], [-14, -56], [14, -56], [38, -50], [38, -54], [14, -60], [-14, -60], [-38, -54]] },
+
+      { group: 'piloto', name: 'Tronco do piloto', z: [82, 150], pts: [[-21, -4], [21, -4], [16, 26], [-16, 26]] },
+      { group: 'piloto', name: 'Capacete do piloto', z: [128, 165], pts: circlePts(0, -10, 13) },
+      { group: 'piloto', name: 'Braço esq. do piloto', arm: -1, z: [95, 128], pts: ARM_PILOTO },
+      { group: 'piloto', name: 'Braço dir. do piloto', arm: 1, z: [95, 128], pts: mirrorX(ARM_PILOTO) },
+      { group: 'piloto', name: 'Perna esq. do piloto', z: [25, 88], pts: LEG_PILOTO },
+      { group: 'piloto', name: 'Perna dir. do piloto', z: [25, 88], pts: mirrorX(LEG_PILOTO) },
+
+      { group: 'garupa', name: 'Tronco do garupa', z: [88, 155], pts: [[-18, 38], [18, 38], [15, 62], [-15, 62]] },
+      { group: 'garupa', name: 'Capacete do garupa', z: [132, 170], pts: circlePts(0, 40, 12) },
+      { group: 'garupa', name: 'Perna esq. do garupa', z: [35, 92], pts: LEG_GARUPA },
+      { group: 'garupa', name: 'Perna dir. do garupa', z: [35, 92], pts: mirrorX(LEG_GARUPA) }
+    ];
+
+    // Câmeras encostadas numa superfície (até MOUNT_CLEARANCE cm) enxergam através dela,
+    // senão toda câmera montada na carenagem ficaria "cega" pela própria peça onde está presa.
+    const MOUNT_CLEARANCE = 6;
+
+    // ---------- Esterço ----------
+    // O eixo de direção é inclinado (caster): visto de cima, o pivô fica mais à frente quanto mais baixo.
+    // Aproximação: o eixo passa por y = −60 a 100 cm do solo e avança 0,4 cm a cada cm que desce
+    // (≈ centro da roda dianteira a 31 cm). Cada peça gira em torno do pivô na sua altura.
+    const steerPivotY = (z) => -60 - (100 - z) * 0.4;
+    function steerPoint(x, y, z, deg = steerDeg) {
+      const py = steerPivotY(z);
+      const r = (deg * Math.PI) / 180;
+      const c = Math.cos(r);
+      const sn = Math.sin(r);
+      const dy = y - py;
+      return [x * c - dy * sn, py + x * sn + dy * c];
+    }
+
+    // Câmera na posição real: as presas no guidão giram junto com o esterço
+    function placed(cam) {
+      if (!cam.steered || !steerDeg) return cam;
+      const [x, y] = steerPoint(cam.x, cam.y, cam.z);
+      return { ...cam, x, y, angle: (((cam.angle + steerDeg) % 360) + 360) % 360 };
+    }
+
+    OBSTACLES.forEach((o) => (o.pts0 = o.pts));
+    const GRIP = [33, -53]; // manopla direita (a esquerda é o espelho)
+    const SHOULDER = [19, -2];
+    let steerGeomFor = 0;
+    function updateSteerGeometry() {
+      if (steerGeomFor === steerDeg) return;
+      steerGeomFor = steerDeg;
+      for (const o of OBSTACLES) {
+        if (o.steer) {
+          const zm = (o.z[0] + o.z[1]) / 2;
+          o.pts = steerDeg ? o.pts0.map(([x, y]) => steerPoint(x, y, zm)) : o.pts0;
+        } else if (o.arm) {
+          // Braços do piloto acompanham as manoplas
+          if (!steerDeg) { o.pts = o.pts0; continue; }
+          const [gx, gy] = steerPoint(GRIP[0] * o.arm, GRIP[1], 100);
+          o.pts = segmentPts(SHOULDER[0] * o.arm, SHOULDER[1], gx, gy, 9);
+        }
+      }
+    }
+
+    function setSteer(deg, redraw = true) {
+      steerDeg = Math.round(clamp(Number(deg) || 0, [-STEER_LIMIT, STEER_LIMIT]));
+      rangeSteer.value = steerDeg;
+      $('valSteer').textContent = steerDeg === 0 ? '0°' : `${Math.abs(steerDeg)}° ${steerDeg > 0 ? 'D' : 'E'}`;
+      if (redraw) { syncUI(); draw(); scheduleSave(); }
+    }
+    const RAY_STEP_DEG = 0.5;
+
+    function occlusionState() {
+      return { moto: occToggles.moto.checked, piloto: occToggles.piloto.checked, garupa: occToggles.garupa.checked };
+    }
+
+    function applyOcclusionState(state) {
+      if (!state) return;
+      for (const k of Object.keys(occToggles)) if (typeof state[k] === 'boolean') occToggles[k].checked = state[k];
+    }
+
+    function activeObstacles() {
+      return OBSTACLES.filter((o) => occToggles[o.group].checked);
+    }
+
+    function pointInPolygon(x, y, pts) {
+      let inside = false;
+      for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+        const [xi, yi] = pts[i];
+        const [xj, yj] = pts[j];
+        if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+
+    // Distância t ao longo do raio (ox,oy)+t·(dx,dy) até o segmento AB; Infinity se não cruza.
+    // Intervalo semiaberto em u para não contar duas vezes um vértice compartilhado.
+    function raySegment(ox, oy, dx, dy, ax, ay, bx, by) {
+      const ex = bx - ax;
+      const ey = by - ay;
+      const den = dx * ey - dy * ex;
+      if (Math.abs(den) < 1e-9) return Infinity;
+      const wx = ax - ox;
+      const wy = ay - oy;
+      const t = (wx * ey - wy * ex) / den;
+      const u = (wx * dy - wy * dx) / den;
+      return t >= 0 && u >= 0 && u < 1 ? t : Infinity;
+    }
+
+    /**
+     * Trechos horizontais [a, b] (cm a partir da câmera) em que o raio projetado no chão passa por dentro
+     * de cada prisma (polígono × faixa z). Independe da elevação, então é calculado uma vez por azimute.
+     */
+    function prismIntervals(cam, dx, dy, obstacles) {
+      const out = [];
+      for (const o of obstacles) {
+        const ts = [];
+        const pts = o.pts;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          const q = pts[(i + 1) % pts.length];
+          const t = raySegment(cam.x, cam.y, dx, dy, p[0], p[1], q[0], q[1]);
+          if (t !== Infinity) ts.push(t);
+        }
+        let inside = pointInPolygon(cam.x, cam.y, pts);
+        if (!ts.length && !inside) continue;
+        ts.sort((m, n) => m - n);
+        let start = inside ? 0 : null;
+        for (const t of ts) {
+          if (start === null) start = t;
+          else { out.push([start, t, o]); start = null; }
+        }
+        if (start !== null) out.push([start, Infinity, o]);
+      }
+      // Câmeras encostadas numa peça (até MOUNT_CLEARANCE) enxergam através dela
+      return out
+        .filter(([, b]) => b > MOUNT_CLEARANCE)
+        .map(([a, b, o]) => [Math.max(a, MOUNT_CLEARANCE), b, o]);
+    }
+
+    // Bordas inferior/superior do FOV vertical (graus, limitadas para o tan não explodir)
+    function verticalEdges(cam) {
+      return {
+        lo: Math.max(-89.5, cam.tilt - cam.vfov / 2),
+        hi: Math.min(89.5, cam.tilt + cam.vfov / 2)
+      };
+    }
+
+    // Distância horizontal (cm) a partir da qual a câmera enxerga o chão, e até onde (dentro do alcance)
+    function groundFootprint(cam) {
+      const { lo, hi } = verticalEdges(cam);
+      const maxD = cam.range * 100;
+      const z = Math.max(cam.z, 1);
+      if (lo >= 0) return null; // lente não aponta para o chão
+      const near = z / Math.tan((-lo * Math.PI) / 180);
+      const far = hi >= 0 ? maxD : Math.min(maxD, z / Math.tan((-hi * Math.PI) / 180));
+      return near > maxD ? null : { near, far };
+    }
+
+    /**
+     * Visibilidade 2.5D. Para cada azimute dentro do FOV horizontal e cada distância horizontal D,
+     * verifica se alguma altura da faixa do alvo [hMin, hMax] é vista: a elevação precisa caber no
+     * FOV vertical (com a inclinação) e a reta câmera → alvo não pode atravessar nenhum prisma.
+     * Resultado: grade azimute × distância (1 = visto), usada no desenho e na cobertura.
+     */
+    function computeVisibility(cam, fast = false) {
+      const azStepTarget = fast ? 1 : RAY_STEP_DEG;
+      const dStep = fast ? 20 : 10;
+      const hStep = 10;
+      const maxD = cam.range * 100;
+      const nAz = Math.max(2, Math.ceil(cam.fov / azStepTarget) + 1);
+      const step = cam.fov / (nAz - 1);
+      const start = cam.angle - cam.fov / 2;
+      const nD = Math.floor(maxD / dStep);
+      const grid = new Uint8Array(nAz * nD);
+      const near = new Float32Array(nAz).fill(-1);
+      const far = new Float32Array(nAz).fill(-1);
+      const { lo, hi } = verticalEdges(cam);
+      const tanLo = Math.tan((lo * Math.PI) / 180);
+      const tanHi = Math.tan((hi * Math.PI) / 180);
+      const obstacles = activeObstacles();
+      const hitBy = new Set();
+      let inView = 0;
+      let blocked = 0;
+
+      for (let i = 0; i < nAz; i++) {
+        const rad = degToCanvasRad(start + i * step);
+        const dx = Math.cos(rad);
+        const dy = Math.sin(rad);
+        const intervals = prismIntervals(cam, dx, dy, obstacles);
+
+        for (let k = 0; k < nD; k++) {
+          const d = (k + 1) * dStep;
+          // Alturas que cabem no FOV vertical nesta distância, recortadas pela faixa do alvo
+          const hLow = Math.max(target.hMin, cam.z + d * tanLo);
+          const hHigh = Math.min(target.hMax, cam.z + d * tanHi);
+          if (hLow > hHigh) continue;
+          inView++;
+
+          let seen = false;
+          let blocker = null;
+          const nH = Math.max(1, Math.ceil((hHigh - hLow) / hStep) + 1);
+          for (let j = 0; j < nH && !seen; j++) {
+            const h = nH === 1 ? (hLow + hHigh) / 2 : hLow + ((hHigh - hLow) * j) / (nH - 1);
+            let hit = null;
+            for (const [a, b, o] of intervals) {
+              if (a >= d) continue;
+              const tb = Math.min(b, d);
+              const za = cam.z + ((h - cam.z) * a) / d;
+              const zb = cam.z + ((h - cam.z) * tb) / d;
+              if (Math.max(za, zb) >= o.z[0] && Math.min(za, zb) <= o.z[1]) { hit = o; break; }
+            }
+            if (hit) blocker = blocker || hit;
+            else seen = true;
+          }
+
+          if (seen) {
+            grid[i * nD + k] = 1;
+            if (near[i] < 0) near[i] = d;
+            far[i] = d;
+          } else if (blocker) {
+            blocked++;
+            hitBy.add(blocker);
+          }
+        }
+      }
+
+      return {
+        start, step, nAz, nD, dStep, grid, near, far, hitBy,
+        blockedPct: inView ? Math.round((blocked / inView) * 100) : 0,
+        ground: groundFootprint(cam)
+      };
+    }
+
+    function computeAllVisibility(fast = false) {
+      const map = new Map();
+      for (const cam of viewCams) map.set(cam.id, computeVisibility(cam, fast && cam.id !== selectedId));
+      return map;
+    }
+
+    // ---------- Cobertura ----------
+    // Amostra 360 pontos num círculo ao redor do centro da moto e verifica se alguma câmera enxerga o alvo ali (2.5D, com oclusão)
+    function calculatePerimeterCoverage(visibility = computeAllVisibility()) {
+      const covered = new Array(360).fill(false);
+      const testRadius = testRadiusM * 100;
+
+      for (let deg = 0; deg < 360; deg++) {
+        const rad = degToCanvasRad(deg);
+        const px = Math.cos(rad) * testRadius;
+        const py = Math.sin(rad) * testRadius;
+
+        for (const cam of viewCams) {
+          const dx = px - cam.x;
+          const dy = py - cam.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > cam.range * 100) continue;
+
+          const pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+          const rel = ((((pointDeg - cam.angle) % 360) + 540) % 360) - 180; // -180..180
+          if (Math.abs(rel) > cam.fov / 2) continue;
+
+          const vis = visibility.get(cam.id);
+          const ia = Math.max(0, Math.min(vis.nAz - 1, Math.round((rel + cam.fov / 2) / vis.step)));
+          const id = Math.max(0, Math.min(vis.nD - 1, Math.round(dist / vis.dStep) - 1));
+          if (vis.nD > 0 && vis.grid[ia * vis.nD + id]) {
+            covered[deg] = true;
+            break;
+          }
+        }
+      }
+
+      // Localiza trechos contíguos sem cobertura (circular)
+      const gaps = [];
+      const total = covered.filter(Boolean).length;
+      if (total === 0) {
+        gaps.push({ start: 0, size: 360 });
+      } else if (total < 360) {
+        const startIdx = covered.indexOf(true);
+        let run = null;
+        for (let k = 1; k <= 360; k++) {
+          const d = (startIdx + k) % 360;
+          if (!covered[d]) {
+            if (!run) run = { start: d, size: 0 };
+            run.size++;
+          } else if (run) {
+            gaps.push(run);
+            run = null;
+          }
+        }
+      }
+      gaps.sort((a, b) => b.size - a.size);
+
+      return { percent: Math.round((total / 360) * 100), covered, gaps };
+    }
+
+    function directionName(deg) {
+      const names = ['frente', 'frente-direita', 'direita', 'trás-direita', 'trás', 'trás-esquerda', 'esquerda', 'frente-esquerda'];
+      return names[Math.round(normalizeAngle(deg) / 45) % 8];
+    }
+
+    // ---------- Desenho ----------
+    function resizeCanvas() {
+      const rect = container.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      originX = rect.width / 2;
+      originY = rect.height / 2;
+
+      const minDim = Math.min(rect.width, rect.height);
+      baseScale = Math.max(0.3, Math.min(1.15, minDim / (rect.width < 640 ? 560 : 920)));
+      scale = baseScale * zoom;
+
+      draw();
+    }
+
+    function setZoom(z) {
+      zoom = Math.max(0.5, Math.min(3, z));
+      scale = baseScale * zoom;
+      $('btnZoomReset').textContent = `${zoom.toFixed(zoom < 1 ? 2 : 1).replace(/\.0+$/, '')}×`;
+      draw();
+      scheduleSave();
+    }
+
+    function drawGrid(width, height) {
+      if (!toggleGrid.checked) return;
+
+      ctx.save();
+      const stepPx = 50 * scale;
+
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.lineWidth = 1;
+      for (let x = originX % stepPx; x < width; x += stepPx) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+      }
+      for (let y = originY % stepPx; y < height; y += stepPx) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+      }
+
+      ctx.setLineDash([4, 4]);
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.font = '10px Inter, sans-serif';
+      for (let m = 1; m <= 8; m++) {
+        const r = m * 100 * scale;
+        if (r > Math.hypot(width, height)) break;
+        ctx.beginPath();
+        ctx.arc(originX, originY, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillText(`${m}m`, originX + 4, originY - r + 12);
+      }
+
+      ctx.setLineDash([]);
+      ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+      ctx.font = '600 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('▲ FRENTE', originX, 22);
+      ctx.fillText('▼ TRASEIRA', originX, height - 12);
+      ctx.restore();
+    }
+
+    // Desenho vetorial detalhado em vista superior da Bajaj Dominar NS200
+    function drawNS200TopDown() {
+      ctx.save();
+      ctx.translate(originX, originY);
+      ctx.scale(scale, scale);
+
+      // Sombra projetada no chão
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 28, 104, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Peças que giram com o guidão: transforma em torno do pivô de direção na altura da peça
+      const steerTransform = (z) => {
+        const py = steerPivotY(z);
+        ctx.translate(0, py);
+        ctx.rotate((steerDeg * Math.PI) / 180);
+        ctx.translate(0, -py);
+      };
+      ctx.save();
+      steerTransform(31);
+
+      // 1. Pneu Dianteiro (100/80-17) -> Y: -102 a -68
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(-6.5, -103, 13, 36, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sulcos do pneu dianteiro
+      ctx.strokeStyle = '#334155';
+      ctx.beginPath();
+      ctx.moveTo(-4, -95); ctx.lineTo(0, -90); ctx.lineTo(4, -95);
+      ctx.moveTo(-4, -82); ctx.lineTo(0, -77); ctx.lineTo(4, -82);
+      ctx.stroke();
+
+      // Para-lama dianteiro
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath();
+      ctx.roundRect(-8, -94, 16, 22, 5);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+
+      // 2. Pneu Traseiro (130/70-17) -> Y: +64 a +103
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#475569';
+      ctx.beginPath();
+      ctx.roundRect(-9, 62, 18, 40, 7);
+      ctx.fill();
+      ctx.stroke();
+
+      // Suporte de placa / rabeta estendida
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#64748b';
+      ctx.beginPath();
+      ctx.roundRect(-7, 94, 14, 11, 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // 3. Balança traseira e escapamento curto (underbelly)
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(-11, 45, 3.5, 36);
+      ctx.fillRect(7.5, 45, 3.5, 36);
+
+      // 4. Bloco do motor / Pedaleiras piloto e garupa
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#64748b';
+      // Pedaleiras piloto
+      ctx.fillRect(-22, 8, 9, 3.5);
+      ctx.fillRect(13, 8, 9, 3.5);
+      // Pedaleiras garupa
+      ctx.fillRect(-19, 44, 7, 3);
+      ctx.fillRect(12, 44, 7, 3);
+
+      // 5. Chassi perimetral e Aletas laterais do tanque (característica da NS200)
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(-13, -48);
+      ctx.lineTo(-22, -32); // ponta da aleta esquerda
+      ctx.lineTo(-19, -12);
+      ctx.lineTo(-14, 15);
+      ctx.lineTo(-16, 56);
+      ctx.lineTo(-9, 86);
+      ctx.lineTo(9, 86);
+      ctx.lineTo(16, 56);
+      ctx.lineTo(14, 15);
+      ctx.lineTo(19, -12);
+      ctx.lineTo(22, -32); // ponta da aleta direita
+      ctx.lineTo(13, -48);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // 6. Tanque de combustível esculpido (12L)
+      const tankGrad = ctx.createLinearGradient(-16, -42, 16, -42);
+      tankGrad.addColorStop(0, '#334155');
+      tankGrad.addColorStop(0.5, '#64748b');
+      tankGrad.addColorStop(1, '#334155');
+      ctx.fillStyle = tankGrad;
+      ctx.beginPath();
+      ctx.moveTo(-11, -44);
+      ctx.quadraticCurveTo(-18, -26, -12, -4);
+      ctx.lineTo(12, -4);
+      ctx.quadraticCurveTo(18, -26, 11, -44);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Tampa do tanque
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(0, -26, 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#94a3b8';
+      ctx.stroke();
+
+      // 7. Banco Bipartido (Piloto + Carona)
+      // Banco do Piloto
+      ctx.fillStyle = '#0f172a';
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-11, -3);
+      ctx.quadraticCurveTo(-15, 16, -13, 33);
+      ctx.lineTo(13, 33);
+      ctx.quadraticCurveTo(15, 16, 11, -3);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Banco do Carona (elevado)
+      ctx.fillStyle = '#1e293b';
+      ctx.beginPath();
+      ctx.moveTo(-11, 35);
+      ctx.lineTo(-9, 68);
+      ctx.quadraticCurveTo(0, 72, 9, 68);
+      ctx.lineTo(11, 35);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Alças do garupa (laterais da rabeta)
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(-12, 42);
+      ctx.quadraticCurveTo(-16, 56, -11, 70);
+      ctx.moveTo(12, 42);
+      ctx.quadraticCurveTo(16, 56, 11, 70);
+      ctx.stroke();
+
+      // Lanterna traseira bipartida em LED
+      ctx.fillStyle = '#ef4444';
+      ctx.fillRect(-6, 84, 4.5, 2.5);
+      ctx.fillRect(1.5, 84, 4.5, 2.5);
+
+      // 8. Conjunto Frontal: Carenagem do Farol, Painel, Guidão e Retrovisores (giram com o esterço)
+      ctx.save();
+      steerTransform(95);
+      // Carenagem do farol ("cabeça de lobo")
+      ctx.fillStyle = '#334155';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(-11, -66);
+      ctx.lineTo(-7, -86);
+      ctx.quadraticCurveTo(0, -90, 7, -86);
+      ctx.lineTo(11, -66);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Feixe sutil do farol dianteiro
+      const headGrad = ctx.createLinearGradient(0, -88, 0, -115);
+      headGrad.addColorStop(0, 'rgba(254, 249, 195, 0.35)');
+      headGrad.addColorStop(1, 'rgba(254, 249, 195, 0)');
+      ctx.fillStyle = headGrad;
+      ctx.beginPath();
+      ctx.moveTo(-6, -88);
+      ctx.lineTo(-16, -115);
+      ctx.lineTo(16, -115);
+      ctx.lineTo(6, -88);
+      ctx.closePath();
+      ctx.fill();
+
+      // Painel Digital
+      ctx.fillStyle = '#0284c7';
+      ctx.fillRect(-6, -68, 12, 6);
+
+      // Guidão / Semi-guidões (largura ~80 cm -> -40 a +40)
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 3.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-38, -52);
+      ctx.lineTo(-14, -58);
+      ctx.lineTo(14, -58);
+      ctx.lineTo(38, -52);
+      ctx.stroke();
+
+      // Manoplas
+      ctx.strokeStyle = '#0f172a';
+      ctx.lineWidth = 4.5;
+      ctx.beginPath();
+      ctx.moveTo(-39, -51.8);
+      ctx.lineTo(-29, -54.2);
+      ctx.moveTo(29, -54.2);
+      ctx.lineTo(39, -51.8);
+      ctx.stroke();
+
+      // Retrovisores
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(-27, -55);
+      ctx.lineTo(-36, -65);
+      ctx.moveTo(27, -55);
+      ctx.lineTo(36, -65);
+      ctx.stroke();
+
+      ctx.fillStyle = '#1e293b';
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.ellipse(-40, -66, 7, 3, -0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.ellipse(40, -66, 7, 3, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.restore();
+    }
+
+    function drawCameraCones(coverageData, visibility) {
+      // 1. Pontos cegos: setores do centro da moto até o raio de teste
+      if (toggleBlindspots.checked) {
+        ctx.save();
+        const outerR = testRadiusM * 100 * scale;
+        const innerR = Math.min(110, testRadiusM * 60) * scale;
+        ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+        for (let deg = 0; deg < 360; deg++) {
+          if (coverageData.covered[deg]) continue;
+          const rad1 = degToCanvasRad(deg - 0.5);
+          const rad2 = degToCanvasRad(deg + 0.5);
+          ctx.beginPath();
+          ctx.arc(originX, originY, outerR, rad1, rad2);
+          ctx.arc(originX, originY, innerR, rad2, rad1, true);
+          ctx.closePath();
+          ctx.fill();
+        }
+        // Círculo de medição
+        ctx.setLineDash([2, 5]);
+        ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(originX, originY, outerR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 2. Cones
+      viewCams.forEach((cam) => {
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        const radiusPx = cam.range * 100 * scale;
+        const startRad = degToCanvasRad(cam.angle - cam.fov / 2);
+        const endRad = degToCanvasRad(cam.angle + cam.fov / 2);
+        const isSelected = cam.id === selectedId;
+
+        ctx.save();
+        // "lighter" soma as cores: áreas vistas por 2+ câmeras ficam mais claras
+        if (toggleOverlap.checked) ctx.globalCompositeOperation = 'lighter';
+
+        const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radiusPx);
+        const alphaBase = toggleOverlap.checked ? (isSelected ? 0.22 : 0.14) : (isSelected ? 0.30 : 0.18);
+        grad.addColorStop(0, hexToRgba(cam.color, alphaBase + 0.12));
+        grad.addColorStop(0.75, hexToRgba(cam.color, alphaBase * 0.65));
+        grad.addColorStop(1, hexToRgba(cam.color, 0.02));
+
+        // Região onde o alvo é visto: para cada azimute, os trechos contíguos de distância marcados na grade
+        const vis = visibility.get(cam.id);
+        const maxD = cam.range * 100;
+        const half = vis.step / 2;
+        const fovStart = vis.start;
+        const fovEnd = vis.start + (vis.nAz - 1) * vis.step;
+        const pt = (deg, d) => {
+          const r = degToCanvasRad(deg);
+          return [cx + Math.cos(r) * d * scale, cy + Math.sin(r) * d * scale];
+        };
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        for (let i = 0; i < vis.nAz; i++) {
+          const az = vis.start + i * vis.step;
+          const a0 = Math.max(fovStart, az - half);
+          const a1 = Math.min(fovEnd, az + half);
+          let k = 0;
+          while (k < vis.nD) {
+            if (!vis.grid[i * vis.nD + k]) { k++; continue; }
+            const k0 = k;
+            while (k < vis.nD && vis.grid[i * vis.nD + k]) k++;
+            const r0 = Math.max(0, (k0 + 0.5) * vis.dStep);
+            const r1 = Math.min(maxD, (k + 0.5) * vis.dStep);
+            const p1 = pt(a0, r0), p2 = pt(a0, r1), p3 = pt(a1, r1), p4 = pt(a1, r0);
+            ctx.moveTo(p1[0], p1[1]);
+            ctx.lineTo(p2[0], p2[1]);
+            ctx.lineTo(p3[0], p3[1]);
+            ctx.lineTo(p4[0], p4[1]);
+            ctx.closePath();
+          }
+        }
+        ctx.fill();
+
+        // Contorno: borda distante (sólida) e borda próxima (tracejada, mostra o "buraco" perto da moto)
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.strokeStyle = hexToRgba(cam.color, isSelected ? 0.85 : 0.45);
+        ctx.lineWidth = isSelected ? 1.8 : 1;
+        const strokeEdge = (arr, offset) => {
+          ctx.beginPath();
+          let pen = false;
+          for (let i = 0; i < vis.nAz; i++) {
+            if (arr[i] < 0) { pen = false; continue; }
+            const [px, py] = pt(vis.start + i * vis.step, Math.min(maxD, arr[i] + offset));
+            if (pen) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+            pen = true;
+          }
+          ctx.stroke();
+        };
+        ctx.setLineDash(isSelected ? [] : [4, 4]);
+        strokeEdge(vis.far, vis.dStep / 2);
+        if (isSelected) {
+          ctx.setLineDash([3, 3]);
+          strokeEdge(vis.near, -vis.dStep / 2);
+        }
+
+        // Cone nominal (FOV horizontal × alcance) em tracejado fino, para comparar com o que é visto
+        if (isSelected) {
+          ctx.strokeStyle = hexToRgba(cam.color, 0.35);
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 4]);
+          ctx.beginPath();
+          ctx.moveTo(cx, cy);
+          ctx.arc(cx, cy, radiusPx, startRad, endRad);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      });
+    }
+
+    // A câmera (posição real) enxerga algum trecho da faixa de altura [hMin, hMax] no ponto (px, py)?
+    function camSeesPoint(cam, px, py, hMin, hMax, obstacles) {
+      const dx = px - cam.x;
+      const dy = py - cam.y;
+      const d = Math.hypot(dx, dy);
+      if (d < 1 || d > cam.range * 100) return false;
+      const pointDeg = (Math.atan2(dy, dx) * 180) / Math.PI + 90;
+      const rel = ((((pointDeg - cam.angle) % 360) + 540) % 360) - 180;
+      if (Math.abs(rel) > cam.fov / 2) return false;
+      const { lo, hi } = verticalEdges(cam);
+      const hLow = Math.max(hMin, cam.z + d * Math.tan((lo * Math.PI) / 180));
+      const hHigh = Math.min(hMax, cam.z + d * Math.tan((hi * Math.PI) / 180));
+      if (hLow > hHigh) return false;
+      const intervals = prismIntervals(cam, dx / d, dy / d, obstacles);
+      const nH = Math.max(1, Math.ceil((hHigh - hLow) / 10) + 1);
+      for (let j = 0; j < nH; j++) {
+        const h = nH === 1 ? (hLow + hHigh) / 2 : hLow + ((hHigh - hLow) * j) / (nH - 1);
+        let blocked = false;
+        for (const [a, b, o] of intervals) {
+          if (a >= d) continue;
+          const tb = Math.min(b, d);
+          const za = cam.z + ((h - cam.z) * a) / d;
+          const zb = cam.z + ((h - cam.z) * tb) / d;
+          if (Math.max(za, zb) >= o.z[0] && Math.min(za, zb) <= o.z[1]) { blocked = true; break; }
+        }
+        if (!blocked) return true;
+      }
+      return false;
+    }
+
+    function carOutlinePoints() {
+      const r = (refs.car.rot * Math.PI) / 180;
+      const pts = [];
+      for (const [u, v] of [[-1, -1], [0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0]]) {
+        const lx = (u * CAR_W) / 2;
+        const ly = (v * CAR_L) / 2;
+        pts.push([refs.car.x + lx * Math.cos(r) - ly * Math.sin(r), refs.car.y + lx * Math.sin(r) + ly * Math.cos(r)]);
+      }
+      return pts;
+    }
+
+    // Números (1, 2, …) das câmeras que enxergam o pedestre (0–175 cm) ou alguma parte do carro (0–150 cm)
+    function refSeenBy(kind, index) {
+      const obstacles = activeObstacles();
+      const pts = kind === 'car' ? carOutlinePoints() : [[refs.peds[index].x, refs.peds[index].y]];
+      const hMax = kind === 'car' ? 150 : 175;
+      const seen = [];
+      viewCams.forEach((cam, i) => {
+        if (pts.some(([x, y]) => camSeesPoint(cam, x, y, 0, hMax, obstacles))) seen.push(i + 1);
+      });
+      return seen;
+    }
+
+    function drawRefs() {
+      if (!$('refObjects').checked) return;
+      const label = (x, y, seen) => {
+        ctx.font = '600 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const txt = seen.length ? `visto: ${seen.join(', ')}` : 'não visto';
+        const w = ctx.measureText(txt).width + 8;
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+        ctx.beginPath();
+        ctx.roundRect(x - w / 2, y - 7, w, 14, 4);
+        ctx.fill();
+        ctx.fillStyle = seen.length ? '#6ee7b7' : '#fda4af';
+        ctx.fillText(txt, x, y);
+      };
+
+      // Carro
+      const seenCar = refSeenBy('car');
+      ctx.save();
+      ctx.translate(toCanvasX(refs.car.x), toCanvasY(refs.car.y));
+      ctx.rotate((refs.car.rot * Math.PI) / 180);
+      ctx.scale(scale, scale);
+      ctx.fillStyle = 'rgba(185, 28, 28, 0.55)';
+      ctx.strokeStyle = seenCar.length ? '#34d399' : '#fb7185';
+      ctx.lineWidth = 2 / scale;
+      ctx.beginPath();
+      ctx.roundRect(-CAR_W / 2, -CAR_L / 2, CAR_W, CAR_L, 22);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(127, 29, 29, 0.9)'; // cabine (mesma posição da vista 3D)
+      ctx.fillRect(-80, -90, 160, 220);
+      ctx.fillStyle = 'rgba(148, 197, 255, 0.35)'; // para-brisa
+      ctx.fillRect(-72, -90, 144, 30);
+      ctx.restore();
+      label(toCanvasX(refs.car.x), toCanvasY(refs.car.y), seenCar);
+
+      // Pedestres
+      refs.peds.forEach((p, i) => {
+        const seen = refSeenBy('ped', i);
+        const x = toCanvasX(p.x);
+        const y = toCanvasY(p.y);
+        ctx.save();
+        ctx.fillStyle = '#f97316';
+        ctx.strokeStyle = seen.length ? '#34d399' : '#fb7185';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(5, PED_R * scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#fcd34d';
+        ctx.beginPath();
+        ctx.arc(x, y, Math.max(2.5, 11 * scale), 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        label(x, y + Math.max(5, PED_R * scale) + 10, seen);
+      });
+    }
+
+    function pathPolygon(pts) {
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)));
+      ctx.closePath();
+    }
+
+    // Desenha piloto/garupa (quando ativos) e destaca os obstáculos que afetam a câmera selecionada
+    function drawPeopleAndBlockers() {
+      ctx.save();
+      ctx.translate(originX, originY);
+      ctx.scale(scale, scale);
+      ctx.lineJoin = 'round';
+
+      const STYLE = {
+        piloto: { body: 'rgba(71, 85, 105, 0.92)', helmet: '#1e293b', stroke: '#94a3b8' },
+        garupa: { body: 'rgba(100, 116, 139, 0.85)', helmet: '#334155', stroke: '#cbd5e1' }
+      };
+      // Ordem: pernas, tronco, braços, capacete
+      const order = (o) => (o.name.startsWith('Perna') ? 0 : o.name.startsWith('Tronco') ? 1 : o.name.startsWith('Braço') ? 2 : 3);
+      OBSTACLES.filter((o) => o.group !== 'moto' && occToggles[o.group].checked)
+        .sort((a, b) => order(a) - order(b))
+        .forEach((o) => {
+          const st = STYLE[o.group];
+          pathPolygon(o.pts);
+          ctx.fillStyle = o.name.startsWith('Capacete') ? st.helmet : st.body;
+          ctx.strokeStyle = st.stroke;
+          ctx.lineWidth = 1;
+          ctx.fill();
+          ctx.stroke();
+        });
+
+      // Viseiras para indicar para onde as pessoas olham
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      if (occToggles.piloto.checked) ctx.fillRect(-6, -22, 12, 3);
+      if (occToggles.garupa.checked) ctx.fillRect(-5, 29, 10, 2.5);
+
+      const sel = cameras.find((c) => c.id === selectedId);
+      const vis = sel && lastVisibility.get(sel.id);
+      if (sel && vis) {
+        ctx.setLineDash([3, 2]);
+        for (const o of vis.hitBy) {
+          pathPolygon(o.pts);
+          ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(251, 191, 36, 0.95)';
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    function updateOcclusionInfo() {
+      const el = $('occInfo');
+      const sel = cameras.find((c) => c.id === selectedId);
+      const vis = sel && lastVisibility.get(sel.id);
+      if (!vis) { el.textContent = ''; return; }
+      const m = (cm) => (cm / 100).toFixed(2).replace('.', ',');
+      const g = vis.ground;
+      const groundTxt = g
+        ? `Chão visível de <strong class="text-slate-200">${m(g.near)} m</strong> até ${m(g.far)} m.`
+        : '<span class="text-rose-400">A lente não enxerga o chão</span> (inclinação alta demais).';
+      const label = `Alvo ${target.hMin}–${target.hMax} cm:`;
+      if (vis.blockedPct === 0) {
+        el.innerHTML = `${groundTxt}<br>${label} <span class="text-emerald-400">sem bloqueios</span>.`;
+        return;
+      }
+      const names = [...vis.hitBy].map((o) => o.name).join(', ');
+      el.innerHTML = `${groundTxt}<br>${label} <strong class="text-amber-400">${vis.blockedPct}%</strong> do campo bloqueado por: `;
+      el.appendChild(document.createTextNode(names));
+    }
+
+    function drawCameraHandles() {
+      // Selecionada por último, para ficar por cima
+      const ordered = viewCams.map((c, i) => ({ c, i })).sort((a, b) => (a.c.id === selectedId) - (b.c.id === selectedId));
+
+      ordered.forEach(({ c: cam, i: index }) => {
+        const cx = toCanvasX(cam.x);
+        const cy = toCanvasY(cam.y);
+        const isSelected = cam.id === selectedId;
+        const dirRad = degToCanvasRad(cam.angle);
+
+        ctx.save();
+
+        const handleDist = isSelected ? 46 : 30;
+        const hx = cx + Math.cos(dirRad) * handleDist;
+        const hy = cy + Math.sin(dirRad) * handleDist;
+
+        ctx.strokeStyle = isSelected ? '#fbbf24' : hexToRgba(cam.color, 0.9);
+        ctx.lineWidth = isSelected ? 2.5 : 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(hx, hy);
+        ctx.stroke();
+
+        if (isSelected) {
+          ctx.fillStyle = '#fbbf24';
+          ctx.strokeStyle = '#0f172a';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 6.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+
+        ctx.fillStyle = cam.color;
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 9.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '700 10px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(index + 1), cx, cy + 0.5);
+
+        // Etiqueta: só a selecionada mostra o nome completo; as demais, só se houver espaço (zoom)
+        if (isSelected || zoom >= 1.3) {
+          ctx.font = '600 10px Inter, sans-serif';
+          const label = isSelected ? `${cam.name} (${cam.fov}° • ${cam.angle}°)` : `${cam.name}`;
+          const textWidth = ctx.measureText(label).width;
+          const labelY = cy - 21;
+          ctx.fillStyle = 'rgba(15, 23, 42, 0.88)';
+          ctx.beginPath();
+          ctx.roundRect(cx - textWidth / 2 - 5, labelY - 7, textWidth + 10, 14, 4);
+          ctx.fill();
+          ctx.fillStyle = isSelected ? '#ffffff' : '#cbd5e1';
+          ctx.fillText(label, cx, labelY);
+        }
+
+        ctx.restore();
+      });
+    }
+
+    function draw() {
+      const rect = container.getBoundingClientRect();
+      ctx.fillStyle = BG_COLOR;
+      ctx.fillRect(0, 0, rect.width, rect.height);
+
+      updateSteerGeometry();
+      viewCams = cameras.map(placed);
+      const visibility = computeAllVisibility(!!draggingMode);
+      lastVisibility = visibility;
+      const coverageData = calculatePerimeterCoverage(visibility);
+      coverageBadge.textContent = `${coverageData.percent}%`;
+      const tone = coverageData.percent >= 92 ? 'emerald' : coverageData.percent >= 70 ? 'amber' : 'rose';
+      coverageBadge.className = `px-2.5 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
+      $('coverageBadgeM').textContent = coverageBadge.textContent;
+      $('coverageBadgeM').className = `shrink-0 px-2 py-0.5 rounded-full text-xs font-bold bg-${tone}-500/20 text-${tone}-400 border border-${tone}-500/30`;
+
+      const g = coverageData.gaps[0];
+      if (!g) {
+        gapInfo.textContent = 'Sem pontos cegos';
+      } else if (g.size >= 360) {
+        gapInfo.textContent = 'Nenhuma câmera cobre o perímetro';
+      } else {
+        const center = normalizeAngle(g.start + (g.size - 1) / 2);
+        const extra = coverageData.gaps.length > 1 ? ` (+${coverageData.gaps.length - 1})` : '';
+        gapInfo.innerHTML = `Maior ponto cego: <strong class="text-rose-400">${g.size}°</strong> em ${center}° (${directionName(center)})${extra}`;
+      }
+
+      $('gapInfoM').textContent = gapInfo.textContent;
+      drawGrid(rect.width, rect.height);
+      drawCameraCones(coverageData, visibility);
+      drawRefs();
+      drawNS200TopDown();
+      drawPeopleAndBlockers();
+      updateOcclusionInfo();
+      drawSideView();
+      drawCameraHandles();
+      schedule3D();
+    }
+
+    // ---------- Painel ----------
+    // Não sobrescreve o campo que o usuário está digitando
+    function setVal(el, v) {
+      if (document.activeElement !== el) el.value = v;
+    }
+
+    function renderList() {
+      activeCountEl.textContent = cameras.length;
+      cameraListEl.replaceChildren();
+
+      cameras.forEach((cam, idx) => {
+        const isSel = cam.id === selectedId;
+        const item = document.createElement('div');
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
+        item.className = `group relative flex items-center gap-2 p-2 pr-6 rounded-xl border text-left transition cursor-pointer ${
+          isSel ? 'bg-slate-800 border-sky-500 shadow-sm' : 'bg-slate-800/40 border-slate-800 hover:border-slate-700'
+        }`;
+
+        const badge = document.createElement('span');
+        badge.className = 'w-5 h-5 rounded-full flex items-center justify-center text-[11px] font-bold text-slate-950 shrink-0';
+        badge.style.background = cam.color;
+        badge.textContent = idx + 1;
+
+        const info = document.createElement('div');
+        info.className = 'min-w-0 flex-1';
+        const title = document.createElement('div');
+        title.className = 'text-xs font-semibold text-white truncate';
+        title.textContent = cam.name || '(sem nome)';
+        const sub = document.createElement('div');
+        sub.className = 'text-[10px] text-slate-400';
+        sub.textContent = `${cam.angle}° • FOV ${cam.fov}° • ${cam.x},${cam.y}`;
+        info.append(title, sub);
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.title = `Remover ${cam.name}`;
+        del.className = 'absolute top-1 right-1 w-5 h-5 rounded-md text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 text-xs leading-none';
+        del.textContent = '✕';
+        del.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteCamera(cam.id);
+        });
+
+        item.append(badge, info, del);
+        const select = () => { selectedId = cam.id; syncUI(); draw(); scheduleSave(); };
+        item.addEventListener('click', select);
+        item.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); } });
+        cameraListEl.appendChild(item);
+      });
+    }
+
+    function syncUI() {
+      renderList();
+      renderDock();
+
+      const selected = cameras.find((c) => c.id === selectedId);
+      inspectorPanel.classList.toggle('hidden', !selected);
+      emptyPanel.classList.toggle('hidden', !!selected);
+      if (!selected) return;
+
+      setVal(camNameInput, selected.name);
+      setVal(camColorInput, selected.color);
+      setVal(rangeAngle, selected.angle);
+      setVal(numAngle, selected.angle);
+      setVal(rangeFov, selected.fov);
+      setVal(numFov, selected.fov);
+      setVal(rangeDist, selected.range);
+      setVal(numRange, selected.range);
+      setVal(rangePosX, selected.x);
+      setVal(rangePosY, selected.y);
+      setVal(numPosX, selected.x);
+      setVal(numPosY, selected.y);
+      setVal(numPosZ, selected.z ?? 70);
+      setVal(rangeTilt, selected.tilt);
+      setVal(numTilt, selected.tilt);
+      setVal(rangeVfov, selected.vfov);
+      setVal(numVfov, selected.vfov);
+      camSteered.checked = !!selected.steered;
+      $('steerNote').textContent = selected.steered && steerDeg ? ` — agora aponta para ${placed(selected).angle}°` : '';
+    }
+
+    function updateSelected(key, updater) {
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam) return;
+      checkpoint(key ? `${key}:${cam.id}` : null);
+      updater(cam);
+      commit();
+    }
+
+    // Liga um campo numérico: ignora valores vazios/inválidos durante a digitação
+    function bindNumber(el, key, apply) {
+      el.addEventListener('input', () => {
+        const v = parseFloat(String(el.value).replace(',', '.'));
+        if (!Number.isFinite(v)) return;
+        updateSelected(key, (c) => apply(c, v));
+      });
+      el.addEventListener('blur', syncUI); // ao sair, mostra o valor efetivamente aplicado
+    }
+
+    camNameInput.addEventListener('input', (e) => updateSelected('name', (c) => (c.name = e.target.value.slice(0, 40))));
+    camColorInput.addEventListener('input', (e) => updateSelected('color', (c) => (c.color = e.target.value)));
+
+    bindNumber(rangeAngle, 'angle', (c, v) => (c.angle = normalizeAngle(v)));
+    bindNumber(numAngle, 'angle', (c, v) => (c.angle = normalizeAngle(v)));
+    bindNumber(rangeFov, 'fov', (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))));
+    bindNumber(numFov, 'fov', (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))));
+    bindNumber(rangeDist, 'range', (c, v) => (c.range = clamp(v, LIMITS.range)));
+    bindNumber(numRange, 'range', (c, v) => (c.range = Math.round(clamp(v, LIMITS.range) * 10) / 10));
+    bindNumber(rangePosX, 'x', (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))));
+    bindNumber(numPosX, 'x', (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))));
+    bindNumber(rangePosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
+    bindNumber(numPosY, 'y', (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))));
+    bindNumber(numPosZ, 'z', (c, v) => (c.z = Math.round(clamp(v, LIMITS.z))));
+    bindNumber(rangeTilt, 'tilt', (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))));
+    bindNumber(numTilt, 'tilt', (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))));
+    bindNumber(rangeVfov, 'vfov', (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))));
+    bindNumber(numVfov, 'vfov', (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))));
+
+    document.querySelectorAll('.quick-angle').forEach((btn) => {
+      btn.addEventListener('click', () => updateSelected(null, (c) => (c.angle = Number(btn.dataset.angle))));
+    });
+    document.querySelectorAll('.quick-fov').forEach((btn) => {
+      btn.addEventListener('click', () => updateSelected(null, (c) => (c.fov = Number(btn.dataset.fov))));
+    });
+
+    $('btnMirrorCam').addEventListener('click', () => {
+      updateSelected(null, (c) => {
+        c.x = -c.x;
+        c.angle = normalizeAngle(360 - c.angle);
+      });
+    });
+
+    // ---------- Adicionar / duplicar / remover ----------
+    function nextId() {
+      return cameras.length > 0 ? Math.max(...cameras.map((c) => c.id)) + 1 : 1;
+    }
+
+    function addNewCamera() {
+      checkpoint();
+      const id = nextId();
+      const cam = { id, name: `Câmera ${id}`, x: 0, y: 0, z: 70, angle: 0, fov: 160, vfov: 96, tilt: -10, range: 4.0, color: CAMERA_COLORS[(id - 1) % CAMERA_COLORS.length] };
+      cameras.push(cam);
+      selectedId = id;
+      commit();
+    }
+
+    function duplicateCamera() {
+      const src = cameras.find((c) => c.id === selectedId);
+      if (!src) return;
+      checkpoint();
+      const id = nextId();
+      const copy = { ...src, id, name: `${src.name} (cópia)`.slice(0, 40), x: clamp(src.x + 8, LIMITS.x), y: clamp(src.y + 8, LIMITS.y) };
+      cameras.push(copy);
+      selectedId = id;
+      commit();
+    }
+
+    function deleteCamera(id) {
+      const idx = cameras.findIndex((c) => c.id === id);
+      if (idx < 0) return;
+      checkpoint();
+      const [removed] = cameras.splice(idx, 1);
+      if (selectedId === id) {
+        const neighbor = cameras[Math.min(idx, cameras.length - 1)];
+        selectedId = neighbor ? neighbor.id : null;
+      }
+      commit();
+      toast(`"${removed.name}" removida`, 'Desfazer', undo);
+    }
+
+    $('btnAddCamera').addEventListener('click', addNewCamera);
+    $('btnAddEmpty').addEventListener('click', addNewCamera);
+    $('btnDuplicateCam').addEventListener('click', duplicateCamera);
+    $('btnDeleteCam').addEventListener('click', () => selectedId !== null && deleteCamera(selectedId));
+    btnUndo.addEventListener('click', undo);
+
+    $('btnPresetMenu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('exportMenu').classList.add('hidden');
+      const menu = $('presetMenu');
+      if (menu.classList.contains('hidden')) renderPresetMenu();
+      menu.classList.toggle('hidden');
+    });
+    $('presetMenu').addEventListener('click', (e) => e.stopPropagation());
+    document.addEventListener('click', () => $('presetMenu').classList.add('hidden'));
+
+    [toggleGrid, toggleBlindspots, toggleOverlap].forEach((el) => el.addEventListener('change', () => { draw(); scheduleSave(); }));
+    $('refObjects').addEventListener('change', () => { draw(); scheduleSave(); });
+    $('btnResetRefs').addEventListener('click', () => {
+      checkpoint();
+      refs = JSON.parse(JSON.stringify(REFS_DEFAULT));
+      draw();
+      scheduleSave();
+      toast('Carro e pedestres nas posições iniciais', 'Desfazer', undo);
+    });
+
+    rangeSteer.addEventListener('input', () => { checkpoint('steer'); setSteer(rangeSteer.value); });
+    $('valSteer').addEventListener('click', () => { if (steerDeg) { checkpoint(); setSteer(0); } });
+    camSteered.addEventListener('change', () => updateSelected(null, (c) => (c.steered = camSteered.checked)));
+    Object.values(occToggles).forEach((el) => el.addEventListener('change', () => { draw(); scheduleSave(); }));
+
+    $('rangeTestRadius').addEventListener('input', (e) => {
+      testRadiusM = Number(e.target.value);
+      $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+      draw();
+      scheduleSave();
+    });
+
+    // ---------- Alvo (faixa de altura) ----------
+    function applyTarget(t) {
+      if (!t || !Number.isFinite(t.hMin) || !Number.isFinite(t.hMax)) return;
+      const a = Math.round(clamp(Math.min(t.hMin, t.hMax), LIMITS.target));
+      const b = Math.round(clamp(Math.max(t.hMin, t.hMax), LIMITS.target));
+      target = { hMin: a, hMax: b };
+      const key = `${a}-${b}`;
+      const sel = $('targetSelect');
+      const isPreset = [...sel.options].some((o) => o.value === key);
+      sel.value = isPreset ? key : 'custom';
+      $('targetCustom').classList.toggle('hidden', isPreset);
+      $('targetCustom').classList.toggle('inline-flex', !isPreset);
+      $('targetMin').value = a;
+      $('targetMax').value = b;
+    }
+
+    $('targetSelect').addEventListener('change', (e) => {
+      if (e.target.value === 'custom') {
+        $('targetCustom').classList.remove('hidden');
+        $('targetCustom').classList.add('inline-flex');
+        return;
+      }
+      const [a, b] = e.target.value.split('-').map(Number);
+      applyTarget({ hMin: a, hMax: b });
+      draw();
+      scheduleSave();
+    });
+    ['targetMin', 'targetMax'].forEach((id) => {
+      $(id).addEventListener('change', () => {
+        const a = parseFloat($('targetMin').value);
+        const b = parseFloat($('targetMax').value);
+        if (!Number.isFinite(a) || !Number.isFinite(b)) return;
+        target = { hMin: Math.round(clamp(Math.min(a, b), LIMITS.target)), hMax: Math.round(clamp(Math.max(a, b), LIMITS.target)) };
+        draw();
+        scheduleSave();
+      });
+    });
+
+    // ---------- Vista lateral ----------
+    /**
+     * Corte vertical no plano da direção central da câmera selecionada:
+     * eixo horizontal = distância ao longo da direção, vertical = altura do solo.
+     * Os obstáculos aparecem como os trechos de prisma que o raio central atravessa.
+     */
+    function drawSideView() {
+      const cam = viewCams.find((c) => c.id === selectedId);
+      if (!cam || inspectorPanel.classList.contains('hidden')) return;
+      const rect = sideCanvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = window.devicePixelRatio || 1;
+      if (sideCanvas.width !== Math.round(rect.width * dpr) || sideCanvas.height !== Math.round(rect.height * dpr)) {
+        sideCanvas.width = Math.round(rect.width * dpr);
+        sideCanvas.height = Math.round(rect.height * dpr);
+      }
+      const c = sideCtx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const W = rect.width;
+      const H = rect.height;
+      c.clearRect(0, 0, W, H);
+
+      const maxD = cam.range * 100;
+      const behind = 40;
+      const topZ = Math.max(170, target.hMax, cam.z) + 20;
+      const pad = 6;
+      const s = Math.min((W - 2 * pad) / (maxD + behind), (H - 2 * pad - 10) / topZ);
+      const X = (d) => pad + (d + behind) * s;
+      const Y = (z) => H - pad - 10 - z * s;
+
+      // Faixa do alvo
+      c.fillStyle = 'rgba(16, 185, 129, 0.08)';
+      c.strokeStyle = 'rgba(16, 185, 129, 0.45)';
+      c.setLineDash([2, 3]);
+      c.fillRect(X(0), Y(target.hMax), X(maxD) - X(0), (target.hMax - target.hMin) * s);
+      c.strokeRect(X(0), Y(target.hMax), X(maxD) - X(0), (target.hMax - target.hMin) * s);
+      c.setLineDash([]);
+      c.fillStyle = 'rgba(110, 231, 183, 0.7)';
+      c.font = '9px Inter, sans-serif';
+      c.fillText('alvo', X(maxD) - 20, Y(target.hMax) + 10);
+
+      // Obstáculos cortados pelo raio central
+      const rad = degToCanvasRad(cam.angle);
+      const intervals = prismIntervals(cam, Math.cos(rad), Math.sin(rad), activeObstacles());
+      for (const [a, b, o] of intervals) {
+        const bb = Math.min(b, maxD);
+        if (a >= bb) continue;
+        c.fillStyle = o.group === 'moto' ? 'rgba(100, 116, 139, 0.55)' : 'rgba(148, 163, 184, 0.45)';
+        c.strokeStyle = 'rgba(203, 213, 225, 0.6)';
+        c.lineWidth = 1;
+        c.fillRect(X(a), Y(o.z[1]), (bb - a) * s, (o.z[1] - o.z[0]) * s);
+        c.strokeRect(X(a), Y(o.z[1]), (bb - a) * s, (o.z[1] - o.z[0]) * s);
+      }
+
+      // Cunha do FOV vertical
+      const { lo, hi } = verticalEdges(cam);
+      const ox = X(0);
+      const oy = Y(cam.z);
+      const edgePoint = (deg) => {
+        const r = (deg * Math.PI) / 180;
+        let d = maxD;
+        if (r < 0) d = Math.min(d, cam.z / Math.tan(-r)); // corta no chão
+        return [X(d), Y(cam.z + d * Math.tan(r))];
+      };
+      c.fillStyle = hexToRgba(cam.color, 0.22);
+      c.strokeStyle = hexToRgba(cam.color, 0.9);
+      c.beginPath();
+      c.moveTo(ox, oy);
+      const steps = 24;
+      for (let i = 0; i <= steps; i++) {
+        const [px, py] = edgePoint(lo + ((hi - lo) * i) / steps);
+        c.lineTo(px, Math.max(Y(topZ), py));
+      }
+      c.closePath();
+      c.fill();
+      c.beginPath();
+      c.moveTo(ox, oy); c.lineTo(...edgePoint(lo));
+      c.moveTo(ox, oy); c.lineTo(...edgePoint(hi));
+      c.stroke();
+      // Eixo óptico
+      c.setLineDash([3, 3]);
+      c.strokeStyle = 'rgba(251, 191, 36, 0.8)';
+      c.beginPath();
+      c.moveTo(ox, oy);
+      c.lineTo(...edgePoint(cam.tilt));
+      c.stroke();
+      c.setLineDash([]);
+
+      // Chão
+      c.strokeStyle = '#64748b';
+      c.beginPath();
+      c.moveTo(pad, Y(0));
+      c.lineTo(W - pad, Y(0));
+      c.stroke();
+
+      // Câmera
+      c.fillStyle = cam.color;
+      c.strokeStyle = '#0f172a';
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.arc(ox, oy, 4.5, 0, Math.PI * 2);
+      c.fill();
+      c.stroke();
+
+      // Ponto cego no chão e legendas
+      c.font = '10px Inter, sans-serif';
+      c.fillStyle = '#94a3b8';
+      c.textAlign = 'left';
+      c.textBaseline = 'alphabetic';
+      const g = groundFootprint(cam);
+      if (g) {
+        c.fillStyle = 'rgba(244, 63, 94, 0.8)';
+        c.fillRect(X(0), Y(0) - 1, (g.near) * s, 3);
+        c.fillStyle = '#fda4af';
+        c.fillText(`cego no chão: ${(g.near / 100).toFixed(2).replace('.', ',')} m`, X(0), H - 2);
+      } else {
+        c.fillStyle = '#fda4af';
+        c.fillText('não vê o chão', X(0), H - 2);
+      }
+      c.fillStyle = '#64748b';
+      c.textAlign = 'right';
+      c.fillText(`${cam.range} m →`, W - pad, H - 2);
+      c.fillText(`Z ${cam.z} cm • ${cam.tilt}° • V ${cam.vfov}°`, W - pad, 12);
+    }
+
+    // ---------- Exportar / Importar ----------
+    function buildExport() {
+      const vis = computeAllVisibility();
+      const cov = calculatePerimeterCoverage(vis);
+      return {
+        app: 'simulador-cameras-ns200',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        sistemaDeCoordenadas: {
+          origem: 'centro geométrico do tanque/banco do piloto, vista de cima',
+          x_cm: 'lateral: negativo = esquerda, positivo = direita',
+          y_cm: 'longitudinal: negativo = frente (farol ≈ -95), positivo = traseira (placa ≈ +102)',
+          z_cm: 'altura do solo; define quais obstáculos (moto/piloto/garupa) bloqueiam a câmera',
+          angle_deg: '0 = frente, 90 = direita, 180 = trás, 270 = esquerda (sentido horário)',
+          tilt_deg: 'inclinação vertical da lente: negativo = para baixo',
+          noGuidao: 'true = presa no guidão/farol; x/y/angle são com o guidão reto e giram com esterco_deg',
+          vfov_deg: 'campo de visão vertical da lente'
+        },
+        cobertura: { raioDeTeste_m: testRadiusM, percentual: cov.percent, maiorPontoCego_deg: cov.gaps[0]?.size ?? 0 },
+        oclusao: occlusionState(),
+        alvo: { hMin_cm: target.hMin, hMax_cm: target.hMax },
+        esterco_deg: steerDeg,
+        objetosDeReferencia: refs,
+        cameras: cameras.map((c, i) => ({
+          numero: i + 1,
+          name: c.name,
+          x_cm: c.x,
+          y_cm: c.y,
+          z_cm: c.z ?? 70,
+          angle_deg: c.angle,
+          fov_deg: c.fov,
+          vfov_deg: c.vfov,
+          tilt_deg: c.tilt,
+          range_m: c.range,
+          noGuidao: !!c.steered,
+          campoBloqueado_pct: vis.get(c.id)?.blockedPct ?? 0,
+          color: c.color
+        }))
+      };
+    }
+
+    function fileStamp() {
+      const d = new Date();
+      const p = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;
+    }
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // CSV com ; e vírgula decimal (abre direto no Excel em pt-BR)
+    function buildCSV(sep = ';', decimalComma = true) {
+      const fmt = (n) => (decimalComma ? String(n).replace('.', ',') : String(n));
+      const esc = (s) => `"${String(s).replace(/"/g, '""')}"`;
+      const vis = computeAllVisibility();
+      const header = ['#', 'Nome', 'X lateral (cm)', 'Y longitudinal (cm)', 'Z altura (cm)', 'Direção (°)', 'Inclinação (°)', 'FOV (°)', 'FOV vertical (°)', 'Alcance (m)', 'No guidão', 'Campo bloqueado (%)', 'Cor'];
+      const rows = cameras.map((c, i) => [i + 1, esc(c.name), c.x, c.y, c.z ?? 70, c.angle, c.tilt, c.fov, c.vfov, fmt(c.range), c.steered ? 'Sim' : 'Não', vis.get(c.id)?.blockedPct ?? 0, c.color]);
+      return [header.join(sep), ...rows.map((r) => r.join(sep))].join('\r\n');
+    }
+
+    function exportAction(kind) {
+      if (kind !== 'import' && cameras.length === 0) {
+        toast('Não há câmeras para exportar');
+        return;
+      }
+      if (kind === 'json') {
+        downloadBlob(new Blob([JSON.stringify(buildExport(), null, 2)], { type: 'application/json' }), `cameras-ns200-${fileStamp()}.json`);
+      } else if (kind === 'csv') {
+        downloadBlob(new Blob(['﻿' + buildCSV()], { type: 'text/csv;charset=utf-8' }), `cameras-ns200-${fileStamp()}.csv`);
+      } else if (kind === 'png') {
+        canvas.toBlob((blob) => downloadBlob(blob, `cameras-ns200-${fileStamp()}.png`), 'image/png');
+      } else if (kind === 'copy') {
+        const text = buildCSV('\t', true); // tabulado: cola direto em planilhas
+        navigator.clipboard.writeText(text).then(
+          () => toast('Tabela copiada — cole numa planilha'),
+          () => toast('Não foi possível acessar a área de transferência')
+        );
+      } else if (kind === 'import') {
+        $('importFile').click();
+      }
+    }
+
+    $('btnExportMenu').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('presetMenu').classList.add('hidden');
+      $('exportMenu').classList.toggle('hidden');
+    });
+    document.addEventListener('click', () => $('exportMenu').classList.add('hidden'));
+    $('exportMenu').querySelectorAll('[data-export]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        $('exportMenu').classList.add('hidden');
+        exportAction(btn.dataset.export);
+      });
+    });
+
+    $('importFile').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        const list = Array.isArray(data) ? data : data.cameras;
+        if (!Array.isArray(list)) throw new Error('formato');
+        checkpoint();
+        cameras = list.map((c, i) => sanitizeCamera(c, i + 1));
+        selectedId = cameras[0]?.id ?? null;
+        if (Number.isFinite(data.cobertura?.raioDeTeste_m)) {
+          testRadiusM = clamp(data.cobertura.raioDeTeste_m, [1.5, 4]);
+          $('rangeTestRadius').value = testRadiusM;
+          $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+        }
+        applyOcclusionState(data.oclusao);
+        if (data.alvo) applyTarget({ hMin: data.alvo.hMin_cm, hMax: data.alvo.hMax_cm });
+        if (Number.isFinite(data.esterco_deg)) setSteer(data.esterco_deg, false);
+        if (data.objetosDeReferencia) refs = sanitizeRefs(data.objetosDeReferencia);
+        activePresetName = '';
+        commit();
+        toast(`${cameras.length} câmera(s) importada(s)`, 'Desfazer', undo);
+      } catch (_) {
+        toast('Arquivo inválido: esperado um JSON exportado por este simulador');
+      }
+    });
+
+    // ---------- Interação no canvas (Pointer Events: mouse, toque e caneta) ----------
+    function getPointerPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: evt.clientX - rect.left, y: evt.clientY - rect.top };
+    }
+
+    function hitTest(pos) {
+      const selCam = viewCams.find((c) => c.id === selectedId);
+      if (selCam) {
+        const cx = toCanvasX(selCam.x);
+        const cy = toCanvasY(selCam.y);
+        const dirRad = degToCanvasRad(selCam.angle);
+        if (Math.hypot(pos.x - (cx + Math.cos(dirRad) * 46), pos.y - (cy + Math.sin(dirRad) * 46)) <= 14) {
+          return { mode: 'rotate', cam: selCam };
+        }
+        if (Math.hypot(pos.x - cx, pos.y - cy) <= 18) return { mode: 'move', cam: selCam };
+      }
+      for (let i = viewCams.length - 1; i >= 0; i--) {
+        const cam = viewCams[i];
+        if (Math.hypot(pos.x - toCanvasX(cam.x), pos.y - toCanvasY(cam.y)) <= 18) return { mode: 'move', cam };
+      }
+      if ($('refObjects').checked) {
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        const tol = Math.max(PED_R, 12 / scale);
+        for (let i = refs.peds.length - 1; i >= 0; i--) {
+          if (Math.hypot(mx - refs.peds[i].x, my - refs.peds[i].y) <= tol) return { mode: 'ref', kind: 'ped', index: i };
+        }
+        const r = (-refs.car.rot * Math.PI) / 180;
+        const lx = (mx - refs.car.x) * Math.cos(r) - (my - refs.car.y) * Math.sin(r);
+        const ly = (mx - refs.car.x) * Math.sin(r) + (my - refs.car.y) * Math.cos(r);
+        if (Math.abs(lx) <= CAR_W / 2 && Math.abs(ly) <= CAR_L / 2) return { mode: 'ref', kind: 'car' };
+      }
+      return null;
+    }
+
+    let refDrag = null; // { kind, index, dx, dy } ou { kind: 'car', rotate: true, startAng, startRot }
+    const activePtrs = new Map(); // ponteiros ativos no canvas (pinça com dois dedos)
+    let pinch = null;
+    canvas.addEventListener('pointerdown', (evt) => {
+      closeMobileOverlays();
+      const pos = getPointerPos(evt);
+      activePtrs.set(evt.pointerId, pos);
+      if (activePtrs.size === 2) {
+        const [a, b] = [...activePtrs.values()];
+        pinch = { d0: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), zoom0: zoom };
+        draggingMode = null;
+        dragSnapshot = null;
+        refDrag = null;
+        return;
+      }
+      if (activePtrs.size > 2) return;
+      const hit = hitTest(pos);
+      if (!hit) return;
+      dragSnapshot = snapshot();
+      if (hit.mode === 'ref') {
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        const obj = hit.kind === 'car' ? refs.car : refs.peds[hit.index];
+        refDrag = hit.kind === 'car' && evt.shiftKey
+          ? { kind: 'car', rotate: true, startAng: Math.atan2(my - obj.y, mx - obj.x), startRot: obj.rot }
+          : { kind: hit.kind, index: hit.index, dx: obj.x - mx, dy: obj.y - my };
+        draggingMode = 'ref';
+        canvas.setPointerCapture(evt.pointerId);
+        evt.preventDefault();
+        return;
+      }
+      if (selectedId !== hit.cam.id) {
+        selectedId = hit.cam.id;
+        syncUI();
+        draw();
+      }
+      draggingMode = hit.mode;
+      canvas.setPointerCapture(evt.pointerId);
+      evt.preventDefault();
+    });
+
+    canvas.addEventListener('pointermove', (evt) => {
+      const pos = getPointerPos(evt);
+      if (activePtrs.has(evt.pointerId)) activePtrs.set(evt.pointerId, pos);
+      if (pinch && activePtrs.size >= 2) {
+        const [a, b] = [...activePtrs.values()];
+        setZoom(pinch.zoom0 * (Math.hypot(a.x - b.x, a.y - b.y) / pinch.d0));
+        return;
+      }
+      if (!draggingMode) {
+        const hit = hitTest(pos);
+        canvas.style.cursor = hit ? (hit.mode === 'rotate' ? 'crosshair' : hit.mode === 'ref' && hit.kind === 'car' && evt.shiftKey ? 'alias' : 'grab') : 'default';
+        return;
+      }
+
+      if (dragSnapshot) {
+        checkpoint(null, dragSnapshot); // registra o estado anterior só quando o arraste realmente começa
+        dragSnapshot = null;
+      }
+
+      if (draggingMode === 'ref') {
+        canvas.style.cursor = 'grabbing';
+        const mx = toMotoX(pos.x);
+        const my = toMotoY(pos.y);
+        if (refDrag.rotate) {
+          const ang = Math.atan2(my - refs.car.y, mx - refs.car.x);
+          let rot = refDrag.startRot + ((ang - refDrag.startAng) * 180) / Math.PI;
+          rot = Math.round(rot / 5) * 5;
+          refs.car.rot = ((rot % 360) + 360) % 360;
+        } else {
+          const obj = refDrag.kind === 'car' ? refs.car : refs.peds[refDrag.index];
+          obj.x = Math.round(clamp(mx + refDrag.dx, [-1500, 1500]));
+          obj.y = Math.round(clamp(my + refDrag.dy, [-1500, 1500]));
+        }
+        draw();
+        scheduleSave();
+        return;
+      }
+
+      const cam = cameras.find((c) => c.id === selectedId);
+      if (!cam) return;
+      // Câmeras presas no guidão: o ponteiro está na posição real; guarda a posição com o guidão reto
+      const steered = cam.steered && steerDeg !== 0;
+
+      if (draggingMode === 'move') {
+        canvas.style.cursor = 'grabbing';
+        let mx = toMotoX(pos.x);
+        let my = toMotoY(pos.y);
+        if (steered) [mx, my] = steerPoint(mx, my, cam.z, -steerDeg);
+        cam.x = Math.round(clamp(mx, LIMITS.x));
+        cam.y = Math.round(clamp(my, LIMITS.y));
+      } else {
+        const real = placed(cam);
+        let deg = (Math.atan2(pos.y - toCanvasY(real.y), pos.x - toCanvasX(real.x)) * 180) / Math.PI + 90;
+        if (steered) deg -= steerDeg;
+        cam.angle = evt.shiftKey ? normalizeAngle(Math.round(deg / 5) * 5) : normalizeAngle(deg);
+      }
+      commit();
+    });
+
+    const endDrag = (evt) => {
+      if (evt && evt.pointerId !== undefined) {
+        activePtrs.delete(evt.pointerId);
+        if (activePtrs.size < 2) pinch = null;
+      }
+      const wasDragging = !!draggingMode;
+      draggingMode = null;
+      dragSnapshot = null;
+      refDrag = null;
+      if (wasDragging) draw(); // redesenha em resolução fina
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    canvas.addEventListener('wheel', (evt) => {
+      evt.preventDefault();
+      setZoom(zoom * (evt.deltaY < 0 ? 1.1 : 1 / 1.1));
+    }, { passive: false });
+    $('btnZoomIn').addEventListener('click', () => setZoom(zoom * 1.2));
+    $('btnZoomOut').addEventListener('click', () => setZoom(zoom / 1.2));
+    $('btnZoomReset').addEventListener('click', () => setZoom(1));
+
+    // ---------- Teclado ----------
+    window.addEventListener('keydown', (e) => {
+      const tag = document.activeElement?.tagName;
+      const typing = (tag === 'INPUT' && !['range', 'checkbox', 'color'].includes(document.activeElement.type)) || tag === 'TEXTAREA' || tag === 'SELECT';
+      const mod = e.ctrlKey || e.metaKey;
+
+      if (mod && e.key.toLowerCase() === 'z' && !typing) { e.preventDefault(); undo(); return; }
+      if (typing) return;
+      if (mod && e.key.toLowerCase() === 'd') { e.preventDefault(); duplicateCamera(); return; }
+      if (e.key === 'Escape') { $('exportMenu').classList.add('hidden'); $('presetMenu').classList.add('hidden'); closeMobileOverlays(); return; }
+      if (e.key === '[' || e.key === ']') {
+        e.preventDefault();
+        checkpoint('steer');
+        setSteer(steerDeg + (e.key === ']' ? 5 : -5));
+        return;
+      }
+      if (e.key === 'Tab' && cameras.length && document.activeElement === document.body) {
+        e.preventDefault();
+        const idx = cameras.findIndex((c) => c.id === selectedId);
+        const next = cameras[(idx + (e.shiftKey ? -1 : 1) + cameras.length) % cameras.length];
+        selectedId = next.id;
+        commit();
+        return;
+      }
+      if (selectedId === null || tag === 'INPUT') return; // sliders usam as setas por conta própria
+
+      const step = e.shiftKey ? 5 : 1;
+      const moves = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] };
+      if (e.key === 'Delete' || e.key === 'Backspace') {
+        e.preventDefault();
+        deleteCamera(selectedId);
+      } else if (moves[e.key]) {
+        e.preventDefault();
+        const [dx, dy] = moves[e.key];
+        updateSelected('nudge', (c) => {
+          c.x = clamp(c.x + dx, LIMITS.x);
+          c.y = clamp(c.y + dy, LIMITS.y);
+        });
+      } else if (e.key.toLowerCase() === 'q' || e.key.toLowerCase() === 'e') {
+        const d = e.key.toLowerCase() === 'q' ? -5 : 5;
+        updateSelected('rotate', (c) => (c.angle = normalizeAngle(c.angle + d)));
+      }
+    });
+
+    new ResizeObserver(resizeCanvas).observe(container);
+
+    // ---------- Celular: dock, opções e folha de detalhes ----------
+    function closeMobileOverlays() {
+      $('metricsBar').classList.remove('opts-open');
+      $('btnOpts').setAttribute('aria-expanded', 'false');
+      $('panel3d').classList.remove('open');
+    }
+    $('btnOpts').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = !$('metricsBar').classList.contains('opts-open');
+      closeMobileOverlays();
+      $('metricsBar').classList.toggle('opts-open', open);
+      $('btnOpts').setAttribute('aria-expanded', String(open));
+    });
+    $('btn3dOpts').addEventListener('click', (e) => {
+      e.stopPropagation();
+      $('panel3d').classList.toggle('open');
+    });
+    $('dockMore').addEventListener('click', () => { closeMobileOverlays(); $('sheet').classList.add('open'); drawSideView(); });
+    $('sheetClose').addEventListener('click', () => $('sheet').classList.remove('open'));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 1024) { $('sheet').classList.remove('open'); closeMobileOverlays(); } });
+
+    // Um controle por vez: o controle ativo aparece como slider na dock, o canvas fica livre para ver o efeito
+    const DOCK_CONTROLS = [
+      { key: 'angle', label: 'Direção', unit: '°', min: 0, max: 359, step: 1, cam: true, get: (c) => c.angle, set: (c, v) => (c.angle = normalizeAngle(v)) },
+      { key: 'fov', label: 'FOV horiz.', unit: '°', min: LIMITS.fov[0], max: LIMITS.fov[1], step: 1, cam: true, get: (c) => c.fov, set: (c, v) => (c.fov = Math.round(clamp(v, LIMITS.fov))) },
+      { key: 'tilt', label: 'Inclinação', unit: '°', min: LIMITS.tilt[0], max: LIMITS.tilt[1], step: 1, cam: true, get: (c) => c.tilt, set: (c, v) => (c.tilt = Math.round(clamp(v, LIMITS.tilt))) },
+      { key: 'vfov', label: 'FOV vert.', unit: '°', min: LIMITS.vfov[0], max: LIMITS.vfov[1], step: 1, cam: true, get: (c) => c.vfov, set: (c, v) => (c.vfov = Math.round(clamp(v, LIMITS.vfov))) },
+      { key: 'range', label: 'Alcance', unit: 'm', min: LIMITS.range[0], max: LIMITS.range[1], step: 0.1, cam: true, get: (c) => c.range, set: (c, v) => (c.range = Math.round(clamp(v, LIMITS.range) * 10) / 10) },
+      { key: 'x', label: 'Lateral X', unit: 'cm', min: LIMITS.x[0], max: LIMITS.x[1], step: 1, cam: true, get: (c) => c.x, set: (c, v) => (c.x = Math.round(clamp(v, LIMITS.x))) },
+      { key: 'y', label: 'Long. Y', unit: 'cm', min: LIMITS.y[0], max: LIMITS.y[1], step: 1, cam: true, get: (c) => c.y, set: (c, v) => (c.y = Math.round(clamp(v, LIMITS.y))) },
+      { key: 'z', label: 'Altura Z', unit: 'cm', min: LIMITS.z[0], max: LIMITS.z[1], step: 1, cam: true, get: (c) => c.z ?? 70, set: (c, v) => (c.z = Math.round(clamp(v, LIMITS.z))) },
+      { key: 'steer', label: 'Guidão', unit: '°', min: -STEER_LIMIT, max: STEER_LIMIT, step: 1, get: () => steerDeg, apply: (v) => { rangeSteer.value = v; rangeSteer.dispatchEvent(new Event('input')); } },
+      { key: 'radius', label: 'Raio teste', unit: 'm', min: 1.5, max: 4, step: 0.1, get: () => testRadiusM, apply: (v) => { $('rangeTestRadius').value = v; $('rangeTestRadius').dispatchEvent(new Event('input')); } }
+    ];
+    const selectedCam = () => cameras.find((c) => c.id === selectedId);
+    function dockCtl() {
+      const has = !!selectedCam();
+      const found = DOCK_CONTROLS.find((c) => c.key === dockKey && (has || !c.cam));
+      return found || DOCK_CONTROLS.find((c) => !c.cam);
+    }
+    const dockValue = (ctl) => (ctl.cam ? ctl.get(selectedCam()) : ctl.get());
+    function dockApply(v) {
+      const ctl = dockCtl();
+      if (!Number.isFinite(v)) return;
+      v = Math.min(ctl.max, Math.max(ctl.min, v));
+      if (ctl.cam) updateSelected(ctl.key, (c) => ctl.set(c, v));
+      else ctl.apply(v);
+      syncDockStrip();
+    }
+    function syncDockStrip() {
+      const ctl = dockCtl();
+      const v = dockValue(ctl);
+      const range = $('dockRange');
+      const num = $('dockNum');
+      $('dockLabel').textContent = ctl.label;
+      $('dockUnit').textContent = ctl.unit;
+      for (const el of [range, num]) { el.min = ctl.min; el.max = ctl.max; el.step = ctl.step; }
+      if (document.activeElement !== range) range.value = v;
+      if (document.activeElement !== num) num.value = v;
+    }
+
+    let dockSig = '';
+    function renderDock() {
+      const has = !!selectedCam();
+      const sig = JSON.stringify([cameras.map((c) => [c.id, c.name, c.color]), selectedId, dockKey, dockOpen]);
+      if (sig !== dockSig) {
+        dockSig = sig;
+        const chip = (selected) => `shrink-0 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap ${selected ? 'bg-sky-600 border-sky-400 text-white' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+
+        const cams = $('dockCams');
+        cams.replaceChildren();
+        cameras.forEach((cam, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `${chip(cam.id === selectedId)} flex items-center gap-1.5 max-w-[150px]`;
+          const dot = document.createElement('span');
+          dot.className = 'w-4 h-4 rounded-full text-[10px] font-bold text-slate-950 flex items-center justify-center shrink-0';
+          dot.style.background = cam.color;
+          dot.textContent = i + 1;
+          const name = document.createElement('span');
+          name.className = 'truncate';
+          name.textContent = cam.name || '(sem nome)';
+          b.append(dot, name);
+          b.addEventListener('click', () => { selectedId = cam.id; syncUI(); draw(); scheduleSave(); });
+          cams.appendChild(b);
+        });
+        const add = document.createElement('button');
+        add.type = 'button';
+        add.className = `${chip(false)} text-emerald-400`;
+        add.textContent = '+ Câmera';
+        add.addEventListener('click', addNewCamera);
+        cams.appendChild(add);
+
+        const ctlRow = $('dockControls');
+        ctlRow.replaceChildren();
+        const active = dockCtl().key;
+        for (const ctl of DOCK_CONTROLS) {
+          if (ctl.cam && !has) continue;
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = chip(ctl.key === active);
+          b.textContent = ctl.label;
+          b.addEventListener('click', () => { dockKey = ctl.key; dockSig = ''; syncUI(); scheduleSave(); });
+          ctlRow.appendChild(b);
+        }
+        ctlRow.querySelector('.bg-sky-600')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+
+        $('dockBody').classList.toggle('hidden', !dockOpen);
+        $('viewSection').classList.toggle('dock-min', !dockOpen);
+        $('dockToggle').textContent = dockOpen ? '⌄' : '⌃';
+        $('dockToggle').setAttribute('aria-expanded', String(dockOpen));
+        $('dockMore').classList.toggle('hidden', !has);
+      }
+      syncDockStrip();
+    }
+    $('dockToggle').addEventListener('click', () => { dockOpen = !dockOpen; dockSig = ''; renderDock(); scheduleSave(); });
+    $('dockRange').addEventListener('input', (e) => dockApply(parseFloat(e.target.value)));
+    $('dockNum').addEventListener('input', (e) => dockApply(parseFloat(String(e.target.value).replace(',', '.'))));
+    $('dockNum').addEventListener('blur', syncDockStrip);
+    // + / −: um passo por toque; segurando, repete
+    for (const [id, dir] of [['dockMinus', -1], ['dockPlus', 1]]) {
+      const btn = $(id);
+      let delay = null;
+      let timer = null;
+      const stop = () => { clearTimeout(delay); clearInterval(timer); };
+      const stepOnce = () => {
+        const ctl = dockCtl();
+        const next = Math.round((dockValue(ctl) + dir * ctl.step) * 100) / 100;
+        dockApply(ctl.key === 'angle' ? (next + 360) % 360 : next);
+      };
+      btn.addEventListener('pointerdown', (e) => { e.preventDefault(); stop(); stepOnce(); delay = setTimeout(() => { timer = setInterval(stepOnce, 80); }, 400); });
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => btn.addEventListener(ev, stop));
+    }
+
+    // ---------- Vista 3D (Three.js) ----------
+    /**
+     * Usa os mesmos dados da vista de cima: OBSTACLES vira prismas extrudados e as câmeras usam o
+     * mesmo modelo de FOV (azimute × elevação). Conversão moto (cm) → Three.js (m, Y para cima):
+     * (x, y, z) → (x/100, z/100, y/100). Frente da moto = −Z.
+     */
+    const view3dEl = $('view3d');
+    const canvas3d = $('canvas3d');
+    let view3dActive = false;
+    let three = null; // { THREE, renderer, scene, camera, controls, ... } depois de carregado
+    let three3dLoading = null;
+    let render3dQueued = false;
+    let pipExpanded = false;
+
+    const toV3 = (THREE, x, y, z) => new THREE.Vector3(x / 100, z / 100, y / 100);
+    // Direção (vetor unitário) para azimute/elevação em graus, no padrão do simulador
+    function dir3(THREE, azDeg, elDeg) {
+      const az = (azDeg * Math.PI) / 180;
+      const el = (elDeg * Math.PI) / 180;
+      return new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    }
+
+    function setTab(is3d) {
+      view3dActive = is3d;
+      $('tabTop').className = `px-2.5 py-1 ${is3d ? 'bg-slate-800 text-slate-300 hover:bg-slate-700' : 'bg-sky-600 text-white'}`;
+      $('tab3d').className = `px-2.5 py-1 ${is3d ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+      $('tabTopM').className = `px-2.5 py-1 ${is3d ? 'bg-slate-800 text-slate-300' : 'bg-sky-600 text-white'}`;
+      $('tab3dM').className = `px-2.5 py-1 ${is3d ? 'bg-sky-600 text-white' : 'bg-slate-800 text-slate-300'}`;
+      $('tabTop').setAttribute('aria-selected', String(!is3d));
+      $('tab3d').setAttribute('aria-selected', String(is3d));
+      container.classList.toggle('hidden', is3d);
+      view3dEl.classList.toggle('hidden', !is3d);
+      if (is3d) init3D().then(schedule3D);
+      else resizeCanvas();
+      scheduleSave();
+    }
+    $('tabTop').addEventListener('click', () => setTab(false));
+    $('tab3d').addEventListener('click', () => setTab(true));
+    $('tabTopM').addEventListener('click', () => setTab(false));
+    $('tab3dM').addEventListener('click', () => setTab(true));
+
+    function schedule3D() {
+      if (!view3dActive || !three || render3dQueued) return;
+      render3dQueued = true;
+      requestAnimationFrame(() => {
+        render3dQueued = false;
+        render3D();
+      });
+    }
+
+    async function init3D() {
+      if (three) return three;
+      if (three3dLoading) return three3dLoading;
+      three3dLoading = (async () => {
+        try {
+          const THREE = await import('three');
+          const { OrbitControls } = await import('three/addons/controls/OrbitControls.js');
+
+          const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, preserveDrawingBuffer: true });
+          renderer.setPixelRatio(window.devicePixelRatio || 1);
+          renderer.setClearColor(BG_COLOR);
+
+          const scene = new THREE.Scene();
+          scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x0f172a, 1.6));
+          const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+          sun.position.set(3, 6, 2);
+          scene.add(sun);
+
+          // Chão e grade (a grade ajuda a perceber distâncias na prévia)
+          const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+          ground.rotation.x = -Math.PI / 2;
+          scene.add(ground);
+          const grid = new THREE.GridHelper(20, 40, 0x475569, 0x334155);
+          grid.position.y = 0.002;
+          scene.add(grid);
+
+          // Obstáculos = prismas (mesmos polígonos e faixas z da simulação)
+          const COLORS = { moto: 0x64748b, piloto: 0x3b4a63, garupa: 0x8b9bb4 };
+          const obstacleMeshes = OBSTACLES.map((o) => {
+            const geo = obstacleGeometry(THREE, o);
+            const color = o.name.startsWith('Pneu') ? 0x111827 : o.name.startsWith('Capacete') ? 0x1f2937 : COLORS[o.group];
+            const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color, roughness: 0.8 }));
+            mesh.position.y = o.z[1] / 100;
+            mesh.userData.obstacle = o;
+            mesh.userData.builtPts = o.pts;
+            scene.add(mesh);
+            return mesh;
+          });
+
+          // Objetos de referência ao redor da moto (posições vêm de `refs`, arrastáveis)
+          const refsGroup = new THREE.Group();
+          const car = new THREE.Group();
+          const carMat = new THREE.MeshStandardMaterial({ color: 0xb91c1c, roughness: 0.6 });
+          const carBody = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.75, 4.2), carMat);
+          carBody.position.y = 0.55;
+          const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.6, 2.2), new THREE.MeshStandardMaterial({ color: 0x7f1d1d }));
+          cabin.position.set(0, 1.2, 0.2);
+          car.add(carBody, cabin);
+          car.userData.ref = { kind: 'car' };
+          refsGroup.add(car);
+          const pedMat = new THREE.MeshStandardMaterial({ color: 0xf97316 });
+          const headMat = new THREE.MeshStandardMaterial({ color: 0xfcd34d });
+          const pedGeo = new THREE.CylinderGeometry(0.2, 0.2, 1.45, 16);
+          const headGeo = new THREE.SphereGeometry(0.12, 16, 12);
+          const peds = [];
+          const syncPeds = () => {
+            while (peds.length < refs.peds.length) {
+              const g = new THREE.Group();
+              const body = new THREE.Mesh(pedGeo, pedMat);
+              body.position.y = 0.725;
+              const head = new THREE.Mesh(headGeo, headMat);
+              head.position.y = 1.6;
+              g.add(body, head);
+              g.userData.ref = { kind: 'ped', index: peds.length };
+              refsGroup.add(g);
+              peds.push(g);
+            }
+            peds.forEach((g, i) => (g.visible = i < refs.peds.length));
+          };
+          scene.add(refsGroup);
+
+          const camerasGroup = new THREE.Group();
+          scene.add(camerasGroup);
+
+          const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 200);
+          camera.position.set(5.2, 4.6, 7.2);
+          const controls = new OrbitControls(camera, canvas3d);
+          controls.enableDamping = false;
+          // Limites para não "entrar" na cena nem se perder (comum com gestos de dois dedos)
+          controls.minDistance = 2;
+          controls.maxDistance = 18;
+          controls.maxPolarAngle = Math.PI / 2 - 0.03;
+          // Enquadra a moto e os objetos ao redor conforme o formato da área (deitado ou em pé)
+          const resetView = () => {
+            const r = view3dEl.getBoundingClientRect();
+            const aspect = r.width && r.height ? r.width / r.height : 1.6;
+            camera.aspect = aspect;
+            const vHalf = (camera.fov / 2) * (Math.PI / 180);
+            const hHalf = Math.atan(Math.tan(vHalf) * aspect);
+            const dist = Math.min(controls.maxDistance, 4.2 / Math.sin(Math.min(vHalf, hHalf)));
+            const dir = new THREE.Vector3(0.5, 0.5, 0.7).normalize();
+            controls.target.set(0, 0.5, 0);
+            camera.position.copy(dir.multiplyScalar(dist).add(controls.target));
+            controls.update();
+            schedule3D();
+            scheduleSave();
+          };
+          const v3ok = (a) => Array.isArray(a) && a.length === 3 && a.every(Number.isFinite);
+          if (savedCam3d && v3ok(savedCam3d.p) && v3ok(savedCam3d.t)) {
+            camera.position.fromArray(savedCam3d.p);
+            controls.target.fromArray(savedCam3d.t);
+            controls.update();
+            const d = camera.position.distanceTo(controls.target);
+            if (d < 1.9 || d > 18.5 || Math.hypot(controls.target.x, controls.target.z) > 8) resetView(); // estado salvo inválido
+          } else {
+            resetView();
+          }
+          controls.addEventListener('change', () => {
+            // Mantém o ponto de foco perto da moto (o deslocamento com o botão direito/dois dedos não pode fugir)
+            const t = controls.target;
+            const cx = Math.max(-6, Math.min(6, t.x)), cz = Math.max(-6, Math.min(6, t.z)), cy = Math.max(0, Math.min(3, t.y));
+            if (cx !== t.x || cz !== t.z || cy !== t.y) {
+              camera.position.add(new THREE.Vector3(cx - t.x, cy - t.y, cz - t.z));
+              t.set(cx, cy, cz);
+            }
+            schedule3D();
+          });
+          controls.addEventListener('end', scheduleSave);
+
+          // Prévia: cubemap na posição da câmera + shader olho de peixe equidistante (r = f·θ)
+          const cubeRT = new THREE.WebGLCubeRenderTarget(512);
+          const cubeCam = new THREE.CubeCamera(0.03, 100, cubeRT);
+          scene.add(cubeCam);
+          const pipMat = new THREE.ShaderMaterial({
+            uniforms: {
+              env: { value: cubeRT.texture },
+              fwd: { value: new THREE.Vector3() },
+              right: { value: new THREE.Vector3() },
+              up: { value: new THREE.Vector3() },
+              halfFov: { value: new THREE.Vector2() }
+            },
+            vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+            fragmentShader: `
+              uniform samplerCube env; uniform vec3 fwd; uniform vec3 right; uniform vec3 up; uniform vec2 halfFov;
+              varying vec2 vUv;
+              void main() {
+                vec2 a = (vUv * 2.0 - 1.0) * halfFov;   // ângulo fora do eixo, por eixo da imagem
+                float th = length(a);
+                vec3 d = fwd;
+                if (th > 1e-5) { vec2 n = a / th; d = normalize(sin(th) * (n.x * right + n.y * up) + cos(th) * fwd); }
+                gl_FragColor = textureCube(env, d);
+                #include <colorspace_fragment>
+              }`,
+            depthTest: false,
+            depthWrite: false
+          });
+          const pipScene = new THREE.Scene();
+          pipScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), pipMat));
+          const pipCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+          // Clique (sem arrastar) numa câmera seleciona; arrastar carro/pedestre move no chão
+          const raycaster = new THREE.Raycaster();
+          const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+          const setRay = (e) => {
+            const r = canvas3d.getBoundingClientRect();
+            raycaster.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera);
+          };
+          const groundAt = (e) => {
+            setRay(e);
+            return raycaster.ray.intersectPlane(groundPlane, new THREE.Vector3());
+          };
+          let downAt = null;
+          let drag3d = null;
+          // Fase de captura: roda antes do OrbitControls, para que arrastar um objeto não gire a vista
+          canvas3d.addEventListener('pointerdown', (e) => {
+            downAt = [e.clientX, e.clientY];
+            if (e.button !== 0 || !$('refObjects').checked) return;
+            setRay(e);
+            const hit = raycaster.intersectObjects(refsGroup.children.filter((o) => o.visible), true)[0];
+            if (!hit) return;
+            let obj = hit.object;
+            while (obj && !obj.userData.ref) obj = obj.parent;
+            const g = groundAt(e);
+            if (!obj || !g) return;
+            const ref = obj.userData.ref;
+            const st = ref.kind === 'car' ? refs.car : refs.peds[ref.index];
+            drag3d = { ...ref, dx: st.x - g.x * 100, dy: st.y - g.z * 100, snap: snapshot(), moved: false };
+            e.stopImmediatePropagation();
+            canvas3d.setPointerCapture(e.pointerId);
+            canvas3d.style.cursor = 'grabbing';
+          }, { capture: true });
+          canvas3d.addEventListener('pointermove', (e) => {
+            if (!drag3d) return;
+            e.stopImmediatePropagation();
+            const g = groundAt(e);
+            if (!g) return;
+            if (!drag3d.moved) { checkpoint(null, drag3d.snap); drag3d.moved = true; }
+            const st = drag3d.kind === 'car' ? refs.car : refs.peds[drag3d.index];
+            st.x = Math.round(clamp(g.x * 100 + drag3d.dx, [-1500, 1500]));
+            st.y = Math.round(clamp(g.z * 100 + drag3d.dy, [-1500, 1500]));
+            schedule3D();
+            scheduleSave();
+          }, { capture: true });
+          canvas3d.addEventListener('pointerup', (e) => {
+            if (!drag3d) return;
+            e.stopImmediatePropagation();
+            drag3d = null;
+            downAt = null;
+            canvas3d.style.cursor = '';
+            draw();
+          }, { capture: true });
+          canvas3d.addEventListener('pointerup', (e) => {
+            if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 4) return;
+            setRay(e);
+            const hit = raycaster.intersectObjects(camerasGroup.children.filter((o) => o.userData.pick), false)[0];
+            if (hit) {
+              selectedId = hit.object.userData.camId;
+              syncUI();
+              draw();
+              scheduleSave();
+            }
+          });
+
+          new ResizeObserver(schedule3D).observe(view3dEl);
+          $('view3dMsg').classList.add('hidden');
+          three = { resetView, THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
+          return three;
+        } catch (err) {
+          console.error(err);
+          $('view3dMsg').textContent = 'Não foi possível carregar o Three.js (sem internet?). A vista de cima continua funcionando.';
+          three3dLoading = null;
+          return null;
+        }
+      })();
+      return three3dLoading;
+    }
+
+    // Prisma extrudado de um obstáculo (polígono atual, que muda com o esterço)
+    function obstacleGeometry(THREE, o) {
+      const shape = new THREE.Shape(o.pts.map(([x, y]) => new THREE.Vector2(x / 100, y / 100)));
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: (o.z[1] - o.z[0]) / 100, bevelEnabled: false });
+      geo.rotateX(Math.PI / 2); // (x, y, z) → (x, −z, y): extrusão passa a descer no eixo Y
+      return geo;
+    }
+
+    // Superfície do campo de visão: retalho esférico (azimute × elevação) a um raio fixo, mais as arestas
+    function buildFrustum(THREE, cam, isSelected) {
+      const group = new THREE.Group();
+      const origin = toV3(THREE, cam.x, cam.y, cam.z);
+      const R = Math.min(cam.range, isSelected ? 1.6 : 1.0);
+      const { lo, hi } = verticalEdges(cam);
+      const nA = 24;
+      const nE = 12;
+      const point = (i, j) => {
+        const az = cam.angle - cam.fov / 2 + (cam.fov * i) / nA;
+        const el = lo + ((hi - lo) * j) / nE;
+        return dir3(THREE, az, el).multiplyScalar(R).add(origin);
+      };
+      const pos = [];
+      for (let i = 0; i < nA; i++) {
+        for (let j = 0; j < nE; j++) {
+          const a = point(i, j), b = point(i + 1, j), c = point(i + 1, j + 1), d = point(i, j + 1);
+          pos.push(...a.toArray(), ...b.toArray(), ...c.toArray(), ...a.toArray(), ...c.toArray(), ...d.toArray());
+        }
+      }
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+        color: cam.color, transparent: true, opacity: isSelected ? 0.22 : 0.1, side: THREE.DoubleSide, depthWrite: false
+      })));
+
+      const lines = [];
+      const corners = [point(0, 0), point(nA, 0), point(nA, nE), point(0, nE)];
+      corners.forEach((c) => lines.push(origin, c));
+      for (let i = 0; i < nA; i++) lines.push(point(i, 0), point(i + 1, 0), point(i, nE), point(i + 1, nE));
+      for (let j = 0; j < nE; j++) lines.push(point(0, j), point(0, j + 1), point(nA, j), point(nA, j + 1));
+      group.add(new THREE.LineSegments(
+        new THREE.BufferGeometry().setFromPoints(lines),
+        new THREE.LineBasicMaterial({ color: cam.color, transparent: true, opacity: isSelected ? 0.95 : 0.5 })
+      ));
+      return group;
+    }
+
+    function rebuildCameras3D() {
+      const { THREE, camerasGroup } = three;
+      camerasGroup.children.slice().forEach((child) => {
+        camerasGroup.remove(child);
+        child.traverse((o) => {
+          o.geometry?.dispose();
+          o.material?.dispose();
+        });
+      });
+      for (const cam of viewCams) {
+        const isSelected = cam.id === selectedId;
+        const p = toV3(THREE, cam.x, cam.y, cam.z);
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(0.07, 0.05, 0.06),
+          new THREE.MeshStandardMaterial({ color: cam.color, emissive: isSelected ? 0x333333 : 0x000000 })
+        );
+        body.position.copy(p);
+        body.lookAt(p.clone().add(dir3(THREE, cam.angle, cam.tilt)));
+        body.userData = { pick: true, camId: cam.id, isCamBody: true };
+        camerasGroup.add(body);
+        // Esfera invisível maior para facilitar o clique
+        const picker = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ visible: false }));
+        picker.position.copy(p);
+        picker.userData = { pick: true, camId: cam.id };
+        camerasGroup.add(picker);
+        if ($('showFrustums').checked) {
+          const f = buildFrustum(THREE, cam, isSelected);
+          f.userData.isFrustum = true;
+          camerasGroup.add(f);
+        }
+      }
+    }
+
+    function pipRect(W, H, cam) {
+      const aspect = clamp(cam.fov / cam.vfov, [1, 2.4]);
+      const compact = H < 450; // celular deitado: prévia menor para não cobrir a moto
+      let w = pipExpanded ? W - 24 : Math.min(480, W * (compact ? 0.3 : 0.42));
+      let h = w / aspect;
+      const maxH = pipExpanded ? H - 48 : H * (compact ? 0.36 : 0.45);
+      if (h > maxH) { h = maxH; w = h * aspect; }
+      return { x: W - w - 12, y: H - h - 12, w, h };
+    }
+
+    function render3D() {
+      if (!three) return;
+      const { THREE, renderer, scene, camera, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam } = three;
+      const rect = view3dEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const W = rect.width;
+      const H = rect.height;
+      renderer.setSize(W, H, false);
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
+
+      updateSteerGeometry();
+      obstacleMeshes.forEach((m) => {
+        const o = m.userData.obstacle;
+        m.visible = occToggles[o.group].checked;
+        if (m.userData.builtPts !== o.pts) { // peça girou com o guidão
+          m.geometry.dispose();
+          m.geometry = obstacleGeometry(THREE, o);
+          m.userData.builtPts = o.pts;
+        }
+      });
+      refsGroup.visible = $('refObjects').checked;
+      car.position.set(refs.car.x / 100, 0, refs.car.y / 100);
+      car.rotation.y = (-refs.car.rot * Math.PI) / 180;
+      syncPeds();
+      refs.peds.forEach((p, i) => peds[i].position.set(p.x / 100, 0, p.y / 100));
+      rebuildCameras3D();
+
+      renderer.setScissorTest(false);
+      renderer.setViewport(0, 0, W, H);
+      renderer.render(scene, camera);
+
+      const sel = viewCams.find((c) => c.id === selectedId);
+      const showPip = sel && $('showPreview').checked;
+      $('pipFrame').classList.toggle('hidden', !showPip);
+      $('pipBar').classList.toggle('hidden', !showPip);
+      if (!showPip) return;
+
+      // Cubemap a partir da lente, sem os corpos e campos de visão das câmeras
+      camerasGroup.visible = false;
+      cubeCam.position.copy(toV3(THREE, sel.x, sel.y, sel.z));
+      cubeCam.update(renderer, scene);
+      camerasGroup.visible = true;
+
+      const f = dir3(THREE, sel.angle, sel.tilt);
+      const right = new THREE.Vector3().crossVectors(f, new THREE.Vector3(0, 1, 0)).normalize();
+      const up = new THREE.Vector3().crossVectors(right, f).normalize();
+      pipMat.uniforms.fwd.value.copy(f);
+      pipMat.uniforms.right.value.copy(right);
+      pipMat.uniforms.up.value.copy(up);
+      pipMat.uniforms.halfFov.value.set((sel.fov / 2) * (Math.PI / 180), (sel.vfov / 2) * (Math.PI / 180));
+
+      const r = pipRect(W, H, sel);
+      renderer.setScissorTest(true);
+      renderer.setScissor(r.x, H - r.y - r.h, r.w, r.h);
+      renderer.setViewport(r.x, H - r.y - r.h, r.w, r.h);
+      renderer.render(pipScene, pipCam);
+      renderer.setScissorTest(false);
+
+      const frame = $('pipFrame');
+      Object.assign(frame.style, { left: `${r.x - 2}px`, top: `${r.y - 2}px`, width: `${r.w + 4}px`, height: `${r.h + 4}px`, borderColor: sel.color });
+      const bar = $('pipBar');
+      Object.assign(bar.style, { left: `${r.x - 2}px`, top: `${r.y - 26}px`, width: `${r.w + 4}px` });
+      $('pipLabel').textContent = `${sel.name} — olho de peixe ${sel.fov}° × ${sel.vfov}°, inclinação ${sel.tilt}°`;
+      $('pipExpand').textContent = pipExpanded ? 'Reduzir' : 'Ampliar';
+    }
+
+    $('btn3dReset').addEventListener('click', () => three && three.resetView());
+    $('pipExpand').addEventListener('click', () => {
+      pipExpanded = !pipExpanded;
+      schedule3D();
+      scheduleSave();
+    });
+    ['showFrustums', 'showPreview'].forEach((id) => $(id).addEventListener('change', () => { schedule3D(); scheduleSave(); }));
+
+    // ---------- Boot ----------
+    let savedTab3d = false;
+    if (!loadSaved()) {
+      cameras = JSON.parse(JSON.stringify(PRESETS.fourCarona));
+      selectedId = cameras[0].id;
+    } else {
+      try { savedTab3d = !!JSON.parse(localStorage.getItem(STORAGE_KEY))?.ui?.tab3d; } catch (_) { /* ignora */ }
+    }
+    viewCams = cameras.map(placed);
+    $('rangeTestRadius').value = testRadiusM;
+    $('valTestRadius').textContent = `${testRadiusM.toFixed(1)}m`;
+    applyTarget(target);
+    syncUI();
+    resizeCanvas();
+    if (savedTab3d) setTab(true);
+  </script>
+</body>
+</html>

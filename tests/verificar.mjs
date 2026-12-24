@@ -94,7 +94,7 @@ const ROTEIRO = `(async () => {
 // --so 06 (ou --so 06,13): testa só essas aulas, sem índice, glossário e simulador
 const so = process.argv.indexOf('--so') > 0 ? process.argv[process.argv.indexOf('--so') + 1].split(',') : null;
 const aulas = fs.readdirSync(path.join(raiz, 'aulas')).filter(f => /^\d\d-.*\.html$/.test(f) && (!so || so.some(n => f.startsWith(n)))).sort();
-const outras = so ? [] : ['aulas/index.html', 'aulas/glossario.html', 'index.html', 'inicio/index.html'];
+const outras = so ? [] : ['aulas/index.html', 'aulas/glossario.html', 'index.html', 'simuladores/index.html', 'simuladores/cameras/index.html'];
 let ruins = 0;
 const linha = (ok, nome, det) => { if (!ok) ruins++; console.log(`${ok ? '✓' : '✗'} ${nome}${det ? '  ' + det : ''}`); };
 
@@ -109,7 +109,7 @@ for (const f of aulas) {
 }
 for (const f of outras) {
   try {
-    permitirExterno = f === 'index.html'; // o simulador usa Tailwind e fontes por CDN
+    permitirExterno = f === 'simuladores/cameras/index.html'; // o simulador usa Tailwind e fontes por CDN
     await abrir(`${base}/${f}`, 1200);
     const links = await avalia(`[...document.querySelectorAll('a[href]')].filter(a => !a.closest('#barra-site, .modulos')).map(a => a.getAttribute('href')).filter(h => h && !h.startsWith('http') && !h.startsWith('#') && !h.startsWith('mailto'))`);
     const quebrados = [];

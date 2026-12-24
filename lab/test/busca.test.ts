@@ -9,5 +9,6 @@ describe('busca de peças em linguagem comum', () => {
   });
   it('põe o nome igual antes', () => {
     expect(['Mangueira do radiador', 'Radiador', 'Radiador, suporte'].sort((a, b) => relevancia(a, 'radiador') - relevancia(b, 'radiador'))[0]).toBe('Radiador');
+    expect(['Mola das pastilhas', 'Pastilha externa'].sort((a, b) => relevancia(a, 'pastilha do freio') - relevancia(b, 'pastilha do freio'))[0]).toBe('Pastilha externa');
   });
 });

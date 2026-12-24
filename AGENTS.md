@@ -7,7 +7,7 @@ Leia este arquivo inteiro antes de mexer em qualquer coisa. Ele vale sem o dono 
 Laboratório pessoal de estudo: um "gêmeo digital" da Bajaj Dominar NS200 BR. Site: https://raphaeldealmeida.github.io/moto/lab/ (GitHub Pages).
 
 - `lab/`: Vite + TypeScript + Vitest (modelos, páginas, 3D com Three.js). Um programa, três módulos do site: Laboratório, Peças e Manutenção (`lab/src/modulos.ts`).
-- `inicio/`, `aulas/`, `index.html` (simulador): HTML próprio, sem build. A barra de todas as telas é `comum/barra.js`.
+- `index.html` (início), `aulas/`, `simuladores/` (uma pasta por simulador, um cartão em `simuladores/index.html`): HTML próprio, sem build. A barra de todas as telas é `comum/barra.js`.
 - `ref/`: referência em Python 3, só biblioteca padrão. O TypeScript e o Python devem concordar com margem de 1e-6, via `dados/casos/*.json` (`ref/gerar_casos.py`).
 - `dados/`: fatos (`fatos.json`), grafo de peças (`grafo.json`), catálogo (`catalogo/<sistema>.json`), fotos (`fotos.json`), manutenção.
 - `docs/`: `plano-v8.md` (o plano do projeto; é a fonte da verdade), `contratos.md`, `margens.md`, `lotes/` (roteiros e laudos).

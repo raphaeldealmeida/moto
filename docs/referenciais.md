@@ -5,7 +5,7 @@ Toda posição na base de dados e nos modelos usa o **referencial-base**. Os out
 | Referencial | x | y | z | Origem | Unidade | Mão |
 |---|---|---|---|---|---|---|
 | **Base (ISO 8855)** | frente | esquerda | cima | contato do pneu traseiro com o solo, moto em pé, guidão reto | m | destro |
-| Simulador de câmeras (`index.html`) | direita | **trás** | cima | centro do tanque/banco | cm | **canhoto** |
+| Simulador de câmeras (`simuladores/cameras/index.html`) | direita | **trás** | cima | centro do tanque/banco | cm | **canhoto** |
 | Three.js | direita | cima | trás (a câmera olha para −z) | a definir por cena | m | destro |
 | Meijaard et al. (2007), para o D2 | frente | direita | baixo | contato do pneu traseiro | m | destro |
 

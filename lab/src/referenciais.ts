@@ -2,7 +2,7 @@
 //
 // BASE (ISO 8855, destro): x para a frente, y para a esquerda, z para cima, em metros.
 //   Origem: ponto de contato do pneu traseiro com o solo, moto em pé, guidão reto.
-// SIMULADOR de câmeras (index.html, CANHOTO): x lateral (+ direita), y longitudinal (+ para trás),
+// SIMULADOR de câmeras (simuladores/cameras/index.html, CANHOTO): x lateral (+ direita), y longitudinal (+ para trás),
 //   z altura do solo, em centímetros. Origem no centro do tanque/banco.
 // THREE.js (destro): x para a direita, y para cima, z para trás (a câmera olha para −z).
 // MEIJAARD 2007 (destro): x para a frente, y para a direita, z para baixo; origem no contato traseiro.
@@ -10,7 +10,7 @@
 export type Vec3 = [number, number, number];
 export type Mat3 = [Vec3, Vec3, Vec3];
 
-/** Centro da roda traseira no simulador (y em cm), tirado do desenho do pneu em index.html (y de +64 a +103). */
+/** Centro da roda traseira no simulador (y em cm), tirado do desenho do pneu em simuladores/cameras/index.html (y de +64 a +103). */
 export const SIM_Y_RODA_TRASEIRA_CM = 83.5;
 
 export const M_SIM_PARA_BASE: Mat3 = [

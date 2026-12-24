@@ -47,13 +47,15 @@ async function aba() {
 const EXPERIMENTOS = Array.from({ length: 19 }, (_, i) => `E${String(i + 1).padStart(3, '0')}`);
 const GUIAS = fs.readdirSync(path.join(site, 'dados/manutencao')).map((f) => f.replace('.json', ''));
 const AULAS = fs.readdirSync(path.join(site, 'aulas')).filter((f) => f.endsWith('.html') && f !== 'index.html');
+// Uma ficha com foto de manual, para conferir os links de origem (PDF na raiz do site).
+const FICHAS = fs.readdirSync(path.join(site, 'dados/catalogo')).flatMap((f) => Object.values(JSON.parse(fs.readFileSync(path.join(site, 'dados/catalogo', f), 'utf8'))).flat()).filter((p) => p?.id && p.fotos?.some((x) => x.documento)).slice(0, 3).map((p) => p.id);
 // [endereço, módulo marcado na barra]
-const TELAS = [['inicio/', 'Início'], ['', 'Simuladores'], ['aulas/', 'Aulas'], ['pecas/', 'Peças'], ['manutencao/', 'Manutenção'], ['lab/', 'Laboratório'],
+const TELAS = [['', 'Início'], ['simuladores/', 'Simuladores'], ['simuladores/cameras/', 'Simuladores'], ['aulas/', 'Aulas'], ['pecas/', 'Peças'], ['manutencao/', 'Manutenção'], ['lab/', 'Laboratório'],
   ...AULAS.map((f) => [`aulas/${f}`, 'Aulas']), ...EXPERIMENTOS.map((e) => [`lab/#${e}`, 'Laboratório']), ['lab/#SENS', 'Laboratório'], ...GUIAS.map((g) => [`manutencao/#MAN/${g}`, 'Manutenção']),
-  ...['CAT', 'CAT/lista', 'CAT/carburada', 'MOTO', 'F5', 'F5-TREM', 'F5-FREIOT', 'F5-ARREF', 'F5-OLEO', 'F5-ELET', 'F5-INJ', 'F5-FOTO'].map((r) => [`pecas/#${r}`, 'Peças'])];
+  ...['CAT', 'CAT/lista', ...FICHAS.map((f) => `CAT/${f}`), 'CAT/carburada', 'MOTO', 'F5', 'F5-TREM', 'F5-FREIOT', 'F5-ARREF', 'F5-OLEO', 'F5-ELET', 'F5-INJ', 'F5-FOTO'].map((r) => [`pecas/#${r}`, 'Peças'])];
 // [endereço antigo, onde deve chegar]
 const ANTIGOS = [['lab/#CAT', 'pecas/#CAT'], ['lab/#CAT/lista', 'pecas/#CAT/lista'], ['lab/#MOTO', 'pecas/#MOTO'], ['lab/#F5-OLEO', 'pecas/#F5-OLEO'], ['lab/#MAN/motor', 'manutencao/#MAN/motor'],
-  ['lab/#E005', 'lab/#E005'], ['pecas/#E017', 'lab/#E017'], ['glossario.html', 'aulas/glossario.html']];
+  ['lab/#E005', 'lab/#E005'], ['pecas/#E017', 'lab/#E017'], ['glossario.html', 'aulas/glossario.html'], ['inicio/', '']];
 
 const problemas = [];
 const pronto = `new Promise(r=>{const t0=Date.now();(function f(){const c=document.querySelector('#conteudo');if((document.readyState==='complete'&&(!c||c.querySelector('h2')))||Date.now()-t0>12000)setTimeout(r,500);else setTimeout(f,60)})()})`;

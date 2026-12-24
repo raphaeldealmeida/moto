@@ -65,5 +65,6 @@ details{font-size:13.5px}summary{cursor:pointer;color:var(--anatomy-strong)}deta
 @media (max-width:900px){.pagina{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:10px;padding:0 10px}.iso-svg{max-height:62vh;min-height:0}.iso-plate{padding:36px 4px 40px}.fala{min-height:0}}
 .ressalto-adm>.iso-top{fill:color-mix(in srgb,var(--fria) 45%,var(--anatomy-top))}.ressalto-adm>.iso-shade{fill:color-mix(in srgb,var(--fria) 60%,var(--anatomy-shade-0))}
 .ressalto-esc>.iso-top{fill:color-mix(in srgb,var(--quente) 50%,var(--anatomy-top))}.ressalto-esc>.iso-shade{fill:color-mix(in srgb,var(--quente) 65%,var(--anatomy-shade-0))}
+.fim-aula{display:flex;flex-wrap:wrap;gap:8px;max-width:1180px;margin:20px auto;padding:0 10px}.fim-aula a{flex:1 1 200px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--anatomy-strong);text-decoration:none;background:var(--anatomy-card);border:1px solid var(--anatomy-faint);border-radius:8px}
 .topo a{white-space:nowrap}.topo .tema{white-space:nowrap}
 @media (max-width:560px){.topo h1{font-size:14px;line-height:1.25}}

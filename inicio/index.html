@@ -2,58 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dominar NS200 por dentro</title>
-  <meta name="description" content="Aulas, peças em 3D, manutenção, experimentos de física e simulador de câmeras da Dominar NS200." />
-  <link rel="icon" href="../lab/favicon.svg" type="image/svg+xml" />
-  <style>
-    :root { --fundo: #f6f2e8; --papel: #fffdf7; --tinta: #1f2328; --suave: #5b6170; --linha: #d8d1c0; --diant: #1d6fb8; --tras: #b8641d; color-scheme: light dark; }
-    @media (prefers-color-scheme: dark) { :root { --fundo: #15171b; --papel: #1d2026; --tinta: #e8e6e1; --suave: #a3a7b0; --linha: #343944; --diant: #5aa9ef; --tras: #ef9e5a; } }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--fundo); color: var(--tinta); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-    main, footer { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
-    h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.15; margin: 36px 0 8px; text-wrap: balance; }
-    .lead { color: var(--suave); margin: 0 0 24px; max-width: 62ch; }
-    .modulos { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; }
-    .modulos li { grid-column: span 2; display: flex; }
-    .modulos li:nth-child(n + 4) { grid-column: span 3; }
-    .modulos a { flex: 1; display: flex; flex-direction: column; color: inherit; text-decoration: none; background: var(--papel); border: 1px solid var(--linha); border-radius: 10px; overflow: hidden; }
-    .modulos a:hover, .modulos a:focus-visible { border-color: var(--diant); outline: 2px solid var(--diant); outline-offset: -1px; }
-    .modulos svg { display: block; width: 100%; height: 120px; fill: none; stroke: var(--tinta); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; border-bottom: 1px solid var(--linha); }
-    .azul { stroke: var(--diant); } .laranja { stroke: var(--tras); } .fraco { stroke: var(--linha); } .cheio { fill: var(--tras); stroke: none; }
-    .texto { padding: 14px 16px 16px; }
-    .quero { display: block; font-size: 1.2rem; font-weight: 650; line-height: 1.25; }
-    .nome { display: block; color: var(--diant); font-weight: 600; margin: 2px 0 6px; }
-    .oque { display: block; color: var(--suave); font-size: 0.95rem; }
-    footer { color: var(--suave); font-size: 0.85rem; padding: 28px 16px; }
-    footer a { color: var(--diant); }
-    @media (max-width: 800px) { .modulos li, .modulos li:nth-child(n + 4) { grid-column: span 3; } .modulos li:last-child { grid-column: span 6; } }
-    @media (max-width: 560px) { h1 { margin-top: 22px; } .modulos { gap: 10px; } .modulos li, .modulos li:nth-child(n + 4), .modulos li:last-child { grid-column: span 6; } .modulos a { flex-direction: row; } .modulos svg { width: 104px; height: auto; min-height: 104px; flex: none; border-bottom: 0; border-right: 1px solid var(--linha); } .texto { padding: 10px 12px; } }
-  </style>
+  <meta http-equiv="refresh" content="0; url=../" />
+  <link rel="canonical" href="../" />
 </head>
-<body>
-  <script src="../comum/barra.js" data-modulo="inicio"></script>
-  <main>
-    <h1>Dominar NS200 por dentro</h1>
-    <p class="lead">Um site de estudo sobre uma moto: como ela funciona, que peças tem, como cuidar dela e o que a física diz. O que você quer fazer?</p>
-    <ul class="modulos">
-      <li><a href="../aulas/">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M72 14V78M128 14V78M72 14H128"/><rect class="azul" x="74" y="32" width="52" height="25"/><path class="azul" d="M74 38H126M74 43H126"/><path class="laranja" stroke-width="4" d="M100 52L112 86"/><circle cx="100" cy="92" r="18"/><circle cx="112" cy="86" r="3"/></svg>
-        <span class="texto"><span class="quero">Entender como funciona</span><span class="nome">Aulas</span><span class="oque">16 aulas interativas, da gasolina à roda, com motor em corte e glossário.</span></span></a></li>
-      <li><a href="../pecas/">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path class="fraco" d="M18 60H182" stroke-dasharray="3 5"/><circle cx="48" cy="60" r="26"/><circle cx="48" cy="60" r="8"/><path class="azul" d="M88 34L112 34L112 86L88 86Z"/><circle class="azul" cx="100" cy="60" r="8"/><path class="laranja" d="M140 60L150 43H168L178 60L168 77H150Z"/><circle class="laranja" cx="159" cy="60" r="7"/></svg>
-        <span class="texto"><span class="quero">Ver a moto por dentro</span><span class="nome">Peças</span><span class="oque">A moto inteira em 3D, cada sistema desmontado e o catálogo com códigos e fotos.</span></span></a></li>
-      <li><a href="../manutencao/">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M58 88L112 40A18 18 0 0 1 134 18L124 30L132 38L146 30A18 18 0 0 1 122 50L68 98A7 7 0 0 1 58 88Z"/><path class="azul" d="M146 76C146 88 138 94 130 94S114 88 114 78C114 68 130 54 130 54S146 66 146 76Z"/></svg>
-        <span class="texto"><span class="quero">Cuidar da moto</span><span class="nome">Manutenção</span><span class="oque">13 guias com valores, prazos, passo a passo e sintomas, tirados dos manuais.</span></span></a></li>
-      <li><a href="../lab/">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path class="fraco" d="M15 98H185"/><circle cx="55" cy="79" r="19"/><circle cx="145" cy="79" r="19"/><path d="M55 79L90 70L126 42L145 79M90 70L84 46L126 42"/><circle class="cheio" cx="98" cy="53" r="4"/><path class="laranja" d="M98 53H128M122 49L128 53L122 57"/><path class="azul" stroke-width="2.4" d="M55 98V85M51 90L55 85L59 90M145 98V66M141 71L145 66L149 71"/></svg>
-        <span class="texto"><span class="quero">Testar a física</span><span class="nome">Laboratório</span><span class="oque">19 experimentos: frear, acelerar, equilibrar, esquentar. Mexa nos números e veja de onde cada um veio.</span></span></a></li>
-      <li><a href="../">
-        <svg viewBox="0 0 200 120" aria-hidden="true"><path class="azul" fill="currentColor" fill-opacity=".06" d="M136 60L188 28V92ZM64 60L12 35V85Z"/><rect x="118" y="55" width="34" height="10" rx="5"/><rect x="48" y="55" width="34" height="10" rx="5"/><path d="M76 53Q100 43 124 53V67Q100 77 76 67Z"/><path d="M118 34L124 53V67L118 86"/><circle class="cheio" cx="136" cy="60" r="4"/><circle class="cheio" cx="64" cy="60" r="4"/></svg>
-        <span class="texto"><span class="quero">Planejar câmeras na moto</span><span class="nome">Simuladores</span><span class="oque">Posicione câmeras na moto e veja o que cada uma enxerga, de cima e em 3D.</span></span></a></li>
-    </ul>
-  </main>
-  <footer>Projeto pessoal de estudo, sem ligação com a Bajaj. Código, dados e cadernos em <a href="https://github.com/raphaeldealmeida/moto">github.com/raphaeldealmeida/moto</a>.</footer>
-</body>
+<body><p>O início agora fica <a href="../">aqui</a>.</p></body>
 </html>

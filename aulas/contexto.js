@@ -29,11 +29,29 @@ export function mountContexto(num, side) {
 }
 
 // Fim da aula: anterior, próxima e a lista, para ninguém precisar rolar tudo de volta.
-const ARQUIVOS = ['01-cilindro-e-pistao.html', '02-ciclo-4-tempos.html', '03-valvulas-e-comando.html', '04-alimentacao-e-ignicao.html', '05-lubrificacao.html', '06-arrefecimento.html', '07-embreagem-e-cambio.html', '08-transmissao-final.html', '09-configuracoes-de-cilindros.html', '10-potencia-e-torque.html', '11-dois-e-quatro-tempos.html', '12-diagnostico.html', '13-sistema-eletrico.html', '14-escape.html', '15-freios-e-abs.html', '16-suspensao.html'];
+const AULAS = [
+  ['01-cilindro-e-pistao.html', 'Cilindro e pistão'],
+  ['02-ciclo-4-tempos.html', 'O ciclo de 4 tempos'],
+  ['03-valvulas-e-comando.html', 'Válvulas e comando'],
+  ['04-alimentacao-e-ignicao.html', 'Alimentação e ignição'],
+  ['05-lubrificacao.html', 'Lubrificação'],
+  ['06-arrefecimento.html', 'Arrefecimento'],
+  ['07-embreagem-e-cambio.html', 'Embreagem e câmbio'],
+  ['08-transmissao-final.html', 'Transmissão final'],
+  ['09-configuracoes-de-cilindros.html', 'Configurações de cilindros'],
+  ['10-potencia-e-torque.html', 'Potência e torque'],
+  ['11-dois-e-quatro-tempos.html', '2 tempos × 4 tempos'],
+  ['12-diagnostico.html', 'Diagnóstico'],
+  ['13-sistema-eletrico.html', 'Sistema elétrico'],
+  ['14-escape.html', 'Escape'],
+  ['15-freios-e-abs.html', 'Freios e ABS'],
+  ['16-suspensao.html', 'Suspensão e geometria'],
+];
 function mountFim(num, side) {
   const n = document.createElement('nav'); n.id = 'fim-aula'; n.setAttribute('aria-label', 'Continuar');
-  const a = (i, t) => ARQUIVOS[i - 1] ? `<a href="${ARQUIVOS[i - 1]}">${t}</a>` : '';
-  n.innerHTML = a(num - 1, `‹ Aula ${num - 1}`) + '<a href="index.html">Todas as aulas</a>' + a(num + 1, `Aula ${num + 1} ›`);
+  const a = (i, t) => AULAS[i - 1] ? `<a href="${AULAS[i - 1][0]}">${t(`Aula ${i}: ${AULAS[i - 1][1]}`)}</a>` : '';
+  const antes = num === 1 ? '<a href="motor-monocilindrico.html">‹ Motor em corte</a>' : a(num - 1, t => `‹ ${t}`);
+  n.innerHTML = antes + '<a href="index.html">Todas as aulas</a>' + a(num + 1, t => `${t} ›`);
   (side.id === 'side' ? side : side.closest('.wrap') || side).appendChild(n);
 }
 

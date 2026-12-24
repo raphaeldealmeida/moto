@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 224 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 225 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -644,7 +644,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P30 · feito (21/12/2026): `#CAT` abre o catálogo da UG2 FI ABS (55 pranchas, 969 itens, figuras `ug2-NN.jpg`), com seletor para a carburada; campo `catalogoUg2` nas fichas e 478 fichas novas (`u<prancha>.<item>`, nomes traduzidos por glossário, todos com `traduzir: revisar`). Traduções reescritas na P31 (sem a marca `traduzir: revisar`).
 - [ ] P32 · Rodada de lojas com a lista da UG2: as fichas principais ainda sem loja (cerca de 80), começando pela Rota Peças (Brasil), que escreve "Dominar NS200" nos anúncios; foto e compra verificadas, `confirmado` só com anúncio que cita a variante. Roteiro em `docs/pendencias.md`.
 - [ ] P33 (parcial: busca na web sem cota nova, nenhum fato mudou; falta o Chrome do dono) · Cotas pelos códigos da UG2 das peças que alimentam modelos: monoshock e balança (P05), furo da borboleta e vazão do injetor (P26), radiador e ventoinha (P27), peso de pistão e biela (P28), Ø dos pistões das pinças (P02, P08). Roteiro em `docs/pendencias.md`.
-- [ ] P35 · Navegação do site, com foco em quem visita (pedido do dono, 24/12/2026): página inicial em `/moto/` e a mesma barra em todas as telas, com Aulas (entender), Peças (ver), Manutenção (cuidar), Laboratório (testar a física) e Simuladores (planejar; câmeras é o primeiro de muitos). Catálogo e manutenção saem do laboratório. P35.1 (início, módulos e barra) feita em 24/12/2026. Faltam a P35.2 (Simuladores e início na raiz) e a P35.3 (seguir um assunto entre os módulos). Roteiro em `docs/pendencias.md`.
+- [ ] P35 · Navegação do site, com foco em quem visita (pedido do dono, 24/12/2026): página inicial em `/moto/` e a mesma barra em todas as telas, com Aulas (entender), Peças (ver), Manutenção (cuidar), Laboratório (testar a física) e Simuladores (planejar; câmeras é o primeiro de muitos). Catálogo e manutenção saem do laboratório. P35.1 (início, módulos e barra) e P35.2 (Simuladores, com o início em `/moto/`) feitas em 24/12/2026. Falta a P35.3 (seguir um assunto entre os módulos). Roteiro em `docs/pendencias.md`.
 
 ## Fontes
 

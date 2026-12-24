@@ -16,7 +16,7 @@ const largura = +opc('largura', 1100), altura = +opc('altura', 1400), espera = +
 const js = opc('js', ''), seletor = opc('selecionar', '');
 if (!url || !saida) { console.error('uso: captura.mjs <url> <saida.png> [opções]'); process.exit(2); }
 
-const porta = 9300 + Math.floor(Math.random() * 400);
+const porta = 20000 + process.pid % 12000; // pelo pid: duas capturas ao mesmo tempo não disputam a porta
 const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, '--use-gl=angle',
   '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', `--window-size=${largura},${altura}`,
   `--user-data-dir=/tmp/captura-${porta}`, 'about:blank'], { stdio: 'ignore' });

@@ -4,13 +4,12 @@
 // As cores vêm das variáveis de cada página (laboratório, aulas ou figura), com reserva escura para o simulador.
 (function () {
   var MODULOS = [
-    ['inicio', 'Início', 'inicio/'],
+    ['inicio', 'Início', ''],
     ['aulas', 'Aulas', 'aulas/'],
     ['pecas', 'Peças', 'pecas/'],
     ['manutencao', 'Manutenção', 'manutencao/'],
     ['lab', 'Laboratório', 'lab/'],
-    // P35.2: passa a apontar para simuladores/, e o início para a raiz.
-    ['simuladores', 'Simuladores', ''],
+    ['simuladores', 'Simuladores', 'simuladores/'],
   ];
   var eu = document.currentScript, raiz = new URL('../', eu.src).pathname, atual = eu.dataset.modulo;
   var estilo = document.createElement('style');

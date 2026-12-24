@@ -1,6 +1,6 @@
 # Dominar NS200 por dentro
 
-Site pessoal de estudo sobre a Bajaj Dominar NS200: [raphaeldealmeida.github.io/moto/inicio/](https://raphaeldealmeida.github.io/moto/inicio/)
+Site pessoal de estudo sobre a Bajaj Dominar NS200: [raphaeldealmeida.github.io/moto/](https://raphaeldealmeida.github.io/moto/)
 
 | A pessoa quer | Módulo | Endereço |
 |---|---|---|
@@ -8,7 +8,7 @@ Site pessoal de estudo sobre a Bajaj Dominar NS200: [raphaeldealmeida.github.io/
 | Ver a moto por dentro | Peças: 3D e catálogo | `/moto/pecas/` |
 | Cuidar da moto | Manutenção | `/moto/manutencao/` |
 | Testar a física | Laboratório | `/moto/lab/` |
-| Planejar e mexer livremente | Simuladores (câmeras) | `/moto/` |
+| Planejar e mexer livremente | Simuladores (o primeiro é o de câmeras) | `/moto/simuladores/` |
 
 A barra do topo é uma só para todas as páginas: [`comum/barra.js`](comum/barra.js). Para conferir a navegação do site montado:
 
@@ -19,7 +19,7 @@ A barra do topo é uma só para todas as páginas: [`comum/barra.js`](comum/barr
 ## Simulador de câmeras
 
 Simulador em vista superior para planejar a posição de câmeras (dashcam / 360°) na moto.
-É um único arquivo HTML, sem build: abra `index.html` no navegador.
+É um único arquivo HTML, sem build: abra `simuladores/cameras/index.html` no navegador.
 
 ## Recursos
 
@@ -187,7 +187,7 @@ Experimentos de física da Dominar NS200 com dados rastreáveis, seguindo o plan
 | [`docs/`](docs) | [Referenciais](docs/referenciais.md) (base ISO 8855, simulador canhoto, Three.js, Meijaard) e [margens de aceitação](docs/margens.md) |
 
 ```bash
-cd lab && npm ci && npm run dev        # http://localhost:5173/moto/inicio/ (o site inteiro)
+cd lab && npm ci && npm run dev        # http://localhost:5173/moto/ (o site inteiro)
 npm test && npm run typecheck          # o mesmo que o CI roda
 python3 -m unittest discover -s ref    # na raiz: testes da referência
 python3 ref/gerar_casos.py             # na raiz: regenera os casos depois de mudar um modelo ou um fato

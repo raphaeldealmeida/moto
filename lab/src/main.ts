@@ -79,15 +79,17 @@ function telaDeEntrada() {
 function trilha(id: string, arg?: string) {
   const onde = itemDaRota(id, arg);
   const ficha = id === 'CAT' && !!arg && arg !== 'lista' && !/^((ug2|carburada)(\/|$)|prancha-)/.test(arg);
+  const [outros, ...resto] = OUTROS[MODULO].split(' ');
+  const rotuloMenu = `${outros}<span class="grupo"> ${resto.join(' ')}</span> ▾`; // no celular, só "Outros ▾", para caber a trilha
   const nome = tituloDe.get(id) ?? onde?.item.titulo ?? id;
   cabecalho.className = 'fixo';
   cabecalho.innerHTML = `<div class="trilha"><nav aria-label="Onde você está"><a href="#">${NOME_MODULO[MODULO]}</a> <span aria-hidden="true">›</span> `
-    + (ficha ? '<a href="#CAT/lista">Catálogo</a> <span aria-hidden="true">›</span> <span>Ficha da peça</span>'
+    + (ficha ? '<a href="#CAT/lista">Buscar por nome ou código</a> <span aria-hidden="true">›</span> <span>Ficha da peça</span>'
       : `${onde && onde.grupo !== nome ? `<span class="grupo">${onde.grupo} <span aria-hidden="true">›</span> </span>` : ''}<span aria-current="page">${nome}</span>`)
-    + `</nav><button type="button" aria-expanded="false" aria-controls="menu-modulo">${OUTROS[MODULO]} ▾</button></div>`
+    + `</nav><button type="button" aria-expanded="false" aria-controls="menu-modulo">${rotuloMenu}</button></div>`
     + `<div id="menu-modulo" class="entrada" hidden>${listaDeGrupos(ficha ? undefined : onde?.item.rota)}</div>`;
   const botao = cabecalho.querySelector('button')!, menu = cabecalho.querySelector<HTMLElement>('#menu-modulo')!;
-  const abrirMenu = (sim: boolean) => { menu.hidden = !sim; botao.setAttribute('aria-expanded', String(sim)); botao.textContent = sim ? 'Fechar ▴' : `${OUTROS[MODULO]} ▾`; };
+  const abrirMenu = (sim: boolean) => { menu.hidden = !sim; botao.setAttribute('aria-expanded', String(sim)); botao.innerHTML = sim ? 'Fechar ▴' : rotuloMenu; };
   botao.addEventListener('click', () => abrirMenu(!!menu.hidden));
   menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) abrirMenu(false); });
   cabecalho.onkeydown = (e) => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); botao.focus(); } };
