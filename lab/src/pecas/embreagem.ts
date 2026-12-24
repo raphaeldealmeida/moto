@@ -1,6 +1,6 @@
 // Embreagem da NS200 UG2 (a da moto do dono) em 3D, com cada peça separada e movida pela manete (P36).
 // Arranjo tirado das fotos do manual de serviço (cap. 6, p. 6-9 a 6-13, versão carburada) e da prancha 17 do catálogo UG2:
-//   o platô fica do lado do MOTOR e tem 3 colunas que atravessam o cubo; as molas se apoiam no cubo e empurram a placa
+//   o platô fica do lado do MOTOR e tem 3 torres que passam pelas 3 janelas do cubo (leitura às cegas da prancha 17, dois agentes); as molas se apoiam no cubo e empurram a placa
 //   levantadora para FORA; a placa puxa o platô pelas colunas e esmaga os discos contra a aba do cubo.
 //   A manete empurra a placa para dentro: o platô se afasta e os discos soltam.
 // Coordenada s: distância ao plano da engrenagem primária, para fora do motor (y = yPrimaria − lc·s). Metros.
@@ -18,6 +18,8 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'fo
   { o: 'Molas e parafusos', valor: '3 de cada', origem: 'manual', fonte: 'prancha 17 da UG2, itens 10 e 11 (a versão anterior tem 4)' },
   { o: 'Raio dos discos', valor: '55 mm (51 a 59)', origem: 'foto', fonte: 'fotos do manual, p. 6-13, com a altura do cubo (28,9 mm) como escala' },
   { o: 'Dentes do cubo, abas dos discos, janelas e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
+  { o: 'Janelas e braços do cubo, torres e furo do platô', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, itens 5 e 9, lidos por dois agentes sem contexto (±8°, ±5 % do raio)' },
+  { o: 'Molas apoiadas nos braços, parafusos nas torres, altura e rampa das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas; nenhuma foto mostra a montagem' },
   { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
   { o: 'Mola: quanto fica comprimida', valor: '8 mm', origem: 'suposta', fonte: 'fato da E013, sem fonte' },
   { o: 'Quanto o platô se afasta', valor: '1,5 mm (1 a 2)', origem: 'suposta', fonte: 'ordem de grandeza; o desenho amplia' },
@@ -45,12 +47,12 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 }
 
 // ---------- Medidas do desenho (m) ----------
-const R_COL = 0.028, N_COL = 3;
+const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.046;
 export const M = {
   ferodo: [0.0480, 0.0550], alma: [0.0476, 0.0553], aba: 0.0604, estreito: 0.0508,
   aco: [0.0474, 0.0553], acoDente: 0.0453, cuboDente: 0.0470, cuboVale: 0.0450, cuboFuro: 0.0425,
   cestaInt: 0.0572, cestaExt: 0.0606,
-  sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, espAba: 0.004, sDedo: 0.051,
+  sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
 } as const;
 export const N_DENTES_CUBO = 36, N_ABAS = 8;
 
@@ -71,7 +73,22 @@ function setor(r0: number, r1: number, a0: number, a1: number, n = 14): P2[] {
   const f = (r: number, de: number, ate: number) => Array.from({ length: n + 1 }, (_, k) => pol(r, de + ((ate - de) * k) / n));
   return [...f(r1, a0, a1), ...f(r0, a1, a0)];
 }
+/** Setor de coroa com os quatro cantos arredondados (raio `canto`), em volta do ângulo `meio`. */
+function setorRedondo(r0: number, r1: number, meio: number, meia: number, canto: number, n = 14, nc = 6): P2[] {
+  const pts: P2[] = [];
+  for (const [r, s] of [[r1, 1], [r0, -1]] as const) {
+    const cc = r - s * canto, da = meia - canto / cc, base = s > 0 ? 0 : Math.PI;    // centro do canto e ângulo livre do arco
+    const quina = (a: number, de: number, ate: number) => { const c = pol(cc, a); for (let i = 0; i <= nc; i++) { const p = pol(canto, a + base + de + ((ate - de) * i) / nc); pts.push([c[0] + p[0], c[1] + p[1]]); } };
+    quina(meio - s * da, -Math.PI / 2, 0);
+    for (let i = 1; i < n; i++) pts.push(pol(r, meio - s * da + (2 * s * da * i) / n));
+    quina(meio + s * da, 0, Math.PI / 2);
+  }
+  return pts;
+}
+/** Torres do platô (e parafusos): no meio das janelas do cubo. Molas: nos braços, entre as janelas. */
 const angCol = (k: number) => Math.PI / 2 + (k * 2 * Math.PI) / N_COL;
+const angMola = (k: number) => angCol(k) + Math.PI / 3;
+const GR = Math.PI / 180;
 
 export interface RefEmbreagem { pilha: number; ef: number; ea: number; nF: number; sPack0: number; sPack1: number; sPlaca: number; molaMontada: number }
 /** Faces do pacote ao longo do eixo, com a embreagem fechada. */
@@ -121,7 +138,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     return { tipo: 'prisma', centro, eixo: Y, contorno, furos, y0: Math.min(a, b), y1: Math.max(a, b) };
   };
   const disco = (s0: number, s1: number, rExt: number, rInt = 0, cx = 0, cz = 0): Forma => placa(s0, s1, circ(rExt, rExt > 0.03 ? 144 : 36, cx, cz), rInt ? [circ(rInt, rInt > 0.03 ? 144 : 36, cx, cz)] : []);
-  const cols = [0, 1, 2].map((k) => pol(R_COL, angCol(k)));
+  const cols = [0, 1, 2].map((k) => pol(R_COL, angCol(k))), assentos = [0, 1, 2].map((k) => pol(R_COL, angMola(k)));
   const hex = (raio: number, cx = 0, cz = 0) => circ(raio, 6, cx, cz);
   const g: Geometria[] = [];
   const rot = (d: number, alt: number): V3 => [I[0], y(d), I[2] + alt];
@@ -139,7 +156,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     ...Array.from({ length: 8 }, (_, k) => disco(-0.0085, -0.006, 0.0042, 0, ...pol(0.042, (k + 0.5) * pAba))),
     disco(-0.009, -0.006, 0.027, 0.02),
     disco(-0.0095, 0.0085, 0.02 - 2e-5, 0.0145),                     // bucha
-  ], ['#c9822f', '#c9822f', '#c9822f', ...Array<string>(N_ABAS).fill('#d08b3a'), ...Array<string>(8).fill('#7d5226'), '#b0702a', '#d9bd7a']);
+  ], ['#c9822f', '#c9822f', '#c9822f', ...Array<string>(N_ABAS).fill('#d08b3a'), ...Array<string>(8).fill('#c9c2b4'), '#b0702a', '#d9bd7a']);
   const discos: Forma[] = [], coresD: string[] = [];
   for (let i = 0; i < e.nF; i++) {
     const a = e.sPack0 + i * (e.ef + e.ea), t = e.ef;
@@ -156,10 +173,12 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   // Lado do câmbio (tons frios).
   mais('u17.5', '#2f6db0', M.sPlato[0], -M.aco[1] - 0.004, [
     // Fundido: chapa com 3 janelas e, do lado do motor, borda e centro salientes (foto da prancha 17, item 5).
-    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.aco[1], 144), [circ(0.02, 48), ...cols.map((_, k) => setor(0.0235, 0.039, angCol(k) + Math.PI / 3 - 0.5, angCol(k) + Math.PI / 3 + 0.5))]),
-    disco(M.sPlato[0], M.sPlato[0] + 0.0022, M.aco[1], 0.0455), disco(M.sPlato[0], M.sPlato[0] + 0.0022, 0.0232, 0.02),
-    ...cols.map(([cx, cz]) => disco(M.sPlato[0], M.sPlato[0] + 0.0022, 0.0078, 0, cx, cz)),
-    ...cols.map(([cx, cz]) => disco(M.sPlato[1], e.sPlaca, 0.006, 0.003, cx, cz)),
+    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.aco[1], 144), [circ(0.0205, 72), ...cols.map((_, k) => setorRedondo(0.026, 0.041, angMola(k), 26 * GR, 0.003))]),
+    placa(M.sPlato[0], M.sPlato[0] + 0.0022, circ(M.aco[1], 144), [circ(0.0205, 72), ...Array.from({ length: 6 }, (_, k) => setorRedondo(0.0245, 0.0455, angCol(0) + (k * 60 + 30) * GR, 26.5 * GR, 0.0025))]),
+    // 3 setores altos e largos (foto) e, sobre cada um, a torre que passa pela janela do cubo, com o furo do parafuso.
+    ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setorRedondo(0.0207, 0.0422, angCol(k), 31 * GR, 0.002))),
+    ...cols.flatMap(([cx, cz], k) => { const c = setor(0.023, 0.0365, angCol(k) - 20 * GR, angCol(k) + 20 * GR); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, S_TORRE, c, [circ(0.003, 36, cx, cz)])]; }),
+    ...cols.map(([cx, cz]) => disco(S_TORRE, e.sPlaca, 0.0062, 0.003, cx, cz)),
   ]);
   const passoD = (2 * Math.PI) / N_DENTES_CUBO;
   mais('u17.7', '#9cc8f2', e.sPack0 + e.pilha / 2, -M.aco[1] - 0.012, Array.from({ length: e.nF - 1 }, (_, i) => {
@@ -167,19 +186,25 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     return placa(a, a + e.ea, circ(M.aco[1], 144), [dentado(M.aco[0], M.acoDente, N_DENTES_CUBO, 0.42, passoD / 2)]);
   }));
   mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, 0.0503, 0.0476), disco(e.sPack1 - 0.001, e.sPack1, 0.0503, 0.0476)]);
-  const janelas = cols.map((_, k) => setor(0.0185, 0.0395, angCol(k) + Math.PI / 3 - 0.5, angCol(k) + Math.PI / 3 + 0.5));
+  const janelas = cols.map((_, k) => setorRedondo(0.02, 0.0376, angCol(k), 25 * GR, 0.002));
+  const bracos = assentos.map((_, k) => setor(0.017, M.cuboFuro - 2e-5, angMola(k) - 27.5 * GR, angMola(k) + 27.5 * GR)), copos = assentos.map(([cx, cz]) => circ(0.0104, 48, cx, cz));
   mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.aco[1] + 0.006, [
     placa(M.sAlma, e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.5), [circ(M.cuboFuro, 144)]),
-    placa(M.sAlma, M.sAlmaFim, circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...cols.map(([cx, cz]) => circ(0.0066, 28, cx, cz)), ...janelas]),
-    placa(M.sAlma, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // furo estriado
+    // Tela recuada, com as janelas; nos braços o metal vai até a face dos dentes e forma o copo de cada mola.
+    placa(M.sTela[0], M.sTela[1], circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...janelas, ...copos]),
+    ...assentos.flatMap((_, k) => [placa(M.sAlma, M.sAlmaFim, bracos[k]), placa(M.sAlmaFim, M.sTela[1], bracos[k], [copos[k]])]),
+    placa(0.0195, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // miolo com furo estriado
+    disco(0.0195, M.sAlma, 0.0193, 0.014), disco(M.sAlma, 0.0365, 0.0175, 0.014),
+    ...assentos.map(([cx, cz]) => disco(M.sAlmaFim, M.sAlmaFim + 0.002, 0.006, 0, cx, cz)),   // guias das molas
     disco(e.sPack1, e.sPack1 + M.espAba, M.aco[1], M.cuboFuro),
   ]);
-  const fio = 0.0017, rm = 0.0084, voltas = 8;
-  mais('u17.10', '#7fe0ea', (M.sAlmaFim + e.sPlaca) / 2 + 0.012, R_COL + 0.016, cols.map(([cx, cz]) => {
+  const fio = 0.0017, rm = 0.0084, voltas = 9;
+  mais('u17.10', '#7fe0ea', (M.sAlmaFim + e.sPlaca) / 2 + 0.012, R_COL + 0.016, assentos.map(([cx, cz]) => {
     const n = voltas * 18, L0 = M.sAlmaFim + fio, L1 = e.sPlaca - fio;
     const pontos: V3[] = Array.from({ length: n + 1 }, (_, i) => {
-      const v = (i / n) * voltas, a = v * 2 * Math.PI, p = 2 * fio, q = (L1 - L0 - 2 * p) / (voltas - 2);
-      const d = v < 1 ? v * p : v > voltas - 1 ? L1 - L0 - (voltas - v) * p : p + (v - 1) * q;     // pontas assentadas
+      const v = (i / n) * voltas, a = v * 2 * Math.PI, p = 2 * fio, q = (L1 - L0 - 2 * p) / (voltas - 4);
+      const u = Math.min(v, voltas - v), b = u < 1 ? 0 : u < 2 ? (u - 1) * p : p + (u - 2) * q;     // pontas fechadas: uma volta plana, outra encostada nela
+      const d = v <= voltas / 2 ? b : L1 - L0 - b;
       return [I[0] + cx + rm * Math.cos(a), y(L0 + d), I[2] + cz + rm * Math.sin(a)];
     });
     return { tipo: 'tubo', pontos, raio: fio } as Forma;

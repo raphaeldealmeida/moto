@@ -1,6 +1,7 @@
 // F5 · Trem de força no lugar, em 3D: do pistão ao pneu traseiro, girando com as relações oficiais,
 // com os números da E004 em cada peça, vista explodida, isolamento, ficha e procedimento do manual.
 import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { bielaManivela, cadeiaTorque, interpolar } from '../modelos/trem';
 import { capacidade } from '../modelos/embreagem';
@@ -89,16 +90,37 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   const roletes = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0051, 0.0051, 0.012, 10), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: 0.5, roughness: 0.4 }), nElos);
   cena.add(roletes);
 
-  // Marcas brancas, para ver quem gira: uma num dedo da cesta (motor), outra na aba do cubo (câmbio).
+  // Marcas pintadas lado a lado, para ver quem gira: uma na ponta e nas costas de um dedo da cesta (motor), outra na aba do cubo (câmbio).
   const re = refEmbreagem(), lc = r.ladoCorrente;
-  for (const [id, raio, s, larg] of [['embreagem.cesta', (M.cestaInt + M.cestaExt) / 2, M.sDedo, 0.004], ['u17.9', 0.049, re.sPack1 + M.espAba, 0.011]] as const) {
-    const a = id === 'u17.9' ? 0 : Math.PI / 8;
-    const m = malha({ tipo: 'caixa', centro: [r.eixoEntrada[0] + raio * Math.cos(a), r.yPrimaria - lc * (s + 0.0004), r.eixoEntrada[2] + raio * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims: [larg, 0.001, 0.007] }, materialDeCorte(0xffffff));
-    m.userData.peca = id; m.material = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true });
+  for (const [id, raio, s, dims] of [
+    ['embreagem.cesta', (M.cestaInt + M.cestaExt) / 2, M.sDedo, [0.0034, 0.001, 0.005]],
+    ['embreagem.cesta', M.cestaExt, M.sDedo - 0.012, [0.0008, 0.024, 0.005]],
+    ['u17.9', 0.049, re.sPack1 + M.espAba, [0.0105, 0.001, 0.005]],
+  ] as [string, number, number, [number, number, number]][]) {
+    const a = Math.PI / 8;                          // no meio de um dedo
+    const m = malha({ tipo: 'caixa', centro: [r.eixoEntrada[0] + raio * Math.cos(a), r.yPrimaria - lc * (s + (dims[1] < 0.002 ? 0.0004 : 0)), r.eixoEntrada[2] + raio * Math.sin(a)], ex: [Math.cos(a), 0, Math.sin(a)], dims }, materialDeCorte(0xffffff));
+    m.userData.peca = id; m.material = new THREE.MeshBasicMaterial({ color: 0xe0218a, side: THREE.DoubleSide, transparent: true });
     const it = itens.get(id)!;
     it.grupo.add(m); it.mats.push(m.material as THREE.MeshStandardMaterial);
   }
   const baseFilhos = new Map(PECAS_EMBREAGEM.map((id) => [id, itens.get(id)!.grupo.children.map((c) => c.position.x)]));
+  // Platô e cubo detalhados (Blender, das fotos) tomam o lugar dos simples; se não carregarem, ficam os simples.
+  for (const [id, arquivo, cor, hachura] of [['u17.5', 'plato', '#2f6db0', 1], ['u17.9', 'cubo', '#69a8e8', -1]] as const) {
+    new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/embreagem-${arquivo}.glb`, (gltf) => {
+      const it = itens.get(id)!, n = geos.find((g) => g.id === id)!.formas.length, mat = materialDeCorte(cor, {}, hachura);
+      const giro = new THREE.Matrix4().makeRotationY(Math.PI / 2);        // GLB em ISO, como a casca
+      gltf.scene.updateMatrixWorld(true);
+      gltf.scene.traverse((o) => {
+        if (!(o instanceof THREE.Mesh)) return;
+        const m = new THREE.Mesh((o.geometry as THREE.BufferGeometry).clone().applyMatrix4(o.matrixWorld).applyMatrix4(giro), mat);
+        m.position.copy(v3(comY(r.eixoEntrada, r.yPrimaria))); m.userData.peca = id;
+        baseFilhos.get(id)!.push(m.position.x); it.grupo.add(m);
+      });
+      it.mats.push(mat);
+      it.grupo.children.slice(0, n).forEach((c) => { c.visible = false; });
+      aplicarVisual();
+    });
+  }
   // Corte de um quarto (atrás e em cima), com os planos passando pelo eixo de entrada.
   const PLANOS = [new THREE.Plane(new THREE.Vector3(0, 0, -1), -r.eixoEntrada[0]), new THREE.Plane(new THREE.Vector3(0, -1, 0), r.eixoEntrada[2])];
 
@@ -321,7 +343,27 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   };
   const ponto = (s: number, alt: number, atras = 0) => v3([r.eixoEntrada[0] - atras, r.yPrimaria - lc * s, r.eixoEntrada[2] + alt]);
   /** Molas e parafusos giram: a linha vai até o mais alto que o corte não tirou. A engrenagem do virabrequim, ao centro dela. */
+  // No corte, a mola mais alta pode estar atrás de um parafuso: procuro, umas 3 vezes por segundo, um ponto de mola que a câmera vê.
+  const raioVe = new THREE.Raycaster();
+  let molaVista: { c: THREE.Mesh; p: THREE.Vector3 } | null = null, ultimaMola = 0;
+  const molaVisivel = (agora: number): THREE.Vector3 | null => {
+    const molas = itens.get('u17.10')!.grupo.children as THREE.Mesh[];
+    if (agora - ultimaMola > 350) {
+      ultimaMola = agora; molaVista = null;
+      const alvos = PECAS_EMBREAGEM.flatMap((id) => { const g = itens.get(id)!.grupo; return g.visible ? g.children.filter((c) => c.visible) : []; });
+      busca: for (const fy of [0.3, 0, -0.3]) for (const fx of [0.5, 0.65, 0.35]) for (const c of molas) {
+        if (!c.geometry.boundingBox) c.geometry.computeBoundingBox();
+        const b = c.geometry.boundingBox!, local = new THREE.Vector3(b.min.x + fx * (b.max.x - b.min.x), (b.min.y + b.max.y) / 2, (b.min.z + b.max.z) / 2);
+        const mira = c.localToWorld(local.clone()); mira.y += fy * (b.max.y - b.min.y);
+        raioVe.set(camera.position, mira.clone().sub(camera.position).normalize());
+        const h0 = raioVe.intersectObjects(alvos, false).find((h) => PLANOS.some((pl) => pl.distanceToPoint(h.point) >= 0));
+        if (h0 && molas.includes(h0.object as THREE.Mesh)) { const m = h0.object as THREE.Mesh; molaVista = { c: m, p: m.worldToLocal(h0.point.clone()) }; break busca; }
+      }
+    }
+    return molaVista && molaVista.c.localToWorld(molaVista.p.clone());
+  };
   const pontoAvulso = (id: string): THREE.Vector3 | null => {
+    if (id === 'u17.10' && estado.corte) { const p = molaVisivel(performance.now()); if (p) return p; }
     if (!['u17.10', 'u17.11', 'trans.primaria_motora'].includes(id)) return null;
     let alto: THREE.Vector3 | null = null;
     for (const c of itens.get(id)!.grupo.children as THREE.Mesh[]) {
@@ -370,7 +412,7 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   let explosaoAgora = 0;
   const offs = new Map<string, THREE.Vector3>();
   for (const id of itens.keys()) offs.set(id, new THREE.Vector3());
-  /** Freada do cubo (rad/s²). Na câmera lenta de 100 vezes, a escolha faz ele parar com uma coluna em cima, bem no corte. */
+  /** Freada do cubo (rad/s²). Na câmera lenta de 100 vezes, a escolha faz ele parar com uma torre em cima, bem no corte. */
   let freada = 0;
   function freioDoCubo(wCesta: number) {
     if (wCubo === 0 || aperto(estado.manete) > 0) return (freada = 0);
@@ -505,12 +547,12 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   };
   const cor = (k: 'motor' | 'cambio', t: string) => `<span class="cor-${k}">${t}</span>`;
   const volta = passeio([
-    { titulo: 'Manete solta: embreagem presa, tudo gira junto', texto: `Entre o motor e o câmbio há uma pilha de discos. A força vai da cesta para os discos de fricção, destes para os de aço, e daí para o cubo e o eixo do câmbio. O que é ${cor('motor', 'laranja')} gira com o motor; o que é ${cor('cambio', 'azul')} gira com o câmbio. Há um risco branco pintado na cesta e outro no cubo: se andam juntos, nada escorrega.`, fazer: () => cena1({ peca: 'embreagem.cesta' }) },
-    { titulo: 'O que tem dentro', texto: `Os 6 discos de ${cor('motor', 'fricção')} encaixam por fora, nas fendas da cesta. Os 5 de ${cor('cambio', 'aço')} encaixam por dentro, nos dentes do cubo. Eles se alternam: um de fricção, um de aço, e assim por diante. No fundo fica o platô, com as 3 colunas.`, fazer: () => cena1({ ex: 1, vista: 'embreagemAberta', peca: 'embreagem.discos' }) },
-    { titulo: 'Quem aperta são as molas', texto: 'Tiramos um quarto para ver por dentro. As molas se apoiam no cubo e empurram a placa para longe do câmbio (seta da direita). A placa está parafusada nas colunas do platô e o puxa junto (seta da esquerda). O platô esmaga os discos contra a borda larga do cubo. Isso acontece sozinho, sem ninguém tocar na manete.', fazer: () => cena1({ corte: true, setas: 'aperta', peca: 'u17.10' }) },
-    { titulo: 'Manete puxada: o lado azul para de girar', texto: `O cabo puxa uma alavanca na tampa (não desenhada), que empurra a haste. A haste empurra a placa na direção do câmbio, contra as molas. O platô recua junto e abre uma folga entre os discos (desenhada ${AMPLIA} vezes maior). O lado ${cor('motor', 'laranja')} continua girando com o motor; o ${cor('cambio', 'azul')} freia até parar, porque aqui a moto está parada no freio. É assim que ela espera no semáforo em 1ª.`, fazer: () => cena1({ corte: true, setas: 'solta', manete: 1, peca: 'u17.5' }) },
+    { titulo: 'Manete solta: embreagem presa, tudo gira junto', texto: `Entre o motor e o câmbio há uma pilha de discos. A força vai da cesta para os discos de fricção, destes para os de aço, e daí para o cubo e o eixo do câmbio. O que é ${cor('motor', 'laranja')} gira com o motor; o que é ${cor('cambio', 'azul')} gira com o câmbio. Há um risco rosa pintado num dedo da cesta e outro na borda do cubo, lado a lado: enquanto andam juntos, nada escorrega.`, fazer: () => cena1({ peca: 'embreagem.cesta' }) },
+    { titulo: 'O que tem dentro', texto: `Os 6 discos de ${cor('motor', 'fricção')} encaixam por fora, nas fendas da cesta. Os 5 de ${cor('cambio', 'aço')} encaixam por dentro, nos dentes do cubo. Eles se alternam: um de fricção, um de aço, e assim por diante. No fundo fica o platô, com 3 torres que passam pelas janelas do cubo.`, fazer: () => cena1({ ex: 1, vista: 'embreagemAberta', peca: 'embreagem.discos' }) },
+    { titulo: 'Quem aperta são as molas', texto: 'Tiramos um quarto para ver por dentro. As molas se apoiam em copos nos braços do cubo e empurram a placa para longe do câmbio (seta de baixo). A placa está parafusada nas torres do platô e o puxa junto (seta de cima). O platô esmaga os discos contra a borda larga do cubo. Isso acontece sozinho, sem ninguém tocar na manete. (No próximo passo, quando o lado azul para, o corte fica bem em cima de uma torre e mostra o parafuso dentro dela.)', fazer: () => cena1({ corte: true, setas: 'aperta', peca: 'u17.10' }) },
+    { titulo: 'Manete puxada: o lado azul para de girar', texto: `O cabo puxa uma alavanca na tampa (não desenhada), que empurra a haste. A haste empurra a placa na direção do câmbio, contra as molas. O platô recua junto e abre uma folga entre os discos (desenhada ${AMPLIA} vezes maior). O lado ${cor('motor', 'laranja')} continua girando com o motor; o ${cor('cambio', 'azul')} freia até parar, porque neste passo a moto freou até parar no semáforo, em 1ª.`, fazer: () => cena1({ corte: true, setas: 'solta', manete: 1, peca: 'u17.5' }) },
     { titulo: 'O ponto em que ela pega', texto: `Soltando devagar, os discos se encostam antes de prender. O ${cor('motor', 'motor')} gira mais rápido e arrasta o ${cor('cambio', 'câmbio')} aos poucos: é a patinação, que faz a moto sair sem tranco. O atrito vira calor, e o óleo o leva embora. A cena se repete para você ver.`, fazer: () => cena1({ corte: true, manete: 0.51, repete: true, peca: 'u17.7' }) },
-    { titulo: 'Solta de novo', texto: 'As molas voltam a apertar com toda a força, os dois lados igualam a rotação e param de escorregar. Disco gasto deixa a pilha mais fina; a mola estica um pouco mais, aperta menos, e a embreagem pode patinar mesmo com a manete solta (<a href="#E013">teste aqui</a>).', fazer: () => cena1({ corte: true, peca: 'embreagem.discos' }) },
+    { titulo: 'Solta de novo', texto: 'A haste deixa de segurar a placa e toda a força das molas volta para os discos: os dois lados igualam a rotação e param de escorregar. Disco gasto deixa a pilha mais fina; a mola estica um pouco mais, aperta menos, e a embreagem pode patinar mesmo com a manete solta (<a href="#E013">teste aqui</a>).', fazer: () => cena1({ corte: true, peca: 'embreagem.discos' }) },
   ], () => { estado.repete = false; estado.setas = ''; estado.corte = false; poeCorte(false); estado.maneteAlvo = 0; aplicarVisual(); atualizar(); });
   comando.before(volta.el);
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });

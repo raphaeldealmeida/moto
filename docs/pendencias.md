@@ -54,7 +54,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P35.2 | Navegação do site: Simuladores, com o de câmeras como primeiro | página | feito (24/12/2026) |
 | P35.4 | Tema claro/escuro no site todo e desenhos animados no início | página | feito (24/12/2026) |
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | feito (24/12/2026) |
-| P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | parcial (24/12/2026): funcionamento, folgas e celular passam; a forma ficou em 3,44 (mínimo 3,5) |
+| P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | feito (24/12/2026): passou nos cinco critérios; forma em 3,67 às cegas (mínimo 3,5) |
 | P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | aberta |
 
 ---
@@ -406,16 +406,17 @@ Pedido do dono (24/12/2026): testar num sistema e, se ficar bom, repetir nos out
 | Critério da regra | Resultado |
 |---|---|
 | Pilha de discos na altura publicada (25,4 a 26,4 mm) | sim: 26,0 mm (confere a contagem; não valida a física) |
-| Juízes explicam só pelo desenho o que gira, o que para e quem aperta | sim, 4 de 4 nas rodadas 2 e 3 (na rodada 1, um errou o sentido da haste) |
+| Juízes explicam só pelo desenho o que gira, o que para e quem aperta | sim, 3 de 3 na rodada 6 (na rodada 1, um errou o sentido da haste) |
 | Nenhuma peça atravessa outra (manete solta, no meio, puxada, e explodida) | sim, `lab/test/embreagem3d.test.ts` |
-| Forma com média de 3,5 ou mais | **não**: 3,12 na rodada 1, 3,47 na 2, 3,44 na 3 (dois juízes novos em cada) |
+| Forma com média de 3,5 ou mais | sim, **3,67** na rodada 6, com três juízes às cegas. Antes: 3,12, 3,47 e 3,44 com o modelo simples, 3,48 na rodada 4 e 3,52 na 5, anulada |
 | Medidas supostas marcadas na tela | sim, tabela na página |
 | Celular (390 px) e computador sem erro no console | sim |
 
-Nas rodadas 2 e 3 os juízes também viram as fichas de cada peça isolada e foram avisados de que a cor é um código; na 1, não. Depois da rodada 3 só mudaram frases, a tabela no celular e uma caixa de opção, sem novo julgamento.
+**Platô e cubo refeitos (24/12/2026)** no Blender (`ref/blender/embreagem_ug2.py`), a partir da leitura da prancha 17 por dois agentes sem contexto. O cubo antigo tinha 3 furos redondos que a foto não mostra; agora as torres do platô passam pelas janelas e as molas se apoiam em copos nos braços (dedução, marcada como suposta na página). O teste de colisão também confere que os modelos do Blender cabem nos simples. A ficha ganhou a vista "3/4 de trás". Laudo: `docs/lotes/conferencia-p36-embreagem.md`.
 
-**Fazer:** refazer o platô (2,5 a 3,0) e o cubo (2,5 a 3,5) pelo método da F8 (Blender por script), que são as peças que derrubam a média; conferir também os dedos da cesta. Julgar com dois juízes novos.
-**Pronto:** média de 3,5 ou mais. Os outros sistemas só começam depois disso, ou se o dono mudar a regra.
+**Juízes às cegas:** subagentes comuns recebem a lista de commits, que pode trazer a nota anterior e o corte. Para julgar, usar agentes do tipo Explore, que não a recebem.
+
+**Fica aberto, sem impedir o resto:** platô em 3,17 sozinho e cesta em 3,33 (falta foto melhor da UG2); a folga aparece pouco; no passo 3 o corte ainda não passa por uma torre.
 **Não desenhado:** tampa e alavanca (só a embreagem é cortada), rampas da embreagem deslizante (nenhuma foto mostra com clareza), óleo e calor.
 **A conferir:** a foto da prancha 17 mostra 5 discos de fricção soltos; os 6 vêm do catálogo da carburada e da altura do pacote.
 

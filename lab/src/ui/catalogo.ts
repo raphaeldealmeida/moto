@@ -130,7 +130,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
   if (geo) {
     const palco = h('div', { class: 'palco3d palco-peca' });
     visual.append(palco, ctl);
-    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det));
+    void import('./peca3d').then((m) => m.mostrarPeca(palco, geo.g, ctl, lista, det, f.modelo3d.vista));
   } else {
     visual.append(h('div', { class: 'ficha-sem3d' }, `<strong>Ainda sem modelo 3D</strong><p>${esc((() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? p.slice(3).trim() : 'a peça ainda não foi modelada'; })())}.</p><a href="#MOTO">Ver a moto inteira</a>`));
   }

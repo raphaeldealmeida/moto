@@ -8214,7 +8214,7 @@
    "id": "u17.5",
    "nome": "Platô da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Prato do lado do motor, com 3 colunas que atravessam o cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta.",
+   "funcao": "Prato do lado do motor, com 3 torres que passam pelas janelas do cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta.",
    "noGrafo": true,
    "codigos": [
     {
@@ -8232,9 +8232,50 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo da prancha 17 da UG2 e das fotos do manual; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/embreagem-plato.glb",
+     "origem": "ref/blender/embreagem_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
+     "fotos": [
+      "catalogo/fotos/ug2-17-plato.png"
+     ],
+     "nota": "Prato com furo de 0,37 do raio, degrau em 0,78, 3 setores altos e largos e 3 recortes entre eles: lidos da prancha 17 por dois agentes sem contexto. Supostos: todas as alturas, as torres sobre os setores, a rampa de um lado delas (função do deslizante), o encosto e a rosca dos parafusos e as nervuras do lado do motor. Nada medido. Os juízes deram 3,17 de 5 a esta peça, abaixo da meta de 3,5: na foto ela parece mais cheia, e a única foto tem uns 85 px.",
+     "conferencia": [
+      {
+       "foto": "catalogo/fotos/ug2-17-plato.png",
+       "vista": "frente",
+       "iou": 0.442,
+       "independente": false,
+       "imagem": "pecas/detalhado/embreagem-plato-conferencia-ug2.png",
+       "nota": "foto oblíqua de uns 85 px, com sombra, usada também para ler a forma: o número diz pouco e não valida nada. Não há foto independente desta peça da UG2"
+      }
+     ],
+     "juizes": [
+      {
+       "rodada": 6,
+       "cego": true,
+       "versoes": {
+        "Blender v2 (média de 3 juízes)": 3.17
+       },
+       "laudo": "docs/lotes/conferencia-p36-embreagem.md"
+      }
+     ]
+    },
+    "vista": "34t"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-plato.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 5 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-24",
+     "sha256": "42e8e34f21674976db3e90f56ccd9e3fa0e679cfdadb551bd9e83ac7b9c3b927"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -8321,7 +8362,7 @@
    "id": "u17.8",
    "nome": "Placa levantadora",
    "sistema": "sis.transmissao",
-   "funcao": "Presa às colunas do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada.",
+   "funcao": "Presa às torres do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada.",
    "noGrafo": true,
    "codigos": [
     {
@@ -8339,7 +8380,8 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
+    "vista": "34t"
    },
    "fotos": [],
    "compra": [],
@@ -8375,9 +8417,49 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo da prancha 17 da UG2 e das fotos do manual; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/embreagem-cubo.glb",
+     "origem": "ref/blender/embreagem_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
+     "fotos": [
+      "catalogo/fotos/ug2-17-cubo.png"
+     ],
+     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de dentes e estrias. Nada medido.",
+     "conferencia": [
+      {
+       "foto": "catalogo/fotos/ug2-17-cubo.png",
+       "vista": "frente",
+       "iou": 0.643,
+       "independente": false,
+       "imagem": "pecas/detalhado/embreagem-cubo-conferencia-ug2.png",
+       "nota": "foto oblíqua de uns 85 px, com sombra, usada também para ler a forma: o número diz pouco e não valida nada. Não há foto independente desta peça da UG2"
+      }
+     ],
+     "juizes": [
+      {
+       "rodada": 6,
+       "cego": true,
+       "versoes": {
+        "Blender v2 (média de 3 juízes)": 3.67
+       },
+       "laudo": "docs/lotes/conferencia-p36-embreagem.md"
+      }
+     ]
+    }
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-cubo.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 9 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-24",
+     "sha256": "02f6ac5cffea0db02de5e7058e605a65c872629b7e06c5a7ac3997ea66497258"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -8429,7 +8511,7 @@
    "id": "u17.11",
    "nome": "Parafusos da placa (3)",
    "sistema": "sis.transmissao",
-   "funcao": "Prendem a placa levantadora às colunas do platô: os três se movem juntos.",
+   "funcao": "Prendem a placa levantadora às torres do platô: os três se movem juntos.",
    "noGrafo": true,
    "codigos": [
     {

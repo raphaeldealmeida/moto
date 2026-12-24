@@ -1,4 +1,6 @@
 // P36: a embreagem em 3D. Pilha contra a altura publicada, nada atravessa nada em nenhuma posição da manete, e a lógica da manete.
+// @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
 import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
@@ -54,7 +56,39 @@ function colisoes(afast: number, ex: number): string[] {
   return out;
 }
 
+/** Pontos (x, z, s) do GLB em ISO: vértices, meios das arestas e centros dos triângulos. glTF (x, y, z) = ISO (x, −z, y); s = −y. */
+function pontosDoGlb(nome: string): [number, number, number][] {
+  const b = readFileSync(new URL(`../public/pecas/detalhado/embreagem-${nome}.glb`, import.meta.url)), nj = b.readUInt32LE(12);
+  const j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8, pr = j.meshes[0].primitives[0];
+  const inicio = (a: { bufferView: number; byteOffset?: number }) => bin + (j.bufferViews[a.bufferView].byteOffset ?? 0) + (a.byteOffset ?? 0);
+  const ap = j.accessors[pr.attributes.POSITION], ai = j.accessors[pr.indices], ip = inicio(ap), ii = inicio(ai), tam = ai.componentType === 5125 ? 4 : 2;
+  const v = (i: number) => [0, 4, 8].map((o) => b.readFloatLE(ip + i * 12 + o));
+  const out: [number, number, number][] = [];
+  for (let i = 0; i < ai.count; i += 3) {
+    const [p, q, w] = [0, 1, 2].map((n) => v(tam === 4 ? b.readUInt32LE(ii + (i + n) * 4) : b.readUInt16LE(ii + (i + n) * 2)));
+    for (const [c0, c1, c2] of [[1, 0, 0], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [1 / 3, 1 / 3, 1 / 3]]) out.push([0, 1, 2].map((n) => c0 * p[n] + c1 * q[n] + c2 * w[n]) as [number, number, number]);
+  }
+  return out;
+}
+/** Quantos pontos do GLB ficam a mais de `folga` do modelo simples, que é o conferido contra colisão. */
+function foraDoSimples(nome: string, id: string, folga = 0.00015): number {
+  const formas = g.find((x) => x.id === id)!.formas.map((f) => {
+    if (f.tipo !== 'prisma') throw new Error(f.tipo);
+    const a = -lc * f.y0, b = -lc * f.y1;
+    return { f, s0: Math.min(a, b) - folga, s1: Math.max(a, b) + folga };
+  });
+  const viz = [[0, 0], [folga, 0], [-folga, 0], [0, folga], [0, -folga]];
+  return pontosDoGlb(nome).filter(([x, z, s]) => !formas.some(({ f, s0, s1 }) => s >= s0 && s <= s1
+    && viz.some(([dx, dz]) => noPoligono(f.contorno, x + dx, z + dz) && !(f.furos ?? []).some((h) => noPoligono(h, x + dx, z + dz))))).length;
+}
+
 describe('embreagem em 3D (P36)', () => {
+  it('o platô e o cubo detalhados (Blender) cabem no modelo simples, com 0,15 mm de folga; trocados, não cabem', () => {
+    expect(lc).toBe(1);                              // os GLB são feitos para a embreagem à direita
+    expect(foraDoSimples('cubo', 'u17.9')).toBe(0);
+    expect(foraDoSimples('plato', 'u17.5')).toBe(0);
+    expect(foraDoSimples('plato', 'u17.9')).toBeGreaterThan(100);
+  });
   it('6 discos de fricção e 5 de aço dão a altura publicada do pacote; com 5 de fricção não daria', () => {
     const [min, max] = fato('embreagem.altura_pacote').faixa;
     expect(e.pilha).toBeGreaterThanOrEqual(min); expect(e.pilha).toBeLessThanOrEqual(max);

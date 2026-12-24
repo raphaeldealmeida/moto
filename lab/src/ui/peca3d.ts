@@ -9,9 +9,9 @@ import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';
 
 export interface Detalhado { arquivo: string; nota: string }
-type Vista = 'frente' | 'tras' | 'lado' | '34';
+type Vista = 'frente' | 'tras' | 'lado' | '34' | '34t';
 
-export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado) {
+export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' = '34') {
   palco.style.position = 'relative';
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -99,6 +99,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
     tras: eixo3.clone().multiplyScalar(-1),
     lado: lateral.clone(),
     '34': eixo3.clone().add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
+    '34t': eixo3.clone().multiplyScalar(-1).add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
   };
   function olhar(v: Vista, fov = 30) {
     camera.fov = fov; camera.updateProjectionMatrix();
@@ -108,10 +109,10 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
     if (Math.abs(DIRECOES[v].y) > 0.98) camera.up.set(0, 0, -1);
     giro.target.copy(esfera.center); camera.lookAt(esfera.center);
   }
-  olhar(ax ? '34' : '34');
+  olhar(vista);
   const vistas = document.createElement('span');
   vistas.className = 'vistas-peca';
-  vistas.innerHTML = 'Vista: <button data-v="frente">de frente</button><button data-v="tras">de trás</button><button data-v="lado">de lado</button><button data-v="34">3/4</button>';
+  vistas.innerHTML = 'Vista: <button data-v="frente">de frente</button><button data-v="tras">de trás</button><button data-v="lado">de lado</button><button data-v="34">3/4</button><button data-v="34t">3/4 de trás</button>';
   vistas.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => olhar(b.dataset.v as Vista)));
   controles.append(vistas);
 

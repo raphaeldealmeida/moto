@@ -63,7 +63,7 @@ function cotasDe(f: Forma): { assinatura: string; cotas: Cota[] } {
     }
     case 'tubo': {
       let L = 0; for (let i = 1; i < f.pontos.length; i++) L += norma(sub(f.pontos[i], f.pontos[i - 1]));
-      return { assinatura: `tubo ${mm(f.raio)}`, cotas: [{ rotulo: `Ø ${mm(2 * f.raio)}, comprimento ≈ ${mm(L)}`, a: f.pontos[0], b: f.pontos[0] }] };
+      return { assinatura: `tubo ${mm(f.raio)}`, cotas: [{ rotulo: `Ø ${mm(2 * f.raio)}, comprimento esticado ≈ ${mm(L)}`, a: f.pontos[0], b: f.pontos[0] }] };
     }
   }
 }

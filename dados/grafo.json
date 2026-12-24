@@ -468,7 +468,7 @@
       "fatos": [
         "embreagem.curso_afastamento"
       ],
-      "funcao": "Prato do lado do motor, com 3 colunas que atravessam o cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta."
+      "funcao": "Prato do lado do motor, com 3 torres que passam pelas janelas do cubo. Puxado para fora pelas molas, aperta os discos contra a aba do cubo; empurrado pela manete, solta."
     },
     {
       "id": "u17.7",
@@ -487,7 +487,7 @@
       "sistema": "sis.transmissao",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Presa às colunas do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada."
+      "funcao": "Presa às torres do platô por 3 parafusos. As molas a empurram para fora; o rolamento do acionador a empurra para dentro quando a manete é puxada."
     },
     {
       "id": "u17.9",
@@ -517,7 +517,7 @@
       "sistema": "sis.transmissao",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Prendem a placa levantadora às colunas do platô: os três se movem juntos."
+      "funcao": "Prendem a placa levantadora às torres do platô: os três se movem juntos."
     },
     {
       "id": "u17.16",
@@ -1797,7 +1797,7 @@
       "de": "u17.11",
       "para": "u17.5",
       "tipo": "forca",
-      "descricao": "Os parafusos puxam as colunas do platô."
+      "descricao": "Os parafusos puxam as torres do platô."
     },
     {
       "id": "c.emb_plato_discos",
