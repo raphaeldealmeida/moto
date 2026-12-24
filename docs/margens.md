@@ -144,6 +144,12 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **Custo medido:** tempo de relógio do começo ao push e tokens dos agentes, contra os 48 minutos e 1,9 milhão da P39 e da P40.
 - **Raiz da soma dos quadrados na validação:** as incertezas dos fatos vêm de fontes diferentes (fotos, literatura, manuais de outras versões), então tratá-las como independentes é o mais honesto antes de ter um Monte Carlo. A soma direta (pior caso) aparece ao lado, só para referência: com ela quase tudo "passaria".
 - **10⁻⁹ no benchmark:** o artigo publica os autovalores com muitos algarismos significativos, e várias implementações independentes os reproduzem bem abaixo disso.
+- **P43 · Termostato da E017 pelo manual (escrito antes de mudar o modelo, 24/12/2026): só verificação.**
+  - **Mudança:** a abertura passa a subir em linha reta de `arrefecimento.termostato_abre` (88 °C, de 86 a 90) até `arrefecimento.termostato_pleno` (96 °C, de 94 a 98). Hoje vai de 86 a 90 °C. A linha reta entre os dois pontos segue suposta; o manual só dá as pontas. Nenhum outro fato muda, e nenhum é ajustado depois de ver o resultado.
+  - **Conferências (sim ou não):** abertura de 0 a 88 °C, metade a 92 °C e 1 a 96 °C; Python e TypeScript a 1e-6; na página `#F5-ARREF/dentro`, a válvula anda 3 mm a 92 °C e 6 mm a 96 °C.
+  - **Conclusões a rever, uma por uma:** equilíbrio parado a 30 °C; se a ventoinha liga na base; em quantos sorteios liga; se ela dá conta; faixas de velocidade da P11.2. Cada uma sai como "mudou" ou "não mudou", com os dois números.
+  - **Expectativa escrita antes:** o equilíbrio sobe alguns graus (de 89,8 °C para perto de 95 °C) e fica mais perto da ventoinha. A parte dos sorteios em que ela liga **não muda**, porque a 98 °C a válvula está toda aberta nos dois modelos. Pela mesma razão, as faixas da P11.2, medidas a 98 °C, não mudam. Com a ventoinha ligada, ela resfria mais devagar, porque a válvula vai fechando de 96 para 92 °C.
+  - **Por que só verificação:** as temperaturas do manual montam o modelo, então não o validam. Nenhum dado publicado dá a temperatura do motor parado.
 
 ## Histórico
 
