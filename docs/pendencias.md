@@ -56,6 +56,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | feito (24/12/2026) |
 | P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | feito (24/12/2026): passou nos cinco critérios; forma em 3,67 às cegas (mínimo 3,5) |
 | P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | aberta |
+| P38 | Freio dianteiro como mecanismo vivo: segundo sistema do padrão, para medir o custo | 3D | aberto (24/12/2026) |
 
 ---
 
@@ -425,3 +426,7 @@ Pedido do dono (24/12/2026): testar num sistema e, se ficar bom, repetir nos out
 As fotos do manual (p. 6-13), com a altura do cubo como escala, dão raio externo de cerca de 55 mm (`embreagem.raio_disco_foto`). A E013 supõe 62 mm, faixa 58 a 68 (`embreagem.raio_externo`), fora do que a foto mostra. Raio menor significa menos torque suportado.
 **Fazer:** achar uma cota publicada do disco (anúncio com medida) ou medir a foto com uma segunda escala; atualizar o fato, rodar a E013 e a sensibilidade de novo.
 **Pronto:** raio com fonte, e a conclusão da E013 revista. **Não fazer:** trocar o valor só pela foto sem registrar a mudança em `docs/margens.md`.
+
+## P38: freio dianteiro como mecanismo vivo
+
+Pedido do dono (24/12/2026): repetir o padrão da P36 num sistema só, para medir o custo antes de fazer vários em paralelo. Regra escrita antes de modelar em `docs/margens.md` (P38).
