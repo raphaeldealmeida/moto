@@ -83,8 +83,8 @@ export function regime(kmh: number): Regime {
 }
 
 // ---------- O ciclo: 720 graus do virabrequim; 0 = pistão no alto, começo da admissão ----------
-/** Abre e fecha as válvulas (graus) e curso delas (mm). Supostos: valores comuns neste tipo de motor. */
-export const VALVULAS = { adm: [-10, 220], esc: [-220, 10], curso: 7 } as const;
+/** Quando as válvulas abrem e fecham (graus): manual de serviço da versão a carburador, p. 1-9. O curso (mm) é suposto. */
+export const VALVULAS = { adm: [0, 210], esc: [-215, 0], curso: 7 } as const;
 /** O jato ACABA quando a admissão começa (suposto): quanto mais gasolina, mais cedo ele começa. */
 export const FIM_JATO = 0;
 export const grausPorMs = (r: Regime) => 720 / r.ciclo;
@@ -224,7 +224,7 @@ export const COTAS_INJ: CotaInj[] = [
   { o: 'Gasolina e ar por ciclo, andando', valor: `${KMH_MIN} a ${KMH_MAX} km/h em 6ª`, origem: 'suposto', fonte: 'conta da E019 (consumo), não medida; acima dessa velocidade ela pede mais ar do que cabe no cilindro' },
   { o: 'Gasolina em marcha lenta', valor: `${br(regime(0).gasolina)} mm³ por ciclo`, origem: 'suposto', fonte: 'gasto da E017 (3,5 kW de combustível), consumo típico de motos deste tamanho; não vem da conta da E019' },
   { o: 'Momento do jato', valor: 'acaba quando a admissão começa', origem: 'suposto', fonte: 'o manual só diz que a gasolina e o ar vão juntos para a válvula; o tempo de voo das gotas (2,5 milissegundos) também é suposto' },
-  { o: 'Quando as válvulas abrem e fecham', valor: 'valores comuns', origem: 'suposto', fonte: 'nenhum manual local dá os ângulos; a moto tem 4 válvulas, o desenho mostra uma de cada' },
+  { o: 'Quando as válvulas abrem e fecham', valor: 'admissão de 0° a 30° depois do ponto baixo; escape de 35° antes do ponto baixo a 0°', origem: 'manual', fonte: 'manual da versão a carburador, p. 1-9; o quanto elas abrem é suposto, e a moto tem 4 válvulas (o desenho mostra uma de cada)' },
   { o: 'Quatro furinhos na ponta', valor: '4', origem: 'suposto', fonte: 'o corte do manual mostra uma saída só; as fotos não deixam contar' },
   { o: 'Ângulo da borboleta', valor: 'acompanha o ar por ciclo', origem: 'suposto', fonte: 'é desenho, não uma conta da borboleta' },
   { o: 'Bomba por dentro e lugar do regulador', valor: 'aproximados', origem: 'suposto', fonte: 'o manual mostra o regulador na bomba antiga (p. 53), fora dela; na atual ele foi posto no alto da coluna' },

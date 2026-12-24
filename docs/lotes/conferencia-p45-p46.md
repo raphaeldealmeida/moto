@@ -43,7 +43,11 @@ A injeção cumpria a regra na primeira rodada, mas sem folga e com um erro de f
 ## O que é suposto
 
 - **Elétrica:** 12 ímãs (contados em foto: 18 dentes, 6 rebites, 4 furos, 6 janelas), ligação das bobinas, corrente máxima bem na troca do ímã (na moto ela atrasa), jeito de limitar a tensão, consumo da ventoinha e da central, tamanhos do rotor e do regulador, lugar das peças e cor dos fios.
-- **Injeção:** a vazão do injetor aberto, 2,7 mm³ por milissegundo, escolhida para o tempo caber em 1,5 a 10 ms do manual. **Todos os tempos em ms dependem dela.** Também são supostos o momento do jato e das válvulas, o interior da bomba, o lugar do regulador de pressão, os furinhos da ponta e as escalas. A agulha anda 1,6 mm no desenho; o manual diz menos de 0,1 mm, e a tela avisa.
+- **Injeção:** a vazão do injetor aberto, 2,7 mm³ por milissegundo, escolhida para o tempo caber em 1,5 a 10 ms do manual. **Todos os tempos em ms dependem dela.** Também são supostos o momento do jato, o interior da bomba, o lugar do regulador de pressão, os furinhos da ponta e as escalas. A agulha anda 1,6 mm no desenho; o manual diz menos de 0,1 mm, e a tela avisa.
+
+## Correção depois da publicação (24/12/2026)
+
+A página dizia que nenhum manual dá os ângulos das válvulas. O da versão a carburador dá (p. 1-9): admissão de 0° a 30° depois do ponto baixo, escape de 35° antes do ponto baixo a 0°. O desenho usava valores supostos (de -10° a 220° e de -220° a 10°) e passou a usar os do manual. Com isso o jato inteiro sai com a válvula fechada.
 
 ## Críticas que ficaram
 
