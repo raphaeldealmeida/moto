@@ -150,6 +150,14 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **Conclusões a rever, uma por uma:** equilíbrio parado a 30 °C; se a ventoinha liga na base; em quantos sorteios liga; se ela dá conta; faixas de velocidade da P11.2. Cada uma sai como "mudou" ou "não mudou", com os dois números.
   - **Expectativa escrita antes:** o equilíbrio sobe alguns graus (de 89,8 °C para perto de 95 °C) e fica mais perto da ventoinha. A parte dos sorteios em que ela liga **não muda**, porque a 98 °C a válvula está toda aberta nos dois modelos. Pela mesma razão, as faixas da P11.2, medidas a 98 °C, não mudam. Com a ventoinha ligada, ela resfria mais devagar, porque a válvula vai fechando de 96 para 92 °C.
   - **Por que só verificação:** as temperaturas do manual montam o modelo, então não o validam. Nenhum dado publicado dá a temperatura do motor parado.
+- **P27 · Radiador da E017 por ensaio publicado (escrito antes de mudar os fatos, 24/12/2026): só verificação.**
+  - **Fonte:** Tan e Yuan, *J. Xihua Univ. (Nat. Sci.)*, 2025, 44(4), 73-83, doi 10.12198/j.issn.1673-159X.5358. Moto de 175 cm³, um cilindro, quatro válvulas, a líquido, 14 kW a 9000 rpm (a NS200 tem 24 CV). Radiador em túnel de vento (fig. 12) e calor do motor em bancada (fig. 10), lidos pelos pixels das figuras.
+  - **Lido:** de 1,96 a 5,69 kW entre 125 e 493 m³/h de ar. Calor ao líquido ÷ potência no eixo: 0,37 a 3000 e 6500 rpm, 0,41 a 8000, 0,45 a 8500, 0,51 a 9000. Face do radiador: ~0,0172 m² (vazão ÷ velocidade publicadas).
+  - **Suposto na leitura:** a diferença de temperatura do ensaio não é publicada. Pela temperatura que o artigo calcula com esses dados (109 °C com 7,1 kW), ela fica entre 52 e 58 °C; o usual é 60. Uso 60, com faixa de 55 a 65.
+  - **Fatos que mudam:** `ua_ventoinha`, de 60 (35 a 100) para 110 W/K (60 a 150), que é a troca por área do ensaio a 2,5 m/s vezes a face suposta da NS200; `calor_por_potencia_plena`, de 0,8 (0,6 a 1,05) para 0,45 (0,37 a 0,8); `expoente_aletas`, de 0,6 (0,5 a 0,8) para 0,5 (0,35 a 0,65). Seguem supostas a face do radiador da NS200, a velocidade do ar da ventoinha e a fração do vento no núcleo.
+  - **O que não muda:** o radiador sem vento (`ua_radiador_parado`), porque o ensaio começa em 125 m³/h, e o combustível em marcha lenta.
+  - **Expectativa escrita antes:** parada a 30 °C, nada muda na base (94,6 °C, sem ventoinha). Na P11.2, o vento passa a segurar o motor em 6ª em qualquer velocidade e, na potência máxima, a partir de uns 20 km/h. Isso desfaz o conflito com a prática anotado na P11.2.
+  - **Por que só verificação:** é outra moto e outro radiador; os números entram na montagem do modelo.
 
 ## Histórico
 
