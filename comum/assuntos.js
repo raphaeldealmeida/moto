@@ -25,8 +25,8 @@ export const AULAS = {
 
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
-  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D',
-  'F5-OLEO': 'Lubrificação em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-INJ': 'Injeção em 3D', 'MOTO/p22.1': 'Silencioso na moto',
+  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
+  'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-INJ': 'Injeção em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
   'MAN/lubrificacao': 'Óleo e lubrificação', 'MAN/arrefecimento': 'Arrefecimento', 'MAN/injecao': 'Alimentação', 'MAN/motor': 'Motor por dentro',
@@ -47,8 +47,8 @@ export const ASSUNTOS = [
   { id: 'ciclo', aulas: [2], pecas: [], guias: [], testes: ['E014'], fichas: [] },
   { id: 'valvulas', aulas: ['motor', 3], pecas: ['MOTO/p05.1'], guias: ['MAN/motor'], testes: [], fichas: ['p04.', 'p05.'] },
   { id: 'injecao', aulas: [4], pecas: ['F5-INJ'], guias: ['MAN/injecao'], testes: ['E019'], fichas: ['injecao.', 'p20.8'] },
-  { id: 'oleo', aulas: [5], pecas: ['F5-OLEO'], guias: ['MAN/lubrificacao'], testes: ['E018'], fichas: ['oleo.'] },
-  { id: 'arrefecimento', aulas: [6], pecas: ['F5-ARREF'], guias: ['MAN/arrefecimento'], testes: ['E017'], fichas: ['arref.'] },
+  { id: 'oleo', aulas: [5], pecas: ['F5-OLEO/dentro', 'F5-OLEO'], guias: ['MAN/lubrificacao'], testes: ['E018'], fichas: ['oleo.'] },
+  { id: 'arrefecimento', aulas: [6], pecas: ['F5-ARREF/dentro', 'F5-ARREF'], guias: ['MAN/arrefecimento'], testes: ['E017'], fichas: ['arref.'] },
   { id: 'embreagem', aulas: [7], pecas: ['F5-TREM/embreagem', 'F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E013'], fichas: ['embreagem.', 'trans.primaria_motora', 'p18.', 'u17.', 'p16.6'] },
   { id: 'cambio', aulas: [7], pecas: ['F5-TREM'], guias: ['MAN/cambio_escape'], testes: ['E004'], fichas: ['cambio.'] },
   { id: 'corrente', aulas: [8], pecas: ['F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E015'], fichas: ['trans.pinhao', 'trans.corrente', 'trans.coroa'] },
@@ -86,7 +86,7 @@ export const PONTOS = {
     },
   },
   5: {
-    passos: { 2: [ver('oleo.bomba', 'Ver a bomba de óleo na moto')], 3: [ver('oleo.filtro', 'Ver o filtro na moto')], 5: [['E018', 'Testar: quando a luz do óleo acende?']], 6: [['MAN/lubrificacao', 'Cuidar: quando trocar o óleo e o filtro']] },
+    passos: { 2: [['F5-OLEO/dentro', 'Ver a bomba de óleo por dentro, em 3D'], ver('oleo.bomba', 'Ver a bomba de óleo na moto')], 3: [ver('oleo.filtro', 'Ver o filtro na moto')], 5: [['E018', 'Testar: quando a luz do óleo acende?']], 6: [['MAN/lubrificacao', 'Cuidar: quando trocar o óleo e o filtro']] },
     pecas: {
       'Tela de sucção': [ver('oleo.tela', 'Ver a tela na moto')], 'Bomba de óleo': [ver('oleo.bomba', 'Ver a bomba na moto')], 'Válvula de alívio': [ver('oleo.valvula_alivio', 'Ver a válvula na moto')],
       'Filtro de óleo': [ver('oleo.filtro', 'Ver o filtro na moto'), ['MAN/lubrificacao', 'Cuidar: quando trocar']], 'Sensor de pressão do óleo': [ver('oleo.interruptor', 'Ver o interruptor na moto')],
@@ -94,7 +94,7 @@ export const PONTOS = {
     },
   },
   6: {
-    passos: { 2: [['F5-ARREF', 'Ver o caminho do líquido em 3D']], 3: [ver('arref.termostato', 'Ver o termostato na moto')], 4: [ver('arref.radiador', 'Ver o radiador na moto'), ['E017', 'Testar: a ventoinha dá conta em marcha lenta?']], 5: [['MAN/arrefecimento/quando', 'Cuidar: quando verificar e trocar o líquido']], 6: [['MAN/arrefecimento/sintomas', 'Cuidar: sintomas e causas']] },
+    passos: { 2: [['F5-ARREF/dentro', 'Ver o arrefecimento por dentro, em 3D']], 3: [ver('arref.termostato', 'Ver o termostato na moto')], 4: [ver('arref.radiador', 'Ver o radiador na moto'), ['E017', 'Testar: a ventoinha dá conta em marcha lenta?']], 5: [['MAN/arrefecimento/quando', 'Cuidar: quando verificar e trocar o líquido']], 6: [['MAN/arrefecimento/sintomas', 'Cuidar: sintomas e causas']] },
     pecas: {
       'Bomba d’água': [ver('arref.bomba', 'Ver a bomba d’água na moto')], Termostato: [ver('arref.termostato', 'Ver o termostato na moto')], 'Sensor de temperatura (CTS)': [ver('arref.sensor_temperatura', 'Ver o sensor na moto')],
       Radiador: [ver('arref.radiador', 'Ver o radiador na moto')], 'Ventoinha elétrica': [ver('arref.ventoinha', 'Ver a ventoinha na moto'), ['E017', 'Testar: ela dá conta em marcha lenta?']],

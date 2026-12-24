@@ -28,7 +28,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: diâmetro de 30 mm e comprimento de 100 mm (oleo.tela_diametro, oleo.tela_comprimento): suposições com faixa, pela proporção da prancha 12 e do manual de serviço (p. 7-2), sem escala; posição pelo fluxograma (p. 7-5: fundo da carcaça, entra pela esquerda). Forma L1 (anel e toro), nada medido"
+    "nota": "Cotas: diâmetro de 30 mm e comprimento de 100 mm (oleo.tela_diametro, oleo.tela_comprimento): suposições com faixa, pela proporção da prancha 12 e do manual de serviço (p. 7-2), sem escala; posição pelo fluxograma (p. 7-5: fundo da carcaça, entra pela esquerda). Forma L1 (anel e toro), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: gola inteiriça, janelas e ponta fechada da prancha 12, com malha de arame; mesmas cotas supostas"
    },
    "fotos": [
     {
@@ -85,7 +85,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: sextavado de 18 mm entre faces (oleo.tampa_tela_sextavado, manual de serviço da FI, tabela de chaves); o resto da forma é L1, nada medido"
+    "nota": "Cotas: sextavado de 18 mm entre faces (oleo.tampa_tela_sextavado, manual de serviço da FI, tabela de chaves); o resto da forma é L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: sextavado de 18 mm com flange; o resto pela prancha 12"
    },
    "fotos": [
     {
@@ -157,7 +157,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1: rotor interno de 4 lobos no eixo da engrenagem e rotor externo (anel com 5 furos, um por lobo a mais) com o centro deslocado de 6 % do raio, como numa bomba trocoidal; na página o externo gira a 4/5 do interno, no mesmo sentido. Nada medido"
+    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1: rotor interno de 4 lobos no eixo da engrenagem e rotor externo (anel com 5 furos, um por lobo a mais) com o centro deslocado de 6 % do raio, como numa bomba trocoidal; na página o externo gira a 4/5 do interno, no mesmo sentido. Nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: corpo com três orelhas, rasgos e tubo da válvula nas proporções das fotos do manual (p. 7-10 a 7-12); rotores de 4 pontas e 5 vãos em perfil trocoidal calculado (centros a 2,1 mm, suposto); escala pelo rotor de 32 mm, suposta"
    },
    "fotos": [
     {
@@ -247,7 +247,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Sem cota: o manual de serviço (p. 7-10) só mostra a foto e manda não desmontar; pressão de abertura não publicada. Forma L1 (cilindro e toro) desenhada no braço da bomba"
+    "nota": "Sem cota: o manual de serviço (p. 7-10) só mostra a foto e manda não desmontar; pressão de abertura não publicada. Forma L1 (cilindro e toro) desenhada no braço da bomba. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: pistão, mola e arruela pela foto da p. 7-10; interior, curso e pressão de abertura (5 bar no desenho) supostos"
    },
    "fotos": [
     {
@@ -341,7 +341,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: diâmetro primitivo de 60 mm (oleo.bomba_engrenagem_diametro, suposição com faixa); 34 dentes desenhados (a prancha não conta); centro à distância de engrenamento da primária movida (fatos trans.*). Forma L1, nada medido"
+    "nota": "Cotas: diâmetro primitivo de 60 mm (oleo.bomba_engrenagem_diametro, suposição com faixa); 34 dentes desenhados (a prancha não conta); centro à distância de engrenamento da primária movida (fatos trans.*). Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: 35 dentes (erro de 1) e 8 furos, contados na foto da p. 7-12; diâmetro primitivo de 63,3 mm pelo módulo da transmissão primária, dentro da faixa do fato; diverge dos 34 dentes e 60 mm da forma L1"
    },
    "fotos": [
     {
@@ -418,7 +418,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: Ø41 × 69 mm (oleo.filtro_diametro, oleo.filtro_comprimento) do desenho cotado do Hiflofiltro HF155 em anúncio do Mercado Livre que cita a Dominar 200, conferido com a Parts Europe e com um anúncio de atacado para a Pulsar 200 NS; a equivalência com o JG571014 é dos anúncios, não da Bajaj. Posição: embaixo, à direita, entre o virabrequim e a embreagem (fluxograma p. 7-4; \"RHS just above exhaust\", Training Notes), suposta. Forma L1 (anel), nada medido"
+    "nota": "Cotas: Ø41 × 69 mm (oleo.filtro_diametro, oleo.filtro_comprimento) do desenho cotado do Hiflofiltro HF155 em anúncio do Mercado Livre que cita a Dominar 200, conferido com a Parts Europe e com um anúncio de atacado para a Pulsar 200 NS; a equivalência com o JG571014 é dos anúncios, não da Bajaj. Posição: embaixo, à direita, entre o virabrequim e a embreagem (fluxograma p. 7-4; \"RHS just above exhaust\", Training Notes), suposta. Forma L1 (anel), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: Ø41 × 69 mm, tampas de aço, boca de borracha e 44 pregas estimadas pela foto do anúncio"
    },
    "fotos": [
     {
@@ -519,7 +519,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: do filtro (Ø41 mm + 8 mm de aba); orelhas dos 2 parafusos M6 desenhadas sem cota. Forma L1, nada medido"
+    "nota": "Cotas: do filtro (Ø41 mm + 8 mm de aba); orelhas dos 2 parafusos M6 desenhadas sem cota. Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: disco rebaixado com três nervuras e duas orelhas, pela foto do manual; tamanho suposto"
    },
    "fotos": [
     {

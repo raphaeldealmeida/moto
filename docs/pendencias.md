@@ -59,8 +59,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P38 | Freio dianteiro como mecanismo vivo: segundo sistema do padrão, para medir o custo | 3D | feito (24/12/2026) |
 | P39 | Freio traseiro como mecanismo vivo, em paralelo com a P40 | 3D | feito (24/12/2026) |
 | P40 | Suspensão traseira como mecanismo vivo (página nova), em paralelo com a P39 | 3D | feito (24/12/2026) |
-| P41 | Lubrificação como mecanismo vivo, em paralelo com a P42 | 3D | aberta (24/12/2026: em andamento) |
-| P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | aberta (24/12/2026: em andamento) |
+| P41 | Lubrificação como mecanismo vivo, em paralelo com a P42 | 3D | feito (24/12/2026) |
+| P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | feito (24/12/2026) |
+| P43 | Termostato da E017 abre todo cedo demais (90 °C, e o manual diz 94 a 98 °C) | física | aberta |
 
 ---
 
@@ -446,4 +447,12 @@ Pedido do dono (24/12/2026): dois sistemas em paralelo, um agente em cada; o jul
 ## P41 e P42: lubrificação e arrefecimento como mecanismos vivos
 
 Pedido do dono (24/12/2026): os dois em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal. Regra escrita antes de modelar em `docs/margens.md` (P41 e P42).
+
+**Feito (24/12/2026):** no ar em `#F5-OLEO/dentro` e `#F5-ARREF/dentro`, com peças modeladas no Blender, corte, vista explodida e passeio de 6 passos. Forma por três juízes às cegas: lubrificação 3,75 de 5 na primeira rodada; arrefecimento 3,60 na segunda (a primeira deu 3,50). Só verificação. Ficaram abaixo de 3,5: reservatório, mangueiras e tampa da bomba d'água; a tampa da tela do óleo (3,00) foi refeita depois e não foi julgada de novo. Laudo e custo: `docs/lotes/conferencia-p41-p42.md`.
+
+## P43: abertura do termostato na E017
+
+Achado na P42 (24/12/2026). O modelo (`abertura` em `lab/src/modelos/arrefecimento.ts` e o par em `ref/`) abre a válvula de 86 a 90 °C. O manual de serviço (p. 4-5 e 4-16) diz que ela **começa** a abrir entre 86 e 90 °C e só fica toda aberta entre 94 e 98 °C. O fato `arrefecimento.termostato_pleno` (96 °C) já existe e não entra no modelo.
+**Fazer:** usar `termostato_abre` e `termostato_pleno` na abertura, no TypeScript e no Python; regerar os casos; rodar a E017 e a sensibilidade; comparar com as conclusões de hoje (temperatura de equilíbrio a 30 °C, quando a ventoinha liga) e com os critérios já julgados em `docs/margens.md`. A página `#F5-ARREF/dentro` segue o modelo e muda junto: conferir textos e gráfico.
+**Pronto:** casos e testes concordando em 1e-6, e a diferença nas conclusões escrita no caderno e no histórico. **Não fazer:** mudar a margem de validação depois de ver o resultado.
 
