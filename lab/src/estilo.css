@@ -363,5 +363,56 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
 .alt-pe > div { border: 1px solid var(--linha); border-radius: 8px; padding: 5px 10px; background: var(--papel); }
 .alt-regua { position: relative; height: 9px; margin-top: 3px; border-radius: 3px; background: var(--linha); } .alt-regua i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--suave); }
 .alt-botao { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; cursor: pointer; }
-.passeio .alt-opcao { margin: 2px 6px 2px 0; border-radius: 18px; } .passeio details { margin-top: 8px; font-size: 0.92rem; }
+.passeio .alt-opcao { margin: 2px 6px 2px 0; border-radius: 18px; }
 @media (max-width: 759px) { .alt-medidor { font-size: 0.74rem; padding: 2px 6px; gap: 5px; } .alt-medidor i + i { margin-left: -5px; } .alt-zero { width: 52px; } .alt-caixa { padding: 3px 6px; } .alt-dupla { gap: 5px; } .alt-pe { grid-template-columns: 1fr; gap: 5px; font-size: 0.7rem; } .alt-pe > div { padding: 3px 8px; } }
+/* Alternador por dentro (P57): painel do passo ao lado da cena e tela cheia. --dir e --baixo: quanto o painel e a linha do tempo tomam da cena (postos pelo script) */
+.alt-tela { display: grid; gap: 12px; background: var(--fundo); min-width: 0; } .alt-tela [hidden] { display: none !important; }
+.alt-cena, .alt-painel, .alt-mexer { min-width: 0; } .alt-cena .palco3d { height: min(68vh, 620px); }
+.alt-linha { margin: 8px 0 0; gap: 6px; } .alt-tempo { display: flex; gap: 12px; align-items: center; } .alt-tempo label { flex: 1; min-width: 0; } .alt-tempo .alt-botao { flex: none; min-width: 5.2em; }
+.alt-linha .alt-botao { padding: 5px 11px; font-size: 0.92rem; }
+.alt-cheia { position: absolute; top: 8px; right: calc(var(--dir, 0px) + 8px); z-index: 3; padding: 5px 11px; font-size: 0.88rem; }
+.alt-recolher, .alt-controles { display: none; } .experimento:has(.alt-tela) .convite { margin-right: 14px; }
+.alt-painel { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; background: var(--papel); }
+.alt-cab { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.alt-painel .passeio { border: 0; padding: 0; margin: 0; background: none; } .alt-painel .passeio-nav { margin: 0; } .alt-painel .passeio-n { display: none; } .alt-painel .passeio-nav button { padding: 7px 12px; }
+.passeio-numeros { display: flex; gap: 6px; } .passeio-numeros button { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; font-size: 0.92rem; cursor: pointer; }
+.passeio-numeros [aria-current] { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+.alt-miolo { display: contents; } .alt-painel .passeio-nav { order: 1; } .alt-graficos, .alt-frase, .alt-mais { order: 2; }
+.alt-painel .alt-grafico { padding: 0; font-size: 0.84rem; } .alt-frase { margin: 0; font-size: 0.9rem; } .alt-mais { font-size: 0.92rem; } .alt-mais p { margin: 6px 0 0; } .alt-mais summary, .alt-mexer summary { cursor: pointer; }
+.alt-mexer { border: 1px solid var(--linha); border-radius: 8px; padding: 8px 14px; background: var(--papel); } .alt-mexer summary { font-weight: 600; } .alt-mexer .comando3d { margin: 8px 0 2px; }
+@media (min-width: 760px) { .alt-mexer .comando3d { grid-template-columns: 1fr 1fr; column-gap: 28px; } .alt-mexer .comando3d > div { grid-column: 1 / -1; } }
+@media (max-width: 759px) { .alt-cena .palco3d { height: 560px; } .alt-cheia .rot { display: none; } }
+/* Lado a lado: a cena, a pergunta e o gráfico cabem juntos na janela */
+@media (min-width: 1100px) {
+  body:has(.alt-tela) :is(header, main, footer) { max-width: 1592px; }
+  .experimento:has(.alt-tela) { display: flow-root; } .experimento:has(.alt-tela) > :is(h2, p) { display: inline-block; margin: 0 14px 8px 0; } .experimento:has(.alt-tela) .convite { display: none; }
+  .alt-tela { --alto: clamp(500px, calc(100vh - 140px), 960px); }
+  .alt-tela:not(.cheia) { grid-template-columns: minmax(0, 1fr) 380px; } .alt-tela:not(.cheia) .alt-mexer { grid-column: 1 / -1; }
+  .alt-tela:not(.cheia) .alt-cena { height: var(--alto); display: flex; flex-direction: column; } .alt-tela:not(.cheia) .palco3d { flex: 1; height: auto; min-height: 0; }
+  .alt-tela:not(.cheia) .alt-painel { height: var(--alto); }
+  .alt-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+}
+/* Tela cheia */
+.alt-trava { overflow: hidden; }
+.alt-tela.cheia { position: fixed; inset: 0; z-index: 1000; display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.cheia .palco3d { position: absolute; inset: 0; height: 100%; min-height: 0; border: 0; border-radius: 0; }
+.cheia .alt-pe { right: calc(var(--dir, 0px) + 8px); bottom: calc(var(--baixo, 0px) + 8px); }
+.cheia .alt-linha { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); }
+.cheia .alt-controles { display: block; } .cheia .alt-recolher { display: block; flex: none; padding: 5px 10px; font-size: 0.88rem; }
+.cheia .alt-painel { --lado: 0; position: absolute; left: 8px; right: 8px; bottom: calc(var(--linha-alt) + 16px); max-height: 40%; z-index: 2; }
+.cheia .alt-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+.cheia .recolhido { padding: 0; border: 0; background: none; left: auto; } .cheia .recolhido > :not(.alt-cab), .cheia .recolhido .passeio-numeros { display: none; }
+.cheia .alt-mexer { display: none; position: absolute; left: 8px; bottom: calc(var(--linha-alt) + 16px); z-index: 4; width: min(640px, calc(100% - 16px)); max-height: 60%; overflow: auto; } .cheia.com-mexer .alt-mexer { display: block; }
+@media (min-width: 960px), (min-width: 600px) and (max-height: 500px) {
+  .cheia .alt-painel { --lado: 1; left: auto; top: 8px; bottom: auto; width: min(380px, 42vw); max-height: calc(100% - var(--linha-alt) - 24px); }
+  .cheia .alt-painel.recolhido { width: auto; top: 50px; }
+}
+/* Janela baixa: o gráfico inteiro cabe ao lado da cena */
+@media (min-width: 1100px) and (max-height: 800px) { .alt-painel { padding: 8px 12px; gap: 6px; } .alt-miolo, .alt-painel .alt-grafico { gap: 5px; } .alt-painel .alt-caixa { padding: 3px 10px; } .alt-painel .passeio h3 { margin: 0 0 2px; font-size: 0.95rem; } .passeio-numeros button { width: 28px; height: 28px; } .alt-painel .alt-dupla .alt-caixa { padding: 3px 7px; } .alt-ondas b { margin-bottom: 0; } }
+/* Tela cheia no celular: a linha do tempo e as legendas encolhem, e a cena fica com mais espaço */
+@media (max-width: 599px) {
+  .cheia .alt-painel { max-height: 34%; } .cheia .alt-regua, .cheia .alt-tempo label > span { display: none; } .cheia .alt-pe { gap: 4px; }
+  .cheia .alt-linha { padding: 6px 10px; } .cheia .alt-linha > div:last-child, .cheia .alt-linha > div:last-child > div { flex-wrap: nowrap !important; overflow-x: auto; } .cheia .alt-linha .alt-botao { white-space: nowrap; flex: none; }
+  .alt-cab .passeio-numeros { gap: 4px; } .cheia .passeio-nav button { padding: 5px 10px; }
+}
+@media (max-height: 500px) { .cheia .alt-cheia .rot, .cheia .alt-regua, .cheia .alt-tempo label > span { display: none; } .cheia .alt-linha { padding: 4px 10px; } .cheia .passeio-nav button { padding: 4px 10px; } }

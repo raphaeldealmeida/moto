@@ -75,7 +75,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
 | P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | feito (25/12/2026) |
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
-| P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | aberta |
+| P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | feito (25/12/2026) |
 
 ---
 
@@ -599,3 +599,5 @@ NA PÁGINA (a partir de ~1.100 px)            TELA CHEIA
 - Testes, tipos, build e `tests/navegacao.mjs` passam; "Fechamento" do `AGENTS.md`.
 
 **Não fazer:** mudar peças, luzes, animação ou textos dos passos; levar o novo arranjo às outras páginas (o dono decide depois de ver esta).
+**Feito (25/12/2026).** Painel do passo com o gráfico aberto ao lado da cena, controles colados a ela, tela cheia (botão, F, Esc) e painel que recolhe, em `lab/src/ui/f5alternador.ts` e no fim de `lab/src/estilo.css`; `passeio()` ganhou a opção `numeros`, e as outras páginas não a usam. Medido com `ref/navegador/tela-cheia.mjs` em 1920, 1440, 1280, 1024 e 390 px, claro e escuro: assunto a menos de 0,2 % do centro da área livre nos seis passos, painel aberto e recolhido. A API de tela cheia foi conferida à parte, num Chrome com janela (o Chrome sem interface a recusa).
+**Sem conferir:** iPhone de verdade (só a forma sem a API, simulada) e leitor de tela. **Limites:** no celular em tela cheia, o gráfico só aparece inteiro rolando o painel; nos passos 1 e 2, o "Saiba mais" aberto conta a resposta antes da escolha (é o que o plano pediu; o dono decide).

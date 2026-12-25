@@ -62,7 +62,7 @@ const PASSOS: Passo[] = [
   { pergunta: 'Cada bobina acende e apaga. Como a entrega nunca para?', opcoes: ['A bateria tapa os buracos', 'Três grupos se revezam', 'Todas acendem juntas'], certa: 1,
     resposta: `As ${ALT.dentes} bobinas formam três grupos, um para cada fio. Quando um grupo apaga, os outros dois estão trabalhando.`,
     historia: 'onda', lenta: 1000, rpm: 1600, demora: { n: 6, em: 0.25, quanto: 0.75 }, barra: 1, marcos: MARCOS_FIOS, cam: [[0, 'frente']], ver: 'alternador', painel: 'tres',
-    mais: `Cada grupo tem seis bobinas e alimenta um dos três fios. Em cada instante, as seis bobinas de um grupo têm na frente seis ímãs diferentes, mas todos do mesmo polo: por isso acendem juntas. Os outros dois grupos fazem o mesmo um pouco depois: as ondas ficam separadas por um terço de onda. Em cada fio, o clarão vai e volta, porque a corrente também vai e volta. A cada volta do motor isso se repete ${ALT.pares} vezes, uma para cada par de ímãs (o número de ímãs é suposto). Para o revezamento ficar claro, o desenho exagera a diferença entre aceso e apagado; o gráfico, abaixo da cena, mostra a proporção certa.` },
+    mais: `Cada grupo tem seis bobinas e alimenta um dos três fios. Em cada instante, as seis bobinas de um grupo têm na frente seis ímãs diferentes, mas todos do mesmo polo: por isso acendem juntas. Os outros dois grupos fazem o mesmo um pouco depois: as ondas ficam separadas por um terço de onda. Em cada fio, o clarão vai e volta, porque a corrente também vai e volta. A cada volta do motor isso se repete ${ALT.pares} vezes, uma para cada par de ímãs (o número de ímãs é suposto). Para o revezamento ficar claro, o desenho exagera a diferença entre aceso e apagado; o gráfico mostra a proporção certa.` },
   { pergunta: 'Mais giro, mais tensão. O que protege a bateria?', opcoes: ['O fusível', 'O regulador, sob o banco', 'Nada, ela aguenta'], certa: 1,
     resposta: `O regulador. Dentro dele, diodos só deixam passar num sentido e juntam os três fios num só. E ele segura a tensão em ${num(VREG, 1)} volts.`,
     historia: 'regula', lenta: 1500, rpm: 4000, barra: 1, marcos: [['dentro do regulador', 0.1], ['a rotação sobe', 0.56], ['rotação alta', 0.86]], cam: [[0, 'diodos'], [0.4, 'diodos'], [0.52, 'regulador'], [0.9, 'regulador'], [1, 'diodos']], ver: 'regulador', painel: 'reg',
@@ -72,7 +72,7 @@ const PASSOS: Passo[] = [
     resposta: 'Esvazia devagar: em marcha lenta falta corrente, e a bateria completa. Com o motor acelerado sobra, e ela recarrega.',
     historia: 'estrada', lenta: 400, rpm: ALTA_RPM, barra: 1, marcos: [['marcha lenta', 0.15], ['acelerando', 0.46], ['estrada', 0.7]], cam: [[0, 'baixo']], ver: 'tudo', painel: 'giro',
     falha: { qual: 'semCorrente', botao: 'E se o alternador parar de mandar corrente?', aviso: `Ilustração: a bateria alimentaria tudo sozinha, com ${A(lentaT.consumo)}, em qualquer rotação.` },
-    mais: `Farol e ventoinha estão ligados, e a moto gasta ${A(lentaT.consumo)}. Em marcha lenta, a ${num(LENTA_RPM, 0)} voltas, o alternador dá só ${A(lentaT.alternador)}: a bateria cede os ${A(-lentaT.saldo)} que faltam (${azul('azul')}). A ${num(ALTA_RPM, 0)} voltas ele dá ${A(altaT.alternador)}, e a bateria recebe os ${A(altaT.saldo)} que sobram (${lar('laranja')}). Acima de 4.000 voltas a corrente quase não sobe mais, porque as próprias bobinas a seguram. Desligue a ventoinha ou mude a rotação, nos controles da página. Bateria já cheia aceita bem menos do que sobra. As correntes são calculadas, não medidas, e o consumo da ventoinha e da central é suposto.` },
+    mais: `Farol e ventoinha estão ligados, e a moto gasta ${A(lentaT.consumo)}. Em marcha lenta, a ${num(LENTA_RPM, 0)} voltas, o alternador dá só ${A(lentaT.alternador)}: a bateria cede os ${A(-lentaT.saldo)} que faltam (${azul('azul')}). A ${num(ALTA_RPM, 0)} voltas ele dá ${A(altaT.alternador)}, e a bateria recebe os ${A(altaT.saldo)} que sobram (${lar('laranja')}). Acima de 4.000 voltas a corrente quase não sobe mais, porque as próprias bobinas a seguram. Desligue a ventoinha ou mude a rotação, em "Mexer sozinho". Bateria já cheia aceita bem menos do que sobra. As correntes são calculadas, não medidas, e o consumo da ventoinha e da central é suposto.` },
 ];
 /** Fora do passeio, o que cada escolha de "o que ver" mostra. */
 const LIVRE: Record<Ver, { vista: NomeVista; painel: Painel }> = { tudo: { vista: 'baixo', painel: 'giro' }, alternador: { vista: 'frente', painel: 'tres' }, regulador: { vista: 'regulador', painel: 'reg' }, diodos: { vista: 'diodos', painel: 'reg' } };
@@ -94,9 +94,9 @@ const NOMES: Nome[] = [
 export function montarF5Alternador(el: HTMLElement) {
   el.append(h('h2', {}, 'Alternador por dentro'));
   const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 perguntas';
-  const outras = h('span', { class: 'nota' }); outras.innerHTML = ' ou veja <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(convite, outras); el.append(topo);
+  const outras = h('span', { class: 'nota' }); outras.innerHTML = 'Veja também <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(convite, outras); el.append(topo);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }), comando = h('div', { class: 'comando3d' });
-  palco.append(rotulos, pe); if (matchMedia('(max-width: 759px)').matches) palco.style.height = '560px'; el.append(visual);
+  palco.append(rotulos, pe); el.append(visual);
 
   // ---------- Cena (metros; a moto vista do lado esquerdo: frente à esquerda da tela) ----------
   const est = estudio(palco, { chao: MOTO[1] / 1000, perto: 0.012, pisoFundo: false, sombraMeia: 0.9, sombraCentro: [0.1, -0.1, 0] }), { cena, camera, ctl } = est;
@@ -152,6 +152,19 @@ export function montarF5Alternador(el: HTMLElement) {
     const t0 = teta - instante(t, controles()).teta, passo = 60 * G; estado.teta0 = fase ? Math.round(t0 / passo) * passo : t0;
   };
 
+  // ---------- Disposição (P57): cena e linha do tempo à esquerda, painel do passo à direita; `tela` é o que vai para a tela cheia ----------
+  const tela_ = h('div', { class: 'alt-tela' }), colCena = h('div', { class: 'alt-cena' }), linhaT = h('div', { class: 'alt-linha comando3d' }), painel = h('aside', { class: 'alt-painel', 'aria-label': 'Passo a passo' }), cab = h('div', { class: 'alt-cab' }), miolo = h('div', { class: 'alt-miolo' });
+  const mexer = h('details', { class: 'alt-mexer' }) as HTMLDetailsElement; mexer.append(h('summary', {}, 'Mexer sozinho'), comando); mexer.open = matchMedia('(min-width: 760px)').matches;
+  /** Quanto o painel e a linha do tempo tomam da cena (px): à direita e embaixo. Anda aos poucos, e a câmera anda junto. */
+  const reserva = { dir: 0, baixo: 0 }; let cheia = false;
+  function reservar(dt: number, ja: boolean) {
+    const lado = cheia && getComputedStyle(painel).getPropertyValue('--lado').trim() === '1', recolhido = painel.classList.contains('recolhido');
+    const dir = lado && !recolhido ? painel.offsetWidth + 8 : 0, baixo = cheia ? linhaT.offsetHeight + 8 + (lado ? 0 : painel.offsetHeight + 8) : 0, a = ja ? 1 : Math.min(0.3, dt * 7);   // teto: em computador lento anda mais devagar, sem salto
+   
+    for (const [k, v] of [['dir', dir], ['baixo', baixo]] as const) { const x = Math.abs(v - reserva[k]) < 0.5 ? v : reserva[k] + (v - reserva[k]) * a; if (x !== reserva[k]) { reserva[k] = x; tela_.style.setProperty(`--${k}`, `${x.toFixed(1)}px`); } }
+    const alt = `${cheia ? linhaT.offsetHeight : 0}px`; if (tela_.style.getPropertyValue('--linha-alt') !== alt) tela_.style.setProperty('--linha-alt', alt);
+  }
+
   // ---------- Controles: a linha do tempo é o primeiro ----------
   const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'alt-botao'; b.textContent = rot; b.addEventListener('click', f); return b; };
   const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void, onde: HTMLElement) => {
@@ -174,7 +187,7 @@ export function montarF5Alternador(el: HTMLElement) {
   const tocar = botao('Pausar', () => { estado.ate = null; tocarOuNao(!estado.tocando); });
   const eSe = botao('', () => { const f = PASSOS[estado.passo].falha!; deslizar(); estado.falha = estado.falha === f.qual ? 'nenhuma' : f.qual; rotuloSe(); tocarOuNao(true); });
   const rotuloSe = () => { const f = PASSOS[estado.passo].falha; eSe.hidden = !f || estado.livre || !estado.guiado; if (f) eSe.textContent = estado.falha === f.qual ? 'Voltar ao normal' : f.botao; };
-  const l1 = linha(); l1.append(tocar, marcos, eSe); comando.append(rotTempo, l1);
+  const l0 = h('div', { class: 'alt-tempo' }), l1 = linha(); l0.append(tocar, rotTempo); l1.append(marcos, eSe); linhaT.append(l0, l1);
   const poeRpm = slider('Rotação do motor', GIRO_MIN, GIRO_MAX, 100, 4000, (x) => `${num(x, 0)} voltas por minuto`, (x) => { if (estado.historia === 'regula' || estado.historia === 'estrada') contar('onda', 0, false); estado.rpm = x; }, comando);
   const l2 = linha(), poeFarol = marca('Farol ligado', true, (x) => { estado.farol = x; }, l2), poeVent = marca('Ventoinha do radiador ligada', true, (x) => { estado.ventoinha = x; }, l2);
   const poeGirar = marca('Motor girando', true, (x) => { estado.ate = null; tocarOuNao(x); }, l2); marca('Nomes das peças', true, (x) => { estado.nomes = x; }, l2);
@@ -183,7 +196,7 @@ export function montarF5Alternador(el: HTMLElement) {
   const poeEx = slider('Vista explodida do alternador', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { const abrir = x > 0; if (estado.guiado || abrir !== estado.exAlvo > 0) { const ex = agora_.abre || estado.ex; soltarPasso(abrir ? 'alternador' : 'tudo', abrir ? 'aberta' : 'baixo', abrir ? undefined : LIVRE.tudo.painel); estado.ex = ex; } estado.exAlvo = x; }, comando);
   const selVer = (() => { const lab = h('label', { class: 'marca' }), s = document.createElement('select'); s.innerHTML = [['tudo', 'O caminho na moto'], ['alternador', 'O alternador, de perto'], ['regulador', 'O regulador e a bateria'], ['diodos', 'Dentro do regulador']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
     s.addEventListener('change', () => { const v = s.value as Ver, ex = agora_.abre || estado.ex; soltarPasso(v, LIVRE[v].vista, LIVRE[v].painel); estado.ex = ex; estado.exAlvo = 0; poeEx(0); if (estado.livre) poeMarcos(); }); lab.append(h('span', {}, 'O que ver'), s); l2.append(lab); return s; })();
-  comando.append(l2); const frase = h('p', { class: 'frase responde' }); comando.append(frase);
+  comando.append(l2); const frase = h('p', { class: 'alt-frase responde', 'aria-live': 'polite' }); frase.hidden = true;
 
   // ---------- Pé do palco: rotação e legenda de cores ----------
   const cRot = h('div'), cLeg = h('div'); pe.append(cRot, cLeg);
@@ -216,8 +229,8 @@ export function montarF5Alternador(el: HTMLElement) {
     medidor('baixo', levar('bateria', [0, -48, 0]), 0, 34, 'bateria<small class="responde"> cede</small>', [LAR], ([b], v, n) => { const cede = tela.saldo < 0, t = cede ? ' cede' : ' recebe', q = n.lastElementChild!; if (q.textContent !== t) q.textContent = t; b.style.background = cede ? AZ : LAR; px(b, Math.abs(tela.saldo) * escA()); v.textContent = A(Math.abs(tela.saldo)); }),
   ];
 
-  const verGrafico = h('details', { class: 'fatos alt-ver' }) as HTMLDetailsElement, graficos = h('div'); verGrafico.append(h('summary', {}, 'Ver em gráfico'), graficos);
-  // ---------- Gráficos e esquemas, fechados abaixo da cena e ligados ao mesmo instante ----------
+  const graficos = h('div', { class: 'alt-graficos' });
+  // ---------- Gráficos e esquemas, no painel do passo e ligados ao mesmo instante ----------
   const GW = 340, X0 = 44, X1 = GW - 8, JAN = 60;       // janela: 60 graus de giro para cada lado do agora
   const gx = (g: number) => X0 + ((g + JAN) / (2 * JAN)) * (X1 - X0), txt = (x: number, y: number, t: string, extra = '') => `<text x="${x}" y="${y}" font-size="10" fill="currentColor" ${extra}>${t}</text>`;
   const eixos = (y0: number, y1: number, rot: [number, string][]) => { const m = (y0 + y1) / 2, k = (y1 - y0) / 2; return rot.map(([v, t]) => `<line x1="${X0}" x2="${X1}" y1="${m - v * k}" y2="${m - v * k}" stroke="currentColor" opacity="${v ? 0.18 : 0.6}"/>${txt(X0 - 4, m - v * k + 3.5, t, 'text-anchor="end"')}`).join(''); };
@@ -291,7 +304,8 @@ export function montarF5Alternador(el: HTMLElement) {
 
   // ---------- Câmera e área livre ----------
   const TAN = Math.tan(15 * G), estreita = () => palco.clientWidth < 560;
-  const livre = () => ({ x0: 8, x1: palco.clientWidth - 8, y0: estreita() && estado.nomes ? 62 : 8, y1: palco.clientHeight - pe.offsetHeight - 14 });
+  /** A parte da cena que nada cobre: o assunto fica no centro dela. */
+  const livre = () => ({ x0: 8, x1: palco.clientWidth - reserva.dir - 8, y0: estreita() && estado.nomes ? 62 : 8, y1: pe.offsetTop - 6 });
   const vistaDe = (x: NomeVista) => ((estreita() && VISTAS[`${x}EmPe` as keyof typeof VISTAS]) || VISTAS[x]) as Vista;
   const doVista = (x: NomeVista): Olhar => {
     const l = livre(), [a, d, W, H] = vistaDe(x), pxmm = Math.min((l.x1 - l.x0) / W, Math.max(80, l.y1 - l.y0) / H), dist = palco.clientHeight / (2 * TAN * pxmm), alvo = V(a);
@@ -314,28 +328,31 @@ export function montarF5Alternador(el: HTMLElement) {
   // ---------- Nomes: nas margens em tela larga, no alto em tela estreita ----------
   const spans = NOMES.map((n) => { const d = h('span', n.t === 'Folga' ? { class: 'responde' } : {}, n.t); d.style.display = 'none'; rotulos.append(d); return d; }), tracar = chamadas(palco), tracos = palco.querySelector<SVGElement>('svg.chamadas')!, pa = new THREE.Vector3(); let visNomes = 0;
   function nomear(w: number, hh: number, u: number, vista: NomeVista) {
-    const lista: Chamada[] = [], l = livre();
+    const lista: Chamada[] = [], l = livre(), W = w; w = l.x1 + 8;   // com o painel aberto, os nomes ficam na parte livre; a projeção usa a largura toda
     NOMES.forEach((n, i) => {
       const d = spans[i], s = agora_; d.style.display = 'none'; if (!n.v.includes(vista) || (n.larga && w < 760)) return;
       const o = n.ex ? poseAberta(n.ex, 0, s.teta, u).o : [0, 0, 0], q: P3 = [n.em[0], n.em[1], n.em[2] + o[2] + (n.ex ? AVANCO * u : 0)]; if (n.ex === 'chaveta') { const r = 11 + Math.hypot(o[0], o[1]); q[0] = -r * Math.sin(s.teta); q[1] = r * Math.cos(s.teta); }
-      pa.copy(V(q)).project(camera); const x = ((pa.x + 1) / 2) * w, y = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || x < 0 || x > w || y < 0 || y > l.y1) return; d.style.display = ''; lista.push({ el: d, x, y });
+      pa.copy(V(q)).project(camera); const x = ((pa.x + 1) / 2) * W, y = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || x < 0 || x > w || y < 0 || y > l.y1) return; d.style.display = ''; lista.push({ el: d, x, y });
     });
-    if (estreita()) { tracar(lista, l.x1); return; }
+    if (estreita()) { tracar(lista, l.x1 - 46); return; }
     const ord = [...lista].sort((a, b) => a.x - b.x), meio = Math.ceil(ord.length / 2), f = (x: number) => x.toFixed(1); let marcas = '';
     for (const [dir, itens] of [[0, ord.slice(0, meio)], [1, ord.slice(meio)]] as const) {
-      const porY = [...itens].sort((a, b) => a.y - b.y); let antes = -20, teto = l.y1 - 24; const ys = porY.map((c) => (antes = Math.max(c.y - 10, antes + 26, 8)));
+      const porY = [...itens].sort((a, b) => a.y - b.y); let antes = dir ? (cheia ? 74 : 26) : -20, teto = l.y1 - 24;   // à direita, no alto, ficam os botões da tela cheia
+      const ys = porY.map((c) => (antes = Math.max(c.y - 10, antes + 26, 8)));
       for (let i = ys.length - 1; i >= 0; i--) { ys[i] = Math.min(ys[i], teto); teto = ys[i] - 26; }
       // O nome fica perto da peça, não na borda: a linha curta deixa o mecanismo limpo.
       porY.forEach((c, i) => { const larg = c.el.offsetWidth, x = dir ? Math.min(w - larg - 8, Math.max(c.x + 56, w * 0.7)) : Math.max(8, Math.min(c.x - larg - 56, w * 0.3 - larg)); c.el.style.transform = `translate(${f(x)}px, ${f(ys[i])}px)`; marcas += `<line x1="${f(dir ? x : x + larg)}" y1="${f(ys[i] + 10)}" x2="${f(c.x)}" y2="${f(c.y)}"/><circle cx="${f(c.x)}" cy="${f(c.y)}" r="3"/>`; });
     }
     tracos.innerHTML = marcas;
   }
+  /** Em tela estreita as etiquetas do mesmo passo ficam em pilha: sem espaço, a pilha sobe inteira, e nenhuma cobre a outra. */
+  const pilha = (m: Medidor, dy: number) => (estreita() && m.celular ? Math.max(...medidores.filter((o) => o.v === m.v && o.celular).map((o) => o.celular![2])) - dy : 0);
   function medir_(w: number, hh: number, vista: NomeVista, parada: boolean, dt: number) {
     const l = livre();
     for (const m of medidores) {
       m.vis = Math.max(0, Math.min(1, m.vis + (parada && m.v === vista ? dt : -2 * dt) / 0.35)); m.d.style.display = m.vis > 0.02 ? '' : 'none'; if (m.vis <= 0.02) continue; m.d.style.opacity = m.vis.toFixed(2); m.ler();
       const [em, mdx, mdy] = (estreita() && m.celular) || [m.em, m.dx, m.dy]; pa.copy(V(em)).project(camera); const x = ((pa.x + 1) / 2) * w + mdx, y = ((1 - pa.y) / 2) * hh + mdy, L = m.d.offsetWidth, H = m.d.offsetHeight;
-      m.d.style.transform = `translate(${Math.max(l.x0, Math.min(l.x1 - L, x - L / 2)).toFixed(1)}px, ${Math.max(l.y0, Math.min(l.y1 - H, y - H / 2)).toFixed(1)}px)`;
+      m.d.style.transform = `translate(${Math.max(l.x0, Math.min(l.x1 - L, x - L / 2)).toFixed(1)}px, ${Math.max(l.y0, Math.min(l.y1 - H - pilha(m, mdy), y - H / 2)).toFixed(1)}px)`;
     }
   }
 
@@ -344,7 +361,7 @@ export function montarF5Alternador(el: HTMLElement) {
     const e = s.e, p = PASSOS[estado.passo], lenta = estado.guiado && !estado.livre ? p.lenta : 400, r = num(Math.round(tela.rpm / 100) * 100, 0); if (rTxt.textContent !== r) rTxt.textContent = r; rBarra.style.width = `${((tela.rpm / GIRO_MAX) * 100).toFixed(1)}%`;
     const falhou = estado.falha !== 'nenhuma', lg = `${falhou ? `${verm('Ilustração.')} ` : ''}${LEG[vista]} Na tela, ${num(lenta, 0)} vezes mais devagar.`; if (lg !== legAgora) cLeg.innerHTML = legAgora = lg;
     const lt = ([['Rotação do motor', `${num(e.rpm, 0)} voltas/min`], ['Vaivém da corrente', `${num(e.freq, 0)} vezes por segundo`], ['Corrente do alternador (conta do teste <a href="#E012">E012</a>)', A(e.alternador)], ['Farol e luzes', A(e.farol)], ['Ventoinha', A(e.ventoinha)], ['Central, painel e ABS', A(e.central)], ['Consumo', A(e.consumo)], ['Bateria', `${e.saldo < 0 ? 'cede' : 'recebe'} ${A(Math.abs(e.saldo))}`], ['Passa a sobrar a partir de', `${num(e.inicio, 0)} voltas/min`], ['Tensão na saída do regulador', `${num(s.saida, 1)} V${falhou ? '' : ` (limite: ${num(VREG, 1)} V)`}`], ['Tensão do alternador sozinho', `${num(e.vazio, 0)} V`]] as const).map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join(''); if (lt !== leitura) leit.innerHTML = leitura = lt;
-    const f = falhou && p.falha ? p.falha.aviso : e.saldo < 0 ? `O alternador dá ${A(e.alternador)} e a moto gasta ${A(e.consumo)}: a bateria cede os ${A(-e.saldo)} que faltam.` : `O alternador dá ${A(e.alternador)} e a moto gasta ${A(e.consumo)}: sobram ${A(e.saldo)} para a bateria.`; if (frase.textContent !== f) frase.textContent = f;
+    const f = falhou && p.falha ? p.falha.aviso : e.saldo < 0 ? `O alternador dá ${A(e.alternador)} e a moto gasta ${A(e.consumo)}: a bateria cede os ${A(-e.saldo)} que faltam.` : `O alternador dá ${A(e.alternador)} e a moto gasta ${A(e.consumo)}: sobram ${A(e.saldo)} para a bateria.`; if (frase.textContent !== f) frase.textContent = f; frase.hidden = !falhou && estado.guiado && !estado.livre;
     const b = barraDe(), fr = estado.t / b - Math.floor(estado.t / b), w0 = s.w[0]; if (document.activeElement !== tempo || estado.tocando) tempo.value = String(fr);
     saidaTempo.textContent = estado.historia === 'monta' ? (s.abre > 0.98 ? 'aberto' : s.abre < 0.02 ? 'fechado' : fr < 0.7 ? 'fechando' : 'abrindo') : estado.historia !== 'onda' || barraDe() > 1 ? `${r} voltas/min` : Math.abs(w0) < 0.12 ? 'ímã na frente da bobina' : Math.abs(w0) > 0.95 ? 'troca de ímã' : w0 > 0 ? 'a corrente vai' : 'a corrente volta';
   }
@@ -359,10 +376,10 @@ export function montarF5Alternador(el: HTMLElement) {
   /** Quanto a caixa do regulador está transparente, de 0 a 1. */
   let raioX = 0;
   function quadro(agora: number) {
-    if (!el.isConnected) { est.descartar(); return; }
+    if (!el.isConnected) { est.descartar(); document.documentElement.classList.remove('alt-trava'); return; }
     // Palco ainda sem tamanho (página carregando): a conta da câmera daria infinito e não voltaria mais.
     if (!palco.clientWidth || !palco.clientHeight) { requestAnimationFrame(quadro); return; }
-    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora; const mudou = est.medir(), w = palco.clientWidth, hh = palco.clientHeight, p = PASSOS[estado.passo], conduz = estado.guiado && !estado.livre;
+    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora; const mudou = est.medir(); reservar(dt, mudou || estado.quente); const w = palco.clientWidth, hh = palco.clientHeight, p = PASSOS[estado.passo], conduz = estado.guiado && !estado.livre;
     const tema = document.documentElement.dataset.tema ?? ''; if (tema !== temaAntes) { temaAntes = tema; moto.tema(tema === 'escuro'); }
     ida.avancar(dt); const indo = ida.indo, k = ida.k;
     if (!indo && vivas.length) {                                     // o relógio só anda depois da chegada
@@ -429,7 +446,7 @@ export function montarF5Alternador(el: HTMLElement) {
     vao.visible = vista === 'folga' && u < 0.02 && !indo;
 
     // Câmera: vai com o instante, a menos que a pessoa tenha pegado o desenho.
-    const l = livre(), dx = w / 2 - (l.x0 + l.x1) / 2, dy = hh / 2 - (l.y0 + l.y1) / 2; if (indo && !estado.quente) { desvio.x = desvio.dx + (dx - desvio.dx) * k; desvio.y = desvio.dy + (dy - desvio.dy) * k; } else { const a = estado.quente ? 1 : Math.min(1, dt * 6); desvio.x += (dx - desvio.x) * a; desvio.y += (dy - desvio.y) * a; }
+    const l = livre(), dx = w / 2 - (l.x0 + l.x1) / 2, dy = hh / 2 - (l.y0 + l.y1) / 2; if (indo && !estado.quente) { desvio.x = desvio.dx + (dx - desvio.dx) * k; desvio.y = desvio.dy + (dy - desvio.dy) * k; } else { const a = estado.quente || mudou ? 1 : Math.min(0.5, dt * 12); desvio.x += (dx - desvio.x) * a; desvio.y += (dy - desvio.y) * a; }
     if (!estado.camSolta) {
       const c = vv.u > 0 ? arco(doVista(vv.a), doVista(vv.b), vv.u) : doVista(vv.a);
       if (indo && !estado.quente) ida.olhar(c); else { const a = mudou || estado.quente || vv.u > 0 ? 1 : Math.min(1, dt * 6); ctl.target.lerp(c.alvo, a); camera.position.lerp(c.pos, a); camera.up.copy(c.up); if (vivas.length) estado.quente = false; }
@@ -438,23 +455,25 @@ export function montarF5Alternador(el: HTMLElement) {
     const parada = !indo && (vv.u === 0 || vv.a === vv.b) && (u < 0.02 || u > 0.97); visNomes = Math.max(0, Math.min(1, visNomes + (estado.nomes && parada ? dt : -2 * dt) / 0.35)); for (const d of spans) d.style.opacity = visNomes.toFixed(2); tracos.style.opacity = visNomes.toFixed(2); if (visNomes > 0) nomear(w, hh, u, vista); medir_(w, hh, vista, parada, dt);
     est.desenhar();
     if (agora - ultimo > 60) {
-      ultimo = agora; escrever(s, vista); verGrafico.hidden = !estado.painel;
-      for (const nome of Object.keys(quadros) as Painel[]) { const q = quadros[nome].d, some = estado.painel !== nome; if (q.hidden !== some) q.hidden = some; if (!some && verGrafico.open) desenharPainel(nome, s, tela); }
+      ultimo = agora; escrever(s, vista); graficos.hidden = !estado.painel;
+      for (const nome of Object.keys(quadros) as Painel[]) { const q = quadros[nome].d, some = estado.painel !== nome; if (q.hidden !== some) q.hidden = some; if (!some) desenharPainel(nome, s, tela); }
     }
     requestAnimationFrame(quadro);
   }
 
   // ---------- Passeio em perguntas ----------
+  const mais = h('details', { class: 'alt-mais' }) as HTMLDetailsElement, maisTxt = h('p'), solto = h('p', { class: 'nota' }, 'Você está mexendo sozinho. Para voltar às perguntas, escolha um número.'), aba = h('span', { class: 'alt-aba' }); mais.append(h('summary', {}, 'Saiba mais'), maisTxt); solto.hidden = true;
   const irPara = (i: number) => {
     const p = PASSOS[i]; deslizar(); Object.assign(estado, { passo: i, livre: false, guiado: true, falha: 'nenhuma', ver: p.ver, painel: p.painel, rpm: p.rpm, farol: true, ventoinha: true, exAlvo: 0, camSolta: false });
     contar(p.historia, 0, true); poeRpm(p.rpm); poeFarol(true); poeVent(true); poeEx(0); selVer.value = p.ver; poeMarcos(); rotuloSe(); tocarOuNao(true);
+    maisTxt.innerHTML = p.mais; mais.open = !p.painel; mais.hidden = false; solto.hidden = true; miolo.scrollTop = 0; aba.textContent = `Passo ${i + 1} de ${PASSOS.length}`; rotulos_();
   };
   const volta = passeio(PASSOS.map((p, i) => ({
-    titulo: p.pergunta, texto: `<span class="alt-r">${p.opcoes.map((o, j) => `<button type="button" class="alt-opcao" data-r="${j}">${o}</button>`).join('')}</span><details><summary>Saiba mais</summary>${p.mais}</details>`, fazer: () => irPara(i),
-  })), () => { deslizar(); Object.assign(estado, { livre: true, guiado: false, falha: 'nenhuma', ver: 'tudo', ...LIVRE.tudo, ex: agora_.abre || estado.ex, exAlvo: 0, camSolta: false }); contar('onda', 0, true); poeEx(0); selVer.value = 'tudo'; poeMarcos(); rotuloSe(); tocarOuNao(true); });
+    titulo: p.pergunta, texto: `<span class="alt-r">${p.opcoes.map((o, j) => `<button type="button" class="alt-opcao" data-r="${j}">${o}</button>`).join('')}</span>`, fazer: () => irPara(i),
+  })), () => { deslizar(); Object.assign(estado, { livre: true, guiado: false, falha: 'nenhuma', ver: 'tudo', ...LIVRE.tudo, ex: agora_.abre || estado.ex, exAlvo: 0, camSolta: false }); contar('onda', 0, true); poeEx(0); selVer.value = 'tudo'; poeMarcos(); rotuloSe(); tocarOuNao(true); mais.hidden = true; solto.hidden = false; mexer.open = true; aba.textContent = 'Mexer sozinho'; rotulos_(); }, { numeros: true, sairRot: 'Sair do passeio' });
   volta.el.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('button[data-r]'); if (!b) return; const p = PASSOS[estado.passo], ok = Number(b.dataset.r) === p.certa;
-    b.parentElement!.innerHTML = `<span class="responde"><b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}</span>`; palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    b.parentElement!.innerHTML = `<span class="responde"><b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}</span>`; if (!cheia) palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
@@ -465,6 +484,32 @@ export function montarF5Alternador(el: HTMLElement) {
     + '</tbody></table><p class="nota">O roxo dos ímãs e dos dentes, o laranja e o azul da corrente e o tom claro dos fios apagados são do desenho, assim como o cinza da bateria. Na moto, os três fios do alternador são amarelos.</p>';
   refs.innerHTML = '<summary>Fotos e pranchas de referência</summary><div class="figs">' + fig('catalogo/fotos/ug2-22.jpg', 'Catálogo UG2, prancha 22: rotor e estator') + fig('catalogo/fotos/PD402006-rota-1.jpg', 'Regulador PD402006, foto de anúncio') + fig('pecas/eletrica-chicote.jpg', 'Chicote na moto, nota de treinamento da FI: bateria, regulador e relé juntos sob o banco') + fig('catalogo/fotos/ug2-50.jpg', 'Catálogo UG2, prancha 50: bateria') + fig('pecas/eletrica-circuito-carga.png', 'Diagrama do circuito de carga, nota de treinamento da FI') + '</div>';
   const liga = h('p', { class: 'nota' }); liga.innerHTML = 'Fichas: <a href="#CAT/eletrica.estator">estator</a>, <a href="#CAT/eletrica.rotor">rotor</a>, <a href="#CAT/eletrica.regulador">regulador</a>, <a href="#CAT/eletrica.bateria">bateria</a>. Veja também <a href="#F5-ELET/partida">a partida por dentro</a>.';
-  visual.append(palco, volta.el, comando, verGrafico, leit, sobre, cotas, refs, liga);
-  volta.comecar(); requestAnimationFrame(quadro);
+  
+  // ---------- Tela cheia e painel que recolhe ----------
+  const cheiaB = botao('', () => { void alternar(); }), recolher = botao('', () => { painel.classList.toggle('recolhido'); rotulos_(); }), controles_ = botao('Controles', () => { mexer.open = true; tela_.classList.toggle('com-mexer'); rotulos_(); });
+  cheiaB.classList.add('alt-cheia'); recolher.classList.add('alt-recolher'); controles_.classList.add('alt-controles'); l0.append(controles_);
+  function rotulos_() {
+    const rec = painel.classList.contains('recolhido'), nome = cheia ? 'Sair da tela cheia' : 'Tela cheia'; cheiaB.innerHTML = `<span aria-hidden="true">${cheia ? '✕' : '⛶'}</span> <span class="rot">${nome}</span>`; cheiaB.setAttribute('aria-label', nome); cheiaB.title = `${nome} (tecla ${cheia ? 'Esc' : 'F'})`;
+    recolher.innerHTML = ''; recolher.append(rec ? '‹ ' : 'Recolher ›'); if (rec) recolher.append(aba); recolher.setAttribute('aria-expanded', String(!rec)); recolher.setAttribute('aria-label', rec ? `Expandir o painel: ${aba.textContent}` : 'Recolher o painel'); controles_.setAttribute('aria-expanded', String(tela_.classList.contains('com-mexer')));
+  }
+  let rolagem = 0;
+  /** Entra ou sai: só a disposição muda; o passo, o instante e a resposta ficam como estão. */
+  const por_ = (x: boolean) => {
+    if (x === cheia) return; if (x) rolagem = scrollY; cheia = x; tela_.classList.toggle('cheia', x); document.documentElement.classList.toggle('alt-trava', x); if (!x) { tela_.classList.remove('com-mexer'); scrollTo({ top: rolagem, behavior: 'instant' }); } rotulos_();
+  };
+  // Onde o navegador não deixa (iPhone), a cena ocupa a janela só pelo estilo.
+  async function alternar() { if (cheia) { if (document.fullscreenElement) await document.exitFullscreen(); por_(false); return; } por_(true); try { await tela_.requestFullscreen?.(); } catch (e) { console.warn('Tela cheia só na janela:', e); } }
+  const aoMudar = () => { if (!el.isConnected) { document.removeEventListener('fullscreenchange', aoMudar); return; } if (!document.fullscreenElement) por_(false); };
+  const aoTeclar = (ev: KeyboardEvent) => {
+    if (!el.isConnected) { document.removeEventListener('keydown', aoTeclar); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return; const a = ev.target as HTMLElement, campo = a.matches?.('select, textarea, [contenteditable], input:not([type=range]):not([type=checkbox])');
+    if (ev.key === 'Escape' && cheia && !document.fullscreenElement) por_(false); else if (ev.key.toLowerCase() === 'f' && !campo) { ev.preventDefault(); void alternar(); }
+  };
+  document.addEventListener('fullscreenchange', aoMudar); document.addEventListener('keydown', aoTeclar);
+
+  const numerosAgora = h('details', { class: 'fatos' }); numerosAgora.append(h('summary', {}, 'Os números de agora'), leit);
+  palco.append(cheiaB); colCena.append(palco, linhaT); cab.append(volta.numeros, recolher); miolo.append(volta.el, solto, frase, graficos, mais); painel.append(cab, miolo, volta.nav); tela_.append(colCena, painel, mexer);
+  visual.append(tela_, numerosAgora, sobre, cotas, refs, liga);
+  if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__alt = { camera, ctl, estado, livre, reserva, palco };   // para medir o centro (P57)
+  volta.comecar(); rotulos_(); requestAnimationFrame(quadro);
 }

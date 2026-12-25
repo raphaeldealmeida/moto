@@ -27,8 +27,9 @@ export function cortar(mat: THREE.MeshStandardMaterial, planos: THREE.Plane[] | 
 }
 
 export interface Parada { titulo: string; texto: string; fazer: () => void }
-/** Passeio em passos, com voltar, avançar e sair. `aoSair` devolve a página ao estado livre. */
-export function passeio(paradas: Parada[], aoSair: () => void) {
+/** Passeio em passos, com voltar, avançar e sair. `aoSair` devolve a página ao estado livre.
+ *  `numeros`: cria os números dos passos, clicáveis, e deixa os botões fora de `el`, para a página pôr cada parte no lugar. */
+export function passeio(paradas: Parada[], aoSair: () => void, { numeros = false, sairRot = 'Sair' } = {}) {
   const el = h('div', { class: 'passeio' });
   el.hidden = true;
   const passo = h('p', { class: 'passeio-n' }), titulo = h('h3'), texto = h('p');
@@ -39,17 +40,20 @@ export function passeio(paradas: Parada[], aoSair: () => void) {
     i = n; el.hidden = false;
     passo.textContent = `Passo ${i + 1} de ${paradas.length}`;
     titulo.textContent = paradas[i].titulo; texto.innerHTML = paradas[i].texto;
-    volta.disabled = i === 0;
+    volta.disabled = i === 0; nav.hidden = false; marcar(i); fora.hidden = numeros && i === paradas.length - 1;   // ali o botão principal já sai
     frente.textContent = i === paradas.length - 1 ? 'Mexer sozinho' : 'Próximo';
     paradas[i].fazer();
   };
-  const sair = () => { el.hidden = true; aoSair(); };
+  const sair = () => { el.hidden = true; if (numeros) { nav.hidden = true; marcar(-1); } aoSair(); };
   const volta = botao('Anterior', () => ir(i - 1)), frente = botao('Próximo', () => (i === paradas.length - 1 ? sair() : ir(i + 1)));
   frente.className = 'principal';
   const nav = h('div', { class: 'passeio-nav' });
-  nav.append(volta, frente, botao('Sair', sair));
-  el.append(passo, titulo, texto, nav);
-  return { el, comecar: () => ir(0) };
+  const fora = botao(sairRot, sair); nav.append(volta, frente, fora);
+  const lista = h('div', { class: 'passeio-numeros', role: 'group', 'aria-label': 'Passos' }), bolas = numeros ? paradas.map((p, n) => { const b = botao(String(n + 1), () => ir(n)); b.title = p.titulo; b.setAttribute('aria-label', `Passo ${n + 1}: ${p.titulo}`); return b; }) : [];
+  lista.append(...bolas);
+  function marcar(n: number) { bolas.forEach((b, j) => { if (j === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
+  el.append(passo, titulo, texto); if (!numeros) el.append(nav);
+  return { el, nav, numeros: lista, comecar: () => ir(0) };
 }
 
 export interface Chamada { el: HTMLElement; x: number; y: number }
