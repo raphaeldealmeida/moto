@@ -38,6 +38,7 @@ Se o código não existir, diga isso e liste os códigos de `docs/pendencias.md`
 - **Visão 3D explodida sempre que possível.** Todo experimento deve ligar às peças 3D do sistema, com vista explodida reversível. Sem peças, modele as principais em L1 (formas simples a partir de cotas do catálogo e dos fatos). Quando não der, diga por quê no caderno e registre como pendência.
 - **Níveis do 3D:** L0 casca de terceiros, L1 paramétrico, A aproximado, M medido. Nunca passe A por M.
 - **Modelagem 3D de peça principal (F8):** fotos reais de 3 ângulos → inventário escrito por um juiz sem contexto → script Blender em `ref/blender/` (proibido extrudar contorno de foto) → conferência por silhueta (IoU contra foto independente, `ref/blender/comparar_foto.py`) e 2 a 3 juízes às cegas, com a ordem das versões trocada. Meta: média ≥ 3,5, ou o motivo na ficha. IA geradora de 3D na nuvem só com autorização do dono. O método do segmento traçado está em `docs/lotes/melhorias-p36.6.md`.
+- **Mecanismo vivo em 3D** (peças que se movem, corte, vista explodida e passeio): siga a skill `.claude/skills/mecanismo-vivo/SKILL.md`; outro agente que não o Claude Code lê o arquivo direto.
 - **Crédito do modelo do artista (CC BY-NC):** forma mínima, em `CREDITOS.md` e nos metadados do GLB. Logos e grafismos da Bajaj ficam de fora.
 - **Os juízes são subagentes ou modelos sem o contexto da sessão.** Nunca julgue a própria obra e chame de validação.
 
