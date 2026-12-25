@@ -51,19 +51,19 @@
    "texto": "pisca acima de 115 °C nas Training Notes da FI USD; o manual BR diz que acende acima de 110 °C (divergência de 5 °C entre documentos)"
   },
   {
-   "nome": "Fusível do relé da ventoinha",
-   "valor": 7.5,
+   "nome": "Fusível da ventoinha",
+   "valor": 15,
    "faixa": [
-    7.5,
-    7.5
+    15,
+    15
    ],
    "unidade": "A",
-   "texto": "7,5 A (F7), segundo o diagrama do Anexo",
+   "texto": "15 A (F6), na caixa de fusíveis sob o banco",
    "fonte": {
-    "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de fusíveis (linha F7: relé do ventilador do radiador)"
+    "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+    "local": "etiqueta da caixa de fusíveis, linha F6: 15 A, \"RADIATOR FAN\""
    },
-   "variante": "Pulsar NS200 FI ABS"
+   "variante": "NS200 FI ABS USD (UG2), moto do dono"
   }
  ],
  "quando": [
@@ -130,7 +130,7 @@
    "causas": [
     "nível do líquido baixo",
     "aletas do radiador amassadas ou entupidas",
-    "ventoinha, relé ou fusível de 7,5 A com defeito",
+    "ventoinha, relé ou fusível de 15 A (F6) com defeito",
     "tampa de pressão que não segura a pressão"
    ],
    "fonte": {
