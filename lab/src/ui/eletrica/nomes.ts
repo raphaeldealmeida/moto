@@ -3,6 +3,7 @@ import type { Chamada } from '../mecanismo';
 
 /** A parte da cena que nada cobre (px). */
 export interface Livre { x0: number; x1: number; y0: number; y1: number }
+const antesDe = new WeakMap<Element, string>();
 /** `w`: largura livre; `y1`: fundo livre; `alto` e `altoEsq`: onde começa cada margem (à direita ficam os botões da tela cheia). */
 export function nasMargens(lista: Chamada[], w: number, y1: number, tracos: Element, alto = 26, altoEsq = -20) {
   const ord = [...lista].sort((a, b) => a.x - b.x), meio = Math.ceil(ord.length / 2), f = (x: number) => x.toFixed(1); let marcas = '';
@@ -13,5 +14,5 @@ export function nasMargens(lista: Chamada[], w: number, y1: number, tracos: Elem
     // O nome fica perto da peça, não na borda: a linha curta deixa o mecanismo limpo.
     porY.forEach((c, i) => { const larg = c.el.offsetWidth, x = dir ? Math.min(w - larg - 8, Math.max(c.x + 56, w * 0.7)) : Math.max(8, Math.min(c.x - larg - 56, w * 0.3 - larg)); c.el.style.transform = `translate(${f(x)}px, ${f(ys[i])}px)`; marcas += `<line x1="${f(dir ? x : x + larg)}" y1="${f(ys[i] + 10)}" x2="${f(c.x)}" y2="${f(c.y)}"/><circle cx="${f(c.x)}" cy="${f(c.y)}" r="3"/>`; });
   }
-  tracos.innerHTML = marcas;
+  if (antesDe.get(tracos) !== marcas) { antesDe.set(tracos, marcas); tracos.innerHTML = marcas; }   // cena parada: nada a redesenhar
 }

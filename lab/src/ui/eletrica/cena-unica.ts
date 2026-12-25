@@ -76,7 +76,7 @@ export function cenaUnica(est: Estudio, rotulos: HTMLElement) {
     chegada: (n, t) => q.cabo >= 0 ? (n === 'partida' ? Math.max(0, Math.min(1, (q.cabo - 0.3) / 1.4)) : 1) : n === 'bateria_direta' || n in FIOS_MOTO ? chegadaMoto((n === 'bateria_direta' ? 'bateria' : n) as FioMoto, t) : 0,
   });
   const part = cenaPartida(est, rotulos, {
-    cores: { giro: VERDE_AGUA, barra: VERDE_AGUA, agulhas: '#8a909a' }, sem: SAEM_DA_PARTIDA, pose: poseUnica, fino: FINO,
+    cores: { giro: VERDE_AGUA, barra: VERDE_AGUA, agulhas: '#8a909a', gaiola: '#7c7264' }, sem: SAEM_DA_PARTIDA, pose: poseUnica, fino: FINO,
     mostra: mostraPart, veu: (n) => veuDe(donoDe(n)), desvio: (n) => (q.leva && q.regime !== 'cabo' ? undefined : desvioDe(donoDe(n))),
     tingir: (v) => { v.mat.emissive.copy(donoDe(v.nome) === q.selecionada && q.regime !== 'partida' ? REALCE : preto); },
   });

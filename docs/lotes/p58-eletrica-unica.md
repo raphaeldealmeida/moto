@@ -1,6 +1,6 @@
 # P58 · Uma página só para a elétrica: plano
 
-Esboço aprovado pelo dono em 25/12/2026. Junta `#F5-ELET`, `#F5-ELET/dentro` e `#F5-ELET/partida`. Este arquivo é o plano; nada foi construído ainda.
+Esboço aprovado pelo dono em 25/12/2026. Junta `#F5-ELET`, `#F5-ELET/dentro` e `#F5-ELET/partida`. Etapas 1 a 7 feitas em 25/12/2026, em `#F5-ELET/nova`; a 8 espera a escolha do dono.
 
 ## Propósito
 
@@ -78,58 +78,58 @@ Os links das aulas, fichas e guias continuam valendo. Durante a construção, a 
 
 ## O que não pode se perder
 
-A etapa 6 marca item por item; o que faltar impede publicar.
+Marcado na etapa 6 (25/12/2026): ✓ = está na página nova. Perguntas, opções, respostas, marcos, controles, medidas, imagens, links e números: `tests/eletrica-unica.mjs`; o resto, visto na tela. Laudo: `conferencia-p58.md`.
 
 ### Controles
 
 | Item | De | Vai para |
 |---|---|---|
-| Rotação do motor (E: 0 a 10.000; A: 1.000 a 9.500) | E A | Mexer |
-| Farol e luzes de posição, com a nota de que na moto acendem sozinhos | E A | Mexer |
-| Ventoinha, com a nota dos 98 °C e o link da E017 | E A | Mexer |
-| Motor girando (liga e para o giro) | A | Mexer |
-| Nomes das peças | E A | Mexer |
-| Câmera lenta: 20, 100, 500 (E) e 400 (A, fixa) | E A | Mexer |
-| De onde olhar: lado esquerdo, lado direito, magneto, sob o banco, farol e painel | E | barra da cena |
-| O que ver: tudo / o caminho na moto; o caminho da carga; a partida; bateria e consumidores; o alternador, de perto; o regulador e a bateria; dentro do regulador | E A | barra da cena |
-| Vista explodida: 15 peças do sistema (E), do alternador (A), "Tudo separado" (P) | E A P | barra da cena |
-| Embreagem em corte | P | Desmontar |
-| Procedimentos: tirar a bateria; tirar a tampa do magneto, o rotor e o estator (precedência, "recomeçar", montagem, fonte) | E | Desmontar |
-| Girar, aproximar no cursor, clicar na peça, duplo clique centraliza | E | cena, todos os modos |
-| Linha do tempo arrastável, Pausar/Tocar | A P | barra da cena |
-| Marcos: 3 + 3 + 4 + 3 + 3 + 3 (A) e os 4 da bobina fora do passeio; 6 (P): dedo no botão, prende, tranco, o motor pega, solta, botão solto | A P | barra da cena |
-| "E se": a embreagem não soltar; ela não escorregar; ele não limitar a tensão; o alternador parar | A P | passos P4, P5, A5, A6 |
-| Tela cheia (botão, F, Esc), painel que recolhe, botão "Controles", forma sem a API (iPhone) | A | todos os modos |
-| Anterior, Próximo, números, sair do passeio, "Fazer o passeio" | A P | Entender |
+| ✓ Rotação do motor (E: 0 a 10.000; A: 1.000 a 9.500) | E A | Mexer |
+| ✓ Farol e luzes de posição, com a nota de que na moto acendem sozinhos | E A | Mexer |
+| ✓ Ventoinha, com a nota dos 98 °C e o link da E017 | E A | Mexer |
+| ✓ Motor girando (liga e para o giro) | A | Mexer |
+| ✓ Nomes das peças | E A | Mexer |
+| ✓ Câmera lenta: 20, 100, 500 (E) e 400 (A, fixa) | E A | Mexer |
+| ✓ De onde olhar: lado esquerdo, lado direito, magneto, sob o banco, farol e painel | E | barra da cena |
+| ✓ O que ver: tudo / o caminho na moto; o caminho da carga; a partida; bateria e consumidores; o alternador, de perto; o regulador e a bateria; dentro do regulador | E A | barra da cena |
+| ✓ Vista explodida: 15 peças do sistema (E), do alternador (A), "Tudo separado" (P) | E A P | barra da cena |
+| ✓ Embreagem em corte | P | Desmontar |
+| ✓ Procedimentos: tirar a bateria; tirar a tampa do magneto, o rotor e o estator (precedência, "recomeçar", montagem, fonte) | E | Desmontar |
+| ✓ Girar, aproximar no cursor, clicar na peça, duplo clique centraliza | E | cena, todos os modos |
+| ✓ Linha do tempo arrastável, Pausar/Tocar | A P | barra da cena |
+| ✓ Marcos: 3 + 3 + 4 + 3 + 3 + 3 (A) e os 4 da bobina fora do passeio; 6 (P): dedo no botão, prende, tranco, o motor pega, solta, botão solto | A P | barra da cena |
+| ✓ "E se": a embreagem não soltar; ela não escorregar; ele não limitar a tensão; o alternador parar | A P | passos P4, P5, A5, A6 |
+| ✓ Tela cheia (botão, F, Esc), painel que recolhe, botão "Controles", forma sem a API (iPhone) | A | todos os modos |
+| ✓ Anterior, Próximo, números, sair do passeio, "Fazer o passeio" | A P | Entender |
 
 ### Informação na cena e no painel
 
 | Item | De |
 |---|---|
-| Legenda que muda com o que está na tela; frase do balanço da corrente | E A |
-| Medidores presos às peças: alternador, consumo, bateria; com e sem regulador; vaivém da bobina, dos três fios e da saída | A |
-| Medidores de giro e força nos quatro eixos; giro dos dois lados da embreagem; indicador do botão de partida; giros do motor de partida e do virabrequim | P |
-| Gráficos: corrente na bobina; três ondas e barras por fio; tensão, seis diodos, entrada e saída; corrente e curva por rotação | A |
-| Moto translúcida, dente da cor do ímã, clarão no fio, regulador aberto com seis diodos | A |
-| Travas que deitam e levantam, brilho nos contatos, riscos cor-de-rosa do limitador, corte que avança | P |
-| Troca de passo contínua (`deslize.ts`) | A P |
-| Nomes: 15 peças (E), 23 etiquetas (A) e 18 (P) | E A P |
-| Ficha da peça: função, "Agora", sistema, medidas com fonte, ligações, link do catálogo | E |
-| "Agora" próprio de 11 peças (`valorDaPeca`): rotor, estator, fios, regulador, cabo de carga, relé, bateria, chicote, farol, cabo e motor de partida | E |
-| Bateria verde ou vermelha conforme o saldo (vira laranja ou azul), farol aceso, ventoinha destacada | E |
+| ✓ Legenda que muda com o que está na tela; frase do balanço da corrente | E A |
+| ✓ Medidores presos às peças: alternador, consumo, bateria; com e sem regulador; vaivém da bobina, dos três fios e da saída | A |
+| ✓ Medidores de giro e força nos quatro eixos; giro dos dois lados da embreagem; indicador do botão de partida; giros do motor de partida e do virabrequim | P |
+| ✓ Gráficos: corrente na bobina; três ondas e barras por fio; tensão, seis diodos, entrada e saída; corrente e curva por rotação | A |
+| ✓ Moto translúcida, dente da cor do ímã, clarão no fio, regulador aberto com seis diodos | A |
+| ✓ Travas que deitam e levantam, brilho nos contatos, riscos cor-de-rosa do limitador, corte que avança | P |
+| ✓ Troca de passo contínua (`deslize.ts`) | A P |
+| ✓ Nomes: 15 peças (E), 23 etiquetas (A) e 18 (P) | E A P |
+| ✓ Ficha da peça: função, "Agora", sistema, medidas com fonte, ligações, link do catálogo | E |
+| ✓ "Agora" próprio de 11 peças (`valorDaPeca`): rotor, estator, fios, regulador, cabo de carga, relé, bateria, chicote, farol, cabo e motor de partida | E |
+| ✓ Bateria verde ou vermelha conforme o saldo (vira laranja ou azul), farol aceso, ventoinha destacada | E |
 
 ### Textos de apoio
 
 | Item | De |
 |---|---|
-| Números de agora: os 6 da E e os 11 da A, sem repetir | E A |
-| Horas até a bateria não dar partida (motor parado ou descarregando) | E |
-| Três perguntas do caderno da E012 e as três da página do alternador | E A |
-| Aviso de origem da geometria e de que nada foi medido na moto; "e se" é ilustração | E A P |
-| Tabelas de medidas: `COTAS_ELET` (A) e `COTAS` (P), com manual, foto ou suposto | A P |
-| Imagens: 6 da E e 5 da A; o circuito de carga e o chicote se repetem: 9 diferentes | E A |
-| Fichas: estator, rotor, regulador, bateria, motor de partida, `p23.6` e `p23.9` | A P |
-| Links: aula 13, E012, E017; crédito da moto translúcida (CC BY-NC) | E A |
+| ✓ Números de agora: os 6 da E e os 11 da A, sem repetir | E A |
+| ✓ Horas até a bateria não dar partida (motor parado ou descarregando) | E |
+| ✓ Três perguntas do caderno da E012 e as três da página do alternador | E A |
+| ✓ Aviso de origem da geometria e de que nada foi medido na moto; "e se" é ilustração | E A P |
+| ✓ Tabelas de medidas: `COTAS_ELET` (A) e `COTAS` (P), com manual, foto ou suposto | A P |
+| ✓ Imagens: 6 da E e 5 da A; o circuito de carga e o chicote se repetem: 9 diferentes | E A |
+| ✓ Fichas: estator, rotor, regulador, bateria, motor de partida, `p23.6` e `p23.9` | A P |
+| ✓ Links: aula 13, E012, E017; crédito da moto translúcida (CC BY-NC) | E A |
 
 ## Etapas
 

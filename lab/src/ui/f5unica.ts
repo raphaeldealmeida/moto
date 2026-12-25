@@ -35,12 +35,14 @@ const G = Math.PI / 180, E = EVENTOS, GIRO_MAX = 10000, CABO = 3.4;
 const PARA_QUE: Record<Modo, string> = {
   entender: 'Doze perguntas, da bateria que dá a partida ao alternador que a recarrega.', mexer: 'Mude a rotação e as cargas e veja a corrente. Clique numa peça para abrir a ficha.', desmontar: 'Siga um procedimento do manual, separe as peças ou corte a embreagem.',
 };
+/** Nomes da cena em que a bateria manda a corrente ao motor de partida: só o que está no caminho dela. */
+const DO_CABO = new Set(['eletrica.bateria', 'eletrica.rele_partida', 'eletrica.cabo_partida', 'eletrica.motor_partida', 'eletrica.rotor']);
 const ELETRICAS = new Set([...grafo.pecas.filter((p) => p.sistema === 'sis.eletrica').map((p) => p.id), 'motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'quadro.tanque', 'arref.ventoinha']);
 
 export function montarF5Unica(el: HTMLElement, arg = '') {
   const inicio = abertura(arg);
   el.append(h('h2', {}, 'Elétrica da moto'));
-  const outras = h('p', { class: 'nota' }); outras.innerHTML = 'Página nova, ao lado das atuais: <a href="#F5-ELET">elétrica no lugar</a>, <a href="#F5-ELET/dentro">alternador</a>, <a href="#F5-ELET/partida">partida</a>.'; el.append(outras);
+  const outras = h('p', { class: 'nota' }); outras.innerHTML = 'Atuais: <a href="#F5-ELET">no lugar</a>, <a href="#F5-ELET/dentro">alternador</a>, <a href="#F5-ELET/partida">partida</a>.'; el.append(outras);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }); palco.append(rotulos, pe); el.append(visual);
 
   // ---------- Cena ----------
@@ -158,11 +160,14 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const { el: graficos, quadros, desenhar: desenharPainel } = criarGraficos(0, GIRO_MAX, (n) => (n < 1 ? 0 : balancoElet(eH4, n, true, true).alt));
 
   // ---------- Câmera e área livre ----------
-  const TAN = Math.tan(15 * G), estreita = () => palco.clientWidth < 560;
-  const topo = () => { if (!disp.cheia) return 0; const p = palco.getBoundingClientRect().top; return Math.max(...[modos, barra].map((x) => (x.offsetParent ? x.getBoundingClientRect().bottom - p : 0))) + 4; };
-  const livre = () => ({ x0: 8, x1: palco.clientWidth - disp.reserva.dir - 8, y0: topo() + (estreita() && estado.nomes ? 62 : 8), y1: pe.offsetTop - 6 });
+  const TAN = Math.tan(15 * G), estreita = () => larg < 560;
+  // Medidas da tela lidas uma vez por quadro: ler depois de escrever obriga o navegador a refazer a disposição a cada leitura.
+  let larg = palco.clientWidth, alt_ = palco.clientHeight, peTopo = 0, topo_ = 0;
+  const lerTela = () => { larg = palco.clientWidth; alt_ = palco.clientHeight; peTopo = pe.offsetTop; topo_ = topoAgora(); };
+  const topo = () => topo_, topoAgora = () => { if (!disp.cheia) return 0; const p = palco.getBoundingClientRect().top; return Math.max(...[modos, barra].map((x) => (x.offsetParent ? x.getBoundingClientRect().bottom - p : 0))) + 4; };
+  const livre = () => ({ x0: 8, x1: larg - disp.reserva.dir - 8, y0: topo() + (estreita() && estado.nomes ? 62 : 8), y1: peTopo - 6 });
   const doVista = (x: NomeU): Olhar => {
-    const l = livre(), v = vistaU(x, estreita()), pxmm = Math.min((l.x1 - l.x0) / v.w, Math.max(80, l.y1 - l.y0) / v.h), dist = palco.clientHeight / (2 * TAN * pxmm), alvo = V(v.a);
+    const l = livre(), v = vistaU(x, estreita()), pxmm = Math.min((l.x1 - l.x0) / v.w, Math.max(80, l.y1 - l.y0) / v.h), dist = alt_ / (2 * TAN * pxmm), alvo = V(v.a);
     return { alvo, pos: alvo.clone().addScaledVector(new THREE.Vector3(...v.d).normalize(), dist / 1000), up: v.up ? new THREE.Vector3(v.up[0], v.up[1], 0) : new THREE.Vector3(0, 1, 0) };
   };
   const trilho = (cam: [number, NomeU][], f: number): { a: NomeU; b: NomeU; u: number } => { let i = 0; while (i < cam.length - 1 && f >= cam[i + 1][0]) i++; return i === cam.length - 1 ? { a: cam[i][1], b: cam[i][1], u: 0 } : { a: cam[i][1], b: cam[i + 1][1], u: suave((f - cam[i][0]) / (cam[i + 1][0] - cam[i][0])) }; };
@@ -178,15 +183,18 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const novo = (t: string, classe = '') => { const d = h('span', classe ? { class: classe } : {}, t); d.style.display = 'none'; rotulos.append(d); return d; };
   const spansA = NOMES_A.map((n) => novo(n.t, n.t === 'Folga' ? 'responde' : '')), spansU = NOMES_U.map((n) => { const d = novo(n.t); d.addEventListener('click', () => selecionar(n.id)); return d; });
   const tracar = chamadas(palco), tracos = palco.querySelector<SVGElement>('svg.chamadas')!, pa = new THREE.Vector3(); let visNomes = 0;
+  const liga = (d: HTMLElement, sim: boolean) => { const x = sim ? '' : 'none'; if (d.style.display !== x) d.style.display = x; };
   function nomear(W: number, hh: number, u: number, vista: NomeU, sP: AgoraPart, mo: ModoPart, f: number) {
-    const lista: Chamada[] = [], l = livre(), w = l.x1 + 8, dePartida = vista.startsWith('p:'), por = (d: HTMLElement, q: P3, des?: THREE.Vector3) => { pa.copy(V(q)); if (des) pa.add(des); pa.project(camera); const x = ((pa.x + 1) / 2) * W, y = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || x < 0 || x > w || y < topo() || y > l.y1) return; d.style.display = ''; lista.push({ el: d, x, y }); };
-    for (const d of [...spansA, ...spansU]) d.style.display = 'none'; const nomesP = dePartida ? viva.part.nomes(W, hh, sP, mo, f, l.y1) : []; if (!dePartida) for (const d of part.spans.values()) d.style.display = 'none';
+    const lista: Chamada[] = [], l = livre(), w = l.x1 + 8, dePartida = vista.startsWith('p:'), por = (d: HTMLElement, q: P3, des?: THREE.Vector3) => { pa.copy(V(q)); if (des) pa.add(des); pa.project(camera); const x = ((pa.x + 1) / 2) * W, y = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || x < 0 || x > w || y < topo() || y > l.y1) return; lista.push({ el: d, x, y }); };
+    const nomesP = dePartida ? viva.part.nomes(W, hh, sP, mo, f, l.y1) : []; if (!dePartida) for (const d of part.spans.values()) liga(d, false);
     if (dePartida) for (const { d, x, y } of nomesP) { if (x > w || y < topo()) d.style.display = 'none'; else lista.push({ el: d, x, y }); }
     else {
       const v = vista.slice(2) as NomeVista, daA = vista.startsWith('a:') && !(livreDoPasso() && v === 'baixo');
       if (daA) NOMES_A.forEach((n, i) => { if (!n.v.includes(v) || (n.larga && w < 760)) return; const o = n.ex ? poseAberta(n.ex, 0, teta, u).o : [0, 0, 0], q: P3 = [n.em[0], n.em[1], n.em[2] + o[2] + (n.ex ? AVANCO * u : 0)]; if (n.ex === 'chaveta') { const r = 11 + Math.hypot(o[0], o[1]); q[0] = -r * Math.sin(teta); q[1] = r * Math.cos(teta); } por(spansA[i], q); });
-      else if (regime() === 'livre' || estado.prologo) NOMES_U.forEach((n, i) => { const perto = camera.position.distanceTo(V(n.em)) < 0.9, sel = n.id === estado.selecionada; spansU[i].classList.toggle('sel', sel); if (!sel && (!(n.g || perto) || (estreita() && !n.m) || viva.veuDe(n.id) < 0.5 || !viva.visivel(n.id))) return; por(spansU[i], n.em, viva.desvioDe(n.id)); });
+      else if (regime() === 'livre' || estado.prologo) NOMES_U.forEach((n, i) => { if (estado.prologo && !DO_CABO.has(n.id)) return; const perto = camera.position.distanceTo(V(n.em)) < 0.9, sel = n.id === estado.selecionada; spansU[i].classList.toggle('sel', sel); if (!sel && (!(n.g || perto) || (estreita() && !n.m) || viva.veuDe(n.id) < 0.5 || !viva.visivel(n.id))) return; por(spansU[i], n.em, viva.desvioDe(n.id)); });
     }
+    // Só escreve o que mudou: apagar e reacender todos os nomes custava uma disposição inteira por quadro.
+    const vivos = new Set(lista.map((c) => c.el)); for (const d of [...spansA, ...spansU]) liga(d, vivos.has(d));
     if (estreita()) { tracar(lista, l.x1 - 46); return; }
     nasMargens(lista, w, l.y1, tracos, Math.max(topo() - 4, disp.cheia ? 74 : 26), topo() - 20);
   }
@@ -219,7 +227,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   function quadro(agora: number) {
     if (!el.isConnected) { est.descartar(); document.documentElement.classList.remove('alt-trava'); return; }
     if (!palco.clientWidth || !palco.clientHeight) { requestAnimationFrame(quadro); return; }   // palco ainda sem tamanho: a conta da câmera daria infinito
-    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora; const mudou = est.medir(); disp.reservar(dt, mudou || estado.quente); const w = palco.clientWidth, hh = palco.clientHeight, lv = livreDoPasso(), tema = document.documentElement.dataset.tema ?? ''; if (tema !== temaAntes) { temaAntes = tema; moto.tema(tema === 'escuro'); }
+    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora; const mudou = est.medir(); disp.reservar(dt, mudou || estado.quente); lerTela(); const w = larg, hh = alt_, lv = livreDoPasso(), tema = document.documentElement.dataset.tema ?? ''; if (tema !== temaAntes) { temaAntes = tema; moto.tema(tema === 'escuro'); }
     ida.avancar(dt); const indo = ida.indo, k = ida.k, pronta = alt.vivas.length > 0 && (!naPartida() || part.pronta || estado.prologo);
 
     // Relógios: um manda por vez, e só andam depois da chegada.
@@ -277,7 +285,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
     const daPartida = vista.startsWith('p:'), parada = !indo && (daPartida || ((vv.u === 0 || vv.a === vv.b) && (u < 0.02 || u > 0.97))); visNomes = Math.max(0, Math.min(1, visNomes + (estado.nomes && parada ? dt : -2 * dt) / 0.35)); const op = visNomes.toFixed(2);
     for (const d of [...spansA, ...spansU, ...part.sobre]) d.style.opacity = op; tracos.style.opacity = op; if (visNomes > 0) nomear(w, hh, u, vista, sP, mo, f);
     medirA(w, hh, reg === 'livre' && (estado.ver === 'carga' || estado.partindo) ? '' : vista.startsWith('a:') ? vista.slice(2) : '', parada && !(lv && desligado()), dt, l); if (part.pronta) part.medir(w, hh, sP, { ...mo, p: indo ? -2 : mo.p, corte: mo.corte && !indo }, f, lv, l.x1);
-    const comBotao = (naPartida() || estado.prologo) && !(reg === 'partida' && uP > 0) && !(reg === 'partida' && passoP().ate === passoP().de), aperta = estado.prologo ? estado.cabo >= 0 : sP.botao; dedo.hidden = !comBotao; dedo.classList.toggle('apertado', aperta); dedo.style.bottom = `${hh - pe.offsetTop + 6}px`;
+    const comBotao = (naPartida() || estado.prologo) && !(reg === 'partida' && uP > 0) && !(reg === 'partida' && passoP().ate === passoP().de), aperta = estado.prologo ? estado.cabo >= 0 : sP.botao; dedo.hidden = !comBotao; dedo.classList.toggle('apertado', aperta); dedo.style.bottom = `${hh - peTopo + 6}px`;
     est.desenhar();
     if (agora - ultimo > 60) {
       ultimo = agora; escrever(s, vista, sP, f, e); const gr = estado.ficha ? undefined : painelGrafico(); graficos.hidden = !gr;
@@ -324,9 +332,9 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const topoEnt = h('div', { class: 'el-topo' }); topoEnt.append(caps, vp.numeros);
 
   // ---------- Montagem da página ----------
-  const { perguntas, sobre, cotas, refs, liga } = apoioUnico(), numeros = h('details', { class: 'fatos' }) as HTMLDetailsElement; numeros.append(h('summary', {}, 'Os números de agora'), leit);
+  const { perguntas, sobre, cotas, refs, liga: ligacoes } = apoioUnico(), numeros = h('details', { class: 'fatos' }) as HTMLDetailsElement; numeros.append(h('summary', {}, 'Os números de agora'), leit);
   palco.append(disp.cheiaB); colCena.append(barra, palco, linhaT); cab.append(topoEnt, disp.recolher); pEnt.append(vp.el, solto, frase, graficos, mais); pMexer.append(convite); miolo.append(pFicha, pEnt, pMexer, pDesm); painel.append(cab, miolo, vp.nav); tela_.append(modos, colCena, painel);
-  visual.append(tela_, numeros, perguntas, sobre, cotas, refs, liga);
+  visual.append(tela_, numeros, perguntas, sobre, cotas, refs, ligacoes);
   if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__eletrica = { camera, ctl, estado, livre, reserva: disp.reserva, palco, viva, ida, agora: () => agora_, teta: () => teta, vista: () => vistaAgora };
   if (estado.modo === 'entender') vp.ir(estado.passo); else { estado.vista = 'a:baixo'; porModo(estado.modo); }
   requestAnimationFrame(quadro);

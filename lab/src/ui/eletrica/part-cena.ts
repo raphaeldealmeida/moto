@@ -17,7 +17,7 @@ export type AgoraPart = Instante & { t: number };
 /** `p`: passo (0 a 5) ou −1, fora do passeio; `corte`: embreagem em corte; `u`: quanto está desmontado. */
 export interface ModoPart { p: number; corte: boolean; u: number }
 export interface OpcoesPart {
-  /** giro do motor da moto, barra "giro" dos medidores e agulhas. */ cores?: { giro: string; barra: string; agulhas: string };
+  /** giro do motor da moto, barra "giro" dos medidores e agulhas. */ cores?: { giro: string; barra: string; agulhas: string; gaiola?: string };
   sem?: Set<string>; pose?: typeof pose; fino?: Record<string, number>; mostra?: (nome: string, padrao: boolean) => boolean; veu?: (nome: string) => number; desvio?: (nome: string) => THREE.Vector3 | undefined; tingir?: (v: VivaPart) => void;
 }
 export interface QuadroPart { s: AgoraPart; mo: ModoPart; falha: Falha; ida: ReturnType<typeof deslize>; dt: number; quente: boolean; /** esta cena leva o rotor. */ leva: boolean }
@@ -28,7 +28,7 @@ export function cenaPartida(est: Estudio, rotulos: HTMLElement, opc: OpcoesPart 
   const carregar = (pronta?: () => void) => { if (pediu) return; pediu = true; for (const a of ['motor', 'trem', 'rotor'] as ArquivoPartida[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/partida-${a}.glb`, (g) => {
     g.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || !PARTES[o.name] || opc.sem?.has(o.name)) return;
-      const q = PARTES[o.name], [, acab, cor0] = ACABAMENTO.find(([re]) => re.test(o.name)) ?? [/./, 'aco' as Acabamento, q.cor], cp = o.name === 'agulhas' ? cor.agulhas : cor0, fino = opc.fino?.[o.name];
+      const q = PARTES[o.name], [, acab, cor0] = ACABAMENTO.find(([re]) => re.test(o.name)) ?? [/./, 'aco' as Acabamento, q.cor], cp = o.name === 'agulhas' ? cor.agulhas : (o.name === 'gaiola' && cor.gaiola) || cor0, fino = opc.fino?.[o.name];
       if (fino) (o.geometry as THREE.BufferGeometry).scale(fino, fino, 1);
       for (let i = 0; i < (q.n ?? 1); i++) {
         const me = material(cp, acab, q.risco ?? 1), m = new THREE.Mesh(o.geometry as THREE.BufferGeometry, me.mat);
