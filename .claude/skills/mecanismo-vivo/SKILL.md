@@ -51,6 +51,12 @@ vista explodida reversível, setas, nomes nas peças e passeio de 6 passos, em t
 9. **Publicar:** laudo em `docs/lotes/conferencia-<código>.md` (notas, o que mudou sem novo julgamento, o que é suposto, críticas que ficaram,
    custo), ligações em `comum/assuntos.js`, e o "Fechamento de uma pendência" do `AGENTS.md`.
 
+## Animação da força: o que o dono escolheu (P55, partida)
+
+Referência: `lab/src/ui/f5partida.ts` sobre `estudio.ts` (palco, linha do tempo, passeio em perguntas). Manter: a peça tingida quando a força
+chega, o brilho na frente da onda e nos pontos de contato, barras com o nome escrito ("giro", "força"). **Não usar** listras correndo sobre o
+metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos poucos no lugar dos brilhos também não agradaram.
+
 ## Vários sistemas em paralelo
 
 Faça **um sozinho primeiro**. Depois, no máximo dois ao mesmo tempo, um agente de modelagem em cada, seguindo `agente.md`.

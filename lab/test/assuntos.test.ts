@@ -27,9 +27,6 @@ describe('assuntos ligados', () => {
       else if (r === 'F5-TREM/valvulas') expect(TITULOS[r], r).toBe('Válvulas por dentro, em 3D');
       else if (r === 'F5-INJ/dentro') expect(TITULOS[r], r).toBe('Injetor por dentro, em 3D');
       else if (r === 'F5-ELET/partida') expect(TITULOS[r], r).toBe('Partida por dentro, em 3D');
-      else if (r === 'F5-ELET/partida-nova') expect(TITULOS[r], r).toBe('Partida por dentro, versão nova');
-      else if (r === 'F5-ELET/partida-comparar') expect(TITULOS[r], r).toBe('Partida: Nova 1 e Nova 2 lado a lado');
-      else if (r === 'F5-ELET/partida-nova2') expect(TITULOS[r], r).toBe('Partida por dentro, nova 2');
       else if (r === 'F5-ELET/dentro') expect(TITULOS[r], r).toBe('Alternador por dentro, em 3D');
       else if (id !== 'CAT') { const [b, trecho] = [r.replace(/^(MAN\/[^/]+)\/.*/, '$1'), r.split('/')[2]]; expect(TITULOS[b], r).toBe(`${titulos.get(b)}${dono === 'pecas' ? ' em 3D' : ''}`); if (trecho) expect(TRECHOS[trecho], r).toBeTruthy(); }
     }

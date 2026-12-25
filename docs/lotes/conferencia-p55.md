@@ -49,3 +49,9 @@ e o brilho nos pontos de contato, deixa a peça mais opaca quando a força chega
 `#F5-ELET/partida-comparar` mostra as duas no mesmo passo, instante e câmera, para o dono escolher. **Nova 2 não foi julgada às cegas.**
 Fica fraco: nomes sobre o desenho nas colunas estreitas; no celular vê-se uma por vez; o passo 6 pode não coincidir em tela fixa; o texto
 "escorrega" entrega parte da pergunta 5. Na Nova 2 as setas do motor de partida giram a 1/4 da velocidade.
+
+## Decisão do dono (25/12/2026)
+
+Ficou a **Nova 1**, sem as listras e os rastros e com "giro" e "força" escritos nas barras; os brilhos ficam. É a única versão, em
+`#F5-ELET/partida`: a anterior, a Nova 2 e a comparação saíram do site (o código está no histórico, commit 110ff70). A versão final **não foi
+julgada às cegas** depois desse ajuste.

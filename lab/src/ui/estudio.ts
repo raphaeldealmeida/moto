@@ -15,18 +15,17 @@ const ACABAMENTOS: Record<Acabamento, { metalness: number; roughness: number; gr
   plastico: { metalness: 0.02, roughness: 0.42, grao: 0 },
   escuro: { metalness: 0.4, roughness: 0.42, grao: 0.04 },   // pintura/oxidado
 };
-export interface Onda { entra: THREE.Vector3; frente: number; fluxo: number; forca: number; cor: THREE.Color }
+export interface Onda { entra: THREE.Vector3; frente: number; forca: number; cor: THREE.Color }
 export interface MaterialDeEstudio { mat: THREE.MeshStandardMaterial; onda: Onda }
 
 /** Material de estúdio: o do corte (seção hachurada) mais o grão do acabamento e a onda da força. */
 export function material(cor: THREE.ColorRepresentation, acabamento: Acabamento, hachura = 1): MaterialDeEstudio {
   const a = ACABAMENTOS[acabamento];
   const mat = materialDeCorte(cor, { metalness: a.metalness, roughness: a.roughness }, hachura);
-  const onda: Onda = { entra: new THREE.Vector3(), frente: 0, fluxo: 0, forca: 0, cor: new THREE.Color(0xff7a00) };
-  const u = { uEntra: { value: onda.entra }, uFrente: { value: 0 }, uFluxo: { value: 0 }, uForca: { value: 0 }, uOnda: { value: onda.cor }, uGrao: { value: a.grao } };
+  const onda: Onda = { entra: new THREE.Vector3(), frente: 0, forca: 0, cor: new THREE.Color(0xff7a00) };
+  const u = { uEntra: { value: onda.entra }, uFrente: { value: 0 }, uForca: { value: 0 }, uOnda: { value: onda.cor }, uGrao: { value: a.grao } };
   Object.defineProperties(onda, {
     frente: { get: () => u.uFrente.value, set: (v: number) => { u.uFrente.value = v; } },
-    fluxo: { get: () => u.uFluxo.value, set: (v: number) => { u.uFluxo.value = v; } },
     forca: { get: () => u.uForca.value, set: (v: number) => { u.uForca.value = v; } },
   });
   const antes = mat.onBeforeCompile.bind(mat);
@@ -35,12 +34,12 @@ export function material(cor: THREE.ColorRepresentation, acabamento: Acabamento,
     // Escrever a profundidade desliga o descarte antecipado de pixels: só vale a pena com o corte ligado.
     sh.fragmentShader = sh.fragmentShader.replace(/gl_FragDepth = [^\n]*;\n/, (l) => `#ifdef CORTE\n${l}#endif\n`);
     sh.vertexShader = `varying vec3 vMundo; varying vec3 vPeca;\n${sh.vertexShader}`.replace('#include <project_vertex>', '#include <project_vertex>\nvMundo = (modelMatrix * vec4(transformed, 1.0)).xyz; vPeca = transformed;');
-    sh.fragmentShader = `varying vec3 vMundo; varying vec3 vPeca; uniform vec3 uEntra; uniform vec3 uOnda; uniform float uFrente; uniform float uFluxo; uniform float uForca; uniform float uGrao;\n${sh.fragmentShader}`
+    sh.fragmentShader = `varying vec3 vMundo; varying vec3 vPeca; uniform vec3 uEntra; uniform vec3 uOnda; uniform float uFrente; uniform float uForca; uniform float uGrao;\n${sh.fragmentShader}`
       .replace('#include <color_fragment>', '#include <color_fragment>\nif (uGrao > 0.0) diffuseColor.rgb *= 1.0 + uGrao * (fract(sin(dot(floor(vPeca * 1400.0), vec3(12.9, 78.2, 37.7))) * 43758.5) - 0.5);')
       .replace('#include <opaque_fragment>', 'if (uForca > 0.0) { float d = distance(vMundo.xy, uEntra.xy); float aceso = step(d, uFrente);\n'
-        + ' float anel = smoothstep(0.55, 1.0, sin((d / 0.014 - uFluxo) * 6.2832)); float crista = exp(-pow((d - uFrente) / 0.0035, 2.0));\n'
-        + ' outgoingLight = mix(outgoingLight, uOnda * (0.45 + 0.75 * clamp(dot(outgoingLight, vec3(0.33)), 0.0, 1.0)), aceso * uForca * (0.34 + 0.34 * anel));\n'
-        + ' outgoingLight += uOnda * aceso * uForca * anel * 0.35 + vec3(1.0, 0.75, 0.35) * crista * uForca; }\n#include <opaque_fragment>');
+        + ' float crista = exp(-pow((d - uFrente) / 0.0035, 2.0));\n'
+        + ' outgoingLight = mix(outgoingLight, uOnda * (0.45 + 0.75 * clamp(dot(outgoingLight, vec3(0.33)), 0.0, 1.0)), aceso * uForca * 0.42);\n'
+        + ' outgoingLight += vec3(1.0, 0.75, 0.35) * crista * uForca; }\n#include <opaque_fragment>');
   };
   return { mat, onda };
 }
@@ -137,30 +136,6 @@ export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30 } = {}): E
   };
 }
 
-/** Rastro de giro: um anel com a cabeça no ângulo `cabeca` e a cauda tanto mais longa quanto mais rápido (rad). */
-export function rastro(raio: number, largura: number, cor: THREE.ColorRepresentation) {
-  const u = { uCor: { value: new THREE.Color(cor) }, uCabeca: { value: 0 }, uCauda: { value: 0 }, uSentido: { value: 1 } };
-  const mat = new THREE.ShaderMaterial({
-    uniforms: u, transparent: true, depthTest: false, depthWrite: false,
-    vertexShader: 'varying vec2 vP; void main() { vP = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: `uniform vec3 uCor; uniform float uCabeca; uniform float uCauda; uniform float uSentido; varying vec2 vP;
-      void main() { float a = mod((uCabeca - atan(vP.y, vP.x)) * uSentido, 6.28318); if (a > uCauda) discard;
-        float k = 1.0 - a / uCauda; float ponta = step(a, 0.09); gl_FragColor = vec4(mix(uCor, vec3(1.0), ponta * 0.55), max(ponta, k * k * 0.92));
-        #include <colorspace_fragment>
-      }`,
-  });
-  const m = new THREE.Mesh(new THREE.RingGeometry(raio - largura / 2, raio + largura / 2, 96), mat);
-  m.renderOrder = 8;
-  return {
-    m, cor: u.uCor.value,
-    /** `angulo` em graus; `vel` em graus/s (o sinal é o sentido); `persiste` = segundos de cauda. */
-    por: (angulo: number, vel: number, persiste = 0.35) => {
-      m.visible = Math.abs(vel) > 0.5;
-      u.uCabeca.value = (angulo * Math.PI) / 180; u.uSentido.value = vel < 0 ? -1 : 1;
-      u.uCauda.value = Math.min(5.2, Math.max(0.16, (Math.abs(vel) * persiste * Math.PI) / 180));
-    },
-  };
-}
 /** Clarão redondo (contato entre dentes, aperto de uma trava, atrito). */
 export function clarao(cor: string, raio: number) {
   const c = document.createElement('canvas'); c.width = c.height = 64;

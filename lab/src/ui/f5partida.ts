@@ -1,180 +1,298 @@
-// P54: a partida elétrica como mecanismo vivo. Um controle percorre os momentos da partida; o motor de partida gira a
-// redução, a embreagem de partida prende e depois solta. Passeio em 6 passos, explodida e corte.
+// A partida por dentro (P55): uma linha do tempo só (partida-viva2.ts) no palco de estúdio (estudio.ts).
+// A força passa pelas próprias peças, a câmera voa até o ponto e cada passo é uma pergunta.
 import * as THREE from 'three';
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { angulos, COTAS, DENTES, EIXOS, momento, PARTES, pose, PRESA, REDUCAO, RPM_PARTIDA, RPM_PEGOU, SOLTA, type Giros, type P3 } from '../pecas/partida-viva';
+import { COTAS, DENTES, EIXOS, PARTES, pose, REDUCAO, type P3 } from '../pecas/partida-viva';
+import { DURA, EVENTOS, instante, LENTA, saida, suave, type Falha, type Instante } from '../pecas/partida-viva2';
 import { h, num } from './comum';
-import { chamadas, cortar, materialDeCorte, passeio, seta, type Chamada } from './mecanismo';
+import { clarao, comCorte, estudio, material, type Acabamento, type MaterialDeEstudio } from './estudio';
+import { chamadas, cortar, passeio, type Chamada } from './mecanismo';
 
-const LENTA = 80, TRANCO = 220;                                   // câmera lenta: quantas vezes mais devagar
-const LARANJA = 0xe8730c, AZUL = 0x2f74d0, PARADO = 0x767b84;
-const PERGUNTAS = [
-  'O motor de partida é pequeno. Como ele consegue girar o motor da moto?',
-  'O motor da moto pega e passa a girar muito mais depressa. Por que o motor de partida não é arrastado junto?',
+const LARANJA = '#ff7a00', AZUL = '#2f7de0', VERMELHO = '#e0261e', CINZA = '#8a909a';
+const E = EVENTOS;
+
+// ---------- Vistas: para onde olha, de onde, e a largura e a altura (mm) que precisam caber ----------
+type Vista = [P3, P3, number, number, [number, number]?];
+/** Em tela larga, o trem deitado: o motor de partida à esquerda e o virabrequim à direita. */
+const DEITADO: [number, number] = [0.91, -0.41];
+const L = EIXOS.lim;
+const VISTAS = {
+  geral: [[10, 42, -38], [0.46, 0.2, 1], 215, 245], caminho: [[20, 44, -40], [0.24, 0.5, 1], 232, 150, DEITADO],
+  trem: [[21, 40, -42], [0.1, 0.22, 1], 222, 172, DEITADO], corte: [[0, 0, -34], [0, 0, 1], 132, 132], travas: [[0, 27, -31], [0, 0, 1], 46, 36],
+  limLargo: [[L[0] - 16, L[1] - 14, -40], [0.24, 0.14, 1], 135, 135], limitador: [[L[0], L[1] + 4, -42], [0.3, 0.18, 1], 84, 92],
+  aberta: [[18, 40, 50], [1, 0.3, 0.45], 560, 275],
+} satisfies Record<string, Vista>;
+type NomeVista = keyof typeof VISTAS;
+
+// ---------- Os seis passos ----------
+interface Passo {
+  pergunta: string; opcoes: string[]; certa: number; resposta: string;
+  /** trecho da linha do tempo, e quanto ele dura na tela (s). */ de: number; ate: number; volta: number;
+  /** câmera: [fração do trecho, vista]. */ cam: [number, NomeVista][];
+  falha?: { qual: Falha; botao: string; aviso: string };
+}
+const VOLTA = 5.6;
+export const PASSOS: Passo[] = [
+  { pergunta: 'Você aperta o botão. Por onde a força chega ao motor da moto?', opcoes: ['Por uma corrente', 'De engrenagem em engrenagem', 'Direto no eixo'], certa: 1,
+    resposta: 'Pinhão, limitador, intermediária, engrenagem grande, travas, rotor e virabrequim.', de: 0.8, ate: 6.3, volta: VOLTA, cam: [[0, 'caminho']] },
+  { pergunta: 'Três engrenagens no caminho. Para quê?', opcoes: ['Girar mais depressa', 'Trocar giro por força', 'Só alcançar o eixo'], certa: 1,
+    resposta: `Cada par perde giro e ganha força: ${num(REDUCAO, 0)} voltas do motorzinho viram 1, com muito mais força.`, de: 2, ate: 7.6, volta: VOLTA, cam: [[0, 'trem']] },
+  { pergunta: 'A engrenagem grande gira solta no eixo. Como ela agarra o rotor?', opcoes: ['Um pino entra num furo', 'Peças inclinadas se põem em pé', 'Um ímã puxa'], certa: 1,
+    resposta: 'As travas ficam mais em pé e apertam as duas pistas: a engrenagem leva o rotor.', de: 0.6, ate: 3.4, volta: VOLTA, cam: [[0, 'corte'], [0.12, 'travas'], [0.62, 'travas'], [0.85, 'corte']] },
+  { pergunta: 'O motor da moto pega e dispara. O motorzinho é arrastado?', opcoes: ['Sim, dispara junto', 'Não, algo solta', 'Ele desliga antes'], certa: 1,
+    resposta: 'O rotor passa à frente, as travas deitam e sobra folga: a engrenagem não é arrastada.', de: 10.2, ate: 15.6, volta: VOLTA, cam: [[0, 'corte'], [0.14, 'travas'], [0.5, 'travas'], [0.66, 'corte']],
+    falha: { qual: 'naoSolta', botao: 'E se a embreagem não soltar?', aviso: 'Ilustração: o motor da moto arrastaria o motorzinho a dezenas de milhares de voltas, e ele se estragaria.' } },
+  { pergunta: 'O motor dá um tranco para trás. O que salva os dentes?', opcoes: ['Os dentes aguentam', 'Uma engrenagem que escorrega', 'Uma mola no rotor'], certa: 1,
+    resposta: 'A roda do limitador escorrega sobre o centro: veja os riscos cor-de-rosa se separarem.', de: 7.6, ate: 9.6, volta: VOLTA, cam: [[0, 'limLargo'], [0.3, 'limitador']],
+    falha: { qual: 'naoEscorrega', botao: 'E se ela não escorregar?', aviso: 'Ilustração: o tranco iria inteiro para os dentes, que podem quebrar.' } },
+  { pergunta: 'Do que isso é feito?', opcoes: ['De poucas peças grandes', 'De muitas peças em fila', 'De um bloco só'], certa: 1,
+    resposta: 'Elas saem em ordem de montagem, de fora para dentro. O motor de partida vem fechado.', de: 0, ate: 0, volta: 9, cam: [[0, 'geral'], [0.4, 'aberta'], [0.86, 'aberta'], [1, 'geral']] },
 ];
-type Vista = 'geral' | 'aberta' | 'reducao' | 'corte' | 'limitador';
+/** No passo 6, quanto está desmontado em cada fração da volta. */
+const desmonte = (f: number) => (f < 0.82 ? suave((f - 0.04) / 0.5) : 1 - suave((f - 0.84) / 0.15));
+
+// ---------- Peças: acabamento e cor de repouso ----------
+const ACABAMENTO: [RegExp, Acabamento, string][] = [
+  [/^motor_corpo/, 'escuro', '#2e333c'], [/^motor_anel/, 'plastico', '#17181b'], [/^motor_borne/, 'cobre', '#c47a45'], [/^motor_tampa/, 'fundido', '#c5c8cd'],
+  [/^pinhao_motor|^lim_roda|^intermediaria/, 'aco', '#c3cad4'], [/^engrenagem/, 'aco', '#aeb6c2'], [/^lim_cubo/, 'aco', '#7f8896'], [/^lim_tampa/, 'aco', '#626b7a'], [/^lim_mola/, 'cobre', '#b8622f'],
+  [/^marca/, 'plastico', '#e8186a'], [/^agulhas/, 'aco', '#8a62b8'], [/^trava/, 'aco', '#e9edf2'], [/^gaiola/, 'plastico', '#2f8a5c'], [/^corpo_embreagem/, 'escuro', '#6d7f9f'],
+  [/^rotor$/, 'escuro', '#59616f'], [/^imas/, 'escuro', '#3a3f49'], [/^arruela_dentada/, 'latao', '#cfa843'], [/^parafuso|^arruela|^eixo/, 'aco', '#8d95a3'], [/^virabrequim/, 'aco', '#98a1af'], [/^carcaca/, 'fundido', '#a8b0bd'],
+];
+const DO_ROTOR = /^(rotor|imas|corpo_embreagem|gaiola|virabrequim|arruela_rotor|parafuso_rotor|arruela_dentada|parafuso_embreagem)$/;
+const NO_CORTE = /^(virabrequim|engrenagem_embreagem|agulhas|trava|gaiola|corpo_embreagem|parafuso_embreagem)$/;
+const NO_TREM = /^(motor_.*|pinhao_motor|lim_.*|marca_.*|intermediaria|engrenagem_embreagem|virabrequim|carcaca|eixo_.*)$/;
+
+/** Caminho da força, na ordem: peças, instante em que a onda chega e o ponto (mm) por onde ela entra. */
+const meio = (a: [number, number], b: [number, number], ra: number, rb: number): P3 => [a[0] + ((b[0] - a[0]) * ra) / (ra + rb), a[1] + ((b[1] - a[1]) * ra) / (ra + rb), -40];
+const C_ML = meio(EIXOS.motor, EIXOS.lim, 5, 22.5), C_LI = meio(EIXOS.lim, EIXOS.inter, 16.25, 25), C_IE = meio(EIXOS.inter, EIXOS.crank, 14, 60);
+interface Elo { re: RegExp; chega: number; dura: number; entra: P3; volta: P3; alcance: number }
+const ELOS: Elo[] = [
+  { re: /^pinhao_motor$/, chega: 1.3, dura: 0.35, entra: [EIXOS.motor[0], EIXOS.motor[1], -30], volta: C_ML, alcance: 14 },
+  { re: /^lim_roda$/, chega: 1.65, dura: 0.55, entra: C_ML, volta: [EIXOS.lim[0], EIXOS.lim[1], -40], alcance: 48 },
+  { re: /^lim_(cubo|tampa|mola)$/, chega: 2.2, dura: 0.45, entra: [EIXOS.lim[0], EIXOS.lim[1] + 16, -40], volta: C_LI, alcance: 34 },
+  { re: /^intermediaria$/, chega: 2.65, dura: 0.55, entra: C_LI, volta: C_IE, alcance: 48 },
+  { re: /^engrenagem_embreagem$/, chega: 3.2, dura: 0.8, entra: C_IE, volta: [0, 0, -30], alcance: 128 },
+  { re: /^trava$/, chega: 4.0, dura: 0.45, entra: [0, 0, -30], volta: [0, 0, -30], alcance: 34 },
+  { re: /^(corpo_embreagem|parafuso_embreagem)$/, chega: 4.4, dura: 0.45, entra: [0, 0, -30], volta: [0, 0, -30], alcance: 52 },
+  { re: /^(rotor|imas)$/, chega: 4.8, dura: 0.45, entra: [0, 0, 0], volta: [0, 0, 0], alcance: 62 },
+  { re: /^(virabrequim|parafuso_rotor|arruela_rotor)$/, chega: 5.2, dura: 0.4, entra: [0, 0, -40], volta: [0, 0, -40], alcance: 30 },
+];
+
+type Agora = Instante & { t: number };
 
 export function montarF5Partida(el: HTMLElement) {
-  const nav = h('p', { class: 'nota' }); nav.innerHTML = '<a href="#F5-ELET">← Elétrica no lugar</a>'; el.append(nav);
-  el.append(h('h2', {}, 'A partida por dentro'));
-  const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 passos'; topo.append(convite); const outra = document.createElement('a'); outra.href = '#F5-ELET/partida-nova'; outra.textContent = ' Comparar com a versão nova (piloto)'; topo.append(outra); el.append(topo);
-  const av = h('div', { class: 'aviso' });
-  av.innerHTML = `<strong>Tente responder antes de mexer</strong>:<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
-    + '<p class="nota">Peças modeladas a partir de fotos e desenhos do manual e do catálogo. <strong>Nada foi medido na moto</strong>: tamanhos, número de dentes e o interior do limitador são <strong>supostos</strong>. O motor de partida aparece só por fora (o manual diz que ele não se desmonta). Arraste para girar, role para aproximar.</p>';
-  el.append(av);
-  const grade = h('div', { class: 'grade f5' }), visual = h('div', { class: 'visual' }), lado = h('div', { class: 'lado' }), palco = h('div', { class: 'palco3d' });
-  const rotulos = h('div', { class: 'rotulos3d guia' }), giros = h('div', { class: 'giros' }), comando = h('div', { class: 'comando3d' });
-  palco.append(rotulos, giros); if (matchMedia('(max-width: 640px)').matches) palco.style.height = '660px'; visual.append(palco, comando); grade.append(visual, lado); el.append(grade);
+  const nav = h('p', { class: 'nota' }); nav.innerHTML = '<a href="#F5-ELET">← Elétrica no lugar</a>';
+  el.append(nav, h('h2', {}, 'A partida por dentro'));
+  const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 perguntas'; topo.append(convite); el.append(topo);
+  const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), giros = h('div', { class: 'giros' }), comando = h('div', { class: 'comando3d' });
+  palco.append(rotulos, giros); if (matchMedia('(max-width: 640px)').matches) palco.style.height = '560px';
+  el.append(visual);
 
-  // ---------- Cena (mm do GLB ÷ 1000; X para trás, Y para cima, Z para fora, à esquerda da moto) ----------
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.localClippingEnabled = true;
-  palco.prepend(renderer.domElement);
-  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(30, 1, 0.02, 20), ctl = new OrbitControls(camera, renderer.domElement); ctl.enableDamping = true;
-  cena.add(new THREE.HemisphereLight(0xffffff, 0x5a6474, 2.1));
-  const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(0.5, 1.2, 1.6); cena.add(sol);
-  const luz2 = new THREE.DirectionalLight(0xffffff, 1.2); luz2.position.set(-1, 0.3, -0.8); cena.add(luz2);
+  // ---------- Cena ----------
+  const est = estudio(palco), { cena, camera, ctl } = est;
   const V = (q: P3) => new THREE.Vector3(q[0] / 1000, q[1] / 1000, q[2] / 1000);
-
-  interface Viva { nome: string; i: number; m: THREE.Mesh; mat: THREE.MeshStandardMaterial }
+  interface Viva extends MaterialDeEstudio { nome: string; i: number; m: THREE.Mesh; base: THREE.Color; elo?: Elo }
   const vivas: Viva[] = [];
   for (const a of ['motor', 'trem', 'rotor']) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/partida-${a}.glb`, (g) => {
     g.scene.traverse((o) => {
       if (!(o instanceof THREE.Mesh) || !PARTES[o.name]) return;
-      const q = PARTES[o.name];
+      const q = PARTES[o.name], [, acab, cor] = ACABAMENTO.find(([re]) => re.test(o.name)) ?? [/./, 'aco' as Acabamento, q.cor];
       for (let i = 0; i < (q.n ?? 1); i++) {
-        const mat = materialDeCorte(q.cor, { metalness: 0.25, roughness: 0.5 }, q.risco ?? 1), m = new THREE.Mesh(o.geometry as THREE.BufferGeometry, mat);
-        m.matrixAutoUpdate = false; m.frustumCulled = false; cena.add(m); vivas.push({ nome: o.name, i, m, mat });
+        const me = material(cor, acab, q.risco ?? 1), m = new THREE.Mesh(o.geometry as THREE.BufferGeometry, me.mat);
+        m.matrixAutoUpdate = false; m.frustumCulled = false; m.castShadow = true; cena.add(m);
+        vivas.push({ ...me, nome: o.name, i, m, base: new THREE.Color(cor), elo: ELOS.find((e) => e.re.test(o.name)) });
       }
     });
-    sujo = true;
   });
 
-  // ---------- Setas: curvas (giro) e retas (caminho da força), sempre por cima ----------
-  const arco = (raio: number, grosso: number) => {
-    const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: LARANJA, depthTest: false, transparent: true }), A = (Math.PI * 4) / 3;
-    const t = new THREE.Mesh(new THREE.TorusGeometry(raio / 1000, grosso / 1000, 10, 60, A), mat), c = new THREE.Mesh(new THREE.ConeGeometry((grosso * 2.8) / 1000, (grosso * 7) / 1000, 18), mat);
-    c.position.set((raio * Math.cos(A)) / 1000, (raio * Math.sin(A)) / 1000, 0); c.rotation.z = A; t.renderOrder = c.renderOrder = 9; g.add(t, c); cena.add(g);
-    return { g, mat, c, A, raio: raio / 1000 };
-  };
-  type Eixo = 'motor' | 'lim' | 'roda' | 'inter' | 'eng' | 'rotor';
-  const giro: Record<Eixo, ReturnType<typeof arco>> = { motor: arco(10, 0.9), lim: arco(27, 0.9), roda: arco(26, 0.55), inter: arco(23, 0.9), eng: arco(57, 1.3), rotor: arco(45, 1.7) };
-  const caminho = new THREE.Group(); cena.add(caminho);
-  {
-    const Z = 24, pt = (e: [number, number], z = Z) => V([e[0], e[1], z]);
-    const pts = [pt(EIXOS.motor), pt(EIXOS.lim), pt(EIXOS.inter), pt([20, 43]), pt([0, 0])];
-    for (let i = 0; i < pts.length - 1; i++) { const d = pts[i + 1].clone().sub(pts[i]), a = pts[i].clone().addScaledVector(d, 0.08), b = pts[i].clone().addScaledVector(d, 0.9); caminho.add(seta(a, b, 0.0018, LARANJA)); }
-  }
-  // Pontos vermelhos onde as travas apertam as duas pistas.
-  const apertos = Array.from({ length: 28 }, () => { const m = new THREE.Mesh(new THREE.SphereGeometry(0.00085, 10, 8), new THREE.MeshBasicMaterial({ color: 0xd01818 })); cena.add(m); return m; });
+  // ---------- Sobre as peças: clarões nos contatos, nas travas e no que escorrega ----------
+  const contatos = [C_ML, C_LI, C_IE].map((p) => { const s = clarao(LARANJA, 0.006); s.position.copy(V([p[0], p[1], -34])); cena.add(s); return s; });
+  const apertos = Array.from({ length: 28 }, () => { const s = clarao(VERMELHO, 0.0024); cena.add(s); return s; });
+  const atrito = Array.from({ length: 10 }, () => { const s = clarao(VERMELHO, 0.004); cena.add(s); return s; });
 
-  // ---------- Estado e controles ----------
-  const estado = { m: 1, ex: 0, exAlvo: 0, corte: false, vista: 'geral' as Vista, quarto: true, nomes: true, girar: true, tranco: 0, repete: false, caminho: true };
-  const g: Giros = { eng: 0, rotor: 0, escorrega: 0, inclina: PRESA };
-  let sujo = true;
-  const form = h('form', { class: 'controles' }); form.addEventListener('submit', (e) => e.preventDefault());
-  const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void, onde: HTMLElement) => {
-    const lab = h('label'), out = h('output'), i = document.createElement('input'); lab.append(h('span', {}, rot), out, i);
-    Object.assign(i, { type: 'range', min: String(min), max: String(max), step: String(passo) }); i.value = String(v);
-    const mostra = () => { out.textContent = fmt(Number(i.value)); }; i.addEventListener('input', () => { mostra(); aoMudar(Number(i.value)); sujo = true; }); onde.append(lab); mostra();
-    return (x: number) => { i.value = String(x); mostra(); };
-  };
-  const marca = (rot: string, v: boolean, f: (x: boolean) => void, onde: HTMLElement) => { const lab = h('label', { class: 'marca' }), i = document.createElement('input'); i.type = 'checkbox'; i.checked = v; i.addEventListener('change', () => { f(i.checked); sujo = true; }); lab.append(i, h('span', {}, rot)); onde.append(lab); return (x: boolean) => { i.checked = x; }; };
-  const poeM = slider('Momento', 0, 3, 0.01, 1, (x) => momento(x).nome, (x) => { estado.m = x; estado.repete = false; }, comando);
-  const poeGirar = marca('Animação ligada', true, (x) => { estado.girar = x; }, comando);
-  const frase = h('p', { class: 'frase' }); comando.append(frase);
-  const tranco = document.createElement('button'); tranco.type = 'button'; tranco.textContent = 'Dar um tranco (o motor da moto volta para trás)'; tranco.style.cssText = 'justify-self:start;padding:8px 14px;border-radius:8px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer';
-  tranco.addEventListener('click', () => { estado.m = 1; poeM(1); estado.tranco = 1.6; }); comando.append(tranco);
-  const poeEx = slider('Vista explodida', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { estado.exAlvo = x; if (x) { estado.corte = false; poeCorte(false); } vai(x ? 'aberta' : 'geral'); }, form);
-  marca('Tirar um quarto do rotor (vista Tudo)', true, (x) => { estado.quarto = x; antes = ''; }, form);
-  const poeCorte = marca('Ver a embreagem de partida em corte', false, (x) => { estado.corte = x; if (x) { estado.exAlvo = 0; poeEx(0); } vai(x ? 'corte' : 'geral'); }, form);
-  marca('Nomes das peças', true, (x) => { estado.nomes = x; }, form);
-  const sel = document.createElement('select'); {
-    const lab = h('label', { class: 'escolha' }); sel.innerHTML = [['geral', 'Tudo'], ['reducao', 'As engrenagens da redução'], ['corte', 'A embreagem de partida, em corte'], ['limitador', 'O limitador de torque'], ['aberta', 'Tudo separado']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
-    sel.addEventListener('change', () => { const v = sel.value as Vista; estado.corte = v === 'corte'; poeCorte(estado.corte); estado.exAlvo = v === 'aberta' ? 1 : 0; poeEx(estado.exAlvo); vai(v); sujo = true; });
-    lab.append(h('span', {}, 'O que ver'), sel); form.append(lab);
-  }
-  lado.append(form);
-  const leit = h('dl', { class: 'leituras f5' }); lado.append(leit);
-  const cotas = h('details', { class: 'fatos' }); cotas.innerHTML = `<summary>Medidas e de onde vieram</summary><ul>${COTAS.map((c) => `<li>${c.o}: <b>${c.valor}</b> (${c.origem})</li>`).join('')}</ul>`; lado.append(cotas);
-  const liga = h('p', { class: 'nota' }); liga.innerHTML = 'Fichas: <a href="#CAT/eletrica.motor_partida">motor de partida</a>, <a href="#CAT/p23.6">engrenagem da embreagem</a>, <a href="#CAT/p23.9">corpo da embreagem</a>. Veja também <a href="#F5-ELET/dentro">o alternador por dentro</a>.'; lado.append(liga);
+  // ---------- Estado ----------
+  const estado = { t: E.botao, passo: 0, relogio: 0, tocando: true, livre: false, falha: 'nenhuma' as Falha, camSolta: false, quente: true, ex: 0, corte: false };
+  const soltarCam = () => { estado.camSolta = true; };
+  est.renderer.domElement.addEventListener('pointerdown', soltarCam); est.renderer.domElement.addEventListener('wheel', soltarCam, { passive: true });
 
-  // ---------- Vistas: [para onde olha, de onde] em mm, e a largura e a altura que precisam caber ----------
-  const VISTAS: Record<Vista, [P3, P3, number, number]> = {
-    geral: [[10, 42, -38], [0.5, 0.18, 1], 220, 252], reducao: [[18, 44, -42], [0.42, 0.22, 1], 190, 215], aberta: [[18, 40, 50], [1, 0.3, 0.45], 570, 270],
-    corte: [[0, 0, -34], [0, 0, 1], 135, 135], limitador: [[EIXOS.lim[0] - 4, EIXOS.lim[1], -42], [0.35, 0.2, 1], 80, 82],
-  };
-  let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null;
-  const faixa = () => (palco.clientWidth >= 600 ? 10 : 112), baixo = () => giros.offsetHeight + 12;            // faixa dos nomes em cima e dos cartões embaixo
-  const livre = () => Math.max(0.4, (palco.clientHeight - faixa() - baixo()) / Math.max(1, palco.clientHeight));
-  const subir = () => { const w = palco.clientWidth, hh = palco.clientHeight; camera.setViewOffset(w, hh, 0, (baixo() - faixa()) / 2, w, hh); };
-  const vai = (v: Vista, ja = false) => {
-    estado.vista = v; sel.value = v;
-    const asp = palco.clientWidth / Math.max(1, palco.clientHeight), [a, d, larg, alt] = VISTAS[v], tg = Math.tan((15 * Math.PI) / 180), dist = Math.max(larg / (2 * tg * asp), alt / (2 * tg * livre()));
-    const alvo = V(a); camAlvo = { alvo, pos: alvo.clone().add(new THREE.Vector3(...d).normalize().multiplyScalar(dist / 1000)) };
-    if (ja) { ctl.target.copy(camAlvo.alvo); camera.position.copy(camAlvo.pos); camAlvo = null; }
-  };
-  renderer.domElement.addEventListener('pointerdown', () => { camAlvo = null; }); renderer.domElement.addEventListener('wheel', () => { camAlvo = null; }, { passive: true });
+  // ---------- Controles: a linha do tempo é o primeiro ----------
+  const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = rot; b.style.cssText = 'padding:7px 12px;border-radius:8px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer'; b.addEventListener('click', f); return b; };
+  const rotTempo = h('label'), saidaTempo = h('output'), tempo = document.createElement('input');
+  Object.assign(tempo, { type: 'range', min: '0', max: String(DURA), step: '0.01' }); rotTempo.append(h('span', {}, 'Linha do tempo: arraste'), saidaTempo, tempo);
+  tempo.addEventListener('input', () => { estado.t = Number(tempo.value); estado.tocando = false; tocar.textContent = 'Tocar'; });
+  const marcos = h('div'); marcos.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px';
+  for (const [rot, t] of [['dedo no botão', E.botao], ['prende', E.prende + 0.6], ['tranco', E.tranco + 0.4], ['o motor pega', E.pegou + 0.3], ['solta', E.solta + 0.6], ['botão solto', E.largou + 1]] as const)
+    marcos.append(botao(rot, () => { estado.t = t; estado.tocando = false; tocar.textContent = 'Tocar'; }));
+  const tocar = botao('Pausar', () => { estado.tocando = !estado.tocando; tocar.textContent = estado.tocando ? 'Pausar' : 'Tocar'; });
+  const eSe = botao('', () => { const f = PASSOS[estado.passo].falha!; estado.falha = estado.falha === f.qual ? 'nenhuma' : f.qual; rotuloSe(); reiniciar(); });
+  const rotuloSe = () => { const f = PASSOS[estado.passo].falha; eSe.hidden = !f || estado.livre; if (f) eSe.textContent = estado.falha === f.qual ? 'Voltar ao normal' : f.botao; };
+  const linha = h('div'); linha.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between'; linha.append(tocar, eSe);
+  const extra = h('div'); extra.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center';
+  const marca = (rot: string, f: (v: boolean) => void) => { const lab = h('label', { class: 'marca' }), i = document.createElement('input'); i.type = 'checkbox'; i.addEventListener('change', () => { estado.camSolta = false; f(i.checked); }); lab.append(i, h('span', {}, rot)); extra.append(lab); return i; };
+  const chEx = marca('Tudo separado', (v) => { estado.ex = v ? 1 : 0; if (v) { estado.corte = false; chCorte.checked = false; } });
+  const chCorte = marca('Embreagem em corte', (v) => { estado.corte = v; if (v) { estado.ex = 0; chEx.checked = false; } });
+  const frase = h('p', { class: 'frase' });
+  comando.append(rotTempo, linha, marcos, extra, frase);
+  const reiniciar = () => { estado.relogio = 0; estado.tocando = true; estado.camSolta = false; tocar.textContent = 'Pausar'; };
 
-  // ---------- Aparência: a cor diz quem leva força, quem é empurrado, quem gira à toa e quem está parado ----------
-  const QUARTO = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)], FATIA = [new THREE.Plane(new THREE.Vector3(0, 0, -1), -0.0317)];
-  const DO_MOTOR = new Set(['rotor', 'imas', 'arruela_rotor', 'parafuso_rotor', 'virabrequim', 'corpo_embreagem', 'gaiola', 'arruela_dentada', 'parafuso_embreagem']);
-  const DA_REDUCAO = new Set(['pinhao_motor', 'lim_roda', 'lim_mola', 'lim_cubo', 'lim_tampa', 'intermediaria', 'engrenagem_embreagem']);
-  const NO_CORTE = new Set(['virabrequim', 'engrenagem_embreagem', 'agulhas', 'trava', 'gaiola', 'corpo_embreagem', 'parafuso_embreagem']);
-  const NA_REDUCAO = (n: string) => !DO_MOTOR.has(n) && n !== 'trava' && n !== 'agulhas' || n === 'virabrequim';
-  const NO_LIMITADOR = new Set(['pinhao_motor', 'lim_roda', 'lim_mola', 'lim_cubo', 'lim_tampa', 'marca_cubo', 'marca_roda', 'intermediaria', 'eixo_limitador']);
-  const cor = new THREE.Color();
-  // Um tom por peça em cada estado: quem leva força continua distinguível da vizinha.
-  const FORCA: Record<string, string> = { pinhao_motor: '#ff8a1f', lim_roda: '#f8bd7d', lim_cubo: '#b85a00', lim_tampa: '#8a4200', intermediaria: '#e8730c', engrenagem_embreagem: '#f5c999',
-    corpo_embreagem: '#b9560f', rotor: '#c3a48c', imas: '#80614c', arruela_rotor: '#e8a866', parafuso_rotor: '#8f4a14', virabrequim: '#ffab45', arruela_dentada: '#e0a040', parafuso_embreagem: '#6e3407' };
-  const MOTO: Record<string, string> = { rotor: '#93aedb', imas: '#2b4c85', arruela_rotor: '#c3d5f0', parafuso_rotor: '#1b3f7a', virabrequim: '#3f86e0', corpo_embreagem: '#2f6cc4', arruela_dentada: '#9cc0f0', parafuso_embreagem: '#14336a',
-    lim_cubo: '#1f55a8', lim_tampa: '#6ba0e6', intermediaria: '#2f74d0', engrenagem_embreagem: '#a9c4ec' };
-  const DO_TRANCO = /^(lim_cubo|lim_tampa|intermediaria|engrenagem_embreagem)$/;
-  function aplicar() {
-    const mo = momento(estado.m), aberta = estado.exAlvo > 0, v = estado.vista, tr = estado.tranco > 0;
-    for (const { nome, m, mat } of vivas) {
-      const q = PARTES[nome];
-      m.visible = !(v === 'corte' && !NO_CORTE.has(nome)) && !(v === 'reducao' && !NA_REDUCAO(nome)) && !(v === 'limitador' && !NO_LIMITADOR.has(nome)) && !(aberta && /carcaca|eixo_/.test(nome));
-      cor.set(q.cor); let metal = 0.25;
-      if (!aberta && !/^marca|agulhas|carcaca|eixo_|gaiola/.test(nome)) {
-        const doMotorDePartida = nome.startsWith('motor_') || nome === 'pinhao_motor', doTrem = doMotorDePartida || DA_REDUCAO.has(nome);
-        const parado = () => { cor.lerp(new THREE.Color(PARADO), 0.72); metal = 0; };
-        if (tr && (DO_TRANCO.test(nome) || DO_MOTOR.has(nome) || nome === 'trava')) cor.set(MOTO[nome] ?? '#3f86e0');
-        else if (nome === 'trava') cor.set(mo.presa ? '#ffb020' : estado.m <= 0 ? '#9a9ea6' : '#f2f2ee');
-        else if (mo.presa && FORCA[nome]) cor.set(FORCA[nome]);
-        else if (!mo.presa && DO_MOTOR.has(nome) && mo.virabrequim > 0) cor.set(MOTO[nome] ?? '#3f86e0');
-        else if (doTrem && mo.engrenagem <= 0) parado();
-        else if (DO_MOTOR.has(nome) && mo.virabrequim <= 0) parado();
-      }
-      mat.color.copy(cor); mat.metalness = metal; (mat.userData.secao as THREE.Color).copy(cor).lerp(new THREE.Color(0xffffff), 0.28);
-      // Na redução, o disco do limitador fica de vidro, para aparecer o pinhão que está atrás dele.
-      const vidro = nome === 'carcaca' ? 0.13 : v === 'reducao' && /^(lim_roda|lim_mola|lim_tampa)$/.test(nome) ? 0.34 : 1;
-      mat.opacity = vidro; mat.depthWrite = vidro === 1; m.renderOrder = vidro === 1 ? 0 : 5;
-      // Na vista Tudo, um quarto do rotor e do corpo sai, para se ver a engrenagem de trás.
-      const planos = v === 'corte' ? FATIA : v === 'geral' && !aberta && estado.quarto && /^(rotor|imas|corpo_embreagem|gaiola)$/.test(nome) ? QUARTO : null;
-      cortar(mat, planos); if (v === 'corte') mat.clipIntersection = false; mat.needsUpdate = true;
-    }
-  }
+  // ---------- Cartões (fora das capturas) e legenda (último filho) ----------
+  const cartao = h('div'), legenda = h('div');
+  cartao.style.cssText = 'grid-column:1/-1;padding:3px 10px;font-variant-numeric:tabular-nums'; legenda.style.cssText = 'grid-column:1/-1;font-size:0.72rem;padding:3px 8px'; giros.append(cartao, legenda); giros.style.gap = '5px';
+  const bola = (c: string) => `<span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${c};margin:0 4px 0 8px;vertical-align:-1px"></span>`;
+  const chaves = h('div'), barra = h('div'), marcha = h('i');
+  barra.style.cssText = 'height:3px;margin-top:3px;background:var(--linha);border-radius:2px;overflow:hidden'; marcha.style.cssText = 'display:block;height:100%;background:var(--suave)'; barra.append(marcha); legenda.append(chaves, barra);
+  chaves.innerHTML = `${bola(LARANJA)}força do motor de partida${bola(AZUL)}giro do motor da moto${bola(CINZA)}sem força`;
 
-  // ---------- Nomes ----------
-  /** `peca`: acompanha a explosão dela; `em`: ponto (mm) a partir do eixo dela. */
-  interface Nome { t: string; peca: string; em: P3; curto?: string }
+  // ---------- Botão de partida, nomes e medidores ----------
+  const dedo = h('div'); dedo.style.cssText = 'position:absolute;left:8px;bottom:64px;padding:2px 8px 2px 2px;border-radius:20px;background:var(--papel);display:flex;align-items:center;gap:7px;font-size:0.72rem;color:var(--suave)';
+  const bot = h('i'); bot.style.cssText = 'width:26px;height:26px;border-radius:50%;border:3px solid var(--suave);transition:transform .15s, background .15s'; dedo.append(bot, h('b', {}, 'botão de partida')); rotulos.append(dedo);
+  /** `em`: ponto (mm) a partir do eixo da peça. */
+  interface Nome { t: string; curto?: string; peca: string; em: P3 }
   const n = (t: string, peca: string, x: number, y: number, z: number, curto?: string): Nome => ({ t, peca, em: [x, y, z], curto });
-  const NOMES: Record<Vista, Nome[]> = {
-    geral: [n('Motor de partida', 'motor_corpo', 6, 20, -90, 'Motor de partida'), n('Pinhão do motor de partida', 'pinhao_motor', 0, 5, -30), n('Limitador de torque', 'lim_roda', 16, 10, -40, 'Limitador'), n('Engrenagem intermediária', 'intermediaria', -22, -9, -47, 'Intermediária'), n('Engrenagem da embreagem', 'engrenagem_embreagem', 50, 30, -40), n('Embreagem de partida', 'trava', 0, 0, -27, 'Embreagem'), n('Rotor do magneto', 'rotor', -40, 37, 15, 'Rotor'), n('Virabrequim', 'virabrequim', 6.8, 6.8, -14, 'Virabrequim')],
-    reducao: [n('Motor de partida', 'motor_corpo', -14, 14, -70), n(`Pinhão do motor de partida: ${DENTES.motor}`, 'pinhao_motor', -2, 4.5, -30, `${DENTES.motor}`), n(`Roda do limitador: ${DENTES.limRoda}`, 'lim_roda', 19, 9, -40, `${DENTES.limRoda}`), n(`Pinhão do limitador (atrás): ${DENTES.limPinhao}`, 'lim_cubo', -6, -15, -46.2, `${DENTES.limPinhao}`), n(`Roda da intermediária (atrás): ${DENTES.interGrande}`, 'intermediaria', -21, 12, -47, `${DENTES.interGrande}`), n(`Pinhão da intermediária (na frente): ${DENTES.interPinhao}`, 'intermediaria', 4, -13, -38.5, `${DENTES.interPinhao}`), n(`Engrenagem da embreagem: ${DENTES.embreagem}`, 'engrenagem_embreagem', -44, 41, -40, `${DENTES.embreagem} dentes`), n('Virabrequim', 'virabrequim', 0, 0, -9.2)],
-    aberta: [n('Motor de partida', 'motor_corpo', 0, 23, -100, 'Motor de partida'), n('Limitador de torque', 'lim_roda', 0, 22, -42, 'Limitador'), n('Intermediária', 'intermediaria', 0, 24, -50), n('Engrenagem da embreagem', 'engrenagem_embreagem', 20, -55, -42, 'Engrenagem'), n('Agulhas', 'agulhas', 14.5, -3, -36), n('Travas e gaiola', 'gaiola', 0, 29, -37, 'Travas'), n('Corpo da embreagem', 'corpo_embreagem', 0, -50, -27, 'Corpo'), n('Parafusos (4) e arruelas', 'parafuso_embreagem', 34, -15, -20), n('Rotor do magneto', 'rotor', 0, 60, 0, 'Rotor'), n('Virabrequim', 'virabrequim', 0, -19, -62), n('Anel de atrito', 'lim_mola', 0, -12.5, -41)],
-    corte: [n('Virabrequim', 'virabrequim', -4, 7, -31.7, 'Virabrequim'), n('Agulhas (a engrenagem gira solta)', 'agulhas', -10.1, -10.1, -31.7), n('Miolo da engrenagem (pista de dentro)', 'engrenagem_embreagem', 14, 11.5, -31.7, 'Miolo'), n('Trava (são 14)', 'trava', 0, 0, -31.7, 'Trava'), n('Corpo preso ao rotor (pista de fora)', 'corpo_embreagem', -25.5, 25.5, -31.7, 'Corpo (fora)'), n('Dentes da engrenagem', 'engrenagem_embreagem', 43, 43, -40, 'Dentes')],
-    limitador: [n('Pinhão do motor de partida', 'pinhao_motor', 0, 5, -30, 'Pinhão'), n('Roda de fora (lado do motor de partida)', 'lim_roda', -18, 8, -40, 'Roda'), n('Centro com pinhão (lado do motor da moto)', 'lim_tampa', -10.6, 5.7, -38.6, 'Centro'), n('Risco na roda', 'marca_roda', 19, 0, -39.2, 'Risco'), n('Risco no centro', 'marca_cubo', 11, 0, -37.6, 'Risco')],
+  const N = {
+    motor: n('Motor de partida', 'motor_corpo', 6, 20, -90, 'Motor de partida'), pinhao: n('Pinhão do motor de partida', 'pinhao_motor', 0, 5, -30), lim: n('Limitador de torque', 'lim_roda', 16, 10, -40, 'Limitador'),
+    inter: n('Engrenagem intermediária', 'intermediaria', -22, -9, -47, 'Intermediária'), eng: n('Engrenagem da embreagem', 'engrenagem_embreagem', 50, 30, -40), travas: n('Travas', 'gaiola', 0, 26, -30, 'Travas'),
+    rotor: n('Rotor (preso ao virabrequim)', 'rotor', -40, 37, 15, 'Rotor'), vira: n('Virabrequim', 'virabrequim', 3, 3, -9, 'Virabrequim'),
+    trava: n('Trava (são 14)', 'gaiola', -1, 26, -31, 'Trava'), fora: n('Corpo preso ao rotor (pista de fora)', 'corpo_embreagem', -25.5, 25.5, -31.7, 'Pista de fora'), miolo: n('Miolo da engrenagem (pista de dentro)', 'engrenagem_embreagem', 14, 11.5, -31.7, 'Pista de dentro'),
+    roda: n('Roda de fora', 'lim_roda', -18, 8, -40, 'Roda de fora'), centro: n('Centro com pinhão', 'lim_tampa', -10.6, 5.7, -38.6, 'Centro'), anel: n('Anel de atrito (suposto)', 'lim_mola', 0, -12.5, -41, 'Anel de atrito'),
+    corpo: n('Corpo da embreagem', 'corpo_embreagem', 0, -50, -27, 'Corpo'), agulhas: n('Agulhas', 'agulhas', 14.5, -3, -36), gaiola: n('Travas e gaiola', 'gaiola', 0, 29, -37, 'Travas'), paraf: n('Parafusos', 'parafuso_embreagem', 34, -15, -20),
   };
-  const spans = new Map<Nome, HTMLElement>(); for (const l of Object.values(NOMES)) for (const x of l) { const d = h('span', {}, x.t); d.style.display = 'none'; rotulos.append(d); spans.set(x, d); }
-  const tracar = chamadas(palco), pa = new THREE.Vector3(), tracos = palco.querySelector('svg.chamadas')!;
-  /** Em tela larga, os nomes ficam em duas colunas, uma de cada lado, na altura da peça: as linhas não se cruzam nem cobrem o desenho. */
-  function colunas(lista: Chamada[], w: number, hh: number) {
-    const fundo = hh - giros.offsetHeight - 40, meio = [...lista].sort((a, b) => a.x - b.x), esq = meio.slice(0, Math.ceil(meio.length / 2)); let marcas = '';
-    for (const [lado, itens] of [[0, esq], [1, meio.slice(esq.length)]] as const) {
-      const porY = [...itens].sort((a, b) => a.y - b.y); let antesY = -20;
-      const ys = porY.map((c) => (antesY = Math.max(c.y - 10, antesY + 26, 8))); let teto = fundo;
+  const NOMES: Nome[][] = [
+    [N.motor, N.pinhao, N.lim, N.inter, N.eng, N.travas, N.rotor, N.vira], [N.motor, N.pinhao, N.lim, N.inter, N.eng, N.vira],
+    [N.trava, N.fora, N.miolo, N.vira], [N.trava, N.fora, N.miolo, N.vira], [N.roda, N.centro, N.anel, N.pinhao, N.inter],
+    [N.motor, N.lim, N.inter, N.eng, N.agulhas, N.gaiola, N.corpo, N.paraf, N.rotor, N.vira],
+  ];
+  const spans = new Map<Nome, HTMLElement>(); for (const x of Object.values(N)) { const d = h('span', {}, x.t); d.style.display = 'none'; rotulos.append(d); spans.set(x, d); }
+  const tracar = chamadas(palco), tracos = palco.querySelector('svg.chamadas')!;
+  /** Medidores do passo 2: em cada eixo, quantas voltas (para 1 do virabrequim) e quanta força de giro. */
+  const R2 = DENTES.embreagem / DENTES.interPinhao, R1 = R2 * (DENTES.interGrande / DENTES.limPinhao);
+  /** Caixa de medidor: uma linha por grandeza, com o nome junto da barra. */
+  function caixa(linhas: [string, string, number][]) {
+    const d = h('div'); d.style.cssText = 'position:absolute;left:0;top:0;width:136px;box-sizing:border-box;padding:4px 6px;border-radius:7px;border:2px solid var(--suave);background:var(--papel);display:grid;gap:3px';
+    const barras = linhas.map(([rot, cor, larg]) => {
+      const l = h('div'), t = h('b', {}, rot), i = h('i');
+      l.style.cssText = 'display:flex;align-items:center;gap:5px;font-size:0.7rem;line-height:1.1'; t.style.cssText = 'width:2.6em;font-weight:600;color:var(--tinta)';
+      i.style.cssText = `display:block;height:11px;border-radius:2px;background:${cor};width:${larg}px`; l.append(t, i); d.append(l);
+      return i;
+    });
+    rotulos.append(d); return { d, barras };
+  }
+  // Cada medidor fica embaixo da sua roda, na direção "baixo" do trem deitado.
+  const medidores = ([[EIXOS.motor, -30, REDUCAO, 2.2, 34], [EIXOS.lim, -40, R1, 2.8, -36], [EIXOS.inter, -40, R2, 3.4, 38], [EIXOS.crank, -30, 1, 4.2, 34]] as const).map(([c, z, voltas, quando, r]) => {
+    const { d } = caixa([['giro', '#7a63c9', Math.max(3, (voltas / REDUCAO) * 80)], ['força', LARANJA, Math.max(3, (1 / voltas) * 80)]]);
+    return { d, c, z, r, quando };
+  });
+
+  // No corte, uma barra de giro em cada lado da embreagem: a engrenagem e o corpo preso ao rotor.
+  const giroLados = [[52, -38, false], [45, 218, true]].map(([raio, graus, doRotor]) => {
+    const { d, barras: [i] } = caixa([['giro', '#7a63c9', 0]]);
+    const a = ((graus as number) * Math.PI) / 180;
+    return { d, i, p: V([(raio as number) * Math.cos(a), (raio as number) * Math.sin(a), -30]), doRotor: doRotor as boolean };
+  });
+
+  // ---------- Câmera ----------
+  const faixa = () => (palco.clientWidth >= 600 ? 8 : 70), baixo = () => giros.offsetHeight + 12;
+  const livre = () => Math.max(0.4, (palco.clientHeight - faixa() - baixo()) / Math.max(1, palco.clientHeight));
+  const doVista = (v: Vista) => {
+    const asp = palco.clientWidth / Math.max(1, palco.clientHeight), [a, d, lg, al, up] = v, deitado = up && palco.clientWidth >= 600, larg = up && !deitado ? al * 1.1 : lg, alt = up && !deitado ? lg : al, tg = Math.tan((15 * Math.PI) / 180);
+    const util = palco.clientWidth >= 600 ? 1 : 0.86;
+    const dist = Math.max(larg / (2 * tg * asp * util), alt / (2 * tg * livre())), alvo = V(a);
+    return { alvo, pos: alvo.clone().add(new THREE.Vector3(...d).normalize().multiplyScalar(dist / 1000)), up: deitado ? new THREE.Vector3(up[0], up[1], 0) : new THREE.Vector3(0, 1, 0) };
+  };
+  const camEm = (cam: Passo['cam'], f: number) => {
+    let i = 0; while (i < cam.length - 1 && f >= cam[i + 1][0]) i++;
+    const a = doVista(VISTAS[cam[i][1]] as Vista);
+    if (i === cam.length - 1) return a;
+    const b = doVista(VISTAS[cam[i + 1][1]] as Vista), dur = cam[i + 1][0] - cam[i][0];
+    const u = suave((f - cam[i][0]) / dur);
+    return { alvo: a.alvo.lerp(b.alvo, u), pos: a.pos.lerp(b.pos, u), up: a.up.lerp(b.up, u).normalize() };
+  };
+
+  // ---------- Quadro: tudo sai do instante ----------
+  const M = new THREE.Matrix4(), R = new THREE.Matrix4(), T = new THREE.Matrix4(), eixoZ = new THREE.Vector3(0, 0, 1), pa = new THREE.Vector3();
+  const FATIA = [new THREE.Plane(new THREE.Vector3(0, 0, -1), -0.0317)], QUARTO = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), new THREE.Plane(new THREE.Vector3(0, -1, 0), 0)];
+  const corAux = new THREE.Color(), cLar = new THREE.Color(LARANJA), cAzul = new THREE.Color(AZUL), cVer = new THREE.Color(VERMELHO), cCinza = new THREE.Color(CINZA);
+  /** O que está em cena: passo (ou modo livre), com corte, explodida e peças escondidas. */
+  function modo(f: number) {
+    const p = estado.livre ? -1 : estado.passo;
+    const corte = p === -1 ? estado.corte : (p === 2 || (p === 3 && estado.falha === 'nenhuma'));
+    const u = p === -1 ? estado.ex : p === 5 ? desmonte(f) : 0;
+    return { p, corte, u };
+  }
+  function vestir(v: Viva, s: Agora, mo: ReturnType<typeof modo>) {
+    const { nome, mat, onda, base } = v, { p, corte, u } = mo;
+    v.m.visible = !(corte && !NO_CORTE.test(nome)) && !(p === 1 && !NO_TREM.test(nome)) && !(p === 4 && !(NO_TREM.test(nome) && !/carcaca/.test(nome))) && !(u > 0.01 && /carcaca|eixo_/.test(nome));
+    corAux.copy(base); onda.forca = 0;
+    const exploindo = u > 0.01;
+    const doRotor = DO_ROTOR.test(nome) || (nome === 'trava' && s.pegou);
+    // A força do motor de partida: chega a cada elo num instante e fica correndo por ele enquanto há força.
+    const levando = !exploindo && s.rpmEng > 1 && (!s.pegou || s.g.inclina <= 14.5);
+    const falhou = estado.falha !== 'nenhuma' && (estado.falha === 'naoSolta' ? s.pegou : s.t >= E.tranco && s.t < E.pegou);
+    const elo = v.elo;
+    if (elo && !exploindo) {
+      const frente = (elo.alcance / 1000) * suave((s.t - elo.chega) / elo.dura);
+      const doMotorzinho = !elo.re.test('engrenagem_embreagem') && /pinhao_motor|^lim|intermediaria/.test(nome);
+      if (s.tranco && !/pinhao_motor|lim_roda/.test(nome)) {                  // no tranco a força vem de trás
+        onda.entra.copy(V(elo.volta)); onda.frente = (elo.alcance / 1000) * suave((s.t - E.tranco - (/virabrequim|rotor|imas|corpo|trava/.test(nome) ? 0 : /engrenagem/.test(nome) ? 0.05 : /inter/.test(nome) ? 0.12 : 0.18)) / 0.15);
+        onda.cor.copy(cAzul); onda.forca = 1;
+      } else if (levando || (doMotorzinho && s.rpmMotor > 1) || s.tranco) {
+        onda.entra.copy(V(elo.entra)); onda.frente = frente; onda.cor.copy(levando || s.tranco ? cLar : cCinza); onda.forca = levando || s.tranco ? (nome === 'trava' || (p === 4 && /^lim_(cubo|tampa)$/.test(nome)) ? 0.45 : 0.9) : 0;
+      }
+      if (s.pegou && doRotor && nome !== 'trava' && s.rpmRotor > 0) { onda.entra.set(0, 0, 0); onda.frente = 0.07 * suave((s.t - E.pegou) / 0.5); onda.cor.copy(cAzul); onda.forca = 0.8; }
+      if (falhou && (estado.falha === 'naoSolta' || /pinhao_motor|lim_|intermediaria/.test(nome)) && nome !== 'virabrequim') { onda.cor.copy(cVer); onda.forca = 0.75 + 0.25 * Math.sin(s.t * 18); onda.frente = 0.2; }
+    }
+    if (s.tranco && !exploindo && /^(lim_cubo|lim_tampa|intermediaria)$/.test(nome)) corAux.lerp(cAzul, 0.85);
+    if (nome === 'trava' && !exploindo) corAux.set(s.g.inclina < 16 && s.rpmEng !== 0 ? '#ffc14a' : '#e9edf2');
+    if (/^motor_/.test(nome) && estado.falha === 'naoSolta' && s.pegou) corAux.lerp(cVer, 0.6 + 0.3 * Math.sin(s.t * 14));
+    // Vidro: no caminho da força, o rotor deixa ver as travas; na redução, o disco do limitador deixa ver o pinhão.
+    let op = nome === 'carcaca' ? 0.12 : 1;
+    if (p === 0 && /^(rotor|imas|corpo_embreagem|parafuso_embreagem|arruela_dentada|gaiola)$/.test(nome)) op = /gaiola/.test(nome) ? 0.3 : 0.2;
+    if (p === 1 && /^(lim_roda|lim_tampa)$/.test(nome)) op = 0.42;
+    if (p === 4 && /^(lim_tampa|marca_cubo)$/.test(nome) && nome === 'lim_tampa') op = 0.45;
+    mat.color.copy(corAux);
+    (mat.userData.secao as THREE.Color).copy(corAux).lerp(new THREE.Color(0xffffff), 0.15);
+    // No corte, a cor da seção diz de quem é cada lado (a hachura fica).
+    if (corte) {
+      if (/^(engrenagem_embreagem)$/.test(nome)) { const c = levando ? cLar : cCinza; (mat.userData.secao as THREE.Color).copy(c).lerp(new THREE.Color(0xffffff), 0.3); mat.color.copy(base).lerp(c, 0.45); onda.forca *= 0.5; }
+      if (/^(corpo_embreagem|virabrequim|parafuso_embreagem)$/.test(nome)) { const c = s.rpmRotor <= 1 ? cCinza : s.pegou || s.tranco ? cAzul : cLar; (mat.userData.secao as THREE.Color).copy(c).lerp(new THREE.Color(0xffffff), 0.1); mat.color.copy(base).lerp(c, 0.55); onda.forca *= 0.35; }
+    }
+    if (falhou && estado.falha === 'naoSolta' && corte === false && nome === 'engrenagem_embreagem') mat.color.lerp(cVer, 0.5);
+    const transp = op < 1;
+    if (mat.transparent !== transp) { mat.transparent = transp; mat.needsUpdate = true; }
+    mat.opacity = op; mat.depthWrite = !transp; v.m.renderOrder = transp ? 5 : 0; v.m.castShadow = !transp;
+    const planos = corte ? FATIA : p === -1 && u === 0 && /^(rotor|imas|corpo_embreagem|gaiola)$/.test(nome) ? QUARTO : null;
+    if ((mat.clippingPlanes?.length ?? 0) !== (planos?.length ?? 0)) mat.needsUpdate = true;
+    cortar(mat, planos); comCorte(mat, !!planos); if (corte) mat.clipIntersection = false;
+  }
+
+  function nomear(w: number, hh: number, s: Agora, mo: ReturnType<typeof modo>, f: number) {
+    const lista: Chamada[] = [], quais = NOMES[mo.p < 0 ? (mo.u > 0.5 ? 5 : mo.corte ? 2 : 0) : mo.p === 3 && !mo.corte ? 0 : mo.p];
+    const zoom = mo.corte && ((mo.p === 2 && f > 0.1 && f < 0.82) || (mo.p === 3 && f > 0.12 && f < 0.63));
+    for (const [x, d] of spans) {
+      d.style.display = 'none';
+      if (!quais.includes(x) || (w < 600 && !x.curto)) continue;
+      if (mo.p === 5 && mo.u < 0.97) continue;
+      if (mo.p === -1 && mo.u > 0 && mo.u < 1) continue;
+      d.textContent = w < 600 || zoom ? x.curto! : x.t;
+      const q = PARTES[x.peca], e = EIXOS[q.eixo];
+      let [ax, ay] = x.em;
+      if (x.peca === 'gaiola' && (x === N.trava || x === N.travas)) {            // a trava mais no alto
+        const todas = Array.from({ length: 14 }, (_, i) => (pose('trava', i, s.g).a * Math.PI) / 180), a = todas.reduce((m, t) => (Math.sin(t) > Math.sin(m) ? t : m));
+        ax = 26 * Math.cos(a); ay = 26 * Math.sin(a);
+      } else if (x.peca === 'lim_tampa' || x.peca === 'parafuso_embreagem') {
+        const po = pose(x.peca, 0, s.g), a = (po.a * Math.PI) / 180;
+        if (x.peca === 'parafuso_embreagem') { ax = po.fora[0] * Math.cos(a); ay = po.fora[0] * Math.sin(a); }
+        else { ax = Math.cos(a) * x.em[0] - Math.sin(a) * x.em[1]; ay = Math.sin(a) * x.em[0] + Math.cos(a) * x.em[1]; }
+      }
+      pa.copy(V([e[0] + ax, e[1] + ay, x.em[2] + q.ex * (mo.u > 0 ? saida(x.peca, mo.u) : 0)])).project(camera);
+      const px = ((pa.x + 1) / 2) * w, py = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || px < 4 || px > w - 4 || py < 4 || py > hh - baixo()) continue;
+      d.style.display = ''; lista.push({ el: d, x: px, y: py });
+    }
+    if (w < 600) { tracar(lista, w); return; }
+    const fundo = hh - baixo() - 62, ord = [...lista].sort((a, b) => a.x - b.x), esq = ord.slice(0, Math.ceil(ord.length / 2)); let marcas = '';
+    for (const [lado, itens] of [[0, esq], [1, ord.slice(esq.length)]] as const) {
+      const porY = [...itens].sort((a, b) => a.y - b.y); let antes = -20;
+      const ys = porY.map((c) => (antes = Math.max(c.y - 10, antes + 26, 8))); let teto = fundo;
       for (let i = ys.length - 1; i >= 0; i--) { ys[i] = Math.min(ys[i], teto); teto = ys[i] - 26; }
       porY.forEach((c, i) => {
         const lw = c.el.offsetWidth, x0 = lado ? w - lw - 8 : 8, x1 = lado ? x0 : x0 + lw, y = ys[i] + 9;
@@ -184,146 +302,119 @@ export function montarF5Partida(el: HTMLElement) {
     }
     tracos.innerHTML = marcas;
   }
-  function nomear(w: number, hh: number) {
-    // Um ajuste curto da câmera (o cartão que cresce no tranco) não apaga os nomes: eles acompanham a peça.
-    const lista: Chamada[] = [], parado = Math.abs(estado.ex - estado.exAlvo) < 0.02 && (!camAlvo || camera.position.distanceTo(camAlvo.pos) < 0.05);
-    for (const [x, d] of spans) {
-      d.style.display = 'none';
-      if (!estado.nomes || !parado || !NOMES[estado.vista].includes(x) || (w < 600 && !x.curto)) continue;
-      d.textContent = w < 600 ? x.curto! : x.t;
-      const q = PARTES[x.peca], e = EIXOS[q.eixo];
-      // O nome de uma peça que gira em torno de outra coisa (risco, furo, trava) acompanha o ponto certo dela.
-      let [ax, ay] = x.em;
-      if (x.peca === 'trava') {                          // a trava que está mais no alto
-        const todas = Array.from({ length: q.n! }, (_, i) => (pose('trava', i, g).a * Math.PI) / 180), a = todas.reduce((m, t) => (Math.sin(t) > Math.sin(m) ? t : m));
-        ax = 26 * Math.cos(a); ay = 26 * Math.sin(a);
-      } else if (x.peca.startsWith('marca') || x.peca === 'lim_tampa' || x.peca === 'parafuso_embreagem') {
-        const p = pose(x.peca, 0, g), a = (p.a * Math.PI) / 180;
-        if (x.peca === 'parafuso_embreagem') { ax = p.fora[0] * Math.cos(a); ay = p.fora[0] * Math.sin(a); }
-        else { ax = Math.cos(a) * x.em[0] - Math.sin(a) * x.em[1]; ay = Math.sin(a) * x.em[0] + Math.cos(a) * x.em[1]; }
-      }
-      pa.copy(V([e[0] + ax, e[1] + ay, x.em[2] + q.ex * estado.ex])).project(camera);
-      const px = ((pa.x + 1) / 2) * w, py = ((1 - pa.y) / 2) * hh; if (pa.z > 1 || px < 0 || px > w || py < 0 || py > hh) continue;
-      d.style.display = ''; lista.push({ el: d, x: px, y: py });
-    }
-    if (w >= 600) colunas(lista, w, hh); else tracar(lista, w);
-  }
 
-  // ---------- Cartões ----------
-  const cartaoA = h('div', { class: 'motor' }), cartaoB = h('div', { class: 'cambio' }), cartaoC = h('div'), legenda = h('div');
-  cartaoC.style.gridColumn = '1 / -1'; legenda.style.gridColumn = '1 / -1'; legenda.style.cssText += ';font-size:0.72rem;padding:3px 6px'; giros.append(cartaoC, cartaoA, cartaoB, legenda); giros.style.gap = '5px';
-  cartaoA.style.padding = cartaoB.style.padding = cartaoC.style.padding = '3px 8px';
-  cartaoA.style.borderLeft = cartaoB.style.borderLeft = `5px solid ${'var(--linha)'}`;
-  const bola = (c: string) => `<span style="display:inline-block;width:11px;height:11px;border-radius:3px;background:${c};margin:0 4px 0 8px;vertical-align:-1px"></span>`;
-  legenda.innerHTML = `${bola('#e8730c')}leva a força de giro do motor de partida${bola('#2f74d0')}girado pelo motor da moto${bola('#b9c0ca')}gira solto, sem força${bola('#767b84')}parado`;
-  const volta1 = (x: number) => num(Math.round(x / 10) * 10, 0);
-  const red = num(REDUCAO, 0);
-  let antes = '', refazer = false;
-  function mostrar() {
-    const mo = momento(estado.m), motorRpm = mo.engrenagem * REDUCAO, k = `${volta1(motorRpm)}|${volta1(mo.virabrequim)}|${estado.m <= 0.02}|${estado.vista}|${mo.presa}|${estado.tranco > 0}|${estado.exAlvo > 0}`;
-    if (k === antes) return; antes = k;
-    const tr = estado.tranco > 0, v = estado.vista;
-    const emb = tr ? 'presa: o rotor arrasta a engrenagem' : mo.presa ? 'presa: a engrenagem arrasta o rotor' : mo.virabrequim > 0 ? 'solta: o rotor passa à frente' : 'parada';
-    const giraMoto = tr ? `para trás, ${TRANCO} voltas/min` : mo.virabrequim > 0 ? `${volta1(mo.virabrequim)} voltas/min` : 'parado';
-    // Na vista explodida as peças têm cores próprias, sem estado: cartões e legenda saem.
-    const aberta = estado.exAlvo > 0; if (legenda.hidden !== aberta) { cartaoA.hidden = cartaoB.hidden = legenda.hidden = aberta; refazer = true; }
-    cartaoA.innerHTML = `<b>Motor de partida</b><strong style="display:block;font-size:1rem">${motorRpm > 0 ? `${volta1(motorRpm)} voltas/min` : 'parado'}</strong>`;
-    cartaoB.innerHTML = `<b>Virabrequim</b><strong style="display:block;font-size:1rem">${giraMoto}</strong>`;
-    cartaoA.style.borderLeftColor = mo.presa ? '#e8730c' : motorRpm > 0 ? '#b9c0ca' : '#767b84'; cartaoB.style.borderLeftColor = tr ? '#2f74d0' : mo.presa ? '#e8730c' : mo.virabrequim > 0 ? '#2f74d0' : '#767b84';
-    const barra = (rot: string, a: number, c: string, t: string) => `<div style="display:grid;grid-template-columns:6.2em 1fr;gap:4px;align-items:center"><span>${rot}</span><span><i style="display:inline-block;height:9px;width:${Math.max(2.5, a * 60)}%;background:${c};vertical-align:middle"></i> ${t}</span></div>`;
-    const texto = v === 'reducao' ? `<b>Menos giro, mais força de giro (${red} para 1, dentes supostos)</b>`
-      + barra('Giro: partida', 1, '#8a909a', `${red} voltas`) + barra('virabrequim', 1 / REDUCAO, '#e8730c', '1 volta')
-      + barra('Força de giro: partida', 1 / REDUCAO, '#8a909a', '1') + barra('virabrequim', 1, '#e8730c', `${red} (sem perdas)`)
-      : v === 'corte' ? `<b>${tr ? 'TRANCO: o rotor volta para trás e arrasta a engrenagem' : mo.presa ? 'PRESA: travas em pé, apertando as duas pistas (pontos vermelhos)' : mo.virabrequim > 0 ? 'SOLTA: a pista de fora passa à frente; travas deitadas, com folga' : 'Parada'}</b>`
-        : v === 'limitador' ? `<b>${tr ? 'TRANCO: o motor da moto volta para trás e leva o centro junto (azul); a roda de fora segue com o motor de partida (laranja). Riscos separados: escorregou' : 'Normal: roda de fora e centro giram juntos, presos pelo atrito'}</b>` : '';
-    cartaoC.hidden = !texto; if (cartaoC.innerHTML !== texto) { cartaoC.innerHTML = texto; refazer = true; }
-    leit.innerHTML = ([['Momento', mo.nome], ['Motor de partida', motorRpm > 0 ? `${volta1(motorRpm)} voltas/min (suposto)` : 'parado'], ['Virabrequim', `${giraMoto}${tr || mo.virabrequim === RPM_PARTIDA || mo.virabrequim === RPM_PEGOU ? ' (suposto)' : ''}`], ['Redução pelos dentes (supostos)', `${red} para 1`], ['Embreagem de partida', emb], ['Animação', `${LENTA} vezes mais devagar`]] as const).map(([a, c]) => `<div><dt>${a}</dt><dd>${c}</dd></div>`).join('');
-    frase.textContent = estado.m <= 0.02 ? 'Tudo parado.' : tr ? 'Tranco: o motor da moto volta para trás, a embreagem prende, e o rotor empurra as engrenagens contra o motor de partida. O limitador escorrega.' : mo.presa ? 'O motor de partida gira as engrenagens, e a embreagem de partida prende a engrenagem ao rotor. O virabrequim gira devagar, com muita força de giro.' : mo.engrenagem > 0 ? 'O motor da moto pegou e gira mais depressa que a engrenagem. A embreagem solta, e o motor de partida não é arrastado.' : 'O motor de partida parou. O motor da moto continua girando sozinho.';
-    sujo = true;
-  }
-
-  // ---------- Laço ----------
-  let t0 = performance.now(), relogio = 0, largAntes = 0;
-  const M = new THREE.Matrix4(), R = new THREE.Matrix4(), T = new THREE.Matrix4(), eixoZ = new THREE.Vector3(0, 0, 1);
+  let t0 = performance.now(), alturaLeg = 0;
   function quadro(agora: number) {
-    if (!el.isConnected) { renderer.dispose(); ctl.dispose(); return; }
-    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.1)); t0 = agora;
-    const w = palco.clientWidth, hh = palco.clientHeight, pr = renderer.getPixelRatio();
-    if (renderer.domElement.width !== Math.round(w * pr) || renderer.domElement.height !== Math.round(hh * pr)) { renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix(); if (w !== largAntes) { largAntes = w; vai(estado.vista, true); } }
-    if (refazer) { refazer = false; vai(estado.vista); }
-    estado.ex += (estado.exAlvo - estado.ex) * Math.min(1, dt * 5); if (Math.abs(estado.ex - estado.exAlvo) < 0.003) estado.ex = estado.exAlvo;
-    if (estado.repete) { relogio = (relogio + dt) % 6; if (relogio > 2.5 && relogio - dt <= 2.5) estado.tranco = 1.6; }
-    const mo = momento(estado.m), junto = estado.ex < 0.02;
-    let wg = mo.engrenagem, wr = mo.virabrequim;
-    if (estado.tranco > 0) {
-      estado.tranco -= dt; wg = wr = -TRANCO;                                    // a embreagem prende também nesse sentido
-      sujo = true; g.escorrega += ((RPM_PARTIDA - wg) * 6 / LENTA) * dt * (DENTES.embreagem / DENTES.interPinhao) * (DENTES.interGrande / DENTES.limPinhao);
-      if (estado.tranco <= 0) { antes = ''; sujo = true; }
+    if (!el.isConnected) { est.descartar(); return; }
+    const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora;
+    const mudou = est.medir(), w = palco.clientWidth, hh = palco.clientHeight;
+    const passo = PASSOS[estado.passo];
+    // Relógio do passo (dá voltas) ou da história inteira, no modo livre.
+    let f = 0;
+    if (estado.livre) { if (estado.tocando) estado.t = (estado.t + dt) % DURA; }
+    else {
+      if (estado.tocando) { estado.relogio = (estado.relogio + dt) % (passo.volta + 0.4); }
+      f = Math.min(1, estado.relogio / passo.volta);
+      if (passo.ate > passo.de) {
+        if (estado.tocando) estado.t = passo.de + (passo.ate - passo.de) * f;
+        else f = Math.max(0, Math.min(1, (estado.t - passo.de) / (passo.ate - passo.de)));
+      } else if (estado.tocando) estado.t = 0;
     }
-    if (estado.girar && junto) { g.eng += ((wg * 6) / LENTA) * dt; g.rotor += ((wr * 6) / LENTA) * dt; }
-    const alvoInc = mo.presa || estado.m <= 0.02 ? PRESA : SOLTA; g.inclina += (alvoInc - g.inclina) * Math.min(1, dt * 6);
-    for (const { nome, i, m } of vivas) {
-      const q = pose(nome, i, g, estado.ex);
+    const s = { ...instante(estado.t, estado.falha), t: estado.t }, mo = modo(f);
+    for (const v of vivas) {
+      const q = pose(v.nome, v.i, s.g, mo.u > 0 ? saida(v.nome, mo.u) : 0);
       M.makeTranslation(q.o[0] / 1000, q.o[1] / 1000, q.o[2] / 1000).multiply(R.makeRotationAxis(eixoZ, (q.a * Math.PI) / 180)).multiply(T.makeTranslation((q.fora[0] + q.pivo[0]) / 1000, (q.fora[1] + q.pivo[1]) / 1000, 0))
         .multiply(R.makeRotationAxis(eixoZ, (q.tau * Math.PI) / 180)).multiply(T.makeTranslation(-q.pivo[0] / 1000, -q.pivo[1] / 1000, 0));
-      m.matrix.copy(M); m.matrixWorldNeedsUpdate = true;
+      v.m.matrix.copy(M); v.m.matrixWorldNeedsUpdate = true;
+      vestir(v, s, mo);
     }
-    mostrar(); if (sujo && vivas.length) { sujo = false; aplicar(); }
-    // Setas de giro: sentido e cor; somem no que está parado.
-    const a = angulos(g), v = estado.vista, limpo = junto && estado.exAlvo === 0;
-    const poeArco = (k: Eixo, c: [number, number], z: number, ang: number, rpm: number, corSeta: number, vis: boolean) => {
-      const x = giro[k]; x.g.visible = vis && limpo && Math.abs(rpm) > 1 && estado.girar; if (!x.g.visible) return;
-      x.g.position.copy(V([c[0], c[1], z])); x.mat.color.set(corSeta);
-      // O sentido horário espelha o arco (a ponta da seta vai à frente).
-      x.g.scale.set(1, rpm > 0 ? 1 : -1, 1); x.g.rotation.z = (ang * Math.PI) / 180;
-    };
-    const cTrem = mo.presa ? LARANJA : 0x8a909a, cMotor = mo.presa ? LARANJA : AZUL;
-    poeArco('motor', EIXOS.motor, -24, a.pinhao, estado.tranco > 0 ? -RPM_PARTIDA : -wg, cTrem, v === 'geral' || v === 'reducao' || v === 'limitador');
-    poeArco('lim', EIXOS.lim, v === 'limitador' ? -35 : -33, a.cubo, wg, estado.tranco > 0 ? AZUL : cTrem, v === 'reducao' || v === 'limitador');
-    if (v === 'limitador') giro.lim.g.scale.set(0.5, 0.5 * Math.sign(wg || 1), 0.5);
-    poeArco('roda', EIXOS.lim, -36, a.roda, estado.tranco > 0 ? RPM_PARTIDA : wg, cTrem, v === 'limitador');
-    if (v === 'limitador') { giro.roda.g.rotation.z = (170 * Math.PI) / 180; giro.motor.g.scale.multiplyScalar(0.85); }   // a seta da roda deixa o pinhão livre
-    else giro.motor.g.scale.z = 1;
-    poeArco('inter', EIXOS.inter, -34, a.inter, -wg, cTrem, v === 'reducao');
-    poeArco('eng', EIXOS.crank, v === 'corte' ? -30 : -34, a.eng, wg, cTrem, v === 'reducao');
-    poeArco('rotor', EIXOS.crank, v === 'corte' ? -28 : 20, a.rotor, wr, cMotor, v === 'geral' || v === 'corte');
-    // A seta do rotor fica parada sobre o próprio rotor, fora do quarto aberto, para não parecer que é da engrenagem de trás.
-    giro.rotor.g.rotation.z = ((wr < 0 ? 345 : 105) * Math.PI) / 180;
-    giro.rotor.g.scale.z = 1;
-    if (v === 'corte') { giro.rotor.g.scale.x *= 0.8; giro.rotor.g.scale.y *= 0.8; poeArco('eng', EIXOS.crank, -29, a.eng, wg, cTrem, true); giro.eng.g.scale.x *= 0.33; giro.eng.g.scale.y *= 0.33; }
-    else { giro.eng.g.scale.z = 1; }
-    caminho.visible = v === 'geral' && limpo && mo.presa && estado.caminho && estado.tranco <= 0;
-    const pontos = v === 'corte' && limpo && mo.presa && g.inclina < PRESA + 6;
-    apertos.forEach((p, i) => {
-      p.visible = pontos; if (!pontos) return;
-      const k = Math.floor(i / 2), ang = ((a.rotor + (360 / 14) * k) * Math.PI) / 180, fora = i % 2 === 1, c = Math.cos((PRESA * Math.PI) / 180), s = Math.sin((PRESA * Math.PI) / 180);
-      const sx = 26 + (fora ? 3.1 * c : -3.1 * c), sy = fora ? 3.1 * s : -3.1 * s, r = fora ? 31 : 21, d = Math.atan2(sy, sx);
-      p.position.copy(V([r * Math.cos(ang + d), r * Math.sin(ang + d), -30.6]));
+
+    const g = s.g, junto = mo.u < 0.01;
+    // Contatos entre dentes: acendem quando a força passa por eles.
+    contatos.forEach((c, i) => {
+      const chega = [1.65, 2.65, 3.2][i];
+      const vale = junto && !mo.corte && (s.tranco || (s.rpmEng > 1 && (!s.pegou || s.g.inclina <= 14.5) && s.t > chega));
+      c.visible = vale || (junto && !mo.corte && estado.falha === 'naoEscorrega' && s.tranco);
+      (c.material as THREE.SpriteMaterial).rotation = s.t * 6;
+      c.scale.setScalar(estado.falha === 'naoEscorrega' && s.tranco ? 0.036 + 0.008 * Math.sin(s.t * 40) : 0.009 + 0.003 * Math.sin(s.t * 12 - i * 2) + 0.012 * Math.max(0, 1 - Math.abs(s.t - chega) / 0.3));
     });
-    if (camAlvo) { ctl.target.lerp(camAlvo.alvo, Math.min(1, dt * 5)); camera.position.lerp(camAlvo.pos, Math.min(1, dt * 5)); if (camera.position.distanceTo(camAlvo.pos) < 1e-3) camAlvo = null; }
-    subir(); ctl.update(); camera.updateMatrixWorld(); nomear(w, hh); renderer.render(cena, camera);
+    const aperta = junto && s.g.inclina < 15 && s.rpmEng !== 0;
+    apertos.forEach((sp, i) => {
+      sp.visible = mo.corte && aperta; if (!sp.visible) return;
+      const j = Math.floor(i / 2), fora = i % 2 === 1, c = Math.cos((14 * Math.PI) / 180), sn = Math.sin((14 * Math.PI) / 180);
+      const sx = 26 + (fora ? 3.1 * c : -3.1 * c), sy = fora ? 3.1 * sn : -3.1 * sn, r = fora ? 31 : 21, ang = ((g.rotor + (360 / 14) * j) * Math.PI) / 180 + Math.atan2(sy, sx);
+      sp.position.copy(V([r * Math.cos(ang), r * Math.sin(ang), -30]));
+      sp.scale.setScalar(0.0046 + 0.0012 * Math.sin(s.t * 14) + 0.004 * Math.max(0, 1 - Math.abs(s.t - E.prende) / 0.3));
+    });
+    atrito.forEach((sp, i) => {
+      sp.visible = junto && s.escorregando && !mo.corte; if (!sp.visible) return;
+      const ang = (i / atrito.length) * Math.PI * 2 + s.t * 9;
+      sp.position.copy(V([EIXOS.lim[0] + 12.8 * Math.cos(ang), EIXOS.lim[1] + 12.8 * Math.sin(ang), -37]));
+      sp.scale.setScalar(0.006 + 0.004 * Math.abs(Math.sin(s.t * 23 + i * 2.3)));
+    });
+
+    // Câmera: voa com o passo, a menos que a pessoa tenha pegado o desenho.
+    if (!estado.camSolta) {
+      const c = estado.livre ? doVista(VISTAS[estado.ex ? 'aberta' : estado.corte ? 'corte' : 'geral'] as Vista)
+        : camEm(estado.falha === 'naoSolta' ? [[0, 'geral']] : passo.cam, f);
+      const a = mudou || estado.quente ? 1 : Math.min(1, dt * 6);
+      ctl.target.lerp(c.alvo, a); camera.position.lerp(c.pos, a); camera.up.lerp(c.up, a).normalize(); if (vivas.length) estado.quente = false;
+    }
+    camera.setViewOffset(w, hh, 0, (baixo() - faixa()) / 2, w, hh); ctl.update(); camera.updateMatrixWorld();
+
+    // Interface por cima.
+    const apertado = s.botao && mo.p !== 5;
+    bot.style.background = apertado ? LARANJA : 'transparent'; bot.style.borderColor = apertado ? LARANJA : 'var(--suave)'; bot.style.transform = apertado ? 'scale(0.82)' : 'none';
+    dedo.hidden = mo.p === 5; if (alturaLeg !== giros.offsetHeight) { alturaLeg = giros.offsetHeight; dedo.style.bottom = `${alturaLeg + 14}px`; }
+    medidores.forEach((m) => {
+      const vis = mo.p === 1 && s.t > m.quando; m.d.style.display = vis ? '' : 'none'; if (!vis) return;
+      const deitado = w >= 600, bx = deitado ? -DEITADO[0] : 0.9, by = deitado ? -DEITADO[1] : -0.45;
+      pa.copy(V([m.c[0] + bx * m.r, m.c[1] + by * m.r, m.z])).project(camera);
+      m.d.style.transform = `translate(${Math.max(2, Math.min(w - 138, ((pa.x + 1) / 2) * w - 68)).toFixed(0)}px, ${(((1 - pa.y) / 2) * hh - (m.r < 0 ? m.d.offsetHeight : 4)).toFixed(0)}px) scale(${(Math.min(1, (s.t - m.quando) * 4) * (w < 600 ? 0.75 : 1)).toFixed(2)})`;
+      m.d.style.transformOrigin = 'top center';
+    });
+    giroLados.forEach((m) => {
+      const rpm = Math.abs(m.doRotor ? s.rpmRotor : s.rpmEng), perto = !estado.livre && f > 0.1 && f < (mo.p === 2 ? 0.82 : 0.63);
+      const vis = mo.corte && !perto; m.d.style.display = vis ? '' : 'none'; if (!vis) return;
+      pa.copy(m.p).project(camera);
+      m.i.style.width = `${Math.max(rpm ? 4 : 0, (rpm / 2200) * 80).toFixed(0)}px`;
+      m.d.style.transform = `translate(${(((pa.x + 1) / 2) * w - 68).toFixed(0)}px, ${(((1 - pa.y) / 2) * hh - 12).toFixed(0)}px) scale(${w < 600 ? 0.75 : 1})`;
+    });
+    nomear(w, hh, s, mo, f);
+    marcha.style.width = `${((estado.livre ? estado.t / DURA : f) * 100).toFixed(1)}%`;
+    if (estado.tocando) tempo.value = estado.t.toFixed(2);
+    const arred = (x: number) => num(Math.round(x / 10) * 10, 0);
+    const nomeT = mo.p === 5 ? 'peças' : s.t < E.botao ? 'parado' : s.tranco ? 'tranco' : s.t < E.pegou ? (s.presa ? 'partindo' : 'botão apertado') : s.t < E.largou ? 'o motor pegou' : 'botão solto';
+    saidaTempo.textContent = nomeT;
+    const txt = `Motor de partida <b>${arred(Math.abs(s.rpmMotor))}</b> · virabrequim <b>${arred(Math.abs(s.rpmRotor))}</b> voltas/min (supostos) · ${LENTA}× mais devagar`;
+    if (cartao.dataset.v !== txt) { cartao.dataset.v = txt; cartao.innerHTML = txt; }
+    const aviso = !estado.livre && estado.falha !== 'nenhuma' ? passo.falha!.aviso : '';
+    if (frase.textContent !== aviso) frase.textContent = aviso;
+    est.desenhar();
     requestAnimationFrame(quadro);
   }
 
-  // ---------- Passeio ----------
-  interface Cena1 { vista: Vista; m: number; ex?: number; repete?: boolean }
-  const cena1 = (c: Cena1) => {
-    estado.exAlvo = c.ex ?? 0; poeEx(estado.exAlvo); estado.corte = c.vista === 'corte'; poeCorte(estado.corte); estado.m = c.m; poeM(c.m); estado.girar = true; poeGirar(true);
-    estado.repete = !!c.repete; if (c.vista === 'aberta') { g.eng = 0; g.rotor = -8; }   // nesta posição os quatro parafusos não se escondem um atrás do outro
-    relogio = 0; estado.tranco = 0; g.escorrega = 0; g.inclina = c.m > 1 ? SOLTA : PRESA; antes = ''; vai(c.vista); sujo = true;
+  // ---------- Passeio em perguntas ----------
+  const irPara = (i: number) => {
+    Object.assign(estado, { passo: i, livre: false, falha: 'nenhuma', ex: 0, corte: false, t: PASSOS[i].de }); chEx.checked = chCorte.checked = false; extra.hidden = true; rotuloSe(); reiniciar();
+    estado.quente = true;
   };
-  const lar = (x: string) => `<b style="color:#c2480a">${x}</b>`, azul = (x: string) => `<b style="color:#2f6fd0">${x}</b>`;
-  const volta = passeio([
-    { titulo: 'O caminho da força', texto: `Você aperta o botão e o motor de partida gira. O pinhão dele gira a roda do limitador de torque. O pinhão do limitador gira a engrenagem intermediária, e o pinhão dela gira a engrenagem grande da embreagem de partida. As travas da embreagem prendem a engrenagem ao rotor do magneto, que está preso ao virabrequim. Siga as setas ${lar('laranja')}. Um quarto do rotor foi tirado do desenho para se ver atrás dele.`, fazer: () => cena1({ vista: 'geral', m: 1 }) },
-    { titulo: 'O que há dentro', texto: 'As peças separadas ao longo dos eixos, cada uma com o seu nome. Os quatro parafusos, com as suas arruelas, prendem o corpo da embreagem no rotor. As travas ficam dentro da gaiola, e as agulhas, entre a engrenagem grande e o virabrequim. O motor de partida vem fechado: o manual manda trocar inteiro.', fazer: () => cena1({ vista: 'aberta', m: 1, ex: 1 }) },
-    { titulo: 'Menos giro, mais força de giro', texto: `Cada vez que um pinhão pequeno gira uma roda grande, o giro cai e a força de giro cresce. Isso acontece três vezes. No fim, o motor de partida dá ${red} voltas para o virabrequim dar uma, e chega lá com até ${red} vezes mais força de giro. Os números de dentes são supostos.`, fazer: () => cena1({ vista: 'reducao', m: 1 }) },
-    { titulo: 'A embreagem prende', texto: `A embreagem de partida cortada, vista do lado esquerdo da moto. No meio, o virabrequim. Em volta, o miolo da engrenagem grande, que fica sobre as agulhas e só gira solto quando a embreagem solta. Por fora, o corpo parafusado no rotor. Entre os dois há 14 travas inclinadas. Quando a engrenagem gira no sentido anti-horário e tenta passar à frente do corpo, as travas ficam mais em pé, apertam as duas pistas, e a engrenagem ${lar('leva o rotor junto')}.`, fazer: () => cena1({ vista: 'corte', m: 1 }) },
-    { titulo: 'Solta quando o motor da moto pega', texto: `O motor da moto pegou: agora o ${azul('corpo gira mais depressa')} que a engrenagem, no mesmo sentido anti-horário. Visto da engrenagem, o corpo vai embora à frente e arrasta as travas, que se deitam. Sobra folga, nada aperta, e o motor de partida não é arrastado.`, fazer: () => cena1({ vista: 'corte', m: 2 }) },
-    { titulo: 'O limitador de torque', texto: `Se o motor da moto der um tranco para trás na partida, a embreagem prende também, e o rotor empurra as engrenagens contra o motor de partida. A primeira engrenagem é feita de duas partes apertadas por atrito, a roda de fora e o centro com o pinhão: ela escorrega e poupa os dentes. Veja os riscos cor-de-rosa se separarem, a cada poucos segundos. As fontes dão só o nome e a forma de fora: o anel de atrito é suposto.`, fazer: () => cena1({ vista: 'limitador', m: 1, repete: true }) },
-  ], () => { estado.repete = false; estado.tranco = 0; cena1({ vista: 'geral', m: 1 }); });
-  visual.append(volta.el);
+  const volta = passeio(PASSOS.map((p, i) => ({
+    titulo: p.pergunta,
+    texto: p.opcoes.map((o, k) => `<button type="button" data-r="${k}" style="margin:2px 6px 2px 0;padding:7px 12px;border-radius:18px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer">${o}</button>`).join(''),
+    fazer: () => irPara(i),
+  })), () => { estado.livre = true; estado.falha = 'nenhuma'; extra.hidden = false; rotuloSe(); reiniciar(); estado.t = 0; });
+  volta.el.addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest('button[data-r]') as HTMLElement | null; if (!b) return;
+    const p = PASSOS[estado.passo], ok = Number(b.dataset.r) === p.certa, alvo = b.parentElement!;
+    alvo.innerHTML = `<b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}`;
+    reiniciar(); palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  const cotas = h('details', { class: 'fatos' });
+  cotas.innerHTML = `<summary>Medidas e de onde vieram</summary><ul>${COTAS.map((c) => `<li>${c.o}: <b>${c.valor}</b> (${c.origem})</li>`).join('')}</ul><p class="nota">Peças modeladas a partir de fotos e desenhos do manual e do catálogo. <strong>Nada foi medido na moto</strong>. Os "e se" são ilustração, não ensaio.</p>`;
+  const liga = h('p', { class: 'nota' }); liga.innerHTML = 'Fichas: <a href="#CAT/eletrica.motor_partida">motor de partida</a>, <a href="#CAT/p23.6">engrenagem da embreagem</a>, <a href="#CAT/p23.9">corpo da embreagem</a>. Veja também <a href="#F5-ELET/dentro">o alternador por dentro</a>.';
+  visual.append(palco, volta.el, comando, cotas, liga);
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  vai('geral', true);
   requestAnimationFrame(quadro);
   volta.comecar();
 }
