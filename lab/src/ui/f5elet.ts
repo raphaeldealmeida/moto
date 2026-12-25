@@ -6,8 +6,8 @@
 // O contexto (carcaça, cilindro, virabrequim, quadro e ventoinha) vem do trem de força, do freio dianteiro e do arrefecimento.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import * as EL from '../modelos/eletrica';
 import { entradaEletrica } from '../parametros';
+import { balancoElet, fraseDoBalanco, leiturasDoBalanco, valorDaPeca } from '../pecas/elet-balanco';
 import { geometriaArref } from '../pecas/arrefecimento';
 import { geometriaEletrica, refEletrica, trechosDaCarga } from '../pecas/eletrica';
 import { esc, geometriaFreioD, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d';
@@ -121,18 +121,7 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
   const eH4 = entradaEletrica(), eLed = entradaEletrica({}, 'eletrica.farol_led');
   let e = eH4;                                            // a base é a H4 da FI anterior; o LED da UG2 tem potência suposta (P59)
   const estado = { lenta: 100, rpm: Math.round(e.w_lenta / RPM), farol: true, ventoinha: false, explosao: 0, isolar: 'tudo', nomes: true, selecionada: 'eletrica.estator' };
-  function agora() {
-    const parado = estado.rpm < 1;
-    const w = estado.rpm * RPM;
-    const alt = parado ? 0 : EL.corrente(e, w, e.Vreg);
-    // Com o motor parado o farol não acende (relé de controle do farol): só a ECU, o ABS e o painel (consumo com a chave).
-    const consumo = parado ? e.consumoChave : EL.consumo(e, estado.farol, estado.ventoinha);
-    const saldo = alt - consumo;
-    const vazio = e.k * w * Math.sqrt(3);                  // tensão de linha em vazio (RMS)
-    const inicio = parado ? NaN : EL.rotInicio(e, consumo) / RPM;
-    const horas = saldo < 0 ? (e.fracUtil * e.cargaBateria) / -saldo / 3600 : Infinity;
-    return { parado, w, alt, consumo, saldo, vazio, inicio, horas, farolAceso: !parado && estado.farol };
-  }
+  const agora = () => balancoElet(e, estado.rpm, estado.farol, estado.ventoinha);
 
   // ---------- Controles ----------
   const form = h('form', { class: 'controles' });
@@ -190,40 +179,11 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
   const PARTIDA = new Set(['eletrica.bateria', 'eletrica.rele_partida', 'eletrica.cabo_partida', 'eletrica.motor_partida', 'eletrica.cabo_terra', 'eletrica.rotor']);
   const CONSUMO = new Set(['eletrica.bateria', 'eletrica.chicote', 'eletrica.farol', 'eletrica.painel', 'eletrica.caixa_bateria']);
 
-  const A = (i: number) => `${num(i, 1)} A`;
-  function valorDaPeca(id: string): string | null {
-    const a = agora();
-    switch (id) {
-      case 'eletrica.rotor': return a.parado ? 'parado: sem giro, sem tensão' : `gira com o virabrequim a ${num(estado.rpm, 0)} rpm; os ímãs induzem ${num(a.vazio, 0)} V entre fases em vazio`;
-      case 'eletrica.estator': return a.parado ? 'sem tensão (rotor parado)' : `${num(a.vazio, 0)} V entre fases em vazio; entrega ${A(a.alt)} a 14,4 V. A reatância das bobinas cresce com a rotação e segura a corrente (satura)`;
-      case 'eletrica.fios_estator': return a.parado ? 'sem corrente' : `3 fases alternadas, ${A(a.alt)} depois de retificadas`;
-      case 'eletrica.regulador': return a.parado ? 'desligado' : `retifica e segura ${num(e.Vreg, 1)} V; manda ${A(a.alt)} (o máximo que o alternador dá a 14,4 V nesta rotação). A E012 não modela o que ele dissipa com a bateria cheia`;
-      case 'eletrica.cabo_carga': return a.parado ? `sem corrente do alternador; a bateria manda ${A(a.consumo)} pelo fusível de 30 A até a emenda` : `${A(a.alt)} do regulador até a emenda; dela, ${A(a.consumo)} vão para as cargas, e pelo fusível de 30 A ${a.saldo >= 0 ? `entram ${A(a.saldo)} na bateria` : `saem ${A(-a.saldo)} da bateria`}`;
-      case 'eletrica.rele_partida': return `${A(Math.abs(a.saldo))} pelo fusível principal de 30 A, ${a.saldo >= 0 ? 'entrando na bateria' : 'saindo da bateria'}: as cargas saem do fio antes dele`;
-      case 'eletrica.bateria': return a.saldo >= 0 ? `carrega com ${A(a.saldo)}` : `descarrega ${A(-a.saldo)}: de cheia, chega à metade (já não dá partida) em ~${num(a.horas, 1)} h`;
-      case 'eletrica.chicote': return `consumo total: ${A(a.consumo)}`;
-      case 'eletrica.farol': return a.farolAceso ? `aceso: ${num(e.farol + e.posicao, 0)} W com as luzes de posição, ${A((e.farol + e.posicao) / e.Vreg)} (${e === eLed ? 'LED, potência suposta' : 'conta da lâmpada H4 da FI anterior; o da UG2 é de LED'})` : a.parado ? 'apagado (só acende com o motor ligado)' : 'desligado (só para comparar)';
-      case 'eletrica.cabo_partida': case 'eletrica.motor_partida': return 'só na partida: 40 a 45 A por ~3 s (teste do Anexo F); fora do modelo da E012';
-      default: return null;
-    }
-  }
-
+  const valorAgora = (id: string) => valorDaPeca(id, e, agora(), estado.rpm, e === eLed);
   function atualizar() {
     const a = agora();
-    const linhas: [string, string][] = [
-      ['Rotação', a.parado ? 'motor parado, chave ligada' : `${num(estado.rpm, 0)} rpm`],
-      ['Tensão em vazio do alternador (entre fases)', a.parado ? '0 V' : `${num(a.vazio, 0)} V`],
-      ['Corrente do alternador a 14,4 V (E012)', A(a.alt)],
-      ['Consumo', `${A(a.consumo)}` + (a.parado ? ' (ECU, ABS e painel; luzes apagadas)' : '')],
-      ['Bateria', a.saldo >= 0 ? `<span style="color:var(--ok)">carrega ${A(a.saldo)}</span>` : `<span style="color:var(--erro)">descarrega ${A(-a.saldo)}</span>`],
-      ['Começa a carregar com este consumo em', a.parado ? '—' : Number.isFinite(a.inicio) ? `${num(a.inicio, 0)} rpm` : 'nunca'],
-    ];
-    leit.innerHTML = linhas.map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
-    legenda.textContent = a.parado
-      ? `Motor parado: o rotor não gira, o estator não gera nada e a bateria sustenta sozinha a ECU, o ABS e o painel (${A(a.consumo)}). Da carga cheia até a metade, que ainda dá partida: ~${num(a.horas, 1)} h.`
-      : a.saldo >= 0
-        ? `O rotor gira com o virabrequim; o estator entrega ${A(a.alt)}, o consumo leva ${A(a.consumo)} e sobram ${A(a.saldo)} para a bateria.`
-        : `Em ${num(estado.rpm, 0)} rpm o alternador entrega só ${A(a.alt)} e o consumo pede ${A(a.consumo)}: a bateria completa a diferença (${A(-a.saldo)}). Acima de ${num(a.inicio, 0)} rpm ela volta a carregar.`;
+    leit.innerHTML = leiturasDoBalanco(a, estado.rpm).map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
+    legenda.textContent = fraseDoBalanco(a, estado.rpm);
     mostrarFicha();
   }
 
@@ -243,7 +203,7 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
     }
   }
 
-  function mostrarFicha() { ficharPeca(ficha, estado.selecionada, valorDaPeca(estado.selecionada), selecionar, new Set(itens.keys())); }
+  function mostrarFicha() { ficharPeca(ficha, estado.selecionada, valorAgora(estado.selecionada), selecionar, new Set(itens.keys())); }
   function selecionar(id: string) { estado.selecionada = id; aplicarVisual(); mostrarFicha(); }
 
   const GRANDES = new Set(['eletrica.estator', 'eletrica.rotor', 'eletrica.tampa_magneto', 'eletrica.regulador', 'eletrica.bateria', 'eletrica.motor_partida', 'eletrica.farol', 'eletrica.painel', 'eletrica.chicote']);
