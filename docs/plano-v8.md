@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 242 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 243 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -555,7 +555,7 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 | Direção e estabilidade | N2 + peças 3D | E008, E009, E011 | só verificação (Whipple; sem medida da NS200) | suspensão e direção, rodas |
 | Suspensão | N2 | E010, E011 | só verificação | suspensão |
 | Elétrica | N2 | E012 | validação inconclusiva: a faixa cruza 1500 rpm por 23 rpm; a base concorda | bateria e carga, luzes e painel |
-| Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço | embreagem e corrente |
+| Embreagem | N2 + peças 3D | E013 | só verificação: perde 42 % até o limite de serviço; a margem absoluta não se sabe (molas supostas) | embreagem e corrente |
 | Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô | embreagem e corrente |
 | Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~178 N no pé (era 147 N com o mestre suposto de 12,7 mm; o catálogo UG2 dá Ø14 mm); ainda plausível, mas já no alto; a razão do pedal e o Ø do pistão da pinça seguem supostos | freio traseiro |
 | Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 28 % dos cenários) e ela dá conta | arrefecimento |
@@ -656,7 +656,9 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P50 · Divergências do câmbio e das válvulas (25/12/2026): ordem das marchas, corrente do comando (34/17 dentes, lado direito) e números da injeção corrigidos pelas fontes; distância entre os eixos e parafusos da placa seguem supostos e anotados.
 - [x] P45 e P46 · Injeção e elétrica como mecanismos vivos (24/12/2026): no ar em `#F5-INJ/dentro` e `#F5-ELET/dentro`, por dois agentes ao mesmo tempo. Forma em 3,67 e 3,58 de 5 por três juízes às cegas. Só verificação. Corrigiram também erros das páginas antigas (estator, fusível, injetor e polia). Laudo e custo em `docs/lotes/conferencia-p45-p46.md`.
 - [x] P47 · Fatos em que os manuais divergem (25/12/2026): estator sem efeito na conta, bateria de 150 mm pela ficha da Exide, pressão da bomba de 2,5 a 2,9 bar (aula 4 corrigida). A E012 segue com os 55 V da carburada: só com o farol, carregar em marcha lenta depende deles.
-- [ ] P37 · Raio dos discos da embreagem: a E013 supõe 62 mm e as fotos do manual dão cerca de 55 mm. Achar cota publicada e rever a E013.
+- [x] P37 · Raio dos discos da embreagem (25/12/2026): 55 mm por fora, de anúncio de disco paralelo; E013 revista, a margem absoluta não se sabe.
+- [ ] P52 · E013 com a embreagem da UG2 (3 molas, mola prato, rampas) e força de mola com fonte.
+- [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes
 

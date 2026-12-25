@@ -8,7 +8,9 @@ Página: aba **E013**. Modelo: [`ref/modelos/embreagem.py`](../ref/modelos/embre
   - mola livre de 44,6 mm (limite 43,6 mm);
   - disco de fricção de 2,92 a 3,08 mm (limite 2,72 mm);
   - disco de aço de 1,52 a 1,68 mm (limite 1,47 mm).
-- **Suposições:** compressão (8 mm) e rigidez (25 N/mm) das molas, atrito no óleo (0,12) e raios da faixa de atrito.
+- **Raios da faixa de atrito:** 55 mm por fora e 45,5 mm por dentro, de um anúncio de disco paralelo (Newfren F1453R, KTM 200 Duke, cujo kit a Bajaj também usa na NS200 BS4/BS6). Até a P37 eram supostos, 62 e 45 mm.
+- **Suposições:** compressão (8 mm) e rigidez (25 N/mm) das molas e atrito no óleo (0,12).
+- **Qual embreagem:** a de 4 molas (BS IV). A da UG2 tem 3 molas, uma mola prato e rampas assistida e deslizante; este modelo não a representa (P52).
 - **Torque a transmitir:** 18,6 N·m do motor × redução primária de 3,272 = **60,9 N·m** na embreagem.
 
 **Só verificação:** não há dado publicado que o modelo preveja, como o torque em que a embreagem patina.
@@ -29,13 +31,13 @@ Página: aba **E013**. Modelo: [`ref/modelos/embreagem.py`](../ref/modelos/embre
 - **Pilha de discos mais fina no limite:** 2,33 mm (6 × 0,28 mm + 5 × 0,13 mm). A mola fica **1,0 mm** mais curta.
 - **Compressão das molas:** cai de 8 para 4,7 mm. **Sobra 58 % da força**, o que não depende do atrito nem dos raios.
 - **Para segurar o torque no limite,** a embreagem nova precisa de **margem de pelo menos 1,71×**.
-- **Com as suposições,** ela tem 1,02× nova e **0,60× no limite: patinaria.**
+- **Com as suposições,** ela tem **0,95× nova e 0,56× no limite: patinaria até nova.**
 - **Sensibilidade:**
-  - faixa RSS da margem no limite: de 0,25 a 1,08;
-  - Monte Carlo (90 %): de 0,34 a 1,19;
-  - o que pesa: compressão e rigidez das molas, depois o atrito.
+  - faixa RSS da margem no limite: de 0,23 a 1,01;
+  - Monte Carlo (90 %): de 0,31 a 1,09; a margem passa de 1 em 10 % dos sorteios;
+  - o que pesa: compressão e rigidez das molas, depois o atrito. Os raios quase não pesam mais.
 
-**Leitura:** ou a mola é bem mais comprimida ou mais dura do que eu supus, ou o limite de serviço da Bajaj aceita uma embreagem que patina em plena carga. A primeira explicação é mais provável. O número robusto é a **perda de 42 %** entre nova e limite.
+**Leitura (revista na P37):** uma embreagem nova que patina contradiz a moto, que anda. Logo, as suposições de mola (ou de atrito) são baixas, e a margem absoluta desta conta não serve. Para a nova segurar o torque na conta, cada mola precisaria de pelo menos 210 N (supus 200 N); para segurar também no limite de serviço, 359 N. O número que continua de pé é a **perda de 42 %** entre nova e limite, que não depende do atrito nem dos raios.
 
 ---
 

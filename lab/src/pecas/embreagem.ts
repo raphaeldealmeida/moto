@@ -12,11 +12,12 @@ const Y: V3 = [0, 1, 0];
 type P2 = [number, number];
 
 /** De onde vem cada medida, para a página. "suposta" = sem fonte: só posiciona ou dá forma, não entra em conta. */
-export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'foto' | 'suposta'; fonte: string }[] = [
+export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'anúncio' | 'foto' | 'suposta'; fonte: string }[] = [
   { o: 'Dentes da primária', valor: '22 e 72', origem: 'manual', fonte: 'manual de serviço' },
   { o: 'Discos', valor: '6 de atrito (3,0 mm) e 5 de aço (1,6 mm)', origem: 'manual', fonte: 'Training Notes (espessuras) e prancha 17 da UG2 (5 de aço); 6 de atrito é o que fecha a altura publicada do pacote, 25,4 a 26,4 mm' },
   { o: 'Molas e parafusos', valor: '3 de cada', origem: 'manual', fonte: 'prancha 17 da UG2, itens 10 e 11 (a versão anterior tem 4)' },
-  { o: 'Raio dos discos', valor: '55 mm (51 a 59)', origem: 'foto', fonte: 'fotos do manual, p. 6-13, com a altura do cubo (28,9 mm) como escala' },
+  { o: 'Raio externo dos discos', valor: '55 mm', origem: 'anúncio', fonte: 'disco paralelo Newfren da KTM 200 Duke (110 mm de diâmetro); as fotos do manual, p. 6-13, dão o mesmo' },
+  { o: 'Raio interno da faixa de atrito', valor: '45,5 mm (o desenho usa 48)', origem: 'anúncio', fonte: 'mesmo anúncio (91 mm de diâmetro); o desenho ainda não foi ajustado' },
   { o: 'Dentes do cubo, abas dos discos, janelas e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
   { o: 'Janelas e braços do cubo, torres e furo do platô', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, itens 5 e 9, lidos por dois agentes sem contexto (±8°, ±5 % do raio)' },
   { o: 'Molas apoiadas nos braços, parafusos nas torres, altura e rampa das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas; nenhuma foto mostra a montagem' },

@@ -69,7 +69,7 @@ export function montarE013(alvo: HTMLElement) {
     'O que gasta mais a margem: os discos finos ou as molas cansadas?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
-  selo(visual, 'Só verificação: não há dado publicado que o modelo preveja. A compressão e a rigidez das molas são suposições.', 'peq');
+  selo(visual, 'Só verificação: não há dado publicado que o modelo preveja. A compressão e a rigidez das molas são suposições e, com elas, até a embreagem nova patinaria, o que a moto real desmente: leia a perda entre nova e limite, não a margem. O modelo é o da embreagem de 4 molas; a da UG2 tem 3 molas, mola prato e rampas, que ele não representa.', 'peq');
   const p = painel(lado, [
     doFato('embreagem.compressao_mola', 'Compressão das molas com discos novos', 0.0005, (v) => `${num(v * 1000, 1)} mm`),
     doFato('embreagem.rigidez_mola', 'Rigidez de cada mola', 500, (v) => `${num(v / 1000, 1)} N/mm`),

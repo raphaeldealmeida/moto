@@ -55,7 +55,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P35.4 | Tema claro/escuro no site todo e desenhos animados no início | página | feito (24/12/2026) |
 | P35.3 | Navegação do site: seguir um assunto entre os módulos | página | feito (24/12/2026) |
 | P36 | Embreagem em 3D movida pela manete: teste do padrão "mecanismo vivo" | 3D | feito (24/12/2026): passou nos cinco critérios; forma em 3,67 às cegas (mínimo 3,5) |
-| P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | aberta |
+| P37 | Raio dos discos da embreagem: 62 mm supostos na E013 contra cerca de 55 mm pelas fotos | dado | feito (25/12/2026) |
 | P38 | Freio dianteiro como mecanismo vivo: segundo sistema do padrão, para medir o custo | 3D | feito (24/12/2026) |
 | P39 | Freio traseiro como mecanismo vivo, em paralelo com a P40 | 3D | feito (24/12/2026) |
 | P40 | Suspensão traseira como mecanismo vivo (página nova), em paralelo com a P39 | 3D | feito (24/12/2026) |
@@ -70,6 +70,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
 | P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | aberta |
+| P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | aberta |
+| P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
 
 ---
 
@@ -443,6 +445,8 @@ As fotos do manual (p. 6-13), com a altura do cubo como escala, dão raio extern
 **Fazer:** achar uma cota publicada do disco (anúncio com medida) ou medir a foto com uma segunda escala; atualizar o fato, rodar a E013 e a sensibilidade de novo.
 **Pronto:** raio com fonte, e a conclusão da E013 revista. **Não fazer:** trocar o valor só pela foto sem registrar a mudança em `docs/margens.md`.
 
+**Feito (25/12/2026).** Cota em anúncio (Newfren F1453R, KTM 200 Duke; a Bajaj vende o kit da NS200 BS4/BS6 como "Ktm 200"): 110 × 91 mm. Os fatos passaram a 55 e 45,5 mm, a E013 foi de 0,60 para 0,56 no limite e de 1,02 para 0,95 nova: com as molas supostas até a nova patinaria, então só a perda de 42 % vale. A UG2 (kit 36JP0149) segue sem cota publicada.
+
 ## P38: freio dianteiro como mecanismo vivo
 
 Pedido do dono (24/12/2026): repetir o padrão da P36 num sistema só, para medir o custo antes de fazer vários em paralelo. Regra escrita antes de modelar em `docs/margens.md` (P38).
@@ -512,3 +516,15 @@ Ler: "Divergências encontradas" em `docs/lotes/conferencia-p48-p49.md`. Fazer: 
 ## P51: conferir as fontes da manutenção
 
 Ler: `dados/manutencao/`, `manuais/`. Fazer: um juiz sem o contexto da sessão abre, para cada intervalo, valor e torque, o documento e o local citados e diz se o número está lá e é da variante dita. Pronto: cada divergência corrigida ou escrita no texto da página. Não fazer: inventar intervalo ou torque.
+
+## P52: E013 com a embreagem da UG2
+
+A E013 modela a embreagem BS IV: 4 molas, sem assistência. A moto é UG2: prancha 17 do catálogo de 03/2026, com 3 molas (`YJP88015`), mola prato (`JL551407`), rampas assistida e deslizante. A P37 mostrou que, com as molas supostas (200 N cada), até a embreagem nova patinaria; para não patinar, a conta pede ≥ 210 N por mola (4 molas) e ≥ 359 N para segurar no limite de serviço.
+**Fazer:** procurar força ou rigidez publicada das molas e o ângulo das rampas (anúncios, catálogos de peças paralelas); decidir a regra em `docs/margens.md` antes de mudar o modelo.
+**Pronto:** E013 representando a UG2, ou o motivo de não dar, na página e no caderno. **Não fazer:** ajustar mola ou atrito só para a margem passar de 1.
+
+## P53: raio interno no desenho da embreagem
+
+O desenho (`lab/src/pecas/embreagem.ts`, `M`) usa faixa de atrito de 48 a 55 mm e dentes do cubo até 47 mm. A cota achada na P37 dá 45,5 mm por dentro, e discos de aço com dentes de 42,75 a 45,25 mm.
+**Fazer:** ajustar discos, cubo e os modelos do Blender a essas cotas; conferir colisões e julgar de novo.
+**Pronto:** desenho com as cotas publicadas e o teste de colisão passando.

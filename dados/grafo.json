@@ -456,7 +456,9 @@
         "embreagem.disco_friccao",
         "embreagem.disco_friccao_limite",
         "embreagem.altura_pacote",
-        "embreagem.raio_disco_foto"
+        "embreagem.raio_disco_foto",
+        "embreagem.raio_externo",
+        "embreagem.raio_interno"
       ],
       "funcao": "As abas de fora encaixam nas fendas da cesta: giram sempre com o motor. Apertados contra os discos de aço, arrastam o cubo e o câmbio; soltos, giram em vão."
     },

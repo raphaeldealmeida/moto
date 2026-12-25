@@ -3192,38 +3192,40 @@
     {
       "id": "embreagem.raio_interno",
       "nome": "Raio interno da faixa de atrito dos discos",
-      "valor": 0.045,
+      "valor": 0.0455,
       "unidade": "m",
       "faixa": [
-        0.04,
-        0.05
+        0.045,
+        0.046
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Não cotado; proporção da vista explodida do catálogo (prancha 18) e de embreagens da mesma classe"
+        "documento": "https://www.genialmotor.it/en/clutch-plates-newfren-performance-line-ktm-duke-200-2012-2020-256541.html",
+        "local": "Anúncio Newfren F1453R na Genialmotor (lido em 25/12/2026): 5 discos de fricção de Ø 110 × 91 mm e 3 mm, 8 abas, e 1 de Ø 109,5 × 100 mm e 3,7. A 99rpm (https://www.99rpm.com/bajaj/clutch-plates-pulsar-ns200-bs6-2021-22.html) vende o kit genuíno da NS200, 36JU0002/36JL0008, como \"Kit Fric Plates Ktm 200\""
       },
-      "variante": "NS200"
+      "variante": "KTM 200 Duke; kit da NS200 BS4/BS6",
+      "nota": "Cota de peça paralela para a KTM 200 Duke, não da Bajaj. O kit da UG2 é outro código (36JP0149) e não tem cota publicada. Vale para 5 dos 6 discos; o sexto tem 50 mm por dentro (mola antitrepidação), e isso muda o raio médio em menos de 1 %. Era suposto em 45 mm (40 a 50) até a P37."
     },
     {
       "id": "embreagem.raio_externo",
       "nome": "Raio externo da faixa de atrito dos discos",
-      "valor": 0.062,
+      "valor": 0.055,
       "unidade": "m",
       "faixa": [
-        0.058,
-        0.068
+        0.054,
+        0.056
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "documento",
       "fonte": {
-        "documento": null,
-        "local": "Não cotado; idem"
+        "documento": "https://www.genialmotor.it/en/clutch-plates-newfren-performance-line-ktm-duke-200-2012-2020-256541.html",
+        "local": "Anúncio Newfren F1453R na Genialmotor (lido em 25/12/2026): 5 discos de fricção de Ø 110 × 91 mm e 3 mm, 8 abas, e 1 de Ø 109,5 × 100 mm e 3,7. A 99rpm (https://www.99rpm.com/bajaj/clutch-plates-pulsar-ns200-bs6-2021-22.html) vende o kit genuíno da NS200, 36JU0002/36JL0008, como \"Kit Fric Plates Ktm 200\""
       },
-      "variante": "NS200"
+      "variante": "KTM 200 Duke; kit da NS200 BS4/BS6",
+      "nota": "Cota de peça paralela para a KTM 200 Duke, não da Bajaj. O kit da UG2 é outro código (36JP0149) e não tem cota publicada. Era suposto em 62 mm (58 a 68) até 25/12/2026 (P37). Bate com a medida nas fotos (embreagem.raio_disco_foto)."
     },
     {
       "id": "embreagem.altura_pacote",
@@ -3279,7 +3281,7 @@
         "local": "fotos GF06B656 (p. 6-13, escala: altura do cubo, 28,9 mm; dá 53 a 56 mm) e GF06B644 (p. 6-13, escala: engrenagem de 72 dentes, que depende da distância primária suposta; dá 55 mm)"
       },
       "variante": "carburada",
-      "nota": "Fica abaixo da suposição da E013 (embreagem.raio_externo, 62 mm, faixa 58 a 68). Usado só no desenho; a E013 não mudou (P37)."
+      "nota": "Medida independente nas fotos, que a cota do anúncio (embreagem.raio_externo, 55 mm) confirma. Usado só no desenho."
     },
     {
       "id": "embreagem.curso_afastamento",
