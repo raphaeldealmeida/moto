@@ -9,7 +9,7 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
   - 55 V em vazio a 4000 rpm (manual de serviço da carburada);
   - 17,2 A a 4000 rpm em 14 V (nota de treinamento da FI ABS USD).
 - **Consumo:**
-  - farol de 55 W e lanternas de posição (fichas técnicas);
+  - farol de 55 W e lanternas de posição (nota de treinamento da FI ABS USD, lâmpada H4; o farol da UG2 é de LED e os manuais dela não publicam a potência);
   - consumo fixo de ~5 A: ECU, injeção, ignição, bomba, ABS e painel (suposição);
   - ventoinha de ~4 A (suposição).
 
@@ -26,13 +26,13 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 
 ### Perguntas do 3D (página **F5 · Elétrica no lugar**, `#F5-ELET`)
 
-Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → emenda do chicote, de onde saem farol, painel e ventoinha; o que sobra passa pelo fusível no relé de partida e entra na bateria) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
+Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → emenda do chicote, de onde saem farol, painel e ventoinha; entre a emenda e a bateria fica o fusível principal, no relé de partida) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
 
 5. **O rotor gira sempre junto com o virabrequim, mas a corrente que o alternador entrega quase para de crescer acima de uns 4000 rpm. O que no estator segura a corrente quando a rotação sobe?**
    - Previsão: ___
 6. **O regulador fica longe do motor, sob o banco, e é cheio de aletas. Com a bateria cheia, para onde vai a energia que o alternador continua produzindo?**
    - Previsão: ___
-7. **Por que a corrente de carga passa pelo fusível principal, no relé de partida, antes de chegar à bateria, em vez de ir direto do regulador ao borne?**
+7. **As cargas saem do fio do regulador antes do fusível principal, que fica no relé de partida. Então que corrente passa por esse fusível: a do alternador inteira, ou só a que entra na bateria e sai dela?**
    - Previsão: ___
 
 ## Validação (regra escrita antes, em `docs/margens.md`)
@@ -74,7 +74,11 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
    - Por isso a versão FI precisa de um alternador mais forte que a carburada: o estator tem resistência menor.
 5. **A reatância das próprias bobinas.** A tensão induzida cresce com a rotação, mas a reatância (indutância × frequência) também. Acima de alguns milhares de rpm as duas crescem juntas e a corrente tende a um teto: no modelo, 14,3 A a 2000 rpm, 17,2 A a 4000, 17,7 A a 6000, 18,0 A a 10.000 e no máximo 18,2 A. É uma proteção natural: o alternador de ímã permanente não "dispara" em rotação alta.
 6. **Vira calor.** Num alternador de ímã permanente não dá para desligar o campo (os ímãs estão sempre lá). O regulador mais comum nesse caso (em paralelo, "shunt") desvia a corrente que sobra, quase em curto, e ela esquenta o regulador e o estator. Por isso as aletas ao ar, longe do calor do motor. A E012 não modela essa parte: ela supõe que a bateria aceita todo o saldo. O tipo do regulador da NS200 não está confirmado em fonte.
-7. **Porque quem pode despejar corrente num curto é a bateria, não o alternador.** O alternador para perto de 18 A (pergunta 5); a bateria entrega centenas de ampères num curto. O fusível precisa ficar perto da bateria para proteger o cabo inteiro, e o relé de partida é o ponto do positivo mais perto dela (diagrama de carga da nota de treinamento da FI: fusível de 30 A "Location on Starter Relay"). Os 30 A ficam acima do máximo do alternador, então o fusível não queima na carga normal.
+7. **Só a que entra na bateria ou sai dela.** No diagrama de carga da nota de treinamento da FI (p. 131), o fio do regulador encontra a emenda de onde saem as cargas, e o fusível de 30 A ("Location on Starter Relay") fica no ramo entre essa emenda e a bateria.
+   - Com só o farol, a 4000 rpm, o alternador entrega ~17,2 A, as cargas levam ~9,5 A e pelo fusível passam ~7,7 A, entrando na bateria. Em marcha lenta com tudo ligado passam ~3 A, saindo dela.
+   - O motor de partida (40 a 45 A) tem cabo próprio, pelo relé, e não passa pelo fusível.
+   - O lugar faz sentido porque quem pode despejar corrente num curto é a bateria, não o alternador, que para perto de 18 A (pergunta 5). Perto da bateria, o fusível protege o cabo quase inteiro.
+   - Até 25/12/2026 esta pergunta dizia que a corrente de carga inteira passava pelo fusível; estava errado.
 
 </details>
 

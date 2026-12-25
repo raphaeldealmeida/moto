@@ -13,18 +13,28 @@
 import { mountLesson, fmt, clamp, moveDots } from './lesson.js';
 import { corte, parafuso } from './desenho.js';
 
-// ---- Dados do manual de serviço da NS200: bateria selada 12 V 8 Ah (ETZ-9-BS), 12,6 V ou mais carregada; alternador trifásico,
-// saída máxima 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm, resistência do estator 0,8 Ω; tensão de carga 14,4 ± 0,3 V a 1.500 rpm;
-// fusível principal 20 A; farol 12 V 55 W (baixo); lanterna/freio em LED; partida elétrica com trava (neutro ou embreagem).
-// ---- Estimativas: curva de corrente do alternador entre os pontos do manual, consumo da ECU/bomba/injeção (5 A),
-// ventoinha (5 A), motor de partida (90 A por 1,5 s), resistência interna da bateria e limite da luz de tensão (12 V).
-const CAP = 8, VCARGA = 14.4, ILAMP = 55 / 12, IBASE = 5, IFAN = 5, IST = 90, TST = 1.5, VMINST = 9.5, VLUZ = 12.0;
-const ialt = rpm => 14.5 * (1 - Math.exp(-Math.pow(rpm / 2500, 1.5)));
+// ---- Fontes, nesta ordem: documentos da UG2; o que eles não trazem vem da FI ABS anterior, com o painel de antes do TFT.
+// UG2 (manual do usuário 2025, manual BR, catálogo 03/2026): bateria 12 V 8 Ah VRLA (MTX9A), partida por até 5 s, trava (neutro ou embreagem), farol de LED.
+// Nota de treinamento da FI ABS USD (Training Notes pulsar ns200.pdf): 17,2 ± 0,5 A a 4.000 rpm e 14 V, 14,4 ± 0,2 V, estator 0,4 a 0,6 Ω,
+// fusível principal de 30 A no relé de partida (diagrama de carga, p. 131), 12,8 V em repouso, ventoinha 98/92 °C, farol H4 de 55/60 W.
+// Manual de serviço FI ABS (América Latina): motor de partida 40 a 45 A, medido com as 3 velas desconectadas.
+// ---- Estimativas: consumo da ECU/bomba/injeção (5 A) e da ventoinha (4 A), os mesmos da E012; duração da partida (1,5 s), resistência
+// interna da bateria com cabos, tensão mínima de partida e limite da luz de tensão. A UG2 não publica a potência do farol de LED: fica a da H4.
+const CAP = 8, VCARGA = 14.4, ILAMP = 55 / 12, IBASE = 5, IFAN = 4, IST = 42.5, TST = 1.5, VMINST = 9.5, VLUZ = 12.0;
+const TXST = '40 a 45 A';
+// Corrente do alternador a 14,4 V: a mesma conta da E012 (lab/src/modelos/eletrica.ts), calibrada em 17,2 A a 4.000 rpm (FI) e em
+// 55 V em vazio a 4.000 rpm (só a carburada publica).
+const ialt = rpm => {
+  const w = rpm * Math.PI / 30, E = 0.0758077231 * w, V = (VCARGA + 1.8) / 2.34, R = 0.25, X = 0.0051082612 * w;
+  if (E <= V) return 0;
+  const a = R * R + X * X;
+  return (-V * R + Math.sqrt(V * V * R * R - a * (V * V - E * E))) / a * Math.sqrt(1.5);
+};
 
 function model(S) {
   const run = S.run, health = S.hp / 100, Ceff = CAP * health;
-  const Vrest = 11.8 + 0.8 * S.soc - 0.12 * (1 - health);
-  const Rint = 0.015 + 0.05 * (1 - S.soc) + 0.05 * (1 - health);
+  const Vrest = 11.8 + S.soc - 0.12 * (1 - health);
+  const Rint = 0.03 + 0.07 * (1 - S.soc) + 0.1 * (1 - health);
   const Iload = (S.lamp ? ILAMP : 0) + (run ? IBASE : 0) + (run && S.fan ? IFAN : 0);
   const rpmE = run ? S.rpm : 0;
   const Ia = run && !S.rrOff ? ialt(rpmE) : 0;
@@ -34,7 +44,8 @@ function model(S) {
   else Vbus = Vrest - Math.max(0, Iload - Ia) * Rint;
   if (S.cr > 0) Vbus = Vrest - IST * Rint;
   const dis = Math.max(0, -net);
-  return { run, health, Ceff, Vrest, Rint, Iload, Ia, net, Vbus, dis, aut: dis > 0.05 ? S.soc * Ceff / dis : Infinity, led: Vbus < VLUZ, Vst: Vrest - IST * Rint, ok: Vrest - IST * Rint >= VMINST };
+  const Ibat = net > 0 && S.soc >= 1 ? 0 : net;             // o que passa pelo fusível principal: entra (+) ou sai (−) da bateria
+  return { Ibat, run, health, Ceff, Vrest, Rint, Iload, Ia, net, Vbus, dis, aut: dis > 0.05 ? S.soc * Ceff / dis : Infinity, led: Vbus < VLUZ, Vst: Vrest - IST * Rint, ok: Vrest - IST * Rint >= VMINST };
 }
 const busAt = (S, rpm) => { const m = model({ ...S, rpm, run: true, cr: 0 }); return m.Vbus; };
 
@@ -94,18 +105,19 @@ function cena() {
       <text class="t2" id="vRR" x="322" y="206">—</text>
       <rect x="284" y="168" width="16" height="28" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
       ${[175, 182, 189].map(y => `<rect x="288" y="${y - 1.5}" width="8" height="3" fill="url(#k-latao)"/>`).join('')}
-      <rect x="404" y="176" width="12" height="24" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/>
-      <rect x="340" y="220" width="20" height="10" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/></g>`;
+      <rect x="404" y="176" width="12" height="24" rx="2" fill="url(#k-borr)" class="ink" stroke-width="1"/></g>`;
 
-  // fusível de lâmina 20 A (amarelo) no porta-fusível
+  // fusível principal de 30 A (lâmina verde), entre a emenda do chicote e a bateria
   const fuse = `<g data-part="fuse">
-      <text class="t1" x="418" y="150">Fusível 20 A</text>
+      <text class="t1" x="344" y="254" text-anchor="end">Fusível 30 A</text><text class="t3" x="344" y="268" text-anchor="end">no relé de partida</text>
+      <text class="t2" id="vFus" x="372" y="306" text-anchor="middle">—</text>
+      <g transform="translate(-74 92)">
       <rect x="424" y="176" width="44" height="22" rx="3" fill="url(#k-borr)" class="ink" stroke-width="1"/>
-      <rect x="428" y="157" width="36" height="9" rx="2" fill="#ca8a04" class="ink" stroke-width="1"/>
-      <rect x="431" y="165" width="30" height="21" fill="#facc15" fill-opacity=".8" class="ink" stroke-width="1"/>
+      <rect x="428" y="157" width="36" height="9" rx="2" fill="#15803d" class="ink" stroke-width="1"/>
+      <rect x="431" y="165" width="30" height="21" fill="#22c55e" fill-opacity=".8" class="ink" stroke-width="1"/>
       <rect x="434" y="168" width="8" height="18" fill="url(#k-latao)" class="ink" stroke-width=".6"/><rect x="450" y="168" width="8" height="18" fill="url(#k-latao)" class="ink" stroke-width=".6"/>
-      <path d="M442 172 C445 165 447 179 450 172" fill="none" stroke="#a16207" stroke-width="1.6"/>
-      <text x="446" y="164" text-anchor="middle" style="fill:#1f2937;font:700 7px system-ui">20</text></g>`;
+      <path d="M442 172 C445 165 447 179 450 172" fill="none" stroke="#14532d" stroke-width="1.6"/>
+      <text x="446" y="164" text-anchor="middle" style="fill:#1f2937;font:700 7px system-ui">30</text></g></g>`;
 
   // cargas: farol (corte do refletor), ECU (caixa com conector) e ventoinha (vista de frente, gira)
   const lamp = `<g data-part="lamp">
@@ -117,7 +129,7 @@ function cena() {
       <g id="lampb" opacity="0">${[-14, 0, 14].map(d => `<path d="M594 ${150 + d * 0.6} l12 ${d * 0.45}" stroke="#facc15" stroke-width="2" stroke-linecap="round"/>`).join('')}</g>
       <ellipse id="lampc" cx="557" cy="150" rx="9.5" ry="6.5" style="fill:var(--k-cav)" class="ink" stroke-width="1"/>
       <path d="M551 150 l2 -2.5 l2 5 l2 -5 l2 5 l2 -5 l2 2.5" fill="none" stroke="#92400e" stroke-width=".9"/>
-      <text class="t1" x="614" y="146">Farol</text><text class="t3" x="614" y="162">55 W (baixo)</text></g>`;
+      <text class="t1" x="614" y="146">Farol</text><text class="t3" x="614" y="162">conta: H4 de 55 W</text></g>`;
   const ecu = `<g data-part="ecu">
       <rect x="532" y="208" width="66" height="40" rx="4" fill="url(#k-alu-v)" class="ink" stroke-width="1.2" filter="url(#k-sombra)"/>
       <path d="M538 216 H592 M538 240 H592" class="fino"/>
@@ -157,7 +169,7 @@ function cena() {
       <rect x="306" y="352" width="108" height="66" class="cav"/>${celulas}
       ${borne(318, true)}${borne(402, false)}
       <text x="336" y="344" style="fill:#f8fafc;font:700 9px system-ui">+</text><text x="380" y="344" style="fill:#f8fafc;font:700 9px system-ui">−</text>
-      <text x="348" y="344" style="fill:#e5e7eb;font:600 7px system-ui">ETZ-9-BS</text>
+      <text x="348" y="344" style="fill:#e5e7eb;font:600 7px system-ui">MTX9A</text>
       <rect x="430" y="334" width="12" height="84" rx="2" class="cav ink" stroke-width="1"/>
       <rect id="soc" x="432" y="336" width="8" height="80" style="fill:#22c55e"/>
       <path d="M430 355 h4 M430 376 h4 M430 397 h4" class="fino"/>
@@ -195,13 +207,13 @@ function cena() {
       <rect x="254" y="313" width="10" height="22" fill="url(#k-borr)" class="ink" stroke-width=".7"/>
       <text class="t3" x="226" y="300">relé</text></g>`;
 
-  // chicote: Y (CA, amarelo), saída + (vermelho), barramento após o fusível (vermelho/branco), massa (preto)
+  // chicote: Y (CA, amarelo), saída + (vermelho), emenda e cargas (vermelho/branco), ramo da bateria com o fusível (vermelho), massa (preto)
   const fios = [-5, 0, 5].map(d => fio(`M207 ${196 + d} H${248 + d} L${262 + d} ${182 + d} H286`, COR.y, 2.2)).join('') +
-    fio('M416 188 H424', COR.r) + fio('M350 230 V304 H318 V322', COR.r) +
-    fio('M468 188 H512 M512 150 V300 M512 150 H538 M512 228 H524 M512 300 H534', COR.r, 3, COR.w) +
+    fio('M440 188 V280 H394 M350 280 H318 V322', COR.r) +
+    fio('M416 188 H512 M512 150 V300 M512 150 H538 M512 228 H524 M512 300 H534', COR.r, 3, COR.w) +
     fio('M310 328 H268 M226 328 H196 V345', COR.r, 5) +
     fio('M402 322 V312 H478 V322', COR.p) +
-    `<circle cx="512" cy="188" r="3" style="fill:var(--k-ink)"/><circle cx="512" cy="228" r="3" style="fill:var(--k-ink)"/>
+    `<circle cx="440" cy="188" r="3" style="fill:var(--k-ink)"/><circle cx="512" cy="188" r="3" style="fill:var(--k-ink)"/><circle cx="512" cy="228" r="3" style="fill:var(--k-ink)"/>
      <path d="M468 322 h20 M472 326 h12 M476 330 h4" style="stroke:var(--k-ink)" stroke-width="1.6"/><text class="t3" x="492" y="330">massa</text>
      <text class="t3" x="214" y="218">3 fios Y (CA)</text>`;
 
@@ -210,14 +222,14 @@ function cena() {
     <style>#sys .t1, #sys .t2, #sys .t3 { paint-order: stroke; stroke: var(--k-paper); stroke-width: 3px; stroke-linejoin: round; }</style>
     ${fios}${alt}${rr}${fuse}${lamp}${ecu}${fan}${led}${bat}${starter}
     ${dots('ac', 4, '#38bdf8')}${dots('chg', 4, '#22c55e')}${dots('dis', 4, '#ef4444')}${dots('bus', 4, '#38bdf8')}${dots('st', 5, '#f97316')}
-    <text class="t2" id="vBus" x="425" y="216">—</text><text class="t3" x="520" y="360" id="vMsg"></text>`;
+    <text class="t2" id="vBus" x="450" y="210">—</text><text class="t3" x="520" y="360" id="vMsg"></text>`;
 }
 
 const PATHS = {
   ac: { pts: [[207, 196], [248, 196], [262, 182], [286, 182]], n: 4 },
-  chg: { pts: [[350, 230], [350, 304], [318, 304], [318, 322]], n: 4 },
-  dis: { pts: [[318, 322], [318, 304], [350, 304], [350, 230]], n: 4 },
-  bus: { pts: [[468, 188], [512, 188], [512, 150], [538, 150]], n: 4 },
+  chg: { pts: [[440, 188], [440, 280], [318, 280], [318, 322]], n: 4 },
+  dis: { pts: [[318, 322], [318, 280], [440, 280], [440, 188]], n: 4 },
+  bus: { pts: [[440, 188], [512, 188], [512, 150], [538, 150]], n: 4 },
   st: { pts: [[310, 328], [196, 328], [196, 345]], n: 5 }
 };
 const ph = {};
@@ -233,7 +245,7 @@ mountLesson({
   ],
   selects: [{ id: 'warp', label: 'Tempo acelerado', options: [['60', '60× (1 min por segundo)'], ['600', '600× (muito rápido)'], ['1', '1× (tempo real)']] }],
   toggles: [
-    { id: 'lamp', label: 'Farol ligado (55 W)', val: true }, { id: 'fan', label: 'Ventoinha ligada', val: false },
+    { id: 'lamp', label: 'Farol ligado (conta de 55 W)', val: true }, { id: 'fan', label: 'Ventoinha ligada', val: false },
     { id: 'neu', label: 'Neutro ou embreagem puxada', val: true },
     { id: 'rrOff', label: 'Falha: regulador sem carga', val: false }, { id: 'rrHigh', label: 'Falha: tensão alta', val: false }
   ],
@@ -260,15 +272,15 @@ mountLesson({
     ['rr', 'bat', 'fuse', 'led'],
     ['bat', 'led', 'starter'],
     ['starter', 'bat', 'led'],
-    ['alt', 'rr', 'bat', 'lamp', 'ecu', 'fan', 'led']
+    ['alt', 'rr', 'fuse', 'bat', 'lamp', 'ecu', 'fan', 'led']
   ],
   parts: {
-    alt: { name: 'Alternador (estator e rotor)', desc: 'O rotor tem ímãs e gira preso ao virabrequim; o estator tem as bobinas, onde nasce a corrente alternada trifásica (fios amarelos Y). Manual: saída máxima de 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm (medindo entre dois fios Y) e resistência do estator de 0,8 ± 0,1 Ω a 25 °C. Estator em curto ou aberto dá pouca ou nenhuma carga; ímãs fracos (queda, calor, idade) também.' },
-    rr: { name: 'Retificador / regulador', desc: (S, M) => `Duas funções numa caixa: <b>retificar</b> (virar a corrente alternada em contínua) e <b>regular</b> (limitar a tensão). Manual: 14,4 ± 0,3 V a 1.500 rpm. Agora o barramento está em ${fmt(M.Vbus, 1)} V. Se a tensão ficar muito acima, o regulador está com defeito ou mal ligado; se não subir com a rotação, o defeito é nele ou no alternador. Tensão alta por muito tempo pode danificar a ECU (código P0563).` },
-    fuse: { name: 'Fusível principal 20 A', desc: 'Protege os fios e a ECU contra curto. O manual manda nunca trocar por um de maior capacidade e nunca ligar direto ("jumper"): um fio que passa da conta esquenta e pode pegar fogo antes de o fusível queimar.' },
-    bat: { name: 'Bateria selada 12 V 8 Ah', desc: (S, M) => `Modelo ETZ-9-BS, selada: não precisa completar água e nunca se abre a tampa. Cheia, mede 12,6 V ou mais (com a moto desligada e depois de 30 min de repouso). Agora: ${fmt(M.Vrest, 2)} V em repouso, ${fmt(S.soc * 100, 0)}% de carga, saúde ${S.hp}%. Se não chega a 12,6 V depois de recarregar, o manual manda considerar a bateria defeituosa.` },
-    starter: { name: 'Motor de partida', desc: (S, M) => `Motor elétrico que gira o virabrequim para o motor pegar. Consome muita corrente por poucos segundos (aqui, estimativa de ${IST} A por ${TST} s), então a tensão da bateria cai bastante. Cálculo da aula: ${fmt(M.Vst, 1)} V durante a partida; abaixo de ${fmt(VMINST, 1)} V a moto não pega. Há uma trava: só gira em neutro ou com a embreagem puxada.` },
-    lamp: { name: 'Farol', desc: 'Lâmpada de 55 W no facho baixo (60 W no alto). 55 W ÷ 12 V ≈ 4,6 A. Ligado sempre com a moto funcionando, é a carga mais pesada do dia a dia; lanterna e luz de freio são LED e gastam pouco.' },
+    alt: { name: 'Alternador (estator e rotor)', desc: 'O rotor tem ímãs e gira preso ao virabrequim; o estator tem as bobinas, onde nasce a corrente alternada trifásica (fios amarelos Y). Nota de treinamento da FI: 17,2 ± 0,5 A a 4.000 rpm (a 14 V) e 0,4 a 0,6 Ω entre dois fios Y. A tensão em vazio (55 V CA ou mais a 4.000 rpm) só a carburada publica. Estator em curto ou aberto dá pouca ou nenhuma carga; ímãs fracos (queda, calor, idade) também.' },
+    rr: { name: 'Retificador / regulador', desc: (S, M) => `Duas funções numa caixa: <b>retificar</b> (virar a corrente alternada em contínua) e <b>regular</b> (limitar a tensão). Nota de treinamento da FI: 14,4 ± 0,2 V. Agora o barramento está em ${fmt(M.Vbus, 1)} V. Se a tensão ficar muito acima, o regulador está com defeito ou mal ligado; se não subir com a rotação, o defeito é nele ou no alternador. Tensão alta por muito tempo pode danificar a ECU (código P0563).` },
+    fuse: { name: 'Fusível principal 30 A', desc: (S, M) => `Fica no relé de partida, entre a bateria e a emenda de onde saem as cargas. Por ele só passa o que entra na bateria ou sai dela, não a corrente inteira do alternador: agora ${fmt(Math.abs(M.Ibat), 1)} A${M.Ibat > 0.05 ? ', entrando' : M.Ibat < -0.05 ? ', saindo' : ''}. O motor de partida tem cabo próprio e não passa por ele. Protege os fios contra um curto alimentado pela bateria. Depois dele, a caixa sob o banco tem um fusível por circuito (7,5 A e 15 A). O manual manda nunca trocar por um de maior capacidade e nunca ligar direto ("jumper"): um fio que passa da conta esquenta e pode pegar fogo antes de o fusível queimar.` },
+    bat: { name: 'Bateria selada 12 V 8 Ah', desc: (S, M) => `Código MTX9A no catálogo da UG2, selada (VRLA): não precisa completar água e nunca se abre a tampa. Cheia e em repouso, mede 12,8 V (nota de treinamento da FI). Agora: ${fmt(M.Vrest, 2)} V em repouso, ${fmt(S.soc * 100, 0)}% de carga, saúde ${S.hp}%. Se não chega perto disso depois de recarregada, desconfie da bateria.` },
+    starter: { name: 'Motor de partida', desc: (S, M) => `Motor elétrico que gira o virabrequim para o motor pegar. Consome ${TXST} (manual de serviço da FI ABS anterior, medido com as 3 velas desconectadas; os documentos da UG2 não dão esse número), então a tensão da bateria cai bastante. A aula usa ${fmt(IST, 1)} A por ${fmt(TST, 1)} s (a duração é estimativa; o manual limita a 5 s). Cálculo da aula: ${fmt(M.Vst, 1)} V durante a partida; abaixo de ${fmt(VMINST, 1)} V a moto não pega. Há uma trava: só gira em neutro ou com a embreagem puxada.` },
+    lamp: { name: 'Farol', desc: 'Na UG2 o farol é de LED, e o manual não diz quanto ele gasta. A conta usa a lâmpada H4 da FI anterior: 55 W no facho baixo (60 W no alto), 55 W ÷ 12 V ≈ 4,6 A. O LED deve gastar menos, então o saldo real tende a ser melhor que o da aula. Lanterna e luz de freio também são LED.' },
     ecu: { name: 'ECU, injeção, bomba e ignição', desc: `A injeção eletrônica precisa de energia para comandar injetor, bomba de combustível, bobina e sensores. É um consumo de base sempre presente com o motor ligado (aqui estimado em ${IBASE} A).` },
     fan: { name: 'Ventoinha do radiador', desc: `Liga a 98 °C e desliga a 92 °C, comandada pela ECU. Em marcha lenta no trânsito é o que mais pesa no balanço elétrico (estimado em ${IFAN} A).` },
     led: { name: 'Luz de tensão da bateria', desc: `LED vermelho no painel. Acende por alguns segundos ao ligar a chave (autoteste) e deve apagar com o motor funcionando. O manual não dá o limite de acendimento; esta aula usa ${VLUZ} V (estimativa).` }
@@ -282,26 +294,26 @@ mountLesson({
     return `<span class="pill ${cls}">${txt}</span><br>Luz de tensão: <b>${M.led ? 'ACESA' : 'apagada'}</b>${S.msg ? '<br>' + S.msg : ''}`;
   },
   charts: [
-    { id: 'v', title: 'Tensão no barramento × rotação (cargas atuais)', cap: 'Faixa verde: tensão de carga do manual (14,4 ± 0,3 V a 1.500 rpm). Abaixo de ~12 V a luz acende. Sem geração suficiente a tensão cai para a da bateria.',
+    { id: 'v', title: 'Tensão no barramento × rotação (cargas atuais)', cap: 'Faixa verde: tensão de carga da nota de treinamento (14,4 ± 0,2 V). Abaixo de ~12 V a luz acende. Sem geração suficiente a tensão cai para a da bateria.',
       draw: (S, M) => {
         const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = v => y1 - (v - 10) / 7.5 * (y1 - y0);
         let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(busAt(S, r)).toFixed(1)}`;
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
-          <rect x="${x0}" y="${Y(14.7)}" width="${x1 - x0}" height="${Y(14.1) - Y(14.7)}" fill="#4ade80" opacity=".3"/>
+          <rect x="${x0}" y="${Y(14.6)}" width="${x1 - x0}" height="${Y(14.2) - Y(14.6)}" fill="#4ade80" opacity=".3"/>
           <line x1="${x0}" x2="${x1}" y1="${Y(VLUZ)}" y2="${Y(VLUZ)}" stroke="#f87171" stroke-dasharray="4 3"/>
           <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.rpm)}" cy="${Y(M.Vbus)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
         [10, 12, 14, 16].forEach(v => h += `<text x="${x0 - 4}" y="${Y(v) + 3}" text-anchor="end">${v}</text>`);
         [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
         return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · tensão (V)</text>`;
       } },
-    { id: 'i', title: 'Corrente do alternador × consumo', cap: 'Azul: o que o alternador gera. Amarelo: o que as cargas pedem. Onde a azul cruza a amarela, a bateria para de descarregar e começa a carregar. Ponto do manual: 14,5 A a 8.000 rpm.',
+    { id: 'i', title: 'Corrente do alternador × consumo', cap: 'Azul: o que o alternador gera. Amarelo: o que as cargas pedem. Onde a azul cruza a amarela, a bateria para de descarregar e começa a carregar. Ponto verde, da nota de treinamento: 17,2 A a 4.000 rpm.',
       draw: (S, M) => {
-        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = a => y1 - a / 16 * (y1 - y0);
+        const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = r => x0 + (r - 800) / 9700 * (x1 - x0), Y = a => y1 - a / 20 * (y1 - y0);
         let d = ''; for (let r = 800; r <= 10500; r += 200) d += `${r > 800 ? 'L' : 'M'}${X(r).toFixed(1)} ${Y(S.rrOff ? 0 : ialt(r)).toFixed(1)}`;
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/>
           <line x1="${x0}" x2="${x1}" y1="${Y(M.Iload)}" y2="${Y(M.Iload)}" stroke="#fbbf24" stroke-width="2"/>
-          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(8000)}" cy="${Y(14.5)}" r="4" fill="#4ade80"/><circle cx="${X(S.rpm)}" cy="${Y(M.Ia)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
-        [0, 5, 10, 15].forEach(a => h += `<text x="${x0 - 4}" y="${Y(a) + 3}" text-anchor="end">${a}</text>`);
+          <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(4000)}" cy="${Y(17.2)}" r="4" fill="#4ade80"/><circle cx="${X(S.rpm)}" cy="${Y(M.Ia)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>`;
+        [0, 5, 10, 15, 20].forEach(a => h += `<text x="${x0 - 4}" y="${Y(a) + 3}" text-anchor="end">${a}</text>`);
         [2000, 4000, 6000, 8000, 10000].forEach(r => h += `<text x="${X(r)}" y="${y1 + 12}" text-anchor="middle">${r}</text>`);
         return h + `<text x="${(x0 + x1) / 2}" y="${y1 + 24}" text-anchor="middle">rotação (rpm) · corrente (A)</text>`;
       } }
@@ -312,24 +324,24 @@ mountLesson({
       <p>Hoje o consumo é de <code>${fmt(M.Iload, 1)} A</code> e o alternador entrega <code>${fmt(M.Ia, 1)} A</code>.</p>
       <p class="try">Experimente: toque nas peças do esquema e ligue e desligue o farol.</p>` },
     { title: 'O alternador trifásico', text: (S, M) => `
-      <p>Os ímãs do rotor passam pelas três bobinas do estator e criam <b>tensão alternada</b>. Quanto mais rápido gira, mais tensão e mais corrente: o manual cita <b>55 V CA ou mais a 4.000 rpm</b> e <b>14,5 A a 8.000 rpm</b>.</p>
-      <p>Por isso em <b>marcha lenta</b> o alternador gera pouco: agora ${fmt(ialt(1500), 1)} A a 1.500 rpm contra ${fmt(ialt(8000), 1)} A a 8.000 rpm (a curva entre esses pontos é estimada).</p>
+      <p>Os ímãs do rotor passam pelas três bobinas do estator e criam <b>tensão alternada</b>. Quanto mais rápido gira, mais tensão e mais corrente, até perto de um teto: a nota de treinamento da FI dá <b>17,2 ± 0,5 A a 4.000 rpm</b>.</p>
+      <p>Por isso em <b>marcha lenta</b> o alternador gera pouco: agora ${fmt(ialt(1500), 1)} A a 1.500 rpm contra ${fmt(ialt(4000), 1)} A a 4.000 rpm e ${fmt(ialt(8000), 1)} A a 8.000 rpm (só o ponto de 4.000 rpm é publicado; a curva é o modelo da E012).</p>
       <p class="try">Experimente: ligue o motor, use "Marcha lenta + farol" e olhe o gráfico de corrente.</p>` },
     { title: 'Retificador e regulador', text: (S, M) => `
-      <p>A bateria só aceita corrente contínua e uma tensão fixa. O <b>retificador</b> converte a alternada em contínua; o <b>regulador</b> limita a tensão em <b>14,4 V</b> (14,4 ± 0,3 V a 1.500 rpm, pelo manual), descartando o excesso em calor.</p>
+      <p>A bateria só aceita corrente contínua e uma tensão fixa. O <b>retificador</b> converte a alternada em contínua; o <b>regulador</b> limita a tensão em <b>14,4 V</b> (14,4 ± 0,2 V, pela nota de treinamento), descartando o excesso em calor.</p>
       <p>Se o regulador falha para cima, a tensão passa de 16 V e pode danificar a ECU e as lâmpadas; se falha para baixo ("sem carga"), a bateria descarrega e a moto morre.</p>
       <p class="try">Experimente: marque "Falha: tensão alta" e depois "Falha: regulador sem carga" com a moto ligada.</p>` },
     { title: 'A bateria', text: (S, M) => `
-      <p>É uma bateria <b>selada de 12 V 8 Ah</b>: não se abre nem se completa com água. Cheia, mede <b>12,6 V ou mais</b>. Em repouso, a tensão cai conforme descarrega: agora ${fmt(S.soc * 100, 0)}% → ${fmt(M.Vrest, 2)} V.</p>
+      <p>É uma bateria <b>selada de 12 V 8 Ah</b>: não se abre nem se completa com água. Cheia, mede <b>12,8 V</b>. Em repouso, a tensão cai conforme descarrega: agora ${fmt(S.soc * 100, 0)}% → ${fmt(M.Vrest, 2)} V.</p>
       <p>Com saldo negativo a carga cai: hoje o déficit é de <code>${fmt(M.dis, 1)} A</code>${isFinite(M.aut) ? `, ou ${fmt(M.aut * 60, 0)} min até esvaziar` : ''}. Uma bateria velha (saúde menor) guarda menos e tem mais resistência interna.</p>
       <p class="try">Experimente: faça "Marcha lenta + farol" com a ventoinha ligada e acelere o tempo para ver a carga cair.</p>` },
     { title: 'A partida', text: (S, M) => `
-      <p>O <b>motor de partida</b> gira o virabrequim com muita corrente (nesta aula, estimada em ${IST} A por ${TST} s). Essa corrente derruba a tensão: agora seriam <b>${fmt(M.Vst, 1)} V</b> na partida${M.ok ? ', o suficiente' : ', pouco demais'}. Abaixo de ${fmt(VMINST, 1)} V a ECU reinicia e a moto não pega: só se ouve o "clique".</p>
+      <p>O <b>motor de partida</b> gira o virabrequim com muita corrente: <b>${TXST}</b>, pelo manual de serviço da FI ABS anterior. Essa corrente derruba a tensão: agora seriam <b>${fmt(M.Vst, 1)} V</b> na partida${M.ok ? ', o suficiente' : ', pouco demais'}. Abaixo de ${fmt(VMINST, 1)} V a ECU reinicia e a moto não pega: só se ouve o "clique".</p>
       <p>Por segurança há uma <b>trava de partida</b>: só liga em neutro ou com a embreagem puxada.</p>
       <p class="try">Experimente: desmarque "Neutro ou embreagem puxada" e aperte Dar partida. Depois use "Bateria a 25%" e tente de novo.</p>` },
     { title: 'Balanço e diagnóstico', text: (S, M) => `
       <p>O que decide se a bateria carrega é o <b>balanço</b>: geração do alternador − consumo. Agora é <b>${M.net >= 0 ? '+' : '−'}${fmt(Math.abs(M.net), 1)} A</b>. Moto sempre em marcha lenta, com farol e ventoinha, descarrega aos poucos; em estrada, carrega.</p>
-      <p>Como testar (manual): com um multímetro na bateria e a moto a 1.500 rpm, a leitura deve ficar em <b>14,4 ± 0,3 V</b> e subir pouco com a rotação. Códigos ligados a isso: <b>P0562</b> (tensão baixa) e <b>P0563</b> (tensão alta).</p>
+      <p>Como testar: com um multímetro na bateria carregada e a moto a 4.000 rpm, a leitura deve ficar em <b>14,4 ± 0,2 V</b> e mudar pouco com a rotação. Códigos ligados a isso: <b>P0562</b> (tensão baixa) e <b>P0563</b> (tensão alta).</p>
       <p class="try">Experimente: com a bateria a 25% e farol ligado, veja a luz acender; depois acelere e espere ela apagar.</p>` }
   ],
   quiz: { questions: [
@@ -337,12 +349,12 @@ mountLesson({
       why: "Sem o regulador nada repõe a carga. O consumo é 4,6 + 5 ≈ 9,6 A, e 8 ÷ 9,6 ≈ 0,83 h, uns 50 min. Na prática é menos, porque a moto falha antes de a bateria zerar. Veja a leitura Autonomia no déficit com a falha ligada." },
     { q: "Por que uma moto que fica muito em marcha lenta, com farol e ventoinha ligados, pode ir descarregando a bateria?", opts: [["O alternador gera pouca corrente em baixa rotação e o consumo passa disso",1],["O farol aquece a bateria",0],["O regulador desliga em marcha lenta",0]],
       why: "A corrente do alternador cresce com a rotação; em marcha lenta o saldo pode ficar negativo e a bateria cobre a diferença." },
-    { q: "O fusível principal de 20 A queimou duas vezes seguidas. O que fazer?", opts: [["Descobrir o curto ou o excesso de carga; nunca trocar por um fusível maior",1],["Trocar por um de 30 A",0],["Ligar um fio direto no lugar do fusível",0]],
+    { q: "O fusível principal de 30 A queimou duas vezes seguidas. O que fazer?", opts: [["Descobrir o curto ou o excesso de carga; nunca trocar por um fusível maior",1],["Trocar por um de 40 A",0],["Ligar um fio direto no lugar do fusível",0]],
       why: "O fusível é o ponto fraco de propósito. Um maior deixa os fios passarem da conta e esquentarem." },
-    { q: "A moto só faz \"clique\" ao dar a partida e a bateria foi recarregada a 12,6 V. Qual é uma causa provável?", opts: [["Bateria velha, que não sustenta a corrente alta da partida",1],["Regulador de tensão com defeito",0],["Pouco óleo no cárter",0]],
-      why: "Com resistência interna alta, a tensão cai demais quando o motor de partida puxa dezenas de ampères. O manual recomenda teste de carga e, se a tensão não voltar a 12,6 V, bateria defeituosa." }
+    { q: "A moto só faz \"clique\" ao dar a partida e a bateria foi recarregada e mede 12,8 V. Qual é uma causa provável?", opts: [["Bateria velha, que não sustenta a corrente alta da partida",1],["Regulador de tensão com defeito",0],["Pouco óleo no cárter",0]],
+      why: "Com resistência interna alta, a tensão cai demais quando o motor de partida puxa 40 a 45 A. A tensão em repouso não mostra isso: a revisão pede o testador de carga." }
   ] },
-  notes: '<b>Do manual:</b> bateria selada 12 V 8 Ah (ETZ-9-BS), 12,6 V ou mais; alternador trifásico, 14,5 A a 8.000 rpm, 55 V CA ou mais a 4.000 rpm, estator 0,8 ± 0,1 Ω; tensão de carga 14,4 ± 0,3 V a 1.500 rpm; fusível principal 20 A; farol 55 W (baixo) e 60 W (alto); lanterna e freio em LED; trava de partida (neutro ou embreagem); códigos P0562 e P0563.<br><b>Estimativas:</b> curva de corrente do alternador entre os pontos do manual, consumo da ECU (5 A) e da ventoinha (5 A), corrente e duração da partida (90 A por 1,5 s), resistência interna da bateria, tensão mínima de partida (9,5 V) e limite da luz de tensão (12 V).',
+  notes: '<b>Da UG2</b> (manual do usuário, manual BR e catálogo de 03/2026): bateria 12 V 8 Ah VRLA (MTX9A), partida por até 5 s, trava de partida (neutro ou embreagem), farol de LED.<br><b>Da FI ABS anterior, com o painel de antes do TFT</b> (o que a UG2 não publica): alternador de 17,2 ± 0,5 A a 4.000 rpm, estator de 0,4 a 0,6 Ω, tensão de carga de 14,4 ± 0,2 V, 12,8 V em repouso, fusível principal de 30 A no relé de partida, ventoinha a 98/92 °C, códigos P0562 e P0563 e farol H4 de 55/60 W (nota de treinamento); motor de partida de 40 a 45 A (manual de serviço da América Latina).<br><b>Só da carburada:</b> 55 V CA em vazio a 4.000 rpm, que ajusta a curva do alternador.<br><b>Estimativas:</b> consumo da ECU (5 A) e da ventoinha (4 A), duração da partida (1,5 s), resistência interna da bateria com os cabos, tensão mínima de partida (9,5 V) e limite da luz de tensão (12 V). A curva do alternador é a da E012, só verificação.',
   frame: (S, M, dts, svg, $, dt) => {
     // partida
     if (S.cr > 0) {
@@ -366,7 +378,7 @@ mountLesson({
     $('vBat').textContent = `${fmt(mm.Vrest, 2)} V`; $('vSoc').textContent = `${fmt(S.soc * 100, 0)}% de carga`;
     $('vBus').textContent = `${fmt(mm.Vbus, 1)} V`; $('vAC').textContent = S.run ? `${fmt(mm.Ia, 1)} A · ${fmt(clamp(55 * S.rpm / 4000, 0, 99), 0)} V CA` : 'parado';
     $('vRR').textContent = S.rrOff ? 'sem carga' : S.rrHigh ? 'tensão alta' : S.run ? 'regulando' : 'inativo';
-    $('vSt').textContent = S.cr > 0 ? `${IST} A` : '—'; $('vMsg').textContent = '';
+    $('vSt').textContent = S.cr > 0 ? `${fmt(IST, 1)} A` : '—'; $('vFus').textContent = `${fmt(Math.abs(mm.Ibat), 1)} A`; $('vMsg').textContent = '';
     $('led').style.fill = mm.led ? '#ef4444' : 'var(--bad-bg)'; $('led').style.filter = mm.led ? 'drop-shadow(0 0 5px #ef4444)' : '';
     $('lampc').style.fill = S.lamp ? '#fde047' : 'var(--k-cav)'; $('lampb').setAttribute('opacity', S.lamp ? 1 : 0);
     $('ecuc').style.fill = S.run ? '#22c55e' : 'var(--k-cav)'; $('fanc').style.fill = S.run && S.fan ? '#38bdf8' : 'var(--k-cav)';

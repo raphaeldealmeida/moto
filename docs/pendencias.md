@@ -77,6 +77,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
 | P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | feito (25/12/2026) |
 | P58 | Uma página só para a elétrica: Entender, Mexer e Desmontar no lugar das três de hoje | página | aberta |
+| P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | aberta |
 
 ---
 
@@ -610,3 +611,10 @@ Pedido do dono (25/12/2026), com o esboço aprovado por ele. **Comando:** "faça
 **Fazer:** as etapas 1 a 7, em ordem, com um commit em cada. A página nova fica em `#F5-ELET/nova`. Na etapa 3, mostrar ao dono uma imagem de cada capítulo. A etapa 8 (trocar as rotas e apagar as antigas) só depois da escolha dele.
 **Pronto:** os critérios do plano, com laudo em `docs/lotes/conferencia-p58.md`.
 **Não fazer:** mudar textos, contas ou peças; apagar as três páginas antes da escolha do dono; levar o arranjo a outros sistemas.
+
+## P59: o farol da UG2 é de LED
+
+Achado em 25/12/2026, ao corrigir a aula 13. O manual do usuário da UG2 (`manuais/MU Pulsar 200 NS FI ABS UG2 2025.pdf`, ficha técnica) e a ficha da BR (`manuais/DIGITAL_a4_vertical_ns200_sem_preco.pdf`) dizem farol de LED, sem a potência. A E012 (`eletrica.farol`, 55 W), a peça 3D e a ficha `eletrica.farol` usam a lâmpada H4 da FI ABS USD de 2023.
+**Fazer:** procurar a potência publicada do farol da UG2 (código na prancha 46 do catálogo UG2; anúncios). Com o dado, atualizar o fato, `dados/casos/` e a E012. Sem o dado, manter os 55 W e mostrar na E012 e na página o que muda com uma faixa suposta de LED. Corrigir nome e nota da peça e da ficha.
+**Pronto:** E012, aula 13, peça 3D e ficha dizem a mesma coisa sobre o farol, com fonte ou com "suposição".
+**Não fazer:** inventar a potência; chamar de validado.

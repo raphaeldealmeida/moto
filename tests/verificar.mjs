@@ -144,7 +144,7 @@ const CASOS = [
   { pag: '09-configuracoes-de-cilindros', obs: 'crossplane da R1: ordem de ignição 1-3-2-4', set: { cfg: 'cp4' }, texto: { '#sys': /ignição 1-3-2-4/ } },
   { pag: '09-configuracoes-de-cilindros', obs: '4 em linha: 100 explosões/s a 3.000 rpm', espera: 3000, set: { rpm: 3000 }, preset: '4 em linha', tiles: { 'Explosões/s': [100, 1], 'Cilindros': [4, 0], 'Irregularidade': [1.6, 0.3] } },
   { pag: '13-sistema-eletrico', obs: 'partida com bateria boa: a moto pega', clicar: ['Dar partida'], espera: 2600, texto: { '#stat': /A moto pegou/ } },
-  { pag: '13-sistema-eletrico', obs: 'a 8.000 rpm o alternador dá 14,5 A (manual) e o regulador segura 14,4 V', clicar: ['Dar partida'], set: { rpm: 8000 }, espera: 2600, tiles: { 'Corrente do alternador': [14.5, 0.2], 'Tensão no barramento': [14.4, 0.05] } },
+  { pag: '13-sistema-eletrico', obs: 'a 4.000 rpm o alternador dá 17,2 A (nota de treinamento da FI) e o regulador segura 14,4 V', clicar: ['Dar partida'], set: { rpm: 4000 }, espera: 2600, tiles: { 'Corrente do alternador': [17.2, 0.2], 'Tensão no barramento': [14.4, 0.05] } },
   { pag: '13-sistema-eletrico', obs: 'bateria a 25%: só o clique, não pega', clicar: ['Bateria a 25%', 'Dar partida'], espera: 2600, texto: { '#stat': /clique/ } },
   { pag: '14-escape', obs: 'com o catalisador já quente, o CO cai a poucos % do valor sem tratamento', clicar: ['Catalisador já quente'], set: { rpm: 6000, thr: 60, lam: 1 }, espera: 600, tiles: { 'Catalisador': [95, 1.5] } },
   { pag: '15-freios-e-abs', obs: 'pânico no seco a 60 km/h com ABS: 93% de μ × g = 8,2 m/s², ~17 m de freio + ~17 m de reação', set: { v0: 60, lever: 100 }, tiles: { 'Desaceleração': [8.2, 0.2], 'Limite do pneu': [8.8, 0.1], 'Distância total (reação + freio)': [33, 2] } },

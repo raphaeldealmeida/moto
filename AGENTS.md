@@ -11,7 +11,7 @@ Laboratório pessoal de estudo: um "gêmeo digital" da Bajaj Dominar NS200 BR. S
 - `ref/`: referência em Python 3, só biblioteca padrão. O TypeScript e o Python devem concordar com margem de 1e-6, via `dados/casos/*.json` (`ref/gerar_casos.py`).
 - `dados/`: fatos (`fatos.json`), grafo de peças (`grafo.json`), catálogo (`catalogo/<sistema>.json`), fotos (`fotos.json`), manutenção.
 - `docs/`: `plano-v8.md` (o plano do projeto; é a fonte da verdade), `contratos.md`, `margens.md`, `lotes/` (roteiros e laudos).
-- `manuais/`: PDFs da Bajaj (versionados por escolha do dono; não levantar de novo). Procure dado neles primeiro (`pdftotext`).
+- `manuais/`: PDFs da Bajaj (versionados por escolha do dono; não levantar de novo). Procure dado neles primeiro (`pdftotext`). **Ordem das fontes** (dono, 25/12/2026): documentos da UG2 (a moto dele); o que faltar, os da versão anterior, com o painel de antes do TFT (nota de treinamento e manual de serviço da FI ABS), dizendo de qual veio. Dado da carburada só quando nenhum desses tiver, e rotulado.
 - Idioma: português do Brasil, em código comentado, commits e respostas.
 
 ## Como executar uma pendência

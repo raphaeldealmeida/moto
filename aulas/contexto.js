@@ -131,11 +131,11 @@ const CALC = {
     ['Catalisador', 'eficiência = 95% × 1 ÷ (1 + e^−((T − 280) ÷ 35)) × janela de λ', 'Ativa por volta de 280 °C (estimativa) e trabalha melhor com λ perto de 1. Os índices de CO, HC e NOx são relativos, não g/km.']
   ],
   13: [
-    ['Corrente do alternador', 'I = 14,5 × (1 − e^−(rpm ÷ 2500)^1,5) A', 'Ancorada no manual (14,5 A a 8.000 rpm). A forma da curva entre a marcha lenta e esse ponto é estimada: o alternador gera pouco em baixa rotação.'],
-    ['Consumo', 'I_carga = farol 4,6 A + ECU 5 A + ventoinha 5 A', 'Farol: 55 W ÷ 12 V. ECU/injeção e ventoinha são estimativas.'],
+    ['Corrente do alternador', '√((V + R × I)² + (X × I)²) = E, com E e X proporcionais à rotação', 'A mesma conta da E012 (I é a corrente em cada fase; a ponte entrega 1,22 × I). Ajustada em 17,2 A a 4.000 rpm (nota de treinamento da FI) e em 55 V em vazio (só a carburada publica). X cresce com a rotação e por isso a corrente tende a um teto.'],
+    ['Consumo', 'I_carga = farol 4,6 A + ECU 5 A + ventoinha 4 A', 'Farol: 55 W ÷ 12 V, da lâmpada H4 da FI anterior; o LED da UG2 não tem consumo publicado. ECU/injeção e ventoinha são estimativas.'],
     ['Tensão no barramento', 'com geração suficiente: 14,4 V · sem: V_bateria − déficit × R', 'O regulador segura 14,4 V (manual) enquanto o alternador cobre o consumo; se não cobre, a bateria sustenta e a tensão cai.'],
-    ['Carga da bateria', 'ΔSoC = (I_gerada − I_consumo) × t ÷ capacidade', 'Capacidade de 8 Ah (manual) vezes a saúde da bateria. Em repouso: V = 11,8 + 0,8 × carga (12,6 V cheia).'],
-    ['Partida', 'V_partida = V_repouso − I_partida × R_interna', 'Com 90 A (estimativa) a tensão cai; abaixo de 9,5 V a ECU reinicia e a moto não pega. R_interna sobe com bateria descarregada ou velha.']
+    ['Carga da bateria', 'ΔSoC = (I_gerada − I_consumo) × t ÷ capacidade', 'Capacidade de 8 Ah (manual) vezes a saúde da bateria. Em repouso: V = 11,8 + 1,0 × carga (12,8 V cheia).'],
+    ['Partida', 'V_partida = V_repouso − I_partida × R_interna', 'Com 42,5 A (o meio de 40 a 45 A, manual de serviço da FI ABS anterior) a tensão cai; abaixo de 9,5 V a ECU reinicia e a moto não pega. R_interna é estimativa e sobe com bateria descarregada ou velha.']
   ],
   12: [
     ['Códigos de falha', 'não há cálculo: tabela do fabricante', 'A ECU compara cada sensor com uma faixa esperada e grava o código quando sai dela. A tabela vem do material de treinamento da NS200 FI.']

@@ -62,19 +62,34 @@
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
   {
-   "nome": "Fusíveis de lâmina",
-   "valor": 20,
+   "nome": "Fusível principal",
+   "valor": 30,
    "faixa": [
-    10,
-    20
+    30,
+    30
    ],
    "unidade": "A",
-   "texto": "20 A (2), 15 A (2) e 10 A (2, versão BS IV); o catálogo não diz qual protege qual circuito",
+   "texto": "30 A, no relé de partida, entre a bateria e a emenda do chicote",
    "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 56A, itens 17, 18 e 18A"
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Circuit Diagrams, Battery Charging Circuit (p. 131 impressa): \"30A, Location on Starter Relay\""
    },
-   "variante": "Pulsar 200 NS/AS BS IV (carburada)"
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Fusíveis da caixa sob o banco",
+   "valor": 15,
+   "faixa": [
+    7.5,
+    15
+   ],
+   "unidade": "A",
+   "texto": "F1 7,5 A painel; F2 15 A bomba e bobinas; F3 15 A iluminação; F4 15 A corta-corrente; F5 7,5 A ABS e CAN; F6 15 A ventoinha",
+   "fonte": {
+    "documento": "manuais/img/dono/caixa-fusiveis.jpg",
+    "local": "etiqueta da caixa de fusíveis; o catálogo da UG2 (prancha 49, itens 4 e 5) lista lâminas de 15 A (4) e 7,5 A (3)"
+   },
+   "variante": "NS200 FI ABS USD (UG2), moto do dono"
   },
   {
    "nome": "Rotor do magneto, porca, torque",

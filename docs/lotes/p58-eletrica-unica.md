@@ -170,10 +170,11 @@ Só verificação: nenhum dado publicado é previsto.
 
 Referência de custo: a P56 levou cerca de 51 minutos na primeira versão e 28 na segunda; esta junta mais peças e modos.
 
-## Divergências achadas, fora desta pendência
+## Divergências achadas, corrigidas em 25/12/2026
 
-- **Aula 13 e página 3D não dizem o mesmo:** a aula usa motor de partida de 90 A por 1,5 s (estimativa) e fusível principal de 20 A (manual da carburada); a página usa 40 a 45 A por cerca de 3 s e 30 A (fontes da FI).
-- **Caderno da E012, pergunta 7:** ainda diz que a corrente de carga inteira passa pelo fusível principal. A P46 corrigiu na página: por ele só passa a corrente da bateria. A página nova usa a pergunta corrigida.
+- **Aula 13:** saíram os números da carburada (14,5 A a 8.000 rpm, 0,8 Ω, fusível de 20 A) e a partida estimada em 90 A. Agora usa 17,2 A a 4.000 rpm, 0,4 a 0,6 Ω, 14,4 ± 0,2 V e 30 A (nota de treinamento da FI ABS USD) e 40 a 45 A na partida (manual de serviço FI ABS da América Latina). O desenho punha o fusível entre o regulador e as cargas; agora ele fica entre a emenda e a bateria, como no diagrama de carga (p. 131).
+- **Caderno da E012, pergunta 7:** usa a mesma pergunta da página, e a resposta diz que pelo fusível só passa o que entra na bateria ou sai dela.
+- **Ainda diferente:** a aula usa 1,5 s de partida (estimativa); os 3 s da página são a duração do teste do manual. O farol de LED da UG2 ficou para a P59.
 
 ## Não fazer
 
