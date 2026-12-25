@@ -211,6 +211,11 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **O que os juízes veem:** o mesmo comando de filmagem da P56. Verbos que respondem ("cede", "recebe", "gira", "parada") somem dos rótulos. Os gráficos agora ficam fechados, abaixo da cena, e não entram.
   - **Passa se:** (1) três juízes novos, só com as tiras, acertam as cinco; (2) às cegas contra a versão original (`#F5-ELET/dentro`), ao menos 5 de 6 dizem que a nova explica melhor; (3) 390 px sem erro e ao menos metade dos quadros por segundo da original, medidos do mesmo jeito; (4) colisão: o alternador passa como antes, e nenhum fio atravessa peça no lugar da moto. Estar bonito quem decide é o dono, não o juiz.
   - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou.
+- **P56, diodos na cena 5 (escrito antes de mudar a página, 25/12/2026): só verificação.** O dono escolheu a nova, com o regulador aberto na cena 5. A caixa fica translúcida e mostra seis diodos em 3D; o fio inteiro acende, sem setas. A original sai do ar qualquer que seja o resultado, porque a escolha é do dono; a comparação serve para saber se o ponto em que a nova perdia foi resolvido.
+  - **O que os juízes veem:** o mesmo comando da segunda versão. O passo 5 é filmado com um quadro a cada 3 s nas duas versões, porque a nova passa a ter dois momentos nele (dentro do regulador; tensão).
+  - **Passa se:** (1) três juízes novos, só com as tiras dos seis passos, acertam as cinco perguntas da P56 (mesmo gabarito); (2) só com a tira do passo 5 de cada versão, A e B com a ordem trocada (3 + 3 juízes), ao menos 5 de 6 dizem que a nova explica melhor o que o regulador faz; (3) 390 px sem erro e, no passo 5, ao menos metade dos quadros por segundo da original; (4) colisão: nada dentro do regulador se atravessa fora das emendas, e, em qualquer instante, a soma do que passa nos diodos de saída é igual à dos diodos de volta.
+  - **Suposto:** que são seis diodos (o comum para três fios) e o arranjo deles na caixa. Nenhum manual mostra o regulador por dentro. A tela tem de dizer isso.
+  - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou.
 
 ## Histórico
 
