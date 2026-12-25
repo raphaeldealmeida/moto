@@ -552,9 +552,6 @@ Pedido do dono (25/12/2026). Regra escrita antes em `docs/margens.md` (P55). Med
 
 ## P56: refazer o alternador por dentro no padrão da partida
 
-Pedido do dono (25/12/2026), para fazer em outra sessão. Página de hoje: `#F5-ELET/dentro` (`lab/src/ui/f5elet.ts`, `lab/src/pecas/elet-viva.ts`).
-**Ler:** `.claude/skills/mecanismo-vivo/SKILL.md` (sobretudo "Transição entre passos" e "Animação da força"), `docs/margens.md` (P55) e `docs/lotes/conferencia-p55.md`; como referência de código, `lab/src/ui/f5partida.ts`, `lab/src/ui/estudio.ts` e `lab/src/pecas/partida-viva2.ts`.
-**Fazer:** palco de estúdio comum; animação em linha do tempo com câmera guiada; passeio em perguntas com "e se falhar?"; brilhos e barras com o nome escrito, sem listras nem rastros. **Manter** a troca de passo contínua que a página já tem (o dono a usa como referência). A forma das peças e os GLB não mudam.
-**Comparação:** enquanto o dono não escolher, a atual fica em `#F5-ELET/dentro` e a nova em `#F5-ELET/dentro-nova`; a comparação que ele quer é entre versões lado a lado ou pelos dois links.
-**Pronto:** critério escrito em `docs/margens.md` antes (entendimento por juízes às cegas, comparação com a atual, 390 px e colisão, como na P55), laudo em `docs/lotes/conferencia-p56.md` com tempo e tokens (total e por subagente), e testes e build passando.
+Pedido do dono (25/12/2026), para fazer em outra sessão. **Comando:** `/mecanismo-vivo refazer F5-ELET/dentro` (ou "faça a P56", que é o mesmo).
+**Fazer e critério de pronto:** a skill `mecanismo-vivo`, seção "Refazer um mecanismo". Laudo em `docs/lotes/conferencia-p56.md`.
 **Não fazer:** chamar de "validado"; inventar número sem fonte; apagar a versão atual antes de o dono escolher.

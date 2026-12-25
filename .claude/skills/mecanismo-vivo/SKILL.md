@@ -1,12 +1,52 @@
 ---
 name: mecanismo-vivo
-description: Cria ou refaz um "mecanismo vivo" em 3D neste projeto (peças da moto modeladas por foto, movidas por um controle, com corte, vista explodida e passeio em passos), julgado às cegas. Use quando pedirem um sistema, peça ou mecanismo em 3D, um tour, vista explodida, corte, "por dentro", "como funciona" em 3D, ou o padrão da P36.
+description: Cria ou refaz um "mecanismo vivo" em 3D neste projeto (peças da moto modeladas por foto, movidas por um controle, com corte, vista explodida e passeio em passos), julgado às cegas. Para atualizar uma página que já existe: `refazer <rota>`. Use quando pedirem um sistema, peça ou mecanismo em 3D, um tour, vista explodida, corte, "por dentro", "como funciona" em 3D, ou o padrão da P36.
 ---
 
 # Mecanismo vivo
 
 É o padrão das P36 a P49 (dez sistemas, todos aprovados). Siga a ordem. As regras do `AGENTS.md` valem acima deste texto.
 A qualidade veio do **método** (foto, critério escrito antes, juiz às cegas em rodadas, teste de colisão), não de uma biblioteca.
+
+## Como chamar
+
+- `/mecanismo-vivo <sistema>`: mecanismo novo. Siga "Passos".
+- `/mecanismo-vivo refazer <rota>` (ex.: `refazer F5-ELET/dentro`): a página já existe. Siga "Refazer um mecanismo"; não precisa de
+  outro pedido nem de pendência aberta. Se houver pendência com a rota em `docs/pendencias.md`, feche-a no fim.
+
+## Refazer um mecanismo
+
+Muda a apresentação; **a forma das peças, os GLB e as contas do movimento ficam** (sem Blender e sem julgar forma, salvo pedido).
+
+1. **Entenda a página atual** (`lab/src/main.ts` diz qual arquivo a rota carrega) e abra-a. Antes de escrever código, liste num arquivo
+   temporário o que a nova não pode perder: peças e GLB; a conta que move tudo e os controles; os 6 passos (texto, vista, posição de cada
+   peça); corte, explosão, nomes; cotas e o que é "suposto"; links de saída; o que os testes exigem; o que já agrada (ex.: a transição).
+2. **Perguntas e gabarito antes de mudar**, em `docs/margens.md` (commit próprio): cinco perguntas sobre o funcionamento, tiradas da
+   conta e das fontes, e a regra de "Julgar uma reforma" (`juiz.md`). Filme a versão atual e meça a linha de base antes de mexer.
+3. **Não toque na atual.** A nova vai em arquivo próprio, na rota `<rota>-nova`, com link entre as duas, até o dono escolher.
+4. **Monte a nova** com as cinco peças do padrão:
+   - **Palco de estúdio:** `lab/src/ui/estudio.ts` (`estudio`, `material`, `comCorte`, `clarao`): use, não copie.
+   - **Linha do tempo:** tudo é função de um tempo `t` (pose, força, eventos), num módulo sem tela e com teste (`lab/src/pecas/<x>-viva2.ts`;
+     exemplo `partida-viva2.ts`). Barra arrastável, pausa e marcos.
+   - **Passeio em perguntas:** 6 passos; cada um com pergunta, 3 opções, resposta de até 2 linhas, trecho da linha do tempo, caminho da
+     câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `f5partida.ts`.
+   - **Força visível** ("Animação da força") e **troca de passo contínua** ("Transição entre passos"), abaixo.
+     O `deslizar()` mora em `f5partida.ts`: no primeiro reuso, extraia para um módulo comum e faça as duas páginas usarem.
+   **Quando a página não é uma história como a da partida** (ciclo que se repete, corrente elétrica, fluido):
+   - `t` é a fase do ciclo, em volta; os marcos são instantes dele. Controles físicos (rotação, chave, carga) continuam valendo.
+   - O que a página já usa para mostrar fluxo e sentido (setas de corrente, cores, diodos acendendo) **fica**, com as mesmas cores; aplique
+     só o princípio: desenho limpo, peça tingida, brilho onde acontece, sem listras nem rastros.
+   - Gráficos, painéis e esquemas **ficam** e continuam ligados ao mesmo `t`. Texto longo não se perde: a resposta curta no cartão e o
+     resto num "Saiba mais" recolhido.
+   - Na captura dos juízes, gráficos e esquemas entram nas duas versões; esconda (`--ocultar`) só o que responde por escrito.
+5. **Teste, julgue** (`juiz.md`, "Julgar uma reforma"), corrija uma vez se reprovar e julgue com juízes novos.
+6. **Publique as duas** e peça ao dono que escolha. Escolhida uma, ela fica sozinha na rota original; apague a outra (o git guarda) e tire
+   a rota extra de `main.ts`, `comum/assuntos.js` e `lab/test/assuntos.test.ts`.
+7. **Custo:** anote o início (`date -u +%FT%TZ`) e, no fim, `python3 .claude/skills/mecanismo-vivo/custo.py <início>`: total e por
+   subagente no laudo. Referência (partida, P55): construtor 29 min, 4,4 milhões de tokens lidos do cache, 68 mil gerados; 12 juízes
+   somam menos de 1 milhão. Construtor: um agente `general-purpose` sem o
+   histórico, com o pedido desta seção (**não** o `agente.md`, que é de modelagem em paralelo); ele pode extrair o que for comum. A sessão
+   principal faz os passos 1, 2 (perguntas), 5 (julgar) e 6.
 
 ## O que sai pronto
 
@@ -60,7 +100,8 @@ metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos po
 ## Transição entre passos (obrigatória)
 
 A pessoa tem de sentir que manipula a mesma peça. **Nunca troque de passo em corte seco**, nem com o zoom só depois do corte.
-Referências: `#F5-ELET/dentro` e `deslizar()` em `lab/src/ui/f5partida.ts`.
+O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gosta; a implementação completa
+(com esmaecer e plano de corte) é `deslizar()` em `lab/src/ui/f5partida.ts`, que `/dentro` ainda não tem.
 
 - Tudo sai de onde está (cerca de 1,5 s): câmera em arco em volta do alvo, peças da posição e rotação anteriores até as novas, cor junto.
 - Quem sai ou entra em cena esmaece; o plano de corte avança e recua, não aparece pronto; a explosão abre e fecha.
