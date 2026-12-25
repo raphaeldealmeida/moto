@@ -206,6 +206,11 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **Linha de base:** três juízes às cegas respondem as mesmas cinco sobre a atual, antes da mudança.
   - **Medido na atual (25/12/2026, antes de ver a nova):** 4, 4 e 3 acertos em 5. Q4 pela metade nos três (nada mostra a tensão); Q5 errada em um. A filmagem do passo 6, com quadros a cada 0,7 s, não chegou a pegar a marcha lenta, que existe na atual. Por isso, no julgamento da nova e na comparação, o passo 6 das duas versões é filmado com um quadro a cada 2 s; os outros passos ficam como estavam. 15,6 quadros/s em 1280 px e 18,3 em 390 px.
   - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou.
+- **P56, segunda versão da nova (escrito antes de mudar a página, 25/12/2026): só verificação.** O dono não gostou da primeira: "os elementos parecem dispostos em um quadro ou uma mesa" e a eletricidade "ficou grosseira". Ele aprovou esboços (`docs/lotes/esbocos-alternador/esbocos.html`) com a aula dentro da moto translúcida e o fio inteiro aceso. A rota continua `#F5-ELET/dentro-nova`; peças, GLB e contas não mudam.
+  - **Perguntas e gabarito:** os mesmos cinco da P56. A corrente passa a ter uma cor só; o sentido aparece pelo clarão que vai e volta no fio. É o ponto de maior risco (Q2 e Q4).
+  - **O que os juízes veem:** o mesmo comando de filmagem da P56. Verbos que respondem ("cede", "recebe", "gira", "parada") somem dos rótulos. Os gráficos agora ficam fechados, abaixo da cena, e não entram.
+  - **Passa se:** (1) três juízes novos, só com as tiras, acertam as cinco; (2) às cegas contra a versão original (`#F5-ELET/dentro`), ao menos 5 de 6 dizem que a nova explica melhor; (3) 390 px sem erro e ao menos metade dos quadros por segundo da original, medidos do mesmo jeito; (4) colisão: o alternador passa como antes, e nenhum fio atravessa peça no lugar da moto. Estar bonito quem decide é o dono, não o juiz.
+  - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou.
 
 ## Histórico
 
