@@ -22,6 +22,7 @@ vista explodida reversível, setas, nomes nas peças e passeio de 6 passos, em t
 | Sistema de referência (o mais completo) | `ref/blender/cambio_ug2.py`, `lab/src/pecas/cambio-viva.ts`, `lab/src/ui/f5cambio.ts`, `lab/test/cambio3d.test.ts` |
 | Sistema menor, para começar | os arquivos `inj` (`inj_ug2.py`, `inj-viva.ts`, parte `/dentro` de `f5inj.ts`, `inj3d.test.ts`) |
 | Comum: corte, passeio, chamadas, seta | `lab/src/ui/mecanismo.ts` |
+| Comum: telas e renders | `ref/navegador/passeio.mjs`, `ref/blender/pecas_juiz.py` |
 | Comum: sólidos, silhueta, colisão | `ref/blender/solidos.py`, `ref/blender/silhueta.py`, `ref/blender/comparar_foto.py`, `lab/test/glb.ts` |
 
 ## Passos
@@ -41,7 +42,8 @@ vista explodida reversível, setas, nomes nas peças e passeio de 6 passos, em t
    registre em `comum/assuntos.js` (`TITULOS`, `ASSUNTOS`, `PONTOS`) **e** acrescente o `else if` da rota em `lab/test/assuntos.test.ts`.
    `modulos.ts` não muda para sub-rota. Rode também `tests/navegacao.mjs` e `tests/assuntos.mjs` (comandos no `AGENTS.md`).
 6. **Testar:** `lab/test/<sistema>3d.test.ts` com `./glb`. O teste também tem de acusar uma colisão forçada.
-7. **Olhar as telas** dos 6 passos em 1280×980 e 390×844, nos dois temas, com `capturar.sh` (nesta pasta).
+7. **Olhar as telas** dos 6 passos, nos dois tamanhos e nos dois temas, com um comando só (ver `agente.md`, "Telas e renders"):
+   `node ref/navegador/passeio.mjs '#F5-<SISTEMA>/<nome>' .tmp-borracha/<pasta>/telas`
    Silhueta (`AGENTS.md`, F8): havendo foto **independente** da usada para modelar, meça o IoU com `comparar_foto.py` ou `silhueta.py`;
    não havendo, diga isso no laudo.
 8. **Julgar** (`juiz.md`). Se não passar: corrigir o que foi apontado e julgar de novo com **três juízes novos**. Vale a média da rodada,
@@ -57,7 +59,10 @@ Os arquivos comuns (`mecanismo.ts`, `solidos.py`, `estilo.css`, `main.ts`, `modu
 
 ## Custo e modelo (medido em 24 e 25/12/2026)
 
-Um sistema sozinho: cerca de 34 minutos, 7 agentes, 450 mil tokens dos agentes. Dois sistemas maiores juntos (câmbio e válvulas): cerca de
-2 h 45 de trabalho (fora 1 h 35 parado no limite de uso) e 2,5 milhões de tokens. Avise o dono do custo antes de abrir vários.
-P54 (partida), a primeira feita pela skill, em Sonnet 5.6 com um agente sem histórico: 2 rodadas (3,43 e 3,73), cerca de 1 h 10 e 1,1 milhão de tokens de agentes.
+Um sistema sozinho: cerca de 34 minutos e 7 agentes. Dois sistemas maiores juntos (câmbio e válvulas): cerca de 2 h 45 de trabalho (fora
+1 h 35 parado no limite de uso). P54 (partida), a primeira feita pela skill, em Sonnet 5.6 com um agente sem histórico: 2 rodadas (3,43 e
+3,73), cerca de 1 h 10. Os totais de tokens anotados até a P53 (450 mil a 2,5 milhões) eram o contexto final de cada agente, não o consumo:
+só o agente de modelagem da P54 leu 19 milhões de tokens do cache, gravou 1 milhão e gerou 174 mil, em 97 turnos. O que mais pesa é o
+número de turnos vezes o contexto: capture em lote, junte imagens numa montagem e abra em tamanho cheio só o que parecer errado.
+Avise o dono do custo antes de abrir vários.
 A sessão principal desses sistemas rodou em Opus 5.6, e os juízes em dois Opus e um Sonnet. Com outro modelo, o resultado não foi testado.

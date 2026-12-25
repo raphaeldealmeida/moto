@@ -41,8 +41,24 @@ A sessão principal preenche o pedido (abaixo) e manda junto "leia e cumpra `.cl
 - `./glb` recusa transformação no GLB: cada peça que gira sai centrada no próprio eixo. `abertas()` não vê face interna de união booleana; o teste de colisão vê.
 - Plano de corte em cima de uma face faz mancha granulada. `chamadas()` empilha 8 nomes sobre o desenho; em tela larga, duas colunas no seu arquivo.
 - Cartões sobre o palco cobrem o desenho: desloque a câmera com `setViewOffset`.
-- `captura.mjs` espera só 2,5 s depois do `js` (um `setTimeout` maior não dispara). Muitas capturas juntas passam de 10 min: confira a hora do arquivo antes de copiar para `juiz/`.
-- `renderizar_vistas.py` faz um GLB só, em vistas fixas: para pares com vários arquivos, escreva um render no seu rascunho.
+- Confira a hora do arquivo antes de copiar uma imagem para `juiz/`.
+
+## Telas e renders
+
+Não escreva script próprio de captura nem de render.
+
+```bash
+export TMPDIR=~/tmp
+node ref/navegador/passeio.mjs '#F5-X/nome' .tmp-borracha/<pasta>/telas --ocultar '<seletor da faixa de frase>' --extras .tmp-borracha/<pasta>/estados.json
+~/.local/bin/blender -b --python ref/blender/pecas_juiz.py -- .tmp-borracha/<pasta>/pecas.json
+```
+
+- `passeio.mjs` precisa do servidor no ar (preview "lab", porta 5173). Para cada passo N: `pN` é a janela, `tN` a página inteira (use como
+  `p1` a `p6` dos juízes, se a janela cortar o texto) e `qN` só o palco. Sufixo `-390` e `-escuro` no celular e no tema escuro.
+- Estados além do passeio: `[{"nome":"q7","js":"s(0)","passo":3}]` (`s(v)` move o primeiro controle do palco).
+- O formato do `pecas.json` está no começo de `pecas_juiz.py`. O `foto-X.png` você recorta da foto real.
+- Para conferir um só detalhe depois de um ajuste: `--passos 3 --tamanhos 1280x980 --temas creme`.
+- No relatório, uma montagem (`montage`) antes de abrir imagem por imagem.
 
 ## Pronto quando
 
@@ -50,10 +66,10 @@ A sessão principal preenche o pedido (abaixo) e manda junto "leia e cumpra `.cl
 - Os 6 passos abrem em 1280×980 e 390×844 sem erro de console, e você olhou as imagens.
 - Os GLB somam menos de 8 MB.
 - `.tmp-borracha/<pasta>/juiz/` tem `q*.png` (vista com nomes das peças, **sem** o texto do passo), `p1.png` a `p6.png` (tela inteira),
-  `peca-X.png` (Blender no ângulo da foto; parta de `ref/blender/renderizar_vistas.py`, fundo branco) e `foto-X.png` (foto real de mesmo
-  nome). O passeio fica logo abaixo do palco: recorte o `q` no palco (`convert -crop`). Nada de nota ou comentário nas imagens.
-  No `q`, cartões de número e legenda ficam; faixa de frase que responde a uma pergunta do juiz sai. Estado fora do passeio: sair e mexer no
-  controle pelo 6º argumento de `capturar.sh`. `montar-site.sh` recusa pasta que já existe.
+  `peca-X.png` (Blender no ângulo da foto; de `ref/blender/pecas_juiz.py`) e `foto-X.png` (foto real de mesmo
+  nome). O `qN` do `passeio.mjs` já sai recortado no palco, sem o passeio. Nada de nota ou comentário nas imagens.
+  No `q`, cartões de número e legenda ficam; faixa de frase que responde a uma pergunta do juiz sai. Para isso, `--ocultar` e `--extras`.
+  `montar-site.sh` recusa pasta que já existe.
 
 ## Relatório (até 25 linhas)
 
