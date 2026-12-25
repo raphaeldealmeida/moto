@@ -41,3 +41,11 @@ qual versão é A ou B. Quadros por segundo medidos em renderizador por software
 
 A entrada fora do cache somou 180 tokens. O laudo, o commit e a resposta final não estão na conta. A sessão principal lê muito porque carrega o
 histórico longo desta conversa: numa sessão nova, essa linha seria bem menor. Os juízes rodaram em paralelo.
+
+## Segunda rodada: Nova 2 (25/12/2026, pedido do dono)
+
+O dono achou exagerada a animação de transmissão. A **Nova 2** (`#F5-ELET/partida-nova2`) tira as ondas e os rastros, mantém as setas de sentido
+e o brilho nos pontos de contato, deixa a peça mais opaca quando a força chega e escreve "giro" e "força" nas barras. A Nova 1 ficou como estava.
+`#F5-ELET/partida-comparar` mostra as duas no mesmo passo, instante e câmera, para o dono escolher. **Nova 2 não foi julgada às cegas.**
+Fica fraco: nomes sobre o desenho nas colunas estreitas; no celular vê-se uma por vez; o passo 6 pode não coincidir em tela fixa; o texto
+"escorrega" entrega parte da pergunta 5. Na Nova 2 as setas do motor de partida giram a 1/4 da velocidade.
