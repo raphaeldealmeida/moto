@@ -43,6 +43,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-ELET': (el, arg) => {   // a partida e o alternador têm cena própria
     if (arg?.toLowerCase() === 'partida') void import('./ui/f5partida').then((m) => m.montarF5Partida(el));
     else if (arg?.toLowerCase() === 'dentro') void import('./ui/f5alternador').then((m) => m.montarF5Alternador(el));
+    else if (arg?.toLowerCase().split('/')[0] === 'nova') void import('./ui/f5unica').then((m) => m.montarF5Unica(el, arg));   // P58: ao lado das três, até o dono escolher
     else void import('./ui/f5elet').then((m) => m.montarF5Elet(el, arg));
   },
   'F5-INJ': (el, arg) => { void import('./ui/f5inj').then((m) => m.montarF5Inj(el, arg)); },
