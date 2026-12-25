@@ -3810,7 +3810,7 @@
       "metodo": "suposicao",
       "fonte": {
         "documento": null,
-        "local": "Consumo típico de 0,3 a 0,5 L/h em marcha lenta de motos de 200 cm³ × 0,75 kg/L × ~42 MJ/kg"
+        "local": "Consumo típico de 0,3 a 0,5 L/h em marcha lenta de motos de 200 cm³ × 0,75 kg/L × ~42 MJ/kg. Busca da P44 (25/12/2026): nenhuma medida de 150 a 250 cm³ a líquido com injeção. Medidas de motos menores dão menos (180 g/h em Hanói, doi 10.1080/12265934.2020.1871059, só o resumo; 197 ml/h em Ahmedabad, ijirt.org, IJIRT 143608, tabela 3): 1,8 a 2,2 kW, cilindrada não declarada"
       },
       "variante": "NS200"
     },

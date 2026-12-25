@@ -77,6 +77,24 @@ Achei um ensaio publicado de uma moto parecida: 175 cm³, um cilindro, quatro v�
 - **O que a ventoinha parada ainda depende:** do combustível em marcha lenta e do radiador sem vento, que o ensaio não mede. Um estudo de Hanói mediu 180 g/h em média, em cinco modelos de moto (Nguyen e outros, 2021, [resumo](https://ideas.repec.org/a/taf/rjusxx/v25y2021i4p522-541.html)), uns 2,1 kW; a cilindrada não está no resumo. Isso não contradiz os 3,5 kW (2,5 a 5) usados aqui para 200 cm³, mas também não os confirma.
 - **Suposto na leitura do ensaio:** a diferença de temperatura do túnel de vento (60 °C) não é publicada, e o tamanho do radiador da NS200 segue sem cota.
 
+### O que a P44 procurou (25/12/2026)
+
+Procurei o combustível medido em marcha lenta de uma moto parecida e a troca do radiador sem vento. **Não achei nenhum dos dois**, e os fatos não mudaram. Os números publicados são de motos menores, e o teste com eles está abaixo, fechado.
+
+<details><summary>Resultado do teste (não leia antes de responder às previsões 1 e 3)</summary>
+
+| Consumo usado (base a 30 °C) | Potência | Equilíbrio sem ventoinha | Liga? |
+|---|---|---|---|
+| Hanói, 180 g/h, como publicado | 2,15 kW | 90,2 °C | não |
+| Ahmedabad, 197 ml/h, como publicado | 1,75 kW | 88,8 °C | não |
+| Hanói × 1,6 (cilindrada suposta da amostra: 125 cm³) | 3,4 kW | 94,4 °C | não |
+| Ahmedabad × 1,6 | 2,8 kW | 92,4 °C | não |
+| Base do projeto | 3,5 kW | 94,6 °C | não |
+
+**Para a ventoinha ligar parada a 30 °C**, o modelo pede pelo menos uma destas: consumo acima de ~340 g/h (4,1 kW), ou radiador sem vento abaixo de ~7,4 W/K (base 10). Nenhum dado publicado decide. A expectativa escrita antes acertou.
+
+</details>
+
 ## Outras perguntas (acrescentadas em 20/12/2026, P11.2)
 
 **A pergunta:** a partir de que velocidade o vento sozinho segura o motor abaixo de 98 °C (quando a ventoinha liga) em plena carga, sem a ventoinha? Responda antes de abrir a seção "Outras perguntas" da aba **E017**. Rótulo: **só verificação** (regra em `docs/margens.md`, escrita antes de rodar): nenhum teste publicado mede a temperatura do líquido em velocidade.

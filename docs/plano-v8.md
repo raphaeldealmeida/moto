@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 240 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 241 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -589,7 +589,6 @@ Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito)
 2. **P15** rodada de anúncios, com uma lista única: pinhão e tampa (P04), cilindros mestres e pinças (P02, P08), mesas do garfo com o offset (P19), radiador ou ventoinha com medidas (P27), pistão e biela com peso (P28), injetor e corpo de borboleta (P26), balança ou amortecedor com os olhais (P05). O Mercado Livre bloqueia navegador automático: essa rodada pede você com um navegador de verdade.
 3. **P04, depois a P06 · decisão sua.** A altura do pinhão sai da P15; o agente monta os dois cenários da E010 × E015 e você decide.
 4. **P08 e P02**: diâmetros dos cilindros e pinças e alavancas, com o que a P15 achar; refazer a E016 e a E002.
-5. **P44**: combustível em marcha lenta e radiador sem vento; decidem se a ventoinha liga parada (E017). A P27 (radiador) foi feita em 24/12/2026.
 6. **P28**: diagrama p × V no modelo do ciclo da E014 (tira a pressão de pico das suposições) e as massas do pistão e da biela, se a P15 achar. Pode correr em paralelo com a 2.
 7. **P09**: página única de manutenção (levas M1 e M2). Trabalho grande, de maior uso prático; vai depois porque as anteriores melhoram os valores dela.
 8. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 7).
@@ -650,7 +649,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P39 e P40 · Freio traseiro e suspensão traseira como mecanismos vivos (24/12/2026): no ar em `#F5-FREIOT/pinca` e `#F5-SUSPT`, feitos ao mesmo tempo por dois agentes e julgados por outros. Forma em 3,79 e 3,56 de 5 por três juízes às cegas. O encurtamento do amortecedor foi corrigido pela P05 no mesmo dia. Só verificação. Laudo e custo em `docs/lotes/conferencia-p39-p40.md`.
 - [x] P41 e P42 · Lubrificação e arrefecimento como mecanismos vivos (24/12/2026): no ar em `#F5-OLEO/dentro` e `#F5-ARREF/dentro`, por dois agentes ao mesmo tempo. Forma em 3,75 e 3,60 de 5 por três juízes às cegas. Só verificação. Laudo e custo em `docs/lotes/conferencia-p41-p42.md`.
 - [x] P43 · Termostato da E017 pelo manual (24/12/2026, só verificação): abre de 88 a 96 °C. O equilíbrio parado subiu de 89,8 para 94,6 °C; se a ventoinha liga, em quantos sorteios e as faixas da P11.2 não mudaram.
-- [ ] P44 · Moto parada na E017: achar consumo medido em marcha lenta e a troca do radiador sem vento, os dois fatos que decidem se a ventoinha liga.
+- [x] P44 · Moto parada na E017 (25/12/2026, busca sem resultado): nenhuma medida de moto parecida; os fatos ficam. A ventoinha só ligaria parada a 30 °C acima de ~340 g/h de gasolina ou com o radiador sem vento abaixo de ~7,4 W/K.
 - [x] P48 e P49 · Câmbio e comando de válvulas como mecanismos vivos (24/12/2026): no ar em `#F5-TREM/cambio` e `#F5-TREM/valvulas`, por dois agentes ao mesmo tempo. Forma em 3,78 e 3,69 de 5 por três juízes às cegas, na terceira e na segunda rodada. Só verificação. Laudo e custo em `docs/lotes/conferencia-p48-p49.md`.
 - [x] P50 · Divergências do câmbio e das válvulas (25/12/2026): ordem das marchas, corrente do comando (34/17 dentes, lado direito) e números da injeção corrigidos pelas fontes; distância entre os eixos e parafusos da placa seguem supostos e anotados.
 - [x] P45 e P46 · Injeção e elétrica como mecanismos vivos (24/12/2026): no ar em `#F5-INJ/dentro` e `#F5-ELET/dentro`, por dois agentes ao mesmo tempo. Forma em 3,67 e 3,58 de 5 por três juízes às cegas. Só verificação. Corrigiram também erros das páginas antigas (estator, fusível, injetor e polia). Laudo e custo em `docs/lotes/conferencia-p45-p46.md`.

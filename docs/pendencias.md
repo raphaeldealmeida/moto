@@ -62,7 +62,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P41 | Lubrificação como mecanismo vivo, em paralelo com a P42 | 3D | feito (24/12/2026) |
 | P42 | Arrefecimento como mecanismo vivo, em paralelo com a P41 | 3D | feito (24/12/2026) |
 | P43 | Termostato da E017 abre todo cedo demais (90 °C, e o manual diz 94 a 98 °C) | física | feito (24/12/2026) |
-| P44 | Moto parada: combustível em marcha lenta e radiador sem vento (decidem se a ventoinha liga na E017) | dado | aberta |
+| P44 | Moto parada: combustível em marcha lenta e radiador sem vento (decidem se a ventoinha liga na E017) | dado | feito |
 | P45 | Injeção como mecanismo vivo: bomba, injetor e borboleta, em paralelo com a P46 | 3D | feito (24/12/2026) |
 | P46 | Elétrica como mecanismo vivo: alternador, regulador e bateria, em paralelo com a P45 | 3D | feito (24/12/2026) |
 | P47 | Fatos da elétrica e da bomba em que os manuais divergem entre si ou do projeto | dados | feito |
@@ -471,6 +471,8 @@ Achado na P42 (24/12/2026). O modelo (`abertura` em `lab/src/modelos/arrefecimen
 Surgiu na P27 (24/12/2026). Na E017, o combustível em marcha lenta (`motor.potencia_combustivel_lenta`, 2,5 a 5 kW, suposto) e o radiador sem vento (`arrefecimento.ua_radiador_parado`, 5 a 20 W/K, suposto) fazem mais de 70 % da incerteza.
 **Fazer:** procurar consumo **medido** em marcha lenta de moto de 150 a 250 cm³, a líquido e com injeção (g/h ou ml/h), e a troca de um radiador pequeno sem vento. Pistas que não abriram em 24/12/2026: estudo do CRRI em sete cidades da Índia (ResearchGate, 403), resumo da PCRA (servidor fora do ar) e o texto completo do estudo de Hanói (pago). Escrever a regra em `docs/margens.md` antes de mudar fato.
 **Pronto:** ao menos um dos dois fatos com fonte publicada e a E017 rodada de novo, ou a busca registrada como sem resultado. **Não fazer:** ajustar os fatos para a ventoinha ligar porque os donos relatam isso.
+
+**Feito (2026-12-25), com a busca sem resultado.** Nenhuma medida de 150 a 250 cm³ a líquido com injeção, nem ensaio de radiador sem vento; os fatos ficam. As medidas de motos menores (Hanói, Ahmedabad) e os dois limiares (~340 g/h ou radiador abaixo de ~7,4 W/K) estão no caderno da E017. A tabela do CRRI por cilindrada apareceu só no resumo de um buscador, e as páginas não abriram: não foi usada.
 
 ## P45 e P46: injeção e elétrica como mecanismos vivos
 
