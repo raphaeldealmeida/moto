@@ -466,14 +466,15 @@ export function montarF5Alternador(el: HTMLElement) {
   const irPara = (i: number) => {
     const p = PASSOS[i]; deslizar(); Object.assign(estado, { passo: i, livre: false, guiado: true, falha: 'nenhuma', ver: p.ver, painel: p.painel, rpm: p.rpm, farol: true, ventoinha: true, exAlvo: 0, camSolta: false });
     contar(p.historia, 0, true); poeRpm(p.rpm); poeFarol(true); poeVent(true); poeEx(0); selVer.value = p.ver; poeMarcos(); rotuloSe(); tocarOuNao(true);
-    maisTxt.innerHTML = p.mais; mais.open = !p.painel; mais.hidden = false; solto.hidden = true; miolo.scrollTop = 0; aba.textContent = `Passo ${i + 1} de ${PASSOS.length}`; rotulos_();
+    maisTxt.innerHTML = p.mais; mais.open = false; mais.hidden = false; solto.hidden = true; miolo.scrollTop = 0; aba.textContent = `Passo ${i + 1} de ${PASSOS.length}`; rotulos_();
   };
   const volta = passeio(PASSOS.map((p, i) => ({
     titulo: p.pergunta, texto: `<span class="alt-r">${p.opcoes.map((o, j) => `<button type="button" class="alt-opcao" data-r="${j}">${o}</button>`).join('')}</span>`, fazer: () => irPara(i),
   })), () => { deslizar(); Object.assign(estado, { livre: true, guiado: false, falha: 'nenhuma', ver: 'tudo', ...LIVRE.tudo, ex: agora_.abre || estado.ex, exAlvo: 0, camSolta: false }); contar('onda', 0, true); poeEx(0); selVer.value = 'tudo'; poeMarcos(); rotuloSe(); tocarOuNao(true); mais.hidden = true; solto.hidden = false; mexer.open = true; aba.textContent = 'Mexer sozinho'; rotulos_(); }, { numeros: true, sairRot: 'Sair do passeio' });
   volta.el.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('button[data-r]'); if (!b) return; const p = PASSOS[estado.passo], ok = Number(b.dataset.r) === p.certa;
-    b.parentElement!.innerHTML = `<span class="responde"><b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}</span>`; if (!cheia) palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    b.parentElement!.innerHTML = `<span class="responde"><b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}</span>`; if (!p.painel) mais.open = true;   // sem gráfico, o texto ocupa o lugar; antes da escolha ele contaria a resposta
+    if (!cheia) palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
