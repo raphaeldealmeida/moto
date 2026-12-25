@@ -78,6 +78,24 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 
 </details>
 
+## Divergências entre os manuais (P47, 25/12/2026)
+
+- **Estrela ou triângulo:** não muda a conta, porque a resistência é medida entre dois fios.
+- **55 V em vazio:** continua sendo o dado da carburada; a FI não publica o dela. O teste sem ele (regra em `docs/margens.md`, só verificação) está abaixo, fechado.
+
+<details><summary>Resultado do teste (não leia antes de responder às previsões 1 e 2)</summary>
+
+| Tensão em vazio a 4000 rpm | Começa a carregar, só farol | Começa a carregar, com ventoinha | Em marcha lenta com tudo |
+|---|---|---|---|
+| 30 V | 2287 rpm | 2888 rpm | descarrega 13,5 A |
+| 40 V | 1768 rpm | 2361 rpm | descarrega 9,0 A |
+| 55 V (base) | 1311 rpm | 1824 rpm | descarrega 3,0 A |
+| 70 V | 1039 rpm | 1474 rpm | descarrega 0,4 A |
+
+**A conclusão muda em parte.** Com tudo ligado, a marcha lenta descarrega nos quatro casos. Já "só com o farol, carrega em marcha lenta" depende de a tensão em vazio ser de pelo menos ~51 V. A expectativa escrita antes acertou.
+
+</details>
+
 ## Outras perguntas (acrescentadas em 20/12/2026)
 
 4. **Com a chave ligada e o motor parado (ECU, ABS e painel ligados; as lâmpadas só acendem com o motor girando), quanto tempo até a bateria não dar mais partida?**

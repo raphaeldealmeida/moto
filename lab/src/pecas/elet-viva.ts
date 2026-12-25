@@ -150,7 +150,7 @@ export const COTAS_ELET: CotaElet[] = [
   { o: 'Rebites, furos e janelas do fundo do rotor', valor: '6, 4 e 6', origem: 'pela foto', fonte: 'manual da carburada, p. 9-18, e prancha 22 da UG2' },
   { o: 'Amarras claras das bobinas e saída dos fios', valor: '4 amarras', origem: 'pela foto', fonte: 'p. 60 do manual da FI e prancha 22 da UG2; o lugar é aproximado, e as três pontas até as bobinas são do desenho' },
   { o: 'Aletas do regulador', valor: '12 compridas e 3 curtas', origem: 'pela foto', fonte: 'foto do PD402006 em anúncio' },
-  { o: 'Forma da bateria', valor: '150 × 87 × 94 mm', origem: 'pela foto', fonte: 'proporção da prancha 50 da UG2, com a largura do anúncio da Exide; o anúncio dá 105 mm de comprimento, mas a prancha mostra uma caixa bem mais comprida' },
+  { o: 'Forma da bateria', valor: '150 × 87 × 94 mm', origem: 'pela foto', fonte: 'comprimento e largura da ficha da Exide XLTZ9, que dá 105 mm de altura máxima; a altura da caixa vem da proporção da prancha 50 da UG2' },
   { o: 'Ímãs do rotor', valor: `${ALT.imas}: ${ALT.pares} norte e ${ALT.pares} sul`, origem: 'suposto', fonte: 'nenhuma foto deixa contar; é a combinação comum para 18 dentes em três fases' },
   { o: 'Ligação das bobinas', valor: 'cada fio com 6 bobinas', origem: 'suposto', fonte: 'como na conta da E012 (estrela); o diagrama do circuito desenha um triângulo, em que cada fio pega dois grupos. Nos dois casos as três ondas ficam a 120 graus' },
   { o: 'Instante em que a corrente é máxima', valor: 'na troca de ímã', origem: 'suposto', fonte: 'de verdade ela atrasa um pouco, e o atraso cresce com a rotação; o desenho não mostra isso' },

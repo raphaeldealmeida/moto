@@ -617,7 +617,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Cotas 105 × 87 × 105 mm (eletrica.bateria_*) de anúncio da Exide XLTZ9 que a dá para a Pulsar NS 200; o comprimento pode ser 150 mm (faixa). Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio; o anúncio dá 105 mm de comprimento"
+    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
    },
    "fotos": [
     {

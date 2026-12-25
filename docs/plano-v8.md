@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 239 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 240 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -654,7 +654,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P48 e P49 · Câmbio e comando de válvulas como mecanismos vivos (24/12/2026): no ar em `#F5-TREM/cambio` e `#F5-TREM/valvulas`, por dois agentes ao mesmo tempo. Forma em 3,78 e 3,69 de 5 por três juízes às cegas, na terceira e na segunda rodada. Só verificação. Laudo e custo em `docs/lotes/conferencia-p48-p49.md`.
 - [x] P50 · Divergências do câmbio e das válvulas (25/12/2026): ordem das marchas, corrente do comando (34/17 dentes, lado direito) e números da injeção corrigidos pelas fontes; distância entre os eixos e parafusos da placa seguem supostos e anotados.
 - [x] P45 e P46 · Injeção e elétrica como mecanismos vivos (24/12/2026): no ar em `#F5-INJ/dentro` e `#F5-ELET/dentro`, por dois agentes ao mesmo tempo. Forma em 3,67 e 3,58 de 5 por três juízes às cegas. Só verificação. Corrigiram também erros das páginas antigas (estator, fusível, injetor e polia). Laudo e custo em `docs/lotes/conferencia-p45-p46.md`.
-- [ ] P47 · Fatos em que os manuais divergem: estrela ou triângulo no estator, 55 V da carburada, comprimento da bateria, pressão e vazão da bomba.
+- [x] P47 · Fatos em que os manuais divergem (25/12/2026): estator sem efeito na conta, bateria de 150 mm pela ficha da Exide, pressão da bomba de 2,5 a 2,9 bar (aula 4 corrigida). A E012 segue com os 55 V da carburada: só com o farol, carregar em marcha lenta depende deles.
 - [ ] P37 · Raio dos discos da embreagem: a E013 supõe 62 mm e as fotos do manual dão cerca de 55 mm. Achar cota publicada e rever a E013.
 
 ## Fontes

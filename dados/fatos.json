@@ -2799,7 +2799,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
-        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\""
+        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\". É do estator da carburada (0,8 Ω); nenhum manual da FI publica a tensão em vazio (P47): com os 17,2 A da FI, abaixo de ~51 V a E012 deixaria de carregar em marcha lenta só com o farol"
       },
       "variante": "Pulsar 200NS carburada (Kawasaki)",
       "nota": "\"55 V ou mais\": a faixa vai de 55 a 70 V. É de outra variante: o estator da carburada tem 0,8 Ω e o da FI, 0,4 a 0,6 Ω. Calibra o alternador da E012, mas varia na sensibilidade: a incerteza dele entra na faixa da previsão."
@@ -2818,7 +2818,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "Electrical Checking Procedure: \"Battery Charging Coil 0.4 to 0.6 Ohms\""
+        "local": "Electrical Checking Procedure: \"Battery Charging Coil 0.4 to 0.6 Ohms\". O diagrama de carga da mesma nota desenha as bobinas em triângulo e a E012 calcula em estrela: como a resistência é medida entre dois fios, a fase equivalente vale a metade nos dois casos, e a conta não muda (P47)"
       },
       "variante": "Pulsar NS200 FI ABS USD",
       "nota": "O modelo usa metade por fase (ligação em estrela)."
@@ -4789,18 +4789,18 @@
     {
       "id": "eletrica.bateria_comprimento",
       "nome": "Bateria 12 V 8 Ah: comprimento",
-      "valor": 0.105,
+      "valor": 0.15,
       "unidade": "m",
       "faixa": [
-        0.105,
-        0.15
+        0.148,
+        0.152
       ],
       "status": "estimado",
-      "confianca": "baixa",
+      "confianca": "media",
       "metodo": "documento",
       "fonte": {
-        "documento": "https://www.moglix.com/exide-xplore-xltz9-8ah-12v-vrla-motorcycle-battery-ah10000/mp/msng9vnogwx6kp",
-        "local": "anúncio da Exide Xplore XLTZ9 (8 Ah, 12 V, VRLA), que a dá para a \"Bajaj Pulsar NS 200, RS 200, KTM Duke & Dominar 400\": \"Dimensions LxWxH 10.5x8.7x10.5 cm\", 3,1 kg (visto em 20/12/2026)"
+        "documento": "https://docs.exideindustries.com/pdf/exide-xplore-new.pdf",
+        "local": "ficha técnica da Exide Xplore, linha XLTZ9 (MF9, 8 Ah): \"Maximum Overall Dimension (mm)\" L 150, W 87, H 105 (vista em 25/12/2026, sha256 be60ef2a4817ded468ec34187439e9e339e47f2b1c872cb01b320993a78cea5d). A prancha 50 da UG2 mostra a mesma proporção (MTX9A, 8 Ah). O anúncio que a indica para a NS 200 dava 10,5 cm de comprimento, um erro dele (P47)"
       },
       "variante": "Pulsar NS200 (bateria de reposição Exide; a original também é Exide, nota de treinamento p. 130)",
       "nota": "O anúncio repete 10,5 cm no comprimento e na altura; baterias de 8 a 9 Ah com 87 × 105 mm costumam ter 150 mm de comprimento (padrão YTX9-BS), por isso a faixa vai a 0,15 m. Só desenha a bateria (P10.4)."
@@ -4933,7 +4933,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67 impressa): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\""
+        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67 impressa): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\". A nota de treinamento da FI USD (p. 50) se contradiz na própria tabela: \"3.5 Bar\" e \"2.5 Kg/cm2\" (2,45 bar); fica o manual, que concorda com a segunda linha (P47)"
       },
       "variante": "Pulsar 200 NS FI ABS (2014, 1 canal)",
       "nota": "Pressão relativa. A nota de treinamento da FI USD 2023 (Training Notes, p. 49–50, \"Fuel Pump Pressure Inspection\") dá \"3.5 Bar\" e \"2.5 Kg/cm2\" na mesma tabela, incoerentes entre si; a faixa cobre as duas. Só aparece na página F5-INJ (P10.5); não entra em conta."
@@ -4952,7 +4952,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 48): bomba ligada por 10 s numa bateria externa, \"110 mililiters\""
+        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 48): bomba ligada por 10 s numa bateria externa, \"110 mililiters\". O manual de serviço de 2014 (p. 67) dá 180 ml; fica a nota, da geração da moto (P47)"
       },
       "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
       "nota": "O manual de serviço da FI 2014 (cap. 5, vazão da bomba) dá 180 ml em 10 s: a faixa vai de um ao outro. Mede a bomba sozinha, livre, não o que o motor consome. Só aparece na página F5-INJ (P10.5)."

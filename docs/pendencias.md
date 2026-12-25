@@ -65,7 +65,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P44 | Moto parada: combustível em marcha lenta e radiador sem vento (decidem se a ventoinha liga na E017) | dado | aberta |
 | P45 | Injeção como mecanismo vivo: bomba, injetor e borboleta, em paralelo com a P46 | 3D | feito (24/12/2026) |
 | P46 | Elétrica como mecanismo vivo: alternador, regulador e bateria, em paralelo com a P45 | 3D | feito (24/12/2026) |
-| P47 | Fatos da elétrica e da bomba em que os manuais divergem entre si ou do projeto | dados | aberta |
+| P47 | Fatos da elétrica e da bomba em que os manuais divergem entre si ou do projeto | dados | feito |
 | P48 | Câmbio como mecanismo vivo: engrenagens, garras, garfos e tambor, em paralelo com a P49 | 3D | feito (24/12/2026) |
 | P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
@@ -489,6 +489,8 @@ Achado ao modelar a P45 e a P46; nada foi mudado nos fatos nem nos modelos.
 - **Fazer:** conferir cada um na fonte, escolher o da UG2, escrever a regra em `docs/margens.md` antes de mudar e refazer os casos da E012 (Python e TypeScript).
 - **Pronto quando:** cada fato tem uma fonte da variante certa ou a divergência escrita nele, e a E012 diz se a conclusão mudou.
 - **Não fazer:** ajustar o modelo para acertar os 17,2 A, que já entram na montagem dele.
+
+**Feito (2026-12-25).** Estator: estrela e triângulo dão a mesma conta. 55 V: sem dado da FI; a E012 diz que com tudo ligado a marcha lenta descarrega de 30 a 70 V, mas só com o farol carregar em marcha lenta pede ~51 V. Bateria: 150 mm pela ficha da Exide XLTZ9. Bomba: fica 2,5 a 2,9 bar (a tabela da nota de treinamento se contradiz) e a aula 4, que mostrava 3,5 bar, foi corrigida; vazão fica 110 ml em 10 s. Escrito em cada fato.
 
 ## P48 e P49: câmbio e comando de válvulas como mecanismos vivos
 

@@ -206,7 +206,7 @@ const br = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFraction
 const mm = (id: string) => `${br(fato(id).valor * 1000, 1)} mm`;
 export interface CotaInj { o: string; valor: string; origem: 'manual' | 'pela foto' | 'suposto'; fonte: string }
 export const COTAS_INJ: CotaInj[] = [
-  { o: 'Pressão da gasolina', valor: '2,5 a 2,9 bar', origem: 'manual', fonte: 'manual de serviço da FI ABS, p. 68; a nota de treinamento traz outro número, 3,5 bar' },
+  { o: 'Pressão da gasolina', valor: '2,5 a 2,9 bar', origem: 'manual', fonte: 'manual de serviço da FI ABS, p. 68; a tabela da nota de treinamento se contradiz (3,5 bar e 2,5 kg/cm², que são 2,45 bar)' },
   { o: 'Quanto a bomba manda', valor: '110 ml em 10 segundos', origem: 'manual', fonte: 'nota de treinamento da FI, com a mangueira solta; o manual de serviço, p. 67, traz 180 ml' },
   { o: 'Curso da agulha', valor: 'menos de 0,1 mm', origem: 'manual', fonte: `manual de serviço, p. 54; no desenho ela sobe ${br(CURSO)} mm, mais de 16 vezes o real, para dar para ver` },
   { o: 'Tempo com o injetor aberto', valor: '1,5 a 10 milissegundos', origem: 'manual', fonte: 'manual de serviço, p. 54' },
