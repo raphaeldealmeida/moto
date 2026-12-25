@@ -3,10 +3,12 @@
 // O captura.mjs abre um navegador por imagem e espera um tempo fixo; aqui a página carrega uma vez por tamanho e tema.
 //
 // Uso: node ref/navegador/passeio.mjs '<rota>' <pasta> [--tamanhos 1280x980,390x844] [--temas creme,escuro] [--passos 6]
-//        [--assentar 2500] [--ocultar 'css'] [--extras estados.json] [--base http://localhost:5173]
+//        [--assentar 2500] [--ocultar 'css'] [--extras estados.json] [--filme 6] [--intervalo 700] [--base http://localhost:5173]
 // Saída, para cada passo N: <pasta>/p<N>[-<largura>][-escuro].png (janela; o sufixo falta no primeiro tamanho e no tema creme),
 // t<N>… (página inteira) e q<N>… (só o palco 3D, sem o texto do passo).
 // --ocultar: seletor do que some nos q* e nos extras (por exemplo, a faixa de frase que responde a uma pergunta do juiz).
+// --filme N: além das telas, N quadros seguidos do palco em cada passo (f<passo>-<quadro>.png), para julgar o movimento. Imprime também
+//   os quadros por segundo da página em cada tamanho.
 // --extras: [{"nome":"q7","js":"s(0)","passo":3}] captura estados a mais no primeiro tamanho e tema, só o palco.
 //   Com "passo", parte daquele passo; sem ele, sai do passeio antes. No js, s(v) move o primeiro controle deslizante do palco.
 // Imprime as linhas "ERRO" do console e sai com código 1 se houver alguma ou se a cena não abrir.
@@ -20,7 +22,7 @@ const opc = (nome, def) => { const i = args.indexOf(`--${nome}`); return i >= 0 
 if (!rota || !pasta || rota.startsWith('--')) { console.error("uso: passeio.mjs '<rota>' <pasta> [opções]"); process.exit(2); }
 const tamanhos = opc('tamanhos', '1280x980,390x844').split(',').map((t) => t.split('x').map(Number));
 const temas = opc('temas', 'creme,escuro').split(',');
-const passos = +opc('passos', 6), assentar = +opc('assentar', 2500), base = opc('base', 'http://localhost:5173'), ocultar = opc('ocultar', '');
+const passos = +opc('passos', 6), assentar = +opc('assentar', 2500), base = opc('base', 'http://localhost:5173'), ocultar = opc('ocultar', ''), filme = +opc('filme', 0), intervalo = +opc('intervalo', 700);
 const extras = opc('extras', '') ? JSON.parse(readFileSync(opc('extras', ''), 'utf8')) : [];
 const inicio = Date.now(), erros = new Set();
 mkdirSync(pasta, { recursive: true });
@@ -89,6 +91,12 @@ try {
       await esconder(true); await salvar(`q${p}${sufixo}`, await palco()); await esconder(false);
       const t = await rodar(`({x:0,y:0,width:innerWidth,height:document.documentElement.scrollHeight})`);
       await salvar(`t${p}${sufixo}`, t);
+      if (filme) {
+        if (p === 1) console.log(`quadros/s ${larg}px ${tema}:`, await rodar(`new Promise((ok)=>{let n=0;const i=performance.now();(function f(t){n++;t-i<4000?requestAnimationFrame(f):ok(+(n*1000/(t-i)).toFixed(1))})(i)})`));
+        await rodar(enquadrar); await esconder(true);
+        for (let k = 1; k <= filme; k++) { await salvar(`f${p}-${k}${sufixo}`, await palco()); await dorme(intervalo); }
+        await esconder(false);
+      }
     }
   }
   for (const e of extras) {

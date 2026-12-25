@@ -73,6 +73,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | feito (25/12/2026) |
 | P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
+| P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | aberta |
 
 ---
 
@@ -538,3 +539,9 @@ Pedido do dono (25/12/2026): provar a skill `mecanismo-vivo` num sistema novo. R
 **Fazer:** motor de partida (só por fora), engrenagens de redução com o limitador de torque, embreagem de partida e rotor, em `#F5-ELET/partida`, seguindo a skill.
 **Pronto:** os cinco critérios da regra, o laudo em `docs/lotes/conferencia-p54.md` com o que faltou na skill, e a skill corrigida.
 **Feito (25/12/2026), só verificação.** No ar em `#F5-ELET/partida`. Passou na segunda rodada (forma 3,73; a primeira deu 3,43). Laudo em `docs/lotes/conferencia-p54.md`; a skill ganhou as armadilhas que o agente achou.
+
+## P55: piloto de passeio melhor, na partida
+
+Pedido do dono (25/12/2026). Regra escrita antes em `docs/margens.md` (P55). Medir tempo e tokens, total e por subagente.
+**Fazer:** julgar movimento e entendimento; palco de estúdio comum; animação em linha do tempo com câmera guiada; passeio em forma de pergunta com "e se falhar?".
+**Pronto:** os critérios da regra, ou o laudo dizendo o que não passou, com o custo medido em `docs/lotes/conferencia-p55.md`.
