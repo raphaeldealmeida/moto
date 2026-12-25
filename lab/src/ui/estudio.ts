@@ -78,6 +78,7 @@ export function comCorte(mat: THREE.MeshStandardMaterial, sim: boolean) {
 
 export interface Estudio {
   renderer: THREE.WebGLRenderer; cena: THREE.Scene; camera: THREE.PerspectiveCamera; ctl: OrbitControls;
+  /** Plano que recebe a sombra. */ piso: THREE.Mesh;
   /** Ajusta o tamanho ao do palco; devolve true se mudou. */ medir: () => boolean;
   desenhar: () => void; descartar: () => void;
 }
@@ -124,7 +125,7 @@ export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30, perto = 0
     return true;
   };
   return {
-    renderer, cena, camera, ctl, medir,
+    renderer, cena, camera, ctl, piso, medir,
     desenhar: () => {
       const tema = document.documentElement.dataset.tema ?? '';
       if (tema !== temaAntes || !n) {

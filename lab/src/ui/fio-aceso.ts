@@ -19,7 +19,7 @@ export interface Corrente {
   cor: THREE.Color; /** a luz do clarão de número `i` ao longo do fio. */ mapa: (i: number) => THREE.Texture; /** para onde a corrente vai: 1, para o fim do fio; −1, para o começo. A cauda do clarão fica do outro lado. */ sentido: number; /** quanto o fio acende, de 0 a 1. */ forca: number; /** quanto o clarão aparece. */ clarao: number;
   /** onde está um dos clarões (mm); os outros vêm a cada `entre`. */ desloca: number; /** até onde a corrente já chegou (mm). */ ate: number;
 }
-export interface FioAceso { m: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; q: Percurso; vis: number; /** `menor`: diâmetro mínimo do clarão (m); menor onde a câmera chega muito perto. */ pintar: (c: Corrente, camera: THREE.PerspectiveCamera, menor?: number) => void }
+export interface FioAceso { /** quanto os clarões aparecem num fio translúcido, de 0 a 1. */ veu: number; /** deslocamento do fio inteiro (m), na vista explodida. */ desvio: THREE.Vector3; m: THREE.Mesh<THREE.BufferGeometry, THREE.MeshStandardMaterial>; q: Percurso; vis: number; /** `menor`: diâmetro mínimo do clarão (m); menor onde a câmera chega muito perto. */ pintar: (c: Corrente, camera: THREE.PerspectiveCamera, menor?: number) => void }
 export function fioAceso(cena: THREE.Scene, f: Fio, entre: number): FioAceso {
   const LADOS = 14, { pos, ix } = solidoFio(f, LADOS), q = percurso(f.p), n = q.p.length, s = new Float32Array(pos.length / 3), g = new THREE.BufferGeometry();
   for (let i = 0; i < n; i++) s.fill(q.s[i], i * LADOS, (i + 1) * LADOS); s[n * LADOS + 1] = q.L;
@@ -38,14 +38,15 @@ export function fioAceso(cena: THREE.Scene, f: Fio, entre: number): FioAceso {
   };
   const m = new THREE.Mesh(g, mat); m.castShadow = true; cena.add(m);
   const halos = Array.from({ length: Math.ceil(q.L / entre) + 2 }, () => { const h = brilho(null as unknown as THREE.Texture, 0.03); cena.add(h); return h; }), v = new THREE.Vector3();
-  const fio: FioAceso = { m, q, vis: 0, pintar(c, camera, menor = 0.03) {
+  const desvio = new THREE.Vector3(), fio: FioAceso = { veu: 1, desvio, m, q, vis: 0, pintar(c, camera, menor = 0.03) {
+    m.position.copy(desvio);
     u.uCor.value.copy(c.cor); u.uI.value = c.forca; u.uAte.value = c.ate >= q.L ? 1e6 : c.ate; u.uCr.value = c.desloca; u.uCrF.value = c.clarao; u.uSent.value = c.sentido < 0 ? -1 : 1;
     const meio = q.p[q.p.length >> 1], longe = v.set(meio[0], meio[1], meio[2]).multiplyScalar(0.001).distanceTo(camera.position), tam = Math.max(menor, Math.min(0.085, 0.036 * longe)); u.uLarg.value = 420 * tam;
     const d0 = ((c.desloca % entre) + entre) % entre;
     halos.forEach((h, i) => {
-      const naFrente = i === halos.length - 1, x = naFrente ? c.ate - 10 : d0 + i * entre, op = !m.visible || x <= 0 || x >= q.L || x > c.ate ? 0 : (naFrente ? c.forca : c.clarao) * Math.min(1, x / 25, (q.L - x) / 25) * fio.vis;
+      const naFrente = i === halos.length - 1, x = naFrente ? c.ate - 10 : d0 + i * entre, op = !m.visible || x <= 0 || x >= q.L || x > c.ate ? 0 : (naFrente ? c.forca : c.clarao) * Math.min(1, x / 25, (q.L - x) / 25) * fio.vis * fio.veu;
       h.visible = op > 0.03; if (!h.visible) return;
-      const { o } = noFio(q, x); h.position.set(o[0] / 1000, o[1] / 1000, o[2] / 1000); h.position.addScaledVector(v.copy(camera.position).sub(h.position).normalize(), 0.2 * menor);   // na frente do próprio fio
+      const { o } = noFio(q, x); h.position.set(o[0] / 1000, o[1] / 1000, o[2] / 1000).add(desvio); h.position.addScaledVector(v.copy(camera.position).sub(h.position).normalize(), 0.2 * menor);   // na frente do próprio fio
       const mapa = c.mapa(naFrente ? 0 : i); if (h.material.map !== mapa) { h.material.map = mapa; h.material.needsUpdate = true; } h.material.opacity = 0.85 * op; h.scale.setScalar(tam);
     });
   } };

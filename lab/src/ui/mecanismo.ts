@@ -53,7 +53,7 @@ export function passeio(paradas: Parada[], aoSair: () => void, { numeros = false
   lista.append(...bolas);
   function marcar(n: number) { bolas.forEach((b, j) => { if (j === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); }
   el.append(passo, titulo, texto); if (!numeros) el.append(nav);
-  return { el, nav, numeros: lista, comecar: () => ir(0) };
+  return { el, nav, numeros: lista, comecar: () => ir(0), ir };
 }
 
 export interface Chamada { el: HTMLElement; x: number; y: number }
