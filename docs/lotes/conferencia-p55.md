@@ -55,3 +55,6 @@ Fica fraco: nomes sobre o desenho nas colunas estreitas; no celular vê-se uma p
 Ficou a **Nova 1**, sem as listras e os rastros e com "giro" e "força" escritos nas barras; os brilhos ficam. É a única versão, em
 `#F5-ELET/partida`: a anterior, a Nova 2 e a comparação saíram do site (o código está no histórico, commit 110ff70). A versão final **não foi
 julgada às cegas** depois desse ajuste.
+
+**Transições (25/12/2026):** a pedido do dono, a troca de passo deixou de saltar (câmera, peças, visibilidade e corte deslizam em 1,5 s).
+Conferido por quadros no meio das trocas; sem julgamento às cegas.

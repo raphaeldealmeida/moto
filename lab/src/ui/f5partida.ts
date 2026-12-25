@@ -91,7 +91,7 @@ export function montarF5Partida(el: HTMLElement) {
   // ---------- Cena ----------
   const est = estudio(palco), { cena, camera, ctl } = est;
   const V = (q: P3) => new THREE.Vector3(q[0] / 1000, q[1] / 1000, q[2] / 1000);
-  interface Viva extends MaterialDeEstudio { nome: string; i: number; m: THREE.Mesh; base: THREE.Color; elo?: Elo }
+  interface Viva extends MaterialDeEstudio { vis: number; de: { p: THREE.Vector3; q: THREE.Quaternion; cor: THREE.Color; forca: number }; nome: string; i: number; m: THREE.Mesh; base: THREE.Color; elo?: Elo }
   const vivas: Viva[] = [];
   for (const a of ['motor', 'trem', 'rotor']) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/partida-${a}.glb`, (g) => {
     g.scene.traverse((o) => {
@@ -100,7 +100,7 @@ export function montarF5Partida(el: HTMLElement) {
       for (let i = 0; i < (q.n ?? 1); i++) {
         const me = material(cor, acab, q.risco ?? 1), m = new THREE.Mesh(o.geometry as THREE.BufferGeometry, me.mat);
         m.matrixAutoUpdate = false; m.frustumCulled = false; m.castShadow = true; cena.add(m);
-        vivas.push({ ...me, nome: o.name, i, m, base: new THREE.Color(cor), elo: ELOS.find((e) => e.re.test(o.name)) });
+        vivas.push({ ...me, vis: -1, de: { p: new THREE.Vector3(), q: new THREE.Quaternion(), cor: new THREE.Color(), forca: 0 }, nome: o.name, i, m, base: new THREE.Color(cor), elo: ELOS.find((e) => e.re.test(o.name)) });
       }
     });
   });
@@ -115,6 +115,17 @@ export function montarF5Partida(el: HTMLElement) {
   const soltarCam = () => { estado.camSolta = true; };
   est.renderer.domElement.addEventListener('pointerdown', soltarCam); est.renderer.domElement.addEventListener('wheel', soltarCam, { passive: true });
 
+  // ---------- Deslize: ao trocar de passo, tudo sai de onde está ----------
+  const DESLIZE = 1.5;   // s
+  const ida = { u: 1, pos: new THREE.Vector3(), alvo: new THREE.Vector3(), up: new THREE.Vector3() };
+  let corteF = 0;        // 0 = inteiro, 1 = cortado: o plano de corte avança e recua
+  const deslizar = () => {
+    if (!vivas.length || estado.quente) return;   // na primeira abertura não há de onde sair
+    for (const v of vivas) { v.m.matrix.decompose(v.de.p, v.de.q, escala); v.de.cor.copy(v.mat.color); v.de.forca = v.onda.forca; }
+    ida.u = 0; ida.pos.copy(camera.position); ida.alvo.copy(ctl.target); ida.up.copy(camera.up);
+  };
+  const escala = new THREE.Vector3(), pos1 = new THREE.Vector3(), q1 = new THREE.Quaternion(), um = new THREE.Vector3(1, 1, 1);
+
   // ---------- Controles: a linha do tempo é o primeiro ----------
   const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = rot; b.style.cssText = 'padding:7px 12px;border-radius:8px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer'; b.addEventListener('click', f); return b; };
   const rotTempo = h('label'), saidaTempo = h('output'), tempo = document.createElement('input');
@@ -124,11 +135,11 @@ export function montarF5Partida(el: HTMLElement) {
   for (const [rot, t] of [['dedo no botão', E.botao], ['prende', E.prende + 0.6], ['tranco', E.tranco + 0.4], ['o motor pega', E.pegou + 0.3], ['solta', E.solta + 0.6], ['botão solto', E.largou + 1]] as const)
     marcos.append(botao(rot, () => { estado.t = t; estado.tocando = false; tocar.textContent = 'Tocar'; }));
   const tocar = botao('Pausar', () => { estado.tocando = !estado.tocando; tocar.textContent = estado.tocando ? 'Pausar' : 'Tocar'; });
-  const eSe = botao('', () => { const f = PASSOS[estado.passo].falha!; estado.falha = estado.falha === f.qual ? 'nenhuma' : f.qual; rotuloSe(); reiniciar(); });
+  const eSe = botao('', () => { const f = PASSOS[estado.passo].falha!; deslizar(); estado.falha = estado.falha === f.qual ? 'nenhuma' : f.qual; rotuloSe(); reiniciar(); });
   const rotuloSe = () => { const f = PASSOS[estado.passo].falha; eSe.hidden = !f || estado.livre; if (f) eSe.textContent = estado.falha === f.qual ? 'Voltar ao normal' : f.botao; };
   const linha = h('div'); linha.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between'; linha.append(tocar, eSe);
   const extra = h('div'); extra.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center';
-  const marca = (rot: string, f: (v: boolean) => void) => { const lab = h('label', { class: 'marca' }), i = document.createElement('input'); i.type = 'checkbox'; i.addEventListener('change', () => { estado.camSolta = false; f(i.checked); }); lab.append(i, h('span', {}, rot)); extra.append(lab); return i; };
+  const marca = (rot: string, f: (v: boolean) => void) => { const lab = h('label', { class: 'marca' }), i = document.createElement('input'); i.type = 'checkbox'; i.addEventListener('change', () => { deslizar(); estado.camSolta = false; f(i.checked); }); lab.append(i, h('span', {}, rot)); extra.append(lab); return i; };
   const chEx = marca('Tudo separado', (v) => { estado.ex = v ? 1 : 0; if (v) { estado.corte = false; chCorte.checked = false; } });
   const chCorte = marca('Embreagem em corte', (v) => { estado.corte = v; if (v) { estado.ex = 0; chEx.checked = false; } });
   const frase = h('p', { class: 'frase' });
@@ -219,9 +230,10 @@ export function montarF5Partida(el: HTMLElement) {
     const u = p === -1 ? estado.ex : p === 5 ? desmonte(f) : 0;
     return { p, corte, u };
   }
+  /** Se a peça aparece neste passo (quem sai ou entra esmaece, no laço do quadro). */
+  const mostra = (nome: string, { p, corte, u }: ReturnType<typeof modo>) => !(corte && !NO_CORTE.test(nome)) && !(p === 1 && !NO_TREM.test(nome)) && !(p === 4 && !(NO_TREM.test(nome) && !/carcaca/.test(nome))) && !(u > 0.01 && /carcaca|eixo_/.test(nome));
   function vestir(v: Viva, s: Agora, mo: ReturnType<typeof modo>) {
     const { nome, mat, onda, base } = v, { p, corte, u } = mo;
-    v.m.visible = !(corte && !NO_CORTE.test(nome)) && !(p === 1 && !NO_TREM.test(nome)) && !(p === 4 && !(NO_TREM.test(nome) && !/carcaca/.test(nome))) && !(u > 0.01 && /carcaca|eixo_/.test(nome));
     corAux.copy(base); onda.forca = 0;
     const exploindo = u > 0.01;
     const doRotor = DO_ROTOR.test(nome) || (nome === 'trava' && s.pegou);
@@ -257,10 +269,12 @@ export function montarF5Partida(el: HTMLElement) {
       if (/^(corpo_embreagem|virabrequim|parafuso_embreagem)$/.test(nome)) { const c = s.rpmRotor <= 1 ? cCinza : s.pegou || s.tranco ? cAzul : cLar; (mat.userData.secao as THREE.Color).copy(c).lerp(new THREE.Color(0xffffff), 0.1); mat.color.copy(base).lerp(c, 0.55); onda.forca *= 0.35; }
     }
     if (falhou && estado.falha === 'naoSolta' && corte === false && nome === 'engrenagem_embreagem') mat.color.lerp(cVer, 0.5);
-    const transp = op < 1;
+    op *= v.vis;
+    v.m.visible = v.vis > 0.02;
+    const transp = op < 0.999;
     if (mat.transparent !== transp) { mat.transparent = transp; mat.needsUpdate = true; }
-    mat.opacity = op; mat.depthWrite = !transp; v.m.renderOrder = transp ? 5 : 0; v.m.castShadow = !transp;
-    const planos = corte ? FATIA : p === -1 && u === 0 && /^(rotor|imas|corpo_embreagem|gaiola)$/.test(nome) ? QUARTO : null;
+    mat.opacity = op; mat.depthWrite = !transp; v.m.renderOrder = transp ? 5 : 0; if (v.vis > 0.6 && op > 0.6) mat.depthWrite = true; v.m.castShadow = !transp;
+    const planos = corteF > 0.001 && NO_CORTE.test(nome) ? FATIA : p === -1 && u === 0 && /^(rotor|imas|corpo_embreagem|gaiola)$/.test(nome) ? QUARTO : null;
     if ((mat.clippingPlanes?.length ?? 0) !== (planos?.length ?? 0)) mat.needsUpdate = true;
     cortar(mat, planos); comCorte(mat, !!planos); if (corte) mat.clipIntersection = false;
   }
@@ -310,10 +324,12 @@ export function montarF5Partida(el: HTMLElement) {
     const mudou = est.medir(), w = palco.clientWidth, hh = palco.clientHeight;
     const passo = PASSOS[estado.passo];
     // Relógio do passo (dá voltas) ou da história inteira, no modo livre.
+    ida.u = Math.min(1, ida.u + dt / DESLIZE);
+    const indo = ida.u < 1, k = suave(ida.u);
     let f = 0;
     if (estado.livre) { if (estado.tocando) estado.t = (estado.t + dt) % DURA; }
     else {
-      if (estado.tocando) { estado.relogio = (estado.relogio + dt) % (passo.volta + 0.4); }
+      if (estado.tocando && !indo) { estado.relogio = (estado.relogio + dt) % (passo.volta + 0.4); }
       f = Math.min(1, estado.relogio / passo.volta);
       if (passo.ate > passo.de) {
         if (estado.tocando) estado.t = passo.de + (passo.ate - passo.de) * f;
@@ -321,15 +337,21 @@ export function montarF5Partida(el: HTMLElement) {
       } else if (estado.tocando) estado.t = 0;
     }
     const s = { ...instante(estado.t, estado.falha), t: estado.t }, mo = modo(f);
+    corteF = indo || (corteF > 0 && corteF < 1) ? Math.max(0, Math.min(1, corteF + (mo.corte ? dt : -dt) / DESLIZE)) : mo.corte ? 1 : 0;
+    FATIA[0].constant = 0.05 + (-0.0317 - 0.05) * suave(corteF);
     for (const v of vivas) {
       const q = pose(v.nome, v.i, s.g, mo.u > 0 ? saida(v.nome, mo.u) : 0);
       M.makeTranslation(q.o[0] / 1000, q.o[1] / 1000, q.o[2] / 1000).multiply(R.makeRotationAxis(eixoZ, (q.a * Math.PI) / 180)).multiply(T.makeTranslation((q.fora[0] + q.pivo[0]) / 1000, (q.fora[1] + q.pivo[1]) / 1000, 0))
         .multiply(R.makeRotationAxis(eixoZ, (q.tau * Math.PI) / 180)).multiply(T.makeTranslation(-q.pivo[0] / 1000, -q.pivo[1] / 1000, 0));
+      if (indo) { M.decompose(pos1, q1, escala); M.compose(pos1.lerpVectors(v.de.p, pos1, k), q1.slerp(v.de.q, 1 - k), um); }
       v.m.matrix.copy(M); v.m.matrixWorldNeedsUpdate = true;
+      const quer = mostra(v.nome, mo) ? 1 : 0;
+      v.vis = v.vis < 0 || estado.quente ? quer : Math.max(0, Math.min(1, v.vis + (quer ? dt : -dt) / (DESLIZE * 0.6)));
       vestir(v, s, mo);
+      if (indo) { corAux.copy(v.mat.color); v.mat.color.lerpColors(v.de.cor, corAux, k); v.onda.forca = v.de.forca + (v.onda.forca - v.de.forca) * k; }
     }
 
-    const g = s.g, junto = mo.u < 0.01;
+    const g = s.g, junto = mo.u < 0.01 && !indo;
     // Contatos entre dentes: acendem quando a força passa por eles.
     contatos.forEach((c, i) => {
       const chega = [1.65, 2.65, 3.2][i];
@@ -357,8 +379,16 @@ export function montarF5Partida(el: HTMLElement) {
     if (!estado.camSolta) {
       const c = estado.livre ? doVista(VISTAS[estado.ex ? 'aberta' : estado.corte ? 'corte' : 'geral'] as Vista)
         : camEm(estado.falha === 'naoSolta' ? [[0, 'geral']] : passo.cam, f);
-      const a = mudou || estado.quente ? 1 : Math.min(1, dt * 6);
-      ctl.target.lerp(c.alvo, a); camera.position.lerp(c.pos, a); camera.up.lerp(c.up, a).normalize(); if (vivas.length) estado.quente = false;
+      if (indo && !estado.quente) {
+        const v0 = ida.pos.clone().sub(ida.alvo), v1 = c.pos.clone().sub(c.alvo), r = v0.length() + (v1.length() - v0.length()) * k;
+        const giro = new THREE.Quaternion().setFromUnitVectors(v0.clone().normalize(), v1.clone().normalize());
+        ctl.target.lerpVectors(ida.alvo, c.alvo, k);
+        camera.position.copy(v0.normalize().applyQuaternion(new THREE.Quaternion().slerp(giro, k)).multiplyScalar(r)).add(ctl.target);
+        camera.up.lerpVectors(ida.up, c.up, k).normalize();
+      } else {
+        const a = mudou || estado.quente ? 1 : Math.min(1, dt * 6);
+        ctl.target.lerp(c.alvo, a); camera.position.lerp(c.pos, a); camera.up.lerp(c.up, a).normalize(); if (vivas.length) estado.quente = false;
+      }
     }
     camera.setViewOffset(w, hh, 0, (baixo() - faixa()) / 2, w, hh); ctl.update(); camera.updateMatrixWorld();
 
@@ -381,6 +411,7 @@ export function montarF5Partida(el: HTMLElement) {
       m.d.style.transform = `translate(${(((pa.x + 1) / 2) * w - 68).toFixed(0)}px, ${(((1 - pa.y) / 2) * hh - 12).toFixed(0)}px) scale(${w < 600 ? 0.75 : 1})`;
     });
     nomear(w, hh, s, mo, f);
+    for (const d of [tracos as SVGElement, ...spans.values(), ...medidores.map((m) => m.d), ...giroLados.map((m) => m.d)]) d.style.opacity = ida.u < 0.85 ? '0' : '1';
     marcha.style.width = `${((estado.livre ? estado.t / DURA : f) * 100).toFixed(1)}%`;
     if (estado.tocando) tempo.value = estado.t.toFixed(2);
     const arred = (x: number) => num(Math.round(x / 10) * 10, 0);
@@ -396,14 +427,14 @@ export function montarF5Partida(el: HTMLElement) {
 
   // ---------- Passeio em perguntas ----------
   const irPara = (i: number) => {
+    deslizar();
     Object.assign(estado, { passo: i, livre: false, falha: 'nenhuma', ex: 0, corte: false, t: PASSOS[i].de }); chEx.checked = chCorte.checked = false; extra.hidden = true; rotuloSe(); reiniciar();
-    estado.quente = true;
   };
   const volta = passeio(PASSOS.map((p, i) => ({
     titulo: p.pergunta,
     texto: p.opcoes.map((o, k) => `<button type="button" data-r="${k}" style="margin:2px 6px 2px 0;padding:7px 12px;border-radius:18px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:inherit;cursor:pointer">${o}</button>`).join(''),
     fazer: () => irPara(i),
-  })), () => { estado.livre = true; estado.falha = 'nenhuma'; extra.hidden = false; rotuloSe(); reiniciar(); estado.t = 0; });
+  })), () => { deslizar(); estado.livre = true; estado.falha = 'nenhuma'; extra.hidden = false; rotuloSe(); reiniciar(); estado.t = 0; });
   volta.el.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest('button[data-r]') as HTMLElement | null; if (!b) return;
     const p = PASSOS[estado.passo], ok = Number(b.dataset.r) === p.certa, alvo = b.parentElement!;

@@ -57,6 +57,18 @@ Referência: `lab/src/ui/f5partida.ts` sobre `estudio.ts` (palco, linha do tempo
 chega, o brilho na frente da onda e nos pontos de contato, barras com o nome escrito ("giro", "força"). **Não usar** listras correndo sobre o
 metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos poucos no lugar dos brilhos também não agradaram.
 
+## Transição entre passos (obrigatória)
+
+A pessoa tem de sentir que manipula a mesma peça. **Nunca troque de passo em corte seco**, nem com o zoom só depois do corte.
+Referências: `#F5-ELET/dentro` e `deslizar()` em `lab/src/ui/f5partida.ts`.
+
+- Tudo sai de onde está (cerca de 1,5 s): câmera em arco em volta do alvo, peças da posição e rotação anteriores até as novas, cor junto.
+- Quem sai ou entra em cena esmaece; o plano de corte avança e recua, não aparece pronto; a explosão abre e fecha.
+- O relógio do passo só começa na chegada; nomes, medidores e brilhos somem no caminho e voltam no fim.
+- Vale também para "e se?", corte, "tudo separado" e a saída do passeio. Só a primeira abertura e o redimensionar saltam.
+- **Conferir no meio do caminho:** aumente a duração para uns 12 s, fotografe duas ou três vezes durante a troca e volte ao valor.
+  Captura em tela parada não mostra o salto.
+
 ## Vários sistemas em paralelo
 
 Faça **um sozinho primeiro**. Depois, no máximo dois ao mesmo tempo, um agente de modelagem em cada, seguindo `agente.md`.
