@@ -499,7 +499,11 @@
     const USER_PRESETS_KEY = 'simCamerasNS200:presets:v1';
     const STEER_LIMIT = 35;
     const LIMITS = { x: [-60, 60], y: [-120, 120], z: [0, 160], fov: [40, 185], range: [1.5, 8], tilt: [-60, 30], vfov: [30, 180], target: [0, 250] };
-    const BG_COLOR = '#020617';
+    // Mapa e vista 3D seguem o tema do site. No claro, os campos usam a mesma cor em tom mais escuro.
+    const cor = (escuro, claro) => (document.documentElement.dataset.tema === 'creme' ? claro : escuro);
+    const corFundo = () => cor('#020617', '#f6f1e4');
+    const TOM_CLARO = { '#38bdf8': '#0369a1', '#10b981': '#047857', '#f59e0b': '#b45309', '#a855f7': '#7e22ce', '#ec4899': '#be185d', '#14b8a6': '#0f766e', '#f97316': '#c2410c', '#6366f1': '#4338ca' };
+    const corCampo = (hex) => cor(hex, TOM_CLARO[hex] ?? hex);
 
     const CAMERA_COLORS = ['#38bdf8', '#10b981', '#f59e0b', '#a855f7', '#ec4899', '#14b8a6', '#f97316', '#6366f1'];
 
@@ -609,7 +613,7 @@
     function toMotoY(pxY) { return (pxY - originY) / scale; }
 
     function hexToRgba(hex, alpha) {
-      const n = parseInt(hex.replace('#', ''), 16);
+      const n = parseInt(corCampo(hex).replace('#', ''), 16);
       return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
     }
 
@@ -1265,7 +1269,7 @@
       ctx.save();
       const stepPx = 50 * scale;
 
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      ctx.strokeStyle = cor('rgba(148, 163, 184, 0.08)', 'rgba(85, 92, 106, 0.14)');
       ctx.lineWidth = 1;
       for (let x = originX % stepPx; x < width; x += stepPx) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
@@ -1275,8 +1279,8 @@
       }
 
       ctx.setLineDash([4, 4]);
-      ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.45)';
+      ctx.strokeStyle = cor('rgba(148, 163, 184, 0.16)', 'rgba(85, 92, 106, 0.32)');
+      ctx.fillStyle = cor('rgba(148, 163, 184, 0.45)', '#5c6370');
       ctx.font = '10px Inter, sans-serif';
       for (let m = 1; m <= 8; m++) {
         const r = m * 100 * scale;
@@ -1288,7 +1292,7 @@
       }
 
       ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(148, 163, 184, 0.5)';
+      ctx.fillStyle = cor('rgba(148, 163, 184, 0.5)', '#5c6370');
       ctx.font = '600 11px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('▲ FRENTE', originX, 22);
@@ -1304,7 +1308,7 @@
 
       // Sombra projetada no chão
       ctx.save();
-      ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
+      ctx.fillStyle = cor('rgba(0, 0, 0, 0.45)', 'rgba(0, 0, 0, 0.18)');
       ctx.beginPath();
       ctx.ellipse(0, 4, 28, 104, 0, 0, Math.PI * 2);
       ctx.fill();
@@ -1497,7 +1501,7 @@
       ctx.fillRect(-6, -68, 12, 6);
 
       // Guidão / Semi-guidões (largura ~80 cm -> -40 a +40)
-      ctx.strokeStyle = '#cbd5e1';
+      ctx.strokeStyle = cor('#cbd5e1', '#64748b');
       ctx.lineWidth = 3.2;
       ctx.lineCap = 'round';
       ctx.beginPath();
@@ -1518,7 +1522,7 @@
       ctx.stroke();
 
       // Retrovisores
-      ctx.strokeStyle = '#94a3b8';
+      ctx.strokeStyle = cor('#94a3b8', '#64748b');
       ctx.lineWidth = 1.8;
       ctx.beginPath();
       ctx.moveTo(-27, -55);
@@ -1549,7 +1553,7 @@
         ctx.save();
         const outerR = testRadiusM * 100 * scale;
         const innerR = Math.min(110, testRadiusM * 60) * scale;
-        ctx.fillStyle = 'rgba(244, 63, 94, 0.18)';
+        ctx.fillStyle = cor('rgba(244, 63, 94, 0.18)', 'rgba(190, 18, 60, 0.2)');
         for (let deg = 0; deg < 360; deg++) {
           if (coverageData.covered[deg]) continue;
           const rad1 = degToCanvasRad(deg - 0.5);
@@ -1562,7 +1566,7 @@
         }
         // Círculo de medição
         ctx.setLineDash([2, 5]);
-        ctx.strokeStyle = 'rgba(244, 63, 94, 0.45)';
+        ctx.strokeStyle = cor('rgba(244, 63, 94, 0.45)', 'rgba(190, 18, 60, 0.65)');
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(originX, originY, outerR, 0, Math.PI * 2);
@@ -1580,8 +1584,8 @@
         const isSelected = cam.id === selectedId;
 
         ctx.save();
-        // "lighter" soma as cores: áreas vistas por 2+ câmeras ficam mais claras
-        if (toggleOverlap.checked) ctx.globalCompositeOperation = 'lighter';
+        // Áreas vistas por 2+ câmeras se destacam: mais claras no fundo escuro, mais escuras no claro
+        if (toggleOverlap.checked) ctx.globalCompositeOperation = cor('lighter', 'multiply');
 
         const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, radiusPx);
         const alphaBase = toggleOverlap.checked ? (isSelected ? 0.22 : 0.14) : (isSelected ? 0.30 : 0.18);
@@ -1736,7 +1740,7 @@
       ctx.rotate((refs.car.rot * Math.PI) / 180);
       ctx.scale(scale, scale);
       ctx.fillStyle = 'rgba(185, 28, 28, 0.55)';
-      ctx.strokeStyle = seenCar.length ? '#34d399' : '#fb7185';
+      ctx.strokeStyle = seenCar.length ? cor('#34d399', '#047857') : cor('#fb7185', '#be123c');
       ctx.lineWidth = 2 / scale;
       ctx.beginPath();
       ctx.roundRect(-CAR_W / 2, -CAR_L / 2, CAR_W, CAR_L, 22);
@@ -1756,7 +1760,7 @@
         const y = toCanvasY(p.y);
         ctx.save();
         ctx.fillStyle = '#f97316';
-        ctx.strokeStyle = seen.length ? '#34d399' : '#fb7185';
+        ctx.strokeStyle = seen.length ? cor('#34d399', '#047857') : cor('#fb7185', '#be123c');
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.arc(x, y, Math.max(5, PED_R * scale), 0, Math.PI * 2);
@@ -1815,7 +1819,7 @@
           pathPolygon(o.pts);
           ctx.fillStyle = 'rgba(251, 191, 36, 0.22)';
           ctx.fill();
-          ctx.strokeStyle = 'rgba(251, 191, 36, 0.95)';
+          ctx.strokeStyle = cor('rgba(251, 191, 36, 0.95)', '#b45309');
           ctx.lineWidth = 1.4;
           ctx.stroke();
         }
@@ -1859,7 +1863,7 @@
         const hx = cx + Math.cos(dirRad) * handleDist;
         const hy = cy + Math.sin(dirRad) * handleDist;
 
-        ctx.strokeStyle = isSelected ? '#fbbf24' : hexToRgba(cam.color, 0.9);
+        ctx.strokeStyle = isSelected ? cor('#fbbf24', '#b45309') : hexToRgba(cam.color, 0.9);
         ctx.lineWidth = isSelected ? 2.5 : 1.8;
         ctx.beginPath();
         ctx.moveTo(cx, cy);
@@ -1875,7 +1879,7 @@
           ctx.fill();
           ctx.stroke();
 
-          ctx.strokeStyle = '#ffffff';
+          ctx.strokeStyle = cor('#ffffff', '#1f2328');
           ctx.lineWidth = 2;
           ctx.beginPath();
           ctx.arc(cx, cy, 13, 0, Math.PI * 2);
@@ -1916,7 +1920,7 @@
 
     function draw() {
       const rect = container.getBoundingClientRect();
-      ctx.fillStyle = BG_COLOR;
+      ctx.fillStyle = corFundo();
       ctx.fillRect(0, 0, rect.width, rect.height);
 
       updateSteerGeometry();
@@ -2207,8 +2211,7 @@
      * Os obstáculos aparecem como os trechos de prisma que o raio central atravessa.
      */
     // Este desenho fica dentro do painel, que muda com o tema do site; o palco principal é sempre escuro.
-    const cor = (escuro, claro) => (document.documentElement.dataset.tema === 'creme' ? claro : escuro);
-    document.addEventListener('tema', () => drawSideView());
+    document.addEventListener('tema', () => draw());
 
     function drawSideView() {
       const cam = viewCams.find((c) => c.id === selectedId);
@@ -2858,7 +2861,6 @@
 
           const renderer = new THREE.WebGLRenderer({ canvas: canvas3d, antialias: true, preserveDrawingBuffer: true });
           renderer.setPixelRatio(window.devicePixelRatio || 1);
-          renderer.setClearColor(BG_COLOR);
 
           const scene = new THREE.Scene();
           scene.add(new THREE.HemisphereLight(0xe2e8f0, 0x0f172a, 1.6));
@@ -2870,9 +2872,13 @@
           const ground = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshStandardMaterial({ color: 0x334155 }));
           ground.rotation.x = -Math.PI / 2;
           scene.add(ground);
-          const grid = new THREE.GridHelper(20, 40, 0x475569, 0x334155);
-          grid.position.y = 0.002;
-          scene.add(grid);
+          const grades = [new THREE.GridHelper(20, 40, 0x475569, 0x334155), new THREE.GridHelper(20, 40, 0xa39b86, 0xc4bca6)]; // tema escuro e claro
+          for (const g of grades) { g.position.y = 0.002; scene.add(g); }
+          const aplicarTema = () => {
+            renderer.setClearColor(corFundo());
+            ground.material.color.set(cor('#334155', '#e4dcc8'));
+            grades[0].visible = cor(true, false); grades[1].visible = cor(false, true);
+          };
 
           // Obstáculos = prismas (mesmos polígonos e faixas z da simulação)
           const COLORS = { moto: 0x64748b, piloto: 0x3b4a63, garupa: 0x8b9bb4 };
@@ -3063,7 +3069,7 @@
 
           new ResizeObserver(schedule3D).observe(view3dEl);
           $('view3dMsg').classList.add('hidden');
-          three = { resetView, THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
+          three = { aplicarTema, resetView, THREE, renderer, scene, camera, controls, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam };
           return three;
         } catch (err) {
           console.error(err);
@@ -3106,7 +3112,7 @@
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
       group.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
-        color: cam.color, transparent: true, opacity: isSelected ? 0.22 : 0.1, side: THREE.DoubleSide, depthWrite: false
+        color: corCampo(cam.color), transparent: true, opacity: isSelected ? 0.22 : 0.1, side: THREE.DoubleSide, depthWrite: false
       })));
 
       const lines = [];
@@ -3116,7 +3122,7 @@
       for (let j = 0; j < nE; j++) lines.push(point(0, j), point(0, j + 1), point(nA, j), point(nA, j + 1));
       group.add(new THREE.LineSegments(
         new THREE.BufferGeometry().setFromPoints(lines),
-        new THREE.LineBasicMaterial({ color: cam.color, transparent: true, opacity: isSelected ? 0.95 : 0.5 })
+        new THREE.LineBasicMaterial({ color: corCampo(cam.color), transparent: true, opacity: isSelected ? 0.95 : 0.5 })
       ));
       return group;
     }
@@ -3169,6 +3175,7 @@
       const { THREE, renderer, scene, camera, obstacleMeshes, refsGroup, car, syncPeds, peds, camerasGroup, cubeCam, pipMat, pipScene, pipCam } = three;
       const rect = view3dEl.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
+      three.aplicarTema();
       const W = rect.width;
       const H = rect.height;
       renderer.setSize(W, H, false);

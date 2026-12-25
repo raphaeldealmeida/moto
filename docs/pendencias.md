@@ -392,7 +392,8 @@ E ainda: nenhuma imagem ou modelo 3D deixa de carregar, os endereços antigos ch
 ### P35.4 Tema no site todo e desenhos do início
 
 **Feito (24/12/2026, pedido do dono).** Um botão claro/escuro na barra (`comum/barra.js`), com uma escolha só para todos os módulos; sem escolha, vale o tema do aparelho. O fundo escuro passou a ser o mesmo em todos. Cinco desenhos em SVG no início (`comum/icones.css`): no computador só se mexem com o mouse ou o foco do teclado no cartão, no celular sempre, e ficam parados para quem pede menos movimento. Conferência em `tests/tema.mjs`. Um juiz deu de 3 a 4,5 aos desenhos e 4 a cada tema; os defeitos dos desenhos e o fundo escuro foram corrigidos depois, sem novo julgamento.
-**Aberto:** o mapa do simulador de câmeras segue escuro no tema claro, de propósito (as cores dos campos foram feitas para fundo escuro); na visão geral das aulas, a seta da etapa 5 aponta para o vazio.
+**Depois (24/12/2026):** o mapa e a vista 3D do simulador de câmeras também ficam claros no tema claro, com os campos em tons mais escuros e a sobreposição escurecendo em vez de clarear.
+**Aberto:** na visão geral das aulas, a seta da etapa 5 aponta para o vazio.
 
 ### P35.3 Seguir um assunto entre os módulos
 
