@@ -15,8 +15,8 @@ export const COTAS_LOTE18: Record<string, string> = {
   'p04.4': `balancim duplo da admissão: eixo Ø 10 mm (diâmetro do eixo 9,974 a 9,987 mm, furo 10,000 a 10,012 mm, ${MS}; fato motor.balancim_eixo_diametro); o corpo do balancim (34 × 58 × 12 mm) é suposição de layout`,
   'p04.5': `balancim duplo do escape: mesmo eixo Ø 10 mm do manual; corpo 34 × 58 × 12 mm é suposição de layout`,
   'p05.1': `eixo de comando (um só, os balancins são duplos): altura do ressalto 30,34 mm na admissão e 30,29 mm no escape (${MS}); fatos motor.comando_ressalto_admissao e _escape (altura total do calcanhar ao nariz, aqui atravessando o eixo). Ø do eixo 18 mm, comprimento 120 mm, círculo-base de Ø 21,4 mm e largura dos ressaltos são suposição; 2 ressaltos (1 por balancim)`,
-  'p05.6': 'roda dentada do comando: 36 dentes (2 × os 18 do virabrequim, razão 2:1 do quatro tempos) e passo de 8 mm de corrente silenciosa são suposição (nenhuma fonte traz o número de dentes nem o passo); raio primitivo = passo / (2·sen(π/z)) = 45,9 mm; lado esquerdo (suposição)',
-  'p07.8': 'roda dentada do virabrequim: 18 dentes (metade dos 36 do comando) e passo de 8 mm são suposição; raio primitivo 23,0 mm; lado esquerdo (suposição)',
+  'p05.6': 'roda dentada do comando: 34 dentes contados um a um na prancha 4 do catálogo da UG2 (a foto da p. 5-17 do manual de serviço confere, 33 a 34); passo de 6,35 mm da corrente silenciosa é suposição (não publicado); raio primitivo = passo / (2·sen(π/z)) = 34,4 mm; lado direito: o manual (p. 5-17) manda tirar a tampa da embreagem para soltar a corrente',
+  'p07.8': 'roda dentada do virabrequim: 17 dentes (metade dos 34 do comando, razão 2:1 do quatro tempos); passo de 6,35 mm é suposição; raio primitivo 17,3 mm; lado direito (manual de serviço, p. 5-17)',
   'p05.8': 'corrente do comando: laço fechado tangente às duas rodas dentadas (fecho convexo), elo de 2,5 mm de raio; comprimento e número de elos não publicados',
   'p05.9': 'tensor da corrente: 12 × 14 × 90 mm no lado frouxo (atrás), suposição de layout; o manual manda ajustar a tensão por um parafuso, sem cotas',
   'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
@@ -74,21 +74,21 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   g.push(balancim('p04.4', FA, '#8c6bb1'));
   g.push(balancim('p04.5', FE, '#a9885b'));
 
-  // Eixo de comando e a roda dentada, no lado esquerdo.
-  const tCam = 0.128, rCirc = 0.0107, ylado = 0.067;          // círculo-base Ø 21,4 mm: suposição (o manual dá só a altura total do ressalto)
+  // Eixo de comando e a roda dentada, no lado direito (o da tampa da embreagem, manual p. 5-17).
+  const tCam = 0.128, rCirc = 0.0107, ylado = -r.ladoCorrente * 0.062;          // círculo-base Ø 21,4 mm: suposição (o manual dá só a altura total do ressalto)
   // Ressalto: círculo-base e nariz; altura total (calcanhar ao nariz) = fato comando_ressalto_*, atravessando o eixo.
   const lobo = (y: number, alt: number): Forma[] => [
     cil(P(tCam, 0, y), Y, rCirc, 0.008),
     caixa(P(tCam - (alt - rCirc) / 2, 0, y), [0.016, 0.008, alt - rCirc]),
   ];
-  const dentesC = 36, passo = 0.008, dentesV = 18;
+  const dentesC = 34, passo = 0.00635, dentesV = 17;
   const rC = passo / (2 * Math.sin(Math.PI / dentesC)), rV = passo / (2 * Math.sin(Math.PI / dentesV));
   g.push({ id: 'p05.1', cor: '#c0a060', explosao: esc(e, 0.24), rotulo: P(tCam, 0, 0.06),
     formas: [cil(P(tCam), Y, 0.009, 0.12), ...lobo(0.022, valor('motor.comando_ressalto_admissao', s)), ...lobo(-0.022, valor('motor.comando_ressalto_escape', s))] });
   const centroC = P(tCam, 0, ylado), centroV = comY(K, ylado);
-  g.push({ id: 'p05.6', cor: '#7fa36b', explosao: [0, 0.12, 0], rotulo: centroC,
+  g.push({ id: 'p05.6', cor: '#7fa36b', explosao: [0, -r.ladoCorrente * 0.12, 0], rotulo: centroC,
     formas: [{ tipo: 'engrenagem', centro: centroC, eixo: Y, raio: rC, dentes: dentesC, largura: 0.006, furo: 0.011 }] });
-  g.push({ id: 'p07.8', cor: '#7fa36b', explosao: [0, 0.12, 0], rotulo: centroV,
+  g.push({ id: 'p07.8', cor: '#7fa36b', explosao: [0, -r.ladoCorrente * 0.12, 0], rotulo: centroV,
     formas: [{ tipo: 'engrenagem', centro: centroV, eixo: Y, raio: rV, dentes: dentesV, largura: 0.006, furo: 0.006 }] });
   // Corrente: fecho convexo de pontos nas duas circunferências, no plano xz.
   const pts: [number, number][] = [];
@@ -96,9 +96,9 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
     const a = (i / 36) * 2 * Math.PI;
     pts.push([centroV[0] + rV * Math.cos(a), centroV[2] + rV * Math.sin(a)], [centroC[0] + rC * Math.cos(a), centroC[2] + rC * Math.sin(a)]);
   }
-  g.push({ id: 'p05.8', cor: '#555c66', explosao: [0, 0.07, 0], rotulo: P(0.06, 0, ylado),
+  g.push({ id: 'p05.8', cor: '#555c66', explosao: [0, -r.ladoCorrente * 0.07, 0], rotulo: P(0.06, 0, ylado),
     formas: [{ tipo: 'tubo', pontos: fecho(pts).map(([x, z]) => [x, ylado, z] as V3), raio: 0.0025, fechado: true }] });
-  g.push({ id: 'p05.9', cor: '#d0d4da', explosao: [0, 0.07, 0], rotulo: P(0.06, -0.04, ylado),
+  g.push({ id: 'p05.9', cor: '#d0d4da', explosao: [0, -r.ladoCorrente * 0.07, 0], rotulo: P(0.06, -0.04, ylado),
     formas: [caixa(P(0.064, -(rV + rC) / 2 - 0.006, ylado), [0.012, 0.014, 0.09])] });
 
   // Anéis no pistão (o pistão L1 tem Ø 72 mm e 45 mm de altura, centrado 12 mm acima do pino).

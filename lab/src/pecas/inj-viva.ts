@@ -83,8 +83,9 @@ export function regime(kmh: number): Regime {
 }
 
 // ---------- O ciclo: 720 graus do virabrequim; 0 = pistão no alto, começo da admissão ----------
-/** Quando as válvulas abrem e fecham (graus): manual de serviço da versão a carburador, p. 1-9. O curso (mm) é suposto. */
-export const VALVULAS = { adm: [0, 210], esc: [-215, 0], curso: 7 } as const;
+/** Quando as válvulas abrem e fecham (graus): manual de serviço da versão a carburador, p. 1-9. O curso (mm) é suposto
+ *  e é o mesmo da página do comando de válvulas. */
+export const VALVULAS = { adm: [0, 210], esc: [-215, 0], curso: 6.5 } as const;
 /** O jato ACABA quando a admissão começa (suposto): quanto mais gasolina, mais cedo ele começa. */
 export const FIM_JATO = 0;
 export const grausPorMs = (r: Regime) => 720 / r.ciclo;
@@ -132,8 +133,8 @@ function naLinha(L: P3[], u: number): P3 {
   for (let i = 0; i < d.length; i++) { if (s <= d[i] || i === d.length - 1) return mistura(L[i], L[i + 1], Math.min(1, s / d[i])); s -= d[i]; }
   return L[0];
 }
-const MANIVELA = (valor('motor.curso') * 1000) / 2, BIELA = 100;
-/** Descida do pistão (mm). A biela de 100 mm é suposta; o curso é o do manual. */
+const MANIVELA = (valor('motor.curso') * 1000) / 2, BIELA = valor('motor.biela') * 1000;
+/** Descida do pistão (mm). O comprimento da biela é o fato motor.biela (suposto); o curso é o do manual. */
 export const descida = (fase: number) => { const a = (fase * Math.PI) / 180, x = MANIVELA * Math.sin(a); return MANIVELA * (1 - Math.cos(a)) + BIELA - Math.sqrt(BIELA ** 2 - x * x); };
 export const TEMPOS = ['Admissão', 'Compressão', 'Queima', 'Escape'] as const;
 export const tempoDoCiclo = (fase: number) => TEMPOS[Math.floor(volta(fase) / 180)];

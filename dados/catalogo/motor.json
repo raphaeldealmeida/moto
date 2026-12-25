@@ -2155,7 +2155,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma pela foto da p. 5-19. Nada medido"
+    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma pela foto da p. 5-19, com um parafuso; a prancha 3 da UG2 lista dois. Nada medido"
    },
    "fotos": [
     {
@@ -2910,7 +2910,7 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): corrente silenciosa, pelas fotos das p. 5-17 e 5-18; passo e 96 elos supostos. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): corrente silenciosa, pelas fotos das p. 5-17 e 5-18; passo e 96 elos supostos. Na UG2 o código é JL511230 (ficha u4.8). Nada medido"
    },
    "fotos": [
     {

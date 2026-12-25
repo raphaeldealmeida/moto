@@ -41,10 +41,12 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2;
   g.push({ id: 'p09.1', cor: '#8c6bb1', explosao: [0, 0, -0.1], rotulo: [xT, 0, zT],
     formas: [{ tipo: 'cilindro', centro: [xT, 0, zT], eixo: Y, raio: 0.02, comprimento: 0.1 }] });
+  // Quem desliza: a dupla 3ª/4ª na entrada; a 6ª e a 5ª na saída (foto e prancha, P48).
+  const y34 = (r.yPares[2] + r.yPares[3]) / 2;
   const garfo = (c: V3): Forma => cx(c, [0.05, 0.006, 0.03]);
-  g.push({ id: 'p09.7', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [I[0], r.yPares[2], I[2] - 0.04], formas: [garfo([I[0], r.yPares[2], I[2] - 0.04])] });
-  g.push({ id: 'p09.8', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [O[0], r.yPares[3], O[2] - 0.04],
-    formas: [garfo([O[0], r.yPares[1], O[2] - 0.04]), garfo([O[0], r.yPares[4], O[2] - 0.04])] });
+  g.push({ id: 'p09.7', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [I[0], y34, I[2] - 0.04], formas: [garfo([I[0], y34, I[2] - 0.04])] });
+  g.push({ id: 'p09.8', cor: '#b9c0c9', explosao: [0, 0, -0.14], rotulo: [O[0], r.yPares[4], O[2] - 0.04],
+    formas: [garfo([O[0], r.yPares[5], O[2] - 0.04]), garfo([O[0], r.yPares[4], O[2] - 0.04])] });
 
   // Eixo e pedal do câmbio, no lado da corrente.
   const xS = O[0] - 0.045, zS = zT + 0.0;

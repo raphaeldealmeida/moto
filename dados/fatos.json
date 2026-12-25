@@ -2216,7 +2216,7 @@
       "valor": 0.062,
       "unidade": "m",
       "faixa": [
-        0.055,
+        0.044,
         0.075
       ],
       "status": "estimado",
@@ -2224,7 +2224,7 @@
       "metodo": "suposicao",
       "fonte": {
         "documento": null,
-        "local": "Somas de dentes 45 a 47 com módulo de ~2,7 mm, típico de câmbio de 200 cm³"
+        "local": "Somas de dentes 45 a 47 com módulo de ~2,7 mm, típico de câmbio de 200 cm³ (62 mm). As fotos dão menos: cerca de 44 mm pela escala do canal do garfo e 48 a 52 mm pela das arruelas (P48); as duas escalas discordam, então o valor segue suposto e a faixa cobre as estimativas. Só posiciona peças no desenho, não entra em conta"
       },
       "variante": "BR 2026"
     },

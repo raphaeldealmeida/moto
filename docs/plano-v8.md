@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 238 (24/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 239 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -651,7 +651,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P41 e P42 · Lubrificação e arrefecimento como mecanismos vivos (24/12/2026): no ar em `#F5-OLEO/dentro` e `#F5-ARREF/dentro`, por dois agentes ao mesmo tempo. Forma em 3,75 e 3,60 de 5 por três juízes às cegas. Só verificação. Laudo e custo em `docs/lotes/conferencia-p41-p42.md`.
 - [x] P43 · Termostato da E017 pelo manual (24/12/2026, só verificação): abre de 88 a 96 °C. O equilíbrio parado subiu de 89,8 para 94,6 °C; se a ventoinha liga, em quantos sorteios e as faixas da P11.2 não mudaram.
 - [ ] P44 · Moto parada na E017: achar consumo medido em marcha lenta e a troca do radiador sem vento, os dois fatos que decidem se a ventoinha liga.
-- [x] P48 e P49 · Câmbio e comando de válvulas como mecanismos vivos (24/12/2026): no ar em `#F5-TREM/cambio` e `#F5-TREM/valvulas`, por dois agentes ao mesmo tempo. Forma em 3,78 e 3,69 de 5 por três juízes às cegas, na terceira e na segunda rodada. Só verificação. P50 aberta (divergências). Laudo e custo em `docs/lotes/conferencia-p48-p49.md`.
+- [x] P48 e P49 · Câmbio e comando de válvulas como mecanismos vivos (24/12/2026): no ar em `#F5-TREM/cambio` e `#F5-TREM/valvulas`, por dois agentes ao mesmo tempo. Forma em 3,78 e 3,69 de 5 por três juízes às cegas, na terceira e na segunda rodada. Só verificação. Laudo e custo em `docs/lotes/conferencia-p48-p49.md`.
+- [x] P50 · Divergências do câmbio e das válvulas (25/12/2026): ordem das marchas, corrente do comando (34/17 dentes, lado direito) e números da injeção corrigidos pelas fontes; distância entre os eixos e parafusos da placa seguem supostos e anotados.
 - [x] P45 e P46 · Injeção e elétrica como mecanismos vivos (24/12/2026): no ar em `#F5-INJ/dentro` e `#F5-ELET/dentro`, por dois agentes ao mesmo tempo. Forma em 3,67 e 3,58 de 5 por três juízes às cegas. Só verificação. Corrigiram também erros das páginas antigas (estator, fusível, injetor e polia). Laudo e custo em `docs/lotes/conferencia-p45-p46.md`.
 - [ ] P47 · Fatos em que os manuais divergem: estrela ou triângulo no estator, 55 V da carburada, comprimento da bateria, pressão e vazão da bomba.
 - [ ] P37 · Raio dos discos da embreagem: a E013 supõe 62 mm e as fotos do manual dão cerca de 55 mm. Achar cota publicada e rever a E013.

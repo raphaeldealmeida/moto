@@ -16,7 +16,7 @@ export interface ParteValv { arquivo: ArquivoValv; anda: AndaValv; cor: string; 
 // ---------- Medidas (as mesmas do script Blender) ----------
 const RAD = Math.PI / 180, ALFA = 17 * RAD, XS = 17, YS = -68.15, LV = 88, RR = 8, LR = 17, AX = 17.5, AY = 21.5, RS = 3, RAMPA = 24, PATAMAR = 0.35;
 /** Quanto a válvula abre (mm): SUPOSTO, o manual não publica. */
-export const LEVANTAMENTO = 6.5;
+export const LEVANTAMENTO = VALVULAS.curso;
 export const ALTURA = { adm: valor('motor.comando_ressalto_admissao') * 1000, esc: valor('motor.comando_ressalto_escape') * 1000 } as const;
 /** Folga entre o parafuso e a haste (mm), no meio da faixa do manual. */
 export const FOLGA = { adm: valor('motor.folga_valvula_admissao') * 1000, esc: valor('motor.folga_valvula_escape') * 1000 } as const;
@@ -215,6 +215,7 @@ export const COTAS_VALV: CotaValv[] = [
   { o: 'Corrente silenciosa', valor: 'chapas com dentes', origem: 'manual', fonte: 'nome no catálogo da UG2 (JL511230); as chapas aparecem na foto da p. 5-17. O desenho da prancha parece uma corrente comum' },
   { o: 'Dentes da roda do comando', valor: `${DENTES_COMANDO}`, origem: 'pela foto', fonte: 'contados um a um na prancha 4 da UG2; a foto da p. 5-17 confere (33 a 34)' },
   { o: 'Dentes da roda do virabrequim', valor: `${DENTES_VIRABREQUIM}`, origem: 'pela foto', fonte: 'a metade, porque o comando gira na metade da rotação; a foto da p. 5-18 não deixa contar todos' },
+  { o: 'Parafusos da placa dos balancins', valor: 'um', origem: 'pela foto', fonte: 'foto da p. 5-19, da versão a carburador; a prancha 3 da UG2 lista dois' },
   { o: 'Balancins', valor: '2, cada um com 1 rolete e 2 parafusos', origem: 'pela foto', fonte: 'p. 5-19 e prancha 3 da UG2' },
   { o: 'Qual ressalto fica de cada lado', valor: 'admissão do lado do rolamento pequeno', origem: 'pela foto', fonte: 'pela posição dos roletes na p. 5-19' },
   { o: 'Quanto a válvula abre', valor: `${br(LEVANTAMENTO)} mm`, origem: 'suposto', fonte: 'não é publicado. O ressalto tem de passar pelo furo de 35 mm do rolamento, e isso não deixa supor muito mais. A página da injeção desenha 7 mm' },

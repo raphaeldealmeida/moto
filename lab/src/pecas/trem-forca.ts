@@ -24,6 +24,9 @@ export interface RefTrem {
 // Constantes de arranjo (sem fonte, só posicionam as peças no desenho; não entram em conta nenhuma).
 const ANG_CAMBIO = 0.75;   // rad: eixo de entrada acima e à frente do de saída
 const ANG_PRIMARIA = 0.1;  // rad: virabrequim à frente do eixo de entrada
+/** Lugar de cada marcha (1ª a 6ª) no eixo, contado do lado oposto ao pinhão: a fila é 1ª, 6ª, 4ª, 3ª, 5ª, 2ª
+ *  (foto do eixo de saída numerado no manual de serviço da versão a carburador, p. 9-28). */
+const LUGAR_MARCHA = [0, 5, 3, 2, 4, 1];
 
 export function refTrem(s: Subst = {}): RefTrem {
   const Rt = valor('pneu.t.raio', s);
@@ -50,7 +53,7 @@ export function refTrem(s: Subst = {}): RefTrem {
     manivela: valor('motor.curso', s) / 2,
     biela: valor('motor.biela', s),
     zEntrada, zSaida, distCambio, distPrimaria,
-    yPares: [0, 1, 2, 3, 4, 5].map((i) => (i - 2.5) * 0.017),
+    yPares: LUGAR_MARCHA.map((l) => lc * (l - 2.5) * 0.017),
     yPrimaria: -lc * 0.075,
   };
 }

@@ -53,6 +53,8 @@ Só nomes, textos e detalhes de tela. A forma das peças e os modelos 3D são os
 
 ## Divergências encontradas, sem mudança nos fatos (P50)
 
+Resolvidas ou anotadas em 25/12/2026; o que se fez está na P50 de `docs/pendencias.md`. A lista abaixo é a do dia do julgamento.
+
 - **Distância entre os eixos do câmbio:** pelo canal do garfo daria cerca de 44 mm, e pelas arruelas, 48 a 52 mm. O fato supõe de 55 a 75 mm.
 - **Ordem dos pares:** `trem-forca.ts` desenha de 1ª a 6ª. As fotos mostram 1ª, 6ª, 4ª, 3ª, 5ª, 2ª.
 - **Corrente do comando:** `lote18.ts` usa 36 e 18 dentes, passo de 8 mm e lado esquerdo. As fotos e o catálogo da UG2 mostram 34 e 17 dentes e lado direito. O código da corrente muda de JL511222 para JL511230.
