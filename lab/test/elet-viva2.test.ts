@@ -1,7 +1,7 @@
 // P56: o alternador numa linha do tempo. A cena é função de `t`, a emenda da volta não dá salto, e os números são os de elet-viva.ts.
 import { describe, expect, it } from 'vitest';
 import { ALT, ENTRADA_ELET, estadoElet, EXEMPLARES, LENTA_RPM, onda, PARTES_ELET, poseElet } from '../src/pecas/elet-viva';
-import { ALTA_RPM, chegada, instante, ONDAS, poseAberta, REGULA_RPM, ritmo, TAMPA_SOME, type Controles, type Historia } from '../src/pecas/elet-viva2';
+import { ALTA_RPM, instante, ONDAS, poseAberta, REGULA_RPM, ritmo, TAMPA_SOME, type Controles, type Historia } from '../src/pecas/elet-viva2';
 import { pecasDoGlb, penetra, solido, type P } from './glb';
 
 const base: Controles = { historia: 'onda', rpm: 1600, farol: true, ventoinha: true };
@@ -38,15 +38,13 @@ describe('linha do tempo do alternador (P56)', () => {
   });
   it('a rotação sobe e desce; a saída para no limite enquanto o alternador solto continua', () => {
     expect(instante(0.1, { ...base, historia: 'estrada' }).e.rpm).toBe(LENTA_RPM); expect(instante(0.6, { ...base, historia: 'estrada' }).e.rpm).toBe(ALTA_RPM);
-    const a = instante(0, { ...base, historia: 'regula' }), b = instante(0.7, { ...base, historia: 'regula' }); expect([a.e.rpm, b.e.rpm]).toEqual(REGULA_RPM);
+    const a = instante(0, { ...base, historia: 'regula' }), b = instante(0.86, { ...base, historia: 'regula' }); expect([a.e.rpm, b.e.rpm]).toEqual(REGULA_RPM);
     expect(a.saida).toBeLessThanOrEqual(ENTRADA_ELET.Vreg); expect(b.saida).toBe(ENTRADA_ELET.Vreg); expect(b.e.vazio).toBeGreaterThan(5 * b.saida); expect(ONDAS.regula % ALT.pares).toBe(0);
   });
   it('os "e se": sem limite, a saída vai ao valor em vazio da conta; sem corrente, a bateria cede o consumo inteiro', () => {
     const a = instante(0.7, { ...base, historia: 'regula', falha: 'naoLimita' }); expect(a.saida).toBe(estadoElet(a.e.rpm, true, true).vazio);
     const b = instante(0.7, { ...base, historia: 'estrada', falha: 'semCorrente' }); expect(b.e.alternador).toBe(0); expect(b.e.saldo).toBe(-estadoElet(ALTA_RPM, true, true).consumo); expect(b.w).toEqual([0, 0, 0]);
   });
-  it('a corrente chega na ordem do caminho', () => { for (const [x, y] of [['fase_0', 'saida'], ['saida', 'farol'], ['saida', 'fusivel_a'], ['fusivel_a', 'fusivel_b'], ['farol', 'terra_farol']] as const) { expect(chegada(y, 1.2)).toBeLessThanOrEqual(chegada(x, 1.2)); expect(chegada(y, 6)).toBe(1); } });
-
   it('fechado e todo aberto, as peças estão onde poseElet as põe', () => { for (const u of [0, 1]) for (const x of EXEMPLARES) poseAberta(x.nome, x.k, 0.7, u).o.forEach((v, i) => expect(v).toBeCloseTo(poseElet(x.nome, x.k, 0.7, u).o[i], 9)); });
 
   const bruto = new Map([...pecasDoGlb('../public/pecas/detalhado/elet-alternador.glb')]), Z: P = [0, 0, 0];

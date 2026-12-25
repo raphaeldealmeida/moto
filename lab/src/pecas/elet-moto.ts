@@ -33,7 +33,7 @@ export function levar(c: Conjunto, p: P3): P3 {
 // ---------- Fios ----------
 export type FioMoto = 'fase_0' | 'fase_1' | 'fase_2' | 'saida' | 'cargas' | 'bateria' | 'farol' | 'ventoinha';
 const G = Math.PI / 180, pol = (raio: number, g: number, z: number): P3 => [raio * Math.cos(g * G), raio * Math.sin(g * G), z];
-const REG = NA_MOTO.regulador.o, BORNE = levar('bateria', [-62.5, 45.5, 30]), FAROL = levar('farol', [0, 0, -46]), FAN = levar('ventoinha', [0, 0, -26]);
+const BORNE = levar('bateria', [-62.5, 45.5, 30]), FAROL = levar('farol', [0, 0, -46]), FAN = levar('ventoinha', [0, 0, -26]);
 /** Terminal do regulador: `x` é a posição dele na fila, no referencial do arquivo. */
 const terminal = (x: number, y = 62.4) => levar('regulador', [x, y, 4]);
 const EMENDA: P3 = [400, 322, -172], RAMO: P3 = [22, 404, -60];
@@ -63,3 +63,27 @@ export const FAROL_ACESO = CHEGA.farol[1];
 export const ENTRE_CLAROES = 260;
 /** Deslocamento do clarão (mm). Nos três fios ele vai e volta com a corrente; nos outros, corre no sentido dela. */
 export const balanco = (w: { teta: number; pares: number }, f: number) => -42 * Math.cos(w.pares * w.teta - (f * 2 * Math.PI) / 3);
+
+// ---------- Dentro do regulador (cena 5) ----------
+// Seis diodos: cada fio tem um para a saída e um para a volta. O circuito é o comum para três fios; o arranjo na caixa é do desenho
+// (nenhum manual mostra o regulador por dentro). Pontos no referencial do arquivo do regulador (mm); fora dele, já na moto.
+export type FioDentro = `entra_${0 | 1 | 2}` | `sobe_${0 | 1 | 2}` | `desce_${0 | 1 | 2}` | 'barra_saida' | 'barra_volta';
+export const DENTRO = { linha: [24, 0, -24], fundo: 8, saida: 34, volta: -38, diodoSaida: 17, diodoVolta: -26, comprimento: 12, raio: 3.6 };
+const D = DENTRO, dentro = (cor: string, p: P3[]): Fio => ({ cor, r: 1.3, p: p.map((q) => levar('regulador', q)) });
+const xFase = (f: number) => -7 * f, F3 = [0, 1, 2] as const, AMAR = '#e2b714', PRETO = '#5a6170';
+/** Do primeiro ponto ao último é o sentido da corrente positiva; em `sobe`, `desce` e nas barras ela só anda nesse sentido. */
+export const FIOS_DENTRO = Object.fromEntries([
+  ...F3.flatMap((f): [FioDentro, Fio][] => { const x = xFase(f), y = D.linha[f], z = D.fundo; return [
+    [`entra_${f}`, dentro(AMAR, [[x, 62.4, 4], [x, 52, 4], [x, 44, 2.6], [x, (44 + y) / 2, 2.6], [x, y + 6, 2.6], [x, y, z]])],
+    [`sobe_${f}`, dentro(VERM, [[x, y, z], [x + 5, y, z], [D.saida - 6, y, z], [D.saida, y, z]])],
+    [`desce_${f}`, dentro(PRETO, [[D.volta, y, z], [D.volta + 6, y, z], [x - 5, y, z], [x, y, z]])]]; }),
+  ['barra_saida', dentro(VERM, [[D.saida, -24, D.fundo], [D.saida, 0, D.fundo], [D.saida, 24, D.fundo], [30, 34, 7], [17, 42, 4], [9, 50, 4], [9, 62.4, 4]])],
+  ['barra_volta', dentro(PRETO, [[16, 62.4, 4], [16, 55, 5], [14, 47, 13], [2, 41, 14], [-20, 38, 14], [-34, 33, 11], [D.volta, 24, D.fundo], [D.volta, 0, D.fundo], [D.volta, -24, D.fundo]])],
+]) as Record<FioDentro, Fio>;
+export const NOMES_DENTRO = Object.keys(FIOS_DENTRO) as FioDentro[];
+/** Centro de cada diodo, no referencial do regulador. A corrente passa por ele sempre para x maior. */
+export const DIODOS = F3.flatMap((f) => [{ f, saida: true, o: [D.diodoSaida, D.linha[f], D.fundo] as P3 }, { f, saida: false, o: [D.diodoVolta, D.linha[f], D.fundo] as P3 }]);
+/** Quanto passa no diodo, com `w` no fio dele (−1 a 1): o da saída só conduz quando a corrente chega; o da volta, quando ela retorna. */
+export const conduz = (saida: boolean, w: number) => Math.max(0, saida ? w : -w);
+/** Onde está o clarão que atravessa um diodo, de 0 a 1: entra quando ele começa a conduzir e sai quando para. */
+export function travessia(saida: boolean, f: number, w: { teta: number; pares: number }): number { const v = (w.pares * w.teta - (f * 2 * Math.PI) / 3) / Math.PI + (saida ? 0 : 1), u = v - 2 * Math.floor(v / 2); return Math.min(1, u); }

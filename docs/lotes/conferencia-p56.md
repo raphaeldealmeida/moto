@@ -113,3 +113,31 @@ Cena 4: uma etiqueta "volta / vai" para cada um dos três fios, porque vários j
 
 Da implementação ao julgamento: cerca de 28 minutos de trabalho em Opus 5.6, com 12 juízes; 679 mil tokens gravados no cache, 5,8 milhões lidos e
 105 mil gerados. Não inclui os esboços nem este laudo.
+
+# Escolha do dono e diodos na cena 5 (25/12/2026)
+
+O dono escolheu a nova, com os diodos na cena 5. Ela ficou sozinha em `#F5-ELET/dentro`; a original (P46) e a rota `dentro-nova` saíram e estão no git
+(última versão com as duas: commit `e243f3c`). Só verificação.
+
+**O que mudou.** A cena 5 começa dentro do regulador: a caixa fica translúcida e mostra seis diodos em 3D, dois por fio; acende o que conduz, com o caminho
+dele, e fica escuro o que barra. Depois a câmera se afasta e a rotação sobe de 2.000 a 6.000 voltas, com a tensão sem e com regulador. A bateria some
+enquanto se olha dentro, porque taparia a vista. Também em "O que ver", "Dentro do regulador". Código: `FIOS_DENTRO`, `DIODOS` e `conduz` em `elet-moto.ts`.
+
+| Critério (escrito antes, `docs/margens.md`) | Resultado |
+|---|---|
+| Três juízes novos acertam as cinco perguntas | **passou**: 5, 5 e 5 |
+| Cena 5 contra a da original, às cegas, ao menos 5 de 6 | **passou: 5 de 6** (2 de 3 com a nova primeiro, 3 de 3 com ela depois) |
+| 390 px sem erro e ao menos metade dos quadros/s, no passo 5 | **passou**: 30,0 contra 30,1 (a 1280 px, 19,2 contra 30,1) |
+| Nada se atravessa fora das emendas; o que sai por uns diodos volta pelos outros | **passou** (`lab/test/elet-moto.test.ts`) |
+
+**Uma rodada de comparação foi descartada.** A sondagem mostrou que os agentes `Explore` recebiam a última mensagem do dono ("Fica a nova, com diodos na cena 5"),
+que entrega a preferência. Deu também 5 de 6, mas não conta. A que vale rodou em processos separados (`claude -p`, pasta fora do projeto), e a sondagem deles não viu
+nada. Os três do entendimento foram `Explore`: a frase não responde a nenhuma pergunta, mas cita os diodos.
+
+**O que os juízes ainda criticam.** Quase todos dizem que a vantagem vem da tensão e que, só no "vai e volta vira um sentido", as setas coloridas da original
+eram mais claras: na nova tudo é laranja, os fios se cruzam e o sentido depende do clarão e das etiquetas. O papel da ligação com o metal só está no "Saiba mais".
+
+**Suposto.** Que são seis diodos (o comum para três fios) e o arranjo deles na caixa: nenhum manual mostra o regulador por dentro. Está dito na legenda, no
+"Saiba mais" e na tabela de medidas. Como ele limita a tensão continua não publicado e não é desenhado.
+
+**Mudado depois do julgamento, sem novo julgamento:** o texto do alto da página e a tabela de medidas.

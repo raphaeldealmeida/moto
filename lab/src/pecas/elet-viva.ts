@@ -1,4 +1,4 @@
-// P46: a carga elétrica viva. Quem é cada peça dos GLB (ref/blender/elet_ug2.py), com quem ela anda, os fios entre elas, e as três
+// P46: a carga elétrica viva. Quem é cada peça dos GLB (ref/blender/elet_ug2.py), com quem ela anda, o cálculo de um fio, e as três
 // ondas do alternador. Puro (sem Three.js); corrente, consumo e saldo vêm da E012, e nada aqui mexe em fato.
 // Referencial (mm): a moto vista do lado esquerdo. Origem no eixo do virabrequim, no meio do estator; X para trás, Y para cima, Z para quem olha.
 import { fato } from '../fatos';
@@ -80,27 +80,7 @@ export function estadoElet(rpm: number, farol: boolean, ventoinha: boolean): Est
 }
 
 // ---------- Fios ----------
-export type NomeFio = 'fase_0' | 'fase_1' | 'fase_2' | 'saida' | 'fusivel_a' | 'fusivel_b' | 'farol' | 'ventoinha' | 'central' | 'menos' | 'terra_regulador' | 'terra_farol' | 'terra_ventoinha' | 'terra_central' | 'emenda';
 export interface Fio { cor: string; r: number; p: P3[] }
-const pol = (r: number, gr: number, z: number): P3 => [r * Math.cos(gr * G), r * Math.sin(gr * G), z];
-const AMARELO = '#e2b714', VERMELHO = '#c0342b', PRETO = '#26292f';
-const fase = (f: number): Fio => { const s = f - 1, xr = 188 + 7 * s; return { cor: AMARELO, r: 1.8, p: [pol(80.8, 140 + 2.6 * s, 21.5), pol(86, 140 + 3.4 * s, 21.8), pol(93, 140 + 5 * s, 21.5), [-70 - 9 * s, 83 + 6 * s, 20], [-46 - 3 * s, 105 + 9 * s, 14], [0, 105 + 9 * s, 6], [100, 105 + 9 * s, -4], [xr - 14, 105 + 9 * s, -6], [xr - 2, 100 + 8 * s, -6], [xr, 86 + 4 * s, -6], [xr, 67.4, -6]] }; };
-/** Caminhos dos fios (mm). As setas andam por eles, do primeiro ponto ao último quando a corrente é positiva. */
-export const FIOS: Record<NomeFio, Fio> = {
-  fase_0: fase(0), fase_1: fase(1), fase_2: fase(2),
-  saida: { cor: VERMELHO, r: 1.9, p: [[204, 67.4, -6], [204, 90, -6], [204, 118, -6], [198, 130, -6], [186, 132, -6], [150, 132, -6], [107.4, 132, -6]] },
-  emenda: { cor: '#5a6170', r: 9, p: [[95, 132, -6], [101, 132, -6], [107, 132, -6]] },
-  fusivel_a: { cor: VERMELHO, r: 1.7, p: [[101, 141.4, -6], [101, 143, -5.6], [101, 146.5, 2], [101, 150.5, 8.6], [100.2, 158, 8.8], [98.2, 161.6, 8.6], [97.6, 163.2, 8.5]] },
-  fusivel_b: { cor: VERMELHO, r: 1.7, p: [[97.6, 180.2, 8.5], [98.6, 183, 8], [101, 188, 7.7], [101, 200, 8], [101, 240, 12], [105, 270, 20], [118, 286, 27], [134, 287, 30], [142, 279, 30], [143.5, 266.4, 30]] },
-  farol: { cor: VERMELHO, r: 1.6, p: [[94.6, 132, -6], [50, 132, -7], [12, 132, -9], [-14, 138, -14], [-23, 156, -22], [-24, 180, -30], [-26, 206, -40], [-36, 224, -43], [-54, 232, -42.4]] },
-  ventoinha: { cor: VERMELHO, r: 1.6, p: [[94.6, 138, -6], [72, 138, -8], [48, 139, -14], [37, 148, -22], [34, 170, -27], [34, 200, -26.5], [34, 226, -24]] },
-  central: { cor: VERMELHO, r: 1.6, p: [[94.6, 126, -6], [40, 126, -6], [-50, 126, -4], [-88, 126, -3], [-98, 131, -2], [-100, 143.7, -2]] },
-  terra_farol: { cor: PRETO, r: 1.3, p: [[-26.3, 202.2, 2], [-23.5, 196, 4], [-20, 190, 8], [-10, 184, 13.5], [-6, 176, 13.9], [-5, 167, 13.9]] },
-  terra_ventoinha: { cor: PRETO, r: 1.3, p: [[42, 186.6, 4], [42.4, 183, 6], [42.6, 178, 12], [42, 173, 13.9], [41, 167, 13.9]] },
-  terra_central: { cor: PRETO, r: 1.3, p: [[-46.6, 160, 0], [-40, 159, 2], [-24, 156, 9], [-2, 152, 13], [12, 154, 13.9], [16.4, 160, 13.9], [17, 166, 13.9]] },
-  menos: { cor: PRETO, r: 1.8, p: [[268.5, 266.4, 30], [269, 278, 30], [276, 287, 29], [290, 284, 27], [300, 262, 20], [302, 220, 14], [302, 160, 11.7], [302, 127.3, 11.7]] },
-  terra_regulador: { cor: PRETO, r: 1.6, p: [[211, 67.4, -6], [212, 78, -6], [222, 88, -4], [250, 92, 4], [280, 95.5, 11.4], [296.8, 96, 11.4]] },
-};
 /** Percurso denso e suave de um fio (Catmull-Rom centrípeta), com o comprimento acumulado. */
 export interface Percurso { p: P3[]; s: number[]; L: number }
 export function percurso(pts: P3[], por = 10): Percurso {
@@ -152,10 +132,11 @@ export const COTAS_ELET: CotaElet[] = [
   { o: 'Aletas do regulador', valor: '12 compridas e 3 curtas', origem: 'pela foto', fonte: 'foto do PD402006 em anúncio' },
   { o: 'Forma da bateria', valor: '150 × 87 × 94 mm', origem: 'pela foto', fonte: 'comprimento e largura da ficha da Exide XLTZ9, que dá 105 mm de altura máxima; a altura da caixa vem da proporção da prancha 50 da UG2' },
   { o: 'Ímãs do rotor', valor: `${ALT.imas}: ${ALT.pares} norte e ${ALT.pares} sul`, origem: 'suposto', fonte: 'nenhuma foto deixa contar; é a combinação comum para 18 dentes em três fases' },
+  { o: 'Diodos dentro do regulador', valor: '6, dois para cada fio', origem: 'suposto', fonte: 'é o comum para três fios; nenhum manual mostra o regulador por dentro, e o arranjo deles na caixa é do desenho' },
   { o: 'Ligação das bobinas', valor: 'cada fio com 6 bobinas', origem: 'suposto', fonte: 'como na conta da E012 (estrela); o diagrama do circuito desenha um triângulo, em que cada fio pega dois grupos. Nos dois casos as três ondas ficam a 120 graus' },
   { o: 'Instante em que a corrente é máxima', valor: 'na troca de ímã', origem: 'suposto', fonte: 'de verdade ela atrasa um pouco, e o atraso cresce com a rotação; o desenho não mostra isso' },
   { o: 'Como o regulador limita a tensão', valor: 'não publicado', origem: 'suposto', fonte: 'nenhum manual diz se ele desvia a sobra para as bobinas ou se corta a corrente' },
   { o: 'Consumo da central, do painel e do ABS, e da ventoinha', valor: `${br(fato('eletrica.consumo_base').valor)} A e ${br(fato('eletrica.ventoinha').valor)} A`, origem: 'suposto', fonte: 'fatos da E012; o farol, de 55 W, e as luzes de posição são do manual' },
   { o: 'Rotor, regulador e estator', valor: `${mm('eletrica.rotor_diametro')}, ${mm('eletrica.regulador_lado')} e ${mm('eletrica.estator_diametro')}`, origem: 'suposto', fonte: 'dão a escala; o do estator vem de anúncio de peça de reposição, os outros dois são supostos' },
-  { o: 'Lugar das peças, caminho e cor dos fios, cargas, tampa e carcaça', valor: 'aproximados', origem: 'suposto', fonte: 'as peças foram aproximadas para caberem numa cena; farol, ventoinha e central têm forma simples e não estão em escala' },
+  { o: 'Lugar das peças, caminho e cor dos fios, cargas, tampa e carcaça', valor: 'aproximados', origem: 'suposto', fonte: 'o lugar é o do modelo L1 da elétrica na moto, e o caminho dos fios é do desenho; farol e ventoinha têm forma simples' },
 ];

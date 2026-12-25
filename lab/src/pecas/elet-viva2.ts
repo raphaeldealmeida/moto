@@ -1,6 +1,6 @@
 // P56: o alternador numa linha do tempo só. Giro, ondas, corrente, tensão e abertura são função de `t` e dos controles:
 // o mesmo `t` dá sempre a mesma cena. Puro (sem Three.js); peças, ondas e a conta da E012 vêm de elet-viva.ts.
-import { ALT, ENTRADA_ELET, estadoElet, LENTA_RPM, onda, PARTES_ELET, poseElet, type EstadoElet, type NomeFio, type P3 } from './elet-viva';
+import { ALT, ENTRADA_ELET, estadoElet, LENTA_RPM, onda, PARTES_ELET, poseElet, type EstadoElet, type P3 } from './elet-viva';
 import { area, em, suave, type Chaves } from './partida-viva2';
 
 const TAU = 2 * Math.PI;
@@ -13,10 +13,10 @@ export type FalhaElet = 'nenhuma' | 'naoLimita' | 'semCorrente';
 export interface Demora { n: number; em: number; quanto: number }
 export interface Controles { historia: Historia; rpm: number; farol: boolean; ventoinha: boolean; falha?: FalhaElet; demora?: Demora; /** ângulo do rotor em t = 0 (rad). */ teta0?: number }
 
-export const ALTA_RPM = 5000, REGULA_RPM: [number, number] = [1000, 6000];
+export const ALTA_RPM = 5000, REGULA_RPM: [number, number] = [2000, 6000];
 /** Rotação ao longo das histórias em que ela sobe e desce. */
 export const CURVAS: Record<'regula' | 'estrada', Chaves> = {
-  regula: [[0, REGULA_RPM[0]], [0.1, REGULA_RPM[0]], [0.6, REGULA_RPM[1]], [0.9, REGULA_RPM[1]], [1, REGULA_RPM[0]]],
+  regula: [[0, REGULA_RPM[0]], [0.5, REGULA_RPM[0]], [0.8, REGULA_RPM[1]], [0.93, REGULA_RPM[1]], [1, REGULA_RPM[0]]],
   estrada: [[0, LENTA_RPM], [0.42, LENTA_RPM], [0.5, ALTA_RPM], [0.9, ALTA_RPM], [1, LENTA_RPM]],
 };
 /** Ondas numa história inteira: sempre voltas completas do rotor, para a emenda não dar salto. */
@@ -52,7 +52,7 @@ export function instante(t: number, c: Controles): InstanteElet {
   let ondas = t, rpm = c.rpm, cargas = t;
   if (h === 'onda') { if (d) ondas -= (d.quanto * Math.sin(TAU * d.n * (t - d.em))) / (TAU * d.n); }
   else if (h === 'monta') ondas = ONDAS.monta * t;
-  else { const k = CURVAS[h]; ondas = ONDAS[h] * (volta + area(k, f) / area(k, 1)); rpm = em(k, f); cargas = 14 * t; }
+  else { const k = CURVAS[h]; ondas = ONDAS[h] * (volta + area(k, f) / area(k, 1)); rpm = em(k, f); cargas = h === 'regula' ? (8 * ondas) / ONDAS.regula : 14 * t; }
   const teta = (c.teta0 ?? 0) + (ondas * TAU) / ALT.pares, mudo = c.falha === 'semCorrente';
   let e = estadoElet(rpm, c.farol, c.ventoinha);
   if (mudo) e = { ...e, alternador: 0, saldo: -e.consumo, diodos: 0 };
@@ -63,14 +63,5 @@ export function instante(t: number, c: Controles): InstanteElet {
   };
 }
 
-/** No começo do primeiro passo a corrente percorre o caminho: quando ela entra em cada fio e quando chega ao fim dele (em ondas). */
-const CHEGA: Partial<Record<NomeFio, [number, number]>> = {
-  fase_0: [0, 0.8], fase_1: [0, 0.8], fase_2: [0, 0.8], saida: [1, 1.7], farol: [1.7, 2.6], ventoinha: [1.7, 2.5], central: [1.7, 2.6], fusivel_a: [1.7, 2], fusivel_b: [2, 2.6],
-  terra_farol: [2.6, 2.9], terra_ventoinha: [2.6, 2.9], terra_central: [2.6, 2.9], menos: [2.6, 3.2], terra_regulador: [3.2, 3.6],
-};
-export const chegada = (fio: NomeFio, t: number) => { const c = CHEGA[fio]; return c ? Math.max(0, Math.min(1, (t - c[0]) / (c[1] - c[0]))) : 1; };
-
 /** Onde a seta de um fio trifásico está em relação ao lugar de repouso (mm): vai e volta com a corrente. */
 export const vaivem = (f: number, teta: number) => -9 * Math.cos(ALT.pares * teta - (f * TAU) / ALT.fases);
-/** A bobina seguida de perto (dente 0) e o vão entre ela e os ímãs (mm). */
-export const BOBINA: P3 = [39.5, 0, 17], VAO: P3 = [50.4, 0, 14];

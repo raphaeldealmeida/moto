@@ -1,7 +1,7 @@
 // P56, segunda versão: as peças e os fios no lugar delas na moto. Cada fio começa e termina onde deve, e nada atravessa nada.
 import { describe, expect, it } from 'vitest';
-import { ALT, estadoElet, EXEMPLARES, NOMES_ELET, onda, PARTES_ELET, poseElet, solidoFio, type P3 } from '../src/pecas/elet-viva';
-import { balanco, chegadaMoto, conjuntoDe, ENTRE_CLAROES, FAROL_ACESO, FIOS_MOTO, levar, MOTO, NESTA_CENA, NOMES_FIO, PERCURSOS } from '../src/pecas/elet-moto';
+import { ALT, estadoElet, EXEMPLARES, NOMES_ELET, onda, PARTES_ELET, percurso, poseElet, retificada, solidoFio, type P3 } from '../src/pecas/elet-viva';
+import { balanco, chegadaMoto, conduz, conjuntoDe, DENTRO, DIODOS, ENTRE_CLAROES, FAROL_ACESO, FIOS_DENTRO, FIOS_MOTO, levar, MOTO, NESTA_CENA, NOMES_DENTRO, NOMES_FIO, PERCURSOS, travessia } from '../src/pecas/elet-moto';
 import { pecasDoGlb, penetra, solido, type P } from './glb';
 
 const Z: P = [0, 0, 0], fim = (n: keyof typeof FIOS_MOTO) => FIOS_MOTO[n].p[FIOS_MOTO[n].p.length - 1], ini = (n: keyof typeof FIOS_MOTO) => FIOS_MOTO[n].p[0];
@@ -44,5 +44,36 @@ describe('o alternador no lugar dele na moto (P56)', () => {
   it('as peças grandes não se atravessam', () => {
     const G = pecas().filter(([p]) => /^(regulador|caixa_bateria|tampa_bateria|copo_rotor|farol_corpo|ventoinha_aro)/.test(p)), out: string[] = [];
     for (const [a, A] of G) for (const [b, B] of G) if (a < b && conjuntoDe(a) !== conjuntoDe(b) && penetra(A, Z, B, Z) + penetra(B, Z, A, Z) > 0) out.push(`${a} × ${b}`); expect(out).toEqual([]);
+  }, 60000);
+});
+
+describe('dentro do regulador (P56, cena 5)', () => {
+  it('seis diodos, dois por fio; o que sai por uns volta pelos outros, e cada fio conduz por um só de cada vez', () => {
+    expect(DIODOS).toHaveLength(6);
+    for (let i = 0; i < 240; i++) {
+      const teta = i * 0.017, w = [0, 1, 2].map((f) => onda(f, teta)), soma = (saida: boolean) => DIODOS.filter((d) => d.saida === saida).reduce((s, d) => s + conduz(saida, w[d.f]), 0);
+      expect(soma(true)).toBeCloseTo(retificada(teta), 12); expect(soma(false)).toBeCloseTo(soma(true), 12); for (const x of w) expect(conduz(true, x) * conduz(false, x)).toBe(0);
+    }
+  });
+  it('o clarão atravessa o diodo enquanto ele conduz, sempre no mesmo sentido', () => {
+    for (const saida of [true, false]) for (const f of [0, 1, 2]) for (let i = 0; i < 200; i++) { const teta = i * 0.011, k = { teta, pares: ALT.pares }, w = conduz(saida, onda(f, teta)), u = travessia(saida, f, k); if (w > 0.02) { expect(u).toBeGreaterThan(0); expect(u).toBeLessThan(1); expect(travessia(saida, f, { ...k, teta: teta + 1e-4 })).toBeGreaterThan(u); } }
+  });
+  it('os fios de dentro começam nos terminais dos de fora e se encontram nas emendas', () => {
+    const F = FIOS_DENTRO, fimD = (n: keyof typeof F) => F[n].p[F[n].p.length - 1], perto = (a: P3, b: P3) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    for (const f of [0, 1, 2] as const) { expect(perto(F[`entra_${f}`].p[0], fim(`fase_${f}`))).toBeLessThan(0.01); expect(fimD(`entra_${f}`)).toEqual(F[`sobe_${f}`].p[0]); expect(fimD(`desce_${f}`)).toEqual(F[`sobe_${f}`].p[0]); }
+    expect(perto(fimD('barra_saida'), ini('saida'))).toBeLessThan(0.01);
+  });
+  const cabos = () => NOMES_DENTRO.map((n) => { const { pos, ix } = solidoFio(FIOS_DENTRO[n]); return [n, solido(Float64Array.from(ix.flatMap((i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]])))] as const; });
+  /** Emendas: os três trechos de um fio se encontram no meio, e os de saída e de volta tocam a barra deles. */
+  const emenda = (a: string, b: string) => { const [p, q] = [a, b].map((n) => n.split('_')); return p[1] === q[1] || [p, q].some(([x], i) => { const y = [q, p][i]; return y[0] === 'barra' && ((x === 'sobe' && y[1] === 'saida') || (x === 'desce' && y[1] === 'volta')); }); };
+  it('nada se atravessa fora das emendas, e tudo cabe na caixa', () => {
+    const C = cabos(), out: string[] = []; for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) if (!emenda(C[i][0], C[j][0]) && penetra(C[i][1], Z, C[j][1], Z) + penetra(C[j][1], Z, C[i][1], Z) > 0) out.push(`${C[i][0]} × ${C[j][0]}`);
+    // Diodos: longe dos fios que não são os dele.
+    for (const d of DIODOS) for (const n of NOMES_DENTRO) if (n !== `${d.saida ? 'sobe' : 'desce'}_${d.f}`) for (const p of FIOS_DENTRO[n].p.length ? percurso(FIOS_DENTRO[n].p).p : []) {
+      const c = levar('regulador', d.o), dx = Math.max(0, Math.abs(p[2] - c[2]) - DENTRO.comprimento / 2), r = Math.hypot(p[0] - c[0], p[1] - c[1]); if (dx === 0 && r < DENTRO.raio + 1.3) out.push(`diodo ${d.f} ${d.saida} × ${n}`);
+    }
+    expect(out).toEqual([]);
+    const v = glb.get('regulador')!; let zMax = 0, xMax = 0; for (let i = 0; i < v.length; i += 3) { xMax = Math.max(xMax, v[i]); zMax = Math.max(zMax, v[i + 2]); }
+    for (const d of DIODOS) { expect(d.o[2] - DENTRO.raio).toBeGreaterThan(0); expect(d.o[2] + DENTRO.raio).toBeLessThan(zMax); } expect(Math.max(DENTRO.saida, -DENTRO.volta) + 1.3).toBeLessThan(xMax);
   }, 60000);
 });

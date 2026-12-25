@@ -1,12 +1,12 @@
-// O alternador por dentro, versão nova (P56): a aula acontece dentro da moto translúcida, num movimento de câmera só, da moto até uma bobina.
+// O alternador por dentro (P56): a aula acontece dentro da moto translúcida, num movimento de câmera só, da moto até uma bobina.
 // Uma linha do tempo (elet-viva2.ts), peças e fios no lugar deles (elet-moto.ts) e a corrente como na partida: a peça e o fio acendem.
 // Três cores, uma para cada coisa: laranja, corrente do alternador; azul, corrente da bateria; roxo, magnetismo.
-// A versão anterior é montarDentro(), em f5elet.ts. Esboços aprovados pelo dono: docs/lotes/esbocos-alternador/esbocos.html.
+// A versão anterior (P46) está no git, até 25/12/2026. Esboços aprovados pelo dono: docs/lotes/esbocos-alternador/esbocos.html.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ALT, COTAS_ELET, ENTRADA_ELET, estadoElet, EXEMPLARES, faseDoDente, fluxo, GIRO_MAX, GIRO_MIN, LENTA_RPM, onda, PARTES_ELET, retificada, type ArquivoElet, type P3 } from '../pecas/elet-viva';
 import { ALTA_RPM, instante, poseAberta, REGULA_RPM, ritmo, TAMPA_SOME, vaivem, type Controles, type Demora, type FalhaElet, type Historia, type InstanteElet } from '../pecas/elet-viva2';
-import { balanco, chegadaMoto, conjuntoDe, ENTRE_CLAROES, FAROL_ACESO, FIOS_MOTO, levar, MOTO, NA_MOTO, NESTA_CENA, NOMES_FIO, type FioMoto } from '../pecas/elet-moto';
+import { balanco, chegadaMoto, conduz as conduzDiodo, conjuntoDe, DENTRO, DIODOS, ENTRE_CLAROES, FAROL_ACESO, FIOS_DENTRO, FIOS_MOTO, levar, MOTO, NA_MOTO, NESTA_CENA, NOMES_DENTRO, NOMES_FIO, travessia, type FioDentro, type FioMoto } from '../pecas/elet-moto';
 import { suave } from '../pecas/partida-viva2';
 import { h, num } from './comum';
 import { arco, deslize, esmaecer, saidaVazia, type Deslizavel, type Olhar } from './deslize';
@@ -27,11 +27,12 @@ const VISTAS = {
   moto: [[95, 150, -100], [-0.28, 0.1, 1], 2150, 1230, 1], motoEmPe: [[40, 180, -100], [-0.2, 0.1, 1], 1230, 1000, 1], chegando: [[-2, 34, 0], [-0.5, 0.2, 1], 300, 240, 0.75],
   aberta: [[0, 18, 172], [-0.95, 0.32, 0.6], 520, 270, 0.8], abertaEmPe: [[0, 0, 170], [-0.62, 0.95, 0.5], 330, 420, 0.7], folga: [[50.4, 0, 12], [-0.16, 0.1, 1], 21, 16, 0],
   frente: [[-10, 24, 0], [-0.45, 0.2, 1], 205, 178, 0.7], frenteEmPe: [[-10, 8, 0], [-0.45, 0.2, 1], 205, 178, 0.7], bobina: [[42.5, 1, 6], [-0.55, 0.32, 1], 70, 43, 0], bobinaEmPe: [[44, 1, 6], [-0.5, 0.32, 1], 46, 52, 0],
+  diodos: [levar('regulador', [-3, 8, 6]), [-1, 0.1, 0.34], 205, 122, 0], diodosEmPe: [levar('regulador', [-3, 5, 6]), [-1, 0.1, 0.34], 108, 148, 0],
   regulador: [[262, 166, -60], [0.42, 0.14, 1], 700, 530, 0.5], baixo: [[45, 236, -100], [0.12, 0.1, 1], 1200, 700, 0.75],
 } satisfies Record<string, Vista>;
 type NomeVista = Exclude<keyof typeof VISTAS, `${string}EmPe`>;
-const LONGE = new Set<NomeVista>(['moto', 'chegando', 'regulador', 'baixo']);   // onde aparece o que está fora do alternador
-type Ver = 'tudo' | 'alternador' | 'regulador';
+const LONGE = new Set<NomeVista>(['moto', 'chegando', 'regulador', 'diodos', 'baixo']);   // onde aparece o que está fora do alternador
+type Ver = 'tudo' | 'alternador' | 'regulador' | 'diodos';
 type Painel = 'uma' | 'tres' | 'reg' | 'giro';
 
 // ---------- Os seis passos ----------
@@ -63,10 +64,10 @@ const PASSOS: Passo[] = [
     historia: 'onda', lenta: 1000, rpm: 1600, demora: { n: 6, em: 0.25, quanto: 0.75 }, barra: 1, marcos: MARCOS_FIOS, cam: [[0, 'frente']], ver: 'alternador', painel: 'tres',
     mais: `Cada grupo tem seis bobinas e alimenta um dos três fios. Em cada instante, as seis bobinas de um grupo têm na frente seis ímãs diferentes, mas todos do mesmo polo: por isso acendem juntas. Os outros dois grupos fazem o mesmo um pouco depois: as ondas ficam separadas por um terço de onda. Em cada fio, o clarão vai e volta, porque a corrente também vai e volta. A cada volta do motor isso se repete ${ALT.pares} vezes, uma para cada par de ímãs (o número de ímãs é suposto). Para o revezamento ficar claro, o desenho exagera a diferença entre aceso e apagado; o gráfico, abaixo da cena, mostra a proporção certa.` },
   { pergunta: 'Mais giro, mais tensão. O que protege a bateria?', opcoes: ['O fusível', 'O regulador, sob o banco', 'Nada, ela aguenta'], certa: 1,
-    resposta: `O regulador. Chegam três fios com a corrente indo e voltando; sai um, num sentido só e com no máximo ${num(VREG, 1)} volts.`,
-    historia: 'regula', lenta: 900, rpm: 4000, barra: 1, marcos: [['rotação baixa', 0.05], ['subindo', 0.35], ['rotação alta', 0.75]], cam: [[0, 'regulador']], ver: 'regulador', painel: 'reg',
+    resposta: `O regulador. Dentro dele, diodos só deixam passar num sentido e juntam os três fios num só. E ele segura a tensão em ${num(VREG, 1)} volts.`,
+    historia: 'regula', lenta: 1500, rpm: 4000, barra: 1, marcos: [['dentro do regulador', 0.1], ['a rotação sobe', 0.56], ['rotação alta', 0.86]], cam: [[0, 'diodos'], [0.4, 'diodos'], [0.52, 'regulador'], [0.9, 'regulador'], [1, 'diodos']], ver: 'regulador', painel: 'reg',
     falha: { qual: 'naoLimita', botao: 'E se ele não limitar a tensão?', aviso: `Ilustração: a saída subiria junto com a rotação, até ${num(topoT.vazio, 1)} volts a ${num(topoT.rpm, 0)} voltas, e estragaria a bateria e a central.` },
-    mais: `O regulador faz dois serviços. O primeiro: a bateria só carrega com corrente num sentido, e ele tem diodos, que são portas de mão única. A corrente que chega pelos três fios, indo e voltando, sai por um fio só, sempre para o mesmo lado. O segundo: a ${num(regT.rpm, 0)} voltas, o alternador desligado do resto daria ${num(regT.vazio, 0)} volts (número do manual da versão a carburador). A barra "sem regulador" mostra essa tensão, a do alternador sem nada ligado nele: ligado, ele não chega lá, porque o regulador segura a saída em ${num(VREG, 1)} volts. A corrente passa sempre por dois diodos em seguida, e cada um consome uns ${num(ENTRADA_ELET.Vd, 1)} volt (valor típico): ${num(2 * ENTRADA_ELET.Vd, 1)} volt vezes ${A(regT.alternador)} dá perto de ${num(regT.diodos, 0)} watts de calor, que as aletas jogam no ar. Como ele limita a tensão não está nos manuais.` },
+    mais: `O regulador faz dois serviços. O primeiro: a bateria só carrega com corrente num sentido, e ele tem seis diodos, que são portas de mão única, dois para cada fio. Quando a corrente chega por um fio, passa pelo diodo da esquerda e segue para a saída; quando ela volta por esse fio, vem do metal da moto pelo diodo da direita. O outro fica apagado: barrou a corrente. Assim, o que chega indo e voltando sai por um fio só, sempre para o mesmo lado. O arranjo dentro da caixa é do desenho, e os seis diodos são supostos (é o comum para três fios): nenhum manual mostra o regulador por dentro. O segundo: a ${num(regT.rpm, 0)} voltas, o alternador desligado do resto daria ${num(regT.vazio, 0)} volts (número do manual da versão a carburador). A barra "sem regulador" mostra essa tensão, a do alternador sem nada ligado nele: ligado, ele não chega lá, porque o regulador segura a saída em ${num(VREG, 1)} volts. A corrente passa sempre por dois diodos em seguida, e cada um consome uns ${num(ENTRADA_ELET.Vd, 1)} volt (valor típico): ${num(2 * ENTRADA_ELET.Vd, 1)} volt vezes ${A(regT.alternador)} dá perto de ${num(regT.diodos, 0)} watts de calor, que as aletas jogam no ar. Como ele limita a tensão não está nos manuais.` },
   { pergunta: 'Parado no sinal, com farol e ventoinha ligados: a bateria enche ou esvazia?', opcoes: ['Enche', 'Esvazia', 'Nem uma coisa nem outra'], certa: 1,
     resposta: 'Esvazia devagar: em marcha lenta falta corrente, e a bateria completa. Com o motor acelerado sobra, e ela recarrega.',
     historia: 'estrada', lenta: 400, rpm: ALTA_RPM, barra: 1, marcos: [['marcha lenta', 0.15], ['acelerando', 0.46], ['estrada', 0.7]], cam: [[0, 'baixo']], ver: 'tudo', painel: 'giro',
@@ -74,7 +75,7 @@ const PASSOS: Passo[] = [
     mais: `Farol e ventoinha estão ligados, e a moto gasta ${A(lentaT.consumo)}. Em marcha lenta, a ${num(LENTA_RPM, 0)} voltas, o alternador dá só ${A(lentaT.alternador)}: a bateria cede os ${A(-lentaT.saldo)} que faltam (${azul('azul')}). A ${num(ALTA_RPM, 0)} voltas ele dá ${A(altaT.alternador)}, e a bateria recebe os ${A(altaT.saldo)} que sobram (${lar('laranja')}). Acima de 4.000 voltas a corrente quase não sobe mais, porque as próprias bobinas a seguram. Desligue a ventoinha ou mude a rotação, nos controles da página. Bateria já cheia aceita bem menos do que sobra. As correntes são calculadas, não medidas, e o consumo da ventoinha e da central é suposto.` },
 ];
 /** Fora do passeio, o que cada escolha de "o que ver" mostra. */
-const LIVRE: Record<Ver, { vista: NomeVista; painel: Painel }> = { tudo: { vista: 'baixo', painel: 'giro' }, alternador: { vista: 'frente', painel: 'tres' }, regulador: { vista: 'regulador', painel: 'reg' } };
+const LIVRE: Record<Ver, { vista: NomeVista; painel: Painel }> = { tudo: { vista: 'baixo', painel: 'giro' }, alternador: { vista: 'frente', painel: 'tres' }, regulador: { vista: 'regulador', painel: 'reg' }, diodos: { vista: 'diodos', painel: 'reg' } };
 
 // ---------- Nomes: só dizem que peça é ----------
 /** `ex`: acompanha essa peça quando o alternador abre. `larga`: só em tela larga. */
@@ -86,13 +87,14 @@ const NOMES: Nome[] = [
   { t: 'Virabrequim', em: [0, 12, -62], v: ['aberta'], ex: 'ponta_virabrequim' }, { t: 'Chaveta', em: [0, 11, -14], v: ['aberta'], ex: 'chaveta', larga: true }, { t: 'Rotor com ímãs', em: [0, 60, 0], v: ['aberta'], ex: 'copo_rotor' },
   { t: 'Bobinas', em: [0, 50, 4], v: ['aberta'], ex: 'nucleo_estator' }, { t: 'Sensor de rotação', em: [-74, 14, -12], v: ['aberta'], ex: 'sensor', larga: true }, { t: 'Tampa', em: [0, 70, 10], v: ['aberta'], ex: 'tampa_magneto' },
   { t: 'Bobina', em: [40, 3.5, 14], v: ['folga', 'bobina'] }, { t: 'Folga', em: [50.4, 3, 13.4], v: ['folga'] }, { t: 'Dente de aço', em: [47.4, -3.4, 13], v: ['bobina'] }, { t: 'Ímãs do rotor', em: [53.6, 4.6, 13.4], v: ['folga', 'bobina'] },
+  { t: 'Diodo', em: de('regulador', [DENTRO.diodoSaida, DENTRO.linha[0], DENTRO.fundo]), v: ['diodos'] }, { t: 'Fio de saída', em: de('regulador', [9, 58, 4]), v: ['diodos'] }, { t: 'Três fios do alternador', em: de('regulador', [-14, 58, 4]), v: ['diodos'] }, { t: 'Ligação com o metal da moto', em: de('regulador', [DENTRO.volta, -12, DENTRO.fundo]), v: ['diodos'], larga: true },
   { t: 'Rotor', em: [46, 36.5, 15], v: ['frente', 'chegando'] }, { t: 'Ímãs', em: [39, -36, 13], v: ['frente', 'chegando'] }, { t: 'Bobinas', em: [27, 27, 15], v: ['frente', 'chegando'] }, { t: 'Três fios', em: [-66, 118, 6], v: ['frente', 'chegando'] },
 ];
 
 export function montarF5Alternador(el: HTMLElement) {
   el.append(h('h2', {}, 'Alternador por dentro'));
   const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 perguntas';
-  const outras = h('span', { class: 'nota' }); outras.innerHTML = ' Esta é a versão nova. Veja também <a href="#F5-ELET/dentro">a versão anterior</a> e <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(convite, outras); el.append(topo);
+  const outras = h('span', { class: 'nota' }); outras.innerHTML = ' ou veja <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(convite, outras); el.append(topo);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }), comando = h('div', { class: 'comando3d' });
   palco.append(rotulos, pe); if (matchMedia('(max-width: 759px)').matches) palco.style.height = '560px'; el.append(visual);
 
@@ -122,6 +124,13 @@ export function montarF5Alternador(el: HTMLElement) {
     });
   });
   const fios = Object.fromEntries(NOMES_FIO.map((n) => [n, fioAceso(cena, FIOS_MOTO[n], ENTRE_CLAROES)])) as Record<FioMoto, ReturnType<typeof fioAceso>>;
+  // Dentro do regulador: os fios acendem como os outros; o diodo acende quando conduz e fica escuro quando barra.
+  const fiosDentro = Object.fromEntries(NOMES_DENTRO.map((n) => [n, fioAceso(cena, FIOS_DENTRO[n], n.startsWith('barra') ? 45 : 1000)])) as Record<FioDentro, ReturnType<typeof fioAceso>>;
+  const eixoD = V(levar('regulador', [1, 0, 0])).sub(V(levar('regulador', [0, 0, 0]))).normalize(), giroD = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), eixoD);
+  const diodos = DIODOS.map((d) => {
+    const peca = (cor: number, ac: Acabamento, raio: number, alt: number, x: number) => { const { mat } = material(cor, ac), m = new THREE.Mesh(new THREE.CylinderGeometry(raio / 1000, raio / 1000, alt / 1000, 32), mat); mat.side = THREE.FrontSide; m.quaternion.copy(giroD); m.position.copy(V(levar('regulador', [d.o[0] + x, d.o[1], d.o[2]]))); m.visible = false; cena.add(m); return { m, mat }; };
+    return { ...d, corpo: peca(0x2b2f36, 'plastico', DENTRO.raio, DENTRO.comprimento, 0), faixa: peca(0xe6e9ee, 'plastico', DENTRO.raio + 0.12, 2.2, DENTRO.comprimento / 2 - 2.4) };
+  });
   const por1 = (m: THREE.Texture, tam: number) => { const s = brilho(m, tam); cena.add(s); return s; };
   const farolLuz = por1(luzes.farol, 0.42); farolLuz.position.copy(V(levar('farol', [0, 0, 60])));
   const naBobina = Array.from({ length: ALT.dentes }, () => por1(luzes.claro, 0.02)), campo = por1(luzes.norte, 0.026); campo.position.copy(V([49.6, 0, 13.6]));
@@ -158,7 +167,7 @@ export function montarF5Alternador(el: HTMLElement) {
   const rotTempo = h('label'), saidaTempo = h('output'), tempo = document.createElement('input'); Object.assign(tempo, { type: 'range', min: '0', max: '1', step: '0.001' }); rotTempo.append(h('span', {}, 'Linha do tempo: arraste'), saidaTempo, tempo);
   tempo.addEventListener('input', () => { const b = barraDe(); estado.ate = null; estado.t = Math.floor(estado.t / b) * b + Math.min(0.9999, Number(tempo.value)) * b; tocarOuNao(false); });
   const marcos = linha(), poeMarcos = () => {
-    marcos.replaceChildren(); const p = PASSOS[estado.passo], onde: [string, number][] = estado.livre ? (estado.ver === 'regulador' ? [] : MARCOS_BOBINA) : p.marcos, hist = estado.livre ? 'onda' : p.historia;
+    marcos.replaceChildren(); const p = PASSOS[estado.passo], onde: [string, number][] = estado.livre ? (estado.ver === 'regulador' || estado.ver === 'diodos' ? [] : MARCOS_BOBINA) : p.marcos, hist = estado.livre ? 'onda' : p.historia;
     // O rotor anda até o instante pedido e para ali; nada salta.
     for (const [rot, t] of onde) marcos.append(botao(rot, () => { if (estado.historia !== hist) contar(hist, 0, false); const b = barraDe(), base = Math.floor(estado.t / b) * b + t; estado.ate = base >= estado.t - 1e-6 ? base : base + b; if (hist !== 'onda' || b > 1) estado.ate = base; tocarOuNao(false); }));
   };
@@ -172,7 +181,7 @@ export function montarF5Alternador(el: HTMLElement) {
   /** A pessoa escolheu o que ver: a cena sai do roteiro do passo, sem sair do passeio. */
   const soltarPasso = (ver: Ver, vista: NomeVista, painel?: Painel) => { deslizar(); if (estado.historia === 'monta') contar('onda', 0, false); Object.assign(estado, { guiado: false, ver, vista, painel, camSolta: false, falha: 'nenhuma' }); selVer.value = ver; rotuloSe(); };
   const poeEx = slider('Vista explodida do alternador', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { const abrir = x > 0; if (estado.guiado || abrir !== estado.exAlvo > 0) { const ex = agora_.abre || estado.ex; soltarPasso(abrir ? 'alternador' : 'tudo', abrir ? 'aberta' : 'baixo', abrir ? undefined : LIVRE.tudo.painel); estado.ex = ex; } estado.exAlvo = x; }, comando);
-  const selVer = (() => { const lab = h('label', { class: 'marca' }), s = document.createElement('select'); s.innerHTML = [['tudo', 'O caminho na moto'], ['alternador', 'O alternador, de perto'], ['regulador', 'O regulador e a bateria']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
+  const selVer = (() => { const lab = h('label', { class: 'marca' }), s = document.createElement('select'); s.innerHTML = [['tudo', 'O caminho na moto'], ['alternador', 'O alternador, de perto'], ['regulador', 'O regulador e a bateria'], ['diodos', 'Dentro do regulador']].map(([v, t]) => `<option value="${v}">${t}</option>`).join('');
     s.addEventListener('change', () => { const v = s.value as Ver, ex = agora_.abre || estado.ex; soltarPasso(v, LIVRE[v].vista, LIVRE[v].painel); estado.ex = ex; estado.exAlvo = 0; poeEx(0); if (estado.livre) poeMarcos(); }); lab.append(h('span', {}, 'O que ver'), s); l2.append(lab); return s; })();
   comando.append(l2); const frase = h('p', { class: 'frase responde' }); comando.append(frase);
 
@@ -181,7 +190,7 @@ export function montarF5Alternador(el: HTMLElement) {
   cRot.innerHTML = `<span>Rotação do motor: <b class="r" style="font-variant-numeric:tabular-nums"></b> voltas/min</span><div class="alt-regua"><i></i></div>`;
   const rTxt = cRot.querySelector('.r')!, rBarra = cRot.querySelector('i')!;
   const LEG_MOTO = `Aceso em ${lar('laranja')}: corrente do alternador. Em ${azul('azul')}: corrente da bateria.`, LEG_ALT = `${lar('Laranja')}: corrente. Ímãs: ${roxo('roxo')}, norte; lilás, sul.`;
-  const LEG: Record<NomeVista, string> = { moto: LEG_MOTO, chegando: LEG_ALT, baixo: LEG_MOTO, regulador: `${LEG_MOTO} O clarão mostra para onde ela anda.`, aberta: `Ímãs: ${roxo('roxo')}, norte; lilás, sul (cores do desenho).`, folga: `Ímãs: ${roxo('roxo')}, norte; lilás, sul. <span class="responde">Faixa amarela: a folga</span> (cores do desenho).`, frente: `${LEG_ALT} O clarão mostra para onde a corrente anda.`, bobina: `${LEG_ALT} O dente fica da cor do ímã; o clarão anda com a corrente.` };
+  const LEG: Record<NomeVista, string> = { moto: LEG_MOTO, chegando: LEG_ALT, baixo: LEG_MOTO, regulador: `${LEG_MOTO} O clarão mostra para onde ela anda.`, diodos: `Aceso em ${lar('laranja')}: corrente passando; o clarão mostra para onde. O arranjo dentro da caixa é do desenho.`, aberta: `Ímãs: ${roxo('roxo')}, norte; lilás, sul (cores do desenho).`, folga: `Ímãs: ${roxo('roxo')}, norte; lilás, sul. <span class="responde">Faixa amarela: a folga</span> (cores do desenho).`, frente: `${LEG_ALT} O clarão mostra para onde a corrente anda.`, bobina: `${LEG_ALT} O dente fica da cor do ímã; o clarão anda com a corrente.` };
 
   // ---------- Medidores presos às peças ----------
   /** `em`: a peça; `dx`, `dy`: onde a caixa fica em relação a ela (px, do meio da caixa). */
@@ -198,8 +207,8 @@ export function montarF5Alternador(el: HTMLElement) {
   const medidores: Medidor[] = [
     vaivemDe('bobina', [42.5, -5, 18], 0, 78, 'corrente na bobina', () => agora_.w[0]),
     ...[0, 1, 2].map((f) => Object.assign(vaivemDe('frente', [-70, 82, 14], -150, 32 * (f - 1), `fio ${f + 1}`, () => agora_.w[f]), { celular: [[0, -58, 14], 0, 8 + 25 * f] })),
-    vaivemDe('regulador', [40, 290, -46], -60, -4, 'um dos três fios', () => agora_.w[1]),
-    vaivemDe('regulador', levar('bateria', [0, -48, 0]), 20, 30, 'saída do regulador', () => retificada(agora_.teta)),
+    ...[0, 1, 2].map((f) => Object.assign(vaivemDe('diodos', levar('regulador', [DENTRO.volta, DENTRO.linha[f], DENTRO.fundo]), 165, 0, `fio ${f + 1}`, () => agora_.w[f]), { celular: [levar('regulador', [-22, DENTRO.linha[2], DENTRO.fundo]), 34, 42 + 25 * f] })),
+    Object.assign(vaivemDe('diodos', levar('regulador', [DENTRO.saida, 0, DENTRO.fundo]), -150, 0, 'saída', () => retificada(agora_.teta)), { celular: [levar('regulador', [22, DENTRO.linha[2], DENTRO.fundo]), -40, 67] }),
     medidor('regulador', [0, -62, 20], 20, 34, 'sem regulador<small class="responde">, daria</small>', ['var(--suave)'], ([b], v) => { px(b, tela.vazio * escV()); v.textContent = `${num(tela.vazio, 0)} V`; }),
     medidor('regulador', levar('regulador', [0, 104, 0]), -30, -34, 'com regulador', [LAR], ([b], v, n) => { const t = estado.falha === 'naoLimita' ? 'sem limite' : 'com regulador'; if (n.textContent !== t) n.textContent = t; px(b, tela.saida * escV()); b.style.background = estado.falha === 'naoLimita' ? 'var(--cor-falha)' : LAR; v.textContent = `${num(tela.saida, 1)} V`; }),
     medidor('baixo', [0, -62, 20], 0, 30, 'alternador<small class="responde"> dá</small>', [LAR], ([b], v) => { px(b, tela.alternador * escA()); v.textContent = A(tela.alternador); }),
@@ -297,8 +306,9 @@ export function montarF5Alternador(el: HTMLElement) {
   }
 
   // ---------- O que aparece ----------
-  const mostra = (v: Viva, u: number, aberta: boolean, vista: NomeVista) => (v.fora ? LONGE.has(vista) : v.nome === 'tampa_magneto' ? aberta && u > TAMPA_SOME : v.nome === 'carcaca' ? aberta && u > 0.2 : !(vista === 'bobina' && /sensor/.test(v.nome)));
-  const fioVisivel = (n: FioMoto, u: number, vista: NomeVista) => u < 0.02 && !(estado.guiado && estado.historia === 'monta') && !(estado.exAlvo > 0) && (LONGE.has(vista) || (vista === 'frente' && n.startsWith('fase')));
+  // De frente, a bateria tapa o regulador: ela sai de cena enquanto se olha dentro dele.
+  const mostra = (v: Viva, u: number, aberta: boolean, vista: NomeVista) => (v.fora ? LONGE.has(vista) && !(vista === 'diodos' && conjuntoDe(v.nome) === 'bateria') : v.nome === 'tampa_magneto' ? aberta && u > TAMPA_SOME : v.nome === 'carcaca' ? aberta && u > 0.2 : !(vista === 'bobina' && /sensor/.test(v.nome)));
+  const fioVisivel = (n: FioMoto, u: number, vista: NomeVista) => u < 0.02 && !(estado.guiado && estado.historia === 'monta') && !(estado.exAlvo > 0) && !(vista === 'diodos' && n === 'bateria') && (LONGE.has(vista) || (vista === 'frente' && n.startsWith('fase')));
   const opaco = (m: THREE.Material, op: number) => { const t = op < 0.999; if (m.transparent !== t) { m.transparent = t; m.needsUpdate = true; } m.opacity = op; m.depthWrite = op > 0.6; };
 
   // ---------- Nomes: nas margens em tela larga, no alto em tela estreita ----------
@@ -344,6 +354,10 @@ export function montarF5Alternador(el: HTMLElement) {
   const M = new THREE.Matrix4(), CL = new THREE.Color(LARANJA), CA = new THREE.Color(AZUL), CF = new THREE.Color(FALHA), preto = new THREE.Color(0);
   /** Aceso ou apagado: o desenho exagera a diferença, para o revezamento ficar claro (dito no "Saiba mais"). */
   const aceso = (i: number) => i ** 4;
+  /** De perto, nos diodos, o fio fica aceso enquanto leva corrente: ali importa o caminho, não o pico. */
+  const passando = (i: number) => suave(Math.abs(i) / 0.45);
+  /** Quanto a caixa do regulador está transparente, de 0 a 1. */
+  let raioX = 0;
   function quadro(agora: number) {
     if (!el.isConnected) { est.descartar(); return; }
     // Palco ainda sem tamanho (página carregando): a conta da câmera daria infinito e não voltaria mais.
@@ -360,8 +374,11 @@ export function montarF5Alternador(el: HTMLElement) {
     const alvoN = { rpm: e.rpm, alternador: e.alternador, consumo: e.consumo, saldo: e.saldo, vazio: e.vazio, saida: s.saida }; for (const x of Object.keys(alvoN) as (keyof typeof alvoN)[]) tela[x] = indo ? saiu[x] + (alvoN[x] - saiu[x]) * k : alvoN[x];
     const acende = conduz && estado.passo === 0 && estado.historia === 'onda', chega = (n: FioMoto) => (acende ? chegadaMoto(n, estado.t) : 1), so = conduz && estado.passo === 2, semLimite = estado.falha === 'naoLimita';
     const dt1 = estado.quente ? 1 : dt; luzGeral = Math.max(0, Math.min(1, luzGeral + (indo ? -dt : dt) / 0.4));
-    const opMoto = vistaDe(vv.a)[4] + (vistaDe(vv.b)[4] - vistaDe(vv.a)[4]) * vv.u; moto.op += (opMoto - moto.op) * Math.min(1, dt1 * 4);
+    const opVista = vistaDe(vv.a)[4] + (vistaDe(vv.b)[4] - vistaDe(vv.a)[4]) * vv.u, opMoto = indo && k < 0.75 && vista === 'diodos' ? 0.7 : opVista;   // no caminho até o regulador a moto continua visível, para a pessoa saber por onde passa
+    moto.op += (opMoto - moto.op) * Math.min(1, dt1 * 4);
 
+    const abreCaixa = suave(vv.a === 'diodos' ? (vv.b === 'diodos' ? 1 : 1 - 1.6 * vv.u) : vv.b === 'diodos' ? 1.6 * vv.u - 0.6 : 0); raioX = indo && !estado.quente ? raioX + (abreCaixa - raioX) * Math.min(1, dt * 3) : raioX + (abreCaixa - raioX) * Math.min(1, dt1 * 8);
+    const menorClarao = 0.03 - 0.016 * raioX;
     uDente.value = esmaecer(uDente.value, junto && (vista === 'bobina' || vista === 'folga'), dt1); for (let j = 0; j < ALT.dentes; j++) uFlux.value[j] = fluxo(j, s.teta) * (so && j ? 0.25 : 1);
     for (const v of vivas) {
       const { nome, mat } = v, parte = PARTES_ELET[nome];
@@ -371,7 +388,8 @@ export function montarF5Alternador(el: HTMLElement) {
       const quer = mostra(v, u, aberta, vista); v.vis = v.vis < 0 || estado.quente ? +quer : esmaecer(v.vis, quer, dt); v.m.visible = v.vis > 0.02;
       mat.color.copy(v.base); v.onda.forca = 0; mat.emissive.copy(preto); let vidro = parte.vidro ?? 1;
       if (nome === 'bobina' && junto) { const i = aceso(s.w[faseDoDente(v.k)]) * (so && v.k ? 0.12 : 1) * (acende ? Math.min(1, estado.t * 5) : 1); mat.color.lerp(CL, i); mat.emissive.copy(CL).multiplyScalar(0.75 * i * i * (indo ? k : 1)); }
-      if (nome === 'regulador') { v.onda.entra.copy(V(levar('regulador', [0, 0, 0]))); v.onda.frente = 0.4; v.onda.cor.copy(CF); v.onda.forca = chega('saida') * (semLimite ? Math.min(1, 0.4 + (s.saida - VREG) / 60) : 0.7 * Math.min(1, e.diodos / 40)); }
+      if (conjuntoDe(nome) === 'regulador') vidro = 1 - 0.66 * raioX;
+      if (nome === 'regulador') { v.onda.entra.copy(V(levar('regulador', [0, 0, 0]))); v.onda.frente = 0.4; v.onda.cor.copy(CF); v.onda.forca = chega('saida') * (semLimite ? Math.min(1, 0.4 + (s.saida - VREG) / 60) : 0.7 * Math.min(1, e.diodos / 40)) * (1 - raioX); }
       if (conjuntoDe(nome) === 'bateria') { v.onda.entra.copy(V(NA_MOTO.bateria.o)); v.onda.frente = 0.4; v.onda.cor.copy(semLimite ? CF : tela.saldo < 0 ? CA : CL); v.onda.forca = chega('bateria') * (semLimite ? Math.min(0.9, (s.saida - VREG) / 40) : Math.min(0.85, 0.45 + Math.abs(tela.saldo) / 9)); }
       if (conjuntoDe(nome) === 'farol') { const ligado = estado.farol && chega('farol') >= 1; if (ligado) mat.emissive.set(nome === 'farol_corpo' ? 0x4a3c10 : 0xffd75a); if (nome === 'farol_lente') vidro = ligado ? 0.55 : 0.3; }
       if (indo) ida.cor(v); opaco(mat, vidro * v.vis); v.m.renderOrder = vidro < 1 ? 5 : 0; if (vidro < 1) mat.depthWrite = false;
@@ -382,14 +400,26 @@ export function montarF5Alternador(el: HTMLElement) {
     for (const n of NOMES_FIO) {
       const f = fios[n], quer = fioVisivel(n, u, vista) && !(indo && saiuAberto && ida.u < 0.7); f.vis = esmaecer(f.vis, quer, dt1); f.m.visible = f.vis > 0.02; opaco(f.m.material, f.vis);
       const ate = f.q.L * chega(n), carga = estado.farol ? e.farol : 0;
-      if (n.startsWith('fase')) { const i = Number(n.slice(5)); f.pintar({ cor: CL, mapa: () => luzes.laranja, sentido: s.w[i], forca: 0.95 * (acende && ate < f.q.L ? 1 : aceso(s.w[i])) * Math.min(1, ate), clarao: luzGeral * s.w[i] ** 2, desloca: 150 + balanco({ teta: s.teta, pares: ALT.pares }, i), ate }, camera); continue; }
+      if (n.startsWith('fase')) { const i = Number(n.slice(5)); f.pintar({ cor: CL, mapa: () => luzes.laranja, sentido: s.w[i], forca: 0.95 * (acende && ate < f.q.L ? 1 : aceso(s.w[i]) + (passando(s.w[i]) - aceso(s.w[i])) * raioX) * Math.min(1, ate), clarao: luzGeral * s.w[i] ** 2, desloca: 150 + balanco({ teta: s.teta, pares: ALT.pares }, i), ate }, camera, menorClarao); continue; }
       const amp = n === 'saida' ? e.alternador : n === 'cargas' ? e.consumo : n === 'bateria' ? e.saldo : n === 'farol' ? carga : e.ventoinha, sentido = Math.sign(amp) || 1, forca = Math.abs(amp) < 0.05 ? 0 : 0.6 + 0.35 * Math.min(1, Math.abs(amp) / 14);
       const vezes = s.setas.cargas, passou = Math.floor(vezes), azulNo = (i: number) => n === 'bateria' ? amp < 0 : n !== 'saida' && ((((i - passou) * 0.618 + 0.31) % 1) + 1) % 1 < daBateria, cor = semLimite ? CF : (n === 'bateria' ? amp < 0 : daBateria > 0.99 && n !== 'saida') ? CA : CL;
-      f.pintar({ cor, mapa: (i) => semLimite ? luzes.falha : azulNo(i) ? luzes.azul : luzes.laranja, sentido, forca: ate > 0 ? forca : 0, clarao: ate > 0 && forca > 0 ? luzGeral : 0, desloca: sentido * (vezes - passou) * ENTRE_CLAROES, ate }, camera);
+      f.pintar({ cor, mapa: (i) => semLimite ? luzes.falha : azulNo(i) ? luzes.azul : luzes.laranja, sentido, forca: ate > 0 ? forca : 0, clarao: ate > 0 && forca > 0 ? luzGeral : 0, desloca: sentido * (vezes - passou) * ENTRE_CLAROES, ate }, camera, menorClarao);
+    }
+    // Dentro do regulador: cada diodo conduz só metade da onda do fio dele; as duas barras levam corrente o tempo todo.
+    const visD = Math.min(1, 1.5 * raioX) * (LONGE.has(vista) ? 1 : 0), fase = { teta: s.teta, pares: ALT.pares }, correD = (s.teta * ALT.pares * 180) / (2 * Math.PI);
+    for (const n of NOMES_DENTRO) {
+      const fd = fiosDentro[n]; fd.vis = visD; fd.m.visible = visD > 0.02; opaco(fd.m.material, visD); if (!fd.m.visible) { fd.pintar({ cor: CL, mapa: () => luzes.laranja, sentido: 1, forca: 0, clarao: 0, desloca: 0, ate: 0 }, camera, menorClarao); continue; }
+      const f = Number(n.slice(-1)), L = fd.q.L, qual = n.split('_')[0], w1 = qual === 'barra' ? retificada(s.teta) : qual === 'entra' ? s.w[f] : conduzDiodo(qual === 'sobe', s.w[f]), falha = semLimite && qual !== 'entra';
+      fd.pintar({ cor: falha ? CF : CL, mapa: () => (falha ? luzes.falha : luzes.laranja), sentido: qual === 'entra' ? s.w[f] : 1, forca: 0.95 * passando(w1), clarao: luzGeral * passando(w1),
+        desloca: qual === 'barra' ? correD : qual === 'entra' ? L / 2 + (balanco(fase, f) * L * 0.42) / 42 : L * travessia(qual === 'sobe', f, fase), ate: L }, camera, menorClarao);
+    }
+    for (const d of diodos) {
+      const i = passando(conduzDiodo(d.saida, s.w[d.f])); d.corpo.mat.emissive.copy(semLimite ? CF : CL).multiplyScalar(0.95 * i); d.faixa.mat.emissive.copy(semLimite ? CF : CL).multiplyScalar(0.45 * i);
+      for (const x of [d.corpo, d.faixa]) { x.m.visible = visD > 0.02; opaco(x.mat, visD); }
     }
 
     // Por cima das peças: farol, clarão que anda na bobina, campo que atravessa a folga e a faixa da folga.
-    const opFarol = estado.farol && LONGE.has(vista) && vista !== 'regulador' ? luzGeral * suave((chega('farol') - 0.9) * 10) : 0; farolLuz.visible = opFarol > 0.02; farolLuz.material.opacity = 0.85 * opFarol;
+    const opFarol = estado.farol && LONGE.has(vista) && vista !== 'regulador' && vista !== 'diodos' ? luzGeral * suave((chega('farol') - 0.9) * 10) : 0; farolLuz.visible = opFarol > 0.02; farolLuz.material.opacity = 0.85 * opFarol;
     const perto = junto && (vista === 'bobina' || vista === 'frente');
     naBobina.forEach((b, j) => {
       const i = s.w[faseDoDente(j)], f = perto && !(so && j) && j !== 7 ? luzGeral * i * i : 0;   // o dente 7 está atrás da capa dos fios

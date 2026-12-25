@@ -40,9 +40,9 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-SUSPT': (el, arg) => { void import('./ui/f5suspt').then((m) => m.montarF5SuspT(el, arg)); },
   'F5-ARREF': (el, arg) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el, arg)); },
   'F5-OLEO': (el, arg) => { void import('./ui/f5oleo').then((m) => m.montarF5Oleo(el, arg)); },
-  'F5-ELET': (el, arg) => {   // a partida e o alternador novo têm cena própria
+  'F5-ELET': (el, arg) => {   // a partida e o alternador têm cena própria
     if (arg?.toLowerCase() === 'partida') void import('./ui/f5partida').then((m) => m.montarF5Partida(el));
-    else if (arg?.toLowerCase() === 'dentro-nova') void import('./ui/f5alternador').then((m) => m.montarF5Alternador(el));
+    else if (arg?.toLowerCase() === 'dentro') void import('./ui/f5alternador').then((m) => m.montarF5Alternador(el));
     else void import('./ui/f5elet').then((m) => m.montarF5Elet(el, arg));
   },
   'F5-INJ': (el, arg) => { void import('./ui/f5inj').then((m) => m.montarF5Inj(el, arg)); },

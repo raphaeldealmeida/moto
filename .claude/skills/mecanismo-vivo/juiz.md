@@ -5,7 +5,9 @@ que pode trazer a nota anterior, e isso já anulou uma rodada). Nas rodadas ante
 
 **Antes da rodada, sonde:** peça a um agente `Explore`, sem ferramentas, que diga se vê no contexto commits, notas de juízes, instruções ou
 mensagens sobre o sistema. O que ele recebe pode mudar entre versões do Claude Code (um teste em 25/12/2026 relatou mensagens do dono).
-Se vir algo que entregue resposta ou nota, o juiz não é cego: não conte a rodada. Comparando versões, troque a ordem entre os juízes.
+Se vir algo que entregue resposta ou nota, o juiz não é cego: não conte a rodada. Na P56 o `Explore`
+recebia a última mensagem do dono, com a preferência dele. Saída: copie imagens e texto para uma pasta fora do projeto (`~/tmp/...`) e rode lá
+`claude -p --model opus --allowedTools Read --no-session-persistence < texto.txt`, um processo por juiz; sonde do mesmo jeito. Comparando versões, troque a ordem entre os juízes.
 
 **Como:** copie para uma pasta nova (`.tmp-borracha/j/r<N>/`) só as imagens, sem nada escrito além do que a página mostra. Grave o texto abaixo,
 preenchido, em `.tmp-borracha/j/r<N>.txt`. O pedido ao agente é só: "Leia o arquivo <caminho> e siga à risca as instruções dele. Não abra
