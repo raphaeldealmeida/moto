@@ -75,6 +75,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
 | P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | feito (25/12/2026) |
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
+| P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | aberta |
 
 ---
 
@@ -557,3 +558,44 @@ Pedido do dono (25/12/2026), para fazer em outra sessão. **Comando:** `/mecanis
 **Não fazer:** chamar de "validado"; inventar número sem fonte; apagar a versão atual antes de o dono escolher.
 **Feito (25/12/2026), só verificação.** Passou nos quatro critérios (5, 5 e 5 acertos contra 4, 4 e 3; 6 de 6 preferem a nova). A nova está em `#F5-ELET/dentro-nova` e a atual em `#F5-ELET/dentro`. O dono não gostou da nova (peças "num quadro ou numa mesa", eletricidade "grosseira"), aprovou esboços, e a nova foi refeita no mesmo dia: a aula acontece dentro da moto translúcida e o fio inteiro acende. Essa segunda passou no entendimento (5, 5 e 5) e **não passou na comparação às cegas** (2 de 6 preferem a nova; a regra pedia 5). O dono escolheu a nova (veja abaixo). De passagem, corrigido um travamento da página da partida. Laudo em `docs/lotes/conferencia-p56.md`.
 **Decisão do dono (25/12/2026).** Ficou a nova, com o regulador aberto e os seis diodos na cena 5, sozinha em `#F5-ELET/dentro`; a original saiu (está no git). Só verificação: 5, 5 e 5 no entendimento e 5 de 6 na comparação da cena 5.
+
+## P57: alternador por dentro com painel ao lado e tela cheia
+
+Pedido do dono (25/12/2026), a partir de um esboço que ele viu e completou. **Comando:** "faça a P57".
+**Por quê:** o 3D ficou excelente, mas a página empilha tudo. A 1440 × 900, o gráfico do passo começa cerca de 1.400 px abaixo do topo, recolhido, e muda sem ninguém ver.
+**Ler:** `lab/src/ui/f5alternador.ts` (montagem no fim do arquivo, `livre()`, `doVista()` e `desvio`), `passeio()` em `lab/src/ui/mecanismo.ts` e os blocos `.palco3d`, `.passeio` e `.alt-*` de `lab/src/estilo.css`.
+
+```
+NA PÁGINA (a partir de ~1.100 px)            TELA CHEIA
++---------------------------+-----------+    +-----------------------------------------+
+| cena 3D      [Tela cheia] | 1 2 3 4 5 6|    |                        [Recolher >] [Sair]|
+|                           | pergunta  |    |                          +-------------+ |
+|                           | resposta  |    |        ASSUNTO           | Passo 4 de 6| |
+|                           | Saiba mais|    |   no centro da área      | pergunta    | |
+| rotação | legenda         | GRÁFICO   |    |        livre             | GRÁFICO     | |
++---------------------------+           |    |                          | Ant. | Próx.| |
+| Pausar --o---- marcos     | Ant.|Próx.|    |                          +-------------+ |
++---------------------------+-----------+    | rotação | legenda                        |
+| Mexer sozinho: demais controles       |    | Pausar --o------ marcos    [Controles]  |
+| recolhidos: números, medidas, fotos   |    +-----------------------------------------+
++---------------------------------------+    recolhido: fica só uma aba "< Passo 4 de 6"
+```
+
+**Fazer:**
+1. **Duas colunas** a partir de cerca de 1.100 px: cena à esquerda, painel de cerca de 380 px à direita. A página vai de 1.180 a até 1.560 px só nesta rota. Abaixo disso, empilhado: cena, linha do tempo, passo, gráfico aberto.
+2. **Painel do passo:** números de 1 a 6 clicáveis, pergunta, resposta, "Saiba mais" e o gráfico do passo aberto. "Anterior" e "Próximo" fixos no pé; se faltar altura, só o miolo rola. Os passos 1 e 2 não têm gráfico: o "Saiba mais" vem aberto.
+3. **Controles:** linha do tempo, "Pausar", marcos e "E se…?" colados à cena. Os demais (rotação, vista explodida, farol, ventoinha, nomes, o que ver) em "Mexer sozinho", logo abaixo.
+4. **Tela cheia:** botão na cena e tecla F (não quando o foco está num campo); sai com o botão ou Esc. Leva painel, linha do tempo, marcos, rotação e legenda; "Controles" abre os demais. Sem a API do navegador (iPhone), a cena ocupa a janela por CSS. Entrar e sair não muda o passo, o instante nem a resposta dada.
+5. **Assunto no centro (pedido do dono):** na tela cheia, o que o passo mostra fica no centro da área livre, a que o painel e as barras não cobrem.
+6. **Painel flutuante recolhe e expande (pedido do dono):** um botão, também por teclado (`aria-expanded`). Recolhido, sobra uma aba com o número do passo, e a área livre passa a ser a largura toda: o assunto desliza até o novo centro, sem salto, e volta ao expandir. O estado se mantém ao trocar de passo.
+   Caminho: `livre()` já define a área livre, e `desvio` já leva a câmera até o centro dela; basta `livre()` descontar o painel. Conferir também com a câmera solta (`camSolta`) e no meio de uma troca de passo.
+7. `passeio()` serve a outras dez páginas: o que mudar nele entra como opção, sem alterá-las.
+
+**Pronto quando:**
+- A 1440 × 900 e a 1280 × 720, cena, pergunta e gráfico aparecem juntos sem rolar a página, nos passos 3 a 6.
+- Na tela cheia, nos seis passos, com o painel aberto e recolhido, o centro da vista (o alvo da câmera projetado) fica a no máximo 2 % da largura e da altura do centro da área livre, e nada importante fica sob o painel. Medido, não só olhado.
+- Recolher e expandir a meio de um passo não reinicia a animação nem salta a câmera.
+- Conferido em 1920, 1440, 1280 e 1024 px e no celular, nos temas claro e escuro, pelo teclado e sem erros no console. As outras páginas com passeio seguem iguais.
+- Testes, tipos, build e `tests/navegacao.mjs` passam; "Fechamento" do `AGENTS.md`.
+
+**Não fazer:** mudar peças, luzes, animação ou textos dos passos; levar o novo arranjo às outras páginas (o dono decide depois de ver esta).
