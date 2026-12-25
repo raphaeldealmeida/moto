@@ -20,7 +20,9 @@ export function resumo(e: EntradaEmbreagem) {
   const Tnovo = capacidade(e, e.x0), Tlim = capacidade(e, xLim);
   const Tpede = e.T_motor * e.primaria;
   return {
-    torqueNecessario: Tpede, capacidadeNova: Tnovo, capacidadeLimite: Tlim,
+    // força de aperto que segura o torque, venha ela de molas ou de rampas (P52)
+    torqueNecessario: Tpede, forcaMinima: Tpede / (2 * e.discos * e.mu * raioMedio(e.ri, e.ro)),
+    capacidadeNova: Tnovo, capacidadeLimite: Tlim,
     margemNova: Tnovo / Tpede, margemLimite: Tlim / Tpede,
     fracaoNoLimite: Tlim / Tnovo, perdaPilha, perdaMola, xLimite: xLim,
     margemNovaNecessaria: Tlim > 0 ? Tnovo / Tlim : Infinity,

@@ -70,7 +70,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
 | P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | aberta |
-| P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | aberta |
+| P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | feito (25/12/2026) |
 | P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
 
 ---
@@ -522,6 +522,8 @@ Ler: `dados/manutencao/`, `manuais/`. Fazer: um juiz sem o contexto da sessão a
 A E013 modela a embreagem BS IV: 4 molas, sem assistência. A moto é UG2: prancha 17 do catálogo de 03/2026, com 3 molas (`YJP88015`), mola prato (`JL551407`), rampas assistida e deslizante. A P37 mostrou que, com as molas supostas (200 N cada), até a embreagem nova patinaria; para não patinar, a conta pede ≥ 210 N por mola (4 molas) e ≥ 359 N para segurar no limite de serviço.
 **Fazer:** procurar força ou rigidez publicada das molas e o ângulo das rampas (anúncios, catálogos de peças paralelas); decidir a regra em `docs/margens.md` antes de mudar o modelo.
 **Pronto:** E013 representando a UG2, ou o motivo de não dar, na página e no caderno. **Não fazer:** ajustar mola ou atrito só para a margem passar de 1.
+
+**Feito (25/12/2026), pelo "motivo de não dar".** Não há força, rigidez nem altura montada publicada das molas da UG2, nem ângulo das rampas (manuais, catálogo e busca em anúncios). A UG2 não é modelada; a página, o caderno e o guia dizem por quê e mostram o que vale sem as molas: aperto total de pelo menos ~840 N (671 a 1118 N na faixa do atrito). Só verificação.
 
 ## P53: raio interno no desenho da embreagem
 

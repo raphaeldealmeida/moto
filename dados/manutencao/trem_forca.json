@@ -54,7 +54,7 @@
    "fonte": {"documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf", "local": "\"Drive Chain Slack Adjustment\", \"Wheel Alignment Inspection\" e \"Drive Chain Wear Inspection\""}}
  ],
  "fisica": [
-  {"experimento": "E013", "texto": "Com discos e molas no limite de desgaste, a embreagem segura só 58 % do torque de quando nova (perde 42 %). 70 % dessa perda vem do pacote de discos mais fino, e 30 % das molas mais curtas. Quanto de folga sobra sobre o torque do motor, a conta não sabe dizer: a força das molas é suposta e, com ela, até a embreagem nova patinaria, o que a moto real desmente."},
+  {"experimento": "E013", "texto": "Com discos e molas no limite de desgaste, a embreagem segura só 58 % do torque de quando nova (perde 42 %). 70 % dessa perda vem do pacote de discos mais fino, e 30 % das molas mais curtas. Quanto de folga sobra sobre o torque do motor, a conta não sabe dizer: a força das molas é suposta e, com ela, até a embreagem nova patinaria, o que a moto real desmente. Na sua moto (UG2: 3 molas, mola prato e rampas) a conta das molas não se aplica; sabe-se só que o aperto total precisa passar de uns 840 N (atrito suposto)."},
   {"experimento": "E015", "texto": "Quando a corrente chega ao limite de desgaste, ela fica 18 mm mais comprida em 108 elos, e o esticador recua cerca de 15,5 mm para manter a mesma folga. A folga do manual (15–25 mm) foi conferida contra o curso da suspensão."},
   {"experimento": "E004", "texto": "Cadeia de torque do pistão ao pneu: a primária multiplica o torque do motor por 3,27 antes da embreagem; é esse torque que a embreagem precisa segurar."}
  ]

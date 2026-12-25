@@ -25,6 +25,7 @@
    },
    "saida": {
     "torqueNecessario": 60.8592,
+    "forcaMinima": 838.5637195222271,
     "capacidadeNova": 58.06041791044776,
     "capacidadeLimite": 33.89276895522388,
     "margemNova": 0.9540121774595749,
@@ -60,6 +61,7 @@
    },
    "saida": {
     "torqueNecessario": 60.8592,
+    "forcaMinima": 838.5637195222271,
     "capacidadeNova": 79.83307462686567,
     "capacidadeLimite": 55.66542567164179,
     "margemNova": 1.3117667440069154,

@@ -69,7 +69,7 @@ export function montarE013(alvo: HTMLElement) {
     'O que gasta mais a margem: os discos finos ou as molas cansadas?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
-  selo(visual, 'Só verificação: não há dado publicado que o modelo preveja. A compressão e a rigidez das molas são suposições e, com elas, até a embreagem nova patinaria, o que a moto real desmente: leia a perda entre nova e limite, não a margem. O modelo é o da embreagem de 4 molas; a da UG2 tem 3 molas, mola prato e rampas, que ele não representa.', 'peq');
+  selo(visual, 'Só verificação: não há dado publicado que o modelo preveja. A compressão e a rigidez das molas são suposições e, com elas, até a embreagem nova patinaria, o que a moto real desmente: leia a perda entre nova e limite, não a margem. O modelo é o da embreagem de 4 molas. A da UG2 tem 3 molas, mola prato e rampas assistida e deslizante; não há força de mola nem ângulo de rampa publicados, então ela não é modelada: dela só se sabe a força mínima que o conjunto precisa fazer.', 'peq');
   const p = painel(lado, [
     doFato('embreagem.compressao_mola', 'Compressão das molas com discos novos', 0.0005, (v) => `${num(v * 1000, 1)} mm`),
     doFato('embreagem.rigidez_mola', 'Rigidez de cada mola', 500, (v) => `${num(v / 1000, 1)} N/mm`),
@@ -94,6 +94,7 @@ export function montarE013(alvo: HTMLElement) {
     });
     leituras(dl, [
       ['Torque que chega à embreagem', `${num(r.torqueNecessario, 1)} N·m (18,6 N·m × ${num(e.primaria, 3)})`],
+      ['Força mínima de aperto para segurar esse torque', `${num(r.forcaMinima, 0)} N (não usa as molas; vale a força total, venha de molas ou de rampas)`],
       ['Nova', `${num(r.capacidadeNova, 1)} N·m (margem ${num(r.margemNova, 2)}×)`],
       ['No limite de serviço', `${num(r.capacidadeLimite, 1)} N·m (margem ${num(r.margemLimite, 2)}×) — ${r.margemLimite >= 1 ? 'segura' : 'patina'}`],
       ['Sobra no limite', `${num(r.fracaoNoLimite * 100, 0)} % da força nova (não depende do atrito nem dos raios)`],

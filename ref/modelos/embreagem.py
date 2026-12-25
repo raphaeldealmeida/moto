@@ -24,7 +24,8 @@ def resumo(e):
     T_novo, T_lim = capacidade(e, e["x0"]), capacidade(e, x_lim)
     T_pede = e["T_motor"] * e["primaria"]
     return {
-        "torqueNecessario": T_pede, "capacidadeNova": T_novo, "capacidadeLimite": T_lim,
+        "torqueNecessario": T_pede, "forcaMinima": T_pede / (2 * e["discos"] * e["mu"] * raio_medio(e["ri"], e["ro"])),
+        "capacidadeNova": T_novo, "capacidadeLimite": T_lim,
         "margemNova": T_novo / T_pede, "margemLimite": T_lim / T_pede,
         "fracaoNoLimite": T_lim / T_novo, "perdaPilha": perda_pilha, "perdaMola": perda_mola, "xLimite": x_lim,
         "margemNovaNecessaria": T_novo / T_lim if T_lim > 0 else float("inf"),
