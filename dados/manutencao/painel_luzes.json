@@ -42,9 +42,9 @@
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
   {
-   "nome": "Lâmpada do farol",
+   "nome": "Farol, na FI anterior",
    "fato": "eletrica.farol",
-   "texto": "H4 12 V 60/55 W (as lâmpadas de posição são de 5 W)"
+   "texto": "lâmpada H4 12 V 60/55 W (as de posição são de 5 W); o farol da UG2 é de LED, sem potência publicada"
   },
   {
    "nome": "Buzina, corrente máxima",
@@ -121,7 +121,7 @@
  ],
  "como": [
   {
-   "titulo": "Trocar a lâmpada do farol",
+   "titulo": "Trocar a lâmpada do farol (só na FI anterior, com H4; o da UG2 é de LED)",
    "passos": [
     "Tirar os parafusos Allen (2 + 2) e o conjunto do farol.",
     "Tirar a capa de borracha, o suporte da lâmpada e a trava do cabo.",

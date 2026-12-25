@@ -225,14 +225,13 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
       { tipo: 'caixa', centro: CF, ex: [1, 0, 0], dims: [0.045, 0.02, 0.035] },
     ],
   });
-  // Farol (prancha 51; lâmpada H4 de 60/55 W) e painel (JL402425): os consumidores que a E012 soma.
+  // Farol (UG2: LED, JL401029, prancha 46, sem soquete de lâmpada nem potência publicada; a E012 usa a H4 da FI anterior) e painel (JL402425): os consumidores que a E012 soma.
   const fr = referencias(s);
   const frente = unit(esc(fr.atras, -1));
   g.push({
     id: 'eletrica.farol', cor: '#f2e6a0', explosao: esc(frente, 0.18), rotulo: soma(r.farol, [0.07, 0, -0.06]),
     formas: [
       { tipo: 'cilindro', centro: r.farol, eixo: frente, raio: 0.065, comprimento: 0.07 },
-      { tipo: 'cilindro', centro: soma(r.farol, esc(frente, -0.05)), eixo: frente, raio: 0.018, comprimento: 0.04 },       // soquete H4
     ],
   });
   const olhar = unit(soma(esc(fr.atras, 1), [0, 0, 0.9]));

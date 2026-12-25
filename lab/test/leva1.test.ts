@@ -27,7 +27,21 @@ describe('E012 elétrica', () => {
     expect(t.base).toBeLessThan(1500);
     expect(t.faixaRss[0]).toBeLessThan(1500);
     expect(t.faixaRss[1]).toBeGreaterThan(1500);
+    expect(t.barras.some((i) => i.id === 'eletrica.farol_led')).toBe(false);
   }, 120000);
+
+  it('P59, regra escrita antes: com LED de 15 a 36 W (suposto) a marcha lenta com tudo ainda descarrega, e a ventoinha pesa mais que o farol', () => {
+    const base = entradaEletrica();
+    expect(base.farol).toBe(55);
+    for (const w of [15, 24, 36]) {
+      const e = entradaEletrica({ 'eletrica.farol_led': w }, 'eletrica.farol_led'), r = EL.resumo(e);
+      expect(e.farol).toBe(w);
+      expect(r.sobraLentaTudo).toBeLessThan(0);
+      expect(r.sobraLentaTudo).toBeGreaterThan(EL.resumo(base).sobraLentaTudo);
+      expect((e.farol + e.posicao) / e.Vreg).toBeLessThan(e.ventoinha);
+    }
+    expect((base.farol + base.posicao) / base.Vreg).toBeGreaterThan(base.ventoinha);
+  });
 });
 
 describe('E013 embreagem (só verificação)', () => {

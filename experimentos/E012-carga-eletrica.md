@@ -9,7 +9,7 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
   - 55 V em vazio a 4000 rpm (manual de serviço da carburada);
   - 17,2 A a 4000 rpm em 14 V (nota de treinamento da FI ABS USD).
 - **Consumo:**
-  - farol de 55 W e lanternas de posição (nota de treinamento da FI ABS USD, lâmpada H4; o farol da UG2 é de LED e os manuais dela não publicam a potência);
+  - farol de 55 W e lanternas de posição (nota de treinamento da FI ABS USD, lâmpada H4; o farol da UG2 é de LED e nenhuma fonte achada publica a potência; o que muda com uma faixa suposta está em "O farol de LED da UG2");
   - consumo fixo de ~5 A: ECU, injeção, ignição, bomba, ABS e painel (suposição);
   - ventoinha de ~4 A (suposição).
 
@@ -69,7 +69,7 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
    - Em marcha lenta, o alternador entrega ~10,5 A, e tudo ligado pede ~13,5 A.
    - No trânsito parado com a ventoinha girando, a bateria ajuda. Basta acelerar um pouco que ela volta a carregar.
 2. **Perto de 1800 rpm.** Abaixo disso, a bateria completa a diferença.
-3. **O farol**, com 55 W (~4,5 A em 12 V), pesa mais que a ventoinha (~4 A, suposta).
+3. **Com a H4 da FI anterior, o farol**: 55 W (~3,8 A em 14,4 V) mais as luzes de posição dão ~4,5 A, contra ~4 A da ventoinha (suposta). É quase um empate, e só o facho já fica um pouco abaixo dela. **Com o LED da UG2, provavelmente a ventoinha** (veja "O farol de LED da UG2").
    - O que mais pesa é o **consumo fixo** da injeção eletrônica, do ABS e da ignição (~5 A).
    - Por isso a versão FI precisa de um alternador mais forte que a carburada: o estator tem resistência menor.
 5. **A reatância das próprias bobinas.** A tensão induzida cresce com a rotação, mas a reatância (indutância × frequência) também. Acima de alguns milhares de rpm as duas crescem juntas e a corrente tende a um teto: no modelo, 14,3 A a 2000 rpm, 17,2 A a 4000, 17,7 A a 6000, 18,0 A a 10.000 e no máximo 18,2 A. É uma proteção natural: o alternador de ímã permanente não "dispara" em rotação alta.
@@ -97,6 +97,25 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 | 70 V | 1039 rpm | 1474 rpm | descarrega 0,4 A |
 
 **A conclusão muda em parte.** Com tudo ligado, a marcha lenta descarrega nos quatro casos. Já "só com o farol, carrega em marcha lenta" depende de a tensão em vazio ser de pelo menos ~51 V. A expectativa escrita antes acertou.
+
+</details>
+
+## O farol de LED da UG2 (P59, 25/12/2026)
+
+A UG2, que é a Dominar NS200 BR, tem farol de LED (manual do usuário UG2 2025, manual BR e ficha BR; código JL401029, prancha 46). A potência não está nos manuais, no folheto da Bajaj nem em anúncio do código. A base continua com a H4 de 55 W da FI anterior. A tabela troca só essa potência por uma faixa **suposta** (fato `eletrica.farol_led`): 24 W e 36 W são o facho baixo e o alto que a Bajaj publica para [outra moto, a Pulsar RS200 de 2025](https://www.bajajauto.com/news-media/press-releases/new-pulsar-rs200-2025-model-upgrade-launched); 15 W é um piso suposto. Regra em `docs/margens.md`, escrita antes; só verificação.
+
+<details><summary>Resultado (não leia antes de responder às previsões 1 a 3)</summary>
+
+| Farol | Farol e luzes de posição | Começa a carregar, só farol | Começa a carregar, com ventoinha | Em marcha lenta (1400 rpm) com tudo |
+|---|---|---|---|---|
+| H4 de 55 W (base) | 4,5 A | 1311 rpm | 1824 rpm | descarrega 3,0 A |
+| LED de 36 W (suposto) | 3,2 A | 1213 rpm | 1599 rpm | descarrega 1,7 A |
+| LED de 24 W (suposto) | 2,4 A | 1161 rpm | 1492 rpm | descarrega 0,9 A |
+| LED de 15 W (suposto) | 1,7 A | 1125 rpm | 1423 rpm | descarrega 0,2 A |
+
+**A conclusão muda em parte.** A marcha lenta com tudo ligado ainda descarrega em toda a faixa, mas bem menos. A ventoinha passa a pesar mais que o farol nos três casos. A expectativa escrita antes acertou.
+
+**Cuidado com a marcha lenta:** a E012 usa 1400 rpm, da FI anterior; os manuais da UG2 dão 1500 ± 100 rpm. A 1500 rpm e com LED de 24 W, a conta dá empate (sobra 0,1 A). Isso ficou para a P60.
 
 </details>
 

@@ -118,7 +118,8 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
   irPara('esquerda');
 
   // ---------- Modelo da E012 ----------
-  const e = entradaEletrica();
+  const eH4 = entradaEletrica(), eLed = entradaEletrica({}, 'eletrica.farol_led');
+  let e = eH4;                                            // a base é a H4 da FI anterior; o LED da UG2 tem potência suposta (P59)
   const estado = { lenta: 100, rpm: Math.round(e.w_lenta / RPM), farol: true, ventoinha: false, explosao: 0, isolar: 'tudo', nomes: true, selecionada: 'eletrica.estator' };
   function agora() {
     const parado = estado.rpm < 1;
@@ -154,6 +155,7 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
     return i;
   };
   marca('Farol e luzes de posição (na moto acendem sozinhos com o motor ligado; desligue só para comparar)', true, (x) => { estado.farol = x; atualizar(); });
+  marca(`Farol de LED, como na UG2: ${num(eLed.farol, 0)} W supostos (desmarcado: a lâmpada H4 de ${num(eH4.farol, 0)} W da FI anterior)`, false, (x) => { e = x ? eLed : eH4; atualizar(); });
   marca('Ventoinha do radiador ligada (liga sozinha a 98 °C, E017)', false, (x) => { estado.ventoinha = x; atualizar(); });
   marca('Nomes das peças', true, (x) => { estado.nomes = x; });
   const escolha = (rot: string, opcoes: [string, string][], aoMudar: (v: string) => void) => {
@@ -200,7 +202,7 @@ export function montarF5Elet(el: HTMLElement, arg = '') {
       case 'eletrica.rele_partida': return `${A(Math.abs(a.saldo))} pelo fusível principal de 30 A, ${a.saldo >= 0 ? 'entrando na bateria' : 'saindo da bateria'}: as cargas saem do fio antes dele`;
       case 'eletrica.bateria': return a.saldo >= 0 ? `carrega com ${A(a.saldo)}` : `descarrega ${A(-a.saldo)}: de cheia, chega à metade (já não dá partida) em ~${num(a.horas, 1)} h`;
       case 'eletrica.chicote': return `consumo total: ${A(a.consumo)}`;
-      case 'eletrica.farol': return a.farolAceso ? `aceso: ${num(e.farol + e.posicao, 0)} W, ${A((e.farol + e.posicao) / e.Vreg)}` : a.parado ? 'apagado (só acende com o motor ligado)' : 'desligado (só para comparar)';
+      case 'eletrica.farol': return a.farolAceso ? `aceso: ${num(e.farol + e.posicao, 0)} W com as luzes de posição, ${A((e.farol + e.posicao) / e.Vreg)} (${e === eLed ? 'LED, potência suposta' : 'conta da lâmpada H4 da FI anterior; o da UG2 é de LED'})` : a.parado ? 'apagado (só acende com o motor ligado)' : 'desligado (só para comparar)';
       case 'eletrica.cabo_partida': case 'eletrica.motor_partida': return 'só na partida: 40 a 45 A por ~3 s (teste do Anexo F); fora do modelo da E012';
       default: return null;
     }

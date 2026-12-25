@@ -491,6 +491,7 @@
         "eletrica.tensao_regulada",
         "eletrica.queda_retificador",
         "eletrica.farol",
+        "eletrica.farol_led",
         "eletrica.posicao",
         "eletrica.consumo_base",
         "eletrica.ventoinha",

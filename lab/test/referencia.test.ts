@@ -148,6 +148,7 @@ describe('parâmetros montados dos fatos', () => {
     arfagem: () => P.entradaArfagem('freada'),
     moto3d: () => P.entradaMoto3d(),
     eletrica: () => P.entradaEletrica(),
+    eletricaLed: () => P.entradaEletrica({}, 'eletrica.farol_led'),
     embreagem: () => P.entradaEmbreagem(),
     ciclo: () => P.entradaCiclo(),
     corrente: () => P.entradaCorrente(),

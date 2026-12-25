@@ -281,12 +281,13 @@ export function entradaMoto3d(s: Subst = {}, v = 20, torque = 0, t0 = 0.5, durac
   };
 }
 
-/** E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo. */
-export function entradaEletrica(s: Subst = {}): EntradaEletrica {
+/** E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo.
+ *  A base usa a H4 da FI anterior; 'eletrica.farol_led' troca pela potência suposta do LED da UG2. */
+export function entradaEletrica(s: Subst = {}, farol: 'eletrica.farol' | 'eletrica.farol_led' = 'eletrica.farol'): EntradaEletrica {
   const e = {
     Rph: valor('eletrica.resistencia_estator', s) / 2, Vd: valor('eletrica.queda_retificador', s),
     Vreg: valor('eletrica.tensao_regulada', s), base: valor('eletrica.consumo_base', s),
-    farol: valor('eletrica.farol', s), posicao: valor('eletrica.posicao', s),
+    farol: valor(farol, s), posicao: valor('eletrica.posicao', s),
     ventoinha: valor('eletrica.ventoinha', s), w_lenta: valor('motor.rot_marcha_lenta', s),
     consumoChave: valor('eletrica.consumo_chave', s), cargaBateria: valor('eletrica.bateria_carga', s), fracUtil: valor('eletrica.fracao_util_partida', s),
   };

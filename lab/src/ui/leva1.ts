@@ -4,6 +4,7 @@ import * as CO from '../modelos/corrente';
 import * as EL from '../modelos/eletrica';
 import * as EM from '../modelos/embreagem';
 import { entradaCiclo, entradaCorrente, entradaEletrica, entradaEmbreagem, valor } from '../parametros';
+import { fato } from '../fatos';
 import { cabecalho, caixa, doFato, h, layout, leituras, num, painel, tabelaFatos } from './comum';
 import { grafico } from './grafico';
 
@@ -24,6 +25,8 @@ export function montarE012(alvo: HTMLElement) {
   const p = painel(lado, [
     { id: 'ventoinha', rotulo: 'Ventoinha: 0 = desligada, 1 = ligada', min: 0, max: 1, passo: 1, valor: 1, fmt: (v) => (v ? 'ligada' : 'desligada') },
     { id: 'farol', rotulo: 'Farol: 0 = desligado, 1 = ligado', min: 0, max: 1, passo: 1, valor: 1, fmt: (v) => (v ? 'ligado' : 'desligado') },
+    { id: 'led', rotulo: 'Tipo de farol: 0 = lâmpada H4 da FI anterior, 1 = LED da UG2', min: 0, max: 1, passo: 1, valor: 0, fmt: (v) => (v ? 'LED (potência suposta)' : 'H4 de 55 W') },
+    doFato('eletrica.farol_led', 'Potência suposta do farol de LED', 1, (v) => `${num(v, 0)} W`),
     doFato('eletrica.consumo_base', 'Consumo fixo (ECU, injeção, ignição, bomba, ABS, painel)', 0.1, (v) => `${num(v, 1)} A`),
     doFato('eletrica.ventoinha', 'Corrente da ventoinha', 0.1, (v) => `${num(v, 1)} A`),
     doFato('eletrica.tensao_vazio_4000', 'Tensão em vazio a 4000 rpm (calibra o alternador)', 0.5, (v) => `${num(v, 1)} V`),
@@ -31,11 +34,14 @@ export function montarE012(alvo: HTMLElement) {
     doFato('eletrica.consumo_chave', 'Consumo com a chave ligada e o motor parado', 0.1, (v) => `${num(v, 1)} A`),
   ], desenhar);
   const g = caixa(graficos);
+  const led = h('details', { class: 'fatos' });
+  led.innerHTML = '<summary>E com o farol de LED da UG2? (abra depois de prever)</summary><div></div>';
+  visual.append(led);
   tabelaFatos(alvo, 'E012');
   selo(visual, 'Validação (regra escrita antes): inconclusiva. A faixa da rotação de início de carga com o farol vai de ~1010 a ~1520 rpm e cruza os 1500 rpm do manual por pouco; a base (1310 rpm) concorda.', 'peq');
 
   function desenhar() {
-    const e = entradaEletrica(p.subst());
+    const e = entradaEletrica(p.subst(), p.v('led') ? 'eletrica.farol_led' : 'eletrica.farol');
     const carga = EL.consumo(e, !!p.v('farol'), !!p.v('ventoinha'));
     const c = EL.curva(e, 100, 10000);
     const w0 = EL.rotInicio(e, carga);
@@ -57,6 +63,19 @@ export function montarE012(alvo: HTMLElement) {
       ['Bateria de 8 Ah, só descarregando nesse ritmo', sobra < 0 ? `~${num(8 / Math.abs(sobra), 1)} h até zerar` : '—'],
       ['Chave ligada, motor parado (outra pergunta)', `${num(EL.bateriaParada(e).horas, 1)} h até a bateria não dar mais partida (${num(e.fracUtil * 100, 0)} % de 8 Ah a ${num(e.consumoChave, 1)} A)`],
     ]);
+    compararFarois();
+  }
+  /** A mesma conta com a H4 e com três potências supostas de LED; os outros controles valem para todas as linhas. */
+  function compararFarois() {
+    const f = fato('eletrica.farol_led'), s = p.subst();
+    const linha = (nome: string, e: EL.EntradaEletrica) => {
+      const r = EL.resumo(e), rot = (w: number) => (Number.isFinite(w) ? `${num(w * RPM, 0)} rpm` : 'nunca');
+      return `<tr><td>${nome}</td><td>${num((e.farol + e.posicao) / e.Vreg, 1)} A</td><td>${rot(r.rotInicioFarol)}</td><td>${rot(r.rotInicioTudo)}</td><td>${r.sobraLentaTudo >= 0 ? 'carrega' : 'descarrega'} ${num(Math.abs(r.sobraLentaTudo), 1)} A</td></tr>`;
+    };
+    led.querySelector('div')!.innerHTML = '<table><thead><tr><th>Farol</th><th>Farol e luzes de posição</th><th>Começa a carregar, só farol</th><th>Com ventoinha</th><th>Marcha lenta com tudo</th></tr></thead><tbody>'
+      + linha('H4 de 55 W (FI anterior, base)', entradaEletrica(s))
+      + [f.faixa[1], f.valor, f.faixa[0]].map((w) => linha(`LED de ${num(w, 0)} W (suposto)`, entradaEletrica({ ...s, 'eletrica.farol_led': w }, 'eletrica.farol_led'))).join('')
+      + '</tbody></table><p class="nota">O farol da UG2, a versão da Dominar NS200 BR, é de LED, e nenhuma fonte achada publica a potência. A faixa é <strong>suposta</strong>: 24 W e 36 W são o facho baixo e o alto que a Bajaj publica para outra moto, a Pulsar RS200 de 2025; 15 W é um piso. As luzes de posição ficam com os 10 W da FI anterior. Só verificação.</p>';
   }
   visual.append(h('p', { class: 'peq' }, 'O alternador é de ímã permanente: a tensão cresce com a rotação, mas a reatância do estator também, e a corrente satura. O regulador segura a bateria em 14,4 V.'));
   desenhar();

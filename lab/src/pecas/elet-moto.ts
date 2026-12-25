@@ -15,7 +15,8 @@ export type Conjunto = 'regulador' | 'bateria' | 'farol' | 'ventoinha';
 const CONJUNTO: [Conjunto, RegExp][] = [['regulador', /regulador/], ['bateria', /^(caixa_bateria|tampa_bateria|borne_m)/], ['farol', /^farol/], ['ventoinha', /^ventoinha/]];
 /** Conjunto a que a peça pertence; `null` para as do alternador e para as que ficam fora desta cena. */
 export const conjuntoDe = (nome: string): Conjunto | null => CONJUNTO.find(([, re]) => re.test(nome))?.[0] ?? null;
-export const NESTA_CENA = (nome: string) => PARTES_ELET[nome].arquivo === 'alternador' || conjuntoDe(nome) !== null;
+/** A lâmpada do GLB é da H4 da FI anterior: o farol da UG2 é de LED, então ela não aparece na moto (P59). */
+export const NESTA_CENA = (nome: string) => nome !== 'farol_lampada' && (PARTES_ELET[nome].arquivo === 'alternador' || conjuntoDe(nome) !== null);
 
 const fan = geometriaArref().find((g) => g.id === 'arref.ventoinha')!.formas.map((f) => (f as { centro: P3 }).centro).filter(Boolean);
 const meioFan = [0, 1, 2].map((i) => (Math.min(...fan.map((c) => c[i])) + Math.max(...fan.map((c) => c[i]))) / 2);

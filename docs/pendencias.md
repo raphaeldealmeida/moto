@@ -77,7 +77,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
 | P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | feito (25/12/2026) |
 | P58 | Uma página só para a elétrica: Entender, Mexer e Desmontar no lugar das três de hoje | página | aberta |
-| P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | aberta |
+| P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | feito (25/12/2026): potência não publicada; base segue em 55 W e a E012 compara com LED suposto de 15 a 36 W |
+| P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
 
 ---
 
@@ -618,3 +619,12 @@ Achado em 25/12/2026, ao corrigir a aula 13. O manual do usuário da UG2 (`manua
 **Fazer:** procurar a potência publicada do farol da UG2 (código na prancha 46 do catálogo UG2; anúncios). Com o dado, atualizar o fato, `dados/casos/` e a E012. Sem o dado, manter os 55 W e mostrar na E012 e na página o que muda com uma faixa suposta de LED. Corrigir nome e nota da peça e da ficha.
 **Pronto:** E012, aula 13, peça 3D e ficha dizem a mesma coisa sobre o farol, com fonte ou com "suposição".
 **Não fazer:** inventar a potência; chamar de validado.
+
+**Feito (25/12/2026), só verificação.** A potência do LED (JL401029) não está nos manuais da UG2, no folheto nem no site da Bajaj, nem em anúncio achado pelo código; lojas da Colômbia e um blog brasileiro repetem a H4 ou 35/35 W na ficha da UG2, contra os manuais, e não contam. A base segue em 55 W. Fato suposto `eletrica.farol_led` (24 W, 15 a 36, pela RS200 de 2025, outra moto), controle e tabela na E012, caixa em `#F5-ELET`, nota no alternador por dentro. Peça, grafo, ficha (que recebeu a `u46.9`), manutenção e aula 13 dizem LED; a lâmpada saiu das duas cenas 3D. Se a etiqueta do farol da moto trouxer os watts, é só trocar o fato.
+
+## P60: a marcha lenta da UG2 é 1500 rpm
+
+Achado em 25/12/2026, na P59. `motor.rot_marcha_lenta` é 1400 ± 50 rpm, do manual de serviço da FI ABS anterior. O manual do usuário da UG2 e o manual BR dizem 1500 ± 100 rpm, e pela ordem das fontes a UG2 vem primeiro.
+**Fazer:** escrever a regra em `docs/margens.md`; trocar o fato (1500, faixa 1400 a 1600, com a fonte da UG2); rodar `ref/gerar_casos.py` e reexecutar o que usa o fato (E012, E017, E018 e as páginas 3D; procure por `rot_marcha_lenta`), com antes e depois nos cadernos. Procurar também "1400" escrito à mão em páginas, aulas e manutenção.
+**Pronto:** fato com fonte da UG2, testes passando e cadernos com antes e depois.
+**Atenção:** na E012 muda a resposta. Com LED de 24 W, a marcha lenta com tudo ligado passa de descarregar 0,9 A para um empate (+0,1 A); com a H4, de 3,0 para 2,1 A.

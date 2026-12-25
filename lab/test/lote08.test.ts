@@ -16,7 +16,7 @@ describe('lote 8 (roda dianteira, freio traseiro, farol e carenagem)', () => {
     expect(cod('freio.t.pinca')).toContain('DK151083');
     expect(cod('freio.t.pedal')).toContain('JL161001');
     expect(cod('roda.d.eixo')).toContain('JL131001');
-    expect(cod('eletrica.farol')).toContain('JL401012');
+    expect(cod('eletrica.farol')).toEqual(['JL401029', 'JL401012']);   // UG2 (LED) e carburada (H4)
     expect(cod('p51.21')).toContain('EC401030');
   });
   it('as fichas do disco e da carenagem avisam a variante', () => {

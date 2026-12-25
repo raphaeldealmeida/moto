@@ -62,7 +62,7 @@ describe('catálogo por prancha', () => {
       expect(ug2.find((p) => p.numero === c.prancha)?.itens.some((i) => i.item === c.item), f.id).toBe(true);
     }
     const novas = catalogo.filter((f) => /^u\d+\./.test(f.id));
-    expect(novas.length).toBe(478);
+    expect(novas.length).toBe(477);   // 478 na P30; a u46.9 (farol da UG2) entrou em eletrica.farol na P59
     for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('nome original no catálogo UG2')), f.id).toBe(true);
     for (const f of novas) expect(f.pendencias.some((p) => p.startsWith('traduzir: revisar')), f.id).toBe(false);
     expect(problemasDoCatalogo()).toEqual([]);

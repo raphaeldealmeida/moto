@@ -110,6 +110,7 @@ export const SAIDAS: Record<string, Saida> = {
   },
   E012: {
     rotulo: 'Rotação em que a bateria começa a carregar, com o farol ligado (o manual espera 14,4 V a 1500 rpm)', unidade: 'rpm', casas: 0,
+    excluir: ['eletrica.farol_led'],   // só entra na comparação com a H4 (P59)
     f: (s) => (rotInicio(entradaEletrica(s), consumo(entradaEletrica(s), true, false)) * 30) / Math.PI,
   },
   E013: {

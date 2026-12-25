@@ -132,7 +132,7 @@ const CALC = {
   ],
   13: [
     ['Corrente do alternador', '√((V + R × I)² + (X × I)²) = E, com E e X proporcionais à rotação', 'A mesma conta da E012 (I é a corrente em cada fase; a ponte entrega 1,22 × I). Ajustada em 17,2 A a 4.000 rpm (nota de treinamento da FI) e em 55 V em vazio (só a carburada publica). X cresce com a rotação e por isso a corrente tende a um teto.'],
-    ['Consumo', 'I_carga = farol 4,6 A + ECU 5 A + ventoinha 4 A', 'Farol: 55 W ÷ 12 V, da lâmpada H4 da FI anterior; o LED da UG2 não tem consumo publicado. ECU/injeção e ventoinha são estimativas.'],
+    ['Consumo', 'I_carga = farol 4,6 A + ECU 5 A + ventoinha 4 A', 'Farol: 55 W ÷ 12 V, da lâmpada H4 da FI anterior; o LED da UG2 não tem consumo publicado (a E012 compara com 15 a 36 W supostos). ECU/injeção e ventoinha são estimativas.'],
     ['Tensão no barramento', 'com geração suficiente: 14,4 V · sem: V_bateria − déficit × R', 'O regulador segura 14,4 V (manual) enquanto o alternador cobre o consumo; se não cobre, a bateria sustenta e a tensão cai.'],
     ['Carga da bateria', 'ΔSoC = (I_gerada − I_consumo) × t ÷ capacidade', 'Capacidade de 8 Ah (manual) vezes a saúde da bateria. Em repouso: V = 11,8 + 1,0 × carga (12,8 V cheia).'],
     ['Partida', 'V_partida = V_repouso − I_partida × R_interna', 'Com 42,5 A (o meio de 40 a 45 A, manual de serviço da FI ABS anterior) a tensão cai; abaixo de 9,5 V a ECU reinicia e a moto não pega. R_interna é estimativa e sobe com bateria descarregada ou velha.']

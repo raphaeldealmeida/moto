@@ -2880,7 +2880,7 @@
     },
     {
       "id": "eletrica.farol",
-      "nome": "Potência do farol (facho baixo)",
+      "nome": "Potência do farol H4 da FI anterior (facho baixo)",
       "valor": 55.0,
       "unidade": "W",
       "faixa": [
@@ -2895,7 +2895,26 @@
         "local": "Technical Specifications, Electricals: \"Headlamp: 12V, 55 W / 60 W, H4\""
       },
       "variante": "Pulsar NS200 FI ABS USD",
-      "nota": "55 W no facho baixo, 60 W no alto."
+      "nota": "55 W no facho baixo, 60 W no alto. É a lâmpada H4 da versão anterior; o farol da UG2 (a Dominar NS200 BR) é de LED e não tem potência publicada (P59). A base da E012 fica com este valor; a faixa suposta do LED está em eletrica.farol_led."
+    },
+    {
+      "id": "eletrica.farol_led",
+      "nome": "Potência do farol de LED da UG2 (facho baixo)",
+      "valor": 24.0,
+      "unidade": "W",
+      "faixa": [
+        15.0,
+        36.0
+      ],
+      "status": "estimado",
+      "confianca": "baixa",
+      "metodo": "suposicao",
+      "fonte": {
+        "documento": null,
+        "local": "Nenhum manual da UG2 dá a potência (só \"LED\"). 24 W e 36 W são o facho baixo e o alto que a Bajaj publica para outra moto, a Pulsar RS200 de 2025 (\"24 W Low Beam LED projector, 36 W high beam LED projector\", https://www.bajajauto.com/news-media/press-releases/new-pulsar-rs200-2025-model-upgrade-launched); 15 W é um piso suposto"
+      },
+      "variante": "Pulsar NS200 UG2 FI ABS / Dominar NS200 BR",
+      "nota": "Farol JL401029 (catálogo UG2, prancha 46, item 9). Não entra na base da E012 nem na sensibilidade: só na comparação com a H4."
     },
     {
       "id": "eletrica.posicao",

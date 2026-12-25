@@ -13823,42 +13823,6 @@
    }
   },
   {
-   "id": "u46.9",
-   "nome": "Farol",
-   "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 46, Farol e carenagem); a função ainda não foi descrita.",
-   "noGrafo": false,
-   "codigos": [
-    {
-     "codigo": "JL401029",
-     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
-     "status": "confirmado",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 46 (Head Lamp & Fairing) do catálogo UG2, item 9: LAMP HEAD"
-     }
-    }
-   ],
-   "catalogo": null,
-   "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
-   },
-   "fotos": [],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "nome original no catálogo UG2: LAMP HEAD",
-    "observação do catálogo UG2: Ref IB-Cir- 97"
-   ],
-   "catalogoUg2": {
-    "prancha": "46",
-    "item": "9",
-    "quantidade": 1
-   }
-  },
-  {
    "id": "u46.11",
    "nome": "Ilhós de fixação da placa",
    "sistema": "sis.quadro",

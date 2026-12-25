@@ -280,13 +280,14 @@ def entrada_moto3d(s=None, v=20.0, torque=0.0, t0=0.5, duracao=0.0, opcoes=None)
     return e
 
 
-def entrada_eletrica(s=None):
-    """E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo."""
+def entrada_eletrica(s=None, farol="eletrica.farol"):
+    """E012: alternador calibrado (tensão em vazio e corrente de carga publicadas) e o consumo.
+    A base usa a H4 da FI anterior; farol="eletrica.farol_led" troca pela potência suposta do LED da UG2."""
     import math
     from modelos.eletrica import calibrar
     e = {"Rph": valor("eletrica.resistencia_estator", s) / 2, "Vd": valor("eletrica.queda_retificador", s),
          "Vreg": valor("eletrica.tensao_regulada", s), "base": valor("eletrica.consumo_base", s),
-         "farol": valor("eletrica.farol", s), "posicao": valor("eletrica.posicao", s),
+         "farol": valor(farol, s), "posicao": valor("eletrica.posicao", s),
          "ventoinha": valor("eletrica.ventoinha", s), "w_lenta": valor("motor.rot_marcha_lenta", s),
          "consumoChave": valor("eletrica.consumo_chave", s), "cargaBateria": valor("eletrica.bateria_carga", s),
          "fracUtil": valor("eletrica.fracao_util_partida", s)}

@@ -1102,11 +1102,20 @@
   },
   {
    "id": "eletrica.farol",
-   "nome": "Farol (lâmpada H4 60/55 W)",
+   "nome": "Farol (LED na UG2)",
    "sistema": "sis.eletrica",
-   "funcao": "O maior consumidor que se vê: 55 W no facho baixo, mais as luzes de posição. Na FI só acende com o motor ligado (relé de controle do farol).",
+   "funcao": "O farol da UG2 é de LED, com a luz diurna (DRL) dentro dele; a potência não é publicada. A E012 conta os 55 W da lâmpada H4 da FI anterior e compara com 15 a 36 W supostos de LED. Só acende com o motor ligado.",
    "noGrafo": true,
    "codigos": [
+    {
+     "codigo": "JL401029",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 46 (Head Lamp & Fairing) do catálogo UG2, item 9: LAMP HEAD"
+     }
+    },
     {
      "codigo": "JL401012",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
@@ -1127,7 +1136,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota: refletor de Ø130 mm desenhado à frente do garfo. A Dominar NS200 BR tem outro farol (carenagem nova); a lâmpada H4 de 55/60 W é a da nota de treinamento da FI. Forma L1, nada medido"
+    "nota": "Sem cota: refletor de Ø130 mm desenhado à frente do garfo, só para marcar o lugar. O farol da UG2 é de LED (manual do usuário UG2 2025 e ficha BR) e tem outra forma, sem soquete de lâmpada. Forma L1, nada medido"
    },
    "fotos": [
     {
@@ -1145,9 +1154,16 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "código do farol da Dominar NS200 BR",
+    "potência do farol de LED: não publicada nos manuais da UG2 nem achada em anúncio (P59, 25/12/2026); 15 a 36 W na E012 é suposição",
+    "variante: a foto (prancha 51) é do farol da NS200 carburada, com lâmpada H4; a UG2 usa o JL401029",
+    "observação do catálogo UG2: Ref IB-Cir- 97",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
-   ]
+   ],
+   "catalogoUg2": {
+    "prancha": "46",
+    "item": "9",
+    "quantidade": 1
+   }
   },
   {
    "id": "p17.2",

@@ -1278,15 +1278,16 @@
     },
     {
       "id": "eletrica.farol",
-      "nome": "Farol (lâmpada H4 60/55 W)",
+      "nome": "Farol (LED na UG2)",
       "sistema": "sis.eletrica",
       "nivel": "L1",
       "fatos": [
         "eletrica.farol",
+        "eletrica.farol_led",
         "eletrica.posicao"
       ],
-      "funcao": "O maior consumidor que se vê: 55 W no facho baixo, mais as luzes de posição. Na FI só acende com o motor ligado (relé de controle do farol).",
-      "codigo": "JL 4010 12"
+      "funcao": "O farol da UG2 é de LED, com a luz diurna (DRL) dentro dele; a potência não é publicada. A E012 conta os 55 W da lâmpada H4 da FI anterior e compara com 15 a 36 W supostos de LED. Só acende com o motor ligado.",
+      "codigo": "JL 4010 29"
     },
     {
       "id": "eletrica.painel",
@@ -2534,7 +2535,7 @@
       "de": "eletrica.chicote",
       "para": "eletrica.farol",
       "tipo": "sinal",
-      "descricao": "Farol de 55 W e luzes de posição (pelo relé de controle do farol: só com o motor ligado)."
+      "descricao": "Farol (LED na UG2; a E012 conta a H4 de 55 W da FI anterior) e luzes de posição. Só acende com o motor ligado."
     },
     {
       "id": "el.chicote_painel",

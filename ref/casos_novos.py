@@ -255,6 +255,8 @@ def e012():
     for nome, s in (("base", None), ("estator 0,6 Ω e 70 V em vazio", {"eletrica.resistencia_estator": 0.6, "eletrica.tensao_vazio_4000": 70.0})):
         e = P.entrada_eletrica(s)
         out.append({"tipo": "eletrica", "nome": nome, "entrada": {"e": e}, "saida": {"resumo": EL.resumo(e), "curva": EL.curva(e, 20), "parada": EL.bateria_parada(e)}})
+    e = P.entrada_eletrica(farol="eletrica.farol_led")
+    out.append({"tipo": "eletrica", "nome": "farol de LED da UG2 (potência suposta)", "entrada": {"e": e}, "saida": {"resumo": EL.resumo(e), "curva": EL.curva(e, 20), "parada": EL.bateria_parada(e)}})
     return out
 
 
@@ -334,6 +336,7 @@ def parametros():
         {"tipo": "arfagem", "nome": "entradaArfagem(freada)", "saida": P.entrada_arfagem("freada")},
         {"tipo": "moto3d", "nome": "entradaMoto3d()", "saida": P.entrada_moto3d()},
         {"tipo": "eletrica", "nome": "entradaEletrica()", "saida": P.entrada_eletrica()},
+        {"tipo": "eletricaLed", "nome": "entradaEletrica() com o farol de LED", "saida": P.entrada_eletrica(farol="eletrica.farol_led")},
         {"tipo": "embreagem", "nome": "entradaEmbreagem()", "saida": P.entrada_embreagem()},
         {"tipo": "ciclo", "nome": "entradaCiclo()", "saida": P.entrada_ciclo()},
         {"tipo": "corrente", "nome": "entradaCorrente()", "saida": P.entrada_corrente()},
