@@ -1,6 +1,7 @@
 {
  "sistema": "sis.motor",
  "nome": "Motor: cabeçote, válvulas, comando, cilindro, pistão e virabrequim",
+ "paraQue": "Transforma a queima em rotação: pistão, biela e virabrequim, com o comando abrindo as quatro válvulas na hora certa.",
  "pecas": [
   "motor.cilindro",
   "motor.pistao",
@@ -229,13 +230,13 @@
  "quando": [
   {
    "operacao": "Folga das válvulas: verificar e ajustar",
-   "intervalo": 15000000,
-   "texto": "na 4ª e na 7ª revisões (15.000 e 30.000 km) pelo manual BR; as Training Notes da FI com garfo invertido dizem a cada 20.000 km (divergência entre documentos)",
+   "intervalo": 20000000,
+   "texto": "a cada 20.000 km, pelo manual BR (sem o valor da folga) e pelas Training Notes; o manual da UG2 marca 15.000 e 30.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 9 (folga de válvulas, sem valor no manual BR); Training Notes, Periodic Service Chart, item 9 (a cada 20.000 km)"
+    "local": "tabela de manutenção do manual BR, item 10 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
-   "variante": "Dominar NS200 BR 2026 (intervalo); valor das Training Notes"
+   "variante": "Dominar NS200 BR 2026"
   },
   {
    "operacao": "Velas: limpar e ajustar a folga (0,8–0,9 mm); trocar",
@@ -243,7 +244,7 @@
    "texto": "limpar e ajustar aos 10.000 e 20.000 km; trocar aos 30.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 8"
+    "local": "tabela de manutenção do manual BR, item 5 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },

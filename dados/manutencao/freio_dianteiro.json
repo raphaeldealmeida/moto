@@ -1,6 +1,7 @@
 {
  "sistema": "sis.freio_d",
  "nome": "Freio dianteiro e ABS: pastilhas, disco, fluido, mestre e pinça",
+ "paraQue": "Faz a maior parte da frenagem, porque o peso vai para a frente; o ABS impede a roda de travar.",
  "pecas": [
   "freio.d.manete",
   "freio.d.cilindro_mestre",
@@ -133,7 +134,7 @@
    "texto": "verificar em toda revisão; trocar a cada 15.000 km ou ao chegar no limite",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 33"
+    "local": "tabela de manutenção do manual BR, item 14 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -143,7 +144,7 @@
    "texto": "em toda revisão (fluido DOT 4)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 34"
+    "local": "tabela de manutenção do manual BR, item 16 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -153,7 +154,7 @@
    "texto": "a cada 30.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 34"
+    "local": "tabela de manutenção do manual BR, item 15 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -195,7 +196,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 34; causas de diagnóstico geral"
+    "local": "tabela de manutenção do manual BR, itens 15 e 16; causas de diagnóstico geral (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    }
   },
   {

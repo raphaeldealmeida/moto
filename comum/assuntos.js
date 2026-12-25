@@ -30,8 +30,8 @@ export const TITULOS = {
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
   'MAN/lubrificacao': 'Óleo e lubrificação', 'MAN/arrefecimento': 'Arrefecimento', 'MAN/injecao': 'Alimentação', 'MAN/motor': 'Motor por dentro',
-  'MAN/cambio_escape': 'Câmbio e escapamento', 'MAN/trem_forca': 'Embreagem e corrente', 'MAN/freio_dianteiro': 'Freio dianteiro e ABS',
-  'MAN/freio_traseiro': 'Freio traseiro', 'MAN/suspensao': 'Suspensão e direção', 'MAN/rodas_guidao': 'Rodas, pneus e guidão', 'MAN/eletrica': 'Elétrica',
+  'MAN/cambio_escape': 'Câmbio e suportes', 'MAN/escapamento': 'Escapamento', 'MAN/trem_forca': 'Embreagem e corrente', 'MAN/freio_dianteiro': 'Freio dianteiro e ABS',
+  'MAN/freio_traseiro': 'Freio traseiro', 'MAN/suspensao': 'Suspensão e direção', 'MAN/rodas_guidao': 'Rodas, pneus e guidão', 'MAN/eletrica': 'Bateria e carga',
   E001: 'Quanto peso vai para a frente ao frear?', E002: 'Quanta força chega ao disco quando você aperta a manete?',
   E003: 'Em quantos metros a moto para, e quando a traseira levanta?', E004: 'Como o vaivém do pistão vira rotação na roda?',
   E005: 'Quanto tempo de 0 a 100, e quando ela empina?', E006: 'O que acontece quando o pneu para de girar?',
@@ -55,7 +55,7 @@ export const ASSUNTOS = [
   { id: 'potencia', aulas: [10], pecas: [], guias: [], testes: ['E014', 'E005', 'E019'], fichas: [] },
   { id: 'diagnostico', aulas: [12], pecas: [], guias: ['MAN/injecao', 'MAN/eletrica', 'MAN/arrefecimento'], testes: [], fichas: [] },
   { id: 'eletrica', aulas: [13], pecas: ['F5-ELET/dentro', 'F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
-  { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/cambio_escape'], testes: [], fichas: ['p22.', 'u20.'] },
+  { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/escapamento'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
   { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
   { id: 'suspensao', aulas: [16], pecas: ['F5-SUSPT', 'MOTO/garfo.tubos'], guias: ['MAN/suspensao'], testes: ['E010', 'E009'], fichas: ['garfo.', 'direcao.', 'p28.1'] },
@@ -122,7 +122,7 @@ export const PONTOS = {
     },
   },
   14: {
-    passos: { 3: [ver('p22.1', 'Ver o silencioso na moto'), ['CAT/ug2/prancha-20', 'Ver o conjunto no desenho da Bajaj']], 6: [['MAN/cambio_escape', 'Cuidar: o que verificar no escapamento']] },
+    passos: { 3: [ver('p22.1', 'Ver o silencioso na moto'), ['CAT/ug2/prancha-20', 'Ver o conjunto no desenho da Bajaj']], 6: [['MAN/escapamento', 'Cuidar: o que verificar no escapamento']] },
     pecas: { 'Coletor de escape': [ver('p22.2', 'Ver o tubo de escape na moto')], 'Silenciador': [ver('p22.1', 'Ver o silencioso na moto')] },
   },
   15: {

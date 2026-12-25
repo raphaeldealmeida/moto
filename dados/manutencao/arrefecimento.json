@@ -1,6 +1,7 @@
 {
  "sistema": "sis.arrefecimento",
  "nome": "Arrefecimento a líquido: radiador, ventoinha, termostato, bomba e reservatório",
+ "paraQue": "Leva o calor do cilindro e do cabeçote até o radiador, para o motor trabalhar quente, mas sem passar do ponto.",
  "pecas": [
   "arref.radiador",
   "arref.tampa",
@@ -69,10 +70,10 @@
   {
    "operacao": "Nível do líquido no reservatório e abraçadeiras: verificar",
    "intervalo": 5000000,
-   "texto": "a partir da 2ª revisão e depois a cada revisão; completar só pelo reservatório, com motor frio",
+   "texto": "em todas as revisões; completar só pelo reservatório",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 14 (resumo de manuais/manual-dominar-ns200.pdf, p. 40–41 e 66–72)"
+    "local": "tabela de manutenção do manual BR, item 27 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -157,6 +158,27 @@
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
     "local": "Periodic Service Chart, item 26 (mangueiras, abraçadeiras e vazamento)"
+   }
+  },
+  {
+   "sintoma": "Ventoinha ligada direto, com código P0117 ou P0118",
+   "causas": [
+    "sensor de temperatura do líquido ou o conector dele"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0117, P0118"
+   }
+  },
+  {
+   "sintoma": "Rotação limitada com código P0217 (o motor desliga a 120 °C)",
+   "causas": [
+    "nível do líquido ou do óleo baixo",
+    "ventoinha parada (ver também P0480, P0691 e P0692)"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0217, P0480, P0691, P0692"
    }
   }
  ],

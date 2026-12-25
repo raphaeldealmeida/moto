@@ -89,7 +89,8 @@ export const GRUPOS_MANUTENCAO: Grupo[] = [
     man('arrefecimento', 'Arrefecimento', 'Líquido, termostato, ventoinha e radiador.'),
     man('injecao', 'Alimentação', 'Filtro de ar, borboleta, bomba e injetor.'),
     man('motor', 'Motor por dentro', 'Válvulas, compressão, cilindro, pistão e torques.'),
-    man('cambio_escape', 'Câmbio e escapamento', 'Câmbio, suportes do motor e escape.'),
+    man('cambio_escape', 'Câmbio e suportes', 'Câmbio e suportes do motor.'),
+    man('escapamento', 'Escapamento', 'Silencioso, dreno e sonda lambda.'),
   ] },
   { titulo: 'Transmissão e freios', itens: [
     man('trem_forca', 'Embreagem e corrente', 'Embreagem, corrente, coroa e pinhão.'),
@@ -100,9 +101,14 @@ export const GRUPOS_MANUTENCAO: Grupo[] = [
     man('suspensao', 'Suspensão e direção', 'Garfo, direção, balança e amortecedor.'),
     man('rodas_guidao', 'Rodas, pneus e guidão', 'Pressão, sulco, empeno da roda e guidão.'),
   ] },
-  { titulo: 'Elétrica', itens: [man('eletrica', 'Elétrica', 'Bateria, carga, partida e ignição.')] },
+  { titulo: 'Elétrica', itens: [
+    man('eletrica', 'Bateria e carga', 'Bateria, alternador e regulador.'),
+    man('ignicao', 'Ignição', 'Velas, bobinas e sensor de rotação.'),
+    man('partida', 'Partida', 'Motor de partida, relé e travas.'),
+    man('painel_luzes', 'Luzes e painel', 'Farol, lanterna, buzina e painel.'),
+  ] },
   { titulo: 'Tanque, banco e apoios', itens: [
-    man('tanque_luzes', 'Tanque, tampas e luzes', 'Tanque, tampas, banco e luzes.'),
+    man('tanque_luzes', 'Tanque e carenagem', 'Tanque, tampas, banco e carenagem.'),
     man('cavaletes_banco', 'Cavaletes e pedaleiras', 'Cavaletes, pedaleiras, banco e protetores.'),
   ] },
 ];

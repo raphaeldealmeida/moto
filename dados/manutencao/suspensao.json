@@ -1,6 +1,7 @@
 {
  "sistema": "sis.roda_t",
  "nome": "Suspensão e quadro: garfo, direção, balança e amortecedor traseiro",
+ "paraQue": "Mantém o pneu no chão e decide como a moto aponta: garfo, coluna de direção, balança e amortecedor.",
  "pecas": [
   "garfo.tubos",
   "direcao.coluna",
@@ -148,33 +149,33 @@
  "quando": [
   {
    "operacao": "Folga da direção: verificar",
-   "intervalo": 0,
+   "intervalo": 5000000,
    "texto": "em todas as revisões (1ª a 7ª)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "Parte I, tabela de manutenção do manual BR, item 28 (resumo de manuais/manual-dominar-ns200.pdf, p. 66–72)"
+    "local": "tabela de manutenção do manual BR, item 20 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Rolamentos da coluna de direção: verificar, limpar e lubrificar (graxa Limaplex)",
+   "operacao": "Rolamentos da coluna de direção: verificar, limpar e lubrificar (graxa Shell Gadus S3 V220C2)",
    "intervalo": 10000000,
-   "texto": "a partir da 2ª revisão e depois a cada revisão de 5.000 km; o manual da UG2 (Colômbia) pede a cada 10.000 km com graxa Shell Gadus S3 V220C2",
+   "texto": "na 3ª, 5ª e 7ª revisões (10.000, 20.000 e 30.000 km); a UG2 manda a cada revisão a partir da 2ª, com graxa Limaplex",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 29; intervalo e graxa da UG2 na tabela de lubrificantes (Anexo B)"
+    "local": "tabela de manutenção do manual BR, item 21 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
-   "variante": "Dominar NS200 BR 2026 (graxa e intervalo da UG2 como contraste)"
+   "variante": "Dominar NS200 BR 2026"
   },
   {
    "operacao": "Óleo, retentor e guarda-pó do garfo: verificar e trocar juntos",
    "intervalo": 30000000,
-   "texto": "a cada 30.000 km; antes, limpar retentor e tubos com água e verificar vazamento",
+   "texto": "a cada 30.000 km, pelo manual da UG2 (o item não consta na tabela brasileira); antes, limpar retentor e tubos com água e verificar vazamento",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 30"
+    "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), item 30"
    },
-   "variante": "Dominar NS200 BR 2026"
+   "variante": "Pulsar NS200 FI ABS UG2 (Colômbia 2025)"
   },
   {
    "operacao": "Rolamentos de agulha da balança: lubrificar",
@@ -182,7 +183,7 @@
    "texto": "a cada 40.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 32 (também na tabela de intervalos comparados, Parte I)"
+    "local": "tabela de manutenção do manual BR, item 38 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -228,7 +229,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 30 (limpar retentor e tubos; trocar óleo, retentor e guarda-pó juntos)"
+    "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), item 30 (limpar retentor e tubos; trocar óleo, retentor e guarda-pó juntos)"
    }
   },
   {
@@ -239,7 +240,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 28 e 29; torques em manuais/Training Notes pulsar ns200.pdf"
+    "local": "tabela de manutenção do manual BR, itens 20 e 21; torques em manuais/Training Notes pulsar ns200.pdf (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    }
   },
   {
@@ -250,7 +251,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 32 (rolamentos NRB da balança, 40.000 km)"
+    "local": "tabela de manutenção do manual BR, item 38 (rolamentos NRB da balança, 40.000 km) (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    }
   }
  ],

@@ -1,6 +1,7 @@
 {
  "sistema": "sis.lubrificacao",
  "nome": "Lubrificação: óleo, filtro, tela e bomba",
+ "paraQue": "O óleo separa as peças que deslizam, tira calor do motor e leva a sujeira até a tela e o filtro. Sem pressão, mancais e comando se gastam em minutos.",
  "pecas": [
   "oleo.filtro",
   "oleo.tela",
@@ -100,7 +101,7 @@
    "texto": "na 1ª revisão e depois a cada 5.000 km; completar a cada 2.500 km (o texto do manual BR chega a 10.000 km com o óleo da Bajaj, mas a tabela de manutenção pede 5.000 km)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 2; Training Notes, Recommended Oil, Replacement Frequency"
+    "local": "tabela de manutenção do manual BR, item 2; Training Notes, Recommended Oil, Replacement Frequency (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -110,17 +111,17 @@
    "texto": "na 1ª revisão e depois a cada 5.000 km (a cada troca de óleo)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 3"
+    "local": "tabela de manutenção do manual BR, item 3 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
   {
    "operacao": "Tela do óleo (filtro de malha): limpar",
-   "intervalo": 10000000,
-   "texto": "limpar a cada troca de óleo; no manual BR a tabela marca a 1ª, 3ª, 5ª e 7ª revisões",
+   "intervalo": 5000000,
+   "texto": "a cada troca de óleo (todas as revisões); a tabela da UG2 marca só a 1ª, 3ª, 5ª e 7ª",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 4"
+    "local": "tabela de manutenção do manual BR, item 4 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -130,17 +131,17 @@
    "texto": "a cada 10.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 2 (limpar visor a cada 10.000 km)"
+    "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), item 2 (limpar o visor a cada 10.000 km)"
    },
-   "variante": "Dominar NS200 BR 2026"
+   "variante": "Pulsar NS200 FI ABS UG2 (Colômbia 2025)"
   },
   {
    "operacao": "Luz de pressão de óleo: conferir depois da partida",
    "intervalo": 5000000,
-   "texto": "deve apagar logo após a partida; acima de 4.000 rpm nenhum ícone",
+   "texto": "em todas as revisões; deve apagar logo após a partida (o manual da UG2: acima de 4.000 rpm nenhum ícone)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 24"
+    "local": "tabela de manutenção do manual BR, item 35 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   }

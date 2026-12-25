@@ -1,0 +1,246 @@
+{
+ "sistema": "sis.eletrica",
+ "nome": "Ignição: velas, bobinas e sensor de rotação",
+ "paraQue": "Acende a mistura na hora certa: o sensor de rotação diz à ECU onde o pistão está e ela dispara as bobinas das 3 velas.",
+ "pecas": [
+  "p24.1",
+  "p24.2",
+  "p24.7",
+  "p24.8",
+  "p24.5",
+  "injecao.ecu",
+  "eletrica.estator",
+  "eletrica.rotor"
+ ],
+ "valores": [
+  {
+   "nome": "Folga da vela",
+   "valor": 0.00085,
+   "faixa": [
+    0.0008,
+    0.0009
+   ],
+   "unidade": "m",
+   "texto": "0,8–0,9 mm; vela RG6HC (3 velas, sistema Triple Spark)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Technical Specifications, Engine: \"Spark plug gap 0.8 ~ 0.9 mm\"; vela na prancha 24, item 1 do catálogo de peças"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Vela, torque",
+   "valor": 13.7,
+   "faixa": [
+    12.7,
+    14.7
+   ],
+   "unidade": "N·m",
+   "texto": "1,3–1,5 kgf·m (13–15 N·m); rosquear à mão antes de usar a chave",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Spark Plug\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Bobina esquerda (LH), primário",
+   "valor": 0.7,
+   "faixa": [
+    0.63,
+    0.77
+   ],
+   "unidade": "Ω",
+   "texto": "0,7 Ω ± 10 %",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"LH H.T. Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Bobina esquerda (LH), secundário",
+   "valor": 13500,
+   "faixa": [
+    10800,
+    16200
+   ],
+   "unidade": "Ω",
+   "texto": "13,5 kΩ ± 20 %",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"LH H.T. Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Bobina direita (RH), primário",
+   "valor": 2.3,
+   "faixa": [
+    2.07,
+    2.53
+   ],
+   "unidade": "Ω",
+   "texto": "2,3 Ω ± 10 %. O manual de serviço de 2014 divide em bobina central (0,513–0,627 Ω) e dupla (0,63–0,77 Ω): confira qual bobina é a sua pela ligação",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"RH HT. Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Bobina direita (RH), secundário",
+   "valor": 13000,
+   "faixa": [
+    10400,
+    15600
+   ],
+   "unidade": "Ω",
+   "texto": "13 kΩ ± 20 %",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"RH HT. Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Sensor de rotação (pick-up), resistência",
+   "valor": 390,
+   "faixa": [
+    351,
+    429
+   ],
+   "unidade": "Ω",
+   "texto": "390 Ω ± 10 % (o manual de serviço de 2014 imprime 365 ± 20 Ω)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"Pick Up Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Parafusos das bobinas, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"HT Coil bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Velas: limpar e ajustar a folga; trocar",
+   "intervalo": 10000000,
+   "texto": "limpar e ajustar aos 10.000 e 20.000 km; trocar aos 30.000 km",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 5 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Conexões das bobinas de alta tensão: verificar e apertar",
+   "intervalo": 5000000,
+   "texto": "a partir da revisão de 5.000 km, em todas",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 33"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Ler os códigos de falha, apagar o histórico e atualizar o arquivo da ECU",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 36"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Limpar e ajustar as velas",
+   "passos": [
+    "Motor frio. Soltar os capuchões e retirar as velas (a central e as duas laterais).",
+    "Limpar e medir a folga com calibre de arame: 0,8–0,9 mm, ajustada dobrando o eletrodo externo.",
+    "Rosquear à mão até assentar e só então apertar com a chave, com 13–15 N·m."
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo D, Velas (manual de serviço de 2014, p. 41 e 74), e Anexo A, §15 (manual BR, p. 57)"
+   },
+   "variante": "Dominar NS200 BR 2026 (folga); Pulsar 200 NS FI ABS (manual de serviço LatAm 2014) (torque)"
+  },
+  {
+   "titulo": "Medir bobinas e sensor de rotação",
+   "passos": [
+    "Chave desligada e conector solto.",
+    "Medir o primário entre os dois pinos da bobina e o secundário na saída de alta tensão, na escala de quilo-ohms.",
+    "Medir a resistência do sensor de rotação. Fora da faixa ou circuito aberto: trocar a peça."
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure (valores); a sequência de medição foi resumida pelo projeto"
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023) (valores); sequência: projeto"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Moto falha em marcha lenta ou não pega com a bateria boa",
+   "causas": [
+    "vela com folga fora de 0,8–0,9 mm ou gasta",
+    "capa da vela ou bobina de ignição com defeito"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 5 (velas); causas de diagnóstico geral (manuais/manual-dominar-ns200.pdf, p. 66–72)"
+   }
+  },
+  {
+   "sintoma": "Códigos P0351 ou P0352 e motor que não pega",
+   "causas": [
+    "primário da bobina aberto ou em curto à massa (a ECU corta ignição e injeção)",
+    "conector da bobina solto"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0351, P0352"
+   }
+  },
+  {
+   "sintoma": "Códigos P0335, P0336 ou P0339: motor não pega, apaga ou funciona irregular",
+   "causas": [
+    "mau contato ou defeito no sensor de rotação",
+    "dente da roda fônica do rotor danificado",
+    "interferência elétrica"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0335, P0336, P0339"
+   }
+  },
+  {
+   "sintoma": "Códigos P0301 ou P0314: trancos e perda de torque",
+   "causas": [
+    "combustível ruim ou circuito de combustível",
+    "vela ou bobina",
+    "compressão baixa"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0301, P0314"
+   }
+  }
+ ],
+ "fisica": []
+}

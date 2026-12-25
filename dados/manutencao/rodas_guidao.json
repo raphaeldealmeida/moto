@@ -1,6 +1,7 @@
 {
  "sistema": "sis.roda_d",
  "nome": "Rodas, pneus e guidão",
+ "paraQue": "O pneu é o único contato com o chão; pressão, sulco e roda sem empeno decidem a aderência e a estabilidade.",
  "pecas": [
   "roda.d",
   "roda.d.eixo",
@@ -188,11 +189,11 @@
   },
   {
    "operacao": "Folga da direção: verificar",
-   "intervalo": 0,
+   "intervalo": 5000000,
    "texto": "em todas as revisões",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 28"
+    "local": "tabela de manutenção do manual BR, item 20 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -222,7 +223,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 28 e 29; verificações diárias (pneus); causas de diagnóstico geral"
+    "local": "tabela de manutenção do manual BR, itens 20 e 21; verificações diárias (pneus); causas de diagnóstico geral (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    }
   },
   {

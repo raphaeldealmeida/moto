@@ -1,18 +1,14 @@
 {
  "sistema": "sis.eletrica",
- "nome": "Elétrica: bateria, carga, partida e ignição",
+ "nome": "Elétrica: bateria e carga",
+ "paraQue": "A bateria dá a partida e o alternador, pelo regulador, repõe a carga e alimenta a moto em movimento.",
  "pecas": [
   "eletrica.bateria",
   "eletrica.caixa_bateria",
   "eletrica.regulador",
   "eletrica.estator",
   "eletrica.rotor",
-  "eletrica.motor_partida",
-  "eletrica.rele_partida",
-  "eletrica.chicote",
-  "p24.3",
-  "p24.7",
-  "p24.1"
+  "eletrica.chicote"
  ],
  "valores": [
   {
@@ -62,21 +58,6 @@
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
     "local": "Electrical, VRLA Battery Initial Filling, Battery Technical Specification (p. 121 impressa)"
-   },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
-  },
-  {
-   "nome": "Folga da vela",
-   "valor": 0.00085,
-   "faixa": [
-    0.0008,
-    0.0009
-   ],
-   "unidade": "m",
-   "texto": "0,8–0,9 mm; vela RG6HC (3 velas, sistema Triple Spark)",
-   "fonte": {
-    "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Technical Specifications, Engine: \"Spark plug gap 0.8 ~ 0.9 mm\"; vela na prancha 24, item 1 do catálogo de peças"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -133,22 +114,12 @@
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
   {
-   "operacao": "Velas: limpar e ajustar a folga; trocar",
-   "intervalo": 10000000,
-   "texto": "limpar e ajustar aos 10.000 e 20.000 km; trocar aos 30.000 km",
-   "fonte": {
-    "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 8 (velas)"
-   },
-   "variante": "Dominar NS200 BR 2026"
-  },
-  {
    "operacao": "Luz de pressão de óleo e luzes do painel: conferir após a partida",
    "intervalo": 5000000,
    "texto": "em todas as revisões",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 24 (luz de pressão de óleo após a partida)"
+    "local": "tabela de manutenção do manual BR, item 35 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -197,26 +168,14 @@
    }
   },
   {
-   "sintoma": "Motor de partida gira devagar ou só faz clique",
+   "sintoma": "Códigos P0562 ou P0563: tensão do sistema baixa ou alta",
    "causas": [
-    "bateria com pouca carga",
-    "relé de partida com contato queimado",
-    "cabo do relé ao motor ou cabo de terra com mau contato"
+    "bateria muito descarregada",
+    "regulador-retificador ou as conexões dele"
    ],
    "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 56/56A: relé de partida (item 16), cabo do relé ao motor (item 5) e cabo de terra (item 6); causas de diagnóstico geral, não citadas no catálogo"
-   }
-  },
-  {
-   "sintoma": "Moto falha em marcha lenta ou não pega com a bateria boa",
-   "causas": [
-    "vela com folga fora de 0,8–0,9 mm ou gasta",
-    "capa da vela ou bobina de ignição com defeito"
-   ],
-   "fonte": {
-    "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 8 (velas); causas de diagnóstico geral"
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0562, P0563"
    }
   }
  ],

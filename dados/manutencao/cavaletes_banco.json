@@ -1,6 +1,7 @@
 {
  "sistema": "sis.quadro",
  "nome": "Cavaletes, pedaleiras, banco e protetores",
+ "paraQue": "Apoios da moto e do piloto: cavaletes, pedaleiras, banco e as proteções.",
  "pecas": [
   "p31.1",
   "p31.9",
@@ -78,11 +79,11 @@
  "quando": [
   {
    "operacao": "Pinos dos cavaletes central e lateral: limpar e lubrificar (graxa AP)",
-   "intervalo": 20000000,
-   "texto": "na 5ª revisão (20.000 km); no manual da UG2, a cada revisão a partir da 2ª",
+   "intervalo": 10000000,
+   "texto": "na 3ª, 5ª e 7ª revisões (10.000, 20.000 e 30.000 km); a UG2 marca só a 5ª",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 27"
+    "local": "tabela de manutenção do manual BR, item 23 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },

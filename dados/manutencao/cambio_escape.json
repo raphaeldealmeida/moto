@@ -1,14 +1,13 @@
 {
  "sistema": "sis.transmissao",
- "nome": "Câmbio, suportes do motor e escapamento",
+ "nome": "Câmbio e suportes do motor",
+ "paraQue": "O câmbio troca força por velocidade em seis marchas; os suportes prendem o motor ao quadro e seguram a vibração.",
  "pecas": [
   "p09.1",
   "p09.7",
   "p09.8",
   "p10.1",
   "p10.10",
-  "p22.1",
-  "p22.2",
   "p26.1",
   "p26.2",
   "p49.1"
@@ -133,43 +132,18 @@
     "local": "Tightening Torque - Engine, linha \"LH/RH Engine Stay Lower Bolts\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
-  },
-  {
-   "nome": "Porca de junção do silencioso, torque",
-   "valor": 10.8,
-   "faixa": [
-    9.8,
-    11.8
-   ],
-   "unidade": "N·m",
-   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
-   "fonte": {
-    "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Tightening Torque - Engine, linha \"Silencer Joining Nut\""
-   },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   }
  ],
  "quando": [
   {
    "operacao": "Coxins (silent blocks) do motor: verificar e trocar",
    "intervalo": 10000000,
-   "texto": "na 3ª, 5ª e 7ª revisões (10.000, 20.000 e 30.000 km)",
+   "texto": "na 3ª, 5ª e 7ª revisões (10.000, 20.000 e 30.000 km), pelo manual da UG2; a tabela brasileira não traz este item para a NS200",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 16"
+    "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), item 16"
    },
-   "variante": "Dominar NS200 BR 2026"
-  },
-  {
-   "operacao": "Furo de dreno do silencioso: limpar",
-   "intervalo": 5000000,
-   "texto": "a partir da 2ª revisão e depois a cada revisão",
-   "fonte": {
-    "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 17"
-   },
-   "variante": "Dominar NS200 BR 2026"
+   "variante": "Pulsar NS200 FI ABS UG2 (Colômbia 2025)"
   },
   {
    "operacao": "Troca de marchas: conferir se é suave",
@@ -220,18 +194,6 @@
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
     "local": "Tightening Torque - Frame (fixação do motor); causas de diagnóstico geral"
-   }
-  },
-  {
-   "sintoma": "Barulho de escapamento batendo ou escape solto",
-   "causas": [
-    "buchas e coxins do silencioso gastos",
-    "porca de junção ou braçadeira frouxa",
-    "junta do tubo de escape vazando"
-   ],
-   "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 22, itens 3, 6, 7, 8 e 10; causas de diagnóstico geral"
    }
   }
  ],

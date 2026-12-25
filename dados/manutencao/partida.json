@@ -1,0 +1,107 @@
+{
+ "sistema": "sis.eletrica",
+ "nome": "Partida: motor, relé, engrenagens e travas",
+ "paraQue": "O motor elétrico gira o virabrequim por engrenagens até o motor pegar; os interruptores impedem a partida em situação insegura.",
+ "pecas": [
+  "eletrica.motor_partida",
+  "eletrica.rele_partida",
+  "eletrica.cabo_partida",
+  "p23.5",
+  "p23.4",
+  "p56.2",
+  "p39.13",
+  "p31.10",
+  "eletrica.bateria"
+ ],
+ "valores": [
+  {
+   "nome": "Bobina do relé de partida, resistência",
+   "valor": 3.9,
+   "faixa": [
+    3.51,
+    4.29
+   ],
+   "unidade": "Ω",
+   "texto": "3,9 Ω ± 10 %",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"Starter Relay Coil\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Corrente do motor de partida",
+   "valor": 42.5,
+   "faixa": [
+    40,
+    45
+   ],
+   "unidade": "A",
+   "texto": "40–45 A, com alicate amperímetro no cabo, as 3 velas desconectadas e 3 s de partida",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo D, §12.2 Carga, partida e relés (manual de serviço, p. 132–146)"
+   },
+   "variante": "Pulsar 200 NS FI ABS (manual de serviço LatAm 2014)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Conexões do motor de partida e do relé: verificar e apertar",
+   "intervalo": 5000000,
+   "texto": "a partir da revisão de 5.000 km, em todas",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 34"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Dar a partida do jeito que as travas permitem",
+   "passos": [
+    "Chave e corta-corrente ligados, acelerador fechado.",
+    "Câmbio em ponto morto ou embreagem puxada; com o cavalete lateral abaixado e marcha engatada, o motor não parte.",
+    "Acionar por até 5 s; esperar antes de tentar de novo (2 s entre as duas primeiras tentativas, 10 s depois da terceira)."
+   ],
+   "fonte": {
+    "documento": "manuais/manual-dominar-ns200.pdf",
+    "local": "Controle da duração da partida e partida desativada com o cavalete lateral; resumo no consolidado, §5.5"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Motor de partida gira devagar ou só faz clique",
+   "causas": [
+    "bateria com pouca carga",
+    "relé de partida com contato queimado",
+    "cabo do relé ao motor ou cabo de terra com mau contato"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 56/56A: relé de partida (item 16), cabo do relé ao motor (item 5) e cabo de terra (item 6); causas de diagnóstico geral, não citadas no catálogo"
+   }
+  },
+  {
+   "sintoma": "Nada acontece ao apertar o botão, com a bateria boa",
+   "causas": [
+    "marcha engatada com o cavalete lateral abaixado, ou embreagem solta com marcha engatada",
+    "interruptor da embreagem, do cavalete ou de ponto morto com defeito",
+    "relé de partida (medir a bobina)"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Instruments & controls: botão de partida e lógica do cavalete lateral (p. 16); causas de diagnóstico geral para os interruptores"
+   }
+  }
+ ],
+ "fisica": [
+  {
+   "experimento": "E012",
+   "texto": "A partida tira carga da bateria; a E012 estuda se o alternador repõe com o motor em marcha lenta (só verificação)."
+  }
+ ]
+}

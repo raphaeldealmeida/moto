@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 241 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 242 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -379,7 +379,7 @@ flowchart TD
   F4["F4 · Lateral linear (D2)<br/>E008 Whipple, E009 geometria de direção"]
   F5["F5 · Peças no lugar, em 3D<br/>freio, trem de força, direção; reprojeção na foto BR"]
   F6["F6 · Incerteza e multicorpos<br/>sensibilidade, Monte Carlo, D3 (E010, E011)"]
-  F7["F7 · Cobertura de sistemas<br/>levas 1 a 3 (E012 a E019); manutenção N1"]
+  F7["F7 · Cobertura de sistemas<br/>levas 1 a 3 (E012 a E019); manutenção N1 feita"]
   F8["F8 · Catálogo e moto inteira em 3D<br/>F8.0 base; lotes por sistema"]
   F0 --> F1 --> F2 --> F3 --> F4 --> F5 --> F6 --> F7 --> F8
   classDef feita fill:#d9f2e3,stroke:#2f8f5b,color:#123;
@@ -388,7 +388,7 @@ flowchart TD
   class F8 andamento;
 ```
 
-Critério de pronto de cada fase: deixar algo funcionando para usar e experimentar, com o caderno preenchido e a validação feita ou rotulada "só verificação". Verde: fechada pelo critério (Andamento); amarelo: em andamento. O que entra em F1 a F4 foi reconstruído a partir dos experimentos e do Andamento (o texto original da figura se perdeu); F7 está fechada nas levas de física, e a manutenção N1 (P09) está aberta; as peças 3D dos sistemas (P10) foram feitas em 20/12/2026.
+Critério de pronto de cada fase: deixar algo funcionando para usar e experimentar, com o caderno preenchido e a validação feita ou rotulada "só verificação". Verde: fechada pelo critério (Andamento); amarelo: em andamento. O que entra em F1 a F4 foi reconstruído a partir dos experimentos e do Andamento (o texto original da figura se perdeu); F7 está fechada nas levas de física e na manutenção N1 (P09, 25/12/2026); as peças 3D dos sistemas (P10) foram feitas em 20/12/2026.
 
 Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atual deixou algo funcionando para usar e experimentar.
 
@@ -407,7 +407,7 @@ Não há prazo. A regra é outra: só se passa para a fase seguinte quando a atu
 
 Pronto quando cada modelo N2 estiver validado por dado publicado ou marcado como só verificação, sem lacuna escondida na tabela de cobertura (em Andamento).
 
-**F7 · Páginas de manutenção (N1): aprovado em 20/12/2026, a fazer depois.** Todo sistema da moto ganha uma página de estudo de manutenção, ligada à física quando houver.
+**F7 · Páginas de manutenção (N1): aprovado em 20/12/2026, feito em 25/12/2026** (17 guias, um arquivo por guia em `dados/manutencao/`). Todo sistema da moto ganha uma página de estudo de manutenção, ligada à física quando houver.
 
 - **Uma página só, alimentada por dados.** Um arquivo novo, `dados/manutencao.json`, com o mesmo contrato dos fatos: cada valor com unidade SI (e o texto do manual, como “1,0 kgf·m”), fonte (documento e página) e variante. Um teste barra número sem fonte. O grafo ganha os sistemas novos.
 - **Blocos de cada página:**
@@ -547,20 +547,22 @@ Os testes de 0 a 100 e de velocidade máxima são da Pulsar 200NS carburada indi
 
 **Cobertura de sistemas.** Cada sistema da moto, o nível em que está e se algum modelo dele foi validado por dado publicado.
 
-| Sistema | Nível | Experimentos | Estado |
-| --- | --- | --- | --- |
-| Carga e CG | N2 | E001 | só verificação (conta à mão) |
-| Freio dianteiro e ABS | N2 + peças 3D | E002, E003, E006, E007 | validado: frenagem de 80 a 0 (E003) |
-| Motor e trem de força | N2 + peças 3D | E004, E005, E014 | validado: 0 a 100 e 0 a 60 (E005); o ciclo da E014 passa pela regra, mas fraco |
-| Direção e estabilidade | N2 + peças 3D | E008, E009, E011 | só verificação (Whipple; sem medida da NS200) |
-| Suspensão | N2 | E010, E011 | só verificação |
-| Elétrica | N2 | E012 | validação inconclusiva: a faixa cruza 1500 rpm por 23 rpm; a base concorda |
-| Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço |
-| Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô |
-| Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~178 N no pé (era 147 N com o mestre suposto de 12,7 mm; o catálogo UG2 dá Ø14 mm); ainda plausível, mas já no alto; a razão do pedal e o Ø do pistão da pinça seguem supostos |
-| Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 28 % dos cenários) e ela dá conta |
-| Lubrificação | N2 | E018 | validação fraca (P07): 11 kPa com o óleo a 110 °C, fora da janela do painel (alerta apagado); 131 kPa a 60 °C e 3500 rpm, acima dos 0,9 bar do ícone por pouco |
-| Alimentação | N2 | E019 | validação fraca: 31,7 km/l a 80 km/h; os 41,1 km/l da Autocar ficam na ponta da faixa |
+| Sistema | Nível | Experimentos | Estado | Manutenção (N1) |
+| --- | --- | --- | --- | --- |
+| Carga e CG | N2 | E001 | só verificação (conta à mão) | — |
+| Freio dianteiro e ABS | N2 + peças 3D | E002, E003, E006, E007 | validado: frenagem de 80 a 0 (E003) | freio dianteiro |
+| Motor e trem de força | N2 + peças 3D | E004, E005, E014 | validado: 0 a 100 e 0 a 60 (E005); o ciclo da E014 passa pela regra, mas fraco | motor, câmbio, ignição, partida, escapamento |
+| Direção e estabilidade | N2 + peças 3D | E008, E009, E011 | só verificação (Whipple; sem medida da NS200) | suspensão e direção, rodas |
+| Suspensão | N2 | E010, E011 | só verificação | suspensão |
+| Elétrica | N2 | E012 | validação inconclusiva: a faixa cruza 1500 rpm por 23 rpm; a base concorda | bateria e carga, luzes e painel |
+| Embreagem | N2 + peças 3D | E013 | só verificação: com as suposições, patinaria no limite de serviço | embreagem e corrente |
+| Corrente | N2 + peças 3D | E015 | só verificação: a geometria da E010 estica a corrente; a folga pede o pinhão na linha eixo–pivô | embreagem e corrente |
+| Freio traseiro | N2 | E016 | só verificação: trava a 0,35 g com \~178 N no pé (era 147 N com o mestre suposto de 12,7 mm; o catálogo UG2 dá Ø14 mm); ainda plausível, mas já no alto; a razão do pedal e o Ø do pistão da pinça seguem supostos | freio traseiro |
+| Arrefecimento | N2 | E017 | só verificação: parado em marcha lenta, fica no limite de ligar a ventoinha (liga em 28 % dos cenários) e ela dá conta | arrefecimento |
+| Lubrificação | N2 | E018 | validação fraca (P07): 11 kPa com o óleo a 110 °C, fora da janela do painel (alerta apagado); 131 kPa a 60 °C e 3500 rpm, acima dos 0,9 bar do ícone por pouco | lubrificação |
+| Alimentação | N2 | E019 | validação fraca: 31,7 km/l a 80 km/h; os 41,1 km/l da Autocar ficam na ponta da faixa | alimentação |
+
+Fora da tabela por não terem experimento, só manutenção: quadro e carenagem (tanque e carenagem; cavaletes e pedaleiras).
 
 **Achados na construção:**
 
@@ -585,14 +587,13 @@ Ordem de execução, que não é a mesma da lista abaixo (essa está por efeito)
 
 **Decidido em 24/12/2026: P05, cenário C.** Os cenários do monoshock estão prontos em `docs/lotes/p05-cenarios-monoshock.md` (A: olhal a 12 cm, como hoje; B: ~19 cm e 9 cm acima da linha, pela casca da P13). Dono decidiu em 21/12/2026 deixar como está (A) e escolher depois, de preferência com o que a P15 achar. E010 e E011 quase não mudam com a escolha; só a ficha do monoshock (mola ~457 N/mm contra ~154 N/mm). Nenhum fato foi alterado. **24/12/2026:** o desenho da balança, inclusive o da UG2, dá um cenário C (22 cm e 8 cm acima da linha: mola de 139 N/mm e 48 mm de curso). A mola estimada pelas fotos (105 N/mm, 65 a 155) e a inclinação do amortecedor contrariam o A. O dono escolheu o C, e os fatos mudaram.
 
-1. **P18** rigidez e curso do garfo invertido de 33 mm (E009): manuais da FI USD e da UG2 e fichas publicadas. Esforço baixo. Pode correr em paralelo com a 7.
+1. **P18** rigidez e curso do garfo invertido de 33 mm (E009): manuais da FI USD e da UG2 e fichas publicadas. Esforço baixo. Pode correr em paralelo com as outras.
 2. **P15** rodada de anúncios, com uma lista única: pinhão e tampa (P04), cilindros mestres e pinças (P02, P08), mesas do garfo com o offset (P19), radiador ou ventoinha com medidas (P27), pistão e biela com peso (P28), injetor e corpo de borboleta (P26), balança ou amortecedor com os olhais (P05). O Mercado Livre bloqueia navegador automático: essa rodada pede você com um navegador de verdade.
 3. **P04, depois a P06 · decisão sua.** A altura do pinhão sai da P15; o agente monta os dois cenários da E010 × E015 e você decide.
 4. **P08 e P02**: diâmetros dos cilindros e pinças e alavancas, com o que a P15 achar; refazer a E016 e a E002.
 6. **P28**: diagrama p × V no modelo do ciclo da E014 (tira a pressão de pico das suposições) e as massas do pistão e da biela, se a P15 achar. Pode correr em paralelo com a 2.
-7. **P09**: página única de manutenção (levas M1 e M2). Trabalho grande, de maior uso prático; vai depois porque as anteriores melhoram os valores dela.
-8. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 7).
-9. **P19 de novo**: o service manual em inglês da FI USD, da UG2 ou da Kawasaki Rouser NS200 FI, que costuma trazer cáster e trail.
+7. **P16, depois a P11.3**: um teste de consumo com velocidade declarada, e a velocidade mais econômica por marcha (usa o p × V da 6).
+8. **P19 de novo**: o service manual em inglês da FI USD, da UG2 ou da Kawasaki Rouser NS200 FI, que costuma trazer cáster e trail.
 
 Fora desta lista por ora: P01, P03 e P17 (dado raro), P14 (refinamento artístico), P12 (lotes do catálogo, longa; boa para subagentes em paralelo), P20 a P26 (vão sendo resolvidas pela P15 e pela 10). A P29 foi feita em 21/12/2026 (`www.reddit.com` e `amazon.com.mx` consultados; `amazon.in` e `/dp/` de `amazon.com` com anti-bot, achados só em `docs/fontes-sites.md` sem fato novo).
 
@@ -610,7 +611,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P06 · E010 × E015: decidir a altura do pinhão. A folga da corrente do manual só fecha com o pinhão na linha eixo–pivô (\~7,8°), não nos 3,4° estimados. Nessa altura, a traseira abaixa na largada em vez de subir. O achado depende do modelo de fio da folga e do pivô medido na foto.
 - [x] P07 · E018: achar a pressão em que o interruptor de óleo fecha. Feito em 20/12/2026: o interruptor fica em ~0,9 a 1,1 bar e o painel só pisca acima de 3500 rpm com o líquido entre 50 e 60 °C (manual da FI, PDF p. 140; Service Station Manual, p. 215); a E018 segue essa janela, e o alerta no quente deixou de acender. Validação fraca: 131 kPa a 60 °C e 3500 rpm contra 0,9 bar, faixa RSS de 90,6 a 163,8 kPa (passa por 0,6 kPa). Texto original: Com o limite suposto (30 kPa), o modelo acende o alerta no quente, o que não acontece numa moto saudável. Pista achada na P10.3: o Service Station Manual (Anexo F do manual consolidado, diagnóstico) diz que a luz pisca com pressão abaixo de 1 bar só com o líquido a 55–65 °C e o motor acima de 3500 rpm, ou seja, a luz não é um limite fixo de pressão em marcha lenta.
 - [ ] P08 · E016: achar os diâmetros do cilindro mestre e da pinça traseira e a alavanca do pedal (anúncio de peça ou catálogo).
-- [ ] P09 · F7, manutenção (N1, aprovado, a fazer): construir a página única de manutenção com `dados/manutencao.json` e as levas M1 (7 sistemas com física) e M2 (6 sistemas só de manutenção). P32 parcial (21/12/2026): 17 códigos da UG2 com loja na Rota Peças (`lote15_rota.py`); o resto é a P34 (parcial: Mercado Livre BR rodado, 3 fichas a mais em `lote16_ml.py`; faltam ML CO/MX, Crosland, 99rpm, BikeAparts, MySpareMarket). Detalhes na seção Fases e ordem.
+- [ ] P32 e P34 · códigos e lojas: P32 parcial (21/12/2026): 17 códigos da UG2 com loja na Rota Peças (`lote15_rota.py`); o resto é a P34 (parcial: Mercado Livre BR rodado, 3 fichas a mais em `lote16_ml.py`; faltam ML CO/MX, Crosland, 99rpm, BikeAparts, MySpareMarket).
+- [ ] P51 · conferir as fontes das páginas de manutenção contra os PDFs, por juiz sem contexto (a P09 achou numeração da UG2 citada como do manual BR).
 - [x] P10 · 3D explodido nos sistemas que ainda não tinham peças em 3D, em L1, com explosão: freio traseiro (P10.1), arrefecimento (P10.2), lubrificação (P10.3), elétrica (P10.4) e injeção (P10.5), feitos em 20/12/2026. O que ficou sem fonte em cada um está na P22 a P26.
 - [ ] P11 · F7, outras perguntas das levas (escolhidas para depois em 20/12/2026), cada uma como seção “Outras perguntas” dentro do experimento existente:
   - [x] P11.1 · E004/E014, motor: feito em 20/12/2026 (só verificação), seção nova da E004: no corte, velocidade média do pistão de 17,2 m/s (acima dos 8 a 15 m/s de série, Heywood) e força de inércia de 10,2 kN (8,0 a 12,7), ~42 % da dos gases; massas e pressão de pico supostas (P28). Pergunta original: no corte de 10.500 rpm, a velocidade média do pistão e as forças de inércia na biela ficam no típico de motores de rua? (esforço médio, só verificação)

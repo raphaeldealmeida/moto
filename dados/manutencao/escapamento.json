@@ -1,0 +1,92 @@
+{
+ "sistema": "sis.motor",
+ "nome": "Escapamento e sonda lambda",
+ "paraQue": "Conduz os gases, reduz o ruído e deixa a sonda lambda medir o oxigênio para a ECU corrigir a mistura.",
+ "pecas": [
+  "p22.1",
+  "p22.2",
+  "p22.6",
+  "u20.14"
+ ],
+ "valores": [
+  {
+   "nome": "Porca de junção do silencioso, torque",
+   "valor": 10.8,
+   "faixa": [
+    9.8,
+    11.8
+   ],
+   "unidade": "N·m",
+   "texto": "1,0–1,2 kgf·m (10–12 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Engine, linha \"Silencer Joining Nut\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Furo de dreno do silencioso: limpar",
+   "intervalo": 5000000,
+   "texto": "a partir da 2ª revisão e depois a cada revisão",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 12 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Limpar o furo de dreno do silencioso",
+   "passos": [
+    "Motor e silencioso frios.",
+    "Achar o furo de dreno na parte de baixo do silencioso e desobstruí-lo.",
+    "Ao lavar a moto, não deixar entrar água no silencioso."
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, itens 1 e 12; o modo de achar o furo foi resumido pelo projeto"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Barulho de escapamento batendo ou escape solto",
+   "causas": [
+    "buchas e coxins do silencioso gastos",
+    "porca de junção ou braçadeira frouxa",
+    "junta do tubo de escape vazando"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "prancha 22, itens 3, 6, 7, 8 e 10; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Códigos P0130 a P0134: controle pela sonda desligado, consumo e emissões piores",
+   "causas": [
+    "conexões da sonda lambda",
+    "sonda em curto, aberta ou sem atividade: trocar"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0130 a P0134"
+   }
+  },
+  {
+   "sintoma": "Códigos P0030 a P0032: a correção da mistura demora a começar",
+   "causas": [
+    "aquecedor da sonda lambda em curto ou aberto",
+    "conector da sonda"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0030 a P0032"
+   }
+  }
+ ],
+ "fisica": []
+}

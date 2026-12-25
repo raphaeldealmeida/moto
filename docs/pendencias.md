@@ -18,7 +18,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P06 | Decidir a altura do pinhão (E010 × E015) | decisão | bloqueada por P04 |
 | P07 | Pressão do interruptor de óleo (E018) | dado | feito (2026-12-20) |
 | P08 | Freio traseiro: cilindro mestre, pinça, pedal (E016) | dado | aberta (mestre Ø14 mm achado em 21/12/2026; faltam pistão da pinça e pedal) |
-| P09 | Página N1 de manutenção (levas M1 e M2) | página | aberta |
+| P09 | Página N1 de manutenção (levas M1 e M2) | página | feito (25/12/2026) |
 | P10.1 | 3D explodido: freio traseiro | 3D | feito (2026-12-20) |
 | P10.2 | 3D explodido: arrefecimento | 3D | feito (2026-12-20) |
 | P10.3 | 3D explodido: lubrificação | 3D | feito (2026-12-20) |
@@ -69,6 +69,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P48 | Câmbio como mecanismo vivo: engrenagens, garras, garfos e tambor, em paralelo com a P49 | 3D | feito (24/12/2026) |
 | P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
+| P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | aberta |
 
 ---
 
@@ -193,6 +194,8 @@ Regra comum: procure primeiro nos PDFs de `manuais/` (`pdftotext`), depois em te
 **Fazer:** construir a página única de manutenção a partir de `dados/manutencao.json` (já há a primeira N1, do trem de força). Leva M1: 7 sistemas com física. Leva M2: 6 sistemas só de manutenção. Cada item de manutenção cita a fonte (manual de serviço).
 **Pronto quando:** a página lista os sistemas das duas levas, o teste de contrato passa e cada intervalo ou torque tem fonte.
 **Não fazer:** inventar intervalo ou torque.
+
+**Feito (25/12/2026).** 17 guias em `dados/manutencao/`, com ignição, partida, escapamento e luzes e painel agora em páginas próprias, “para que serve” e códigos de falha. Corrigidas as citações que davam a numeração do manual da UG2 como do manual BR (folga de válvulas passa a 20.000 km). O teste `lab/test/manutencao.test.ts` cobre os sistemas das duas levas. Conferência das fontes por juiz sem contexto: P51.
 
 ## P11 Outras perguntas das levas (seção "Outras perguntas" dentro do experimento)
 
@@ -505,3 +508,7 @@ Feito (24/12/2026): no ar nas duas rotas. Forma em 3,78 (terceira rodada) e 3,69
 Ler: "Divergências encontradas" em `docs/lotes/conferencia-p48-p49.md`. Fazer: conferir cada uma nos manuais e pranchas; corrigir o fato ou a página antiga (`trem-forca.ts`, `lote18.ts`, `inj-viva.ts`) onde a fonte decidir, e rotular como suposto onde não decidir. Pronto: cada divergência resolvida ou anotada no fato, testes passando. Não fazer: inventar cota; mudar `trans.distancia_eixos_cambio` sem registrar o que muda nos modelos de conta.
 
 **Feito (2026-12-25).** A fonte decidiu três: a ordem das marchas no eixo (1ª, 6ª, 4ª, 3ª, 5ª, 2ª; manual da carburada, p. 9-28) em `trem-forca.ts` e nos garfos de `lote21.ts`; a corrente do comando (34 e 17 dentes; lado direito, p. 5-17) em `lote18.ts`; a injeção passou a usar 6,5 mm de abertura e a biela do fato. Ficaram supostos e anotados: a distância entre os eixos (62 mm, faixa agora 44 a 75; não entra em conta) e os parafusos da placa dos balancins (a foto mostra um, a prancha da UG2 lista dois).
+
+## P51: conferir as fontes da manutenção
+
+Ler: `dados/manutencao/`, `manuais/`. Fazer: um juiz sem o contexto da sessão abre, para cada intervalo, valor e torque, o documento e o local citados e diz se o número está lá e é da variante dita. Pronto: cada divergência corrigida ou escrita no texto da página. Não fazer: inventar intervalo ou torque.

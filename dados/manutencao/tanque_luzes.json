@@ -1,6 +1,7 @@
 {
  "sistema": "sis.quadro",
- "nome": "Tanque, tampas, banco e luzes",
+ "nome": "Quadro e carenagem: tanque, tampas e banco",
+ "paraQue": "O quadro segura tudo; o tanque e as tampas cobrem bateria, filtro de ar e bomba e são o primeiro passo de muitos serviços.",
  "pecas": [
   "quadro.tanque",
   "p42.2",
@@ -9,8 +10,7 @@
   "p44.10",
   "p53.1",
   "p53.3",
-  "p54.1",
-  "eletrica.farol"
+  "p54.1"
  ],
  "valores": [
   {
@@ -49,36 +49,6 @@
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
   {
-   "nome": "Porcas e parafusos do farol, torque",
-   "valor": 3.9,
-   "faixa": [
-    2.9,
-    4.9
-   ],
-   "unidade": "N·m",
-   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
-   "fonte": {
-    "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Tightening Torque - Frame, linha \"Headlight mounting nuts/bolts\""
-   },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
-  },
-  {
-   "nome": "Porcas do painel, torque",
-   "valor": 3.9,
-   "faixa": [
-    2.9,
-    4.9
-   ],
-   "unidade": "N·m",
-   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
-   "fonte": {
-    "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Tightening Torque - Frame, linha \"Speedometer mounting nuts\""
-   },
-   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
-  },
-  {
    "nome": "Parafuso do protetor da corrente, torque",
    "valor": 8.8,
    "faixa": [
@@ -92,11 +62,6 @@
     "local": "Tightening Torque - Frame, linha \"Chain cover bolt\""
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
-  },
-  {
-   "nome": "Lâmpada do farol",
-   "fato": "eletrica.farol",
-   "texto": "H4 12 V 60/55 W (as lâmpadas de posição são de 5 W)"
   }
  ],
  "quando": [
@@ -111,22 +76,12 @@
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Luzes (farol, lanterna, freio, setas) e buzina: verificar",
-   "intervalo": 0,
-   "texto": "verificação diária",
+   "operacao": "Mangueiras do EVAP e tubos de combustível: verificar trincas e trocar se preciso",
+   "intervalo": 5000000,
+   "texto": "EVAP em todas as revisões, com dreno do conector \"Y\"; tubos de combustível aos 20.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "verificações diárias do manual BR (luzes e buzina)"
-   },
-   "variante": "Dominar NS200 BR 2026"
-  },
-  {
-   "operacao": "Mangueiras do EVAP e de combustível (engate rápido): verificar trincas e trocar se preciso",
-   "intervalo": 10000000,
-   "texto": "mangueiras do EVAP a partir da 3ª revisão (10.000 km); mangueiras de náilon do filtro de combustível na 5ª (20.000 km)",
-   "fonte": {
-    "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 7 e 12"
+    "local": "tabela de manutenção do manual BR, itens 9 e 26 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -178,18 +133,6 @@
    "fonte": {
     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
     "local": "prancha 43, itens 3 a 6; causas de diagnóstico geral"
-   }
-  },
-  {
-   "sintoma": "Setas ou luz de freio não acendem",
-   "causas": [
-    "lâmpada ou conector",
-    "relé pisca (flasher) com defeito",
-    "fusível (20, 15 ou 10 A)"
-   ],
-   "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "pranchas 53 e 54 e prancha 56A, itens 17 a 19; causas de diagnóstico geral"
    }
   }
  ],

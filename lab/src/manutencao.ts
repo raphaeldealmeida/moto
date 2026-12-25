@@ -10,7 +10,7 @@ export interface ValorM {
   valor?: number; faixa?: [number, number]; unidade?: string; fonte?: FonteM; variante?: string;
 }
 export interface Manutencao {
-  sistema: string; nome: string; pecas: string[]; valores: ValorM[];
+  sistema: string; nome: string; paraQue: string; pecas: string[]; valores: ValorM[];
   quando: { operacao: string; intervalo: number; texto: string; fonte: FonteM; variante: string }[];
   como: { titulo: string; passos: string[]; fonte: FonteM; variante: string }[];
   sintomas: { sintoma: string; causas: string[]; fonte: FonteM }[];
@@ -29,6 +29,7 @@ export function problemasDaManutencao(lista: Record<string, Manutencao> = manute
   const sistemas = new Set(grafo.sistemas.map((s) => s.id));
   for (const [arq, m] of Object.entries(lista)) {
     if (!sistemas.has(m.sistema)) e.push(`${arq}: sistema desconhecido ${m.sistema}`);
+    if (!m.paraQue) e.push(`${arq}: sem "para que serve"`);
     for (const p of m.pecas) if (!ficha(p)) e.push(`${arq}: peça ${p} sem ficha no catálogo`);
     for (const v of m.valores) {
       if (v.fato || v.limiteFato) {

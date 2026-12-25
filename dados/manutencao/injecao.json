@@ -1,6 +1,7 @@
 {
  "sistema": "sis.injecao",
  "nome": "Alimentação: filtro de ar, borboleta, bomba e injetor",
+ "paraQue": "Junta ar e gasolina na proporção que a ECU pede, a partir dos sensores, do filtro de ar ao injetor.",
  "pecas": [
   "injecao.caixa_filtro_ar",
   "p20.8",
@@ -50,7 +51,7 @@
    "texto": "a cada 20.000 km (a linha específica da NS200 do manual BR; a linha genérica da Dominar diz 15.000 km)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "Parte I, tabela de intervalos comparados, filtro de ar, e nota da tabela de manutenção do manual BR (item 5)"
+    "local": "tabela de manutenção do manual BR, item 6a (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
@@ -70,19 +71,19 @@
    "texto": "a partir da 4ª revisão (15.000 km)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, item 10"
+    "local": "tabela de manutenção do manual BR, item 30 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
   {
    "operacao": "Filtro de gasolina em linha: trocar",
    "intervalo": 15000000,
-   "texto": "a cada 15.000 km (4ª revisão); mangueiras de náilon de engate rápido: verificar e trocar se preciso na 5ª",
+   "texto": "a cada 15.000 km (4ª revisão), pelo manual da UG2; mangueiras de náilon de engate rápido: verificar aos 20.000 km. A tabela brasileira não traz filtro em linha para a NS200",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 6 e 7"
+    "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), itens 6 e 7"
    },
-   "variante": "Dominar NS200 BR 2026"
+   "variante": "Pulsar NS200 FI ABS UG2 (Colômbia 2025)"
   },
   {
    "operacao": "Cabo do acelerador: verificar a folga e o retorno",
@@ -147,7 +148,39 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 10 e verificações diárias do acelerador; causas de diagnóstico geral"
+    "local": "tabela de manutenção do manual BR, item 30, e verificações diárias do acelerador; causas de diagnóstico geral (manuais/manual-dominar-ns200.pdf, p. 66–72)"
+   }
+  },
+  {
+   "sintoma": "Códigos P0201, P0261 ou P0262: motor não pega, apaga ou falha",
+   "causas": [
+    "injetor ou o conector dele"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0201, P0261, P0262"
+   }
+  },
+  {
+   "sintoma": "Códigos P0627 a P0629: a bomba de combustível não funciona",
+   "causas": [
+    "conexões ou chicote da bomba",
+    "bomba"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0627 a P0629"
+   }
+  },
+  {
+   "sintoma": "Códigos P0107/P0108 (pressão no coletor) ou P0122/P0123 (posição do acelerador): dirigibilidade ruim",
+   "causas": [
+    "conector ou chicote do sensor TMAP ou TPS",
+    "sensor ou corpo de borboleta"
+   ],
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0107, P0108, P0122, P0123"
    }
   }
  ],

@@ -1,0 +1,164 @@
+{
+ "sistema": "sis.eletrica",
+ "nome": "Iluminação e painel",
+ "paraQue": "Ver, ser visto e saber o estado da moto: farol, lanterna, setas, buzina e os avisos do painel.",
+ "pecas": [
+  "eletrica.painel",
+  "eletrica.farol",
+  "p54.1",
+  "p56.7",
+  "p56.8",
+  "p39.18"
+ ],
+ "valores": [
+  {
+   "nome": "Porcas e parafusos do farol, torque",
+   "valor": 3.9,
+   "faixa": [
+    2.9,
+    4.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Headlight mounting nuts/bolts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Porcas do painel, torque",
+   "valor": 3.9,
+   "faixa": [
+    2.9,
+    4.9
+   ],
+   "unidade": "N·m",
+   "texto": "0,3–0,5 kgf·m (3–5 N·m)",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Tightening Torque - Frame, linha \"Speedometer mounting nuts\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Lâmpada do farol",
+   "fato": "eletrica.farol",
+   "texto": "H4 12 V 60/55 W (as lâmpadas de posição são de 5 W)"
+  },
+  {
+   "nome": "Buzina, corrente máxima",
+   "valor": 2.5,
+   "faixa": [
+    0,
+    2.5
+   ],
+   "unidade": "A",
+   "texto": "2,5 A no máximo, a 12 V",
+   "fonte": {
+    "documento": "manuais/Training Notes pulsar ns200.pdf",
+    "local": "Electrical Checking Procedure, \"Horn\""
+   },
+   "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
+  },
+  {
+   "nome": "Sensor do nível de combustível, resistência",
+   "valor": 12,
+   "faixa": [
+    12,
+    110
+   ],
+   "unidade": "Ω",
+   "texto": "12 Ω com o marcador cheio (8 barras) até 110 Ω vazio (0 barras), ± 2 Ω",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo D, §12.2, sensor de nível de combustível (manual de serviço, p. 139)"
+   },
+   "variante": "Pulsar 200 NS FI ABS (manual de serviço LatAm 2014)"
+  }
+ ],
+ "quando": [
+  {
+   "operacao": "Luzes (farol, lanterna, freio, setas) e buzina: verificar",
+   "intervalo": 0,
+   "texto": "verificação diária",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "verificações diárias do manual BR (luzes e buzina)"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Cilindro da ignição e contatos dos interruptores: verificar e limpar (spray desengripante)",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 22"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "Facho do farol: verificar e ajustar",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 42"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  },
+  {
+   "operacao": "LEDs e lâmpadas: verificar e trocar",
+   "intervalo": 5000000,
+   "texto": "em todas as revisões",
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "tabela de manutenção do manual BR, item 43"
+   },
+   "variante": "Dominar NS200 BR 2026"
+  }
+ ],
+ "como": [
+  {
+   "titulo": "Trocar a lâmpada do farol",
+   "passos": [
+    "Tirar os parafusos Allen (2 + 2) e o conjunto do farol.",
+    "Tirar a capa de borracha, o suporte da lâmpada e a trava do cabo.",
+    "Trocar a lâmpada H4 sem tocar no vidro (cuidado geral, não é do manual) e montar na ordem inversa."
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo D, §12.3 SOPs elétricos (manual de serviço, p. 147–149)"
+   },
+   "variante": "Pulsar 200 NS FI ABS (manual de serviço LatAm 2014)"
+  }
+ ],
+ "sintomas": [
+  {
+   "sintoma": "Setas ou luz de freio não acendem",
+   "causas": [
+    "lâmpada ou conector",
+    "relé pisca (flasher) com defeito",
+    "fusível (20, 15 ou 10 A)"
+   ],
+   "fonte": {
+    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+    "local": "pranchas 53 e 54 e prancha 56A, itens 17 a 19; causas de diagnóstico geral"
+   }
+  },
+  {
+   "sintoma": "Marcador de combustível errado",
+   "causas": [
+    "tensão de bateria baixa",
+    "conector do painel ou do sensor de nível",
+    "sensor de nível fora da faixa de resistência"
+   ],
+   "fonte": {
+    "documento": "manuais/NS200-manual-consolidado.md",
+    "local": "Anexo D, §12.2 (manual de serviço, p. 140): verificar a bateria e os conectores"
+   }
+  }
+ ],
+ "fisica": []
+}

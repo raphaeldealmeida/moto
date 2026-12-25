@@ -1,6 +1,7 @@
 {
  "sistema": "sis.transmissao",
  "nome": "Trem de força: embreagem, corrente, coroa e pinhão",
+  "paraQue": "Leva o torque do motor à roda: a embreagem liga e desliga, e a corrente fecha a redução final.",
  "pecas": ["embreagem.discos", "p18.7", "p18.10", "p18.5", "trans.corrente", "trans.coroa", "trans.pinhao", "p36.6", "roda.t.eixo"],
  "valores": [
   {"nome": "Folga da alavanca da embreagem", "valor": 0.0025, "faixa": [0.002, 0.003], "unidade": "m", "texto": "2–3 mm",
