@@ -41,7 +41,8 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-ARREF': (el, arg) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el, arg)); },
   'F5-OLEO': (el, arg) => { void import('./ui/f5oleo').then((m) => m.montarF5Oleo(el, arg)); },
   'F5-ELET': (el, arg) => {   // a partida tem cena própria
-    if (arg?.toLowerCase() === 'partida') void import('./ui/f5partida').then((m) => m.montarF5Partida(el));
+    if (arg?.toLowerCase() === 'partida-nova') void import('./ui/f5partida2').then((m) => m.montarF5Partida2(el));
+    else if (arg?.toLowerCase() === 'partida') void import('./ui/f5partida').then((m) => m.montarF5Partida(el));
     else void import('./ui/f5elet').then((m) => m.montarF5Elet(el, arg));
   },
   'F5-INJ': (el, arg) => { void import('./ui/f5inj').then((m) => m.montarF5Inj(el, arg)); },

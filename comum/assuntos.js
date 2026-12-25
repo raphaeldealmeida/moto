@@ -26,7 +26,7 @@ export const AULAS = {
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
   F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-TREM/cambio': 'Câmbio por dentro, em 3D', 'F5-TREM/valvulas': 'Válvulas por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
-  'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-ELET/dentro': 'Alternador por dentro, em 3D', 'F5-ELET/partida': 'Partida por dentro, em 3D', 'F5-INJ': 'Injeção em 3D', 'F5-INJ/dentro': 'Injetor por dentro, em 3D', 'MOTO/p22.1': 'Silencioso na moto',
+  'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-ELET/dentro': 'Alternador por dentro, em 3D', 'F5-ELET/partida': 'Partida por dentro, em 3D', 'F5-ELET/partida-nova': 'Partida por dentro, versão nova', 'F5-INJ': 'Injeção em 3D', 'F5-INJ/dentro': 'Injetor por dentro, em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
   'MAN/lubrificacao': 'Óleo e lubrificação', 'MAN/arrefecimento': 'Arrefecimento', 'MAN/injecao': 'Alimentação', 'MAN/motor': 'Motor por dentro',
@@ -54,7 +54,7 @@ export const ASSUNTOS = [
   { id: 'corrente', aulas: [8], pecas: ['F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E015'], fichas: ['trans.pinhao', 'trans.corrente', 'trans.coroa'] },
   { id: 'potencia', aulas: [10], pecas: [], guias: [], testes: ['E014', 'E005', 'E019'], fichas: [] },
   { id: 'diagnostico', aulas: [12], pecas: [], guias: ['MAN/injecao', 'MAN/eletrica', 'MAN/arrefecimento'], testes: [], fichas: [] },
-  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET/dentro', 'F5-ELET/partida', 'F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
+  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET/dentro', 'F5-ELET/partida', 'F5-ELET/partida-nova', 'F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
   { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/escapamento'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
   { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },

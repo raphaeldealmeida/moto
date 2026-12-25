@@ -18,7 +18,7 @@ type Vista = 'geral' | 'aberta' | 'reducao' | 'corte' | 'limitador';
 export function montarF5Partida(el: HTMLElement) {
   const nav = h('p', { class: 'nota' }); nav.innerHTML = '<a href="#F5-ELET">← Elétrica no lugar</a>'; el.append(nav);
   el.append(h('h2', {}, 'A partida por dentro'));
-  const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 passos'; topo.append(convite); el.append(topo);
+  const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 passos'; topo.append(convite); const outra = document.createElement('a'); outra.href = '#F5-ELET/partida-nova'; outra.textContent = ' Comparar com a versão nova (piloto)'; topo.append(outra); el.append(topo);
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Tente responder antes de mexer</strong>:<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Peças modeladas a partir de fotos e desenhos do manual e do catálogo. <strong>Nada foi medido na moto</strong>: tamanhos, número de dentes e o interior do limitador são <strong>supostos</strong>. O motor de partida aparece só por fora (o manual diz que ele não se desmonta). Arraste para girar, role para aproximar.</p>';

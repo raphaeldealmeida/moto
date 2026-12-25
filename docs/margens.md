@@ -195,7 +195,8 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **Gabarito:** Q1 motor de partida → pinhão → limitador → intermediária → engrenagem da embreagem → travas → corpo e rotor → virabrequim (vale sem o corpo ou sem o anel de atrito). Q2 o giro cai e a força cresce. Q3 o lado do rotor passa a girar mais depressa que a engrenagem, as travas deitam e soltam. Q4 as travas: ficam em pé e apertam as duas pistas; deitam e sobra folga. Q5 o limitador de torque escorrega entre a roda de fora e o centro.
   - **Passa se:** (1) três juízes às cegas, só com as tiras da versão nova, acertam as cinco; (2) em comparação às cegas, com as versões chamadas A e B e a ordem trocada entre juízes, ao menos 5 de 6 dizem que a nova explica melhor; (3) abre em 390 px sem erro no console e, no mesmo renderizador por software, faz ao menos metade dos quadros por segundo da versão anterior; (4) o teste de colisão continua passando.
   - **Linha de base:** três juízes às cegas respondem as mesmas cinco perguntas sobre a versão anterior.
-  - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou e a versão anterior fica no ar.
+  - **Se falhar:** corrige uma vez e julga de novo com juízes novos; se falhar de novo, o laudo diz o que não passou.
+  - **As duas no ar (pedido do dono, antes de construir):** a versão anterior fica em `#F5-ELET/partida`, sem mudança no desenho, e a nova em `#F5-ELET/partida-nova`, para o dono comparar, além das notas.
   - **Custo medido:** tempo de relógio e tokens (entrada, cache gravado, cache lido, saída) da sessão principal e de cada subagente, desde 12:22:44 UTC de 25/12/2026.
 
 ## Histórico
