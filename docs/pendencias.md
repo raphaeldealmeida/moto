@@ -74,7 +74,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
 | P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | feito (25/12/2026) |
-| P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | aberta |
+| P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
 
 ---
 
@@ -555,3 +555,4 @@ Pedido do dono (25/12/2026). Regra escrita antes em `docs/margens.md` (P55). Med
 Pedido do dono (25/12/2026), para fazer em outra sessão. **Comando:** `/mecanismo-vivo refazer F5-ELET/dentro` (ou "faça a P56", que é o mesmo).
 **Fazer e critério de pronto:** a skill `mecanismo-vivo`, seção "Refazer um mecanismo". Laudo em `docs/lotes/conferencia-p56.md`.
 **Não fazer:** chamar de "validado"; inventar número sem fonte; apagar a versão atual antes de o dono escolher.
+**Feito (25/12/2026), só verificação.** Passou nos quatro critérios (5, 5 e 5 acertos contra 4, 4 e 3; 6 de 6 preferem a nova). A nova está em `#F5-ELET/dentro-nova` e a atual em `#F5-ELET/dentro`. **Falta o dono escolher**; a escolhida fica sozinha na rota original. De passagem, corrigido um travamento da página da partida. Laudo em `docs/lotes/conferencia-p56.md`.

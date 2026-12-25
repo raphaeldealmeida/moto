@@ -51,6 +51,9 @@ node ref/navegador/passeio.mjs '<rota>' <pasta> --filme 6 --tamanhos 1280x980 --
 montage -label %t <pasta>/f<N>-?.png -tile 3x -geometry 500x+4+4 <pasta>/t<N>.png      # uma tira por passo, N de 1 a 6
 ```
 
+Se um passo tem ciclo longo (rotação que sobe e desce), filme-o mais espaçado nas duas versões, ou os juízes não veem uma das situações:
+`--intervalo 700,700,700,700,700,2000`. Meça quadros por segundo e rode o vitest sem outro navegador ao mesmo tempo.
+
 **Passa se:** (1) três juízes `Explore` (dois `opus`, um `sonnet`), só com as tiras da nova, acertam as cinco perguntas; (2) às cegas, A e B
 com a ordem trocada (3 + 3 juízes), ao menos 5 de 6 dizem que a nova explica melhor; (3) 390 px sem erro no console e ao menos metade dos
 quadros por segundo da atual; (4) o teste de colisão passa. Antes, três juízes respondem as mesmas cinco perguntas sobre a atual (linha de base).

@@ -360,7 +360,7 @@ type PainelE = 'nao' | 'uma' | 'tres' | 'reg' | 'giro';
 function montarDentro(el: HTMLElement) {
   el.append(h('h2', {}, 'Alternador por dentro'));
   const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 passos';
-  topo.append(convite); const volta0 = h('span', { class: 'nota' }); volta0.innerHTML = ' ou veja <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(volta0); el.append(topo);
+  topo.append(convite); const volta0 = h('span', { class: 'nota' }); volta0.innerHTML = ' ou veja <a href="#F5-ELET">a elétrica na moto inteira</a>, ou <a href="#F5-ELET/dentro-nova">experimente a versão nova desta página</a>.'; topo.append(volta0); el.append(topo);
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Tente responder antes de mexer</strong>:<ol>${PERGUNTAS_DENTRO.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">As peças foram modeladas a partir das fotos dos manuais, do catálogo e de anúncios. <strong>Nada foi medido na moto</strong>. Os 18 dentes das bobinas foram contados numa foto; os 12 ímãs são supostos. As peças foram aproximadas para caberem numa cena, e o farol, a ventoinha e a central têm forma simples. As correntes vêm da conta da <a href="#E012">E012</a>. Arraste para girar, role para aproximar.</p>';

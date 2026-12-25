@@ -31,7 +31,7 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
    - **Passeio em perguntas:** 6 passos; cada um com pergunta, 3 opções, resposta de até 2 linhas, trecho da linha do tempo, caminho da
      câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `f5partida.ts`.
    - **Força visível** ("Animação da força") e **troca de passo contínua** ("Transição entre passos"), abaixo.
-     O `deslizar()` mora em `f5partida.ts`: no primeiro reuso, extraia para um módulo comum e faça as duas páginas usarem.
+     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Página de ciclo com gráficos: `f5alternador.ts` e `elet-viva2.ts`.
    **Quando a página não é uma história como a da partida** (ciclo que se repete, corrente elétrica, fluido):
    - `t` é a fase do ciclo, em volta; os marcos são instantes dele. Controles físicos (rotação, chave, carga) continuam valendo.
    - O que a página já usa para mostrar fluxo e sentido (setas de corrente, cores, diodos acendendo) **fica**, com as mesmas cores; aplique
@@ -100,8 +100,8 @@ metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos po
 ## Transição entre passos (obrigatória)
 
 A pessoa tem de sentir que manipula a mesma peça. **Nunca troque de passo em corte seco**, nem com o zoom só depois do corte.
-O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gosta; a implementação completa
-(com esmaecer e plano de corte) é `deslizar()` em `lab/src/ui/f5partida.ts`, que `/dentro` ainda não tem.
+O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gosta; a implementação é
+`lab/src/ui/deslize.ts` (câmera, peças, cor e esmaecer); o plano de corte que avança está em `f5partida.ts`.
 
 - Tudo sai de onde está (cerca de 1,5 s): câmera em arco em volta do alvo, peças da posição e rotação anteriores até as novas, cor junto.
 - Quem sai ou entra em cena esmaece; o plano de corte avança e recua, não aparece pronto; a explosão abre e fecha.
@@ -109,6 +109,8 @@ O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gost
 - Vale também para "e se?", corte, "tudo separado" e a saída do passeio. Só a primeira abertura e o redimensionar saltam.
 - **Conferir no meio do caminho:** aumente a duração para uns 12 s, fotografe duas ou três vezes durante a troca e volte ao valor.
   Captura em tela parada não mostra o salto.
+- **Palco sem tamanho:** com largura ou altura zero, pule o quadro, ou a câmera vira NaN e a página fica em branco para sempre (P56).
+- Confira também entre 600 e 800 px de largura: o gráfico da P56 cobria a peça só ali.
 
 ## Vários sistemas em paralelo
 

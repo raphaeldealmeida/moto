@@ -81,24 +81,27 @@ export interface Estudio {
   /** Ajusta o tamanho ao do palco; devolve true se mudou. */ medir: () => boolean;
   desenhar: () => void; descartar: () => void;
 }
-/** Monta o renderizador no começo do `palco`. `chao`: altura (m) do plano que recebe a sombra. */
-export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30 } = {}): Estudio {
+/** Monta o renderizador no começo do `palco`. `chao`: altura (m) do plano que recebe a sombra. `perto`: o mais perto (m) que a câmera enxerga.
+ *  `pisoFundo`: false tira do contorno a borda do piso, que riscava o que é transparente.
+ *  `sombraMeia` e `sombraCentro`: metade do lado e meio (m) da região que faz sombra; a cena maior pede mais. */
+export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30, perto = 0.05, pisoFundo = true, sombraMeia = 0.35, sombraCentro = [0, 0, 0] as [number, number, number] } = {}): Estudio {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.localClippingEnabled = true;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   palco.prepend(renderer.domElement);
-  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, 0.05, 6), ctl = new OrbitControls(camera, renderer.domElement);
+  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, perto, 6), ctl = new OrbitControls(camera, renderer.domElement);
   ctl.enableDamping = true;
   const pm = new THREE.PMREMGenerator(renderer), sala = new RoomEnvironment();
   cena.environment = pm.fromScene(sala, 0.04).texture; pm.dispose();
   const sol = new THREE.DirectionalLight(0xfff4e6, 1.9); sol.position.set(0.25, 0.7, 0.45); sol.castShadow = true;
-  Object.assign(sol.shadow.camera, { left: -0.35, right: 0.35, top: 0.35, bottom: -0.35, near: 0.1, far: 1.6 });
+  const [cx, cy, cz] = sombraCentro; sol.position.x += cx; sol.position.y += cy; sol.position.z += cz; sol.target.position.set(cx, cy, cz);
+  Object.assign(sol.shadow.camera, { left: -sombraMeia, right: sombraMeia, top: sombraMeia, bottom: -sombraMeia, near: 0.1, far: 1.6 });
   sol.shadow.mapSize.set(512, 512); sol.shadow.radius = 6; sol.shadow.bias = -0.0006;
   const contra = new THREE.DirectionalLight(0xbcd4ff, 1.1); contra.position.set(-0.8, 0.2, -0.5);
-  cena.add(sol, contra);
-  const sombra = new THREE.ShadowMaterial({ opacity: 0.16, transparent: true });
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), sombra); piso.rotation.x = -Math.PI / 2; piso.position.y = chao; piso.receiveShadow = true; cena.add(piso);
+  cena.add(sol, sol.target, contra);
+  const sombra = new THREE.ShadowMaterial({ opacity: 0.16, transparent: true, depthWrite: pisoFundo });
+  const piso = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 1.2), sombra); piso.rotation.x = -Math.PI / 2; piso.position.set(cx, chao, cz); piso.receiveShadow = true; cena.add(piso);
 
   // No renderizador por software a suavização por amostras custa mais da metade dos quadros: ali o passe só suaviza o contorno.
   const gl = renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');

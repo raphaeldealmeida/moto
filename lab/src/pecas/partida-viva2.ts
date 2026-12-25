@@ -10,16 +10,17 @@ export const EVENTOS = { botao: 0.8, gira: 1.0, prende: 1.45, tranco: 8.0, fimTr
 /** "E se falhar?" (ilustração): a embreagem não solta, ou o limitador não escorrega. */
 export type Falha = 'nenhuma' | 'naoSolta' | 'naoEscorrega';
 
-type Chaves = [number, number][];
+export type Chaves = [number, number][];
 const lim01 = (x: number) => Math.max(0, Math.min(1, x));
 export const suave = (x: number) => { const u = lim01(x); return u * u * (3 - 2 * u); };
-function em(k: Chaves, t: number) {
+/** Valor de uma curva por trechos retos. */
+export function em(k: Chaves, t: number) {
   if (t <= k[0][0]) return k[0][1];
   for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i - 1][1] + ((k[i][1] - k[i - 1][1]) * (t - k[i - 1][0])) / (k[i][0] - k[i - 1][0]);
   return k[k.length - 1][1];
 }
 /** Integral exata de uma curva por trechos retos, de 0 a t. */
-function area(k: Chaves, t: number) {
+export function area(k: Chaves, t: number) {
   const nos = [0, ...k.map((p) => p[0]).filter((x) => x > 0 && x < t), t];
   let s = 0;
   for (let i = 1; i < nos.length; i++) s += ((em(k, nos[i - 1]) + em(k, nos[i])) / 2) * (nos[i] - nos[i - 1]);
