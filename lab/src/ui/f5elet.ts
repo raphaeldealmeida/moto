@@ -30,7 +30,7 @@ const RPM = Math.PI / 30;
 export function montarF5Elet(el: HTMLElement, arg = '') {
   if (arg.toLowerCase() === 'dentro') return montarDentro(el);
   el.append(h('h2', {}, 'Elétrica no lugar, em 3D'));
-  const conv = h('p'); conv.innerHTML = '<a class="convite" style="display:inline-block;text-decoration:none" href="#F5-ELET/dentro">Ver o alternador por dentro, em 6 passos</a>'; el.append(conv);
+  const conv = h('p'); conv.innerHTML = '<a class="convite" style="display:inline-block;text-decoration:none" href="#F5-ELET/dentro">Ver o alternador por dentro, em 6 passos</a> <a class="convite" style="display:inline-block;text-decoration:none" href="#F5-ELET/partida">Ver a partida por dentro, em 6 passos</a>'; el.append(conv);
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E012-carga-eletrica.md</code>, seção do 3D):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1): formas simples, nada medido. '

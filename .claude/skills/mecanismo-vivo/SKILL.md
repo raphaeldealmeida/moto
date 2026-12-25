@@ -55,8 +55,9 @@ Faça **um sozinho primeiro**. Depois, no máximo dois ao mesmo tempo, um agente
 A sessão principal cria o esboço da página e a rota antes, julga e publica; quem modela não julga.
 Os arquivos comuns (`mecanismo.ts`, `solidos.py`, `estilo.css`, `main.ts`, `modulos.ts`, `assuntos.js`, `docs/`) são só da sessão principal.
 
-## Custo e modelo (medido em 24/12/2026)
+## Custo e modelo (medido em 24 e 25/12/2026)
 
 Um sistema sozinho: cerca de 34 minutos, 7 agentes, 450 mil tokens dos agentes. Dois sistemas maiores juntos (câmbio e válvulas): cerca de
 2 h 45 de trabalho (fora 1 h 35 parado no limite de uso) e 2,5 milhões de tokens. Avise o dono do custo antes de abrir vários.
+P54 (partida), a primeira feita pela skill, em Sonnet 5.6 com um agente sem histórico: 2 rodadas (3,43 e 3,73), cerca de 1 h 10 e 1,1 milhão de tokens de agentes.
 A sessão principal desses sistemas rodou em Opus 5.6, e os juízes em dois Opus e um Sonnet. Com outro modelo, o resultado não foi testado.

@@ -330,7 +330,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 23 ressaltos e uma falha (manual de serviço da FI, p. 60); copo aberto para a tampa. Forma L1 (anéis), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): copo com cubo cônico, 6 rebites, 4 furos, 6 janelas, 23 ressaltos e uma falha, pelas fotos dos manuais e pela prancha 22; os 12 ímãs são supostos (nenhuma foto deixa contar)"
+    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 23 ressaltos e uma falha (manual de serviço da FI, p. 60); copo aberto para a tampa. Forma L1 (anéis), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): copo com cubo cônico, 6 rebites, 4 furos, 6 janelas, 23 ressaltos e uma falha, pelas fotos dos manuais e pela prancha 22; os 12 ímãs são supostos (nenhuma foto deixa contar). No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): o mesmo copo, com a embreagem de partida parafusada atrás"
    },
    "fotos": [
     {
@@ -960,7 +960,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro de 50 mm (eletrica.motor_partida_diametro) e comprimento de 100 mm: suposições. Posição (em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim) pela prancha 23, sem escala. Forma L1, nada medido"
+    "nota": "Diâmetro de 50 mm (eletrica.motor_partida_diametro) e comprimento de 100 mm: suposições. Posição (em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim) pela prancha 23, sem escala. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): só por fora (manual de serviço: não se desmonta), pela foto do JL351600; 46 mm de diâmetro e medidas supostas, para caber o engrenamento suposto"
    },
    "fotos": [
     {
@@ -1792,7 +1792,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): engrenagem com limitador de torque, roda de fora e centro com o pinhão separados por um anel de atrito (interior suposto; 45 e 13 dentes, a roda contada por alto na foto da nota de treinamento)"
    },
    "fotos": [
     {
@@ -1852,7 +1852,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): duas engrenagens numa peça, o pinhão pequeno na frente, com cubo em degraus, e a roda atrás (14 e 20 dentes supostos), pela foto da nota de treinamento da FI e pela prancha 23"
    },
    "fotos": [
     {
@@ -1912,7 +1912,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): 60 dentes (supostos: estimados entre 55 e 60 nas imagens), 6 furos, miolo que é a pista de dentro e agulhas, pelas imagens das pranchas e do manual; medidas supostas"
    },
    "fotos": [
     {
@@ -2087,7 +2087,7 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote24.ts (lote 24)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): pista de fora, gaiola e 14 travas inclinadas (número e forma supostos), pela imagem do conjunto e pela foto do manual, p. 9-18"
    },
    "fotos": [
     {
@@ -2213,7 +2213,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): parafuso de cabeça com sextavado interno e arruela dentada, 4 no rotor; comprimento suposto"
    },
    "fotos": [
     {

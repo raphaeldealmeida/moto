@@ -72,7 +72,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | aberta |
 | P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | feito (25/12/2026) |
 | P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
-| P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | aberta |
+| P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
 
 ---
 
@@ -537,3 +537,4 @@ O desenho (`lab/src/pecas/embreagem.ts`, `M`) usa faixa de atrito de 48 a 55 mm 
 Pedido do dono (25/12/2026): provar a skill `mecanismo-vivo` num sistema novo. Regra escrita antes em `docs/margens.md` (P54).
 **Fazer:** motor de partida (só por fora), engrenagens de redução com o limitador de torque, embreagem de partida e rotor, em `#F5-ELET/partida`, seguindo a skill.
 **Pronto:** os cinco critérios da regra, o laudo em `docs/lotes/conferencia-p54.md` com o que faltou na skill, e a skill corrigida.
+**Feito (25/12/2026), só verificação.** No ar em `#F5-ELET/partida`. Passou na segunda rodada (forma 3,73; a primeira deu 3,43). Laudo em `docs/lotes/conferencia-p54.md`; a skill ganhou as armadilhas que o agente achou.
