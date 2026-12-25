@@ -147,7 +147,8 @@ export const enderecoAula = (n, raiz) => `${raiz}aulas/${AULAS[n][0]}`;
 /** Assuntos de uma página: aula (`{ aula: 6 }`) ou rota (`F5-ARREF`, `MAN/motor`, `E017`, `CAT/oleo.filtro`, `MOTO/oleo.filtro`). */
 /** Trechos do guia que um link pode abrir direto: `MAN/arrefecimento/sintomas`. */
 export const TRECHOS = { quando: 'Quando fazer', valores: 'Valores', como: 'Como fazer', sintomas: 'Sintomas e causas' };
-const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1');
+// A página única da elétrica está ao lado das três de hoje (P58): até o dono escolher, vale como a do sistema.
+const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1').replace(/^F5-ELET\/nova.*/, 'F5-ELET');
 
 export function assuntosDe(onde) {
   if (typeof onde === 'object') return ASSUNTOS.filter((a) => a.aulas.includes(onde.aula));

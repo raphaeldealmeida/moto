@@ -13,7 +13,7 @@ import { chamadas, passeio, type Chamada } from './mecanismo';
 const E = EVENTOS;
 
 export function montarF5Partida(el: HTMLElement) {
-  const nav = h('p', { class: 'nota' }); nav.innerHTML = '<a href="#F5-ELET">← Elétrica no lugar</a>';
+  const nav = h('p', { class: 'nota' }); nav.innerHTML = '<a href="#F5-ELET">← Elétrica no lugar</a> · <a href="#F5-ELET/nova/partida">Página nova, com tudo junto</a>';
   el.append(nav, h('h2', {}, 'A partida por dentro'));
   const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 perguntas'; topo.append(convite); el.append(topo);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), giros = h('div', { class: 'giros' }), comando = h('div', { class: 'comando3d' });

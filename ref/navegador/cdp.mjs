@@ -5,8 +5,9 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 export const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
+let abertosAqui = 0;                                                      // cada Chrome aberto pelo mesmo processo tem a sua porta
 export async function abrirChrome(nome = 'conferencia') {
-  const porta = 20000 + process.pid % 12000, perfil = `${homedir()}/tmp/${nome}-${porta}`; mkdirSync(perfil, { recursive: true });
+  const porta = 20000 + (process.pid + 6007 * abertosAqui++) % 40000, perfil = `${homedir()}/tmp/${nome}-${porta}`; mkdirSync(perfil, { recursive: true });
   const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, ...(process.env.GPU ? ['--use-angle=gl', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']), '--hide-scrollbars', `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
   let alvos; for (let i = 0; i < 60; i++) { try { alvos = await (await fetch(`http://127.0.0.1:${porta}/json/list`)).json(); if (alvos.length) break; } catch { /* subindo */ } await dorme(250); }
   const ws = new WebSocket(alvos.find((a) => a.type === 'page').webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r));

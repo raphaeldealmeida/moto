@@ -26,7 +26,7 @@ const G = Math.PI / 180;
 export function montarF5Alternador(el: HTMLElement) {
   el.append(h('h2', {}, 'Alternador por dentro'));
   const topo = h('p'), convite = document.createElement('button'); convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Fazer o passeio em 6 perguntas';
-  const outras = h('span', { class: 'nota' }); outras.innerHTML = 'Veja também <a href="#F5-ELET">a elétrica na moto inteira</a>.'; topo.append(convite, outras); el.append(topo);
+  const outras = h('span', { class: 'nota' }); outras.innerHTML = 'Veja também <a href="#F5-ELET">a elétrica na moto inteira</a> e <a href="#F5-ELET/nova/dentro">a página nova, com tudo junto</a>.'; topo.append(convite, outras); el.append(topo);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }), comando = h('div', { class: 'comando3d' });
   palco.append(rotulos, pe); el.append(visual);
 
