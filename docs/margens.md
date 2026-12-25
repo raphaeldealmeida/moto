@@ -88,6 +88,11 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **E013 · embreagem e E015 · corrente:** só verificação, porque não há dado publicado que o modelo preveja.
     - A E013 confere se a embreagem no limite de desgaste ainda transmite o torque do motor (margem > 1).
     - A E015 confere se a folga de 15 mm medida no cavalete continua positiva em todo o curso da suspensão.
+- **P47 · E012 sem os 55 V da carburada (escrito antes de rodar, 25/12/2026; só verificação):**
+  - Nenhum manual da FI dá a tensão do alternador em vazio. O fato continua 55 V (faixa de 55 a 70 V); o teste só pergunta se a conclusão depende dele.
+  - Roda a E012 base com 30, 40, 55 e 70 V em vazio, mantendo os 17,2 A a 4000 rpm e o resto.
+  - **A conclusão muda** se, em algum caso, a marcha lenta com farol e ventoinha deixar de descarregar, ou se a carga só com farol passar a começar acima da marcha lenta (1400 rpm).
+  - Expectativa escrita antes: com menos tensão em vazio a carga começa em rotação mais alta; com tudo ligado continua descarregando.
 - **Leva 2 da F7 (escrito antes de rodar, 20/12/2026): tudo só verificação.** Os manuais só trazem limites e condições de teste, nenhum número que um modelo preveja.
   - **E016 · freio traseiro:** desaceleração em que a roda traseira trava só com o pedal (física da E001 e da E003) e a força no pé que isso pede (cilindro mestre, pinça e alavanca do pedal supostos). Confere se a força fica na faixa que um pé aplica sem esforço extremo (100 a 400 N, literatura de ergonomia de freio).
   - **E017 · arrefecimento:** temperatura de equilíbrio parado em marcha lenta, a 30 °C de ar, sem a ventoinha. Compara com os limiares publicados: termostato (86 a 90 °C), ventoinha (98 °C) e alerta (115 °C). Responde se a ventoinha liga e se dá conta.
