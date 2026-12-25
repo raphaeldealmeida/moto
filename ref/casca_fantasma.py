@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Casca leve da moto para servir de fundo translúcido: uma malha só, sem texturas e sem o nome em relevo do tanque.
+
+Uso: python3 ref/casca_fantasma.py
+Lê lab/public/pecas/terceiros/ns200-casca.glb (L0, de terceiros, CC BY-NC 4.0) e grava ns200-fantasma.glb ao lado, no mesmo
+referencial, com o crédito nos metadados. A forma não muda: posições em 16 bits (passo menor que 0,04 mm) e normais em 8 bits.
+"""
+import json
+import struct
+from array import array
+from pathlib import Path
+
+PASTA = Path(__file__).resolve().parent.parent / 'lab/public/pecas/terceiros'
+FORA = {'Plane.042', 'Plane.043'}   # nome do modelo em relevo nos lados do tanque (logos ficam de fora: AGENTS.md)
+TIPO = {5121: 'B', 5123: 'H', 5125: 'I', 5126: 'f'}
+
+
+def girar(q, v):
+    x, y, z, w = q
+    tx, ty, tz = 2 * (y * v[2] - z * v[1]), 2 * (z * v[0] - x * v[2]), 2 * (x * v[1] - y * v[0])
+    return (v[0] + w * tx + y * tz - z * ty, v[1] + w * ty + z * tx - x * tz, v[2] + w * tz + x * ty - y * tx)
+
+
+def main():
+    b = (PASTA / 'ns200-casca.glb').read_bytes()
+    nj = struct.unpack('<I', b[12:16])[0]
+    j = json.loads(b[20:20 + nj])
+    ini = 20 + nj + 8
+
+    def ler(i):
+        a = j['accessors'][i]
+        v = j['bufferViews'][a['bufferView']]
+        n = a['count'] * {'SCALAR': 1, 'VEC3': 3}[a['type']]
+        t = TIPO[a['componentType']]
+        assert 'byteStride' not in v
+        o = ini + v.get('byteOffset', 0) + a.get('byteOffset', 0)
+        return array(t, b[o:o + n * struct.calcsize(t)])
+
+    pos, nor, idx = [], [], array('I')
+
+    def visitar(i, cima):
+        no = j['nodes'][i]
+        assert 'matrix' not in no
+        q, s, t = no.get('rotation', [0, 0, 0, 1]), no.get('scale', [1, 1, 1]), no.get('translation', [0, 0, 0])
+        cadeia = [(q, s, t)] + cima
+        if 'mesh' in no and j['meshes'][no['mesh']]['name'] not in FORA and no.get('name') not in FORA:
+            espelho = 1
+            for _, e, _ in cadeia:
+                espelho *= 1 if e[0] * e[1] * e[2] > 0 else -1
+            for p in j['meshes'][no['mesh']]['primitives']:
+                P, N, I = ler(p['attributes']['POSITION']), ler(p['attributes']['NORMAL']), ler(p['indices'])
+                base = len(pos)
+                for k in range(0, len(P), 3):
+                    v, n = P[k:k + 3], N[k:k + 3]
+                    for q1, s1, t1 in cadeia:
+                        v = girar(q1, [v[c] * s1[c] for c in range(3)])
+                        v = [v[c] + t1[c] for c in range(3)]
+                        n = girar(q1, [n[c] / s1[c] for c in range(3)])
+                    m = sum(c * c for c in n) ** 0.5 or 1
+                    pos.append(v)
+                    nor.append([c / m for c in n])
+                for k in range(0, len(I), 3):
+                    x, y, z = I[k:k + 3]
+                    idx.extend((base + x, base + y, base + z) if espelho > 0 else (base + x, base + z, base + y))
+        for f in no.get('children', []):
+            visitar(f, cadeia)
+
+    for r in j['scenes'][j.get('scene', 0)]['nodes']:
+        visitar(r, [])
+    lo = [min(v[c] for v in pos) for c in range(3)]
+    hi = [max(v[c] for v in pos) for c in range(3)]
+    meio, meia = [(lo[c] + hi[c]) / 2 for c in range(3)], max(hi[c] - lo[c] for c in range(3)) / 2
+    bp, bn = bytearray(), bytearray()
+    for v, n in zip(pos, nor):
+        bp += struct.pack('<4h', *[round((v[c] - meio[c]) / meia * 32767) for c in range(3)], 0)
+        bn += struct.pack('<4b', *[round(c * 127) for c in n], 0)
+    bi = idx.tobytes()
+    q = lambda f: [f((v[c] - meio[c]) / meia for v in pos) for c in range(3)]
+    asset = {'version': '2.0', 'generator': 'ref/casca_fantasma.py', 'copyright': j['asset']['copyright'] + '; para o fundo translúcido: uma malha só, sem texturas e sem o nome em relevo'}
+    novo = {
+        'asset': asset, 'extensionsUsed': ['KHR_mesh_quantization'], 'extensionsRequired': ['KHR_mesh_quantization'],
+        'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'name': 'fantasma', 'mesh': 0, 'translation': meio, 'scale': [meia] * 3}],
+        'meshes': [{'name': 'fantasma', 'primitives': [{'attributes': {'POSITION': 0, 'NORMAL': 1}, 'indices': 2}]}],
+        'accessors': [
+            {'bufferView': 0, 'componentType': 5122, 'normalized': True, 'count': len(pos), 'type': 'VEC3', 'min': [round(x * 32767) for x in q(min)], 'max': [round(x * 32767) for x in q(max)]},
+            {'bufferView': 1, 'componentType': 5120, 'normalized': True, 'count': len(pos), 'type': 'VEC3'},
+            {'bufferView': 2, 'componentType': 5125, 'count': len(idx), 'type': 'SCALAR'}],
+        'bufferViews': [
+            {'buffer': 0, 'byteOffset': 0, 'byteLength': len(bp), 'byteStride': 8, 'target': 34962},
+            {'buffer': 0, 'byteOffset': len(bp), 'byteLength': len(bn), 'byteStride': 4, 'target': 34962},
+            {'buffer': 0, 'byteOffset': len(bp) + len(bn), 'byteLength': len(bi), 'target': 34963}],
+        'buffers': [{'byteLength': len(bp) + len(bn) + len(bi)}]}
+    t = json.dumps(novo, ensure_ascii=False, separators=(',', ':')).encode()
+    t += b' ' * (-len(t) % 4)
+    corpo = bytes(bp + bn) + bi
+    saida = PASTA / 'ns200-fantasma.glb'
+    saida.write_bytes(struct.pack('<4sII', b'glTF', 2, 28 + len(t) + len(corpo)) + struct.pack('<I4s', len(t), b'JSON') + t + struct.pack('<I4s', len(corpo), b'BIN\0') + corpo)
+    print(f'{saida.name}: {saida.stat().st_size / 1e6:.1f} MB, {len(pos)} vértices, {len(idx) // 3} triângulos, caixa {[round(x, 3) for x in lo + hi]}')
+
+
+if __name__ == '__main__':
+    main()

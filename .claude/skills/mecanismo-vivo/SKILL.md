@@ -111,6 +111,9 @@ O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gost
   Captura em tela parada não mostra o salto.
 - **Palco sem tamanho:** com largura ou altura zero, pule o quadro, ou a câmera vira NaN e a página fica em branco para sempre (P56).
 - Confira também entre 600 e 800 px de largura: o gráfico da P56 cobria a peça só ali.
+- **Estética (P56):** peças soltas num plano com painéis ao lado, e setas sobre fios, passaram nos juízes e o dono não gostou. Situe o mecanismo na moto
+  (`lab/src/ui/moto-fantasma.ts`), acenda o fio (`fio-aceso.ts`) e mostre esboços ao dono antes de refazer uma aula. Os juízes têm o gosto contrário.
+- **Texto recriado** com `innerHTML` durante o filme escapa do `--ocultar`: olhe as tiras antes de chamar os juízes.
 
 ## Vários sistemas em paralelo
 
