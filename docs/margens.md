@@ -106,6 +106,13 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - Roda a E012 base com 30, 40, 55 e 70 V em vazio, mantendo os 17,2 A a 4000 rpm e o resto.
   - **A conclusão muda** se, em algum caso, a marcha lenta com farol e ventoinha deixar de descarregar, ou se a carga só com farol passar a começar acima da marcha lenta (1400 rpm).
   - Expectativa escrita antes: com menos tensão em vazio a carga começa em rotação mais alta; com tudo ligado continua descarregando.
+- **P59 · E012 com o farol de LED da UG2 (escrito antes de rodar, 25/12/2026; só verificação):**
+  - A UG2 tem farol de LED (manual do usuário, manual BR e ficha BR), e nenhuma fonte achada publica a potência. A base da conta continua a H4 de 55 W da FI anterior.
+  - **Fato novo, suposto:** `eletrica.farol_led`, 24 W no facho baixo, faixa de 15 a 36 W. O 24 e o 36 são o baixo e o alto que a Bajaj publica para outra moto, a Pulsar RS200 de 2025 (dois projetores de LED, farol diferente); o 15 é um piso suposto.
+  - Roda a E012 base trocando só os 55 W por 15, 24 e 36 W. As luzes de posição (10 W) e o resto ficam iguais.
+  - **A conclusão muda** se, em algum caso, a marcha lenta (1400 rpm) com farol e ventoinha deixar de descarregar, ou se a ventoinha passar a pesar mais que o farol.
+  - Expectativa escrita antes (conta de cabeça): com 24 W o consumo cai ~2,2 A; com tudo ligado a marcha lenta ainda descarrega, mas menos de 1 A, e com 15 W fica perto do empate. A ventoinha (4 A, suposta) passa a pesar mais que o farol.
+  - O veredito da validação da E012 (inconclusivo) não muda: o teste do manual a 1500 rpm foi feito com a H4.
 - **Leva 2 da F7 (escrito antes de rodar, 20/12/2026): tudo só verificação.** Os manuais só trazem limites e condições de teste, nenhum número que um modelo preveja.
   - **E016 · freio traseiro:** desaceleração em que a roda traseira trava só com o pedal (física da E001 e da E003) e a força no pé que isso pede (cilindro mestre, pinça e alavanca do pedal supostos). Confere se a força fica na faixa que um pé aplica sem esforço extremo (100 a 400 N, literatura de ergonomia de freio).
   - **E017 · arrefecimento:** temperatura de equilíbrio parado em marcha lenta, a 30 °C de ar, sem a ventoinha. Compara com os limiares publicados: termostato (86 a 90 °C), ventoinha (98 °C) e alerta (115 °C). Responde se a ventoinha liga e se dá conta.
