@@ -66,8 +66,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P45 | Injeção como mecanismo vivo: bomba, injetor e borboleta, em paralelo com a P46 | 3D | feito (24/12/2026) |
 | P46 | Elétrica como mecanismo vivo: alternador, regulador e bateria, em paralelo com a P45 | 3D | feito (24/12/2026) |
 | P47 | Fatos da elétrica e da bomba em que os manuais divergem entre si ou do projeto | dados | aberta |
-| P48 | Câmbio como mecanismo vivo: engrenagens, garras, garfos e tambor, em paralelo com a P49 | 3D | aberta (24/12/2026: em andamento) |
-| P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | aberta (24/12/2026: em andamento) |
+| P48 | Câmbio como mecanismo vivo: engrenagens, garras, garfos e tambor, em paralelo com a P49 | 3D | feito (24/12/2026) |
+| P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
+| P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | aberta |
 
 ---
 
@@ -492,3 +493,9 @@ Achado ao modelar a P45 e a P46; nada foi mudado nos fatos nem nos modelos.
 ## P48 e P49: câmbio e comando de válvulas como mecanismos vivos
 
 Pedido do dono (24/12/2026): os dois em paralelo, um agente em cada; o julgamento e a publicação ficam na sessão principal; a P47 espera. Regra escrita antes de modelar em `docs/margens.md` (P48 e P49). Rotas: `#F5-TREM/cambio` e `#F5-TREM/valvulas`.
+
+Feito (24/12/2026): no ar nas duas rotas. Forma em 3,78 (terceira rodada) e 3,69 (segunda) de 5, por três juízes às cegas. Só verificação. Laudo em `docs/lotes/conferencia-p48-p49.md`.
+
+## P50: divergências do câmbio e das válvulas
+
+Ler: "Divergências encontradas" em `docs/lotes/conferencia-p48-p49.md`. Fazer: conferir cada uma nos manuais e pranchas; corrigir o fato ou a página antiga (`trem-forca.ts`, `lote18.ts`, `inj-viva.ts`) onde a fonte decidir, e rotular como suposto onde não decidir. Pronto: cada divergência resolvida ou anotada no fato, testes passando. Não fazer: inventar cota; mudar `trans.distancia_eixos_cambio` sem registrar o que muda nos modelos de conta.

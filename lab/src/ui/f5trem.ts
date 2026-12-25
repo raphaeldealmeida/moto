@@ -29,6 +29,7 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
     + '<p class="nota">Os <strong>dentes de todas as engrenagens são oficiais</strong> (manual de serviço) e a distância pinhão–coroa sai da corrente de 108 elos. '
     + 'As posições do motor e do câmbio, a inclinação do cilindro e o lado da corrente são estimados (<em>a conferir</em>). Tudo gira em câmera lenta com as relações reais.</p>';
   el.append(av);
+  const conv = h('p'); conv.innerHTML = [['cambio', 'Ver o câmbio por dentro'], ['valvulas', 'Ver as válvulas por dentro']].map(([r, x]) => `<a class="convite" style="display:inline-block;text-decoration:none;margin:0 8px 8px 0" href="#F5-TREM/${r}">${x}, em 6 passos</a>`).join(''); el.append(conv);
 
   const convite = document.createElement('button');
   convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Embreagem por dentro: passeio em 6 passos';
