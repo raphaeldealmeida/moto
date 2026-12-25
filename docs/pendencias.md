@@ -76,6 +76,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P55 | Piloto: passeio melhor na partida (julgar movimento, palco comum, linha do tempo, passeio em pergunta) | 3D | feito (25/12/2026) |
 | P56 | Refazer o alternador por dentro (`#F5-ELET/dentro`) no padrão que ficou na partida | 3D | feito (25/12/2026) |
 | P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | feito (25/12/2026) |
+| P58 | Uma página só para a elétrica: Entender, Mexer e Desmontar no lugar das três de hoje | página | aberta |
 
 ---
 
@@ -601,3 +602,11 @@ NA PÁGINA (a partir de ~1.100 px)            TELA CHEIA
 **Não fazer:** mudar peças, luzes, animação ou textos dos passos; levar o novo arranjo às outras páginas (o dono decide depois de ver esta).
 **Feito (25/12/2026).** Painel do passo com o gráfico aberto ao lado da cena, controles colados a ela, tela cheia (botão, F, Esc) e painel que recolhe, em `lab/src/ui/f5alternador.ts` e no fim de `lab/src/estilo.css`; `passeio()` ganhou a opção `numeros`, e as outras páginas não a usam. Medido com `ref/navegador/tela-cheia.mjs` em 1920, 1440, 1280, 1024 e 390 px, claro e escuro: assunto a menos de 0,2 % do centro da área livre nos seis passos, painel aberto e recolhido. A API de tela cheia foi conferida à parte, num Chrome com janela (o Chrome sem interface a recusa).
 **Sem conferir:** iPhone de verdade (só a forma sem a API, simulada) e leitor de tela. **Limites:** no celular em tela cheia, o gráfico só aparece inteiro rolando o painel; nos passos 1 e 2, sem gráfico, o "Saiba mais" abre só depois da resposta (decisão do dono, 25/12/2026; o plano pedia aberto desde o começo).
+
+## P58: uma página só para a elétrica
+
+Pedido do dono (25/12/2026), com o esboço aprovado por ele. **Comando:** "faça a P58" (ou "faça a etapa 1 da P58").
+**Ler:** `docs/lotes/p58-eletrica-unica.md` inteiro (é o plano: propósito, desenho, decisões, lista do que não pode se perder, etapas e critérios); a skill `mecanismo-vivo`; os laudos `conferencia-p54.md` a `conferencia-p56.md`.
+**Fazer:** as etapas 1 a 7, em ordem, com um commit em cada. A página nova fica em `#F5-ELET/nova`. Na etapa 3, mostrar ao dono uma imagem de cada capítulo. A etapa 8 (trocar as rotas e apagar as antigas) só depois da escolha dele.
+**Pronto:** os critérios do plano, com laudo em `docs/lotes/conferencia-p58.md`.
+**Não fazer:** mudar textos, contas ou peças; apagar as três páginas antes da escolha do dono; levar o arranjo a outros sistemas.
