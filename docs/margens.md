@@ -88,6 +88,10 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
   - **E013 · embreagem e E015 · corrente:** só verificação, porque não há dado publicado que o modelo preveja.
     - A E013 confere se a embreagem no limite de desgaste ainda transmite o torque do motor (margem > 1).
     - A E015 confere se a folga de 15 mm medida no cavalete continua positiva em todo o curso da suspensão.
+- **P44 · E017, combustível em marcha lenta (escrito antes de rodar, 25/12/2026; só verificação):**
+  - **Regra do fato:** `motor.potencia_combustivel_lenta` e `arrefecimento.ua_radiador_parado` só mudam com medida publicada de moto de 150 a 250 cm³, a líquido e com injeção (o radiador, com ensaio sem vento). A busca não achou nenhuma: os dois ficam como estão.
+  - **O que se roda:** a E017 base com as medidas publicadas de motos menores (180 g/h em Hanói; 197 ml/h em Ahmedabad), como estão e multiplicadas pela razão de cilindrada (199,5 sobre 125 cm³, suposta a cilindrada da amostra), com 43 MJ/kg e 0,745 kg/L. E os dois limiares: a partir de que consumo a ventoinha liga parada, e até que troca do radiador sem vento.
+  - **Expectativa escrita antes:** como publicadas, a ventoinha não liga; multiplicadas, ficam dentro da faixa do fato e ainda abaixo do que a faz ligar na base.
 - **P47 · E012 sem os 55 V da carburada (escrito antes de rodar, 25/12/2026; só verificação):**
   - Nenhum manual da FI dá a tensão do alternador em vazio. O fato continua 55 V (faixa de 55 a 70 V); o teste só pergunta se a conclusão depende dele.
   - Roda a E012 base com 30, 40, 55 e 70 V em vazio, mantendo os 17,2 A a 4000 rpm e o resto.
