@@ -9,12 +9,12 @@ import { esmaecer } from '../deslize';
 import { clarao, comCorte, material, type Acabamento, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { fioAceso, luz } from '../fio-aceso';
 import { cortar, type Chamada } from '../mecanismo';
-import type { Fantasma } from '../moto-fantasma';
+import { tiraDaMoto, type Fantasma } from '../moto-fantasma';
 import { v3 } from '../tres';
 import { ATE_A_RODA, ATE_O_AMORTECEDOR, E0, F_MAX, LOMBA } from './conta';
 import type { VerS } from './definicao';
 import { aparece, separar, type FocoS } from './separar';
-import { bancada, leque, pista, seta2, tiraDaMoto, tracejado } from './tracos';
+import { bancada, leque, pista, seta2, tracejado } from './tracos';
 
 const OLEO = 0x2fa39a, GAS = 0xbfe0ff, AZUL = 0x2f6fd0, LARANJA = 0xe07b22, CLARO = 0xdffff8, REALCE = new THREE.Color(0x4a2c10), APAGA = new THREE.Color(0);
 /** Lado (mm, para a direita da moto) em que ficam os traços por cima do desenho. */

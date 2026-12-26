@@ -82,6 +82,16 @@ const ROTEIROS = {
     ],
     enderecos: ['passeio'],
   },
+  'F5-TREM': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [], 7)), ...[0, 2, 3, 4, 5, 6].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 5]]),
+      [['mexer', '__modo(1)', 5], ['puxada', `__botao('toda puxada')`, 4], ['pega', `__botao('onde ela pega')`, 4], ['solta', `__botao('manete solta')`, 4], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['embreagem', 'motor', 'transmissao', 'roda', 'caminho', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'esquerda', 'fora', 'motor', 'cambio', 'corrente'])],
+      [['separar', `__modo(2);__sel('Quanto separar',1)`, 6], ['separar-trem', `__sel('Separar','trem')`, 6], ['junto', `__sel('Quanto separar',0)`, 4]],
+      [['corte-quarto', `__modo(2);__marca('Embreagem sem um quarto')`, 4], ['corte-meio', `__marca('Embreagem cortada ao meio, com o motor parado')`, 4], ['sem-corte', `__marca('Embreagem cortada ao meio, com o motor parado')`, 3]], CHEIA,
+    ],
+    enderecos: ['embreagem'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */

@@ -62,7 +62,7 @@ A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 pa
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
 | Suspensão traseira (`F5-SUSPT`) | 8 perguntas | nenhum | `passeio` (mesma página); `legada` | sim | nada: já está no molde (P63.2). Sem procedimento, o modo Desmontar fica com separar e cortar |
-| Transmissão (`F5-TREM`) | 6 passos (embreagem) | corrente, embreagem | `embreagem`, `cambio`, `valvulas` | não | decidir se vira uma página só, como a elétrica, ou quatro |
+| Trem de força e embreagem (`F5-TREM`) | 8 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `legada`, `legada/embreagem`; `cambio` e `valvulas` seguem à parte | sim | nada: já está no molde (P63.3) |
 | Câmbio (`F5-TREM/cambio`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena |
 | Válvulas (`F5-TREM/valvulas`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena; o tempo é o ciclo do motor |
 | Arrefecimento (`F5-ARREF`) | 6 passos | radiador, termostato | `dentro` | não | juntar a página geral e a `dentro`; mangueiras com `fio-aceso.ts` |

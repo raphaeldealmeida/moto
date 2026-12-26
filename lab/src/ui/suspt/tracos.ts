@@ -54,18 +54,3 @@ export function pista(cena: THREE.Scene, l: { altura: number; comprimento: numbe
     marcas.forEach((m, i) => { const X = X0 + 0.07 + ((((x + i * ENTRE) % (marcas.length * ENTRE)) + marcas.length * ENTRE) % (marcas.length * ENTRE)); m.position.copy(v3([X, -0.145, 0.0002])); m.visible = X < X1 - 0.07; });
   } };
 }
-
-/** Tira da moto translúcida os pedaços soltos que cabem inteiros numa região (m, no referencial dela: frente, cima, direita): ali entram as peças da página. */
-export function tiraDaMoto(moto: THREE.Object3D, dentro: (min: number[], max: number[]) => boolean) {
-  moto.updateMatrixWorld(true); const inv = moto.matrixWorld.clone().invert(), feitas = new Set<THREE.BufferGeometry>(), v = new THREE.Vector3();
-  moto.traverse((o) => {
-    if (!(o instanceof THREE.Mesh) || feitas.has(o.geometry)) return; const g = o.geometry as THREE.BufferGeometry, ix = g.index; if (!ix) return; feitas.add(g);
-    const pos = g.getAttribute('position'), n = pos.count, pai = new Int32Array(n).map((_, i) => i), raiz = (i: number) => { while (pai[i] !== i) { pai[i] = pai[pai[i]]; i = pai[i]; } return i; };
-    // O mesmo ponto aparece repetido onde a normal muda: junta pela posição, para o pedaço ser um só.
-    const quem = new Map<string, number>(); for (let i = 0; i < n; i++) { const k = `${pos.getX(i).toFixed(5)},${pos.getY(i).toFixed(5)},${pos.getZ(i).toFixed(5)}`, j = quem.get(k); if (j === undefined) quem.set(k, i); else pai[raiz(i)] = raiz(j); }
-    for (let i = 0; i < ix.count; i += 3) { const a = raiz(ix.getX(i)); pai[raiz(ix.getX(i + 1))] = a; pai[raiz(ix.getX(i + 2))] = raiz(a); }
-    const L = inv.clone().multiply(o.matrixWorld), caixas = new Map<number, [number[], number[]]>();
-    for (let i = 0; i < n; i++) { const r = raiz(i); v.fromBufferAttribute(pos, i).applyMatrix4(L); let c = caixas.get(r); if (!c) caixas.set(r, (c = [[1e9, 1e9, 1e9], [-1e9, -1e9, -1e9]])); [v.x, v.y, v.z].forEach((x, k) => { c![0][k] = Math.min(c![0][k], x); c![1][k] = Math.max(c![1][k], x); }); }
-    const fora = new Set([...caixas].filter(([, [a, b]]) => dentro(a, b)).map(([r]) => r)), fica: number[] = []; for (let i = 0; i < ix.count; i += 3) if (!fora.has(raiz(ix.getX(i)))) fica.push(ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)); g.setIndex(fica);
-  });
-}
