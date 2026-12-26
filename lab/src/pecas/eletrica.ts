@@ -4,6 +4,7 @@
 // de carga, de partida e de terra, o motor de partida e, como consumidores da E012, o chicote com a caixa de fusíveis,
 // o farol e o painel.
 // Referencial ISO 8855 da base: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
+// Lugar da bateria, do regulador, do relé e da caixa de fusíveis: figuras do chicote da nota de treinamento da FI, com a escala do entre-eixos.
 // Arranjo: pranchas 17, 23, 24, 56 e 56A do catálogo; diagrama do circuito de carga (Bosch) e figura do roteamento do
 // chicote da nota de treinamento da FI ABS USD (bateria, regulador, fusíveis e relé juntos sob o banco do piloto); manual
 // de serviço, cap. 16, p. 16-22, e fotos da FI, p. 60 e 89: o estator sai junto com a tampa do magneto.
@@ -16,7 +17,9 @@ const Y: V3 = [0, 1, 0];
 
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
 const ESQUERDA = 1;             // magneto e motor de partida: lado esquerdo (manual: "cárter LE", janela do ponto)
-const DIREITA = -1;             // relé de partida e regulador: à direita da bateria (desenho)
+const DIREITA = -1;             // relé de partida: lado direito, como na nota de treinamento da FI (p. 33 e 34 impressas)
+const Y_BATERIA = -0.022;       // a caixa fica um pouco à direita do meio; os bornes, quase no meio (vista de cima, p. 33 impressa)
+const TOMBO_REG = 15;           // graus: o alto do regulador tomba para a frente (mesma nota, p. 31 impressa)
 const POLOS_ESTATOR = 18;       // contados na foto da p. 60 do manual da FI
 const LUGARES_ROTOR = 24;       // 23 ressaltos iguais e uma falha (manual de serviço da FI, p. 60)
 // Aletas do regulador, contadas na foto do PD402006: [altura, largura] em fração do lado; 12 compridas e 3 curtas no meio.
@@ -35,7 +38,8 @@ function contornoRessaltos(base: number, topo: number): [number, number][] {
 
 export interface RefEletrica {
   virabrequim: V3; raioEstator: number; raioRotor: number; tampa: V3;
-  bateria: V3; dimsBateria: V3; regulador: V3; ladoRegulador: number; rele: V3;
+  bateria: V3; dimsBateria: V3; /** a frente e o alto da bateria, que é inclinada (a traseira mais alta). */ frenteBat: V3; altoBat: V3; inclinaBat: number;
+  regulador: V3; /** para onde saem os fios dele: para a frente e um pouco para baixo. */ fiosReg: V3; tomboReg: number; ladoRegulador: number; rele: V3;
   motorPartida: V3; raioMotor: number; farol: V3; painel: V3; conectorMagneto: V3; caixaFusiveis: V3;
   e: V3; f: V3;
 }
@@ -46,11 +50,12 @@ export function refEletrica(s: Subst = {}): RefEletrica {
   const K = tr.virabrequim, e = tr.cilindro;
   const f: V3 = [e[2], 0, -e[0]];                         // perpendicular ao cilindro, para a frente
   const dimsBateria: V3 = [valor('eletrica.bateria_comprimento', s), valor('eletrica.bateria_largura', s), valor('eletrica.bateria_altura', s)];
-  const bateria: V3 = [valor('eletrica.bateria_x', s), 0, valor('eletrica.bateria_z', s)];
+  const bateria: V3 = [valor('eletrica.bateria_x', s), Y_BATERIA, valor('eletrica.bateria_z', s)], inc = valor('eletrica.bateria_inclinacao', s), tb = (TOMBO_REG * Math.PI) / 180;
+  const frenteBat: V3 = [Math.cos(inc), 0, -Math.sin(inc)], altoBat: V3 = [Math.sin(inc), 0, Math.cos(inc)], fiosReg: V3 = [Math.cos(tb), 0, -Math.sin(tb)];
   const ladoRegulador = valor('eletrica.regulador_lado', s);
-  // Regulador atrás da bateria, à direita, com as aletas para trás (ventilado); relé ao lado direito da bateria.
-  const regulador: V3 = [bateria[0] - dimsBateria[0] / 2 - 0.035, DIREITA * 0.03, bateria[2] + 0.01];
-  const rele: V3 = [bateria[0] + 0.02, DIREITA * (dimsBateria[1] / 2 + 0.025), bateria[2] + 0.02];
+  // Lugares lidos nas figuras do chicote da nota de treinamento da FI (p. 28, 29, 31, 33 e 34 impressas), com a mesma escala da bateria. O regulador
+  // fica do lado esquerdo, por fora do quadro, à frente da bateria, com as aletas para fora; o relé, do lado direito, na mesma altura.
+  const regulador: V3 = [0.5, ESQUERDA * 0.11, 0.648], rele: V3 = [0.488, DIREITA * 0.108, 0.645];
   const raioMotor = valor('eletrica.motor_partida_diametro', s) / 2;
   // Motor de partida: em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim (prancha 23: engrena na
   // embreagem de partida do rotor pelas engrenagens intermediárias).
@@ -61,21 +66,26 @@ export function refEletrica(s: Subst = {}): RefEletrica {
   return {
     virabrequim: K, raioEstator: valor('eletrica.estator_diametro', s) / 2, raioRotor: valor('eletrica.rotor_diametro', s) / 2,
     tampa: comY(K, ESQUERDA * (Y_TAMPA[0] + Y_TAMPA[1]) / 2),
-    bateria, dimsBateria, regulador, ladoRegulador, rele, motorPartida, raioMotor, farol, painel,
+    bateria, dimsBateria, frenteBat, altoBat, inclinaBat: inc, regulador, fiosReg, tomboReg: TOMBO_REG, ladoRegulador, rele, motorPartida, raioMotor, farol, painel,
     // "Magneto connection" e "Regulator connection": no chicote, sob o tanque (figura do roteamento, nota de treinamento).
     conectorMagneto: [K[0] - 0.12, ESQUERDA * 0.06, 0.74],
-    caixaFusiveis: [bateria[0] + 0.02, ESQUERDA * (dimsBateria[1] / 2 + 0.025), bateria[2] + 0.02],
+    // Atrás do cânister, à direita, sob o banco do garupa (vista de cima, p. 33 impressa).
+    caixaFusiveis: [0.035, DIREITA * 0.058, 0.79],
     e, f,
   };
 }
 
-const borneMais = (r: RefEletrica): V3 => [r.bateria[0] + r.dimsBateria[0] / 2 - 0.015, DIREITA * (r.dimsBateria[1] / 2 - 0.012), r.bateria[2] + r.dimsBateria[2] / 2 + 0.006];
+/** Ponto da bateria, dado em metros para a frente, a esquerda e o alto dela, a partir do centro. */
+export const naBateria = (r: RefEletrica, f: number, e: number, a: number): V3 => soma(soma(r.bateria, [0, e, 0]), soma(esc(r.frenteBat, f), esc(r.altoBat, a)));
+/** Os dois bornes ficam do lado esquerdo: o positivo na frente, o negativo atrás (manual de serviço, p. 16-16; foto do dono). */
+const borne = (r: RefEletrica, lado: number): V3 => naBateria(r, lado * (r.dimsBateria[0] / 2 - 0.015), ESQUERDA * (r.dimsBateria[1] / 2 - 0.012), r.dimsBateria[2] / 2 + 0.006);
+const borneMais = (r: RefEletrica): V3 => borne(r, 1);
 /** O cabo de carga em dois trechos: do regulador à emenda passa a corrente do alternador; dela à bateria, pelo fusível, só o saldo. */
 export function trechosDaCarga(s: Subst = {}): { ateEmenda: V3[]; pelaBateria: V3[] } {
-  const r = refEletrica(s), saida = soma(r.regulador, [0.004, 0, -r.ladoRegulador / 2 - 0.012]), emenda = soma(saida, [0.012, 0, -0.024]), mais = borneMais(r);
+  const r = refEletrica(s), saida = soma(r.regulador, soma(esc(r.fiosReg, r.ladoRegulador / 2 + 0.012), [0, 0.004, 0])), emenda: V3 = [0.5926, ESQUERDA * 0.078, 0.686], mais = borneMais(r);
   return {
-    ateEmenda: [saida, soma(saida, [0.004, 0, -0.012]), emenda],
-    pelaBateria: [emenda, [r.rele[0] - 0.03, r.rele[1], r.rele[2] - 0.035], soma(r.rele, [0, 0, -0.025]), soma(r.rele, [0.022, 0, 0]), [mais[0] + 0.01, mais[1] - 0.005, mais[2] + 0.02], soma(mais, [0, 0, 0.006])],
+    ateEmenda: [saida, soma(saida, esc(r.fiosReg, 0.012)), emenda],
+    pelaBateria: [emenda, [0.555, ESQUERDA * 0.02, 0.715], [0.53, DIREITA * 0.06, 0.712], soma(r.rele, [0.01, 0, 0.03]), soma(r.rele, [-0.01, 0, 0]), [0.45, DIREITA * 0.08, 0.72], soma(mais, [0.015, -0.03, 0.025]), soma(mais, esc(r.altoBat, 0.006))],
   };
 }
 
@@ -126,48 +136,45 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   });
   // 3 fios amarelos (Y) do estator ao regulador, pelo conector do magneto, sob o tanque.
   const saidaEst = soma(comY(K, yM(Y_ESTATOR[1] + 0.004)), [-0.02, 0, r.raioEstator * 0.5]);
-  const entradaReg = soma(r.regulador, [0, 0, -r.ladoRegulador / 2 - 0.004]);
-  const fios: V3[] = [saidaEst, soma(saidaEst, [-0.03, 0.025, 0.08]), r.conectorMagneto, [r.bateria[0] + 0.1, 0.0, r.bateria[2] + 0.07], [entradaReg[0] + 0.02, entradaReg[1], entradaReg[2] - 0.03], entradaReg];
+  const entradaReg = soma(r.regulador, esc(r.fiosReg, r.ladoRegulador / 2 + 0.004));
+  const fios: V3[] = [saidaEst, soma(saidaEst, [-0.03, 0.025, 0.08]), r.conectorMagneto, soma(entradaReg, esc(r.fiosReg, 0.04)), entradaReg];
   g.push({
     id: 'eletrica.fios_estator', cor: '#d8b31d', explosao: [0, ESQUERDA * 0.1, 0.1], rotulo: soma(r.conectorMagneto, [0, 0, 0.05]),
     formas: [{ tipo: 'tubo', raio: 0.004, pontos: fios }],
   });
   // Regulador/retificador: corpo aletado (dissipa como calor o que a bateria não aceita), conectores embaixo.
-  const L = r.ladoRegulador;
+  const L = r.ladoRegulador, vr = r.fiosReg;
   const formasReg: Geometria['formas'] = [
-    { tipo: 'caixa', centro: r.regulador, ex: [0, 0, 1], dims: [L, L * 0.6, 0.009] },
-    { tipo: 'caixa', centro: r.regulador, ex: [0, 0, 1], dims: [L * 0.18, L * 0.86, 0.009] },                         // orelhas dos parafusos
+    { tipo: 'caixa', centro: r.regulador, ex: vr, dims: [L, 0.009, L * 0.6] },
+    { tipo: 'caixa', centro: r.regulador, ex: vr, dims: [L * 0.18, 0.009, L * 0.86] },                         // orelhas dos parafusos
   ];
   for (const [z, meia] of ALETAS_REG) {
     const curta = meia < 0.3, fundo = curta ? 0.011 : 0.017;
-    formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, [-0.0045 - fundo / 2, 0, -z * L * 0.96]), ex: [0, 0, 1], dims: [0.0016, 2 * meia * L, fundo] });
+    formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, soma(esc(vr, z * L * 0.96), [0, ESQUERDA * (0.0045 + fundo / 2), 0])), ex: vr, dims: [0.0016, fundo, 2 * meia * L] });
   }
-  formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, [0.004, 0, -L / 2 - 0.006]), ex: [1, 0, 0], dims: [0.016, L * 0.6, 0.012] });
-  g.push({ id: 'eletrica.regulador', cor: '#3c4048', explosao: [-0.16, DIREITA * 0.06, 0.04], rotulo: soma(r.regulador, [-0.04, 0, L / 2 + 0.04]), formas: formasReg });
+  formasReg.push({ tipo: 'caixa', centro: soma(r.regulador, soma(esc(vr, L / 2 + 0.006), [0, 0.004, 0])), ex: vr, dims: [0.012, 0.016, L * 0.6] });
+  g.push({ id: 'eletrica.regulador', cor: '#3c4048', explosao: [0.06, ESQUERDA * 0.2, 0], rotulo: soma(r.regulador, [0, ESQUERDA * 0.04, L / 2 + 0.04]), formas: formasReg });
 
-  // Bateria VRLA 12 V 8 Ah, com os bornes em cima (+ à direita, − à esquerda) e a caixa com a cinta.
-  const [bc, bl, ba] = r.dimsBateria;
-  const B = r.bateria;
-  const topo = B[2] + ba / 2;
-  const bornePos = borneMais(r);
-  const borneNeg: V3 = [B[0] + bc / 2 - 0.015, ESQUERDA * (bl / 2 - 0.012), topo + 0.006];
+  // Bateria VRLA 12 V 8 Ah, inclinada com a caixa e a cinta. Comprida no sentido da moto, com os bornes do lado esquerdo: + na frente, − atrás.
+  const [bc, bl, ba] = r.dimsBateria, B = r.bateria, fb = r.frenteBat, nb = (f: number, e: number, a: number) => naBateria(r, f, e, a);
+  const topo = ba / 2, bornePos = borneMais(r), borneNeg = borne(r, -1);
   g.push({
     id: 'eletrica.bateria', cor: '#d9dadd', explosao: [0, 0, 0.22], rotulo: soma(B, [0, 0, ba / 2 + 0.06]),
     formas: [
-      { tipo: 'caixa', centro: soma(B, [0, 0, -0.008]), ex: [1, 0, 0], dims: [bc, bl, ba - 0.016] },
-      { tipo: 'caixa', centro: [B[0], 0, topo - 0.008], ex: [1, 0, 0], dims: [bc + 0.002, bl + 0.002, 0.016] },          // tampa vermelha (desenho)
-      { tipo: 'cilindro', centro: bornePos, eixo: [0, 0, 1], raio: 0.006, comprimento: 0.012 },
-      { tipo: 'cilindro', centro: borneNeg, eixo: [0, 0, 1], raio: 0.006, comprimento: 0.012 },
+      { tipo: 'caixa', centro: nb(0, 0, -0.008), ex: fb, dims: [bc, bl, ba - 0.016] },
+      { tipo: 'caixa', centro: nb(0, 0, topo - 0.008), ex: fb, dims: [bc + 0.002, bl + 0.002, 0.016] },          // tampa vermelha (desenho)
+      { tipo: 'cilindro', centro: bornePos, eixo: r.altoBat, raio: 0.006, comprimento: 0.012 },
+      { tipo: 'cilindro', centro: borneNeg, eixo: r.altoBat, raio: 0.006, comprimento: 0.012 },
     ],
   });
   g.push({
     id: 'eletrica.caixa_bateria', cor: '#2f6b3a', explosao: [0, 0, -0.1], rotulo: soma(B, [0, ESQUERDA * (bl / 2 + 0.03), -ba / 2 - 0.02]),
     formas: [
-      { tipo: 'caixa', centro: [B[0], 0, B[2] - ba / 2 - 0.004], ex: [1, 0, 0], dims: [bc + 0.02, bl + 0.02, 0.006] },
-      { tipo: 'caixa', centro: [B[0] - bc / 2 - 0.008, 0, B[2] - ba / 4], ex: [1, 0, 0], dims: [0.004, bl + 0.02, ba / 2] },
-      { tipo: 'caixa', centro: [B[0] + bc / 2 + 0.008, 0, B[2] - ba / 4], ex: [1, 0, 0], dims: [0.004, bl + 0.02, ba / 2] },
+      { tipo: 'caixa', centro: nb(0, 0, -ba / 2 - 0.004), ex: fb, dims: [bc + 0.02, bl + 0.02, 0.006] },
+      { tipo: 'caixa', centro: nb(-bc / 2 - 0.008, 0, -ba / 4), ex: fb, dims: [0.004, bl + 0.02, ba / 2] },
+      { tipo: 'caixa', centro: nb(bc / 2 + 0.008, 0, -ba / 4), ex: fb, dims: [0.004, bl + 0.02, ba / 2] },
       // Cinta de borracha por cima (JL401801).
-      { tipo: 'tubo', raio: 0.004, pontos: [[B[0], DIREITA * (bl / 2 + 0.008), B[2] - ba / 2], [B[0], DIREITA * (bl / 2 + 0.008), topo + 0.006], [B[0], ESQUERDA * (bl / 2 + 0.008), topo + 0.006], [B[0], ESQUERDA * (bl / 2 + 0.008), B[2] - ba / 2]] },
+      { tipo: 'tubo', raio: 0.004, pontos: [nb(0, DIREITA * (bl / 2 + 0.008), -ba / 2), nb(0, DIREITA * (bl / 2 + 0.008), topo + 0.006), nb(0, ESQUERDA * (bl / 2 + 0.008), topo + 0.006), nb(0, ESQUERDA * (bl / 2 + 0.008), -ba / 2)] },
     ],
   });
 
@@ -190,18 +197,18 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
       { tipo: 'caixa', centro: emenda, ex: [1, 0, 0], dims: [0.014, 0.014, 0.012] },
     ],
   });
-  // Cabo de partida (JL402201): relé → motor de partida, pelo lado esquerdo da carcaça.
+  // Cabo de partida (JL402201): do relé, no lado direito, ao motor de partida.
   const M = r.motorPartida;
   const bornMotor = soma(M, [0, ESQUERDA * 0.06, 0.02]);
   g.push({
     id: 'eletrica.cabo_partida', cor: '#c0392b', explosao: [0.06, ESQUERDA * 0.14, -0.04], rotulo: soma(esc(soma(r.rele, M), 0.5), [0, ESQUERDA * 0.08, -0.03]),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [soma(r.rele, [0.02, 0, -0.02]), [r.rele[0] + 0.08, 0.0, r.rele[2] - 0.09], [M[0] - 0.08, ESQUERDA * 0.075, M[2] + 0.02], soma(bornMotor, [-0.02, 0, 0.0]), bornMotor] }],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [soma(r.rele, [0.02, 0, -0.02]), [r.rele[0] + 0.06, DIREITA * 0.07, r.rele[2] - 0.07], [M[0] - 0.06, 0, M[2] + 0.04], soma(bornMotor, [-0.02, 0, 0.0]), bornMotor] }],
   });
   // Cabo de terra (JL402202): borne − → carcaça do motor, perto do motor de partida.
   const terraMotor = soma(M, [-0.04, ESQUERDA * 0.0, -0.045]);
   g.push({
     id: 'eletrica.cabo_terra', cor: '#24272c', explosao: [0.04, ESQUERDA * 0.2, -0.08], rotulo: soma(esc(soma(borneNeg, terraMotor), 0.5), [0, ESQUERDA * 0.05, -0.05]),
-    formas: [{ tipo: 'tubo', raio: 0.004, pontos: [soma(borneNeg, [0, 0, 0.006]), [borneNeg[0] + 0.02, borneNeg[1] + 0.01, borneNeg[2] + 0.02], [B[0] + 0.12, ESQUERDA * 0.06, B[2] - 0.08], [terraMotor[0] - 0.04, terraMotor[1] + 0.03, terraMotor[2] + 0.0], terraMotor] }],
+    formas: [{ tipo: 'tubo', raio: 0.004, pontos: [soma(borneNeg, esc(r.altoBat, 0.006)), nb(-bc / 2 - 0.02, 0, topo + 0.01), nb(-bc / 2 - 0.01, DIREITA * (bl / 2 + 0.018), topo - 0.02), nb(bc / 2, DIREITA * (bl / 2 + 0.018), -0.02), [r.rele[0], DIREITA * 0.085, r.rele[2] - 0.08], [terraMotor[0] - 0.04, terraMotor[1] - 0.02, terraMotor[2] + 0.03], terraMotor] }],
   });
   // Motor de partida (prancha 23): carcaça cilíndrica com o pinhão do lado de dentro (direita) e o borne em cima.
   g.push({
@@ -217,7 +224,7 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   // Chicote principal (do lado dos consumidores): emenda na saída do regulador → caixa de fusíveis (7,5 A e 15 A) → ao longo do quadro, sob o tanque →
   // farol e painel. O desenho só mostra o caminho da corrente de consumo.
   const CF = r.caixaFusiveis;
-  const caminhoChicote: V3[] = [emenda, [emenda[0] + 0.005, ESQUERDA * 0.035, emenda[2]], [CF[0] - 0.05, CF[1], CF[2] - 0.03], soma(CF, [0.02, 0, 0]), [B[0] + 0.15, ESQUERDA * 0.05, B[2] + 0.1], [0.75, ESQUERDA * 0.07, 0.8], [0.95, 0.0, 0.83], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [-0.03, 0, -0.03])];
+  const caminhoChicote: V3[] = [soma(CF, [0.02, 0, 0]), [0.12, ESQUERDA * 0.05, 0.78], [0.3, ESQUERDA * 0.088, 0.70], [0.45, ESQUERDA * 0.088, 0.68], emenda, [0.75, ESQUERDA * 0.07, 0.8], [0.95, 0.0, 0.83], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [-0.03, 0, -0.03])];
   g.push({
     id: 'eletrica.chicote', cor: '#2f5fa8', explosao: [0, ESQUERDA * 0.12, 0.08], rotulo: soma(caminhoChicote[5], [0, 0, 0.05]),
     formas: [

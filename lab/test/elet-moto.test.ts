@@ -40,7 +40,7 @@ describe('o alternador no lugar dele na moto (P56)', () => {
     for (let i = 0; i < F.length; i++) for (let j = i + 1; j < F.length; j++) { if (juntos.slice(1).some((re) => re.test(F[i][0]) && re.test(F[j][0]))) continue; const n = penetra(F[i][1], Z, F[j][1], Z) + penetra(F[j][1], Z, F[i][1], Z); if (n > 0) out.push(`${F[i][0]} × ${F[j][0]}: ${n}`); }
     expect(out).toEqual([]);
   }, 60000);
-  it('o teste acusa: bateria e regulador 60 mm mais altos', () => { expect(cruzam(pecas([0, 60, 0]), fios()).length).toBeGreaterThan(0); }, 60000);
+  it('o teste acusa: bateria e regulador 60 mm mais à frente', () => { expect(cruzam(pecas([-60, 0, 0]), fios()).length).toBeGreaterThan(0); }, 60000);
   it('as peças grandes não se atravessam', () => {
     const G = pecas().filter(([p]) => /^(regulador|caixa_bateria|tampa_bateria|copo_rotor|farol_corpo|ventoinha_aro)/.test(p)), out: string[] = [];
     for (const [a, A] of G) for (const [b, B] of G) if (a < b && conjuntoDe(a) !== conjuntoDe(b) && penetra(A, Z, B, Z) + penetra(B, Z, A, Z) > 0) out.push(`${a} × ${b}`); expect(out).toEqual([]);
@@ -70,7 +70,7 @@ describe('dentro do regulador (P56, cena 5)', () => {
     const C = cabos(), out: string[] = []; for (let i = 0; i < C.length; i++) for (let j = i + 1; j < C.length; j++) if (!emenda(C[i][0], C[j][0]) && penetra(C[i][1], Z, C[j][1], Z) + penetra(C[j][1], Z, C[i][1], Z) > 0) out.push(`${C[i][0]} × ${C[j][0]}`);
     // Diodos: longe dos fios que não são os dele.
     for (const d of DIODOS) for (const n of NOMES_DENTRO) if (n !== `${d.saida ? 'sobe' : 'desce'}_${d.f}`) for (const p of FIOS_DENTRO[n].p.length ? percurso(FIOS_DENTRO[n].p).p : []) {
-      const c = levar('regulador', d.o), dx = Math.max(0, Math.abs(p[2] - c[2]) - DENTRO.comprimento / 2), r = Math.hypot(p[0] - c[0], p[1] - c[1]); if (dx === 0 && r < DENTRO.raio + 1.3) out.push(`diodo ${d.f} ${d.saida} × ${n}`);
+      const c = levar('regulador', d.o), e = levar('regulador', [d.o[0] + 1, d.o[1], d.o[2]]), q = [0, 1, 2].map((i) => p[i] - c[i]), ao = q.reduce((s, x, i) => s + x * (e[i] - c[i]), 0), dx = Math.max(0, Math.abs(ao) - DENTRO.comprimento / 2), r = Math.sqrt(Math.max(0, q.reduce((s, x) => s + x * x, 0) - ao * ao)); if (dx === 0 && r < DENTRO.raio + 1.3) out.push(`diodo ${d.f} ${d.saida} × ${n}`);
     }
     expect(out).toEqual([]);
     const v = glb.get('regulador')!; let zMax = 0, xMax = 0; for (let i = 0; i < v.length; i += 3) { xMax = Math.max(xMax, v[i]); zMax = Math.max(zMax, v[i + 2]); }

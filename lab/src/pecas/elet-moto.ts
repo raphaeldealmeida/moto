@@ -20,16 +20,20 @@ export const NESTA_CENA = (nome: string) => nome !== 'farol_lampada' && (PARTES_
 
 const fan = geometriaArref().find((g) => g.id === 'arref.ventoinha')!.formas.map((f) => (f as { centro: P3 }).centro).filter(Boolean);
 const meioFan = [0, 1, 2].map((i) => (Math.min(...fan.map((c) => c[i])) + Math.max(...fan.map((c) => c[i]))) / 2);
-/** Onde fica cada conjunto e o giro dele em volta do eixo vertical (graus). O regulador tem as aletas para trás; o farol olha para a frente. */
-export const NA_MOTO: Record<Conjunto, { o: P3; giro: number }> = {
-  regulador: { o: naCena(r.regulador), giro: 90 }, bateria: { o: naCena(r.bateria), giro: 180 },
+export interface Lugar { o: P3; /** em volta do eixo vertical (graus). */ giro: number; /** depois, em volta do eixo que atravessa a moto: positivo levanta a traseira (graus). */ inclina?: number }
+/** Onde fica cada conjunto e como está virado. O regulador fica de pé, com as aletas para a esquerda e os fios saindo para a frente; a bateria,
+ *  inclinada, com os bornes do lado esquerdo e o positivo na frente; o farol olha para a frente. */
+export const NA_MOTO: Record<Conjunto, Lugar> = {
+  regulador: { o: naCena(r.regulador), giro: 0, inclina: 90 + r.tomboReg }, bateria: { o: naCena(r.bateria), giro: 0, inclina: (r.inclinaBat * 180) / Math.PI },
   farol: { o: naCena(r.farol), giro: -90 }, ventoinha: { o: naCena(meioFan), giro: -90 },
 };
-/** Leva um ponto do conjunto (mm, no referencial do arquivo) para a moto. */
-export function levar(c: Conjunto, p: P3): P3 {
-  const { o, giro } = NA_MOTO[c], a = (giro * Math.PI) / 180, s = Math.round(Math.sin(a)), k = Math.round(Math.cos(a));
-  return [o[0] + k * p[0] + s * p[2], o[1] + p[1], o[2] - s * p[0] + k * p[2]];
+/** Leva um ponto (mm, no referencial do arquivo) para um lugar da moto. */
+export function porEm({ o, giro, inclina = 0 }: Lugar, p: P3): P3 {
+  const a = (giro * Math.PI) / 180, s = Math.round(Math.sin(a)), k = Math.round(Math.cos(a)), x = k * p[0] + s * p[2], i = (inclina * Math.PI) / 180, ci = Math.cos(i), si = Math.sin(i);
+  return [o[0] + ci * x - si * p[1], o[1] + si * x + ci * p[1], o[2] - s * p[0] + k * p[2]];
 }
+/** Leva um ponto do conjunto (mm, no referencial do arquivo) para a moto. */
+export const levar = (c: Conjunto, p: P3): P3 => porEm(NA_MOTO[c], p);
 
 // ---------- Fios ----------
 export type FioMoto = 'fase_0' | 'fase_1' | 'fase_2' | 'saida' | 'cargas' | 'bateria' | 'farol' | 'ventoinha';
@@ -37,17 +41,19 @@ const G = Math.PI / 180, pol = (raio: number, g: number, z: number): P3 => [raio
 const BORNE = levar('bateria', [-62.5, 45.5, 30]), FAROL = levar('farol', [0, 0, -46]), FAN = levar('ventoinha', [0, 0, -26]);
 /** Terminal do regulador: `x` é a posição dele na fila, no referencial do arquivo. */
 const terminal = (x: number, y = 62.4) => levar('regulador', [x, y, 4]);
-const EMENDA: P3 = [400, 322, -172], RAMO: P3 = [22, 404, -60];
-const fase = (f: number): Fio => { const s = 1 - f, t = terminal(-7 + 7 * s); return { cor: '#e2b714', r: 1.9, p: [
-  pol(80.8, 140 + 2.6 * s, 21.5), pol(88, 139 + 3.6 * s, 21), [-68 - 6 * s, 92 + 4 * s, 14], [-42 - 6 * s, 170 + 3 * s, -10], [10 - 6 * s, 262 + 6 * s, -40],
-  [110, 338 + 7 * s, -58 + 2 * s], [230, 345 + 7 * s, -85], [400, 345 + 7 * s, -118 + s], [505, 336 + 5 * s, t[2]], [t[0] - 1, 314 + 2 * s, t[2]], [t[0], 303, t[2]], t] }; };
+const EMENDA: P3 = [180, 290, -40], RAMO: P3 = [22, 404, -60];
+const soma3 = (a: P3, b: P3): P3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+/** Os três fios sobem do alternador, passam sob o tanque e chegam ao regulador pela frente dele. */
+const fase = (f: number): Fio => { const s = 1 - f, x = -7 + 7 * s, t = terminal(x), antes = (d: number) => terminal(x, 62.4 + d); return { cor: '#e2b714', r: 1.9, p: [
+  pol(80.8, 140 + 2.6 * s, 21.5), pol(88, 139 + 3.6 * s, 21), [-68 - 6 * s, 92 + 4 * s, 14], [-42 - 6 * s, 170 + 3 * s, -10], [10 - 6 * s, 238 + 6 * s, -32],
+  [72 - 2 * s, 248 + 7 * s, -26], antes(58), antes(14), t] }; };
 const VERM = '#c0342b', T = terminal(9);
 /** Do primeiro ponto ao último é o sentido da corrente positiva (na bateria: entrando nela). */
 export const FIOS_MOTO: Record<FioMoto, Fio> = {
   fase_0: fase(0), fase_1: fase(1), fase_2: fase(2),
-  saida: { cor: VERM, r: 2, p: [T, [T[0], 303, T[2]], [T[0] - 4, 318, T[2] - 3], [500, 326, -166], [450, 325, -171], EMENDA] },
-  cargas: { cor: VERM, r: 2, p: [EMENDA, [330, 326, -152], [262, 324, -104], [150, 372, -72], RAMO] },
-  bateria: { cor: VERM, r: 2, p: [EMENDA, [418, 317, -178], [446, 316, -176], [470, 306, -160], [BORNE[0], 288, BORNE[2]], BORNE] },
+  saida: { cor: VERM, r: 2, p: [T, terminal(9, 74), soma3(terminal(12, 88), [0, 6, -4]), [172, 270, -22], EMENDA] },
+  cargas: { cor: VERM, r: 2, p: [EMENDA, [165, 325, -48], [120, 372, -56], [70, 396, -60], RAMO] },
+  bateria: { cor: VERM, r: 2, p: [EMENDA, [215, 316, -62], [280, 332, -88], [335, 332, -106], [BORNE[0] - 4, BORNE[1] + 12, BORNE[2]], BORNE] },
   farol: { cor: VERM, r: 1.8, p: [RAMO, [-110, 424, -90], [-200, 440, -118], [-300, 478, -118], [FAROL[0] + 30, FAROL[1] - 2, -118], FAROL] },
   ventoinha: { cor: VERM, r: 1.8, p: [RAMO, [-50, 398, -72], [-112, 356, -96], [-150, 290, -112], [FAN[0] + 24, FAN[1] + 14, FAN[2]], FAN] },
 };

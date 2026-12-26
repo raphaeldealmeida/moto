@@ -11,13 +11,18 @@ export const A = (i: number) => `${num(i, 1)} A`, sinal = (i: number) => `${i < 
 export const lar = (x: string) => `<b style="color:var(--cor-recebe)">${x}</b>`, azul = (x: string) => `<b style="color:var(--cor-cede)">${x}</b>`, roxo = (x: string) => `<b style="color:var(--cor-norte)">${x}</b>`, verm = (x: string) => `<b style="color:var(--cor-falha)">${x}</b>`;
 
 // ---------- Vistas: para onde olha, de que direção, a largura e a altura (mm) que precisam caber, e quanto a moto aparece ----------
+/** Direção no referencial do regulador levada para a moto. */
+const dirReg = (p: P3): P3 => { const a = levar('regulador', p), b = levar('regulador', [0, 0, 0]); return [a[0] - b[0], a[1] - b[1], a[2] - b[2]]; };
+/** Quem olha dentro do regulador vê o lado de trás dele, e os fios saem para o alto da tela, como na foto da peça. */
+const DE_FRENTE_REG = dirReg([-0.34, 0.1, -1]);
+export const ALTO_REG: [number, number] = [dirReg([0, 1, 0])[0], dirReg([0, 1, 0])[1]];
 export type VistaAlt = [P3, P3, number, number, number];
 export const VISTAS = {
   moto: [[95, 150, -100], [-0.28, 0.1, 1], 2150, 1230, 1], motoEmPe: [[40, 180, -100], [-0.2, 0.1, 1], 1230, 1000, 1], chegando: [[-2, 34, 0], [-0.5, 0.2, 1], 300, 240, 0.75],
   aberta: [[0, 18, 172], [-0.95, 0.32, 0.6], 520, 270, 0.8], abertaEmPe: [[0, 0, 170], [-0.62, 0.95, 0.5], 330, 420, 0.7], folga: [[50.4, 0, 12], [-0.16, 0.1, 1], 21, 16, 0],
   frente: [[-10, 24, 0], [-0.45, 0.2, 1], 205, 178, 0.7], frenteEmPe: [[-10, 8, 0], [-0.45, 0.2, 1], 205, 178, 0.7], bobina: [[42.5, 1, 6], [-0.55, 0.32, 1], 70, 43, 0], bobinaEmPe: [[44, 1, 6], [-0.5, 0.32, 1], 46, 52, 0],
-  diodos: [levar('regulador', [-3, 8, 6]), [-1, 0.1, 0.34], 205, 122, 0], diodosEmPe: [levar('regulador', [-3, 5, 6]), [-1, 0.1, 0.34], 108, 148, 0],
-  regulador: [[262, 166, -60], [0.42, 0.14, 1], 700, 530, 0.5], baixo: [[45, 236, -100], [0.12, 0.1, 1], 1200, 700, 0.75],
+  diodos: [levar('regulador', [-3, 8, 6]), DE_FRENTE_REG, 205, 122, 0], diodosEmPe: [levar('regulador', [-3, 5, 6]), DE_FRENTE_REG, 108, 148, 0],
+  regulador: [[262, 182, -60], [0.42, 0.14, 1], 720, 560, 0.5], baixo: [[45, 236, -100], [0.12, 0.1, 1], 1200, 700, 0.75],
 } satisfies Record<string, VistaAlt>;
 export type NomeVista = Exclude<keyof typeof VISTAS, `${string}EmPe`>;
 export const LONGE = new Set<NomeVista>(['moto', 'chegando', 'regulador', 'diodos', 'baixo']);   // onde aparece o que está fora do alternador

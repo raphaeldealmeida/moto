@@ -1203,6 +1203,7 @@
         "eletrica.bateria_altura",
         "eletrica.bateria_x",
         "eletrica.bateria_z",
+        "eletrica.bateria_inclinacao",
         "eletrica.bateria_carga",
         "eletrica.fracao_util_partida",
         "eletrica.consumo_chave"
@@ -3457,7 +3458,7 @@
       "passos": [
         {
           "id": "eb1",
-          "texto": "Tirar o banco do piloto (2 parafusos M10) e as 2 capas de PVC; soltar primeiro o borne negativo (chave T M10).",
+          "texto": "Tirar o banco do garupa (chave na fechadura) e, só depois, o do piloto (2 parafusos; puxar para trás). Tirar as 2 capas de PVC; soltar primeiro o borne negativo (chave T M10).",
           "pecas": [
             "eletrica.cabo_terra"
           ],

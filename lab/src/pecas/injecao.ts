@@ -70,9 +70,10 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   return {
     janela, d, cima, corpo, raioFuro, pontaInjetor, injetor, eixoInjetor, caixaFiltro, dimsCaixa,
     tanque, exTanque, zTanque, flange, raioFlange: valor('injecao.bomba_flange_diametro', s) / 2, pivoBoia, bracoBoia: 0.14,
-    // ECU sob o banco do piloto, junto da bateria (figura do roteamento do chicote, nota de treinamento da FI).
-    ecu: [0.42, 0, 0.705],
-    canister: [0.6, DIREITA * 0.11, 0.5],
+    // ECU em pé, presa no lado esquerdo da caixa da bateria; cânister deitado, atravessado na moto, logo atrás da bateria (figuras do chicote da nota
+    // de treinamento da FI, p. 31 e 33 impressas; foto do dono).
+    ecu: [0.345, 0.06, 0.675],
+    canister: [0.19, 0, 0.735],
     purga: soma(corpo, [-0.03, DIREITA * 0.07, -0.05]),
     manopla: soma(fr.guidao, [0, DIREITA * 0.33, 0]),
     cabecote, e, f,
@@ -204,12 +205,13 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, ESQUERDA * 0.1, 0.05], rotulo: [0.95, ESQUERDA * 0.03, 0.82],
     formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, soma(polia, [0.05, ESQUERDA * 0.004, 0.02]), [0.9, ESQUERDA * 0.03, 0.8], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
   });
-  // ECU: caixa chata sob o banco do piloto, em cima da bateria.
+  // ECU: caixa chata, em pé, com a mesma inclinação da caixa da bateria.
+  const incEcu = valor('eletrica.bateria_inclinacao', s), exEcu: V3 = [Math.cos(incEcu), 0, -Math.sin(incEcu)];
   g.push({
-    id: 'injecao.ecu', cor: '#1d3c5a', explosao: [0, 0, 0.16], rotulo: soma(r.ecu, [0, 0, 0.05]),
+    id: 'injecao.ecu', cor: '#1d3c5a', explosao: [0, 0.16, 0], rotulo: soma(r.ecu, [0, 0.03, 0.05]),
     formas: [
-      { tipo: 'caixa', centro: r.ecu, ex: [1, 0, 0], dims: [0.1, 0.08, 0.03] },
-      { tipo: 'caixa', centro: soma(r.ecu, [0.055, 0, 0]), ex: [1, 0, 0], dims: [0.012, 0.05, 0.02] },   // conector
+      { tipo: 'caixa', centro: r.ecu, ex: exEcu, dims: [0.1, 0.03, 0.08] },
+      { tipo: 'caixa', centro: soma(r.ecu, esc(exEcu, 0.055)), ex: exEcu, dims: [0.012, 0.02, 0.05] },   // conector
     ],
   });
 
@@ -218,10 +220,10 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   const Ca = r.canister;
   const respiro = soma(soma(r.tanque, esc(zt, -ALTURA_TANQUE / 2)), soma(esc(xt, -0.17), [0, DIREITA * 0.08, 0]));
   g.push({
-    id: 'injecao.canister', cor: '#2c2f33', explosao: [0, DIREITA * 0.16, -0.06], rotulo: soma(Ca, [0, DIREITA * 0.03, -0.1]),
+    id: 'injecao.canister', cor: '#2c2f33', explosao: [-0.14, 0, 0.1], rotulo: soma(Ca, [0, 0, 0.09]),
     formas: [
-      { tipo: 'cilindro', centro: Ca, eixo: [0, 0, 1], raio: 0.03, comprimento: 0.12 },
-      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [0, 0, -0.06]), soma(Ca, [0.02, 0, 0.12]), soma(Ca, [0, 0, 0.06])] },   // tanque → Y → cânister
+      { tipo: 'cilindro', centro: Ca, eixo: [0, 1, 0], raio: 0.045, comprimento: 0.12 },
+      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [0, 0, -0.06]), [0.45, DIREITA * 0.1, 0.7], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
     ],
   });
   // Válvula de purga (unidirecional) e a mangueira até o corpo de borboleta, depois da borboleta (vácuo da admissão).

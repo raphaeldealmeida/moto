@@ -3,7 +3,7 @@
 // (guidão, farol, bateria, cabeçote, virabrequim); tudo é suposição e a ficha diz isso. Nada entra em conta.
 import { valor, type Subst } from '../parametros';
 import { comY, esc, referencias, soma, unit, type Forma, type Geometria, type V3 } from './freio-d';
-import { refEletrica } from './eletrica';
+import { naBateria, refEletrica } from './eletrica';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -69,8 +69,8 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
   g.push({ id: 'p39.18', cor: '#b9c0c9', explosao: [0, 0, 0.1], rotulo: cChave, formas: [{ tipo: 'cilindro', centro: cChave, eixo: [0, 0, 1], raio: 0.015, comprimento: 0.028 }] });
 
   // CDI sobre a bateria e bobinas atrás do cabeçote.
-  const cCdi: V3 = [el.bateria[0], 0, el.bateria[2] + el.dimsBateria[2] / 2 + 0.02];
-  g.push({ id: 'p24.3', cor: '#6b7480', explosao: [0, 0, 0.12], rotulo: cCdi, formas: [cx(cCdi, [0.08, 0.052, 0.025])] });
+  const cCdi: V3 = naBateria(el, 0, 0, el.dimsBateria[2] / 2 + 0.03);
+  g.push({ id: 'p24.3', cor: '#6b7480', explosao: [0, 0, 0.12], rotulo: cCdi, formas: [{ tipo: 'caixa', centro: cCdi, ex: el.frenteBat, dims: [0.08, 0.052, 0.025] }] });
   const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.1));
   for (const [id, sy] of [['p24.7', L], ['p24.8', R]] as [string, number][]) {
     const c = comY(soma(cabecote, esc(f, -0.11)), sy * 0.045);

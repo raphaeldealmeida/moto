@@ -9,7 +9,8 @@ import { DURA, instante, saida } from '../src/pecas/partida-viva2';
 import { PARTES, PRESA, SOLTA, type Giros } from '../src/pecas/partida-viva';
 import { grafo, peca } from '../src/pecas/grafo';
 import { ficha } from '../src/catalogo';
-import { naCena } from '../src/pecas/elet-moto';
+import { CURSO_MAX, CURSO_PARADA, DESENHO, estadoSusp, PARTES as PARTES_SUSP, quadroDe } from '../src/pecas/susp-viva';
+import { naCena, porEm } from '../src/pecas/elet-moto';
 import { geometriaTrem } from '../src/pecas/trem-forca';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
@@ -23,7 +24,7 @@ function alt(nome: string, k: number, teta: number, u = 0, mais: Record<string, 
   const v = elet.get(nome)!.slice(), c = conjuntoU(nome), q = c ? { a: 0, o: NADA } : poseAberta(nome, k, teta, u), co = Math.cos(q.a), se = Math.sin(q.a), d = mais[pecaDaMalha(nome)] ?? NADA;
   for (let i = 0; i < v.length; i += 3) {
     const p: P3 = [v[i], v[i + 1], v[i + 2]]; let w: P3;
-    if (c) { const { o, giro } = LUGAR_U[c], s = Math.round(Math.sin(giro * R)), n = Math.round(Math.cos(giro * R)); w = [o[0] + n * p[0] + s * p[2], o[1] + p[1], o[2] - s * p[0] + n * p[2]]; }
+    if (c) w = porEm(LUGAR_U[c], p);
     else w = [co * p[0] - se * p[1] + q.o[0], se * p[0] + co * p[1] + q.o[1], p[2] + (z ?? q.o[2])];
     w = soma(w, d); v[i] = w[0]; v[i + 1] = w[1]; v[i + 2] = w[2];
   }
@@ -81,15 +82,28 @@ describe('dois relógios, um diretor', () => {
 const naMoto = (mais: Record<string, P3> = {}, tampa = false, u = 0): Posta[] => EXEMPLARES.filter((x) => NESTA_PAGINA(x.nome) && x.nome !== 'carcaca' && (tampa || x.nome !== 'tampa_magneto')).map((x) => alt(x.nome, x.k, 0.3, u, mais));
 const motorPartida = (mais: Record<string, P3> = {}): Posta[] => [...part.keys()].filter((n) => /^motor_|^pinhao/.test(n)).map((n) => { const [id, s] = trem(n, 0, g(0, 0)), d = mais['eletrica.motor_partida'] ?? NADA, t = s.t.slice(); for (let i = 0; i < t.length; i++) t[i] += d[i % 3]; return [id, solido(t)]; });
 const fio = (n: FioU): Posta => { const { pos, ix } = solidoFio(FIOS_U[n]); return [n, solido(Float64Array.from(ix.flatMap((i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]])))]; };
-/** Caixas das peças L1, já no referencial do desenho. */
-function caixaL1(id: string): [P3, P3][] { return formasL1(id).filter((f) => f.tipo === 'caixa').map((f) => { const c = naCena(f.centro), d = f.dims; return [[c[0] - d[0] * 500, c[1] - d[2] * 500, c[2] - d[1] * 500], [c[0] + d[0] * 500, c[1] + d[2] * 500, c[2] + d[1] * 500]]; }); }
-const naCaixa = (s: Solido, [a, b]: [P3, P3]) => { let n = 0; for (let i = 0; i < s.amostras.length; i += 3) if ([0, 1, 2].every((k) => s.amostras[i + k] > a[k] + 0.2 && s.amostras[i + k] < b[k] - 0.2)) n++; return n; };
+/** Caixas das peças L1, já no referencial do desenho: centro, os três eixos (frente, lado, alto da caixa) e as meias medidas. */
+interface Caixa { c: P3; eixos: P3[]; meia: P3 }
+function caixaL1(id: string): Caixa[] { return formasL1(id).filter((f) => f.tipo === 'caixa').map((f) => { const L = Math.hypot(...f.ex), x: P3 = [-f.ex[0] / L, f.ex[2] / L, f.ex[1] / L]; return { c: naCena(f.centro), eixos: [x, [0, 0, 1], [-x[1], x[0], 0]], meia: [f.dims[0] * 500, f.dims[1] * 500, f.dims[2] * 500] }; }); }
+const naCaixa = (s: Solido, { c, eixos, meia }: Caixa) => { let n = 0; for (let i = 0; i < s.amostras.length; i += 3) if (eixos.every((e, k) => Math.abs([0, 1, 2].reduce((t, j) => t + (s.amostras[i + j] - c[j]) * e[j], 0)) < meia[k] - 0.2)) n++; return n; };
 const LIGA: Record<string, RegExp> = { fase: /capa_estator|pontas_estator|chicote_regulador/, saida: /chicote_regulador/, rele: /fusivel/, bateria: /borne_mais|_rele_1|corpo_rele/, partida: /_rele_2|corpo_rele|motor_borne/, terra: /borne_menos/, farol: /farol/, ventoinha: /ventoinha/, cargas: /^$/, painel: /^$/ };
 
 describe('no lugar, na moto (P58, etapa 2)', () => {
   it('nenhuma peça atravessa outra, com o relé e o motor de partida no lugar', () => {
     const S = [...naMoto(), ...motorPartida()], dono = (n: string) => (/^motor_|^pinhao/.test(n) ? 'motor' : conjuntoU(n.replace(/#.*/, '')) ?? 'alternador'); expect(batem(S, (a, b) => dono(a) !== dono(b))).toEqual([]);
     for (const [n, s] of S) for (const id of ['eletrica.chicote', 'eletrica.caixa_bateria']) for (const c of caixaL1(id)) expect(naCaixa(s, c), `${n} × ${id}`).toBe(0);
+  }, 60000);
+  it('a bateria e a caixa dela não encostam no amortecedor nem na balança, em todo o curso da roda', () => {
+    const susp = (['amortecedor', 'balanca'] as const).flatMap((a) => [...pecasDoGlb(`../public/pecas/detalhado/susp-t-${a}.glb`)].map(([n, v]) => [a, n, v] as const));
+    const bat = naMoto().filter(([n]) => /_bateria|^borne_m/.test(n)), curso = (c: number, baixa = 0) => { const e = estadoSusp(c); return susp.flatMap(([a, n, v]): Posta[] => {
+      const p = PARTES_SUSP[n]; if (!p) return []; const q = quadroDe(a, e, p.anda), t = v.slice();
+      // As que andam com o olhal de cima sobem com o quadro: no desenho, o amortecedor tem o comprimento DESENHO.
+      const dz = p.anda === 'cima' || p.anda === 'mola' ? e.L - DESENHO : 0;
+      for (let i = 0; i < v.length; i += 3) { const [x, y, z] = [v[i], v[i + 1], v[i + 2] + dz], w = [0, 1, 2].map((j) => q.o[j] + q.x[j] * x + q.y[j] * y + q.z[j] * z); t.set(soma(naCena([w[0] / 1000, w[1] / 1000, w[2] / 1000]), [0, baixa, 0]), i); }
+      return [[`susp:${n}`, solido(t)]]; }); };
+    const deles = (a: string, b: string) => a.startsWith('susp:') !== b.startsWith('susp:');
+    for (const c of [0, CURSO_PARADA, CURSO_MAX]) { const S = curso(c); expect(batem([...bat, ...S], deles)).toEqual([]); for (const [n, s] of S) for (const k of caixaL1('eletrica.caixa_bateria')) expect(naCaixa(s, k), `${n} × caixa, curso ${c}`).toBe(0); }
+    expect(batem([...bat, ...curso(CURSO_PARADA, 65)], deles).length).toBeGreaterThan(0);   // o teste acusa: na altura antiga (65 mm mais baixa) ela entrava no amortecedor
   }, 60000);
   it('nenhum fio atravessa peça nem outro fio, fora de onde se liga', () => {
     const P = [...naMoto(), ...motorPartida()], F = NOMES_FIO_U.map(fio), out: string[] = [];
@@ -99,7 +113,7 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
     for (const [f, a] of F) for (const id of ['eletrica.chicote', 'eletrica.caixa_bateria']) for (const c of caixaL1(id)) if (!(f === 'painel' && id === 'eletrica.chicote') && naCaixa(a, c)) out.push(`${f} × ${id}`);
     expect(out).toEqual([]);
   }, 60000);
-  it('o teste acusa: o relé 40 mm para dentro entra na bateria', () => { expect(batem(naMoto({ 'eletrica.rele_partida': [0, 0, 40] }).filter(([n]) => /rele|_bateria/.test(n)), (a, b) => /rele/.test(a) !== /rele/.test(b)).length).toBeGreaterThan(0); });
+  it('o teste acusa: o relé levado para dentro da bateria', () => { expect(batem(naMoto({ 'eletrica.rele_partida': [130, 20, 70] }).filter(([n]) => /rele|_bateria/.test(n)), (a, b) => /rele/.test(a) !== /rele/.test(b)).length).toBeGreaterThan(0); });
   it('os fios que levam corrente começam onde o anterior termina, e o que entra na emenda é o que sai dela', () => {
     for (const n of ['cargas', 'rele', 'painel'] as const) expect(FIOS_U[n].p[0]).toEqual(FIOS_U.saida.p.at(-1));
     for (const rpm of [1400, 5000]) for (const f of [true, false]) { const e = estadoElet(rpm, f, true), i = (n: FioU) => correnteNoFio(n, e); expect(i('saida')).toBeCloseTo(i('cargas') + i('painel') + i('rele'), 9); expect(i('cargas')).toBeCloseTo(i('farol') + i('ventoinha'), 9); expect(i('bateria')).toBe(i('rele')); }

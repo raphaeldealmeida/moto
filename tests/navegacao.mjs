@@ -83,7 +83,9 @@ async function antigo(a, [de, para]) {
 const fila = [...TELAS.flatMap((t) => [(a) => tela(a, t, false), (a) => tela(a, t, true)]), ...ANTIGOS.map((t) => (a) => antigo(a, t))];
 const total = fila.length, t0 = Date.now();
 await Promise.all(Array.from({ length: Math.min(10, Math.max(2, os.cpus().length - 4)) }, async () => { const a = await aba(); for (let f; (f = fila.shift());) await f(a).catch((e) => problemas.push(`falhou: ${e.message}`)); }));
-chrome.kill(); servidor.close(); await dorme(300); fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5 });
+// O Chrome ainda grava no perfil enquanto fecha: esperar ele sair (até 5 s). Sobra de pasta temporária não é falha de tela.
+const saiu = new Promise((r) => chrome.once('exit', r)); chrome.kill(); servidor.close(); await Promise.race([saiu, dorme(5000)]);
+try { fs.rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch (e) { console.log(`aviso: sobrou ${perfil} (${e.code})`); }
 console.log(problemas.sort().join('\n') || 'nenhum problema');
 console.log(`${total} conferências (${TELAS.length} telas em 2 tamanhos, ${ANTIGOS.length} endereços antigos), ${problemas.length} com problema, ${Math.round((Date.now() - t0) / 1000)} s`);
 process.exit(problemas.length ? 1 : 0);

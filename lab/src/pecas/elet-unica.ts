@@ -2,7 +2,7 @@
 // (relé, caixa de fusíveis, painel, cabos de partida e de terra), a que peça do grafo cada malha pertence e para onde cada uma vai ao
 // desmontar. Puro (sem Three.js). Referencial (mm): o de elet-viva.ts e de partida-viva.ts, que têm a mesma origem.
 import { refEletrica, geometriaEletrica } from './eletrica';
-import { conjuntoDe, FIOS_MOTO, levar, naCena, NA_MOTO, type Conjunto, type FioMoto } from './elet-moto';
+import { conjuntoDe, FIOS_MOTO, levar, naCena, NA_MOTO, porEm, type Conjunto, type FioMoto, type Lugar } from './elet-moto';
 import { PARTES_ELET, type Fio, type P3 } from './elet-viva';
 import { EIXOS, pose, type Giros, type Pose } from './partida-viva';
 
@@ -28,13 +28,13 @@ export const ficaComPartida = (nome: string) => nome in ADOTA;
 
 // ---------- O que está no lugar, na moto ----------
 export type ConjuntoU = Conjunto | 'rele';
-/** O relé fica 28 mm mais para fora que no modelo L1: a forma detalhada é mais funda, e no lugar do L1 entraria na bateria. */
-const RELE = { o: ((p) => [p[0], p[1], p[2] - 28] as P3)(naCena(r.rele)), giro: 180 };
-export const LUGAR_U: Record<ConjuntoU, { o: P3; giro: number }> = { ...NA_MOTO, rele: RELE };
+/** O relé fica no lado direito da moto, com os bornes para fora. */
+const RELE: Lugar = { o: naCena(r.rele), giro: 180 };
+export const LUGAR_U: Record<ConjuntoU, Lugar> = { ...NA_MOTO, rele: RELE };
 export const conjuntoU = (nome: string): ConjuntoU | null => (/_rele|fusivel/.test(nome) ? 'rele' : conjuntoDe(nome));
 export const NESTA_PAGINA = (nome: string) => nome !== 'farol_lampada' && (PARTES_ELET[nome].arquivo === 'alternador' || conjuntoU(nome) !== null);
 /** Ponto do relé (mm, no referencial do arquivo) no lugar dele. */
-export const noRele = (p: P3): P3 => [RELE.o[0] - p[0], RELE.o[1] + p[1], RELE.o[2] - p[2]];
+export const noRele = (p: P3): P3 => porEm(RELE, p);
 /** Peças que só existem em L1 e aparecem com a forma simples. `motor_partida` só enquanto a detalhada não chega. */
 export const PECAS_L1 = { 'eletrica.painel': /cilindro/, 'eletrica.chicote': /caixa/, 'eletrica.caixa_bateria': /./, 'eletrica.motor_partida': /./ } as Record<string, RegExp>;
 export const formasL1 = (id: string) => geometriaEletrica().find((g) => g.id === id)!.formas.filter((f) => PECAS_L1[id].test(f.tipo));
@@ -46,11 +46,11 @@ const CF = naCena(r.caixaFusiveis), PAINEL = naCena(r.painel), BORNE: P3 = [EIXO
 /** Do primeiro ponto ao último é o sentido da corrente positiva: para dentro da bateria em `rele` e `bateria`; para o motor de partida em `partida`. */
 export const FIOS_U: Record<FioU, Fio> = {
   ...FIOS_MOTO,
-  rele: { cor: VERM, r: 2, p: [E, [400, 312, -192], [388, 296, -216], [380, 276, -226], [380, 262, -227]] },
-  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 14, POLO[1] + 8, POLO[2] - 6], [450, 280, -222], [473, 298, -186], [476, 294, -156], MAIS] },
-  painel: { cor: VERM, r: 1.6, p: [E, [406, 306, -140], [404, 298, -92], [394, 284, -52], [393, 254, CF[2]], [364, 246, CF[2]], [300, 296, -34], [180, 372, -30], [30, 428, -34], [-130, 462, -60], [-236, 520, -96], [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
-  partida: { cor: VERM, r: 2.6, p: [POLO2, [POLO2[0] - 8, POLO2[1] - 14, POLO2[2] - 4], [366, 190, -214], [300, 164, -176], [200, 172, -146], [110, 188, -134], [60, 182, -131], BORNE] },
-  terra: { cor: PRETO, r: 2.4, p: [MENOS, [348, 286, -148], [330, 296, -132], [306, 270, -112], [290, 200, -92], [230, 120, -80], [150, 82, -70], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
+  rele: { cor: VERM, r: 2, p: [E, [212, 316, -88], [236, 322, -165], [276, 312, -218], [274, 286, -237], noRele([12.6, 18.2, 12.5])] },
+  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 14, POLO[1] + 10, POLO[2] - 5], [324, 302, -226], [331, 324, -190], [337, 330, -146], [MAIS[0] - 6, MAIS[1] + 14, MAIS[2] - 8], MAIS] },
+  painel: { cor: VERM, r: 1.6, p: [E, [214, 298, -31], [270, 299, -27], [420, 322, -26], [560, 356, -42], [650, 384, -110], [CF[0] - 30, CF[1] - 6, CF[2]], [CF[0], CF[1] + 5, CF[2]], [CF[0] - 24, CF[1] + 14, CF[2] + 34], [650, 402, -96], [560, 370, -36], [420, 334, -20], [270, 312, -20], [205, 318, -24], [180, 372, -30], [30, 428, -34], [-130, 462, -60], [-236, 520, -96], [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
+  partida: { cor: VERM, r: 2.6, p: [POLO2, [POLO2[0] - 4, POLO2[1] - 16, POLO2[2] - 9], [272, 198, -240], [225, 178, -192], [180, 173, -152], [110, 188, -134], [60, 182, -131], BORNE] },
+  terra: { cor: PRETO, r: 2.4, p: [MENOS, [MENOS[0] + 12, MENOS[1] + 13, MENOS[2] - 6], [502, 356, -150], [496, 336, -196], [430, 292, -206], [350, 214, -206], [290, 178, -196], [230, 128, -140], [165, 92, -90], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
 };
 export const NOMES_FIO_U = Object.keys(FIOS_U) as FioU[];
 /** Quanto passa em cada fio (A), com a conta da E012. No fio da emenda para as cargas vai só o que segue para o farol e a ventoinha: o

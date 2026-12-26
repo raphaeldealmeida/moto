@@ -895,7 +895,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caixa de 100 × 80 × 30 mm sob o banco do piloto, em cima da bateria (figura do roteamento do chicote da nota de treinamento da FI: ECU junto da bateria e dos relés); tamanho e lugar exato desenhados. Forma L1, nada medido"
+    "nota": "Caixa de 100 × 80 × 30 mm em pé, presa no lado esquerdo da caixa da bateria (figuras do chicote da nota de treinamento da FI, p. 31, 33 e 34 impressas; prancha 50 da UG2); tamanho desenhado. Forma L1, nada medido"
    },
    "fotos": [
     {
@@ -1014,7 +1014,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Cilindro de Ø60 × 120 mm do lado direito, atrás do motor; tamanho e lugar desenhados. Ligações pelo esquema do EVAP da nota de treinamento da FI (p. 56–57). Forma L1, nada medido"
+    "nota": "Cilindro de Ø90 × 120 mm deitado, atravessado na moto, logo atrás da bateria (figura do chicote da nota de treinamento da FI, p. 33 impressa); tamanho estimado pela foto do dono, com a bateria de 150 mm como escala. Ligações pelo esquema do EVAP da nota de treinamento da FI (p. 56–57). Forma L1, nada medido"
    },
    "fotos": [
     {

@@ -37,7 +37,7 @@ describe('elétrica em 3D (P10.4)', () => {
       expect(fato(id).metodo, id).toBe('documento');
       expect(fato(id).fonte.documento, id).toMatch(/^https:\/\//);
     }
-    for (const id of ['eletrica.rotor_diametro', 'eletrica.bateria_x', 'eletrica.bateria_z', 'eletrica.regulador_lado', 'eletrica.motor_partida_diametro']) {
+    for (const id of ['eletrica.rotor_diametro', 'eletrica.regulador_lado', 'eletrica.motor_partida_diametro']) {
       const f = fato(id);
       expect(f.metodo, id).toBe('suposicao');
       expect(f.faixa[1], id).toBeGreaterThan(f.faixa[0]);
@@ -65,21 +65,25 @@ describe('elétrica em 3D (P10.4)', () => {
     const B = r.bateria;
     expect(B[0]).toBeLessThan(refTrem().pivo[0]);              // atrás do pivô da balança: sob o banco
     expect(B[2] + r.dimsBateria[2] / 2).toBeLessThan(0.8);     // abaixo do banco (~0,8 m)
-    expect(norma(sub(r.regulador, B))).toBeLessThan(0.2);
-    expect(norma(sub(r.rele, B))).toBeLessThan(0.15);
+    // Figuras do chicote (nota de treinamento da FI, p. 31 e 33 impressas): regulador à esquerda e relé à direita, os dois à frente da bateria.
+    expect(norma(sub(r.regulador, B))).toBeLessThan(0.25); expect(r.regulador[1]).toBeGreaterThan(0); expect(r.regulador[0]).toBeGreaterThan(B[0]);
+    expect(norma(sub(r.rele, B))).toBeLessThan(0.2); expect(r.rele[1]).toBeLessThan(0); expect(r.rele[0]).toBeGreaterThan(B[0]);
+    // A bateria é inclinada (a traseira mais alta), com o borne + na frente e os dois bornes do lado esquerdo dela.
+    for (const id of ['eletrica.bateria_x', 'eletrica.bateria_z', 'eletrica.bateria_inclinacao']) expect(fato(id).metodo, id).toBe('foto-calibrada');
+    expect(r.frenteBat[2]).toBeLessThan(0); const [mais, menos] = geo('eletrica.bateria').formas.slice(2).map(centro);
+    expect(mais[0]).toBeGreaterThan(menos[0] + 0.1); expect(mais[2]).toBeLessThan(menos[2]); for (const b of [mais, menos]) expect(b[1]).toBeGreaterThan(B[1]);
     // Fios do estator: saem do magneto e chegam ao regulador.
     const fios = tubo('eletrica.fios_estator');
     expect(fios[0][1]).toBeGreaterThan(Y_ESTATOR[1]);
     expect(norma(sub(fios.at(-1)!, r.regulador))).toBeLessThan(r.ladoRegulador);
-    // Cabo de carga: do regulador, passando pelo relé (fusível), ao borne + (lado direito, em cima).
+    // Cabo de carga: do regulador, passando pelo relé (fusível), ao borne + (na frente, em cima).
     const carga = tubo('eletrica.cabo_carga');
     expect(norma(sub(carga[0], r.regulador))).toBeLessThan(r.ladoRegulador);
     expect(Math.min(...carga.map((p) => norma(sub(p, r.rele))))).toBeLessThan(0.03);
-    expect(carga.at(-1)![2]).toBeGreaterThan(B[2] + r.dimsBateria[2] / 2);
-    expect(carga.at(-1)![1]).toBeLessThan(0);
-    // Terra: do borne − (esquerdo) à carcaça; partida: do relé ao motor de partida.
+    expect(norma(sub(carga.at(-1)!, mais))).toBeLessThan(0.01);
+    // Terra: do borne − (atrás) à carcaça; partida: do relé ao motor de partida.
     const terra = tubo('eletrica.cabo_terra');
-    expect(terra[0][1]).toBeGreaterThan(0);
+    expect(norma(sub(terra[0], menos))).toBeLessThan(0.01);
     expect(norma(sub(terra.at(-1)!, r.motorPartida))).toBeLessThan(0.1);
     const partida = tubo('eletrica.cabo_partida');
     expect(norma(sub(partida[0], r.rele))).toBeLessThan(0.05);

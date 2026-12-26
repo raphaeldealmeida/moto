@@ -141,6 +141,20 @@
  ],
  "como": [
   {
+   "titulo": "Chegar à bateria e tirá-la",
+   "passos": [
+    "Banco do garupa primeiro: chave na fechadura, girar no sentido horário, puxar a ponta da frente e retirar.",
+    "Só então o banco do piloto: tirar os parafusos de fixação, puxar a ponta de trás para trás e retirar.",
+    "A bateria está embaixo do banco do piloto, inclinada, à frente do cânister. Soltar primeiro o cabo negativo (o de trás) e depois o positivo (o da frente, de capa vermelha).",
+    "Soltar a cinta de borracha e tirar a bateria. Na volta, positivo primeiro e negativo por último."
+   ],
+   "fonte": {
+    "documento": "manuais/manual-dominar-ns200.pdf",
+    "local": "p. 34 (bancos dianteiro e traseiro; bateria abaixo do banco dianteiro); ordem dos cabos: manuais/bajaj_pulsar_200_nsServiceManual.pdf, p. 16-16. A p. 55 do manual BR diz que a bateria fica sob o assento do passageiro: a p. 34 e a foto do dono mostram que é o do piloto"
+   },
+   "variante": "Dominar NS200 BR 2026 (bancos); Pulsar 200 NS (cabos)"
+  },
+  {
    "titulo": "Carregar a bateria VRLA (fora da moto)",
    "passos": [
     "Tirar a bateria da moto e limpar bem.",

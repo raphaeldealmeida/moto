@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 257 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 258 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -665,6 +665,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P58 · Uma página só para a elétrica (25/12/2026): `#F5-ELET`, com três modos (Entender, Mexer, Desmontar), no lugar das três páginas, que saíram por escolha do dono. Laudo em `docs/lotes/conferencia-p58.md`. Em aberto: o Mexer é mais lento que a página antiga sem placa de vídeo.
 - [x] P59 · Farol de LED da UG2 (25/12/2026): potência não publicada; a E012 segue com a H4 de 55 W e compara com LED suposto de 15 a 36 W. Em marcha lenta com tudo ainda descarrega, mas a ventoinha passa a pesar mais que o farol. Só verificação.
 - [ ] P60 · Marcha lenta da UG2 é 1500 ± 100 rpm e o fato usa 1400, da FI anterior: muda a E012 e o que mais usar o fato (achado na P59, 25/12/2026).
+- [x] P61 · A bateria no lugar dela (25/12/2026): sob o banco do piloto, inclinada, à frente do cânister; regulador, relé, ECU, fusíveis e cânister também reposicionados pelas figuras da nota de treinamento da FI. Só verificação: lugar lido em figura, sem medida na moto.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

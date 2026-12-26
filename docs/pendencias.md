@@ -79,6 +79,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P58 | Uma página só para a elétrica: Entender, Mexer e Desmontar no lugar das três de hoje | página | feito (25/12/2026): `#F5-ELET` é a página única; as três antigas saíram e estão no git (`76bce91`) |
 | P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | feito (25/12/2026): potência não publicada; base segue em 55 W e a E012 compara com LED suposto de 15 a 36 W |
 | P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
+| P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
 
 ---
 
@@ -630,3 +631,10 @@ Achado em 25/12/2026, na P59. `motor.rot_marcha_lenta` é 1400 ± 50 rpm, do man
 **Fazer:** escrever a regra em `docs/margens.md`; trocar o fato (1500, faixa 1400 a 1600, com a fonte da UG2); rodar `ref/gerar_casos.py` e reexecutar o que usa o fato (E012, E017, E018 e as páginas 3D; procure por `rot_marcha_lenta`), com antes e depois nos cadernos. Procurar também "1400" escrito à mão em páginas, aulas e manutenção.
 **Pronto:** fato com fonte da UG2, testes passando e cadernos com antes e depois.
 **Atenção:** na E012 muda a resposta. Com LED de 24 W, a marcha lenta com tudo ligado passa de descarregar 0,9 A para um empate (+0,1 A); com a H4, de 3,0 para 2,1 A.
+
+## P61: a bateria no lugar dela
+
+**Feito (25/12/2026).** Pedido do dono, com foto: a bateria do 3D atravessava o amortecedor traseiro. Agora fica sob o banco do piloto, inclinada 22° (faixa de 17 a 27°), com o borne + na frente. Regulador, relé, ECU, caixa de fusíveis e cânister também mudaram de lugar, e os cabos foram refeitos (`lab/src/pecas/eletrica.ts`, `elet-moto.ts`, `elet-unica.ts`, `injecao.ts`). Um teste confere que a bateria e a caixa não tocam o amortecedor nem a balança com a roda no começo, na altura parada e no fim do curso.
+**Fonte:** figuras do chicote da nota de treinamento da FI ABS (versão anterior; p. 28 a 34 impressas), com a escala do entre-eixos. O manual BR da UG2 se contradiz: a p. 34 põe a bateria sob o banco dianteiro, a p. 55 sob o do passageiro; a foto do dono confirma a p. 34.
+**Ordem dos bancos:** garupa primeiro, depois piloto (dono e manual BR, p. 34), no Desmontar e na manutenção.
+**Fica aproximado:** as posições são lidas em figura, sem medida na moto. É só verificação, não validação.

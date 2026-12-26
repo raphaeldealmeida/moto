@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ALT, EXEMPLARES, faseDoDente, fluxo, PARTES_ELET, retificada, type ArquivoElet, type EstadoElet, type Fio, type P3 } from '../../pecas/elet-viva';
 import { poseAberta, TAMPA_SOME, type FalhaElet, type InstanteElet } from '../../pecas/elet-viva2';
-import { balanco, chegadaMoto, conduz as conduzDiodo, conjuntoDe, DENTRO, DIODOS, ENTRE_CLAROES, FIOS_DENTRO, FIOS_MOTO, levar, NA_MOTO, NESTA_CENA, NOMES_DENTRO, travessia, type FioDentro, type FioMoto } from '../../pecas/elet-moto';
+import { balanco, chegadaMoto, conduz as conduzDiodo, conjuntoDe, DENTRO, DIODOS, ENTRE_CLAROES, FIOS_DENTRO, FIOS_MOTO, levar, NA_MOTO, NESTA_CENA, NOMES_DENTRO, travessia, type FioDentro, type FioMoto, type Lugar } from '../../pecas/elet-moto';
 import { suave } from '../../pecas/partida-viva2';
 import { esmaecer, saidaVazia, type deslize, type Deslizavel } from '../deslize';
 import { material, type Acabamento, type Estudio } from '../estudio';
@@ -16,7 +16,7 @@ export const V = (q: P3) => new THREE.Vector3(q[0] / 1000, q[1] / 1000, q[2] / 1
 export interface VivaAlt extends Deslizavel { nome: string; k: number; base: THREE.Color; vis: number; fora: THREE.Matrix4 | null }
 /** O que muda de uma página para outra. Sem opções, é a cena da página do alternador. */
 export interface OpcoesAlt {
-  nesta?: (nome: string) => boolean; lugar?: (nome: string) => { o: P3; giro: number } | null; fios?: Record<string, Fio>; longe?: (vista: string) => boolean;
+  nesta?: (nome: string) => boolean; lugar?: (nome: string) => Lugar | null; fios?: Record<string, Fio>; longe?: (vista: string) => boolean;
   /** Muda o que apareceria, a opacidade, a posição (m) e a cor de uma peça. */ mostra?: (nome: string, padrao: boolean) => boolean; veu?: (nome: string) => number; desvio?: (nome: string) => THREE.Vector3 | undefined; tingir?: (v: VivaAlt) => void;
   fioVisivel?: (n: string, padrao: boolean) => boolean; veuFio?: (n: string) => number; desvioFio?: (n: string) => THREE.Vector3 | undefined;
   /** Corrente (A) em cada fio, fora os três do alternador. */ corrente?: (n: string, e: EstadoElet) => number; chegada?: (n: string, t: number) => number; /** fios que levam só corrente da bateria (azul) ou só a do saldo. */ daBateria?: (n: string) => boolean;
@@ -46,7 +46,7 @@ export function cenaAlternador(est: Estudio, opc: OpcoesAlt = {}) {
         const c = lugar(x.nome), cor = x.nome === 'ima' ? (x.k % 2 ? SUL : NORTE) : x.nome === 'bobina' ? 0x80695b : /_bateria$/.test(x.nome) ? (x.nome === 'tampa_bateria' ? 0x9aa0a8 : 0x7c828b) : PARTES_ELET[x.nome].cor, me = material(cor, acabamento(x.nome)); me.mat.side = THREE.FrontSide; if (PARTES_ELET[x.nome].vidro) me.mat.envMapIntensity = 0.35;
         if (x.nome === 'nucleo_estator') tingirDentes(me.mat);
         const m = new THREE.Mesh(o.geometry as THREE.BufferGeometry, me.mat); m.matrixAutoUpdate = false; m.castShadow = !PARTES_ELET[x.nome].vidro; cena.add(m);
-        vivas.push({ ...me, m, de: saidaVazia(), nome: x.nome, k: x.k, base: new THREE.Color(cor), vis: -1, fora: c && new THREE.Matrix4().makeRotationY(c.giro * G).setPosition(V(c.o)) });
+        vivas.push({ ...me, m, de: saidaVazia(), nome: x.nome, k: x.k, base: new THREE.Color(cor), vis: -1, fora: c && new THREE.Matrix4().makeRotationZ((c.inclina ?? 0) * G).multiply(new THREE.Matrix4().makeRotationY(c.giro * G)).setPosition(V(c.o)) });
       }
     });
   });

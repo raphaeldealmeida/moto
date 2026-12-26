@@ -534,7 +534,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; 12 aletas compridas e 3 curtas contadas na foto do PD402006, com os fios virados para baixo no desenho. Posição: sob o banco do piloto, com a bateria (figura do roteamento do chicote da nota de treinamento da FI); atrás da bateria e à direita é desenho. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 12 aletas compridas, 3 curtas e 12 pinos contados na foto do PD402006; os fios saem por cima, como na foto; tamanho suposto"
+    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; 12 aletas compridas e 3 curtas contadas na foto do PD402006, com os fios saindo para a frente. Posição: lado esquerdo, por fora do quadro, à frente da bateria (figuras do chicote da nota de treinamento da FI, p. 28, 31 e 33 impressas; lida com a escala do entre-eixos). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 12 aletas compridas, 3 curtas e 12 pinos contados na foto do PD402006; tamanho suposto"
    },
    "fotos": [
     {
@@ -573,7 +573,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "cotas sem fonte (P15: anúncio do DT402004 com medidas)",
-    "posição exata sob o banco"
+    "posição exata: lida em figura, sem medida na moto"
    ],
    "catalogoUg2": {
     "prancha": "49",
@@ -617,7 +617,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34; figura do roteamento do chicote da nota de treinamento): x e z suposições com faixa. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
+    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34), inclinada uns 22°, com a traseira mais alta, o borne + na frente e o cânister logo atrás: lugar e inclinação lidos nas figuras do chicote da nota de treinamento da FI (p. 28, 29 e 34 impressas), com a escala do entre-eixos, e conferidos com a foto do dono. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
    },
    "fotos": [
     {
@@ -636,7 +636,7 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "comprimento: o anúncio repete 10,5 cm; conferir em outra fonte (padrão YTX9-BS: 150 mm)",
-    "posição sob o banco: suposição",
+    "posição lida em figura do manual e em foto; sem medida na moto",
     "loja: não buscada (P10.4 cobriu forma e posição); buscar pelo código"
    ]
   },
@@ -667,7 +667,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota: envolve a bateria com 10 mm de folga. Forma L1, nada medido"
+    "nota": "Sem cota: envolve a bateria com 10 mm de folga e tem a mesma inclinação. Forma L1, nada medido"
    },
    "fotos": [
     {
@@ -753,7 +753,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pela figura do chicote (relé com a bateria, sob o banco); o lado direito é desenho. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): placa preta, lata, dois bornes de cobre com porcas e porta-fusível branco pela foto do DH201124; medidas a olho"
+    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pelas figuras do chicote da nota de treinamento da FI (p. 33 e 34 impressas): lado direito, à frente da bateria. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): placa preta, lata, dois bornes de cobre com porcas e porta-fusível branco pela foto do DH201124; medidas a olho"
    },
    "fotos": [
     {
@@ -1078,7 +1078,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Caminho pela figura do roteamento do chicote da nota de treinamento da FI (sob o banco → ao longo do quadro, sob o tanque → frente); a caixa de fusíveis (7,5 e 15 A) pelo diagrama de carga da FI. Só o caminho. Forma L1 (tubo), sem cota: nada medido"
+    "nota": "Caminho pela figura do roteamento do chicote da nota de treinamento da FI (sob o banco → ao longo do quadro, sob o tanque → frente); a caixa de fusíveis (7,5 e 15 A) fica atrás do cânister, sob o banco do garupa (p. 33 impressa). Só o caminho. Forma L1 (tubo), sem cota: nada medido"
    },
    "fotos": [
     {
