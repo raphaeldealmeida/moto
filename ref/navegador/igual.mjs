@@ -89,8 +89,8 @@ async function velocidade() {
   const LUGARES = { 'F5-ELET': [['passo 1', 'passeio', 0], ['passo 3', 'passeio', 2], ['passo 7', 'passeio', 6], ['passo 9', 'passeio', 8], ['passo 12', 'passeio', 11], ['Mexer', 'modo', 1]] }[rota], soma = LUGARES.map(() => [0, 0]);
   const c = await abrirChrome('veloz'); await c.tamanho(W, H);
   for (let v = 0; v < voltas; v++) for (const lado of v % 2 ? [1, 0] : [0, 1]) {
-    await c.abrir(`${[A, B][lado]}/moto/pecas/#${rota}`, tema); await c.rodar(AJUDA); await dorme(5000);
-    for (const [i, [, onde, n]] of LUGARES.entries()) { await c.rodar(onde === 'modo' ? `__modo(${n})` : `document.querySelectorAll('.passeio-numeros button')[${n}].click()`); await dorme(i ? 3500 : 9000); soma[i][lado] += await c.quadros(5000) / voltas; }
+    await c.abrir(`${[A, B][lado]}/moto/pecas/#${rota}`, tema); await c.rodar(AJUDA);
+    for (const [i, [, onde, n]] of LUGARES.entries()) { await c.rodar(onde === 'modo' ? `__modo(${n})` : `document.querySelectorAll('.passeio-numeros button')[${n}].click()`); await dorme(i ? 2500 : 8000); soma[i][lado] += await c.quadros(4000) / voltas; }
   }
   let ta = 0, tb = 0; LUGARES.forEach(([nome], i) => { const [a, b] = soma[i]; ta += 1 / a; tb += 1 / b; console.log(`${nome}: ${a.toFixed(1)} → ${b.toFixed(1)} quadros/s (${((100 * b) / a).toFixed(0)} %)`); });
   console.log(`todos juntos, pelo tempo por quadro: ${((100 * ta) / tb).toFixed(1)} %`); await c.fechar();

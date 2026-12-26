@@ -31,7 +31,7 @@ const DO_CABO = new Set(['eletrica.bateria', 'eletrica.rele_partida', 'eletrica.
 
 export function montarF5Unica(el: HTMLElement, arg = '') {
   const pg = pagina<VerU, Foco, ReturnType<typeof doSistema>>(el, DEFINICAO, {
-    inicio: abertura(arg), palco: { chao: MOTO[1] / 1000, perto: 0.012, pisoFundo: false, sombraMeia: 0.9, sombraCentro: [0.1, -0.1, 0] }, moto: { origem: MOTO, giro: Math.PI, janela: 0.09 }, estado: doSistema(),
+    inicio: abertura(arg), palco: { chao: MOTO[1] / 1000, perto: 0.012, pisoFundo: false, sombraMeia: 0.9, sombraCentro: [0.1, -0.1, 0] }, janela: 0.09, estado: doSistema(),
   }), { est, estado, ida, palco, rotulos, deslizar, fechar3d, arrumar, escolherVer, soltarOnde, tocarOuNao, livreDoPasso, estreita, livre, projeta, poe } = pg, { camera } = est;
   const viva = cenaUnica(est, rotulos), { alt, part } = viva;
 

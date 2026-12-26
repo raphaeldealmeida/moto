@@ -56,13 +56,13 @@ export interface Sistema<V extends string, F extends string> {
 }
 
 export function pagina<V extends string, F extends string, X extends object>(el: HTMLElement, def: Definicao<V, F>, opc: {
-  inicio: { modo: Modo; passo: number }; palco: Parameters<typeof estudio>[1]; /** onde fica a origem da moto translúcida na cena, e o giro dela. */ moto: { origem: P3; giro: number; janela?: number }; estado: X;
+  inicio: { modo: Modo; passo: number }; palco: Parameters<typeof estudio>[1]; /** raio (m) da janela aberta na moto translúcida. */ janela?: number; estado: X;
 }) {
   const TOTAL = def.perguntas.length, TUDO = def.oQueVer[0]; let sis!: Sistema<V, F>;
   el.append(h('h2', {}, def.titulo));
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'sis-pe' }); palco.append(rotulos, pe); el.append(visual);
   const est = estudio(palco, opc.palco), { camera, ctl } = est; ctl.zoomToCursor = true;
-  const moto = motoFantasma(est.cena, V(opc.moto.origem), opc.moto.giro); moto.janela = opc.moto.janela ?? 0;
+  const moto = motoFantasma(est.cena, V(def.moto.origem), def.moto.giro); moto.janela = opc.janela ?? 0;
   const base: Estado<V, F> = {
     ...opc.inicio, guiado: opc.inicio.modo === 'entender', tocando: true, ate: null, eSe: false, nomes: true, ver: TUDO.v, vista: TUDO.vista, foco: def.separar[0].v, sepAlvo: 0, sep: 0, corte: '',
     proc: '', feitos: [], mover: {}, selecionada: '', ficha: false, camSolta: false, quente: true,
