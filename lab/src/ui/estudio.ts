@@ -82,16 +82,16 @@ export interface Estudio {
   /** Ajusta o tamanho ao do palco; devolve true se mudou. */ medir: () => boolean;
   desenhar: () => void; descartar: () => void;
 }
-/** Monta o renderizador no começo do `palco`. `chao`: altura (m) do plano que recebe a sombra. `perto`: o mais perto (m) que a câmera enxerga.
+/** Monta o renderizador no começo do `palco`. `chao`: altura (m) do plano que recebe a sombra. `perto`: o mais perto (m) que a câmera enxerga; `longe`: o mais longe.
  *  `pisoFundo`: false tira do contorno a borda do piso, que riscava o que é transparente.
  *  `sombraMeia` e `sombraCentro`: metade do lado e meio (m) da região que faz sombra; a cena maior pede mais. */
-export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30, perto = 0.05, pisoFundo = true, sombraMeia = 0.35, sombraCentro = [0, 0, 0] as [number, number, number] } = {}): Estudio {
+export function estudio(palco: HTMLElement, { chao = -0.092, fov = 30, perto = 0.05, longe = 6, pisoFundo = true, sombraMeia = 0.35, sombraCentro = [0, 0, 0] as [number, number, number] } = {}): Estudio {
   const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.localClippingEnabled = true;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   palco.prepend(renderer.domElement);
-  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, perto, 6), ctl = new OrbitControls(camera, renderer.domElement);
+  const cena = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, perto, longe), ctl = new OrbitControls(camera, renderer.domElement);
   ctl.enableDamping = true;
   const pm = new THREE.PMREMGenerator(renderer), sala = new RoomEnvironment();
   cena.environment = pm.fromScene(sala, 0.04).texture; pm.dispose();

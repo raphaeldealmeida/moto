@@ -114,13 +114,17 @@ export function pagina<V extends string, F extends string, X extends object>(el:
     if (!desfazer) verProc();
   }, (id) => { estado.selecionada = id; });
   const andou = new Map<string, Record<string, P3>>();
+  proc.hidden = proc.querySelectorAll('option').length < 2;           // sem procedimento do manual, só separar e cortar
   const verProc = () => { const v = def.vistaDoProc(estado.proc, estado.feitos); if (v !== estado.vista) { deslizar(); estado.vista = v; estado.camSolta = false; selOnde.value = ''; } };
   proc.addEventListener('change', (ev) => { if ((ev.target as HTMLElement).tagName !== 'SELECT') return; fechar3d(); estado.proc = (ev.target as HTMLSelectElement).value; escolherVer(TUDO.v); estado.selecionada = ''; verProc(); });
   proc.addEventListener('click', (ev) => { if ((ev.target as HTMLElement).dataset.recomecar !== undefined) verProc(); });
 
   // ---------- Painel: ficha da peça, em qualquer modo ----------
   const pFicha = h('div', { class: 'sis-ficha' }), ficha = h('div', { class: 'ficha' }), clicou = h('p', { class: 'nota' }); pFicha.append(botao('‹ Voltar', () => { estado.ficha = false; estado.selecionada = ''; arrumar(); }), clicou, ficha);
-  let fichaDe = ''; const poeFicha = () => { const v = sis.valor(estado.selecionada), k = `${estado.selecionada}|${v}`; if (k === fichaDe) return; fichaDe = k; mostrarFicha(ficha, estado.selecionada, v, (id) => selecionar(id), def.pecas); };
+  let fichaDe = ''; const poeFicha = () => { const v = sis.valor(estado.selecionada), k = `${estado.selecionada}|${v}`; if (k === fichaDe) return; fichaDe = k;
+    const so = def.soNoCatalogo?.[estado.selecionada]; if (!so) { mostrarFicha(ficha, estado.selecionada, v, (id) => selecionar(id), def.pecas); return; }
+    ficha.innerHTML = `<h3>${so.nome}</h3><p>${so.funcao}</p>${v ? `<p class="agora"><strong>Agora:</strong> ${v}</p>` : ''}<p class="meta"><a href="#CAT/${estado.selecionada}">Ficha completa no catálogo</a></p>`;
+  };
   function selecionar(id: string, nome?: string, cat?: string) {
     estado.selecionada = id; estado.ficha = true; fichaDe = ''; clicou.innerHTML = nome ? `Você clicou em: <strong>${nome}</strong>, que faz parte desta peça.${cat ? ` <a href="#CAT/${cat}">Ver no catálogo</a>.` : ''}` : ''; clicou.hidden = !nome; poeFicha(); arrumar(); miolo.scrollTop = 0; if (painel.classList.contains('recolhido')) disp.recolher.click();
   }
@@ -243,7 +247,7 @@ export function pagina<V extends string, F extends string, X extends object>(el:
     requestAnimationFrame(quadro);
   }
   return {
-    est, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
+    est, /** a moto translúcida. */ moto, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
     deslizar, fechar3d, arrumar, porModo, escolherVer, soltarOnde: () => { selOnde.value = ''; }, tocarOuNao, livreDoPasso, estreita, livre, topoLivre: () => topo_, medidas: () => ({ w: larg, h: alt, peTopo }),
     seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar,
   };

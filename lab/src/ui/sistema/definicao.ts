@@ -23,6 +23,7 @@ export interface Definicao<V extends string = string, F extends string = string>
   /** Caixas de corte, no modo Desmontar. */ cortes: { v: string; t: string; vista: string }[];
   /** Nomes que aparecem fora do passeio. */ nomes: NomeDePeca[];
   /** Peças da página (ids do grafo): decide os procedimentos e o que a ficha abre aqui mesmo. */ pecas: Set<string>;
+  /** Peças da página que não estão no grafo, pelo código do catálogo: a ficha mostra isto e leva a ele. */ soNoCatalogo?: Record<string, { nome: string; funcao: string }>;
   /** Quanto cada peça anda (mm, na cena) num passo de procedimento. */ mover: (passo: PassoDoManual) => Record<string, P3>;
   /** De onde olhar num procedimento, com os passos já feitos. */ vistaDoProc: (proc: string, feitos: string[]) => string;
   /** O nome do controle deslizante sob a cena. */ linha: string;

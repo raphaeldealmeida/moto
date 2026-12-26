@@ -431,3 +431,8 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
 /* Freio dianteiro (`fd-`): barras de folga e pressão sobre a cena */
 .fd-medidor { position: absolute; right: calc(var(--dir, 0px) + 14px); width: 190px; display: grid; grid-template-columns: auto 1fr; gap: 5px 8px; align-items: center; padding: 7px 10px; border: 2px solid var(--suave); border-radius: 8px; background: var(--papel); font-size: 0.82rem; line-height: 1.1; pointer-events: none; } .fd-medidor[hidden] { display: none; }
 .fd-medidor span { height: 12px; border-radius: 3px; background: var(--linha); overflow: hidden; } .fd-medidor i { display: block; height: 100%; border-radius: 3px; background: var(--suave); }
+/* Suspensão traseira (`st-`): as curvas da lomba sobre a cena */
+:root { --st-com: #1f8f86; --st-sem: #d6281e; } html[data-tema="escuro"] { --st-com: #3cc4b5; --st-sem: #ff7466; }
+.st-grafico { position: absolute; z-index: 1; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); font-size: 0.8rem; line-height: 1.25; pointer-events: none; } .st-grafico[hidden] { display: none; } .st-grafico svg { display: block; width: 100%; margin: 3px 0; } .st-grafico small { font-weight: 700; }
+.st-grafico.estreito svg { height: 58px; } .st-grafico.estreito small { display: none; } .st-grafico path { vector-effect: non-scaling-stroke; }
+.st-grafico .fraca path { stroke-width: 1.6; opacity: 0.38; } .st-grafico .forte path { stroke-width: 3; } .st-grafico circle { fill: var(--st-com); stroke: var(--papel); stroke-width: 1.5; } .st-grafico[data-caso="sem"] circle { fill: var(--st-sem); }

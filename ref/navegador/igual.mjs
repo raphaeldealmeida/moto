@@ -72,6 +72,16 @@ const ROTEIROS = {
     ],
     enderecos: ['pinca'],
   },
+  'F5-SUSPT': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [], 7)), ...[0, 3, 5, 6, 7].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 5]]),
+      [['mexer', '__modo(1)', 5], ['fim', `__botao('fim do curso')`, 4], ['solta', `__botao('roda solta')`, 4], ['arrasta', `__desl('Arraste',0.6)`, 1], ['ficha', '__clicar(0.5,0.5)', 1], ['com-oleo', `__botao('Passar na lomba')`, 5], ['sem-oleo', `__botao('Passar na lomba sem')`, 5], ['sem-oleo-depois', '', 25]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['semRoda', 'amort', 'medidas', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'traseira', 'tras', 'amort'])],
+      [['separar', `__modo(2);__sel('Quanto separar',1)`, 6], ['separar-amort', `__sel('Separar','amort')`, 6], ['junto', `__sel('Quanto separar',0)`, 4]],
+      [['corte-tras', `__modo(2);__marca('Amortecedor em corte, visto por trás')`, 4], ['corte-lado', `__marca('Amortecedor em corte, visto de lado')`, 4], ['corte-curso', `__desl('Arraste',0.9)`, 1], ['sem-corte', `__marca('Amortecedor em corte, visto de lado')`, 3]], CHEIA,
+    ],
+    enderecos: ['passeio'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */

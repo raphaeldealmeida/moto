@@ -1,6 +1,7 @@
 // Teste do molde (P62): vale para todo sistema que tenha `lab/src/ui/<sistema>/definicao.ts`, sem precisar ser citado aqui.
 // Cada conferência também acusa um erro posto de propósito no exemplo.
 import { describe, expect, it } from 'vitest';
+import { ficha } from '../src/catalogo';
 import { grafo, peca } from '../src/pecas/grafo';
 import type { Definicao, P3 } from '../src/ui/sistema/definicao';
 import { DEFINICAO as EXEMPLO } from '../src/ui/exemplo/definicao';
@@ -18,10 +19,12 @@ const vistas = (d: Definicao) => {
   for (const pr of [{ id: '', passos: [] as { id: string }[] }, ...grafo.procedimentos.filter((x) => x.passos.every((p) => p.pecas.every((q) => d.pecas.has(q))))]) for (let n = 0; n <= pr.passos.length; n++) citadas.add(d.vistaDoProc(pr.id, pr.passos.slice(0, n).map((x) => x.id)));
   return [...citadas].filter((n) => [false, true].some((estreita) => { try { const v = d.vistas(n, estreita); return ![...v.a, ...v.d].every(Number.isFinite) || !(v.w > 0 && v.h > 0 && v.moto >= 0 && v.moto <= 1) || !v.d.some(Boolean); } catch { return true; } }));
 };
-/** Todo id de peça existe no grafo. */
+/** Todo id de peça existe no grafo ou, declarado à parte, no catálogo. */
 const ids = (d: Definicao) => {
   const movidas = grafo.procedimentos.filter((x) => x.passos.every((p) => p.pecas.every((q) => d.pecas.has(q)))).flatMap((x) => x.passos.flatMap((p) => Object.keys(d.mover(p))));
-  return [...new Set([...d.pecas, ...d.nomes.map((n) => n.id), ...d.sobACarenagem.map((x) => x.id), ...movidas])].filter((id) => { try { peca(id); return false; } catch { return true; } });
+  const fora = Object.keys(d.soNoCatalogo ?? {}), falta = (id: string) => { try { peca(id); return false; } catch { return true; } };
+  // As que só estão no catálogo têm ficha lá, e não estão no grafo (senão a ficha de sempre serviria).
+  return [...new Set([...d.pecas, ...d.nomes.map((n) => n.id), ...d.sobACarenagem.map((x) => x.id), ...movidas])].filter((id) => falta(id) && !fora.includes(id)).concat(fora.filter((id) => !ficha(id) || !falta(id)));
 };
 /** Peça "sob a carenagem" não aparece por fora, de nenhum lado. A carenagem é lida com o giro de meia volta; os pontos vão para esse referencial. */
 let casca: ReturnType<typeof carenagem> | undefined;
@@ -45,6 +48,7 @@ describe('molde', () => {
     expect(perguntas(com({ opcoes: ['a', 'b'] }))).toHaveLength(1); expect(perguntas(com({ opcoes: ['a', 'b', 'b'] }))).toHaveLength(1); expect(perguntas(com({ certa: 3 }))).toHaveLength(1); expect(perguntas(com({ resposta: ' ' }))).toHaveLength(1); expect(perguntas(com({ cam: [[0.2, 'lado']] }))).toHaveLength(1);
     expect(vistas(com({ cam: [[0, 'nada']] }))).toEqual(['nada']); expect(vistas({ ...E, deOnde: [['nada', '']] })).toEqual(['nada']); expect(vistas({ ...E, oQueVer: [{ v: 'x', t: '', vista: 'nada' }] })).toEqual(['nada']); expect(vistas({ ...E, vistaDoProc: () => 'nada' })).toEqual(['nada']);
     expect(ids({ ...E, pecas: new Set(['roda.x']) })).toEqual(['roda.x']); expect(ids({ ...E, nomes: [{ id: 'roda.y', t: '', em: [0, 0, 0] }] })).toEqual(['roda.y']);
+    expect(ids({ ...E, soNoCatalogo: { 'p0.0': { nome: '', funcao: '' }, 'roda.t': { nome: '', funcao: '' }, 'p28.1': { nome: '', funcao: '' } } })).toEqual(['p0.0', 'roda.t']);
     expect(aparecem({ ...E, sobACarenagem: [{ id: 'roda.t', pontos: [[0, 60, 400]] }] })).toEqual(['roda.t']);   // entre as rodas, rente ao chão, nada cobre
   }, 60000);
   it('o molde não cita sistema nenhum, e nenhum sistema copia o molde', () => {

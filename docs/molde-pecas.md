@@ -29,6 +29,10 @@ conta contínua, como no freio, devolva uma lista vazia.
 **Referencial.** A cena é em metros e a definição em milímetros. `moto: { origem, giro }` põe a moto translúcida: com o `v3` de `tres.ts`, `[0, 0, 0]` e `Math.PI / 2`;
 no referencial da elétrica, `MOTO` e `Math.PI`.
 
+**Peça que só está no catálogo.** Se ela não existe no grafo, declare-a em `soNoCatalogo`: a ficha mostra nome, função, valor de agora e a ligação. Sem procedimento do manual, a lista some.
+
+**Moto inteira em tela em pé.** A câmera recua muito, e por padrão só enxerga até 6 m: a cena some sem erro nenhum. Passe `palco: { longe: 16 }` e olhe os 390 px em tela cheia.
+
 ## Onde mudar cada coisa
 
 | Para mudar | Arquivo |
@@ -57,7 +61,7 @@ A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 pa
 | Elétrica (`F5-ELET`) | 12 perguntas | bateria, magneto | `partida`, `dentro`, `mexer`, `desmontar` | sim | nada: é o padrão |
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
-| Suspensão traseira (`F5-SUSPT`) | 6 passos | nenhum | `passeio` | não | perguntas, vistas e cena; o controle é o curso. Sem procedimento, o modo Desmontar fica com separar e cortar |
+| Suspensão traseira (`F5-SUSPT`) | 8 perguntas | nenhum | `passeio` (mesma página); `legada` | sim | nada: já está no molde (P63.2). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Transmissão (`F5-TREM`) | 6 passos (embreagem) | corrente, embreagem | `embreagem`, `cambio`, `valvulas` | não | decidir se vira uma página só, como a elétrica, ou quatro |
 | Câmbio (`F5-TREM/cambio`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena |
 | Válvulas (`F5-TREM/valvulas`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena; o tempo é o ciclo do motor |
