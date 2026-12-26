@@ -80,6 +80,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | feito (25/12/2026): potência não publicada; base segue em 55 W e a E012 compara com LED suposto de 15 a 36 W |
 | P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
 | P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
+| P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | aberta (plano aprovado pelo dono em 25/12/2026) |
 
 ---
 
@@ -639,3 +640,11 @@ Achado em 25/12/2026, na P59. `motor.rot_marcha_lenta` é 1400 ± 50 rpm, do man
 **Corrigido no mesmo dia, com mais duas fotos do dono:** na primeira versão (z = 0,685 m, 22°) metade da bateria aparecia no vão acima da roda, na vista "O caminho da carga". Nas fotos, abaixo do tubo de baixo do quadro só se vê a mola. Agora x = 0,365 m, z = 0,778 m e 27°; cânister, caixa de fusíveis e ECU também subiram. A altura segue a carenagem do 3D, que é mais alta que a moto; pelas fotos, o limite de baixo é 0,735 m. O teste novo usa a carenagem (`carenagem` em `lab/test/glb.ts`): nada disso pode aparecer por fora, de nenhum dos lados.
 **Ordem dos bancos:** garupa primeiro, depois piloto (dono e manual BR, p. 34), no Desmontar e na manutenção.
 **Fica aproximado:** as posições são lidas em figura, sem medida na moto. É só verificação, não validação.
+
+## P62: molde das páginas de Peças
+
+Pedido do dono (25/12/2026): `#F5-ELET` é o padrão das outras páginas de Peças. Plano aprovado por ele, na versão completa. **Comando:** "faça a P62" (ou "faça a etapa 1 da P62").
+**Ler:** `docs/lotes/p62-molde-pecas.md` inteiro (é o plano: estado atual, desenho, etapas, critérios e riscos); a skill `mecanismo-vivo`; `lab/src/ui/f5unica.ts` e `lab/src/ui/eletrica/`; para o piloto, `lab/src/ui/f5freiot.ts`.
+**Fazer:** as etapas 1 a 6, em ordem, com um commit em cada: rede de segurança, mudar de lugar o que já é separado, extrair a página-base, exemplo mínimo e teste, guia, piloto em `#F5-FREIOT/nova`.
+**Pronto:** os critérios do plano, com laudo em `docs/lotes/conferencia-p62.md`. A troca da página do freio traseiro espera a escolha do dono.
+**Não fazer:** refazer as outras páginas; mudar textos, contas ou peças; pôr no molde o que só um sistema usa.
