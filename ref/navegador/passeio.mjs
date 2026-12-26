@@ -9,6 +9,7 @@
 // --ocultar: seletor do que some nos q* e nos extras (por exemplo, a faixa de frase que responde a uma pergunta do juiz).
 // --filme N: além das telas, N quadros seguidos do palco em cada passo (f<passo>-<quadro>.png), para julgar o movimento. Imprime também
 //   os quadros por segundo da página em cada tamanho.
+// --so-filme: pula as telas e grava só o filme. GPU=1 no ambiente usa a placa de vídeo (o filme sai fluido; não serve para medir quadros por segundo).
 // --intervalo: ms entre os quadros do filme; um só para todos os passos ou um por passo (700,700,700,700,700,2000).
 // --extras: [{"nome":"q7","js":"s(0)","passo":3}] captura estados a mais no primeiro tamanho e tema, só o palco.
 //   Com "passo", parte daquele passo; sem ele, sai do passeio antes. No js, s(v) move o primeiro controle deslizante do palco.
@@ -25,14 +26,14 @@ const tamanhos = opc('tamanhos', '1280x980,390x844').split(',').map((t) => t.spl
 const temas = opc('temas', 'creme,escuro').split(',');
 const passos = +opc('passos', 6), assentar = +opc('assentar', 2500), base = opc('base', 'http://localhost:5173'), ocultar = opc('ocultar', ''), filme = +opc('filme', 0), intervalos = String(opc('intervalo', 700)).split(',').map(Number);
 const extras = opc('extras', '') ? JSON.parse(readFileSync(opc('extras', ''), 'utf8')) : [];
-const inicio = Date.now(), erros = new Set();
+const soFilme = args.includes('--so-filme'), inicio = Date.now(), erros = new Set();
 mkdirSync(pasta, { recursive: true });
 
 const porta = 20000 + process.pid % 12000;
 const perfil = `${process.env.TMPDIR || `${homedir()}/tmp`}/passeio-${porta}`;
 mkdirSync(perfil, { recursive: true });
-const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, '--use-gl=angle',
-  '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars', `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
+const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, ...(process.env.GPU ? ['--use-angle=gl'] : ['--use-gl=angle',
+  '--use-angle=swiftshader', '--enable-unsafe-swiftshader']), '--ignore-gpu-blocklist', '--hide-scrollbars', `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
 const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 let feitas = 0;
 try {
@@ -81,17 +82,20 @@ try {
   };
   const palco = () => rodar(`(()=>{const r=document.querySelector('.palco3d').getBoundingClientRect();return{x:r.x+scrollX,y:r.y+scrollY,width:r.width,height:r.height}})()`);
 
-  const esconder = (sim) => ocultar && rodar(`document.querySelectorAll(${JSON.stringify(ocultar)}).forEach((e)=>{e.style.visibility=${sim ? "'hidden'" : "''"}})`);
+  // Por folha de estilo: texto recriado durante o filme continua escondido.
+  const esconder = (sim) => ocultar && rodar(`(()=>{let s=document.getElementById('ocultar-juiz');if(!s){s=document.createElement('style');s.id='ocultar-juiz';document.head.append(s)}s.textContent=${JSON.stringify(ocultar)}&&${sim}?${JSON.stringify(`${ocultar}{visibility:hidden!important}`)}:''})()`);
   for (const [i, [larg, alt]] of tamanhos.entries()) for (const tema of temas) {
     const sufixo = `${i ? `-${larg}` : ''}${tema === 'escuro' ? '-escuro' : ''}`;
     if (!await abrir(larg, alt, tema)) continue;
     for (let p = 1; p <= passos; p++) {
-      if (p > 1) await rodar(`document.querySelector('.passeio .principal').click()`);
+      if (p > 1) await rodar(`(document.querySelector('.passeio .principal')??document.querySelector('.passeio-nav .principal')).click()`);
       await rodar(enquadrar); await dorme(assentar);
+      if (!soFilme) {
       await salvar(`p${p}${sufixo}`);
       await esconder(true); await salvar(`q${p}${sufixo}`, await palco()); await esconder(false);
       const t = await rodar(`({x:0,y:0,width:innerWidth,height:document.documentElement.scrollHeight})`);
       await salvar(`t${p}${sufixo}`, t);
+      }
       if (filme) {
         if (p === 1) console.log(`quadros/s ${larg}px ${tema}:`, await rodar(`new Promise((ok)=>{let n=0;const i=performance.now();(function f(t){n++;t-i<4000?requestAnimationFrame(f):ok(+(n*1000/(t-i)).toFixed(1))})(i)})`));
         await rodar(enquadrar); await esconder(true);
@@ -102,7 +106,7 @@ try {
   }
   for (const e of extras) {
     if (!await abrir(...tamanhos[0], temas[0])) break;
-    const ir = e.passo ? `for(let i=1;i<${+e.passo};i++)document.querySelector('.passeio .principal').click();`
+    const ir = e.passo ? `for(let i=1;i<${+e.passo};i++)(document.querySelector('.passeio .principal')??document.querySelector('.passeio-nav .principal')).click();`
       : `[...document.querySelectorAll('.passeio button')].find((b)=>b.textContent==='Sair').click();`;
     await rodar(`(()=>{${ir}})()`); await dorme(assentar);
     await rodar(`(()=>{const s=(v)=>{const r=document.querySelector('.comando3d input[type=range]');r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}))};${e.js ?? ''}})()`);

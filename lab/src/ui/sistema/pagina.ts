@@ -165,7 +165,8 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   });
   function nomear(q: QuadroDaVista) {
     const lista = sis.nomes(q, geral), l = livre(), vivos = new Set(lista.map((c) => c.el)); for (const d of spans) liga(d, vivos.has(d));   // só escreve o que mudou: apagar e reacender tudo custava uma disposição inteira por quadro
-    if (estreita()) tracar(lista, l.x1 - 46); else nasMargens(lista, l.x1 + 8, l.y1, tracos, Math.max(topo_ - 4, disp.cheia ? 74 : 26), topo_ - 20);
+    if (estreita()) tracar(lista, l.x1 - 46, disp.cheia ? 52 : 8);   // em tela cheia, abaixo dos botões de modo
+    else nasMargens(lista, l.x1 + 8, l.y1, tracos, Math.max(topo_ - 4, disp.cheia ? 74 : 26), topo_ - 20);
   }
 
   // ---------- Quadro: tudo sai do instante ----------

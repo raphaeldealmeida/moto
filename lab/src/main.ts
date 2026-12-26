@@ -36,7 +36,10 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
     else if (cena === 'valvulas') void import('./ui/f5valv').then((m) => m.montarF5Valv(el));
     else void import('./ui/f5trem').then((m) => m.montarF5Trem(el, arg));
   },
-  'F5-FREIOT': (el, arg) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el, arg)); },
+  'F5-FREIOT': (el, arg) => {   // `nova`: a mesma página no molde (P62), até o dono escolher
+    if (arg?.toLowerCase() === 'nova') void import('./ui/f5freiot-nova').then((m) => m.montarF5FreioTNova(el));
+    else void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el, arg));
+  },
   'F5-SUSPT': (el, arg) => { void import('./ui/f5suspt').then((m) => m.montarF5SuspT(el, arg)); },
   'F5-ARREF': (el, arg) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el, arg)); },
   'F5-OLEO': (el, arg) => { void import('./ui/f5oleo').then((m) => m.montarF5Oleo(el, arg)); },

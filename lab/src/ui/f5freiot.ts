@@ -28,6 +28,7 @@ export function montarF5FreioT(el: HTMLElement, arg = '') {
   const convite = document.createElement('button');
   convite.type = 'button'; convite.className = 'convite'; convite.textContent = 'Freio traseiro por dentro: passeio em 6 passos';
   el.append(convite);
+  { const p = h('p', { class: 'nota' }); p.innerHTML = 'Há uma página nova deste freio, em avaliação: <a href="#F5-FREIOT/nova">abrir a página nova</a>.'; el.append(p); }
   const av = h('div', { class: 'aviso' });
   av.innerHTML = `<strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E016-freio-traseiro.md</code>):<ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`
     + '<p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1), nada medido. A pinça, as pastilhas, o disco, o pedal, o cilindro mestre e o reservatório têm a forma tirada de fotos das peças. '

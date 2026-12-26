@@ -62,14 +62,14 @@ export function chamadas(palco: HTMLElement) {
   const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
   svg.setAttribute('class', 'chamadas'); svg.setAttribute('aria-hidden', 'true');
   palco.insertBefore(svg, palco.querySelector('.rotulos3d'));   // por baixo dos nomes
-  return (lista: Chamada[], larg: number) => {
+  return (lista: Chamada[], larg: number, alto = 8) => {   // alto: onde começa a primeira fileira (px)
     const fileiras: number[] = [], marcas: string[] = [];
     for (const c of [...lista].sort((a, b) => a.x - b.x)) {
       const w = c.el.offsetWidth, lx = Math.max(6, Math.min(c.x - w / 2, larg - w - 6));
       let k = fileiras.findIndex((fim) => fim + 6 < lx);
       if (k < 0) { k = fileiras.length; fileiras.push(0); }
       fileiras[k] = lx + w;
-      const ly = 8 + 25 * k, x0 = Math.max(lx + 6, Math.min(c.x, lx + w - 6)), f = (n: number) => n.toFixed(1);
+      const ly = alto + 25 * k, x0 = Math.max(lx + 6, Math.min(c.x, lx + w - 6)), f = (n: number) => n.toFixed(1);
       c.el.style.transform = `translate(${f(lx)}px, ${ly}px)`;
       marcas.push(`<line x1="${f(x0)}" y1="${ly + 18}" x2="${f(c.x)}" y2="${f(c.y)}"/><circle cx="${f(c.x)}" cy="${f(c.y)}" r="3"/>`);
     }
