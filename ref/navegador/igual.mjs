@@ -122,6 +122,16 @@ const ROTEIROS = {
     ],
     enderecos: ['dentro'],
   },
+  'F5-OLEO': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6]].map((l) => passos(l, [6], 7)), ...[0, 1, 2, 3, 4, 5, 6].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 6]]),
+      [['mexer', '__modo(1)', 5], ['estrada', `__botao('Estrada')`, 4], ['frio', `__botao('Frio e acelerado')`, 5], ['quente', `__botao('Muito quente')`, 5], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['engrenagens', 'bomba', 'valvula', 'linha', 'filtro', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['motor', 'esquerda', 'baixo', 'cabecote', 'lado'])],
+      [['separar-meio', `__modo(2);__sel('Quanto separar',1)`, 4], ['separar', '', 8], ['junto', `__sel('Quanto separar',0)`, 5]],
+      [['corte-bomba', `__modo(2);__marca('Bomba aberta')`, 4], ['corte-linha', `__marca('Tela, bomba e filtro')`, 4], ['sem-corte', `__marca('Tela, bomba e filtro')`, 3]], procedimento('proc.filtro_oleo', 2), procedimento('proc.tela_oleo', 2), procedimento('proc.bomba_oleo', 3), CHEIA,
+    ],
+    enderecos: ['dentro'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
