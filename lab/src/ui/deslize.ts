@@ -5,6 +5,8 @@ import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js
 import { suave } from '../pecas/partida-viva2';
 import type { MaterialDeEstudio } from './estudio';
 
+export { suave };
+
 /** Quanto dura a troca (s). */
 export const DESLIZE = 1.5;
 /** De onde a peça saiu. */
