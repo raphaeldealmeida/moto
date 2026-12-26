@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
 import { referencias } from '../src/pecas/freio-d';
 import { ANGULO, COTAS_FREIO, deslocarFreio, estadoFreio, FOLGA, MOLA_M, NOMES, PARTES, PIVO, torcao, torce, XP, type Estado } from '../src/pecas/freio-vivo';
+import { separar } from '../src/ui/freiod/separar';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const bruto = new Map([...pecasDoGlb('../public/pecas/detalhado/freio-d-pinca.glb'), ...pecasDoGlb('../public/pecas/detalhado/freio-d-mestre.glb'),
@@ -23,9 +24,9 @@ function noEstado(nome: string, e: Estado, ex: number): Solido {
 }
 /** Quina quebrada deixa lascas de menos de 0,1 mm: até 5 pontos, entre milhares, não contam. 1 mm de invasão dá centenas (teste abaixo). */
 const LASCAS = 5;
-function colisoes(m: number, ex = 0, erro: Record<string, P> = {}): string[] {
+function colisoes(m: number, ex = 0, erro: Record<string, P> = {}, desloca = deslocarFreio): string[] {
   const e = estadoFreio(m), out: string[] = [], S = new Map(NOMES.map((n) => [n, noEstado(n, e, ex)]));
-  const d = (n: string): P => { const a = deslocarFreio(n, e, ex), b = erro[n] ?? [0, 0, 0]; return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; };
+  const d = (n: string): P => { const a = desloca(n, e, ex), b = erro[n] ?? [0, 0, 0]; return [a[0] + b[0], a[1] + b[1], a[2] + b[2]]; };
   for (const a of NOMES) for (const b of NOMES) {
     if (a >= b || (PARTES[a].arquivo === 'mestre') !== (PARTES[b].arquivo === 'mestre')) continue;
     const n = penetra(S.get(a)!, d(a), S.get(b)!, d(b)) + penetra(S.get(b)!, d(b), S.get(a)!, d(a));
@@ -40,8 +41,12 @@ describe('freio dianteiro que se mexe (P38)', () => {
     expect([...bruto.keys()].sort()).toEqual([...NOMES].sort());
     expect(referencias().lado).toBe(-1);              // com o lado trocado, a base da pinça viraria espelho
   });
-  for (const m of [0, 0.2, 0.5, 0.65, 0.8, 1]) it(`nada atravessa nada com a manete em ${m * 100} %`, () => { expect(colisoes(m)).toEqual([]); });
+  for (const m of [0, 0.1, 0.2, 0.35, 0.5, 0.65, 0.8, 0.9, 1]) it(`nada atravessa nada com a manete em ${m * 100} %`, () => { expect(colisoes(m)).toEqual([]); });
   it('nem na vista explodida', () => { expect(colisoes(0, 1)).toEqual([]); });
+  // O caminho do separar é da página nova (P63.1). As borrachas saem do canal apertadas, como na oficina: só elas podem encostar na metade dos pistões.
+  const semBorracha = (l: string[]) => l.filter((x) => !(/vedador|guarda_po/.test(x) && x.includes('metade_pistoes')));
+  for (const ex of [0.03, 0.08, 0.15, 0.22, 0.3, 0.37, 0.45, 0.5, 0.55, 0.62, 0.7, 0.8, 0.9, 1]) it(`nem no caminho de separar, em ${ex * 100} %`, () => { expect(semBorracha(colisoes(0, ex, {}, separar))).toEqual([]); });
+  it('o teste acusa: em linha reta, a manete atravessaria o eixo dela', () => { expect(colisoes(0, 0.15).join()).toContain('manete × pivo'); });
   it('o teste acusa: com a pastilha 1 mm além, ela entra no disco', () => {
     expect(colisoes(1, 0, { pastilha_pistao_atrito: [0, 0, -1] }).join()).toContain('pastilha_pistao_atrito');
   });

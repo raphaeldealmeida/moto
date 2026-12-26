@@ -41,3 +41,7 @@ os exemplos `ui/f5freiot.ts` com `ui/freiot/` (movido por um controle) e `ui/f5u
 ## Trabalho da sessão principal, em cada módulo
 
 Conferir as telas e o diff, repetir os testes, julgar (regra em `docs/margens.md`), devolver as correções ao mesmo construtor, completar o laudo, commit, push, e só então abrir o módulo seguinte.
+
+## O que os juízes criticaram (não repita)
+
+- **P63.1:** a causa escondida: se a resposta é "a borracha puxa", tinja ou acenda a borracha, não só a seta na peça puxada. Peça escura sobre fundo escuro no corte. Nomes de peças vizinhas do mesmo lado, com traços cruzados; traço que para na peça ao lado. Cor na cena que a legenda não tem. Movimento de poucos pixels no corte: aproxime a câmera ou amplie (dizendo quanto). Começar num detalhe antes de situar na moto. Quadros quase iguais dentro de um passo.

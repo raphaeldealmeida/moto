@@ -17,6 +17,11 @@ celular são do molde, em `lab/src/ui/sistema/`. Padrão escolhido pelo dono: `#
 8. **Fotografe** todos os estados: acrescente a rota em `ROTEIROS`, em `ref/navegador/igual.mjs`, e rode
    `GPU=1 node ref/navegador/igual.mjs capturar <pasta> --url http://localhost:5173 --rota <rota> --tam 390x844 --tema escuro`. Leva uns 20 s.
 
+**Versão anterior.** A página nova assume a rota e a antiga fica em `#<rota>/legada`: basta uma linha em `LEGADAS`, em `lab/src/main.ts`. O resto do caminho
+(`legada/pinca`) chega à antiga, e os avisos nas duas páginas aparecem sozinhos. Ponha `<rota>/legada` em `tests/navegacao.mjs`; no menu e em `assuntos.js`, não.
+
+**Separar sem atravessar.** Em linha reta as peças costumam se cruzar no caminho, e só o fim não acusa. Dê a cada uma a sua vez (`freiod/separar.ts`) e teste o meio.
+
 **O tempo é da página.** O molde só pede, a cada quadro, `andar({ dt, indo, k })`, e recebe de onde olhar. Relógio, ciclo ou pedal, tanto faz. `indo` diz que a câmera está
 trocando de passo: espere a chegada para começar a história, ou deslize com `k` (0 a 1). Quem usa `ida.pose` precisa declarar as peças em `pecas()`; se a pose já sai de uma
 conta contínua, como no freio, devolva uma lista vazia.
@@ -34,6 +39,7 @@ no referencial da elétrica, `MOTO` e `Math.PI`.
 | Nomes nas margens e os traços deles | `ui/sistema/nomes.ts`; em tela estreita, `chamadas` em `ui/mecanismo.ts` |
 | Cores, tamanhos e larguras de corte da disposição | classes `sis-` em `lab/src/estilo.css` |
 | Luz, sombra, materiais | `ui/estudio.ts` |
+| Controle que anda sozinho, para nas pontas e volta (pedal, manete, curso) | `ui/sistema/curso.ts` |
 | Duração e forma da troca de passo | `ui/deslize.ts` |
 | Moto translúcida; fio ou mangueira que acende | `ui/moto-fantasma.ts`; `ui/fio-aceso.ts` |
 | Texto, pergunta, vista ou nome de um sistema | a pasta do sistema |
@@ -44,13 +50,13 @@ só o contorno de dois números do gráfico do passo 11 da elétrica oscila (0,0
 
 ## O que cada sistema já tem (25/12/2026) e o que falta para migrar
 
-A elétrica e o freio traseiro já estão no molde. As outras têm passeio de 6 passos, sem os três modos nem a moto em volta.
+A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 passos, sem os três modos nem a moto em volta.
 
 | Página | Passeio | Procedimentos do manual | Sub-rotas | Moto em volta | Falta para migrar |
 |---|---|---|---|---|---|
 | Elétrica (`F5-ELET`) | 12 perguntas | bateria, magneto | `partida`, `dentro`, `mexer`, `desmontar` | sim | nada: é o padrão |
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
-| Freio dianteiro (`F5`) | 6 passos | pastilhas, pinça | `pinca` | não | perguntas, vistas e cena; é o mais parecido com o piloto, movido pela manete |
+| Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
 | Suspensão traseira (`F5-SUSPT`) | 6 passos | nenhum | `passeio` | não | perguntas, vistas e cena; o controle é o curso. Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Transmissão (`F5-TREM`) | 6 passos (embreagem) | corrente, embreagem | `embreagem`, `cambio`, `valvulas` | não | decidir se vira uma página só, como a elétrica, ou quatro |
 | Câmbio (`F5-TREM/cambio`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena |
@@ -59,4 +65,4 @@ A elétrica e o freio traseiro já estão no molde. As outras têm passeio de 6 
 | Lubrificação (`F5-OLEO`) | 6 passos | filtro, tela, bomba | `dentro` | não | idem |
 | Injeção (`F5-INJ`) | 6 passos | corpo de borboleta, injetor, tanque e bomba | `dentro` | não | idem; o tempo é o ciclo do motor |
 
-Em todas, o texto longo dos passos vai para `mais` ("Saiba mais"), e as contas e os GLB não mudam. Migre uma por vez, em rota `/nova`, como manda "Refazer um mecanismo" na skill.
+Em todas, o texto longo dos passos vai para `mais` ("Saiba mais"), e as contas e os GLB não mudam. Migre uma por vez, com a antiga em `/legada`.

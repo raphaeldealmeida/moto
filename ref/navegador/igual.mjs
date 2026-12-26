@@ -61,6 +61,17 @@ const ROTEIROS = {
     ],
     enderecos: [],
   },
+  F5: {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [4], 7)), [['p1-meio', passo(0), 6], ['p1-fim', '', 4], ['p2-meio', passo(1), 5], ['p2-fim', '', 5]], [['p3-fim', passo(2), 9], ['p6-meio', passo(5), 9], ['p6-fim', '', 4], ['p7-fim', passo(6), 8], ['p8-aliviando', passo(7), 5]],
+      [['mexer', '__modo(1)', 5], ['parou', '', 4], ['abs-alivia', `__marca('ABS aliviando')`, 2], ['duzentos', `__marca('ABS aliviando');__botao('200 N')`, 3], ['solta', `__botao('solta')`, 4], ['arrasta', `__desl('Manete',0.6)`, 1], ['ficha', '__clicar(0.8,0.55)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['pinca', 'mestre', 'freio', 'fluido', 'abs', 'roda', 'direcao', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'frente', 'pinca', 'guidao', 'abs2'])],
+      [['separar', `__modo(2);__sel('Quanto separar',1)`, 5], ['separar-pinca', `__sel('Separar','pinca')`, 5], ['separar-mestre', `__sel('Separar','mestre')`, 5], ['junto', `__sel('Quanto separar',0)`, 4]],
+      [['corte-pinca', `__modo(2);__marca('Pinça em corte')`, 4], ['corte-mestre', `__marca('Cilindro da manete em corte')`, 4], ['corte-puxada', `__desl('Manete',0.8)`, 1], ['sem-corte', `__marca('Cilindro da manete em corte')`, 3]],
+      procedimento('proc.pastilhas_d', 4), procedimento('proc.pinca_d', 4), procedimento('proc.folga_direcao', 7), CHEIA,
+    ],
+    enderecos: ['pinca'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
@@ -96,7 +107,7 @@ function comparar() {
 
 /** Quadros por segundo com o relógio de verdade, alternando A e B no mesmo computador e na mesma sessão. */
 async function velocidade() {
-  const LUGARES = { 'F5-ELET': [['passo 1', 'passeio', 0], ['passo 3', 'passeio', 2], ['passo 7', 'passeio', 6], ['passo 9', 'passeio', 8], ['passo 12', 'passeio', 11], ['Mexer', 'modo', 1]] }[rota], soma = LUGARES.map(() => [0, 0]);
+  const LUGARES = { 'F5-ELET': [['passo 1', 'passeio', 0], ['passo 3', 'passeio', 2], ['passo 7', 'passeio', 6], ['passo 9', 'passeio', 8], ['passo 12', 'passeio', 11], ['Mexer', 'modo', 1]], F5: [1, 2, 3, 5, 7].map((n) => [`passo ${n}`, 'passeio', n - 1]).concat([['Mexer', 'modo', 1]]) }[rota], soma = LUGARES.map(() => [0, 0]);
   const c = await abrirChrome('veloz'); await c.tamanho(W, H);
   for (let v = 0; v < voltas; v++) for (const lado of v % 2 ? [1, 0] : [0, 1]) {
     await c.abrir(`${[A, B][lado]}/moto/pecas/#${rota}`, tema); await c.rodar(AJUDA);

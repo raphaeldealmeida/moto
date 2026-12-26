@@ -29,7 +29,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   // O 3D (Three.js) só é baixado quando a página F5 abre.
   E009: (el) => { void import('./ui/e009').then((m) => m.montarE009(el)); },
   SENS: (el) => { void import('./ui/sensibilidade').then((m) => m.montarSensibilidade(el)); },
-  F5: (el, arg) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el, arg)); },
+  F5: (el, arg) => { void import('./ui/f5freiod').then((m) => m.montarF5FreioD(el, arg)); },   // `pinca` abre na pergunta da pinça
   'F5-TREM': (el, arg) => {   // o câmbio e as válvulas têm cena própria; a embreagem é um passeio dentro da página do trem
     const cena = arg?.toLowerCase();
     if (cena === 'cambio') void import('./ui/f5cambio').then((m) => m.montarF5Cambio(el));
@@ -47,6 +47,12 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   MOTO: (el, arg) => { void import('./ui/moto').then((m) => m.montarMoto(el, arg || undefined)); },
   MAN: (el, arg) => { void import('./ui/manutencao').then((m) => m.montarManutencao(el, arg || undefined)); },
 };
+
+/** Versões anteriores das páginas refeitas no molde (P63): `<rota>/legada` abre a antiga, e `<rota>/legada/x` passa a ela o `x`. */
+const LEGADAS: Record<string, (el: HTMLElement, arg?: string) => void> = {
+  F5: (el, arg) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el, arg)); },
+};
+const paragrafo = (classe: string, html: string) => { const p = document.createElement('p'); p.className = classe; p.innerHTML = html; return p; };
 
 const GRUPOS: Grupo[] = MODULO === 'pecas' ? GRUPOS_PECAS : MODULO === 'manutencao' ? GRUPOS_MANUTENCAO : [
   ...GRUPOS_LAB.map((g) => ({ titulo: g.titulo, itens: g.ids.map((id) => ({ rota: id, titulo: PERGUNTAS_LAB[id], texto: `${id} · ${experimentos.find((x) => x.id === id)!.titulo}` })) })),
@@ -143,8 +149,12 @@ function abrir() {
   secao.className = 'experimento';
   const onde = arg ? `${rota}/${arg}` : rota, raiz = import.meta.env.BASE_URL.replace(/lab\/$/, '');
   const faixa = faixaAssuntos(onde, raiz);
-  conteudo.replaceChildren(secao, ...(faixa ? [faixa] : []), fimDaPagina(rota, arg));
-  MONTAR[rota](secao, arg);
+  // `legada`: a versão anterior, com o resto do caminho e uma linha no alto. Quem tem versão anterior leva a ela, embaixo.
+  const [, ehLegada, resto] = /^(legada)(?:\/(.*))?$/i.exec((LEGADAS[rota] && arg) || '') ?? [], caminho = (x: string, y?: string) => `#${x}${y ? `/${y}` : ''}`;
+  const alto = ehLegada ? [paragrafo('nota legada', `Esta é a versão anterior desta página. <a href="${caminho(rota, resto)}">Abrir a versão atual</a>.`)] : [];
+  const embaixo = LEGADAS[rota] && !ehLegada ? [paragrafo('nota legada', `<a href="${caminho(`${rota}/legada`, arg)}">Versão anterior desta página</a>`)] : [];
+  conteudo.replaceChildren(...alto, secao, ...embaixo, ...(faixa ? [faixa] : []), fimDaPagina(rota, arg));
+  if (ehLegada) LEGADAS[rota](secao, resto); else MONTAR[rota](secao, arg);
   // Logo abaixo do título: as peças em 3D do experimento e o caminho de volta para a aula.
   const linhas: string[] = [];
   const aulas = ligacoesDe(onde).aulas;

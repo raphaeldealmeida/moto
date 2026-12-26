@@ -8,6 +8,7 @@ import { cenaFreioT } from './freiot/cena';
 import { bar, FASE, leituras, limite, MASSA, noPe, PE_100, PE_200, PNEU, PRESSAO_MAX, V0, valorDaPeca, valores, VEZES } from './freiot/conta';
 import { DEFINICAO, PASSOS, type FocoF, type NomeVistaF, type VerF } from './freiot/definicao';
 import { marca } from './sistema/controles';
+import { andarCurso, doCurso, mandar } from './sistema/curso';
 import { pagina, trilho, type Agora, type Quadro, type QuadroDaVista } from './sistema/pagina';
 
 /** Segundos para o pedal ir de solto ao fim do curso; pausa em cada ponta, quando pisa e solta; câmera lenta da roda. */
@@ -23,19 +24,10 @@ export function montarF5FreioT(el: HTMLElement) {
   const fase = h('p', { class: 'sis-frase' }), nota = h('p', { class: 'nota' }, `Folga real suposta: ${num(FOLGA_REAL_T, 2)} mm de cada lado; o desenho mostra ${VEZES} vezes maior.`), leit = h('dl', { class: 'leituras f5' }); pg.pMexer.append(cont, fase, nota, leit);
 
   // ---------- O pedal anda, e a moto freia ----------
-  const vaiA = (m: number) => { estado.vai = m; estado.parada = 0; };
+  const vaiA = (m: number) => mandar(estado, m);
   function andar({ dt, indo, k }: Quadro): Agora {
-    const lv = livreDoPasso(), p = passo(), antes = estado.m, anda = estado.tocando || estado.segura || estado.ate !== null; if (estado.tocando) estado.segura = false;
-    if (indo) estado.m = estado.saiu + ((lv ? estado.vai : p.de) - estado.saiu) * k;
-    else if (cena.pronta()) {
-      if (anda) estado.relogio += dt;
-      if (estado.ate !== null) estado.vai = estado.ate;
-      else if (estado.tocando && Math.abs(estado.m - estado.vai) < 1e-6) {                  // chegou: espera um pouco e, se o passo pede, volta
-        const pontas: [number, number] = lv ? [0, PE_100] : estado.eSe ? [0.5, PE_200] : [p.de, p.ate], cicla = lv || !!p.volta; estado.parada += dt;
-        if (cicla ? estado.parada > PAUSA : estado.relogio < dt * 2 || estado.vai === p.de) vaiA(estado.vai === pontas[1] ? pontas[0] : pontas[1]);
-      }
-      if (estado.tocando || estado.ate !== null) { const d = estado.vai - estado.m; estado.m += Math.sign(d) * Math.min(Math.abs(d), dt / CURSO); if (estado.ate !== null && Math.abs(d) < 1e-6) { estado.ate = null; estado.segura = true; } }
-    }
+    const lv = livreDoPasso(), p = passo(), antes = estado.m;
+    const anda = andarCurso(estado, { dt, indo, k }, { livre: lv, pronta: cena.pronta(), de: p.de, pontas: lv ? [0, PE_100] : estado.eSe ? [0.5, PE_200] : [p.de, p.ate], cicla: lv || !!p.volta, dura: CURSO, pausa: PAUSA });
     ritmo = dt ? (estado.m - antes) / dt : 0; const s = estadoFreioT(estado.m); v = valores(s.forca, estado.abs);
     // Freia só com a força do pneu traseiro; solta, volta a andar. Roda travada não gira.
     if (anda) {
@@ -89,6 +81,6 @@ export function montarF5FreioT(el: HTMLElement) {
 
 /** O que a página guarda além do que é do molde. */
 const doFreio = () => ({
-  /** pedal, de 0 a 1; de onde saiu na troca; para onde vai. */ m: 0, saiu: 0, vai: 0, /** segundos do passo, e parado numa ponta do curso. */ relogio: 0, parada: 0, /** a pessoa segura o pedal: ele fica, a moto segue. */ segura: false,
+  /** o pedal. */ ...doCurso(),
   abs: true, /** m/s; segundos com a moto parada; giro da roda. */ veloc: V0, parado: 0, giro: 0,
 });
