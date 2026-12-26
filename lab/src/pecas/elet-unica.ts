@@ -47,10 +47,10 @@ const CF = naCena(r.caixaFusiveis), PAINEL = naCena(r.painel), BORNE: P3 = [EIXO
 export const FIOS_U: Record<FioU, Fio> = {
   ...FIOS_MOTO,
   rele: { cor: VERM, r: 2, p: [E, [212, 316, -88], [236, 322, -165], [276, 312, -218], [274, 286, -237], noRele([12.6, 18.2, 12.5])] },
-  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 14, POLO[1] + 10, POLO[2] - 5], [324, 302, -226], [331, 324, -190], [337, 330, -146], [MAIS[0] - 6, MAIS[1] + 14, MAIS[2] - 8], MAIS] },
-  painel: { cor: VERM, r: 1.6, p: [E, [214, 298, -31], [270, 299, -27], [420, 322, -26], [560, 356, -42], [650, 384, -110], [CF[0] - 30, CF[1] - 6, CF[2]], [CF[0], CF[1] + 5, CF[2]], [CF[0] - 24, CF[1] + 14, CF[2] + 34], [650, 402, -96], [560, 370, -36], [420, 334, -20], [270, 312, -20], [205, 318, -24], [180, 372, -30], [30, 428, -34], [-130, 462, -60], [-236, 520, -96], [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
+  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 12, POLO[1] + 24, POLO[2] + 2], [304, 350, -220], [296, 400, -184], [306, 420, -142], [MAIS[0] - 6, MAIS[1] + 14, MAIS[2] - 8], MAIS] },
+  painel: { cor: VERM, r: 1.6, p: [E, [214, 304, -31], [270, 314, -27], [420, 376, -26], [540, 432, -42], [650, 460, -110], [CF[0] - 30, CF[1] - 6, CF[2]], [CF[0], CF[1] + 5, CF[2]], [CF[0] - 24, CF[1] + 14, CF[2] + 34], [645, 478, -96], [540, 448, -36], [420, 390, -20], [270, 328, -20], [205, 322, -24], [180, 372, -30], [30, 428, -34], [-130, 462, -60], [-236, 520, -96], [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
   partida: { cor: VERM, r: 2.6, p: [POLO2, [POLO2[0] - 4, POLO2[1] - 16, POLO2[2] - 9], [272, 198, -240], [225, 178, -192], [180, 173, -152], [110, 188, -134], [60, 182, -131], BORNE] },
-  terra: { cor: PRETO, r: 2.4, p: [MENOS, [MENOS[0] + 12, MENOS[1] + 13, MENOS[2] - 6], [502, 356, -150], [496, 336, -196], [430, 292, -206], [350, 214, -206], [290, 178, -196], [230, 128, -140], [165, 92, -90], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
+  terra: { cor: PRETO, r: 2.4, p: [MENOS, [MENOS[0] + 12, MENOS[1] + 11, MENOS[2] - 6], [474, 462, -150], [470, 438, -198], [410, 362, -207], [346, 280, -208], [318, 214, -206], [286, 178, -196], [230, 128, -140], [165, 92, -90], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
 };
 export const NOMES_FIO_U = Object.keys(FIOS_U) as FioU[];
 /** Quanto passa em cada fio (A), com a conta da E012. No fio da emenda para as cargas vai só o que segue para o farol e a ventoinha: o

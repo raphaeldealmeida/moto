@@ -10,9 +10,11 @@ import { PARTES, PRESA, SOLTA, type Giros } from '../src/pecas/partida-viva';
 import { grafo, peca } from '../src/pecas/grafo';
 import { ficha } from '../src/catalogo';
 import { CURSO_MAX, CURSO_PARADA, DESENHO, estadoSusp, PARTES as PARTES_SUSP, quadroDe } from '../src/pecas/susp-viva';
-import { naCena, porEm } from '../src/pecas/elet-moto';
+import { refEletrica } from '../src/pecas/eletrica';
+import { geometriaInjecao } from '../src/pecas/injecao';
+import { MOTO, naCena, porEm } from '../src/pecas/elet-moto';
 import { geometriaTrem } from '../src/pecas/trem-forca';
-import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
+import { carenagem, pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const Z: P = [0, 0, 0], R = Math.PI / 180, LASCAS = 5;
 const elet = new Map(['alternador', 'caixas', 'cargas'].flatMap((a) => [...pecasDoGlb(`../public/pecas/detalhado/elet-${a}.glb`)]));
@@ -103,7 +105,20 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
       return [[`susp:${n}`, solido(t)]]; }); };
     const deles = (a: string, b: string) => a.startsWith('susp:') !== b.startsWith('susp:');
     for (const c of [0, CURSO_PARADA, CURSO_MAX]) { const S = curso(c); expect(batem([...bat, ...S], deles)).toEqual([]); for (const [n, s] of S) for (const k of caixaL1('eletrica.caixa_bateria')) expect(naCaixa(s, k), `${n} × caixa, curso ${c}`).toBe(0); }
-    expect(batem([...bat, ...curso(CURSO_PARADA, 65)], deles).length).toBeGreaterThan(0);   // o teste acusa: na altura antiga (65 mm mais baixa) ela entrava no amortecedor
+    expect(batem([...bat, ...curso(CURSO_PARADA, 158)], deles).length).toBeGreaterThan(0);   // o teste acusa: na primeira altura (0,62 m, 158 mm mais baixa) ela entrava no amortecedor
+  }, 60000);
+  it('a bateria, a caixa, os fusíveis e o cânister ficam dentro da moto: a carenagem cobre tudo, dos dois lados', () => {
+    const { descoberto } = carenagem('../public/pecas/terceiros/ns200-fantasma.glb', MOTO, [150, 900, 100, 600]);
+    const fora = (P: ArrayLike<number>, sobe = 0) => { let n = 0; for (let i = 0; i < P.length; i += 3) if (descoberto([P[i], P[i + 1] + sobe, P[i + 2]])) n++; return (100 * n) / (P.length / 3); };
+    const caixa = ({ c, eixos, meia }: Caixa) => { const P: number[] = []; for (const u of [-1, -0.5, 0, 0.5, 1]) for (const v of [-1, 1]) for (const w of [-1, 0, 1]) P.push(...[0, 1, 2].map((j) => c[j] + u * meia[0] * eixos[0][j] + v * meia[1] * eixos[1][j] + w * meia[2] * eixos[2][j])); return P; };
+    const bat = naMoto().filter(([n]) => /_bateria|^borne_m/.test(n)); expect(bat.length).toBeGreaterThan(2);
+    for (const [n, s] of bat) expect(fora(s.amostras), n).toBeLessThan(1);
+    for (const k of caixaL1('eletrica.caixa_bateria')) expect(fora(caixa(k)), 'caixa da bateria').toBeLessThan(5);
+    const CF = refEletrica().caixaFusiveis; expect(descoberto(naCena(CF)), 'fusíveis').toBe(false);
+    const cani = geometriaInjecao().find((g) => /canister/.test(g.id))!.formas.find((f) => f.tipo === 'cilindro')! as unknown as { centro: P; raio: number; comprimento: number }, C = naCena(cani.centro), P: number[] = [];
+    for (let a = 0; a < 24; a++) for (const z of [-0.5, 0.5]) P.push(C[0] + 1000 * cani.raio * Math.cos((a * Math.PI) / 12), C[1] + 1000 * cani.raio * Math.sin((a * Math.PI) / 12), C[2] + z * 1000 * cani.comprimento);
+    expect(fora(P), 'cânister').toBe(0);
+    expect(Math.max(...bat.map(([, s]) => fora(s.amostras, -93)))).toBeGreaterThan(25);   // o teste acusa: na altura de antes (0,685 m) ela aparecia
   }, 60000);
   it('nenhum fio atravessa peça nem outro fio, fora de onde se liga', () => {
     const P = [...naMoto(), ...motorPartida()], F = NOMES_FIO_U.map(fio), out: string[] = [];
@@ -113,7 +128,7 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
     for (const [f, a] of F) for (const id of ['eletrica.chicote', 'eletrica.caixa_bateria']) for (const c of caixaL1(id)) if (!(f === 'painel' && id === 'eletrica.chicote') && naCaixa(a, c)) out.push(`${f} × ${id}`);
     expect(out).toEqual([]);
   }, 60000);
-  it('o teste acusa: o relé levado para dentro da bateria', () => { expect(batem(naMoto({ 'eletrica.rele_partida': [130, 20, 70] }).filter(([n]) => /rele|_bateria/.test(n)), (a, b) => /rele/.test(a) !== /rele/.test(b)).length).toBeGreaterThan(0); });
+  it('o teste acusa: o relé levado para dentro da bateria', () => { expect(batem(naMoto({ 'eletrica.rele_partida': [130, 110, 70] }).filter(([n]) => /rele|_bateria/.test(n)), (a, b) => /rele/.test(a) !== /rele/.test(b)).length).toBeGreaterThan(0); });
   it('os fios que levam corrente começam onde o anterior termina, e o que entra na emenda é o que sai dela', () => {
     for (const n of ['cargas', 'rele', 'painel'] as const) expect(FIOS_U[n].p[0]).toEqual(FIOS_U.saida.p.at(-1));
     for (const rpm of [1400, 5000]) for (const f of [true, false]) { const e = estadoElet(rpm, f, true), i = (n: FioU) => correnteNoFio(n, e); expect(i('saida')).toBeCloseTo(i('cargas') + i('painel') + i('rele'), 9); expect(i('cargas')).toBeCloseTo(i('farol') + i('ventoinha'), 9); expect(i('bateria')).toBe(i('rele')); }

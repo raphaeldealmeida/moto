@@ -66,3 +66,22 @@ export function penetra(A: Solido, da: P, B: Solido, db: P): number {
   }
   return n;
 }
+
+/** A carenagem do 3D vista de lado, a cada milímetro: até onde ela vai para a esquerda e para a direita em cada ponto (x, y) da cena.
+ *  `descoberto` diz se um ponto aparece por fora, olhando da esquerda ou da direita. */
+export function carenagem(caminho: string, moto: P, [x0, x1, y0, y1]: [number, number, number, number]): { descoberto: (p: ArrayLike<number>) => boolean } {
+  const b = readFileSync(new URL(caminho, import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8;
+  const n = j.nodes[0], pr = j.meshes[0].primitives[0], ap = j.accessors[pr.attributes.POSITION], ai = j.accessors[pr.indices], vp = j.bufferViews[ap.bufferView], vi = j.bufferViews[ai.bufferView];
+  if (ap.componentType !== 5122 || !ap.normalized || n.rotation || n.matrix) throw new Error('formato da carenagem mudou');
+  const ip = bin + (vp.byteOffset ?? 0) + (ap.byteOffset ?? 0), st = vp.byteStride ?? 6, ii = bin + (vi.byteOffset ?? 0) + (ai.byteOffset ?? 0), W = x1 - x0;
+  const ponto = (i: number): P => { const v = ai.componentType === 5125 ? b.readUInt32LE(ii + i * 4) : b.readUInt16LE(ii + i * 2), c = [0, 1, 2].map((k) => (b.readInt16LE(ip + v * st + k * 2) / 32767 * n.scale[k] + n.translation[k]) * 1000); return [moto[0] - c[0], moto[1] + c[1], moto[2] - c[2]]; };
+  const esq = new Float32Array(W * (y1 - y0)).fill(-Infinity), dir = new Float32Array(W * (y1 - y0)).fill(Infinity);
+  for (let f = 0; f < ai.count; f += 3) {
+    const a = ponto(f), c = ponto(f + 1), d = ponto(f + 2), D = (c[0] - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (c[1] - a[1]); if (Math.abs(D) < 1e-6) continue;
+    for (let y = Math.max(y0, Math.floor(Math.min(a[1], c[1], d[1]))); y <= Math.min(y1 - 1, Math.ceil(Math.max(a[1], c[1], d[1]))); y++) for (let x = Math.max(x0, Math.floor(Math.min(a[0], c[0], d[0]))); x <= Math.min(x1 - 1, Math.ceil(Math.max(a[0], c[0], d[0]))); x++) {
+      const u = ((x - a[0]) * (d[1] - a[1]) - (d[0] - a[0]) * (y - a[1])) / D, v = ((c[0] - a[0]) * (y - a[1]) - (x - a[0]) * (c[1] - a[1])) / D; if (u < -0.01 || v < -0.01 || u + v > 1.01) continue;
+      const z = a[2] + u * (c[2] - a[2]) + v * (d[2] - a[2]), k = (y - y0) * W + x - x0; if (z > esq[k]) esq[k] = z; if (z < dir[k]) dir[k] = z;
+    }
+  }
+  return { descoberto: (p) => { const x = Math.round(p[0]), y = Math.round(p[1]); if (x < x0 || x >= x1 || y < y0 || y >= y1) throw new Error('ponto fora do mapa'); const k = (y - y0) * W + x - x0; return !(esq[k] > p[2]) || !(dir[k] < p[2]); } };
+}

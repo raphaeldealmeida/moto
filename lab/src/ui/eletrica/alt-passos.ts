@@ -22,7 +22,7 @@ export const VISTAS = {
   aberta: [[0, 18, 172], [-0.95, 0.32, 0.6], 520, 270, 0.8], abertaEmPe: [[0, 0, 170], [-0.62, 0.95, 0.5], 330, 420, 0.7], folga: [[50.4, 0, 12], [-0.16, 0.1, 1], 21, 16, 0],
   frente: [[-10, 24, 0], [-0.45, 0.2, 1], 205, 178, 0.7], frenteEmPe: [[-10, 8, 0], [-0.45, 0.2, 1], 205, 178, 0.7], bobina: [[42.5, 1, 6], [-0.55, 0.32, 1], 70, 43, 0], bobinaEmPe: [[44, 1, 6], [-0.5, 0.32, 1], 46, 52, 0],
   diodos: [levar('regulador', [-3, 8, 6]), DE_FRENTE_REG, 205, 122, 0], diodosEmPe: [levar('regulador', [-3, 5, 6]), DE_FRENTE_REG, 108, 148, 0],
-  regulador: [[262, 182, -60], [0.42, 0.14, 1], 720, 560, 0.5], baixo: [[45, 236, -100], [0.12, 0.1, 1], 1200, 700, 0.75],
+  regulador: [[235, 215, -60], [0.1, 0.1, 1], 760, 650, 0.5], baixo: [[45, 236, -100], [0.12, 0.1, 1], 1200, 700, 0.75],
 } satisfies Record<string, VistaAlt>;
 export type NomeVista = Exclude<keyof typeof VISTAS, `${string}EmPe`>;
 export const LONGE = new Set<NomeVista>(['moto', 'chegando', 'regulador', 'diodos', 'baixo']);   // onde aparece o que está fora do alternador

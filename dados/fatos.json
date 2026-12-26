@@ -4867,7 +4867,7 @@
     {
       "id": "eletrica.bateria_x",
       "nome": "Bateria: posição do centro à frente do eixo traseiro",
-      "valor": 0.34,
+      "valor": 0.365,
       "unidade": "m",
       "faixa": [
         0.31,
@@ -4881,45 +4881,45 @@
         "local": "\"BOSCH Make Wiring Harness Routine\", p. 29 impressa: vista de cima da moto inteira. Escala pelas pontas dos pneus (entre-eixos mais os dois raios); borne + a 408 mm e borne − a 293 mm do eixo traseiro. A distância entre os bornes (115 mm) bate com a da foto do dono (112 mm)"
       },
       "variante": "Pulsar NS200 FI ABS USD",
-      "nota": "Só desenha; não entra em conta. Manual BR (UG2), p. 34: sob o banco dianteiro (a p. 55 do mesmo manual diz do passageiro; a foto do dono, de 25/12/2026, e a nota de treinamento confirmam a p. 34). Antes: 0,36 m, lido a olho."
+      "nota": "Só desenha; não entra em conta. Manual BR (UG2), p. 34: sob o banco dianteiro (a p. 55 do mesmo manual diz do passageiro; a foto do dono, de 25/12/2026, e a nota de treinamento confirmam a p. 34). Antes: 0,36 m, lido a olho. 25/12/2026: de 0,34 para 0,365, dentro da faixa, para a bateria caber atrás da tampa lateral da carenagem do 3D."
     },
     {
       "id": "eletrica.bateria_z",
       "nome": "Bateria: altura do centro acima do solo",
-      "valor": 0.685,
+      "valor": 0.778,
       "unidade": "m",
       "faixa": [
-        0.665,
-        0.705
+        0.735,
+        0.79
       ],
       "status": "estimado",
-      "confianca": "media",
+      "confianca": "baixa",
       "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "Mesma seção, p. 28 impressa: vista de lado da moto inteira. Escala pelo entre-eixos (1,04 mm por ponto da imagem ampliada): o canto traseiro de cima passa uns 24 mm do tubo do banco, a 0,757 m do chão; o centro sai daí, da altura da caixa e da inclinação"
+        "documento": "Fotos do dono, 21 e 25/12/2026 (não versionadas); manuais/Training Notes pulsar ns200.pdf",
+        "local": "Fotos do lado esquerdo (moto inteira, motor e roda traseira): abaixo do tubo de baixo do quadro só aparecem a mola e a parede, então a bateria e a caixa ficam acima dele. Limite de baixo: 0,735 m, com a escala do entre-eixos. Valor: o que deixa a bateria inteira atrás da carenagem do 3D, sem furar o banco"
       },
       "variante": "Pulsar NS200 FI ABS USD",
-      "nota": "Só desenha; não entra em conta. Antes: 0,62 m, lido a olho; ali a bateria atravessava o amortecedor traseiro."
+      "nota": "Só desenha; não entra em conta. A carenagem do 3D (modelo de terceiros) é mais alta que a moto das fotos: uns 25 mm no virabrequim e mais no banco; o valor segue a carenagem do desenho. Antes: 0,685 m, lido na figura do chicote (p. 28 impressa), que deixava metade da bateria no vão acima da roda; antes disso, 0,62 m, a olho."
     },
     {
       "id": "eletrica.bateria_inclinacao",
       "nome": "Bateria: inclinação para a frente (a traseira mais alta)",
-      "valor": 0.384,
+      "valor": 0.471,
       "unidade": "rad",
       "faixa": [
-        0.3,
-        0.47
+        0.4,
+        0.54
       ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "Mesma seção, p. 34 impressa: a borda da tampa sobe 24 a 25° para trás na vista da direita e o suporte da ECU, preso na caixa da bateria, 15 a 21° na outra; o tubo de baixo do quadro, paralelo à caixa, sobe 23° na vista de lado da p. 28"
+        "documento": "Fotos do dono, 21 e 25/12/2026 (não versionadas); manuais/Training Notes pulsar ns200.pdf",
+        "local": "A caixa é quase paralela ao tubo de baixo do quadro (nota de treinamento, p. 28 e 34 impressas). Nas fotos do dono, os três parafusos desse tubo sobem uns 29° para trás; na figura da p. 28 ele aparece com 23°, então o que se lê nela (22°) sai uns 5° baixo"
       },
       "variante": "Pulsar NS200 FI ABS USD",
-      "nota": "22°, faixa de 17 a 27°. Só desenha; não entra em conta."
+      "nota": "27°, faixa de 23 a 31°. Só desenha; não entra em conta. Antes: 22°, sem essa correção."
     },
     {
       "id": "eletrica.regulador_lado",

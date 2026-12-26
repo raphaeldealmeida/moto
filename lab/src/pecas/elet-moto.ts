@@ -53,7 +53,7 @@ export const FIOS_MOTO: Record<FioMoto, Fio> = {
   fase_0: fase(0), fase_1: fase(1), fase_2: fase(2),
   saida: { cor: VERM, r: 2, p: [T, terminal(9, 74), soma3(terminal(12, 88), [0, 6, -4]), [172, 270, -22], EMENDA] },
   cargas: { cor: VERM, r: 2, p: [EMENDA, [165, 325, -48], [120, 372, -56], [70, 396, -60], RAMO] },
-  bateria: { cor: VERM, r: 2, p: [EMENDA, [215, 316, -62], [280, 332, -88], [335, 332, -106], [BORNE[0] - 4, BORNE[1] + 12, BORNE[2]], BORNE] },
+  bateria: { cor: VERM, r: 2, p: [EMENDA, [215, 316, -62], [262, 362, -90], [300, 412, -104], [BORNE[0] - 4, BORNE[1] + 12, BORNE[2]], BORNE] },
   farol: { cor: VERM, r: 1.8, p: [RAMO, [-110, 424, -90], [-200, 440, -118], [-300, 478, -118], [FAROL[0] + 30, FAROL[1] - 2, -118], FAROL] },
   ventoinha: { cor: VERM, r: 1.8, p: [RAMO, [-50, 398, -72], [-112, 356, -96], [-150, 290, -112], [FAN[0] + 24, FAN[1] + 14, FAN[2]], FAN] },
 };

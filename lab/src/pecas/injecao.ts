@@ -72,8 +72,8 @@ export function refInjecao(s: Subst = {}): RefInjecao {
     tanque, exTanque, zTanque, flange, raioFlange: valor('injecao.bomba_flange_diametro', s) / 2, pivoBoia, bracoBoia: 0.14,
     // ECU em pé, presa no lado esquerdo da caixa da bateria; cânister deitado, atravessado na moto, logo atrás da bateria (figuras do chicote da nota
     // de treinamento da FI, p. 31 e 33 impressas; foto do dono).
-    ecu: [0.345, 0.06, 0.675],
-    canister: [0.19, 0, 0.735],
+    ecu: [0.365, 0.06, 0.768],
+    canister: [0.185, 0, 0.822],
     purga: soma(corpo, [-0.03, DIREITA * 0.07, -0.05]),
     manopla: soma(fr.guidao, [0, DIREITA * 0.33, 0]),
     cabecote, e, f,
@@ -223,7 +223,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.canister', cor: '#2c2f33', explosao: [-0.14, 0, 0.1], rotulo: soma(Ca, [0, 0, 0.09]),
     formas: [
       { tipo: 'cilindro', centro: Ca, eixo: [0, 1, 0], raio: 0.045, comprimento: 0.12 },
-      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [0, 0, -0.06]), [0.45, DIREITA * 0.1, 0.7], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
+      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [0, 0, -0.06]), [0.45, DIREITA * 0.1, 0.74], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
     ],
   });
   // Válvula de purga (unidirecional) e a mangueira até o corpo de borboleta, depois da borboleta (vácuo da admissão).

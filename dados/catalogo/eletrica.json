@@ -617,7 +617,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34), inclinada uns 22°, com a traseira mais alta, o borne + na frente e o cânister logo atrás: lugar e inclinação lidos nas figuras do chicote da nota de treinamento da FI (p. 28, 29 e 34 impressas), com a escala do entre-eixos, e conferidos com a foto do dono. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
+    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34), inclinada uns 27°, com a traseira mais alta, o borne + na frente e o cânister logo atrás: figuras do chicote da nota de treinamento da FI (p. 28, 29 e 34 impressas), corrigidas pelas fotos do dono, em que ela fica toda acima do tubo de baixo do quadro. A altura segue a carenagem do desenho, mais alta que a da moto. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
    },
    "fotos": [
     {

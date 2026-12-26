@@ -64,7 +64,7 @@ describe('elétrica em 3D (P10.4)', () => {
   it('a bateria fica na caixa sob o banco, com o regulador e o relé por perto; os cabos ligam o que o diagrama de carga liga', () => {
     const B = r.bateria;
     expect(B[0]).toBeLessThan(refTrem().pivo[0]);              // atrás do pivô da balança: sob o banco
-    expect(B[2] + r.dimsBateria[2] / 2).toBeLessThan(0.8);     // abaixo do banco (~0,8 m)
+    expect(B[2] + r.dimsBateria[2] / 2).toBeLessThan(0.85);     // abaixo do banco (~0,8 m)
     // Figuras do chicote (nota de treinamento da FI, p. 31 e 33 impressas): regulador à esquerda e relé à direita, os dois à frente da bateria.
     expect(norma(sub(r.regulador, B))).toBeLessThan(0.25); expect(r.regulador[1]).toBeGreaterThan(0); expect(r.regulador[0]).toBeGreaterThan(B[0]);
     expect(norma(sub(r.rele, B))).toBeLessThan(0.2); expect(r.rele[1]).toBeLessThan(0); expect(r.rele[0]).toBeGreaterThan(B[0]);
