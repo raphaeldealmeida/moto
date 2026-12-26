@@ -1,0 +1,40 @@
+// Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm). `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
+import { noInjetor, type P3 } from '../../pecas/inj-viva';
+
+export type Lista = 'tubo' | 'sobra' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'tudo' | 'evap' | 'desmonta';
+export interface NomeI { t: string; p: string; em: P3; l: Lista[]; /** só em tela larga. */ largo?: true }
+const J = noInjetor;
+export const NOMES: NomeI[] = [
+  { t: 'Injetor', p: 'inj_capa', em: J(48, 8), l: ['tubo', 'ciclo', 'central', 'corpo', 'tudo'] },
+  { t: 'Borboleta', p: 'disco', em: [0, -9, 0], l: ['tubo', 'corpo', 'punho', 'ciclo', 'central'] },
+  { t: 'Ar', p: '@ar', em: [-58, 12, -3], l: ['tubo'] },
+  { t: 'Jato de gasolina', p: '@jato', em: [42, -3, -2], l: ['tubo'] },
+  { t: 'Válvula de admissão', p: 'valvula_admissao', em: [124, -8, 0], l: ['tubo', 'ciclo', 'tudo'] },
+  { t: 'Pistão', p: 'pistao', em: [166, -56, 0], l: ['ciclo'] },
+  { t: 'Virabrequim', p: '@vira', em: [130, -192, 0], l: ['ciclo'] },
+  { t: 'Tanque', p: 'tanque', em: [-96, 256, -30], l: ['sobra', 'tudo'] },
+  { t: 'Bomba', p: 'bomba_motor', em: [-22, 222, 0], l: ['sobra', 'tudo'] },
+  { t: 'Tela', p: 'bomba_tela', em: [-84, 192, -24], l: ['sobra'] },
+  { t: 'Regulador de pressão', p: 'regulador', em: [30, 250, 0], l: ['sobra', 'abertaBomba'] },
+  { t: 'Sobra, de volta ao tanque', p: '@volta', em: [76, 212, 0], l: ['sobra'] },
+  { t: 'Mangueira', p: 'mangueira', em: [-44, 100, -20], l: ['sobra', 'tudo'] },
+  { t: 'Agulha', p: 'inj_agulha', em: J(9, -0.5), l: ['injetor', 'abertaInj'] }, { t: 'Mola', p: 'inj_mola', em: J(26, -1), l: ['injetor', 'abertaInj'] },
+  { t: 'Bobina', p: 'inj_bobina', em: J(19, -5), l: ['injetor', 'abertaInj'] }, { t: 'Sede', p: 'inj_sede', em: J(3, 2.4), l: ['injetor', 'abertaInj'] },
+  { t: 'Filtro', p: 'inj_filtro', em: J(44, 1.6), l: ['abertaInj'] }, { t: 'Conector elétrico', p: 'inj_capa', em: J(32, 21), l: ['injetor', 'abertaInj'] },
+  { t: 'Placa com furinhos', p: 'inj_placa', em: J(0.5, 0), l: ['abertaInj'] }, { t: 'Tubo da agulha', p: 'inj_tubo', em: J(14, 0), l: ['abertaInj'] }, { t: 'Entrada da mangueira', p: 'adaptador', em: J(62, 2), l: ['abertaInj'] },
+  { t: 'Punho do acelerador', p: '@punho', em: [361, 248, 410], l: ['punho'] },
+  { t: 'Cabo', p: '@cabo', em: [268, 156, 130], l: ['punho'] },
+  { t: 'Polia', p: 'polia', em: [-6, -14, -52], l: ['punho', 'corpo'] },
+  { t: 'Central', p: '@central', em: [-352, 130, -60], l: ['central', 'tudo'] },
+  { t: 'Sensor da borboleta', p: 'tps', em: [0, -26, 46], l: ['central', 'corpo'] },
+  { t: 'Sensor do ar', p: 'tmap', em: [6, 46, 28], l: ['central', 'corpo'] },
+  { t: 'Temperatura do motor', p: 'sensor_temperatura', em: [144, 52, 0], l: ['central'], largo: true },
+  { t: 'Giro do motor', p: 'sensor_virabrequim', em: [182, -180, -24], l: ['central'] },
+  { t: 'Oxigênio do escape', p: 'sonda', em: [203, 24, 0], l: ['central'], largo: true },
+  { t: 'Motor de passo', p: 'motor_passo', em: [-24, 54, -32], l: ['corpo'] },
+  { t: 'Caixa do filtro de ar', p: '@caixa', em: [-142, 110, 0], l: ['tudo'] },
+  { t: 'Cânister', p: '@canister', em: [-532, 215, 0], l: ['evap'] },
+  { t: 'Válvula de purga', p: '@purga', em: [-30, -50, 70], l: ['evap'] },
+  { t: 'Tanque', p: 'tanque', em: [-20, 262, 0], l: ['evap'] },
+  { t: 'Bomba de combustível', p: 'bomba_flange', em: [40, 160, 50], l: ['desmonta'] }, { t: 'Corpo de borboleta', p: 'corpo_borboleta', em: [0, 24, -20], l: ['desmonta', 'evap'] }, { t: 'Injetor', p: 'inj_capa', em: J(48, 8), l: ['desmonta'] },
+];

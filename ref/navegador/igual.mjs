@@ -132,6 +132,16 @@ const ROTEIROS = {
     ],
     enderecos: ['dentro'],
   },
+  'F5-INJ': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5]].map((l) => passos(l, [5], 6)), ...[0, 1, 2, 3, 4, 5].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 6]]),
+      [['mexer', '__modo(1)', 5], ['marcha-lenta', `__botao('Marcha lenta')`, 4], ['rapido', `__botao('105 km/h')`, 5], ['jato', `__botao('Jato')`, 4], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['ar', 'gasolina', 'comando', 'evap', 'tubo', 'corpo', 'injetor', 'bomba', 'ciclo', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['direita', 'esquerda', 'admissao', 'porTanque', 'cima', 'lado'])],
+      [['separar-meio', `__modo(2);__sel('Quanto separar',1)`, 4], ['separar', '', 8], ['junto', `__sel('Quanto separar',0)`, 5]],
+      [['corte-tubo', `__modo(2);__marca('Tubo de admissão')`, 4], ['corte-injetor', `__marca('Injetor ao meio')`, 4], ['corte-bomba', `__marca('Tanque e bomba')`, 4]], procedimento('proc.corpo_borboleta', 2), procedimento('proc.injetor', 2), procedimento('proc.bomba', 3), CHEIA,
+    ],
+    enderecos: ['dentro'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
