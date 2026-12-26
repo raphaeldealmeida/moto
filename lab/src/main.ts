@@ -33,7 +33,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-TREM': (el, arg) => {   // o câmbio e as válvulas têm cena própria; `embreagem` abre na primeira pergunta dela, dentro da página do trem
     const cena = arg?.toLowerCase();
     if (cena === 'cambio') void import('./ui/f5cambionovo').then((m) => m.montarF5CambioNovo(el));
-    else if (cena === 'valvulas') void import('./ui/f5valv').then((m) => m.montarF5Valv(el));
+    else if (cena === 'valvulas') void import('./ui/f5valvulas').then((m) => m.montarF5Valvulas(el));
     else void import('./ui/f5embreagem').then((m) => m.montarF5Embreagem(el, arg));
   },
   'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },   // `pinca` e `nova`, endereços de antes, abrem a mesma página
@@ -52,10 +52,8 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
 const LEGADAS: Record<string, (el: HTMLElement, arg?: string) => void> = {
   F5: (el, arg) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el, arg)); },
   'F5-SUSPT': (el, arg) => { void import('./ui/f5suspt').then((m) => m.montarF5SuspT(el, arg)); },
-  'F5-TREM': (el, arg) => { if (arg?.toLowerCase() === 'cambio') void import('./ui/f5cambio').then((m) => m.montarF5Cambio(el)); else void import('./ui/f5trem').then((m) => m.montarF5Trem(el, arg)); },
+  'F5-TREM': (el, arg) => { const cena = arg?.toLowerCase(); if (cena === 'cambio') void import('./ui/f5cambio').then((m) => m.montarF5Cambio(el)); else if (cena === 'valvulas') void import('./ui/f5valv').then((m) => m.montarF5Valv(el)); else void import('./ui/f5trem').then((m) => m.montarF5Trem(el, arg)); },
 };
-/** Sub-rotas com cena própria que ainda não foram refeitas: não há versão anterior a oferecer. */
-const SEM_ANTERIOR = new Set(['F5-TREM/valvulas']);
 const paragrafo = (classe: string, html: string) => { const p = document.createElement('p'); p.className = classe; p.innerHTML = html; return p; };
 
 const GRUPOS: Grupo[] = MODULO === 'pecas' ? GRUPOS_PECAS : MODULO === 'manutencao' ? GRUPOS_MANUTENCAO : [
@@ -156,7 +154,7 @@ function abrir() {
   // `legada`: a versão anterior, com o resto do caminho e uma linha no alto. Quem tem versão anterior leva a ela, embaixo.
   const [, ehLegada, resto] = /^(legada)(?:\/(.*))?$/i.exec((LEGADAS[rota] && arg) || '') ?? [], caminho = (x: string, y?: string) => `#${x}${y ? `/${y}` : ''}`;
   const alto = ehLegada ? [paragrafo('nota legada', `Esta é a versão anterior desta página. <a href="${caminho(rota, resto)}">Abrir a versão atual</a>.`)] : [];
-  const embaixo = LEGADAS[rota] && !ehLegada && !SEM_ANTERIOR.has(onde.replace(/\/.*/, (x) => x.toLowerCase())) ? [paragrafo('nota legada', `<a href="${caminho(`${rota}/legada`, arg)}">Versão anterior desta página</a>`)] : [];
+  const embaixo = LEGADAS[rota] && !ehLegada ? [paragrafo('nota legada', `<a href="${caminho(`${rota}/legada`, arg)}">Versão anterior desta página</a>`)] : [];
   conteudo.replaceChildren(...alto, secao, ...embaixo, ...(faixa ? [faixa] : []), fimDaPagina(rota, arg));
   if (ehLegada) LEGADAS[rota](secao, resto); else MONTAR[rota](secao, arg);
   // Logo abaixo do título: as peças em 3D do experimento e o caminho de volta para a aula.

@@ -31,6 +31,9 @@ no referencial da elétrica, `MOTO` e `Math.PI`.
 
 **Peça que só está no catálogo.** Se ela não existe no grafo, declare-a em `soNoCatalogo`: a ficha mostra nome, função, valor de agora e a ligação. Sem procedimento do manual, a lista some.
 
+**Vista e lugar livre.** Uma vista pode dizer qual direção fica para cima na tela, com `up` de dois ou três números (o terceiro é o Z da cena). Se a página desenha algo fixo na
+borda direita da cena, como uma lente, `pagina()` devolve `margem`: `margem.dir = <pontos>` tira essa faixa da área em que a vista se encaixa.
+
 **Moto inteira em tela em pé.** A câmera recua muito, e por padrão só enxerga até 6 m: a cena some sem erro nenhum. Passe `palco: { longe: 16 }` e olhe os 390 px em tela cheia.
 
 ## Onde mudar cada coisa
@@ -43,6 +46,7 @@ no referencial da elétrica, `MOTO` e `Math.PI`.
 | Nomes nas margens e os traços deles | `ui/sistema/nomes.ts`; em tela estreita, `chamadas` em `ui/mecanismo.ts` |
 | Cores, tamanhos e larguras de corte da disposição | classes `sis-` em `lab/src/estilo.css` |
 | Luz, sombra, materiais | `ui/estudio.ts` |
+| Fita com ponta e arco de giro (sentido da força) | `ui/sentido.ts` |
 | Controle que anda sozinho, para nas pontas e volta (pedal, manete, curso) | `ui/sistema/curso.ts` |
 | Duração e forma da troca de passo | `ui/deslize.ts` |
 | Moto translúcida; fio ou mangueira que acende | `ui/moto-fantasma.ts`; `ui/fio-aceso.ts` |
@@ -62,9 +66,9 @@ A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 pa
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
 | Suspensão traseira (`F5-SUSPT`) | 8 perguntas | nenhum | `passeio` (mesma página); `legada` | sim | nada: já está no molde (P63.2). Sem procedimento, o modo Desmontar fica com separar e cortar |
-| Trem de força e embreagem (`F5-TREM`) | 8 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` segue à parte | sim | nada: já está no molde (P63.3) |
+| Trem de força e embreagem (`F5-TREM`) | 8 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` também | sim | nada: já está no molde (P63.3) |
 | Câmbio (`F5-TREM/cambio`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/cambio` | sim | nada: já está no molde (P63.4). Sem procedimento, o modo Desmontar fica com separar e cortar |
-| Válvulas (`F5-TREM/valvulas`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena; o tempo é o ciclo do motor |
+| Válvulas (`F5-TREM/valvulas`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/valvulas` | sim | nada: já está no molde (P63.5). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Arrefecimento (`F5-ARREF`) | 6 passos | radiador, termostato | `dentro` | não | juntar a página geral e a `dentro`; mangueiras com `fio-aceso.ts` |
 | Lubrificação (`F5-OLEO`) | 6 passos | filtro, tela, bomba | `dentro` | não | idem |
 | Injeção (`F5-INJ`) | 6 passos | corpo de borboleta, injetor, tanque e bomba | `dentro` | não | idem; o tempo é o ciclo do motor |

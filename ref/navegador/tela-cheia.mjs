@@ -29,7 +29,7 @@ try {
   await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Log.enable');
   const passo = (i) => `[...document.querySelectorAll('.passeio-numeros button')][${i}].click()`;
   const centro = `(()=>{const a=window.__sis,c=a.ctl.target.clone().project(a.camera),q=(s)=>document.querySelector(s).getBoundingClientRect(),P=q('.palco3d'),p=q('.sis-painel'),e=q('.sis-pe'),lado=getComputedStyle(document.querySelector('.sis-painel')).getPropertyValue('--lado').trim()==='1',rec=document.querySelector('.sis-painel').classList.contains('recolhido');
-    const x1=lado&&!rec?p.left:P.right,x=P.left+(c.x+1)/2*P.width,y=P.top+(1-c.y)/2*P.height,m=document.querySelector('.sis-modos'),b=document.querySelector('.sis-barra'),fim=(x)=>x&&x.offsetParent?x.getBoundingClientRect().bottom-P.top+4:0,y0=Math.max(fim(m),fim(b))+(P.width<560?54:0);return [(x-x1/2)/P.width*100,(y-(y0+e.top)/2)/P.height*100,a.estado.t]})()`;
+    const x1=(lado&&!rec?p.left:P.right)-(a.margem?.dir??0),x=P.left+(c.x+1)/2*P.width,y=P.top+(1-c.y)/2*P.height,m=document.querySelector('.sis-modos'),b=document.querySelector('.sis-barra'),fim=(x)=>x&&x.offsetParent?x.getBoundingClientRect().bottom-P.top+4:0,y0=Math.max(fim(m),fim(b))+(P.width<560?54:0);return [(x-x1/2)/P.width*100,(y-(y0+e.top)/2)/P.height*100,a.estado.t]})()`;
   for (const t of tams) {
     const [w, h] = t.split('x').map(Number); await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 760 });
     await cdp('Page.navigate', { url: `${base}/moto/pecas/?t=${t}${tema}#${rota}` });

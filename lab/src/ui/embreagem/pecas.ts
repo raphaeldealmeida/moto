@@ -10,7 +10,7 @@ import { geometriaTrem, refTrem, trajetoCorrente } from '../../pecas/trem-forca'
 import type { Acabamento } from '../estudio';
 import { pintar, type Tinta } from '../tinta';
 import { malha, v3 } from '../tres';
-import { DESVIO_CAMBIO, LUGAR_CAMBIO } from '../cambio-no-lugar';
+import { DESVIO_CAMBIO, LUGAR_CAMBIO, LUGAR_MOTOR } from '../cambio-no-lugar';
 
 export const r = refTrem(), re = refEmbreagem(), lc = r.ladoCorrente;
 /** Cores: o que gira com o motor, com o câmbio, e a força. */
@@ -106,6 +106,4 @@ export const CORTE_EIXO = -22;
 export const DO_CAMBIO = Object.keys(CAMBIO).filter((n) => ['entrada', 'saida'].includes(CAMBIO[n].arquivo) && n !== 'pinhao' && n !== 'anel_o');
 /** O que segura o pinhão acompanha o lugar dele. */
 export const AJUSTE: Record<string, number> = { placa_pinhao: -2.6, parafusos_pinhao: -2.6 };
-export { DESVIO_CAMBIO, EIXO_E, LUGAR_CAMBIO, pintar, type Tinta };
-/** Do motor: mm, X para a frente, Y ao longo do cilindro, Z para a direita, origem no eixo do comando, 223 mm acima do virabrequim. */
-export const LUGAR_MOTOR = (() => { const e = v3(r.cilindro), f = v3([r.cilindro[2], 0, -r.cilindro[0]]), K = v3(r.virabrequim); return new THREE.Matrix4().makeBasis(f, e, new THREE.Vector3(1, 0, 0)).setPosition(K.addScaledVector(e, 0.223)); })();
+export { DESVIO_CAMBIO, EIXO_E, LUGAR_CAMBIO, LUGAR_MOTOR, pintar, type Tinta };

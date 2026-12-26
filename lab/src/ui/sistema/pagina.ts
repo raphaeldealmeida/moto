@@ -145,15 +145,17 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   const emLista = (l: [string, string][]) => l.map(([x, y]) => `<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');
 
   // ---------- Câmera e área livre ----------
+  /** Tira à direita da cena que a página guarda para si (px): uma lente, um gráfico. A câmera e os nomes ficam fora dela. */
+  const margem = { dir: 0 };
   const TAN = Math.tan((15 * Math.PI) / 180), estreita = () => larg < 560;
   // Medidas da tela lidas uma vez por quadro: ler depois de escrever obriga o navegador a refazer a disposição a cada leitura.
   let larg = palco.clientWidth, alt = palco.clientHeight, peTopo = 0, topo_ = 0;
   const topoAgora = () => { if (!disp.cheia) return 0; const p = palco.getBoundingClientRect().top; return Math.max(...[modos, barra].map((x) => (x.offsetParent ? x.getBoundingClientRect().bottom - p : 0))) + 4; };
   const lerTela = () => { larg = palco.clientWidth; alt = palco.clientHeight; peTopo = pe.offsetTop; topo_ = topoAgora(); };
-  const livre = (): Livre => ({ x0: 8, x1: larg - disp.reserva.dir - 8, y0: topo_ + (estreita() && estado.nomes ? 62 : 8), y1: peTopo - 6 });
+  const livre = (): Livre => ({ x0: 8, x1: larg - disp.reserva.dir - margem.dir - 8, y0: topo_ + (estreita() && estado.nomes ? 62 : 8), y1: peTopo - 6 });
   const doVista = (x: string): Olhar => {
     const l = livre(), v = def.vistas(x, estreita()), pxmm = Math.min((l.x1 - l.x0) / v.w, Math.max(80, l.y1 - l.y0) / v.h), dist = alt / (2 * TAN * pxmm), alvo = V(v.a);
-    return { alvo, pos: alvo.clone().addScaledVector(new THREE.Vector3(...v.d).normalize(), dist / 1000), up: v.up ? new THREE.Vector3(v.up[0], v.up[1], 0) : new THREE.Vector3(0, 1, 0) };
+    return { alvo, pos: alvo.clone().addScaledVector(new THREE.Vector3(...v.d).normalize(), dist / 1000), up: v.up ? new THREE.Vector3(v.up[0], v.up[1], v.up[2] ?? 0) : new THREE.Vector3(0, 1, 0) };
   };
 
   // ---------- Nomes ----------
@@ -242,12 +244,12 @@ export function pagina<V extends string, F extends string, X extends object>(el:
     sis = s; gerais = def.nomes.map((n) => { const d = nome(n.t); d.addEventListener('click', () => selecionar(n.id)); return d; });
     palco.append(disp.cheiaB); colCena.append(barra, palco, linhaT); cab.append(topo, disp.recolher); pEnt.append(vp.el, solto, frase, mais); pMexer.append(botao(`Fazer o passeio em ${TOTAL} perguntas`, () => { porModo('entender'); }));
     miolo.append(pFicha, pEnt, pMexer, pDesm); painel.append(cab, miolo, vp.nav); tela.append(modos, colCena, painel); visual.append(tela, numeros, ...embaixo);
-    if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sistema = { camera, ctl, estado, livre, reserva: disp.reserva, palco, ida, sistema: s, vista: () => vistaAgora };
+    if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sistema = { camera, ctl, estado, livre, reserva: disp.reserva, margem, palco, ida, sistema: s, vista: () => vistaAgora };
     if (estado.modo === 'entender') vp.ir(estado.passo); else { estado.vista = TUDO.vista; porModo(estado.modo); }
     requestAnimationFrame(quadro);
   }
   return {
-    est, /** a moto translúcida. */ moto, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
+    est, margem, /** a moto translúcida. */ moto, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
     deslizar, fechar3d, arrumar, porModo, escolherVer, soltarOnde: () => { selOnde.value = ''; }, tocarOuNao, livreDoPasso, estreita, livre, topoLivre: () => topo_, medidas: () => ({ w: larg, h: alt, peTopo }),
     seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar,
   };

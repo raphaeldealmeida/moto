@@ -7,12 +7,12 @@ import { DESVIO_CAMBIO, LUGAR_CAMBIO } from '../cambio-no-lugar';
 import { esmaecer, suave } from '../deslize';
 import { clarao, comCorte, material, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { cortar, type Chamada } from '../mecanismo';
+import { arredonda, fita, porArco, porForca } from '../sentido';
 import { pintar as tinta } from '../tinta';
 import { FIM, garfoDe, LARGA, type Elo, type Forca } from './conta';
 import { NOMES, type NomeC } from './nomes';
 import { aparencia, contato, COR, idDe, MARCAS, naCena, RAIO, X_CORTE, type Marca } from './pecas';
 import { separar } from './separar';
-import { arredonda, fita, porArco, porForca } from './sentido';
 
 /** O que se mostra: a escolha da pessoa, ou o que o passo pede. */
 export type Olhar = 'tudo' | 'eixos' | 'caminho' | 'par4' | 'garras' | 'dentes' | 'seletor' | 'sulco' | 'sulcoCorte' | 'trinco' | 'voltas';

@@ -102,6 +102,16 @@ const ROTEIROS = {
     ],
     enderecos: [],
   },
+  'F5-TREM/valvulas': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [7], 7)), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 5]]),
+      [['mexer', '__modo(1)', 5], ['toda-aberta', `__sel('O que ver','ressalto');__botao('Toda aberta')`, 3], ['sem-folga', `__sel('O que ver','folga');__botao('Quente, sem folga')`, 3], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['ressalto', 'tempos', 'folga', 'marcas', 'tudo'])],
+      [['separar-meio', `__modo(2);__sel('Quanto separar',1)`, 3], ['separar', '', 7], ['junto', `__sel('Quanto separar',0)`, 5]],
+      [['corte-valvula', `__modo(2);__marca('Corte na válvula de escape')`, 4], ['corte-cilindro', `__marca('Corte no cilindro, com as duas válvulas')`, 4], ['sem-corte', `__marca('Corte no cilindro, com as duas válvulas')`, 3]], CHEIA,
+    ],
+    enderecos: [],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */

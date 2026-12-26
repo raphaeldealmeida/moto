@@ -4,7 +4,7 @@ import type { Passo as PassoDoManual } from '../../pecas/grafo';
 export type P3 = [number, number, number];
 export type Modo = 'entender' | 'mexer' | 'desmontar';
 /** Para onde olha (mm, na cena), de que direção, largura e altura que precisam caber, quanto a moto aparece (0 a 1) e para onde fica o alto da tela. */
-export interface Vista { a: P3; d: P3; w: number; h: number; moto: number; up?: [number, number] }
+export interface Vista { a: P3; d: P3; w: number; h: number; moto: number; up?: [number, number, number?] }
 /** Uma pergunta do passeio. `mais`: o texto longo, recolhido em "Saiba mais". `ver`: o que fica escolhido em "O que ver" ao sair do roteiro. */
 export interface Pergunta<V extends string = string> { pergunta: string; opcoes: string[]; certa: number; resposta: string; /** caminho da câmera: de que fração do passo em diante olha de cada vista. */ cam: [number, string][]; mais?: string; ver?: V; /** botão do "e se falhar?", quando há. */ eSe?: string }
 /** `perto`: vista de um pedaço só; escolher "De onde olhar" volta para a primeira opção, que mostra tudo. */
