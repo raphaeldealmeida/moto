@@ -413,6 +413,8 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
   .sis-cab .passeio-numeros { gap: 4px; } .cheia .passeio-nav button { padding: 5px 10px; }
 }
 @media (max-height: 500px) { .cheia .sis-cheia .rot, .cheia .sis-regua, .cheia .sis-tempo label > span { display: none; } .cheia .sis-linha { padding: 4px 10px; } .cheia .passeio-nav button { padding: 4px 10px; } }
+/* Com sete passos ou mais, na tela cheia, os números encolhem: senão o botão de recolher passa da borda do painel. */
+.cheia .passeio-numeros:has(button:nth-child(7)) { gap: 3px; } .cheia .passeio-numeros:has(button:nth-child(7)) button { width: 27px; height: 27px; font-size: 0.84rem; }
 /* Molde: modos, barra da cena e painel de cada modo. Com `el-`, só da elétrica */
 .sis-modos { display: flex; gap: 6px; } .sis-modos button { padding: 4px 14px; font-weight: 600; } .sis-modos [aria-selected="true"], .el-caps [aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
 .sis-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin-bottom: 8px; font-size: 0.88rem; } .sis-barra label { display: grid; gap: 2px; min-width: 0; } .sis-barra select, .el-escolha select { max-width: 100%; padding: 5px 6px; background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; font: inherit; }

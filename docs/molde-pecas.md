@@ -56,9 +56,9 @@ borda direita da cena, como uma lente, `pagina()` devolve `margem`: `margem.dir 
 **Mexeu no molde?** Compare as páginas que o usam antes e depois: `igual.mjs capturar` nas duas versões e `igual.mjs comparar <antes> <depois>`. Sem mudança, a diferença é 0;
 só o contorno de dois números do gráfico do passo 11 da elétrica oscila (0,017 %).
 
-## O que cada sistema já tem (25/12/2026) e o que falta para migrar
+## O que cada sistema já tem (26/12/2026)
 
-A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 passos, sem os três modos nem a moto em volta.
+Todas as páginas de sistema estão no molde. A elétrica e o freio traseiro foram os primeiros; as outras vieram na P63.
 
 | Página | Passeio | Procedimentos do manual | Sub-rotas | Moto em volta | Falta para migrar |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 pa
 | Câmbio (`F5-TREM/cambio`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/cambio` | sim | nada: já está no molde (P63.4). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Válvulas (`F5-TREM/valvulas`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/valvulas` | sim | nada: já está no molde (P63.5). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Arrefecimento (`F5-ARREF`) | 8 perguntas | radiador, termostato | `dentro` abre no passo 2 (bomba aberta); as antigas em `legada` e `legada/dentro` | sim | nada: já está no molde (P63.6). O líquido que acende por trecho (`arref/liquido.ts`) pode servir ao óleo; se servir, muda para um lugar comum |
-| Lubrificação (`F5-OLEO`) | 6 passos | filtro, tela, bomba | `dentro` | não | idem |
-| Injeção (`F5-INJ`) | 6 passos | corpo de borboleta, injetor, tanque e bomba | `dentro` | não | idem; o tempo é o ciclo do motor |
+| Lubrificação (`F5-OLEO`) | 7 perguntas | filtro, tela, bomba | `dentro` abre no primeiro passo por dentro; as antigas em `legada` e `legada/dentro` | sim | nada: já está no molde (P63.7) |
+| Injeção (`F5-INJ`) | 6 perguntas | corpo de borboleta, injetor, tanque e bomba | `dentro` abre no primeiro passo por dentro; as antigas em `legada` e `legada/dentro` | sim | nada: já está no molde (P63.8) |
 
-Em todas, o texto longo dos passos vai para `mais` ("Saiba mais"), e as contas e os GLB não mudam. Migre uma por vez, com a antiga em `/legada`.
+Em todas, o texto longo dos passos vai para `mais` ("Saiba mais").

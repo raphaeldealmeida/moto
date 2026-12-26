@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 262 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 263 (26/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -667,6 +667,11 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P60 · Marcha lenta da UG2 é 1500 ± 100 rpm e o fato usa 1400, da FI anterior: muda a E012 e o que mais usar o fato (achado na P59, 25/12/2026).
 - [x] P61 · A bateria no lugar dela (25/12/2026): sob o banco do piloto, inclinada, à frente do cânister; regulador, relé, ECU, fusíveis e cânister também reposicionados pelas figuras da nota de treinamento da FI e, na segunda volta, pelas fotos do dono: tudo atrás da carenagem, com teste. Só verificação: lugar lido em figura, sem medida na moto.
 - [x] P62 · Molde das páginas de Peças (25/12/2026): `lab/src/ui/sistema/`, guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova do freio traseiro, que é a `#F5-FREIOT` (a antiga está no git, `7f24ded`). As outras páginas ainda não migraram.
+- [x] P63 · Todas as páginas de Peças no molde (26/12/2026): freio dianteiro, suspensão traseira, trem de força, câmbio, válvulas, arrefecimento, lubrificação e injeção; as antigas ficam em `<rota>/legada`. Cada uma foi julgada às cegas (laudos `docs/lotes/conferencia-p63.1.md` a `p63.8.md`); no arrefecimento o entendimento falhou por uma resposta. Só verificação.
+- [ ] P64 · Destino do óleo desviado pela válvula de alívio: grafo, catálogo e caderno dizem cárter; a página supõe a entrada da bomba.
+- [ ] P65 · Injeção: filtro de gasolina em linha sem lugar conhecido; código da bomba no grafo difere do catálogo da UG2.
+- [ ] P66 · Redução primária: fato 3,272, dentes 72/22 = 3,273.
+- [ ] P67 · Arrefecimento: deixar visível que a ventoinha liga com a moto parada.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

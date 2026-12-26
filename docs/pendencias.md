@@ -81,7 +81,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
 | P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
 | P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | feito (25/12/2026): molde em `lab/src/ui/sistema/`, usado pela elétrica e pelo freio traseiro; guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova: ela é a `#F5-FREIOT`; a antiga saiu e está no git (`7f24ded`) |
-| P63 | Migrar as outras páginas de Peças para o molde, uma por vez (P63.1 a P63.8); a antiga fica em `<rota>/legada` | página | em andamento (26/12/2026) |
+| P63 | Migrar as outras páginas de Peças para o molde, uma por vez (P63.1 a P63.8); a antiga fica em `<rota>/legada` | página | feito (26/12/2026): oito páginas no molde (freio dianteiro, suspensão traseira, trem de força, câmbio, válvulas, arrefecimento, lubrificação, injeção), laudos em `docs/lotes/conferencia-p63.1.md` a `p63.8.md`; só verificação |
+| P64 | Para onde vai o óleo que a válvula de alívio desvia: o grafo, o catálogo e o caderno dizem cárter; a página supõe a entrada da bomba | dado | aberta |
+| P65 | Injeção: filtro de gasolina em linha não desenhado; código da bomba no grafo difere do catálogo da UG2 | dado | aberta |
+| P66 | Redução primária: o fato diz 3,272 e os dentes dão 72/22 = 3,273 | dado | aberta |
+| P67 | Arrefecimento: um juiz em três não viu que a ventoinha também liga com a moto parada | página | aberta |
 
 ---
 
@@ -656,3 +660,29 @@ Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem per
 **Ler:** `docs/lotes/p63-migracao-pecas.md` (plano, tabela de rotas e o que cabe a quem constrói e a quem julga); a regra, as perguntas e o gabarito em `docs/margens.md`.
 **Pronto (em cada módulo):** os cinco critérios da regra, com laudo em `docs/lotes/conferencia-p63.<n>.md`.
 **Não fazer:** mudar peças, GLB, contas ou fatos; mexer nos arquivos das páginas antigas; dois módulos ao mesmo tempo.
+
+## P64: destino do óleo aliviado
+
+**Ler:** `docs/lotes/conferencia-p63.7.md` ("Decisões antes de construir"). A nota de treinamento (p. 63) mostra a válvula na saída da bomba sem desenhar o destino; o manual de serviço (p. 7-10) só diz que ela é embutida na bomba.
+**Fazer:** procurar o destino nos manuais (ordem das fontes) e em anúncios da bomba aberta; alinhar `dados/grafo.json`, o catálogo, o caderno e a página `#F5-OLEO`.
+**Pronto:** os quatro dizem a mesma coisa, com a fonte, ou dizem que é suposto.
+**Não fazer:** afirmar destino sem fonte.
+
+## P65: filtro em linha e código da bomba
+
+**Ler:** `docs/lotes/conferencia-p63.8.md` ("Decisões antes de construir"), manual da UG2 (PDF p. 49) e catálogo da UG2, seções 18 e 41.
+**Fazer:** achar onde fica o filtro de gasolina em linha (ou registrar que as fontes não mostram); trocar o código `JL171856` do `grafo.json` pelo `AA201375` se o catálogo confirmar.
+**Pronto:** grafo, catálogo e `#F5-INJ` concordam.
+**Não fazer:** desenhar o filtro em lugar inventado.
+
+## P66: redução primária
+
+**Fazer:** acertar o fato para 72/22 (ou dizer por que o publicado difere), regenerar os casos se o modelo usar o fato e rodar Python e TypeScript.
+**Pronto:** fato e dentes concordam dentro do arredondamento publicado.
+
+## P67: ventoinha com a moto parada
+
+**Ler:** `docs/lotes/conferencia-p63.6.md` (resultado das duas rodadas).
+**Fazer:** no passo da ventoinha de `#F5-ARREF`, tornar "moto parada" visível no desenho, sem texto que responda; julgar de novo com três juízes sem contexto.
+**Pronto:** três de três respondem que ela liga com o líquido quente e a moto parada ou lenta.
+**Não fazer:** mexer nas outras perguntas.

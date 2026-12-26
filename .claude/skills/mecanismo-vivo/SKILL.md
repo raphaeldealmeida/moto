@@ -24,6 +24,7 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
 2. **Perguntas e gabarito antes de mudar**, em `docs/margens.md` (commit próprio): cinco perguntas sobre o funcionamento, tiradas da
    conta e das fontes, e a regra de "Julgar uma reforma" (`juiz.md`). Filme a versão atual e meça a linha de base antes de mexer.
 3. **Não toque na atual.** A nova vai em arquivo próprio, na rota `<rota>-nova`, com link entre as duas, até o dono escolher.
+   Se o dono já disse que a nova vira a principal (como na P63), ela assume a rota e a antiga fica em `<rota>/legada` (`LEGADAS`, em `lab/src/main.ts`).
 4. **Monte a nova no molde** (`docs/molde-pecas.md`): copie `lab/src/ui/exemplo/` e escreva só o conteúdo. Modos, câmera, nomes, linha do tempo, painel, tela cheia e celular já
    vêm prontos de `lab/src/ui/sistema/`; não os copie. O conteúdo segue as cinco peças do padrão:
    - **Palco de estúdio:** `lab/src/ui/estudio.ts` (`estudio`, `material`, `comCorte`, `clarao`): use, não copie.
@@ -40,7 +41,7 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
    - Gráficos, painéis e esquemas **ficam** e continuam ligados ao mesmo `t`. Texto longo não se perde: a resposta curta no cartão e o
      resto num "Saiba mais" recolhido.
    - Na captura dos juízes, gráficos e esquemas entram nas duas versões; esconda (`--ocultar`) só o que responde por escrito.
-5. **Teste, julgue** (`juiz.md`, "Julgar uma reforma"), corrija uma vez se reprovar e julgue com juízes novos.
+5. **Teste, julgue** (monte o site numa pasta nova a cada vez: `montar-site.sh` recusa pasta que já existe, e os testes leriam o site velho) (`juiz.md`, "Julgar uma reforma"), corrija uma vez se reprovar e julgue com juízes novos.
 6. **Publique as duas** e peça ao dono que escolha. Escolhida uma, ela fica sozinha na rota original; apague a outra (o git guarda) e tire
    a rota extra de `main.ts`, `comum/assuntos.js` e `lab/test/assuntos.test.ts`.
 7. **Custo:** anote o início (`date -u +%FT%TZ`) e, no fim, `python3 .claude/skills/mecanismo-vivo/custo.py <início>`: total e por
