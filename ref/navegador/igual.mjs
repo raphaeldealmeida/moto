@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+// Duas versões de uma página de Peças ficaram iguais? Fotografa os mesmos instantes nas duas e compara imagem, texto e câmera (P62).
+// O relógio da página é de mentira: só anda quando este script manda. Assim o instante é o mesmo nas duas, em qualquer computador.
+//
+// Uso: node ref/navegador/igual.mjs capturar <pasta> [--url http://localhost:5173] [--rota F5-ELET] [--tam 1440x900,390x844] [--tema creme,escuro] [--juntos 4]
+//      node ref/navegador/igual.mjs comparar <pasta A> <pasta B> [--limite 0.01]      (limite: % de pontos com diferença visível)
+// GPU=1 desenha pela placa de vídeo: dez vezes mais rápido, e repetido sem mudança dá a mesma imagem, ponto a ponto. Sem ela, use --juntos 2.
+//      node ref/navegador/igual.mjs velocidade <url A> <url B> [--rota F5-ELET] [--tam 1280x800] [--voltas 3]      (relógio de verdade, A e B alternadas)
+// Serve antes e depois de trocar as classes: procura `sis-` e, na falta, `alt-` e `el-`.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { abrirChrome, dorme } from './cdp.mjs';
+
+const args = process.argv.slice(2), tira = (n, d) => { const i = args.indexOf(`--${n}`); return i < 0 ? d : args.splice(i, 2)[1]; };
+const rota = tira('rota', 'F5-ELET'), tema = tira('tema', 'creme'), url = tira('url', 'http://localhost:5173'), limite = +tira('limite', 0.01), voltas = +tira('voltas', 3), juntos = +tira('juntos', 4);
+const [acao, A, B] = [args[0], args[1], args[2]], tam = tira('tam', acao === 'velocidade' ? '1280x800' : '1440x900'), [W, H] = tam.split('x').map(Number);
+
+const RELOGIO = `(()=>{let t=1000,n=0,fila=[];performance.now=()=>t;window.requestAnimationFrame=(f)=>{fila.push([++n,f]);return n};window.cancelAnimationFrame=(k)=>{fila=fila.filter((x)=>x[0]!==k)};
+  window.__anda=(vezes,dt)=>{for(let i=0;i<vezes;i++){t+=dt*1000;const a=fila;fila=[];for(const [,f] of a)f(t)}};
+  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='*{transition:none!important;animation:none!important;scroll-behavior:auto!important;caret-color:transparent!important}';document.head.append(s)});})()`;
+const AJUDA = `window.__q=(x)=>document.querySelector('.sis-'+x)??document.querySelector('.alt-'+x)??document.querySelector('.el-'+x);window.__p=()=>window.__sistema??window.__eletrica;
+  window.__modo=(i)=>__q('modos').children[i].click();window.__sel=(rot,v)=>{const l=[...__q('barra').querySelectorAll('label')].find((x)=>x.firstChild.textContent===rot),s=l.querySelector('select,input');s.value=v;s.dispatchEvent(new Event(s.tagName==='SELECT'?'change':'input',{bubbles:true}))};
+  window.__desl=(rot,v)=>{const l=[...document.querySelectorAll('.visual label')].find((x)=>x.textContent.startsWith(rot)),s=l.querySelector('input');s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))};
+  window.__marca=(rot)=>[...document.querySelectorAll('.visual label.marca')].find((x)=>x.textContent.startsWith(rot)).querySelector('input').click();
+  window.__botao=(rot)=>[...document.querySelectorAll('.visual button')].find((x)=>x.textContent.startsWith(rot)&&!x.hidden).click();
+  window.__proc=(v)=>{const s=document.querySelector('.procedimento select');s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))};
+  window.__fazer=()=>{const b=document.querySelector('.procedimento button[data-passo]');if(b)b.click();return !!b};
+  window.__clicar=(x,y)=>{const c=document.querySelector('.palco3d canvas'),r=c.getBoundingClientRect(),o={clientX:r.x+x*r.width,clientY:r.y+y*r.height,bubbles:true,pointerId:1};c.dispatchEvent(new PointerEvent('pointerdown',o));c.dispatchEvent(new PointerEvent('pointerup',o))};
+  window.__le=()=>{const a=__p(),f=(v)=>v.toArray().map((x)=>+x.toFixed(6)),nomes=[...document.querySelectorAll('.rotulos3d span')].filter((x)=>x.offsetParent).map((x)=>x.textContent);
+    const campos=[...document.querySelectorAll('.visual input,.visual select')].map((x)=>x.type==='checkbox'?x.checked:x.value);
+    return {texto:document.querySelector('.visual').innerText,campos,nomes,camera:f(a.camera.position),alvo:f(a.ctl.target),marcados:[...document.querySelectorAll('[aria-selected=true],[aria-pressed=true],[aria-current]')].map((x)=>x.textContent),links:document.querySelectorAll('.visual a').length}};`;
+
+/** O que fotografar em cada rota: partes que não dependem uma da outra, cada uma numa página nova. Cada item: [nome, código, segundos até a foto]; dentro da parte, o
+ *  código acumula. `em`: por onde a parte abre, quando não é a própria rota. */
+const passo = (i) => `document.querySelectorAll('.passeio-numeros button')[${i}].click()`, ESE = `[...document.querySelectorAll('.visual button')].find((b)=>/^E se/.test(b.textContent)&&!b.hidden).click()`;
+const passos = (lista, comEse = [], primeiro = 2.6) => lista.flatMap((i) => [[`p${i + 1}-caminho`, passo(i), 0.7], [`p${i + 1}`, '', i ? 2.6 : primeiro], ...(comEse.includes(i) ? [[`p${i + 1}-ese`, ESE, 2.5]] : []), [`p${i + 1}-resposta`, `document.querySelector('.passeio [data-r]').click()`, 1.2]]);
+const ver = (l) => l.map((v) => [`ver-${v}`, `__sel('O que ver','${v}')`, 2.5]), onde = (l) => l.map((v) => [`onde-${v.replace(':', '-')}`, `__sel('De onde olhar','${v}')`, 2.5]);
+const procedimento = (p, n) => [[p, `__modo(2);__proc('${p}')`, 2.5], ...Array.from({ length: n }, (_, i) => [`${p}-${i + 1}`, '__fazer()', 2])];
+const CHEIA = [['cheia', `__q('tela').requestFullscreen=undefined;__q('cheia').click()`, 3], ['cheia-controles', `__q('controles').click()`, 1], ['cheia-recolhido', `__q('recolher').click()`, 2]];
+const ROTEIROS = {
+  'F5-ELET': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11]].map((l) => passos(l, [3, 4, 10, 11], 8)),
+      [['mexer', '__modo(1)', 3], ...[0, 1400, 4000, 10000].map((n) => [`rpm-${n}`, `__desl('Rotação do motor',${n})`, 1.5]), ['cargas', `__marca('Ventoinha');__marca('Farol de LED')`, 1], ['sem-farol', `__marca('Farol e luzes')`, 1], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['carga', 'partida', 'consumo', 'alternador', 'regulador', 'diodos', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['u:esquerda', 'u:direita', 'u:magneto', 'u:banco', 'u:frente'])],
+      [['separar', `__modo(1);__sel('Quanto separar',1)`, 4], ['separar-alternador', `__sel('Separar','alternador')`, 4], ['separar-partida', `__sel('Separar','partida')`, 4], ['junto', `__sel('Quanto separar',0)`, 4]],
+      [['dar-partida', `__modo(1);__desl('Rotação do motor',0);__botao('Dar a partida')`, 3], ['dar-partida-2', '', 5], ['dar-partida-3', '', 9], ['desmontar', '__modo(2)', 2.5], ['corte', `__marca('Embreagem')`, 3], ['sem-corte', `__marca('Embreagem')`, 3]],
+      procedimento('proc.bateria', 6), procedimento('proc.magneto', 6), [['passo-solto', `${passo(8)};__sel('De onde olhar','u:frente')`, 3], ['de-volta', passo(6), 3], ...CHEIA],
+    ],
+    enderecos: ['partida', 'dentro', 'mexer', 'desmontar', 'nova', 'nova/dentro'],
+  },
+};
+
+/** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
+async function capturar() {
+  mkdirSync(A, { recursive: true }); const rot = ROTEIROS[rota], dados = {}, erros = new Set(), inicio = Date.now(), fila = [];
+  for (const t of tam.split(',')) for (const tm of tema.split(',')) { const de = `${t.split('x')[0]}-${tm}`; for (const p of rot.partes) fila.push({ t, tm, de, e: rota, lista: p }); if (tm === tema.split(',')[0]) for (const e of rot.enderecos) fila.push({ t, tm, de, e: `${rota}/${e}`, lista: [[`endereco-${e.replace('/', '-')}`, '', 0]] }); }
+  const uma = async ({ t, tm, de, e, lista }) => {
+    const c = await abrirChrome('igual'); try {
+      const [w, hh] = t.split('x').map(Number); await c.tamanho(w, hh); await c.cdp('Page.addScriptToEvaluateOnNewDocument', { source: RELOGIO });
+      const calma = async () => { for (let i = 0, n = c.pedidos.length, q = 0; i < 200 && (q < 4 || c.baixando()); i++) { await dorme(60); q = c.pedidos.length === n ? q + 1 : 0; n = c.pedidos.length; } };
+      await c.abrir(`${url}/moto/pecas/#${e}`, tm); await c.rodar(AJUDA); for (let i = 0; i < 120; i++) { await c.rodar('__anda(2,0.05)'); if (await c.rodar('!!__p()&&!__p().estado.quente')) break; await dorme(250); } await calma(); await c.rodar('__anda(20,0.1)');
+      for (const [nome, js, s] of lista) {
+        if (js) { await c.rodar(`(()=>{${js}})()`); await calma(); } await c.rodar(`__anda(${Math.round(s * 10)},0.1)`); const n = `${de}-${nome}`; dados[n] = await c.rodar('__le()'); await dorme(80);
+        await c.foto(`${A}/${n}.png`, await c.rodar(`(()=>{const r=(document.querySelector('.cheia')??document.querySelector('.visual')).getBoundingClientRect();return{x:Math.max(0,Math.floor(r.x+scrollX)),y:Math.max(0,Math.floor(r.y+scrollY)),width:Math.min(innerWidth,Math.ceil(r.width)),height:Math.min(Math.ceil(r.height),1500)}})()`));
+      }
+    } catch (x) { erros.add(`${de} ${lista[0][0]}: ${x.message}`); } finally { for (const x of c.erros) erros.add(x); await c.fechar(); }
+  };
+  await Promise.all(Array.from({ length: juntos }, async () => { while (fila.length) await uma(fila.shift()); }));
+  writeFileSync(`${A}/dados.json`, JSON.stringify(dados, Object.keys(dados).sort().concat(['texto', 'campos', 'nomes', 'camera', 'alvo', 'marcados', 'links']), 1)); console.log(`${Object.keys(dados).length} instantes em ${A}, ${Math.round((Date.now() - inicio) / 1000)} s`); for (const e of erros) console.log('ERRO', e); process.exitCode = erros.size ? 1 : 0;
+}
+
+function comparar() {
+  const [a, b] = [A, B].map((p) => JSON.parse(readFileSync(`${p}/dados.json`, 'utf8'))), nomes = Object.keys(a); let falhas = 0, pior = 0;
+  const falta = [...nomes.filter((n) => !b[n]), ...Object.keys(b).filter((n) => !a[n])]; if (falta.length) { falhas++; console.log('FALHA instantes só de um lado:', falta.join(', ')); }
+  for (const n of nomes.filter((x) => b[x])) {
+    const dif = Object.keys(a[n]).filter((k) => JSON.stringify(a[n][k]) !== JSON.stringify(b[n][k]));
+    const pontos = readFileSync(`${A}/${n}.png`).equals(readFileSync(`${B}/${n}.png`)) ? 0 : (() => { let s; try { s = execFileSync('compare', ['-metric', 'AE', '-fuzz', '2%', `${A}/${n}.png`, `${B}/${n}.png`, 'null:'], { stdio: ['ignore', 'pipe', 'pipe'] }); return 0; } catch (e) { s = String(e.stderr); return parseFloat(s) || (/^0/.test(s) ? 0 : NaN); } })();
+    const [w, h] = execFileSync('identify', ['-format', '%w %h', `${A}/${n}.png`]).toString().split(' ').map(Number), pc = (100 * pontos) / (w * h); pior = Math.max(pior, Number.isNaN(pc) ? 100 : pc);
+    if (dif.length || !(pc <= limite)) { falhas++; console.log(`FALHA ${n}: ${pc.toFixed(4)} % dos pontos${dif.length ? `; diferente: ${dif.join(', ')}` : ''}`); for (const k of dif.slice(0, 3)) { const [x, y] = [a, b].map((d) => (typeof d[n][k] === 'string' ? d[n][k] : JSON.stringify(d[n][k]))); let i = 0; while (x[i] === y[i]) i++; console.log(`   ${k}: …${x.slice(Math.max(0, i - 30), i + 60).replace(/\n/g, '|')}  →  …${y.slice(Math.max(0, i - 30), i + 60).replace(/\n/g, '|')}`); } }
+  }
+  console.log(`${nomes.length} instantes, ${readdirSync(A).length - 1} imagens; pior diferença: ${pior.toFixed(4)} %; ${falhas ? `${falhas} falhas` : 'iguais'}`); process.exitCode = falhas ? 1 : 0;
+}
+
+/** Quadros por segundo com o relógio de verdade, alternando A e B no mesmo computador e na mesma sessão. */
+async function velocidade() {
+  const LUGARES = { 'F5-ELET': [['passo 1', 'passeio', 0], ['passo 3', 'passeio', 2], ['passo 7', 'passeio', 6], ['passo 9', 'passeio', 8], ['passo 12', 'passeio', 11], ['Mexer', 'modo', 1]] }[rota], soma = LUGARES.map(() => [0, 0]);
+  const c = await abrirChrome('veloz'); await c.tamanho(W, H);
+  for (let v = 0; v < voltas; v++) for (const lado of v % 2 ? [1, 0] : [0, 1]) {
+    await c.abrir(`${[A, B][lado]}/moto/pecas/#${rota}`, tema); await c.rodar(AJUDA); await dorme(5000);
+    for (const [i, [, onde, n]] of LUGARES.entries()) { await c.rodar(onde === 'modo' ? `__modo(${n})` : `document.querySelectorAll('.passeio-numeros button')[${n}].click()`); await dorme(i ? 3500 : 9000); soma[i][lado] += await c.quadros(5000) / voltas; }
+  }
+  let ta = 0, tb = 0; LUGARES.forEach(([nome], i) => { const [a, b] = soma[i]; ta += 1 / a; tb += 1 / b; console.log(`${nome}: ${a.toFixed(1)} → ${b.toFixed(1)} quadros/s (${((100 * b) / a).toFixed(0)} %)`); });
+  console.log(`todos juntos, pelo tempo por quadro: ${((100 * ta) / tb).toFixed(1)} %`); await c.fechar();
+}
+await { capturar, comparar, velocidade }[acao]();

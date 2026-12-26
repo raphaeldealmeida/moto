@@ -24,7 +24,7 @@ export async function abrirChrome(nome = 'conferencia') {
   const rodar = async (expression) => { const r = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description ?? r.result.exceptionDetails.text); return r.result.result.value; };
   for (const x of ['Page', 'Runtime', 'Log', 'Network']) await cdp(`${x}.enable`);
   return {
-    cdp, rodar, erros, pedidos,
+    cdp, rodar, erros, pedidos, /** quantos arquivos ainda estão vindo. */ baixando: () => abertos.size,
     tamanho: (w, h) => cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 760 }),
     /** Abre a página do zero e espera a rede parar. */
     async abrir(url, tema = 'creme') {
