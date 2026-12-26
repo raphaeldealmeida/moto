@@ -6,6 +6,7 @@
 //        [--assentar 2500] [--ocultar 'css'] [--extras estados.json] [--filme 6] [--intervalo 700] [--base http://localhost:5173]
 // Saída, para cada passo N: <pasta>/p<N>[-<largura>][-escuro].png (janela; o sufixo falta no primeiro tamanho e no tema creme),
 // t<N>… (página inteira) e q<N>… (só o palco 3D, sem o texto do passo).
+// --antes: arquivo .js que roda na página logo depois de ela abrir (por exemplo, para esconder a linha junto com o nome).
 // --ocultar: seletor do que some nos q* e nos extras (por exemplo, a faixa de frase que responde a uma pergunta do juiz).
 // --filme N: além das telas, N quadros seguidos do palco em cada passo (f<passo>-<quadro>.png), para julgar o movimento. Imprime também
 //   os quadros por segundo da página em cada tamanho.
@@ -24,7 +25,7 @@ const opc = (nome, def) => { const i = args.indexOf(`--${nome}`); return i >= 0 
 if (!rota || !pasta || rota.startsWith('--')) { console.error("uso: passeio.mjs '<rota>' <pasta> [opções]"); process.exit(2); }
 const tamanhos = opc('tamanhos', '1280x980,390x844').split(',').map((t) => t.split('x').map(Number));
 const temas = opc('temas', 'creme,escuro').split(',');
-const passos = +opc('passos', 6), assentar = +opc('assentar', 2500), base = opc('base', 'http://localhost:5173'), ocultar = opc('ocultar', ''), filme = +opc('filme', 0), intervalos = String(opc('intervalo', 700)).split(',').map(Number);
+const passos = +opc('passos', 6), assentar = +opc('assentar', 2500), base = opc('base', 'http://localhost:5173'), ocultar = opc('ocultar', ''), antes = opc('antes', '') && readFileSync(opc('antes'), 'utf8'), filme = +opc('filme', 0), intervalos = String(opc('intervalo', 700)).split(',').map(Number);
 const extras = opc('extras', '') ? JSON.parse(readFileSync(opc('extras', ''), 'utf8')) : [];
 const soFilme = args.includes('--so-filme'), inicio = Date.now(), erros = new Set();
 mkdirSync(pasta, { recursive: true });
@@ -73,6 +74,7 @@ try {
       if (Date.now() > limite) { erros.add(`ERRO a cena não abriu em ${larg}x${alt} (${tema})`); return false; }
     }
     await cdp('Page.removeScriptToEvaluateOnNewDocument', { identifier: s.result.identifier });
+    if (antes) await rodar(antes);
     return true;
   };
   const enquadrar = `document.querySelector('.palco3d').scrollIntoView();window.scrollBy(0,-14);`;

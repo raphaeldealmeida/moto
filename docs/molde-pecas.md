@@ -69,7 +69,7 @@ A elétrica e os dois freios já estão no molde. As outras têm passeio de 6 pa
 | Trem de força e embreagem (`F5-TREM`) | 8 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` também | sim | nada: já está no molde (P63.3) |
 | Câmbio (`F5-TREM/cambio`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/cambio` | sim | nada: já está no molde (P63.4). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Válvulas (`F5-TREM/valvulas`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/valvulas` | sim | nada: já está no molde (P63.5). Sem procedimento, o modo Desmontar fica com separar e cortar |
-| Arrefecimento (`F5-ARREF`) | 6 passos | radiador, termostato | `dentro` | não | juntar a página geral e a `dentro`; mangueiras com `fio-aceso.ts` |
+| Arrefecimento (`F5-ARREF`) | 8 perguntas | radiador, termostato | `dentro` abre no passo 2 (bomba aberta); as antigas em `legada` e `legada/dentro` | sim | nada: já está no molde (P63.6). O líquido que acende por trecho (`arref/liquido.ts`) pode servir ao óleo; se servir, muda para um lugar comum |
 | Lubrificação (`F5-OLEO`) | 6 passos | filtro, tela, bomba | `dentro` | não | idem |
 | Injeção (`F5-INJ`) | 6 passos | corpo de borboleta, injetor, tanque e bomba | `dentro` | não | idem; o tempo é o ciclo do motor |
 

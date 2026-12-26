@@ -38,7 +38,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   },
   'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },   // `pinca` e `nova`, endereços de antes, abrem a mesma página
   'F5-SUSPT': (el) => { void import('./ui/f5susptras').then((m) => m.montarF5SuspTras(el)); },   // `passeio` abre a mesma página, que já começa no passeio
-  'F5-ARREF': (el, arg) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el, arg)); },
+  'F5-ARREF': (el, arg) => { void import('./ui/f5arrefece').then((m) => m.montarF5Arrefece(el, arg)); },   // `dentro` começa na bomba aberta
   'F5-OLEO': (el, arg) => { void import('./ui/f5oleo').then((m) => m.montarF5Oleo(el, arg)); },
   'F5-ELET': (el, arg) => { void import('./ui/f5unica').then((m) => m.montarF5Unica(el, arg)); },   // `partida`, `dentro`, `mexer` e `desmontar` abrem no ponto certo da mesma página
   'F5-INJ': (el, arg) => { void import('./ui/f5inj').then((m) => m.montarF5Inj(el, arg)); },
@@ -51,6 +51,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
 /** Versões anteriores das páginas refeitas no molde (P63): `<rota>/legada` abre a antiga, e `<rota>/legada/x` passa a ela o `x`. */
 const LEGADAS: Record<string, (el: HTMLElement, arg?: string) => void> = {
   F5: (el, arg) => { void import('./ui/f5freio').then((m) => m.montarF5Freio(el, arg)); },
+  'F5-ARREF': (el, arg) => { void import('./ui/f5arref').then((m) => m.montarF5Arref(el, arg)); },
   'F5-SUSPT': (el, arg) => { void import('./ui/f5suspt').then((m) => m.montarF5SuspT(el, arg)); },
   'F5-TREM': (el, arg) => { const cena = arg?.toLowerCase(); if (cena === 'cambio') void import('./ui/f5cambio').then((m) => m.montarF5Cambio(el)); else if (cena === 'valvulas') void import('./ui/f5valv').then((m) => m.montarF5Valv(el)); else void import('./ui/f5trem').then((m) => m.montarF5Trem(el, arg)); },
 };

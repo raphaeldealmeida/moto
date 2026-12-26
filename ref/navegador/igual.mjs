@@ -112,6 +112,16 @@ const ROTEIROS = {
     ],
     enderecos: [],
   },
+  'F5-ARREF': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [6], 7)), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 5]]),
+      [['mexer', '__modo(1)', 5], ['frio', `__botao('Frio')`, 6], ['demais', `__botao('Quente demais')`, 6], ['dia', `__sel('Moto parada em','quente')`, 5], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['circuito', 'bomba', 'termostato', 'radiador', 'tampa', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'conjunto', 'frente', 'cima'])],
+      [['separar-meio', `__modo(2);__sel('Quanto separar',1)`, 4], ['separar', '', 8], ['junto', `__sel('Quanto separar',0)`, 5]],
+      [['corte-termostato', `__modo(2);__marca('Corte no termostato')`, 4], ['corte-bomba', `__marca('Bomba sem a tampa')`, 4], ['sem-corte', `__marca('Bomba sem a tampa')`, 3]], procedimento('proc.radiador', 4), procedimento('proc.termostato', 3), CHEIA,
+    ],
+    enderecos: ['dentro'],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
