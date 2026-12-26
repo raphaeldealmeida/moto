@@ -42,7 +42,6 @@ const ELETRICAS = new Set([...grafo.pecas.filter((p) => p.sistema === 'sis.eletr
 export function montarF5Unica(el: HTMLElement, arg = '') {
   const inicio = abertura(arg);
   el.append(h('h2', {}, 'Elétrica da moto'));
-  const outras = h('p', { class: 'nota' }); outras.innerHTML = 'Atuais: <a href="#F5-ELET">no lugar</a>, <a href="#F5-ELET/dentro">alternador</a>, <a href="#F5-ELET/partida">partida</a>.'; el.append(outras);
   const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }); palco.append(rotulos, pe); el.append(visual);
 
   // ---------- Cena ----------

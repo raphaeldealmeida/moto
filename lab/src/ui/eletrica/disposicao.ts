@@ -1,5 +1,5 @@
 // Disposição da P57: cena e linha do tempo de um lado, painel do outro, tela cheia (botão, F, Esc) e painel que recolhe. Só a
-// disposição muda; o que está na cena continua. Usada pela página do alternador e pela página única da elétrica (P58).
+// disposição muda; o que está na cena continua. Usada pela página da elétrica.
 import { h } from '../comum';
 import { botao } from './controles';
 

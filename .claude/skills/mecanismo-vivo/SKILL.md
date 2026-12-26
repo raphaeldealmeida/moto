@@ -29,9 +29,9 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
    - **Linha do tempo:** tudo é função de um tempo `t` (pose, força, eventos), num módulo sem tela e com teste (`lab/src/pecas/<x>-viva2.ts`;
      exemplo `partida-viva2.ts`). Barra arrastável, pausa e marcos.
    - **Passeio em perguntas:** 6 passos; cada um com pergunta, 3 opções, resposta de até 2 linhas, trecho da linha do tempo, caminho da
-     câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `f5partida.ts`.
+     câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `lab/src/ui/eletrica/part-passos.ts`.
    - **Força visível** ("Animação da força") e **troca de passo contínua** ("Transição entre passos"), abaixo.
-     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Página de ciclo com gráficos: `f5alternador.ts` e `elet-viva2.ts`.
+     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Página de ciclo com gráficos: `lab/src/ui/f5unica.ts` (com `ui/eletrica/`) e `elet-viva2.ts`.
    **Quando a página não é uma história como a da partida** (ciclo que se repete, corrente elétrica, fluido):
    - `t` é a fase do ciclo, em volta; os marcos são instantes dele. Controles físicos (rotação, chave, carga) continuam valendo.
    - O que a página já usa para mostrar fluxo e sentido (setas de corrente, cores, diodos acendendo) **fica**, com as mesmas cores; aplique
@@ -93,7 +93,7 @@ vista explodida reversível, setas, nomes nas peças e passeio de 6 passos, em t
 
 ## Animação da força: o que o dono escolheu (P55, partida)
 
-Referência: `lab/src/ui/f5partida.ts` sobre `estudio.ts` (palco, linha do tempo, passeio em perguntas). Manter: a peça tingida quando a força
+Referência: `lab/src/ui/eletrica/part-cena.ts` e `f5unica.ts` sobre `estudio.ts` (palco, linha do tempo, passeio em perguntas). Manter: a peça tingida quando a força
 chega, o brilho na frente da onda e nos pontos de contato, barras com o nome escrito ("giro", "força"). **Não usar** listras correndo sobre o
 metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos poucos no lugar dos brilhos também não agradaram.
 
@@ -101,7 +101,7 @@ metal nem rastros de giro: ele achou exagerado. Setas e opacidade subindo aos po
 
 A pessoa tem de sentir que manipula a mesma peça. **Nunca troque de passo em corte seco**, nem com o zoom só depois do corte.
 O movimento de câmera e a explosão de `#F5-ELET/dentro` são o que o dono gosta; a implementação é
-`lab/src/ui/deslize.ts` (câmera, peças, cor e esmaecer); o plano de corte que avança está em `f5partida.ts`.
+`lab/src/ui/deslize.ts` (câmera, peças, cor e esmaecer); o plano de corte que avança está em `lab/src/ui/eletrica/part-cena.ts`.
 
 - Tudo sai de onde está (cerca de 1,5 s): câmera em arco em volta do alvo, peças da posição e rotação anteriores até as novas, cor junto.
 - Quem sai ou entra em cena esmaece; o plano de corte avança e recua, não aparece pronto; a explosão abre e fecha.

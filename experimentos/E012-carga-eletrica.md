@@ -24,7 +24,7 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 
 **Próxima pergunta (sua):** ___
 
-### Perguntas do 3D (página **F5 · Elétrica no lugar**, `#F5-ELET`)
+### Perguntas do 3D (página **F5 · Elétrica da moto**, `#F5-ELET`)
 
 Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (rotor de ímãs girando com o virabrequim → estator → 3 fios → regulador/retificador → emenda do chicote, de onde saem farol, painel e ventoinha; entre a emenda e a bateria fica o fusível principal, no relé de partida) e a corrente do alternador, o consumo e o saldo da bateria pelo mesmo modelo desta E012.
 

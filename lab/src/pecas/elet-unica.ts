@@ -4,7 +4,7 @@
 import { refEletrica, geometriaEletrica } from './eletrica';
 import { conjuntoDe, FIOS_MOTO, levar, naCena, NA_MOTO, type Conjunto, type FioMoto } from './elet-moto';
 import { PARTES_ELET, type Fio, type P3 } from './elet-viva';
-import { EIXOS, PARTES, pose, type Giros, type Pose } from './partida-viva';
+import { EIXOS, pose, type Giros, type Pose } from './partida-viva';
 
 const r = refEletrica();
 

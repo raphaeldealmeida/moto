@@ -1,5 +1,5 @@
 // P58: o balanço da corrente em qualquer rotação, também com o motor parado e a chave ligada, e o "Agora" da ficha de cada peça.
-// Saiu da página da elétrica no lugar (f5elet.ts), que continua usando. Puro; a conta é a da E012.
+// Puro; a conta é a da E012.
 import * as EL from '../modelos/eletrica';
 import { num } from '../ui/comum';
 

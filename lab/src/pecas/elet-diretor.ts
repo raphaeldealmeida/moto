@@ -42,7 +42,7 @@ export const origemDoPasso = (n: number): { de: Relogio; i: number } => (n < 6 ?
 
 // ---------- Endereços ----------
 export type Modo = 'entender' | 'mexer' | 'desmontar';
-/** O que abre em cada endereço: `#F5-ELET/<arg>`. Durante a construção vale também depois de `nova/`. */
+/** O que abre em cada endereço: `#F5-ELET/<arg>`. `partida` e `dentro` eram páginas próprias, e `nova/` foi o endereço durante a construção: os três seguem valendo. */
 export function abertura(arg: string): { modo: Modo; passo: number } {
   const a = arg.toLowerCase().replace(/^nova\/?/, '');
   return a === 'mexer' || a === 'desmontar' ? { modo: a, passo: 0 } : { modo: 'entender', passo: a === 'dentro' ? 6 : 0 };

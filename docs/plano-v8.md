@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 256 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 257 (25/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -662,7 +662,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P55 · Piloto de passeio melhor na partida (25/12/2026): passou nos quatro critérios; o dono compara as duas versões antes de repetir nos outros sistemas.
 - [x] P56 · Alternador por dentro refeito no padrão da partida (25/12/2026): a primeira nova passou nos quatro critérios, mas o dono não gostou da estética. A segunda, dentro da moto translúcida e com o fio aceso (esboços aprovados por ele), não passou na comparação às cegas (2 de 6). O dono ficou com ela, com os seis diodos do regulador em 3D na cena 5: passou no entendimento e na comparação da cena 5 (5 de 6). Está sozinha em `#F5-ELET/dentro`.
 - [x] P57 · Alternador por dentro (25/12/2026): painel do passo e gráfico ao lado da cena, e tela cheia com o assunto no centro e painel que recolhe. O dono decide se leva o arranjo às outras páginas.
-- [ ] P58 · Uma página só para a elétrica (esboço aprovado pelo dono em 25/12/2026): uma cena na moto translúcida com três modos (Entender, Mexer, Desmontar) no lugar de `#F5-ELET`, `/dentro` e `/partida`, sem perder controle nem informação. Plano em `docs/lotes/p58-eletrica-unica.md`. Etapas 1 a 7 feitas (25/12/2026), em `#F5-ELET/nova`, com laudo em `docs/lotes/conferencia-p58.md`; falta a escolha do dono e, depois dela, a etapa 8 (trocar as rotas e apagar as três).
+- [x] P58 · Uma página só para a elétrica (25/12/2026): `#F5-ELET`, com três modos (Entender, Mexer, Desmontar), no lugar das três páginas, que saíram por escolha do dono. Laudo em `docs/lotes/conferencia-p58.md`. Em aberto: o Mexer é mais lento que a página antiga sem placa de vídeo.
 - [x] P59 · Farol de LED da UG2 (25/12/2026): potência não publicada; a E012 segue com a H4 de 55 W e compara com LED suposto de 15 a 36 W. Em marcha lenta com tudo ainda descarrega, mas a ventoinha passa a pesar mais que o farol. Só verificação.
 - [ ] P60 · Marcha lenta da UG2 é 1500 ± 100 rpm e o fato usa 1400, da FI anterior: muda a E012 e o que mais usar o fato (achado na P59, 25/12/2026).
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.

@@ -1,7 +1,7 @@
 # P58 · Uma página só para a elétrica (25/12/2026)
 
 Só verificação: nenhum dado publicado é previsto. Regra, perguntas e gabarito foram escritos antes (`docs/margens.md`, P58). A página nova está em
-`#F5-ELET/nova`, ao lado das três atuais, que só ganharam um link para ela. Falta o dono escolher (etapa 8).
+`#F5-ELET`. Ela foi medida e julgada em `#F5-ELET/nova`, ao lado das três; veja "Escolha do dono", no fim.
 
 ## Resultado
 
@@ -63,3 +63,12 @@ Python (16) sem problema. As páginas da partida e do alternador ficaram iguais 
 ## Custo
 
 Sessão principal, em Opus 5.6: cerca de uma hora, 0,9 milhão de tokens gravados no cache, 17 milhões lidos e 200 mil gerados. Seis juízes e uma sondagem fora dessa conta.
+
+# Escolha do dono (25/12/2026)
+
+Fica a nova. Ela é `#F5-ELET`; `/partida` e `/dentro` abrem nos capítulos 1 e 2, `/mexer` e `/desmontar` nos outros modos, e `/nova` segue valendo. Saíram `f5elet.ts`, `f5alternador.ts`,
+`f5partida.ts`, `eletrica/apoio-alt.ts` e o teste que comparava as páginas (`tests/eletrica-unica.mjs`); a última versão com as quatro é o commit `76bce91`. A faixa de assuntos cita a
+elétrica uma vez só. Peças, textos dos passos e contas não mudaram, e por isso não houve novo julgamento.
+
+Testes: vitest 755 de 755, depois de dar mais tempo ao teste da borboleta (`inj3d.test.ts`), que passava do limite de 5 s na rodada completa; navegação (185), assuntos (726), tema e Python (16)
+sem problema. A navegação quebrou uma vez, rodando junto com outros dois testes de navegador, e passou sozinha; a causa não foi vista.

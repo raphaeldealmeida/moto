@@ -1,4 +1,4 @@
-// A partida por dentro: vistas, passos, textos, nomes e caminho da força. Dados da página da partida (f5partida.ts) e da página única (P58).
+// A partida por dentro: vistas, passos, textos, nomes e caminho da força. Dados da página da elétrica (f5unica.ts).
 import { DENTES, EIXOS, REDUCAO, type P3 } from '../../pecas/partida-viva';
 import { EVENTOS, suave, type Falha } from '../../pecas/partida-viva2';
 import { num } from '../comum';

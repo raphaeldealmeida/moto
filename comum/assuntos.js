@@ -54,7 +54,7 @@ export const ASSUNTOS = [
   { id: 'corrente', aulas: [8], pecas: ['F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E015'], fichas: ['trans.pinhao', 'trans.corrente', 'trans.coroa'] },
   { id: 'potencia', aulas: [10], pecas: [], guias: [], testes: ['E014', 'E005', 'E019'], fichas: [] },
   { id: 'diagnostico', aulas: [12], pecas: [], guias: ['MAN/injecao', 'MAN/eletrica', 'MAN/arrefecimento'], testes: [], fichas: [] },
-  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET/dentro', 'F5-ELET/partida', 'F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
+  { id: 'eletrica', aulas: [13], pecas: ['F5-ELET'], guias: ['MAN/eletrica'], testes: ['E012'], fichas: ['eletrica.'] },
   { id: 'escape', aulas: [14], pecas: ['MOTO/p22.1', 'CAT/ug2/prancha-20'], guias: ['MAN/escapamento'], testes: [], fichas: ['p22.', 'u20.'] },
   { id: 'freio_d', aulas: [15], pecas: ['F5/pinca', 'F5'], guias: ['MAN/freio_dianteiro'], testes: ['E002', 'E003', 'E001', 'E006', 'E007'], fichas: ['freio.d.', 'abs.unidade', 'abs.fonica_d', 'abs.sensor_d'] },
   { id: 'freio_t', aulas: [15], pecas: ['F5-FREIOT/pinca', 'F5-FREIOT'], guias: ['MAN/freio_traseiro'], testes: ['E016'], fichas: ['freio.t.', 'abs.fonica_t', 'abs.sensor_t'] },
@@ -147,8 +147,8 @@ export const enderecoAula = (n, raiz) => `${raiz}aulas/${AULAS[n][0]}`;
 /** Assuntos de uma página: aula (`{ aula: 6 }`) ou rota (`F5-ARREF`, `MAN/motor`, `E017`, `CAT/oleo.filtro`, `MOTO/oleo.filtro`). */
 /** Trechos do guia que um link pode abrir direto: `MAN/arrefecimento/sintomas`. */
 export const TRECHOS = { quando: 'Quando fazer', valores: 'Valores', como: 'Como fazer', sintomas: 'Sintomas e causas' };
-// A página única da elétrica está ao lado das três de hoje (P58): até o dono escolher, vale como a do sistema.
-const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1').replace(/^F5-ELET\/nova.*/, 'F5-ELET');
+// `F5-ELET/dentro` e `/partida` são capítulos da página da elétrica (P58): valem como ela.
+const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1').replace(/^F5-ELET\/.*/, 'F5-ELET');
 
 export function assuntosDe(onde) {
   if (typeof onde === 'object') return ASSUNTOS.filter((a) => a.aulas.includes(onde.aula));

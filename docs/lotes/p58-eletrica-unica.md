@@ -1,6 +1,6 @@
 # P58 · Uma página só para a elétrica: plano
 
-Esboço aprovado pelo dono em 25/12/2026. Junta `#F5-ELET`, `#F5-ELET/dentro` e `#F5-ELET/partida`. Etapas 1 a 7 feitas em 25/12/2026, em `#F5-ELET/nova`; a 8 espera a escolha do dono.
+Esboço aprovado pelo dono em 25/12/2026. Junta `#F5-ELET`, `#F5-ELET/dentro` e `#F5-ELET/partida`. As oito etapas foram feitas em 25/12/2026; o dono escolheu a página nova, que agora é `#F5-ELET`.
 
 ## Propósito
 
@@ -78,7 +78,7 @@ Os links das aulas, fichas e guias continuam valendo. Durante a construção, a 
 
 ## O que não pode se perder
 
-Marcado na etapa 6 (25/12/2026): ✓ = está na página nova. Perguntas, opções, respostas, marcos, controles, medidas, imagens, links e números: `tests/eletrica-unica.mjs`; o resto, visto na tela. Laudo: `conferencia-p58.md`.
+Marcado na etapa 6 (25/12/2026): ✓ = está na página nova. Perguntas, opções, respostas, marcos, controles, medidas, imagens, links e números: `tests/eletrica-unica.mjs` (no commit `76bce91`; saiu com as páginas antigas); o resto, visto na tela. Laudo: `conferencia-p58.md`.
 
 ### Controles
 

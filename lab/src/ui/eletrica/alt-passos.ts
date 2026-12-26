@@ -1,4 +1,4 @@
-// O alternador por dentro: vistas, passos, textos e nomes. Dados da página do alternador (f5alternador.ts) e da página única (P58).
+// O alternador por dentro: vistas, passos, textos e nomes. Dados da página da elétrica (f5unica.ts).
 import { ALT, ENTRADA_ELET, estadoElet, LENTA_RPM, type P3 } from '../../pecas/elet-viva';
 import { ALTA_RPM, REGULA_RPM, type Demora, type FalhaElet, type Historia } from '../../pecas/elet-viva2';
 import { DENTRO, FAROL_ACESO, levar } from '../../pecas/elet-moto';

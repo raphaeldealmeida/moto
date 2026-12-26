@@ -1,4 +1,4 @@
-// Etiquetas com barras presas às peças do alternador: o vaivém da corrente, a tensão e o balanço. Página do alternador e página única (P58).
+// Etiquetas com barras presas às peças do alternador: o vaivém da corrente, a tensão e o balanço. Página da elétrica.
 import * as THREE from 'three';
 import { DENTRO, levar } from '../../pecas/elet-moto';
 import { retificada, type P3 } from '../../pecas/elet-viva';

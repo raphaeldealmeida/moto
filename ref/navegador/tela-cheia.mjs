@@ -1,13 +1,13 @@
 #!/usr/bin/env node
-// Mede a disposição do alternador por dentro (P57), com o servidor local ligado (`npm run dev`): o que cabe na janela sem rolar,
+// Mede a disposição da página da elétrica (P57 e P58), com o servidor local ligado (`npm run dev`): o que cabe na janela sem rolar,
 // e, na tela cheia, a distância entre o centro da vista e o centro da área que nada cobre, com o painel aberto e recolhido.
-// Uso: node ref/navegador/tela-cheia.mjs [pasta das imagens] [larguraxaltura ...] [--tema claro|escuro] [--url http://localhost:5173] [--rota F5-ELET/nova]
+// Uso: node ref/navegador/tela-cheia.mjs [pasta das imagens] [larguraxaltura ...] [--tema claro|escuro] [--url http://localhost:5173]
 import { spawn } from 'node:child_process';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 
 const args = process.argv.slice(2), tira = (n, d) => { const i = args.indexOf(`--${n}`); return i < 0 ? d : args.splice(i, 2)[1]; };
-const tema = tira('tema', 'escuro'), base = tira('url', 'http://localhost:5173'), rota = tira('rota', 'F5-ELET/dentro'), N = rota.includes('nova') ? 12 : 6, P0 = N - 6;   // na página única, os passos do alternador são os 6 últimos
+const tema = tira('tema', 'escuro'), base = tira('url', 'http://localhost:5173'), rota = 'F5-ELET/dentro', N = 12, P0 = 6;   // os passos do alternador e do regulador são os 6 últimos
 const tams = args.filter((a) => /^\d+x\d+$/.test(a)), pasta = args.find((a) => !/^\d+x\d+$/.test(a)) ?? `${homedir()}/tmp/tela-cheia`;
 if (!tams.length) tams.push('1920x1080', '1440x900', '1280x720', '1024x768', '390x844');
 mkdirSync(pasta, { recursive: true });
@@ -32,7 +32,7 @@ try {
   for (const t of tams) {
     const [w, h] = t.split('x').map(Number); await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 760 });
     await cdp('Page.navigate', { url: `${base}/moto/pecas/?t=${t}${tema}#${rota}` });
-    await rodar(`(()=>{const f=()=>{const e=window.__eletrica;if(!e)return setTimeout(f,50);if(!window.__alt){Object.defineProperty(e.estado,'t',{get:()=>e.estado.d.manda==='partida'?e.estado.relogio:e.estado.d.tA});window.__alt=e}};if(${N > 6})f()})()`).catch(() => 0);
+    await rodar(`(()=>{const f=()=>{const e=window.__eletrica;if(!e)return setTimeout(f,50);if(!window.__alt){Object.defineProperty(e.estado,'t',{get:()=>e.estado.d.manda==='partida'?e.estado.relogio:e.estado.d.tA});window.__alt=e}};f()})()`).catch(() => 0);
     for (let i = 0; i < 80; i++) { await dorme(500); if (await rodar(`!!window.__alt && !__alt.estado.quente`).catch(() => false)) break; }
     await rodar(`document.documentElement.dataset.tema='${tema}'`); console.log(`\n${t}, tema ${tema}`);
     diz(await rodar('document.documentElement.scrollWidth<=innerWidth'), 'sem rolagem para o lado');
@@ -59,7 +59,7 @@ try {
     // Sem a API de tela cheia (iPhone): só pelo estilo, e Esc sai.
     await rodar(`Object.defineProperty(document.querySelector('.alt-tela'),'requestFullscreen',{value:undefined});document.querySelector('.alt-cheia').click()`); await dorme(500); const so = await rodar(`(()=>{const r=document.querySelector('.alt-tela').getBoundingClientRect();return !document.fullscreenElement&&r.width===innerWidth&&r.height===innerHeight})()`); await tecla('Escape', 'Escape', 27); await dorme(300);
     diz(so && !(await rodar(`document.querySelector('.alt-tela').classList.contains('cheia')`)), 'sem a API, a cena ocupa a janela e Esc sai');
-    await rodar(`location.hash='#F5-ELET'`); await dorme(1000); diz(!(await rodar(`document.documentElement.classList.contains('alt-trava')`)), 'trocar de página não deixa a rolagem presa');
+    await rodar(`location.hash='#F5-OLEO'`); await dorme(1000); diz(!(await rodar(`document.documentElement.classList.contains('alt-trava')`)), 'trocar de página não deixa a rolagem presa');
   }
   ws.close();
 } finally { chrome.kill('SIGKILL'); await dorme(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ } }

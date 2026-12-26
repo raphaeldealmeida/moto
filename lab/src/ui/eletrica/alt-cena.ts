@@ -1,5 +1,5 @@
 // A cena viva do alternador na moto: peças, fios acesos, diodos e luzes, e como elas ficam em cada instante. Quem chama diz o instante, a
-// vista e o que aparece. Usada pela página do alternador (f5alternador.ts) e pela página única da elétrica (P58).
+// vista e o que aparece. Usada pela página da elétrica (f5unica.ts).
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ALT, EXEMPLARES, faseDoDente, fluxo, PARTES_ELET, retificada, type ArquivoElet, type EstadoElet, type Fio, type P3 } from '../../pecas/elet-viva';

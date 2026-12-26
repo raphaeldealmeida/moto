@@ -1,4 +1,4 @@
-// Gráficos e esquemas do alternador, ligados ao mesmo instante da cena. Usados pela página do alternador e pela página única (P58).
+// Gráficos e esquemas do alternador, ligados ao mesmo instante da cena. Usados pela página da elétrica.
 import { estadoElet, onda, retificada } from '../../pecas/elet-viva';
 import { REGULA_RPM, vaivem, type FalhaElet, type InstanteElet } from '../../pecas/elet-viva2';
 import { h, num } from '../comum';

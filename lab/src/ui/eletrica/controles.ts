@@ -1,4 +1,4 @@
-// Controles comuns às páginas do alternador e da elétrica (P58).
+// Controles da página da elétrica.
 import { h } from '../comum';
 
 export const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'alt-botao'; b.textContent = rot; b.addEventListener('click', f); return b; };

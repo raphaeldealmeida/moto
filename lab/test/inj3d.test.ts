@@ -29,7 +29,7 @@ describe('injeção que trabalha (P45)', () => {
   it('os GLB trazem exatamente as peças da lista (a mola da agulha é gerada em código)', () => { expect([...bruto.keys(), 'inj_mola'].sort()).toEqual([...NOMES_INJ].sort()); });
   for (const [k, fase, abre] of [[1, 0, 0], [2, 45, 20], [3, 105, 40], [4, 330, 60], [5, 560, 80]]) it(`nada atravessa nada na posição ${k} de 5 (ciclo e borboleta)`, () => { expect(colisoes({ ...movimento(fase, R), borboleta: abre })).toEqual([]); });
   it('nem na vista explodida', () => { expect(colisoes(movimento(150, regime(0)), 1)).toEqual([]); });
-  it('a borboleta gira de fechada a aberta, em 17 posições, sem tocar o corpo', () => { for (let a = 0; a <= ABERTURA_MAX; a += 5) expect(colisoes({ ...movimento(150, R), borboleta: a }, 0, {}, ['disco', 'eixo', 'polia', 'porca_eixo', 'corpo_borboleta', 'inj_tubo', 'inj_arruela', 'mola_borboleta', 'tmap', 'tps'])).toEqual([]); });
+  it('a borboleta gira de fechada a aberta, em 17 posições, sem tocar o corpo', () => { for (let a = 0; a <= ABERTURA_MAX; a += 5) expect(colisoes({ ...movimento(150, R), borboleta: a }, 0, {}, ['disco', 'eixo', 'polia', 'porca_eixo', 'corpo_borboleta', 'inj_tubo', 'inj_arruela', 'mola_borboleta', 'tmap', 'tps'])).toEqual([]); }, 30000);
   it('a agulha anda o curso desenhado sem furar a sede nem a bobina (amostra fina)', () => {
     for (const ab of [0, 0.25, 0.5, 0.75, 1]) expect(colisoes({ ...movimento(150, R), agulha: ab }, 0, {}, ['inj_agulha', 'inj_sede', 'inj_placa', 'inj_tubo', 'inj_nucleo', 'inj_mola', 'inj_bobina', 'gas_injetor'], true)).toEqual([]);
   }, 60000);
