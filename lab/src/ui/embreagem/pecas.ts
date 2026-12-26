@@ -1,7 +1,6 @@
 // As peças do trem de força e da embreagem prontas para a cena: as formas de ../../pecas/trem-forca.ts e embreagem.ts juntas por parte que se move, e o lugar
 // das que já existiam modeladas em GLB (câmbio, pistão, biela, virabrequim e roda). Nenhuma medida muda aqui. Three.js sem tela: o teste de colisão usa o mesmo.
 import * as THREE from 'three';
-import { DecalGeometry } from 'three/examples/jsm/geometries/DecalGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { valor } from '../../parametros';
 import { EIXO_E, PARTES as CAMBIO } from '../../pecas/cambio-viva';
@@ -9,7 +8,9 @@ import { FORMAS_POR_DISCO, geometriaEmbreagem, LADO, M, PECAS_EMBREAGEM, refEmbr
 import { comY, type Forma, type V3 } from '../../pecas/freio-d';
 import { geometriaTrem, refTrem, trajetoCorrente } from '../../pecas/trem-forca';
 import type { Acabamento } from '../estudio';
+import { pintar, type Tinta } from '../tinta';
 import { malha, v3 } from '../tres';
+import { DESVIO_CAMBIO, LUGAR_CAMBIO } from '../cambio-no-lugar';
 
 export const r = refTrem(), re = refEmbreagem(), lc = r.ladoCorrente;
 /** Cores: o que gira com o motor, com o câmbio, e a força. */
@@ -85,8 +86,6 @@ const FASE_PRIMARIA = ((): number => {
 })();
 
 // ---------- Marcas de tinta ----------
-/** Um risco pintado: a peça que o leva, o retângulo que a tinta cobre no referencial dela (m) e o ângulo em volta do eixo (rad; 0: frente; 90 graus: em cima). */
-export interface Tinta { nome: string; id: string; em: string; /** raios de dentro e de fora; ao longo do eixo, de um lado ao outro; largura. */ raio: [number, number]; eixo: [number, number]; larga: number; a: number }
 const GR = Math.PI / 180;
 /** O dedo da cesta e, no cubo, o meio entre dois parafusos: os lugares se repetem a cada 45 e a cada 120 graus. */
 export const A_CESTA = 22.5 * GR, A_CUBO = 60 * GR;
@@ -100,23 +99,13 @@ export const TINTAS: Tinta[] = [
   { nome: 'marca_pinhao', id: 'trans.pinhao', em: 'pinhao', raio: [0.012, 0.045], eixo: [-0.2, 0], larga: 0.007, a: 90 * GR },
   { nome: 'marca_pneu', id: 'roda.t', em: 'pneu', raio: [0.222, 0.33], eixo: [-0.1, 0.1], larga: 0.034, a: 90 * GR },
 ];
-/** A tinta acompanha a forma da peça: recorta a superfície dela e a levanta um fio. `eixoY`: a peça gira em volta do Y dela (a roda). */
-export function pintar(peca: THREE.BufferGeometry, t: Tinta, eixoY = false): THREE.BufferGeometry {
-  const m = new THREE.Mesh(peca), rm = (t.raio[0] + t.raio[1]) / 2, em = (t.eixo[0] + t.eixo[1]) / 2, alto = t.raio[1] - t.raio[0], comp = t.eixo[1] - t.eixo[0]; m.updateMatrixWorld();
-  const g = eixoY ? new DecalGeometry(m, new THREE.Vector3(0, em, rm), new THREE.Euler(), new THREE.Vector3(t.larga, comp, alto)) : new DecalGeometry(m, new THREE.Vector3(em, rm * Math.sin(t.a), -rm * Math.cos(t.a)), new THREE.Euler(t.a - Math.PI / 2, 0, 0), new THREE.Vector3(comp, alto, t.larga));
-  const p = g.getAttribute('position'), n = g.getAttribute('normal'), fio = eixoY ? 0.0009 : 0.00035; for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) + n.getX(i) * fio, p.getY(i) + n.getY(i) * fio, p.getZ(i) + n.getZ(i) * fio); g.deleteAttribute('uv'); return g;
-}
-
 // ---------- O lugar dos GLB ----------
-/** Do câmbio: mm, X para a esquerda da moto, Y para cima, Z para a frente, origem no eixo de saída. O eixo fica 1,5 mm para dentro do pinhão, para a ponta caber na embreagem. */
-export const DESVIO_CAMBIO = 41.5;
-export const LUGAR_CAMBIO = new THREE.Matrix4().makeRotationY(Math.PI).setPosition(v3([r.pinhao[0], -DESVIO_CAMBIO / 1000, r.pinhao[2]]));
 /** Onde cortar o eixo de entrada do GLB (mm): dali para a direita vale o simples. */
 export const CORTE_EIXO = -22;
 /** Fora do desenho: o pinhão (o daqui engrena na corrente) e o que não gira. */
 export const DO_CAMBIO = Object.keys(CAMBIO).filter((n) => ['entrada', 'saida'].includes(CAMBIO[n].arquivo) && n !== 'pinhao' && n !== 'anel_o');
 /** O que segura o pinhão acompanha o lugar dele. */
 export const AJUSTE: Record<string, number> = { placa_pinhao: -2.6, parafusos_pinhao: -2.6 };
-export { EIXO_E };
+export { DESVIO_CAMBIO, EIXO_E, LUGAR_CAMBIO, pintar, type Tinta };
 /** Do motor: mm, X para a frente, Y ao longo do cilindro, Z para a direita, origem no eixo do comando, 223 mm acima do virabrequim. */
 export const LUGAR_MOTOR = (() => { const e = v3(r.cilindro), f = v3([r.cilindro[2], 0, -r.cilindro[0]]), K = v3(r.virabrequim); return new THREE.Matrix4().makeBasis(f, e, new THREE.Vector3(1, 0, 0)).setPosition(K.addScaledVector(e, 0.223)); })();

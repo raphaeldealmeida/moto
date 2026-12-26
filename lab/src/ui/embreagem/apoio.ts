@@ -1,5 +1,6 @@
 // Textos de apoio do trem de força: perguntas do caderno, o que é suposto, medidas da embreagem, pranchas e ligações.
 import { COTAS_EMBREAGEM } from '../../pecas/embreagem';
+import { vizinhas } from '../cambio-no-lugar';
 import { h } from '../comum';
 
 const PERGUNTAS = [
@@ -8,13 +9,11 @@ const PERGUNTAS = [
   'Puxando a manete da embreagem, o que continua girando e o que para?',
 ];
 const PRANCHAS: [string, string][] = [['p07-virabrequim', 'Prancha 7: virabrequim, biela e pistão.'], ['p18-embreagem', 'Prancha 18: embreagem (cesta, discos, cubo, molas).'], ['p08-transmissao', 'Prancha 8: câmbio (eixos e engrenagens).'], ['p36-cubo-traseiro-relacao', 'Prancha 36: cubo traseiro, coroa e corrente.']];
-/** Os outros dois mecanismos do motor, cada um com a página dele. */
-export function vizinhas(): HTMLElement { const p = h('p'); p.innerHTML = [['cambio', 'Ver o câmbio por dentro'], ['valvulas', 'Ver as válvulas por dentro']].map(([r, x]) => `<a class="convite" style="display:inline-block;text-decoration:none;margin:0 8px 8px 0" href="#F5-TREM/${r}">${x}</a>`).join(''); return p; }
 export function apoioTrem(): HTMLElement[] {
   const base = import.meta.env.BASE_URL, det = (html: string, classe = 'fatos') => { const d = h('details', { class: classe }); d.innerHTML = html; return d; }, liga = h('p', { class: 'nota' });
   liga.innerHTML = 'Contas: <a href="#E004">do vaivém do pistão à roda</a> (E004) e <a href="#E013">a embreagem gasta ainda aguenta?</a> (E013). Folga da corrente com a suspensão: <a href="#E015">E015</a>.';
   return [
-    vizinhas(),
+    vizinhas('trem'),
     det(`<summary>Três perguntas para tentar antes</summary><p><strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/F5-trem-de-forca.md</code>):</p><ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`),
     det('<summary>O que este desenho é, e o que é suposto</summary><p class="nota">Os dentes de todas as engrenagens são oficiais (manual de serviço) e a distância pinhão–coroa sai da corrente de 108 elos. As posições do motor e do câmbio, a inclinação do cilindro e o lado da corrente são estimados (<em>a conferir</em>). Tudo gira em câmera lenta com as relações reais.</p>'
       + '<p class="nota">A folga entre os discos é desenhada 6 vezes maior, e o desgaste, 2,5 vezes. O amarelo mostra por onde a força passa e em que ordem; não é medida. O vermelho nos discos mostra onde há atrito, sem número.</p>'

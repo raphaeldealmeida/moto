@@ -15,18 +15,21 @@ const ACABAMENTOS: Record<Acabamento, { metalness: number; roughness: number; gr
   plastico: { metalness: 0.02, roughness: 0.42, grao: 0 },
   escuro: { metalness: 0.4, roughness: 0.42, grao: 0.04 },   // pintura/oxidado
 };
-export interface Onda { entra: THREE.Vector3; frente: number; forca: number; cor: THREE.Color }
+/** `tras`: a força só acende de tanto (m) da entrada em diante; só vale no material que deixa ver a peça. */
+export interface Onda { entra: THREE.Vector3; frente: number; tras: number; forca: number; cor: THREE.Color }
 export interface MaterialDeEstudio { mat: THREE.MeshStandardMaterial; onda: Onda }
 
-/** Material de estúdio: o do corte (seção hachurada) mais o grão do acabamento e a onda da força. */
-export function material(cor: THREE.ColorRepresentation, acabamento: Acabamento, hachura = 1): MaterialDeEstudio {
+/** Material de estúdio: o do corte (seção hachurada) mais o grão do acabamento e a onda da força.
+ *  `deixa`: a força não cobre a peça; ela guarda a cor e o brilho, as bordas acendem e soma-se este tanto por igual. Sem ele, o programa da placa é o mesmo de sempre. */
+export function material(cor: THREE.ColorRepresentation, acabamento: Acabamento, hachura = 1, deixa = 0): MaterialDeEstudio {
   const a = ACABAMENTOS[acabamento];
   const mat = materialDeCorte(cor, { metalness: a.metalness, roughness: a.roughness }, hachura);
-  const onda: Onda = { entra: new THREE.Vector3(), frente: 0, forca: 0, cor: new THREE.Color(0xff7a00) };
-  const u = { uEntra: { value: onda.entra }, uFrente: { value: 0 }, uForca: { value: 0 }, uOnda: { value: onda.cor }, uGrao: { value: a.grao } };
+  const onda: Onda = { entra: new THREE.Vector3(), frente: 0, tras: 0, forca: 0, cor: new THREE.Color(0xff7a00) };
+  const u = { uEntra: { value: onda.entra }, uFrente: { value: 0 }, uForca: { value: 0 }, uOnda: { value: onda.cor }, uGrao: { value: a.grao }, ...(deixa ? { uTras: { value: 0 } } : {}) };
   Object.defineProperties(onda, {
     frente: { get: () => u.uFrente.value, set: (v: number) => { u.uFrente.value = v; } },
     forca: { get: () => u.uForca.value, set: (v: number) => { u.uForca.value = v; } },
+    ...(u.uTras ? { tras: { get: () => u.uTras!.value, set: (v: number) => { u.uTras!.value = v; } } } : {}),
   });
   const antes = mat.onBeforeCompile.bind(mat);
   mat.onBeforeCompile = (sh, r) => {
@@ -40,7 +43,14 @@ export function material(cor: THREE.ColorRepresentation, acabamento: Acabamento,
         + ' float crista = exp(-pow((d - uFrente) / 0.0035, 2.0));\n'
         + ' outgoingLight = mix(outgoingLight, uOnda * (0.45 + 0.75 * clamp(dot(outgoingLight, vec3(0.33)), 0.0, 1.0)), aceso * uForca * 0.42);\n'
         + ' outgoingLight += vec3(1.0, 0.75, 0.35) * crista * uForca; }\n#include <opaque_fragment>');
+    if (deixa) {
+      const troca = (de: string, por: string) => { if (!sh.fragmentShader.includes(de)) throw new Error(`Material de estúdio sem o trecho "${de}"`); sh.fragmentShader = sh.fragmentShader.replace(de, por); };
+      troca('uniform float uFrente;', 'uniform float uFrente; uniform float uTras;'); troca('step(d, uFrente);', 'step(d, uFrente) * step(uTras, d); float raso = pow(1.0 - clamp(abs(dot(normal, normalize(vViewPosition))), 0.0, 1.0), 1.5), forca = min(uForca, 1.0);');
+      troca('outgoingLight = mix(outgoingLight, uOnda * (0.45 + 0.75 * clamp(dot(outgoingLight, vec3(0.33)), 0.0, 1.0)), aceso * uForca * 0.42);', `outgoingLight = mix(outgoingLight, outgoingLight * 1.12 + uOnda * (${deixa.toFixed(3)} + 0.85 * raso), aceso * forca);`);
+      troca('* crista * uForca;', '* crista * 0.3 * forca;');
+    }
   };
+  if (deixa) mat.customProgramCacheKey = () => `deixa ${deixa}`;   // a função acima é a mesma nos dois casos: sem a chave, a placa reaproveitaria o programa errado
   return { mat, onda };
 }
 

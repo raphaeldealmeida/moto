@@ -92,6 +92,16 @@ const ROTEIROS = {
     ],
     enderecos: ['embreagem'],
   },
+  'F5-TREM/cambio': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [2], 7)), ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => [[`p${i + 1}-meio`, passo(i), 5], [`p${i + 1}-fim`, '', 5]]),
+      [['mexer', '__modo(1)', 5], ['quinta', `__botao('5ª')`, 9], ['neutro', `__botao('N')`, 25], ['ficha', '__clicar(0.5,0.4)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['eixos', 'caminho', 'garras', 'seletor', 'trinco', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'esquerda', 'cima', 'dentes', 'seletor'])],
+      [['separar-meio', `__modo(2);__sel('Quanto separar',1)`, 4], ['separar', '', 7], ['junto', `__sel('Quanto separar',0)`, 5]],
+      [['corte-par', `__modo(2);__marca('Corte no par da 4ª')`, 4], ['corte-garras', `__marca('A 2ª sem um pedaço')`, 4], ['corte-pino', `__marca('O pino do garfo')`, 4], ['sem-corte', `__marca('O pino do garfo')`, 3]], CHEIA,
+    ],
+    enderecos: [],
+  },
 };
 
 /** Cada parte abre o seu Chrome; `juntos` ao mesmo tempo. */
