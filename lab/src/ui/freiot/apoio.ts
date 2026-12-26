@@ -14,7 +14,7 @@ const IMAGENS: [string, string, string][] = [
 ];
 export function apoioFreioT(): HTMLElement[] {
   const base = import.meta.env.BASE_URL, det = (html: string, classe = 'fatos') => { const d = h('details', { class: classe }); d.innerHTML = html; return d; }, liga = h('p', { class: 'nota' });
-  liga.innerHTML = 'Veja também a conta deste freio, na <a href="#E016">E016 (freio traseiro)</a>. Esta é a página nova, em avaliação: <a href="#F5-FREIOT">abrir a página atual</a>.';
+  liga.innerHTML = 'Veja também a conta deste freio, na <a href="#E016">E016 (freio traseiro)</a>.';
   return [
     det(`<summary>Três perguntas para tentar antes</summary><p><strong>Antes de mexer, responda no caderno</strong> (<code>experimentos/E016-freio-traseiro.md</code>):</p><ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`),
     det('<summary>O que este desenho é, e o que é suposto</summary><p class="nota">Geometria <strong>gerada a partir dos fatos</strong> (nível L1), nada medido. A pinça, as pastilhas, o disco, o pedal, o cilindro mestre e o reservatório têm a forma tirada de fotos das peças. '

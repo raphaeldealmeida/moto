@@ -1,7 +1,7 @@
 # P62 · Molde das páginas de Peças, com o freio traseiro de piloto (25/12/2026)
 
 Só verificação: nenhum dado publicado é previsto. Plano em `p62-molde-pecas.md`; regra, perguntas e gabarito escritos antes, em `docs/margens.md`.
-A página atual do freio (`#F5-FREIOT`) continua no ar; a nova é `#F5-FREIOT/nova`. **A troca espera a escolha do dono.**
+**O dono escolheu a página nova (25/12/2026):** ela é a `#F5-FREIOT`, e `/pinca` e `/nova` abrem a mesma. A antiga saiu e está no git (`7f24ded`). Abaixo, "atual" é a antiga.
 
 ## Resultado
 
@@ -16,7 +16,7 @@ A página atual do freio (`#F5-FREIOT`) continua no ar; a nova é `#F5-FREIOT/no
 | Juízes: três acertam as cinco perguntas | **não passou na primeira rodada; passou na segunda**, depois da correção que a regra permite |
 | Comparação às cegas, ao menos 5 de 6 | **passou**: 6 de 6 para a nova, nas duas ordens e nas duas rodadas |
 | 390 px, ao menos metade dos quadros/s da atual | **passou**: 24,1 contra 18,4 (média de três voltas alternadas, sem placa de vídeo) |
-| Estética | **decide o dono** |
+| Estética | **o dono escolheu a nova** |
 
 ## Juízes
 
@@ -48,7 +48,7 @@ A página atual do freio (`#F5-FREIOT`) continua no ar; a nova é `#F5-FREIOT/no
 | Três perguntas do caderno, o que é suposto, medidas com a origem, três imagens, ligação à E016 | embaixo da página |
 | Passeio de seis passos | seis perguntas; o texto longo está em "Saiba mais" |
 | Setas, fluido que avermelha, borracha que entorta, balança e eixo | iguais |
-| `#F5-FREIOT/pinca` abre o passeio | continua, na página atual; a nova já abre no passeio |
+| `#F5-FREIOT/pinca` abre o passeio | continua, e abre a página nova, que já começa no passeio |
 
 ## O que mudou na elétrica
 

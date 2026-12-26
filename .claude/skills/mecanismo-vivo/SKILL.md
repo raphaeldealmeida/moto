@@ -32,7 +32,7 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
    - **Passeio em perguntas:** 6 passos; cada um com pergunta, 3 opções, resposta de até 2 linhas, trecho da linha do tempo, caminho da
      câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `lab/src/ui/eletrica/part-passos.ts`.
    - **Força visível** ("Animação da força") e **troca de passo contínua** ("Transição entre passos"), abaixo.
-     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Exemplos no molde: movida por um controle, `lab/src/ui/f5freiot-nova.ts` (com `ui/freiot/`); ciclo com gráficos, `f5unica.ts` (com `ui/eletrica/`) e `elet-viva2.ts`.
+     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Exemplos no molde: movida por um controle, `lab/src/ui/f5freiot.ts` (com `ui/freiot/`); ciclo com gráficos, `f5unica.ts` (com `ui/eletrica/`) e `elet-viva2.ts`.
    **Quando a página não é uma história como a da partida** (ciclo que se repete, corrente elétrica, fluido):
    - `t` é a fase do ciclo, em volta; os marcos são instantes dele. Controles físicos (rotação, chave, carga) continuam valendo.
    - O que a página já usa para mostrar fluxo e sentido (setas de corrente, cores, diodos acendendo) **fica**, com as mesmas cores; aplique

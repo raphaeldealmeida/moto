@@ -80,7 +80,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | feito (25/12/2026): potência não publicada; base segue em 55 W e a E012 compara com LED suposto de 15 a 36 W |
 | P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
 | P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
-| P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | feito (25/12/2026): molde em `lab/src/ui/sistema/`, usado pela elétrica e pelo piloto `#F5-FREIOT/nova`; guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. A troca da página do freio traseiro espera a escolha do dono |
+| P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | feito (25/12/2026): molde em `lab/src/ui/sistema/`, usado pela elétrica e pelo freio traseiro; guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova: ela é a `#F5-FREIOT`; a antiga saiu e está no git (`7f24ded`) |
 
 ---
 

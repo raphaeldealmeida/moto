@@ -51,7 +51,7 @@ const ROTEIROS = {
     ],
     enderecos: ['partida', 'dentro', 'mexer', 'desmontar', 'nova', 'nova/dentro'],
   },
-  'F5-FREIOT/nova': {
+  'F5-FREIOT': {
     partes: [
       ...[[0, 1], [2, 3], [4, 5]].map((l) => passos(l, [4], 7)), [['p3-meio', passo(2), 7], ['p3-fim', '', 4], ['p6-meio', passo(5), 5], ['p6-fim', '', 4]],
       [['mexer', '__modo(1)', 5], ['parou', '', 4], ['limite', `__botao('passa do limite')`, 3], ['sem-abs', `__marca('ABS ligado')`, 2], ['solta', `__botao('solto')`, 4], ['arrasta', `__desl('Pedal do freio',0.6)`, 1], ['ficha', '__clicar(0.5,0.5)', 1]],

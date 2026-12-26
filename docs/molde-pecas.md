@@ -2,7 +2,7 @@
 
 Uma página de sistema (freio, suspensão, injeção…) tem só o conteúdo dela. A disposição, os três modos, a câmera, os nomes, a linha do tempo, o painel, a tela cheia e o
 celular são do molde, em `lab/src/ui/sistema/`. Padrão escolhido pelo dono: `#F5-ELET`. Exemplos de uso: `lab/src/ui/exemplo/` (o mínimo, sem rota, para copiar),
-`f5freiot-nova.ts` com `freiot/` (movida por um controle, o pedal) e `f5unica.ts` com `eletrica/` (movida por dois relógios).
+`f5freiot.ts` com `freiot/` (movida por um controle, o pedal) e `f5unica.ts` com `eletrica/` (movida por dois relógios).
 
 ## Criar uma página, passo a passo
 
@@ -44,12 +44,12 @@ só o contorno de dois números do gráfico do passo 11 da elétrica oscila (0,0
 
 ## O que cada sistema já tem (25/12/2026) e o que falta para migrar
 
-Todas as nove páginas abaixo têm passeio de 6 passos e nenhuma tem os três modos nem a moto em volta.
+A elétrica e o freio traseiro já estão no molde. As outras têm passeio de 6 passos, sem os três modos nem a moto em volta.
 
 | Página | Passeio | Procedimentos do manual | Sub-rotas | Moto em volta | Falta para migrar |
 |---|---|---|---|---|---|
 | Elétrica (`F5-ELET`) | 12 perguntas | bateria, magneto | `partida`, `dentro`, `mexer`, `desmontar` | sim | nada: é o padrão |
-| Freio traseiro (`F5-FREIOT`) | 6 passos | pastilhas | `pinca` | só na nova | a escolha do dono entre a atual e `F5-FREIOT/nova` |
+| Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 6 passos | pastilhas, pinça | `pinca` | não | perguntas, vistas e cena; é o mais parecido com o piloto, movido pela manete |
 | Suspensão traseira (`F5-SUSPT`) | 6 passos | nenhum | `passeio` | não | perguntas, vistas e cena; o controle é o curso. Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Transmissão (`F5-TREM`) | 6 passos (embreagem) | corrente, embreagem | `embreagem`, `cambio`, `valvulas` | não | decidir se vira uma página só, como a elétrica, ou quatro |
