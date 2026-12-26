@@ -7,7 +7,7 @@ import { h, num } from '../comum';
 import { V } from './alt-cena';
 import { A, type NomeVista } from './alt-passos';
 import type { NumerosDaTela } from './graficos';
-import type { Livre } from './nomes';
+import type { Livre } from '../sistema/nomes';
 
 export function criarMedidores(rotulos: HTMLElement, palco: HTMLElement, camera: THREE.PerspectiveCamera, c: { agora: () => InstanteElet; tela: () => NumerosDaTela; falha: () => FalhaElet }) {
   const estreita = () => palco.clientWidth < 560, pa = new THREE.Vector3();

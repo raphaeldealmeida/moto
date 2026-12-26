@@ -351,7 +351,7 @@ main section, main h3, .miolo-prancha { scroll-margin-top: 62px; }
 .fim-pagina a:hover, .indice button:hover { border-color: var(--diant); }
 @media (max-width: 900px) { .catalogo-pranchas > *, .miolo-prancha > * { min-width: 0; } .catalogo-pranchas, .prancha-duas { grid-template-columns: minmax(0, 1fr); } .barra-pranchas li { padding: 10px 6px; } }
 @media (max-width: 900px) { .catalogo-pranchas.buscando .barra-pranchas { display: none; } }
-/* Alternador por dentro (P56): cores da corrente, dos ímãs e dos três fios, e os painéis ao lado da cena */
+/* Elétrica (`alt-`): cores da corrente, dos ímãs e dos três fios, e os painéis ao lado da cena */
 :root { --cor-vai: #d96400; --cor-volta: #d96400; --cor-recebe: #d96400; --cor-cede: #2468bd; --cor-falha: #d6281e; --cor-retorno: #6f7a88; --cor-norte: #7a3fb5; --cor-sul: #d3c4ea; --cor-fio1: #0f8a7e; --cor-fio2: #b4237a; --cor-fio3: #8a6d00; }
 html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-recebe: #ff9a4d; --cor-cede: #7ab0ff; --cor-falha: #ff7466; --cor-retorno: #a3adba; --cor-norte: #b98cf0; --cor-sul: #d3c4ea; --cor-fio1: #3cc4b5; --cor-fio2: #ff7cc4; --cor-fio3: #dcb63a; }
 .alt-medidor { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px; padding: 4px 9px; border: 1.5px solid var(--suave); border-radius: 7px; background: var(--papel); font-size: 0.82rem; line-height: 1.25; white-space: nowrap; } .alt-medidor em, .alt-medidor small { font: inherit; } .alt-medidor em { margin-right: 4px; } .alt-zero { position: relative; width: 84px; height: 12px; border-radius: 2px; background: var(--linha); } .alt-zero i { position: absolute; top: 1px; background: var(--cor-recebe); } .alt-zero::after { content: ''; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; background: var(--tinta); } .alt-medidor i { display: block; height: 10px; border-radius: 2px; } .alt-medidor i + i { margin-left: -7px; } .alt-medidor b { font-variant-numeric: tabular-nums; }
@@ -359,75 +359,72 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
 .alt-caixa { border: 1px solid var(--linha); border-radius: 8px; padding: 6px 10px; background: var(--papel); min-width: 0; }
 .alt-caixa svg { display: block; width: 100%; } .alt-caixa small { display: block; color: var(--suave); }
 .alt-dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .alt-ondas text { font-size: 13px; } .alt-ondas svg { overflow: visible; } .alt-ondas b { display: block; margin-bottom: 4px; }
-.alt-pe { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; grid-template-columns: minmax(250px, 3fr) 7fr; gap: 8px; pointer-events: none; font-size: 0.78rem; line-height: 1.3; align-items: stretch; }
-.alt-pe > div { border: 1px solid var(--linha); border-radius: 8px; padding: 5px 10px; background: var(--papel); }
-.alt-regua { position: relative; height: 9px; margin-top: 3px; border-radius: 3px; background: var(--linha); } .alt-regua i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--suave); }
-.alt-botao { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; cursor: pointer; }
-.passeio .alt-opcao { margin: 2px 6px 2px 0; border-radius: 18px; }
-@media (max-width: 759px) { .alt-medidor { font-size: 0.74rem; padding: 2px 6px; gap: 5px; } .alt-medidor i + i { margin-left: -5px; } .alt-zero { width: 52px; } .alt-caixa { padding: 3px 6px; } .alt-dupla { gap: 5px; } .alt-pe { grid-template-columns: 1fr; gap: 5px; font-size: 0.7rem; } .alt-pe > div { padding: 3px 8px; } }
-/* Alternador por dentro (P57): painel do passo ao lado da cena e tela cheia. --dir e --baixo: quanto o painel e a linha do tempo tomam da cena (postos pelo script) */
-.alt-tela { display: grid; gap: 12px; background: var(--fundo); min-width: 0; } .alt-tela [hidden] { display: none !important; }
-.alt-cena, .alt-painel, .alt-mexer { min-width: 0; } .alt-cena .palco3d { height: min(68vh, 620px); }
-.alt-linha { margin: 8px 0 0; gap: 6px; } .alt-tempo { display: flex; gap: 12px; align-items: center; } .alt-tempo label { flex: 1; min-width: 0; } .alt-tempo .alt-botao { flex: none; min-width: 5.2em; }
-.alt-linha .alt-botao { padding: 5px 11px; font-size: 0.92rem; }
-.alt-cheia { position: absolute; top: 8px; right: calc(var(--dir, 0px) + 8px); z-index: 3; padding: 5px 11px; font-size: 0.88rem; }
-.alt-recolher, .alt-controles { display: none; } .experimento:has(.alt-tela) .convite { margin-right: 14px; }
-.alt-painel { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; background: var(--papel); }
-.alt-cab { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
-.alt-painel .passeio { border: 0; padding: 0; margin: 0; background: none; } .alt-painel .passeio-nav { margin: 0; } .alt-painel .passeio-n { display: none; } .alt-painel .passeio-nav button { padding: 7px 12px; }
+.sis-pe { position: absolute; left: 8px; right: 8px; bottom: 8px; display: grid; grid-template-columns: minmax(250px, 3fr) 7fr; gap: 8px; pointer-events: none; font-size: 0.78rem; line-height: 1.3; align-items: stretch; }
+.sis-pe > div { border: 1px solid var(--linha); border-radius: 8px; padding: 5px 10px; background: var(--papel); }
+.sis-regua { position: relative; height: 9px; margin-top: 3px; border-radius: 3px; background: var(--linha); } .sis-regua i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--suave); }
+.sis-botao { padding: 7px 12px; border-radius: 8px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; cursor: pointer; }
+.passeio .sis-opcao { margin: 2px 6px 2px 0; border-radius: 18px; }
+@media (max-width: 759px) { .alt-medidor { font-size: 0.74rem; padding: 2px 6px; gap: 5px; } .alt-medidor i + i { margin-left: -5px; } .alt-zero { width: 52px; } .alt-caixa { padding: 3px 6px; } .alt-dupla { gap: 5px; } .sis-pe { grid-template-columns: 1fr; gap: 5px; font-size: 0.7rem; } .sis-pe > div { padding: 3px 8px; } }
+/* Molde das páginas de sistema (ui/sistema/): painel do passo ao lado da cena e tela cheia. --dir e --baixo: quanto o painel e a linha do tempo tomam da cena (postos pelo script) */
+.sis-tela { display: grid; gap: 12px; background: var(--fundo); min-width: 0; } .sis-tela [hidden] { display: none !important; }
+.sis-cena, .sis-painel { min-width: 0; } .sis-cena .palco3d { height: min(68vh, 620px); }
+.sis-linha { margin: 8px 0 0; gap: 6px; } .sis-tempo { display: flex; gap: 12px; align-items: center; } .sis-tempo label { flex: 1; min-width: 0; } .sis-tempo .sis-botao { flex: none; min-width: 5.2em; }
+.sis-linha .sis-botao { padding: 5px 11px; font-size: 0.92rem; }
+.sis-cheia { position: absolute; top: 8px; right: calc(var(--dir, 0px) + 8px); z-index: 3; padding: 5px 11px; font-size: 0.88rem; }
+.sis-recolher, .sis-controles { display: none; } .experimento:has(.sis-tela) .convite { margin-right: 14px; }
+.sis-painel { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; background: var(--papel); }
+.sis-cab { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+.sis-painel .passeio { border: 0; padding: 0; margin: 0; background: none; } .sis-painel .passeio-nav { margin: 0; } .sis-painel .passeio-n { display: none; } .sis-painel .passeio-nav button { padding: 7px 12px; }
 .passeio-numeros { display: flex; gap: 6px; } .passeio-numeros button { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; font-size: 0.92rem; cursor: pointer; }
 .passeio-numeros [aria-current] { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
-.alt-miolo { display: contents; } .alt-painel .passeio-nav { order: 1; } .alt-graficos, .alt-frase, .alt-mais { order: 2; }
-.alt-painel .alt-grafico { padding: 0; font-size: 0.84rem; } .alt-frase { margin: 0; font-size: 0.9rem; } .alt-mais { font-size: 0.92rem; } .alt-mais p { margin: 6px 0 0; } .alt-mais summary, .alt-mexer summary { cursor: pointer; }
-.alt-mexer { border: 1px solid var(--linha); border-radius: 8px; padding: 8px 14px; background: var(--papel); } .alt-mexer summary { font-weight: 600; } .alt-mexer .comando3d { margin: 8px 0 2px; }
-@media (min-width: 760px) { .alt-mexer .comando3d { grid-template-columns: 1fr 1fr; column-gap: 28px; } .alt-mexer .comando3d > div { grid-column: 1 / -1; } }
-@media (max-width: 759px) { .alt-cena .palco3d { height: 560px; } .alt-cheia .rot { display: none; } }
+.sis-miolo { display: contents; } .sis-painel .passeio-nav { order: 1; } .alt-graficos, .sis-frase, .sis-mais { order: 2; }
+.sis-painel .alt-grafico { padding: 0; font-size: 0.84rem; } .sis-frase { margin: 0; font-size: 0.9rem; } .sis-mais { font-size: 0.92rem; } .sis-mais p { margin: 6px 0 0; } .sis-mais summary { cursor: pointer; }
+@media (max-width: 759px) { .sis-cena .palco3d { height: 560px; } .sis-cheia .rot { display: none; } }
 /* Lado a lado: a cena, a pergunta e o gráfico cabem juntos na janela */
 @media (min-width: 1100px) {
-  body:has(.alt-tela) :is(header, main, footer) { max-width: 1592px; }
-  .experimento:has(.alt-tela) { display: flow-root; } .experimento:has(.alt-tela) > :is(h2, p) { display: inline-block; margin: 0 14px 8px 0; } .experimento:has(.alt-tela) .convite { display: none; }
-  .alt-tela { --alto: clamp(500px, calc(100vh - 140px), 960px); }
-  .alt-tela:not(.cheia) { grid-template-columns: minmax(0, 1fr) 380px; } .alt-tela:not(.cheia) .alt-mexer { grid-column: 1 / -1; }
-  .alt-tela:not(.cheia) .alt-cena { height: var(--alto); display: flex; flex-direction: column; } .alt-tela:not(.cheia) .palco3d { flex: 1; height: auto; min-height: 0; }
-  .alt-tela:not(.cheia) .alt-painel { height: var(--alto); }
-  .alt-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+  body:has(.sis-tela) :is(header, main, footer) { max-width: 1592px; }
+  .experimento:has(.sis-tela) { display: flow-root; } .experimento:has(.sis-tela) > :is(h2, p) { display: inline-block; margin: 0 14px 8px 0; } .experimento:has(.sis-tela) .convite { display: none; }
+  .sis-tela { --alto: clamp(500px, calc(100vh - 140px), 960px); }
+  .sis-tela:not(.cheia) { grid-template-columns: minmax(0, 1fr) 380px; }
+  .sis-tela:not(.cheia) .sis-cena { height: var(--alto); display: flex; flex-direction: column; } .sis-tela:not(.cheia) .palco3d { flex: 1; height: auto; min-height: 0; }
+  .sis-tela:not(.cheia) .sis-painel { height: var(--alto); }
+  .sis-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
 }
 /* Tela cheia */
-.alt-trava { overflow: hidden; }
-.alt-tela.cheia { position: fixed; inset: 0; z-index: 1000; display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
+.sis-trava { overflow: hidden; }
+.sis-tela.cheia { position: fixed; inset: 0; z-index: 1000; display: block; width: 100%; height: 100%; max-width: none; margin: 0; }
 .cheia .palco3d { position: absolute; inset: 0; height: 100%; min-height: 0; border: 0; border-radius: 0; }
-.cheia .alt-pe { right: calc(var(--dir, 0px) + 8px); bottom: calc(var(--baixo, 0px) + 8px); }
-.cheia .alt-linha { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); }
-.cheia .alt-controles { display: block; } .cheia .alt-recolher { display: block; flex: none; padding: 5px 10px; font-size: 0.88rem; }
-.cheia .alt-painel { --lado: 0; position: absolute; left: 8px; right: 8px; bottom: calc(var(--linha-alt) + 16px); max-height: 40%; z-index: 2; }
-.cheia .alt-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
-.cheia .recolhido { padding: 0; border: 0; background: none; left: auto; } .cheia .recolhido > :not(.alt-cab), .cheia .recolhido .passeio-numeros { display: none; }
-.cheia .alt-mexer { display: none; position: absolute; left: 8px; bottom: calc(var(--linha-alt) + 16px); z-index: 4; width: min(640px, calc(100% - 16px)); max-height: 60%; overflow: auto; } .cheia.com-mexer .alt-mexer { display: block; }
+.cheia .sis-pe { right: calc(var(--dir, 0px) + 8px); bottom: calc(var(--baixo, 0px) + 8px); }
+.cheia .sis-linha { position: absolute; left: 8px; right: 8px; bottom: 8px; margin: 0; padding: 8px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); }
+.cheia .sis-controles { display: block; } .cheia .sis-recolher { display: block; flex: none; padding: 5px 10px; font-size: 0.88rem; }
+.cheia .sis-painel { --lado: 0; position: absolute; left: 8px; right: 8px; bottom: calc(var(--linha-alt) + 16px); max-height: 40%; z-index: 2; }
+.cheia .sis-miolo { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; overflow-y: auto; }
+.cheia .recolhido { padding: 0; border: 0; background: none; left: auto; } .cheia .recolhido > :not(.sis-cab), .cheia .recolhido .passeio-numeros { display: none; }
 @media (min-width: 960px), (min-width: 600px) and (max-height: 500px) {
-  .cheia .alt-painel { --lado: 1; left: auto; top: 8px; bottom: auto; width: min(380px, 42vw); max-height: calc(100% - var(--linha-alt) - 24px); }
-  .cheia .alt-painel.recolhido { width: auto; top: 50px; }
+  .cheia .sis-painel { --lado: 1; left: auto; top: 8px; bottom: auto; width: min(380px, 42vw); max-height: calc(100% - var(--linha-alt) - 24px); }
+  .cheia .sis-painel.recolhido { width: auto; top: 50px; }
 }
 /* Janela baixa: o gráfico inteiro cabe ao lado da cena */
-@media (min-width: 1100px) and (max-height: 800px) { .alt-painel { padding: 8px 12px; gap: 6px; } .alt-miolo, .alt-painel .alt-grafico { gap: 5px; } .alt-painel .alt-caixa { padding: 3px 10px; } .alt-painel .passeio h3 { margin: 0 0 2px; font-size: 0.95rem; } .passeio-numeros button { width: 28px; height: 28px; } .alt-painel .alt-dupla .alt-caixa { padding: 3px 7px; } .alt-ondas b { margin-bottom: 0; } }
+@media (min-width: 1100px) and (max-height: 800px) { .sis-painel { padding: 8px 12px; gap: 6px; } .sis-miolo, .sis-painel .alt-grafico { gap: 5px; } .sis-painel .alt-caixa { padding: 3px 10px; } .sis-painel .passeio h3 { margin: 0 0 2px; font-size: 0.95rem; } .passeio-numeros button { width: 28px; height: 28px; } .sis-painel .alt-dupla .alt-caixa { padding: 3px 7px; } .alt-ondas b { margin-bottom: 0; } }
 /* Tela cheia no celular: a linha do tempo e as legendas encolhem, e a cena fica com mais espaço */
 @media (max-width: 599px) {
-  .cheia .alt-painel { max-height: 34%; } .cheia .alt-regua, .cheia .alt-tempo label > span { display: none; } .cheia .alt-pe { gap: 4px; }
-  .cheia .alt-linha { padding: 6px 10px; } .cheia .alt-linha > div:last-child, .cheia .alt-linha > div:last-child > div { flex-wrap: nowrap !important; overflow-x: auto; } .cheia .alt-linha .alt-botao { white-space: nowrap; flex: none; }
-  .alt-cab .passeio-numeros { gap: 4px; } .cheia .passeio-nav button { padding: 5px 10px; }
+  .cheia .sis-painel { max-height: 34%; } .cheia .sis-regua, .cheia .sis-tempo label > span { display: none; } .cheia .sis-pe { gap: 4px; }
+  .cheia .sis-linha { padding: 6px 10px; } .cheia .sis-linha > div:last-child, .cheia .sis-linha > div:last-child > div { flex-wrap: nowrap !important; overflow-x: auto; } .cheia .sis-linha .sis-botao { white-space: nowrap; flex: none; }
+  .sis-cab .passeio-numeros { gap: 4px; } .cheia .passeio-nav button { padding: 5px 10px; }
 }
-@media (max-height: 500px) { .cheia .alt-cheia .rot, .cheia .alt-regua, .cheia .alt-tempo label > span { display: none; } .cheia .alt-linha { padding: 4px 10px; } .cheia .passeio-nav button { padding: 4px 10px; } }
-/* Página única da elétrica (P58): modos, barra da cena e painel de cada modo */
-.el-modos { display: flex; gap: 6px; } .el-modos button { padding: 4px 14px; font-weight: 600; } .el-modos [aria-selected="true"], .el-caps [aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
-.el-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin-bottom: 8px; font-size: 0.88rem; } .el-barra label { display: grid; gap: 2px; min-width: 0; } .el-barra select, .el-escolha select { max-width: 100%; padding: 5px 6px; background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; font: inherit; }
-.el-sep { display: flex; gap: 10px; align-items: end; flex: 1; min-width: 230px; } .el-sep label:last-child { flex: 1; grid-template-columns: 1fr auto; } .el-sep input { grid-column: 1 / -1; width: 100%; margin: 4px 0; }
-.el-topo { display: grid; gap: 6px; } .el-caps { display: flex; flex-wrap: wrap; gap: 5px; } .el-caps .alt-botao { padding: 4px 9px; font-size: 0.85rem; }
-.el-modo, .el-ficha { display: grid; gap: 8px; align-content: start; min-width: 0; } .el-modo .comando3d { margin: 0; font-size: 0.9rem; } .el-modo > p { margin: 0; font-size: 0.9rem; } .el-dica { font-size: 0.88rem; color: var(--suave); } .el-modo label.marca { line-height: 1.25; font-size: 0.86rem; } .el-modo .principal { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; } .el-modo .principal:disabled { opacity: 0.45; cursor: default; }
-.el-escolha { display: flex !important; gap: 8px; align-items: center; } .el-modo .leituras { margin: 0; gap: 5px; font-size: 0.82rem; } .el-modo .leituras div { padding: 4px 8px; } .el-modo .procedimento { margin: 0; } .el-ficha > .alt-botao { justify-self: start; } .el-ficha .ficha { border: 0; padding: 0; }
-.el-tela .alt-graficos { flex: none; } .el-cor { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 2px 0 4px; vertical-align: -1px; }
+@media (max-height: 500px) { .cheia .sis-cheia .rot, .cheia .sis-regua, .cheia .sis-tempo label > span { display: none; } .cheia .sis-linha { padding: 4px 10px; } .cheia .passeio-nav button { padding: 4px 10px; } }
+/* Molde: modos, barra da cena e painel de cada modo. Com `el-`, só da elétrica */
+.sis-modos { display: flex; gap: 6px; } .sis-modos button { padding: 4px 14px; font-weight: 600; } .sis-modos [aria-selected="true"], .el-caps [aria-pressed="true"] { background: #2563eb; border-color: #2563eb; color: #fff; }
+.sis-barra { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: end; margin-bottom: 8px; font-size: 0.88rem; } .sis-barra label { display: grid; gap: 2px; min-width: 0; } .sis-barra select, .el-escolha select { max-width: 100%; padding: 5px 6px; background: var(--papel); color: var(--tinta); border: 1px solid var(--linha); border-radius: 6px; font: inherit; }
+.sis-sep { display: flex; gap: 10px; align-items: end; flex: 1; min-width: 230px; } .sis-sep label:last-child { flex: 1; grid-template-columns: 1fr auto; } .sis-sep input { grid-column: 1 / -1; width: 100%; margin: 4px 0; }
+.sis-topo { display: grid; gap: 6px; } .el-caps { display: flex; flex-wrap: wrap; gap: 5px; } .el-caps .sis-botao { padding: 4px 9px; font-size: 0.85rem; }
+.sis-modo, .sis-ficha { display: grid; gap: 8px; align-content: start; min-width: 0; } .sis-modo .comando3d { margin: 0; font-size: 0.9rem; } .sis-modo > p { margin: 0; font-size: 0.9rem; } .sis-dica { font-size: 0.88rem; color: var(--suave); } .sis-modo label.marca { line-height: 1.25; font-size: 0.86rem; } .sis-modo .principal { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; } .sis-modo .principal:disabled { opacity: 0.45; cursor: default; }
+.el-escolha { display: flex !important; gap: 8px; align-items: center; } .sis-modo .leituras { margin: 0; gap: 5px; font-size: 0.82rem; } .sis-modo .leituras div { padding: 4px 8px; } .sis-modo .procedimento { margin: 0; } .sis-ficha > .sis-botao { justify-self: start; } .sis-ficha .ficha { border: 0; padding: 0; }
+.sis-tela .alt-graficos { flex: none; } .sis-cor { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 2px 0 4px; vertical-align: -1px; }
 .el-dedo { position: absolute; left: 8px; padding: 2px 8px 2px 2px; border-radius: 20px; background: var(--papel); display: flex; align-items: center; gap: 7px; font-size: 0.72rem; color: var(--suave); } .el-dedo[hidden] { display: none; } .el-dedo i { box-sizing: border-box; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--suave); transition: transform .15s, background .15s; } .el-dedo.apertado i { background: #ff7a00; border-color: #ff7a00; transform: scale(0.82); }
-@media (min-width: 1100px) { .el-tela:not(.cheia) .el-modos { grid-column: 1 / -1; justify-self: end; margin-top: -38px; position: relative; z-index: 1; } .el-tela { --alto: clamp(500px, calc(100vh - 158px), 960px); } }
-@media (max-width: 1099px) { .el-tela:not(.cheia) .el-modos { position: sticky; top: 50px; z-index: 5; background: var(--fundo); padding: 6px 0; } .el-modos button { flex: 1; } }
-@media (max-width: 759px) { .el-tela:not(.cheia) .alt-cena { display: flex; flex-direction: column; } .el-tela:not(.cheia) .el-barra { order: 3; margin: 10px 0 0; } .el-tela:not(.cheia) .alt-cena .palco3d { flex: none; } }
-.cheia .el-modos { position: absolute; left: 8px; top: 8px; z-index: 3; } .cheia .el-modos button { padding: 5px 11px; font-size: 0.88rem; } .cheia .el-barra { display: none; position: absolute; left: 8px; right: calc(var(--dir, 0px) + 8px); top: 50px; z-index: 3; margin: 0; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); } .cheia.com-mexer .el-barra { display: flex; }
-@media (min-width: 1100px) and (max-height: 800px) { .el-tela { --alto: calc(100vh - 146px); } .el-topo { gap: 4px; } .el-caps .alt-botao { padding: 2px 8px; font-size: 0.8rem; } .el-tela .passeio-numeros button { width: 25px; height: 25px; font-size: 0.82rem; } .el-tela .alt-painel .passeio-nav button { padding: 4px 12px; } .el-tela .passeio .alt-opcao { padding: 4px 10px; margin-bottom: 1px; } .el-tela .alt-painel .alt-grafico svg { max-height: 122px; } .el-tela .alt-painel .alt-dupla svg { max-height: 92px; } .el-tela .alt-painel .alt-ondas svg { max-height: 42px; } .el-tela .alt-painel { padding: 6px 12px; } .el-modo { gap: 5px; } }
-.el-tela .alt-graficos { contain: content; }
+@media (min-width: 1100px) { .sis-tela:not(.cheia) .sis-modos { grid-column: 1 / -1; justify-self: end; margin-top: -38px; position: relative; z-index: 1; } .sis-tela { --alto: clamp(500px, calc(100vh - 158px), 960px); } }
+@media (max-width: 1099px) { .sis-tela:not(.cheia) .sis-modos { position: sticky; top: 50px; z-index: 5; background: var(--fundo); padding: 6px 0; } .sis-modos button { flex: 1; } }
+@media (max-width: 759px) { .sis-tela:not(.cheia) .sis-cena { display: flex; flex-direction: column; } .sis-tela:not(.cheia) .sis-barra { order: 3; margin: 10px 0 0; } .sis-tela:not(.cheia) .sis-cena .palco3d { flex: none; } }
+.cheia .sis-modos { position: absolute; left: 8px; top: 8px; z-index: 3; } .cheia .sis-modos button { padding: 5px 11px; font-size: 0.88rem; } .cheia .sis-barra { display: none; position: absolute; left: 8px; right: calc(var(--dir, 0px) + 8px); top: 50px; z-index: 3; margin: 0; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); } .cheia.com-mexer .sis-barra { display: flex; }
+@media (min-width: 1100px) and (max-height: 800px) { .sis-tela { --alto: calc(100vh - 146px); } .sis-topo { gap: 4px; } .el-caps .sis-botao { padding: 2px 8px; font-size: 0.8rem; } .sis-tela .passeio-numeros button { width: 25px; height: 25px; font-size: 0.82rem; } .sis-tela .sis-painel .passeio-nav button { padding: 4px 12px; } .sis-tela .passeio .sis-opcao { padding: 4px 10px; margin-bottom: 1px; } .sis-tela .sis-painel .alt-grafico svg { max-height: 122px; } .sis-tela .sis-painel .alt-dupla svg { max-height: 92px; } .sis-tela .sis-painel .alt-ondas svg { max-height: 42px; } .sis-tela .sis-painel { padding: 6px 12px; } .sis-modo { gap: 5px; } }
+.sis-tela .alt-graficos { contain: content; }

@@ -1,12 +1,12 @@
-// Disposição da P57: cena e linha do tempo de um lado, painel do outro, tela cheia (botão, F, Esc) e painel que recolhe. Só a
-// disposição muda; o que está na cena continua. Usada pela página da elétrica.
+// Disposição das páginas de sistema (P57): cena e linha do tempo de um lado, painel do outro, tela cheia (botão, F, Esc) e painel que recolhe. Só a
+// disposição muda; o que está na cena continua.
 import { h } from '../comum';
 import { botao } from './controles';
 
 /** `el`: a seção da página (fora do documento, os ouvintes se desligam). `aba`: o que o painel recolhido mostra. `lugarDoBotao`: onde vai o
  *  botão "Controles", que só aparece na tela cheia. */
 export function disposicao(el: HTMLElement, aba: HTMLElement, opc: { lugarDoBotao: HTMLElement; aoAbrirControles?: () => void; rotulo?: string }) {
-  const tela = h('div', { class: 'alt-tela' }), colCena = h('div', { class: 'alt-cena' }), linhaT = h('div', { class: 'alt-linha comando3d' }), painel = h('aside', { class: 'alt-painel', 'aria-label': opc.rotulo ?? 'Passo a passo' }), cab = h('div', { class: 'alt-cab' }), miolo = h('div', { class: 'alt-miolo' });
+  const tela = h('div', { class: 'sis-tela' }), colCena = h('div', { class: 'sis-cena' }), linhaT = h('div', { class: 'sis-linha comando3d' }), painel = h('aside', { class: 'sis-painel', 'aria-label': opc.rotulo ?? 'Passo a passo' }), cab = h('div', { class: 'sis-cab' }), miolo = h('div', { class: 'sis-miolo' });
   /** Quanto o painel e a linha do tempo tomam da cena (px): à direita e embaixo. Anda aos poucos, e a câmera anda junto. */
   const reserva = { dir: 0, baixo: 0 }; let cheia = false;
   function reservar(dt: number, ja: boolean) {
@@ -16,7 +16,7 @@ export function disposicao(el: HTMLElement, aba: HTMLElement, opc: { lugarDoBota
     const alt = `${cheia ? linhaT.offsetHeight : 0}px`; if (tela.style.getPropertyValue('--linha-alt') !== alt) tela.style.setProperty('--linha-alt', alt);
   }
   const cheiaB = botao('', () => { void alternar(); }), recolher = botao('', () => { painel.classList.toggle('recolhido'); rotulos(); }), controles_ = botao('Controles', () => { opc.aoAbrirControles?.(); tela.classList.toggle('com-mexer'); rotulos(); });
-  cheiaB.classList.add('alt-cheia'); recolher.classList.add('alt-recolher'); controles_.classList.add('alt-controles'); opc.lugarDoBotao.append(controles_);
+  cheiaB.classList.add('sis-cheia'); recolher.classList.add('sis-recolher'); controles_.classList.add('sis-controles'); opc.lugarDoBotao.append(controles_);
   function rotulos() {
     const rec = painel.classList.contains('recolhido'), nome = cheia ? 'Sair da tela cheia' : 'Tela cheia'; cheiaB.innerHTML = `<span aria-hidden="true">${cheia ? '✕' : '⛶'}</span> <span class="rot">${nome}</span>`; cheiaB.setAttribute('aria-label', nome); cheiaB.title = `${nome} (tecla ${cheia ? 'Esc' : 'F'})`;
     recolher.innerHTML = ''; recolher.append(rec ? '‹ ' : 'Recolher ›'); if (rec) recolher.append(aba); recolher.setAttribute('aria-expanded', String(!rec)); recolher.setAttribute('aria-label', rec ? `Expandir o painel: ${aba.textContent}` : 'Recolher o painel'); controles_.setAttribute('aria-expanded', String(tela.classList.contains('com-mexer')));
@@ -24,7 +24,7 @@ export function disposicao(el: HTMLElement, aba: HTMLElement, opc: { lugarDoBota
   let rolagem = 0;
   /** Entra ou sai: só a disposição muda; o passo, o instante e a resposta ficam como estão. */
   const por = (x: boolean) => {
-    if (x === cheia) return; if (x) rolagem = scrollY; cheia = x; tela.classList.toggle('cheia', x); document.documentElement.classList.toggle('alt-trava', x); if (!x) { tela.classList.remove('com-mexer'); scrollTo({ top: rolagem, behavior: 'instant' }); } rotulos();
+    if (x === cheia) return; if (x) rolagem = scrollY; cheia = x; tela.classList.toggle('cheia', x); document.documentElement.classList.toggle('sis-trava', x); if (!x) { tela.classList.remove('com-mexer'); scrollTo({ top: rolagem, behavior: 'instant' }); } rotulos();
   };
   // Onde o navegador não deixa (iPhone), a cena ocupa a janela só pelo estilo.
   async function alternar() { if (cheia) { if (document.fullscreenElement) await document.exitFullscreen(); por(false); return; } por(true); try { await tela.requestFullscreen?.(); } catch (e) { console.warn('Tela cheia só na janela:', e); } }

@@ -6,11 +6,13 @@ import { homedir } from 'node:os';
 
 export const dorme = (ms) => new Promise((r) => setTimeout(r, ms));
 let abertosAqui = 0;                                                      // cada Chrome aberto pelo mesmo processo tem a sua porta
-export async function abrirChrome(nome = 'conferencia') {
-  const porta = 20000 + (process.pid + 6007 * abertosAqui++) % 40000, perfil = `${homedir()}/tmp/${nome}-${porta}`; mkdirSync(perfil, { recursive: true });
+/** Às vezes a porta está ocupada e o Chrome sobe sem responder: fecha e tenta outra. */
+export async function abrirChrome(nome = 'conferencia', tentativa = 1) {
+  const porta = 20000 + (process.pid + 607 * abertosAqui++) % 12000, perfil = `${homedir()}/tmp/${nome}-${porta}`; mkdirSync(perfil, { recursive: true });   // abaixo das portas que o sistema dá sozinho
   const chrome = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', `--remote-debugging-port=${porta}`, ...(process.env.GPU ? ['--use-angle=gl', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']), '--hide-scrollbars', `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
-  let alvos; for (let i = 0; i < 60; i++) { try { alvos = await (await fetch(`http://127.0.0.1:${porta}/json/list`)).json(); if (alvos.length) break; } catch { /* subindo */ } await dorme(250); }
-  const ws = new WebSocket(alvos.find((a) => a.type === 'page').webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r));
+  let pagina; for (let i = 0; i < 60 && !pagina; i++) { try { pagina = (await (await fetch(`http://127.0.0.1:${porta}/json/list`)).json()).find((a) => a.type === 'page'); } catch { /* subindo */ } if (!pagina) await dorme(250); }
+  if (!pagina) { chrome.kill('SIGKILL'); if (tentativa >= 3) throw new Error('o Chrome não abriu em três tentativas'); return abrirChrome(nome, tentativa + 1); }
+  const ws = new WebSocket(pagina.webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r));
   let n = 0, rede = Date.now(); const pend = new Map(), erros = new Set(), pedidos = [], abertos = new Set();
   ws.addEventListener('message', (m) => {
     const d = JSON.parse(m.data), p = d.params; if (d.id) { pend.get(d.id)?.(d); pend.delete(d.id); return; }

@@ -27,8 +27,8 @@ try {
   const tecla = async (key, code, k) => { for (const type of ['keyDown', 'keyUp']) await cdp('Input.dispatchKeyEvent', { type, key, code, windowsVirtualKeyCode: k, ...(type === 'keyDown' && key.length === 1 ? { text: key } : {}) }); };
   await cdp('Page.enable'); await cdp('Runtime.enable'); await cdp('Log.enable');
   const passo = (i) => `[...document.querySelectorAll('.passeio-numeros button')][${i}].click()`;
-  const centro = `(()=>{const a=window.__alt,c=a.ctl.target.clone().project(a.camera),q=(s)=>document.querySelector(s).getBoundingClientRect(),P=q('.palco3d'),p=q('.alt-painel'),e=q('.alt-pe'),lado=getComputedStyle(document.querySelector('.alt-painel')).getPropertyValue('--lado').trim()==='1',rec=document.querySelector('.alt-painel').classList.contains('recolhido');
-    const x1=lado&&!rec?p.left:P.right,x=P.left+(c.x+1)/2*P.width,y=P.top+(1-c.y)/2*P.height,m=document.querySelector('.el-modos'),b=document.querySelector('.el-barra'),fim=(x)=>x&&x.offsetParent?x.getBoundingClientRect().bottom-P.top+4:0,y0=Math.max(fim(m),fim(b))+(P.width<560?54:0);return [(x-x1/2)/P.width*100,(y-(y0+e.top)/2)/P.height*100,a.estado.t]})()`;
+  const centro = `(()=>{const a=window.__alt,c=a.ctl.target.clone().project(a.camera),q=(s)=>document.querySelector(s).getBoundingClientRect(),P=q('.palco3d'),p=q('.sis-painel'),e=q('.sis-pe'),lado=getComputedStyle(document.querySelector('.sis-painel')).getPropertyValue('--lado').trim()==='1',rec=document.querySelector('.sis-painel').classList.contains('recolhido');
+    const x1=lado&&!rec?p.left:P.right,x=P.left+(c.x+1)/2*P.width,y=P.top+(1-c.y)/2*P.height,m=document.querySelector('.sis-modos'),b=document.querySelector('.sis-barra'),fim=(x)=>x&&x.offsetParent?x.getBoundingClientRect().bottom-P.top+4:0,y0=Math.max(fim(m),fim(b))+(P.width<560?54:0);return [(x-x1/2)/P.width*100,(y-(y0+e.top)/2)/P.height*100,a.estado.t]})()`;
   for (const t of tams) {
     const [w, h] = t.split('x').map(Number); await cdp('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 760 });
     await cdp('Page.navigate', { url: `${base}/moto/pecas/?t=${t}${tema}#${rota}` });
@@ -38,28 +38,28 @@ try {
     diz(await rodar('document.documentElement.scrollWidth<=innerWidth'), 'sem rolagem para o lado');
     for (let i = 0; i < N; i++) {
       await rodar(passo(i)); await dorme(espera); await rodar('scrollTo(0,0)'); await dorme(150);
-      if (w >= 1100 && i > P0 + 1) { const r = await rodar(`(()=>{const b=(s)=>Math.round(document.querySelector(s).getBoundingClientRect().bottom);return {palco:b('.palco3d'),pergunta:b('.passeio'),grafico:b('.alt-graficos'),miolo:b('.alt-miolo'),nav:b('.passeio-nav')}})()`); diz(Math.max(r.palco, r.pergunta, r.nav) <= h && r.grafico <= r.miolo + 1 && r.miolo <= h, `passo ${i + 1} na página cabe sem rolar ${JSON.stringify(r)}`); }
+      if (w >= 1100 && i > P0 + 1) { const r = await rodar(`(()=>{const b=(s)=>Math.round(document.querySelector(s).getBoundingClientRect().bottom);return {palco:b('.palco3d'),pergunta:b('.passeio'),grafico:b('.alt-graficos'),miolo:b('.sis-miolo'),nav:b('.passeio-nav')}})()`); diz(Math.max(r.palco, r.pergunta, r.nav) <= h && r.grafico <= r.miolo + 1 && r.miolo <= h, `passo ${i + 1} na página cabe sem rolar ${JSON.stringify(r)}`); }
       await foto(`${t}-${tema}-pagina-${i + 1}`);
     }
-    await tecla('f', 'KeyF', 70); await dorme(1500); diz(await rodar(`document.querySelector('.alt-tela').classList.contains('cheia')`), 'a tecla F abre a tela cheia');
+    await tecla('f', 'KeyF', 70); await dorme(1500); diz(await rodar(`document.querySelector('.sis-tela').classList.contains('cheia')`), 'a tecla F abre a tela cheia');
     if (!(await rodar('!!document.fullscreenElement'))) console.log('aviso o Chrome sem interface recusou a API de tela cheia: medido na janela inteira, com a mesma disposição');
     for (const rec of [false, true]) {
       if (rec) {                                                     // recolhe no meio de um passo, quadro a quadro
         await rodar(passo(P0 + 3)); await dorme(espera);
-        const s = await rodar(`(async()=>{const m=()=>{const a=__alt,c=a.ctl.target.clone().project(a.camera);return [(c.x+1)/2*a.palco.clientWidth,a.estado.t,performance.now(),a.camera.position.distanceTo(a.ctl.target)]};const o=[m()];document.querySelector('.alt-recolher').click();for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);o.push(m())}return o})()`);
+        const s = await rodar(`(async()=>{const m=()=>{const a=__alt,c=a.ctl.target.clone().project(a.camera);return [(c.x+1)/2*a.palco.clientWidth,a.estado.t,performance.now(),a.camera.position.distanceTo(a.ctl.target)]};const o=[m()];document.querySelector('.sis-recolher').click();for(let i=0;i<60;i++){await new Promise(requestAnimationFrame);o.push(m())}return o})()`);
         const saltos = s.slice(1).map((q, i) => Math.abs(q[0] - s[i][0])), total = Math.abs(s.at(-1)[0] - s[0][0]); diz(s.slice(1).every((q, i) => q[1] >= s[i][1]), 'recolher não reinicia a animação');
         const ms = Math.max(...s.slice(1).map((q, i) => q[2] - s[i][2])); if (total > 20) diz(Math.max(...saltos) < 0.6 * total, `o assunto desliza ${total.toFixed(0)} px; maior quadro ${Math.max(...saltos).toFixed(0)} px (quadro mais lento: ${ms.toFixed(0)} ms)`);
       }
       for (let i = 0; i < N; i++) { await rodar(passo(i)); await dorme(espera); const [dx, dy] = await rodar(centro); diz(Math.abs(dx) <= 2 && Math.abs(dy) <= 2, `passo ${i + 1}, painel ${rec ? 'recolhido' : 'aberto'}: fora do centro ${dx.toFixed(2)} % e ${dy.toFixed(2)} %`); await foto(`${t}-${tema}-cheia-${rec ? 'recolhido' : 'aberto'}-${i + 1}`); }
     }
-    diz(await rodar(`document.querySelector('.alt-recolher').getAttribute('aria-expanded')==='false'`), 'o painel continua recolhido ao trocar de passo');
-    await rodar(`document.querySelector('.alt-recolher').click()`); await rodar(passo(P0 + 2)); await rodar(`document.querySelector('.alt-opcao').click()`); const antes = await rodar(`[document.querySelector('.passeio').textContent,__alt.estado.t]`);
-    await rodar(`document.querySelector('.alt-cheia').click()`); await dorme(1200); const depois = await rodar(`[document.querySelector('.passeio').textContent,__alt.estado.t,!!document.fullscreenElement,document.querySelector('.alt-tela').classList.contains('cheia')]`);
+    diz(await rodar(`document.querySelector('.sis-recolher').getAttribute('aria-expanded')==='false'`), 'o painel continua recolhido ao trocar de passo');
+    await rodar(`document.querySelector('.sis-recolher').click()`); await rodar(passo(P0 + 2)); await rodar(`document.querySelector('.sis-opcao').click()`); const antes = await rodar(`[document.querySelector('.passeio').textContent,__alt.estado.t]`);
+    await rodar(`document.querySelector('.sis-cheia').click()`); await dorme(1200); const depois = await rodar(`[document.querySelector('.passeio').textContent,__alt.estado.t,!!document.fullscreenElement,document.querySelector('.sis-tela').classList.contains('cheia')]`);
     diz(antes[0] === depois[0] && depois[1] >= antes[1] && !depois[2] && !depois[3], 'sair mantém o passo, o instante e a resposta');
     // Sem a API de tela cheia (iPhone): só pelo estilo, e Esc sai.
-    await rodar(`Object.defineProperty(document.querySelector('.alt-tela'),'requestFullscreen',{value:undefined});document.querySelector('.alt-cheia').click()`); await dorme(500); const so = await rodar(`(()=>{const r=document.querySelector('.alt-tela').getBoundingClientRect();return !document.fullscreenElement&&r.width===innerWidth&&r.height===innerHeight})()`); await tecla('Escape', 'Escape', 27); await dorme(300);
-    diz(so && !(await rodar(`document.querySelector('.alt-tela').classList.contains('cheia')`)), 'sem a API, a cena ocupa a janela e Esc sai');
-    await rodar(`location.hash='#F5-OLEO'`); await dorme(1000); diz(!(await rodar(`document.documentElement.classList.contains('alt-trava')`)), 'trocar de página não deixa a rolagem presa');
+    await rodar(`Object.defineProperty(document.querySelector('.sis-tela'),'requestFullscreen',{value:undefined});document.querySelector('.sis-cheia').click()`); await dorme(500); const so = await rodar(`(()=>{const r=document.querySelector('.sis-tela').getBoundingClientRect();return !document.fullscreenElement&&r.width===innerWidth&&r.height===innerHeight})()`); await tecla('Escape', 'Escape', 27); await dorme(300);
+    diz(so && !(await rodar(`document.querySelector('.sis-tela').classList.contains('cheia')`)), 'sem a API, a cena ocupa a janela e Esc sai');
+    await rodar(`location.hash='#F5-OLEO'`); await dorme(1000); diz(!(await rodar(`document.documentElement.classList.contains('sis-trava')`)), 'trocar de página não deixa a rolagem presa');
   }
   ws.close();
 } finally { chrome.kill('SIGKILL'); await dorme(300); try { rmSync(perfil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* o sistema limpa depois */ } }

@@ -1,7 +1,7 @@
-// Controles da página da elétrica.
+// Controles das páginas de sistema: botão, controle deslizante, caixa de marcar e linha.
 import { h } from '../comum';
 
-export const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'alt-botao'; b.textContent = rot; b.addEventListener('click', f); return b; };
+export const botao = (rot: string, f: () => void) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'sis-botao'; b.textContent = rot; b.addEventListener('click', f); return b; };
 export const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void, onde: HTMLElement) => {
   const lab = h('label'), out = h('output'), i = document.createElement('input'); lab.append(h('span', {}, rot), out, i);
   Object.assign(i, { type: 'range', min: String(min), max: String(max), step: String(passo) }); i.value = String(v);

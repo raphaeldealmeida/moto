@@ -18,11 +18,11 @@ import { V } from './eletrica/alt-cena';
 import { A, AVANCO, LEG, LEG_MOTO, MARCOS_BOBINA, NOMES as NOMES_A, PASSOS as PASSOS_A, verm, VREG, type NomeVista, type Painel } from './eletrica/alt-passos';
 import { apoioUnico } from './eletrica/apoio-unica';
 import { cenaUnica, VERDE_AGUA, type Foco, type Regime, type VerU } from './eletrica/cena-unica';
-import { botao, linha, marca, slider } from './eletrica/controles';
-import { disposicao } from './eletrica/disposicao';
+import { botao, linha, marca, slider } from './sistema/controles';
+import { disposicao } from './sistema/disposicao';
 import { criarGraficos } from './eletrica/graficos';
 import { criarMedidores } from './eletrica/medidores';
-import { nasMargens } from './eletrica/nomes';
+import { nasMargens } from './sistema/nomes';
 import type { AgoraPart, ModoPart } from './eletrica/part-cena';
 import { CINZA, desmonte, LARANJA, MARCOS, PASSOS as PASSOS_P } from './eletrica/part-passos';
 import { DE_ONDE, NOMES_U, O_QUE_VER, vistaU, type NomeU } from './eletrica/vistas-unica';
@@ -42,7 +42,7 @@ const ELETRICAS = new Set([...grafo.pecas.filter((p) => p.sistema === 'sis.eletr
 export function montarF5Unica(el: HTMLElement, arg = '') {
   const inicio = abertura(arg);
   el.append(h('h2', {}, 'Elétrica da moto'));
-  const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'alt-pe' }); palco.append(rotulos, pe); el.append(visual);
+  const visual = h('div', { class: 'visual' }), palco = h('div', { class: 'palco3d' }), rotulos = h('div', { class: 'rotulos3d guia' }), pe = h('div', { class: 'sis-pe' }); palco.append(rotulos, pe); el.append(visual);
 
   // ---------- Cena ----------
   const est = estudio(palco, { chao: MOTO[1] / 1000, perto: 0.012, pisoFundo: false, sombraMeia: 0.9, sombraCentro: [0.1, -0.1, 0] }), { cena, camera, ctl } = est; ctl.zoomToCursor = true;
@@ -69,14 +69,14 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const mandaP = (t: number) => { estado.ate = null; estado.d = passaParaPartida(estado.d, teta, t, estado.falhaP); };
 
   // ---------- Disposição: modos, barra da cena, linha do tempo e painel ----------
-  const l0 = h('div', { class: 'alt-tempo' }), aba = h('span', { class: 'alt-aba' }), disp = disposicao(el, aba, { lugarDoBotao: l0, rotulo: 'Painel do modo' }), { tela: tela_, colCena, linhaT, painel, cab, miolo } = disp; tela_.classList.add('el-tela');
-  const barra = h('div', { class: 'el-barra' }), modos = h('div', { class: 'el-modos', role: 'tablist', 'aria-label': 'O que fazer' }), bModo = {} as Record<Modo, HTMLButtonElement>;
+  const l0 = h('div', { class: 'sis-tempo' }), aba = h('span', { class: 'sis-aba' }), disp = disposicao(el, aba, { lugarDoBotao: l0, rotulo: 'Painel do modo' }), { tela: tela_, colCena, linhaT, painel, cab, miolo } = disp;
+  const barra = h('div', { class: 'sis-barra' }), modos = h('div', { class: 'sis-modos', role: 'tablist', 'aria-label': 'O que fazer' }), bModo = {} as Record<Modo, HTMLButtonElement>;
   for (const [m, t] of [['entender', 'Entender'], ['mexer', 'Mexer'], ['desmontar', 'Desmontar']] as [Modo, string][]) { const b = bModo[m] = botao(t, () => porModo(m)); b.setAttribute('role', 'tab'); b.title = PARA_QUE[m]; modos.append(b); }
   modos.addEventListener('keydown', (ev) => { const L = Object.values(bModo), i = L.indexOf(document.activeElement as HTMLButtonElement), d = ev.key === 'ArrowRight' ? 1 : ev.key === 'ArrowLeft' ? -1 : 0; if (d && i >= 0) { ev.preventDefault(); const b = L[(i + d + 3) % 3]; b.focus(); b.click(); } });
   const seletor = (rot: string, itens: [string, string][], f: (v: string) => void, onde: HTMLElement) => { const lab = h('label'), s = document.createElement('select'); s.innerHTML = itens.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); s.addEventListener('change', () => f(s.value)); lab.append(h('span', {}, rot), s); onde.append(lab); return s; };
   const selOnde = seletor('De onde olhar', [['', 'Automático'], ...DE_ONDE], (v) => { if (!v) { estado.camSolta = false; if (livreDoPasso()) { deslizar(); estado.vista = O_QUE_VER.find((x) => x.v === estado.ver)!.vista; } return; } soltarPasso(); deslizar(); fechar3d(); estado.vista = v as NomeU; estado.camSolta = false; if (!O_QUE_VER.slice(0, 4).some((x) => x.v === estado.ver)) { estado.ver = 'tudo'; selVer.value = 'tudo'; } }, barra);
   const selVer = seletor('O que ver', O_QUE_VER.map((x): [string, string] => [x.v, x.t]), (v) => { soltarPasso(); porVer(v as VerU); }, barra);
-  const sepCx = h('div', { class: 'el-sep' }); seletor('Separar', [['sistema', 'o sistema'], ['alternador', 'o alternador'], ['partida', 'a partida']], (v) => { soltarPasso(); const abriu = estado.sepAlvo; porSep(0); estado.foco = v as Foco; porSep(abriu); }, sepCx);
+  const sepCx = h('div', { class: 'sis-sep' }); seletor('Separar', [['sistema', 'o sistema'], ['alternador', 'o alternador'], ['partida', 'a partida']], (v) => { soltarPasso(); const abriu = estado.sepAlvo; porSep(0); estado.foco = v as Foco; porSep(abriu); }, sepCx);
   const poeSep = slider('Quanto separar', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { soltarPasso(); porSep(x); }, sepCx); barra.append(sepCx);
   /** Sai do roteiro do passo sem sair do modo: a partir daí, manda o que a pessoa escolher. */
   function soltarPasso() {
@@ -111,7 +111,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const l1 = linha(); l0.prepend(tocar, rotTempo); l1.append(marcos, eSe); linhaT.append(l0, l1);
 
   // ---------- Painel: Mexer ----------
-  const pMexer = h('div', { class: 'el-modo' }), cont = h('div', { class: 'comando3d' }), dica = (m: Modo) => h('p', { class: 'nota el-dica' }, PARA_QUE[m]);
+  const pMexer = h('div', { class: 'sis-modo' }), cont = h('div', { class: 'comando3d' }), dica = (m: Modo) => h('p', { class: 'nota sis-dica' }, PARA_QUE[m]);
   const partir = botao('Dar a partida', () => { if (estado.rpm > 0) porRpm(0); pedirPartida(); deslizar(); fechar3d(); mandaP(0); Object.assign(estado, { partindo: true, ver: 'tudo', camSolta: false, cabo: -1 }); selVer.value = 'tudo'; selOnde.value = ''; tocarOuNao(true); arrumar(); palco.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }); partir.classList.add('principal');
   const mudaRpm = (x: number) => { if (estado.partindo) { deslizar(); mandaA('onda', 0, false); arrumar(); } if (x > 0) estado.antes = x; estado.rpm = x; poeGira(x > 0); rotuloPartir(); }, poeRpm = slider('Rotação do motor (0: parado, chave ligada)', 0, GIRO_MAX, 50, estado.rpm, (x) => (x < 1 ? 'parado' : `${num(x, 0)} voltas/min`), mudaRpm, cont), porRpm = (x: number) => { poeRpm(x); mudaRpm(x); };
   const rotuloPartir = () => { partir.disabled = estado.rpm > 0 || estado.partindo; partir.title = partir.disabled ? 'Só com o motor parado' : ''; };
@@ -121,10 +121,10 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const poeVent = marca('Ventoinha do radiador (liga sozinha a 98 °C)', false, (x) => { estado.ventoinha = x; }, cont); { const n = h('a', { href: '#E017', class: 'nota' }, 'E017'); cont.lastElementChild!.append(n); }
   const cont2 = h('div', { class: 'comando3d' }); marca('Nomes das peças', true, (x) => { estado.nomes = x; }, cont2);
   const lentaL = seletor('Câmera lenta', [['100', '100 vezes mais devagar'], ['20', '20 vezes'], ['400', '400 vezes'], ['500', '500 vezes']], (v) => { estado.lenta = Number(v); }, cont2).parentElement!; lentaL.className = 'el-escolha';
-  const saldoTxt = h('p', { class: 'alt-frase' }), leit6 = h('dl', { class: 'leituras f5' }), convite = botao('Fazer o passeio em 12 perguntas', () => { porModo('entender'); }); const lugarG = h('div'); pMexer.append(dica('mexer'), cont, saldoTxt, lugarG, leit6, cont2);
+  const saldoTxt = h('p', { class: 'sis-frase' }), leit6 = h('dl', { class: 'leituras f5' }), convite = botao('Fazer o passeio em 12 perguntas', () => { porModo('entender'); }); const lugarG = h('div'); pMexer.append(dica('mexer'), cont, saldoTxt, lugarG, leit6, cont2);
 
   // ---------- Painel: Desmontar ----------
-  const pDesm = h('div', { class: 'el-modo' }), ext = h('div', { class: 'comando3d' }), proc = h('div', { class: 'procedimento' });
+  const pDesm = h('div', { class: 'sis-modo' }), ext = h('div', { class: 'comando3d' }), proc = h('div', { class: 'procedimento' });
   const chCorte = marca('Embreagem de partida em corte', false, (x) => { deslizar(); if (x) { estado.sepAlvo = 0; poeSep(0); pedirPartida(); } Object.assign(estado, { corte: x, camSolta: false, vista: x ? 'p:corte' : 'a:baixo', ver: 'tudo' }); selVer.value = 'tudo'; selOnde.value = ''; }, ext);
   pDesm.append(dica('desmontar'), proc, ext, h('p', { class: 'nota' }, 'Para separar tudo de uma vez, use "Separar", na barra da cena.'));
   procedimentos(proc, ELETRICAS, (passo, desfazer) => {
@@ -137,7 +137,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   proc.addEventListener('click', (ev) => { if ((ev.target as HTMLElement).dataset.recomecar !== undefined) verProc(); });
 
   // ---------- Painel: ficha da peça, em qualquer modo ----------
-  const pFicha = h('div', { class: 'el-ficha' }), ficha = h('div', { class: 'ficha' }), clicou = h('p', { class: 'nota' }); pFicha.append(botao('‹ Voltar', () => { estado.ficha = false; estado.selecionada = ''; arrumar(); }), clicou, ficha);
+  const pFicha = h('div', { class: 'sis-ficha' }), ficha = h('div', { class: 'ficha' }), clicou = h('p', { class: 'nota' }); pFicha.append(botao('‹ Voltar', () => { estado.ficha = false; estado.selecionada = ''; arrumar(); }), clicou, ficha);
   const valorAgora = (id: string) => (desligado() ? (valorDaPeca(id, eAgora(), balanco(), estado.rpm, estado.led) ? 'sem corrente: a bateria está solta ou o magneto está aberto' : null) : !livreDoPasso() ? null : valorDaPeca(id, eAgora(), balanco(), estado.rpm, estado.led));
   let fichaDe = '';
   const poeFicha = () => { const v = valorAgora(estado.selecionada), k = `${estado.selecionada}|${v}`; if (k === fichaDe) return; fichaDe = k; mostrarFicha(ficha, estado.selecionada, v, (id) => selecionar(id), ELETRICAS); };
@@ -153,7 +153,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   tela3d.addEventListener('dblclick', (ev) => { const a = viva.acerta(...ndc(ev)); if (a) { foco = a.ponto.clone(); estado.camSolta = true; } });
 
   // ---------- Pé do palco, botão de partida, medidores e gráficos ----------
-  const cRot = h('div'), cLeg = h('div'); pe.append(cRot, cLeg); cRot.innerHTML = '<span class="r" style="font-variant-numeric:tabular-nums"></span><div class="alt-regua"><i></i></div>'; const rTxt = cRot.querySelector('.r')!, rBarra = cRot.querySelector('i')!;
+  const cRot = h('div'), cLeg = h('div'); pe.append(cRot, cLeg); cRot.innerHTML = '<span class="r" style="font-variant-numeric:tabular-nums"></span><div class="sis-regua"><i></i></div>'; const rTxt = cRot.querySelector('.r')!, rBarra = cRot.querySelector('i')!;
   const dedo = h('div', { class: 'el-dedo' }), bot = h('i'); dedo.append(bot, h('b', {}, 'botão de partida')); rotulos.append(dedo);
   const { medir: medirA } = criarMedidores(rotulos, palco, camera, { agora: () => agora_, tela: () => tela, falha: () => estado.falhaA });
   const { el: graficos, quadros, desenhar: desenharPainel } = criarGraficos(0, GIRO_MAX, (n) => (n < 1 ? 0 : balancoElet(eH4, n, true, true).alt));
@@ -199,8 +199,8 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   }
 
   // ---------- Textos que mudam com o instante ----------
-  const leit = h('dl', { class: 'leituras f5 responde' }), frase = h('p', { class: 'alt-frase responde', 'aria-live': 'polite' }), cache = new Map<HTMLElement | Element, string>(), poe = (x: HTMLElement | Element, t: string) => { if (cache.get(x) !== t) { cache.set(x, t); x.innerHTML = t; } };
-  const quad = (c: string) => `<span class="el-cor" style="background:${c}"></span>`, LEG_P = `${quad(LARANJA)}força do motor de partida ${quad(VERDE_AGUA)}giro do motor da moto ${quad(CINZA)}sem força`;
+  const leit = h('dl', { class: 'leituras f5 responde' }), frase = h('p', { class: 'sis-frase responde', 'aria-live': 'polite' }), cache = new Map<HTMLElement | Element, string>(), poe = (x: HTMLElement | Element, t: string) => { if (cache.get(x) !== t) { cache.set(x, t); x.innerHTML = t; } };
+  const quad = (c: string) => `<span class="sis-cor" style="background:${c}"></span>`, LEG_P = `${quad(LARANJA)}força do motor de partida ${quad(VERDE_AGUA)}giro do motor da moto ${quad(CINZA)}sem força`;
   function escrever(s: InstanteElet, vista: NomeU, sP: AgoraPart, f: number, e: EstadoElet) {
     const lv = livreDoPasso(), deP = naPartida() && !estado.prologo, dez = (x: number) => num(Math.round(x / 10) * 10, 0), r = num(Math.round(tela.rpm / 50) * 50, 0), falhou = estado.falhaA !== 'nenhuma', b = balanco();
     if (deP) { poe(rTxt, `Motor de partida: <b>${dez(Math.abs(sP.rpmMotor))}</b> · virabrequim: <b>${dez(Math.abs(sP.rpmRotor))}</b> voltas/min (supostos)`); rBarra.style.width = `${((lv ? estado.d.tP / DURA : f) * 100).toFixed(1)}%`; }
@@ -224,7 +224,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   // ---------- Quadro: tudo sai do instante ----------
   let t0 = performance.now(), ultimo = 0, temaAntes = '';
   function quadro(agora: number) {
-    if (!el.isConnected) { est.descartar(); document.documentElement.classList.remove('alt-trava'); return; }
+    if (!el.isConnected) { est.descartar(); document.documentElement.classList.remove('sis-trava'); return; }
     if (!palco.clientWidth || !palco.clientHeight) { requestAnimationFrame(quadro); return; }   // palco ainda sem tamanho: a conta da câmera daria infinito
     const dt = Math.max(0, Math.min((agora - t0) / 1000, 0.25)); t0 = agora; const mudou = est.medir(); disp.reservar(dt, mudou || estado.quente); lerTela(); const w = larg, hh = alt_, lv = livreDoPasso(), tema = document.documentElement.dataset.tema ?? ''; if (tema !== temaAntes) { temaAntes = tema; moto.tema(tema === 'escuro'); }
     ida.avancar(dt); const indo = ida.indo, k = ida.k, pronta = alt.vivas.length > 0 && (!naPartida() || part.pronta || estado.prologo);
@@ -295,8 +295,8 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
   const painelGrafico = (): Painel | undefined => (estado.modo === 'desmontar' ? undefined : livreDoPasso() ? O_QUE_VER.find((x) => x.v === estado.ver)!.painel : origem().de === 'alternador' ? passoA().painel : undefined);
 
   // ---------- Painel: Entender ----------
-  const pEnt = h('div', { class: 'el-modo' }), caps = h('div', { class: 'el-caps', role: 'group', 'aria-label': 'Capítulos' }), bCap = CAPITULOS.map((c) => { const b = botao(c.titulo, () => vp.ir(c.passos[0])); caps.append(b); return b; });
-  const mais = h('details', { class: 'alt-mais' }) as HTMLDetailsElement, maisTxt = h('p'), solto = h('p', { class: 'nota' }, 'Você saiu do roteiro. Para voltar às perguntas, escolha um número.'); mais.append(h('summary', {}, 'Saiba mais'), maisTxt);
+  const pEnt = h('div', { class: 'sis-modo' }), caps = h('div', { class: 'el-caps', role: 'group', 'aria-label': 'Capítulos' }), bCap = CAPITULOS.map((c) => { const b = botao(c.titulo, () => vp.ir(c.passos[0])); caps.append(b); return b; });
+  const mais = h('details', { class: 'sis-mais' }) as HTMLDetailsElement, maisTxt = h('p'), solto = h('p', { class: 'nota' }, 'Você saiu do roteiro. Para voltar às perguntas, escolha um número.'); mais.append(h('summary', {}, 'Saiba mais'), maisTxt);
   /** No primeiro passo, a corrente da bateria chega ao motor de partida pelo cabo; depois a câmera vai até as engrenagens. */
   const comecarCabo = () => { deslizar(); pedirPartida(); mandaP(PASSOS_P[0].de); Object.assign(estado, { prologo: true, viuCabo: true, cabo: 0, relogio: 0, camSolta: false, falhaP: 'nenhuma' }); rotuloSe(); tocarOuNao(true); };
   function irPara(i: number) {
@@ -306,7 +306,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
     mais.open = false; mais.hidden = p.de === 'partida'; selOnde.value = ''; miolo.scrollTop = 0; tocarOuNao(true); arrumar();
   }
   const TODOS = Array.from({ length: 12 }, (_, i) => { const o = origemDoPasso(i); return o.de === 'partida' ? PASSOS_P[o.i] : PASSOS_A[o.i]; });
-  const vp = passeio(TODOS.map((p, i) => ({ titulo: p.pergunta, texto: `<span class="alt-r">${p.opcoes.map((o, j) => `<button type="button" class="alt-opcao" data-r="${j}">${o}</button>`).join('')}</span>`, fazer: () => irPara(i) })), () => porModo('mexer'), { numeros: true, sairRot: 'Sair do passeio' });
+  const vp = passeio(TODOS.map((p, i) => ({ titulo: p.pergunta, texto: `<span class="sis-r">${p.opcoes.map((o, j) => `<button type="button" class="sis-opcao" data-r="${j}">${o}</button>`).join('')}</span>`, fazer: () => irPara(i) })), () => porModo('mexer'), { numeros: true, sairRot: 'Sair do passeio' });
   vp.el.addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('button[data-r]'); if (!b) return; const p = TODOS[estado.passo], ok = Number(b.dataset.r) === p.certa, deA = origem().de === 'alternador';
     b.parentElement!.innerHTML = `<span class="responde"><b style="color:${ok ? 'var(--ok)' : 'var(--erro)'}">${ok ? 'Isso.' : 'Não é bem isso.'}</b> ${p.resposta}</span>`; if (deA && !passoA().painel) mais.open = true; if (!deA && !livreDoPasso() && !estado.prologo) { estado.relogio = 0; mandaP(passoP().de); tocarOuNao(true); }
@@ -328,7 +328,7 @@ export function montarF5Unica(el: HTMLElement, arg = '') {
     bCap.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cap))); [...vp.numeros.children].forEach((b, i) => { (b as HTMLElement).hidden = capituloDe(i) !== cap; }); solto.hidden = estado.guiado || m !== 'entender'; if (m === 'entender' && !estado.guiado) mais.hidden = true;
     aba.textContent = m === 'entender' ? `Passo ${estado.passo + 1} de 12` : m === 'mexer' ? 'Mexer' : 'Desmontar'; rotuloSe(); rotuloPartir(); poeMarcos(); disp.rotulos();
   }
-  const topoEnt = h('div', { class: 'el-topo' }); topoEnt.append(caps, vp.numeros);
+  const topoEnt = h('div', { class: 'sis-topo' }); topoEnt.append(caps, vp.numeros);
 
   // ---------- Montagem da página ----------
   const { perguntas, sobre, cotas, refs, liga: ligacoes } = apoioUnico(), numeros = h('details', { class: 'fatos' }) as HTMLDetailsElement; numeros.append(h('summary', {}, 'Os números de agora'), leit);
