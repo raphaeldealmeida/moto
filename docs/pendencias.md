@@ -81,6 +81,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
 | P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
 | P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | feito (25/12/2026): molde em `lab/src/ui/sistema/`, usado pela elétrica e pelo freio traseiro; guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova: ela é a `#F5-FREIOT`; a antiga saiu e está no git (`7f24ded`) |
+| P63 | Migrar as outras páginas de Peças para o molde, uma por vez (P63.1 a P63.8); a antiga fica em `<rota>/legada` | página | em andamento (26/12/2026) |
 
 ---
 
@@ -648,3 +649,10 @@ Pedido do dono (25/12/2026): `#F5-ELET` é o padrão das outras páginas de Peç
 **Fazer:** as etapas 1 a 6, em ordem, com um commit em cada: rede de segurança, mudar de lugar o que já é separado, extrair a página-base, exemplo mínimo e teste, guia, piloto em `#F5-FREIOT/nova`.
 **Pronto:** os critérios do plano, com laudo em `docs/lotes/conferencia-p62.md`. A troca da página do freio traseiro espera a escolha do dono.
 **Não fazer:** refazer as outras páginas; mudar textos, contas ou peças; pôr no molde o que só um sistema usa.
+
+## P63: o resto das páginas de Peças no molde
+
+Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem perguntar; a nova vira a principal e a antiga fica em `<rota>/legada`. **Comando:** "faça a P63.4" (um módulo).
+**Ler:** `docs/lotes/p63-migracao-pecas.md` (plano, tabela de rotas e o que cabe a quem constrói e a quem julga); a regra, as perguntas e o gabarito em `docs/margens.md`.
+**Pronto (em cada módulo):** os cinco critérios da regra, com laudo em `docs/lotes/conferencia-p63.<n>.md`.
+**Não fazer:** mudar peças, GLB, contas ou fatos; mexer nos arquivos das páginas antigas; dois módulos ao mesmo tempo.
