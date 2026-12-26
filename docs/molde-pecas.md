@@ -1,0 +1,62 @@
+# Molde das páginas de Peças
+
+Uma página de sistema (freio, suspensão, injeção…) tem só o conteúdo dela. A disposição, os três modos, a câmera, os nomes, a linha do tempo, o painel, a tela cheia e o
+celular são do molde, em `lab/src/ui/sistema/`. Padrão escolhido pelo dono: `#F5-ELET`. Exemplos de uso: `lab/src/ui/exemplo/` (o mínimo, sem rota, para copiar),
+`f5freiot-nova.ts` com `freiot/` (movida por um controle, o pedal) e `f5unica.ts` com `eletrica/` (movida por dois relógios).
+
+## Criar uma página, passo a passo
+
+1. **Copie** `lab/src/ui/exemplo/` para `lab/src/ui/<sistema>/`.
+2. **`definicao.ts`** (sem tela): perguntas, vistas, "o que ver", "de onde olhar", separar, cortes, nomes, peças, procedimento e o que fica sob a carenagem. O tipo `Definicao`, em
+   `sistema/definicao.ts`, explica cada campo, e o que faltar não compila.
+3. **Conta** em `lab/src/pecas/` ou `<sistema>/conta.ts`, sem tela: os números da tela saem da mesma conta que move as peças.
+4. **`cena.ts`**: peças, movimento, cortes, `acerta` (em que peça se clicou) e os nomes de perto.
+5. **Página** (`lab/src/ui/f5<sistema>.ts`): chame `pagina(el, DEFINICAO, opc)`, crie os controles do modo Mexer em `pg.pMexer` e termine com `pg.comecar(ganchos, embaixo)`.
+6. **Rota**: `lab/src/main.ts`; `comum/assuntos.js` com `lab/test/assuntos.test.ts`, se for ligada às aulas; e a lista de telas em `tests/navegacao.mjs`.
+7. **Teste**: `lab/test/sistema.test.ts` acha a pasta sozinho e confere perguntas, vistas, peças e carenagem. O que é só do sistema (colisão, conta) vai em teste próprio.
+8. **Fotografe** todos os estados: acrescente a rota em `ROTEIROS`, em `ref/navegador/igual.mjs`, e rode
+   `GPU=1 node ref/navegador/igual.mjs capturar <pasta> --url http://localhost:5173 --rota <rota> --tam 390x844 --tema escuro`. Leva uns 20 s.
+
+**O tempo é da página.** O molde só pede, a cada quadro, `andar({ dt, indo, k })`, e recebe de onde olhar. Relógio, ciclo ou pedal, tanto faz. `indo` diz que a câmera está
+trocando de passo: espere a chegada para começar a história, ou deslize com `k` (0 a 1). Quem usa `ida.pose` precisa declarar as peças em `pecas()`; se a pose já sai de uma
+conta contínua, como no freio, devolva uma lista vazia.
+
+**Referencial.** A cena é em metros e a definição em milímetros. `moto: { origem, giro }` põe a moto translúcida: com o `v3` de `tres.ts`, `[0, 0, 0]` e `Math.PI / 2`;
+no referencial da elétrica, `MOTO` e `Math.PI`.
+
+## Onde mudar cada coisa
+
+| Para mudar | Arquivo |
+|---|---|
+| Modos, barra da cena, linha do tempo, marcos, ficha por clique, câmera, laço de quadro | `ui/sistema/pagina.ts` |
+| Lugar das partes, tela cheia, recolher o painel, celular | `ui/sistema/disposicao.ts` |
+| Botão, controle deslizante, caixa de marcar | `ui/sistema/controles.ts` |
+| Nomes nas margens e os traços deles | `ui/sistema/nomes.ts`; em tela estreita, `chamadas` em `ui/mecanismo.ts` |
+| Cores, tamanhos e larguras de corte da disposição | classes `sis-` em `lab/src/estilo.css` |
+| Luz, sombra, materiais | `ui/estudio.ts` |
+| Duração e forma da troca de passo | `ui/deslize.ts` |
+| Moto translúcida; fio ou mangueira que acende | `ui/moto-fantasma.ts`; `ui/fio-aceso.ts` |
+| Texto, pergunta, vista ou nome de um sistema | a pasta do sistema |
+
+**Regra do molde:** só entra nele o que duas páginas usam, e ele não cita sistema nenhum (o teste confere). O que serve a uma só fica na pasta dela.
+**Mexeu no molde?** Compare as páginas que o usam antes e depois: `igual.mjs capturar` nas duas versões e `igual.mjs comparar <antes> <depois>`. Sem mudança, a diferença é 0;
+só o contorno de dois números do gráfico do passo 11 da elétrica oscila (0,017 %).
+
+## O que cada sistema já tem (25/12/2026) e o que falta para migrar
+
+Todas as nove páginas abaixo têm passeio de 6 passos e nenhuma tem os três modos nem a moto em volta.
+
+| Página | Passeio | Procedimentos do manual | Sub-rotas | Moto em volta | Falta para migrar |
+|---|---|---|---|---|---|
+| Elétrica (`F5-ELET`) | 12 perguntas | bateria, magneto | `partida`, `dentro`, `mexer`, `desmontar` | sim | nada: é o padrão |
+| Freio traseiro (`F5-FREIOT`) | 6 passos | pastilhas | `pinca` | só na nova | a escolha do dono entre a atual e `F5-FREIOT/nova` |
+| Freio dianteiro (`F5`) | 6 passos | pastilhas, pinça | `pinca` | não | perguntas, vistas e cena; é o mais parecido com o piloto, movido pela manete |
+| Suspensão traseira (`F5-SUSPT`) | 6 passos | nenhum | `passeio` | não | perguntas, vistas e cena; o controle é o curso. Sem procedimento, o modo Desmontar fica com separar e cortar |
+| Transmissão (`F5-TREM`) | 6 passos (embreagem) | corrente, embreagem | `embreagem`, `cambio`, `valvulas` | não | decidir se vira uma página só, como a elétrica, ou quatro |
+| Câmbio (`F5-TREM/cambio`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena |
+| Válvulas (`F5-TREM/valvulas`) | 6 passos | nenhum | é sub-rota | não | perguntas, vistas e cena; o tempo é o ciclo do motor |
+| Arrefecimento (`F5-ARREF`) | 6 passos | radiador, termostato | `dentro` | não | juntar a página geral e a `dentro`; mangueiras com `fio-aceso.ts` |
+| Lubrificação (`F5-OLEO`) | 6 passos | filtro, tela, bomba | `dentro` | não | idem |
+| Injeção (`F5-INJ`) | 6 passos | corpo de borboleta, injetor, tanque e bomba | `dentro` | não | idem; o tempo é o ciclo do motor |
+
+Em todas, o texto longo dos passos vai para `mais` ("Saiba mais"), e as contas e os GLB não mudam. Migre uma por vez, em rota `/nova`, como manda "Refazer um mecanismo" na skill.

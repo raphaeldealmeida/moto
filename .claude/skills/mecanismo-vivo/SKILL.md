@@ -24,14 +24,15 @@ Muda a apresentação; **a forma das peças, os GLB e as contas do movimento fic
 2. **Perguntas e gabarito antes de mudar**, em `docs/margens.md` (commit próprio): cinco perguntas sobre o funcionamento, tiradas da
    conta e das fontes, e a regra de "Julgar uma reforma" (`juiz.md`). Filme a versão atual e meça a linha de base antes de mexer.
 3. **Não toque na atual.** A nova vai em arquivo próprio, na rota `<rota>-nova`, com link entre as duas, até o dono escolher.
-4. **Monte a nova** com as cinco peças do padrão:
+4. **Monte a nova no molde** (`docs/molde-pecas.md`): copie `lab/src/ui/exemplo/` e escreva só o conteúdo. Modos, câmera, nomes, linha do tempo, painel, tela cheia e celular já
+   vêm prontos de `lab/src/ui/sistema/`; não os copie. O conteúdo segue as cinco peças do padrão:
    - **Palco de estúdio:** `lab/src/ui/estudio.ts` (`estudio`, `material`, `comCorte`, `clarao`): use, não copie.
    - **Linha do tempo:** tudo é função de um tempo `t` (pose, força, eventos), num módulo sem tela e com teste (`lab/src/pecas/<x>-viva2.ts`;
      exemplo `partida-viva2.ts`). Barra arrastável, pausa e marcos.
    - **Passeio em perguntas:** 6 passos; cada um com pergunta, 3 opções, resposta de até 2 linhas, trecho da linha do tempo, caminho da
      câmera e, onde fizer sentido, "e se falhar?" rotulado como ilustração. Exemplo: `PASSOS` em `lab/src/ui/eletrica/part-passos.ts`.
    - **Força visível** ("Animação da força") e **troca de passo contínua** ("Transição entre passos"), abaixo.
-     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Página de ciclo com gráficos: `lab/src/ui/f5unica.ts` (com `ui/eletrica/`) e `elet-viva2.ts`.
+     A troca contínua é comum: `lab/src/ui/deslize.ts` (use, não copie). Exemplos no molde: movida por um controle, `lab/src/ui/f5freiot-nova.ts` (com `ui/freiot/`); ciclo com gráficos, `f5unica.ts` (com `ui/eletrica/`) e `elet-viva2.ts`.
    **Quando a página não é uma história como a da partida** (ciclo que se repete, corrente elétrica, fluido):
    - `t` é a fase do ciclo, em volta; os marcos são instantes dele. Controles físicos (rotação, chave, carga) continuam valendo.
    - O que a página já usa para mostrar fluxo e sentido (setas de corrente, cores, diodos acendendo) **fica**, com as mesmas cores; aplique
@@ -77,7 +78,7 @@ vista explodida reversível, setas, nomes nas peças e passeio de 6 passos, em t
 4. **Modelar** por script (`ref/blender/<sistema>_ug2.py` sobre `solidos.py`; sólidos fechados, ou o corte sai furado). Proibido extrudar contorno de foto.
 5. **Mover e montar a página.** Um só controle move tudo, e os números da tela saem da mesma conta que posiciona as peças.
    Cotas em uma tabela com "manual", "pela foto" ou "suposto". O passeio abre sozinho (fim de `f5inj.ts` e `f5cambio.ts`).
-   O contêiner dos nomes leva as classes `rotulos3d guia`.
+   Página nova nasce no molde (`docs/molde-pecas.md`), que já cuida dos nomes e da disposição. Fora dele, o contêiner dos nomes leva as classes `rotulos3d guia`.
    **Ligar a rota:** desvie o `arg` em `lab/src/main.ts` (veja `F5-TREM`; sem isso abre a página geral); ponha um link na página do sistema;
    registre em `comum/assuntos.js` (`TITULOS`, `ASSUNTOS`, `PONTOS`) **e** acrescente o `else if` da rota em `lab/test/assuntos.test.ts`.
    `modulos.ts` não muda para sub-rota. Rode também `tests/navegacao.mjs` e `tests/assuntos.mjs` (comandos no `AGENTS.md`).
