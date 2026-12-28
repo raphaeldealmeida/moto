@@ -253,6 +253,24 @@ Fixadas na F0, em 19/12/2026, **antes de qualquer resultado**. Os números ficam
     - **P63.7 Lubrificação.** Q1 quem gira a bomba de óleo? (o motor, por engrenagens) Q2 como os rotores movem o óleo? (o vão entre eles cresce de um lado e puxa, encolhe do outro e empurra) Q3 em que ordem o óleo passa pela tela, pela bomba e pelo filtro de papel? (tela, bomba, filtro) Q4 por onde ele atravessa o filtro? (de fora para dentro, sai limpo pelo meio) Q5 o que a válvula de alívio faz quando a pressão sobe demais? (o pistão recua contra a mola, abre o furo e parte do óleo volta à entrada da bomba)
     - **P63.8 Injeção.** Q1 onde o ar e a gasolina se encontram? (no tubo, depois da borboleta, no jato do injetor) Q2 o que acontece com a gasolina que a bomba manda a mais? (passa pelo regulador e volta ao tanque) Q3 o que abre e o que fecha o injetor? (a bobina ligada puxa a agulha; a mola fecha) Q4 o que o acelerador move diretamente? (o cabo gira a polia e a borboleta, que regula o ar; não a gasolina) Q5 quantos jatos há por ciclo de quatro tempos, e a válvula de admissão está aberta ou fechada quando o jato sai? (um a cada duas voltas; fechada)
 
+## P68: a casca como a UG2 (regra escrita antes de medir, 27/12/2026)
+
+Só verificação: a casca é nível A (forma aproximada), sem cota medida, e nada aqui valida modelo físico.
+
+**Fotos.** Das 14 do giro da Bajaj, a 3, a 7, a 10 e a 13 ficam fora da modelagem (`dados/fotos-ug2.json`, uso "conferencia"). São da mesma sessão de fotos das outras dez: conferem ângulos novos, não são uma fonte independente. As duas fotos do dono são de outra câmera.
+
+**Câmera.** Cada foto ganha uma câmera de perspectiva própria, ajustada pela silhueta. A mesma rotina, com os mesmos graus de liberdade, ajusta a casca antiga e a nova: o ajuste favorece as duas igualmente.
+
+**Passa se:**
+1. Silhueta: nas quatro fotos separadas, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a nova melhor que a antiga nas quatro.
+2. Juízes: três, sem contexto, veem a casca nova e a antiga sem saber qual é qual, em ordem trocada, junto da foto. Os três escolhem a nova como a mais parecida, e a nota de forma da nova tem média ≥ 3,5 de 5.
+3. Versão: nenhum juiz aponta na nova o farol de lente única, o garfo convencional, o disco ondulado ou o painel de ponteiro; o protetor de motor está lá.
+4. Cores: cada juiz liga as quatro cores do modelo às quatro fotos, sem erro.
+5. Tela: `#MOTO` abre em 390 px e no computador, nos dois temas, sem erro de console; "só a moto" mostra a casca sólida; a comparação põe o modelo no ângulo da foto.
+
+Reprovou: corrige-se o apontado e julga-se com três juízes novos. Vale a média da rodada, sem arredondar.
+**Expectativa:** a frente passa com folga; o risco está na silhueta do 3/4 de trás e na nota de forma do farol.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

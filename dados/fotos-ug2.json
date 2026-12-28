@@ -1,0 +1,191 @@
+{
+ "descricao": "Fotos da Dominar NS200 (UG2, BR) usadas para adaptar a casca 3D (P68). As de uso \"conferencia\" não entram na modelagem.",
+ "loja": "Bajaj do Brasil (site oficial)",
+ "pagina": "https://bajaj.com.br/dominar-ns-200/",
+ "data": "2026-12-27",
+ "variante": "Dominar NS200 BR (UG2)",
+ "fotos": [
+  {
+   "arquivo": "pecas/ug2/cor-branca.png",
+   "vista": "lado direito, Pearl Metallic White",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/moto/branca.png",
+   "sha256": "c00324c0640449cbb980c08058c927f3d643a44674e8bd25b47b49d2ef059728"
+  },
+  {
+   "arquivo": "pecas/ug2/cor-cinza.png",
+   "vista": "lado direito, Pewter Grey",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/moto/cinza.png",
+   "sha256": "7b0a3631854d558c344770c42a1af95045d75dfc2354ff3f724dd2b68fa5a449"
+  },
+  {
+   "arquivo": "pecas/ug2/cor-preto.png",
+   "vista": "lado direito, Ebony Black",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/moto/preto.png",
+   "sha256": "7f1586cb4c3ed8c49ae0392157ca3f2e8d6ab37e3bd8dcf63ef61cb8450d2d6b"
+  },
+  {
+   "arquivo": "pecas/ug2/cor-vermelha.png",
+   "vista": "lado direito, Cocktail Wine Red",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/moto/vermelha.png",
+   "sha256": "ef250157413a27110f3da99609e0b875c84cebc068d535f96ebcbf4c15017133"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-1.webp",
+   "vista": "motor e protetor inferior",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/1.webp",
+   "sha256": "a8e9f0aa4690938c9599e8a6331d7f3acae47d5c5efff3a071e551fa1fd34165"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-2.webp",
+   "vista": "painel e tanque",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/2.webp",
+   "sha256": "03725b222b7e024aa92b68fd517b3b0cc4c1334ec8067e5858940e68d2d1f161"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-3.webp",
+   "vista": "farol e máscara",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/3.webp",
+   "sha256": "235681a38827fa5ab6b7a15a44e24fff98429714f790f5ab7a1db33ff5b7d7a1"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-4.webp",
+   "vista": "3/4 de frente",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/4.webp",
+   "sha256": "8bb49bca805af42a032880dcb7b0f3975c30184c592d1dd7f79aaf5eb7986ecf"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-5.webp",
+   "vista": "tanque e máscara",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/5.webp",
+   "sha256": "1cce8fa2f547117191ba7cdd22cef7862c06f81a879148e995d3f2ed16744df0"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-6.webp",
+   "vista": "3/4 de trás",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/6.webp",
+   "sha256": "6b1fdb785bbe8a1645b5e40b76f82420d056ef9a3bb06560a6ee3ee5a8546d08"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-7.webp",
+   "vista": "roda dianteira e garfo",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/7.webp",
+   "sha256": "4430376caacbbfa7f2de6ec2f67f0f74a8005eb85810e792a17a5935e34a2d9c"
+  },
+  {
+   "arquivo": "pecas/ug2/galeria-8.webp",
+   "vista": "farol, painel e guidão",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns-200/galeria/8.webp",
+   "sha256": "2334dcd9dce9835cb5d2a122657454299f4e00707b8d5238bd4c60d845431a64"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-01.png",
+   "vista": "frente",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/1.png",
+   "sha256": "adcbe36d27ed6b99af61ef54997590825d5a6a38908e7b060f0a8915ec46f652"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-02.png",
+   "vista": "3/4 de frente, lado direito",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/2.png",
+   "sha256": "4e95db846f52fc1b242397cb663e5c49da3f4bbddd7a88cc9b2915b3e758cadb"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-03.png",
+   "vista": "3/4 de frente, lado direito",
+   "uso": "conferencia",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/3.png",
+   "sha256": "f81227bbedf901c48efe666fa59d12a80499bd53d07396c32df70284ba0c926a"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-04.png",
+   "vista": "lado direito, um pouco de frente",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/4.png",
+   "sha256": "150d1bb3dfdd5b7d4d4badd7c8b74fd516dc01f5692624469234fffbec671a30"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-05.png",
+   "vista": "lado direito",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/5.png",
+   "sha256": "676d7f5e24bbc33b6f53f7e9fe5a22962b0088e7704d160e379fb61a7787a7c6"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-06.png",
+   "vista": "lado direito, um pouco de trás",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/6.png",
+   "sha256": "86b6800b90bb95a781c166ca759bff0065cec8092c994aef6e6cd1a4c43d595d"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-07.png",
+   "vista": "3/4 de trás, lado direito",
+   "uso": "conferencia",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/7.png",
+   "sha256": "0a9a58ecc9c0341bdbb2c8467c0df5cc741f2548d5ffa7f85c814f42543090bb"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-08.png",
+   "vista": "traseira",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/8.png",
+   "sha256": "77733a20537236c68c906524775b1a7547eb5c96491b6da3597a244741e28f82"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-09.png",
+   "vista": "3/4 de trás, lado esquerdo",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/9.png",
+   "sha256": "bcc3d54dbc4f3ac546d5e2926396c3d16c02401b2a38a31ed0ec429c15548bdc"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-10.png",
+   "vista": "lado esquerdo, um pouco de trás",
+   "uso": "conferencia",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/10.png",
+   "sha256": "1339863e5f5528179ee4701055ca713c14497909b8de8c106c3e2b7f38399ce8"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-11.png",
+   "vista": "lado esquerdo",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/11.png",
+   "sha256": "8bf762ec5b39f1e55683fe280e3d77aa78620889f1bfe0462f68bcddf3be8df8"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-12.png",
+   "vista": "lado esquerdo, um pouco de frente",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/12.png",
+   "sha256": "e1987dac7ef25cee3ca80c733624aa0be26b2724c26e055c0975d09514b5d2c3"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-13.png",
+   "vista": "3/4 de frente, lado esquerdo",
+   "uso": "conferencia",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/13.png",
+   "sha256": "32221612aea69b6a9791b3931361a7c2e7c03ff9ecb9d2d4770930721366c52e"
+  },
+  {
+   "arquivo": "pecas/ug2/giro-14.png",
+   "vista": "3/4 de frente, lado esquerdo",
+   "uso": "modelagem",
+   "url": "https://bajaj.com.br/wp-content/themes/twentytwentyone/img/moto/dominar-ns200/360/14.png",
+   "sha256": "4a8ea2e5a190e25517e4d0d3a92cb522c99a716cfeda146a78f0ecdb31988c7b"
+  }
+ ]
+}

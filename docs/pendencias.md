@@ -686,3 +686,11 @@ Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem per
 **Fazer:** no passo da ventoinha de `#F5-ARREF`, tornar "moto parada" visível no desenho, sem texto que responda; julgar de novo com três juízes sem contexto.
 **Pronto:** três de três respondem que ela liga com o líquido quente e a moto parada ou lenta.
 **Não fazer:** mexer nas outras perguntas.
+
+## P68: a casca da moto como a UG2 do dono
+
+Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Pulsar NS200 antiga: farol e máscara, garfo convencional, discos ondulados, painel de ponteiro, para-lamas, escape, lanterna e largura do guidão diferem da UG2.
+**Ler:** a regra em `docs/margens.md` ("P68") e `CREDITOS.md`.
+**Fazer:** (1) baixar as fotos do site da Bajaj (giro de 14, quatro cores, galeria) com origem; (2) achar a câmera de cada foto, separar as malhas e corrigir entre-eixos, pneus e guidão; (3) encaixar discos, pinças, amortecedor e balança já modelados; (4) refazer garfo invertido, para-lama, farol e máscara, painel e guidão; (5) refazer escape, tampas do radiador, protetor inferior, lanterna, suporte de placa e para-lama traseiro; (6) em `#MOTO`: "só a moto" com casca sólida, quatro cores (Cocktail Wine Red como padrão), botões de vista e comparação com a foto no mesmo ângulo; (7) conferir, julgar e publicar, também a versão translúcida.
+**Pronto:** os critérios da regra, com laudo em `docs/lotes/conferencia-p68.md`.
+**Não fazer:** tirar o protetor de motor (a moto do dono tem, e a foto de frente da Bajaj mostra); copiar o suporte de baú e a extensão do para-lama do dono; pôr logos, nomes ou o "200"; apagar a casca antiga (três fatos do monoshock vêm dela); chamar a forma de medida.
