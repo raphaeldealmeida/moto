@@ -27,6 +27,7 @@ import { h, num } from './comum';
 import { CORES, materialDe, pintar, type Cor } from './moto-cores';
 import { raioX, vestirRaioX } from './moto-fantasma';
 import { cameraDaFoto, FOTOS } from './moto-foto';
+import { estudioDeFoto } from './moto-luz';
 import { malha, v3 } from './tres';
 
 /** Vistas prontas: de onde se olha (graus: 0 = frente, 90 = lado esquerdo) e a altura. */
@@ -66,7 +67,8 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
   const orbita = new OrbitControls(camera, renderer.domElement);
   orbita.enableDamping = true;
-  const pmrem = new THREE.PMREMGenerator(renderer); cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+  const pmrem = new THREE.PMREMGenerator(renderer); const salas: Partial<Record<'moto' | 'pecas', THREE.Texture>> = {};
+  const sala = (m: 'moto' | 'pecas') => salas[m] ??= m === 'moto' ? pmrem.fromScene(estudioDeFoto(), 0.03).texture : pmrem.fromScene(new RoomEnvironment(), 0.04).texture;   // cada ambiente só é preparado quando o modo dele abre
   const ceu = new THREE.HemisphereLight(0xffffff, 0x5a6478, 1); cena.add(ceu);
   const sol = new THREE.DirectionalLight(0xffffff, 2.4); sol.position.copy(v3([1.6, -1.6, 3.4])); sol.target.position.copy(v3([L / 2, 0, 0])); cena.add(sol, sol.target);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
@@ -117,7 +119,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     for (const [m, s] of solidos) { m.material = so ? s : raio.fundo; m.renderOrder = so ? 0 : 8; m.castShadow = so; m.receiveShadow = so; m.visible = so || +k('op').value > 0; }
     for (const f of fundo) f.visible = !so;
     raio.op.value = +k('op').value * 1.6; raio.cor.value.set(escuro ? 0x93a6bb : 0x5b6675);
-    ceu.intensity = so ? 0.15 : 2.2; baixo.intensity = so ? 1.1 : 0; atras.intensity = so ? 0.9 : 0; sol.intensity = so ? 1.3 : 2.4; cena.environmentIntensity = so ? 0.9 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
+    cena.environment = sala(modo); ceu.intensity = so ? 0 : 2.2; baixo.intensity = so ? 0.35 : 0; atras.intensity = so ? 0.35 : 0; sol.intensity = so ? 0.9 : 2.4; cena.environmentIntensity = so ? 1 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
     ctl.hidden = so; palco.classList.toggle('so-moto', so); explodir();
     const marca = (raiz: HTMLElement, attr: string, v: string) => raiz.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === v)));
     marca(modos, 'modo', modo); marca(cores, 'cor', so ? (comparando >= 0 ? 'branca' : cor) : '');

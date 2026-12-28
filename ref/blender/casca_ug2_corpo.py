@@ -9,7 +9,7 @@ import math
 import numpy as np
 from mathutils import Vector
 
-from casca_ug2_pecas import R, bvh, catmull, dentro_de, dobra, espelha_linha, grade, loft, tubo
+from casca_ug2_pecas import R, bvh, decalque, dentro_de, dobra, espelha_linha, grade, loft, tubo
 from casca_ug2_detalhe import arredonda, face_rabeta, inflar, painel
 from casca_ug2_mecanica import lado
 
@@ -132,17 +132,19 @@ GARUPA = [   # vista de cima, alarga até um terço da frente e afina no nariz (
     [(.197, 0, .8945), (.203, .040, .899), (.193, .066, .888), (.188, .086, .866), (.190, .090, .849)],
     [(.2165, 0, .8615), (.220, .036, .862), (.208, .058, .860), (.202, .072, .858), (.202, .074, .856)],
 ]
-TIRA = [(-.034, .066), (.050, .086), (.112, .088), (.146, .072), (.158, .046), (.150, .038), (.130, .042), (.112, .062), (.092, .070), (.040, .070), (-.030, .052)]          # tira lisa de cada lado, com gancho na frente
+TIRA = [(-.046, .052), (-.041, .063), (.060, .0935), (.112, .1030), (.133, .0990), (.139, .062), (.127, .066), (.119, .082), (.098, .0875), (.060, .0790)]          # tira lisa de cada lado, com o pé virado para dentro na frente
+TIRA_PILOTO = [(.268, .082), (.262, .098), (.300, .112), (.345, .108), (.390, .092), (.420, .070), (.408, .068), (.372, .083), (.330, .092), (.300, .092)]
 
 
 def bancos(P):
     for G in (PILOTO, GARUPA):
         L = [list(l) + [tuple(R(*l[-1]) + R(0, -.006, -.004)), tuple(R(*l[-1]) + R(0, -.018, -.003))] for l in G]          # a borda de baixo enrola para dentro
         P("banco", dobra([espelha_linha(l) for l in L], 65, 73, qv=(2, 4, 8, 10) if G is PILOTO else (2, 10)))
-    # contorno das duas tiras lisas do assento do garupa, assentado na espuma
-    arv = bvh([dobra([espelha_linha(l) for l in GARUPA], 65, 73)]); q = catmull(TIRA, 70, True)
-    for s in (1, -1):
-        P("sulco", tubo([np.array(arv.ray_cast(Vector((a, s * b, 1.1)), Vector((0, 0, -1)))[0]) + R(0, 0, .0004) for a, b in list(q) + list(q[:2])], .0007, 6))
+    # o tecido imita uma trama, posta no material do site (moto-cores.ts); nas tiras ele é liso, no mesmo nível da espuma: não há relevo nem risco
+    for G, tiras in ((GARUPA, TIRA), (PILOTO, TIRA_PILOTO)):
+        arv = bvh([dobra([espelha_linha(l) for l in G], 65, 73)]); k = arredonda(tiras, .004)
+        for s in (1, -1):
+            P("banco_liso", decalque([(a, s * b) for a, b in k][::s], arv, lambda a, b: ((a, b, 1.1), (0, 0, -1)), .0004, .010))
 
 
 # ---------- rabeta: borda de cima, lombo, crista, barriga e borda interna (lanterna e suporte da placa) ----------
