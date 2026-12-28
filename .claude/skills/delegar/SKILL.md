@@ -152,7 +152,7 @@ Laudo difícil (`laudo-dificil.txt`): 8 frases, erradas 2, 4, 5 e 7. A que separ
 | **OpenCode**, sem conta | 7 dos 12 modelos da lista respondiam | Laudo inteiro certo: `deepseek-v4.1-flash-free`, `hy4-flash-free`, `mimo-v2.6-flash-free`. Os outros quatro deixaram passar a margem |
 | **OpenRouter**, 50 pedidos por dia | GLM 5.3, Intellect-4 e Gemma 4 sempre congestionados (429); Particle-1 respondeu 1 de 5 | `openrouter/free` e Nemotron Super VL: 3 dos 4 erros. Não dá para contar com ele |
 | **Groq**, 100 pedidos por dia | rápido (1 a 2 s) | `gpt-oss-120b` e `qwen3.8-27b`: 3 dos 4; `gpt-oss-20b`: 2 dos 4 |
-| **Mistral** | recusa com 402, pede assinatura | não testado |
+| **Mistral** | o modo gratuito **não inclui a API** (402, código 2314, documentado): só plano pago ou crédito pré-pago. Inclui uma cota mensal do Vibe, o agente deles, sem teste aqui | não testado |
 
 - **Peça, nenhum serve:** HY4, 3 de 8; MiMo, 0 de 8. DeepSeek deu 5 de 8 numa rodada só: a repetição (2 certos em 5 respostas) foi cortada pelo limite do OpenCode, então **falta repetir**.
 - Uso do OpenCode, numa pasta vazia com um `opencode.json` que negue `bash`, `edit`, `webfetch` e `external_directory`:
