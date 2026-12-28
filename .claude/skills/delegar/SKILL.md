@@ -19,8 +19,8 @@ As regras do `AGENTS.md` valem acima deste texto. O que vai na tarefa sai da má
 
 ## Como
 
-1. `python3 .claude/skills/delegar/agy.py cota`. A cota é **semanal** e é a mesma que o dono usa no Antigravity. Quatro tarefas (142 mil tokens) gastaram 22 pontos: conte **5 a 6 pontos por tarefa**.
-   Quatro peças nas duas ordens comem perto de metade da semana, então escolha a peça em dúvida. Abaixo de 25 %, não delegue sem ele pedir.
+1. `python3 .claude/skills/delegar/agy.py cota`. A cota é **semanal** e é a mesma que o dono usa no Antigravity. No esforço médio, o padrão do script, conte **2 pontos por tarefa**
+   (uma peça nas duas ordens: 4). No alto (`"modelo": "gemini-helium-high"`), 5 a 6 por tarefa. Abaixo de 25 %, não delegue sem ele pedir.
 2. Escreva a lista de tarefas em `~/tmp/pedido-agy.json`:
 
    ```json
@@ -60,3 +60,16 @@ As regras do `AGENTS.md` valem acima deste texto. O que vai na tarefa sai da má
 | Contexto do juiz numa pasta vazia | relatou só o nome do usuário no caminho, a data e nomes de skills; nada de commits, notas ou instruções |
 
 Amostra pequena: uma rodada só. Diz que ele serve de voto a mais, não que substitui os três juízes.
+
+### Esforço médio contra alto, nas mesmas pranchas (28/12/2026)
+
+| | Médio | Alto |
+|---|---|---|
+| Para-lama, duas ordens | escolheu a nova nas duas | igual |
+| Banco, duas ordens | mudou com a ordem (A nas duas): empate | mudou com a ordem (B nas duas): empate |
+| Tokens nas quatro tarefas | 79 mil | 138 mil |
+| Tempo por tarefa, média | 24 s | 73 s |
+| Cota por tarefa | 2 pontos (14 % para 6 %, quatro tarefas) | 5,5 pontos (36 % para 14 %, quatro tarefas, uma delas busca) |
+
+A cota só aparece em pontos inteiros, e os lotes do médio e do alto não eram iguais: a razão de 2 a 3 vezes é aproximada.
+**Falta no médio:** máscara, aba, o achatamento de 10 % e a busca. A cota acabou antes.

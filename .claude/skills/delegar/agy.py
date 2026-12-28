@@ -19,7 +19,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[3]
 BASE = Path.home() / "tmp/agy"
-MODELO = "gemini-helium-high"
+MODELO = "gemini-helium-medium"
 BUSCA = {
     "type": "object",
     "properties": {
