@@ -30,7 +30,7 @@ import { cameraDaFoto, FOTOS } from './moto-foto';
 import { malha, v3 } from './tres';
 
 /** Vistas prontas: de onde se olha (graus: 0 = frente, 90 = lado esquerdo) e a altura. */
-const VISTAS: [string, string, number, number][] = [['34f', '3/4 de frente', -40, 10], ['frente', 'Frente', 0, 4], ['tras', 'Traseira', 180, 4], ['dir', 'Lado direito', -90, 3], ['esq', 'Lado esquerdo', 90, 3], ['34t', '3/4 de trás', -140, 12], ['cima', 'De cima', -90, 82]];
+const VISTAS: [string, string, number, number][] = [['34f', '3/4 de frente', -40, 10], ['frente', 'Frente', 0, 4], ['tras', 'Traseira', 180, 4], ['dir', 'Lado direito', -90, 3], ['esq', 'Lado esquerdo', 90, 3], ['34t', '3/4 de trás', -140, 12], ['cima', 'De cima', -90, 82], ['baixo', 'Por baixo', -60, -38]];
 const IOU_ANTIGA: Record<string, number> = cameras.iouAntigaNaConferencia;
 const media = (l: number[]) => l.reduce((s, x) => s + x, 0) / l.length;
 
@@ -39,22 +39,24 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   alvo.append(h('p', { class: 'peq' }, 'A Dominar NS200 UG2, para girar. Em <strong>Peças por dentro</strong>, a moto fica transparente e cada peça aparece no lugar dela; clique numa para abrir a ficha.'));
   const modos = h('div', { class: 'moto-barra moto-modos' }, '<button type="button" data-modo="moto">Só a moto</button><button type="button" data-modo="pecas">Peças por dentro</button>');
   const cores = h('div', { class: 'moto-barra', role: 'group', 'aria-label': 'Cor da moto' }, (Object.keys(CORES) as Cor[]).map((c) => `<button type="button" data-cor="${c}" title="${CORES[c].bajaj}"><i style="background:${CORES[c].amostra}"></i>${CORES[c].nome}</button>`).join(''));
-  const topo = h('div', { class: 'moto-topo' }); topo.append(modos, cores); alvo.append(topo);
+  const topo = h('div', { class: 'moto-topo' }); topo.append(modos, cores);
+  const tela = h('div', { class: 'moto-tela' }); alvo.append(tela); tela.append(topo);
   const palco = h('div', { class: 'palco3d palco-moto' });
   const foto = h('figure', { class: 'moto-foto' }, '<img alt=""><figcaption></figcaption>'); foto.hidden = true;
-  const par = h('div', { class: 'moto-par' }); par.append(foto, palco); alvo.append(par);
+  const par = h('div', { class: 'moto-par' }); par.append(foto, palco); tela.append(par);
+  const cheiaB = h('button', { type: 'button', class: 'moto-cheia-b' }); palco.append(cheiaB);
   const vistas = h('div', { class: 'moto-barra', role: 'group', 'aria-label': 'Vistas' }, VISTAS.map(([id, nome]) => `<button type="button" data-vista="${id}">${nome}</button>`).join('') + '<button type="button" class="moto-compara" data-compara>Comparar com a foto</button>');
   const passa = h('div', { class: 'moto-barra moto-passa' }, '<button type="button" data-passo="-1" aria-label="Foto anterior">‹</button><span></span><button type="button" data-passo="1" aria-label="Próxima foto">›</button><button type="button" data-compara>Fechar a comparação</button>'); passa.hidden = true;
-  alvo.append(vistas, passa);
+  tela.append(vistas, passa);
   const ctl = h('div', { class: 'controles-foto' });
   ctl.innerHTML = '<label>Moto transparente <input type="range" min="0" max="1" step="0.05" value="0.6" data-k="op"></label>'
     + '<label>Separar as peças <input type="range" min="0" max="1" step="0.01" value="0" data-k="ex"></label>';
-  alvo.append(ctl);
+  tela.append(ctl);
   const info = h('p', { class: 'peq' }, 'Carregando a moto…');
-  alvo.append(info);
+  tela.append(info);
   const L = valor('moto.entre_eixos');
   const sep = FOTOS.filter((f) => f.conferencia);
-  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Frente, painel, garfo, freios, escape, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro: peças paramétricas geradas dos fatos (nível L1) e peças do catálogo com medidas aproximadas (nível A).</p>`));
+  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Frente, farol, painel, garfo, freios, lados do tanque, tampas laterais, amortecedor, esticador, escape, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro: peças paramétricas geradas dos fatos (nível L1) e peças do catálogo com medidas aproximadas (nível A).</p>`));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -69,6 +71,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const sol = new THREE.DirectionalLight(0xffffff, 2.4); sol.position.copy(v3([1.6, -1.6, 3.4])); sol.target.position.copy(v3([L / 2, 0, 0])); cena.add(sol, sol.target);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
   sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 6; sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.012; Object.assign(sol.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });
+  const baixo = new THREE.DirectionalLight(0xffffff, 0); baixo.position.copy(v3([0.2, -1.4, -2.2])); baixo.target.position.copy(v3([L / 2, 0, 0.3])); const atras = new THREE.DirectionalLight(0xffffff, 0); atras.position.copy(v3([-2.4, 0.5, 1.5])); atras.target.position.copy(v3([L / 2, 0, 0.6])); cena.add(baixo, baixo.target, atras, atras.target);   // luz por baixo: sem ela o escapamento some no escuro
   const grade = new THREE.GridHelper(4, 40, 0x8a8f99, 0x8a8f99);
   (grade.material as THREE.Material).opacity = 0.25; (grade.material as THREE.Material).transparent = true;
   grade.position.copy(v3([L / 2, 0, 0])); cena.add(grade);
@@ -114,7 +117,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     for (const [m, s] of solidos) { m.material = so ? s : raio.fundo; m.renderOrder = so ? 0 : 8; m.castShadow = so; m.receiveShadow = so; m.visible = so || +k('op').value > 0; }
     for (const f of fundo) f.visible = !so;
     raio.op.value = +k('op').value * 1.6; raio.cor.value.set(escuro ? 0x93a6bb : 0x5b6675);
-    ceu.intensity = so ? 0.15 : 2.2; sol.intensity = so ? 1.3 : 2.4; cena.environmentIntensity = so ? 0.9 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
+    ceu.intensity = so ? 0.15 : 2.2; baixo.intensity = so ? 1.1 : 0; atras.intensity = so ? 0.9 : 0; sol.intensity = so ? 1.3 : 2.4; cena.environmentIntensity = so ? 0.9 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
     ctl.hidden = so; palco.classList.toggle('so-moto', so); explodir();
     const marca = (raiz: HTMLElement, attr: string, v: string) => raiz.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === v)));
     marca(modos, 'modo', modo); marca(cores, 'cor', so ? (comparando >= 0 ? 'branca' : cor) : '');
@@ -162,6 +165,19 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     else if (d.passo) comparar(comparando + +d.passo + FOTOS.length);
     else if ('compara' in d) { if (comparando >= 0) { comparar(-1); irPara('34f', true); } else comparar(FOTOS.findIndex((f) => f.id === 'giro-03')); }
   });
+
+  // Tela cheia (botão, tecla F, Esc), nos dois modos e na comparação. Onde o navegador não deixa (iPhone), a página ocupa a janela só pelo estilo.
+  let cheia = false, rolagem = 0;
+  const rotuloCheia = () => { const nome = cheia ? 'Sair da tela cheia' : 'Tela cheia'; cheiaB.innerHTML = `<span aria-hidden="true">${cheia ? '✕' : '⛶'}</span> <span class="rot">${nome}</span>`; cheiaB.setAttribute('aria-label', nome); cheiaB.title = `${nome} (tecla ${cheia ? 'Esc' : 'F'})`; };
+  const porCheia = (x: boolean) => { if (x === cheia) return; if (x) rolagem = scrollY; cheia = x; tela.classList.toggle('moto-cheia', x); document.documentElement.classList.toggle('sis-trava', x); if (!x) scrollTo({ top: rolagem, behavior: 'instant' }); rotuloCheia(); };
+  async function alternarCheia() { if (cheia) { if (document.fullscreenElement) await document.exitFullscreen(); porCheia(false); return; } porCheia(true); try { await tela.requestFullscreen?.(); } catch (e) { console.warn('Tela cheia só na janela:', e); } }
+  const aoMudarCheia = () => { if (!alvo.isConnected) { document.removeEventListener('fullscreenchange', aoMudarCheia); return; } if (!document.fullscreenElement) porCheia(false); };
+  const aoTeclar = (ev: KeyboardEvent) => {
+    if (!tela.isConnected) { document.removeEventListener('keydown', aoTeclar); if (cheia) document.documentElement.classList.remove('sis-trava'); return; }
+    if (ev.ctrlKey || ev.metaKey || ev.altKey || ev.repeat) return;
+    if (ev.key === 'Escape' && cheia && !document.fullscreenElement) porCheia(false); else if (ev.key.toLowerCase() === 'f' && !(ev.target as HTMLElement).matches?.('select, textarea, input:not([type=range])')) { ev.preventDefault(); void alternarCheia(); }
+  };
+  cheiaB.addEventListener('click', () => { void alternarCheia(); }); document.addEventListener('fullscreenchange', aoMudarCheia); document.addEventListener('keydown', aoTeclar); rotuloCheia();
 
   function explodir() {
     const f = +k('ex').value;
@@ -256,7 +272,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   new ResizeObserver(tamanho).observe(palco);
   tamanho();
   const quadro = () => {
-    if (!alvo.isConnected) { renderer.dispose(); temaMudou.disconnect(); return; }
+    if (!tela.isConnected) { renderer.dispose(); temaMudou.disconnect(); if (cheia) document.documentElement.classList.remove('sis-trava'); return; }
     voar(performance.now()); if (comparando < 0) orbita.update();
     // As faixas ficam a 1 mm da pintura: o plano de perto acompanha a distância, senão a profundidade não as separa.
     const perto = Math.max(0.01, (camera.position.distanceTo(comparando < 0 ? orbita.target : alvo0) - 1.25) * 0.8); if (Math.abs(perto - camera.near) > 0.02 * camera.near) { camera.near = perto; camera.far = perto + 14; camera.updateProjectionMatrix(); } pulsar(performance.now()); renderer.render(cena, camera); requestAnimationFrame(quadro);

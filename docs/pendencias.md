@@ -87,7 +87,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P66 | Redução primária: o fato diz 3,272 e os dentes dão 72/22 = 3,273 | dado | aberta |
 | P67 | Arrefecimento: um juiz em três não viu que a ventoinha também liga com a moto parada | página | aberta |
 | P68 | Casca da moto como a UG2, quatro cores e comparação com a foto em `#MOTO` | 3D | feito (27/12/2026): `ns200-ug2.glb` no lugar da casca da Pulsar antiga, cores em `lab/src/ui/moto-cores.ts`; passou na 2ª rodada de juízes, no limite (3,50); laudo em `docs/lotes/conferencia-p68.md`; só verificação |
-| P69 | Casca UG2: acabamento apontado pelos juízes e peças do raio X (silencioso, farol, painel) ainda na forma antiga | 3D | aberta |
+| P69 | Casca UG2: pedidos do dono (farol, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor), raio X e tela cheia | 3D | feito (27/12/2026): peças novas em `ref/blender/casca_ug2_detalhe.py`, tela cheia em `#MOTO`; os sete pedidos passaram, mas a nota de forma ficou em 3,50 nas três rodadas e a regra pedia mais (**não cumprido**); laudo em `docs/lotes/conferencia-p69.md`; o resto é a P70 |
+| P70 | Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista | 3D | aberta |
 
 ---
 
@@ -706,3 +707,11 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Fazer também:** borda da aba do tanque, bico do para-lama dianteiro, lâmina solta acima do pisca, cilindro claro atrás do painel, sulcos do pneu, lanterna; em "Peças por dentro", refazer em L1 o silencioso, o farol e o painel.
 **Pronto:** os critérios da regra, com laudo em `docs/lotes/conferencia-p69.md`.
 **Não fazer:** ajustar a forma olhando para as quatro fotos separadas; pôr logos ou o "200"; chamar a forma de medida; publicar as fotos de `capturas/`.
+**Estado:** feita em 27/12/2026, sem cumprir a nota de forma da regra (3,50, pedia acima de 3,5).
+
+## P70: casca UG2, o que ainda é a malha da artista
+
+**Ler:** `docs/lotes/conferencia-p69.md` ("O que os juízes ainda apontam") e `ref/blender/casca_ug2_detalhe.py`.
+**Fazer:** refazer como peça nova, pelas dez fotos de modelagem e pelos anúncios: a viga do quadro com o cotovelo, as tampas do motor e o contorno do radiador, a quilha numa lâmina contínua, a aba do tanque com quina viva, a corrente com placas em oito e os espelhos. Comparar em zoom com a foto antes e depois.
+**Pronto:** a regra da P69 (`docs/margens.md`), incluída a nota de forma acima de 3,5, com três juízes novos numa rodada só marcada antes.
+**Não fazer:** repetir juízes sem mudar a forma; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".

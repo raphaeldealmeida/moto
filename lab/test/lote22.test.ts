@@ -17,12 +17,13 @@ describe('lote 22 (escape, SAI, balanceador, neutro, trinco, pivô)', () => {
     }
     expect(catalogo.filter((f) => f.modelo3d.origem?.includes('lote22')).map((f) => f.id).sort()).toEqual(g.map((x) => x.id).sort());
   });
-  it('quantidades: 2 rolamentos de agulhas; escape no lado direito (y negativo) e acima do solo', () => {
+  it('quantidades: 2 rolamentos de agulhas; silencioso baixo, sob o motor, com a ponteira à direita, e acima do solo', () => {
     expect(geo('p28.5').formas).toHaveLength(2);
     const t = geo('p22.2').formas[0];
     if (t.tipo === 'tubo') for (const p of t.pontos) expect(p[2]).toBeGreaterThan(0.1);
-    const s = geo('p22.1').formas[0];
-    expect(s.tipo === 'cilindro' && s.centro[1] < 0).toBe(true);
+    const [caixa, , ponteira] = geo('p22.1').formas;   // prancha 20 da UG2: caixa sob o motor, à frente da roda traseira (P69)
+    expect(caixa.tipo === 'prisma' && Math.min(...caixa.contorno.map((c) => c[0])) + caixa.centro[0] > 0.31 && Math.min(...caixa.contorno.map((c) => c[1])) + caixa.centro[2] > 0.19).toBe(true);
+    expect(ponteira.tipo === 'tubo' && ponteira.pontos.every((p) => p[1] < 0)).toBe(true);
   });
   it('o eixo do pivô fica no pivô da balança do modelo', () => {
     const e = geo('p28.17').formas[0];

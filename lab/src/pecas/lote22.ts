@@ -2,15 +2,15 @@
 // e o eixo e os rolamentos do pivô da balança, em L1. Nenhuma tem cota publicada: tamanho típico e posição ancorada no
 // cabeçote, no virabrequim, no tambor seletor e no pivô do modelo (suposição declarada em cada ficha). Nada entra em conta.
 import { type Subst } from '../parametros';
-import { comY, esc, soma, type Forma, type Geometria, type V3 } from './freio-d';
+import { comY, esc, prismaEm, soma, type Forma, type Geometria, type V3 } from './freio-d';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
 const SUP = 'suposição de tamanho típico';
 
 export const COTAS_LOTE22: Record<string, string> = {
-  'p22.2': `tubo de escape (coletor): tubo Ø 38 mm (${SUP}) que sai da face da frente do cabeçote, desce pela frente do motor, passa por baixo do cárter e sobe pelo lado direito até o silencioso; o caminho (6 pontos) é suposição de forma e posição. A BR é BS VI e tem conversor catalítico, que não foi desenhado`,
-  'p22.1': `silencioso: cilindro Ø 110 × 430 mm (${SUP}) ao lado direito da roda traseira, inclinado para cima para trás (suposição de forma e posição); não tem cota publicada`,
+  'p22.2': `tubo de escape (coletor): tubo Ø 38 mm (${SUP}) que sai da face da frente do cabeçote, desce pela frente do motor e passa por baixo do cárter até o silencioso; o caminho segue a casca da UG2 (P69, lido nas fotos do site da Bajaj, sem medida). A BR é BS VI e tem conversor catalítico, que não foi desenhado`,
+  'p22.1': `silencioso: caixa baixa sob o motor, à frente da roda traseira, com pescoço para os coxins e ponteira à direita, como na prancha 20 do catálogo UG2 (P69); tamanho lido nas fotos do site da Bajaj (suposição de forma), sem cota publicada`,
   'p02.5': `unidade do SAI (válvula de ar secundário): caixa 50 × 40 × 35 mm (${SUP}) sobre a tampa do cabeçote, atrás (suposição de posição); a unidade da BR BS VI pode ser outra`,
   'p02.1': `tubo do SAI com mangueira e braçadeira: tubo Ø 10 mm (${SUP}) da unidade do SAI à face da frente do cabeçote (suposição de caminho)`,
   'p13.1': `balanceador: eixo Ø 30 × 120 mm com contrapeso (setor de Ø 70 × 30 mm fora do centro) (${SUP}); posição 100 mm à frente e 40 mm abaixo do virabrequim é suposição; os rolamentos do balanceador são 6203 e 6204N (20 × 47 × 14), do catálogo da UG2, e não foram desenhados; a massa e o ângulo do contrapeso não são publicados`,
@@ -32,14 +32,12 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
 
   // Escape: coletor e silencioso.
   const porta = cab(0.095, 0.075, 0);
-  const tubo: V3[] = [porta, soma(porta, [0.07, -0.01, -0.06]), [1.0, -0.04, 0.3], [0.93, -0.11, 0.16], [0.7, -0.13, 0.14], [0.45, -0.17, 0.22]];
-  g.push({ id: 'p22.2', cor: '#9c8f7a', explosao: [0.1, -0.08, -0.04], rotulo: tubo[2], formas: [{ tipo: 'tubo', pontos: tubo, raio: 0.019 }] });
-  const sIni: V3 = [0.42, -0.17, 0.22], sFim: V3 = [-0.01, -0.17, 0.36];
-  const sMeio = esc(soma(sIni, sFim), 0.5);
-  const sEixo: V3 = [(sFim[0] - sIni[0]), 0, sFim[2] - sIni[2]];
-  const sn = Math.hypot(...sEixo);
-  g.push({ id: 'p22.1', cor: '#6b7480', explosao: [-0.12, -0.1, 0], rotulo: sMeio,
-    formas: [{ tipo: 'cilindro', centro: sMeio, eixo: esc(sEixo, 1 / sn), raio: 0.055, comprimento: 0.43 }] });
+  const tubo: V3[] = [porta, soma(porta, [0.05, 0.012, -0.03]), [0.918, 0.03, 0.455], [0.917, 0.03, 0.37], [0.908, 0.022, 0.3], [0.88, 0.006, 0.25], [0.83, -0.012, 0.228], [0.74, -0.01, 0.22], [0.64, -0.012, 0.222], [0.572, -0.02, 0.235]];
+  g.push({ id: 'p22.2', cor: '#9c8f7a', explosao: [0.1, -0.08, -0.04], rotulo: tubo[5], formas: [{ tipo: 'tubo', pontos: tubo, raio: 0.019 }] });
+  // Caixa de duas metades (contorno de lado em x, z), pescoço para os coxins e ponteira, nos lugares da casca (ref/blender/casca_ug2_detalhe.py).
+  const caixa: [number, number][] = [[0.356, 0.312], [0.356, 0.264], [0.388, 0.203], [0.545, 0.201], [0.574, 0.225], [0.58, 0.296], [0.556, 0.328], [0.37, 0.322]], pescoco: [number, number][] = [[0.41, 0.32], [0.53, 0.32], [0.515, 0.4], [0.505, 0.418], [0.465, 0.418], [0.446, 0.4]];
+  g.push({ id: 'p22.1', cor: '#6b7480', explosao: [-0.02, -0.06, -0.16], rotulo: [0.465, 0, 0.26],
+    formas: [prismaEm([0.465, 0, 0.26], caixa, -0.108, 0.078), prismaEm([0.48, 0, 0.37], pescoco, -0.048, 0.024), { tipo: 'tubo', pontos: [[0.372, -0.098, 0.262], [0.345, -0.112, 0.257], [0.32, -0.121, 0.25]], raio: 0.0155 }] });
 
   // SAI: unidade sobre a tampa do cabeçote, atrás, e o tubo até a face da frente do cabeçote.
   const uSai = cab(0.17, -0.04, -0.05);

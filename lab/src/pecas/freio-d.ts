@@ -4,6 +4,8 @@
 import { valor, type Subst } from '../parametros';
 
 export type V3 = [number, number, number];
+/** Prisma com o contorno dado em coordenadas da moto (x, z), e não relativo ao centro. */
+export const prismaEm = (centro: V3, contorno: [number, number][], y0: number, y1: number): Forma => ({ tipo: 'prisma', centro, eixo: [0, 1, 0], contorno: contorno.map(([x, z]) => [x - centro[0], z - centro[2]]), y0: y0 - centro[1], y1: y1 - centro[1] });
 export type Forma =
   | { tipo: 'cilindro'; centro: V3; eixo: V3; raio: number; comprimento: number }
   | { tipo: 'anel'; centro: V3; eixo: V3; raioExt: number; raioInt: number; espessura: number; furos?: number }

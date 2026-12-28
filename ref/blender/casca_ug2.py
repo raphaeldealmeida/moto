@@ -22,7 +22,7 @@ ENC = json.load(open(RAIZ / "dados/casca-ug2-encaixes.json"))
 L, RT, RD = ENC["entreEixos"], ENC["raioT"], ENC["raioD"]
 ANTIGA = {"L": 1.3853, "RT": 0.3188, "RD": 0.2953, "ZD": 0.3185}                      # medidas da casca da artista (ref/blender/casca.py)
 SAIDA = {}                                                              # acabamento -> [(verts, faces)]
-TIPO = {"mascara": 24, "fume": 24}                                                               # acabamento -> ângulo de quina
+TIPO = {"mascara": 28, "fume": 40}                                                               # acabamento -> ângulo de quina
 
 
 def por(acab, V, F):
@@ -156,6 +156,14 @@ def casca():
                 V[:, 1] += 0.05                                         # curva do escape: na foto desce mais à esquerda
             if acab == "protetor":
                 V[:, 2] -= 0.016; V[:, 0] -= 0.006; V[:, 1] *= 0.973
+            if nome == "Cube.003" and V[:, 2].min() > .78 and V[:, 2].max() < .90 and V[:, 0].max() > 1.08:
+                continue                                                # suporte solto acima do pisca, da moto antiga
+            if nome == "Cube.001" and -.23 < V[:, 0].min() and V[:, 0].max() < .02 and V[:, 2].min() > .78 and V[:, 2].max() < .88 and np.abs(V[:, 1]).min() > .04:
+                continue                                                # treliça, tambor e chapa do suporte de placa antigo; o da UG2 está em traseira()
+            if nome == "Cube.003" and .34 < V[:, 0].min() and V[:, 0].max() < .50 and V[:, 1].min() > .10 and V[:, 1].max() < .15 and V[:, 2].min() > .48:
+                continue                                                # haste dobrada solta atrás da mola
+            if nome == "Cylinder.084" and V[:, 2].min() > .53 and V[:, 2].max() < .64 and np.ptp(V[:, 1]) > .25 and V[:, 0].min() > .33 and V[:, 0].max() < .55:
+                continue                                                # travessa que cruzava a mola
             por(acab, V, F)
 
 
@@ -188,8 +196,7 @@ def mecanica():
     detalhada("freio-d-pinca", base3(d, d["pinca"]), {"parafuso": "prata", "capa": "borracha", "arruela": "prata", "": "fosco"}, 0.18, ("vedador", "guarda", "pistao", "mola", "trava", "guia"))
     detalhada("freio-t-disco", base3(t, t["disco"]), {"parafuso": "prata", "": "disco"}, 0.25)
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
-    a = ENC["amortecedor"]; detalhada("susp-t-amortecedor", base3(a, a["o"]), {"haste": "cromado", "tubo": "prata", "": "fosco"}, 0.2, ("pistao", "vedacao", "bucha", "guia"))
-    b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador"))
+    b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador", "esticador", "calco", "protetor_corrente"))
 
 
 # ---------- saída ----------

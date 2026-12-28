@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 264 (27/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 265 (27/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -673,7 +673,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P66 · Redução primária: fato 3,272, dentes 72/22 = 3,273.
 - [ ] P67 · Arrefecimento: deixar visível que a ventoinha liga com a moto parada.
 - [x] P68 · Casca da moto como a UG2 (27/12/2026): modelo novo em `#MOTO`, com as quatro cores da Bajaj e a comparação com 14 fotos, e translúcido nas páginas de Peças. Passou na 2ª rodada de juízes, no limite. Só verificação; laudo `docs/lotes/conferencia-p68.md`.
-- [ ] P69 · Casca UG2: acabamento apontado pelos juízes; silencioso, farol e painel do raio X ainda na forma antiga.
+- [x] P69 · Casca UG2, pedidos do dono (27/12/2026): farol numa peça só, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor, peças do raio X e tela cheia em `#MOTO`. A nota de forma ficou em 3,50 e a regra pedia mais: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p69.md`.
+- [ ] P70 · Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

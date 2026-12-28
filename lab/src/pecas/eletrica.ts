@@ -10,7 +10,7 @@
 // de serviço, cap. 16, p. 16-22, e fotos da FI, p. 60 e 89: o estator sai junto com a tampa do magneto.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
-import { comY, esc, referencias, soma, unit, type Geometria, type V3 } from './freio-d';
+import { comY, esc, prismaEm, referencias, soma, unit, type Forma, type Geometria, type V3 } from './freio-d';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -43,6 +43,16 @@ export interface RefEletrica {
   motorPartida: V3; raioMotor: number; farol: V3; painel: V3; conectorMagneto: V3; caixaFusiveis: V3;
   e: V3; f: V3;
 }
+
+// Farol (uma peça só: o bloco alto em V, o corpo do meio e os dois contornos da luz diurna) e painel da UG2, nos lugares da casca (P69: lidos nas
+// fotos do site da Bajaj, sem medida). Os fios continuam indo ao ponto de ligação de sempre (r.farol e r.painel).
+const luzDiurna = (s: number): V3[] => [[1.255, s * 0.1, 0.894], [1.285, s * 0.08, 0.86], [1.3, s * 0.075, 0.835], [1.312, s * 0.055, 0.795], [1.322, s * 0.03, 0.77], [1.324, s * 0.046, 0.815], [1.322, s * 0.045, 0.85], [1.29, s * 0.07, 0.877]];
+const FAROL_UG2: Forma[] = [
+  prismaEm([1.24, 0, 0.9], [[1.236, 0.93], [1.246, 0.936], [1.268, 0.9], [1.262, 0.872], [1.238, 0.872]], -0.098, 0.098),
+  prismaEm([1.27, 0, 0.86], [[1.238, 0.93], [1.29, 0.915], [1.322, 0.875], [1.332, 0.855], [1.326, 0.8], [1.322, 0.778], [1.25, 0.777], [1.238, 0.86]], -0.043, 0.043),
+  ...[1, -1].map((s): Forma => ({ tipo: 'tubo', pontos: luzDiurna(s), raio: 0.004, fechado: true })),
+];
+const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.113, 0, 0.993], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
 
 export function refEletrica(s: Subst = {}): RefEletrica {
   const tr = refTrem(s);
@@ -236,15 +246,12 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   const fr = referencias(s);
   const frente = unit(esc(fr.atras, -1));
   g.push({
-    id: 'eletrica.farol', cor: '#f2e6a0', explosao: esc(frente, 0.18), rotulo: soma(r.farol, [0.07, 0, -0.06]),
-    formas: [
-      { tipo: 'cilindro', centro: r.farol, eixo: frente, raio: 0.065, comprimento: 0.07 },
-    ],
+    id: 'eletrica.farol', cor: '#f2e6a0', explosao: esc(frente, 0.18), rotulo: [1.33, 0, 0.8],
+    formas: FAROL_UG2,
   });
-  const olhar = unit(soma(esc(fr.atras, 1), [0, 0, 0.9]));
   g.push({
-    id: 'eletrica.painel', cor: '#20242a', explosao: [0, 0, 0.14], rotulo: soma(r.painel, [0, 0, 0.07]),
-    formas: [{ tipo: 'cilindro', centro: r.painel, eixo: olhar, raio: 0.06, comprimento: 0.035 }],
+    id: 'eletrica.painel', cor: '#20242a', explosao: [0, 0, 0.14], rotulo: [1.1, 0, 1.03],
+    formas: PAINEL_UG2,
   });
   return g;
 }
