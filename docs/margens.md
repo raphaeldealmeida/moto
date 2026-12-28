@@ -327,6 +327,19 @@ Só verificação. Muda apenas o espelho; a comparação é contra a casca publi
 Ressalva: as três fotos do anúncio servem para modelar e para julgar; não há foto independente das costas. O julgamento diz se a peça foi copiada direito, não se previu algo. Reprovou no 1: publica-se só se passar no 2, no 3 e no 4, com a falha escrita e sem segunda rodada.
 **Expectativa:** passa no 1 com dois ou três sins; o risco é a passagem do braço para a gola, que nenhuma foto mostra de lado.
 
+## P73: para-lama, banco do garupa, aba, máscara e peso do arquivo (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação. A comparação é contra a casca publicada (P73.1). Passa se:
+1. Peças: três juízes novos, sem contexto, numa **rodada só**, veem fotos reais e o modelo de cada uma das quatro peças e dizem se a forma é a mesma. Pelo menos dois sins em três em cada peça. "Uma parte sim, outra não" conta como não.
+2. Preferência: os mesmos três, às cegas e em ordem trocada, comparam a peça nova com a da P73.1. Em cada peça, pelo menos dois dos três preferem a nova.
+3. Silhueta: nas quatro fotos separadas da P68, câmeras da P72 paradas, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,005 (P73.1: 0,9168).
+4. Arquivo: a casca publicada fica em até 9,0 MB, e o alívio não muda a forma: mesmos triângulos e posições, conferidos por programa contra a saída sem alívio.
+5. Todos os testes do site passam, sem mudar teste nem limite.
+
+Decidido antes: peça que falhar no 2 volta à forma da P73.1 e fica escrita como reprovada; peça que passar no 2 e falhar no 1 é publicada com a falha escrita. O alívio do arquivo vai ao ar se passar no 4 e no 5, qualquer que seja o resultado das peças. Sem segunda rodada.
+Ressalva: as fotos das peças soltas servem para modelar e para julgar; as quatro fotos separadas já foram vistas em rodadas anteriores.
+**Expectativa:** o arquivo passa; para-lama e banco passam no 1 e no 2; a máscara é o maior risco no 1, porque o conjunto tem muitas facetas pequenas.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
