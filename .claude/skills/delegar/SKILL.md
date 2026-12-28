@@ -170,7 +170,8 @@ o banco for refeito.
   **Não é só por minuto:** em 28/12/2026, depois de umas 65 respostas no dia, uma pergunta por minuto foi barrada seis vezes seguidas (17:20 a 17:26), e logo depois
   os outros quatro modelos também: o limite vale para todos juntos. Perto da borda ele falha às vezes sim, às vezes não. Não gaste chamada com pergunta de teste: mande a pergunta real, e o
   corte é a resposta. Na linha de comando ele insiste calado: rode com `--print-logs`, pare em "usage limit reached" e não conte o corte como erro do modelo.
-- **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior.
+- **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior. Testado em 28/12/2026 com a conta do dono
+  (`opencode console login`): os mesmos nove modelos, e o corte continuou, três vezes em três minutos. Entrar não liberou uma cota nova.
 - **Modelos novos no rodízio, sem teste:** `muse-ember-1.1-free` (lê imagem) e `flint-v1.1-free` (só texto).
 - **DeepSeek Harness** (`@deepseek-ai/dsh`, oficial, em prévia): `dsh headless "<tarefa>"`. Pede Node 24 e chave de API paga; o V4.1 Flash é o mesmo modelo que o OpenCode dá de graça. Não instalado.
 
