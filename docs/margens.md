@@ -354,6 +354,24 @@ Decidido antes: peça que falhar no 2 volta à forma da P73 e fica escrita como 
 Ressalva: as fotos das peças soltas e as do giro de modelagem servem para modelar e para julgar; as quatro fotos separadas já foram vistas em rodadas anteriores. Dizer sim ou não varia de juiz para juiz: o para-lama foi de 2 em 3 (P72) a 1 em 3 (P73) com a peça nova preferida.
 **Expectativa:** para-lama, banco e máscara são preferidos por todos; na forma, passam os quatro, com a aba como a preferência mais apertada, porque muda pouco.
 
+## P75: régua no ângulo da foto e quatro peças da casca UG2 (regra escrita antes, 28/12/2026)
+
+Só verificação. Duas etapas, nesta ordem.
+
+**Etapa 1, a régua.** Prancha por peça com pares "foto | modelo" vistos pela mesma câmera: dois recortes do giro (câmeras da P72, paradas) e duas fotos da peça solta, com o modelo da peça sozinha. A câmera da foto solta é achada pela silhueta, com a mesma rotina para qualquer versão. Nota de 1 a 5, só pela forma: 5 = não se distingue; 4 = mesma forma, desvios pequenos; 3 = mesma peça, com um desvio evidente; 2 = vários desvios evidentes; 1 = outra peça. Notas inteiras. Itens: para-lama; banco do garupa; aba; bolha com as abas laterais e os ombros.
+Teste da régua, antes de mexer em peça: três juízes sem contexto dão nota à P74 e a uma versão de controle, a P72, sem saber qual é qual, com a ordem trocada. A régua serve se (a) a média geral da P74 fica pelo menos 0,3 acima da P72, e (b) em pelo menos três dos quatro itens da P74 as três notas ficam a até 1 ponto umas das outras. Se não servir, isso fica escrito e as peças são julgadas só pela preferência.
+
+**Etapa 2, as peças.** Comparação contra a P74. Passa se:
+1. Nota: três juízes novos, numa **rodada só**, com a mesma instrução; em cada item, média ≥ 3,5 (a meta do projeto) e maior que a da P74 na mesma rodada.
+2. Preferência às cegas, ordem trocada: em cada item, dois dos três preferem a nova. Empate não conta.
+3. Silhueta: nas quatro fotos separadas, câmeras da P72, média ≥ 0,90, nenhuma < 0,87, e queda de até 0,005 (P74: 0,9183).
+4. Arquivo em até 9,0 MB.
+5. Todos os testes do site passam, sem mudar teste nem limite.
+
+Decidido antes: item que falhar no 2 volta à forma da P74; item que passar no 2 e falhar no 1 vai ao ar com a falha escrita. Sem segunda rodada. As notas não se comparam com os sins da P72 à P74.
+Ressalva: as fotos servem para modelar, para achar a câmera e para julgar.
+**Expectativa:** a régua serve; a P74 fica perto de 2,7; as peças novas são preferidas, mas a média de 3,5 só sai no para-lama e no banco.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
