@@ -341,6 +341,19 @@ Decidido antes: peça que falhar no 2 volta à forma da P73.1 e fica escrita com
 Ressalva: as fotos das peças soltas servem para modelar e para julgar; as quatro fotos separadas já foram vistas em rodadas anteriores.
 **Expectativa:** o arquivo passa; para-lama e banco passam no 1 e no 2; a máscara é o maior risco no 1, porque o conjunto tem muitas facetas pequenas.
 
+## P74: para-lama, queixo da máscara, bolha, aba e banco (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação. A comparação é contra a casca publicada (P73). Passa se:
+1. Peças: três juízes novos, sem contexto, numa **rodada só**, com a mesma instrução da P73. Quatro itens: para-lama; banco do garupa; aba; máscara com o queixo e a bolha (agora com o topo da bolha visível). Pelo menos dois sins em três em cada um. "Uma parte sim, outra não" conta como não.
+2. Preferência: os mesmos três, às cegas e em ordem trocada; em cada item, pelo menos dois dos três preferem a nova. Empate não conta como preferência.
+3. Silhueta: nas quatro fotos separadas da P68, câmeras da P72 paradas, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,005 (P73: 0,9174).
+4. Arquivo em até 9,0 MB.
+5. Todos os testes do site passam, sem mudar teste nem limite.
+
+Decidido antes: peça que falhar no 2 volta à forma da P73 e fica escrita como reprovada; peça que passar no 2 e falhar no 1 é publicada com a falha escrita. Sem segunda rodada.
+Ressalva: as fotos das peças soltas e as do giro de modelagem servem para modelar e para julgar; as quatro fotos separadas já foram vistas em rodadas anteriores. Dizer sim ou não varia de juiz para juiz: o para-lama foi de 2 em 3 (P72) a 1 em 3 (P73) com a peça nova preferida.
+**Expectativa:** para-lama, banco e máscara são preferidos por todos; na forma, passam os quatro, com a aba como a preferência mais apertada, porque muda pouco.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
