@@ -6,7 +6,7 @@ O que faz: separa a casca em pedaços soltos, guarda os que são iguais na UG2, 
 encaixa freios, amortecedor e balança do projeto e modela em cima das fotos o que mudou. Referencial: x frente, y esquerda, z cima; metros.
 Cada malha sai com o nome do acabamento ('pintura', 'faixa', 'fosco'...): a página dá a cor.
 
-Estado em 28/12/2026: estes scripts geram a casca publicada (P73.1).
+Estado em 28/12/2026: estes scripts geram a casca publicada (P73).
 """
 import json
 import math

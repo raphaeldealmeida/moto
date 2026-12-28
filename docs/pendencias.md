@@ -91,7 +91,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P70 | Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista | 3D | feito (28/12/2026): mecânica nova em `ref/blender/casca_ug2_mecanica.py`, 74 fotos de anúncio nas fichas; os três juízes preferiram a nova, mas a nota de forma ficou em 3,50 e dois de sete itens reprovaram (**não cumprido**); laudo em `docs/lotes/conferencia-p70.md`; o resto é a P71 |
 | P71 | Casca UG2: tanque com a aba, máscara, contorno do radiador, banco e rabeta | 3D | feito (28/12/2026), **reprovada e fora do site**: um dos três juízes empatou, nota de forma 3,25, três de oito itens caíram e a caixa da bateria aparece por um vão; peças novas em `ref/blender/casca_ug2_corpo.py`, laudo em `docs/lotes/conferencia-p71.md`; o resto é a P72 |
 | P72 | Casca UG2: corrigir o que reprovou na P71 (lanternas, aba, grade, vão da bateria, costas do espelho) | 3D | feito (28/12/2026), **no site com uma falha escrita**: os três juízes preferem a nova (12 a 0), nota 3,67, sete de oito itens; as costas do espelho reprovaram (0 de 3). Laudo em `docs/lotes/conferencia-p72.md`; o resto é a P73 |
-| P73 | Casca UG2: para-lama dianteiro, banco do garupa, aba, facetas da máscara e peso do arquivo | 3D | aberta; o espelho saiu na P73.1 |
+| P73 | Casca UG2: para-lama dianteiro, banco do garupa, aba, facetas da máscara e peso do arquivo | 3D | feito (28/12/2026), **no site com uma falha escrita**: os três juízes preferem as quatro peças novas (12 a 0), e o arquivo caiu de 12,3 para 8,7 MB sem mudar a forma; o para-lama reprovou (1 de 3). Laudo em `docs/lotes/conferencia-p73.md`; o resto é a P74 |
+| P74 | Casca UG2: perna e braço de trás do para-lama, queixo da máscara, bolha, entrada de ar e bojo da aba, frente do banco | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -738,6 +739,13 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Não fazer:** afrouxar a regra da P71 para publicar a casca reprovada; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".
 
 **Feito (28/12/2026):** seis pontos corrigidos e casca nova no site; o item dos espelhos reprovou. Laudo: `docs/lotes/conferencia-p72.md`.
+
+## P74: casca UG2, para-lama e acabamento
+
+**Ler:** `docs/lotes/conferencia-p73.md` ("O que os juízes ainda apontam"), `paralama`, `farol` e `cobertura` em `ref/blender/casca_ug2_detalhe.py`, `ABA`, `CHIFRE` e `GARUPA` em `casca_ug2_corpo.py`, e as fotos `52JL2584`, `JL181704`, `JL184000`, `52JL2620`, `52JL2621` e `JL191004` do catálogo.
+**Fazer:** perna do para-lama larga, inclinada para trás e de ponta cortada; braço de trás recortado, com orelha e furo; ponta da frente mais redonda; queixo da máscara maior, com os rasgos; bolha que fecha em V aberto; entrada de ar mais estreita e chapa da aba com bojo e vinco; frente do banco mais baixa, com a cava funda.
+**Pronto:** regra própria em `docs/margens.md`, escrita antes, com três juízes novos numa rodada só, contra a casca da P73; arquivo em até 9,0 MB.
+**Não fazer:** ajustar olhando para as quatro fotos separadas; pôr logos ou o "200"; imagens de julgamento fora da pasta do projeto.
 
 ## P73: casca UG2, espelho e acabamento
 
