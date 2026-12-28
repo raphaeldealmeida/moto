@@ -89,7 +89,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P68 | Casca da moto como a UG2, quatro cores e comparação com a foto em `#MOTO` | 3D | feito (27/12/2026): `ns200-ug2.glb` no lugar da casca da Pulsar antiga, cores em `lab/src/ui/moto-cores.ts`; passou na 2ª rodada de juízes, no limite (3,50); laudo em `docs/lotes/conferencia-p68.md`; só verificação |
 | P69 | Casca UG2: pedidos do dono (farol, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor), raio X e tela cheia | 3D | feito (27/12/2026): peças novas em `ref/blender/casca_ug2_detalhe.py`, tela cheia em `#MOTO`; os sete pedidos passaram, mas a nota de forma ficou em 3,50 nas três rodadas e a regra pedia mais (**não cumprido**); laudo em `docs/lotes/conferencia-p69.md`; o resto é a P70 |
 | P70 | Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista | 3D | feito (28/12/2026): mecânica nova em `ref/blender/casca_ug2_mecanica.py`, 74 fotos de anúncio nas fichas; os três juízes preferiram a nova, mas a nota de forma ficou em 3,50 e dois de sete itens reprovaram (**não cumprido**); laudo em `docs/lotes/conferencia-p70.md`; o resto é a P71 |
-| P71 | Casca UG2: tanque com a aba, máscara, contorno do radiador, banco e rabeta | 3D | aberta |
+| P71 | Casca UG2: tanque com a aba, máscara, contorno do radiador, banco e rabeta | 3D | feito (28/12/2026), **reprovada e fora do site**: um dos três juízes empatou, nota de forma 3,25, três de oito itens caíram e a caixa da bateria aparece por um vão; peças novas em `ref/blender/casca_ug2_corpo.py`, laudo em `docs/lotes/conferencia-p71.md`; o resto é a P72 |
+| P72 | Casca UG2: corrigir o que reprovou na P71 (lanternas, aba, grade, vão da bateria, costas do espelho) | 3D | aberta |
 
 ---
 
@@ -725,3 +726,11 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Fazer:** refazer o tanque e a aba como peça nova (a casca da artista ainda está por baixo), a máscara mais estreita com os recortes do farol, o contorno do radiador e os vãos em volta do motor, o banco separado das laterais e a rabeta mais fina.
 **Pronto:** a regra da P70, com três juízes novos numa rodada só; os itens incluem as tampas do motor e os espelhos, que ficaram corrigidos sem julgamento.
 **Não fazer:** repetir juízes sem mudar a forma; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".
+**Estado:** feita em 28/12/2026 e reprovada; o site ficou com a casca da P70.
+
+## P72: casca UG2, corrigir o que reprovou na P71
+
+**Ler:** `docs/lotes/conferencia-p71.md` ("O que falta") e `ref/blender/casca_ug2_corpo.py`. Os scripts atuais geram a casca da P71, que não está no site.
+**Fazer:** os seis pontos do laudo: lanternas na ponta da rabeta, subindo pela lateral; aba em lâmina longa com vinco e almofada larga atrás do tanque; grade com aletas largas e radiador escondido pela capa; vão da caixa da bateria fechado; costas do espelho sem peças atravessadas; bordas serrilhadas.
+**Pronto:** regra própria em `docs/margens.md`, escrita antes de mexer, com três juízes novos numa rodada só, contra a casca publicada (P70). `elet-unica.test.ts` passa com a casca nova.
+**Não fazer:** afrouxar a regra da P71 para publicar a casca reprovada; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".

@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 266 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 267 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -675,7 +675,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P68 · Casca da moto como a UG2 (27/12/2026): modelo novo em `#MOTO`, com as quatro cores da Bajaj e a comparação com 14 fotos, e translúcido nas páginas de Peças. Passou na 2ª rodada de juízes, no limite. Só verificação; laudo `docs/lotes/conferencia-p68.md`.
 - [x] P69 · Casca UG2, pedidos do dono (27/12/2026): farol numa peça só, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor, peças do raio X e tela cheia em `#MOTO`. A nota de forma ficou em 3,50 e a regra pedia mais: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p69.md`.
 - [x] P70 · Casca UG2, mecânica (28/12/2026): viga do quadro, motor, radiador, quilha, silencioso com torre, corrente, espelhos e tampa do tanque refeitos, com 74 fotos de anúncio nas fichas. Nota de forma 3,50 e dois de sete itens reprovados: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p70.md`.
-- [ ] P71 · Casca UG2: tanque com a aba, máscara, contorno do radiador, banco e rabeta.
+- [x] P71 · Casca UG2, corpo (28/12/2026): tanque, abas, máscara, grade, bancos e rabeta refeitos, mas **reprovados pela regra e fora do site** (um juiz empatou, nota 3,25, três de oito itens). O site segue com a casca da P70. Só verificação; laudo `docs/lotes/conferencia-p71.md`.
+- [ ] P72 · Casca UG2: corrigir lanternas, aba, grade, vão da bateria e costas do espelho, com regra e juízes novos.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

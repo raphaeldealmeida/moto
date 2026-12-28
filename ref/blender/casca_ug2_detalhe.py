@@ -11,7 +11,7 @@ import numpy as np
 from mathutils import Vector, geometry
 from mathutils.bvhtree import BVHTree
 
-from casca_ug2_pecas import (R, bvh, catmull, chanfra, de_lado, decalque, dentro_de, espelha_linha, espelha_poli, espelho, grade, loft,
+from casca_ug2_pecas import (R, dobra, bvh, catmull, chanfra, de_lado, decalque, dentro_de, espelha_linha, espelha_poli, espelho, grade, loft,
                              no_garfo, pisca, revolucao, tubo)
 
 
@@ -134,12 +134,12 @@ def farol(P, dois):
     luz = [(.1055, .898), (.1040, .884), (.093, .866), (.080, .852), (.0805, .838), (.066, .803), (.0365, .764), (.0275, .772), (.0515, .826), (.0535, .842), (.045, .853), (.048, .860), (.060, .870)]
     ar = lambda p, r: arredonda(p, r)
     # máscara (item 6): anel em volta do farol, com o vão recortado
-    fora = simet([(0, .935), (.045, .962), (.112, .986), (.129, .975), (.131, .930), (.121, .884), (.104, .834), (.092, .800), (.068, .766), (.036, .737), (0, .735)])
+    fora = simet([(0, .922), (.021, .933), (.104, .9715), (.112, .971), (.127, .966), (.131, .930), (.121, .884), (.104, .834), (.092, .800), (.068, .766), (.036, .737), (0, .735)])
     P("mascara", painel(ar(fora, .006), S, .0005, .012, .003, .009, [caixa]))
     q = reamostra(ar([(a * 1.022, .853 + (b - .853) * 1.022) for a, b in caixa], .005), .006); P("mascara", tubo([np.array(p) + n * .0006 for p, n in (S(*k) for k in q + q[:2])], .0034, 10))          # lábio em volta do farol
     # farol (item 9): carcaça preta funda, refletor, luz diurna e uma lente só por cima
     P("brilho", painel(caixa, S, -.0300, .001, .0005, .006)); P("brilho", painel(ar(caixa, .002), S, -.0045, .016, .0006, .006, [ar([(a * .975, .855 + (b - .855) * .972) for a, b in caixa], .003)]))
-    canelura = lambda a, b: np.where(b > .866, .0022 * np.sin(a * 2 * math.pi / .0085), .0022 * np.sin(b * 2 * math.pi / .0095))
+    canelura = lambda a, b: np.where(b > .866, .0009 * np.sin(a * 2 * math.pi / .0085), .0012 * np.sin(b * 2 * math.pi / .0095))
     P("refletor_farol", painel([(a * .97, .856 + (b - .856) * .96) for a, b in lente], S, -.0070, .012, .001, .0026, relevo=canelura))
     # uma lente só: o V de cima desce no trapézio, que é um degrau saliente da mesma peça
     unica = simet([(0, .893), (.014, .895), (.024, .912), (.098, .946), (.1055, .942), (.1055, .910), (.047, .869), (.0405, .859), (.0385, .848), (.0370, .826), (.0245, .7775), (.018, .7745), (0, .778)])
@@ -147,8 +147,8 @@ def farol(P, dois):
     P("brilho", painel(ar(simet([(0, .8500), (.0440, .8500), (.0425, .826), (.0290, .7725), (.020, .7690), (0, .7725)]), .003), S, .0020, .015, .001, .005, [simet([(0, .8470), (.0375, .8470), (.0362, .826), (.0238, .7785), (.018, .7755), (0, .779)])]))          # aro do trapézio
     for m in (luz, espelha_poli(luz)):
         P("led", painel(ar(m, .003), S, .0010, .014, .0035, .006))
-    P("mascara", painel(ar(simet([(0, .888), (.015, .891), (.023, .906), (.030, .930), (.020, .942), (0, .944)]), .004), S, .0095, .012, .003, .006))          # bico da sobrancelha (na moto leva o emblema, que fica de fora)
-    P("prata", painel([(.0095 * math.cos(a), .908 + .0095 * math.sin(a)) for a in np.radians(range(0, 360, 60))], S, .0112, .003, .0008, .004))
+    P("mascara", painel(ar(simet([(0, .891), (.011, .893), (.016, .904), (.0245, .927), (.021, .934), (0, .926)]), .002), S, .0050, .012, .002, .005))          # bico da sobrancelha (na moto leva o emblema, que fica de fora)
+    P("prata", painel([(.0095 * math.cos(a), .908 + .0095 * math.sin(a)) for a in np.radians(range(0, 360, 60))], S, .0068, .003, .0008, .004))
     # queixo: placa do meio e bochechas com fenda
     P("brilho", painel(ar(simet([(0, .769), (.018, .769), (.0275, .757), (.019, .738), (0, .7355)]), .003), S, .0045, .012, .003, .006))
     for s in (1, -1):
@@ -182,8 +182,8 @@ def asas(P, dois):
     for x, y, z in ((1.242, .1005, .792), (1.119, .113, .907), (1.154, .108, .828)):          # parafusos do corpo (giro-05)
         P("grafite", *dois(tubo([R(x, y - .012, z), R(x, y + .0025, z), R(x, y + .0035, z)], [.0125, .0115, .0100], 24))); P("prata", *dois(tubo([R(x, y, z), R(x, y + .0055, z)], .0045, 6)))
     # corpo do farol atrás das asas: escuro, recuado, em degraus (visto na giro-04 e na giro-05)
-    cp = [(1.104, .966), (1.128, .972), (1.160, .952), (1.186, .922), (1.212, .892), (1.236, .858), (1.252, .826), (1.268, .782), (1.276, .752), (1.250, .742), (1.226, .750), (1.204, .762), (1.150, .794), (1.122, .846), (1.106, .892), (1.100, .930)]
-    yc = lambda x, z: .108 - .16 * max(0, .82 - z) - .10 * max(0, x - 1.20) + .010 * max(0, min(1, (z - .84) / .10)); T = sup(yc, "y")
+    cp = [(1.104, .966), (1.128, .972), (1.160, .952), (1.186, .922), (1.212, .892), (1.236, .858), (1.252, .826), (1.272, .782), (1.288, .754), (1.282, .748), (1.229, .748), (1.226, .763), (1.212, .766), (1.201, .783), (1.178, .799), (1.150, .808), (1.122, .846), (1.106, .892), (1.100, .930)]
+    yc = lambda x, z: .108 - .75 * max(0, .80 - z) - .10 * max(0, x - 1.20) + .010 * max(0, min(1, (z - .84) / .10)); T = sup(yc, "y")
     dg = lambda a, b: -.006 * np.clip((.92 - b - (a - 1.12) * 1.15) / .012, 0, 1)
     P("fosco", *dois(painel(arredonda(cp, .006), T, 0, .030, .003, .007, relevo=dg, rampa=.016)))
     for l in ([(1.140, .925), (1.178, .872), (1.206, .846)], [(1.126, .880), (1.160, .856), (1.196, .806)], [(1.186, .800), (1.216, .790), (1.232, .772)]):
@@ -193,18 +193,22 @@ def asas(P, dois):
 
 
 def cobertura(P, dois):
-    """Ombros da cobertura do painel e o para-brisa fumê (itens 1 e 22)."""
-    B = [(1.306, .018, .929), (1.270, .055, .951), (1.238, .090, .969), (1.206, .122, .980), (1.165, .137, .984), (1.120, .137, .989)]
-    C = [(1.308, .018, .938), (1.268, .058, .964), (1.234, .094, .986), (1.202, .125, .997), (1.162, .139, 1.000), (1.118, .136, 1.004)]
-    D = [(1.296, .030, .952), (1.254, .060, .990), (1.218, .092, 1.011), (1.186, .110, 1.024), (1.154, .114, 1.031), (1.114, .118, 1.017)]
-    E_ = [(1.286, .026, .958), (1.246, .044, .998), (1.212, .056, 1.020), (1.184, .076, 1.033), (1.156, .088, 1.040), (1.112, .100, 1.020)]
-    G = [B, [tuple((R(*a) + R(*b)) / 2 + R(.002, .001, 0)) for a, b in zip(B, C)], C, C, D, D, E_]; P("mascara", *dois(inflar(*grade(G, 37, 41), -.003)))
-    # miolo escuro sob o para-brisa
-    P("mascara", inflar(*grade([[(x - .004, y * k, z - .005 + .004 * (1 - k * k)) for k in (-1, -.5, 0, .5, 1)] for x, y, z in E_[:5]], 21, 17), -.003))
-    v = [[(1.170, 0, 1.081), (1.168, .032, 1.078), (1.162, .062, 1.067), (1.152, .091, 1.046)], [(1.217, 0, 1.047), (1.213, .028, 1.044), (1.205, .052, 1.036), (1.192, .076, 1.025)],
-         [(1.258, 0, 1.007), (1.255, .022, 1.005), (1.249, .040, .999), (1.240, .053, .992)], [(1.289, 0, .967), (1.287, .015, .966), (1.283, .028, .963), (1.276, .038, .958)], [(1.308, 0, .938), (1.3075, .007, .938), (1.306, .013, .939), (1.303, .019, .941)]]
-    v = [[(x + .003, y, z + .002) for x, y, z in l] for l in v]
-    P("fume", inflar(*grade([espelha_linha(l) for l in v], 41, 41), -.0035)); topo = catmull(espelha_linha(v[0]), 41); P("brilho", tubo(topo, .0022, 8))
+    """Ombros da máscara em planos com degrau e a bolha com recorte de cada lado (JL181704 e JL184000; cotas lidas na giro-01 e na giro-05)."""
+    pts = [(1.160, .082, 1.034), (1.150, .124, 1.026), (1.198, .080, 1.014), (1.228, .050, .999), (1.272, .036, .954), (1.226, .072, .971), (1.196, .103, .987), (1.184, .121, .983), (1.166, .123, 1.004)]
+    f = placa_xyz(pts, 2e-5); S = sup(f, "x"); ombro = [(.060, 1.044), (.082, 1.036), (.122, 1.027), (.126, 1.022), (.1235, .984), (.118, .981), (.103, .9865), (.034, .9535), (.028, .962), (.046, 1.003)]
+    fl = [[(1.152, .122, 1.027), (1.118, .130, 1.026), (1.096, .131, 1.004)], [(1.166, .1245, 1.004), (1.130, .139, 1.003), (1.096, .136, .998)], [(1.186, .1225, .984), (1.146, .141, .986), (1.108, .137, .990)]]
+    P("mascara", *dois(painel(arredonda(ombro, .003), S, .0005, .014, .0022, .006)), *dois(inflar(*grade(fl, 21, 21), -.004)))
+    P("grafite", *dois(tubo([(1.138, .134, 1.003), (1.138, .1405, 1.003), (1.138, .1415, 1.003)], [.0075, .0070, .0055], 20)))
+    # degrau escuro entre o ombro e a sobrancelha, e o fundo sob a bolha
+    vao = [[(1.300, 0, .926), (1.300, 0, .944)], [(1.284, .022, .934), (1.276, .024, .954)], [(1.246, .066, .955), (1.230, .066, .978)], [(1.214, .104, .972), (1.200, .104, .994)], [(1.190, .126, .968), (1.174, .123, .990)], [(1.140, .134, .980), (1.130, .134, .998)]]
+    vao = [[tuple(R(*p) - R(.004, 0, 0)) for p in l] for l in vao]; P("fosco", *dois(inflar(*grade(vao, 41, 5), -.003)))
+    P("fosco", inflar(*grade([espelha_linha([(x, 0, z + .004), (x, w * .6, z + .002), (x - .003, w, z)]) for x, w, z in ((1.280, .016, .934), (1.255, .032, .962), (1.222, .048, 1.000), (1.180, .072, 1.026), (1.120, .098, 1.030))], 31, 21), -.003))
+    # bolha: centro abaulado, vinco comprido de cada lado, orelha larga em cima e recorte antes do pescoço
+    v = [[(1.160, 0, 1.083), (1.159, .032, 1.079), (1.156, .060, 1.068), (1.154, .076, 1.057), (1.152, .089, 1.047)], [(1.186, 0, 1.064), (1.184, .030, 1.061), (1.180, .055, 1.052), (1.177, .070, 1.042), (1.174, .085, 1.034)],
+         [(1.208, 0, 1.045), (1.206, .027, 1.042), (1.202, .050, 1.033), (1.199, .065, 1.026), (1.194, .080, 1.021)], [(1.220, 0, 1.034), (1.218, .025, 1.031), (1.214, .045, 1.022), (1.212, .054, 1.018), (1.208, .062, 1.014)],
+         [(1.232, 0, 1.021), (1.230, .022, 1.018), (1.226, .040, 1.011), (1.224, .047, 1.007), (1.221, .052, 1.004)], [(1.262, 0, .986), (1.260, .018, .984), (1.256, .031, .977), (1.254, .036, .973), (1.252, .040, .969)],
+         [(1.284, 0, .955), (1.283, .012, .954), (1.280, .021, .949), (1.278, .025, .946), (1.276, .029, .943)], [(1.301, 0, .931), (1.300, .007, .932), (1.297, .013, .934), (1.295, .017, .936), (1.293, .021, .938)]]
+    P("fume", inflar(*dobra([espelha_linha(l) for l in v], 57, 57, qu=(2, 4), qv=(2, 6)), -.0035)); P("brilho", *[tubo([np.array(q) for q in catmull(espelha_linha(v[0]), 41)], .0018, 8)])
 
 
 def painel_instrumentos(P):
@@ -238,65 +242,7 @@ def tampa_tanque(P, SAIDA):
 
 
 # ---------- abas do tanque, tampas laterais, protetor da corrente ----------
-def tira(SAIDA, acab, fora):
-    """Remove de um acabamento os triângulos cujo centro cai em fora(centros)."""
-    for k, (V, F) in enumerate(SAIDA[acab]):
-        if F:
-            c = np.array([V[f].mean(0) for f in F]); m = fora(c); SAIDA[acab][k] = (V, [f for f, x in zip(F, m) if not x])
-
-
-def remenda(SAIDA, poli, eixo, s=1, passo=.008, sobra=.0012, folga=.022, grau=3):
-    """Pele lisa sobre um trecho defeituoso da pintura: lê a casca por raios, ajusta uma superfície pela parte de fora e emenda com ela na borda. eixo 'y': de lado; 'z': de cima."""
-    arv = bvh(SAIDA["pintura"]); q = np.array(poli); xs = np.arange(q[:, 0].min() - .012, q[:, 0].max() + .012, .005); ws = np.arange(q[:, 1].min() - .012, q[:, 1].max() + .012, .005); C = np.full((len(xs), len(ws)), np.nan)
-    for i, x in enumerate(xs):
-        for j, w in enumerate(ws):
-            h = arv.ray_cast(Vector((x, s * .6, w)), Vector((0, -s, 0)))[0] if eixo == "y" else arv.ray_cast(Vector((x, w, 1.4)), Vector((0, 0, -1)))[0]
-            if h and (abs(h.y) > .05 if eixo == "y" else h.z > .80): C[i, j] = abs(h.y) if eixo == "y" else h.z
-    X, W = np.meshgrid(xs, ws, indexing="ij"); d = np.where(dentro_de(X.ravel(), W.ravel(), list(poli)) > 0, borda_a(X.ravel(), W.ravel(), list(poli)), 0).reshape(X.shape); ok = ~np.isnan(C)
-    if eixo == "z":                                                      # de cima: só tira rasgos (mediana 5 × 5), sem encher os vincos
-        Q = np.pad(np.where(ok, C, np.nan), 2, mode="edge"); C = np.where(ok, np.nanmedian(np.stack([Q[2 + a:Q.shape[0] - 2 + a, 2 + b:Q.shape[1] - 2 + b] for a in range(-2, 3) for b in range(-2, 3)]), 0), C)
-    u, v = (X - q[:, 0].mean()) / .15, (W - q[:, 1].mean()) / .15; B = np.stack([u ** a * v ** b for a in range(grau + 1) for b in range(grau + 1 - a)], -1); p = np.ones(ok.sum())
-    for _ in range(25):                                                  # mínimos quadrados assimétricos: o que está para dentro quase não pesa
-        k = np.linalg.lstsq(B[ok] * p[:, None], C[ok] * p, rcond=None)[0]; r = C[ok] - B[ok] @ k; p = np.where(r > 0, 1, .06)
-    fit = B @ k; C = np.where(ok, C, fit); C = np.where(W < .895, np.maximum(C, fit - .0025), C) if eixo == "y" else C; m = np.clip(d / folga, 0, 1); m = m * m * (3 - 2 * m); Y = (C + m * (np.maximum(fit, C) - C) if eixo == "y" else C)
-    for _ in range(16):                                                  # alisa, menos na borda
-        Z = np.pad(Y, 1, mode="edge"); Z = (Z[:-2, 1:-1] + Z[2:, 1:-1] + Z[1:-1, :-2] + Z[1:-1, 2:] + 4 * Z[1:-1, 1:-1]) / 8; Y = Y + np.clip(d / .010, 0, 1) * (Z - Y)
-    def g(x, w):
-        i, j = np.clip((x - xs[0]) / .005, 0, len(xs) - 1.001), np.clip((w - ws[0]) / .005, 0, len(ws) - 1.001); a, b = int(i), int(j); e, f = i - a, j - b
-        return float(Y[a, b] * (1 - e) * (1 - f) + Y[a + 1, b] * e * (1 - f) + Y[a, b + 1] * (1 - e) * f + Y[a + 1, b + 1] * e * f)
-    if eixo == "y":
-        S = lambda x, z: (lambda p, n: ((p[0], s * p[1], p[2]), R(n[0], s * n[1], n[2])))(*sup(g, "y")(x, z))
-    else:
-        def S(x, y, e=1e-3):
-            n = R(-(g(x + e, y) - g(x - e, y)) / (2 * e), -(g(x, y + e) - g(x, y - e)) / (2 * e), 1); return ((x, y, g(x, y)), n / np.linalg.norm(n))
-    return painel(arredonda(list(poli), .012), S, sobra, .018 if eixo == "y" else .004, .0012, passo)
-
-
 def corpo(P, SAIDA):
-    # tanque: o lado era côncavo na casca antiga e na UG2 é uma face só; o alto tinha rasgos
-    lado_ = [(1.054, .799), (1.050, .822), (1.030, .872), (.996, .918), (.930, .940), (.840, .940), (.745, .930), (.665, .908), (.650, .890), (.662, .868), (.742, .850), (.862, .826), (.905, .806), (.985, .790)]
-    novas = [remenda(SAIDA, lado_, "y", s) for s in (1, -1)]; P("pintura", *novas)
-    P("pintura", remenda(SAIDA, [(.970, -.060), (.985, 0), (.970, .060), (.900, .092), (.840, .102), (.700, .102), (.600, .085), (.580, 0), (.600, -.085), (.700, -.102), (.840, -.102), (.900, -.092)], "z", sobra=.0010))
-    aba = [(.808, .753), (.872, .722), (.909, .705), (.921, .696), (.938, .660), (.947, .6535), (1.082, .660), (1.104, .673), (1.167, .727), (1.164, .742), (1.150, .748), (1.075, .778), (.985, .790), (.915, .792), (.870, .772)]
-    pint = bvh(SAIDA["pintura"]); sup_ = {}
-    for s in (1, -1):
-        q = [(x, z, abs(h.y)) for x in np.linspace(.84, 1.14, 19) for z in np.linspace(.67, .785, 12) if dentro_de(np.array([x]), np.array([z]), aba)[0] > .004 for h in [pint.ray_cast(Vector((x, s * .6, z)), Vector((0, -s, 0)))[0]] if h and abs(h.y) > .08]
-        q = np.array(q); base = lambda x, z: np.stack([np.ones_like(x), x - 1, z - .72, (x - 1) ** 2, (x - 1) * (z - .72), (z - .72) ** 2], -1); m = np.ones(len(q), bool)
-        for _ in range(4):
-            k = np.linalg.lstsq(base(q[m, 0], q[m, 1]), q[m, 2], rcond=None)[0]; r = np.abs(base(q[:, 0], q[:, 1]) @ k - q[:, 2]); m = r < max(.004, np.percentile(r, 70))
-        sup_[s] = (lambda k: lambda x, z: float(base(np.array(x), np.array(z)) @ k))(k)
-    limpa = [(.79, .60), (1.20, .60), (1.20, .742), (1.145, .742), (1.072, .7715), (1.030, .7820), (.985, .7930), (.918, .802), (.880, .800), (.862, .775), (.79, .742)]
-    tira(SAIDA, "pintura", lambda c: (np.abs(c[:, 1]) > .085) & (dentro_de(c[:, 0], c[:, 2], limpa) > 0))
-    for s in (1, -1):
-        dobra = lambda x: float(np.interp(x, [.90, 1.105], [.708, .6735]))          # vinco vivo: embaixo dele a aba vira para o chão (foto da moto cinza)
-        g = (lambda q: lambda x, z: q(x, max(z, dobra(x))) + .004 - .62 * max(0, dobra(x) - z))(sup_[s]); S = lambda x, z: (lambda p, n: ((p[0], s * p[1], p[2]), R(n[0], s * n[1], n[2])))(*sup(g, "y")(x, z))
-        P("pintura", painel(arredonda(aba, .0015), S, .0022, .030, .0012, .006, linhas=[[(.90, .708), (1.105, .6735)]]))
-    tira(SAIDA, "fosco", lambda c: (c[:, 0] > 1.09) & (c[:, 0] < 1.20) & (np.abs(c[:, 1]) > .10) & (c[:, 2] > .63) & (c[:, 2] < .80))
-    todos = bvh(SAIDA["pintura"] + SAIDA["fosco"] + SAIDA["grafite"])
-    for s in (1, -1):                                                    # entrada de ar em cunha, com o vinco que sai dela para a frente
-        P("tela", inflar(*decalque([(.838, .916), (.874, .901), (.908, .879), (.934, .846), (.948, .816), (.910, .824), (.877, .838)], todos, de_lado(s), .0022), -.001))
-        g = sup_[s]; S = lambda x, z: (lambda p, n: ((p[0], s * p[1], p[2]), R(n[0], s * n[1], n[2])))(*sup(g, "y")(x, z))
-        P("fosco", painel(arredonda([(.850, .800), (.876, .832), (.912, .820), (.952, .811), (1.074, .776), (1.066, .766), (.985, .778), (.915, .784), (.872, .762)], .004), S, .0100, .034, .003, .007))
     # tampas laterais: na casca da artista havia um vão; a da UG2 é fechada, com uma tela de colmeia em cavidade
     fecha = [(.330, .690), (.360, .640), (.420, .612), (.500, .592), (.540, .609), (.600, .640), (.640, .661), (.655, .680), (.600, .690), (.480, .694), (.380, .694)]; rede = [(.334, .7035), (.420, .7055), (.500, .699), (.545, .686), (.584, .675), (.490, .631), (.494, .649)]
     y = lambda x, z: .1665 - .10 * max(0, .625 - z) - .05 * max(0, x - .56)
@@ -387,14 +333,14 @@ def amortecedor(P, ENC):
 def paralama(P, dois, L, RD):
     ang = lambda g, r, y: (L + r * math.cos(math.radians(g)), y, RD + r * math.sin(math.radians(g)))
     # corpo: frente larga e reta, como nas fotos de frente e do anúncio 52JL2584; ressalto no meio, atrás
-    sec = [(58.5, .3225, .083, .013, 0), (60, .3245, .087, .018, 0), (64, .3275, .091, .026, 0), (74, .3295, .094, .036, 0), (88, .3315, .097, .042, 0), (101, .3320, .098, .046, .001), (116, .3300, .096, .050, .006), (136, .3280, .090, .052, .007), (156, .3285, .082, .049, .004), (172, .3300, .075, .044, 0), (184, .331, .069, .038, 0), (192, .331, .060, .028, 0)]
+    sec = [(58.5, .3225, .083, .013, 0), (60, .3245, .087, .018, 0), (64, .3275, .091, .026, 0), (74, .3295, .094, .036, 0), (88, .3315, .097, .042, 0), (101, .3320, .098, .046, .004), (116, .3300, .096, .050, .009), (136, .3280, .090, .052, .010), (156, .3285, .082, .049, .006), (172, .3300, .075, .044, 0), (184, .331, .069, .038, 0), (192, .331, .060, .028, 0)]
     # seção em trapézio: alto quase plano, quina suave e abas que abrem para os lados (giro-01)
-    G = [espelha_linha([ang(g, r + e, 0), ang(g, r + e * .6, .010), ang(g, r - .01 * h - .0006, w * .38), ang(g, r - .06 * h, w * .60), ang(g, r - .34 * h, w * .78), ang(g, r - h, w)]) for g, r, w, h, e in sec]
-    P("fosco", inflar(*grade(G, 81, 41), -.003))
+    G = [espelha_linha([ang(g, r + e, 0), ang(g, r + e * .6, .010), ang(g, r - .02 * h - .0006, w * .32), ang(g, r - .08 * h, w * .56), ang(g, r - .42 * h, w * .76), ang(g, r - h, w)]) for g, r, w, h, e in sec]
+    P("fosco", inflar(*dobra(G, 81, 51, qv=(2, 4, 6, 8)), -.003))
     # saia de baixo, da aba do garfo até perto da ponta, com o filete claro
     s = [[(1.262, .076, .588), (1.300, .0765, .592), (1.360, .0755, .589), (1.420, .0735, .578), (1.466, .070, .565)], [(1.258, .090, .578), (1.300, .092, .581), (1.360, .088, .576), (1.415, .080, .566), (1.446, .073, .557)], [(1.268, .104, .560), (1.305, .108, .562), (1.350, .101, .558), (1.385, .087, .550), (1.408, .074, .546)]]
     aba = s + [[(1.276, .113, .535), (1.310, .118, .536), (1.350, .113, .534), (1.366, .104, .532), (1.374, .092, .530)], [(1.284, .117, .500), (1.316, .124, .500), (1.346, .122, .500), (1.362, .114, .502), (1.366, .104, .504)], [(1.303, .117, .445), (1.328, .124, .443), (1.350, .122, .443), (1.362, .115, .445), (1.366, .106, .446)], [(1.322, .115, .398), (1.339, .121, .394), (1.353, .120, .394), (1.361, .114, .395), (1.364, .107, .396)], [(1.338, .112, .356), (1.343, .115, .350), (1.347, .115, .350), (1.350, .113, .352), (1.353, .110, .354)]]
-    V, F = grade(aba, 57, 29); P("fosco", *dois(inflar(V, F, -.004))); P("prata", *dois(tubo([(1.340, .117, .432), (1.340, .1245, .432)], .0065, 6)))
+    V, F = dobra(aba, 57, 29, qu=(2,), qv=(1, 3)); P("fosco", *dois(inflar(V, F, -.004))); P("prata", *dois(tubo([(1.340, .117, .432), (1.340, .1245, .432)], .0065, 6)))
     P("faixa2", *dois(decalque([(1.316, .584), (1.436, .565), (1.392, .5525), (1.372, .5535)], BVHTree.FromPolygons([Vector(v) for v in V], F), de_lado(1), .0016, .007)))
     G = [[(1.150, .070, .500), (1.205, .092, .492), (1.255, .108, .468)], [(1.128, .072, .462), (1.200, .094, .455), (1.262, .108, .436)], [(1.120, .072, .430), (1.170, .090, .430), (1.225, .100, .424)]]
     P("fosco", *dois(inflar(*grade(G, 15, 17), -.004)), *dois(tubo([(1.245, .100, .437), (1.245, .114, .437)], .0085, 12)))
@@ -429,16 +375,7 @@ def pneu(P, cx, raio, larg, pares):
 # ---------- lanterna ----------
 def lanterna(P, SAIDA):
     """Item 7 da prancha 47: uma lente de cada lado, rente à rabeta, sem vãos."""
-    f = lambda y, z: float(np.interp(z, [.820, .844, .868, .880, .892, .904], [-.010, -.048, -.087, -.107, -.128, -.169])); n = R(-.86, 0, .51); S = lambda y, z: ((f(y, z), y, z), n)
-    def sobra(c):                                                        # lascas da casca antiga que furavam a lente
-        fora = np.array([np.dot(q - R(f(q[1], q[2]), q[1], q[2]), n) for q in c]); return (np.abs(c[:, 1]) < .108) & (c[:, 2] > .818) & (c[:, 2] < .8915) & (c[:, 0] < .02) & (fora > .0008)
-    tira(SAIDA, "pintura", sobra)
-    # beirada pintada entre as lanternas e o banco: na casca antiga havia duas frestas ali (foto giro-08)
-    zz = [.884, .896, .908, .920]; xc = lambda z: np.interp(z, zz, [-.110, -.135, -.176, -.192]); xl = lambda z: np.interp(z, zz, [-.097, -.107, -.116, -.124])
-    X = lambda y, z: (float(np.interp(abs(y), [.018, .100], [xc(z), xl(z)])), y, z)
-    beira = [(.016, .8935), (.052, .8935), (.070, .886), (.100, .890), (.100, .920), (.016, .920)]
-    for p in (beira, espelha_poli(beira)):
-        P("pintura", painel(arredonda(p, .002), lambda y, z: (X(y, z), n), .001, .008, .001, .008))
+    f = lambda y, z: float(np.interp(z, [.820, .844, .868, .880, .892, .904], [-.010, -.048, -.087, -.107, -.128, -.169])); n = R(-.47, 0, -.88); S = lambda y, z: ((f(y, z), y, z), n)
     m = [(.0125, .8925), (.062, .8925), (.082, .866), (.101, .823), (.064, .823), (.046, .845), (.024, .853), (.017, .872)]
     for p in (m, espelha_poli(m)):
         P("brilho", painel(arredonda([(a + (.0022 if a > 0 else -.0022) * (1 if abs(a) > .04 else -1), b + (.002 if b > .858 else -.002)) for a, b in p], .003), S, .0022, .010, .001, .008))

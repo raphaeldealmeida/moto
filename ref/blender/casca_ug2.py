@@ -5,6 +5,8 @@ Entrada: a casca da artista (lab/public/pecas/terceiros/ns200-casca.glb, CC BY-N
 O que faz: separa a casca em pedaços soltos, guarda os que são iguais na UG2, põe rodas e entre-eixos na medida da ficha,
 encaixa freios, amortecedor e balança do projeto e modela em cima das fotos o que mudou. Referencial: x frente, y esquerda, z cima; metros.
 Cada malha sai com o nome do acabamento ('pintura', 'faixa', 'fosco'...): a página dá a cor.
+
+Estado em 28/12/2026: estes scripts geram a casca da P71, reprovada e fora do site. A publicada saiu dos scripts do commit 35bf1d9 (P70).
 """
 import json
 import math
@@ -72,7 +74,7 @@ INTEIROS = {
 }
 
 
-SAIU = {"Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023"}
+SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023"}
 
 
 def fica(nome, lo, hi, n):
@@ -177,6 +179,10 @@ def casca():
                 continue                                                # reforço interno do quadro antigo
             if nome == "Cylinder.084" and V[:, 1].max() < -.15 and V[:, 0].max() > .60:
                 continue                                                # pedal do freio: refeito na P70
+            if acab == "fosco" and V[:, 0].min() < -.15 and V[:, 0].max() < .02 and V[:, 2].min() > .885 and np.ptp(V[:, 0]) > .1:
+                continue                                                # alças do garupa: refeitas na P71 (casca_ug2_corpo.py)
+            if acab == "fosco" and V[:, 2].min() > .60 and V[:, 2].max() < .97 and ((V[:, 0].max() > 1.15 and V[:, 0].min() > .90) or (V[:, 0].min() > .50 and V[:, 0].max() < .66 and V[:, 2].min() > .84)):
+                continue                                                # chapa atrás da aba e almofada do tanque: refeitas na P71
             if nome in ("Cube.010", "Cube.013") and len(F) > 200:
                 V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
             if nome == "Cube.017":

@@ -37,6 +37,17 @@ def grade(G, nu, nv, linear=False):
     return B.reshape(-1, 3), F
 
 
+def dobra(G, nu, nv, qu=(), qv=()):
+    """Como `grade`, mas a superfície dobra em quina viva nas linhas `qu` e nas colunas `qv` (índices dos pontos de controle), sem prega."""
+    def f(P, n, ks):
+        m = len(P) - 1; ks = [0] + sorted(k for k in ks if 0 < k < m) + [m]; out = [P[:1]]
+        for a, b in zip(ks, ks[1:]):
+            out.append(catmull(P[a:b + 1], max(2, round((n - 1) * (b - a) / m) + 1))[1:])
+        return np.concatenate(out)
+    G = np.asarray(G, float); A = np.stack([f(G[:, j], nu, qu) for j in range(G.shape[1])], 1); B = np.stack([f(l, nv, qv) for l in A]); nu, nv = B.shape[:2]
+    return B.reshape(-1, 3), [[i * nv + j, i * nv + j + 1, (i + 1) * nv + j + 1, (i + 1) * nv + j] for i in range(nu - 1) for j in range(nv - 1)]
+
+
 def dentro_de(a, b, poli):
     """Distância (m) para dentro do polígono, no plano; 0 fora dele."""
     P = np.array(poli, float); Q = np.roll(P, -1, 0); d = np.full(len(a), 9.0); cruza = np.zeros(len(a), int)
@@ -152,6 +163,8 @@ def tudo(por, SAIDA, ENC):
     dois = lambda m: (m, espelho(m))
     import casca_ug2_detalhe as d
     import casca_ug2_mecanica as m
+    import casca_ug2_corpo as corpo
+    corpo.tudo(P, dois)
     pneus(P, L, RT, RD); garfo(P, L, RD); guidao(P, dois); d.farol(P, dois); d.paralama(P, dois, L, RD); traseira(P, dois); d.lanterna(P, SAIDA)
     d.amortecedor(P, ENC); m.tudo(P, RT); d.corpo(P, SAIDA); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
     mestre(ENC)
@@ -303,9 +316,9 @@ def mestre(ENC):
 
 # ---------- faixas: projetadas de lado sobre tanque, rabeta, máscara e protetor inferior ----------
 FAIXAS = {   # (x, z) lidos na foto do lado direito; os nomes seguem o que muda de cor
-    "faixa_tanque": [[(.572, .853), (.586, .870), (.702, .890), (.735, .886), (.862, .847), (.866, .834), (.742, .857), (.642, .838)]],
-    "faixa_bico": [[(1.090, .7625), (1.100, .755), (1.150, .738), (1.116, .757)]],
-    "faixa_rabeta": [[(.026, .838), (.090, .800), (.190, .762), (.262, .768), (.312, .727), (.262, .722), (.196, .726), (.135, .752)]],
+    "faixa_tanque": [[(.574, .856), (.587, .869), (.702, .896), (.722, .896), (.864, .854), (.874, .831), (.757, .854), (.744, .854), (.645, .831)]],
+    "faixa_bico": [[(1.058, .803), (1.100, .779), (1.123, .763), (1.148, .7385), (1.095, .765)]],
+    "faixa_rabeta": [[(.028, .846), (.120, .807), (.207, .779), (.270, .779), (.317, .7345), (.235, .734), (.185, .742), (.110, .786)]],
     "faixa_baixa": [[(.868, .772), (.925, .784), (.905, .738), (.848, .752)], [(.940, .786), (.998, .778), (.978, .726), (.920, .734)], [(1.013, .776), (1.066, .766), (1.050, .708), (.993, .722)]],
 }
 
@@ -315,7 +328,7 @@ def faixas(P, SAIDA, L, RT, RD):
     for nome, ps in FAIXAS.items():
         for pol in ps:
             for s in (1, -1):
-                P(nome, decalque(pol, pint, de_lado(s), 0.0016 if nome != "fosco" else 0.0010))
+                P(nome, decalque(pol, pint, de_lado(s), 0.0013, 0.0034))
     # filete no aro, dos dois lados
     for cx, r, g0, g1 in ((0, RT, 60, 125), (L, RD, -20, 40)):
         for s in (1, -1):
