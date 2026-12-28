@@ -1566,6 +1566,17 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "ad98b10034cacf6f4c5dbcf5908cba6e96bfa317d03034514fb8f9ade1595b19"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF122134-partonwheels-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://partonwheels.com/wp-content/uploads/2024/05/JF122134-optimized.jpg",
+     "documento": null,
+     "local": "https://partonwheels.com/product/rear-mono-shock-absorber-black-for-pulsar-ns-160-ns125-ns200-usd-fork-bajaj/",
+     "loja": "Part On Wheels",
+     "vendedor": null,
+     "data": "2026-12-27",
+     "sha256": "f0411d80929de790787fd0673ce304522067ccaa8df218bc993702d7d08a88e3"
     }
    ],
    "compra": [

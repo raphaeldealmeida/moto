@@ -271,6 +271,18 @@ Só verificação: a casca é nível A (forma aproximada), sem cota medida, e na
 Reprovou: corrige-se o apontado e julga-se com três juízes novos. Vale a média da rodada, sem arredondar.
 **Expectativa:** a frente passa com folga; o risco está na silhueta do 3/4 de trás e na nota de forma do farol.
 
+## P69: acabamento da casca UG2 (regra escrita antes de modelar, 27/12/2026)
+
+Só verificação, como a P68. Passa se:
+1. Silhueta: nas quatro fotos separadas da P68, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,01 em relação à P68 (0,918).
+2. Juízes: três novos, sem contexto, com a instrução da 2ª rodada da P68, comparam às cegas a casca da P68 com a nova, em ordem trocada. Os três preferem a nova, e a nota de forma dela tem média acima de 3,5.
+3. Pedidos do dono: cada juiz responde sim ou não, com foto real ao lado, a sete itens (farol de peça única, tampa do tanque, setas para fora, tampa lateral fechada, escapamento visível por baixo, esticador em disco com ranhuras, amortecedor). Cada item precisa de pelo menos dois sins em três.
+4. Tela cheia: entra e sai em "Só a moto" e em "Peças por dentro", no computador e em 390 px, também onde o navegador não oferece tela cheia (iPhone), sem erro de console.
+5. Raio X: silencioso, farol e painel novos com pelo menos 95 % das amostras dentro da caixa que a peça da casca ocupa.
+
+Reprovou: corrige-se o apontado e julga-se com três juízes novos. Vale a média da rodada, sem arredondar.
+**Expectativa:** o farol e o esticador passam; o risco é a nota geral ficar em 3,5 de novo, porque os juízes descontam pneu, espelhos e motor simplificados.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

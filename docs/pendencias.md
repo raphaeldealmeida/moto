@@ -701,7 +701,8 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 
 ## P69: acabamento da casca UG2 e peças do raio X
 
-**Ler:** `docs/lotes/conferencia-p68.md`, a regra da P68 em `docs/margens.md` e os scripts `ref/blender/casca_ug2.py` e `casca_ug2_pecas.py`.
-**Fazer:** (1) na casca: borda de baixo da aba do tanque, bico do para-lama dianteiro, lâmina solta acima do pisca, cilindro claro atrás do painel, sulcos do pneu, caixa do escape e lanterna; (2) em "Peças por dentro": refazer em L1 o silencioso, o farol e o painel, que ainda têm a forma da moto antiga.
-**Pronto:** os critérios 1 e 2 da P68 de novo, com três juízes novos e a mesma instrução da 2ª rodada, e nota acima de 3,5; as três peças do raio X dentro da casca.
-**Não fazer:** ajustar a forma olhando para as quatro fotos separadas; pôr logos ou o "200"; chamar a forma de medida.
+**Ler:** `docs/lotes/conferencia-p68.md`, a regra da P69 em `docs/margens.md` e os scripts `ref/blender/casca_ug2.py` e `casca_ug2_pecas.py`.
+**Pedidos do dono (27/12/2026):** (a) farol refeito como peça única (JL401029, prancha 46); (b) tampa do tanque; (c) setas traseiras com a lente para fora; (d) tampa lateral abaixo do banco fechada dos dois lados, com a tela em cavidade; (e) escapamento visível quando se gira a moto por baixo; (f) esticador da corrente em disco com ranhuras (JL122001 e JL122009, prancha 26); (g) conjunto do amortecedor pela foto do dono; (h) tela cheia em `#MOTO`, nas duas visões. Quando faltar referência, procurar no catálogo e em marketplaces.
+**Fazer também:** borda da aba do tanque, bico do para-lama dianteiro, lâmina solta acima do pisca, cilindro claro atrás do painel, sulcos do pneu, lanterna; em "Peças por dentro", refazer em L1 o silencioso, o farol e o painel.
+**Pronto:** os critérios da regra, com laudo em `docs/lotes/conferencia-p69.md`.
+**Não fazer:** ajustar a forma olhando para as quatro fotos separadas; pôr logos ou o "200"; chamar a forma de medida; publicar as fotos de `capturas/`.

@@ -1149,6 +1149,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5a906c648e2d3dd1d420e1ff3c618d11f5a985339891a1e9b844ae7b1ace9695"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-partonwheels-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://partonwheels.com/wp-content/uploads/2025/02/download-1-2-optimized.jpeg",
+     "documento": null,
+     "local": "https://partonwheels.com/product/head-light-for-bajaj-pulsar-ns160-led-type/",
+     "loja": "Part On Wheels",
+     "vendedor": null,
+     "data": "2026-12-27",
+     "sha256": "ea876773df265454dcdc47ef6c4114107ee73abb4d6f16876545f227b6d4a724"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-partonwheels-2.jpg",
+     "tipo": "anuncio",
+     "url": "https://partonwheels.com/wp-content/uploads/2025/02/Screenshot-2025-02-27-141238-optimized.jpg",
+     "documento": null,
+     "local": "https://partonwheels.com/product/head-light-for-bajaj-pulsar-ns160-led-type/",
+     "loja": "Part On Wheels",
+     "vendedor": null,
+     "data": "2026-12-27",
+     "sha256": "722798046be7deb67ef2fdc4ce9b2d87b3521c778337c7f766b03bee91b1dd6c"
     }
    ],
    "compra": [],
