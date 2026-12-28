@@ -105,6 +105,23 @@ th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom:
 @media (max-width: 800px) { .grade.f5 { grid-template-columns: 1fr; } }
 .palco3d { position: relative; height: min(68vh, 620px); min-height: 360px; background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
 @media (max-width: 760px) { .palco3d.palco-moto { height: min(68vh, 88vw); min-height: 260px; } }
+.palco3d.so-moto { background: radial-gradient(ellipse at 50% 38%, #f4f5f7 0%, #d3d7dc 78%); }
+html[data-tema="escuro"] .palco3d.so-moto { background: radial-gradient(ellipse at 50% 38%, #8b929b 0%, #4d535c 80%); }
+.moto-topo { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; }
+.moto-topo[hidden], .moto-barra[hidden], .moto-foto[hidden], .controles-foto[hidden] { display: none; }
+.moto-barra { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.moto-barra button { font: inherit; font-size: 0.88rem; min-height: 36px; padding: 5px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); cursor: pointer; display: inline-flex; align-items: center; gap: 7px; }
+.moto-barra button[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); font-weight: 600; }
+.moto-barra button i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--suave); }
+.moto-barra .moto-compara { margin-left: auto; }
+.moto-passa span { min-width: 17em; text-align: center; }
+.moto-par.comparando { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.moto-par.comparando .palco3d.palco-moto { height: auto; min-height: 0; aspect-ratio: 3 / 2; }
+.moto-foto { margin: 0; position: relative; aspect-ratio: 3 / 2; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; background: radial-gradient(ellipse at 50% 38%, #f4f5f7 0%, #d3d7dc 78%); }
+html[data-tema="escuro"] .moto-foto { background: radial-gradient(ellipse at 50% 38%, #8b929b 0%, #4d535c 80%); }
+.moto-foto img { width: 100%; height: 100%; display: block; }
+.moto-foto figcaption { position: absolute; left: 8px; bottom: 6px; font-size: 0.75rem; color: #1f2328; background: rgba(255,255,255,.75); padding: 1px 6px; border-radius: 4px; }
+@media (max-width: 760px) { .moto-par.comparando { grid-template-columns: 1fr; } .moto-barra .moto-compara { margin-left: 0; } .moto-barra button { min-height: 44px; } .moto-barra button { padding: 5px 9px; } .moto-passa span { min-width: 0; flex: 1 1 100%; order: -1; } }
 .palco3d canvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .rotulos3d { position: absolute; inset: 0; pointer-events: none; }
 .rotulos3d span { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; font-size: 0.72rem; line-height: 1.2; padding: 1px 5px; border-radius: 4px; white-space: nowrap; background: color-mix(in srgb, var(--papel) 82%, transparent); border: 1px solid var(--linha); color: var(--tinta); margin: -10px 0 0 6px; }

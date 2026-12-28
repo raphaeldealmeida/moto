@@ -4886,7 +4886,7 @@
     {
       "id": "eletrica.bateria_z",
       "nome": "Bateria: altura do centro acima do solo",
-      "valor": 0.778,
+      "valor": 0.76,
       "unidade": "m",
       "faixa": [
         0.735,
@@ -4900,7 +4900,7 @@
         "local": "Fotos do lado esquerdo (moto inteira, motor e roda traseira): abaixo do tubo de baixo do quadro só aparecem a mola e a parede, então a bateria e a caixa ficam acima dele. Limite de baixo: 0,735 m, com a escala do entre-eixos. Valor: o que deixa a bateria inteira atrás da carenagem do 3D, sem furar o banco"
       },
       "variante": "Pulsar NS200 FI ABS USD",
-      "nota": "Só desenha; não entra em conta. A carenagem do 3D (modelo de terceiros) é mais alta que a moto das fotos: uns 25 mm no virabrequim e mais no banco; o valor segue a carenagem do desenho. Antes: 0,685 m, lido na figura do chicote (p. 28 impressa), que deixava metade da bateria no vão acima da roda; antes disso, 0,62 m, a olho."
+      "nota": "Só desenha; não entra em conta. O valor segue a carenagem do desenho. Em 27/12/2026 ela foi refeita como a UG2 (P68), com o banco mais baixo, e a bateria desceu de 0,778 para 0,760 m: na altura antiga furava o assento em 2 cm. Antes: 0,685 m, lido na figura do chicote (p. 28 impressa), que deixava metade da bateria no vão acima da roda; antes disso, 0,62 m, a olho."
     },
     {
       "id": "eletrica.bateria_inclinacao",

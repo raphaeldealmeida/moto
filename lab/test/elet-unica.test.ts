@@ -108,7 +108,7 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
     expect(batem([...bat, ...curso(CURSO_PARADA, 158)], deles).length).toBeGreaterThan(0);   // o teste acusa: na primeira altura (0,62 m, 158 mm mais baixa) ela entrava no amortecedor
   }, 60000);
   it('a bateria, a caixa, os fusíveis e o cânister ficam dentro da moto: a carenagem cobre tudo, dos dois lados', () => {
-    const { descoberto } = carenagem('../public/pecas/terceiros/ns200-fantasma.glb', MOTO, [150, 900, 100, 600]);
+    const { descoberto } = carenagem('../public/pecas/terceiros/ns200-ug2.glb', MOTO, [150, 900, 100, 600]);
     const fora = (P: ArrayLike<number>, sobe = 0) => { let n = 0; for (let i = 0; i < P.length; i += 3) if (descoberto([P[i], P[i + 1] + sobe, P[i + 2]])) n++; return (100 * n) / (P.length / 3); };
     const caixa = ({ c, eixos, meia }: Caixa) => { const P: number[] = []; for (const u of [-1, -0.5, 0, 0.5, 1]) for (const v of [-1, 1]) for (const w of [-1, 0, 1]) P.push(...[0, 1, 2].map((j) => c[j] + u * meia[0] * eixos[0][j] + v * meia[1] * eixos[1][j] + w * meia[2] * eixos[2][j])); return P; };
     const bat = naMoto().filter(([n]) => /_bateria|^borne_m/.test(n)); expect(bat.length).toBeGreaterThan(2);
@@ -118,7 +118,7 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
     const cani = geometriaInjecao().find((g) => /canister/.test(g.id))!.formas.find((f) => f.tipo === 'cilindro')! as unknown as { centro: P; raio: number; comprimento: number }, C = naCena(cani.centro), P: number[] = [];
     for (let a = 0; a < 24; a++) for (const z of [-0.5, 0.5]) P.push(C[0] + 1000 * cani.raio * Math.cos((a * Math.PI) / 12), C[1] + 1000 * cani.raio * Math.sin((a * Math.PI) / 12), C[2] + z * 1000 * cani.comprimento);
     expect(fora(P), 'cânister').toBe(0);
-    expect(Math.max(...bat.map(([, s]) => fora(s.amostras, -93)))).toBeGreaterThan(25);   // o teste acusa: na altura de antes (0,685 m) ela aparecia
+    expect(Math.max(...bat.map(([, s]) => fora(s.amostras, 18)))).toBeGreaterThan(10);   // o teste acusa: na altura de antes (0,778 m), de quando a casca era a da Pulsar antiga, ela furava o banco
   }, 60000);
   it('nenhum fio atravessa peça nem outro fio, fora de onde se liga', () => {
     const P = [...naMoto(), ...motorPartida()], F = NOMES_FIO_U.map(fio), out: string[] = [];

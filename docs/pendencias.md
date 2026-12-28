@@ -86,6 +86,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P65 | Injeção: filtro de gasolina em linha não desenhado; código da bomba no grafo difere do catálogo da UG2 | dado | aberta |
 | P66 | Redução primária: o fato diz 3,272 e os dentes dão 72/22 = 3,273 | dado | aberta |
 | P67 | Arrefecimento: um juiz em três não viu que a ventoinha também liga com a moto parada | página | aberta |
+| P68 | Casca da moto como a UG2, quatro cores e comparação com a foto em `#MOTO` | 3D | feito (27/12/2026): `ns200-ug2.glb` no lugar da casca da Pulsar antiga, cores em `lab/src/ui/moto-cores.ts`; passou na 2ª rodada de juízes, no limite (3,50); laudo em `docs/lotes/conferencia-p68.md`; só verificação |
+| P69 | Casca UG2: acabamento apontado pelos juízes e peças do raio X (silencioso, farol, painel) ainda na forma antiga | 3D | aberta |
 
 ---
 
@@ -689,8 +691,17 @@ Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem per
 
 ## P68: a casca da moto como a UG2 do dono
 
+**Status:** feito (27/12/2026). Laudo em `docs/lotes/conferencia-p68.md`.
+
 Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Pulsar NS200 antiga: farol e máscara, garfo convencional, discos ondulados, painel de ponteiro, para-lamas, escape, lanterna e largura do guidão diferem da UG2.
 **Ler:** a regra em `docs/margens.md` ("P68") e `CREDITOS.md`.
 **Fazer:** (1) baixar as fotos do site da Bajaj (giro de 14, quatro cores, galeria) com origem; (2) achar a câmera de cada foto, separar as malhas e corrigir entre-eixos, pneus e guidão; (3) encaixar discos, pinças, amortecedor e balança já modelados; (4) refazer garfo invertido, para-lama, farol e máscara, painel e guidão; (5) refazer escape, tampas do radiador, protetor inferior, lanterna, suporte de placa e para-lama traseiro; (6) em `#MOTO`: "só a moto" com casca sólida, quatro cores (Cocktail Wine Red como padrão), botões de vista e comparação com a foto no mesmo ângulo; (7) conferir, julgar e publicar, também a versão translúcida.
 **Pronto:** os critérios da regra, com laudo em `docs/lotes/conferencia-p68.md`.
 **Não fazer:** tirar o protetor de motor (a moto do dono tem, e a foto de frente da Bajaj mostra); copiar o suporte de baú e a extensão do para-lama do dono; pôr logos, nomes ou o "200"; apagar a casca antiga (três fatos do monoshock vêm dela); chamar a forma de medida.
+
+## P69: acabamento da casca UG2 e peças do raio X
+
+**Ler:** `docs/lotes/conferencia-p68.md`, a regra da P68 em `docs/margens.md` e os scripts `ref/blender/casca_ug2.py` e `casca_ug2_pecas.py`.
+**Fazer:** (1) na casca: borda de baixo da aba do tanque, bico do para-lama dianteiro, lâmina solta acima do pisca, cilindro claro atrás do painel, sulcos do pneu, caixa do escape e lanterna; (2) em "Peças por dentro": refazer em L1 o silencioso, o farol e o painel, que ainda têm a forma da moto antiga.
+**Pronto:** os critérios 1 e 2 da P68 de novo, com três juízes novos e a mesma instrução da 2ª rodada, e nota acima de 3,5; as três peças do raio X dentro da casca.
+**Não fazer:** ajustar a forma olhando para as quatro fotos separadas; pôr logos ou o "200"; chamar a forma de medida.

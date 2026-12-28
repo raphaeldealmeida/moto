@@ -29,7 +29,7 @@ const ids = (d: Definicao) => {
 /** Peça "sob a carenagem" não aparece por fora, de nenhum lado. A carenagem é lida com o giro de meia volta; os pontos vão para esse referencial. */
 let casca: ReturnType<typeof carenagem> | undefined;
 const aparecem = (d: Definicao) => {
-  casca ??= carenagem('../public/pecas/terceiros/ns200-fantasma.glb', [0, 0, 0], [-1800, 600, 0, 1300]);
+  casca ??= carenagem('../public/pecas/terceiros/ns200-ug2.glb', [0, 0, 0], [-1800, 600, 0, 1300]);
   const a = Math.PI - d.moto.giro, c = Math.cos(a), s = Math.sin(a), leva = (p: P3): P => { const [x, y, z] = p.map((v, i) => v - d.moto.origem[i]); return [c * x + s * z, y, -s * x + c * z]; };
   return d.sobACarenagem.filter((x) => x.pontos.some((p) => casca!.descoberto(leva(p)))).map((x) => x.id);
 };
