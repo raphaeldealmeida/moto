@@ -22,6 +22,13 @@ import urllib.request
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 CATALOGO, FOTOS = RAIZ / 'dados/catalogo', RAIZ / 'lab/public/catalogo/fotos'
 MAXIMO = 12 * 1024 * 1024
+ACESSORIO = re.compile(r'\b(ba[úu]|bagageiro|slider|afastador|universal|tuning)\b', re.I)
+
+
+def evitar():
+    """Domínios da lista "Sites a evitar" de docs/fontes-sites.md (só acessórios, decisão do dono)."""
+    t = (RAIZ / 'docs/fontes-sites.md').read_text(encoding='utf-8').split('## Sites a evitar', 1)[1].split('\n## ', 1)[0]
+    return re.findall(r'`([a-z0-9.-]+\.[a-z]{2,})`', ' '.join(l.split(':')[0] for l in t.split('\n') if l.startswith('- ')))
 
 
 def extensao(b):
@@ -62,6 +69,10 @@ def baixar(pedido, ensaio):
         ruim += [f"{it.get('peca')}: falta {c}" for c in ('codigo', 'peca', 'fichas', 'loja', 'sigla', 'titulo', 'documento', 'nota', 'fotos') if not it.get(c)]
         ruim += [f"ficha {i} não existe" for i in it.get('fichas') or [] if i not in ids]
         ruim += [f"{c} só com letras, números e hífen: {it.get(c)}" for c in ('codigo', 'peca', 'sigla') if not re.fullmatch(r'[A-Za-z0-9-]+', it.get(c) or '')]
+    maus = evitar()
+    for it in itens:
+        ruim += [f'site só de acessórios, recusado: {u}' for u in [it.get('documento') or '', *(it.get('fotos') or [])] if any(re.search(rf'//([^/]+\.)?{re.escape(m)}(/|$)', u) for m in maus)]
+        if ACESSORIO.search(it.get('titulo') or ''): print(f"ATENÇÃO, parece acessório: {it['titulo']}")
     if ruim: sys.exit('\n'.join(ruim))
     ja = {ft['sha256'] for _, f in fichas() for ft in f['fotos']}; usados = {p.stem for p in FOTOS.iterdir()}
     destino = pathlib.Path.home() / 'tmp/referencias' if ensaio else FOTOS; destino.mkdir(parents=True, exist_ok=True)

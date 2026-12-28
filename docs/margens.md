@@ -296,7 +296,7 @@ As correções saem de comparação lado a lado com as dez fotos de modelagem e 
 
 ## P71: tanque, máscara, radiador, banco e rabeta da casca UG2 (regra escrita antes de modelar, 28/12/2026)
 
-Só verificação, como a P70. Referências novas: 109 fotos de 23 anúncios (ChapaMotoParts, Mercado Livre e ScamMotoParts), além das 14 da capa e das abas do tanque. Passa se:
+Só verificação, como a P70. Referências novas: 102 fotos de 21 anúncios (ChapaMotoParts e Mercado Livre; sete da ScamMotoParts saíram antes de modelar, porque o acessório cobria a peça), além das 14 da capa e das abas do tanque. Passa se:
 1. Silhueta: nas quatro fotos separadas da P68, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,01 em relação à P70 (0,918).
 2. Juízes: **uma rodada só**, três juízes novos, sem contexto, com a mesma instrução da P70, comparando às cegas a casca publicada na P70 com a nova, em ordem trocada. Os três preferem a nova, e a nota de forma dela tem média acima de 3,5.
 3. Peças: sim ou não, com foto real ao lado, em oito itens: capa do tanque com as abas; máscara com a bolha e a moldura do farol; grade e capas do radiador; bancos; rabeta com a lanterna; para-lama dianteiro; e as duas peças corrigidas na P70 sem julgamento, tampas do motor e espelhos. Cada item precisa de pelo menos dois sins em três.

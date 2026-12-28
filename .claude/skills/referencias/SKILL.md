@@ -18,6 +18,8 @@ mandar mensagem a vendedor, entrar em conta, digitar senha, aceitar termos por e
 
 ## 2. Onde procurar
 
+**Nunca use site só de acessórios** (dono, 28/12/2026): estão em "Sites a evitar", no mesmo arquivo, e o script os recusa. Achou outro, acrescente lá.
+
 Leia `docs/fontes-sites.md` **antes** da primeira busca: diz o que cada site tem e por onde ele abre. Ordem que mais rendeu:
 
 | Site | Caminho | Para quê |
@@ -70,6 +72,8 @@ Abra as fotos e responda, para cada anúncio:
       "D200 2023-2025" e a lista diz "2025-2026": prefira os códigos de loja `005315xx` a `005317xx`, com os dois iguais.
 - [ ] As fotos são do anúncio? A página traz também as de produtos relacionados: fique só com as do código da loja.
 - [ ] É foto real? Descarte imagem de IA, desenho de outra moto e foto de catálogo genérico.
+- [ ] **Sem acessório na frente** (dono, 28/12/2026): baú, suporte, protetor, slider, adesivo e capa confundem mais do que ajudam. Se o acessório cobre ou
+      altera a peça, não registre a foto; procure a peça limpa. Se só aparece ao lado, registre e diga na nota o que não é da moto.
 - [ ] Original, usada ou paralela? Diga na nota.
 - [ ] A cor é a da ficha? Peça pintada tem uma ficha por cor.
 
