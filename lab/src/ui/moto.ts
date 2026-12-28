@@ -153,7 +153,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
       foto.querySelector('figcaption')!.textContent = 'Foto: Bajaj do Brasil';
       passa.querySelector('span')!.textContent = `${f.nome} (${comparando + 1} de ${FOTOS.length})`;
       info.textContent = `As fotos do site são da moto branca; o modelo fica branco para comparar. Nesta foto a silhueta coincide ${num(100 * f.iou, 0)} %${f.conferencia ? ' (foto que não foi usada para modelar)' : ''}.`;
-      cameraDaFoto(camera, f.c, (p) => v3(p));
+      cameraDaFoto(camera, f.c, (p) => v3(p), palco.clientWidth / Math.max(1, palco.clientHeight));
     } else { camera.up.set(0, 1, 0); camera.clearViewOffset(); info.textContent = 'Arraste para girar; role para aproximar.'; orbita.update(); }
     vestir(); tamanho();
   }
@@ -264,7 +264,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
 
   function tamanho() {
     const w = palco.clientWidth || 700, hh = palco.clientHeight || Math.round(w * 0.6);
-    if (comparando >= 0) { renderer.setSize(w, hh, false); cameraDaFoto(camera, FOTOS[comparando].c, (p) => v3(p)); return; }
+    if (comparando >= 0) { renderer.setSize(w, hh, false); cameraDaFoto(camera, FOTOS[comparando].c, (p) => v3(p), w / hh); return; }
     // Quadro estreito (celular): abre o campo de visão para a moto não ficar cortada dos lados.
     camera.fov = 2 * Math.atan(Math.tan((32 / 2) * Math.PI / 180) * Math.max(1, 1.5 / (w / hh))) * 180 / Math.PI;
     renderer.setSize(w, hh, false); camera.aspect = w / hh; camera.updateProjectionMatrix();

@@ -21,9 +21,11 @@ export function daFoto(c: number[]): { pos: P3; frente: P3; cima: P3; fov: numbe
   const cima = [0, 1, 2].map((i) => ci0[i] * cos(ro) - di0[i] * sin(ro)) as P3;
   return { pos: [0, 1, 2].map((i) => ALVO[i] + f[i] * d) as P3, frente: f, cima, fov: (2 * Math.atan(FOTO_A / 2 / (s * d)) * 180) / Math.PI, dx: FOTO_L / 2 - cx, dy: FOTO_A / 2 - cy };
 }
-/** Põe a câmera do Three.js no lugar da câmera da foto. `v3` leva da moto para a cena. */
-export function cameraDaFoto(camera: THREE.PerspectiveCamera, c: number[], v3: (p: P3) => THREE.Vector3) {
+/** Põe a câmera do Three.js no lugar da câmera da foto. `v3` leva da moto para a cena.
+ *  `quadro` é largura ÷ altura do painel: fora de 3:2 (tela cheia), a vista ganha margem como a foto (`object-fit: contain`), sem esticar. */
+export function cameraDaFoto(camera: THREE.PerspectiveCamera, c: number[], v3: (p: P3) => THREE.Vector3, quadro = FOTO_L / FOTO_A) {
   const k = daFoto(c), pos = v3(k.pos), alvo = v3(ALVO as P3);
   camera.up.copy(v3(k.cima)); camera.position.copy(pos); camera.lookAt(alvo); camera.fov = k.fov; camera.aspect = FOTO_L / FOTO_A;
-  camera.setViewOffset(FOTO_L, FOTO_A, k.dx, k.dy, FOTO_L, FOTO_A); camera.updateMatrixWorld();
+  const l = Math.max(FOTO_L, FOTO_A * quadro), a = l / quadro;
+  camera.setViewOffset(FOTO_L, FOTO_A, k.dx - (l - FOTO_L) / 2, k.dy - (a - FOTO_A) / 2, l, a); camera.updateMatrixWorld();
 }
