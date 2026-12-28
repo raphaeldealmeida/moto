@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 270 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 271 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -679,7 +679,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P72 · Casca UG2, seis correções (28/12/2026): rabeta com as lanternas na ponta, aba, almofada, grade, vão da bateria e bordas. Os três juízes preferiram a nova (12 a 0; nota 3,67), sete de oito itens; as costas do espelho reprovaram. Está no site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p72.md`.
 - [x] P73.1 · Casca UG2, costas do espelho (28/12/2026): braço trapezoidal numa cava com sulco. Três sins em três e os três juízes preferem a nova; no site. Só verificação; laudo `docs/lotes/conferencia-p73-1.md`.
 - [x] P73 · Casca UG2: para-lama, banco do garupa, aba, máscara e peso do arquivo (28/12/2026). Os três juízes preferiram as quatro peças novas; três passaram na forma, o para-lama reprovou (1 de 3). Arquivo de 12,3 para 8,7 MB, com os mesmos triângulos. No site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p73.md`.
-- [ ] P74 · Casca UG2: perna e braço do para-lama, queixo da máscara, bolha, aba e frente do banco.
+- [x] P74 · Casca UG2: perna e braço do para-lama, queixo da máscara, bolha, aba e frente do banco (28/12/2026). Os três juízes preferiram as quatro peças novas, mas nenhum deu a forma como igual à real (0 em 12). No site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p74.md`.
+- [ ] P75 · Casca UG2: régua de julgamento no mesmo ângulo da foto e com nota; depois braço do para-lama, bolha, ombros, aba e cava do banco.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

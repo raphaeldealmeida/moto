@@ -45,11 +45,11 @@ export interface RefEletrica {
 }
 
 // Farol (uma peça só: o bloco alto em V, o corpo do meio e os dois contornos da luz diurna) e painel da UG2, nos lugares da casca (P69: lidos nas
-// fotos do site da Bajaj, sem medida). Os fios continuam indo ao ponto de ligação de sempre (r.farol e r.painel).
-const luzDiurna = (s: number): V3[] => [[1.255, s * 0.1, 0.894], [1.285, s * 0.08, 0.86], [1.3, s * 0.075, 0.835], [1.312, s * 0.055, 0.795], [1.322, s * 0.03, 0.77], [1.324, s * 0.046, 0.815], [1.322, s * 0.045, 0.85], [1.29, s * 0.07, 0.877]];
+// fotos do site da Bajaj, sem medida; P74: a parte de baixo subiu 15 mm, como na casca). Os fios continuam indo ao ponto de ligação de sempre (r.farol e r.painel).
+const luzDiurna = (s: number): V3[] => [[1.255, s * 0.1, 0.894], [1.285, s * 0.08, 0.86], [1.3, s * 0.07, 0.8395], [1.312, s * 0.0462, 0.8067], [1.322, s * 0.0252, 0.7862], [1.324, s * 0.0405, 0.8231], [1.322, s * 0.0438, 0.8518], [1.29, s * 0.07, 0.877]];
 const FAROL_UG2: Forma[] = [
   prismaEm([1.24, 0, 0.9], [[1.236, 0.93], [1.246, 0.936], [1.268, 0.9], [1.262, 0.872], [1.238, 0.872]], -0.098, 0.098),
-  prismaEm([1.27, 0, 0.86], [[1.238, 0.93], [1.29, 0.915], [1.322, 0.875], [1.332, 0.855], [1.326, 0.8], [1.322, 0.778], [1.25, 0.777], [1.238, 0.86]], -0.043, 0.043),
+  prismaEm([1.27, 0, 0.86], [[1.238, 0.93], [1.29, 0.915], [1.322, 0.875], [1.332, 0.855], [1.326, 0.8108], [1.322, 0.7928], [1.25, 0.7919], [1.238, 0.86]], -0.043, 0.043),
   ...[1, -1].map((s): Forma => ({ tipo: 'tubo', pontos: luzDiurna(s), raio: 0.004, fechado: true })),
 ];
 const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.113, 0, 0.993], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
