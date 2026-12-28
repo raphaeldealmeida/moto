@@ -5623,6 +5623,82 @@
       },
       "variante": "NS200 FI ABS USD (UG2), moto do dono",
       "nota": "Lido na foto do dono (21/12/2026) da etiqueta impressa na caixa de fusíveis; a foto está versionada, de ponta-cabeça corrigida. Fusível de lâmina; corrente nominal, não a de operação. Achado na P33/P12 (rodada das fotos de detalhe)."
+    },
+    {
+      "id": "motor.virab_ponta_conica",
+      "nome": "Virabrequim: da ponta cônica à face interna do rolamento",
+      "valor": 0.082,
+      "unidade": "m",
+      "faixa": [
+        0.0779,
+        0.0861
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.ebay.com/itm/389927448446",
+        "local": "foto 2 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\" (eBay, saijing-electronics, lido em 28/12/2026): cota de 82 mm desenhada na foto"
+      },
+      "variante": "Pulsar NS200 BS3/BS4, peça paralela",
+      "nota": "Cota de vendedor em peça sem marca, não da Bajaj. O catálogo UG2 lista o mesmo código (36JU0036) da BS4, mas o anúncio não mostra código. As cotas da foto concordam entre si a cerca de 6 %, e o furo do pé da biela (17 mm) bate com o manual de serviço da FI ABS."
+    },
+    {
+      "id": "motor.virab_largura_contrapesos",
+      "nome": "Virabrequim: largura por fora dos contrapesos",
+      "valor": 0.049,
+      "unidade": "m",
+      "faixa": [
+        0.04655,
+        0.05145
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.ebay.com/itm/389927448446",
+        "local": "foto 2 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\" (eBay, saijing-electronics, lido em 28/12/2026): cota de 49 mm (não é o curso, que tem o mesmo número) desenhada na foto"
+      },
+      "variante": "Pulsar NS200 BS3/BS4, peça paralela",
+      "nota": "Cota de vendedor em peça sem marca, não da Bajaj. O catálogo UG2 lista o mesmo código (36JU0036) da BS4, mas o anúncio não mostra código. As cotas da foto concordam entre si a cerca de 6 %, e o furo do pé da biela (17 mm) bate com o manual de serviço da FI ABS."
+    },
+    {
+      "id": "motor.virab_ponta_escalonada",
+      "nome": "Virabrequim: da face interna do rolamento à ponta escalonada",
+      "valor": 0.075,
+      "unidade": "m",
+      "faixa": [
+        0.07125,
+        0.07875
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.ebay.com/itm/389927448446",
+        "local": "foto 2 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\" (eBay, saijing-electronics, lido em 28/12/2026): cota de 75 mm desenhada na foto"
+      },
+      "variante": "Pulsar NS200 BS3/BS4, peça paralela",
+      "nota": "Cota de vendedor em peça sem marca, não da Bajaj. O catálogo UG2 lista o mesmo código (36JU0036) da BS4, mas o anúncio não mostra código. As cotas da foto concordam entre si a cerca de 6 %, e o furo do pé da biela (17 mm) bate com o manual de serviço da FI ABS."
+    },
+    {
+      "id": "motor.virab_largura_rolamento",
+      "nome": "Virabrequim: largura do rolamento principal",
+      "valor": 0.018,
+      "unidade": "m",
+      "faixa": [
+        0.0171,
+        0.0189
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.ebay.com/itm/389927448446",
+        "local": "foto 2 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\" (eBay, saijing-electronics, lido em 28/12/2026): cota de 18 mm desenhada na foto"
+      },
+      "variante": "Pulsar NS200 BS3/BS4, peça paralela",
+      "nota": "Cota de vendedor em peça sem marca, não da Bajaj. O catálogo UG2 lista o mesmo código (36JU0036) da BS4, mas o anúncio não mostra código. As cotas da foto concordam entre si a cerca de 6 %, e o furo do pé da biela (17 mm) bate com o manual de serviço da FI ABS."
     }
   ]
 }

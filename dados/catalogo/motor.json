@@ -229,6 +229,28 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "5eba498a20a4aee402c77229c89fbf05ab7496a17f1c9b6153b83fa736adcf48"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JU0036-virabrequim-ebay-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://i.ebayimg.com/images/g/QVIAAOSwGfZoLYcc/s-l1600.jpg",
+     "documento": "https://www.ebay.com/itm/389927448446",
+     "local": "foto 1 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\"; nova, sem marca (paralela); foto 2 com cotas de 82, 49, 18, 75 e 17 mm; o catálogo UG2 usa o mesmo código da BS4; o anúncio não mostra o código da peça",
+     "loja": "eBay",
+     "vendedor": "saijing-electronics",
+     "data": "2026-12-28",
+     "sha256": "01bd27a91d3f91d842b92eeb2f0f96a67c4f390d6fefe2121c3c93202b79aac3"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JU0036-virabrequim-ebay-2.jpg",
+     "tipo": "anuncio",
+     "url": "https://i.ebayimg.com/images/g/IukAAOSwVrhoLYcd/s-l1600.jpg",
+     "documento": "https://www.ebay.com/itm/389927448446",
+     "local": "foto 2 do anúncio \"Engine Crankshaft for Bajaj Pulsar NS200 BS-3 BS4\"; nova, sem marca (paralela); foto 2 com cotas de 82, 49, 18, 75 e 17 mm; o catálogo UG2 usa o mesmo código da BS4; o anúncio não mostra o código da peça",
+     "loja": "eBay",
+     "vendedor": "saijing-electronics",
+     "data": "2026-12-28",
+     "sha256": "587a75c2075a9a884570b8742f4e088ef0b4ea4d056851704301e1a748c845a5"
     }
    ],
    "compra": [

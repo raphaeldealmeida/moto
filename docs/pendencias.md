@@ -721,6 +721,7 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 ## P71: casca UG2, tanque, máscara, radiador, banco e rabeta
 
 **Ler:** `docs/lotes/conferencia-p70.md` ("O que os juízes ainda apontam") e os três scripts `ref/blender/casca_ug2_*.py`.
+**Referências:** comece com `/referencias P71`. Capa do tanque e abas vermelhas já estão nas fichas `u54.1b`, `u54.2b` e `u54.3b`; na ChapaMotoParts há também acabamentos do farol, do painel e do radiador, carenagens do farol, bolha, bancos, alças, rabeta e lanterna.
 **Fazer:** refazer o tanque e a aba como peça nova (a casca da artista ainda está por baixo), a máscara mais estreita com os recortes do farol, o contorno do radiador e os vãos em volta do motor, o banco separado das laterais e a rabeta mais fina.
 **Pronto:** a regra da P70, com três juízes novos numa rodada só; os itens incluem as tampas do motor e os espelhos, que ficaram corrigidos sem julgamento.
 **Não fazer:** repetir juízes sem mudar a forma; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".

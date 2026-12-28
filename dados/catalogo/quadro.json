@@ -15155,7 +15155,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/56JL222V-capa-tanque-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710897/00531743-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-capa-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"CARENAGEM CAPA TANQUE C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531743, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "975177413d55a0ea670b23472fde433ac25cd9f2353a74433527c49dc2d0a885"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL222V-capa-tanque-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710898/00531743-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-capa-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"CARENAGEM CAPA TANQUE C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531743, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "ce407f173b0dc6661595c3f83f12d1368c837b32370e8437544dd7c4c4074eea"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL222V-capa-tanque-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710899/00531743-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-capa-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"CARENAGEM CAPA TANQUE C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531743, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "9143bb9f1acae867712c8dd37989eeaa558d18a5cb9b5c4b6980d0e50575147a"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL222V-capa-tanque-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710900/00531743-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-capa-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"CARENAGEM CAPA TANQUE C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531743, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e7fd4fb0cc2718b23f4e87ee3538dc59dd7b8d90026ef3d620a076fab641df58"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -15321,7 +15366,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2620-aba-tanque-esquerda-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710878/00531740-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-esquerda-ta-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ABA CARENAGEM ESQUERDA TA C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531740, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "7726832d8cc05e417b7d22c1ca9ab3fc06bbf48a5980117d5dbfdea0d2360d36"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2620-aba-tanque-esquerda-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710881/00531740-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-esquerda-ta-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ABA CARENAGEM ESQUERDA TA C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531740, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "1e3bfb4558b266bae6944d718cd285a0a98e3e90e1a50e6c1366a1a88b8e6811"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2620-aba-tanque-esquerda-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710880/00531740-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-esquerda-ta-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ABA CARENAGEM ESQUERDA TA C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531740, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "7cb94c215781bf1de0c2e3531744955f09b958e5cb316dbca12372c75a7475f8"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2620-aba-tanque-esquerda-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710884/00531740-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-esquerda-ta-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ABA CARENAGEM ESQUERDA TA C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531740, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "78c39e9acf31b9b673105a42cb615cb2d2e8fc6f0a03a1ec1e4ab73c60f91ad0"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2620-aba-tanque-esquerda-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710883/00531740-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-esquerda-ta-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ABA CARENAGEM ESQUERDA TA C/DETALHE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531740, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0f30ce91202f349209944146b1f944303fd3fc5283c0bea40f0ef44247292e6f"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -15461,7 +15562,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2621-aba-tanque-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710122/00531739-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-direita-tanque-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ABA CARENAGEM DIREITA TANQUE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531739, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "dc044050301569f0cf63d88985588bf30240ed4d9be5d2f1309fabca7c35691b"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2621-aba-tanque-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710124/00531739-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-direita-tanque-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ABA CARENAGEM DIREITA TANQUE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531739, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "6a67588e675fe08086760093fa6270edbac791d28b1305f4d9a82efea03ed9a9"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2621-aba-tanque-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710125/00531739-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-direita-tanque-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ABA CARENAGEM DIREITA TANQUE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531739, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "85a7e8a4dcfdc0ddc7dd1c979f905ffca652d54eb3074da35a57f155332bec6d"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2621-aba-tanque-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710123/00531739-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-direita-tanque-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ABA CARENAGEM DIREITA TANQUE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531739, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "1fa45dca02778d8c10490cb2cc6e8e8591e634982444b018ae5c1494fd5da87a"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2621-aba-tanque-direita-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710126/00531739-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/aba-carenagem-direita-tanque-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ABA CARENAGEM DIREITA TANQUE DOMINAR NS 200 2025-2026\"; usada, 2025-2026, código da loja 00531739, vermelha; mesma forma da prancha 54 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "aa3027b9c0e8029d1a0ba032fe880b039507c7c75d516def3f31c47484e308e3"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
