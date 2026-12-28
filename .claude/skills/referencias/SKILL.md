@@ -42,9 +42,21 @@ houver uma foto certa, e de novo quando a busca por texto não render.
 1. No Chrome do dono: `https://lens.google.com/uploadbyurl?url=<endereço da imagem, codificado>`. Fundo branco e peça sozinha dão o melhor resultado.
    Use o endereço da imagem **na loja**, não o do site do projeto (leva o nome do dono). **Nunca** mande foto de `capturas/` nem foto da moto dele.
    A busca fica no histórico da conta Google do dono.
-2. Leia duas abas: "Correspondências visuais" (peças parecidas, sites novos) e "Correspondências exatas" (a mesma foto; apesar do nome, vem com
-   peças de outras motos). O clique troca de página: leia numa chamada separada.
-3. Fique só com o resultado que cite Bajaj, Pulsar, Rouser, Dominar, NS200 ou o código no título ou no endereço.
+2. **Escolha a estratégia pelo que falta** e troque quando não render:
+
+   | Falta | Comece por |
+   |---|---|
+   | código, cota ou mais ângulos do mesmo anúncio | "Correspondências exatas" (lista; vem também peça de outras motos) |
+   | outra foto da peça, ou sites novos | "Correspondências visuais" (grade) |
+   | a foto tem várias peças ou a moto inteira | recorte na peça, depois "visuais" |
+   | a peça é genérica (virabrequim, banco, alça) | texto junto da foto, depois "visuais" |
+
+   **Escada**, um degrau por vez, parando quando achar o que faltava: (a) foto como está; (b) com texto, direto no endereço (`&q=<texto>`; foi o que mais rendeu, na rabeta):
+   "Bajaj Dominar NS200", depois "Pulsar NS200 UG", depois o código; (c) recorte ajustado à peça, sem etiqueta nem fundo; (d) outra foto da mesma
+   peça, de outro ângulo; (e) busca por texto no Google Imagens. Dois degraus seguidos sem nada novo: pare e diga o que ficou sem referência.
+3. **Leia dos dois jeitos.** Pelos nomes: fique com o que cite Bajaj, Pulsar, Rouser, Dominar, NS200 ou o código, no título ou no endereço. E **pela
+   grade**: capture a tela, role ao menos duas vezes e olhe as miniaturas, porque anúncio com a peça certa e título ruim só aparece assim.
+   O clique numa aba troca de página: leia numa chamada separada. Anote em `docs/fontes-sites.md` qual degrau rendeu, para a próxima vez.
 4. **Não acredite no nome que o Google dá à peça.** No teste ele acertou a aba do tanque (NS 200 UG) e errou o virabrequim (disse CG chinesa).
    Identificação só pela seção 3. O resumo de IA da página não é fonte.
 5. A mesma foto em várias lojas é **uma** fonte repetida, não várias confirmações. Serve para achar o código ou a cota que faltava num anúncio.

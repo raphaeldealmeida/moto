@@ -294,6 +294,17 @@ Só verificação, como a P69. Referências novas: pranchas 20, 24, 25, 26 e 38 
 As correções saem de comparação lado a lado com as dez fotos de modelagem e os anúncios, antes da rodada. As quatro fotos separadas só entram na medida e no julgamento. Reprovou: publica-se só se os três preferirem a nova, com a falha escrita, sem segunda rodada.
 **Expectativa:** as peças passam; a nota geral deve ficar entre 3,5 e 3,8.
 
+## P71: tanque, máscara, radiador, banco e rabeta da casca UG2 (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação, como a P70. Referências novas: 109 fotos de 23 anúncios (ChapaMotoParts, Mercado Livre e ScamMotoParts), além das 14 da capa e das abas do tanque. Passa se:
+1. Silhueta: nas quatro fotos separadas da P68, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,01 em relação à P70 (0,918).
+2. Juízes: **uma rodada só**, três juízes novos, sem contexto, com a mesma instrução da P70, comparando às cegas a casca publicada na P70 com a nova, em ordem trocada. Os três preferem a nova, e a nota de forma dela tem média acima de 3,5.
+3. Peças: sim ou não, com foto real ao lado, em oito itens: capa do tanque com as abas; máscara com a bolha e a moldura do farol; grade e capas do radiador; bancos; rabeta com a lanterna; para-lama dianteiro; e as duas peças corrigidas na P70 sem julgamento, tampas do motor e espelhos. Cada item precisa de pelo menos dois sins em três.
+4. Os pedidos do dono na P69 e os cinco itens aprovados na P70 continuam de pé, conferidos por mim nas imagens (não é julgamento) e nos testes do raio X e da tela cheia.
+
+As correções saem das dez fotos de modelagem e dos anúncios, antes da rodada. As quatro fotos separadas só entram na medida e no julgamento. Reprovou: publica-se só se os três preferirem a nova, com a falha escrita, sem segunda rodada.
+**Expectativa:** a grade do radiador e a rabeta passam; a máscara é o item de maior risco; a nota geral deve ficar entre 3,5 e 3,9.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

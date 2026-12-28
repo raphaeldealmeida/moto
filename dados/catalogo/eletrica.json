@@ -1171,6 +1171,72 @@
      "vendedor": null,
      "data": "2026-12-27",
      "sha256": "722798046be7deb67ef2fdc4ce9b2d87b3521c778337c7f766b03bee91b1dd6c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709897/00531617-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0ba51243269545c1a8480ac43525d2a20c384084cda79ec89143471be474effe"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709899/00531617-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "b1d877976462fc319587c24f35732372fdedfe48e5ec5c7bfe9517800045f7b2"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709898/00531617-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "fc3b446f6a12dc8d380b8a43d293428fabc8956d66bbe3786114e97a2cbbd3d7"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709907/00531617-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5614b797388909ff1f590f6690dbee8568cbbdf93b85ef6bc73f7eb4290a83ee"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709900/00531617-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5a40d585fe5b2ed8991baa75649be6a1bbc9fcc198a6c907dcd4dd761820162f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401029-farol-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709901/00531617-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531617; mesma forma do item 9 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "b9640e3d56051cf52af915d36fc5f947adbef112acaa2f0e5e6a72afa00cebb0"
     }
    ],
    "compra": [],
@@ -6232,6 +6298,61 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "52c566d0cba871e1acc2183151c62d7b763464f37d074d84e167ed820dc59311"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-lanterna-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643238/00515377-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/lanterna-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"LANTERNA TRASEIRA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515377; a UG2 usa o mesmo código da versão anterior; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "2473b67d751a40951d90b9a39e4732c3f37d5ef9b590afd855db04169c76a6c5"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-lanterna-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643239/00515377-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/lanterna-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"LANTERNA TRASEIRA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515377; a UG2 usa o mesmo código da versão anterior; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "33f17d85941bb637e3607c41b9ec931af82b66943002958ab34b54f782a9e21c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-lanterna-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643240/00515377-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/lanterna-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"LANTERNA TRASEIRA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515377; a UG2 usa o mesmo código da versão anterior; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "59bb41122bfaf7219eb580fa88110f0d925f151f33121e325e800f8ce58785e0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-lanterna-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643241/00515377-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/lanterna-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"LANTERNA TRASEIRA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515377; a UG2 usa o mesmo código da versão anterior; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0900d18649d35b017bb8bca02cd0f1efb9c95354e7daab18b0cf095d466492ce"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL401002-lanterna-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643242/00515377-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/lanterna-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"LANTERNA TRASEIRA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515377; a UG2 usa o mesmo código da versão anterior; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "abb04389e767c81ffa143f2313c53e74faa94db6beb88e3e85027e52e5ac87e2"
     }
    ],
    "compra": [
@@ -7516,7 +7637,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181712-aba-painel-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711472/00531716-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-painel-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO PAINEL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531716; ligação pela função e pela forma (prancha 43 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5e97c56366803924ef37140b3997bbe76a03498b211e569a80522d5d23535030"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181712-aba-painel-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711473/00531716-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-painel-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO PAINEL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531716; ligação pela função e pela forma (prancha 43 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "d9818fa372f8de089b6cdbbd5b9b55b26f1d741826c97ddcba5158b94372b901"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181712-aba-painel-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711474/00531716-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-painel-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO PAINEL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531716; ligação pela função e pela forma (prancha 43 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "6c34206e9dd7f09d1e72f089063ec77cd07ef021e9ce7e1273ff7e1b95018c18"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181712-aba-painel-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711475/00531716-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-painel-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO PAINEL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531716; ligação pela função e pela forma (prancha 43 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f601e9522eab302625244af012f451450fabba1d87d91e8e091020f7fad9959a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181712-aba-painel-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711476/00531716-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-painel-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO PAINEL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531716; ligação pela função e pela forma (prancha 43 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "b913e19cf7894a788abdc08300c6b5f0b91203fcc211e60317bc51dce8d32ee4"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

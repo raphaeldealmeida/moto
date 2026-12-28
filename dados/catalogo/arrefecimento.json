@@ -101,6 +101,94 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "b90794cdd0a50c69c96e4841f2e24a17bf74df35889a5e825086450ce7d54b9a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709921/00531625-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531625; mesma forma do item 16 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "31de6b2ae12c5398613be8fefa374c471b5574db596adfc5f0b0d1e87b8b4a94"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709922/00531625-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531625; mesma forma do item 16 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "d1cc989a4e53c13e1f333756195f09205910ee37134737a5e2438ccc7fc190e2"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709925/00531625-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531625; mesma forma do item 16 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0ed2a579e9ef53aa45af458520e23d7dafbf0211c2a428948ad3e4b95e607bce"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709924/00531625-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531625; mesma forma do item 16 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "bf70cde0665a23095bba1eb9b6d639bf8e615ff195b24d6305243865e93f1532"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709923/00531625-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531625; mesma forma do item 16 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3540d996121cf398872efb94ef5dd2d5e9d052f81ade488e1eec9c5cb7f9ed0f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-montado-scam-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_200_2023_PROTETOR_RADIADOR_SPTO702-38.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto702-protetor-de-radiador-bajaj-dominar-ns-200-2026/",
+     "local": "foto 1 do anúncio \"Protetor de radiador Bajaj Dominar NS 200 2026\"; radiador na moto; o nome do arquivo diz 2023, então é a versão anterior à UG2; o protetor é da loja; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3bd95d186c6d20017a5ea8b234937b67c5db384e257759ce8a55d3f7e2baa206"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-montado-scam-2.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_200_2023_PROTETOR_RADIADOR_SPTO702-43.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto702-protetor-de-radiador-bajaj-dominar-ns-200-2026/",
+     "local": "foto 2 do anúncio \"Protetor de radiador Bajaj Dominar NS 200 2026\"; radiador na moto; o nome do arquivo diz 2023, então é a versão anterior à UG2; o protetor é da loja; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "222102a4f6f331f045555e6b33fa77771c4d58b4ece88a4afd558e9cd86534a0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601234-radiador-montado-scam-3.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_200_2023_PROTETOR_RADIADOR_SPTO702-45.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto702-protetor-de-radiador-bajaj-dominar-ns-200-2026/",
+     "local": "foto 3 do anúncio \"Protetor de radiador Bajaj Dominar NS 200 2026\"; radiador na moto; o nome do arquivo diz 2023, então é a versão anterior à UG2; o protetor é da loja; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "742d099932d55fda925f723e77c868c19e1fe06550f0b3dfe0cfaa7f79c1e824"
     }
    ],
    "compra": [
@@ -1564,6 +1652,61 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "6d4b69ac9898c6d92fa8ed6121f27b16bcab32ab4e49cb5de6ce7c5c5ecb8f0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601210-grade-radiador-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711426/00531717-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531717; mesma forma do item 1 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "7a1c553c876bf3735f515660b2dbb14ce3049ec56be017b0634ba795c28e40fe"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601210-grade-radiador-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711430/00531717-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531717; mesma forma do item 1 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "27c28481decc9c334fdb901ca5db3921ce92e9588ac71c5a6fbd4f1d2f61b288"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601210-grade-radiador-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711428/00531717-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531717; mesma forma do item 1 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "501208bcb519994d5e74971c65496d1ecec1a14c25c28511ebeebffcac3a88d5"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601210-grade-radiador-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711427/00531717-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531717; mesma forma do item 1 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "498ca9bcb2ca54bbba8a6b27e2b2bd3caab37c01cceaade041751ebfa7a6e669"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL601210-grade-radiador-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711429/00531717-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO RADIADOR DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531717; mesma forma do item 1 da prancha 14 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5cfd68334f600dc34bdfd7649098511ffd5ed6248f032a206ec8df7127f3f49d"
     }
    ],
    "compra": [],

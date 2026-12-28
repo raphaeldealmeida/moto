@@ -4279,6 +4279,50 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "4c796d65480355c202783d0a6ea6e6d8f8c02f05e1615ba6e00704dce588e777"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710860/00531721-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-frontal-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO FRONTAL TANQUE C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531721; mesma forma do item 6 da prancha 42 da UG2 (as duas metades unidas); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "6af95e6981c6d66b205617cebb738cad085c4d8e27ba9b6413dba2cfa9df6eb1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710862/00531721-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-frontal-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO FRONTAL TANQUE C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531721; mesma forma do item 6 da prancha 42 da UG2 (as duas metades unidas); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0be01750d35ae1712e59be1d4c0d199d0e09db4c63a8b3d1e3e8443be8d9a5be"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710863/00531721-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-frontal-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO FRONTAL TANQUE C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531721; mesma forma do item 6 da prancha 42 da UG2 (as duas metades unidas); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "edd04c6be6005816d06a5226f20484833fd843135e2d2661b42159e63a617f97"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710865/00531721-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-frontal-tanque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO FRONTAL TANQUE C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531721; mesma forma do item 6 da prancha 42 da UG2 (as duas metades unidas); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "ec9e601d0c6f17f14f0adb0682d5fcd5ab0067f2505abba4239459f9ea00108c"
     }
    ],
    "compra": [
@@ -4886,6 +4930,61 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "79a49ea9fa11c47b73e7ce8b0041a0e2ed63eb6020a7ff3a240070005d61ff68"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181214-moldura-rabeta-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627403/00515550-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-rabeta-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RABETA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515550; mesma forma do item 23 da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "4fed3ed60da27364b47b2411fe951c8b456eb57356b7c2b4207cf170c0d3cbd8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181214-moldura-rabeta-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627404/00515550-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-rabeta-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RABETA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515550; mesma forma do item 23 da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f3390706015038e0fd023be9b03754cd93609e771769fcbb03d481021e09d130"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181214-moldura-rabeta-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627407/00515550-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-rabeta-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RABETA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515550; mesma forma do item 23 da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "2fde6bb0d41644c7fd6d2acdb0e74037debad6eb3a15f812864b2bb2e757047a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181214-moldura-rabeta-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627405/00515550-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-rabeta-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RABETA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515550; mesma forma do item 23 da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "881a3f7459ea525787ea32c9971ebb566b2f3a31ccd58517c5851abd5e4b8c8e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181214-moldura-rabeta-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627406/00515550-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-rabeta-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO RABETA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515550; mesma forma do item 23 da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "da7b98957efbc97adf8738b559baf0e4ed5de67a77409d2fff1343edfd19abcd"
     }
    ],
    "compra": [
@@ -5529,6 +5628,61 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "6cb0f646db07b19ceb901ec167a84b6ef79c8f4c3f463e6540798c809cab034a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191001-banco-piloto-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710887/00531741-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-dianteiro-piloto-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"BANCO DIANTEIRO PILOTO C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531741; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "7873edb41c3465e047f991d230e9ce54206814a92a233aad3c71750f222e7305"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191001-banco-piloto-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710893/00531741-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-dianteiro-piloto-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"BANCO DIANTEIRO PILOTO C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531741; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a276f0dc31c44c9eafb7f58533a614155ecf1043083e52cf5cf92f8cf733f424"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191001-banco-piloto-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710890/00531741-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-dianteiro-piloto-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"BANCO DIANTEIRO PILOTO C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531741; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "15c7469d2b81627fa8d2e8e6e7905d0a474284a29c46d1027e80cd265c795930"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191001-banco-piloto-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710888/00531741-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-dianteiro-piloto-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"BANCO DIANTEIRO PILOTO C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531741; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "948ae41a4b6ee2b4d9ebf85138611d4f010280d7a289093096ea0f5a9dd6126c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191001-banco-piloto-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710891/00531741-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-dianteiro-piloto-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"BANCO DIANTEIRO PILOTO C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531741; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "2a60f0e5a2d89328d56c36d6aac4da7c7e18ddc32eedf0ab59533d9cc277e05f"
     }
    ],
    "compra": [
@@ -5906,6 +6060,39 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "52221913cdb195c75eea3c2204ad388b572804f5e55a77d9a69eabc06be6741c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191004-banco-garupa-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710892/00531742-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-traseiro-carona-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"BANCO TRASEIRO CARONA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531742; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f97a02b2e3ce5f52f8b1d51decfbcd49ec12efcefc528b2ad5f9938f512f5a2a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191004-banco-garupa-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710895/00531742-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-traseiro-carona-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"BANCO TRASEIRO CARONA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531742; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "94fbc63fd257a37cc2cb2887cd1105fe24fa513d6c199f52257c7adbebeaea38"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL191004-banco-garupa-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710894/00531742-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/banco-traseiro-carona-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"BANCO TRASEIRO CARONA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531742; mesma forma da prancha 23 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "025849d677ddd669f9b8ecd7d64c6d8c64283db17de1bd40ccf68a1549b00c5a"
     }
    ],
    "compra": [
@@ -9083,6 +9270,50 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "4635a38fe925c093c1b0c516e994ff6ed53206b8e036ce34c03351c2ebbb99ad"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711460/00531710-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c3daaace6d2927cff2f26b774e6aaafed83e9b89145ad004fec5ae2616187fe0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711461/00531710-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "1e545bcffa7e222888edd2d90b2438a50bc604c39d3269b0ef0c32cb4364f2ea"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711463/00531710-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "289af1c057151b30030387f0154bfefb630e87c6fd1f2d31626489d91a08270b"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711464/00531710-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "206b4fe2d33c8d362745968908aa6cb184200727ea52e186d0e2a2acf2720c4e"
     }
    ],
    "compra": [
@@ -9515,6 +9746,61 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "4635a38fe925c093c1b0c516e994ff6ed53206b8e036ce34c03351c2ebbb99ad"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711454/00531709-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e839dd10d72dd9b6402e9b084085efb61d376303d93ee79b2912b424246e10fd"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711455/00531709-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "806da20fa9f12c77ff3e7f63a75ff192abb6d072e2562e51813125bd171ee433"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711459/00531709-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a03fb07ccbcba17b095053a0202e06507450f243adb6152df594a02a30b2672f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711456/00531709-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "651cffa5d3268fa26166f65c24f4ad2ec98f9a3ac8f4b274e336b23bc46130e5"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711457/00531709-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e1bd81fce64c20dc25e057b374708f7d512357c587695b04d4a3f2a0e6d315de"
     }
    ],
    "compra": [
@@ -14030,7 +14316,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL184000-bolha-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711444/00531722-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bolha-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"BOLHA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531722; mesma peça do item 1 da prancha 46 da UG2, pela posição; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "171937592f3c1b90ad258cf94db2ef01cf75cbd3ee2a727664f3f68024c1f460"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL184000-bolha-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711446/00531722-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bolha-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"BOLHA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531722; mesma peça do item 1 da prancha 46 da UG2, pela posição; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "09ae926ea423d3da21443bd1bae6de93365370b165363fcd1d201c13f879bd00"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL184000-bolha-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711443/00531722-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bolha-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"BOLHA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531722; mesma peça do item 1 da prancha 46 da UG2, pela posição; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3e8a581f1a7afe981de46cde6fec7056721e3eb91e544bc2aa75d775a42aae4a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL184000-bolha-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711447/00531722-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bolha-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"BOLHA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531722; mesma peça do item 1 da prancha 46 da UG2, pela posição; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a46c86e049472b03d4f98ba8378ad7b730195a66b12e7934a7ef7a38046f93d3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL184000-bolha-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711445/00531722-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bolha-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"BOLHA C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531722; mesma peça do item 1 da prancha 46 da UG2, pela posição; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "40903ec070016fb825cd8f2cad711036fa674d4a4b503b0159f976e3c954e10a"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -14066,7 +14408,74 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711435/00531720-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c030117f671c8f3016d24305c605acb4eca6b3d20f1fd04d2759e5b24a52888b"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711436/00531720-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "9326f98e631ff7c876a8d3f8b8e6c829ddfca254fbc44c1801db336b0926bdd2"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711437/00531720-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3faf1f3c480cb4abf360159994fc4612f6e6a145db662888eda71c9b3353ad95"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711438/00531720-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5606f2b5612052fbf936538ae10d4086a8679ab2fcadbe94b8fd03ebfa7a0459"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711439/00531720-7.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3db6be0c609ae7679207cbdd236b600606be1bffdfaadbd50ae41f90c9d9ffe6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181704-moldura-farol-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711441/00531720-8.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"ACABAMENTO FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531720; mesma forma do item 6 da prancha 46 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f0603bcd15c6a544ff3703c3a26d34bedbd1128be2f56ef39ad37e36efa4bb4b"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -14979,7 +15388,107 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL231405-alca-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642991/00515313-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/alca-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"ALCA TRASEIRA DIREITA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515313; mesma forma da prancha 53 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "1806483e31905bca36dfac2d80b3842328fb2e0e5d25db02656dd45dbdb0b18c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-alca-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642992/00515313-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/alca-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"ALCA TRASEIRA DIREITA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515313; mesma forma da prancha 53 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "050cb7a328fef7605e2626d283f55d113a1d4adbc94aa155808b80e861863274"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-alca-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642993/00515313-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/alca-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"ALCA TRASEIRA DIREITA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515313; mesma forma da prancha 53 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "da61aa72e65b9fbe3317fe4e8039eca75e2c94842fe6163632e544ad95981eda"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-alca-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642996/00515313-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/alca-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"ALCA TRASEIRA DIREITA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515313; mesma forma da prancha 53 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c436ecb8bc9ee7e44afd666542650b6761f92510a68dbce639b9298fec3e2d2f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-alca-direita-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642995/00515313-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/alca-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"ALCA TRASEIRA DIREITA DOMINAR D200 2023 2025\"; usada, a página diz D200 2023-2025, código da loja 00515313; mesma forma da prancha 53 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "ddeefb0f3d5c35cfa4124125025d121970f46cc2a0114bb27768ba55cf943fcd"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-traseira-montada-scam-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_NS200_2026_SUPORTE_BAU_SUPERIOR_SPTO927-11.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto927-suporte-para-bau-superior-dominar-ns200-2026/",
+     "local": "foto 1 do anúncio \"Suporte para baú superior – DOMINAR NS160/NS200 2026+\"; traseira montada de uma NS200 de 2026; o suporte de baú é da loja, não da Bajaj; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "b84551579f16494a64fcea637db4d2726abe1aa215ae387d50c570c664a54554"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-traseira-montada-scam-2.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_NS200_2026_SUPORTE_BAU_SUPERIOR_SPTO927-4949.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto927-suporte-para-bau-superior-dominar-ns200-2026/",
+     "local": "foto 2 do anúncio \"Suporte para baú superior – DOMINAR NS160/NS200 2026+\"; traseira montada de uma NS200 de 2026; o suporte de baú é da loja, não da Bajaj; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3c3ab9e7155d3c9cd2f3aaf1179960e2b480f436072b07a36507be24de15f7b3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-traseira-montada-scam-3.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_NS200_2026_SUPORTE_BAU_SUPERIOR_SPTO927-66.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto927-suporte-para-bau-superior-dominar-ns200-2026/",
+     "local": "foto 3 do anúncio \"Suporte para baú superior – DOMINAR NS160/NS200 2026+\"; traseira montada de uma NS200 de 2026; o suporte de baú é da loja, não da Bajaj; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "813e9c70f807f623d007390f87d13840bcefa449c78007956bb5ed4c22060a1a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231405-traseira-montada-scam-4.jpg",
+     "tipo": "anuncio",
+     "url": "https://scammotoparts.com.br/wp-content/uploads/BAJAJ_DOMINAR_NS200_2026_SUPORTE_BAU_SUPERIOR_SPTO927-77.jpg",
+     "documento": "https://scammotoparts.com.br/produto/spto927-suporte-para-bau-superior-dominar-ns200-2026/",
+     "local": "foto 4 do anúncio \"Suporte para baú superior – DOMINAR NS160/NS200 2026+\"; traseira montada de uma NS200 de 2026; o suporte de baú é da loja, não da Bajaj; o anúncio não mostra o código da peça",
+     "loja": "ScamMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "9c7716d26494c872d484c269bbd92712a03b78f5f3f96f03d52d6df7f341b5da"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -15780,6 +16289,61 @@
      "vendedor": null,
      "data": "2026-12-27",
      "sha256": "068f21d35f2cc90a6b8b9e6535a7c364fe8b5c143a91f80f194fb8b9365a20cf"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2627-mascara-esquerda-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710902/00531746-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-esquerda-farol-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"CARENAGEM ESQUERDA FAROL C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531746; moto vermelha, com o adesivo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5e18905970dfe1f3c030ea59b8c74e740cbc4e58b03cb6b64e1d801eeecf8273"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2627-mascara-esquerda-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710903/00531746-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-esquerda-farol-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"CARENAGEM ESQUERDA FAROL C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531746; moto vermelha, com o adesivo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "4dd5b875c51e4c0574c1ea3e3e9c30a39304b725691307d9a3cebed799b742e2"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2627-mascara-esquerda-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710905/00531746-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-esquerda-farol-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"CARENAGEM ESQUERDA FAROL C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531746; moto vermelha, com o adesivo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "99935b9117854903af9fa1ace67011a2270580f6b8c86579d0ad151d276546b3"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2627-mascara-esquerda-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710904/00531746-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-esquerda-farol-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"CARENAGEM ESQUERDA FAROL C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531746; moto vermelha, com o adesivo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "76954f7f188d91da385ecce87302ee543b825028d1c84e8aa80a703ff3696c51"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2627-mascara-esquerda-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710906/00531746-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-esquerda-farol-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"CARENAGEM ESQUERDA FAROL C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531746; moto vermelha, com o adesivo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "3be341d5041bc1ffab729428c7258a9c95245fe5d9490c27f10d7de6624124d5"
     }
    ],
    "compra": [],
@@ -15851,7 +16415,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2628-mascara-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709986/00531745-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-direita-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"CARENAGEM DIREITA FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531745; moto vermelha; a peça é preta, com o adesivo só numa das fotos da esquerda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f783849a30435a79fbf0bf42d311266cd15b2cb5d6a0ae1faa5c2164efd076ee"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2628-mascara-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709988/00531745-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-direita-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"CARENAGEM DIREITA FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531745; moto vermelha; a peça é preta, com o adesivo só numa das fotos da esquerda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "4fcd17171c1d562f1c1d7a87d2d1e0964ada8733f86f6598e35f713fb52b5b22"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2628-mascara-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709990/00531745-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-direita-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"CARENAGEM DIREITA FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531745; moto vermelha; a peça é preta, com o adesivo só numa das fotos da esquerda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "4a37c2389ede9983ac19616495f99e1a8a3e38763fe2d1b56753ffb6d2592cc8"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2628-mascara-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709987/00531745-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-direita-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"CARENAGEM DIREITA FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531745; moto vermelha; a peça é preta, com o adesivo só numa das fotos da esquerda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "fbb45be01cd1e524084450132c0dea248d6dc408e3b7384d85a328ba284aa164"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2628-mascara-direita-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709989/00531745-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-direita-farol-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"CARENAGEM DIREITA FAROL DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531745; moto vermelha; a peça é preta, com o adesivo só numa das fotos da esquerda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c5666f117ee34dfc98dde0307e8d6c74f7df392b6530abd9efa98fdf3f8e0ddf"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -16013,6 +16633,50 @@
      "vendedor": null,
      "data": "2026-12-27",
      "sha256": "b30eb95bbe7e4092a86f7820dbbac4a7d12a0e91248dac1181ee841f682319e8"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2577-rabeta-lanterna-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_863843-MLB106054844916_022026-F.webp",
+     "documento": "https://www.mercadolivre.com.br/rabeta-completa-original-bajaj-pulsar-ns-200-c-lanterna/up/MLBU3772393113",
+     "local": "foto 1 do anúncio \"Rabeta Completa Original Bajaj Pulsar Ns 200 C/ Lanterna\"; preta com adesivo \"NS200\", com lanterna; achada pela busca por imagem do Google; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "8c4284fd814b10980a39aab845d0aa1285824da67f99fd32d7c9d7968ac64b00"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2577-rabeta-lanterna-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_682289-MLB106669942321_022026-F.webp",
+     "documento": "https://www.mercadolivre.com.br/rabeta-completa-original-bajaj-pulsar-ns-200-c-lanterna/up/MLBU3772393113",
+     "local": "foto 2 do anúncio \"Rabeta Completa Original Bajaj Pulsar Ns 200 C/ Lanterna\"; preta com adesivo \"NS200\", com lanterna; achada pela busca por imagem do Google; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a1bbf65859bca840400849de6f78ac5c08bcada461982e7cb06d8ee0313531af"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2577-rabeta-lanterna-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_945604-MLB106671695779_022026-F.webp",
+     "documento": "https://www.mercadolivre.com.br/rabeta-completa-original-bajaj-pulsar-ns-200-c-lanterna/up/MLBU3772393113",
+     "local": "foto 3 do anúncio \"Rabeta Completa Original Bajaj Pulsar Ns 200 C/ Lanterna\"; preta com adesivo \"NS200\", com lanterna; achada pela busca por imagem do Google; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "0be8bf148e5e5945e0d04700f50ad47734613c9f27e935d4cdf099a9ec07ba84"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2577-rabeta-lanterna-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_694969-MLB106052917182_022026-F.webp",
+     "documento": "https://www.mercadolivre.com.br/rabeta-completa-original-bajaj-pulsar-ns-200-c-lanterna/up/MLBU3772393113",
+     "local": "foto 4 do anúncio \"Rabeta Completa Original Bajaj Pulsar Ns 200 C/ Lanterna\"; preta com adesivo \"NS200\", com lanterna; achada pela busca por imagem do Google; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f929a960e53b1781ed66275d5d88004f13313e7f4a89f2d22ebc64aae60be1b9"
     }
    ],
    "compra": [],
@@ -16049,7 +16713,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2623-rabeta-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_979988-MLB117288527557_092026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7597957616",
+     "local": "foto 1 do anúncio \"Rabeta Vermelha Bajaj Dominar 200/ns200 (Usado)\"; usada, com adesivo \"D200\": pintura da versão anterior à UG2; a forma é a da prancha 54; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "1c80f6ab95f5c9608d238b98bf9ca0ec440883f1b4c2f4d5a7f7a7958c74b3fb"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2623-rabeta-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_977665-MLB117288497729_092026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7597957616",
+     "local": "foto 2 do anúncio \"Rabeta Vermelha Bajaj Dominar 200/ns200 (Usado)\"; usada, com adesivo \"D200\": pintura da versão anterior à UG2; a forma é a da prancha 54; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "5cb0633dba001e8b2ab1634dcee2e9e71271b755cb90df8eefae739617e1aaa6"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2623-rabeta-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_680659-MLB117288643037_092026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7597957616",
+     "local": "foto 3 do anúncio \"Rabeta Vermelha Bajaj Dominar 200/ns200 (Usado)\"; usada, com adesivo \"D200\": pintura da versão anterior à UG2; a forma é a da prancha 54; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "ecc94b415d7f295b2cd650e0d9fd26c10075c0c6228ee953d34ebb23d44e6b2b"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2623-rabeta-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_914990-MLB117288262315_092026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7597957616",
+     "local": "foto 4 do anúncio \"Rabeta Vermelha Bajaj Dominar 200/ns200 (Usado)\"; usada, com adesivo \"D200\": pintura da versão anterior à UG2; a forma é a da prancha 54; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "8379f0ea6dde9037769432e1e8628768c9cb200162e135649e9533afc064cc1d"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -16303,7 +17012,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL1940-tampa-lateral-esquerda-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711448/00531749-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-esquerd-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"CARENAGEM LATERAL ESQUERD C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531749; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "468eea8ebb64076d9b6e16a8ab6e14a46a61fc9aba5d0f4e14f093d4f35d1d9a"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1940-tampa-lateral-esquerda-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711449/00531749-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-esquerd-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"CARENAGEM LATERAL ESQUERD C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531749; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "8c2bdc0660fb6f29990b06f892a2894c1da0849982fd4f25fe154d9654c0d7eb"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1940-tampa-lateral-esquerda-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711450/00531749-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-esquerd-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"CARENAGEM LATERAL ESQUERD C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531749; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f5c4661f8249d846fab8d49dfa037ddb07163ed8b31828893caf7c02238d2f3d"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1940-tampa-lateral-esquerda-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711452/00531749-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-esquerd-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"CARENAGEM LATERAL ESQUERD C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531749; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "4f8755477bc9ea77fafaf6fd5000e44e0dd2ea25a6aebfb5f5432213f94d9337"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1940-tampa-lateral-esquerda-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711451/00531749-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-esquerd-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"CARENAGEM LATERAL ESQUERD C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531749; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "d6dccb76280994a095bbd47e67e6dbe3037b1e0255b0a713155cfab2de0eb0e0"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -16338,7 +17103,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2019-tampa-lateral-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711173/00531748-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-direita-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"CARENAGEM LATERAL DIREITA DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531748; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c1551b7a3ca2e3a765b386de58789f51c2b3034c0562a09350af7d7d32be0821"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2019-tampa-lateral-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711176/00531748-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-direita-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"CARENAGEM LATERAL DIREITA DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531748; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "83b44fa687c24c714fd62423e0fcd5b4ea641d27e5798099c0c9a6825c566f0f"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2019-tampa-lateral-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711175/00531748-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-direita-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"CARENAGEM LATERAL DIREITA DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531748; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "f8b22e48e93cd08e3af034c4058e7c025fcbfde63228363306c7da3c76c19ee7"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2019-tampa-lateral-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711174/00531748-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-direita-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"CARENAGEM LATERAL DIREITA DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531748; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e45f1572652af7ab44526f355ecda3e1541f99d342f7d055e51bbe4b65e37c67"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2019-tampa-lateral-direita-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711177/00531748-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/carenagem-lateral-direita-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"CARENAGEM LATERAL DIREITA DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531748; mesma forma da prancha 42 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "d735da365bad6629292c0ce6664bc1ce9b4daee9efce69cacafec6adfad26a9a"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -16395,6 +17216,72 @@
      "vendedor": null,
      "data": "2026-12-27",
      "sha256": "66b1f435e8d474e311ac360894b25e013d59aff0323262a129f03dbb20ba8e8e"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710854/00531711-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "5c8a9e54fcb3fd0c5d084a5f2ba8ff81a7e5eff9cd30834d79b4520def6e08b4"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710855/00531711-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c33e78219ec59abf605fc542a3be977530a7e081c1f6de73a4c79d3e469460c8"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710857/00531711-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a91a8c928ad7cffd014884adb41eb2db0e18613521732adad6f54c806fe9ecc5"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710859/00531711-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "9815fa9a353eea76ee6cfb8ca41997a89275100f0aabfb35c178d66706fc3489"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710858/00531711-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "d810a6d8c12a3808e5f2d0f83465655c4505f37f2614a9cf0b4fe7012f1d3c92"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2584-para-lama-dianteiro-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710856/00531711-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"PARA LAMA DIANTEIRO DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531711; com a textura e o adesivo da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "b5e8a9a098c70913386c3048c1c10946f35e959c8bd9dee0851de52b40c93865"
     }
    ],
    "compra": [],
@@ -17691,7 +18578,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711454/00531709-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e839dd10d72dd9b6402e9b084085efb61d376303d93ee79b2912b424246e10fd"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711455/00531709-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "806da20fa9f12c77ff3e7f63a75ff192abb6d072e2562e51813125bd171ee433"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711459/00531709-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "a03fb07ccbcba17b095053a0202e06507450f243adb6152df594a02a30b2672f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711456/00531709-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "651cffa5d3268fa26166f65c24f4ad2ec98f9a3ac8f4b274e336b23bc46130e5"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181017-capa-radiador-esquerda-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711457/00531709-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO RADIADOR L E C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531709; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "e1bd81fce64c20dc25e057b374708f7d512357c587695b04d4a3f2a0e6d315de"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -17726,7 +18669,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711460/00531710-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c3daaace6d2927cff2f26b774e6aaafed83e9b89145ad004fec5ae2616187fe0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711461/00531710-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "1e545bcffa7e222888edd2d90b2438a50bc604c39d3269b0ef0c32cb4364f2ea"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711463/00531710-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "289af1c057151b30030387f0154bfefb630e87c6fd1f2d31626489d91a08270b"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181019-capa-radiador-direita-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711464/00531710-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L D C DETALHE DOMINAR NS 200 2025 2026\"; usada, 2025-2026, código da loja 00531710; capa e defletor interno juntos na foto (pranchas 40 e 55 da UG2); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "206b4fe2d33c8d362745968908aa6cb184200727ea52e186d0e2a2acf2720c4e"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
