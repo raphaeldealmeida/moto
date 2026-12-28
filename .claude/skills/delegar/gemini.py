@@ -2,6 +2,7 @@
 """Juiz de peça ou de texto no Gemini, pela chave do Google AI Studio. Uso: gemini.py pedido.json [--aceito-custo]
 
 A chave só é gratuita se o projeto dela estiver sem cobrança (painel: "Free tier"). Em "Tier 1" cada chamada é paga.
+No plano gratuito são 20 pedidos por dia por modelo, e a repetição depois de um erro 503 também pode contar.
 Sem GEMINI_GRATIS=1 no arquivo de chaves, o script só roda com --aceito-custo, que depende do sim do dono.
 
 O pedido é o mesmo do agy.py: [{"nome", "tipo": "juiz", "texto", "arquivos": {"A.png": "caminho"}, "esquema": {...}}]
@@ -49,7 +50,7 @@ def julgar(tarefa, segredo):
     inicio, erro, resposta, tokens = time.time(), None, None, None
     for tentativa in (1, 2):
         try:
-            with urllib.request.urlopen(pedido, timeout=120) as r:
+            with urllib.request.urlopen(pedido, timeout=tarefa.get("limite", 240)) as r:
                 j = json.load(r)
             erro, tokens = None, j.get("usage", {}).get("total_tokens")
             resposta = j["choices"][0]["message"].get("content")
@@ -57,7 +58,11 @@ def julgar(tarefa, segredo):
                 resposta = json.loads(resposta)
             break
         except urllib.error.HTTPError as e:
-            erro = f"{e.code} {e.read().decode(errors='replace')[:300]}"
+            texto = e.read().decode(errors="replace")
+            if e.code == 429 and "per day" in texto:
+                erro = "cota do dia acabou (20 pedidos por modelo no plano gratuito); volta à meia-noite do Pacífico"
+                break
+            erro = f"{e.code} {texto[:300]}"
             if e.code not in (429, 500, 503) or tentativa == 2:
                 break
             time.sleep(30)
@@ -79,7 +84,7 @@ def main():
         if t["tipo"] != "juiz":
             raise SystemExit("gemini.py só julga; para busca, veja o SKILL.md")
     segredo = chave(bool(opcoes))
-    with ThreadPoolExecutor(4) as ex:
+    with ThreadPoolExecutor(2) as ex:
         saida = list(ex.map(lambda t: julgar(t, segredo), tarefas))
     print(json.dumps(saida, ensure_ascii=False, indent=1))
     sys.exit(any(s["status"] != "SUCCESS" for s in saida))

@@ -129,14 +129,17 @@ A lista oficial tem só `gpt-6-luna` e `gpt-5.6-luna`. `gpt-6-sol`, `gpt-6-terra
 ## Gemini pelo AI Studio (`gemini.py`)
 
 `python3 .claude/skills/delegar/gemini.py ~/tmp/pedido.json`, com o mesmo pedido do `agy.py` (só `juiz`). A cota é **separada** da do `agy`. O modelo recebe só o texto e as
-imagens da lista, sem ferramenta nem disco, então é o juiz mais cego que temos. O Gemini Helium é gratuito para projeto sem cobrança; **em 28/12/2026 a chave do dono
-estava em "Tier 1", pago**, e os testes custaram alguns reais. Por isso o script recusa rodar sem `--aceito-custo`, que só se usa com o sim do dono. Com chave de
-projeto sem cobrança ("Free tier" no painel), ele acrescenta `GEMINI_GRATIS=1` em `~/.config/moto-juizes.env`. Nunca mostre esse arquivo na tela nem o leia com `cat`.
+imagens da lista, sem ferramenta nem disco, então é o juiz mais cego que temos. A chave do dono é gratuita desde 28/12/2026 (conferido: o Google
+recusa o Gemini Carbon citando a cota "free tier"). Se ela for trocada, confira de novo: a anterior era paga ("Tier 1") e gastou alguns reais. O script só roda com
+`GEMINI_GRATIS=1` em `~/.config/moto-juizes.env` ou com `--aceito-custo`, que pede o sim do dono. Nunca mostre esse arquivo na tela nem o leia com `cat`.
+
+**Limite do gratuito: 20 pedidos por dia por modelo**; volta às 5 h de Brasília (4 h no horário de verão de lá). Uma rodada completa são 8 pedidos, cerca de 5,7 mil tokens cada. Rode em
+segundo plano: de 10 a 120 s por voto, e no fim da tarde o modelo recusou vários por sobrecarga (503).
 
 | Helium, esforço médio, 28/12/2026 | Resultado |
 |---|---|
-| Pranchas da P74, quatro rodadas | 20 votos de 27 iguais aos dos juízes |
-| Por peça | aba 6 de 6, máscara 6 de 7, para-lama 5 de 6, **banco 3 de 8** |
+| Pranchas da P74, seis rodadas (quatro na chave paga, duas na gratuita, incompletas) | 29 votos de 36 iguais aos dos juízes |
+| Por peça | aba 10 de 10, máscara 8 de 9, para-lama 7 de 8, **banco 4 de 9** |
 | Achatamento de 30 % e de 10 % | vê o de 30 % (4 de 4), **não vê o de 10 %** (0 de 4) |
 | Laudo difícil (abaixo) | tudo certo |
 
@@ -151,10 +154,19 @@ Laudo difícil (`laudo-dificil.txt`): 8 frases, erradas 2, 4, 5 e 7. A que separ
 | **Groq**, 100 pedidos por dia | rápido (1 a 2 s) | `gpt-oss-120b` e `qwen3.8-27b`: 3 dos 4; `gpt-oss-20b`: 2 dos 4 |
 | **Mistral** | recusa com 402, pede assinatura | não testado |
 
-- **Peça, nenhum serve:** DeepSeek deu 5 de 8 e, repetido, 2 de 8 com três estouros de tempo; HY4, 3 de 8; MiMo, 0 de 8.
+- **Peça, nenhum serve:** HY4, 3 de 8; MiMo, 0 de 8. DeepSeek deu 5 de 8 numa rodada só: a repetição (2 certos em 5 respostas) foi cortada pelo limite do OpenCode, então **falta repetir**.
 - Uso do OpenCode, numa pasta vazia com um `opencode.json` que negue `bash`, `edit`, `webfetch` e `external_directory`:
   `npx -y opencode-ai run --pure -m opencode/deepseek-v4.1-flash-free "<texto>"`. A lista muda sempre: `opencode models opencode`, e sonde antes.
 - Modelo que entrar no rodízio passa pelo laudo difícil e pelas oito pranchas, **duas vezes**, antes de valer voto. Uma rodada boa já enganou três vezes.
 
 **O banco do garupa** é onde os outros modelos mais discordam dos nossos juízes: quase todos preferem a versão de antes da P74. Os nossos são todos Claude. Vale reabrir a comparação quando
 o banco for refeito.
+
+### Consumo do harness, login e DeepSeek
+
+- **O harness pesa:** para responder "pronto", a API direta do Gemini gastou 38 tokens de entrada; dentro do OpenCode, 12,5 mil; o `agy`, 12,4 mil; o Codex, 11,2 mil. Quando houver API,
+  prefira a API. No Groq (8 mil tokens por minuto) um harness nem cabe.
+- **OpenCode grátis tem limite, não publicado** ("Free usage limit reached", depois de umas dezenas de chamadas). O tempo de espera que ele devolve é embaralhado de propósito. Rode poucas por vez.
+- **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior.
+- **Modelos novos no rodízio, sem teste:** `muse-ember-1.1-free` (lê imagem) e `flint-v1.1-free` (só texto).
+- **DeepSeek Harness** (`@deepseek-ai/dsh`, oficial, em prévia): `dsh headless "<tarefa>"`. Pede Node 24 e chave de API paga; o V4.1 Flash é o mesmo modelo que o OpenCode dá de graça. Não instalado.
