@@ -305,6 +305,17 @@ Só verificação, como a P70. Referências novas: 102 fotos de 21 anúncios (Ch
 As correções saem das dez fotos de modelagem e dos anúncios, antes da rodada. As quatro fotos separadas só entram na medida e no julgamento. Reprovou: publica-se só se os três preferirem a nova, com a falha escrita, sem segunda rodada.
 **Expectativa:** a grade do radiador e a rabeta passam; a máscara é o item de maior risco; a nota geral deve ficar entre 3,5 e 3,9.
 
+## P72: seis correções da casca UG2 (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação. Os cortes são os da P71, sem afrouxar nenhum; a comparação é contra a casca publicada (P70). Passa se:
+1. Silhueta: nas quatro fotos separadas da P68, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,01 em relação à P70 (0,918).
+2. Juízes: **uma rodada só**, três juízes novos, sem contexto, com a mesma instrução da P71, às cegas e em ordem trocada. Os três preferem a nova, e a nota de forma dela tem média acima de 3,5.
+3. Peças: os mesmos oito itens da P71, com foto real ao lado e pelo menos dois sins em três em cada um. Os cinco que passaram são julgados de novo. "Uma parte sim, outra não" conta como não.
+4. Todos os testes do site passam com a casca nova, `elet-unica.test.ts` inclusive, sem mudar o teste nem o limite dele. Os pedidos do dono na P69 continuam de pé, conferidos por mim nas imagens (não é julgamento).
+
+As correções saem das dez fotos de modelagem e dos anúncios. As quatro fotos separadas só entram na medida e no julgamento. Ressalva: os defeitos corrigidos foram apontados pelos juízes da P71, que viram essas quatro fotos; elas não são mais uma prova independente como na primeira vez. Reprovou: publica-se só se os três preferirem a nova e os testes passarem, com a falha escrita, sem segunda rodada.
+**Expectativa:** os três preferem a nova; a rabeta e a grade passam; a aba do tanque é o item de maior risco; nota entre 3,3 e 3,7, com chance real de não passar de 3,5.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
