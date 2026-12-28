@@ -11,7 +11,7 @@ As regras do `AGENTS.md` valem acima deste texto. O que vai na tarefa sai da má
 
 | Tarefa | Use |
 |---|---|
-| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`); segunda opinião grátis: DeepSeek ou HY4 (`opencode`) |
+| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`); sem cota, DeepSeek (`opencode`); depois, Mistral (`vibe`) |
 | Segunda busca na internet | **GPT** |
 | Peça 3D contra a foto | **Gemini**, pelo `agy` (cota semanal) ou por `gemini.py` (só com chave gratuita ou o sim do dono), somado aos juízes de sempre. **Nunca o GPT gratuito**: erra o que está na foto |
 
@@ -152,7 +152,7 @@ Laudo difícil (`laudo-dificil.txt`): 8 frases, erradas 2, 4, 5 e 7. A que separ
 | **OpenCode**, sem conta | 7 dos 12 modelos da lista respondiam | Laudo inteiro certo: `deepseek-v4.1-flash-free`, `hy4-flash-free`, `mimo-v2.6-flash-free`. Os outros quatro deixaram passar a margem |
 | **OpenRouter**, 50 pedidos por dia | GLM 5.3, Intellect-4 e Gemma 4 sempre congestionados (429); Particle-1 respondeu 1 de 5 | `openrouter/free` e Nemotron Super VL: 3 dos 4 erros. Não dá para contar com ele |
 | **Groq**, 100 pedidos por dia | rápido (1 a 2 s) | `gpt-oss-120b` e `qwen3.8-27b`: 3 dos 4; `gpt-oss-20b`: 2 dos 4 |
-| **Mistral** | o modo gratuito **não inclui a API** (402, código 2314, documentado): só plano pago ou crédito pré-pago. Inclui uma cota mensal do Vibe, o agente deles, sem teste aqui | não testado |
+| **Mistral** | o modo gratuito **não inclui a API** (402, código 2314, documentado): só plano pago ou crédito pré-pago. Pelo Vibe funciona: veja abaixo | só pelo Vibe |
 
 - **Peça, nenhum serve:** HY4, 3 de 8; MiMo, 0 de 8. DeepSeek deu 5 de 8 numa rodada só: a repetição (2 certos em 5 respostas) foi cortada pelo limite do OpenCode, então **falta repetir**.
 - Uso do OpenCode, numa pasta vazia com um `opencode.json` que negue `bash`, `edit`, `webfetch` e `external_directory`:
@@ -170,3 +170,22 @@ o banco for refeito.
 - **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior.
 - **Modelos novos no rodízio, sem teste:** `muse-ember-1.1-free` (lê imagem) e `flint-v1.1-free` (só texto).
 - **DeepSeek Harness** (`@deepseek-ai/dsh`, oficial, em prévia): `dsh headless "<tarefa>"`. Pede Node 24 e chave de API paga; o V4.1 Flash é o mesmo modelo que o OpenCode dá de graça. Não instalado.
+
+## Mistral pelo Vibe: reserva de texto (28/12/2026)
+
+CLI oficial 3.2.9 em `~/tmp/livres/vibe` (se sumir: `uv tool install mistral-vibe`), com login do dono na conta gratuita. Rode de uma pasta vazia, com o pedido em `pedido.txt` e
+uma instrução curta em `sistema.txt` ("Você é um juiz. Responda só o que foi pedido, sem usar ferramentas."):
+
+```bash
+~/tmp/livres/vibe/bin/vibe --prompt-file pedido.txt --system-prompt-file sistema.txt --disabled-tools '*' --max-turns 2 --time-limit 70 --output-dir saida
+```
+
+A resposta sai no terminal; consumo e custo, em `saida/export.json` (`usage`, `cost_usd`). Não use `--auto-approve`.
+
+| Teste | Resultado |
+|---|---|
+| Modelo | só `mistral-5-0-nano`; Flash, Large 4, GLM 5.3 e DeepSeek pedem plano pago |
+| Laudo difícil | tudo certo em 4 de 4 rodadas; 9 a 13 mil tokens, até 25 s |
+| Pranchas da P74 | **1 de 8: não serve para peça**. Lê imagem só pela ferramenta de leitura (20 a 30 mil tokens por voto) |
+| Peso do harness | 7,8 mil tokens; 4,4 mil com a instrução curta |
+| Cota | mensal, tamanho não publicado; uns 390 mil tokens hoje sem bater nela, custo zero |
