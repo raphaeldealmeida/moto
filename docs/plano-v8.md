@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 267 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 268 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -676,7 +676,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P69 · Casca UG2, pedidos do dono (27/12/2026): farol numa peça só, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor, peças do raio X e tela cheia em `#MOTO`. A nota de forma ficou em 3,50 e a regra pedia mais: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p69.md`.
 - [x] P70 · Casca UG2, mecânica (28/12/2026): viga do quadro, motor, radiador, quilha, silencioso com torre, corrente, espelhos e tampa do tanque refeitos, com 74 fotos de anúncio nas fichas. Nota de forma 3,50 e dois de sete itens reprovados: não cumprido. Só verificação; laudo `docs/lotes/conferencia-p70.md`.
 - [x] P71 · Casca UG2, corpo (28/12/2026): tanque, abas, máscara, grade, bancos e rabeta refeitos, mas **reprovados pela regra e fora do site** (um juiz empatou, nota 3,25, três de oito itens). O site segue com a casca da P70. Só verificação; laudo `docs/lotes/conferencia-p71.md`.
-- [ ] P72 · Casca UG2: corrigir lanternas, aba, grade, vão da bateria e costas do espelho, com regra e juízes novos.
+- [x] P72 · Casca UG2, seis correções (28/12/2026): rabeta com as lanternas na ponta, aba, almofada, grade, vão da bateria e bordas. Os três juízes preferiram a nova (12 a 0; nota 3,67), sete de oito itens; as costas do espelho reprovaram. Está no site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p72.md`.
+- [ ] P73 · Casca UG2: costas do espelho, para-lama, banco do garupa, facetas da máscara e peso do arquivo.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 
 ## Fontes

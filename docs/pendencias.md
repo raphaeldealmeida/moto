@@ -90,7 +90,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P69 | Casca UG2: pedidos do dono (farol, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor), raio X e tela cheia | 3D | feito (27/12/2026): peças novas em `ref/blender/casca_ug2_detalhe.py`, tela cheia em `#MOTO`; os sete pedidos passaram, mas a nota de forma ficou em 3,50 nas três rodadas e a regra pedia mais (**não cumprido**); laudo em `docs/lotes/conferencia-p69.md`; o resto é a P70 |
 | P70 | Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista | 3D | feito (28/12/2026): mecânica nova em `ref/blender/casca_ug2_mecanica.py`, 74 fotos de anúncio nas fichas; os três juízes preferiram a nova, mas a nota de forma ficou em 3,50 e dois de sete itens reprovaram (**não cumprido**); laudo em `docs/lotes/conferencia-p70.md`; o resto é a P71 |
 | P71 | Casca UG2: tanque com a aba, máscara, contorno do radiador, banco e rabeta | 3D | feito (28/12/2026), **reprovada e fora do site**: um dos três juízes empatou, nota de forma 3,25, três de oito itens caíram e a caixa da bateria aparece por um vão; peças novas em `ref/blender/casca_ug2_corpo.py`, laudo em `docs/lotes/conferencia-p71.md`; o resto é a P72 |
-| P72 | Casca UG2: corrigir o que reprovou na P71 (lanternas, aba, grade, vão da bateria, costas do espelho) | 3D | aberta |
+| P72 | Casca UG2: corrigir o que reprovou na P71 (lanternas, aba, grade, vão da bateria, costas do espelho) | 3D | feito (28/12/2026), **no site com uma falha escrita**: os três juízes preferem a nova (12 a 0), nota 3,67, sete de oito itens; as costas do espelho reprovaram (0 de 3). Laudo em `docs/lotes/conferencia-p72.md`; o resto é a P73 |
+| P73 | Casca UG2: costas do espelho, para-lama dianteiro, banco do garupa, facetas da máscara e peso do arquivo | 3D | aberta |
 
 ---
 
@@ -734,3 +735,12 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Fazer:** os seis pontos do laudo: lanternas na ponta da rabeta, subindo pela lateral; aba em lâmina longa com vinco e almofada larga atrás do tanque; grade com aletas largas e radiador escondido pela capa; vão da caixa da bateria fechado; costas do espelho sem peças atravessadas; bordas serrilhadas.
 **Pronto:** regra própria em `docs/margens.md`, escrita antes de mexer, com três juízes novos numa rodada só, contra a casca publicada (P70). `elet-unica.test.ts` passa com a casca nova.
 **Não fazer:** afrouxar a regra da P71 para publicar a casca reprovada; ajustar olhando para as quatro fotos separadas; pôr logos ou o "200".
+
+**Feito (28/12/2026):** seis pontos corrigidos e casca nova no site; o item dos espelhos reprovou. Laudo: `docs/lotes/conferencia-p72.md`.
+
+## P73: casca UG2, espelho e acabamento
+
+**Ler:** `docs/lotes/conferencia-p72.md` ("O que falta"), `ref/blender/casca_ug2_pecas.py` (`guidao`) e as fotos `JL231601` do catálogo.
+**Fazer:** braço das costas do espelho como relevo trapezoidal embutido, com sulco; perna do para-lama em chapa facetada e o ressalto do alto; banco do garupa mais fino e inclinado; aba do tanque mais alta; máscara com facetas; arquivo da casca de volta a perto de 9 MB sem perder forma visível.
+**Pronto:** regra própria em `docs/margens.md`, escrita antes, com três juízes novos numa rodada só, contra a casca da P72.
+**Não fazer:** ajustar olhando para as quatro fotos separadas; pôr logos ou o "200"; imagens de julgamento fora da pasta do projeto (os avaliadores não conseguem ler).

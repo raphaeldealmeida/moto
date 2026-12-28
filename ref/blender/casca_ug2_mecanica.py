@@ -156,11 +156,11 @@ def esquerda(P):
 
 # ---------- radiador e tampas ----------
 def radiador(P):
-    u = R(.560, 0, .829); n = R(.829, 0, -.560); c = R(1.012, 0, .562)          # inclinado: em cima vai para a frente, como o contorno das tampas nas fotos de lado
+    u = R(.560, 0, .829); n = R(.829, 0, -.560); c = R(1.004, 0, .5675)          # inclinado: em cima vai para a frente, como o contorno das tampas nas fotos de lado
     q = lambda a, y, h=0.0: c + u * a + R(0, y, 0) + n * h; cx = lambda a0, a1, y0, y1, h0, h1, w=0: loft([[q(a, y, h) for y, h in ((y0, h0), (y1, h0), (y1, h1), (y0, h1))] for a in (a0, a1)], w)
-    P("radiador", cx(-.092, .092, -.138, .138, -.012, .010)); P("fosco", cx(-.100, -.088, -.146, .146, -.016, .014, .003), cx(.088, .102, -.146, .146, -.016, .014, .003), *[cx(-.095, .095, y - .008, y + .008, -.016, .014, .003) for y in (-.142, .142)])
-    P("fosco", *[cx(a, a + .0028, -.135, .135, .010, .0128) for a in np.arange(-.085, .086, .0095)])
-    P("sulco", *[cx(-.088, .088, y, y + .0012, .010, .0112) for y in np.arange(-.130, .131, .0065)])
+    P("radiador", cx(-.084, .092, -.138, .138, -.012, .001)); P("fosco", cx(-.090, -.080, -.146, .146, -.016, .003, .002), cx(.088, .102, -.146, .146, -.016, .003, .002), *[cx(-.088, .095, y - .008, y + .008, -.016, .003, .002) for y in (-.142, .142)])
+    P("fosco", *[cx(a, a + .0028, -.135, .135, .001, .0030) for a in np.arange(-.085, .086, .0095)])
+    P("sulco", *[cx(-.088, .088, y, y + .0012, .001, .0016) for y in np.arange(-.130, .131, .0065)])
     P("brilho", tubo([q(0, 0, -.018), q(0, 0, -.040)], .078, 40), tubo([q(0, 0, -.040), q(0, 0, -.062)], .030, 24))          # ventoinha
     from casca_ug2_corpo import grade_radiador
     grade_radiador(P, q)
@@ -183,15 +183,15 @@ QUILHA = [(.598, .300), (.671, .2875), (.729, .280), (.763, .270), (.790, .276),
 
 def quilha(P):
     """Uma lâmina só de cada lado (itens 7 e 8 da prancha 54), da ponta de trás à da frente: crista no meio e triângulo da frente em outro plano."""
-    k1 = acima([(.590, .304), (.805, .2335), (.925, .2595)]); k2 = acima([(.80, .316), (.862, .2985), (.930, .256)])
+    k1 = acima([(.590, .296), (.805, .2335), (.925, .2595)]); k2 = acima([(.80, .316), (.862, .2985), (.930, .256)])
     def y(x, z):
         h = float(k1(x, z)); g = float(k2(x, z)); v = .150 + .06 * min(0, x - .74) - .10 * max(0, x - .84)
         return v - ((.80 * -h) if h < 0 else .16 * h) - (.55 * max(0, g) if x > .79 else 0)
     for s in (1, -1):
-        S = lado(y, s); P("fosco", painel(arredonda(QUILHA, .0025), S, 0, .006, .0018, .0045, [circ(.878, .322, .0095, 24), circ(.655, .262, .0095, 24)], tampa=True, linhas=[[(.590, .304), (.805, .2335), (.925, .2595)], [(.80, .316), (.862, .2985), (.930, .256)]])); arv = bvh([painel(arredonda(QUILHA, .0025), S, 0, .001, .0018, .0045)])
+        S = lado(y, s); P("fosco", painel(arredonda(QUILHA, .0025), S, 0, .006, .0018, .0045, [circ(.878, .322, .0095, 24), circ(.655, .262, .0095, 24)], tampa=True, linhas=[[(.590, .296), (.805, .2335), (.925, .2595)], [(.80, .316), (.862, .2985), (.930, .256)]])); arv = bvh([painel(arredonda(QUILHA, .0025), S, 0, .001, .0018, .0045)])
         for x, z in ((.878, .322), (.655, .262)):
             v = y(x, z); P("fosco", tubo([(x, s * (v - .014), z), (x, s * (v - .004), z)], .0105, 24)); parafusos(P, s, v - .006, [(x, z)], .0056, .004)
-        P("quilha", decalque([(.603, .2985), (.649, .2895), (.729, .2785), (.763, .2688), (.782, .2735), (.895, .2612), (.8045, .2370), (.701, .2705), (.640, .2895)], arv, de_lado(s), .0012, .005)); P("quilha_frente", decalque([(.784, .2745), (.861, .2975), (.915, .2625), (.905, .2595)], arv, de_lado(s), .0012, .005))
+        P("quilha", decalque([(.614, .2935), (.649, .2870), (.729, .2762), (.763, .2662), (.782, .2715), (.895, .2612), (.8045, .2370), (.701, .2705), (.640, .2895)], arv, de_lado(s), .0012, .005)); P("quilha_frente", decalque([(.784, .2745), (.861, .2975), (.915, .2625), (.905, .2595)], arv, de_lado(s), .0012, .005))
     # travessa que segura a quilha (tubo visto no motor de 2025)
     P("brilho", *[tubo([(.632, s * .110, .262), (.655, s * .122, .262), (.74, s * .112, .272), (.84, s * .108, .300), (.870, s * .118, .318)], .0062, 12, 30) for s in (1, -1)])
 

@@ -164,7 +164,7 @@ def tudo(por, SAIDA, ENC):
     import casca_ug2_detalhe as d
     import casca_ug2_mecanica as m
     import casca_ug2_corpo as corpo
-    corpo.tudo(P, dois)
+    corpo.tudo(P, dois, SAIDA)
     pneus(P, L, RT, RD); garfo(P, L, RD); guidao(P, dois); d.farol(P, dois); d.paralama(P, dois, L, RD); traseira(P, dois); d.lanterna(P, SAIDA)
     d.amortecedor(P, ENC); m.tudo(P, RT); d.corpo(P, SAIDA); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
     mestre(ENC)
@@ -249,19 +249,19 @@ def guidao(P, dois):
     P("fosco", loft([[G(y) + R(x0, 0, -0.016), G(y) + R(x1, 0, -0.016), G(y) + R(x1, 0, 0.010), G(y) + R(x0, 0, 0.010)] for y, x0, x1 in ((0.165, -0.015, 0.03), (0.19, -0.015, 0.045), (0.215, 0.01, 0.05))], 0.005))
     P("brilho", tubo([G(0.20, -0.010, 0.040), G(0.23, -0.012, 0.048), G(0.30, -0.022, 0.050), G(0.37, -0.040, 0.042), G(0.384, -0.044, 0.041)], [0.008, 0.0075, 0.006, 0.0055, 0.0055], 12, 24), tubo([G(0.380, -0.043, 0.041), G(0.384, -0.044, 0.041), G(0.390, -0.045, 0.041), G(0.395, -0.046, 0.041)], [0.004, 0.0085, 0.0085, 0.004], 14))
     # espelhos: haste com sanfona e casca com o vidro voltado para trás
-    P("fosco", *dois(tubo([G(0.192, 0.0, 0.004), G(0.192, 0.052, 0.004), R(0.976, 0.195, 1.110), R(0.976, 0.215, 1.135), R(0.972, 0.268, 1.160), R(0.956, 0.312, 1.180)], [0.013, 0.0125, 0.0105, 0.0100, 0.0115, 0.0135], 16, 40)))
-    n_ = 34; P("borracha", *dois(tubo([R(.9715 - .012 * u, .262 + .032 * u, 1.1575 + .0160 * u) for u in np.linspace(0, 1, n_)], [.0132 + .0030 * (.5 + .5 * math.sin(u * 3.2 * 2 * math.pi)) for u in np.linspace(0, 1, n_)], 28)))
+    P("fosco", *dois(tubo([G(0.192, 0.0, 0.004), G(0.192, 0.052, 0.004), R(0.976, 0.195, 1.110), R(0.976, 0.215, 1.135), R(0.9715, 0.264, 1.1585), R(0.9655, 0.279, 1.166)], [0.013, 0.0125, 0.0105, 0.0100, 0.0112, 0.0112], 16, 40)))
+    n_ = 34; P("borracha", *dois(tubo([R(.9718 - .0063 * u, .2615 + .0180 * u, 1.1573 + .0090 * u) for u in np.linspace(0, 1, n_)], [.0132 + .0030 * (.5 + .5 * math.sin(u * 3 * 2 * math.pi)) for u in np.linspace(0, 1, n_)], 28)))
     P("fosco", *dois(tubo([R(.9755, .222, 1.1385), R(.9752, .223, 1.1390), R(.9720, .261, 1.1570)], [.0112, .0122, .0165], 28)))          # luva cônica abaixo da sanfona
     # casca do espelho: contorno lido na giro-01 (metade direita) e no anúncio JL231601; costas abauladas, com a colher que sai da gola
     from casca_ug2_detalhe import arredonda
     f = arredonda([(.289, 1.199), (.342, 1.234), (.414, 1.217), (.4235, 1.203), (.4245, 1.167), (.404, 1.156), (.308, 1.148), (.296, 1.166)], .014, 6); c = R(np.mean([a for a, _ in f]), np.mean([b for _, b in f]))
     an = lambda x, k, giro=-0.28: [R(x + (a - c[0]) * giro * k, c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k) for a, b in f]
     P("fosco", *dois(loft([an(.9195, .955), an(.9200, .985), an(.9225, 1.0), an(.9270, .985), an(.9325, .94), an(.9380, .86), an(.9430, .73), an(.9465, .54), an(.9485, .32), an(.9490, .10)]))); P("espelho", *dois(loft([an(.9182, .915), an(.9200, .930)])))
-    # colher das costas: sai da gola, alarga e termina em ponta redonda no meio da casca, com um friso em volta (anúncio JL231601)
-    col = [(.284, 1.171, .0145, .9735), (.298, 1.1765, .0195, .9715), (.318, 1.181, .0235, .9670), (.340, 1.184, .0225, .9615), (.358, 1.1855, .0175, .9550), (.370, 1.186, .0105, .9490), (.376, 1.186, .0045, .9450)]
-    q = lambda y, z, h, x, k: [R(x - .012 + .012 * k * max(0, math.sin(g)) ** .6 - .010 * (g > math.pi), y, z + h * k * math.cos(g)) for g in np.linspace(0, 2 * math.pi, 22, endpoint=False)]
-    P("fosco", *dois(loft([q(*c_, 1) for c_ in col]))); aro = [R(x - .0075, y, z + h * 1.05) for y, z, h, x in col] + [R(x - .0075, y, z - h * 1.05) for y, z, h, x in col[::-1]]
-    P("sulco", *dois(tubo(aro, .0011, 6, 60)))
+    # colher das costas: nasce redonda no anel da gola, alarga e morre em ponta redonda no meio da casca, com friso em volta (anúncio JL231601)
+    col = [(.2850, 1.1690, .0152, .0152, .9630), (.2920, 1.1722, .0170, .0160, .9610), (.3040, 1.1765, .0200, .0165, .9575), (.3200, 1.1805, .0225, .0160, .9540), (.3380, 1.1838, .0220, .0140, .9510), (.3540, 1.1855, .0180, .0105, .9490), (.3650, 1.1862, .0110, .0065, .9475), (.3700, 1.1864, .0040, .0025, .9465)]
+    q = lambda y, z, h, p, x: [R(x + p * math.sin(g), y, z + h * math.cos(g)) for g in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
+    P("fosco", *dois(loft([q(*c_) for c_ in catmull(R(*col), 30)])))
+    P("fosco", *dois(tubo([R(.9652, .2795, 1.1663), R(.9650, .2800, 1.1665), R(.9632, .2850, 1.1690), R(.9630, .2855, 1.1692)], [.0140, .0172, .0172, .0150], 28)))          # anel da gola
 
 
 # ---------- máscara, farol, painel, piscas ----------
@@ -316,10 +316,10 @@ def mestre(ENC):
 
 # ---------- faixas: projetadas de lado sobre tanque, rabeta, máscara e protetor inferior ----------
 FAIXAS = {   # (x, z) lidos na foto do lado direito; os nomes seguem o que muda de cor
-    "faixa_tanque": [[(.574, .856), (.587, .869), (.702, .896), (.722, .896), (.864, .854), (.874, .831), (.757, .854), (.744, .854), (.645, .831)]],
+    "faixa_tanque": [[(.574, .856), (.587, .869), (.702, .896), (.722, .896), (.864, .854), (.872, .8365), (.757, .8605), (.744, .8605), (.645, .8375)]],
     "faixa_bico": [[(1.058, .803), (1.100, .779), (1.123, .763), (1.148, .7385), (1.095, .765)]],
     "faixa_rabeta": [[(.028, .846), (.120, .807), (.207, .779), (.270, .779), (.317, .7345), (.235, .734), (.185, .742), (.110, .786)]],
-    "faixa_baixa": [[(.868, .772), (.925, .784), (.905, .738), (.848, .752)], [(.940, .786), (.998, .778), (.978, .726), (.920, .734)], [(1.013, .776), (1.066, .766), (1.050, .708), (.993, .722)]],
+"faixa_baixa": [[(.852, .7615), (.926, .7835), (1.062, .7625), (1.040, .7385), (.900, .7500)], [(.905, .7385), (1.043, .7265), (1.084, .7540), (1.112, .7400), (1.068, .7040), (.936, .7130)]],
 }
 
 

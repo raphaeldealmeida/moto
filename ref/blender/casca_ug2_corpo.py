@@ -1,4 +1,4 @@
-"""P71 · Corpo da casca UG2 refeito como peças novas: capa e abas do tanque, bancos, rabeta e grade do radiador.
+"""P71 e P72 · Corpo da casca UG2 refeito como peças novas: capa e abas do tanque, bancos, rabeta e grade do radiador.
 
 Cotas em metros, no referencial da moto, lidas com régua nas dez fotos de modelagem do giro da Bajaj (câmera conhecida); a forma de cada peça foi conferida
 em fotos de peça solta (ChapaMotoParts e Mercado Livre, fichas u54.1b, u54.2b, u54.3b, p25.1, p25.7, u54.6b, u54.6c e p15.1). Nível A: nada medido.
@@ -7,9 +7,10 @@ Cada peça é uma superfície por seções: linhas de pontos de controle, em que
 import math
 
 import numpy as np
+from mathutils import Vector
 
-from casca_ug2_pecas import R, dentro_de, dobra, espelha_linha, grade, loft, tubo
-from casca_ug2_detalhe import arredonda, inflar, painel
+from casca_ug2_pecas import R, bvh, dentro_de, dobra, espelha_linha, grade, loft, tubo
+from casca_ug2_detalhe import arredonda, face_rabeta, inflar, painel
 from casca_ug2_mecanica import lado
 
 
@@ -36,52 +37,66 @@ CHIFRE = [
     [(1.090, .149, .803), (1.052, .203, .789), (1.040, .192, .783)],
     [(1.116, .150, .775), (1.082, .199, .773), (1.074, .194, .766)],
     [(1.146, .150, .745), (1.118, .188, .755), (1.114, .188, .746)],
-    [(1.164, .149, .727), (1.153, .165, .735), (1.152, .166, .729)],
+    [(1.1635, .150, .7265), (1.159, .1575, .7300), (1.156, .1615, .7275)],
 ]
-ABA = [(.808, .753), (.872, .776), (.915, .794), (.985, .788), (1.066, .769), (1.120, .753), (1.158, .737), (1.166, .726), (1.104, .673), (1.082, .660), (.947, .6535), (.938, .660), (.921, .696), (.909, .705), (.872, .722)]
+ABA = [(.808, .753), (.872, .776), (.915, .794), (.985, .788), (1.066, .769), (1.120, .749), (1.154, .7325), (1.1645, .7235), (1.104, .673), (1.082, .660), (.947, .6535), (.938, .660), (.921, .696), (.909, .705), (.872, .722)]
 VINCO = [(.905, .708), (1.105, .6735)]
 
 
 def aba_y(x, z):
     x += 1.166 - float(np.interp(z, [.655, .726], [1.080, 1.166])) if z < .726 else 0          # a borda da frente vira para dentro em toda a altura
-    y = float(np.interp(x, [.80, .87, .94, 1.01, 1.07, 1.11, 1.14, 1.17], [.164, .180, .193, .201, .199, .188, .169, .146]))
+    y = float(np.interp(x, [.80, .87, .94, 1.01, 1.07, 1.11, 1.14, 1.17], [.162, .176, .189, .1975, .196, .186, .169, .148]))
     d = float(np.interp(x, [a for a, _ in VINCO], [b for _, b in VINCO]))
-    return y - .10 * max(0, z - .752) - .05 * max(0, .752 - z) - .62 * max(0, d - z)          # vinco vivo: embaixo dele a aba vira para o chão
+    return y - .10 * max(0, z - .752) - .05 * max(0, .752 - z) - .22 * max(0, d - z)          # vinco leve: embaixo dele a aba só começa a virar
 
 
 def chifre():
     G = []
     for a, d, e in CHIFRE:
         a, d, e = R(*a), R(*d), R(*e); n = R(.10, .62, .78); w = np.linalg.norm(d - a)
-        dentro = a + R(-.016, -.020, -.022); G.append([dentro, a, a + (d - a) * .33 + n * w * .10, a + (d - a) * .70 + n * w * .115, d, e, e + R(-.002, -.022, -.002)])
+        dentro = a + R(-.016, -.020, -.022) * float(np.interp(a[0], [1.09, 1.16], [1, .08])); G.append([dentro, a, a + (d - a) * .33 + n * w * .10, a + (d - a) * .70 + n * w * .115, d, e, e + R(-.002, -.022, -.002)])
     return dobra(G, 73, 61, qv=(1, 4, 5))
 
 
-def tanque(P, dois):
+def tanque(P, dois, SAIDA):
+    n0 = len(SAIDA.get("pintura", []))
     P("pintura", inflar(*dobra([espelha_linha(l + [tuple(R(*l[-1]) - R(0, .016, .003))]) for l in CAPA], 65, 127, qv=(1, 2, 4, 10, 12, 13)), -.003))
     # traseira do tanque: fecho pintado e, por cima, a almofada preta em U com as duas pontas que abraçam o canto (giro-09)
     P("pintura", inflar(*grade([espelha_linha(l) for l in ([(.5595, 0, .931), (.561, .068, .924), (.574, .092, .913)], [(.549, 0, .895), (.551, .070, .893), (.566, .099, .888)], [(.537, 0, .855), (.539, .075, .856), (.548, .105, .858)])], 13, 25), -.002))
-    def at(y, z):
-        b = float(np.interp(z, [.855, .945], [.529, .558])); return (b + float(np.interp(abs(y), [.050, .070, .092, .106, .113], [0, .003, .016, .030, .046])), y, z), R(-.93, .35 * max(-1, min(1, y / .09)) ** 3, .05)
-    al = [(0, .919), (.052, .917), (.074, .929), (.104, .944), (.1105, .938), (.104, .908), (.088, .876), (.074, .865), (0, .865)]; vao = [(.070, .912), (.092, .925), (.097, .918), (.084, .892)]
-    P("fosco", painel(arredonda(al + [(-a, b) for a, b in al[-2:0:-1]], .003), at, 0, .006, .0022, .006, [vao, [(-a, b) for a, b in vao[::-1]]]))
+    # a almofada segue a superfície pintada em volta do canto: ângulo em torno de um eixo vertical × altura (giro-05 e anúncio 56JL222V)
+    arv = bvh(SAIDA["pintura"][n0:]); raio = .14
+    A, Z = np.radians(np.arange(-64, 65, 2.0)), np.arange(.845, .9601, .005); D = np.full((len(A), len(Z)), np.nan)
+    for i, a in enumerate(A):
+        d = R(-math.cos(a), math.sin(a), 0)
+        for j, z in enumerate(Z):
+            h = arv.ray_cast(Vector(R(.70, 0, z) + d * .4), Vector(-d))[0]; D[i, j] = np.linalg.norm(R(*h) - R(.70, 0, z)) if h else np.nan
+    D = np.where(np.isnan(D), np.nanmedian(D), D)
+    for _ in range(6):          # alisa a emenda da capa com a traseira
+        E = np.pad(D, 1, mode="edge"); D = (E[1:-1, 1:-1] * 2 + E[:-2, 1:-1] + E[2:, 1:-1] + E[1:-1, :-2] + E[1:-1, 2:]) / 6
+    def toca(a, z):
+        i, j = np.interp(a, A, range(len(A))), np.interp(z, Z, range(len(Z))); i0, j0 = min(int(i), len(A) - 2), min(int(j), len(Z) - 2); u, v = i - i0, j - j0
+        r = (1 - u) * ((1 - v) * D[i0, j0] + v * D[i0, j0 + 1]) + u * ((1 - v) * D[i0 + 1, j0] + v * D[i0 + 1, j0 + 1]); return R(.70 - r * math.cos(a), r * math.sin(a), z)
+    def concha(s, z, e=.05):
+        a = s / raio; q = np.cross(toca(a + e, z) - toca(a - e, z), toca(a, z + .006) - toca(a, z - .006)); q /= np.linalg.norm(q); p = toca(a, z); return p, q if q @ (p - R(.70, 0, z)) > 0 else -q
+    G = lambda l: [(math.radians(a) * raio, z) for a, z in l]; al = G([(0, .919), (15, .918), (25, .931), (37, .9445), (48, .9455), (46.5, .936), (38, .889), (33, .879), (20, .866), (0, .865)]); vao = G([(29, .925), (42, .9365), (33.5, .894), (30, .891)])
+    P("fosco", painel(arredonda(al + [(-a, b) for a, b in al[-2:0:-1]], .003), concha, .0055, .009, .0026, .006, [vao, [(-a, b) for a, b in vao[::-1]]]))
     V, F = chifre(); P("pintura", *dois((V, F)))
     for s in (1, -1):
         P("pintura", painel(arredonda(ABA, .002), lado(aba_y, s), .0010, .009, .0014, .006, linhas=[VINCO]))
         P("fosco", painel([(1.0 + (x - 1.0) * .955, .725 + (z - .725) * .92) for x, z in ABA], lado(lambda x, z: aba_y(x, z) - .0075, s), 0, .002, .0005, .010, tampa=True))          # avesso escuro
         # chapa preta sob a borda da capa e fundo sob o banco: fecham os vãos que se viam contra a luz
-        yb = lambda x, z: float(np.interp(x, [.58, .645, .757, .878], [.104, .124, .151, .168])); P("fosco", painel([(.575, .848), (.640, .846), (.757, .868), (.880, .842), (.930, .800), (.880, .750), (.800, .745), (.700, .735), (.650, .760)], lado(yb, s), 0, .010, .002, .010, tampa=True))
-        P("fosco", painel([(.335, .690), (.345, .752), (.600, .775), (.665, .800), (.700, .735), (.660, .690)], lado(lambda x, z: .122, s), 0, .010, .002, .012, tampa=True))
+        yb = lambda x, z: float(np.interp(x, [.58, .645, .757, .878], [.104, .124, .151, .168])) - .022 * min(1, max(0, (z - float(np.interp(x, [.58, .645, .70, .757, .82, .878], [.853, .829, .842, .853, .841, .827])) + .013) / .011)); P("fosco", painel([(.614, .818), (.642, .846), (.757, .868), (.880, .842), (.930, .800), (.880, .750), (.800, .745), (.700, .735), (.650, .760)], lado(yb, s), 0, .010, .002, .010, tampa=True))
+        P("fosco", painel([(.296, .694), (.302, .754), (.600, .775), (.665, .800), (.700, .735), (.660, .690)], lado(lambda x, z: .122, s), 0, .010, .002, .012, tampa=True))
         # fundo preto entre a aba e o chifre: tela da entrada de ar em cima e fenda que sai dela para a frente
         fundo = [(.800, .752), (.880, .830), (.846, .912), (.886, .902), (.930, .868), (.965, .815), (1.080, .776), (1.074, .758), (.960, .775), (.880, .760)]
         P("fosco", painel(fundo, lado(lambda x, z: min(aba_y(x, .75) - .012, .1835), s), 0, .020, .002, .009, tampa=True))
-        rede = [(.852, .900), (.886, .888), (.922, .860), (.944, .834), (.956, .812), (.925, .812), (.890, .822), (.872, .848)]; T = lado(lambda x, z: .1845, s)
+        rede = [(.848, .902), (.886, .888), (.922, .860), (.944, .834), (.956, .812), (.925, .812), (.890, .822), (.872, .848)]; T = lado(lambda x, z: .1910, s)
         P("tela", painel(rede, T, 0, .004, .0006, .008)); V, F = [], []
         for x in np.arange(.85, .96, .0062):
             for j, z in enumerate(np.arange(.812, .902, .0054)):
                 a = x + (.0031 if j % 2 else 0)
                 if dentro_de(np.array([a]), np.array([z]), rede)[0] > .003:
-                    k = len(V); V += [(a + .0023 * math.sin(q), s * .1851, z + .0023 * math.cos(q)) for q in np.radians(range(0, 360, 60))]; F.append(list(range(k, k + 6)))
+                    k = len(V); V += [(a + .0023 * math.sin(q), s * .1916, z + .0023 * math.cos(q)) for q in np.radians(range(0, 360, 60))]; F.append(list(range(k, k + 6)))
         P("sulco", (np.array(V), F))
 
 
@@ -120,18 +135,18 @@ def bancos(P):
 
 # ---------- rabeta: borda de cima, lombo, crista, barriga e borda interna (lanterna e suporte da placa) ----------
 RABETA = [
-    [(-.196, .030, .935), (-.198, .042, .933), (-.201, .052, .928), (-.194, .053, .920), (-.176, .050, .907)],
-    [(-.140, .076, .936), (-.142, .087, .931), (-.145, .093, .920), (-.138, .085, .907), (-.125, .069, .889)],
-    [(-.080, .099, .922), (-.082, .112, .912), (-.086, .120, .892), (-.078, .107, .877), (-.060, .087, .856)],
-    [(-.020, .112, .906), (-.016, .130, .892), (-.010, .143, .858), (-.005, .128, .840), (0, .101, .820)],
-    [(.050, .120, .895), (.055, .143, .877), (.060, .160, .832), (.060, .143, .808), (.055, .111, .788)],
+    [(-.201, .030, .9365), (-.204, .043, .9345), (-.2075, .052, .930), (-.2085, .0525, .9290), (-.2073, .0505, .9275)],
+    [(-.146, .074, .937), (-.148, .085, .932), (-.151, .0915, .919), (-.155, .088, .901), (-.160, .078, .886)],
+    [(-.080, .099, .922), (-.083, .112, .912), (-.088, .1185, .890), (-.098, .111, .866), (-.112, .0925, .850)],
+    [(-.020, .112, .906), (-.016, .130, .892), (-.012, .143, .858), (-.028, .133, .829), (-.050, .108, .8065)],
+    [(.050, .120, .895), (.055, .143, .877), (.060, .160, .832), (.050, .146, .804), (.030, .114, .7815)],
     [(.120, .124, .884), (.125, .151, .861), (.126, .171, .806), (.125, .157, .776), (.110, .118, .754)],
     [(.165, .122, .868), (.180, .153, .837), (.186, .178, .782), (.180, .166, .749), (.160, .124, .728)],
     [(.205, .124, .840), (.225, .155, .807), (.236, .179, .764), (.226, .170, .738), (.200, .130, .723)],
     [(.262, .131, .791), (.272, .155, .772), (.281, .171, .750), (.275, .165, .735), (.255, .140, .727)],
     [(.319, .136, .741), (.323, .146, .739), (.326, .151, .736), (.323, .148, .733), (.315, .142, .731)],
 ]
-SOB = [[(-.010, .101, .818), (-.012, .050, .818)], [(.055, .111, .787), (.045, .062, .780)], [(.110, .118, .753), (.100, .076, .745)], [(.160, .124, .727), (.150, .090, .718)]]
+SOB = [[(-.049, .107, .8065), (-.092, .058, .800)], [(.029, .114, .781), (.002, .063, .754)], [(.108, .118, .753), (.090, .074, .728)], [(.160, .124, .727), (.150, .090, .712)]]
 
 
 def rabeta(P, dois):
@@ -139,26 +154,36 @@ def rabeta(P, dois):
     P("pintura", *dois(inflar(*grade([[a, tuple((R(*a) + R(*b)) / 2), b] for a, b in SOB], 33, 13), -.003)))          # barriga clara que desce da lanterna
     alto = [[(l[0][0], 0, l[0][2] + .002), (l[0][0], l[0][1] * .5, l[0][2] + .0015), l[0]] for l in RABETA[:4]]; P("pintura", inflar(*grade([espelha_linha(l) for l in alto], 25, 25), -.003))          # tampo atrás do banco
     P("fosco", inflar(*grade([[(b[0], b[1] * k, b[2] + .012) for k in (-1, 0, 1)] for _, b in SOB], 17, 9), -.003))          # fundo escuro no meio
-    f = lambda y, z: float(np.interp(z, [.820, .844, .868, .880, .892, .904], [-.010, -.048, -.087, -.107, -.128, -.169])); n = R(-.47, 0, -.88)
-    base = [(.104, .816), (.086, .868), (.070, .891), (.050, .909)]; P("pintura", painel(base + [(-a, b) for a, b in base[::-1]], lambda y, z: ((f(y, z), y, z), n), -.0010, .006, .0008, .008))          # pele em volta das lanternas
 
-    P("pintura", inflar(*grade([espelha_linha(l) for l in ([(-.197, 0, .9375), (-.197, .030, .9345)], [(-.203, 0, .929), (-.2005, .051, .927)], [(-.178, 0, .907), (-.176, .050, .907)])], 13, 21), -.002))          # borda de trás
+    # face de trás: sobe até a ponta, sem beiço; as lentes ficam rentes a ela (giro-06, 08 e 09)
+    base = [(.0505, .9275), (.078, .886), (.0925, .850), (.104, .818), (.060, .8365)]; P("pintura", painel(base + [(-a, b) for a, b in base[::-1]], face_rabeta, 0, .006, .0006, .007))
+
+    P("pintura", inflar(*grade([espelha_linha(l) for l in ([(-.201, 0, .9385), (-.201, .030, .9365)], [(-.2070, 0, .9368), (-.204, .043, .9345)], [(-.2115, 0, .9335), (-.2075, .052, .930)], [(-.2110, 0, .9285), (-.2073, .0505, .9275)])], 13, 21), -.002))          # borda de trás
+    for s in (1, -1):          # chapa preta que fecha o nascimento do braço da placa (triângulo escuro das giro-06 e 09)
+        P("fosco", loft([[(x, s * y, z) for x, z in ((-.118, .842), (-.040, .804), (-.106, .803))] for y in (.0605, .0645)]))
     # alças do garupa (JL231405): lâmina curva que nasce ao lado do banco e abre para trás
     A = [((-.004, .131, .904), .010, .008), ((-.030, .134, .915), .026, .010), ((-.070, .128, .930), .030, .011), ((-.110, .111, .943), .023, .011), ((-.150, .088, .956), .016, .010), ((-.185, .064, .967), .010, .008), ((-.204, .050, .974), .004, .004)]
     P("fosco", *dois(dobra([[R(x, y - e, z + h * .45), R(x, y - e * .2, z + h * .5), R(x, y + e * .6, z + h * .25), R(x, y + e * .5, z - h * .35), R(x, y - e * .1, z - h * .5), R(x, y - e, z - h * .3), R(x, y - e, z + h * .45)] for (x, y, z), h, e in A], 49, 37, qv=(1, 2, 4, 5))))
 
 
-# ---------- grade do radiador (JL601210): quatro aletas curvas, duas travessas inclinadas e as paredes ----------
+# ---------- grade do radiador (JL601210): aletas em meia-lua, larguíssimas junto das paredes, chapa larga embaixo e travessas finas ----------
 def grade_radiador(P, q):
-    """q(a, y, h): ponto na altura a do radiador, largura y e distância h à frente dele."""
-    def aleta(a, h, fundo, cai, w=.137):
-        ys = np.linspace(-w, w, 25); arco = lambda y: h - .016 * (1 - (y / w) ** 2)          # borda da frente recua no meio
-        s = [[q(a, y, fundo), q(a + .0032, y, fundo), q(a + .0026 - cai, y, arco(y)), q(a - cai, y, arco(y))] for y in ys]; return loft(s)
-    P("fosco", aleta(.082, .046, .012, -.012), aleta(.036, .044, .012, -.012), aleta(-.010, .042, .012, -.012), aleta(-.056, .040, .012, -.012), aleta(-.098, .036, .010, -.008))
-    trav = lambda y0, y1: loft([[q(a, y + d, h) for d, h in ((-.0016, .013), (.0016, .013), (.0016, g), (-.0016, g))] for a, y, g in ((.086, y0, .028), (0, (y0 + y1) / 2, .026), (-.094, y1, .024))])
-    P("fosco", *[trav(s * .040, s * .074) for s in (1, -1)])
-    P("fosco", *[loft([[q(a, s * .137, .008), q(a, s * .141, .008), q(a, s * .143, g), q(a, s * .139, g)] for a, g in ((.092, .048), (.0, .044), (-.100, .038))]) for s in (1, -1)])
+    """q(a, y, h): ponto na altura a do radiador, largura y e distância h à frente dele. A frente fica atrás da capa em toda a altura."""
+    W = .134; frente = lambda a: float(np.interp(a, [-.10, -.05, .04, .10], [.0085, .0185, .0315, .0220]))
+    def aleta(a, meio, ponta, sobe=.004):
+        """Chapa que nasce no radiador e desce para a frente: `meio` e `ponta` são a largura dela, vista de frente, no centro e junto da parede."""
+        s = []
+        for y in np.linspace(-W, W, 33):
+            l = meio + (ponta - meio) * (abs(y) / W) ** 2.2; h = frente(a - l) - .010 * (1 - (y / W) ** 2); s.append([q(a, y, .002), q(a + sobe * .7, y, .003), q(a - l + .0030, y, h), q(a - l, y, h - .0012)])
+        return loft(s)
+    P("fosco", aleta(.092, .009, .016), aleta(.060, .009, .026), aleta(.016, .009, .028), aleta(-.030, .026, .036), aleta(-.076, .009, .012))
+    trav = lambda y0, y1: loft([[q(a, y + d, h) for d, h in ((-.0014, .004), (.0014, .004), (.0014, g), (-.0014, g))] for a, y, g in ((.088, y0, frente(.088) - .012), (.0, (y0 + y1) / 2, frente(0) - .012), (-.084, y1, .006))])
+    P("fosco", *[trav(s * .038, s * .066) for s in (1, -1)])
+    for a, y in ((.088, 0), (-.082, .062), (-.082, -.062)):          # olhais dos três parafusos
+        P("fosco", tubo([q(a, y, .002), q(a, y, frente(a) - .004)], .0085, 20)); P("prata", tubo([q(a, y, frente(a) - .005), q(a, y, frente(a) - .003)], .0055, 6))
+    # paredes: abrem para fora e fecham o vão até a capa
+    P("fosco", *[loft([[q(a, s * W, .0), q(a, s * (W + .004), .0), q(a, s * (W + .013), frente(a) - .014), q(a, s * (W + .009), frente(a) - .010)] for a in (.092, .04, -.02, -.06, -.088)]) for s in (1, -1)])
 
 
-def tudo(P, dois):
-    tanque(P, dois); bancos(P); rabeta(P, dois)
+def tudo(P, dois, SAIDA):
+    tanque(P, dois, SAIDA); bancos(P); rabeta(P, dois)

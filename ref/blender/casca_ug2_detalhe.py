@@ -373,10 +373,16 @@ def pneu(P, cx, raio, larg, pares):
 
 
 # ---------- lanterna ----------
+def face_rabeta(y, z):
+    """Face de trás da rabeta: desce para a frente e curva para os lados, continuando a lateral (giro-06 e giro-09)."""
+    g = lambda y, z: float(np.interp(z, [.790, .8065, .850, .886, .9235, .940], [-.034, -.058, -.1215, -.1665, -.2065, -.2220])) + 1.15 * y * y; e = .004
+    n = R(-1, (g(y + e, z) - g(y - e, z)) / (2 * e), (g(y, z + e) - g(y, z - e)) / (2 * e)); return (g(y, z), y, z), n / np.linalg.norm(n)
+
+
 def lanterna(P, SAIDA):
-    """Item 7 da prancha 47: uma lente de cada lado, rente à rabeta, sem vãos."""
-    f = lambda y, z: float(np.interp(z, [.820, .844, .868, .880, .892, .904], [-.010, -.048, -.087, -.107, -.128, -.169])); n = R(-.47, 0, -.88); S = lambda y, z: ((f(y, z), y, z), n)
-    m = [(.0125, .8925), (.062, .8925), (.082, .866), (.101, .823), (.064, .823), (.046, .845), (.024, .853), (.017, .872)]
+    """Item 7 da prancha 47: uma lente de cada lado, rente à face da rabeta, da ponta até o lado (giro-06, 08 e 09; anúncio JL401002)."""
+    m = [(.012, .9285), (.0475, .9275), (.066, .899), (.083, .8515), (.052, .8515), (.041, .874), (.023, .8825), (.0175, .899)]
     for p in (m, espelha_poli(m)):
-        P("brilho", painel(arredonda([(a + (.0022 if a > 0 else -.0022) * (1 if abs(a) > .04 else -1), b + (.002 if b > .858 else -.002)) for a, b in p], .003), S, .0022, .010, .001, .008))
-        P("lanterna", painel(arredonda(p, .003), S, .0095, .012, .0020, .0035, relevo=lambda a, b: .0014 * np.sin(b * 2 * math.pi / .011)))
+        P("brilho", painel(p, face_rabeta, .0012, .006, .0006, .008))
+        q = R(*np.mean(p, 0)); d = [tuple(q + (R(*a) - q) * (1 - .0022 / max(.01, np.linalg.norm(R(*a) - q)))) for a in p]
+        P("lanterna", painel(arredonda(d, .002), face_rabeta, .0032, .006, .0010, .0026, relevo=lambda a, b: .0004 * np.sin(b * 2 * math.pi / .0085)))
