@@ -26,6 +26,7 @@ cd ~/tmp/codex && codex exec --json --skip-git-repo-check -s read-only -c model_
 - A resposta é o último `item.completed` do tipo `agent_message`. Imagem entra com `-i`; formato fixo, com `--output-schema` (exige `additionalProperties: false`).
 - O modo `read-only` impede gravar, **não impede ler o resto do disco**. Escreva "não rode comandos" e confira que não há `command_execution` na saída; se houver, o voto não conta.
 - Cota: `used_percent` na última linha com `rate_limits` do `.jsonl` mais novo em `~/.codex/sessions/`. Não abra `~/.codex/auth.json`: tem a senha de acesso.
+- Busca dele é **pista, não fonte**: abra o endereço antes de virar fato. Ele cita página que já saiu do ar.
 - Não mande `capturas/`, foto da moto do dono nem dado pessoal.
 
 ## Gemini: quando vale
@@ -33,7 +34,6 @@ cd ~/tmp/codex && codex exec --json --skip-git-repo-check -s read-only -c model_
 | Tarefa | Vale? |
 |---|---|
 | Comparar versões A e B de uma peça contra a foto | Sim, somado aos juízes de sempre, nunca no lugar deles |
-| Juiz hostil de texto, plano ou laudo | Sim, ainda sem teste neste projeto |
 | Busca na internet | Raramente: a `WebSearch` daqui faz o mesmo sem gastar a cota. Só para achar site ou anúncio que ela não achou |
 | Medir, ver diferença de proporção pequena | **Não.** Achatamento de 10 % passou como "sem diferença", nas duas ordens |
 | Editar o projeto, rodar comando | Não. O script proíbe |
@@ -100,7 +100,7 @@ A cota só aparece em pontos inteiros, e os lotes do médio e do alto não eram 
 | Teste | Resultado |
 |---|---|
 | Laudo com 4 erros plantados e 2 contas certas de isca (esforço alto) | achou os 4 e aprovou as 2 |
-| Taxa de compressão, com endereço | 11 ± 0,5:1, com o endereço direto do manual da Bajaj |
+| Taxa de compressão, com endereço | 11 ± 0,5:1, igual aos nossos manuais. **O endereço citado dá 404**: ele leu uma cópia guardada pela OpenAI |
 | Código de peça que não existe | disse que não achou |
 | Pranchas da P74, 8 votos | **2 iguais** aos dos juízes no esforço padrão, **3** no alto (Gemini alto: 6) |
 | Banco e máscara | escolheu a versão antiga nas duas ordens e nos dois esforços. Na máscara, disse que a peça real não tem recorte embaixo; **a foto mostra o rasgo** |
