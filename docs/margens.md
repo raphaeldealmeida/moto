@@ -316,6 +316,17 @@ Só verificação. Os cortes são os da P71, sem afrouxar nenhum; a comparação
 As correções saem das dez fotos de modelagem e dos anúncios. As quatro fotos separadas só entram na medida e no julgamento. Ressalva: os defeitos corrigidos foram apontados pelos juízes da P71, que viram essas quatro fotos; elas não são mais uma prova independente como na primeira vez. Reprovou: publica-se só se os três preferirem a nova e os testes passarem, com a falha escrita, sem segunda rodada.
 **Expectativa:** os três preferem a nova; a rabeta e a grade passam; a aba do tanque é o item de maior risco; nota entre 3,3 e 3,7, com chance real de não passar de 3,5.
 
+## P73.1: costas do espelho da casca UG2 (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação. Muda apenas o espelho; a comparação é contra a casca publicada (P72). Passa se:
+1. Peça: três juízes novos, sem contexto, veem as fotos do anúncio (frente, costas e costas de perto) ao lado do modelo (frente e costas) e respondem se a forma é a mesma, com pelo menos dois sins em três. "Uma parte sim, outra não" conta como não, como na P72.
+2. Preferência: os mesmos três, às cegas e em ordem trocada, preferem as costas novas às da P72. **Uma rodada só.**
+3. Silhueta: nas quatro fotos separadas da P68, com as câmeras da P72 paradas, o IoU médio não cai mais de 0,002 e nenhuma foto fica abaixo de 0,87.
+4. Todos os testes do site passam com a casca nova, sem mudar teste nem limite, e o arquivo não cresce mais de 0,3 MB.
+
+Ressalva: as três fotos do anúncio servem para modelar e para julgar; não há foto independente das costas. O julgamento diz se a peça foi copiada direito, não se previu algo. Reprovou no 1: publica-se só se passar no 2, no 3 e no 4, com a falha escrita e sem segunda rodada.
+**Expectativa:** passa no 1 com dois ou três sins; o risco é a passagem do braço para a gola, que nenhuma foto mostra de lado.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
