@@ -167,8 +167,9 @@ o banco for refeito.
 - **O harness pesa:** para responder "pronto", a API direta do Gemini gastou 38 tokens de entrada; dentro do OpenCode, 12,5 mil; o `agy`, 12,4 mil; o Codex, 11,2 mil. Quando houver API,
   prefira a API. No Groq (8 mil tokens por minuto) um harness nem cabe.
 - **OpenCode grátis tem limite, não publicado** ("Free usage limit reached", depois de umas dezenas de chamadas). O tempo de espera que ele devolve é embaralhado de propósito.
-  Cerca de 50 minutos depois do primeiro corte, passaram só três perguntas mínimas e ele fechou de novo. Na linha de comando ele fica insistindo calado: rode com `--print-logs` e pare ao ver
-  "usage limit reached", para não contar o corte como erro do modelo.
+  **Não é só por minuto:** em 28/12/2026, depois de umas 65 respostas no dia, uma pergunta por minuto foi barrada seis vezes seguidas (17:20 a 17:26), e logo depois
+  os outros quatro modelos também: o limite vale para todos juntos. Perto da borda ele falha às vezes sim, às vezes não. Não gaste chamada com pergunta de teste: mande a pergunta real, e o
+  corte é a resposta. Na linha de comando ele insiste calado: rode com `--print-logs`, pare em "usage limit reached" e não conte o corte como erro do modelo.
 - **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior.
 - **Modelos novos no rodízio, sem teste:** `muse-ember-1.1-free` (lê imagem) e `flint-v1.1-free` (só texto).
 - **DeepSeek Harness** (`@deepseek-ai/dsh`, oficial, em prévia): `dsh headless "<tarefa>"`. Pede Node 24 e chave de API paga; o V4.1 Flash é o mesmo modelo que o OpenCode dá de graça. Não instalado.
