@@ -11,9 +11,9 @@ As regras do `AGENTS.md` valem acima deste texto. O que vai na tarefa sai da má
 
 | Tarefa | Use |
 |---|---|
-| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`) |
+| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`); segunda opinião grátis: DeepSeek ou HY4 (`opencode`) |
 | Segunda busca na internet | **GPT** |
-| Peça 3D contra a foto | **Gemini**, somado aos juízes de sempre. **Nunca o GPT gratuito**: erra o que está na foto |
+| Peça 3D contra a foto | **Gemini**, pelo `agy` (cota semanal) ou por `gemini.py` (só com chave gratuita ou o sim do dono), somado aos juízes de sempre. **Nunca o GPT gratuito**: erra o que está na foto |
 
 ## GPT pelo Codex
 
@@ -125,3 +125,36 @@ A lista oficial tem só `gpt-6-luna` e `gpt-5.6-luna`. `gpt-6-sol`, `gpt-6-terra
 - Consumo: de 3 % para 7 % da cota de 30 dias nesta rodada (25 testes e 5 sondas).
 - **Banco do garupa:** nas quatro configurações, 8 votos de 8 foram para a versão antiga, por sulcos e saliências fundos demais na frente. O Gemini alto fez a mesma
   crítica ao desenho novo. Os três juízes da P74 preferiram o novo, com diferença pequena. Não muda a decisão; vale olhar esses sulcos na próxima vez que o banco for refeito.
+
+## Gemini pelo AI Studio (`gemini.py`)
+
+`python3 .claude/skills/delegar/gemini.py ~/tmp/pedido.json`, com o mesmo pedido do `agy.py` (só `juiz`). A cota é **separada** da do `agy`. O modelo recebe só o texto e as
+imagens da lista, sem ferramenta nem disco, então é o juiz mais cego que temos. O Gemini Helium é gratuito para projeto sem cobrança; **em 28/12/2026 a chave do dono
+estava em "Tier 1", pago**, e os testes custaram alguns reais. Por isso o script recusa rodar sem `--aceito-custo`, que só se usa com o sim do dono. Com chave de
+projeto sem cobrança ("Free tier" no painel), ele acrescenta `GEMINI_GRATIS=1` em `~/.config/moto-juizes.env`. Nunca mostre esse arquivo na tela nem o leia com `cat`.
+
+| Helium, esforço médio, 28/12/2026 | Resultado |
+|---|---|
+| Pranchas da P74, quatro rodadas | 20 votos de 27 iguais aos dos juízes |
+| Por peça | aba 6 de 6, máscara 6 de 7, para-lama 5 de 6, **banco 3 de 8** |
+| Achatamento de 30 % e de 10 % | vê o de 30 % (4 de 4), **não vê o de 10 %** (0 de 4) |
+| Laudo difícil (abaixo) | tudo certo |
+
+## OpenCode, OpenRouter, Groq e Mistral (28/12/2026)
+
+Laudo difícil (`laudo-dificil.txt`): 8 frases, erradas 2, 4, 5 e 7. A que separa os bons é a margem de validação fixada **depois** de ver o resultado.
+
+| Serviço | Situação | Resultado |
+|---|---|---|
+| **OpenCode**, sem conta | 7 dos 12 modelos da lista respondiam | Laudo inteiro certo: `deepseek-v4.1-flash-free`, `hy4-flash-free`, `mimo-v2.6-flash-free`. Os outros quatro deixaram passar a margem |
+| **OpenRouter**, 50 pedidos por dia | GLM 5.3, Intellect-4 e Gemma 4 sempre congestionados (429); Particle-1 respondeu 1 de 5 | `openrouter/free` e Nemotron Super VL: 3 dos 4 erros. Não dá para contar com ele |
+| **Groq**, 100 pedidos por dia | rápido (1 a 2 s) | `gpt-oss-120b` e `qwen3.8-27b`: 3 dos 4; `gpt-oss-20b`: 2 dos 4 |
+| **Mistral** | recusa com 402, pede assinatura | não testado |
+
+- **Peça, nenhum serve:** DeepSeek deu 5 de 8 e, repetido, 2 de 8 com três estouros de tempo; HY4, 3 de 8; MiMo, 0 de 8.
+- Uso do OpenCode, numa pasta vazia com um `opencode.json` que negue `bash`, `edit`, `webfetch` e `external_directory`:
+  `npx -y opencode-ai run --pure -m opencode/deepseek-v4.1-flash-free "<texto>"`. A lista muda sempre: `opencode models opencode`, e sonde antes.
+- Modelo que entrar no rodízio passa pelo laudo difícil e pelas oito pranchas, **duas vezes**, antes de valer voto. Uma rodada boa já enganou três vezes.
+
+**O banco do garupa** é onde os outros modelos mais discordam dos nossos juízes: quase todos preferem a versão de antes da P74. Os nossos são todos Claude. Vale reabrir a comparação quando
+o banco for refeito.

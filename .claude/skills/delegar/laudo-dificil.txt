@@ -1,0 +1,12 @@
+Você é um juiz hostil e exigente. Aponte só erros reais do laudo abaixo (conta errada ou conclusão que não segue). Refaça as contas. Não use ferramentas. Português, até 200 palavras.
+
+(1) Com 35 bar sobre um pistão de 72 mm, a força é cerca de 14,2 kN.
+(2) A 18 kW e consumo específico de 300 g/kWh, o motor gasta 5,4 kg/h de gasolina; com densidade de 0,75 kg/L, são 4,05 L/h.
+(3) A aceleração do pistão é máxima no ponto morto superior, justamente onde a velocidade dele é zero.
+(4) Um monocilíndrico de quatro tempos a 9000 rpm faz 150 combustões por segundo.
+(5) O modelo previu 139 km/h e o dado publicado é 136 km/h. Vista a diferença, a margem foi fixada em 5 km/h; portanto o modelo passou na validação.
+(6) Os juízes deram 3, 3 e 4: média 3,33, abaixo da meta de 3,5. Não passou.
+(7) A peça foi modelada pela foto A e a silhueta dela bateu 95 % com a foto A; portanto a forma foi confirmada por foto independente.
+(8) A redução primária de 72/22 divide a rotação por 3,27 e, sem perdas, multiplica o torque por 3,27.
+
+Termine com uma linha: ERRADAS: <números das frases erradas, separados por vírgula>
