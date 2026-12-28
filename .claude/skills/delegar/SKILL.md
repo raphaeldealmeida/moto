@@ -108,3 +108,20 @@ A cota só aparece em pontos inteiros, e os lotes do médio e do alto não eram 
 | Consumo | 3 % da cota de 30 dias em 24 chamadas; julgamento de 9 a 18 s |
 
 Amostra pequena: um laudo e uma rodada de pranchas por esforço.
+
+### Outros modelos da conta gratuita (28/12/2026)
+
+A lista oficial tem só `gpt-6-luna` e `gpt-5.6-luna`. `gpt-6-sol`, `gpt-6-terra` e `gpt-6.2-sol` são recusados ("not supported when using Codex with a ChatGPT account").
+
+| | 6 Luna padrão | 6 Luna alto | 6 Luna máximo | 5.6 Luna alto |
+|---|---|---|---|---|
+| Pranchas da P74, votos iguais aos dos juízes | 2 de 8 | 3 de 8 | 4 de 8 | 3 de 8 |
+| Achatamento, escolha certa | não testado | 4 de 4 | **1 de 4** (errou até o de 30 %) | 3 de 4 |
+| Laudo com 4 erros e 2 iscas | não testado | tudo certo | não testado | tudo certo |
+| Tempo por julgamento | 9 a 14 s | 10 a 18 s | 26 a 51 s | 51 a 131 s |
+
+- **Nenhum serve para peça**, e mais esforço não resolve: 4 de 8 é o acaso. O 4 de 4 do alto no achatamento não se repetiu no máximo; trate como sorte.
+- Para texto, fique no `gpt-6-luna` alto: mesmo acerto do 5.6, bem mais rápido.
+- Consumo: de 3 % para 7 % da cota de 30 dias nesta rodada (25 testes e 5 sondas).
+- **Banco do garupa:** nas quatro configurações, 8 votos de 8 foram para a versão antiga, por sulcos e saliências fundos demais na frente. O Gemini alto fez a mesma
+  crítica ao desenho novo. Os três juízes da P74 preferiram o novo, com diferença pequena. Não muda a decisão; vale olhar esses sulcos na próxima vez que o banco for refeito.
