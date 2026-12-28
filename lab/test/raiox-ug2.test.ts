@@ -1,4 +1,4 @@
-// P69 · Farol, painel e silencioso do raio X (L1) no lugar da peça da casca: ≥ 95 % das amostras dentro da caixa que ela ocupa (docs/margens.md, P69).
+// P69 e P70 · Farol, painel e silencioso do raio X (L1) no lugar da peça da casca: ≥ 95 % das amostras dentro da caixa que ela ocupa (docs/margens.md, P69).
 // A caixa vem do GLB, pelos acabamentos de cada peça; a do painel vai da tela até a moldura
 // (medidas da moldura em painel_instrumentos, casca_ug2_detalhe.py), porque a moldura tem o mesmo acabamento de outras peças.
 // @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
@@ -35,7 +35,8 @@ function dentro(id: string, [lo, hi]: Caixa) {
   return ok / n;
 }
 describe('raio X da UG2 (P69): as peças L1 ficam onde a casca as mostra', () => {
-  const farol = caixa(['lente', 'luz', 'refletor_farol']), painel = caixa(['visor'], undefined, [0.011, 0.015, 0.033], [0.038, 0.015, 0.017]), escape = caixa(['escape', 'prata', 'sulco'], (p) => p[0] > 0.31 && p[0] < 0.6 && p[1] < 0.1 && p[1] > -0.145 && p[2] > 0.18 && p[2] < 0.42);
+  // a caixa do silencioso vem do corpo ('escape'); a folga cobre a ponteira (atrás, à direita) e os coxins do topo, que têm outro acabamento
+  const farol = caixa(['lente', 'luz', 'refletor_farol']), painel = caixa(['visor'], undefined, [0.011, 0.015, 0.033], [0.038, 0.015, 0.017]), escape = caixa(['escape'], (p) => p[0] > 0.31 && p[0] < 0.584 && p[2] > 0.18 && p[2] < 0.56, [0.025, 0.012, 0], [0, 0, 0.026]);
   it('farol, painel e silencioso: ao menos 95 % dentro da caixa', () => {
     const f = { farol: dentro('eletrica.farol', farol), painel: dentro('eletrica.painel', painel), silencioso: dentro('p22.1', escape) };
     for (const [k, v] of Object.entries(f)) expect(v, `${k}: ${JSON.stringify(f)}`).toBeGreaterThanOrEqual(0.95);

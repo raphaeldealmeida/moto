@@ -72,9 +72,16 @@ INTEIROS = {
 }
 
 
+SAIU = {"Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023"}
+
+
 def fica(nome, lo, hi, n):
     """Dos objetos que misturam a moto inteira, o que continua valendo na UG2."""
     cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
+    if nome in SAIU or (nome in ("Cylinder.007", "Cylinder.062", "Cylinder.091") and .55 < cx < 1.10 and cz < .72):
+        return False                                                    # P70: viga, motor, radiador, quilha, curva do escape e corrente foram refeitos (casca_ug2_mecanica.py)
+    if nome == "Cylinder.025":
+        return False
     if nome in ("Cylinder.018", "Cylinder.021", "Cylinder.009", "Cylinder.011", "Cylinder.126", "Plane.065", "Cylinder.012", "Cube.010") or nome.startswith("Cylinder.17") or nome == "Cylinder.181":
         return True
     if nome == "Cylinder.084" and hi[1] - lo[1] > 0.06 and abs(hi[1] + lo[1]) > 0.4 and cx < 0.4:
@@ -136,7 +143,9 @@ def casca():
                 continue
             acab = INTEIROS[nome]; V = V.copy(); c = (lo + hi) / 2
             if nome == "Plane.065" and hi[2] < 0.6:
-                acab = "motor"                                          # tampa do pinhão: preta na foto
+                continue                                                # tampa do pinhão: refeita na P70
+            if nome == "Cube.003" and V[:, 0].mean() > .78 * e and V[:, 0].mean() < 1.12 * e and V[:, 2].max() < .80:
+                continue                                                # tampas do radiador e suportes: refeitos na P70
             if nome == "Cylinder.025" and k == 108:
                 acab = "protetor"
             tras = nome in ("Cylinder.021", "Cylinder.009") or (acab == "faixa_aro" and c[0] < 0.6); frente = nome in ("Cylinder.018", "Cylinder.011") or (acab == "faixa_aro" and c[0] > 0.6)
@@ -164,7 +173,49 @@ def casca():
                 continue                                                # haste dobrada solta atrás da mola
             if nome == "Cylinder.084" and V[:, 2].min() > .53 and V[:, 2].max() < .64 and np.ptp(V[:, 1]) > .25 and V[:, 0].min() > .33 and V[:, 0].max() < .55:
                 continue                                                # travessa que cruzava a mola
+            if nome == "Cube.001" and V[:, 0].max() > .70 and V[:, 0].min() < .50 and V[:, 2].max() > .70:
+                continue                                                # reforço interno do quadro antigo
+            if nome == "Cylinder.084" and V[:, 1].max() < -.15 and V[:, 0].max() > .60:
+                continue                                                # pedal do freio: refeito na P70
+            if nome in ("Cube.010", "Cube.013") and len(F) > 200:
+                V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
+            if nome == "Cube.017":
+                V, F = recolhe(V, F)
             por(acab, V, F)
+
+
+def alisa(V, F):
+    """Junta os triângulos em quadriláteros e subdivide com curva (Catmull-Clark), guardando as quinas vivas."""
+    bm = bmesh.new(); vs = [bm.verts.new(v) for v in V]
+    for f in F:
+        try:
+            bm.faces.new([vs[i] for i in f])
+        except ValueError:
+            pass
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bmesh.ops.join_triangles(bm, faces=bm.faces[:], angle_face_threshold=math.radians(35), angle_shape_threshold=math.radians(50))
+    c = bm.edges.layers.float.new("crease_edge")
+    for e in bm.edges:
+        e[c] = 1.0 if len(e.link_faces) != 2 else min(1.0, max(0.0, (e.calc_face_angle(0) - math.radians(45)) / math.radians(25)))
+    me = bpy.data.meshes.new("a"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("a", me); bpy.context.collection.objects.link(o); m = o.modifiers.new("s", "SUBSURF"); m.levels = 1; bpy.context.view_layer.update()
+    r = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; r.calc_loop_triangles(); out = np.array([v.co[:] for v in r.vertices]), [list(t.vertices) for t in r.loop_triangles]; bpy.data.objects.remove(o); return out
+
+
+def recolhe(V, F):
+    """Tampa lateral: na UG2 ela acaba na beirada de cima da viga; o que passava por cima da viga vai para trás dela."""
+    bm = bmesh.new(); vs = [bm.verts.new(v) for v in V]
+    for f in F:
+        try:
+            bm.faces.new([vs[i] for i in f])
+        except ValueError:
+            pass
+    L = [(.470, .5625), (.512, .5890), (.600, .6335), (.700, .6860), (.817, .7500), (.90, .7950)]          # um pouco abaixo da beirada da viga
+    for (x0, z0), (x1, z1) in zip(L, L[1:]):                             # corta a malha exatamente na linha e tira o que fica embaixo dela
+        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(x0, 0, z0), plane_no=(-(z1 - z0), 0, x1 - x0))
+        for x, z in ((x0, z0), (x1, z1)):
+            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(x, 0, z), plane_no=(1, 0, 0))
+    linha = lambda x: np.interp(x, [a for a, _ in L], [b for _, b in L]); fora = [f for f in bm.faces if (lambda c: c.x > .505 and c.z < linha(c.x))(f.calc_center_median())]
+    bmesh.ops.delete(bm, geom=fora, context="FACES")
+    bm.verts.index_update(); r = np.array([v.co for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces]; bm.free(); return r
 
 
 # ---------- 2. As peças do projeto no lugar ----------
