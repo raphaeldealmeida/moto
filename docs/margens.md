@@ -335,6 +335,7 @@ Só verificação. A comparação é contra a casca publicada (P73.1). Passa se:
 3. Silhueta: nas quatro fotos separadas da P68, câmeras da P72 paradas, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,005 (P73.1: 0,9168).
 4. Arquivo: a casca publicada fica em até 9,0 MB, e o alívio não muda a forma: mesmos triângulos e posições, conferidos por programa contra a saída sem alívio.
 5. Todos os testes do site passam, sem mudar teste nem limite.
+   *Emenda, antes de modelar e de qualquer resultado:* o arquivo aliviado guarda os vértices por acabamento, e o leitor `carenagem` de `lab/test/glb.ts` supõe vértices comuns a todos. Só essa leitura muda; nenhuma afirmação nem limite. O leitor novo tem de dar o mesmo mapa que o antigo com a casca da P73.1.
 
 Decidido antes: peça que falhar no 2 volta à forma da P73.1 e fica escrita como reprovada; peça que passar no 2 e falhar no 1 é publicada com a falha escrita. O alívio do arquivo vai ao ar se passar no 4 e no 5, qualquer que seja o resultado das peças. Sem segunda rodada.
 Ressalva: as fotos das peças soltas servem para modelar e para julgar; as quatro fotos separadas já foram vistas em rodadas anteriores.
