@@ -11,7 +11,7 @@ As regras do `AGENTS.md` valem acima deste texto. O que vai na tarefa sai da má
 
 | Tarefa | Use |
 |---|---|
-| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`); sem cota, DeepSeek (`opencode`); depois, Mistral (`vibe`) |
+| Juiz hostil de texto, conta, plano ou laudo | **GPT** (`codex`); sem cota, Mistral (`vibe`); depois, DeepSeek (`opencode`), se o limite dele deixar |
 | Segunda busca na internet | **GPT** |
 | Peça 3D contra a foto | **Gemini**, pelo `agy` (cota semanal) ou por `gemini.py` (só com chave gratuita ou o sim do dono), somado aos juízes de sempre. **Nunca o GPT gratuito**: erra o que está na foto |
 
@@ -166,7 +166,9 @@ o banco for refeito.
 
 - **O harness pesa:** para responder "pronto", a API direta do Gemini gastou 38 tokens de entrada; dentro do OpenCode, 12,5 mil; o `agy`, 12,4 mil; o Codex, 11,2 mil. Quando houver API,
   prefira a API. No Groq (8 mil tokens por minuto) um harness nem cabe.
-- **OpenCode grátis tem limite, não publicado** ("Free usage limit reached", depois de umas dezenas de chamadas). O tempo de espera que ele devolve é embaralhado de propósito. Rode poucas por vez.
+- **OpenCode grátis tem limite, não publicado** ("Free usage limit reached", depois de umas dezenas de chamadas). O tempo de espera que ele devolve é embaralhado de propósito.
+  Cerca de 50 minutos depois do primeiro corte, passaram só três perguntas mínimas e ele fechou de novo. Na linha de comando ele fica insistindo calado: rode com `--print-logs` e pare ao ver
+  "usage limit reached", para não contar o corte como erro do modelo.
 - **Login grátis no OpenCode:** mostra os modelos pagos, que exigem crédito. Não achamos promessa de mais modelos grátis nem de limite maior.
 - **Modelos novos no rodízio, sem teste:** `muse-ember-1.1-free` (lê imagem) e `flint-v1.1-free` (só texto).
 - **DeepSeek Harness** (`@deepseek-ai/dsh`, oficial, em prévia): `dsh headless "<tarefa>"`. Pede Node 24 e chave de API paga; o V4.1 Flash é o mesmo modelo que o OpenCode dá de graça. Não instalado.
