@@ -252,15 +252,13 @@ def guidao(P, dois):
     P("fosco", *dois(tubo([G(0.192, 0.0, 0.004), G(0.192, 0.052, 0.004), R(0.976, 0.195, 1.110), R(0.976, 0.215, 1.135), R(0.9715, 0.264, 1.1585), R(0.9655, 0.279, 1.166)], [0.013, 0.0125, 0.0105, 0.0100, 0.0112, 0.0112], 16, 40)))
     n_ = 34; P("borracha", *dois(tubo([R(.9718 - .0063 * u, .2615 + .0180 * u, 1.1573 + .0090 * u) for u in np.linspace(0, 1, n_)], [.0132 + .0030 * (.5 + .5 * math.sin(u * 3 * 2 * math.pi)) for u in np.linspace(0, 1, n_)], 28)))
     P("fosco", *dois(tubo([R(.9755, .222, 1.1385), R(.9752, .223, 1.1390), R(.9720, .261, 1.1570)], [.0112, .0122, .0165], 28)))          # luva cônica abaixo da sanfona
-    # casca do espelho: contorno lido na giro-01 (metade direita) e no anúncio JL231601; costas abauladas, com a colher que sai da gola
+    # casca do espelho: contorno lido na giro-01 (metade direita) e no anúncio JL231601; as costas estão em casca_ug2_espelho.py
     from casca_ug2_detalhe import arredonda
-    f = arredonda([(.289, 1.199), (.342, 1.234), (.414, 1.217), (.4235, 1.203), (.4245, 1.167), (.404, 1.156), (.308, 1.148), (.296, 1.166)], .014, 6); c = R(np.mean([a for a, _ in f]), np.mean([b for _, b in f]))
-    an = lambda x, k, giro=-0.28: [R(x + (a - c[0]) * giro * k, c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k) for a, b in f]
-    P("fosco", *dois(loft([an(.9195, .955), an(.9200, .985), an(.9225, 1.0), an(.9270, .985), an(.9325, .94), an(.9380, .86), an(.9430, .73), an(.9465, .54), an(.9485, .32), an(.9490, .10)]))); P("espelho", *dois(loft([an(.9182, .915), an(.9200, .930)])))
-    # colher das costas: nasce redonda no anel da gola, alarga e morre em ponta redonda no meio da casca, com friso em volta (anúncio JL231601)
-    col = [(.2850, 1.1690, .0152, .0152, .9630), (.2920, 1.1722, .0170, .0160, .9610), (.3040, 1.1765, .0200, .0165, .9575), (.3200, 1.1805, .0225, .0160, .9540), (.3380, 1.1838, .0220, .0140, .9510), (.3540, 1.1855, .0180, .0105, .9490), (.3650, 1.1862, .0110, .0065, .9475), (.3700, 1.1864, .0040, .0025, .9465)]
-    q = lambda y, z, h, p, x: [R(x + p * math.sin(g), y, z + h * math.cos(g)) for g in np.linspace(0, 2 * math.pi, 28, endpoint=False)]
-    P("fosco", *dois(loft([q(*c_) for c_ in catmull(R(*col), 30)])))
+    import casca_ug2_espelho as esp
+    f = arredonda(esp.CONTORNO, .014, 6); c = R(np.mean([a for a, _ in f]), np.mean([b for _, b in f]))
+    an = lambda x, k, giro=esp.GIRO: [R(x + (a - c[0]) * giro * k, c[0] + (a - c[0]) * k, c[1] + (b - c[1]) * k) for a, b in f]
+    P("espelho", *dois(loft([an(.9182, .915), an(.9200, .930)])))
+    casco, braco, fundo = esp.costas(arredonda); P("fosco", *dois(casco), *dois(braco)); P("sulco", *dois(fundo))
     P("fosco", *dois(tubo([R(.9652, .2795, 1.1663), R(.9650, .2800, 1.1665), R(.9632, .2850, 1.1690), R(.9630, .2855, 1.1692)], [.0140, .0172, .0172, .0150], 28)))          # anel da gola
 
 
