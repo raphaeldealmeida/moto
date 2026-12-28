@@ -1924,6 +1924,50 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "3ac729f27a1599925672cb88cbd1b208d3d63ecd153cc587a2d6f719fd4aa1d0"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_635631-MLB121347151486_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654692505",
+     "local": "foto 1 do anúncio \"Suporte Esquerdo Motor Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; mesma forma em Y da prancha 24 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "9b86148b9e75581925e74278bbe930c3d755a31cc0fe0d4de47f12d791b658ed"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_776409-MLB123156748699_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654692505",
+     "local": "foto 2 do anúncio \"Suporte Esquerdo Motor Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; mesma forma em Y da prancha 24 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "1806215d5459328427555e24ddd1516f219409014ec29946b48faae19e7d95c2"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_726677-MLB123156232589_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654692505",
+     "local": "foto 3 do anúncio \"Suporte Esquerdo Motor Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; mesma forma em Y da prancha 24 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "ce4bb23b594ad18f4e48a249142860a859763523b6b1825b843ccb861d1c8987"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_941864-MLB123156748729_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654692505",
+     "local": "foto 4 do anúncio \"Suporte Esquerdo Motor Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; mesma forma em Y da prancha 24 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "61f003534a94a496ad152cdcd1a1621049e9f05bfcbb30927e5a0b3f40ef2750"
     }
    ],
    "compra": [
@@ -10341,7 +10385,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL1045-motor-2025-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3720987/01-motor-completo-sem-troca-dominar-ns-200-2025-2025-original.png",
+     "documento": "https://www.chapamotoparts.com.br/motor-completo-sem-troca-dominar-d200-2025-2026-original",
+     "local": "foto 1 do anúncio \"MOTOR COMPLETO SEM TROCA DOMINAR NS 200 2025-2025 ( ORIGINAL ), código 00513455\"; motor usado de 2025; as fotos 2 a 4 mostram o motor dentro do quadro nu; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "437b7a17571e5e13ea9ceac806a3b7bac42eea7d9a4d1b03bc616a56d22f21da"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1045-motor-2025-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3626892/00513455-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/motor-completo-sem-troca-dominar-d200-2025-2026-original",
+     "local": "foto 2 do anúncio \"MOTOR COMPLETO SEM TROCA DOMINAR NS 200 2025-2025 ( ORIGINAL ), código 00513455\"; motor usado de 2025; as fotos 2 a 4 mostram o motor dentro do quadro nu; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "9f0bc3bcbc4e568d47aec32ea9eb7acf4b2237701b512db5948519b212216f7a"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1045-motor-2025-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3626893/00513455-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/motor-completo-sem-troca-dominar-d200-2025-2026-original",
+     "local": "foto 3 do anúncio \"MOTOR COMPLETO SEM TROCA DOMINAR NS 200 2025-2025 ( ORIGINAL ), código 00513455\"; motor usado de 2025; as fotos 2 a 4 mostram o motor dentro do quadro nu; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "c9b406fd228244d99f79dafb0a2871b60c5ed19a71d282c5afd105b357d195c3"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL1045-motor-2025-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3626894/00513455-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/motor-completo-sem-troca-dominar-d200-2025-2026-original",
+     "local": "foto 4 do anúncio \"MOTOR COMPLETO SEM TROCA DOMINAR NS 200 2025-2025 ( ORIGINAL ), código 00513455\"; motor usado de 2025; as fotos 2 a 4 mostram o motor dentro do quadro nu; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-28",
+     "sha256": "ad6ebb370414e6a642ae487a01ceb3f0cb8411a814a0628d0a00bd8cb9ca4cc8"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -12652,7 +12741,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL171116-tanque-interno-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_823898-MLB121457304240_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8110191802",
+     "local": "foto 1 do anúncio \"Tanque Combustível Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "4642e8dd71434789556c484d9460d5605fcf41285e833d0a87f490b967859ef8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171116-tanque-interno-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_900002-MLB123270179163_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8110191802",
+     "local": "foto 2 do anúncio \"Tanque Combustível Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "f39603760add4a79c0948bc13e17c8ca914e488cd692416a4b25142e2fc4a366"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171116-tanque-interno-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_932173-MLB121457214368_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8110191802",
+     "local": "foto 3 do anúncio \"Tanque Combustível Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "0c8706de376961148cd2a9a738522dd733f8f6daca4b983c685e7f3979d94650"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171116-tanque-interno-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_807200-MLB121456952994_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8110191802",
+     "local": "foto 4 do anúncio \"Tanque Combustível Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "77192321f7a1bc5cb84fef3cd27e6b73b5275c68da451a11b8b2b97e72431757"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171116-tanque-interno-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_621488-MLB123270179213_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8110191802",
+     "local": "foto 5 do anúncio \"Tanque Combustível Dominar Ns 200 2025-2026\"; peça usada, 2025-2026; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "8accc5cc01d491851b7e4b0b2e52c4e866c911c7f5c8620516686e16bcf926cb"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -13388,7 +13533,118 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_985081-MLB124043059361_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 1 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "371edb44196526a7a6611257c8c316e41ca61d966d0275f3cb2a18bf6d0d2e12"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_722056-MLB124043059363_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 2 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "4bff84d61c1b6bac67da15ef70800be050eaee454475e02f737e260c96231a8d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_863656-MLB124043059365_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 3 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "47c5b5db4f0296f8285baa604952a425ab14ab5a7547c2b923a01d1f3c8951c5"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_649561-MLB124043059367_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 4 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "c1f36778a8857ae7a7c1935116fa76c76a0e8fb9478fcae0e34bc84430ee1135"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_938882-MLB124043059369_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 5 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "accfce80bf335a031ed8f795ab9930d2bec5f2240983260578da1f22cfffdffd"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-6.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_724753-MLB124043059371_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 6 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "2431365b9b512f2be2f6e3c7692fbaa871245b3be9517203d7c155ba031f230d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-7.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_957535-MLB124043059373_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 7 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "5a39d29029fe3433240705c294d2fb4bd623cfbd53dba3a27369366329baa6b1"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-8.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_808591-MLB124043059375_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 8 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "aa22cf4f47ed6cf0d995384ac94926975f41fbf1ec4d5868b6373aadd0d6c2c6"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-9.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_877503-MLB124043059377_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 9 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "fe22ada9f743b8cb6fc75be4fa11828de21bdd1188b711c28972f9de0f0d2ad6"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0290-tampa-tanque-ml-10.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_677217-MLB124043059379_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8180770560",
+     "local": "foto 10 do anúncio \"Tampa Combustível Tanque Moto Bajaj Dominar 160 2023\"; peça da Dominar 160 2023; o contorno combina com o furo da capa da UG2, indício e não prova; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "VIPSUCATAS",
+     "data": "2026-12-28",
+     "sha256": "3785e9b4abd15c777a8039fbb6a86292824066edf65e75862c275fa385dfd9de"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -15706,7 +15962,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/56JL384X-quilha-esquerda-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_789955-MLB123156816505_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654682477",
+     "local": "foto 1 do anúncio \"Spoiler Inferior Esquerdo Dominar Ns 200 2025-2025\"; peça usada, 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "0e03aced9be0fe597ba30e549653f83841f0af290d95d8b6aac34de1f67dcc99"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL384X-quilha-esquerda-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_690109-MLB121347337250_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654682477",
+     "local": "foto 2 do anúncio \"Spoiler Inferior Esquerdo Dominar Ns 200 2025-2025\"; peça usada, 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "8b6bade43cbaf8ed91f669d2c9864cc081489e8fa58c2bfff5cca1d45673a69c"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL384X-quilha-esquerda-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_687951-MLB121347102660_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654682477",
+     "local": "foto 3 do anúncio \"Spoiler Inferior Esquerdo Dominar Ns 200 2025-2025\"; peça usada, 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "cfc0cea7e11d470d6a025a90ca8954db1230cd3f682bbf04dfb813f76955000f"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL384X-quilha-esquerda-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_994901-MLB123156758075_122026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5654682477",
+     "local": "foto 4 do anúncio \"Spoiler Inferior Esquerdo Dominar Ns 200 2025-2025\"; peça usada, 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CHAPAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "4b1f946912490219a9a7e29b2c1367c3c8d85383b7884cfa15deb438abc29877"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -15742,7 +16043,74 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_788018-MLB120591824914_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 1 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "6530c25583e40cf9292c0a392d1af097961cad14c8f06d7e4580275f28ef94f8"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_997855-MLB120590380388_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 2 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "9812ba7de1c34c3a9584089b34a052f78f5f18430fc00cac006191762393772e"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_911941-MLB120590467926_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 3 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "37ddce7afdd4db222d17eabb2c785fcd579c78f5abed89b39a60cd260ba3499e"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_999747-MLB120591386482_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 4 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "f866d4f7ec39796b3751eaeb0ad57ddfc60caf506f1ee3bcba9e5ed51a6376b4"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_785330-MLB120590735914_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 5 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "349adc7e34990b78238f351072a4d0ed109c3a118a3ab72bafcaa3350f96f990"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL394X-quilha-direita-ml-6.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_984967-MLB120591854720_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8052399648",
+     "local": "foto 6 do anúncio \"Spoiler Inferior Direito C/detalhe Dominar Ns 200 2025-2025\"; peça usada, com detalhe (trinca), 2025; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "CH CHAPA MOTOPEÇAS",
+     "data": "2026-12-28",
+     "sha256": "57f5e644d08076e2ebdab04d0ac464b1e424b5081448f93d0cf8467ab9b2d095"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

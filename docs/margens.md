@@ -283,6 +283,17 @@ Só verificação, como a P68. Passa se:
 Reprovou: corrige-se o apontado e julga-se com três juízes novos. Vale a média da rodada, sem arredondar.
 **Expectativa:** o farol e o esticador passam; o risco é a nota geral ficar em 3,5 de novo, porque os juízes descontam pneu, espelhos e motor simplificados.
 
+## P70: viga, motor, escape e quilha da casca UG2 (regra escrita antes de modelar, 28/12/2026)
+
+Só verificação, como a P69. Referências novas: pranchas 20, 24, 25, 26 e 38 do catálogo UG2 e 74 fotos de 14 anúncios. Passa se:
+1. Silhueta: nas quatro fotos separadas da P68, IoU médio ≥ 0,90, nenhuma abaixo de 0,87, e a média não cai mais de 0,01 em relação à P69 (0,921).
+2. Juízes: **uma rodada só**, com três juízes novos, sem contexto, com a mesma instrução da P69, que comparam às cegas a casca da P69 com a nova, em ordem trocada. Os três preferem a nova, e a nota de forma dela tem média acima de 3,5.
+3. Peças: cada juiz responde sim ou não, com foto real ou prancha ao lado, a sete itens (viga do quadro larga com cotovelo; tampas do motor; silencioso com a torre; quilha em lâmina contínua; tampa do tanque de lados retos; esticador com riscos em leque; espelhos). Cada item precisa de pelo menos dois sins em três.
+4. Os sete pedidos do dono na P69 continuam de pé, conferidos por mim nas imagens (não é julgamento) e nos testes do raio X e da tela cheia.
+
+As correções saem de comparação lado a lado com as dez fotos de modelagem e os anúncios, antes da rodada. As quatro fotos separadas só entram na medida e no julgamento. Reprovou: publica-se só se os três preferirem a nova, com a falha escrita, sem segunda rodada.
+**Expectativa:** as peças passam; a nota geral deve ficar entre 3,5 e 3,8.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

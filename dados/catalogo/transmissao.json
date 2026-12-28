@@ -7918,7 +7918,85 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_923092-MLB119445962087_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 1 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "fcc6e0c66e622d788238e45ca6e957ce731bc6dc283fa37dbd670c69c9e1629d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_691045-MLB119445962089_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 2 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "d13574ff0a90031a1b543fec9319a5068cb39568b8559508610b75b02f1abefd"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_717842-MLB119445962091_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 3 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "5074c5894f488f20447a274608f357881aadca31993db8f3e87aacc2aada43f1"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_780066-MLB119445962093_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 4 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "80f55bffa0df014630bffd7722e5c0bcda14fa69e3da0e80d9c6c3267f7bdcec"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_672581-MLB119445962095_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 5 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "067f4ffdd43d86eb127965ae4a28cc85c363f940a24afad2e28e52273a2e2496"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-6.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_956928-MLB119445962097_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 6 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "a1b9f4d6b33185eb5711137bcdb523824e990d36839d9f72441d258a6290702d"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0227-tampa-embreagem-ml-7.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_854150-MLB119445962099_102026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-7817944286",
+     "local": "foto 7 do anúncio \"Tampa Da Embreagem Dominar 200 2023\"; peça usada, 2023; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "M .MOTOS",
+     "data": "2026-12-28",
+     "sha256": "c284a0557a48eefaa7f657ad8d00118539eaaeae18f143ee47537b3a6a2c8f6c"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

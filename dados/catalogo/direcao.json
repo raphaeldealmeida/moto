@@ -2295,6 +2295,39 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "faa45e7649ce137cf775897c4e2696c5b60c092067b854e564d99b3816eb2fe1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231601-espelho-direito-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_744312-MLB121687786889_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8004572066",
+     "local": "foto 1 do anúncio \"Retrovisor Lado Direito Bajaj Dominar 160/200\"; peça usada, da Dominar 160/200; mesmo contorno da prancha 38 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "e0a3a426f96c0f84f89c19290b1e51e7e0eeaa0ed0e85c51cf9847c86787a483"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231601-espelho-direito-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_950034-MLB121689329111_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8004572066",
+     "local": "foto 2 do anúncio \"Retrovisor Lado Direito Bajaj Dominar 160/200\"; peça usada, da Dominar 160/200; mesmo contorno da prancha 38 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "bea2c73778f5c7e48420b4f32db4140c35c1b8b83e9d1786a09ec3bf0146d2b0"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL231601-espelho-direito-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_697265-MLB119943878020_112026-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-8004572066",
+     "local": "foto 3 do anúncio \"Retrovisor Lado Direito Bajaj Dominar 160/200\"; peça usada, da Dominar 160/200; mesmo contorno da prancha 38 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "TOTOKAMOTOPARTS",
+     "data": "2026-12-28",
+     "sha256": "01141af3b983ddec1ae8e4ef8362e4a92ac0ba2237b223303599cd909f681fec"
     }
    ],
    "compra": [],

@@ -6830,7 +6830,96 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_603713-MLB96190767749_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 1 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "733fc9a80737c7fbabd46c72546ceff8a5d425572fcbc3f74c7c901b5f5002ea"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-2.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_880991-MLB96171957855_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 2 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "460f18e5ba6d2c2d9fbac24a0456b6dc031b0d93e947cb7d0f41766e1801e0c4"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-3.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_778507-MLB95729512366_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 3 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "f1eb83220755b5f2832b15d2261a7fe7bc87c388c812546422beb97e1587077f"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-4.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_783679-MLB96171254209_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 4 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "7999235de9a5eea3f05471660a8fd5eea2628bca69f71e0fdf47cd4adb7f5b46"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-5.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_887544-MLB95729343986_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 5 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "f6191dba7bb1c141e3e4531bf38ac7992cffaeaf913df2435d8d04843cfb785f"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-6.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_942084-MLB96172017359_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 6 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "ce06ff8eb3509020af2859c25388fd7b6ec7d8ffe4aadedc597905b441a37435"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-7.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_728727-MLB95729344020_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 7 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "d09587e9ebbb03788715590b035d8dd3f729e02e840bd6fe73b347c492a12adc"
+    },
+    {
+     "arquivo": "catalogo/fotos/36JL0230-tampa-magneto-ml-8.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_2X_864790-MLB95730177354_102025-F.webp",
+     "documento": "https://produto.mercadolivre.com.br/MLB-5847717468",
+     "local": "foto 8 do anúncio \"Tampa Estator Bajaj Dominar 200 2025 Original\"; peça usada, 2025; mesma forma da prancha 16 do catálogo UG2; o anúncio não mostra o código da peça",
+     "loja": "Mercado Livre",
+     "vendedor": "299B",
+     "data": "2026-12-28",
+     "sha256": "01f7e3947fa2ba45696c99ee7649083cd5c82ecfdbb5c61bdbc4e1724eb41925"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
