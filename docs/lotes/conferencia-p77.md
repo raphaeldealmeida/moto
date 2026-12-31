@@ -21,7 +21,11 @@
 | 5. Medida sem fonte aparece como suposta | passou: legenda, cartões e tabela de medidas |
 | 6. 390 px e computador sem erro; outros testes | passou: vitest 925, Python 16, tipos, build, assuntos (726) |
 
-**Navegação e tema:** falham só em `simuladores/cameras/`, que não mudou. O Tailwind, que a página baixa de fora, levou de 8 a 9 s, e os testes esperam cerca de 3 s. Com espera maior, a página abre com a barra completa e o teste do tema passa inteiro. O teste de assuntos acusou `F5-FREIOT` quando rodou junto com outros dois, e nada quando rodou sozinho.
+**Navegação (223 conferências), quatro vezes:** as duas primeiras falharam só em `simuladores/cameras/`; a terceira, no build final, só em `#F5/legada/pinca` no celular; a quarta, no mesmo build, passou sem problema.
+
+- `simuladores/cameras/`: o Tailwind, que a página baixa de fora, levou de 8 a 9 s, e o teste espera menos. O teste do tema parou na mesma página; com espera de 14 s, passou inteiro.
+- `#F5/legada/pinca`: "Cannot read properties of undefined (reading 'x')", uma vez. Não se repetiu em 6 aberturas isoladas em 390 px nem na quarta passada. A P77 não mudou `f5freio.ts` nem `mecanismo.ts`. **A causa não foi achada.**
+- O teste de assuntos acusou `F5-FREIOT` quando rodou junto com outros dois, e nada quando rodou sozinho.
 
 ## O que a correção mudou
 
