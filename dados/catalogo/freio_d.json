@@ -54,7 +54,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-mestre.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "manete"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -165,7 +182,33 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-mestre.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "corpo_mestre",
+      "tampa",
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre",
+      "bracadeira",
+      "parafuso_bracadeira_0",
+      "parafuso_bracadeira_1",
+      "saida_mangueira"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -618,7 +661,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "banjo"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -722,7 +782,27 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "metade_pistoes",
+      "metade_roda",
+      "parafuso_metades_0",
+      "parafuso_metades_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -823,7 +903,28 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "suporte",
+      "guia_0",
+      "guia_1",
+      "arruela_0",
+      "arruela_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -952,7 +1053,25 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "pistao_0",
+      "pistao_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1043,7 +1162,25 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "pastilha_pistao_placa",
+      "pastilha_pistao_atrito"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1116,7 +1253,25 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "pastilha_fixa_placa",
+      "pastilha_fixa_atrito"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1151,7 +1306,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "pino"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1188,7 +1360,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "trava"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1235,7 +1424,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "mola"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1283,7 +1489,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-pinca.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "sangrador"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1385,7 +1608,25 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "ref/blender/freio_d_ug2.py (freio-d-disco.glb), visto em #F5/pinca",
-    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)"
+    "nota": "forma lida em foto por script no Blender; medidas do manual onde existem, o resto suposto e listado na tela. Montado e em movimento só em Freio por dentro (#F5/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-disco.glb",
+     "partes": [
+      "pista",
+      "aranha"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1628,10 +1869,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "pivo"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1876,10 +2134,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "tampa"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2198,10 +2473,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "parafuso_bracadeira_0",
+      "parafuso_bracadeira_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2246,10 +2539,30 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2294,10 +2607,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "bracadeira"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2351,10 +2681,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.9, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.9; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.9",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "capa_sangrador"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver no freio traseiro"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p37.9, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2408,10 +2756,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "capa_0",
+      "capa_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2509,10 +2875,30 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-pinca.glb",
+     "partes": [
+      "vedador_0",
+      "vedador_1",
+      "guarda_po_0",
+      "guarda_po_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2588,9 +2974,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p34.13, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p34.13; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p34.13",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "parafuso_bracadeira_0",
+      "parafuso_bracadeira_1"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2623,9 +3029,31 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p34.14, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p34.14; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p34.14",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2658,9 +3086,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p34.15, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p34.15; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p34.15",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-mestre.glb",
+     "partes": [
+      "bracadeira"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

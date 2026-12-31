@@ -280,7 +280,33 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro externo de 100 mm (eletrica.estator_diametro) de anúncio de placa de estator de reposição da Pulsar 200 NS (Flipkart, cota arredondada a cm, confiança baixa); 18 polos, contados na foto da p. 60 do manual da FI; parafusado por dentro da tampa do magneto, com 3 parafusos Allen (manual de serviço, cap. 16, p. 16-22). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): bobinas em três grupos de seis (ligação suposta), saída dos fios e 4 amarras claras pelas fotos, em lugar aproximado; a carburada tem 12 dentes"
+    "nota": "Diâmetro externo de 100 mm (eletrica.estator_diametro) de anúncio de placa de estator de reposição da Pulsar 200 NS (Flipkart, cota arredondada a cm, confiança baixa); 18 polos, contados na foto da p. 60 do manual da FI; parafusado por dentro da tampa do magneto, com 3 parafusos Allen (manual de serviço, cap. 16, p. 16-22). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): bobinas em três grupos de seis (ligação suposta), saída dos fios e 4 amarras claras pelas fotos, em lugar aproximado; a carburada tem 12 dentes",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "nucleo_estator",
+      "bobina",
+      "capa_estator",
+      "pontas_estator",
+      "terminais_estator",
+      "amarra_estator",
+      "sensor",
+      "cabo_sensor",
+      "parafuso_sensor_1",
+      "parafuso_sensor_2"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -330,7 +356,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 23 ressaltos e uma falha (manual de serviço da FI, p. 60); copo aberto para a tampa. Forma L1 (anéis), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): copo com cubo cônico, 6 rebites, 4 furos, 6 janelas, 23 ressaltos e uma falha, pelas fotos dos manuais e pela prancha 22; os 12 ímãs são supostos (nenhuma foto deixa contar). No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): o mesmo copo, com a embreagem de partida parafusada atrás"
+    "nota": "Diâmetro de 120 mm (eletrica.rotor_diametro): suposição com faixa, pelo estator de 100 mm que ele envolve. 23 ressaltos e uma falha (manual de serviço da FI, p. 60); copo aberto para a tampa. Forma L1 (anéis), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): copo com cubo cônico, 6 rebites, 4 furos, 6 janelas, 23 ressaltos e uma falha, pelas fotos dos manuais e pela prancha 22; os 12 ímãs são supostos (nenhuma foto deixa contar). No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): o mesmo copo, com a embreagem de partida parafusada atrás",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "copo_rotor",
+      "ima"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -406,7 +450,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota: o desenho envolve o rotor com 6 a 12 mm de folga e tem os 9 furos dos parafusos M6 (manual de serviço da FI). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): forma simples e transparente, com as colunas do estator e do sensor em lugar aproximado"
+    "nota": "Sem cota: o desenho envolve o rotor com 6 a 12 mm de folga e tem os 9 furos dos parafusos M6 (manual de serviço da FI). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): forma simples e transparente, com as colunas do estator e do sensor em lugar aproximado",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "tampa_magneto"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -534,7 +595,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; 12 aletas compridas e 3 curtas contadas na foto do PD402006, com os fios saindo para a frente. Posição: lado esquerdo, por fora do quadro, à frente da bateria (figuras do chicote da nota de treinamento da FI, p. 28, 31 e 33 impressas; lida com a escala do entre-eixos). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 12 aletas compridas, 3 curtas e 12 pinos contados na foto do PD402006; tamanho suposto"
+    "nota": "Lado de 90 mm (eletrica.regulador_lado): suposição com faixa; 12 aletas compridas e 3 curtas contadas na foto do PD402006, com os fios saindo para a frente. Posição: lado esquerdo, por fora do quadro, à frente da bateria (figuras do chicote da nota de treinamento da FI, p. 28, 31 e 33 impressas; lida com a escala do entre-eixos). Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 12 aletas compridas, 3 curtas e 12 pinos contados na foto do PD402006; tamanho suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-caixas.glb",
+     "partes": [
+      "regulador",
+      "chicote_regulador"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -617,7 +696,27 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34), inclinada uns 27°, com a traseira mais alta, o borne + na frente e o cânister logo atrás: figuras do chicote da nota de treinamento da FI (p. 28, 29 e 34 impressas), corrigidas pelas fotos do dono, em que ela fica toda acima do tubo de baixo do quadro. A altura segue a carenagem do desenho, mais alta que a da moto. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio"
+    "nota": "Cotas 150 × 87 × 105 mm (eletrica.bateria_*) da ficha técnica da Exide XLTZ9, de reposição para a Pulsar NS 200. Posição sob o banco do piloto (manual BR p. 34), inclinada uns 27°, com a traseira mais alta, o borne + na frente e o cânister logo atrás: figuras do chicote da nota de treinamento da FI (p. 28, 29 e 34 impressas), corrigidas pelas fotos do dono, em que ela fica toda acima do tubo de baixo do quadro. A altura segue a carenagem do desenho, mais alta que a da moto. Forma L1 (caixa), nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): 150 × 87 × 94 mm pela proporção da prancha 50 da UG2, com a largura do anúncio",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-caixas.glb",
+     "partes": [
+      "caixa_bateria_12v",
+      "tampa_bateria",
+      "borne_mais",
+      "borne_menos"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -753,7 +852,36 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pelas figuras do chicote da nota de treinamento da FI (p. 33 e 34 impressas): lado direito, à frente da bateria. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): placa preta, lata, dois bornes de cobre com porcas e porta-fusível branco pela foto do DH201124; medidas a olho"
+    "nota": "Sem cota. Lugar pelo diagrama de carga da FI (fusível de 30 A \"Location on Starter Relay\") e pelas figuras do chicote da nota de treinamento da FI (p. 33 e 34 impressas): lado direito, à frente da bateria. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/dentro, P46, ref/blender/elet_ug2.py): placa preta, lata, dois bornes de cobre com porcas e porta-fusível branco pela foto do DH201124; medidas a olho",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-caixas.glb",
+     "partes": [
+      "corpo_rele",
+      "lata_rele",
+      "borne_rele_1",
+      "porca_rele_1",
+      "borne_rele_2",
+      "porca_rele_2",
+      "porta_fusivel",
+      "fusivel",
+      "filamento_fusivel",
+      "lamina_fusivel_1",
+      "lamina_fusivel_2",
+      "chicote_rele",
+      "conector_rele"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -960,7 +1088,29 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/eletrica.ts (P10.4)",
-    "nota": "Diâmetro de 50 mm (eletrica.motor_partida_diametro) e comprimento de 100 mm: suposições. Posição (em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim) pela prancha 23, sem escala. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): só por fora (manual de serviço: não se desmonta), pela foto do JL351600; 46 mm de diâmetro e medidas supostas, para caber o engrenamento suposto"
+    "nota": "Diâmetro de 50 mm (eletrica.motor_partida_diametro) e comprimento de 100 mm: suposições. Posição (em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim) pela prancha 23, sem escala. Forma L1, nada medido. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): só por fora (manual de serviço: não se desmonta), pela foto do JL351600; 46 mm de diâmetro e medidas supostas, para caber o engrenamento suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-motor.glb",
+     "partes": [
+      "motor_corpo",
+      "motor_tampa_frente",
+      "motor_anel",
+      "motor_tampa_tras",
+      "motor_borne",
+      "pinhao_motor"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1405,10 +1555,29 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p14.3, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p14.3; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p14.3",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "guia_1",
+      "guia_3"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver na bomba de óleo"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p14.3, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1893,10 +2062,30 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): engrenagem com limitador de torque, roda de fora e centro com o pinhão separados por um anel de atrito (interior suposto; 45 e 13 dentes, a roda contada por alto na foto da nota de treinamento)"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "lim_roda",
+      "lim_mola",
+      "lim_cubo",
+      "lim_tampa"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1953,10 +2142,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): duas engrenagens numa peça, o pinhão pequeno na frente, com cubo em degraus, e a roda atrás (14 e 20 dentes supostos), pela foto da nota de treinamento da FI e pela prancha 23"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "intermediaria"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2013,10 +2219,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): 60 dentes (supostos: estimados entre 55 e 60 nas imagens), 6 furos, miolo que é a pista de dentro e agulhas, pelas imagens das pranchas e do manual; medidas supostas"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "engrenagem_embreagem",
+      "agulhas"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2191,7 +2415,26 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote24.ts (lote 24)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): pista de fora, gaiola e 14 travas inclinadas (número e forma supostos), pela imagem do conjunto e pela foto do manual, p. 9-18"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): pista de fora, gaiola e 14 travas inclinadas (número e forma supostos), pela imagem do conjunto e pela foto do manual, p. 9-18",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "corpo_embreagem",
+      "gaiola",
+      "trava"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2259,10 +2502,27 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "arruela_dentada"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2314,10 +2574,27 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "No mecanismo vivo (#F5-ELET/partida, P54, ref/blender/partida_ug2.py): parafuso de cabeça com sextavado interno e arruela dentada, 4 no rotor; comprimento suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "parafuso_embreagem"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2365,10 +2642,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "arruela_rotor"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2457,10 +2751,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p04.8, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p04.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p04.8",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "parafusos_placa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver nas válvulas"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p04.8, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2558,10 +2870,27 @@
     "quantidade": 3
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "parafuso_estator"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2609,10 +2938,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "parafuso_sensor_1",
+      "parafuso_sensor_2"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5831,10 +6178,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha injecao.boia, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha injecao.boia; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "injecao.boia",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "partes": [
+      "boia"
+     ],
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5872,7 +6237,6 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: coberta por injecao.boia (L1; a boia e o braço são o sensor de nível dentro do tanque, a ficha não tem forma própria)",
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
    "principal": true,
@@ -6947,9 +7311,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha eletrica.tampa_magneto, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha eletrica.tampa_magneto; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "eletrica.tampa_magneto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "tampa_magneto"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -7212,9 +7595,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p23.13, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p23.13; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p23.13",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "arruela_rotor"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7247,9 +7649,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "parafuso_rotor"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7282,9 +7702,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "gaiola",
+      "trava"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7317,9 +7756,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p23.11, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p23.11; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p23.11",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/partida-trem.glb",
+     "partes": [
+      "arruela_dentada"
+     ],
+     "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET/partida",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pela prancha 21 da UG2; dentes, módulos e distâncias são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7352,9 +7810,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha eletrica.rotor, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha eletrica.rotor; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "eletrica.rotor",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "copo_rotor",
+      "ima"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7387,9 +7865,37 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha eletrica.estator, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha eletrica.estator; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "eletrica.estator",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "nucleo_estator",
+      "bobina",
+      "capa_estator",
+      "pontas_estator",
+      "terminais_estator",
+      "amarra_estator",
+      "sensor",
+      "cabo_sensor",
+      "parafuso_sensor_1",
+      "parafuso_sensor_2"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

@@ -28,7 +28,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: diâmetro de 30 mm e comprimento de 100 mm (oleo.tela_diametro, oleo.tela_comprimento): suposições com faixa, pela proporção da prancha 12 e do manual de serviço (p. 7-2), sem escala; posição pelo fluxograma (p. 7-5: fundo da carcaça, entra pela esquerda). Forma L1 (anel e toro), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: gola inteiriça, janelas e ponta fechada da prancha 12, com malha de arame; mesmas cotas supostas"
+    "nota": "Cotas: diâmetro de 30 mm e comprimento de 100 mm (oleo.tela_diametro, oleo.tela_comprimento): suposições com faixa, pela proporção da prancha 12 e do manual de serviço (p. 7-2), sem escala; posição pelo fluxograma (p. 7-5: fundo da carcaça, entra pela esquerda). Forma L1 (anel e toro), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: gola inteiriça, janelas e ponta fechada da prancha 12, com malha de arame; mesmas cotas supostas",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-tela.glb",
+     "partes": [
+      "gaiola_tela",
+      "malha_tela"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -85,7 +103,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: sextavado de 18 mm entre faces (oleo.tampa_tela_sextavado, manual de serviço da FI, tabela de chaves); o resto da forma é L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: sextavado de 18 mm com flange; o resto pela prancha 12"
+    "nota": "Cotas: sextavado de 18 mm entre faces (oleo.tampa_tela_sextavado, manual de serviço da FI, tabela de chaves); o resto da forma é L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: sextavado de 18 mm com flange; o resto pela prancha 12",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-tela.glb",
+     "partes": [
+      "tampa_tela"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -157,7 +192,36 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1: rotor interno de 4 lobos no eixo da engrenagem e rotor externo (anel com 5 furos, um por lobo a mais) com o centro deslocado de 6 % do raio, como numa bomba trocoidal; na página o externo gira a 4/5 do interno, no mesmo sentido. Nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: corpo com três orelhas, rasgos e tubo da válvula nas proporções das fotos do manual (p. 7-10 a 7-12); rotores de 4 pontas e 5 vãos em perfil trocoidal calculado (centros a 2,1 mm, suposto); escala pelo rotor de 32 mm, suposta"
+    "nota": "Cotas: rotor externo de 32 mm (oleo.bomba_rotor_diametro, suposição com faixa, proporção da foto do manual de serviço p. 7-11); posição: engrenada na carcaça da embreagem (manual 7-12), abaixo e atrás dela (foto do 7-4). Forma L1: rotor interno de 4 lobos no eixo da engrenagem e rotor externo (anel com 5 furos, um por lobo a mais) com o centro deslocado de 6 % do raio, como numa bomba trocoidal; na página o externo gira a 4/5 do interno, no mesmo sentido. Nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: corpo com três orelhas, rasgos e tubo da válvula nas proporções das fotos do manual (p. 7-10 a 7-12); rotores de 4 pontas e 5 vãos em perfil trocoidal calculado (centros a 2,1 mm, suposto); escala pelo rotor de 32 mm, suposta",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "corpo_bomba",
+      "rotor_fora",
+      "rotor_dentro",
+      "engrenagem_bomba",
+      "trava",
+      "pistao_alivio",
+      "mola_alivio",
+      "arruela_alivio",
+      "parafuso_1",
+      "parafuso_2",
+      "parafuso_3",
+      "guia_1",
+      "guia_3"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -247,7 +311,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Sem cota: o manual de serviço (p. 7-10) só mostra a foto e manda não desmontar; pressão de abertura não publicada. Forma L1 (cilindro e toro) desenhada no braço da bomba. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: pistão, mola e arruela pela foto da p. 7-10; interior, curso e pressão de abertura (5 bar no desenho) supostos"
+    "nota": "Sem cota: o manual de serviço (p. 7-10) só mostra a foto e manda não desmontar; pressão de abertura não publicada. Forma L1 (cilindro e toro) desenhada no braço da bomba. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: pistão, mola e arruela pela foto da p. 7-10; interior, curso e pressão de abertura (5 bar no desenho) supostos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "pistao_alivio",
+      "mola_alivio",
+      "arruela_alivio"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -341,7 +424,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: diâmetro primitivo de 60 mm (oleo.bomba_engrenagem_diametro, suposição com faixa); 34 dentes desenhados (a prancha não conta); centro à distância de engrenamento da primária movida (fatos trans.*). Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: 35 dentes (erro de 1) e 8 furos, contados na foto da p. 7-12; diâmetro primitivo de 63,3 mm pelo módulo da transmissão primária, dentro da faixa do fato; diverge dos 34 dentes e 60 mm da forma L1"
+    "nota": "Cotas: diâmetro primitivo de 60 mm (oleo.bomba_engrenagem_diametro, suposição com faixa); 34 dentes desenhados (a prancha não conta); centro à distância de engrenamento da primária movida (fatos trans.*). Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: 35 dentes (erro de 1) e 8 furos, contados na foto da p. 7-12; diâmetro primitivo de 63,3 mm pelo módulo da transmissão primária, dentro da faixa do fato; diverge dos 34 dentes e 60 mm da forma L1",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "engrenagem_bomba"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -418,7 +518,27 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: Ø41 × 69 mm (oleo.filtro_diametro, oleo.filtro_comprimento) do desenho cotado do Hiflofiltro HF155 em anúncio do Mercado Livre que cita a Dominar 200, conferido com a Parts Europe e com um anúncio de atacado para a Pulsar 200 NS; a equivalência com o JG571014 é dos anúncios, não da Bajaj. Posição: embaixo, à direita, entre o virabrequim e a embreagem (fluxograma p. 7-4; \"RHS just above exhaust\", Training Notes), suposta. Forma L1 (anel), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: Ø41 × 69 mm, tampas de aço, boca de borracha e 44 pregas estimadas pela foto do anúncio"
+    "nota": "Cotas: Ø41 × 69 mm (oleo.filtro_diametro, oleo.filtro_comprimento) do desenho cotado do Hiflofiltro HF155 em anúncio do Mercado Livre que cita a Dominar 200, conferido com a Parts Europe e com um anúncio de atacado para a Pulsar 200 NS; a equivalência com o JG571014 é dos anúncios, não da Bajaj. Posição: embaixo, à direita, entre o virabrequim e a embreagem (fluxograma p. 7-4; \"RHS just above exhaust\", Training Notes), suposta. Forma L1 (anel), nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: Ø41 × 69 mm, tampas de aço, boca de borracha e 44 pregas estimadas pela foto do anúncio",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "papel",
+      "boca_filtro",
+      "tampa_boca_filtro",
+      "tampa_cega_filtro"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -519,7 +639,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/lubrificacao.ts (P10.3)",
-    "nota": "Cotas: do filtro (Ø41 mm + 8 mm de aba); orelhas dos 2 parafusos M6 desenhadas sem cota. Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: disco rebaixado com três nervuras e duas orelhas, pela foto do manual; tamanho suposto"
+    "nota": "Cotas: do filtro (Ø41 mm + 8 mm de aba); orelhas dos 2 parafusos M6 desenhadas sem cota. Forma L1, nada medido. Segundo modelo na página F5-OLEO/dentro (P41, ref/blender/oleo_ug2.py), refeito pelas fotos, sem medir a moto: disco rebaixado com três nervuras e duas orelhas, pela foto do manual; tamanho suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "tampa_filtro"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -910,10 +1047,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "anel_filtro"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -970,10 +1124,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "parafuso_filtro_1",
+      "parafuso_filtro_2"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1076,10 +1248,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "trava"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1131,10 +1320,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "guia_1",
+      "guia_3"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1191,10 +1398,29 @@
     "quantidade": 3
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "parafuso_1",
+      "parafuso_2",
+      "parafuso_3"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1238,9 +1464,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "rotor_dentro"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -1273,9 +1517,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha oleo.engrenagem_bomba, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha oleo.engrenagem_bomba; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "oleo.engrenagem_bomba",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "engrenagem_bomba"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -1308,9 +1571,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p14.2, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p14.2; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p14.2",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "trava"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

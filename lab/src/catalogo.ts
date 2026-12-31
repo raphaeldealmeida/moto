@@ -20,12 +20,12 @@ export interface Conferencia3d { foto: string; vista: string; iou: number; indep
 export interface Juiz3d { rodada: number; cego?: boolean; versoes: Record<string, number>; laudo: string }
 export interface Detalhado3d {
   arquivo: string; nota: string; fotos: string[]; origem: string;
-  /** Quando a peça é parte de um arquivo da página das válvulas: que malhas mostrar. Elas já vêm no lugar delas no motor, com as cores daquela página. */ partes?: string[];
+  /** Quando a peça é parte de um arquivo da página das válvulas: que malhas do arquivo mostrar, montadas e pintadas por ui/pecas-soltas.ts. */ partes?: string[];
   /** Na moto, o modelo simples do comando fica um pouco mais alto que na página das válvulas: põe as malhas no centro dele. */ centrar?: boolean;
   /** Rotas onde a peça aparece aberta ou funcionando, com o texto do link. */ porDentro?: { rota: string; texto: string }[];
   conferencia?: Conferencia3d[]; juizes?: Juiz3d[];
 }
-export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string; detalhado?: Detalhado3d; /** A mesma peça com outra ficha (carburada e UG2): usa o modelo simples daquela. */ mesmaDe?: string; /** Só esta forma (pela ordem) do modelo simples: uma guia do kit de duas. */ soForma?: number; /** Vista em que a ficha abre, quando a de sempre (3/4) esconde o que importa. */ vista?: '34' | '34t' | 'lado' }
+export interface Modelo3d { nivel: Nivel3d | null; detalhe: string | null; origem: string | null; nota?: string; detalhado?: Detalhado3d; /** A mesma peça com outra ficha (carburada e UG2): usa o modelo simples daquela. */ mesmaDe?: string; /** Só esta forma (pela ordem) do modelo simples: uma guia do kit de duas. */ soForma?: number; /** Vista em que a ficha abre, quando a de sempre (3/4) esconde o que importa. */ vista?: '34' | '34t' | 'lado' | 'moto' }
 export interface Ficha {
   id: string; nome: string; sistema: string; funcao: string; noGrafo: boolean;
   codigos: Codigo[]; catalogo: { prancha: number | null; item: number | string | null; quantidade: number | null } | null;

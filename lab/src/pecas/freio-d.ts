@@ -24,6 +24,7 @@ export interface Geometria {
   explosao: V3;          // deslocamento na vista explodida completa (m)
   rotulo: V3;            // onde ancorar o nome
   semEnvelope?: boolean; // peças soltas entre si (dois parafusos): o diâmetro e a altura do grupo não dizem nada
+  resumo?: Forma[];      // cilindro ou caixa em volta da peça (ou de cada peça solta): as cotas principais saem dele, e as das formas ficam para "todas"
   contexto?: boolean;    // peça de contexto: sempre translúcida
 }
 

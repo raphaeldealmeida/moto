@@ -112,11 +112,11 @@ function numerosChave(f: Ficha): { valor: string; rotulo: string }[] {
   const geo = geometriaDe(f);
   if (!geo) return [];
   const grupos = medidas(geo.g);
-  const env = grupos[0]?.cotas.filter((c) => /^(Ø total|altura total)/.test(c.rotulo)) ?? [];
+  const env = grupos[0]?.total ? grupos[0].cotas : [];
   const r = env.map((c) => { const m = c.rotulo.match(/^(.*?)\s*(\d[\d.,]*\s*mm)$/); return m ? { valor: m[2], rotulo: m[1].trim() } : { valor: c.rotulo, rotulo: '' }; });
-  const rep = Math.max(...grupos.map((g) => g.n), 1);
+  const rep = Math.max(...grupos.filter((g) => !geo.g.resumo || g.total).map((g) => g.n), 1);
   if (rep > 1) r.push({ valor: `${rep}`, rotulo: 'formas iguais' });
-  return r.slice(0, 3);
+  return r.slice(0, 4);
 }
 
 function montarFicha(alvo: HTMLElement, id: string) {
@@ -149,7 +149,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     + `<div class="cod-principal">${principal ? `<code>${esc(principal.codigo)}</code> <span class="pilula ${principal.status === 'confirmado' ? 'ok' : 'conferir'}">${principal.status}</span>` : '<small>sem código ainda</small>'}`
     + `${f.catalogoUg2 ? `<small>UG2: prancha ${esc(f.catalogoUg2.prancha)}, item ${esc(f.catalogoUg2.item)} · ${f.catalogoUg2.quantidade} unid.</small>` : ''}`
     + `${f.catalogo?.prancha ? `<small>Carburada: prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
-    + `<div class="acoes">${(det?.porDentro ?? []).map((p) => `<a class="botao" href="#${p.rota}">${esc(p.texto)}</a>`).join('')}${geo && !geo.g.contexto ? `<a class="botao" href="#MOTO/${geo.g.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
+    + `<div class="acoes">${(det?.porDentro ?? []).map((p) => `<a class="botao" href="#${p.rota}">${esc(p.texto)}</a>`).join('')}${geo && !geo.g.contexto && !geo.soFicha ? `<a class="botao" href="#MOTO/${geo.g.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
   hero.append(visual, id2);
   alvo.append(hero);
 
@@ -163,7 +163,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
   const onde: string[] = [];
   if (f.catalogoUg2) onde.push(`<a class="chip" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Prancha ${f.catalogoUg2.prancha} da UG2, com a figura</a>`);
   if (chavePr) onde.push(`<a class="chip" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Prancha ${chavePr} da carburada, com a figura</a>`);
-  if (geo && !geo.g.contexto) onde.push(`<a class="chip" href="#MOTO/${geo.g.id}">Na moto inteira, destacada</a>`);
+  if (geo && !geo.g.contexto && !geo.soFicha) onde.push(`<a class="chip" href="#MOTO/${geo.g.id}">Na moto inteira, destacada</a>`);
   if (geo?.pagina) onde.push(`<a class="chip" href="#${geo.pagina}">Página do sistema e desmontagem</a>`);
   if (!geo) onde.push('<a class="chip" href="#MOTO">Moto inteira</a>');
   for (const [a, m] of Object.entries(manutencoes).filter(([, m]) => m.pecas.includes(f.id))) onde.push(`<a class="chip" href="#MAN/${a}">Manutenção: ${esc(m.nome)}</a>`);

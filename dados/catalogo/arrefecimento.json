@@ -55,7 +55,34 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cotas: núcleo de 260 × 180 × 22 mm (arrefecimento.radiador_largura, _altura, _espessura: suposições com faixa, sem cota publicada); posição e inclinação (arrefecimento.radiador_x, _z, _inclinacao) suposições tiradas do arranjo do fluxograma do manual de serviço (p. 4-4); bicos com o diâmetro das braçadeiras da prancha 15 (19 a 19,8 mm); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): 21 fileiras de aletas contadas na foto do JL601200; escala pela largura suposta de 260 mm; interior dos tanques suposto"
+    "nota": "Cotas: núcleo de 260 × 180 × 22 mm (arrefecimento.radiador_largura, _altura, _espessura: suposições com faixa, sem cota publicada); posição e inclinação (arrefecimento.radiador_x, _z, _inclinacao) suposições tiradas do arranjo do fluxograma do manual de serviço (p. 4-4); bicos com o diâmetro das braçadeiras da prancha 15 (19 a 19,8 mm); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): 21 fileiras de aletas contadas na foto do JL601200; escala pela largura suposta de 260 mm; interior dos tanques suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "tubos",
+      "aletas",
+      "chapa_e",
+      "chapa_d",
+      "tanque_e",
+      "tanque_d",
+      "travessa_cima",
+      "travessa_baixo",
+      "cinta_e",
+      "bico_entrada",
+      "bico_saida"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -239,7 +266,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: tampa de 40 mm desenhada no gargalo do tanque direito; a pressão de alívio (137 kPa, arrefecimento.tampa_pressao) é do manual de serviço p. 4-5; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): borda serrilhada da foto do JL601200; interior suposto"
+    "nota": "Sem cota: tampa de 40 mm desenhada no gargalo do tanque direito; a pressão de alívio (137 kPa, arrefecimento.tampa_pressao) é do manual de serviço p. 4-5; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): borda serrilhada da foto do JL601200; interior suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "tampa_pressao"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -346,7 +390,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cotas: hélice de 170 mm (arrefecimento.ventoinha_diametro, suposição); 5 pás desenhadas (o manual não conta as pás); atrás do núcleo, como no fluxograma (p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): moldura, braços e motor do desenho JP601235; 5 pás, estimadas pela distância entre as quatro visíveis"
+    "nota": "Cotas: hélice de 170 mm (arrefecimento.ventoinha_diametro, suposição); 5 pás desenhadas (o manual não conta as pás); atrás do núcleo, como no fluxograma (p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): moldura, braços e motor do desenho JP601235; 5 pás, estimadas pela distância entre as quatro visíveis",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "moldura",
+      "pas",
+      "motor_ventoinha"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -420,7 +483,28 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota de corpo (Ø 34 mm desenhado); curso da válvula de 6 mm (arrefecimento.termostato_curso, manual p. 4-5), animado pela temperatura da E017; posição no alto e à frente do cabeçote (prancha 3, fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): anel, arco, mola, cápsula de cera e segundo prato da foto do manual (p. 4-15); medidas e função do segundo prato supostas; a válvula anda o que a conta da E017 manda"
+    "nota": "Sem cota de corpo (Ø 34 mm desenhado); curso da válvula de 6 mm (arrefecimento.termostato_curso, manual p. 4-5), animado pela temperatura da E017; posição no alto e à frente do cabeçote (prancha 3, fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): anel, arco, mola, cápsula de cera e segundo prato da foto do manual (p. 4-15); medidas e função do segundo prato supostas; a válvula anda o que a conta da E017 manda",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-termostato.glb",
+     "partes": [
+      "corpo_termostato",
+      "valvula",
+      "mola",
+      "mola_ponta",
+      "vedacao_termostato"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -488,7 +572,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: tampa de 44 mm com bico do diâmetro da mangueira (arrefecimento.mangueira_diametro, prancha 15); parafusos de 9,8 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): base com duas orelhas e bico; medidas supostas"
+    "nota": "Sem cota: tampa de 44 mm com bico do diâmetro da mangueira (arrefecimento.mangueira_diametro, prancha 15); parafusos de 9,8 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): base com duas orelhas e bico; medidas supostas",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-termostato.glb",
+     "partes": [
+      "tampa_termostato"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -577,7 +678,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: corpo de 16 a 22 mm desenhado na frente do cabeçote, lado esquerdo (posição sem fonte); torque de 13 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido"
+    "nota": "Sem cota: corpo de 16 a 22 mm desenhado na frente do cabeçote, lado esquerdo (posição sem fonte); torque de 13 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-motor.glb",
+     "partes": [
+      "sensor_temperatura"
+     ],
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -668,7 +786,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro, braçadeiras da prancha 15); traçado sem cota, do bico do termostato à entrada de cima do radiador; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto"
+    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro, braçadeiras da prancha 15); traçado sem cota, do bico do termostato à entrada de cima do radiador; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "mangueira_quente"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -757,7 +892,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro); traçado sem cota, da saída de baixo do radiador ao T; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto"
+    "nota": "Cota: Ø 19,5 mm (arrefecimento.mangueira_diametro); traçado sem cota, da saída de baixo do radiador ao T; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "mangueira_fria"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -846,7 +998,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cota: Ø 16,6 mm desenhado (85 % da mangueira, sem cota); traçado sem cota até a entrada da bomba; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com o ramo da derivação e a base de dois parafusos na bomba; percurso suposto"
+    "nota": "Cota: Ø 16,6 mm desenhado (85 % da mangueira, sem cota); traçado sem cota até a entrada da bomba; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com o ramo da derivação e a base de dois parafusos na bomba; percurso suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "tubo_t"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -919,7 +1088,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: Ø 11,7 mm desenhado; traçado sem cota, do cabeçote ao ramo de cima do T (o fluxograma p. 4-4 mostra o líquido quente descendo para a bomba); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto"
+    "nota": "Sem cota: Ø 11,7 mm desenhado; traçado sem cota, do cabeçote ao ramo de cima do T (o fluxograma p. 4-4 mostra o líquido quente descendo para a bomba); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): com duas abraçadeiras; percurso suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "mangueira_derivacao"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -968,7 +1154,28 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: tampa de Ø 80 mm e rotor de Ø 60 mm com 6 janelas desenhados no lado direito, à frente e abaixo do virabrequim (eixo do balanceador, prancha 13; fotos do manual p. 4-9); parafusos da tampa 11 N·m; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): carcaça em caracol e rotor de 6 pás contadas na foto do manual (p. 4-10); medidas supostas"
+    "nota": "Sem cota: tampa de Ø 80 mm e rotor de Ø 60 mm com 6 janelas desenhados no lado direito, à frente e abaixo do virabrequim (eixo do balanceador, prancha 13; fotos do manual p. 4-9); parafusos da tampa 11 N·m; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): carcaça em caracol e rotor de 6 pás contadas na foto do manual (p. 4-10); medidas supostas",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "rotor",
+      "pas_rotor",
+      "eixo_bomba",
+      "porca",
+      "tampa_bomba"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1035,7 +1242,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Cotas: caixa de 90 × 35 × 120 mm (0,38 L) que cabe os 220 a 230 ml do manual (arrefecimento.volume_reservatorio); posição sem cota, à direita do radiador, perto da tampa (fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): dois bojos, gargalo e bico, a olho pela prancha 15; sem medida"
+    "nota": "Cotas: caixa de 90 × 35 × 120 mm (0,38 L) que cabe os 220 a 230 ml do manual (arrefecimento.volume_reservatorio); posição sem cota, à direita do radiador, perto da tampa (fluxograma p. 4-4); o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): dois bojos, gargalo e bico, a olho pela prancha 15; sem medida",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "reservatorio",
+      "tampa_reservatorio"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1108,7 +1333,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: Ø 6 mm desenhado, do gargalo ao reservatório; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): do gargalo ao bico de baixo do reservatório; percurso suposto"
+    "nota": "Sem cota: Ø 6 mm desenhado, do gargalo ao reservatório; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): do gargalo ao bico de baixo do reservatório; percurso suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "mangueira_ladrao"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1153,10 +1395,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-termostato.glb",
+     "partes": [
+      "vedacao_termostato"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1208,10 +1467,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "porca"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1259,10 +1535,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "tampa_bomba"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1280,7 +1573,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: coberta por arref.bomba (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 4 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -1377,10 +1669,31 @@
     "quantidade": 5
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "parafuso_bomba_1",
+      "parafuso_bomba_2",
+      "parafuso_bomba_3",
+      "parafuso_bomba_4",
+      "parafuso_bomba_5"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1548,10 +1861,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "parafuso_dreno"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1944,10 +2274,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "abracadeira_mangueira_quente_1",
+      "abracadeira_mangueira_quente_2"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2179,10 +2527,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "parafuso_t_1",
+      "parafuso_t_2"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2239,10 +2605,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "tampa_reservatorio"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2465,10 +2848,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "parafuso_reservatorio_1",
+      "parafuso_reservatorio_2"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2916,10 +3317,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "tubos",
+      "aletas"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2956,9 +3375,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por arref.radiador (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true
   },
   {
@@ -3050,9 +3467,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha arref.mangueira_derivacao, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha arref.mangueira_derivacao; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "arref.mangueira_derivacao",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "mangueira_derivacao"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3365,9 +3801,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha arref.mangueira_reservatorio, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha arref.mangueira_reservatorio; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "arref.mangueira_reservatorio",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "mangueira_ladrao"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

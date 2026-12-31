@@ -40,8 +40,8 @@ describe('lote 18 (cabeçote e comando, L1)', () => {
     const d = (id: string) => { const f = geo(id).formas[0]; return f.tipo === 'engrenagem' ? f.dentes : 0; };
     expect(d('p05.6')).toBe(2 * d('p07.8'));
   });
-  it('as peças cobertas dizem por qual', () => {
-    expect(ficha('p07.14')!.pendencias.some((p) => p.startsWith('3D: coberta por '))).toBe(true);
+  it('a engrenagem motora da primária usa o modelo da peça que a cobre', () => {
+    expect(ficha('p07.14')!.modelo3d.mesmaDe).toBe('trans.primaria_motora');
   });
 });
 

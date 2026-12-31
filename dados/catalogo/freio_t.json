@@ -28,7 +28,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-mestre.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na prancha 36 da UG2; cotas de 150 mm e razão 4 supostas. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na prancha 36 da UG2; cotas de 150 mm e razão 4 supostas. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "pedal",
+      "parafuso_pedal",
+      "eixo_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -123,7 +142,34 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-mestre.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JL131990; cota do pistão de 14 mm do catálogo UG2, escala do corpo e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JL131990; cota do pistão de 14 mm do catálogo UG2, escala do corpo e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "corpo_mestre",
+      "cotovelo",
+      "bracadeira_mestre",
+      "banjo_mestre",
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre",
+      "haste",
+      "coifa_haste",
+      "pino_garfo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -262,7 +308,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-reserva.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JG131821, sem cota: escala suposta. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JG131821, sem cota: escala suposta. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-reserva.glb",
+     "partes": [
+      "copo_reserva",
+      "tampa_reserva",
+      "bracadeira_reserva"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -458,7 +523,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "banjo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -565,7 +647,34 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "corpo_pinca",
+      "mola",
+      "chapinha",
+      "suporte",
+      "inserto_suporte",
+      "arruela_eixo",
+      "guia_0",
+      "coifa_guia",
+      "guia_1",
+      "capa_guia",
+      "sanfona"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -795,7 +904,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "cota de 30 mm suposta; interior suposto. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "cota de 30 mm suposta; interior suposto. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "pistao"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -895,7 +1021,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "pastilha_pistao_placa",
+      "pastilha_pistao_atrito"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -966,7 +1110,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "contorno lido na foto 36DH4174, sem cota (atrito de 54 mm suposto); cota de 9 mm de espessura da base. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "pastilha_fixa_placa",
+      "pastilha_fixa_atrito"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1014,7 +1176,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "pino",
+      "trava_0",
+      "trava_1"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1069,7 +1250,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-pinca.glb), visto em #F5-FREIOT/pinca",
-    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "forma lida na foto JR131883 (e na DT131826, versão anterior, para a lateral), sem cota: escala, espessuras e interior supostos. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "sangrador"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1173,7 +1371,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "ref/blender/freio_t_ug2.py (freio-t-disco.glb), visto em #F5-FREIOT/pinca",
-    "nota": "cotas de 230 mm e 4 mm do manual; furos, janelas e abas lidos no desenho da loja 99rpm e na prancha 36, sem cota. Montado e em movimento só no passeio (#F5-FREIOT/pinca)"
+    "nota": "cotas de 230 mm e 4 mm do manual; furos, janelas e abas lidos no desenho da loja 99rpm e na prancha 36, sem cota. Montado e em movimento só no passeio (#F5-FREIOT/pinca)",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-disco.glb",
+     "partes": [
+      "disco"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1608,10 +1823,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "capa_sangrador"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1659,10 +1891,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "vedador",
+      "guarda_po"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1774,10 +2024,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "trava_0"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1820,10 +2087,30 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1921,10 +2208,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "bracadeira_mestre"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1981,10 +2285,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-reserva.glb",
+     "partes": [
+      "tampa_reserva"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2032,10 +2353,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-reserva.glb",
+     "partes": [
+      "copo_reserva",
+      "tampa_reserva"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2299,10 +2638,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "parafuso_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2345,10 +2701,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "eixo_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2366,7 +2739,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: coberta por freio.t.pedal (L1; o cilindro do pivô do pedal é o eixo)",
     "loja: não buscada no lote 8 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2677,10 +3049,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "mola_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2759,9 +3148,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "pino"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2794,9 +3201,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.16",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "trava_0"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2829,9 +3255,31 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.17, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.17; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.17",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "pistao_mestre",
+      "labio_0",
+      "labio_1",
+      "mola_mestre"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2901,9 +3349,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.21, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.21; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.21",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-reserva.glb",
+     "partes": [
+      "copo_reserva",
+      "tampa_reserva"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -2971,9 +3439,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3006,9 +3492,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p38.3, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p38.3; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p38.3",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "eixo_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3076,9 +3581,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p38.2, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p38.2; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p38.2",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "parafuso_pedal"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

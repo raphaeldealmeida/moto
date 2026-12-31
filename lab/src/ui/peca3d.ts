@@ -9,9 +9,9 @@ import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';
 
 export interface Detalhado { arquivo: string; nota: string; partes?: string[]; centrar?: boolean }
-type Vista = 'frente' | 'tras' | 'lado' | '34' | '34t';
+type Vista = 'frente' | 'tras' | 'lado' | '34' | '34t' | 'moto';
 
-export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' | 'lado' = '34') {
+export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' | 'lado' | 'moto' = '34') {
   palco.style.position = 'relative';
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -31,11 +31,12 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   const cotas = new THREE.Group();
   const finas = new THREE.Group();   // cotas de cada forma: só com a chave "todas"
   const grupos = medidas(g);
-  const medidasTemEnvelope = grupos[0]?.cotas[0]?.rotulo.startsWith('Ø total') ?? false;
-  const esfera = new THREE.Box3().setFromObject(simples).getBoundingSphere(new THREE.Sphere());
+  const temTotal = !!grupos[0]?.total && grupos.some((x) => !x.total);
+  const esferaDe = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o).getBoundingSphere(new THREE.Sphere());
+  let esfera = new THREE.Box3().setFromObject(simples).getBoundingSphere(new THREE.Sphere());
   const mat = new THREE.LineBasicMaterial({ color: 0xffd23f, depthTest: false });
-  grupos.forEach(({ n, cotas: cs }, gi) => {
-    const destino = gi === 0 && grupos.length > 1 && medidasTemEnvelope ? cotas : grupos.length > 1 && medidasTemEnvelope ? finas : cotas;
+  grupos.forEach(({ n, cotas: cs, total }) => {
+    const destino = temTotal && !total ? finas : cotas;
     for (const c of cs) {
       const a = v3(c.a), b = v3(c.b);
       if (a.distanceTo(b) > 1e-6) {
@@ -58,12 +59,14 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   lista.innerHTML = `<ul>${grupos.map(({ n, cotas: cs }) => `<li>${cs.map((c) => c.rotulo).join(' · ')}${n > 1 ? ` <small>(${n} iguais)</small>` : ''}</li>`).join('')}</ul>`;
 
   // Modelo detalhado (das fotos), no mesmo lugar que o simples, para que as cotas sirvam aos dois.
-  let det: THREE.Object3D | null = null;
+  let det: THREE.Object3D | null = null, combina = true;   // combina: o simples e o detalhado têm quase o mesmo tamanho, e as cotas servem aos dois
   controles.innerHTML = '<label><input type="checkbox" data-k="cotas" checked> medidas</label>'
-    + (medidasTemEnvelope ? ' <label><input type="checkbox" data-k="finas"> todas as cotas no 3D</label>' : '')
-    + (detalhado ? ' <label><input type="radio" name="modelo3d" value="simples"> simples (no lugar, na moto)</label> <label><input type="radio" name="modelo3d" value="detalhado" checked> detalhado (das fotos)</label>' : '');
+    + (temTotal ? ' <label><input type="checkbox" data-k="finas"> todas as cotas no 3D</label>' : '')
+    + (detalhado ? ' <label><input type="radio" name="modelo3d" value="simples"> simples</label> <label><input type="radio" name="modelo3d" value="detalhado" checked> detalhado</label>' : '');
   const chave = controles.querySelector<HTMLInputElement>('[data-k="cotas"]')!;
-  const mostrarCotas = () => { cotas.visible = chave.checked; rotulos.domElement.style.display = chave.checked ? '' : 'none'; };
+  const noDetalhado = () => !!det && controles.querySelector<HTMLInputElement>('input[name="modelo3d"]:checked')?.value === 'detalhado';
+  const aviso = document.createElement('span'); aviso.className = 'peq'; aviso.hidden = true; aviso.textContent = 'Nesta peça o modelo simples tem outro tamanho: as medidas são dele e só aparecem com ele.';
+  const mostrarCotas = () => { const v = chave.checked && (combina || !noDetalhado()); cotas.visible = v; rotulos.domElement.style.display = v ? '' : 'none'; };
   chave.addEventListener('change', mostrarCotas);
   const chaveFinas = controles.querySelector<HTMLInputElement>('[data-k="finas"]');
   chaveFinas?.addEventListener('change', () => {
@@ -73,10 +76,11 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   const escolher = () => {
     const d = controles.querySelector<HTMLInputElement>('input[name="modelo3d"]:checked')?.value === 'detalhado';
     simples.visible = !d || !det; if (det) det.visible = d;
+    mostrarCotas(); if (det && !combina) { esfera = esferaDe(d ? det : simples); olhar(vista); }
   };
   if (detalhado) {
     controles.querySelectorAll('input[name="modelo3d"]').forEach((r) => r.addEventListener('change', escolher));
-    if (detalhado.partes) void import('./valvulas/solta').then((m) => m.pecasSoltas(detalhado.partes!)).then((o) => { det = o; cena.add(o); o.updateMatrixWorld(true); if (detalhado.centrar) { const meio = (x: THREE.Object3D) => new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()), falta = meio(simples).sub(meio(o)); o.position.add(falta); } escolher(); }, () => escolher());
+    if (detalhado.partes) void import('./pecas-soltas').then((m) => m.pecasSoltas(detalhado.arquivo, detalhado.partes!)).then((o) => { det = o; cena.add(o); o.updateMatrixWorld(true); if (detalhado.centrar) { const meio = (x: THREE.Object3D) => new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()), falta = meio(simples).sub(meio(o)); o.position.add(falta); o.updateMatrixWorld(true); } const t = (x: THREE.Object3D) => new THREE.Box3().setFromObject(x, true).getSize(new THREE.Vector3()).toArray(), a = t(simples), b = t(o); combina = a.every((x, k) => Math.abs(x - b[k]) < Math.max(0.008, 0.2 * b[k])); aviso.hidden = combina; escolher(); }, () => escolher());
     else new GLTFLoader().load(`${import.meta.env.BASE_URL}${detalhado.arquivo}`, (gltf) => {
       det = new THREE.Group();
       gltf.scene.rotation.y = Math.PI / 2;           // GLB em ISO (z para cima), como a casca
@@ -98,7 +102,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   const DIRECOES: Record<Vista, THREE.Vector3> = {
     frente: eixo3.clone(),                 // face de cima da peça (+y: linguetas e furos)
     tras: eixo3.clone().multiplyScalar(-1),
-    lado: lateral.clone(),
+    lado: lateral.clone(), moto: new THREE.Vector3(0.7, 0.5, 0.65).normalize(),   // moto: de cima e de trás, igual para todas, venha o eixo de onde vier
     '34': eixo3.clone().add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
     '34t': eixo3.clone().multiplyScalar(-1).add(new THREE.Vector3(0, 0.55, 0)).add(lateral.clone().multiplyScalar(0.35)).normalize(),
   };
@@ -115,7 +119,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   vistas.className = 'vistas-peca';
   vistas.innerHTML = 'Vista: <button data-v="frente">de frente</button><button data-v="tras">de trás</button><button data-v="lado">de lado</button><button data-v="34">3/4</button><button data-v="34t">3/4 de trás</button>';
   vistas.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => olhar(b.dataset.v as Vista)));
-  controles.append(vistas);
+  controles.append(vistas, aviso);
 
   const tamanho = () => {
     const w = palco.clientWidth || 400, hh = palco.clientHeight || Math.round(w * 0.62);

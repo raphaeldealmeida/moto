@@ -27,7 +27,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "pneu",
+      "aro"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Roda em forma simples: o desenho dos raios é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -104,7 +122,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "eixo_roda",
+      "esticador_e",
+      "esticador_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -193,7 +230,27 @@
     "nivel": "L1",
     "detalhe": "L0",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com larguras supostas"
+    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com larguras supostas",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "balanca",
+      "suporte_amortecedor",
+      "chapa_ponta_e",
+      "chapa_ponta_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1270,10 +1327,32 @@
     "quantidade": 6
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-disco.glb",
+     "partes": [
+      "parafuso_disco_0",
+      "parafuso_disco_1",
+      "parafuso_disco_2",
+      "parafuso_disco_3",
+      "parafuso_disco_4",
+      "parafuso_disco_5"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1445,10 +1524,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "espacador_roda_e"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1505,10 +1601,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "espacador_roda_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1583,10 +1696,43 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "forma aproximada a partir das fotos JL122006 e JF122134 na página F5-SUSPT (ref/blender/susp_t_ug2.py); interior suposto; fora da moto inteira por enquanto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-amortecedor.glb",
+     "partes": [
+      "corpo",
+      "tampa_reservatorio",
+      "pistao_flutuante",
+      "bucha_borracha_baixo",
+      "bucha_aco_baixo",
+      "tubo",
+      "anel_mola",
+      "guia_haste",
+      "mola",
+      "haste",
+      "pistao",
+      "vedacao_pistao",
+      "batente",
+      "prato",
+      "olhal_cima",
+      "bucha_borracha_cima",
+      "bucha_aco_cima"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1672,9 +1818,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: o olhal de baixo foi medido no desenho da balança (P05, 24/12/2026: 222 mm do pivô); sem cota da peça não há como fazer nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "26",
@@ -1714,10 +1858,27 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "parafuso_baixo"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São dois iguais; aparece o de baixo. Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1774,10 +1935,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "luva_e",
+      "luva_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1846,7 +2025,25 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote22.ts (lote 22)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "rolamento_e",
+      "rolamento_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1983,10 +2180,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "tampa_ponta_e",
+      "tampa_ponta_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2043,10 +2258,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "esticador_e"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2125,10 +2357,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "esticador_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2207,10 +2456,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "protetor_corrente"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2373,10 +2639,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "calco_esticador_e",
+      "calco_esticador_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2433,10 +2717,27 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "espacador_central"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2634,7 +2935,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote22.ts (lote 22)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "eixo_pivo"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2720,10 +3038,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "tampa_pivo_e",
+      "tampa_pivo_d"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2771,10 +3107,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "porca_pivo"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2817,10 +3170,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "pneu"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples, com sulcos desenhados por alto; o tamanho vem do código 130/70-17. Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2839,7 +3209,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
-    "3D: coberta por roda.t (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -2898,9 +3267,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p28.19, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p28.19; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p28.19",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "porca_pivo"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3038,9 +3426,33 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p36.17, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p36.17; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p36.17",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-disco.glb",
+     "partes": [
+      "parafuso_disco_0",
+      "parafuso_disco_1",
+      "parafuso_disco_2",
+      "parafuso_disco_3",
+      "parafuso_disco_4",
+      "parafuso_disco_5"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

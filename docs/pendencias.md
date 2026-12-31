@@ -99,7 +99,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P78 | Tensor, anel O e junta na ficha do catálogo | 3D | feito (31/12/2026): a ficha `#CAT/p05.9` mostra o tensor da P77 no lugar do bloco, com links para vê-lo por dentro e separado; o anel O e a junta ganharam 3D. São as mesmas malhas da página das válvulas (`lab/src/ui/valvulas/solta.ts`). Endereços novos: `#F5-TREM/valvulas/tensor` e `/tensor/separado` |
 | P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | aberta |
 | P80 | Catálogo: 3D das peças em volta do tensor (comando, roda, corrente, guias, rolamentos e parafusos) | 3D | feito (31/12/2026): 11 fichas da prancha 5 e 8 da prancha 4 da UG2 mostram as malhas da página das válvulas, além das 3 da P78. O tensor perdeu o "(conjunto)" e diz o que não vem com ele. Na prancha 4 faltam o item 11 (KAEQ0620, na P81) e o 13 (JG511270, sem malha em lugar nenhum) |
-| P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | aberta |
+| P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | feito (31/12/2026): 258 fichas dos oito sistemas mostram as malhas das páginas, com link para elas; as que não tinham modelo simples ganharam um em L1, do tamanho da malha. Quando o simples tem outro tamanho, as medidas só aparecem com ele. Lista malha → ficha, e o que ficou sem ficha e por quê: `docs/lotes/malhas-fichas-p81.md` |
+| P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -809,3 +810,11 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sistema. Peça sem modelo simples ganha um em L1. A mesma peça com outra ficha na UG2 usa `mesmaDe`.
 **Pronto:** para cada sistema, uma lista de malha → ficha; toda ficha com malha própria a mostra, com link para a página do sistema; malha sem ficha fica anotada; testes e páginas sem erro.
 **Não fazer:** modelar forma nova; mostrar em ficha malha que é só contexto (carcaça cortada, óleo, gás, setas); trocar o nível (L1, A) por causa disto.
+
+## P82: câmbio, pinhão da corrente com o passo certo
+
+**Ler:** `ref/blender/cambio_ug2.py` (`roda_corrente(14, 12.7, …)`); `lab/src/pecas/cambio-viva.ts`; a ficha `trans.pinhao`.
+**Situação:** na P81 a ficha do pinhão mostrou a diferença: a malha tem 65 mm de diâmetro, contra 71,3 mm de diâmetro primitivo de um pinhão 520 de 14 dentes. A ficha avisa.
+**Fazer:** refazer só o pinhão com o passo de 15,875 mm e conferir placa, parafusos, colar e a cena do câmbio, que pode ter sido enquadrada para o menor.
+**Pronto:** diâmetro primitivo de 71,3 mm na malha; página do câmbio sem atravessar nada; a nota da ficha sai.
+**Não fazer:** mudar a distância entre os eixos do câmbio.

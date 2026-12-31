@@ -14,7 +14,7 @@ const caixaGlb = (nome: string) => { const no = j.nodes.find((x: { name: string 
 const caixaSimples = (id: string) => { const g = new THREE.Group(); for (const f of geometriaLote18().find((x) => x.id === id)!.formas) g.add(malha(f, new THREE.MeshBasicMaterial())); g.applyMatrix4(LUGAR_MOTOR.clone().invert()); g.updateMatrixWorld(true); return new THREE.Box3().setFromObject(g, true); };
 
 describe('peças do comando nas fichas do catálogo', () => {
-  const comPartes = catalogo.filter((f) => f.modelo3d.detalhado?.partes);
+  const comPartes = catalogo.filter((f) => /^(p05|u4)\./.test(f.id) && f.modelo3d.detalhado?.partes);
   it('as 15 fichas da prancha 5, menos o parafuso 13, e as 8 da UG2 que são a mesma peça; toda malha pedida existe', () => {
     const ids = comPartes.map((f) => f.id); expect(ids.filter((x) => x.startsWith('p05.'))).toHaveLength(14); expect(ids).not.toContain('p05.13'); expect(ids.filter((x) => x.startsWith('u4.'))).toHaveLength(8); expect(INDICE_FITA.length).toBeGreaterThan(0);
     for (const f of comPartes) for (const p of f.modelo3d.detalhado!.partes!) if (!['mola_tensor', 'corrente'].includes(p)) expect(j.nodes.some((x: { name: string }) => x.name === p), p).toBe(true);

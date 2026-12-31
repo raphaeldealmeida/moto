@@ -1,0 +1,106 @@
+// Peças dos sistemas fora da página deles: a ficha do catálogo mostra as mesmas malhas dos GLB, viradas como na moto e com as cores da página.
+// Cada sistema diz onde o arquivo fica, a cor de cada malha, as que se repetem e as que nascem em código (molas, corrente).
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import type { V3 } from '../pecas/freio-d';
+import { v3 } from './tres';
+
+interface Gerada { pontos: ArrayLike<number>; indice: number[]; fita?: true }
+export interface Sistema {
+  /** Do referencial do arquivo (m) para a cena. */ lugar: THREE.Matrix4;
+  cor: (malha: string) => string;
+  /** Onde fica cada exemplar, no referencial do arquivo; sem isto, um só, como veio do Blender. */ copias?: (malha: string) => THREE.Matrix4[] | undefined;
+  /** Malhas feitas em código, em mm. */ geradas?: Record<string, () => Gerada>;
+  /** Nome na ficha → malhas do arquivo que o formam. */ conjuntos?: Record<string, string[]>;
+}
+
+const base = (x: V3, y: V3, z: V3, o: V3 = [0, 0, 0]) => new THREE.Matrix4().makeBasis(v3(x), v3(y), v3(z)).setPosition(v3(o));
+const emMetros = (p: readonly number[]) => p.map((x) => x / 1000) as V3;
+const giroZ = (a: number, o: readonly number[]) => new THREE.Matrix4().makeRotationZ(a).setPosition(o[0] / 1000, o[1] / 1000, o[2] / 1000);
+const RAD = Math.PI / 180;
+/** Moto vista do lado esquerdo: X para trás, Y para cima, Z para a esquerda (alternador e partida). */
+const DA_ESQUERDA = base([-1, 0, 0], [0, 0, 1], [0, 1, 0]);
+
+/** Por começo do nome do arquivo. Cada sistema só é carregado quando uma ficha dele abre. */
+const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
+  ['valv-', async () => {
+    const [{ LUGAR_MOTOR }, { aparencia }, t, v] = await Promise.all([import('./cambio-no-lugar'), import('./valvulas/pecas'), import('../pecas/tensor-vivo'), import('../pecas/valv-viva')]);
+    const elos = (par: number) => Array.from({ length: v.ELOS / 2 }, (_, i) => { const x = v.elo(2 * i + par, 0); return giroZ(x.a, [x.em[0], x.em[1], v.Z_CORRENTE]); });
+    return {
+      lugar: LUGAR_MOTOR, cor: (n) => aparencia(n).cor, conjuntos: { corrente: ['elo_par', 'elo_impar'] },
+      copias: (n) => (n === 'elo_par' ? elos(0) : n === 'elo_impar' ? elos(1) : undefined),
+      geradas: { mola_tensor: () => ({ pontos: t.posFita(0), indice: t.INDICE_FITA, fita: true }), molas_adm: () => ({ pontos: v.posMolas('adm', 0), indice: v.INDICE_MOLAS }), molas_esc: () => ({ pontos: v.posMolas('esc', 0), indice: v.INDICE_MOLAS }) },
+    };
+  }],
+  ['cambio-', async () => {
+    const [{ LUGAR_CAMBIO }, { aparencia }, c] = await Promise.all([import('./cambio-no-lugar'), import('./cambio/pecas'), import('../pecas/cambio-viva')]);
+    return { lugar: LUGAR_CAMBIO, cor: (n) => aparencia(n).cor, geradas: { mola_garra: () => ({ pontos: c.posMola(0), indice: c.INDICE_MOLA }) } };
+  }],
+  ['freio-d-', async (parte) => {
+    const [{ referencias }, { PARTES }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/freio-vivo')]);
+    const r = referencias(), Y: V3 = [0, r.lado, 0];
+    return { cor: (n) => PARTES[n].cor, lugar: parte === 'pinca' ? base(r.t, r.c, Y, r.centroPinca) : parte === 'disco' ? base(r.t, r.c, Y, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], r.mestre) };
+  }],
+  ['freio-t-', async (parte) => {
+    const [{ refFreioT }, { PARTES_T }] = await Promise.all([import('../pecas/freio-t'), import('../pecas/freio-t-vivo')]);
+    const r = refFreioT(), Y: V3 = [0, r.lado, 0], frente = r.t.map((x) => -x) as V3;
+    return { cor: (n) => PARTES_T[n]?.cor ?? '#8f86a8', lugar: parte === 'pinca' ? base(frente, r.c, Y, r.centroPinca) : parte === 'disco' ? base(frente, r.c, Y, [r.eixo[0], r.yDisco, r.eixo[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], parte === 'reserva' ? r.reservatorio : r.fimBraco) };
+  }],
+  ['susp-t-', async (parte) => {
+    const s = await import('../pecas/susp-viva'), q = s.quadroDe(parte as 'balanca', s.estadoSusp(0));
+    return { lugar: base(q.x, q.y, q.z, emMetros(q.o)), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#8b929d' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
+  }],
+  ['arref-', async (parte) => {
+    const [{ aparencia, lugarDe }, a] = await Promise.all([import('./arref/pecas'), import('../pecas/arref-viva')]);
+    return { lugar: lugarDe(parte as 'bomba'), cor: (n) => aparencia(n).cor, geradas: { mola: () => ({ pontos: a.posMola(30), indice: a.INDICE_MOLA }) } };
+  }],
+  ['oleo-', async () => {
+    const [{ aparencia, LUGAR_GLB }, o] = await Promise.all([import('./oleo/pecas'), import('../pecas/oleo-viva')]);
+    return { lugar: LUGAR_GLB, cor: (n) => aparencia(n).cor, copias: (n) => { const p = o.poseOleo(n, o.giroOleo(0), 0, 0); return [giroZ(p.a, p.o)]; }, geradas: { mola_alivio: () => ({ pontos: o.posMolaOleo(0), indice: o.INDICE_MOLA_OLEO }) } };
+  }],
+  ['inj-', async () => {
+    const [{ aparencia, ORIGEM }, i] = await Promise.all([import('./inj/pecas'), import('../pecas/inj-viva')]);
+    return { lugar: new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)).setPosition(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000), cor: (n) => aparencia(n).cor, geradas: { inj_mola: () => ({ pontos: i.posMolaInj(0), indice: i.INDICE_MOLA_INJ }) } };
+  }],
+  ['elet-', async () => {
+    const e = await import('../pecas/elet-viva');
+    return { lugar: DA_ESQUERDA, cor: (n) => e.PARTES_ELET[n].cor, copias: (n) => Array.from({ length: e.PARTES_ELET[n].vezes ?? 1 }, (_, k) => { const p = e.poseElet(n, k, 0, 0); return giroZ(p.a, p.o); }) };
+  }],
+  ['partida-', async () => {
+    const p = await import('../pecas/partida-viva');
+    return {
+      lugar: DA_ESQUERDA, cor: (n) => p.PARTES[n].cor,
+      copias: (n) => Array.from({ length: p.PARTES[n].n ?? 1 }, (_, i) => {   // o vértice v vai para o + Rz(a)·(fora + pivo + Rz(tau)·(v − pivo))
+        const q = p.pose(n, i, { eng: 0, rotor: 0, escorrega: 0, inclina: p.PRESA }), T = (x: number, y: number) => new THREE.Matrix4().makeTranslation(x / 1000, y / 1000, 0);
+        return giroZ(q.a * RAD, q.o).multiply(T(q.fora[0] + q.pivo[0], q.fora[1] + q.pivo[1])).multiply(new THREE.Matrix4().makeRotationZ(q.tau * RAD)).multiply(T(-q.pivo[0], -q.pivo[1]));
+      }),
+    };
+  }],
+];
+
+/** O sistema de um arquivo de `pecas/detalhado/`. */
+export function sistemaDe(arquivo: string): Promise<Sistema> {
+  const nome = arquivo.replace(/^.*\//, '').replace(/\.glb$/, ''), s = SISTEMAS.find(([k]) => nome.startsWith(k));
+  if (!s) throw new Error(`arquivo sem sistema: ${arquivo}`);
+  return s[1](nome.slice(s[0].length));
+}
+
+/** Monta as malhas pedidas, no lugar. Falha se faltar alguma. */
+export function montarSoltas(s: Sistema, nomes: string[], doArquivo: Map<string, THREE.BufferGeometry>): THREE.Group {
+  const g = new THREE.Group();
+  for (const n of nomes.flatMap((x) => s.conjuntos?.[x] ?? [x])) {
+    const nova = s.geradas?.[n]?.(); let geo = doArquivo.get(n);
+    if (nova) { geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(Array.from(nova.pontos, (x) => x / 1000), 3)); geo.setIndex(nova.indice); geo.computeVertexNormals(); }
+    if (!geo) throw new Error(`peça sem malha: ${n}`);
+    const mat = new THREE.MeshStandardMaterial({ color: s.cor(n), metalness: 0, roughness: 0.6, side: nova?.fita ? THREE.DoubleSide : THREE.FrontSide });
+    for (const k of (nova ? undefined : s.copias?.(n)) ?? [new THREE.Matrix4()]) { const m = new THREE.Mesh(geo, mat); m.name = n; k.decompose(m.position, m.quaternion, m.scale); g.add(m); }
+  }
+  s.lugar.decompose(g.position, g.quaternion, g.scale); return g;
+}
+
+/** As malhas pedidas de um arquivo, como saem do Blender, com as geradas em código. */
+export async function pecasSoltas(arquivo: string, nomes: string[]): Promise<THREE.Group> {
+  const [s, d] = await Promise.all([sistemaDe(arquivo), new GLTFLoader().loadAsync(`${import.meta.env.BASE_URL}${arquivo}`)]), malhas = new Map<string, THREE.BufferGeometry>();
+  d.scene.traverse((o) => { if (o instanceof THREE.Mesh) malhas.set(o.name, o.geometry); });
+  return montarSoltas(s, nomes, malhas);
+}

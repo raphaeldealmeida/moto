@@ -24,7 +24,7 @@ describe('lote 24 (roda livre da partida, tampa do tanque)', () => {
     expect(tq && t.tipo === 'cilindro' && t.centro[2] > 0.5).toBe(true);
   });
   it('o sensor de nível aponta para a boia existente', () => {
-    expect(ficha('p42.6')!.pendencias.some((p) => p.startsWith('3D: coberta por injecao.boia'))).toBe(true);
+    expect(ficha('p42.6')!.modelo3d.mesmaDe).toBe('injecao.boia');
     expect(geometriaInjecao().some((x) => x.id === 'injecao.boia')).toBe(true);
   });
 });

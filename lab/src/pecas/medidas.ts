@@ -91,18 +91,24 @@ function extremos(f: Forma): V3[] {
   return out;
 }
 
-/** Cotas da peça, sem repetir formas iguais. `n` diz quantas formas iguais cada grupo tem. A primeira linha é o envelope. */
-export function medidas(g: Geometria): { n: number; cotas: Cota[] }[] {
-  const grupos = new Map<string, { n: number; cotas: Cota[] }>();
+/** Cotas da peça, sem repetir formas iguais. `n` diz quantas formas iguais cada grupo tem. `total`: medida da peça inteira (envelope ou `resumo`), que vem primeiro. */
+export interface GrupoDeCotas { n: number; cotas: Cota[]; total?: true }
+export function medidas(g: Geometria): GrupoDeCotas[] {
+  const grupos = new Map<string, GrupoDeCotas>();
+  for (const f of g.resumo ?? []) {
+    const { assinatura, cotas } = cotasDe(f), k = `total ${assinatura}`, x = grupos.get(k); if (x) { x.n++; continue; }
+    if (f.tipo === 'caixa') { const nomes = ['comprimento', 'largura', 'altura'], ordem = [0, 1, 2].sort((a, b) => f.dims[b] - f.dims[a]); ordem.forEach((i, j) => { cotas[i].rotulo = `${nomes[j]} ${cotas[i].rotulo}`; }); }
+    grupos.set(k, { n: 1, cotas, total: true });
+  }
   const ax = eixoDa(g);
-  if (ax && g.formas.length > 1 && !g.semEnvelope) {
+  if (ax && g.formas.length > 1 && !g.semEnvelope && !g.resumo) {
     let rMax = 0, hMin = Infinity, hMax = -Infinity;
     for (const f of g.formas) for (const pt of extremos(f)) {
       const d = sub(pt, ax.centro), h = d[0] * ax.eixo[0] + d[1] * ax.eixo[1] + d[2] * ax.eixo[2];
       rMax = Math.max(rMax, norma(sub(d, escV(ax.eixo, h)))); hMin = Math.min(hMin, h); hMax = Math.max(hMax, h);
     }
     const [p] = perps(ax.eixo), topo = soma(ax.centro, escV(ax.eixo, hMax));
-    grupos.set('envelope', { n: 1, cotas: [
+    grupos.set('envelope', { n: 1, total: true, cotas: [
       { rotulo: `Ø total ${mm(2 * rMax)}`, a: soma(topo, escV(p, -rMax)), b: soma(topo, escV(p, rMax)), t: 0.75 },
       { rotulo: `altura total ${mm(hMax - hMin)}`, a: soma(ax.centro, soma(escV(p, rMax * 1.12), escV(ax.eixo, hMin))), b: soma(ax.centro, soma(escV(p, rMax * 1.12), escV(ax.eixo, hMax))) },
     ] });

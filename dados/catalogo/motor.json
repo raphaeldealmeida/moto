@@ -36,7 +36,25 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "pistao",
+      "pino_pistao"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -125,7 +143,24 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "biela"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -205,7 +240,24 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "virabrequim"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1698,10 +1750,28 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "retentores_adm",
+      "retentores_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1770,7 +1840,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): hastes e sede do manual da versão a carburador; comprimento e inclinação supostos. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): hastes e sede do manual da versão a carburador; comprimento e inclinação supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "valvulas_adm"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1859,7 +1946,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): hastes e sede do manual da versão a carburador; comprimento e inclinação supostos. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): hastes e sede do manual da versão a carburador; comprimento e inclinação supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "valvulas_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1948,7 +2052,28 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): um rolete e dois parafusos, pelas fotos das p. 5-19 e a prancha 3 da UG2; furo de 10 mm do manual; braços supostos. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): um rolete e dois parafusos, pelas fotos das p. 5-19 e a prancha 3 da UG2; furo de 10 mm do manual; braços supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "balancim_adm",
+      "rolete_adm",
+      "pino_rolete_adm",
+      "parafusos_adm",
+      "porcas_adm"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2037,7 +2162,28 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): um rolete e dois parafusos, pelas fotos das p. 5-19 e a prancha 3 da UG2; furo de 10 mm do manual; braços supostos. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): um rolete e dois parafusos, pelas fotos das p. 5-19 e a prancha 3 da UG2; furo de 10 mm do manual; braços supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "balancim_esc",
+      "rolete_esc",
+      "pino_rolete_esc",
+      "parafusos_esc",
+      "porcas_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2123,10 +2269,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples, diâmetro do manual. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "eixo_balancim_adm",
+      "eixo_balancim_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2174,10 +2338,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma pela foto da p. 5-19, com um parafuso; a prancha 3 da UG2 lista dois. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "placa_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2220,10 +2401,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples; desenhado um parafuso, como na foto do manual a carburador; a prancha da UG2 mostra dois. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "parafusos_placa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2275,10 +2473,30 @@
     "quantidade": 8
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): proporção da foto da p. 5-24. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "travas_adm",
+      "travas_esc",
+      "travasb_adm",
+      "travasb_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2347,7 +2565,29 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): pratos e molas pela foto da p. 5-24; comprimento livre do manual. Nada medido"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): pratos e molas pela foto da p. 5-24; comprimento livre do manual. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "molas_adm",
+      "molas_esc",
+      "pratos_adm",
+      "pratos_esc",
+      "assentos_adm",
+      "assentos_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2424,10 +2664,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "arruelas_adm",
+      "arruelas_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "A ondulada é a do meio; a malha traz também as duas lisas de cada eixo (p04.12). Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2484,10 +2742,28 @@
     "quantidade": 4
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "arruelas_adm",
+      "arruelas_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "A malha traz também a arruela ondulada (p04.11), que fica entre as duas lisas de cada eixo. Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -3149,61 +3425,61 @@
     "quantidade": 1
    },
    "modelo3d": {
-     "nivel": "L1",
-     "detalhe": "L1",
-     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-     "nota": "modelo simples do lugar, na moto: medidas lidas nas fotos do JC101034, com a escala do furo do parafuso M6; lugar no motor suposto. Nada medido",
-     "detalhado": {
-       "arquivo": "pecas/detalhado/valv-comando.glb",
-       "partes": [
-         "tensor",
-         "placa_tensor",
-         "anel_tensor",
-         "parafuso_tensor",
-         "haste_tensor",
-         "ponta_tensor",
-         "mola_tensor",
-         "chave_tensor"
-       ],
-       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
-       "fotos": [
-         "catalogo/fotos/JC101034-tensor-ml-1.webp",
-         "catalogo/fotos/JC101034-tensor-ml-2.webp",
-         "catalogo/fotos/JC101034-tensor-ml-3.webp",
-         "catalogo/fotos/JC101034-tensor-ml-4.webp",
-         "catalogo/fotos/JC101034-tensor-ml-5.webp",
-         "catalogo/fotos/JC101034-tensor-ml-6.webp"
-       ],
-       "porDentro": [
-         {
-           "rota": "F5-TREM/valvulas/tensor",
-           "texto": "Ver por dentro"
-         },
-         {
-           "rota": "F5-TREM/valvulas/tensor/separado",
-           "texto": "Ver separado"
-         }
-       ],
-       "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta: garras mais grossas na boca do corpo, com o anel de trava embutido, e funil do fundo mais estreito. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
-       "juizes": [
-         {
-           "rodada": 1,
-           "cego": true,
-           "versoes": {
-             "P77, primeira forma (média de 3 juízes)": 3.44
-           },
-           "laudo": "docs/lotes/conferencia-p77.md"
-         },
-         {
-           "rodada": 2,
-           "cego": true,
-           "versoes": {
-             "P77, corrigida (média de 3 juízes)": 3.83
-           },
-           "laudo": "docs/lotes/conferencia-p77.md"
-         }
-       ]
-     }
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: medidas lidas nas fotos do JC101034, com a escala do furo do parafuso M6; lugar no motor suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "tensor",
+      "placa_tensor",
+      "anel_tensor",
+      "parafuso_tensor",
+      "haste_tensor",
+      "ponta_tensor",
+      "mola_tensor",
+      "chave_tensor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+     "fotos": [
+      "catalogo/fotos/JC101034-tensor-ml-1.webp",
+      "catalogo/fotos/JC101034-tensor-ml-2.webp",
+      "catalogo/fotos/JC101034-tensor-ml-3.webp",
+      "catalogo/fotos/JC101034-tensor-ml-4.webp",
+      "catalogo/fotos/JC101034-tensor-ml-5.webp",
+      "catalogo/fotos/JC101034-tensor-ml-6.webp"
+     ],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas/tensor",
+       "texto": "Ver por dentro"
+      },
+      {
+       "rota": "F5-TREM/valvulas/tensor/separado",
+       "texto": "Ver separado"
+      }
+     ],
+     "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta: garras mais grossas na boca do corpo, com o anel de trava embutido, e funil do fundo mais estreito. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
+     "juizes": [
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P77, primeira forma (média de 3 juízes)": 3.44
+       },
+       "laudo": "docs/lotes/conferencia-p77.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "P77, corrigida (média de 3 juízes)": 3.83
+       },
+       "laudo": "docs/lotes/conferencia-p77.md"
+      }
+     ]
+    }
    },
    "fotos": [
     {
@@ -3346,25 +3622,25 @@
     "quantidade": 1
    },
    "modelo3d": {
-     "nivel": "L1",
-     "detalhe": "L1",
-     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-     "nota": "medidas da descrição no catálogo da UG2: 10,15 mm por dentro e 1,5 mm de grossura",
-     "detalhado": {
-       "arquivo": "pecas/detalhado/valv-comando.glb",
-       "partes": [
-         "anelo_tensor"
-       ],
-       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
-       "fotos": [],
-       "porDentro": [
-         {
-           "rota": "F5-TREM/valvulas/tensor/separado",
-           "texto": "Ver separado"
-         }
-       ],
-       "nota": "Anel redondo simples, com as medidas do catálogo. Nada medido."
-     }
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "medidas da descrição no catálogo da UG2: 10,15 mm por dentro e 1,5 mm de grossura",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "anelo_tensor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas/tensor/separado",
+       "texto": "Ver separado"
+      }
+     ],
+     "nota": "Anel redondo simples, com as medidas do catálogo. Nada medido."
+    }
    },
    "fotos": [
     {
@@ -3482,25 +3758,25 @@
     "quantidade": 1
    },
    "modelo3d": {
-     "nivel": "L1",
-     "detalhe": "L1",
-     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-     "nota": "contorno do flange do tensor, pelas fotos dele; espessura de 0,4 mm suposta",
-     "detalhado": {
-       "arquivo": "pecas/detalhado/valv-comando.glb",
-       "partes": [
-         "junta_tensor"
-       ],
-       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
-       "fotos": [],
-       "porDentro": [
-         {
-           "rota": "F5-TREM/valvulas/tensor/separado",
-           "texto": "Ver separado"
-         }
-       ],
-       "nota": "Contorno copiado do flange do tensor; nenhuma foto da junta foi achada. Espessura e furo do meio supostos. Nada medido."
-     }
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "contorno do flange do tensor, pelas fotos dele; espessura de 0,4 mm suposta",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "junta_tensor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas/tensor/separado",
+       "texto": "Ver separado"
+      }
+     ],
+     "nota": "Contorno copiado do flange do tensor; nenhuma foto da junta foi achada. Espessura e furo do meio supostos. Nada medido."
+    }
    },
    "fotos": [
     {
@@ -3791,7 +4067,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "aneis"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4286,7 +4579,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "roda_virabrequim"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4617,10 +4927,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha trans.primaria_motora, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha trans.primaria_motora; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "trans.primaria_motora",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-motor.glb",
+     "partes": [
+      "engrenagem_motor"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4638,7 +4966,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "3D: coberta por trans.primaria_motora (L1; a ficha não tem forma própria)",
     "loja: não buscada no lote 5 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -4669,7 +4996,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout"
+    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "tampa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5282,10 +5626,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.4, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p05.4; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p05.4",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "anel_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver no comando"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p05.4, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5757,10 +6119,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "pino_trinco"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5889,7 +6268,25 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote22.ts (lote 22)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "braco_trinco",
+      "rolete"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -6012,10 +6409,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "mola_trinco"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -9236,9 +9650,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p01.1, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p01.1; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p01.1",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "tampa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -9306,9 +9739,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "cabecote",
+      "torre_esquerda",
+      "torre_direita"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -9376,9 +9829,32 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha arref.termostato, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha arref.termostato; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "arref.termostato",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-termostato.glb",
+     "partes": [
+      "corpo_termostato",
+      "valvula",
+      "mola",
+      "mola_ponta",
+      "vedacao_termostato"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -9586,9 +10062,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p04.7, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p04.7; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p04.7",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "placa_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -9621,9 +10116,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p04.8, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p04.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p04.8",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "parafusos_placa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10105,9 +10619,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha motor.pistao, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha motor.pistao; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "motor.pistao",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "pistao",
+      "pino_pistao",
+      "aneis"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10140,9 +10675,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-motor.glb",
+     "partes": [
+      "pino_pistao"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10280,9 +10833,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p07.8, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p07.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p07.8",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "roda_virabrequim"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10350,9 +10922,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/elet-alternador.glb",
+     "partes": [
+      "chaveta"
+     ],
+     "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ELET",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos manuais e dos anúncios; o rotor, as espessuras e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10729,9 +11319,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha oleo.tampa_filtro, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha oleo.tampa_filtro; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "oleo.tampa_filtro",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "tampa_filtro"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10764,9 +11373,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p11.27, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p11.27; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p11.27",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-filtro.glb",
+     "partes": [
+      "parafuso_filtro_1",
+      "parafuso_filtro_2"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10869,9 +11498,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha oleo.tela, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha oleo.tela; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "oleo.tela",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-tela.glb",
+     "partes": [
+      "gaiola_tela",
+      "malha_tela"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11009,9 +11658,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "rotor",
+      "pas_rotor"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11044,9 +11712,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p13.12, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p13.12; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p13.12",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "tampa_bomba"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11403,9 +12090,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-motor.glb",
+     "partes": [
+      "sonda"
+     ],
+     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples, só para situar a sonda no escape. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

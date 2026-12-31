@@ -54,7 +54,24 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-motor.glb",
+     "partes": [
+      "engrenagem_motor"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -286,7 +303,38 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "eixo_entrada",
+      "arruela_e1",
+      "bucha_e6",
+      "e6",
+      "garras_e6",
+      "arr_e6",
+      "trava_e6",
+      "e34",
+      "garras_e4",
+      "garras_e3",
+      "e5",
+      "arr_e5",
+      "trava_e5",
+      "e2",
+      "arruela_e2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -357,7 +405,45 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "eixo_saida",
+      "arruela_s1",
+      "bucha_s1",
+      "s1",
+      "s6",
+      "garras_s6d",
+      "garras_s6e",
+      "trava_s4",
+      "arr_s4",
+      "s4",
+      "arr_s3",
+      "s3",
+      "arr_s3b",
+      "trava_s3",
+      "s5",
+      "garras_s5d",
+      "garras_s5e",
+      "trava_s2",
+      "bucha_s2",
+      "s2",
+      "arruela_s2",
+      "trava_s2b"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -414,7 +500,24 @@
     "nivel": "L1",
     "detalhe": "L2",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "pinhao"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "No desenho, o passo dos dentes é de 12,7 mm; o da corrente 520 é de 15,875 mm. Por isso este pinhão sai menor que o da moto (P82). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -599,10 +702,42 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo com a engrenagem da 1ª na mesma peça, ranhuras e ponta com rosca, pelas fotos do manual da carburada; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha cambio.eixo_entrada, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha cambio.eixo_entrada; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "cambio.eixo_entrada",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "eixo_entrada",
+      "arruela_e1",
+      "bucha_e6",
+      "e6",
+      "garras_e6",
+      "arr_e6",
+      "trava_e6",
+      "e34",
+      "garras_e4",
+      "garras_e3",
+      "e5",
+      "arr_e5",
+      "trava_e5",
+      "e2",
+      "arruela_e2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -654,10 +789,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela na ponta do eixo; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "arruela_e1"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -714,10 +866,27 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): bucha da 6ª motora e, com outro diâmetro, da 2ª movida; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "bucha_e6"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Das duas buchas do código, aparece a da 6ª; na página do câmbio, a da 2ª é um pouco mais curta. Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -783,10 +952,28 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 24 dentes (manual), 5 garras do lado da dupla e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "e6",
+      "garras_e6"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -823,9 +1010,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -856,10 +1041,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela dentada ao lado de cada trava; tamanho suposto, não o da ficha da UG2"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "arr_e6",
+      "arr_e5"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -911,10 +1114,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): trava aberta ao lado de cada arruela; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "trava_e6",
+      "trava_e5"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -980,10 +1201,29 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 18 e 21 dentes (manual), canal do garfo no meio, 5 garras de cada lado e furo com ranhuras, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "e34",
+      "garras_e4",
+      "garras_e3"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1020,9 +1260,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -1071,10 +1309,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 22 dentes (manual), 5 janelas e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "e5"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1111,9 +1366,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -1162,10 +1415,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 15 dentes (manual), presa às ranhuras do eixo; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "e2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1202,9 +1472,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_entrada (L1, no eixo primário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -1244,10 +1512,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela na ponta do eixo; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "arruela_e2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1295,10 +1580,49 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo com ranhuras, canais das travas e rasgos do pinhão, pelas fotos do manual da carburada; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha cambio.eixo_saida, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha cambio.eixo_saida; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "cambio.eixo_saida",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "eixo_saida",
+      "arruela_s1",
+      "bucha_s1",
+      "s1",
+      "s6",
+      "garras_s6d",
+      "garras_s6e",
+      "trava_s4",
+      "arr_s4",
+      "s4",
+      "arr_s3",
+      "s3",
+      "arr_s3b",
+      "trava_s3",
+      "s5",
+      "garras_s5d",
+      "garras_s5e",
+      "trava_s2",
+      "bucha_s2",
+      "s2",
+      "arruela_s2",
+      "trava_s2b"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1350,10 +1674,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): trava na ponta das ranhuras; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "trava_s2b"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1447,10 +1788,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 31 dentes (manual), 5 janelas vazadas e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1468,8 +1826,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
    "principal": true
   },
@@ -1505,10 +1862,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): trava aberta; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "trava_s4",
+      "trava_s3"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1551,10 +1926,29 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 23 dentes (manual), canal do garfo, 5 garras de cada lado e furo com ranhuras, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s5",
+      "garras_s5d",
+      "garras_s5e"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1572,8 +1966,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
    "principal": true
   },
@@ -1600,10 +1993,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arr_s4",
+      "arr_s3"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1646,10 +2057,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 28 dentes (manual), 5 janelas e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s3"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1667,8 +2095,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
    "principal": true
   },
@@ -1695,10 +2122,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arruela_s2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1759,10 +2203,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 26 dentes (manual), 5 janelas e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s4"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1799,9 +2260,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -1832,10 +2291,29 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 22 dentes (manual), canal do garfo, 5 garras de cada lado e furo com ranhuras, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s6",
+      "garras_s6d",
+      "garras_s6e"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1853,8 +2331,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código",
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
+    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
    ],
    "principal": true
   },
@@ -1890,10 +2367,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): bucha lisa; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "bucha_s1"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1959,10 +2453,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): 34 dentes (manual), 5 janelas vazadas e furo liso, pelas fotos; escala pela distância suposta de 62 mm entre os eixos, nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s1"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1999,9 +2510,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: coberta por cambio.eixo_saida (L1, no eixo secundário) (L1 existente; a ficha não tem forma própria)"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "7",
@@ -2032,10 +2541,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arruela_s1"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2087,10 +2613,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): anel no eixo de saída; lugar pela foto, tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "anel_o"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2156,10 +2699,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): colar liso; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "colar"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2207,10 +2767,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): placa simples; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "placa_pinhao"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2262,10 +2839,27 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): dois parafusos; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "parafusos_pinhao"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2979,10 +3573,29 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p14.3, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p14.3; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p14.3",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/oleo-bomba.glb",
+     "partes": [
+      "guia_1",
+      "guia_3"
+     ],
+     "origem": "ref/blender/oleo_ug2.py (Blender 4.2), P41: as mesmas peças da página da lubrificação",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-OLEO",
+       "texto": "Ver na bomba de óleo"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p14.3, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4613,7 +5226,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote21.ts (lote 21)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): três sulcos, bolsos, furos e estrela de seis pontas com seis pinos, pelas fotos; o caminho dos sulcos e o tamanho são supostos"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): três sulcos, bolsos, furos e estrela de seis pontas com seis pinos, pelas fotos; o caminho dos sulcos e o tamanho são supostos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "tambor"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4865,10 +5495,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "estrela"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4916,10 +5563,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): parafuso da estrela; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "parafuso_estrela"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4983,7 +5647,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote21.ts (lote 21)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): cubo, dois braços chatos e pino-guia, pelas fotos; espessura do manual da carburada, o resto suposto"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): cubo, dois braços chatos e pino-guia, pelas fotos; espessura do manual da carburada, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "garfo_34"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5054,7 +5735,25 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote21.ts (lote 21)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): dois garfos iguais, com cubo, dois braços chatos e pino-guia, pelas fotos; espessura do manual da carburada, o resto suposto"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): dois garfos iguais, com cubo, dois braços chatos e pino-guia, pelas fotos; espessura do manual da carburada, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "garfo_5",
+      "garfo_6"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5108,10 +5807,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo liso com pontas furadas; comprimento suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "varao_entrada"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5168,10 +5884,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo liso com pontas furadas; comprimento suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "varao_saida"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5228,10 +5961,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): uma mola em cada ponta do eixo da saída; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "mola_varao_1",
+      "mola_varao_2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5351,7 +6102,25 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote21.ts (lote 21)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): alavanca com borracha, pela prancha 10; tamanho suposto"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): alavanca com borracha, pela prancha 10; tamanho suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "pedal",
+      "borracha_pedal"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5406,10 +6175,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): braço preso às ranhuras do eixo da troca; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "braco_externo"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5463,10 +6249,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "borracha_pedal"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5525,10 +6328,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): haste entre o braço e a alavanca; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "tirante"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5621,10 +6441,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.16",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "trava_0"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver no freio traseiro"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p37.16, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5816,7 +6654,31 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote21.ts (lote 21)",
-    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo, chapa com ganchos e unha que puxa os pinos da estrela, pela foto do manual da carburada; tamanho suposto"
+    "nota": "L1 simples: forma de tamanho típico; nenhuma cota publicada, tamanho e posição por suposição declarada na ficha. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): eixo, chapa com ganchos e unha que puxa os pinos da estrela, pela foto do manual da carburada; tamanho suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "eixo_troca",
+      "chapa_troca",
+      "garra",
+      "pino_retorno",
+      "mola_garra",
+      "mola_retorno",
+      "perna_1",
+      "perna_2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5871,10 +6733,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): mola que levanta a garra; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "mola_garra"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -5919,10 +6798,29 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): mola de retorno com duas pernas no pino fixo; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "mola_retorno",
+      "perna_1",
+      "perna_2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -6038,10 +6936,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): parafuso no eixo do pedal; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "pino_pedal"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -7109,9 +8024,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "eixo_saida"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7179,9 +8112,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.16, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.16",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7214,9 +8166,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.18, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.18; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.18",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s5",
+      "garras_s5d",
+      "garras_s5e"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7249,9 +8222,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.20, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.20; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.20",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s3"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7319,9 +8311,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.23, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.23; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.23",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "s6",
+      "garras_s6d",
+      "garras_s6e"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7424,9 +8437,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.30, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.30; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.30",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "placa_pinhao"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7459,9 +8491,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p09.8, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p09.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p09.8",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-seletor.glb",
+     "partes": [
+      "garfo_5",
+      "garfo_6"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7494,9 +8546,31 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "pedal",
+      "borracha_pedal",
+      "pino_pedal",
+      "tirante",
+      "braco_externo"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7529,9 +8603,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p10.2, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p10.2; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p10.2",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "braco_externo"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7564,9 +8657,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p10.4, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p10.4; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p10.4",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "tirante"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7669,9 +8781,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p10.1, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p10.1; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p10.1",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "pedal",
+      "borracha_pedal"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7704,9 +8836,35 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p10.10, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p10.10; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p10.10",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "eixo_troca",
+      "chapa_troca",
+      "garra",
+      "pino_retorno",
+      "mola_garra",
+      "mola_retorno",
+      "perna_1",
+      "perna_2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -7739,9 +8897,30 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p10.12, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p10.12; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p10.12",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-troca.glb",
+     "partes": [
+      "mola_retorno",
+      "perna_1",
+      "perna_2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

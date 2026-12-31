@@ -15,9 +15,10 @@ import { geometriaLote20 } from './lote20';
 import { geometriaLote21 } from './lote21';
 import { geometriaLote22 } from './lote22';
 import { geometriaLote24 } from './lote24';
+import { geometriaDaMalha } from './simples-da-malha';
 
 /** Página 3D de sistema que desenha cada grupo (as peças A dos lotes só aparecem na moto inteira). */
-export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
+export function todasGeometrias(): { g: Geometria; pagina: string | null; /** Só na ficha: em #MOTO a peça já faz parte do conjunto dela. */ soFicha?: true }[] {
   return [
     ...geometriaFreioD().map((g) => ({ g, pagina: 'F5' })),
     ...geometriaDirecao().map((g) => ({ g, pagina: 'F5' })),
@@ -35,6 +36,7 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null }[] {
     ...geometriaLote21().map((g) => ({ g, pagina: null })),
     ...geometriaLote22().map((g) => ({ g, pagina: null })),
     ...geometriaLote24().map((g) => ({ g, pagina: null })),
+    ...geometriaDaMalha().map((g) => ({ g, pagina: null, soFicha: true as const })),
   ];
 }
 export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);

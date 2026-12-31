@@ -31,7 +31,7 @@ describe('lote 17 (rolamentos e velas, L1)', () => {
     expect(g.find((x) => x.id === 'p24.2')!.formas.length).toBe(3);
   });
   it('as peças cobertas por outra geometria dizem por qual', () => {
-    for (const id of ['p08.5', 'p08.25', 'p13.12', 'p15.32', 'p18.8', 'p32.1', 'p32.3', 'p32.5'])
+    for (const id of ['p18.8', 'p32.1', 'p32.3'])
       expect(ficha(id)!.pendencias.some((p) => p.startsWith('3D: coberta por ')), id).toBe(true);
   });
 });
