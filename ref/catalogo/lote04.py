@@ -65,8 +65,8 @@ p(15, "20", [("JG171029", "abraçadeira de mola 10 mm")], 3, "Abraçadeira de mo
 p(15, "21", [("JL601235", "")], 1, "Reservatório de expansão (conjunto)", "Recebe o líquido que dilata e devolve quando esfria.", "arref.reservatorio", principal=True)
 p(15, "22", [("DJ181065", "porca de pressão M6")], 2, "Porca de pressão M6 (reservatório)", "Fixa o reservatório.")
 p(15, "23", [("KADF0616", "")], 2, "Parafuso flangeado do reservatório", "Prende o reservatório.")
-p(15, "24", [("JL601227", "")], 1, "Mangueira do reservatório", "Liga o reservatório ao radiador.")
-p(15, "25", [("JL601214", "")], 1, "Mangueira superior do reservatório", "Liga o gargalo do radiador ao reservatório.", "arref.mangueira_reservatorio", principal=True)
+p(15, "24", [("JL601227", "")], 1, "Mangueira do gargalo ao reservatório", "Liga o gargalo do radiador ao reservatório.", "arref.mangueira_reservatorio", principal=True)   # P83: estava com o item 25
+p(15, "25", [("JL601214", "")], 1, "Mangueira de respiro do reservatório", "Sai do bico de cima do reservatório e deixa entrar e sair o ar; não liga ao radiador.")
 p(15, "26", [("LAD00040", "M6 × 6")], 3, "Parafuso flangeado M6", "Fixação do radiador.")
 p(15, "27", [("39270411", "arruela de mola")], 4, "Arruela de mola", "Trava de parafuso.")
 p(15, "28", [("JG581014", "")], 4, "Silent block (coxim)", "Coxim de borracha da fixação do radiador (4 unidades).")

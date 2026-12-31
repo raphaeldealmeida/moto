@@ -3803,9 +3803,9 @@
   },
   {
    "id": "p05.13",
-   "nome": "Parafuso flangeado especial",
+   "nome": "Tampa do tensor (parafuso flangeado especial)",
    "sistema": "sis.motor",
-   "funcao": "Fixa a guia da corrente.",
+   "funcao": "Fecha o furo de trás do tensor, com o anel O; é por ele que entra a chave que recolhe a haste.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3833,10 +3833,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "tampa_tensor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

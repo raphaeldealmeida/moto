@@ -15,8 +15,8 @@ const caixaSimples = (id: string) => { const g = new THREE.Group(); for (const f
 
 describe('peças do comando nas fichas do catálogo', () => {
   const comPartes = catalogo.filter((f) => /^(p05|u4)\./.test(f.id) && f.modelo3d.detalhado?.partes);
-  it('as 15 fichas da prancha 5, menos o parafuso 13, e as 8 da UG2 que são a mesma peça; toda malha pedida existe', () => {
-    const ids = comPartes.map((f) => f.id); expect(ids.filter((x) => x.startsWith('p05.'))).toHaveLength(14); expect(ids).not.toContain('p05.13'); expect(ids.filter((x) => x.startsWith('u4.'))).toHaveLength(8); expect(INDICE_FITA.length).toBeGreaterThan(0);
+  it('as 15 fichas da prancha 5 e as 8 da UG2 que são a mesma peça; toda malha pedida existe', () => {
+    const ids = comPartes.map((f) => f.id); expect(ids.filter((x) => x.startsWith('p05.'))).toHaveLength(15); expect(ids).toContain('p05.13'); expect(ids.filter((x) => x.startsWith('u4.'))).toHaveLength(8); expect(INDICE_FITA.length).toBeGreaterThan(0);
     for (const f of comPartes) for (const p of f.modelo3d.detalhado!.partes!) if (!['mola_tensor', 'corrente'].includes(p)) expect(j.nodes.some((x: { name: string }) => x.name === p), p).toBe(true);
     for (const f of comPartes) if (f.modelo3d.mesmaDe) expect(ficha(f.modelo3d.mesmaDe)?.modelo3d.detalhado, f.id).toBeTruthy();
   });
@@ -24,7 +24,7 @@ describe('peças do comando nas fichas do catálogo', () => {
   it('o nome do tensor não diz mais "conjunto", e a ficha diz o que não vem com ele', () => { expect(ficha('p05.9')!.nome).toBe('Tensor da corrente do comando'); expect(ficha('p05.9')!.funcao).toContain('têm código próprio'); });
   it('nas peças do comando, o simples tem o tamanho do detalhado, com até 5 mm de diferença em cada direção', () => {
     for (const f of comPartes) {
-      if (f.modelo3d.detalhado!.partes!.includes('corrente') || f.id === 'u4.3') continue;   // a corrente é montada em código; a u4.3 é uma guia só, das duas do kit
+      if (f.modelo3d.detalhado!.partes!.includes('corrente') || ['u4.3', 'p05.13'].includes(f.id)) continue;   // a corrente é montada em código; a u4.3 é uma guia só, das duas do kit; a p05.13 é conferida em fichas-malhas.test.ts
       const d = new THREE.Box3(); for (const p of f.modelo3d.detalhado!.partes!) if (!['mola_tensor', 'chave_tensor'].includes(p)) d.union(caixaGlb(p));
       const a = caixaSimples(f.modelo3d.mesmaDe ?? f.id).getSize(new THREE.Vector3()), b2 = d.getSize(new THREE.Vector3());
       const eixo = f.modelo3d.detalhado!.partes!.includes('eixo_comando');   // no simples os dois ressaltos apontam para o mesmo lado: só o comprimento se compara

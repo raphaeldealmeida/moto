@@ -1314,18 +1314,18 @@
    "noGrafo": true,
    "codigos": [
     {
-     "codigo": "JL601214",
+     "codigo": "JL601227",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 15, item 25"
+      "local": "prancha 15, item 24"
      }
     }
    ],
    "catalogo": {
     "prancha": 15,
-    "item": "25",
+    "item": "24",
     "quantidade": 1
    },
    "principal": true,
@@ -1368,7 +1368,6 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "mangueira de ladrão do reservatório (JL601227, item 24) não desenhada",
     "loja: não buscada (P10.2 cobriu forma e posição); buscar pelo código"
    ]
   },
@@ -2281,8 +2280,7 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/arref-mangueiras.glb",
      "partes": [
-      "abracadeira_mangueira_quente_1",
-      "abracadeira_mangueira_quente_2"
+      "abracadeira_mangueira_fria_1"
      ],
      "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
      "fotos": [],
@@ -2292,7 +2290,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "nota": "São duas, nas mangueiras quente e fria, do lado do radiador; aparece a da fria. Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2343,10 +2341,27 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "abracadeira_mangueira_fria_2"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São duas; a prancha 15 da carburada só mostra esta, onde a mangueira do radiador entra no tubo em T. Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2398,10 +2413,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "abracadeira_mangueira_derivacao_1"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Lugar da prancha 14 da UG2: na derivação, junto do termostato. Na da carburada o mesmo código aparece também na mangueira quente. Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2890,32 +2922,49 @@
    "principal": false
   },
   {
-   "id": "p15.24",
-   "nome": "Mangueira do reservatório",
+   "id": "p15.25",
+   "nome": "Mangueira de respiro do reservatório",
    "sistema": "sis.arrefecimento",
-   "funcao": "Liga o reservatório ao radiador.",
+   "funcao": "Sai do bico de cima do reservatório e deixa entrar e sair o ar; não liga ao radiador.",
    "noGrafo": false,
    "codigos": [
     {
-     "codigo": "JL601227",
+     "codigo": "JL601214",
      "variante": "Pulsar 200 NS/AS BS IV (carburada)",
      "status": "a confirmar",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 15, item 24"
+      "local": "prancha 15, item 25"
      }
     }
    ],
    "catalogo": {
     "prancha": 15,
-    "item": "24",
+    "item": "25",
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "mangueira_respiro"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -3415,9 +3464,9 @@
   },
   {
    "id": "u14.8",
-   "nome": "Abraçadeira",
+   "nome": "Abraçadeira da mangueira quente, no termostato",
    "sistema": "sis.arrefecimento",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
+   "funcao": "Prende a mangueira quente do lado do termostato.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3432,9 +3481,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "abracadeira_mangueira_quente_1"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3506,7 +3573,7 @@
    "id": "u14.12",
    "nome": "Abraçadeira da mangueira",
    "sistema": "sis.arrefecimento",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
+   "funcao": "São duas, no tubo em T: uma na mangueira que vem do radiador e outra na da derivação.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3521,9 +3588,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-mangueiras.glb",
+     "partes": [
+      "abracadeira_mangueira_fria_2",
+      "abracadeira_mangueira_derivacao_2"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3840,7 +3926,7 @@
    "id": "u14.34",
    "nome": "Tubo de dreno do reservatório de expansão",
    "sistema": "sis.arrefecimento",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 14, Radiador); a função ainda não foi descrita.",
+   "funcao": "Sai do bico de cima do reservatório: por ela passa o ar e escorre o que sobrar.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3855,9 +3941,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p15.25, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p15.25; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p15.25",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-radiador.glb",
+     "partes": [
+      "mangueira_respiro"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

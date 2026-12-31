@@ -999,48 +999,12 @@
      }
     },
     {
-     "codigo": "YJL04004",
-     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
-      "local": "prancha 35 desse catálogo, item 6: Minor Kit-Caliper, EURO IV"
-     }
-    },
-    {
      "codigo": "JL131830",
      "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
      "status": "a confirmar",
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 35 do catálogo da BikeAparts, item 7: Major Kit"
-     }
-    },
-    {
-     "codigo": "JL131831",
-     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
-      "local": "prancha 35 do catálogo da BikeAparts, item 6: Minor Kit"
-     }
-    },
-    {
-     "codigo": "YJL04004",
-     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
-     "status": "confirmado",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 6: MINOR KIT CALIPER FRONT"
-     }
-    },
-    {
-     "codigo": "YJL04004",
-     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
-     "status": "confirmado",
-     "fonte": {
-      "documento": "https://www.99rpm.com/bajaj/front-caliper-components-pulsar-ns200-usd-fork-2023.html",
-      "local": "página do conjunto da 99rpm: \"1 x Minor Kit- Caliper| Jl131831| YJL04004\", código YJL04004 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
      }
     }
    ],
@@ -1068,7 +1032,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "nota": "O código é de um kit, que traz também as vedações; aqui aparece só o par de pistões. Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1111,12 +1075,7 @@
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
-   "principal": true,
-   "catalogoUg2": {
-    "prancha": "33",
-    "item": "6",
-    "quantidade": 1
-   }
+   "principal": true
   },
   {
    "id": "freio.d.pastilha_pistao",
@@ -2808,7 +2767,7 @@
    "id": "p35.5",
    "nome": "Mola do pino da pinça",
    "sistema": "sis.freio_d",
-   "funcao": "Mola do conjunto de pino (o catálogo repete o código da braçadeira do mestre).",
+   "funcao": "A tabela da prancha diz mola e repete o código da braçadeira do mestre; o desenho mostra a luva de borracha do pino (insulator). O código deve ser erro do catálogo.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2856,7 +2815,7 @@
    "id": "p35.7",
    "nome": "Kit de reparo menor da pinça",
    "sistema": "sis.freio_d",
-   "funcao": "Vedações menores.",
+   "funcao": "Só vedação, sem pistão: anéis e guarda-pós dos pistões, coifa e luva dos pinos e capa do sangrador.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2866,6 +2825,42 @@
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 7 (kit menor)"
+     }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar 200 NS Euro IV (FI, ABS), catálogo bajaj.by jan/2019",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
+      "local": "prancha 35 desse catálogo, item 6: Minor Kit-Caliper, EURO IV"
+     }
+    },
+    {
+     "codigo": "JL131831",
+     "variante": "Pulsar NS200 2025 BS6 (LED, ABS de 1 ou 2 canais), catálogo BikeAparts rev. 01-APR-2025",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
+      "local": "prancha 35 do catálogo da BikeAparts, item 6: Minor Kit"
+     }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 6: MINOR KIT CALIPER FRONT"
+     }
+    },
+    {
+     "codigo": "YJL04004",
+     "variante": "Pulsar NS200 (USD Fork, 2023), BS6 fase 2, 200 cc DTSi FI (anúncio 99rpm, Índia)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "https://www.99rpm.com/bajaj/front-caliper-components-pulsar-ns200-usd-fork-2023.html",
+      "local": "página do conjunto da 99rpm: \"1 x Minor Kit- Caliper| Jl131831| YJL04004\", código YJL04004 no texto; confirmação do vendedor, não da Bajaj (a página diz produção de março de 2023 em diante, garfo invertido)"
      }
     }
    ],
@@ -2885,7 +2880,9 @@
       "vedador_0",
       "vedador_1",
       "guarda_po_0",
-      "guarda_po_1"
+      "guarda_po_1",
+      "capa_0",
+      "capa_1"
      ],
      "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
      "fotos": [],
@@ -2895,7 +2892,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "nota": "O kit traz também a capa do sangrador, que não está nesta malha. Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2918,7 +2915,12 @@
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "6",
+    "quantidade": 1
+   }
   },
   {
    "id": "u32.9",

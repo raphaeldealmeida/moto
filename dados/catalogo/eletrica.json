@@ -2373,9 +2373,9 @@
   },
   {
    "id": "p23.9",
-   "nome": "Corpo completo da embreagem de partida",
+   "nome": "Corpo da embreagem de partida",
    "sistema": "sis.eletrica",
-   "funcao": "Roda livre (sprag) que engata a partida no rotor e solta quando o motor pega.",
+   "funcao": "Anel parafusado no rotor: é a pista de fora da embreagem de partida. As travas são outra peça na UG2 (u21.11).",
    "noGrafo": false,
    "codigos": [
     {
@@ -2419,9 +2419,7 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/partida-trem.glb",
      "partes": [
-      "corpo_embreagem",
-      "gaiola",
-      "trava"
+      "corpo_embreagem"
      ],
      "origem": "ref/blender/partida_ug2.py (Blender 4.2), P54: as mesmas peças da página da partida",
      "fotos": [],

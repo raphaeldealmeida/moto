@@ -2,7 +2,7 @@
 
 O catálogo mostra as malhas que as páginas dos sistemas já tinham. A ligação está em `ref/catalogo/lote27_malhas.py`; quem monta é `lab/src/ui/pecas-soltas.ts`. Nenhuma forma foi modelada nem medida aqui: o que era suposto continua suposto.
 
-São 283 fichas com modelo detalhado: 22 da P80, 258 desta pendência e 3 de antes (`p36.6`, `u17.5`, `u17.9`). Das 258, 52 usam o modelo simples de outra ficha, porque são a mesma peça. As que não tinham modelo simples ganharam um em L1, do tamanho da malha (`dados/simples-da-malha.json`).
+São 293 fichas com modelo detalhado: 22 da P80, 268 desta pendência (dez entraram na P83) e 3 de antes (`p36.6`, `u17.5`, `u17.9`). Das 268, 54 usam o modelo simples de outra ficha, porque são a mesma peça. As que não tinham modelo simples ganharam um em L1, do tamanho da malha (`dados/simples-da-malha.json`).
 
 ## Por que uma malha fica sem ficha
 
@@ -10,13 +10,20 @@ São 283 fichas com modelo detalhado: 22 da P80, 258 desta pendência e 3 de ant
 - **Líquidos e tinta:** `agua_*`, `oleo_*`, `gas_*`, `fluido_reserva`, `marca_*`.
 - **Forma só de situar:** `elet-cargas.glb` inteiro e quase todo o `inj-motor.glb`. Mostrar o farol de 80 mm ou a central de 60 mm como a peça enganaria.
 - **Repetida em outro arquivo:** rotor, ímãs, arruela e parafuso de `partida-rotor.glb` (as fichas usam o alternador); `parafuso_cima` (a ficha `p28.2` mostra o de baixo).
-- **Código incerto:** as abraçadeiras das mangueiras fria e de derivação (`p15.8`, `p15.11`, `u14.8` ou `u14.12`), `mangueira_respiro`, `luva_tambor`, `tampa_tensor`, `parafuso_injetor`, `abracadeira_2`.
 - **Mesmo parafuso, já mostrado:** `parafuso_tampa_e` e `parafuso_tampa_d` são o KAEQ0620 da ficha `p13.14`.
 - **Sem ficha própria:** sedes e guias de válvula (vêm no cabeçote), `engrenagem_embreagem` do óleo (faz parte da cesta), `capa_cabo` (só um pedaço do cabo).
 
-## Ligações feitas pela função, sem confirmação do código
+- **Mesma peça, já mostrada:** `abracadeira_mangueira_quente_2` é a outra `p15.7`.
 
-`p28.7` (tampas da ponta do braço), `u7.11` (eixo de saída), `u9.11` (conjunto do eixo da troca), `u18.3` (adaptador do injetor), `u18.7` (parafuso do TMAP), `p19.4` (uma das abraçadeiras da luva), `p23.4` e `p23.5` (qual das duas engrenagens é a do limitador), `p35.7`, `p34.14` e `p37.17` (o conteúdo dos kits), `u6.12` (chaveta de 4 × 5 mm, pelo código KFAB4050).
+## Conferência dos códigos nas pranchas (P83, 31/12/2026)
+
+Olhadas uma a uma as pranchas 4, 6, 7, 8, 9, 14, 18, 19, 21, 26, 32, 33 e 35 do catálogo da UG2 e 5, 9, 10, 15, 19, 23, 34, 35 e 37 da carburada. A prancha diz qual número aponta para qual desenho; não diz medida.
+
+- **Confirmadas:** `p28.7`, `u7.11` (eixo nu), `u9.11`, `u18.7`, `p19.4`, `p34.14` / `u32.14`, `u6.12` (três chavetas meia-lua), `p23.4` (roda com cubo, junto do motor) e `p23.5` (roda com pinhão). Que a `p23.4` seja o "limitador de torque" do manual continua inferência: o catálogo não usa esse nome.
+- **Corrigidas:** `p15.7` (são as pontas do radiador, uma da mangueira quente e uma da fria; antes mostrava as duas da quente, agora mostra a da fria e avisa da outra); `u18.3` (é a mangueira inteira, não só o adaptador); `u9.1` e `u9.7` (estavam trocadas: a 1 é só a alavanca, a 7 é o mecanismo); `p10.1` (sem a borracha, que tem número próprio); `p23.9` (só o corpo, sem as travas); `p35.7` (ganhou as coifas); `arref.mangueira_reservatorio` (é o item 24, JL601227, não o 25); códigos dos kits menores das pinças (`YJL04004`, `JL131831`, `YJL04006`, `36DH4177`, `36DH4176`), que estavam nas fichas dos pistões e são só vedação.
+- **Ganharam 3D:** `u14.8`, `u14.12`, `p15.8`, `p15.11`, `p15.25`, `u14.34`, `p19.2`, `u18.4`, `u18.12` e `p05.13` (a tampa do tensor). A `luva_tambor` entrou no conjunto do tambor (`p09.1`).
+- **Sem como confirmar:** `p37.17` e `u35.17` (kit maior do mestre traseiro): as duas tabelas dizem N.I., não ilustrado. O conteúdo segue por comparação com o kit do mestre dianteiro.
+- **Dúvidas do próprio catálogo:** a prancha 15 da carburada pede duas abraçadeiras `p15.8` e só mostra uma, e aponta a `p15.11` em dois lugares pedindo uma; a prancha 33 da UG2 desenha um kit maior (7) que a tabela não lista; `p35.5` repete o código da braçadeira do mestre; `p19.2` é "do duto" na tabela e aparece na luva, do lado do motor, no desenho.
 
 <!-- lista gerada por lab/test/fichas-malhas.test.ts (GERAR=1); o que está acima desta linha é escrito à mão -->
 
@@ -42,8 +49,11 @@ Sem ficha: carcaca_bomba.
 
 | Malha | Fichas |
 |---|---|
-| abracadeira_mangueira_quente_1 | p15.7 |
-| abracadeira_mangueira_quente_2 | p15.7 |
+| abracadeira_mangueira_fria_2 | u14.12, p15.8 |
+| abracadeira_mangueira_derivacao_2 | u14.12 |
+| abracadeira_mangueira_fria_1 | p15.7 |
+| abracadeira_mangueira_quente_1 | u14.8 |
+| abracadeira_mangueira_derivacao_1 | p15.11 |
 | mangueira_derivacao | arref.mangueira_derivacao, u14.11 |
 | mangueira_fria | arref.mangueira_radiador_t |
 | mangueira_quente | arref.mangueira_termostato_radiador |
@@ -51,12 +61,13 @@ Sem ficha: carcaca_bomba.
 | parafuso_t_2 | p15.14 |
 | tubo_t | arref.tubo_t |
 
-Sem ficha: abracadeira_mangueira_fria_1, abracadeira_mangueira_fria_2, abracadeira_mangueira_derivacao_1, abracadeira_mangueira_derivacao_2.
+Sem ficha: abracadeira_mangueira_quente_2.
 
 ## arref-radiador.glb
 
 | Malha | Fichas |
 |---|---|
+| mangueira_respiro | p15.25, u14.34 |
 | mangueira_ladrao | arref.mangueira_reservatorio, u14.33 |
 | tubos | p15.32, arref.radiador |
 | aletas | p15.32, arref.radiador |
@@ -78,7 +89,7 @@ Sem ficha: abracadeira_mangueira_fria_1, abracadeira_mangueira_fria_2, abracadei
 | pas | arref.ventoinha |
 | motor_ventoinha | arref.ventoinha |
 
-Sem ficha: agua_tubos, agua_tanque_e, agua_tanque_d, mangueira_respiro.
+Sem ficha: agua_tubos, agua_tanque_e, agua_tanque_d.
 
 ## arref-termostato.glb
 
@@ -163,8 +174,9 @@ Sem ficha: nenhuma.
 | mola_varao_2 | p09.11 |
 | parafuso_estrela | p09.6 |
 | tambor | p09.1 |
+| luva_tambor | p09.1 |
 
-Sem ficha: luva_tambor.
+Sem ficha: nenhuma.
 
 ## cambio-troca.glb
 
@@ -174,6 +186,7 @@ Sem ficha: luva_tambor.
 | pino_trinco | p11.15 |
 | braco_trinco | p11.17 |
 | rolete | p11.17 |
+| pedal | u9.1, p10.1, u9.7 |
 | eixo_troca | u9.11, p10.10 |
 | chapa_troca | u9.11, p10.10 |
 | garra | u9.11, p10.10 |
@@ -182,11 +195,10 @@ Sem ficha: luva_tambor.
 | mola_retorno | u9.11, p10.10, p10.12, u9.14 |
 | perna_1 | u9.11, p10.10, p10.12, u9.14 |
 | perna_2 | u9.11, p10.10, p10.12, u9.14 |
-| pedal | p10.1, u9.1, u9.7 |
-| borracha_pedal | p10.1, u9.1, u9.7, p10.3 |
-| pino_pedal | u9.1, p10.14 |
-| tirante | u9.1, p10.4, u9.3 |
-| braco_externo | u9.1, p10.2, u9.2 |
+| borracha_pedal | p10.3, u9.7 |
+| braco_externo | p10.2, u9.2, u9.7 |
+| tirante | p10.4, u9.7, u9.3 |
+| pino_pedal | p10.14 |
 
 Sem ficha: parede_direita, parede_esquerda, rolamentos.
 
@@ -279,8 +291,8 @@ Sem ficha: nenhuma.
 
 | Malha | Fichas |
 |---|---|
-| capa_0 | p35.4 |
-| capa_1 | p35.4 |
+| capa_0 | p35.4, p35.7 |
+| capa_1 | p35.4, p35.7 |
 | metade_pistoes | freio.d.pinca |
 | metade_roda | freio.d.pinca |
 | parafuso_metades_0 | freio.d.pinca |
@@ -391,8 +403,8 @@ Sem ficha: fluido_reserva.
 |---|---|
 | boia | p42.6, injecao.boia |
 | bomba_tela | injecao.tela_bomba |
-| mangueira | injecao.mangueira_combustivel |
-| engate | injecao.mangueira_combustivel |
+| mangueira | injecao.mangueira_combustivel, u18.3 |
+| engate | injecao.mangueira_combustivel, u18.3 |
 | bomba_flange | injecao.bomba |
 | bomba_carcaca | injecao.bomba |
 | bomba_motor | injecao.bomba |
@@ -416,6 +428,7 @@ Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 | Malha | Fichas |
 |---|---|
 | abracadeira_1 | p19.4 |
+| abracadeira_2 | p19.2 |
 | disco | injecao.borboleta, injecao.corpo_borboleta |
 | eixo | injecao.borboleta, injecao.corpo_borboleta |
 | corpo_borboleta | injecao.corpo_borboleta |
@@ -426,21 +439,21 @@ Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 | suporte_cabo | injecao.corpo_borboleta, u18.11 |
 | motor_passo | injecao.corpo_borboleta, injecao.motor_passo |
 | pino_passo | injecao.corpo_borboleta, injecao.motor_passo |
-| parafusos_passo | injecao.corpo_borboleta |
+| parafusos_passo | injecao.corpo_borboleta, u18.4 |
 | tps | injecao.corpo_borboleta, injecao.tps |
-| parafuso_tps | injecao.corpo_borboleta |
+| parafuso_tps | injecao.corpo_borboleta, u18.12 |
 | tmap | injecao.corpo_borboleta, injecao.tmap |
 | anel_tmap | injecao.corpo_borboleta, injecao.tmap |
 | parafuso_tmap | injecao.corpo_borboleta, u18.7 |
 | luva | injecao.coletor |
+| parafuso_injetor | u18.4 |
 
-Sem ficha: capa_cabo, parafuso_injetor, abracadeira_2.
+Sem ficha: capa_cabo.
 
 ## inj-injetor.glb
 
 | Malha | Fichas |
 |---|---|
-| adaptador | u18.3 |
 | inj_placa | injecao.injetor |
 | inj_sede | injecao.injetor |
 | inj_tubo | injecao.injetor |
@@ -458,7 +471,7 @@ Sem ficha: capa_cabo, parafuso_injetor, abracadeira_2.
 | inj_pinos | injecao.injetor |
 | presilha | u18.10 |
 
-Sem ficha: gas_injetor, gas_adaptador.
+Sem ficha: adaptador, gas_injetor, gas_adaptador.
 
 ## inj-motor.glb
 
@@ -550,8 +563,8 @@ Sem ficha: rotor, imas, arruela_rotor, parafuso_rotor, virabrequim, carcaca, eix
 | engrenagem_embreagem | p23.6 |
 | agulhas | p23.6 |
 | corpo_embreagem | p23.9 |
-| gaiola | p23.9, u21.11 |
-| trava | p23.9, u21.11 |
+| gaiola | u21.11 |
+| trava | u21.11 |
 | intermediaria | p23.5 |
 | lim_roda | p23.4 |
 | lim_mola | p23.4 |
@@ -655,6 +668,7 @@ Sem ficha: nenhuma.
 | parafuso_comando | p05.7, u4.7 |
 | parafusos_tensor | p05.11 |
 | roda_virabrequim | u6.9, p07.8 |
+| tampa_tensor | p05.13 |
 | tensor | p05.9 |
 | placa_tensor | p05.9 |
 | anel_tensor | p05.9 |
@@ -664,7 +678,7 @@ Sem ficha: nenhuma.
 | mola_tensor | p05.9 |
 | chave_tensor | p05.9 |
 
-Sem ficha: tampa_tensor.
+Sem ficha: nenhuma.
 
 ## valv-motor.glb
 

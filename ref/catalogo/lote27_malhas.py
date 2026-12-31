@@ -39,7 +39,7 @@ f("p04.9", E("travas", "travasb")); f("p04.10", E("molas", "pratos", "assentos")
 a("valv-motor")
 f("p01.1", "tampa"); g("u1.3", "p01.1"); f("u2.4", "cabecote torre_esquerda torre_direita"); f("motor.pistao", "pistao pino_pistao"); f("u5.2", "pistao pino_pistao aneis", de="motor.pistao"); f("u5.3", "pino_pistao")
 f("p06.2", "aneis"); f("motor.biela", "biela"); f("motor.virabrequim", "virabrequim")
-a("valv-comando"); f("p07.8", "roda_virabrequim"); g("u6.9", "p07.8")
+a("valv-comando"); f("p05.13", "tampa_tensor"); f("p07.8", "roda_virabrequim"); g("u6.9", "p07.8")
 # ---- 2. Câmbio
 a("cambio-entrada")
 f("cambio.eixo_entrada", "eixo_entrada arruela_e1 bucha_e6 e6 garras_e6 arr_e6 trava_e6 e34 garras_e4 garras_e3 e5 arr_e5 trava_e5 e2 arruela_e2"); g("p08.1", "cambio.eixo_entrada")
@@ -51,20 +51,20 @@ f("u7.11", "eixo_saida"); f("p08.14", "trava_s2b"); f("p08.16", "s2"); g("u7.14"
 f("p08.21", "arruela_s2"); f("p08.22", "s4"); f("p08.23", "s6 garras_s6d garras_s6e"); g("u7.19", "p08.23"); f("p08.24", "bucha_s1"); f("p08.25", "s1"); f("p08.26", "arruela_s1"); f("p08.27", "anel_o"); f("p08.28", "colar")
 f("trans.pinhao", "pinhao", nota="No desenho, o passo dos dentes é de 12,7 mm; o da corrente 520 é de 15,875 mm. Por isso este pinhão sai menor que o da moto (P82). Nada medido."); f("p08.30", "placa_pinhao"); g("u7.26", "p08.30"); f("p08.31", "parafusos_pinhao")
 a("cambio-seletor")
-f("p09.1", "tambor"); f("p09.5", "estrela"); f("p09.6", "parafuso_estrela"); f("p09.7", "garfo_34"); f("p09.8", "garfo_5 garfo_6"); g("u8.8", "p09.8"); f("p09.9", "varao_entrada"); f("p09.10", "varao_saida"); f("p09.11", "mola_varao_1 mola_varao_2")
+f("p09.1", "tambor luva_tambor"); f("p09.5", "estrela"); f("p09.6", "parafuso_estrela"); f("p09.7", "garfo_34"); f("p09.8", "garfo_5 garfo_6"); g("u8.8", "p09.8"); f("p09.9", "varao_entrada"); f("p09.10", "varao_saida"); f("p09.11", "mola_varao_1 mola_varao_2")
 a("cambio-troca")
 f("p11.15", "pino_trinco"); f("p11.17", "braco_trinco rolete"); f("p11.19", "mola_trinco"); f("p10.10", "eixo_troca chapa_troca garra pino_retorno mola_garra mola_retorno perna_1 perna_2"); g("u9.11", "p10.10"); f("p10.11", "mola_garra"); f("p10.12", "mola_retorno perna_1 perna_2"); g("u9.14", "p10.12")
-f("p10.1", "pedal borracha_pedal"); g("u9.7", "p10.1"); f("u9.1", "pedal borracha_pedal pino_pedal tirante braco_externo"); f("p10.2", "braco_externo"); g("u9.2", "p10.2"); f("p10.3", "borracha_pedal"); f("p10.4", "tirante"); g("u9.3", "p10.4"); f("p10.14", "pino_pedal")
+f("p10.1", "pedal"); g("u9.1", "p10.1"); f("u9.7", "pedal borracha_pedal tirante braco_externo"); f("p10.2", "braco_externo"); g("u9.2", "p10.2"); f("p10.3", "borracha_pedal"); f("p10.4", "tirante"); g("u9.3", "p10.4"); f("p10.14", "pino_pedal")
 # ---- 3. Freios
 a("freio-d-pinca")
-f("freio.d.pinca", "metade_pistoes metade_roda parafuso_metades_0 parafuso_metades_1"); f("freio.d.pistoes", "pistao_0 pistao_1"); f("p35.7", "vedador_0 vedador_1 guarda_po_0 guarda_po_1"); f("freio.d.suporte", "suporte guia_0 guia_1 arruela_0 arruela_1"); f("p35.4", "capa_0 capa_1")
+f("freio.d.pinca", "metade_pistoes metade_roda parafuso_metades_0 parafuso_metades_1"); f("freio.d.pistoes", "pistao_0 pistao_1", nota="O código é de um kit, que traz também as vedações; aqui aparece só o par de pistões."); f("p35.7", "vedador_0 vedador_1 guarda_po_0 guarda_po_1 capa_0 capa_1", nota="O kit traz também a capa do sangrador, que não está nesta malha."); f("freio.d.suporte", "suporte guia_0 guia_1 arruela_0 arruela_1"); f("p35.4", "capa_0 capa_1")
 f("freio.d.pastilha_pistao", "pastilha_pistao_placa pastilha_pistao_atrito"); f("freio.d.pastilha_fixa", "pastilha_fixa_placa pastilha_fixa_atrito"); f("freio.d.pino", "pino"); f("freio.d.travas", "trava"); f("freio.d.mola", "mola"); f("freio.d.sangrador", "sangrador"); f("freio.d.banjo", "banjo")
 a("freio-d-disco"); f("freio.d.disco", "pista aranha")
 a("freio-d-mestre")
 f("freio.d.cilindro_mestre", "corpo_mestre tampa pistao_mestre labio_0 labio_1 mola_mestre bracadeira parafuso_bracadeira_0 parafuso_bracadeira_1 saida_mangueira"); f("freio.d.manete", "manete"); f("p34.2", "pivo"); f("p34.6", "tampa"); f("p34.13", "parafuso_bracadeira_0 parafuso_bracadeira_1"); g("u32.13", "p34.13")
 f("p34.14", "pistao_mestre labio_0 labio_1 mola_mestre"); g("u32.14", "p34.14"); f("p34.15", "bracadeira"); g("u32.15", "p34.15")
 a("freio-t-pinca")
-f("freio.t.pinca", "corpo_pinca mola chapinha suporte inserto_suporte arruela_eixo guia_0 coifa_guia guia_1 capa_guia sanfona"); f("freio.t.pistao", "pistao"); f("p37.12", "vedador guarda_po"); f("freio.t.pastilha_pistao", "pastilha_pistao_placa pastilha_pistao_atrito"); f("freio.t.pastilha_fixa", "pastilha_fixa_placa pastilha_fixa_atrito")
+f("freio.t.pinca", "corpo_pinca mola chapinha suporte inserto_suporte arruela_eixo guia_0 coifa_guia guia_1 capa_guia sanfona"); f("freio.t.pistao", "pistao", nota="O código é de um kit, que traz também as vedações; aqui aparece só o pistão."); f("p37.12", "vedador guarda_po"); f("freio.t.pastilha_pistao", "pastilha_pistao_placa pastilha_pistao_atrito"); f("freio.t.pastilha_fixa", "pastilha_fixa_placa pastilha_fixa_atrito")
 f("freio.t.pino", "pino trava_0 trava_1"); f("u35.14", "pino"); f("p37.16", "trava_0"); g("u35.16", "p37.16"); f("freio.t.sangrador", "sangrador"); f("p37.9", "capa_sangrador"); f("freio.t.banjo", "banjo")
 a("freio-t-disco"); f("freio.t.disco", "disco"); f("p36.17", [f"parafuso_disco_{i}" for i in range(6)]); g("u34.19", "p36.17")
 a("freio-t-mestre")
@@ -79,11 +79,11 @@ f("p28.13", "calco_esticador_e calco_esticador_d"); f("p28.14", "espacador_centr
 a("susp-t-roda"); f("roda.t", "pneu aro", nota="Roda em forma simples: o desenho dos raios é suposto. Nada medido."); f("p32.5", "pneu", nota="Forma simples, com sulcos desenhados por alto; o tamanho vem do código 130/70-17.")
 # ---- 5. Arrefecimento
 a("arref-radiador")
-f("arref.radiador", "tubos aletas chapa_e chapa_d tanque_e tanque_d travessa_cima travessa_baixo cinta_e bico_entrada bico_saida"); f("p15.32", "tubos aletas"); f("arref.tampa", "tampa_pressao"); f("arref.ventoinha", "moldura pas motor_ventoinha"); f("arref.reservatorio", "reservatorio tampa_reservatorio"); f("p15.18", "tampa_reservatorio"); f("p15.23", "parafuso_reservatorio_1 parafuso_reservatorio_2"); f("arref.mangueira_reservatorio", "mangueira_ladrao"); g("u14.33", "arref.mangueira_reservatorio")
+f("arref.radiador", "tubos aletas chapa_e chapa_d tanque_e tanque_d travessa_cima travessa_baixo cinta_e bico_entrada bico_saida"); f("p15.32", "tubos aletas"); f("arref.tampa", "tampa_pressao"); f("arref.ventoinha", "moldura pas motor_ventoinha"); f("arref.reservatorio", "reservatorio tampa_reservatorio"); f("p15.18", "tampa_reservatorio"); f("p15.23", "parafuso_reservatorio_1 parafuso_reservatorio_2"); f("arref.mangueira_reservatorio", "mangueira_ladrao"); g("u14.33", "arref.mangueira_reservatorio"); f("p15.25", "mangueira_respiro"); g("u14.34", "p15.25")
 a("arref-termostato"); f("arref.termostato", "corpo_termostato valvula mola mola_ponta vedacao_termostato"); g("u2.11", "arref.termostato"); f("p03.12a", "vedacao_termostato"); f("arref.tampa_termostato", "tampa_termostato")
 a("arref-bomba"); f("arref.bomba", "rotor pas_rotor eixo_bomba porca tampa_bomba"); f("u12.11", "rotor pas_rotor"); f("p13.6", "porca"); f("p13.12", "tampa_bomba"); g("u12.12", "p13.12"); f("p13.14", [f"parafuso_bomba_{i}" for i in range(1, 6)]); f("p13.17", "parafuso_dreno")
 a("arref-mangueiras")
-f("arref.mangueira_termostato_radiador", "mangueira_quente"); f("arref.mangueira_radiador_t", "mangueira_fria"); f("arref.mangueira_derivacao", "mangueira_derivacao"); g("u14.11", "arref.mangueira_derivacao"); f("arref.tubo_t", "tubo_t"); f("p15.7", "abracadeira_mangueira_quente_1 abracadeira_mangueira_quente_2"); f("p15.14", "parafuso_t_1 parafuso_t_2")
+f("arref.mangueira_termostato_radiador", "mangueira_quente"); f("arref.mangueira_radiador_t", "mangueira_fria"); f("arref.mangueira_derivacao", "mangueira_derivacao"); g("u14.11", "arref.mangueira_derivacao"); f("arref.tubo_t", "tubo_t"); f("p15.7", "abracadeira_mangueira_fria_1", nota="São duas, nas mangueiras quente e fria, do lado do radiador; aparece a da fria."); f("u14.8", "abracadeira_mangueira_quente_1"); f("p15.11", "abracadeira_mangueira_derivacao_1", nota="Lugar da prancha 14 da UG2: na derivação, junto do termostato. Na da carburada o mesmo código aparece também na mangueira quente."); f("u14.12", "abracadeira_mangueira_fria_2 abracadeira_mangueira_derivacao_2"); f("p15.8", "abracadeira_mangueira_fria_2", nota="São duas; a prancha 15 da carburada só mostra esta, onde a mangueira do radiador entra no tubo em T."); f("p15.14", "parafuso_t_1 parafuso_t_2")
 # ---- 6. Óleo
 a("oleo-bomba")
 f("oleo.bomba", "corpo_bomba rotor_fora rotor_dentro engrenagem_bomba trava pistao_alivio mola_alivio arruela_alivio parafuso_1 parafuso_2 parafuso_3 guia_1 guia_3"); f("oleo.valvula_alivio", "pistao_alivio mola_alivio arruela_alivio"); f("oleo.engrenagem_bomba", "engrenagem_bomba"); g("u13.3", "oleo.engrenagem_bomba"); f("u13.2", "rotor_dentro")
@@ -92,18 +92,18 @@ a("oleo-filtro"); f("oleo.filtro", "papel boca_filtro tampa_boca_filtro tampa_ce
 a("oleo-tela"); f("oleo.tela", "gaiola_tela malha_tela"); g("u11.14", "oleo.tela"); f("oleo.tampa_tela", "tampa_tela")
 a("oleo-motor"); f("trans.primaria_motora", "engrenagem_motor"); g("p07.14", "trans.primaria_motora")
 # ---- 7. Injeção
-a("inj-injetor"); f("injecao.injetor", "inj_placa inj_sede inj_tubo inj_agulha inj_mola inj_nucleo inj_filtro inj_arruela inj_anel_baixo inj_anel_cima inj_carcaca inj_carretel inj_bobina inj_capa inj_pinos"); f("u18.3", "adaptador"); f("u18.10", "presilha")
+a("inj-injetor"); f("injecao.injetor", "inj_placa inj_sede inj_tubo inj_agulha inj_mola inj_nucleo inj_filtro inj_arruela inj_anel_baixo inj_anel_cima inj_carcaca inj_carretel inj_bobina inj_capa inj_pinos"); f("u18.10", "presilha")
 a("inj-corpo")
-f("injecao.corpo_borboleta", "corpo_borboleta disco eixo polia porca_eixo mola_borboleta parafuso_batente suporte_cabo motor_passo pino_passo parafusos_passo tps parafuso_tps tmap anel_tmap parafuso_tmap"); f("injecao.borboleta", "disco eixo"); f("injecao.tps", "tps"); f("injecao.tmap", "tmap anel_tmap"); f("injecao.motor_passo", "motor_passo pino_passo"); f("injecao.coletor", "luva"); f("p19.4", "abracadeira_1"); f("u18.7", "parafuso_tmap"); f("u18.11", "suporte_cabo")
+f("injecao.corpo_borboleta", "corpo_borboleta disco eixo polia porca_eixo mola_borboleta parafuso_batente suporte_cabo motor_passo pino_passo parafusos_passo tps parafuso_tps tmap anel_tmap parafuso_tmap"); f("injecao.borboleta", "disco eixo"); f("injecao.tps", "tps"); f("injecao.tmap", "tmap anel_tmap"); f("injecao.motor_passo", "motor_passo pino_passo"); f("injecao.coletor", "luva"); f("p19.4", "abracadeira_1"); f("p19.2", "abracadeira_2"); f("u18.7", "parafuso_tmap"); f("u18.4", "parafusos_passo parafuso_injetor", nota="São cinco na moto; os dois do suporte do cabo não foram desenhados."); f("u18.12", "parafuso_tps", nota="São dois na moto; um foi desenhado."); f("u18.11", "suporte_cabo")
 a("inj-bomba")
-f("injecao.bomba", "bomba_flange bomba_carcaca bomba_motor bomba_roda bomba_cotovelo bomba_conector bomba_chicote regulador regulador_esfera regulador_mola fio_vermelho fio_preto fio_branco placa_bomba parafusos_bomba"); f("injecao.tela_bomba", "bomba_tela"); f("injecao.boia", "boia"); g("p42.6", "injecao.boia"); f("injecao.mangueira_combustivel", "mangueira engate")
+f("injecao.bomba", "bomba_flange bomba_carcaca bomba_motor bomba_roda bomba_cotovelo bomba_conector bomba_chicote regulador regulador_esfera regulador_mola fio_vermelho fio_preto fio_branco placa_bomba parafusos_bomba"); f("injecao.tela_bomba", "bomba_tela"); f("injecao.boia", "boia"); g("p42.6", "injecao.boia"); f("injecao.mangueira_combustivel", "mangueira engate"); g("u18.3", "injecao.mangueira_combustivel", nota="O copo que cobre o injetor também faz parte da peça; ele aparece na página da injeção.")
 a("inj-motor"); f("arref.sensor_temperatura", "sensor_temperatura"); f("u20.14", "sonda", nota="Forma simples, só para situar a sonda no escape. Nada medido.")
 # ---- 8. Elétrica e partida
 a("elet-alternador")
 f("eletrica.estator", "nucleo_estator bobina capa_estator pontas_estator terminais_estator amarra_estator sensor cabo_sensor parafuso_sensor_1 parafuso_sensor_2"); g("u22.2", "eletrica.estator"); f("p23.17", "parafuso_estator"); f("p23.18", "parafuso_sensor_1 parafuso_sensor_2"); f("eletrica.rotor", "copo_rotor ima"); g("u22.1", "eletrica.rotor"); f("p23.13", "arruela_rotor"); g("u21.8", "p23.13"); f("u21.9", "parafuso_rotor"); f("u6.12", "chaveta"); f("eletrica.tampa_magneto", "tampa_magneto"); g("u16.1", "eletrica.tampa_magneto")
 a("elet-caixas"); f("eletrica.regulador", "regulador chicote_regulador"); f("eletrica.rele_partida", "corpo_rele lata_rele borne_rele_1 porca_rele_1 borne_rele_2 porca_rele_2 porta_fusivel fusivel filamento_fusivel lamina_fusivel_1 lamina_fusivel_2 chicote_rele conector_rele"); f("eletrica.bateria", "caixa_bateria_12v tampa_bateria borne_mais borne_menos"); g("u50.6", "eletrica.bateria")
 a("partida-motor"); f("eletrica.motor_partida", "motor_corpo motor_tampa_frente motor_anel motor_tampa_tras motor_borne pinhao_motor")
-a("partida-trem"); f("p23.4", "lim_roda lim_mola lim_cubo lim_tampa"); f("p23.5", "intermediaria"); f("p23.6", "engrenagem_embreagem agulhas"); f("p23.9", "corpo_embreagem gaiola trava"); f("u21.11", "gaiola trava"); f("p23.11", "arruela_dentada"); g("u21.12", "p23.11"); f("p23.12", "parafuso_embreagem")
+a("partida-trem"); f("p23.4", "lim_roda lim_mola lim_cubo lim_tampa"); f("p23.5", "intermediaria"); f("p23.6", "engrenagem_embreagem agulhas"); f("p23.9", "corpo_embreagem"); f("u21.11", "gaiola trava"); f("p23.11", "arruela_dentada"); g("u21.12", "p23.11"); f("p23.12", "parafuso_embreagem")
 
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
@@ -125,7 +125,7 @@ def aplica():
         if t["de"] and not proprio:
             de = t["de"]; m.update(nivel=fichas[de]["modelo3d"]["nivel"] or "L1", detalhe="L1", origem=f"o modelo da ficha {de}, a mesma peça em outra versão", nota=f"o mesmo desenho da ficha {de}; as diferenças entre as duas versões não são desenhadas. Nada medido", mesmaDe=de)
         elif not proprio:
-            m.update(nivel="L1", detalhe="L1", origem=ORIGEM_SIMPLES, nota="modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido")
+            m.pop("mesmaDe", None); m.update(nivel="L1", detalhe="L1", origem=ORIGEM_SIMPLES, nota="modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido")
         m["detalhado"] = {"arquivo": f"pecas/detalhado/{t['arquivo']}.glb", "partes": t["malhas"], "origem": sis[2], "fotos": [], "porDentro": [{"rota": sis[0], "texto": t.get("texto", sis[1])}], "nota": f"{t.get('nota', '')} {sis[3]}".strip() if "Nada medido" not in t.get("nota", "") else t["nota"], "centrar": True}
         m["vista"] = "moto"
         x["pendencias"] = [q for q in x["pendencias"] if not q.startswith("3D:")]
