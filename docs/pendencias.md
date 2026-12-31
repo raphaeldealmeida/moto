@@ -111,7 +111,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem e tanque interno feitos (31/12/2026) |
-| P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | aberta |
+| P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1023,6 +1023,8 @@ As duas ainda não estão na moto inteira (P91).
 **Não fazer:** extrudar contorno de foto; pôr logos, "NS" ou "DTS-i" em relevo; chamar de medida; modelar pela foto do kit ou do desenho da loja como se fosse foto da peça.
 
 ## P93: peças 3D com superfícies curvas facetadas
+
+**Feito em 31/12/2026:** `ref/blender/facetas.py alisar` gravou as normais nos 39 arquivos: de 84 a 100 % das arestas suaves facetadas para 0 %, com quina viva acima de 32 graus. Os triângulos das 617 malhas são idênticos aos de antes, bit a bit. A pasta caiu de 89 para 50 MB, porque sumiram os vértices repetidos. `solidos.exportar`, `embreagem_ug2.py` e `borracha_coroa.py` já alisam ao exportar, e `lab/test/facetas.test.ts` acusa quem voltar facetado. Resta, em peças com união rasa entre dois cilindros (banjo do freio traseiro), uma mancha leve de sombra na junção.
 
 **Origem (31/12/2026):** o agente que modelou a tampa da embreagem notou que o sombreado suave não saía no arquivo. Conferido com `ref/blender/facetas.py`: em 39 dos 47 GLB de `lab/public/pecas/detalhado/`, de 84 % a 100 % das arestas suaves (3 a 30 graus) têm normais separadas, ou seja, tubos e domos aparecem em facetas. Estão lisos as duas rodas, os quatro das válvulas, a tampa da embreagem e o tanque.
 **Causa provável:** `shade_auto_smooth`, em `solidos.exportar` e nos scripts que o repetem, não tem efeito com o Blender sem janela. A saída que funcionou está em `tampa_embreagem_ug2.py` e `tanque_ug2.py` (normais gravadas uma a uma).

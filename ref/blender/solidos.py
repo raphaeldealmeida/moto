@@ -5,10 +5,15 @@ Todo sólido sai fechado: o corte da página pinta o avesso da casca, e malha ab
 """
 import json
 import math
+import sys
+from pathlib import Path
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from facetas import alisa
 
 PECAS = []
 DEPURAR = "depurar" in __import__("sys").argv      # diz em que operação a malha abriu
@@ -184,5 +189,6 @@ def exportar(saida, relatorio, suposicoes):
     for ob in PECAS:
         rel[ob.name] = {"triangulos": sum(len(p.vertices) - 2 for p in ob.data.polygons), "dimensoes_mm": [round(d * 1000, 1) for d in ob.dimensions]}
     bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True, use_selection=True, export_yup=False)
+    alisa(saida)                                    # sem janela, shade_auto_smooth não chega ao arquivo (P93)
     json.dump({"pecas": rel, "suposicoes": suposicoes}, open(relatorio, "w"), indent=1, ensure_ascii=False)
     print("OK", {k: v["triangulos"] for k, v in rel.items()})

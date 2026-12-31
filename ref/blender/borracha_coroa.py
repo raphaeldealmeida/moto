@@ -145,6 +145,7 @@ print("altura_mm", round(peca.dimensions[1] * 1000, 1), "x", round(peca.dimensio
 assert peca.dimensions[1] < H + TAB_ALT + 0.001, "altura fora do esperado"
 tri = sum(len(p.vertices) - 2 for p in peca.data.polygons)
 bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True)
+sys.path.insert(0, __file__.rsplit("/", 1)[0]); from facetas import alisa; alisa(saida)      # sem janela, shade_auto_smooth não chega ao arquivo (P93)
 json.dump({"versao": "v8 segmento traçado", "triangulos": tri, "H_mm": H * 1000, "suposicoes": ["parede em U a 72 % da altura", "profundidade de furo e rebaixo", "face de baixo plana", "raio externo da escala da foto (71,5 mm)", "altura da foto de lado"]},
           open(relatorio, "w"), indent=1)
 print("OK", tri)

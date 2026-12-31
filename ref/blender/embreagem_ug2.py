@@ -162,5 +162,6 @@ abertas = sum(1 for e in bm.edges if not e.is_manifold); bm.free()
 assert abertas == 0, f"malha aberta: {abertas} arestas"      # o corte da página precisa de sólido fechado
 tri = sum(len(p.vertices) - 2 for p in ob.data.polygons)
 bpy.ops.export_scene.gltf(filepath=SAIDA, export_format="GLB", export_apply=True, use_selection=True)
+sys.path.insert(0, __file__.rsplit("/", 1)[0]); from facetas import alisa; alisa(SAIDA)      # sem janela, shade_auto_smooth não chega ao arquivo (P93)
 json.dump({"peca": QUAL, "triangulos": tri, "arestas_abertas": abertas, "dimensoes_mm": [round(d * 1000, 1) for d in ob.dimensions], "suposicoes": supos}, open(REL, "w"), indent=1, ensure_ascii=False)
 print("OK", QUAL, tri, "abertas", abertas, [round(d * 1000, 1) for d in ob.dimensions])
