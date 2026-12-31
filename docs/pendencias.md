@@ -96,6 +96,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P75 | Casca UG2: braço de trás do para-lama, bolha e ombros, bojo e fenda da aba, cava do banco, com régua de julgamento melhor | 3D | feito (28/12/2026), **com falha escrita**: a régua serve; para-lama (nota 3,3) e bolha (3,0) novos no site, preferidos por 3 a 0 mas abaixo da meta de 3,5; banco e aba empataram e voltaram à forma da P74. Tecido do banco com trama procedural, tiras lisas, cinza escuro e luz de estúdio, a pedido do dono. Laudo em `docs/lotes/conferencia-p75.md`; o resto é a P76 |
 | P76 | Casca UG2: banco e aba do tanque, que não passaram na P75; vincos do para-lama e ombros da máscara | 3D | aberta |
 | P77 | Tensor da corrente do comando por dentro: rosca, mola, corte e vista explodida | 3D | feito (31/12/2026): o tensor é de rosca com fita de mola, não de catraca. Refeito pelas fotos do JC101034 e no site em `#F5-TREM/valvulas` (em corte, com movimento, e separado); forma 3,83 na segunda rodada. Rosca, mola e curso são supostos. Laudo em `docs/lotes/conferencia-p77.md` |
+| P78 | Tensor, anel O e junta na ficha do catálogo | 3D | feito (31/12/2026): a ficha `#CAT/p05.9` mostra o tensor da P77 no lugar do bloco, com links para vê-lo por dentro e separado; o anel O e a junta ganharam 3D. São as mesmas malhas da página das válvulas (`lab/src/ui/valvulas/solta.ts`). Endereços novos: `#F5-TREM/valvulas/tensor` e `/tensor/separado` |
+| P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -779,3 +781,10 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Pronto:** regra própria em `docs/margens.md`, escrita antes de modelar; forma com média de 3,5 ou mais, por três juízes às cegas; nenhuma peça atravessa outra, montada, em movimento e separada; medidas sem fonte marcadas como supostas na tela; página sem erro no computador e em 390 px.
 **Não fazer:** inventar cota interna sem rotular como suposição; dizer "validado"; mudar a forma das outras peças do comando.
 **Feito (31/12/2026):** laudo em `docs/lotes/conferencia-p77.md`. Contas em `lab/src/pecas/tensor-vivo.ts`, forma em `ref/blender/valv_ug2.py`, teste em `lab/test/tensor3d.test.ts`.
+
+## P79: tensor, o que os juízes ainda apontam
+
+**Ler:** `docs/lotes/conferencia-p77.md` ("O que os juízes ainda apontam"); `tensor()` em `ref/blender/valv_ug2.py`; as seis fotos do JC101034.
+**Fazer:** garras da boca do corpo grossas, com o anel de trava embutido; funil do fundo mais estreito, com o anel plano largo; mostrar no corte por que a haste não gira; seta de giro que pareça curva.
+**Pronto:** regra própria em `docs/margens.md`, escrita antes, com três juízes novos numa rodada só, na mesma luz e contra a forma da P77; `tensor3d.test.ts` e `tensor-ficha.test.ts` passam. A ficha muda junto, porque usa as mesmas malhas.
+**Não fazer:** inventar cota interna sem rotular; mexer nas outras peças do comando.

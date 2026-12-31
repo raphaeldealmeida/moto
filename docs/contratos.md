@@ -71,6 +71,7 @@ Uma ficha por peça, um arquivo por sistema, para que lotes em paralelo mexam em
 | `catalogo` | prancha, item e quantidade no catálogo local da Bajaj, o da **carburada** BS IV (pode ser `null`) |
 | `catalogoUg2` | opcional: `{prancha, item, quantidade}` (textos e número) no catálogo da **UG2 FI ABS** de 27/03/2026. Numeração própria: nunca misturar com `catalogo`. A ficha guarda o primeiro item da UG2 que usa o código; o mesmo código pode aparecer em outros itens (a página liga cada item à ficha pelo código). Fichas criadas pela P30 têm id `u<prancha>.<item>` (sufixo a, b… quando o mesmo item tem várias cores/versões), nome em português (`ref/catalogo/nomes_ug2.json`) e a pendência informativa `nome original no catálogo UG2: ...` |
 | `modelo3d.nivel` | `L0` casca de terceiros, `L1` paramétrico (fatos), `A` aproximado (artístico), `M` medido, ou `null` |
+| `modelo3d.detalhado` | opcional: GLB em `arquivo`, `nota`, `fotos`, `origem`. Com `partes`, a peça é um conjunto de malhas de `valv-comando.glb`, já no lugar do motor e com as cores da página das válvulas. `porDentro`: rotas (com texto) onde ela aparece aberta |
 | `fotos[]` | arquivo em `lab/public/catalogo/fotos/`, tipo (`catalogo`, `anuncio`, `manual`), data, sha256; de anúncio: URL, loja e vendedor; de documento: documento e local |
 | `compra[]` | URL https, loja, país, título, data e se a página foi aberta e conferida (`verificado`) |
 | `trocaObrigatoria`, `pendencias[]` | do manual; o que falta para a ficha |

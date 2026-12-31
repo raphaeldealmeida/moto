@@ -80,7 +80,7 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   const seletor = (rot: string, itens: [string, string][], f: (v: string) => void, onde: HTMLElement) => { const lab = h('label'), s = document.createElement('select'); s.innerHTML = itens.map(([v, t]) => `<option value="${v}">${t}</option>`).join(''); s.addEventListener('change', () => f(s.value)); lab.append(h('span', {}, rot), s); onde.append(lab); return s; };
   const selOnde = seletor('De onde olhar', [['', 'Automático'], ...def.deOnde], (v) => { if (!v) { estado.camSolta = false; if (livreDoPasso()) { deslizar(); estado.vista = acheVer(estado.ver).vista; } return; } soltarPasso(); deslizar(); fechar3d(); estado.vista = v; estado.camSolta = false; if (acheVer(estado.ver).perto) escolherVer(TUDO.v); }, barra);
   const selVer = seletor('O que ver', def.oQueVer.map((x): [string, string] => [x.v, x.t]), (v) => { soltarPasso(); porVer(v as V); }, barra), escolherVer = (v: V) => { estado.ver = v; selVer.value = v; };
-  const sepCx = h('div', { class: 'sis-sep' }); seletor('Separar', def.separar.map((x): [string, string] => [x.v, x.t]), (v) => { soltarPasso(); const abriu = estado.sepAlvo; porSep(0); estado.foco = v as F; porSep(abriu); }, sepCx);
+  const sepCx = h('div', { class: 'sis-sep' }), selFoco = seletor('Separar', def.separar.map((x): [string, string] => [x.v, x.t]), (v) => { soltarPasso(); const abriu = estado.sepAlvo; porSep(0); estado.foco = v as F; porSep(abriu); }, sepCx);
   const poeSep = slider('Quanto separar', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { soltarPasso(); porSep(x); }, sepCx); barra.append(sepCx);
   /** Sai do roteiro do passo sem sair do modo: a partir daí, manda o que a pessoa escolher. */
   function soltarPasso() { if (livreDoPasso()) return; deslizar(); Object.assign(estado, { guiado: false, eSe: false, ver: selVer.value, vista: acheVer(selVer.value as V).vista, camSolta: false }); sis.soltar(); tocarOuNao(true); arrumar(); }
@@ -233,6 +233,8 @@ export function pagina<V extends string, F extends string, X extends object>(el:
     sis.aoModo(m, antes); arrumar();
   }
   /** Mostra no painel só o que é do modo, e acerta marcos e botões. */
+  /** Abre num ponto que não é o começo do passeio: em Mexer, com uma vista ou com um conjunto separado. Chame depois de `comecar`. */
+  function abrirEm({ ver, separar }: { ver?: V; separar?: F }) { porModo('mexer'); if (ver) porVer(ver); if (separar) { estado.foco = separar; selFoco.value = separar; porSep(1); } }
   function arrumar() {
     const m = estado.modo; for (const [x, b] of Object.entries(bModo)) { b.setAttribute('aria-selected', String(x === m)); b.tabIndex = x === m ? 0 : -1; }
     pFicha.hidden = !estado.ficha; pEnt.hidden = estado.ficha || m !== 'entender'; pMexer.hidden = estado.ficha || m !== 'mexer'; pDesm.hidden = estado.ficha || m !== 'desmontar'; topo.hidden = m !== 'entender'; vp.nav.hidden = m !== 'entender' || estado.ficha;
@@ -252,6 +254,6 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   return {
     est, margem, /** a moto translúcida. */ moto, estado, ida, palco, rotulos, /** painéis e lugares em que a página põe o que é dela. */ topo, pEnt, pMexer, numeros, leit, frase, mais, perguntas: vp,
     deslizar, fechar3d, arrumar, porModo, escolherVer, soltarOnde: () => { selOnde.value = ''; }, tocarOuNao, livreDoPasso, estreita, livre, topoLivre: () => topo_, medidas: () => ({ w: larg, h: alt, peTopo }),
-    seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar,
+    seletor, marcaNomes, nome, projeta, selecionar, poe, porPe, porTempo, emLista, comecar, abrirEm,
   };
 }

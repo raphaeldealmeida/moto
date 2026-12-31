@@ -2995,10 +2995,61 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": null,
-    "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples na vista do trem. Na vista por dentro (#F5-TREM/valvulas, P77, ref/blender/valv_ug2.py): por fora, seis fotos do JC101034 novo, com a escala do furo do parafuso M6; por dentro, tensor de rosca com fita de mola, com rosca, voltas da fita e curso supostos. Nada medido"
+     "nivel": "L1",
+     "detalhe": "L1",
+     "origem": "lab/src/pecas/lote18.ts (lote 18)",
+     "nota": "modelo simples do lugar, na moto: medidas lidas nas fotos do JC101034, com a escala do furo do parafuso M6; lugar no motor suposto. Nada medido",
+     "detalhado": {
+       "arquivo": "pecas/detalhado/valv-comando.glb",
+       "partes": [
+         "tensor",
+         "placa_tensor",
+         "anel_tensor",
+         "parafuso_tensor",
+         "haste_tensor",
+         "ponta_tensor",
+         "mola_tensor",
+         "chave_tensor"
+       ],
+       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+       "fotos": [
+         "catalogo/fotos/JC101034-tensor-ml-1.webp",
+         "catalogo/fotos/JC101034-tensor-ml-2.webp",
+         "catalogo/fotos/JC101034-tensor-ml-3.webp",
+         "catalogo/fotos/JC101034-tensor-ml-4.webp",
+         "catalogo/fotos/JC101034-tensor-ml-5.webp",
+         "catalogo/fotos/JC101034-tensor-ml-6.webp"
+       ],
+       "porDentro": [
+         {
+           "rota": "F5-TREM/valvulas/tensor",
+           "texto": "Ver por dentro"
+         },
+         {
+           "rota": "F5-TREM/valvulas/tensor/separado",
+           "texto": "Ver separado"
+         }
+       ],
+       "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta: garras mais grossas na boca do corpo, com o anel de trava embutido, e funil do fundo mais estreito. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
+       "juizes": [
+         {
+           "rodada": 1,
+           "cego": true,
+           "versoes": {
+             "P77, primeira forma (média de 3 juízes)": 3.44
+           },
+           "laudo": "docs/lotes/conferencia-p77.md"
+         },
+         {
+           "rodada": 2,
+           "cego": true,
+           "versoes": {
+             "P77, corrigida (média de 3 juízes)": 3.83
+           },
+           "laudo": "docs/lotes/conferencia-p77.md"
+         }
+       ]
+     }
    },
    "fotos": [
     {
@@ -3141,10 +3192,25 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+     "nivel": "L1",
+     "detalhe": "L1",
+     "origem": "lab/src/pecas/lote18.ts (lote 18)",
+     "nota": "medidas da descrição no catálogo da UG2: 10,15 mm por dentro e 1,5 mm de grossura",
+     "detalhado": {
+       "arquivo": "pecas/detalhado/valv-comando.glb",
+       "partes": [
+         "anelo_tensor"
+       ],
+       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+       "fotos": [],
+       "porDentro": [
+         {
+           "rota": "F5-TREM/valvulas/tensor/separado",
+           "texto": "Ver separado"
+         }
+       ],
+       "nota": "Anel redondo simples, com as medidas do catálogo. Nada medido."
+     }
    },
    "fotos": [
     {
@@ -3247,10 +3313,25 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+     "nivel": "L1",
+     "detalhe": "L1",
+     "origem": "lab/src/pecas/lote18.ts (lote 18)",
+     "nota": "contorno do flange do tensor, pelas fotos dele; espessura de 0,4 mm suposta",
+     "detalhado": {
+       "arquivo": "pecas/detalhado/valv-comando.glb",
+       "partes": [
+         "junta_tensor"
+       ],
+       "origem": "ref/blender/valv_ug2.py (Blender 4.2), P77: as mesmas peças da página das válvulas",
+       "fotos": [],
+       "porDentro": [
+         {
+           "rota": "F5-TREM/valvulas/tensor/separado",
+           "texto": "Ver separado"
+         }
+       ],
+       "nota": "Contorno copiado do flange do tensor; nenhuma foto da junta foi achada. Espessura e furo do meio supostos. Nada medido."
+     }
    },
    "fotos": [
     {

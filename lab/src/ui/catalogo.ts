@@ -143,7 +143,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     + `<div class="cod-principal">${principal ? `<code>${esc(principal.codigo)}</code> <span class="pilula ${principal.status === 'confirmado' ? 'ok' : 'conferir'}">${principal.status}</span>` : '<small>sem código ainda</small>'}`
     + `${f.catalogoUg2 ? `<small>UG2: prancha ${esc(f.catalogoUg2.prancha)}, item ${esc(f.catalogoUg2.item)} · ${f.catalogoUg2.quantidade} unid.</small>` : ''}`
     + `${f.catalogo?.prancha ? `<small>Carburada: prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
-    + `<div class="acoes">${geo && !geo.g.contexto ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
+    + `<div class="acoes">${(det?.porDentro ?? []).map((p) => `<a class="botao" href="#${p.rota}">${esc(p.texto)}</a>`).join('')}${geo && !geo.g.contexto ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
   hero.append(visual, id2);
   alvo.append(hero);
 

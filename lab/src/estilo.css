@@ -307,7 +307,8 @@ table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descendin
 .cod-principal { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
 .cod-principal code { font-size: 1.05rem; }
 .cod-principal small { flex-basis: 100%; color: var(--suave); }
-.acoes { display: flex; gap: 8px; margin-top: 12px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.acoes .botao { flex: 1 1 28%; }
 .botao { flex: 1; text-align: center; padding: 6px 10px; border: 1px solid var(--linha); border-radius: 8px; text-decoration: none; color: var(--tinta); background: var(--fundo); font-size: 0.9rem; }
 .botao:hover { border-color: var(--diant); }
 .pilula { display: inline-flex; align-items: center; gap: 4px; font-size: 0.72rem; padding: 1px 8px; border-radius: 99px; border: 1px solid transparent; white-space: nowrap; }
@@ -326,7 +327,7 @@ table.catalogo th[aria-sort="ascending"], table.catalogo th[aria-sort="descendin
 .fotos-faixa img { height: 110px; }
 .cartao details { margin-top: 6px; }
 .cartao summary { cursor: pointer; font-size: 0.85rem; color: var(--diant); }
-@media (max-width: 760px) { .ficha-hero, .ficha-grade { grid-template-columns: 1fr; } .ficha-visual .palco3d.palco-peca { height: 300px; } }
+@media (max-width: 760px) { .ficha-hero, .ficha-grade { grid-template-columns: minmax(0, 1fr); } .ficha-visual .palco3d.palco-peca { height: 300px; } }
 .seletor-catalogo { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
 .seletor-catalogo a { padding: 6px 14px; border: 1px solid var(--linha); border-radius: 18px; color: var(--tinta); text-decoration: none; font-size: 0.9rem; background: var(--papel); }
 .seletor-catalogo a.ativo { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }

@@ -8,7 +8,7 @@ import type { Geometria } from '../pecas/freio-d';
 import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';
 
-export interface Detalhado { arquivo: string; nota: string }
+export interface Detalhado { arquivo: string; nota: string; partes?: string[] }
 type Vista = 'frente' | 'tras' | 'lado' | '34' | '34t';
 
 export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' = '34') {
@@ -76,7 +76,8 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   };
   if (detalhado) {
     controles.querySelectorAll('input[name="modelo3d"]').forEach((r) => r.addEventListener('change', escolher));
-    new GLTFLoader().load(`${import.meta.env.BASE_URL}${detalhado.arquivo}`, (gltf) => {
+    if (detalhado.partes) void import('./valvulas/solta').then((m) => m.pecasSoltas(detalhado.partes!)).then((o) => { det = o; cena.add(o); escolher(); }, () => escolher());
+    else new GLTFLoader().load(`${import.meta.env.BASE_URL}${detalhado.arquivo}`, (gltf) => {
       det = new THREE.Group();
       gltf.scene.rotation.y = Math.PI / 2;           // GLB em ISO (z para cima), como a casca
       det.add(gltf.scene); det.position.copy(eixoDa(g) ? v3(eixoDa(g)!.centro) : new THREE.Box3().setFromObject(simples).getCenter(new THREE.Vector3()));   // a origem do GLB é o eixo da peça

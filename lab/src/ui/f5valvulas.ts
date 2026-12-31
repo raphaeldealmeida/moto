@@ -22,7 +22,8 @@ const DE_PERTO = 7.6, SOBE = 5;
 const dasValvulas = () => ({ rpm: RPM_LENTA, lenta: 100, relogio: 0, /** dentes que a corrente pulou. */ salto: 0, /** caso da folga escolhido; nulo: os quatro, em roteiro. */ caso: null as CasoFolga | null, tFolga: 0, /** segundos da montagem do tensor. */ tT: 0, /** girar até este ângulo e parar. */ giraAte: null as number | null });
 const LUGAR_CASO: Record<CasoFolga, number> = { fria: 0.8, quente: 3.8, semFolga: 12, demais: 0.8 };
 
-export function montarF5Valvulas(el: HTMLElement) {
+/** `trecho`: `tensor` abre no tensor em corte; `tensor/separado`, com ele separado. */
+export function montarF5Valvulas(el: HTMLElement, trecho = '') {
   const pg = pagina<VerV, FocoV, ReturnType<typeof dasValvulas>>(el, DEFINICAO, { inicio: { modo: 'entender', passo: 0 }, palco: { chao: -4, perto: 0.012, longe: 16, pisoFundo: false, sombraMeia: 0.24, sombraCentro: [0, 0.5, -0.81] }, estado: dasValvulas() }), { est, estado, livreDoPasso, poe } = pg;
   const cena = cenaValvulas(est), passo = () => PASSOS[estado.passo], historia = () => (livreDoPasso() ? '' : passo().historia); cena.criarNomes((t) => pg.nome(t), (id) => pg.selecionar(id));
   let f = PASSOS[0].roteiro[0][1], fc = 0, de: number | null = null, salto = 0, g = { ...CASOS.fria }, lente: (Lente & { fundo: string; setas: boolean }) | null = null;
@@ -128,5 +129,6 @@ export function montarF5Valvulas(el: HTMLElement) {
     aoESe: () => { poeDentes(estado.eSe ? 3 : 0); estado.relogio = 0; }, soltar: () => { solta(); poeDentes(0); estado.tFolga = 0; }, aoEscolher: ({ ver }) => { solta(); estado.tFolga = estado.tT = 0; if (ver === 'marcas') f = 360; else poeDentes(0); if (ver === 'marcas') queueMicrotask(() => pg.tocarOuNao(false)); else pg.tocarOuNao(true); },
     aoModo: () => { solta(); pg.tocarOuNao(true); }, aoArrumar: () => {},
   }, apoioValvulas()); pg.pEnt.append(extra);
+  if (trecho.startsWith('tensor')) pg.abrirEm(trecho.endsWith('separado') ? { separar: 'tensor' } : { ver: 'tensor' });
   if (import.meta.env.DEV) Object.assign((window as unknown as Record<string, object>).__sistema, { t: () => estado.relogio, f: () => volta(f) });
 }

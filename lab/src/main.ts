@@ -33,7 +33,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-TREM': (el, arg) => {   // o câmbio e as válvulas têm cena própria; `embreagem` abre na primeira pergunta dela, dentro da página do trem
     const cena = arg?.toLowerCase();
     if (cena === 'cambio') void import('./ui/f5cambionovo').then((m) => m.montarF5CambioNovo(el));
-    else if (cena === 'valvulas') void import('./ui/f5valvulas').then((m) => m.montarF5Valvulas(el));
+    else if (cena?.split('/')[0] === 'valvulas') void import('./ui/f5valvulas').then((m) => m.montarF5Valvulas(el, cena.split('/').slice(1).join('/')));   // `valvulas/tensor` e `valvulas/tensor/separado` abrem no tensor
     else void import('./ui/f5embreagem').then((m) => m.montarF5Embreagem(el, arg));
   },
   'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },   // `pinca` e `nova`, endereços de antes, abrem a mesma página
@@ -80,6 +80,7 @@ const listaDeGrupos = (atual?: string) => GRUPOS.map((g) => `<section><h2>${g.ti
 /** Item do menu que corresponde à rota: o exato (`MAN/motor`) ou, nas fichas e pranchas, o do catálogo. */
 function itemDaRota(id: string, arg?: string) {
   if (id === 'MAN') arg = arg?.split('/')[0];   // MAN/motor/como é um trecho de MAN/motor
+  if (id === 'F5-TREM' && /^valvulas\//i.test(arg ?? '')) arg = 'valvulas';
   const todos = GRUPOS.flatMap((g) => g.itens.map((item) => ({ grupo: g.titulo, item })));
   return todos.find((x) => x.item.rota.toUpperCase() === `${id}${arg ? `/${arg}` : ''}`.toUpperCase()) ?? todos.find((x) => x.item.rota === id);
 }

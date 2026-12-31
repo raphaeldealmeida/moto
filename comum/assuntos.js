@@ -148,7 +148,7 @@ export const enderecoAula = (n, raiz) => `${raiz}aulas/${AULAS[n][0]}`;
 /** Trechos do guia que um link pode abrir direto: `MAN/arrefecimento/sintomas`. */
 export const TRECHOS = { quando: 'Quando fazer', valores: 'Valores', como: 'Como fazer', sintomas: 'Sintomas e causas' };
 // `F5-ELET/dentro` e `/partida` são capítulos da página da elétrica (P58): valem como ela.
-const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1').replace(/^F5-ELET\/.*/, 'F5-ELET');
+const semTrecho = (rota) => rota.replace(/^(MAN\/[^/]+)\/.*/, '$1').replace(/^F5-ELET\/.*/, 'F5-ELET').replace(/^(F5-TREM\/valvulas)\/.*/, '$1');
 
 export function assuntosDe(onde) {
   if (typeof onde === 'object') return ASSUNTOS.filter((a) => a.aulas.includes(onde.aula));

@@ -4,6 +4,7 @@
 import { valor, type Subst } from '../parametros';
 import { comY, esc, soma, type Forma, type Geometria, type V3 } from './freio-d';
 import { bielaEm, refTrem } from './trem-forca';
+import { EIXO_T } from './tensor-vivo';
 
 const Y: V3 = [0, 1, 0];
 const MS = 'manual de serviço (manuais/bajaj_pulsar_200_nsServiceManual.pdf, Engine Top End, especificações 5-6 e 5-7)';
@@ -18,7 +19,9 @@ export const COTAS_LOTE18: Record<string, string> = {
   'p05.6': 'roda dentada do comando: 34 dentes contados um a um na prancha 4 do catálogo da UG2 (a foto da p. 5-17 do manual de serviço confere, 33 a 34); passo de 6,35 mm da corrente silenciosa é suposição (não publicado); raio primitivo = passo / (2·sen(π/z)) = 34,4 mm; lado direito: o manual (p. 5-17) manda tirar a tampa da embreagem para soltar a corrente',
   'p07.8': 'roda dentada do virabrequim: 17 dentes (metade dos 34 do comando, razão 2:1 do quatro tempos); passo de 6,35 mm é suposição; raio primitivo 17,3 mm; lado direito (manual de serviço, p. 5-17)',
   'p05.8': 'corrente do comando: laço fechado tangente às duas rodas dentadas (fecho convexo), elo de 2,5 mm de raio; comprimento e número de elos não publicados',
-  'p05.9': 'tensor da corrente: 12 × 14 × 90 mm no lado frouxo (atrás), suposição de layout; o manual manda ajustar a tensão por um parafuso, sem cotas',
+  'p05.9': 'tensor da corrente: flange de 53 × 36 mm com furos a 40 mm, corpo de Ø 25 mm, haste de Ø 10 mm e ponta de Ø 14 mm, lidos nas fotos do JC101034 com a escala do furo do parafuso M6 (6,6 mm, por norma); espessuras e lugar no motor são suposição. A haste está recolhida, como vem na caixa; no motor ela avança até a guia',
+  'p05.10': 'anel O do tensor: 10,15 mm por dentro e 1,5 mm de grossura (descrição da peça no catálogo da UG2, prancha 4, item 10); lugar no tensor lido na foto',
+  'p05.12': 'junta do tensor: o contorno do flange do tensor, com 0,4 mm de espessura (suposição) e furos de Ø 6,6 mm',
   'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
   'p03.6': 'junta do cabeçote: placa de 90 × 110 × 1,5 mm entre o cilindro e o cabeçote: suposição (a de verdade é uma folha de aço com os furos do cilindro e dos prisioneiros)',
   'p01.1': 'tampa do cabeçote: caixa de 135 × 185 × 30 mm sobre o comando: suposição de layout (a caixa do cabeçote da moto L1 tem 150 × 200 mm)',
@@ -98,8 +101,15 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   }
   g.push({ id: 'p05.8', cor: '#555c66', explosao: [0, -r.ladoCorrente * 0.07, 0], rotulo: P(0.06, 0, ylado),
     formas: [{ tipo: 'tubo', pontos: fecho(pts).map(([x, z]) => [x, ylado, z] as V3), raio: 0.0025, fechado: true }] });
-  g.push({ id: 'p05.9', cor: '#d0d4da', explosao: [0, -r.ladoCorrente * 0.07, 0], rotulo: P(0.06, -0.04, ylado),
-    formas: [caixa(P(0.064, -(rV + rC) / 2 - 0.006, ylado), [0.012, 0.014, 0.09])] });
+  // Tensor, anel O e junta: no lugar da vista por dentro (./tensor-vivo.ts), cujo X é para a frente, Y para cima do cilindro e Z para a direita, em mm.
+  const M = (x: number, y = 0): V3 => comY(soma(soma(K, esc(e, 0.223 + (EIXO_T[1] + y) / 1000)), esc(f, x / 1000)), -EIXO_T[2] / 1000);
+  const deX = (x0: number, x1: number, raio: number, y = 0): Forma => cil(M((x0 + x1) / 2, y), f, raio / 1000, (x1 - x0) / 1000);
+  const chapa = (x0: number, x1: number, y: number, ext: number, int: number): Forma => ({ tipo: 'anel', centro: M((x0 + x1) / 2, y), eixo: f, raioExt: ext / 1000, raioInt: int / 1000, espessura: (x1 - x0) / 1000 });
+  const FT = 20.1, tras = esc(f, -0.09);
+  g.push({ id: 'p05.9', cor: '#7a838f', explosao: tras, rotulo: M(-98),
+    formas: [chapa(-103.2, -92.7, 0, 17.8, 5), chapa(-103.2, -92.7, FT, 6.3, 3.3), chapa(-103.2, -92.7, -FT, 6.3, 3.3), deX(-92.7, -75.4, 12.5), deX(-75.4, -52, 5.1), deX(-55.2, -45.7, 6.9)] });
+  g.push({ id: 'p05.10', cor: '#2f343b', explosao: esc(f, -0.13), rotulo: M(-103), formas: [{ tipo: 'toro', centro: M(-103.05), eixo: f, raio: (0.01015 + 0.0015) / 2, secao: 0.00075 }] });
+  g.push({ id: 'p05.12', cor: '#7a4630', explosao: esc(f, -0.05), rotulo: M(-92.5, FT), formas: [chapa(-92.7, -92.3, 0, 17.8, 13.2), chapa(-92.7, -92.3, FT, 6.3, 3.3), chapa(-92.7, -92.3, -FT, 6.3, 3.3)] });
 
   // Anéis no pistão (o pistão L1 tem Ø 72 mm e 45 mm de altura, centrado 12 mm acima do pino).
   const { pino } = bielaEm(r, 0);
