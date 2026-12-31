@@ -33,7 +33,8 @@ Decisão do dono (28/12/2026): loja ou marca que só vende acessório não serve
 
 | Site | Acesso | Observação |
 |---|---|---|
-| Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | desmanches (CHAPAMOTOPARTS, JUNIORREISRJ, VIPSUCATAS, 299B e outros) têm peça usada da Dominar NS 200 2025/2026 com várias fotos (28/12/2026); fora deles, quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
+| Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | tensor da corrente do comando novo, com o código JC101034 no anúncio e seis ângulos em fundo branco (`/up/MLBU3848144014`, vendedor Rota B, 31/12/2026); desmanches (CHAPAMOTOPARTS, JUNIORREISRJ, VIPSUCATAS, 299B e outros) têm peça usada da Dominar NS 200 2025/2026 com várias fotos (28/12/2026); fora deles, quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
+| Mercado Livre CO | pede verificação (CAPTCHA) também no Chrome do dono (31/12/2026) | não lido |
 | AliExpress | abre no navegador do app | busca devolve peças universais |
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
 | eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | **alguns anúncios trazem cotas desenhadas na segunda foto**: virabrequim BS3/BS4 com 82, 49, 18, 75 e 17 mm (`/itm/389927448446`, achado do dono, 28/12/2026). NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |
@@ -42,6 +43,10 @@ Decisão do dono (28/12/2026): loja ou marca que só vende acessório não serve
 | Google Lens (busca por imagem) | abre no Chrome do dono: `lens.google.com/uploadbyurl?url=<imagem>` | teste em 28/12/2026. Aba do tanque: Bajaj Matriz e Mercado Livre México com a peça da "NS 200 UG", e "Carenagem Tanque Esquerdo Bajaj Dominar 200 Original" no Mercado Livre BR. Virabrequim: a mesma foto do eBay no AliExpress, com as cotas, e na Amazon dos Emirados com o código 36JU0036 no endereço. Traz muita peça de outras motos; o nome que ele dá à peça pode estar errado. **Com texto junto (`&q=Bajaj Dominar NS200 rabeta`) quase tudo que veio era da moto**: rabeta completa com lanterna. Vêm também lojas de acessório: veja "Sites a evitar" |
 | Alibaba | abre no Chrome do dono | o virabrequim da NS200 que o Lens achou estava indisponível |
 | Amazon.ae | a ferramenta recusa o site | não lido; só o título e o endereço no resultado do Google |
+| reliableautoexpo.com | abre sem navegador (31/12/2026) | tensor JC101034, foto pequena (222 px); só atacado |
+| mittalautospares.in | abre sem navegador, mas a página vem sem a foto (31/12/2026) | tensor JC101034, só código e preço |
+| patents.google.com | abre sem navegador, com os desenhos (31/12/2026) | bom para mecanismo fechado que ninguém fotografa aberto: a US4959041A mostra o tensor de rosca e mola de torção |
+| ninjette.org | verificação do Cloudflare que não passou (31/12/2026) | relato de tensor aberto da Ninja 250, não lido |
 | autoss.in | abre sem navegador | peças Bajaj; a página inicial cita Pulsar e NS200; ainda não varrido |
 | asian-motoparts.com, arovehic.com | 403 no agente | vieram do Lens; não se sabe se têm peça da NS200 |
 | Scribd, SlideShare | abrem no Chrome do dono (visor do PDF); texto extraível é só o índice | catálogo "Pulsar NS-200 FI (2019) UMA" (90 p., scribd.com/document/701448099): códigos como o 99rpm, sem cotas; não varrido página a página |

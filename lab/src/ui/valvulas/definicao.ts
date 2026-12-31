@@ -7,8 +7,9 @@ import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 import type { Roteiro } from './conta';
 import { direcao, IDS, naCena } from './pecas';
 
-export type VerV = 'tudo' | 'ressalto' | 'tempos' | 'folga' | 'marcas';
-export type NomeVistaV = 'lado' | 'moto' | 'conjunto' | 'metade' | 'ressalto' | 'mola' | 'tempos' | 'folga' | 'marcas' | 'tras' | 'cima' | 'aberta';
+export type VerV = 'tudo' | 'ressalto' | 'tempos' | 'folga' | 'marcas' | 'tensor';
+export type FocoV = 'tudo' | 'tensor';
+export type NomeVistaV = 'lado' | 'moto' | 'conjunto' | 'metade' | 'ressalto' | 'mola' | 'tempos' | 'folga' | 'marcas' | 'tras' | 'cima' | 'aberta' | 'tensor' | 'abertaTensor';
 const v = (a: P3, d: P3, w: number, h: number, moto = 0): Vista => ({ a: naCena(a), d: direcao(d), w, h, moto });
 /** De frente para o lado da corrente, um fio de lado para as peças terem corpo, e com o cilindro em pé na tela (na moto ele é inclinado para a frente). */
 const DIREITA: P3 = [0.05, 0.07, 1], EM_PE_NA_TELA = direcao([0, 1, 0]), reto = (a: P3, w: number, h: number): Vista => ({ ...v(a, DIREITA, w, h), up: EM_PE_NA_TELA });
@@ -17,9 +18,11 @@ const VISTAS: Record<NomeVistaV, Vista> = {
   conjunto: v([0, -108, 14], [0.62, 0.2, 0.9], 210, 352), metade: reto([0, -114, 50], 170, 344),
   ressalto: reto([24, -17, 14], 128, 138), mola: reto([24, -17, 14], 128, 138), tempos: reto([0, -66, 14], 196, 218), folga: reto([26, -14, 14], 100, 140), marcas: reto([-14, -56, 54], 200, 204),
   tras: v([0, -100, 14], [-0.8, 0.25, 0.7], 230, 352), cima: v([0, -20, 14], [0.25, 1, 0.35], 230, 170), aberta: v([4, 2, 66], [0.64, 0.3, 0.76], 340, 350),
+  tensor: { ...v([-72, -106, 54], [-0.38, 0.24, 1], 98, 62), up: EM_PE_NA_TELA }, abertaTensor: { ...v([-190, -106, 54], [-0.62, 0.32, 0.74], 196, 90), up: EM_PE_NA_TELA },
 };
 /** Em tela estreita, o que é comprido é visto mais de perto. */
-const EM_PE: Partial<Record<NomeVistaV, Vista>> = { lado: { ...VISTAS.lado, a: [0, 500, -620], w: 1500, h: 1150 }, moto: { ...VISTAS.moto, w: 420, h: 440 }, metade: reto([0, -134, 50], 130, 400), tempos: reto([0, -76, 14], 186, 250) };   // embaixo, o lugar do visor
+const EM_PE: Partial<Record<NomeVistaV, Vista>> = { lado: { ...VISTAS.lado, a: [0, 500, -620], w: 1500, h: 1150 }, moto: { ...VISTAS.moto, w: 420, h: 440 }, metade: reto([0, -134, 50], 130, 400), tempos: reto([0, -76, 14], 186, 250),
+  abertaTensor: { ...v([-152, -106, 54], [-0.12, 0.62, 0.78], 78, 295), up: direcao([1, 0, 0]) } };   // embaixo, o lugar do visor
 
 /** Como cada passo anda. */
 export type Historia = 'corrente' | 'metade' | 'empurra' | 'mola' | 'tempos' | 'folga' | 'semFolga' | 'marcas';
@@ -45,16 +48,16 @@ export const PASSOS: PassoV[] = [
   { pergunta: 'O metal cresce quando esquenta. O que acontece se não houver folga?', opcoes: ['A válvula abre mais que o normal', 'Nada: a mola compensa', 'A válvula não fecha toda, e o gás escapa'], certa: 2, resposta: 'A haste cresce, encosta no parafuso e empurra a válvula para fora da sede. Ela não fecha mais toda.', ver: 'folga', historia: 'semFolga', roteiro: [[0, 360], [1, 360]], cam: [[0, 'folga']],
     mais: `Olhe duas coisas: o espaço embaixo do parafuso e, na lente, a borda da válvula na sede. Com a folga certa, a haste ${verm('quente')} cresce para dentro do espaço, e a válvula continua fechada. Sem folga, ela não tem para onde crescer: o parafuso está encostado. Então a válvula é empurrada para baixo e não chega à sede. Na queima, o gás quente vaza por ali, o motor perde força, e a válvula e a sede queimam (o estrago não está desenhado). Com folga demais, o parafuso anda no vazio antes de tocar a haste: a válvula abre tarde, abre menos, e as peças batem. Neste passo a folga está desenhada 60 vezes maior, e o quanto a haste cresce é ilustração.` },
   { pergunta: 'Como saber se a corrente está no dente certo?', opcoes: ['Pistão no alto, e as marcas da roda no lugar', 'A corrente fica bem esticada', 'As quatro válvulas ficam abertas'], certa: 0, resposta: 'Com o pistão no alto, o T aponta para cima e os dois riscos ficam na linha do alto do cabeçote.', ver: 'marcas', historia: 'marcas', roteiro: [[0, 360], [4.5, 360], [8, 700], [9, 730], [12, 1080]], roteiroSe: [[0, 360], [2.6, 360], [7.5, 691]], cam: [[0, 'marcas']], eSe: 'E se a corrente pular 3 dentes?',
-    mais: `As válvulas só abrem na hora certa se a corrente estiver no dente certo. Para conferir, o pistão fica no alto, no fim da compressão: a letra T da roda aponta para cima, e os dois riscos ficam na linha do alto do cabeçote (o traço escuro dos dois lados). No desenho as marcas estão em rosa; na moto são gravadas no metal. O cabeçote é a peça que fecha o cilindro por cima e guarda as válvulas. O T só aponta para cima uma vez a cada duas voltas do virabrequim: na outra vez em que o pistão chega ao alto, ele aponta para baixo. O tensor empurra uma das guias e mantém a corrente esticada. Uma trava dentro dele deixa a haste (${verde('verde')}) avançar quando a corrente fica frouxa e não deixa a haste recuar (a trava não está desenhada).<br><b>E se a corrente pular dentes?</b> As válvulas abrem fora de hora. Neste desenho, com 3 dentes, a de escape ainda está aberta quando o pistão chega ao alto, e os dois se encostam (em ${verm('vermelho')}). O manual avisa que elas podem bater no pistão ou uma na outra e entortar; com quantos dentes isso acontece na moto não é publicado.` },
+    mais: `As válvulas só abrem na hora certa se a corrente estiver no dente certo. Para conferir, o pistão fica no alto, no fim da compressão: a letra T da roda aponta para cima, e os dois riscos ficam na linha do alto do cabeçote (o traço escuro dos dois lados). No desenho as marcas estão em rosa; na moto são gravadas no metal. O cabeçote é a peça que fecha o cilindro por cima e guarda as válvulas. O T só aponta para cima uma vez a cada duas voltas do virabrequim: na outra vez em que o pistão chega ao alto, ele aponta para baixo. O tensor empurra uma das guias e mantém a corrente esticada. Dentro dele, uma fita de mola gira um parafuso, e a rosca empurra a haste para a frente quando a corrente fica frouxa. A corrente não consegue empurrar a haste de volta, porque o atrito prende a rosca. Para ver isso em corte, escolha “O tensor por dentro” em “O que ver”.<br><b>E se a corrente pular dentes?</b> As válvulas abrem fora de hora. Neste desenho, com 3 dentes, a de escape ainda está aberta quando o pistão chega ao alto, e os dois se encostam (em ${verm('vermelho')}). O manual avisa que elas podem bater no pistão ou uma na outra e entortar; com quantos dentes isso acontece na moto não é publicado.` },
 ];
 
 const NO_GRAFO = ['motor.pistao', 'motor.biela', 'motor.virabrequim', 'motor.cilindro'];
-export const DEFINICAO: Definicao<VerV, 'tudo'> = {
+export const DEFINICAO: Definicao<VerV, FocoV> = {
   titulo: 'Válvulas por dentro', linha: 'Ciclo do motor', perguntas: PASSOS, vistas: (x, estreita) => (estreita && EM_PE[x as NomeVistaV]) || VISTAS[x as NomeVistaV], moto: { origem: [0, 0, 0], giro: Math.PI / 2 },
   paraQue: { entender: 'Oito perguntas, da corrente que gira o comando à folga que deixa a válvula fechar.', mexer: 'Gire o motor, regule a folga e faça a corrente pular dentes. Clique numa peça para abrir a ficha.', desmontar: 'Separe as peças ou veja os cortes. Para conferir a folga na moto, siga o guia de manutenção, no fim da página.' },
   deOnde: [['lado', 'De lado, a moto inteira'], ['conjunto', 'Lado direito, pela frente'], ['metade', 'De frente para a corrente'], ['tras', 'Lado direito, por trás'], ['cima', 'Por cima']],
-  oQueVer: [{ v: 'tudo', t: 'Tudo, da corrente às válvulas', vista: 'conjunto' }, { v: 'ressalto', t: 'Ressalto e válvula de escape', vista: 'ressalto', perto: true }, { v: 'tempos', t: 'Os quatro tempos, em corte', vista: 'tempos', perto: true }, { v: 'folga', t: 'A folga, ampliada', vista: 'folga', perto: true }, { v: 'marcas', t: 'Marcas da roda e tensor', vista: 'marcas', perto: true }],
-  separar: [{ v: 'tudo', t: 'o comando e as válvulas', vista: 'aberta' }],
+  oQueVer: [{ v: 'tudo', t: 'Tudo, da corrente às válvulas', vista: 'conjunto' }, { v: 'ressalto', t: 'Ressalto e válvula de escape', vista: 'ressalto', perto: true }, { v: 'tempos', t: 'Os quatro tempos, em corte', vista: 'tempos', perto: true }, { v: 'folga', t: 'A folga, ampliada', vista: 'folga', perto: true }, { v: 'marcas', t: 'Marcas da roda e tensor', vista: 'marcas', perto: true }, { v: 'tensor', t: 'O tensor por dentro', vista: 'tensor', perto: true }],
+  separar: [{ v: 'tudo', t: 'o comando e as válvulas', vista: 'aberta' }, { v: 'tensor', t: 'o tensor da corrente', vista: 'abertaTensor' }],
   cortes: [{ v: 'ressalto', t: 'Corte na válvula de escape', vista: 'ressalto' }, { v: 'tempos', t: 'Corte no cilindro, com as duas válvulas', vista: 'tempos' }],
   nomes: [],   // as peças giram e andam: os nomes seguem cada uma, em ./cena.ts
   pecas: new Set(NO_GRAFO), sobACarenagem: [], vistaDoProc: () => 'conjunto', mover: () => ({}),

@@ -92,14 +92,15 @@ export function pagina<V extends string, F extends string, X extends object>(el:
   }
 
   // ---------- Linha do tempo ----------
-  const rotTempo = h('label'), saidaTempo = h('output'), tempo = document.createElement('input'); Object.assign(tempo, { type: 'range', min: '0', max: '1', step: '0.001' }); rotTempo.append(h('span', {}, def.linha), saidaTempo, tempo);
+  const rotTempo = h('label'), saidaTempo = h('output'), tempo = document.createElement('input'); Object.assign(tempo, { type: 'range', min: '0', max: '1', step: '0.001' }); const nomeTempo = h('span', {}, def.linha); rotTempo.append(nomeTempo, saidaTempo, tempo);
   tempo.addEventListener('input', () => { estado.ate = null; sis.arrastar(Number(tempo.value)); tocarOuNao(false); });
   const tocar = botao('Pausar', () => { estado.ate = null; tocarOuNao(!estado.tocando); }), tocarOuNao = (x: boolean) => { estado.tocando = x; tocar.textContent = x ? 'Pausar' : 'Tocar'; };
   const marcos = linha(), eSe = botao('', () => { deslizar(); estado.eSe = !estado.eSe; sis.aoESe(); rotuloSe(); tocarOuNao(true); });
   const rotuloSe = () => { const f = def.perguntas[estado.passo].eSe; eSe.hidden = !f || livreDoPasso(); if (f) eSe.textContent = estado.eSe ? 'Voltar ao normal' : f; };
   const l1 = linha(); l0.prepend(tocar, rotTempo); l1.append(marcos, eSe); linhaT.append(l0, l1);
   /** Onde está o controle sob a cena, e o que se diz dele. Enquanto a pessoa segura o controle, ele não foge. */
-  const porTempo = (x: number, texto: string) => { if (document.activeElement !== tempo || estado.tocando) tempo.value = String(x); saidaTempo.textContent = texto; };
+  /** `rotulo`: quando a barra passa a mostrar outra coisa que não a de sempre. */
+  const porTempo = (x: number, texto: string, rotulo = def.linha) => { if (nomeTempo.textContent !== rotulo) nomeTempo.textContent = rotulo; if (document.activeElement !== tempo || estado.tocando) tempo.value = String(x); saidaTempo.textContent = texto; };
 
   // ---------- Painel de cada modo ----------
   const dica = (m: Modo) => h('p', { class: 'nota sis-dica' }, def.paraQue[m]), pMexer = h('div', { class: 'sis-modo' }); pMexer.append(dica('mexer'));

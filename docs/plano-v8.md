@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 272 (28/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 273 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -681,6 +681,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P73 · Casca UG2: para-lama, banco do garupa, aba, máscara e peso do arquivo (28/12/2026). Os três juízes preferiram as quatro peças novas; três passaram na forma, o para-lama reprovou (1 de 3). Arquivo de 12,3 para 8,7 MB, com os mesmos triângulos. No site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p73.md`.
 - [x] P74 · Casca UG2: perna e braço do para-lama, queixo da máscara, bolha, aba e frente do banco (28/12/2026). Os três juízes preferiram as quatro peças novas, mas nenhum deu a forma como igual à real (0 em 12). No site, com a falha escrita. Só verificação; laudo `docs/lotes/conferencia-p74.md`.
 - [x] P75 · Casca UG2: régua de julgamento no mesmo ângulo da foto, com nota (testada: serve), e quatro peças (28/12/2026). Para-lama (3,3) e bolha (3,0) novos, abaixo da meta de 3,5; banco e aba voltaram à forma da P74. Banco com trama procedural e luz de estúdio. Só verificação; laudo `docs/lotes/conferencia-p75.md`.
+- [x] P77 · Tensor da corrente do comando por dentro (31/12/2026): é de rosca com fita de mola, pelas fotos do JC101034 e pelos manuais; em corte, com movimento, e separado em `#F5-TREM/valvulas`. Forma 3,83 na segunda rodada; interior suposto. Só verificação; laudo `docs/lotes/conferencia-p77.md`.
 - [ ] P76 · Casca UG2: banco e aba do tanque, vincos do para-lama e ombros da máscara.
 - [ ] P53 · Desenho da embreagem em 3D com o raio interno da cota (45,5 mm, hoje 48) e o cubo que cabe nele.
 

@@ -3,18 +3,22 @@
 import { describe, expect, it } from 'vitest';
 import { VALVULAS } from '../src/pecas/inj-viva';
 import { ALTURA, ateOPistao, batida, COTAS_VALV, D, DENTES_COMANDO, DENTES_VIRABREQUIM, descida, elo, ELOS, FOLGA, GRAUS_POR_DENTE, INDICE_MOLAS, LADOS, LEVANTAMENTO, NOMES_VALV, PARTES_VALV, PASSO, posMolas, poseValv, RAIO_ROLETE, tempoDoCiclo, Z_CORRENTE, type EstadoValv, type LadoId } from '../src/pecas/valv-viva';
+import { CURSO_T, INDICE_FITA, noLugarT, posFita } from '../src/pecas/tensor-vivo';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const bruto = new Map((['comando', 'valvulas', 'motor'] as const).flatMap((a) => [...pecasDoGlb(`../public/pecas/detalhado/valv-${a}.glb`)]));
 const molasEm = (id: LadoId, ab: number) => { const v = posMolas(id, ab), t = new Float64Array(INDICE_MOLAS.length * 3); INDICE_MOLAS.forEach((i, k) => { for (let c = 0; c < 3; c++) t[k * 3 + c] = v[i * 3 + c]; }); return t; };
-const FIXAS = NOMES_VALV.filter((n) => PARTES_VALV[n].anda !== 'elo'), TODAS = [...FIXAS, ...Array.from({ length: ELOS }, (_, i) => `elo:${i}`)];
+const fita = () => { const v = posFita(CURSO_T), t = new Float64Array(INDICE_FITA.length * 3); INDICE_FITA.forEach((i, k) => { for (let c = 0; c < 3; c++) t[k * 3 + c] = v[i * 3 + c]; }); return t; };
+/** A chave do tensor sai da moto depois de montar: só `tensor3d.test.ts` a confere. */
+const FIXAS = NOMES_VALV.filter((n) => PARTES_VALV[n].anda !== 'elo' && n !== 'chave_tensor'), TODAS = [...FIXAS, ...Array.from({ length: ELOS }, (_, i) => `elo:${i}`)];
 function posta(nome: string, e: EstadoValv, erro: P = [0, 0, 0]): Float64Array {
   if (nome.startsWith('elo:')) {
     const i = Number(nome.slice(4)), q = elo(i, e.f), ex = PARTES_VALV.elo_par.ex, k = e.ex ?? 0, t = bruto.get(i % 2 ? 'elo_impar' : 'elo_par')!.slice(), c = Math.cos(q.a), s = Math.sin(q.a);
     for (let j = 0; j < t.length; j += 3) { const x = t[j], y = t[j + 1]; t[j] = c * x - s * y + q.em[0] + ex[0] * k + erro[0]; t[j + 1] = s * x + c * y + q.em[1] + ex[1] * k + erro[1]; t[j + 2] += Z_CORRENTE + ex[2] * k + erro[2]; }
     return t;
   }
-  const { lado } = PARTES_VALV[nome], t = (nome.startsWith('molas_') ? molasEm(lado!, LADOS[lado!].abertura(e.f)) : bruto.get(nome)!).slice(), { a, centro, o } = poseValv(nome, e), c = Math.cos(a), s = Math.sin(a);
+  const { lado } = PARTES_VALV[nome], t = (nome.startsWith('molas_') ? molasEm(lado!, LADOS[lado!].abertura(e.f)) : nome === 'mola_tensor' ? fita() : bruto.get(nome)!).slice(), { a, centro, o, x: rx } = poseValv(nome, e), c = Math.cos(a), s = Math.sin(a);
+  if (PARTES_VALV[nome].anda === 'tensor') { for (let i = 0; i < t.length; i += 3) { const p = noLugarT([t[i], t[i + 1], t[i + 2]], { x: 0, giro: rx ?? 0, abre: 1 }); for (let k = 0; k < 3; k++) t[i + k] = p[k] + o[k] + erro[k]; } return t; }
   for (let i = 0; i < t.length; i += 3) { const x = t[i] - centro[0], y = t[i + 1] - centro[1]; t[i] = c * x - s * y + centro[0] + o[0] + erro[0]; t[i + 1] = s * x + c * y + centro[1] + o[1] + erro[1]; t[i + 2] += centro[2] + o[2] + erro[2]; }
   return t;
 }
@@ -27,7 +31,7 @@ function colisoes(e: EstadoValv, so = TODAS, erro: Record<string, P> = {}, fino 
 }
 
 describe('comando de válvulas que trabalha (P49)', () => {
-  it('os GLB trazem exatamente as peças da lista (as molas são geradas em código)', () => { expect([...bruto.keys(), 'molas_adm', 'molas_esc'].sort()).toEqual([...NOMES_VALV].sort()); });
+  it('os GLB trazem exatamente as peças da lista (as molas são geradas em código)', () => { expect([...bruto.keys(), 'molas_adm', 'molas_esc', 'mola_tensor'].sort()).toEqual([...NOMES_VALV].sort()); });
   for (const f of [0, 105, 200, 360, 470, 612]) it(`nada atravessa nada a ${f} graus (${tempoDoCiclo(f)})`, () => { expect(colisoes({ f })).toEqual([]); }, 60000);
   it('nem na vista explodida', () => { expect(colisoes({ f: 360, ex: 1 })).toEqual([]); }, 60000);
   it('o comando dá uma volta inteira com o rolete encostado, sem furar o ressalto (a cada 10 graus, amostra fina)', () => {

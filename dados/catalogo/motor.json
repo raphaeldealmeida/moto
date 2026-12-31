@@ -2958,7 +2958,7 @@
    "id": "p05.9",
    "nome": "Tensor da corrente do comando (conjunto)",
    "sistema": "sis.motor",
-   "funcao": "Mantém a corrente do comando esticada.",
+   "funcao": "Mantém a corrente do comando esticada: uma fita de mola gira um parafuso, e a rosca empurra a haste contra a guia. A corrente não a empurra de volta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2998,7 +2998,7 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): proporção das fotos das p. 5-13 e 5-18. Nada medido"
+    "nota": "L1 simples na vista do trem. Na vista por dentro (#F5-TREM/valvulas, P77, ref/blender/valv_ug2.py): por fora, seis fotos do JC101034 novo, com a escala do furo do parafuso M6; por dentro, tensor de rosca com fita de mola, com rosca, voltas da fita e curso supostos. Nada medido"
    },
    "fotos": [
     {

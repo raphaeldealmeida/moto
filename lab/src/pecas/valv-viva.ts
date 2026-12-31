@@ -5,12 +5,13 @@
 // Ângulo (graus do virabrequim): 0 é o pistão no alto, no começo da admissão; um ciclo tem 720.
 import { valor } from '../parametros';
 import { VALVULAS } from './inj-viva';
+import { CURSO_T, EIXO_T, FITA, PASSO_T, poseT } from './tensor-vivo';
 
 export type P3 = [number, number, number];
 export type P2 = [number, number];
 export type ArquivoValv = 'comando' | 'valvulas' | 'motor';
 export type LadoId = 'adm' | 'esc';
-export type AndaValv = 'parada' | 'comando' | 'virabrequim' | 'balancim' | 'parafuso' | 'rolete' | 'valvula' | 'mola' | 'pistao' | 'biela' | 'elo';
+export type AndaValv = 'parada' | 'comando' | 'virabrequim' | 'balancim' | 'parafuso' | 'rolete' | 'valvula' | 'mola' | 'pistao' | 'biela' | 'elo' | 'tensor';
 export interface ParteValv { arquivo: ArquivoValv; anda: AndaValv; cor: string; ex: P3; lado?: LadoId; grupo: 'comando' | 'corrente' | 'trem' | 'casca' | 'motor' }
 
 // ---------- Medidas (as mesmas do script Blender) ----------
@@ -131,7 +132,7 @@ function doLado(id: LadoId): Record<string, ParteValv> {
     V('sedes', 'parada', '#d9a93a', [0, 0, 0]), V('guias', 'parada', '#b98a4a', [0, 0, 0]), V('retentores', 'parada', '#7a4630', [0, 0, 0]), V('assentos', 'parada', '#8f97a5', [0, 0, 0]),
   ]);
 }
-const CORR: P3 = [0, 0, 168];
+const CORR: P3 = [0, 0, 168], FORA_T: P3 = [-98, 0, 168];
 export const PARTES_VALV: Record<string, ParteValv> = {
   ...doLado('adm'), ...doLado('esc'),
   eixo_comando: p('comando', 'comando', 'comando', ACO, [0, 0, 130]), rolamento_menor: p('comando', 'comando', 'parada', '#9aa2ad', [0, 0, 113]), rolamento_maior: p('comando', 'comando', 'parada', '#9aa2ad', [0, 0, 130]),
@@ -139,7 +140,9 @@ export const PARTES_VALV: Record<string, ParteValv> = {
   roda_comando: p('comando', 'corrente', 'comando', '#a9b2c4', CORR), marcas_roda: p('comando', 'corrente', 'comando', COR.marca, CORR), parafuso_comando: p('comando', 'corrente', 'comando', ESCURO, [0, 0, 205]),
   roda_virabrequim: p('comando', 'corrente', 'virabrequim', '#a9b2c4', CORR), elo_par: p('comando', 'corrente', 'elo', COR.corrente, CORR), elo_impar: p('comando', 'corrente', 'elo', '#747c88', CORR),
   guia_movel: p('comando', 'corrente', 'parada', PLASTICO, [-38, 0, 168]), parafuso_pivo: p('comando', 'corrente', 'parada', ESCURO, [-38, 0, 205]), guia_fixa: p('comando', 'corrente', 'parada', PLASTICO, [34, 0, 168]),
-  tensor: p('comando', 'corrente', 'parada', '#5d6673', [-98, 0, 168]), haste_tensor: p('comando', 'corrente', 'parada', COR.mola, [-66, 0, 168]), tampa_tensor: p('comando', 'corrente', 'parada', ACO, [-124, 0, 168]), parafusos_tensor: p('comando', 'corrente', 'parada', ACO, [-112, 0, 168]),
+  // O tensor por dentro (P77) se move em ./tensor-vivo.ts; a fita da mola é gerada lá.
+  tensor: p('comando', 'corrente', 'tensor', '#5d6673', FORA_T), placa_tensor: p('comando', 'corrente', 'tensor', '#a07f55', FORA_T), anel_tensor: p('comando', 'corrente', 'tensor', ESCURO, FORA_T), parafuso_tensor: p('comando', 'corrente', 'tensor', '#c9ced6', FORA_T), haste_tensor: p('comando', 'corrente', 'tensor', '#4b525d', FORA_T), ponta_tensor: p('comando', 'corrente', 'tensor', '#4b525d', FORA_T),
+  mola_tensor: p('comando', 'corrente', 'tensor', COR.mola, FORA_T), junta_tensor: p('comando', 'corrente', 'tensor', '#7a4630', FORA_T), chave_tensor: p('comando', 'corrente', 'tensor', '#d9a93a', [-150, 0, 168]), anelo_tensor: p('comando', 'corrente', 'tensor', '#2b2f36', [-124, 0, 168]), tampa_tensor: p('comando', 'corrente', 'tensor', ACO, [-124, 0, 168]), parafusos_tensor: p('comando', 'corrente', 'tensor', ACO, [-116, 0, 168]),
   placa_trava: p('valvulas', 'trem', 'parada', '#8f97a5', [0, 72, 90]), parafusos_placa: p('valvulas', 'trem', 'parada', ESCURO, [0, 92, 90]),
   cabecote: p('motor', 'casca', 'parada', ALUM, [0, 0, 0]), torre_esquerda: p('motor', 'casca', 'parada', '#7d8591', [0, 0, 0]), torre_direita: p('motor', 'casca', 'parada', '#7d8591', [0, 0, 0]), tampa: p('motor', 'casca', 'parada', ALUM, [0, 175, 0]), cilindro: p('motor', 'casca', 'parada', ALUM, [0, -110, 0]),
   pistao: p('motor', 'motor', 'pistao', '#c9ced6', [0, -175, 0]), aneis: p('motor', 'motor', 'pistao', ESCURO, [0, -175, 0]), pino_pistao: p('motor', 'motor', 'pistao', '#9aa2ad', [0, -175, 0]), biela: p('motor', 'motor', 'biela', '#8f97a5', [0, -175, 0]), virabrequim: p('motor', 'motor', 'virabrequim', '#7f8792', [0, -175, 0]),
@@ -149,13 +152,15 @@ export const NOMES_VALV = Object.keys(PARTES_VALV);
 // ---------- Onde cada peça está ----------
 /** `ex`: explosão; `salto`: dentes que o comando ficou para trás; `sobe` e `abre`: afastamento desenhado do parafuso e da válvula (mm), só no detalhe da folga. */
 export interface EstadoValv { f: number; ex?: number; salto?: number; detalhe?: Partial<Record<LadoId, { sobe: number; abre: number }>> }
-export interface Pose { a: number; centro: P3; o: P3 }
+/** `a`: giro em volta do Z; `x`: em volta do X (só no tensor). */
+export interface Pose { a: number; centro: P3; o: P3; x?: number }
 export function poseValv(nome: string, e: EstadoValv): Pose {
   const { anda, ex: d, lado } = PARTES_VALV[nome], ex = e.ex ?? 0, o = (x = 0, y = 0): P3 => [d[0] * ex + x, d[1] * ex + y, d[2] * ex], fc = e.f - (e.salto ?? 0) * GRAUS_POR_DENTE;
   if (anda === 'comando') return { a: -(fc / 2) * RAD, centro: [0, 0, 0], o: o() };
   if (anda === 'virabrequim') return { a: -e.f * RAD, centro: [0, -D, 0], o: o() };
   if (anda === 'pistao') return { a: 0, centro: [0, 0, 0], o: o(0, -descida(e.f)) };
   if (anda === 'biela') return { a: Math.asin((MANIVELA * Math.sin(e.f * RAD)) / BIELA), centro: [0, PINO, 0], o: o(0, -descida(e.f)) };
+  if (anda === 'tensor') { const t = poseT(nome); return { a: 0, x: t.giro, centro: EIXO_T, o: o(t.x) }; }
   if (!lado || anda === 'parada' || anda === 'mola') return { a: 0, centro: [0, 0, 0], o: o() };
   const l = LADOS[lado], u = l.u, det = e.detalhe?.[lado];
   if (anda === 'valvula') { const k = l.abertura(fc) + (det?.abre ?? 0); return { a: 0, centro: [0, 0, 0], o: o(-u[0] * k, -u[1] * k) }; }
@@ -226,5 +231,10 @@ export const COTAS_VALV: CotaValv[] = [
   { o: 'Passo e número de elos da corrente', valor: `${br(PASSO, 2)} mm e ${ELOS} elos`, origem: 'suposto', fonte: 'não são publicados; o passo dá à roda o tamanho da foto em relação ao eixo de 15 mm' },
   { o: 'Biela', valor: `${br(BIELA, 0)} mm`, origem: 'suposto', fonte: 'valor suposto do projeto' },
   { o: 'Tampa, cabeçote, cilindro, pistão e virabrequim', valor: 'forma simples', origem: 'suposto', fonte: 'servem de lugar para as outras peças. O cilindro está em pé no desenho; na moto ele é inclinado' },
-  { o: 'Guias, tensor, pratos, travas e retentores', valor: 'proporções', origem: 'pela foto', fonte: 'p. 5-13, 5-18 e 5-24 e pranchas 3 e 4 da UG2; sem escala' },
+  { o: 'Guias, pratos, travas e retentores', valor: 'proporções', origem: 'pela foto', fonte: 'p. 5-18 e 5-24 e pranchas 3 e 4 da UG2; sem escala' },
+  { o: 'Tensor, por fora', valor: 'flange de 53 × 36 mm, furos a 40 mm, luva de 25 mm', origem: 'pela foto', fonte: 'seis fotos do JC101034 novo; a escala é a do furo do parafuso M6 (6,6 mm), e o lugar do anel O de 10,15 × 1,5 mm do catálogo confere com ela' },
+  { o: 'Chave do tensor', valor: '3,5 × 11 mm na ponta, 8,5 mm na cabeça, 18 mm no total', origem: 'manual', fonte: `${CARB}, p. 5-13; a espessura é suposta` },
+  { o: 'Para que lado o tensor recolhe', valor: 'horário, visto de fora', origem: 'manual', fonte: `nota de treinamento e manual de serviço da versão com injeção de antes do painel TFT; ${CARB}, p. 5-13` },
+  { o: 'Tensor por dentro', valor: `rosca de ${br(PASSO_T)} mm por volta, fita com ${br(FITA.voltas)} voltas`, origem: 'suposto', fonte: 'as fotos mostram a ponta da fita, a placa e o fundo do parafuso, mas ninguém publica a peça aberta. O arranjo é o da patente US4959041A, Fig. 19, de outro fabricante' },
+  { o: 'Quanto a haste avança', valor: `${br(CURSO_T, 0)} mm no desenho`, origem: 'suposto', fonte: 'o curso não é publicado' },
 ];

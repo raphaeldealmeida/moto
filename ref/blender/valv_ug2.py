@@ -5,7 +5,7 @@ Referencial único (mm): origem no eixo do comando, a meio caminho dos dois ress
 cilindro, que na moto fica inclinado), Z para o lado direito, onde está a corrente. Tudo sai montado, com o pistão no alto no
 começo da admissão (0 grau). Quem move é a página (lab/src/pecas/valv-viva.ts), com as mesmas contas repetidas lá.
 
-Fontes: manual de serviço da versão a carburador: p. 5-2 (explodida), 5-6 (medidas), 5-13 (tensor), 5-15 e 5-16 (comando),
+Fontes: manual de serviço da versão a carburador: p. 5-2 (explodida), 5-6 (medidas), 5-13 (tensor, com as fotos do JC101034 e a patente US4959041A), 5-15 e 5-16 (comando),
 5-17 (roda, marcas e corrente), 5-18 (roda pequena e guias), 5-19 (balancins), 5-24 (válvula e mola), 2-22 (T e riscos); pranchas 3 e
 4 da UG2, também em 99rpm-camshaft, 99rpm-timing-chain e 99rpm-engine-valve.
 Contados em foto: 34 dentes na roda do comando (um a um na prancha da UG2; a foto da p. 5-17 dá 10,8 graus por pino, isto é, 33 a 34;
@@ -24,7 +24,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Matrix, Vector
 import bpy
-from solidos import (PECAS, abertas, aplicar, caixa, circ, comum, cone, copia, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, solido, volume)
+from solidos import (PECAS, abertas, anel, aplicar, caixa, circ, comum, cone, copia, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, solido, volume)
 from solidos import casco as _casco
 
 casco = lambda cs, n=36: _casco(cs, n)
@@ -240,7 +240,63 @@ def rolamento(ri, re, z0, z1, rb, n):
     return mais(d, f, g, *es)
 
 
-FT, TY = 16.8, -106                                                  # tensor: meia distância entre os parafusos e altura no cilindro
+# Tensor (P77). Fotos do JC101034 (JC101034-tensor-ml-*.webp), com a escala do furo de 6,6 mm do parafuso M6: 0,0957 mm por ponto na foto de trás.
+FT, TY = 20.1, -106                                                  # meia distância entre os parafusos e altura no cilindro
+XT = -92.7                                                           # face do flange: a peça nova vem recolhida pela chave, com a ponta a 47 mm dela (foto), e ainda anda o curso até a guia
+PASSO_T, FIO_T, FOLGA_T, CURSO_T = 2.5, (2.7, 3.5), 0.14, 6           # rosca de mão direita: passo, raios do fundo e da crista, folga; curso desenhado (supostos)
+
+
+def rosca(z0, z1, folga=0.0, n=48, por=20):
+    """Cilindro com rosca de mão direita no Z: a mesma conta faz o macho (folga 0) e o cortador da fêmea."""
+    a, b = FIO_T; k = round((z1 - z0) / PASSO_T * por)
+    def raio(u):
+        u = abs((u % 1) - 0.5) * 2                                   # 0 no meio da crista, 1 no meio do fundo
+        return a + folga + (b - a) * min(1, max(0, (0.66 + folga / 2 - u) / 0.32))
+    return solido([([(raio(z / PASSO_T - i / n) * math.cos(2 * math.pi * i / n), raio(z / PASSO_T - i / n) * math.sin(2 * math.pi * i / n)) for i in range(n)], z) for z in [z0 + (z1 - z0) * j / k for j in range(k + 1)]])
+
+
+def chato(r, f, n=64):
+    """Círculo com dois lados retos (os da haste e do furo da placa), a `f` mm do centro, a 45 graus da fenda, como nas fotos 1 e 3."""
+    c = math.sqrt(0.5); return [(c * (max(-f, min(f, x)) + y), c * (y - max(-f, min(f, x)))) for x, y in circ(r, (0, 0), n)]
+
+
+def tensor(fim):
+    """O tensor por dentro, no referencial dele: Z para a corrente, a partir da face do flange; Y é a linha dos parafusos. Haste recolhida."""
+    los = lambda r, q, f=0.0: casco([(0, 0, r - f), (0, FT, q - f), (0, -FT, q - f)], 64)
+    out = {}
+    # Corpo: flange, luva fendida, assento do anel O, rosca do tampão e os seis rasgos que seguram a chave.
+    b = solido([(anel_l(0.9), -9.5), (anel_l(0), -8.6), (anel_l(0), 0)]); mais(b, cil(10.05, -10.5, -8), cone(12.7, -1, 12.0, 18.6))
+    menos(b, cil(10.05, -3.6, 30), cil(5, -20, -6.5), cone(7.2, -10.6, 5, -9), cil(2.45, -8, 0), cil(3.1, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
+    for k in range(3):
+        w = caixa(-4.9, 4.9, -0.7, 0.7, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
+    menos(b, caixa(8, 16, -1.7, 1.7, 0.15, 16))                       # a fenda comprida, por onde sai a ponta da mola
+    menos(b, caixa(11.7, 16, 1, 7, 0.15, 5.4))                        # o rebaixo ao lado da fenda, onde a ponta da fita se apoia
+    for k in range(4):
+        w = caixa(8, 16, -4.8, 4.8, 15, 20); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)
+    menos(b, torno([(11.3, 16.45), (14, 16.45), (14, 17.35), (11.3, 17.35)], 64)); out["tensor"] = (b, 0.0)
+    # Placa com quatro abas: o furo de lados retos não deixa a haste girar. O anel de arame a prende.
+    p = solido([(circ(9.95), 15.2), (circ(9.95), 16.4)])
+    for k in range(4):
+        w = caixa(8, 11.9, -4.4, 4.4, 15.2, 16.4); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
+    mais(p, torno([(4, 16)] + [(7 + 2.7 * math.cos(q), 16.2 + 1.1 * math.sin(q)) for q in [math.pi * (1 - i / 10) for i in range(11)]] + [(9.8, 16)], 64)); menos(p, prisma(chato(5.25, 4.5), 10, 20)); out["placa_tensor"] = (p, 0.0)
+    a = torno([(11.35, 16.5), (12.08, 16.5), (12.08, 17.3), (11.35, 17.3)], 64); menos(a, caixa(-16, -8, -1.2, 1.2, 10, 20)); out["anel_tensor"] = (a, 0.0)
+    # Parafuso: ponta com rasgo (chave e fita da mola), encosto liso, onde a fita se enrola, e a rosca.
+    f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, caixa(-5, 5, -0.55, 0.55, -8, 6.2)); out["parafuso_tensor"] = (f, 0.0)
+    # Haste: rosca por dentro, dois lados retos por fora; a ponta redonda é outra peça, com o furinho do lado.
+    z = fim - CURSO_T; h = prisma(chato(5.1, 4.35), 6.6, z - 4.05); menos(h, rosca(6.6 - PASSO_T, 6.6 - PASSO_T + 9 * PASSO_T - 1.4, FOLGA_T)); out["haste_tensor"] = (h, 0.0)
+    c = torno([(0, z - 4), (5.45, z - 4), (5.45, z - 9.2), (5.9, z - 9.6), (6.6, z - 9.6), (6.9, z - 9.2)] + [(6.9 * math.cos(q) ** 0.85, z - 5.6 + 5.6 * math.sin(q)) for q in [math.pi / 2 * i / 10 for i in range(10)]] + [(0, z)], 56)
+    menos(c, cil(0.55, 5, 9, (0, z - 7.4), "x", 16)); out["ponta_tensor"] = (c, 0.0)
+    # Chave do manual (p. 5-13): lâmina de 3,5 x 11 e cabeça de 8,5 x 7; a espessura é suposta.
+    k = caixa(-1.75, 1.75, -0.45, 0.45, -5.5, 6); mais(k, caixa(-4.25, 4.25, -0.45, 0.45, -12, -5)); out["chave_tensor"] = (k, 0.12)
+    # Tampão com anel O, junta e os dois parafusos.
+    t = mais(cil(4.85, -11.4, -6.9), cil(7.6, -12.5, -11.1), hexa(10, -17.5, -12)); out["tampa_tensor"] = (t, 0.3)
+    r = [(5.72 + 0.72 * math.cos(math.pi * i / 6), -10.36 + 0.72 * math.sin(math.pi * i / 6)) for i in range(12)]; out["anelo_tensor"] = (torno(r, 48), 0.0)
+    j = prisma(los(17.4, 6.1), 0.03, 0.45); menos(j, cil(13.8, -5, 5), *[cil(3.35, -5, 5, (0, s * FT), n=32) for s in (1, -1)]); out["junta_tensor"] = (j, 0.0)
+    q = [mais(cil(2.95, -9.8, 10.5, (0, s * FT), n=28), em(Matrix.Translation((0, s * FT, 0)), hexa(8, -14.6, -10.6)), cil(5.4, -10.9, -9.55, (0, s * FT), n=28)) for s in (1, -1)]; out["parafusos_tensor"] = (mais(*q), 0.0)
+    return out
+
+
+anel_l = lambda f: anel([(0, 0, 17.8 - f), (0, FT, 6.3 - f), (0, -FT, 6.3 - f)], 120)       # losango do flange, recuado `f`
 # ---------- Comando, corrente, guias e tensor ----------
 def comando():
     e = torno([(0, -29.8), (5.5, -29.8), (5.98, -29.3), (5.98, -21.8), (10.5, -21.8), (11.9, -20.8), (11.9, -19.4), (11.4, -19.2), (11.4, -18.8), (11.9, -18.6), (11.9, -13.05), (9.4, -13.05), (9.4, -2.95), (11.6, -2.95), (11.6, 2.95), (9.4, 2.95), (9.4, 13.05), (12.1, 13.05), (12.1, 24.6), (10.6, 25.95), (7.47, 25.95), (7.47, ZC + 1), (6.9, ZC + 1.6), (0, ZC + 1.6)], 44)
@@ -301,15 +357,11 @@ def comando():
     for z0, z1 in ((2, 9), (-9, -2)):
         menos(g, prisma(casco([(L0 + 18, yy(5), 1.7), (L1 - 18, yy(5), 1.7)]), z0, z1))
     leve(g, 4500); pronta(em(Q, g), "guia_fixa")
-    # Tensor: corpo com flange em losango e a haste que só avança. Fica atrás, na metade da guia.
-    ty = TY; N = quadro((-68.2, ty, ZC), (1, 0, 0), (0, 0, 1)); face = pt(ang(ty), rf - 12.6)[0] - 3                            # onde a guia tem o batente
-    b = mais(cil(9.8, 0, 11.5), cone(9.8, 11.5, 8.4, 13.5), prisma(casco([(0, 0, 11.6), (0, FT, 5.6), (0, -FT, 5.6)]), -5, 0)); mais(b, cil(8.2, -6.4, -4)); fundido(b, 0.4, 9, 9000)
-    menos(b, cil(5.1, -3.4, 30), cil(3.3, -20, 5, (0, FT), n=32), cil(3.3, -20, 5, (0, -FT), n=32), cil(5.1, -20, -4.4)); em(N, b); pronta(b, "tensor", 0.0)
-    fim = face + 68.2 - 0.06; h = torno([(0, -2.8), (4.9, -2.8), (4.9, 9), (4.3, 9.6), (4.3, fim - 6.4), (5.6, fim - 6.4), (6.3, fim - 5.6), (6.3, fim - 1.6), (5.6, fim - 0.5), (4.2, fim), (0, fim)], 40); em(N, h); pronta(h, "haste_tensor", 0.2)
-    t = mais(cil(5, -10.1, -6.6), hexa(11, -15.8, -10.1), cil(8, -10.1, -8.6)); mais(t, cil(4.9, -9, -5.2)); em(N, t); pronta(t, "tampa_tensor", 0.4)
-    q = [mais(cil(2.95, -6, 12, (0, k * FT), n=28), em(Matrix.Translation((0, k * FT, 0)), hexa(8, -10.5, -6.4)), cil(5, -6.9, -5.1, (0, k * FT), n=28)) for k in (1, -1)]
-    q = mais(*q); em(N, q); pronta(q, "parafusos_tensor", 0.3)
-    exportar(f"{SAIDA}/valv-comando.glb", RELATORIO.format("comando"), ["levantamento 6,5 mm, braços 17 e 26 mm, rolete de 16 mm", "passo da corrente 6,35 mm e 96 elos", "guias e tensor nas proporções das fotos"])
+    # Tensor: fica atrás, na metade da guia. A fita da mola é gerada na página (lab/src/pecas/tensor-vivo.ts), porque se desenrola.
+    N = quadro((XT, TY, ZC), (1, 0, 0), (0, 0, 1)); fim = pt(ang(TY), rf - 12.6)[0] - 3 - XT - 0.06; print("TENSOR fim", fim)          # onde a guia tem o batente
+    for nome, (ob, bisel) in tensor(fim).items():
+        em(N, ob); pronta(ob, nome, bisel)
+    exportar(f"{SAIDA}/valv-comando.glb", RELATORIO.format("comando"), ["levantamento 6,5 mm, braços 17 e 26 mm, rolete de 16 mm", "passo da corrente 6,35 mm e 96 elos", "guias nas proporções das fotos", "tensor pela foto do JC101034; rosca, parafuso e mola por dentro supostos"])
 
 
 # ---------- Balancins, válvulas e molas (dos dois lados) ----------
@@ -412,8 +464,8 @@ def motor():
     t = caixote(-66, 66, -44, 72, 9, 0.4, 14, 0); mais(t, caixote(-63.5, 63.5, -41.5, 69.5, 12, 13, 46, 4)); mais(t, *[cil(9, 40, 48, (z, x), "y") for x in (28, -28) for z in (-18, 24)]); fundido(t, 1.0, 5, 4200)
     o = caixote(-59.5, 59.5, -38, 66, 6, -5, 14); mais(o, caixote(-59.4, 59.4, -37.9, 65.9, 8, 13, 41.5, 3)); tira(t, o, *[cil(4, 30, 60, (z, x), "y", 32) for x in (28, -28) for z in (-18, 24)]); pronta(t, "tampa")
     # Cilindro com o túnel da corrente
-    ty = TY; c = caixote(-54, 62, -46, 72, 10, -168, YG - 0.5); mais(c, *[caixote(-66, 70, -50, 75, 10, y, y + 7) for y in (-168, YG - 8.5)]); mais(c, prisma(casco([(ty, ZC, 14), (ty + FT, ZC, 7), (ty - FT, ZC, 7)]), -67.8, -48, "x")); fundido(c, 1.1, 4, 4200)
-    tira(c, cil(36.12, -200, 0, eixo="y", n=96), TUN(-200, 0), cil(10.5, -80, -45, (ty, ZC), "x"), *[cil(3.05, -80, -53, (ty + k, ZC), "x", 24) for k in (FT, -FT)]); pronta(c, "cilindro")
+    ty = TY; c = caixote(-54, 62, -46, 72, 10, -168, YG - 0.5); mais(c, *[caixote(-66, 70, -50, 75, 10, y, y + 7) for y in (-168, YG - 8.5)]); mais(c, prisma(casco([(ty, ZC, 17.6), (ty + FT, ZC, 7), (ty - FT, ZC, 7)]), XT + 0.9, -48, "x")); fundido(c, 1.1, 4, 4200)
+    tira(c, cil(36.12, -200, 0, eixo="y", n=96), TUN(-200, 0), cil(13.4, -100, -45, (ty, ZC), "x"), *[cil(3.05, -100, -77, (ty + k, ZC), "x", 24) for k in (FT, -FT)]); pronta(c, "cilindro")
     # Pistão: três canaletas com anéis, saia e pino de 17 mm (manual)
     yp = COROA - 28.69; pt = torno([(0, 0)] + [(35.2, 0), (35.7, -0.5)] + [q for h in (-4.5, -8, -12) for q in ((35.7, h), (33, h), (33, h - (1.05 if h > -10 else 2.1)), (35.7, h - (1.05 if h > -10 else 2.1)))] + [(35.95, -15), (35.95, -42.5), (33.4, -42.5), (33.4, -17), (30, -8), (0, -6.5)], 64); em(quadro((0, COROA, 0), (0, 1, 0), (1, 0, 0)), pt)
     mais(pt, *[cil(13, *sorted((k * 10, k * 33.8)), (0, yp)) for k in (1, -1)]); tira(pt, cil(8.505, -50, 50, (0, yp)), *[caixa(-60, 60, yp - 16, yp - 4.5, *sorted((k * 26, k * 50))) for k in ()])
