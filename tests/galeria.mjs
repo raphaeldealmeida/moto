@@ -33,6 +33,15 @@ async function sessao(nome, rotas, [w, h], tema) {
     await tecla('Escape', 27); await dorme(150); const f = await est(); ok(!f.conta && f.hash === `#${rota}` && f.foco, `${nome} ${rota}: fechar ${JSON.stringify(f)}`); ok(!c.erros.size, `${nome} ${rota}: ${[...c.erros][0]}`);
   }
   // Voltar do navegador fecha e fica na página; clique com Ctrl não abre aqui; o link de uma prancha leva até ela.
+  if (nome === 'roda') {
+    await c.cdp('Page.navigate', { url: `${B}pecas/#CAT/ug2/prancha-30` }); await js(`(await espera(()=>document.querySelector('.figura-prancha a.abre-galeria'))).click();await espera(()=>document.querySelector('.gal-quadro img').naturalWidth)`);
+    const caixa = () => js(`const q=document.querySelector('.gal-quadro'),i=q.querySelector('img'),r=i.getBoundingClientRect(),z=q.classList.contains('perto'),k=z?r.width:Math.min(q.clientWidth,q.clientHeight*i.naturalWidth/i.naturalHeight),a=k*i.naturalHeight/i.naturalWidth;return {z,w:k,x:z?r.x:r.x+(r.width-k)/2,y:z?r.y:r.y+(r.height-a)/2,a}`);
+    const roda = async (x, y, d, vezes = 1) => { for (let k = 0; k < vezes; k++) await c.cdp('Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX: 0, deltaY: d }); await dorme(250); };
+    const a = await caixa(), X = a.x + a.w * 0.3, Y = a.y + a.a * 0.6, onde = (b) => [(X - b.x) / b.w, (Y - b.y) / b.a]; await roda(X, Y, -100); const b = await caixa(); await roda(X, Y, -100, 4); const d = await caixa();
+    ok(b.z && b.w > a.w * 1.1 && d.w > b.w * 1.5, `rodinha para a frente aproxima: ${a.w} → ${b.w} → ${d.w}`); await foto('perto'); await roda(X, Y, -100, 2); const g = await caixa(); ok(g.w > d.w * 1.3 && onde(d).every((v, k) => Math.abs(v - onde(g)[k]) < 0.004), `com a imagem maior que a janela, o ponto do cursor fica parado: ${onde(d)} → ${onde(g)}`); await roda(X, Y, 100, 2);
+    await roda(X, Y, 100, 2); const e = await caixa(); ok(e.z && e.w < d.w * 0.8, 'rodinha para trás afasta aos poucos'); await roda(X, Y, 100, 9); ok(!(await caixa()).z, 'e volta à imagem inteira'); await roda(X, Y, -100, 60); const m = await caixa(); ok(m.w <= a.w * 20, `tem limite: ${m.w / a.w}`);
+    await js(`document.querySelector('.gal-depois').click()`); ok(!(await est()).zoom, 'a próxima imagem começa inteira'); await tecla('+', 187); ok((await est()).zoom, 'tecla + aproxima'); await tecla('-', 189); ok(!(await est()).zoom, 'tecla - afasta'); ok(!c.erros.size, `roda: ${[...c.erros][0]}`);
+  }
   if (nome.startsWith('extra')) {
     await c.cdp('Page.navigate', { url: `${B}pecas/#CAT/roda.t` }); await js(`(await espera(()=>document.querySelector('a.abre-galeria'))).click();history.back()`); await dorme(400); const v = await est(); ok(!v.conta && v.hash === '#CAT/roda.t', `voltar: ${JSON.stringify(v)}`);
     ok(await js(`const a=document.querySelector('a.abre-galeria');let parou=null;addEventListener('click',e=>{parou=e.defaultPrevented;e.preventDefault()},{once:true});a.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,ctrlKey:true}));return parou===false&&!document.querySelector('dialog')&&a.target==='_blank'&&/\\.(jpg|webp|png)$/.test(a.href)`), 'Ctrl+clique fica com o navegador');
@@ -46,5 +55,5 @@ async function sessao(nome, rotas, [w, h], tema) {
   await c.fechar?.();
 }
 const meio = Math.ceil(ROTAS.length / 2);
-await Promise.all([sessao('pc-1', ROTAS.slice(0, meio), [1366, 820], 'creme'), sessao('pc-2', ROTAS.slice(meio), [1366, 820], 'escuro'), sessao('cel', ['CAT/roda.t', 'CAT/ug2/prancha-30', 'F5-SUSPT'], [375, 760], 'escuro'), sessao('extra', [], [375, 760], 'creme')]);
+await Promise.all([sessao('pc-1', ROTAS.slice(0, meio), [1366, 820], 'creme'), sessao('pc-2', ROTAS.slice(meio), [1366, 820], 'escuro'), sessao('cel', ['CAT/roda.t', 'CAT/ug2/prancha-30', 'F5-SUSPT'], [375, 760], 'escuro'), sessao('extra', [], [375, 760], 'creme'), sessao('roda', [], [1366, 820], 'creme')]);
 console.log(`${n} conferências, ${falhas} com problema`); sv.close(); process.exit(falhas ? 1 : 0);

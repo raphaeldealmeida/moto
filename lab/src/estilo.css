@@ -509,7 +509,7 @@ a.abre-galeria { display: block; cursor: zoom-in; }
 .gal-seta { flex: none; display: grid; place-items: center; width: 52px; height: 72px; }
 .gal-quadro { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; touch-action: pan-y pinch-zoom; user-select: none; }
 .gal-quadro img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
-.gal-quadro.perto { display: block; overflow: auto; touch-action: auto; border: 1px solid var(--linha); border-radius: 8px; }
+.gal-quadro.perto { display: grid; place-content: safe center; overflow: auto; touch-action: auto; }
 .gal-quadro.perto img { height: auto; max-width: none; display: block; background: #fff; cursor: zoom-out; }
 .gal-texto { flex: none; width: min(100%, 900px); max-height: 26vh; overflow: auto; margin: 0 auto; padding: 10px 16px 14px; text-align: center; }
 .gal-texto h2 { margin: 0; font-size: 1.1rem; } .gal-texto p { margin: 4px 0 0; font-size: 0.92rem; } .gal-texto small { color: var(--suave); }

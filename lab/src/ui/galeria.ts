@@ -52,16 +52,22 @@ export function abrirGaleria(fotos: Foto[], inicio = 0, origem?: HTMLElement) {
   const uma = fotos.length === 1, dlg = h('dialog', { class: 'galeria', 'aria-label': 'Imagens de referência' }) as HTMLDialogElement;
   const b = (classe: string, icone: string, nome: string, texto = '') => `<button type="button" class="${classe}" aria-label="${nome}" title="${nome}">${icone}${texto ? `<span>${texto}</span>` : ''}</button>`;
   dlg.innerHTML = `<div class="gal-tela"><header class="gal-topo"><span class="gal-conta"></span><span class="gal-botoes">`
-    + (uma ? '' : b('gal-b-grade', IC.grade, 'Ver todas em grade (G)', 'Grade')) + b('gal-b-zoom', IC.lupa, 'Ampliar a imagem (Z)', 'Ampliar') + b('gal-b-cheia', IC.cheia, 'Tela cheia (F)', 'Tela cheia') + b('gal-b-fecha', IC.fecha, 'Fechar (Esc)', 'Fechar')
+    + (uma ? '' : b('gal-b-grade', IC.grade, 'Ver todas em grade (G)', 'Grade')) + b('gal-b-zoom', IC.lupa, 'Ampliar a imagem (Z, ou a rodinha do mouse)', 'Ampliar') + b('gal-b-cheia', IC.cheia, 'Tela cheia (F)', 'Tela cheia') + b('gal-b-fecha', IC.fecha, 'Fechar (Esc)', 'Fechar')
     + `</span></header><div class="gal-palco">${uma ? '' : b('gal-seta gal-antes', IC.antes, 'Imagem anterior (←)')}<div class="gal-quadro"><img alt=""><p class="gal-falha" hidden>Não deu para carregar esta imagem.</p></div>${uma ? '' : b('gal-seta gal-depois', IC.depois, 'Próxima imagem (→)')}</div>`
     + `<div class="gal-texto" aria-live="polite"><h2></h2><p></p></div><div class="gal-grade" hidden></div></div>`;
   const q = <T extends HTMLElement>(s: string) => dlg.querySelector<T>(s)!, tela = q('.gal-tela'), quadro = q('.gal-quadro'), img = q<HTMLImageElement>('.gal-quadro img'), falha = q('.gal-falha'), conta = q('.gal-conta'), texto = q('.gal-texto'), palco = q('.gal-palco'), grade = q('.gal-grade'), bGrade = dlg.querySelector<HTMLButtonElement>('.gal-b-grade'), bZoom = q<HTMLButtonElement>('.gal-b-zoom');
-  let i = 0, emGrade = false, zoom = false;
+  let i = 0, emGrade = false, zoom = false, escala = 1;
 
-  const porZoom = (sim: boolean, x = 0.5, y = 0.5) => {
-    zoom = sim; const L = img.clientWidth; quadro.classList.toggle('perto', sim); bZoom.setAttribute('aria-pressed', String(sim)); bZoom.querySelector('span')!.textContent = sim ? 'Ajustar' : 'Ampliar';
-    img.style.width = sim ? `${Math.round(Math.max(img.naturalWidth, L * 2))}px` : ''; if (sim) quadro.scrollTo({ left: img.offsetWidth * x - quadro.clientWidth / 2, top: img.offsetHeight * y - quadro.clientHeight / 2, behavior: 'instant' });
+  // Escala 1 = a imagem inteira cabe no quadro. O ponto (x, y) da janela fica parado enquanto ela cresce ou encolhe; sem ponto, o meio.
+  const inteira = () => Math.min(quadro.clientWidth, (quadro.clientHeight * img.naturalWidth) / (img.naturalHeight || 1)), maximo = () => Math.max(8, (2 * img.naturalWidth) / inteira());
+  const porEscala = (nova: number, x?: number, y?: number) => {
+    if (!img.naturalWidth) return; const Q = quadro.getBoundingClientRect(), px = x ?? Q.left + Q.width / 2, py = y ?? Q.top + Q.height / 2, r = img.getBoundingClientRect(), L = inteira(), A = (L * img.naturalHeight) / img.naturalWidth;
+    const [x1, y1, w, a] = zoom ? [r.left, r.top, r.width, r.height] : [Q.left + (Q.width - L) / 2, Q.top + (Q.height - A) / 2, L, A], fx = Math.min(1, Math.max(0, (px - x1) / w)), fy = Math.min(1, Math.max(0, (py - y1) / a));
+    escala = Math.min(maximo(), Math.max(1, nova)); if (escala < 1.02) escala = 1; zoom = escala > 1;
+    quadro.classList.toggle('perto', zoom); bZoom.setAttribute('aria-pressed', String(zoom)); bZoom.querySelector('span')!.textContent = zoom ? 'Ajustar' : 'Ampliar'; img.style.width = zoom ? `${L * escala}px` : '';
+    if (zoom) { const n = img.getBoundingClientRect(); quadro.scrollBy({ left: n.left + fx * n.width - px, top: n.top + fy * n.height - py, behavior: 'instant' }); }
   };
+  const porZoom = (sim: boolean, x?: number, y?: number) => porEscala(sim ? Math.max(2, img.naturalWidth / inteira()) : 1, x, y);
   const ir = (n: number) => {
     i = (n + fotos.length) % fotos.length; const f = fotos[i]; if (zoom) porZoom(false); falha.hidden = true; img.hidden = false; img.src = f.src; img.alt = f.nome;
     conta.textContent = `${i + 1} de ${fotos.length}`; texto.querySelector('h2')!.textContent = f.nome; const p = texto.querySelector('p')!; p.innerHTML = f.descricao; p.hidden = !f.descricao; texto.scrollTop = 0;
@@ -82,7 +88,7 @@ export function abrirGaleria(fotos: Foto[], inicio = 0, origem?: HTMLElement) {
   dlg.addEventListener('cancel', (e) => { e.preventDefault(); if (emGrade) porGrade(false); else if (zoom) porZoom(false); else fechar(); });
   dlg.addEventListener('keydown', (e) => {
     e.stopPropagation(); if (e.ctrlKey || e.metaKey || e.altKey) return; const t = e.key.toLowerCase();       // os atalhos da página de baixo não valem aqui
-    if (t === 'g') porGrade(!emGrade); else if (t === 'f') void cheia(); else if (t === 'z' && !emGrade) porZoom(!zoom);
+    if (t === 'g') porGrade(!emGrade); else if (t === 'f') void cheia(); else if (t === 'z' && !emGrade) porZoom(!zoom); else if (!emGrade && (t === '+' || t === '=' || t === '-')) porEscala(escala * (t === '-' ? 0.8 : 1.25));
     else if (emGrade) { const k = [...grade.children].indexOf(document.activeElement!), col = getComputedStyle(grade).gridTemplateColumns.split(' ').length, d = { arrowright: 1, arrowleft: -1, arrowdown: col, arrowup: -col }[t]; if (k < 0 || !d) return; (grade.children[k + d] as HTMLElement | undefined)?.focus(); }
     else if (zoom && t.startsWith('arrow')) { quadro.scrollBy({ left: t === 'arrowright' ? 90 : t === 'arrowleft' ? -90 : 0, top: t === 'arrowdown' ? 90 : t === 'arrowup' ? -90 : 0 }); }
     else if (uma) return; else if (t === 'arrowright') ir(i + 1); else if (t === 'arrowleft') ir(i - 1); else if (t === 'home') ir(0); else if (t === 'end') ir(fotos.length - 1); else return;
@@ -93,9 +99,11 @@ export function abrirGaleria(fotos: Foto[], inicio = 0, origem?: HTMLElement) {
     if (link) { if (link.target !== '_blank' && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); desmontar(); location.replace(link.href); } return; }
     if (k) { ir(+k.dataset.k!); porGrade(false); } else if (a.closest('.gal-antes')) ir(i - 1); else if (a.closest('.gal-depois')) ir(i + 1); else if (a.closest('.gal-b-grade')) porGrade(!emGrade); else if (a.closest('.gal-b-zoom')) porZoom(!zoom);
     else if (a.closest('.gal-b-cheia')) void cheia(); else if (a.closest('.gal-b-fecha')) fechar();
-    else if (a === img && !arrastou) { const c = img.getBoundingClientRect(); porZoom(!zoom, (e.clientX - c.left) / c.width, (e.clientY - c.top) / c.height); }
+    else if (a === img && !arrastou) porZoom(!zoom, e.clientX, e.clientY);
   });
   // Dedo: arrastar para o lado troca de imagem. Mouse: com a imagem ampliada, arrastar passeia por ela.
+  // Rodinha (e pinça do touchpad, que chega com ctrlKey): aproxima e afasta no ponto do cursor.
+  quadro.addEventListener('wheel', (e) => { e.preventDefault(); const d = Math.max(-150, Math.min(150, e.deltaY * (e.deltaMode ? 33 : 1))); porEscala(escala * Math.exp(-d * (e.ctrlKey ? 0.01 : 0.002)), e.clientX, e.clientY); }, { passive: false });
   let x0 = 0, y0 = 0, sx = 0, sy = 0, preso = false, arrastou = false;
   quadro.addEventListener('pointerdown', (e) => { x0 = e.clientX; y0 = e.clientY; sx = quadro.scrollLeft; sy = quadro.scrollTop; preso = e.isPrimary && !e.button; arrastou = false; });
   quadro.addEventListener('pointermove', (e) => { if (!preso) return; const dx = e.clientX - x0, dy = e.clientY - y0; if (Math.hypot(dx, dy) > 8) arrastou = true; if (zoom && e.pointerType === 'mouse') quadro.scrollTo({ left: sx - dx, top: sy - dy, behavior: 'instant' }); });
