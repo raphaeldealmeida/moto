@@ -110,7 +110,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
-| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor e embreagem da UG2 feitos (31/12/2026) |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem e tanque interno feitos (31/12/2026) |
+| P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -981,8 +982,8 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 | Ordem | Peça | Código UG2 | Ficha | Fotos |
 |---|---|---|---|---|
 | feito (31/12/2026) | Suportes do motor, esquerdo e direito, com as chapas do radiador | 56JL0601, 56JL0701, JL111092, JL111093 | `p26.1`, `p26.2`, `p26.7`, `p26.8`, `u24.9` | 12 novas |
-| 2 | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
-| 3 | Tanque interno | JL171116 | `u41.1` | 5 |
+| feito (31/12/2026) | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
+| feito (31/12/2026) | Tanque interno | JL171116 | `u41.1` | 5 |
 | 4 | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; servem ao lote 4 da P91 |
 | 5 | Tampa central do tanque | JL171048 | `p43.17` | 4 |
 | 6 | Moldura interna da rabeta | JL181214 | `p44.10` | 5 |
@@ -1011,6 +1012,21 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 - **Juízes às cegas, segunda rodada:** fricção 4,0 e 4,0; aço 4,0 e 4,0; anel 3,5 e 4,0; mola 3,5 e 3,5; placa 3,0 e 3,5; parafuso 2,5 e 3,0; cubo 3,0 (um juiz). Placa, parafuso e cubo ficam abaixo da meta, com o motivo na ficha; só mudam com foto melhor.
 - As fichas `p18.7` a `p18.10` são da moto antiga (quatro molas) e ficam de fora.
 
+**Feito em 31/12/2026, tampa da embreagem (`u15.1`, 36JL0227):** `ref/blender/tampa_embreagem_ug2.py` → `tampa-embreagem.glb`, 14 malhas, por fora e por dentro; o visor do óleo (`u15.8`) usa duas delas. Escala pelos parafusos M6 × 30 (±6 %); altura total pelo motor montado (±5 mm). Silhueta: IoU de 0,98 nas três fotos usadas para montar e 0,981 e 0,975 nas duas reservadas, quase do mesmo ângulo e com a borda procurada perto do modelo: só verificação. Juízes às cegas: 3,75 e 3,75 na primeira rodada; 3,75 e 4,0 depois das correções. O anúncio diz 2023 e não mostra o código; a forma bate com a prancha 15. Não modelados: eixo com alavanca (`u15.5`), roscas e letras da fundição.
+
+**Feito em 31/12/2026, tanque interno (`u41.1`, JL171116):** `ref/blender/tanque_ug2.py` → `tanque-interno.glb`, 17 malhas. Escala pelo círculo de furos da tampa do tanque (uns 4 % de erro possível). As cinco fotos entraram no ajuste (IoU de 0,945 a 0,971), então não há foto reservada; a figura da prancha 41 deu 0,918 com a câmera por pontos. Volume interno de 13,5 L contra 12 L do manual, sem ajustar: não valida. Juízes às cegas: 3,25 e 3,25; 3,4 e 3,4; 3,5 e 3,6 na terceira rodada. Restam a ponte lisa demais, os rebaixos da frente rasos e o tubo do gargalo de parede fina.
+
+As duas ainda não estão na moto inteira (P91).
+
 **Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. Publicar por grupo: A de duas em duas, depois B, depois C.
 **Pronto:** as 10 do grupo A e as 27 do B abrem na ficha com 3D detalhado e com a nota dos juízes (média ≥ 3,5, ou o motivo escrito); as do grupo C feitas ou com o motivo; `foto_sem_3d.py` só lista o que está em "Fora desta pendência"; as peças do grupo A que aparecem por fora entram também na moto inteira (P91).
 **Não fazer:** extrudar contorno de foto; pôr logos, "NS" ou "DTS-i" em relevo; chamar de medida; modelar pela foto do kit ou do desenho da loja como se fosse foto da peça.
+
+## P93: peças 3D com superfícies curvas facetadas
+
+**Origem (31/12/2026):** o agente que modelou a tampa da embreagem notou que o sombreado suave não saía no arquivo. Conferido com `ref/blender/facetas.py`: em 39 dos 47 GLB de `lab/public/pecas/detalhado/`, de 84 % a 100 % das arestas suaves (3 a 30 graus) têm normais separadas, ou seja, tubos e domos aparecem em facetas. Estão lisos as duas rodas, os quatro das válvulas, a tampa da embreagem e o tanque.
+**Causa provável:** `shade_auto_smooth`, em `solidos.exportar` e nos scripts que o repetem, não tem efeito com o Blender sem janela. A saída que funcionou está em `tampa_embreagem_ug2.py` e `tanque_ug2.py` (normais gravadas uma a uma).
+**Ler:** `ref/blender/solidos.py`, `roda_d_ug2.py` (normais), `lab/src/ui/pecas-soltas.ts`.
+**Fazer:** corrigir `exportar` com ângulo de quina de uns 32 graus; gravar as normais nos GLB já publicados sem mudar a forma (pós-processamento do próprio arquivo, para não rodar tudo de novo); conferir por imagem antes e depois.
+**Pronto:** `facetas.py` abaixo de 10 % em todos; triângulos e dimensões iguais aos de hoje; arquivos do mesmo tamanho ou menores; quinas vivas continuam vivas; testes passam.
+**Não fazer:** mudar a forma, os nomes das malhas ou as notas dos juízes.

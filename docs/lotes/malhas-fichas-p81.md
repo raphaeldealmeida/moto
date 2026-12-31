@@ -742,6 +742,51 @@ Sem ficha: quadro, parafuso_cima.
 
 Sem ficha: nenhuma.
 
+## tampa-embreagem.glb
+
+| Malha | Fichas |
+|---|---|
+| tampa | u15.1 |
+| interior | u15.1 |
+| chapa | u15.1 |
+| parafusos | u15.1 |
+| placa | u15.1 |
+| parafusos_placa | u15.1 |
+| retentor | u15.1 |
+| injetor | u15.1 |
+| bucha | u15.1 |
+| aro | u15.1 |
+| medalhao | u15.1 |
+| visor | u15.1, u15.8 |
+| lente | u15.1, u15.8 |
+| arame | u15.1 |
+
+Sem ficha: nenhuma.
+
+## tanque-interno.glb
+
+| Malha | Fichas |
+|---|---|
+| casco_cima | u41.1 |
+| casco_baixo | u41.1 |
+| flange_solda | u41.1 |
+| gargalo | u41.1 |
+| boca | u41.1 |
+| reforco_sensor | u41.1 |
+| colarinho_sensor | u41.1 |
+| prisioneiros | u41.1 |
+| sede_bomba | u41.1 |
+| prisioneiros_bomba | u41.1 |
+| reforco_frente | u41.1 |
+| grampos | u41.1 |
+| buchas_rosca | u41.1 |
+| suportes | u41.1 |
+| reforcos_lado | u41.1 |
+| ponte | u41.1 |
+| soldas | u41.1 |
+
+Sem ficha: nenhuma.
+
 ## valv-avulsas.glb
 
 | Malha | Fichas |

@@ -13305,7 +13305,7 @@
    "id": "u41.1",
    "nome": "Tanque de combustível (conjunto)",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 41, Tanque, tampa e bomba de combustível); a função ainda não foi descrita.",
+   "funcao": "Guarda a gasolina. É de aço, em duas metades soldadas, e fica escondido debaixo da capa de plástico; a bomba de combustível se prende na abertura de baixo.",
    "noGrafo": false,
    "codigos": [
     {
@@ -13320,9 +13320,38 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/tanque-interno.glb",
+     "partes": [
+      "casco_cima",
+      "casco_baixo",
+      "flange_solda",
+      "gargalo",
+      "boca",
+      "reforco_sensor",
+      "colarinho_sensor",
+      "prisioneiros",
+      "sede_bomba",
+      "prisioneiros_bomba",
+      "reforco_frente",
+      "grampos",
+      "buchas_rosca",
+      "suportes",
+      "reforcos_lado",
+      "ponte",
+      "soldas"
+     ],
+     "origem": "ref/blender/tanque_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "Peça usada, 2025-2026; o anúncio não mostra o código. A cor é mais clara que a real, para o relevo aparecer. O volume de dentro dá 13,5 L, contra 12 L no manual: não prova a forma. Juízes às cegas, terceira rodada: 3,5 e 3,6 de 5. Na peça, a ponte de baixo é mais amassada, os rebaixos da frente são mais fundos e o tubo do gargalo tem a parede mais grossa. Forma pelas cinco fotos do anúncio, que deram juntas as câmeras. A escala vem do círculo de furos da tampa do tanque e pode errar uns 4 %; a espessura da chapa e as alturas dos relevos são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

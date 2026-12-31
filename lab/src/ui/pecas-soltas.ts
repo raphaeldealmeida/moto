@@ -59,6 +59,15 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const COR: Record<string, string> = { alma: '#7b7a68', alma_estreita: '#7b7a68', faixa: '#b98645', faixa_estreita: '#b98645', aco: '#a9b1ba', placa: '#8f918c', parafuso: '#aab0b8', mola: '#7d6653', assento: '#55433f', anel: '#3f3330' };   // cores da foto da prancha 17
     return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], comY(r.eixoEntrada, r.yPrimaria)), cor: (n) => COR[n], copias: (n) => l[n].map((p) => new THREE.Matrix4().makeTranslation(...p)) };
   }],
+  ['tampa-embreagem', async () => {      // face da junta em z = 0, Z para fora, à direita da moto
+    const { refTrem } = await import('../pecas/trem-forca'), r = refTrem();
+    const COR: Record<string, string> = { tampa: '#26282c', interior: '#8d9196', chapa: '#d3d0c4', placa: '#2b2d31', retentor: '#1d1e20', injetor: '#b8954e', medalhao: '#1a2233', aro: '#c9ccd0', visor: '#1d1e20', lente: '#8f979f' };
+    return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], [r.eixoEntrada[0], r.yPrimaria, r.eixoEntrada[2]]), cor: (n) => COR[n] ?? '#b9bec6' };
+  }],
+  ['tanque-interno', async () => {      // X para a frente, Z para cima, origem no centro do gargalo; o lugar na moto é o da tampa do tanque (casca UG2), aproximado
+    const COR: Record<string, string> = { boca: '#a9adb2', sede_bomba: '#b8ab93', buchas_rosca: '#8a5a3c', soldas: '#5c6067', prisioneiros: '#5b6067', prisioneiros_bomba: '#5b6067' };
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.862, 0, 0.86]), cor: (n) => COR[n] ?? '#4a4e55' };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

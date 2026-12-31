@@ -142,6 +142,17 @@ f("u17.10", "mola", nota="São três, desenhadas comprimidas, como ficam montada
 f("u17.11", "parafuso", nota="M6 × 22, pelo nome na prancha; a cabeça sextavada com aba e o começo da rosca são supostos. Juízes às cegas: 2,5 e 3,0 de 5, abaixo da meta de 3,5: na foto, muito pequena, a haste parece mais comprida e fina; valem os 22 mm do catálogo.")
 f("u17.16", "anel", nota="Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; a largura e o cone raso da mola são supostos. Juízes às cegas: 3,5 e 4,0 de 5."); f("u17.15", "assento", nota="Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; largura e espessura são supostas.")
 
+# ---- 11. Tampa da embreagem (P92)
+S["tampa-embreagem"] = ("F5-TREM", "Ver a embreagem que fica atrás dela", "ref/blender/tampa_embreagem_ug2.py (Blender 4.2), P92", "Forma pelas fotos do anúncio, por fora e por dentro. A escala vem dos parafusos M6 × 30 (±6 %); a altura total vem do motor montado (±5 mm); a espessura da parede e as alturas das nervuras são supostas. Nada medido.")
+a("tampa-embreagem")
+f("u15.1", "tampa interior chapa parafusos placa parafusos_placa retentor injetor bucha aro medalhao visor lente arame", nota="O anúncio diz 2023 e não mostra o código; a forma bate com a prancha 15 da UG2 (11 parafusos em volta, 5 na chapa). O medalhão fica liso, sem o logo, e as letras da fundição não são desenhadas; o eixo com a alavanca é outra peça. Juízes às cegas: 3,75 e 4,0 de 5 (por fora 4,0 e 4,0; por dentro 3,5 e 4,0). Na peça, os relevos da chapa são arcos mais suaves e os tubos de óleo, mais separados da parede.")
+f("u15.8", "visor lente", nota="Visto só montado na tampa; o lado de dentro do anel é suposto.")
+
+# ---- 12. Tanque interno (P92)
+S["tanque-interno"] = (None, "", "ref/blender/tanque_ug2.py (Blender 4.2), P92", "Forma pelas cinco fotos do anúncio, que deram juntas as câmeras. A escala vem do círculo de furos da tampa do tanque e pode errar uns 4 %; a espessura da chapa e as alturas dos relevos são supostas. Nada medido.")
+a("tanque-interno")
+f("u41.1", "casco_cima casco_baixo flange_solda gargalo boca reforco_sensor colarinho_sensor prisioneiros sede_bomba prisioneiros_bomba reforco_frente grampos buchas_rosca suportes reforcos_lado ponte soldas", nota="Peça usada, 2025-2026; o anúncio não mostra o código. A cor é mais clara que a real, para o relevo aparecer. O volume de dentro dá 13,5 L, contra 12 L no manual: não prova a forma. Juízes às cegas, terceira rodada: 3,5 e 3,6 de 5. Na peça, a ponte de baixo é mais amassada, os rebaixos da frente são mais fundos e o tubo do gargalo tem a parede mais grossa.")
+
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)

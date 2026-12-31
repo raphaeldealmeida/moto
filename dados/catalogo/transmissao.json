@@ -9117,7 +9117,7 @@
    "id": "u15.1",
    "nome": "Kit da tampa da embreagem (conjunto) preto fosco",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
+   "funcao": "Fecha o lado direito do motor sobre a embreagem e segura o óleo lá dentro. Traz o bocal por onde se põe o óleo, o visor do nível e o alojamento do eixo que o cabo da embreagem gira.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9132,9 +9132,40 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/tampa-embreagem.glb",
+     "partes": [
+      "tampa",
+      "interior",
+      "chapa",
+      "parafusos",
+      "placa",
+      "parafusos_placa",
+      "retentor",
+      "injetor",
+      "bucha",
+      "aro",
+      "medalhao",
+      "visor",
+      "lente",
+      "arame"
+     ],
+     "origem": "ref/blender/tampa_embreagem_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver a embreagem que fica atrás dela"
+      }
+     ],
+     "nota": "O anúncio diz 2023 e não mostra o código; a forma bate com a prancha 15 da UG2 (11 parafusos em volta, 5 na chapa). O medalhão fica liso, sem o logo, e as letras da fundição não são desenhadas; o eixo com a alavanca é outra peça. Juízes às cegas: 3,75 e 4,0 de 5 (por fora 4,0 e 4,0; por dentro 3,5 e 4,0). Na peça, os relevos da chapa são arcos mais suaves e os tubos de óleo, mais separados da parede. Forma pelas fotos do anúncio, por fora e por dentro. A escala vem dos parafusos M6 × 30 (±6 %); a altura total vem do motor montado (±5 mm); a espessura da parede e as alturas das nervuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -9265,7 +9296,7 @@
    "id": "u15.8",
    "nome": "Visor do nível de óleo",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 15, Tampa da embreagem); a função ainda não foi descrita.",
+   "funcao": "Janela na parte de baixo da tampa da embreagem: por ela se vê o nível do óleo do motor.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9280,9 +9311,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/tampa-embreagem.glb",
+     "partes": [
+      "visor",
+      "lente"
+     ],
+     "origem": "ref/blender/tampa_embreagem_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver a embreagem que fica atrás dela"
+      }
+     ],
+     "nota": "Visto só montado na tampa; o lado de dentro do anel é suposto. Forma pelas fotos do anúncio, por fora e por dentro. A escala vem dos parafusos M6 × 30 (±6 %); a altura total vem do motor montado (±5 mm); a espessura da parede e as alturas das nervuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
