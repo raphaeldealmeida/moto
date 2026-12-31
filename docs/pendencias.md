@@ -95,6 +95,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P74 | Casca UG2: perna e braço de trás do para-lama, queixo da máscara, bolha, entrada de ar e bojo da aba, frente do banco | 3D | feito (28/12/2026), **no site com a falha escrita**: os três juízes preferem as quatro peças novas (12 a 0), mas nenhum deu a forma como igual à real (0 em 12). Laudo em `docs/lotes/conferencia-p74.md`; o resto é a P75 |
 | P75 | Casca UG2: braço de trás do para-lama, bolha e ombros, bojo e fenda da aba, cava do banco, com régua de julgamento melhor | 3D | feito (28/12/2026), **com falha escrita**: a régua serve; para-lama (nota 3,3) e bolha (3,0) novos no site, preferidos por 3 a 0 mas abaixo da meta de 3,5; banco e aba empataram e voltaram à forma da P74. Tecido do banco com trama procedural, tiras lisas, cinza escuro e luz de estúdio, a pedido do dono. Laudo em `docs/lotes/conferencia-p75.md`; o resto é a P76 |
 | P76 | Casca UG2: banco e aba do tanque, que não passaram na P75; vincos do para-lama e ombros da máscara | 3D | aberta |
+| P77 | Tensor da corrente do comando por dentro: rosca, mola, corte e vista explodida | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -770,3 +771,10 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Fazer:** perna do para-lama em chapa facetada e o ressalto do alto; banco do garupa mais fino e inclinado; aba do tanque mais alta; máscara com facetas; arquivo da casca de volta a perto de 9 MB sem perder forma visível.
 **Pronto:** regra própria em `docs/margens.md`, escrita antes, com três juízes novos numa rodada só, contra a casca publicada (P73.1).
 **Não fazer:** ajustar olhando para as quatro fotos separadas; pôr logos ou o "200"; imagens de julgamento fora da pasta do projeto (os avaliadores não conseguem ler).
+
+## P77: tensor da corrente do comando por dentro
+
+**Ler:** ficha `p05.9` em `dados/catalogo/motor.json`; manual de serviço, p. 5-13 e 5-14; "Cam Chain Tensioner" na nota de treinamento da FI ABS; `ref/blender/valv_ug2.py` (tensor); `lab/src/ui/valvulas/`; skills `referencias` e `mecanismo-vivo`.
+**Fazer:** procurar foto da peça real pelo código JC101034; modelar o que há dentro (haste, rosca, mola e fuso), em sólidos fechados; mostrar em `#F5-TREM/valvulas` o tensor em corte e separado, com o movimento da haste ligado ao giro do parafuso; corrigir o texto da página, que fala numa "trava" sem dizer qual. Os manuais mandam girar o parafuso no sentido horário para recolher e travar a haste: conferir se o mecanismo é de rosca antes de desenhar.
+**Pronto:** regra própria em `docs/margens.md`, escrita antes de modelar; forma com média de 3,5 ou mais, por três juízes às cegas; nenhuma peça atravessa outra, montada, em movimento e separada; medidas sem fonte marcadas como supostas na tela; página sem erro no computador e em 390 px.
+**Não fazer:** inventar cota interna sem rotular como suposição; dizer "validado"; mudar a forma das outras peças do comando.

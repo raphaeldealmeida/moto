@@ -372,6 +372,23 @@ Decidido antes: item que falhar no 2 volta à forma da P74; item que passar no 2
 Ressalva: as fotos servem para modelar, para achar a câmera e para julgar.
 **Expectativa:** a régua serve; a P74 fica perto de 2,7; as peças novas são preferidas, mas a média de 3,5 só sai no para-lama e no banco.
 
+## P77: tensor da corrente do comando por dentro (regra escrita antes de modelar, 31/12/2026)
+
+**Só verificação.** Nenhum dado publicado é previsto: as fotos e os manuais entram na montagem.
+**Fontes:** seis fotos do JC101034 novo (Mercado Livre, vendedor Rota B), p. 5-13 do manual de serviço, nota de treinamento da FI ABS e a patente US4959041A, Fig. 5, 6 e 19 (mesmo tipo de mecanismo, de outro fabricante).
+**Visto nas fotos:** flange em losango com dois furos, luva com fendas, fita de mola com a ponta enganchada na borda da fenda, placa com abas e furo de lados retos, haste com lados retos, ponta redonda com um furinho, fundo com fenda e rasgos em volta. **Suposto:** a rosca (diâmetro, passo), o número de voltas da fita, o parafuso por dentro.
+**Escala:** furo de 6,6 mm para o parafuso M6 do catálogo; conferida pelo assento do anel O (10,15 x 1,5, 13,15 mm por fora).
+
+Passa se:
+1. três juízes às cegas, só com as imagens, explicam: o que empurra a haste, por que ela não gira, e por que a corrente não a empurra de volta;
+2. nenhuma peça atravessa outra em 13 posições do curso (0 a 6 mm) nem ao separar, e o teste acusa uma colisão forçada;
+3. forma por fora com média de 3,5 ou mais, contra as fotos; o interior não tem foto e não recebe nota de forma;
+4. o sentido bate com os manuais: girar o parafuso no sentido horário, visto de fora, recolhe a haste;
+5. toda medida sem fonte aparece como "suposto" na tela;
+6. abre em 390 px e no computador, sem erro no console; os outros testes das válvulas continuam passando.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar. O assento do tensor no cilindro muda para caber a peça na medida nova; as outras peças ficam idênticas.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
