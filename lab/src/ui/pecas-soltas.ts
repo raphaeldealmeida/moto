@@ -48,7 +48,11 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
   }],
   ['susp-t-', async (parte) => {
     const s = await import('../pecas/susp-viva'), q = s.quadroDe(parte as 'balanca', s.estadoSusp(0));
-    return { lugar: base(q.x, q.y, q.z, emMetros(q.o)), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#8b929d' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
+    return { lugar: base(q.x, q.y, q.z, emMetros(q.o)), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
+  }],
+  ['roda-d', async () => {
+    const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };
   }],
   ['arref-', async (parte) => {
     const [{ aparencia, lugarDe }, a] = await Promise.all([import('./arref/pecas'), import('../pecas/arref-viva')]);

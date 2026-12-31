@@ -3,7 +3,7 @@
  "pecas": [
   {
    "id": "roda.d",
-   "nome": "Roda dianteira (aro de liga de 10 raios + pneu 100/80-17)",
+   "nome": "Roda dianteira (aro de liga de 5 raios em Y + pneu 100/80-17)",
    "sistema": "sis.roda_d",
    "funcao": "Transforma o torque do disco em força no solo: F = T / raio.",
    "noGrafo": true,
@@ -63,7 +63,31 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "pneu_d",
+      "aro_d",
+      "face_usinada_d",
+      "valvula_d",
+      "bico_valvula_d",
+      "rolamento_d_dir",
+      "rolamento_d_esq",
+      "bucha_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "O código é o da roda sem pneu; o pneu tem ficha própria. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -914,10 +938,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "pneu_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples, com sulcos desenhados por alto; o tamanho vem do código 100/80-17. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -936,7 +977,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
-    "3D: coberta por roda.d (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -973,10 +1013,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "valvula_d",
+      "bico_valvula_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Aparece a da roda dianteira; a traseira usa uma igual. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1026,10 +1084,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "aro_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "As fotos são da roda da UG2 (JR131040); se o aro da carburada é igual, não foi conferido. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1048,7 +1123,6 @@
    "trocaObrigatoria": null,
    "pendencias": [
     "variante: pneus e aros da NS200 carburada BS IV (100/80-17 e 130/70-17 batem com a BR); códigos da BR 2026 não conferidos",
-    "3D: coberta por roda.d (L1 existente; a ficha não tem forma própria)",
     "loja: não buscada no lote 11 (busca por código no Chrome do dono ainda por fazer)"
    ],
    "principal": true
@@ -1072,9 +1146,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "aro",
+      "aro_usinado"
+     ],
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

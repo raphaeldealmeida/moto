@@ -1,4 +1,4 @@
-// P40: a suspensão traseira que se mexe. Quem é cada peça dos GLB (ref/blender/susp_t_ug2.py), com quem ela anda e quanto anda.
+// P40: a suspensão traseira que se mexe. Quem é cada peça dos GLB (ref/blender/susp_t_ug2.py e roda_t_ug2.py), com quem ela anda e quanto anda.
 // Puro (sem Three.js). A geometria do movimento é a do modelo do monoshock (E010); nada aqui mexe em fato.
 import { fato } from '../fatos';
 import { comprimento, pontos, torque, type Monoshock } from '../modelos/monoshock';
@@ -30,7 +30,7 @@ export const PARTES: Record<string, Parte> = {
   esticador_e: p('balanca', 'balanca', '#58b58f', [0, 70, 0]), esticador_d: p('balanca', 'balanca', '#58b58f', [0, -70, 0]), espacador_roda_e: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d2: p('balanca', 'balanca', '#a9b4c4', [0, 0, -78]),
   tampa_ponta_e: p('balanca', 'balanca', PRETO, [-30, 0, 0]), tampa_ponta_d: p('balanca', 'balanca', PRETO, [-30, 0, 0]), eixo_roda: p('balanca', 'balanca', AMARRA, [0, 0, -78]), protetor_corrente: p('balanca', 'balanca', PRETO, [265, 60, 0]),
   quadro: p('quadro', 'quadro', QUADRO, [150, 0, 330]), parafuso_cima: p('quadro', 'quadro', AMARRA, [150, 0, 330]),
-  pneu: p('roda', 'roda', '#3b3f47', [-330, 0, 0], true), aro: p('roda', 'roda', '#a7afba', [-330, 0, 0]),
+  pneu: p('roda', 'roda', '#3b3f47', [-330, 0, 0], true), aro: p('roda', 'roda', '#a7afba', [-330, 0, 0]), aro_usinado: p('roda', 'roda', '#f2f4f7', [-330, 0, 0]),
 };
 export const NOMES = Object.keys(PARTES);
 

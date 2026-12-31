@@ -1,6 +1,6 @@
 // O caminho de cada peça ao separar a suspensão: primeiro o que prende, depois o que estava preso, sem uma atravessar a outra. Puro.
 // O lugar final é o de ../../pecas/susp-viva.ts (a vista explodida de sempre); aqui só se diz por onde e quando cada uma vai até lá.
-import { deslocarSusp, PARTES, type EstadoSusp, type P3 } from '../../pecas/susp-viva';
+import { deslocarSusp, PARTES, quadroDe, type EstadoSusp, type P3 } from '../../pecas/susp-viva';
 
 /** O que separar: a suspensão inteira, ou só o amortecedor, com a balança no lugar. */
 export type FocoS = 'sistema' | 'amort';
@@ -10,12 +10,20 @@ type Caminho = [number, number, P3][];
 /** No separar da suspensão inteira, o amortecedor só começa a abrir depois que o quadro saiu de cima dele. */
 const VEZ = 0.4;
 
+/** Espaçador que entra 3 mm no alojamento do cubo: sai junto com a roda, solta-se dela para o lado (`y`), desce e volta por baixo da balança.
+ *  A roda recua no referencial dela, e a balança está inclinada: o recuo é passado para os eixos da balança. */
+function comRoda(y: number, e: EstadoSusp): Caminho {
+  const r = quadroDe('roda', e).x, b = quadroDe('balanca', e), v = [b.x, b.z].map((q) => -330 * (r[0] * q[0] + r[1] * q[1] + r[2] * q[2])), [x, z] = v;
+  return [[0.2, 0.52, [x, 0, z]], [0.52, 0.57, [x, y, z]], [0.57, 0.64, [x, y, z - 78]], [0.64, 0.68, [x, 0, z - 78]], [0.68, 0.92, [0, 0, -78]]];
+}
+const COM_RODA: Record<string, number> = { espacador_roda_e: 8, espacador_roda_d2: -8 };
+
 /** Peças da balança, da roda e do quadro, no tempo do conjunto. */
 const CONJUNTO: Record<string, Caminho> = {
   tampa_pivo_e: [[0, 0.05, [0, 60, 0]], [0.05, 0.1, [0, 60, -110]], [0.3, 0.42, [150, 60, -110]], [0.66, 0.74, [150, 60, 0]]], tampa_pivo_d: [[0, 0.06, [0, -80, 0]], [0.06, 0.2, [150, -80, 0]]],
   porca_pivo: [[0.08, 0.14, [0, -40, 0]], [0.16, 0.3, [150, -40, 0]]], eixo_pivo: [[0.08, 0.24, [0, 300, 0]], [0.34, 0.46, [150, 300, 0]], [0.46, 0.62, [150, 0, 0]]],
   quadro: [[0.24, 0.5, [150, 0, 330]]], parafuso_cima: [[0.24, 0.5, [150, 0, 330]]], protetor_corrente: [[0.62, 0.7, [0, 60, 0]], [0.7, 0.9, [265, 60, 0]]],
-  pneu: [[0.2, 0.52, [-330, 0, 0]]], aro: [[0.2, 0.52, [-330, 0, 0]]], espacador_roda_e: [[0.5, 0.6, [0, 0, -78]]], espacador_roda_d: [[0.5, 0.6, [0, 0, -78]]], espacador_roda_d2: [[0.5, 0.6, [0, 0, -78]]],
+  pneu: [[0.2, 0.52, [-330, 0, 0]]], aro: [[0.2, 0.52, [-330, 0, 0]]], aro_usinado: [[0.2, 0.52, [-330, 0, 0]]], espacador_roda_d: [[0.5, 0.6, [0, 0, -78]]],
   calco_esticador_e: [[0.22, 0.4, [0, 110, 0]]], calco_esticador_d: [[0.22, 0.4, [0, -110, 0]]], esticador_e: [[0.26, 0.44, [0, 70, 0]]], esticador_d: [[0.26, 0.44, [0, -70, 0]]],
 };
 /** Peças do amortecedor, no tempo dele: sobe inteiro; a haste sai por cima, com o pistão; a mola passa por cima do tubo; por fim abrem o tubo e o reservatório. */
@@ -34,7 +42,7 @@ export function aparece(nome: string, u: number, foco: FocoS): number { const q 
 /** Quanto a peça sai do lugar, no referencial do arquivo dela (mm). */
 export function separar(nome: string, e: EstadoSusp, u: number, foco: FocoS): P3 {
   const p = PARTES[nome], base = deslocarSusp(nome, e, 0), t = tempoDe(nome, u, foco); if (t <= 0) return base;
-  const some = ESCONDIDAS[nome], c = p.arquivo === 'amortecedor' ? (AMORT[nome] ?? (p.anda === 'cima' ? DE_CIMA : nome === 'guia_haste' ? undefined : SOBE)) : CONJUNTO[nome];
+  const some = ESCONDIDAS[nome], c = p.arquivo === 'amortecedor' ? (AMORT[nome] ?? (p.anda === 'cima' ? DE_CIMA : nome === 'guia_haste' ? undefined : SOBE)) : COM_RODA[nome] ? comRoda(COM_RODA[nome], e) : CONJUNTO[nome];
   if (!c) { const k = some ? +(t > (some[1] + some[2]) / 2) : entre(t, 0, 1); return [0, 1, 2].map((i) => base[i] + p.ex[i] * k) as P3; }   // escondida: troca de lugar enquanto não aparece
   let d: P3 = [0, 0, 0]; for (const [a, b, ate] of c) { const k = entre(t, a, b); if (k > 0) d = [0, 1, 2].map((i) => d[i] + (ate[i] - d[i]) * k) as P3; }
   return [0, 1, 2].map((i) => base[i] + d[i]) as P3;

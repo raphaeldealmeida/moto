@@ -3,7 +3,7 @@
  "pecas": [
   {
    "id": "roda.t",
-   "nome": "Roda traseira (aro de liga de 10 raios + pneu)",
+   "nome": "Roda traseira (aro de liga de 5 raios em Y + pneu)",
    "sistema": "sis.roda_t",
    "funcao": "Transforma o torque em força no solo: F = T / raio de rolamento.",
    "noGrafo": true,
@@ -32,9 +32,10 @@
      "arquivo": "pecas/detalhado/susp-t-roda.glb",
      "partes": [
       "pneu",
-      "aro"
+      "aro",
+      "aro_usinado"
      ],
-     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
      "fotos": [],
      "porDentro": [
       {
@@ -42,7 +43,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Roda em forma simples: o desenho dos raios é suposto. O código JL131209 é só o do aro; o pneu é a ficha p32.5. Nada medido.",
+     "nota": "O código JL131209 é só o do aro; o pneu é a ficha p32.5. As fotos são da roda da UG2 (JR131246). Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -3348,7 +3349,7 @@
      "partes": [
       "pneu"
      ],
-     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
      "fotos": [],
      "porDentro": [
       {
@@ -3356,7 +3357,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma simples, com sulcos desenhados por alto; o tamanho vem do código 130/70-17. Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "nota": "Forma simples, com sulcos desenhados por alto; o tamanho vem do código 130/70-17. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

@@ -104,7 +104,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P83 | Catálogo: conferir nas pranchas os códigos das fichas ligadas só pela função, e as malhas sem ficha | dados | feito (31/12/2026): 22 pranchas olhadas. Oito fichas corrigidas (abraçadeiras do radiador, mangueira do injetor, alavanca de câmbio, embreagem de partida, kit da pinça, mangueira do reservatório), cinco códigos de kit de vedação saíram das fichas dos pistões e dez fichas ganharam 3D. Só o kit do mestre traseiro ficou sem confirmar: não é ilustrado. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote28_codigos.py` |
 | P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
 | P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
-| P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | aberta |
+| P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
+| P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -860,3 +861,20 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 **Pronto:** silhueta de frente das duas rodas comparada com foto que não serviu para modelar (`ref/blender/comparar_foto.py`); 3 juízes às cegas, média ≥ 3,5 ou o motivo na ficha; nada atravessa disco, balança, garfo nem corrente; páginas da suspensão, do freio dianteiro e do trem de força sem ficar lentas.
 **Não fazer:** extrudar contorno de foto; mudar pneu, raio de rolagem, massa ou inércia; desenhar a etiqueta e as letras.
+
+**Feito (31/12/2026), um agente por roda sobre a base comum `ref/blender/rodas_base.py`:** traseira em `roda_t_ug2.py` (`susp-t-roda.glb`: suspensão traseira, trem de força e fichas `roda.t`, `u30.4`, `p32.5`); dianteira em `roda_d_ug2.py` (`roda-d.glb`: página do freio dianteiro e fichas `roda.d`, `p32.1`, `p32.2`, `p32.3`). Inventários por juízes sem contexto em `docs/lotes/p86-inventario-*.md`.
+- **Silhueta com a câmera da foto** (perspectiva ajustada, giro fixado pela válvula): traseira 0,962 na `chapa-4`, que ficou fora do acerto dos braços, e 0,92 a 0,94 nas outras três; dianteira 0,953 a 0,965, mas as três fotos dela serviram ao inventário. O `comparar_foto.py`, que só tem vista reta, dava 0,55 a 0,62: a roda se repete a cada 72 graus e o giro dele caiu no par errado (visto pelo dono). A conta nova está em `ref/blender/comparar_perspectiva.py`. Com a câmera certa apareceu um erro real: o Y da traseira estava cerca de 5 mm estreito, e foi corrigido.
+- **Juízes às cegas**, três, ordem trocada: traseira 4,1 (a antiga, 1,6); dianteira 4,1 (as formas simples, 1,1). Os três viram o lado aberto do cubo traseiro como tampado; a malha está inteira, e era a imagem sem sombra. Com sombra, um quarto juiz deu 4 ao cubo e aos raios e não viu defeito.
+- **Suposto:** interior dos cubos, fundo das canaletas dos braços, espessuras de parede, sulcos do pneu. Só verificação, nada medido. Diferente da foto: sem letras em relevo; pés dos braços no aro mais secos que na peça.
+- **Moto inteira:** as rodas da casca já têm os cinco Y dobrados; não precisam de pendência.
+
+## P87: peças em volta das rodas novas
+
+**Ler:** a P86; pranchas 31 e 34 da UG2; `lab/src/pecas/freio-d.ts` (`abs.fonica_d`, `abs.sensor_d`); `lab/src/pecas/freio-t.ts` e `ref/blender/freio_t_ug2.py` (disco); docstring de `roda_d_ug2.py`.
+**Situação:** com a forma certa do cubo, apareceram posições supostas que não batem.
+1. Dianteira: a roda fônica (raio 51 a 65, y de -46,5 a -49,5) atravessa as lombadas do cubo em cerca de um terço da volta, e o sensor fica dentro do volume dele. O raio da fônica é suposição nos fatos.
+2. Traseira: as fotos põem os apoios do disco perto de y = -61 e raio 61; o disco da página do freio traseiro está em y = -85, com parafusos em raio 66. Sobram cerca de 22 mm. Só se vê se as duas malhas forem postas juntas.
+3. Rolamentos: a UG2 lista KPBC6202 na dianteira (15 × 35 × 11) e KPBC6302 na traseira (15 × 42 × 13). Os diâmetros de fora batem com os alojamentos lidos nas fotos (35 a 36 e 42), mas o furo é de 15 mm, e os eixos do modelo têm 17.
+**Fazer:** achar foto do disco com a roda fônica montados (skill `referencias`) e a posição do disco traseiro na balança; corrigir os fatos com fonte; mover fônica, sensor e disco traseiro (com a pinça) para o lugar que as fotos mostram; conferir o diâmetro dos eixos e pôr os rolamentos 6202 e 6302 com o tamanho de norma; ligar as fichas `u31.3` e `u34.16`.
+**Pronto:** nada atravessa o cubo com a roda girando, na dianteira e na traseira; o disco traseiro encosta nos apoios; testes de colisão cobrindo os dois casos.
+**Não fazer:** mudar o raio efetivo dos freios ou outro fato dos modelos físicos só para o desenho encaixar.

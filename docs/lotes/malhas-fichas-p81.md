@@ -595,6 +595,21 @@ Sem ficha: rotor, imas, arruela_rotor, parafuso_rotor, virabrequim, carcaca, eix
 
 Sem ficha: marca_roda, marca_cubo.
 
+## roda-d.glb
+
+| Malha | Fichas |
+|---|---|
+| aro_d | p32.3, roda.d |
+| pneu_d | p32.1, roda.d |
+| face_usinada_d | roda.d |
+| valvula_d | roda.d, p32.2 |
+| bico_valvula_d | roda.d, p32.2 |
+| rolamento_d_dir | roda.d |
+| rolamento_d_esq | roda.d |
+| bucha_d | roda.d |
+
+Sem ficha: nenhuma.
+
 ## susp-t-amortecedor.glb
 
 | Malha | Fichas |
@@ -662,8 +677,9 @@ Sem ficha: quadro, parafuso_cima.
 
 | Malha | Fichas |
 |---|---|
+| aro | u30.4, roda.t |
+| aro_usinado | u30.4, roda.t |
 | pneu | p32.5, roda.t |
-| aro | roda.t |
 
 Sem ficha: nenhuma.
 

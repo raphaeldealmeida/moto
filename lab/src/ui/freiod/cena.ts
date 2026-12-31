@@ -12,6 +12,7 @@ import { cortar, seta, type Chamada } from '../mecanismo';
 import type { P3 } from '../sistema/definicao';
 import { girarEmYMoto, malha, v3 } from '../tres';
 import { N, PRESSAO_MAX, type Valores } from './conta';
+import { RODA } from './roda';
 import { separar } from './separar';
 import { mm, PECAS_D, r, type NomeSeta, type VerD } from './definicao';
 
@@ -68,16 +69,16 @@ export function cenaFreioD(est: Estudio) {
 
   // ---------- Peças simples (lugar, ABS, sensor, parafusos do garfo) e detalhadas ----------
   const VIVAS_IDS = new Set(Object.values(PARTES).map((p) => p.peca));
-  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'abs.fonica_d': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'], 'abs.unidade': ['fundido'], 'roda.d': ['fundido', '#6b727c'] };
+  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'abs.fonica_d': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'], 'abs.unidade': ['fundido'] };
   for (const g of PECAS_D) {
     const grupo = new THREE.Group(); cena.add(grupo); itens.set(g.id, { grupo, vis: 0, veu: 1, anda: new THREE.Vector3(), explode: v3(g.explosao), lugar: g.lugar });
-    if (g.id === M1 || g.id === M2 || VIVAS_IDS.has(g.id)) continue;                   // as mangueiras são fios que acendem
+    if (g.id === M1 || g.id === M2 || g.id === 'roda.d' || VIVAS_IDS.has(g.id)) continue;   // as mangueiras são fios que acendem; a roda vem do GLB
     const [acab, cor] = FEITIO[g.id] ?? ['plastico'];
-    g.formas.forEach((f, i) => { const pneu = g.id === 'roda.d' && !i, me = material(pneu ? '#24272c' : cor ?? g.cor, pneu ? 'plastico' : acab); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); });
+    for (const f of g.formas) { const me = material(cor ?? g.cor, acab); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
   }
   const quadroDe = (a: Arquivo, id: string) => { const q = new THREE.Group(); q.applyMatrix4(QUADRO[a]); itens.get(id)!.grupo.add(q); return q; };
   const vivas = new Map<string, THREE.Mesh>(), ACAB = (nome: string): Acabamento => (/vedador|guarda_po|labio|capa/.test(nome) ? 'plastico' : /atrito|placa|aranha|tampa/.test(nome) ? 'escuro' : /^(metade|suporte|corpo|manete|bracadeira)/.test(nome) ? 'fundido' : 'aco');
-  let faltam = 3;
+  let faltam = 4;
   for (const arquivo of ['pinca', 'disco', 'mestre'] as Arquivo[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/freio-d-${arquivo}.glb`, (gltf) => {
     const quadros = new Map<string, THREE.Group>(), lista: THREE.Mesh[] = []; gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh && PARTES[o.name]) lista.push(o); });
     for (const o of lista) {
@@ -88,6 +89,15 @@ export function cenaFreioD(est: Estudio) {
     }
     faltam--;
   });
+
+  // Roda detalhada (ref/blender/roda_d_ug2.py): já sai girada para as orelhas caírem nos furos da aranha do disco. Se o arquivo não vier, ficam as formas simples.
+  const naRoda = (m: THREE.Mesh, [c, acab]: [string, Acabamento], onde: THREE.Object3D) => { const me = material(c, acab); me.mat.side = THREE.FrontSide; m.material = me.mat; poe('roda.d', m, me, onde); };
+  new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/roda-d.glb`, (gltf) => {
+    const q = new THREE.Group(), lista: THREE.Mesh[] = []; q.applyMatrix4(base3([1, 0, 0], [0, 1, 0], [0, 0, 1], r.eixoRoda)); itens.get('roda.d')!.grupo.add(q);
+    gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh && RODA[o.name]) lista.push(o); });
+    for (const o of lista) naRoda(new THREE.Mesh(o.geometry as THREE.BufferGeometry), RODA[o.name], q);
+    faltam--;
+  }, undefined, () => { PECAS_D.find((g) => g.id === 'roda.d')!.formas.forEach((f, i) => naRoda(malha(f, new THREE.MeshStandardMaterial()), RODA[i ? 'aro_d' : 'pneu_d'], itens.get('roda.d')!.grupo)); faltam--; });
 
   // ---------- Fluido, clarões, setas e o eixo de direção ----------
   const FRIO = new THREE.Color(0xf2b632), QUENTE = new THREE.Color(0xe0301e), cor = new THREE.Color();

@@ -1,6 +1,7 @@
-"""Suspensão traseira da NS200 UG2 em peças fechadas: amortecedor (JL122006), balança (JL122013), trecho do quadro e roda (P40).
+"""Suspensão traseira da NS200 UG2 em peças fechadas: amortecedor (JL122006), balança (JL122013) e trecho do quadro (P40).
+A roda traseira tem script próprio: roda_t_ug2.py (P86).
 
-Uso: blender -b --python ref/blender/susp_t_ug2.py -- <amortecedor|balanca|quadro|roda> <saida.glb> <relatorio.json>
+Uso: blender -b --python ref/blender/susp_t_ug2.py -- <amortecedor|balanca|quadro> <saida.glb> <relatorio.json>
 
 Fonte da forma: fotos do amortecedor JL122006 (Promart e Mercado Livre) e JF122134 (Crosland), desenhos da balança JL122013 (99rpm, BikeAparts)
 e pranchas 28 (BS IV) e 26 (UG2). Escala do amortecedor: olho a olho de 308 mm (0,3 m do fato monoshock.comprimento, com a roda no fim da extensão).
@@ -8,9 +9,9 @@ As duas pranchas mostram a ponta dourada, a do reservatório, embaixo, presa à 
 O reservatório fica para o lado do eixo do olhal (o parafuso é transversal), do lado direito da moto: na foto deitada o furo aponta para quem olha
 e o reservatório está atrás do corpo; nas duas pranchas ele aparece do lado das peças 18 e 19, oposto ao da corrente.
 Nada foi extrudado de contorno traçado de foto: são cilindros, cascos e seções com as proporções lidas nas fotos.
-Supostos: todo o interior do amortecedor, larguras e espessuras da balança, o quadro e a roda (formas simples).
+Supostos: todo o interior do amortecedor, larguras e espessuras da balança e o quadro (formas simples).
 Referenciais (mm). Amortecedor: Z do olhal de baixo para o de cima, X para a frente, Y para a esquerda, origem no olhal de baixo.
-Balança: origem no pivô, X para a frente (do eixo da roda para o pivô), Z para cima. Quadro: origem no pivô, X para a frente, Z para cima (moto). Roda: origem no eixo.
+Balança: origem no pivô, X para a frente (do eixo da roda para o pivô), Z para cima. Quadro: origem no pivô, X para a frente, Z para cima (moto).
 """
 import math
 import os
@@ -24,15 +25,6 @@ limpar()
 _pronta = pronta
 pronta = lambda ob, nome, bisel=0.0: _pronta(ob, nome, bisel, segmentos=2)      # arquivo mais leve
 furo = lambda ob, r, h0, h1, c=(0, 0), eixo="z", n=48: menos(ob, cil(r, h0, h1, c, eixo, n))
-
-
-def torno(perfil, eixo="z", n=72):
-    """Sólido de revolução de um perfil fechado [(raio, altura), ...] que não toca o eixo."""
-    m = len(perfil); vs = []
-    for i in range(n):
-        a = 2 * math.pi * i / n; c, s = math.cos(a), math.sin(a)
-        vs += [(r * c, r * s, h) if eixo == "z" else (r * s, h, r * c) for r, h in perfil]
-    return malha(vs, [[i * m + k, i * m + (k + 1) % m, ((i + 1) % n) * m + (k + 1) % m, ((i + 1) % n) * m + k] for i in range(n) for k in range(m)])
 
 
 # Cilindros com eixo em Y usam contorno (z, x).
@@ -188,22 +180,4 @@ elif QUAL == "quadro":
     exportar(SAIDA, REL, ["forma do trecho do quadro inteira: só o lugar do pivô e do olhal de cima vêm do modelo"])
 
 else:
-    R, W, RA = 306.9, 65, 216
-    perfil = [(RA + 1, -46), (RA + 6, -50)] + [(RA + 42 + 48.9 * math.sin(math.pi * k / 24) ** 0.85 - 0.0, -W * math.cos(math.pi * k / 24)) for k in range(0, 25)] + [(RA + 6, 50), (RA + 1, 46), (RA + 8, 38), (RA + 36, 52), (R - 12, 30), (R - 9, 0), (R - 12, -30), (RA + 36, -52), (RA + 8, -38)]
-    pn = torno(perfil, "y", 96)
-    for k in range(32):                                           # sulcos em V
-        for s in (-1, 1):
-            t = 2 * math.pi * (k + (0.5 if s > 0 else 0)) / 32; rr = lambda y: R - 0.2 - 0.0042 * y * y
-            P = [(rr(y) * math.sin(t + s * y / 330), y, rr(y) * math.cos(t + s * y / 330)) for y in (s * 6, s * 18, s * 30, s * 42)]
-            menos(pn, tubo(P, 2.6, 8))
-    pronta(pn, "pneu")
-    ar = torno([(RA - 14, -40), (RA - 4, -48), (RA, -50), (RA, -44), (RA - 3, -36), (RA - 9, -24), (RA - 9, 24), (RA - 3, 36), (RA, 44), (RA, 50), (RA - 4, 48), (RA - 14, 40), (RA - 19, 22), (RA - 19, -22)], "y", 96)
-    mais(ar, cil(44, -60, 60, eixo="y"), solido([(circ(70), -52), (circ(74), -46), (circ(74), -38), (circ(50), -28)], "y"))
-    for k in range(5):                                            # cinco raios duplos
-        t = 2 * math.pi * k / 5
-        for g in (-0.2, 0.2):
-            a = (34 * math.sin(t + g * 1.6), 34 * math.cos(t + g * 1.6)); b = (202 * math.sin(t + g), 202 * math.cos(t + g))
-            mais(ar, solido([(anel([(a[1], a[0], 11 * m), (b[1], b[0], 8 * m)], 40), h) for m, h in ((0.55, -15), (1, -9), (1, 9), (0.55, 15))], "y"))
-    fundido(ar, 1.6, 4, 8500); furo(ar, 8.6, -80, 80, eixo="y"); menos(ar, caixa(-80, 80, 65.9, 90, -80, 80), caixa(-80, 80, -90, -65.9, -80, 80))
-    pronta(ar, "aro")
-    exportar(SAIDA, REL, ["roda inteira em forma simples: cinco raios duplos, desenho dos sulcos e cubo", "raio e largura do pneu pela medida 130/70-17"])
+    sys.exit("A roda saiu daqui (P86): use ref/blender/roda_t_ug2.py")

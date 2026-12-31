@@ -201,7 +201,7 @@ export function montarF5SuspT(el: HTMLElement, arg = '') {
   const NOMES: Nome[] = [
     { t: 'Quadro', parte: 'quadro', em: [22, -125, 110], l: ['fora', 'aberta'] }, { t: 'Eixo da balança', parte: 'porca_pivo', em: [0, -133, 0], l: ['fora'] }, { t: 'Eixo da balança', parte: 'espacador_central', em: [0, 0, 12], l: ['aberta'] },
     { t: 'Balança (gira)', parte: 'balanca', em: [-380, -122, 5], l: ['fora', 'aberta'] }, { t: 'Eixo da roda', parte: 'eixo_roda', em: [-553, -138, 0], l: ['fora', 'aberta'] },
-    { t: 'Guia da corrente', parte: 'protetor_corrente', em: [-60, 92, 30], l: ['aberta'] }, { t: 'Esticador da corrente', parte: 'esticador_d', em: [-583, -128, -10], l: ['aberta'] }, { t: 'Roda', parte: 'aro', em: [0, -50, 200], l: ['fora'] }, { t: 'Roda', parte: 'aro', em: [0, -50, 205], l: ['aberta'] },
+    { t: 'Guia da corrente', parte: 'protetor_corrente', em: [-60, 92, 30], l: ['aberta'] }, { t: 'Esticador da corrente', parte: 'esticador_d', em: [-583, -128, -10], l: ['aberta'] }, { t: 'Roda', parte: 'aro', em: [0, -51, 222], l: ['fora'] }, { t: 'Roda', parte: 'aro', em: [0, -51, 222], l: ['aberta'] },
     { t: 'Reservatório', parte: 'corpo', em: [0, -88, 62], l: ['fora', 'aberta'] }, { t: 'Mola', parte: 'mola', em: [0, -34, 152], l: ['fora', 'aberta'] },
     { t: 'Preso ao quadro', parte: 'olhal_cima', em: [0, -13, 308], l: ['fora'] }, { t: 'Preso à balança', parte: 'corpo', em: [0, -13, 0], l: ['fora'] },
     { t: 'Corpo', parte: 'corpo', em: [0, -12, 4], l: ['aberta'] }, { t: 'Tubo do óleo', parte: 'tubo', em: [0, -20, 130], l: ['aberta'] }, { t: 'Anel da mola', parte: 'anel_mola', em: [0, -33, 66], l: ['aberta'], larga: true },

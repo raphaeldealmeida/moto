@@ -324,7 +324,7 @@
     },
     {
       "id": "roda.d",
-      "nome": "Roda dianteira (aro de liga de 10 raios + pneu 100/80-17)",
+      "nome": "Roda dianteira (aro de liga de 5 raios em Y + pneu 100/80-17)",
       "sistema": "sis.roda_d",
       "nivel": "L1",
       "fatos": [
@@ -621,7 +621,7 @@
     },
     {
       "id": "roda.t",
-      "nome": "Roda traseira (aro de liga de 10 raios + pneu)",
+      "nome": "Roda traseira (aro de liga de 5 raios em Y + pneu)",
       "sistema": "sis.roda_t",
       "nivel": "L1",
       "fatos": [
