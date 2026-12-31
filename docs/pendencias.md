@@ -108,6 +108,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
+| P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -915,3 +916,16 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 **Pronto:** nada atravessa quadro, tanque nem mangueiras; cada mangueira termina na sua ligação; 2 a 3 juízes às cegas, com média ≥ 3,5 ou o motivo na ficha; a ficha abre com a peça nova; as páginas dos freios seguem leves e sem erro de console.
 **Não fazer:** desenhar o miolo (válvulas, bomba, motor) como se fosse visto, porque nenhuma foto o mostra: se entrar numa vista por dentro, só como esquema, rotulado; extrudar contorno de foto; mudar a conta do ABS (E007) ou a posição `abs.x` e `abs.altura` sem fonte; usar a unidade de um canal como modelo.
+
+## P90: ver de perto na moto inteira em 3D
+
+**Pedido do dono (31/12/2026):** ao conferir o disco traseiro em `#MOTO`, teve dificuldade, porque a câmera aponta para o centro da moto.
+**Ler:** `lab/src/ui/moto.ts` (câmera, `VISTAS`, `irPara`, `voar`, plano de perto em `quadro`); `lab/src/ui/sistema/pagina.ts` (zoom no cursor e dois cliques, que já funcionam lá); `ref/blender/casca_ug2.py` e a P86, para as rodas.
+**Situação:** a câmera gira e aproxima sempre em torno do centro da moto. Arrastar com o botão direito desloca a moto, mas a página não avisa. Em `#MOTO/<peça>` a câmera já começa perto, porém com a moto transparente e a peça em forma simples.
+**Fazer, nesta ordem (cada parte serve sozinha):**
+1. **Foco.** Rodinha e pinça aproximam no cursor; dois cliques (toque duplo no celular) levam a câmera até o ponto tocado, e girar passa a ser em volta dele; botão "Ver a moto inteira" desfaz. Vale nos dois modos. Dizer isso numa linha curta na tela. Pôr junto as rodas da P86 no lugar das do modelo do artista, senão o zoom mostra a parte antiga; se pesar demais no arquivo, dizer quanto e deixar como pendência.
+2. **Botões "Ver de perto".** Segunda fileira, abaixo das vistas: roda dianteira, roda traseira, motor, painel e guidão, suspensão, escapamento. Cada um com centro, ângulo e distância escolhidos olhando a tela.
+3. **Esconder o que tapa.** Com um ponto em foco, o que fica entre ele e a câmera fica transparente, com botão para ligar e desligar. A casca vem agrupada por acabamento, não por peça: usar os pedaços soltos, como a página já faz para tirar pedaços da moto, ou um corte perto da câmera; escolher o que ficar mais claro na tela.
+
+**Pronto:** o disco traseiro ocupa mais da metade da altura do quadro com dois cliques e pouca rodinha, e continua no meio ao girar uma volta; o mesmo na roda dianteira, no motor e no painel; as vistas prontas e "Comparar com a foto" voltam ao enquadramento de hoje; de perto, nada some cortado pela câmera nem pisca nas faixas da pintura; funciona no celular, na tela cheia e pelo teclado (os botões); `tests/moto-cheia.mjs` cobre foco e volta; console sem erros.
+**Não fazer:** lupa, que só amplia a imagem; câmera livre, em que é fácil se perder; mudar as câmeras da comparação com as fotos.
