@@ -8,10 +8,10 @@ import type { Geometria } from '../pecas/freio-d';
 import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';
 
-export interface Detalhado { arquivo: string; nota: string; partes?: string[] }
+export interface Detalhado { arquivo: string; nota: string; partes?: string[]; centrar?: boolean }
 type Vista = 'frente' | 'tras' | 'lado' | '34' | '34t';
 
-export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' = '34') {
+export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLElement, lista: HTMLElement, detalhado?: Detalhado, vista: '34' | '34t' | 'lado' = '34') {
   palco.style.position = 'relative';
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -76,7 +76,7 @@ export function mostrarPeca(palco: HTMLElement, g: Geometria, controles: HTMLEle
   };
   if (detalhado) {
     controles.querySelectorAll('input[name="modelo3d"]').forEach((r) => r.addEventListener('change', escolher));
-    if (detalhado.partes) void import('./valvulas/solta').then((m) => m.pecasSoltas(detalhado.partes!)).then((o) => { det = o; cena.add(o); escolher(); }, () => escolher());
+    if (detalhado.partes) void import('./valvulas/solta').then((m) => m.pecasSoltas(detalhado.partes!)).then((o) => { det = o; cena.add(o); o.updateMatrixWorld(true); if (detalhado.centrar) { const meio = (x: THREE.Object3D) => new THREE.Box3().setFromObject(x).getCenter(new THREE.Vector3()), falta = meio(simples).sub(meio(o)); o.position.add(falta); } escolher(); }, () => escolher());
     else new GLTFLoader().load(`${import.meta.env.BASE_URL}${detalhado.arquivo}`, (gltf) => {
       det = new THREE.Group();
       gltf.scene.rotation.y = Math.PI / 2;           // GLB em ISO (z para cima), como a casca

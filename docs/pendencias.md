@@ -98,6 +98,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P77 | Tensor da corrente do comando por dentro: rosca, mola, corte e vista explodida | 3D | feito (31/12/2026): o tensor é de rosca com fita de mola, não de catraca. Refeito pelas fotos do JC101034 e no site em `#F5-TREM/valvulas` (em corte, com movimento, e separado); forma 3,83 na segunda rodada. Rosca, mola e curso são supostos. Laudo em `docs/lotes/conferencia-p77.md` |
 | P78 | Tensor, anel O e junta na ficha do catálogo | 3D | feito (31/12/2026): a ficha `#CAT/p05.9` mostra o tensor da P77 no lugar do bloco, com links para vê-lo por dentro e separado; o anel O e a junta ganharam 3D. São as mesmas malhas da página das válvulas (`lab/src/ui/valvulas/solta.ts`). Endereços novos: `#F5-TREM/valvulas/tensor` e `/tensor/separado` |
 | P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | aberta |
+| P80 | Catálogo: 3D das peças em volta do tensor (comando, roda, corrente, guias, rolamentos e parafusos) | 3D | feito (31/12/2026): 11 fichas da prancha 5 e 8 da prancha 4 da UG2 mostram as malhas da página das válvulas, além das 3 da P78. O tensor perdeu o "(conjunto)" e diz o que não vem com ele. Na prancha 4 faltam o item 11 (KAEQ0620, na P81) e o 13 (JG511270, sem malha em lugar nenhum) |
+| P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -788,3 +790,22 @@ Pedido do dono (27/12/2026). A casca de terceiros (`ns200-casca.glb`) é da Puls
 **Fazer:** garras da boca do corpo grossas, com o anel de trava embutido; funil do fundo mais estreito, com o anel plano largo; mostrar no corte por que a haste não gira; seta de giro que pareça curva.
 **Pronto:** regra própria em `docs/margens.md`, escrita antes, com três juízes novos numa rodada só, na mesma luz e contra a forma da P77; `tensor3d.test.ts` e `tensor-ficha.test.ts` passam. A ficha muda junto, porque usa as mesmas malhas.
 **Não fazer:** inventar cota interna sem rotular; mexer nas outras peças do comando.
+
+## P80: catálogo, peças em volta do tensor
+
+**Ler:** a P78; `lab/src/ui/valvulas/solta.ts`; pranchas 5 (carburada) e 4 (UG2).
+**Fazer:** mostrar nas fichas `p05.*` e nas correspondentes `u4.*` as malhas de `valv-comando.glb`; dar modelo simples às que não têm; tirar "(conjunto)" do nome do tensor e dizer o que vem e o que não vem com ele.
+**Pronto:** cada peça das duas pranchas mostra o 3D ou diz por que não; os testes conferem que as malhas existem e que o simples e o detalhado têm quase o mesmo tamanho; páginas sem erro.
+**Não fazer:** modelar peça nova em Blender; dizer "medido".
+
+## P81: catálogo, modelos 3D já disponíveis nos outros sistemas
+
+**Ler:** a P78 e a P80 (`partes`, `mesmaDe` e `porDentro` em `modelo3d`, `docs/contratos.md`); `lab/src/ui/valvulas/solta.ts`; o `pecas.ts` ou `apoio.ts` de cada sistema, que diz a ficha de cada malha e onde ela fica.
+**Situação em 31/12/2026:** há malhas detalhadas de quase todos os sistemas em `lab/public/pecas/detalhado/`, mas fora do comando só três fichas as mostram (`p36.6`, `u17.5` e `u17.9`).
+**Fazer, um sistema por vez:**
+1. Válvulas e motor: `valv-valvulas.glb` e `valv-motor.glb` (balancins, válvulas, molas, retentores, pistão, biela, virabrequim), e a `roda_virabrequim` de `valv-comando.glb` (`p07.8`).
+2. Câmbio: `cambio-*.glb`. 3. Freios: `freio-d-*.glb` e `freio-t-*.glb`. 4. Suspensão traseira: `susp-t-*.glb`.
+5. Arrefecimento: `arref-*.glb`, com o parafuso KAEQ0620 (`p13.14`), que na UG2 também prende o tensor. 6. Óleo: `oleo-*.glb`. 7. Injeção: `inj-*.glb`. 8. Elétrica e partida: `elet-*.glb` e `partida-*.glb`.
+Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sistema. Peça sem modelo simples ganha um em L1. A mesma peça com outra ficha na UG2 usa `mesmaDe`.
+**Pronto:** para cada sistema, uma lista de malha → ficha; toda ficha com malha própria a mostra, com link para a página do sistema; malha sem ficha fica anotada; testes e páginas sem erro.
+**Não fazer:** modelar forma nova; mostrar em ficha malha que é só contexto (carcaça cortada, óleo, gás, setas); trocar o nível (L1, A) por causa disto.

@@ -12,7 +12,7 @@ import { grafo } from '../pecas/grafo';
 import { h } from './comum';
 import { combina, relevancia } from '../busca';
 import { manutencoes } from '../manutencao';
-import { geometriaDe } from '../pecas/todas';
+import { geometriaDe as geometriaPorId } from '../pecas/todas';
 import { medidas } from '../pecas/medidas';
 import { chaveDaFicha, itemLimpo } from '../pranchas';
 
@@ -101,9 +101,15 @@ export function montarCatalogo(alvo: HTMLElement, id?: string) {
 const CUBO = '<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z M2 4.8 8 8.1l6-3.3 M8 8.1v6.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const dataBr = (d: string) => d.split('-').reverse().join('/');
 
+/** O modelo simples da ficha: o dela, ou o da mesma peça em outra versão, inteiro ou só uma forma. */
+function geometriaDe(f: Ficha) {
+  const { mesmaDe, soForma } = f.modelo3d, x = geometriaPorId(mesmaDe ?? f.id);
+  return x && soForma !== undefined ? { ...x, g: { ...x.g, formas: [x.g.formas[soForma]] } } : x;
+}
+
 /** Números-chave do 3D (envelope e formas repetidas), tirados das cotas da geometria; vazio se a peça não tem 3D. */
-function numerosChave(id: string): { valor: string; rotulo: string }[] {
-  const geo = geometriaDe(id);
+function numerosChave(f: Ficha): { valor: string; rotulo: string }[] {
+  const geo = geometriaDe(f);
   if (!geo) return [];
   const grupos = medidas(geo.g);
   const env = grupos[0]?.cotas.filter((c) => /^(Ø total|altura total)/.test(c.rotulo)) ?? [];
@@ -117,7 +123,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
   const f = ficha(id);
   if (!f) { alvo.append(h('h2', {}, 'Peça não encontrada'), h('p', {}, `Não há ficha "${esc(id)}". <a href="#CAT">Voltar ao catálogo</a>.`)); return; }
   alvo.append(h('p', { class: 'peq' }, '<a href="#CAT/lista">← Buscar outra peça</a>'));
-  const geo = geometriaDe(f.id);
+  const geo = geometriaDe(f);
   const chavePr = chaveDaFicha(f);
   const cartao = (titulo: string, html: string, extra = '') => { const c = h('section', { class: `cartao ${extra}`.trim() }); c.innerHTML = `<h3>${titulo}</h3>${html}`; return c; };
 
@@ -135,7 +141,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     visual.append(h('div', { class: 'ficha-sem3d' }, `<strong>Ainda sem modelo 3D</strong><p>${esc((() => { const p = f.pendencias.find((x) => x.startsWith('3D:')); return p ? p.slice(3).trim() : 'a peça ainda não foi modelada'; })())}.</p><a href="#MOTO">Ver a moto inteira</a>`));
   }
   const principal = f.codigos.find((c) => c.status === 'confirmado') ?? f.codigos[0];
-  const chave = numerosChave(f.id);
+  const chave = numerosChave(f);
   const id2 = h('div', { class: 'cartao ficha-id' });
   id2.innerHTML = `<div class="selos">${seloNivel(f)}${det ? `<span class="pilula ok">${CUBO} 3D detalhado</span>` : ''}</div>`
     + `<h2>${esc(f.nome)}</h2><p class="funcao">${esc(f.funcao)}</p>`
@@ -143,7 +149,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     + `<div class="cod-principal">${principal ? `<code>${esc(principal.codigo)}</code> <span class="pilula ${principal.status === 'confirmado' ? 'ok' : 'conferir'}">${principal.status}</span>` : '<small>sem código ainda</small>'}`
     + `${f.catalogoUg2 ? `<small>UG2: prancha ${esc(f.catalogoUg2.prancha)}, item ${esc(f.catalogoUg2.item)} · ${f.catalogoUg2.quantidade} unid.</small>` : ''}`
     + `${f.catalogo?.prancha ? `<small>Carburada: prancha ${f.catalogo.prancha}${f.catalogo.item ? `, item ${f.catalogo.item}` : ''}${f.catalogo.quantidade ? ` · ${f.catalogo.quantidade} unid.` : ''}</small>` : ''}</div>`
-    + `<div class="acoes">${(det?.porDentro ?? []).map((p) => `<a class="botao" href="#${p.rota}">${esc(p.texto)}</a>`).join('')}${geo && !geo.g.contexto ? `<a class="botao" href="#MOTO/${f.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
+    + `<div class="acoes">${(det?.porDentro ?? []).map((p) => `<a class="botao" href="#${p.rota}">${esc(p.texto)}</a>`).join('')}${geo && !geo.g.contexto ? `<a class="botao" href="#MOTO/${geo.g.id}">Ver na moto</a>` : ''}${f.catalogoUg2 ? `<a class="botao" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Ver na prancha (UG2)</a>` : ''}${chavePr ? `<a class="botao" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Ver na prancha (carburada)</a>` : ''}</div>`;
   hero.append(visual, id2);
   alvo.append(hero);
 
@@ -157,7 +163,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
   const onde: string[] = [];
   if (f.catalogoUg2) onde.push(`<a class="chip" href="#CAT/ug2/prancha-${f.catalogoUg2.prancha}/${encodeURIComponent(f.catalogoUg2.item)}">Prancha ${f.catalogoUg2.prancha} da UG2, com a figura</a>`);
   if (chavePr) onde.push(`<a class="chip" href="#CAT/prancha-${chavePr}/${encodeURIComponent(itemLimpo(f))}">Prancha ${chavePr} da carburada, com a figura</a>`);
-  if (geo && !geo.g.contexto) onde.push(`<a class="chip" href="#MOTO/${f.id}">Na moto inteira, destacada</a>`);
+  if (geo && !geo.g.contexto) onde.push(`<a class="chip" href="#MOTO/${geo.g.id}">Na moto inteira, destacada</a>`);
   if (geo?.pagina) onde.push(`<a class="chip" href="#${geo.pagina}">Página do sistema e desmontagem</a>`);
   if (!geo) onde.push('<a class="chip" href="#MOTO">Moto inteira</a>');
   for (const [a, m] of Object.entries(manutencoes).filter(([, m]) => m.pecas.includes(f.id))) onde.push(`<a class="chip" href="#MAN/${a}">Manutenção: ${esc(m.nome)}</a>`);
@@ -172,7 +178,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     ? f.compra.map((c) => `<div class="linha"><div><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.titulo)}</a><small class="fonte">${esc(c.loja)} · visto em ${dataBr(c.data)}${c.verificado ? '' : ' · <em>não verificado</em>'}</small></div><span class="pilula loja">${esc(c.pais)}</span></div>`).join('')
     : '<p class="peq">Nenhuma loja registrada ainda.</p>'));
 
-  const cotas = COTAS_LOTE01[f.id] ?? COTAS_LOTE17[f.id] ?? COTAS_LOTE18[f.id] ?? COTAS_LOTE19[f.id] ?? COTAS_LOTE20[f.id] ?? COTAS_LOTE21[f.id] ?? COTAS_LOTE22[f.id] ?? COTAS_LOTE24[f.id];
+  const cotas = COTAS_LOTE01[f.id] ?? COTAS_LOTE17[f.id] ?? COTAS_LOTE18[f.modelo3d.mesmaDe ?? f.id] ?? COTAS_LOTE19[f.id] ?? COTAS_LOTE20[f.id] ?? COTAS_LOTE21[f.id] ?? COTAS_LOTE22[f.id] ?? COTAS_LOTE24[f.id];
   const comoFeito = [
     `<p>${f.modelo3d.nivel ? `<strong>${f.modelo3d.nivel}</strong> · ${esc(NIVEIS[f.modelo3d.nivel])}${f.modelo3d.detalhe ? ` (detalhe ${f.modelo3d.detalhe})` : ''}${f.modelo3d.origem ? ` · ${esc(f.modelo3d.origem)}` : ''}` : 'Ainda sem modelo 3D.'}</p>`,
     f.modelo3d.nivel && f.modelo3d.nota ? `<p class="peq">${esc(f.modelo3d.nota)}</p>` : '',

@@ -2554,9 +2554,39 @@
    },
    "modelo3d": {
     "nivel": "L1",
-    "detalhe": null,
+    "detalhe": "L1",
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): ângulos, altura dos ressaltos e folga do manual da versão a carburador; ressalto calculado para um levantamento suposto de 6,5 mm. Nada medido"
+    "nota": "modelo simples do lugar, na moto: medidas do ressalto pelo manual da versão a carburador; o resto suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "eixo_comando",
+      "ressalto_adm",
+      "ressalto_esc",
+      "rolamento_menor",
+      "rolamento_maior"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Com os dois rolamentos, que a prancha 5 põe no mesmo conjunto. Altura e ângulo dos ressaltos: manual da versão a carburador. Levantamento da válvula (6,5 mm) e a forma da curva: supostos. Nada medido.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 2,
+       "cego": true,
+       "laudo": "docs/lotes/conferencia-p48-p49.md",
+       "versoes": {
+        "Comando (média de 3 juízes)": 3.5
+       }
+      }
+     ]
+    }
    },
    "fotos": [
     {
@@ -2601,10 +2631,26 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): medidas do código, esferas simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: medidas do código 6202. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "rolamento_maior"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Medidas do código; esferas simples, sem gaiola nem vedação. Nada medido.",
+     "centrar": true
+    }
    },
    "fotos": [
     {
@@ -2647,10 +2693,26 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): medidas do código, esferas simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: medidas da descrição do catálogo. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "rolamento_menor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Medidas da descrição; esferas simples, sem gaiola nem vedação. Nada medido.",
+     "centrar": true
+    }
    },
    "fotos": [
     {
@@ -2693,10 +2755,26 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: tamanho pelo furo do rolamento; espessura suposta. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "anel_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; espessura e orelhas supostas. Nada medido.",
+     "centrar": true
+    }
    },
    "fotos": [
     {
@@ -2739,10 +2817,26 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: furo pelo eixo de 15 mm; o resto suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "espacador"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; diâmetro de fora e comprimento supostos. Nada medido.",
+     "centrar": true
+    }
    },
    "fotos": [
     {
@@ -2813,9 +2907,36 @@
    },
    "modelo3d": {
     "nivel": "L1",
-    "detalhe": null,
+    "detalhe": "L1",
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): 34 dentes contados na prancha 4 da UG2 e conferidos na foto da p. 5-17; passo suposto. Nada medido"
+    "nota": "modelo simples do lugar, na moto: 34 dentes contados na prancha 4 da UG2; passo suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "roda_comando",
+      "marcas_roda"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "34 dentes contados na prancha 4 da UG2 e conferidos na foto da p. 5-17. Passo da corrente suposto, e com ele o diâmetro. Nada medido.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 2,
+       "cego": true,
+       "laudo": "docs/lotes/conferencia-p48-p49.md",
+       "versoes": {
+        "Roda do comando (média de 3 juízes)": 4.0
+       }
+      }
+     ]
+    }
    },
    "fotos": [
     {
@@ -2883,10 +3004,26 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: rosca pela descrição da UG2; cabeça e comprimento supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "parafuso_comando"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; cabeça e comprimento supostos. Nada medido.",
+     "centrar": true
+    }
    },
    "fotos": [
     {
@@ -2930,9 +3067,26 @@
    },
    "modelo3d": {
     "nivel": "L1",
-    "detalhe": null,
+    "detalhe": "L1",
     "origem": "lab/src/pecas/lote18.ts (lote 18)",
-    "nota": "L1 simples; cotas do manual de serviço onde ele as traz (válvula, mola, ressalto, eixo do balancim, anéis) e suposição declarada no resto; posição no cabeçote por suposição de layout. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): corrente silenciosa, pelas fotos das p. 5-17 e 5-18; passo e 96 elos supostos. Na UG2 o código é JL511230 (ficha u4.8). Nada medido"
+    "nota": "modelo simples do lugar, na moto: laço em volta das duas rodas; passo suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "corrente"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Corrente silenciosa, de chapas com dentes, pelas fotos das p. 5-17 e 5-18. Passo de 6,35 mm e 96 elos supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "lado"
    },
    "fotos": [
     {
@@ -2956,9 +3110,9 @@
   },
   {
    "id": "p05.9",
-   "nome": "Tensor da corrente do comando (conjunto)",
+   "nome": "Tensor da corrente do comando",
    "sistema": "sis.motor",
-   "funcao": "Mantém a corrente do comando esticada: uma fita de mola gira um parafuso, e a rosca empurra a haste contra a guia. A corrente não a empurra de volta.",
+   "funcao": "Mantém a corrente do comando esticada: uma fita de mola gira um parafuso, e a rosca empurra a haste contra a guia. A corrente não a empurra de volta. Vem montado, num código só: corpo, parafuso, mola, haste e placa. As guias da corrente, a junta, o anel O e os parafusos de fixação têm código próprio.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3258,10 +3412,25 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: rosca e comprimento pela descrição do catálogo; cabeça suposta. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "parafusos_tensor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas/tensor/separado",
+       "texto": "Ver separado"
+      }
+     ],
+     "nota": "M6 × 20 pelo catálogo; cabeça e flange supostos. Os dois aparecem na distância em que prendem o tensor. Nada medido."
+    }
    },
    "fotos": [
     {
@@ -3448,10 +3617,25 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): forma simples. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: proporção da figura do catálogo, sem escala. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "parafuso_pivo"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples, pela figura do catálogo; todas as medidas supostas. Nada medido."
+    }
    },
    "fotos": [
     {
@@ -3508,10 +3692,37 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda. Na vista por dentro (#F5-TREM/valvulas, P49, ref/blender/valv_ug2.py): proporção da foto da p. 5-18 e da prancha 4 da UG2. Nada medido"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/lote18.ts (lote 18)",
+    "nota": "modelo simples do lugar, na moto: proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "guia_movel",
+      "guia_fixa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Os juízes deram 3,33 de 5, abaixo da meta de 3,5. Nada medido.",
+     "juizes": [
+      {
+       "rodada": 2,
+       "cego": true,
+       "laudo": "docs/lotes/conferencia-p48-p49.md",
+       "versoes": {
+        "Guias (média de 3 juízes)": 3.33
+       }
+      }
+     ]
+    },
+    "vista": "lado"
    },
    "fotos": [
     {
@@ -9430,7 +9641,7 @@
    "id": "u4.1",
    "nome": "Comando de válvulas (conjunto)",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Eixo com os ressaltos que abrem as válvulas, acionado pela corrente do comando na metade da rotação do virabrequim.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9445,9 +9656,39 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.1, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: medidas do ressalto pelo manual da versão a carburador; o resto suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "eixo_comando",
+      "ressalto_adm",
+      "ressalto_esc"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "O código da UG2 é outro, e não foi achada foto dele: a forma é a da versão a carburador, com os ângulos do manual dela. Aqui sem os rolamentos, que na UG2 são os itens 15 e 16. Nada medido.",
+     "centrar": true,
+     "juizes": [
+      {
+       "rodada": 2,
+       "cego": true,
+       "laudo": "docs/lotes/conferencia-p48-p49.md",
+       "versoes": {
+        "Comando (média de 3 juízes)": 3.5
+       }
+      }
+     ]
+    },
+    "mesmaDe": "p05.1"
    },
    "fotos": [],
    "compra": [],
@@ -9466,7 +9707,7 @@
    "id": "u4.3",
    "nome": "Guia da corrente (lado frouxo)",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Guia móvel, do lado frouxo da corrente: o tensor empurra esta guia, e ela estica a corrente.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9481,9 +9722,38 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.15, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "guia_movel"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "A guia do lado frouxo, uma das duas do kit 36JL0001. Proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Os juízes deram 3,33 de 5 às guias, abaixo da meta de 3,5. Nada medido.",
+     "juizes": [
+      {
+       "rodada": 2,
+       "cego": true,
+       "laudo": "docs/lotes/conferencia-p48-p49.md",
+       "versoes": {
+        "Guias (média de 3 juízes)": 3.33
+       }
+      }
+     ]
+    },
+    "mesmaDe": "p05.15",
+    "vista": "lado",
+    "soForma": 0
    },
    "fotos": [],
    "compra": [],
@@ -9501,7 +9771,7 @@
    "id": "u4.4",
    "nome": "Anel elástico interno",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Trava o rolamento maior do comando no cabeçote.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9516,9 +9786,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.4, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: tamanho pelo furo do rolamento; espessura suposta. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "anel_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; espessura e orelhas supostas. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.4"
    },
    "fotos": [],
    "compra": [],
@@ -9536,7 +9824,7 @@
    "id": "u4.5",
    "nome": "Espaçador do comando",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Fica entre o rolamento maior e a roda dentada do comando.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9551,9 +9839,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.5, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: furo pelo eixo de 15 mm; o resto suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "espacador"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; diâmetro de fora e comprimento supostos. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.5"
    },
    "fotos": [],
    "compra": [],
@@ -9571,7 +9877,7 @@
    "id": "u4.7",
    "nome": "Parafuso flangeado M8x1",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Prende a roda dentada no eixo de comando.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9586,9 +9892,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.7, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: rosca pela descrição da UG2; cabeça e comprimento supostos. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "parafuso_comando"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; cabeça e comprimento supostos. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.7"
    },
    "fotos": [],
    "compra": [],
@@ -9606,7 +9930,7 @@
    "id": "u4.8",
    "nome": "Corrente silenciosa",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Leva o giro do virabrequim ao eixo de comando.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9621,9 +9945,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.8, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: laço em volta das duas rodas; passo suposto. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "corrente"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Corrente silenciosa, de chapas com dentes, pelas fotos das p. 5-17 e 5-18. Passo de 6,35 mm e 96 elos supostos. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.8",
+    "vista": "lado"
    },
    "fotos": [],
    "compra": [],
@@ -9641,7 +9984,7 @@
    "id": "u4.15",
    "nome": "Rolamento de esferas 15x35x11-C3L",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Apoia o eixo de comando do lado da corrente.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9656,9 +9999,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.2, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: medidas do código 6202. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "rolamento_maior"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Medidas do código; esferas simples, sem gaiola nem vedação. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.2"
    },
    "fotos": [],
    "compra": [],
@@ -9676,7 +10037,7 @@
    "id": "u4.16",
    "nome": "Rolamento de esferas ID12XOD28XT8",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 4, Comando e tensor); a função ainda não foi descrita.",
+   "funcao": "Apoia a outra ponta do eixo de comando.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9691,9 +10052,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p05.3, a mesma peça na versão a carburador",
+    "nota": "modelo simples do lugar, na moto: medidas da descrição do catálogo. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-comando.glb",
+     "partes": [
+      "rolamento_menor"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Medidas da descrição; esferas simples, sem gaiola nem vedação. Nada medido.",
+     "centrar": true
+    },
+    "mesmaDe": "p05.3"
    },
    "fotos": [],
    "compra": [],

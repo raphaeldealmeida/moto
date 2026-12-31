@@ -23,6 +23,7 @@ export interface Geometria {
   cores?: string[];      // cor de cada forma, quando a peça tem mais de um material
   explosao: V3;          // deslocamento na vista explodida completa (m)
   rotulo: V3;            // onde ancorar o nome
+  semEnvelope?: boolean; // peças soltas entre si (dois parafusos): o diâmetro e a altura do grupo não dizem nada
   contexto?: boolean;    // peça de contexto: sempre translúcida
 }
 

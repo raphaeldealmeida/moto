@@ -15,13 +15,21 @@ export const COTAS_LOTE18: Record<string, string> = {
   'p04.10': `4 molas de válvula (uma por válvula, quantidade da prancha 4): comprimento livre 38,9 mm (${MS}; fato motor.valvula_mola_comprimento_livre). Diâmetro médio 17 mm e fio de 2 mm são suposição`,
   'p04.4': `balancim duplo da admissão: eixo Ø 10 mm (diâmetro do eixo 9,974 a 9,987 mm, furo 10,000 a 10,012 mm, ${MS}; fato motor.balancim_eixo_diametro); o corpo do balancim (34 × 58 × 12 mm) é suposição de layout`,
   'p04.5': `balancim duplo do escape: mesmo eixo Ø 10 mm do manual; corpo 34 × 58 × 12 mm é suposição de layout`,
-  'p05.1': `eixo de comando (um só, os balancins são duplos): altura do ressalto 30,34 mm na admissão e 30,29 mm no escape (${MS}); fatos motor.comando_ressalto_admissao e _escape (altura total do calcanhar ao nariz, aqui atravessando o eixo). Ø do eixo 18 mm, comprimento 120 mm, círculo-base de Ø 21,4 mm e largura dos ressaltos são suposição; 2 ressaltos (1 por balancim)`,
+  'p05.1': `eixo de comando (um só, os balancins são duplos): altura do ressalto 30,34 mm na admissão e 30,29 mm no escape (${MS}); fatos motor.comando_ressalto_admissao e _escape (altura total do calcanhar ao nariz, aqui atravessando o eixo). Ø do eixo 18 mm, comprimento 85 mm (o da vista por dentro), círculo-base de Ø 21,4 mm, lugar e largura dos ressaltos são suposição; 2 ressaltos (1 por balancim)`,
   'p05.6': 'roda dentada do comando: 34 dentes contados um a um na prancha 4 do catálogo da UG2 (a foto da p. 5-17 do manual de serviço confere, 33 a 34); passo de 6,35 mm da corrente silenciosa é suposição (não publicado); raio primitivo = passo / (2·sen(π/z)) = 34,4 mm; lado direito: o manual (p. 5-17) manda tirar a tampa da embreagem para soltar a corrente',
   'p07.8': 'roda dentada do virabrequim: 17 dentes (metade dos 34 do comando, razão 2:1 do quatro tempos); passo de 6,35 mm é suposição; raio primitivo 17,3 mm; lado direito (manual de serviço, p. 5-17)',
   'p05.8': 'corrente do comando: laço fechado tangente às duas rodas dentadas (fecho convexo), elo de 2,5 mm de raio; comprimento e número de elos não publicados',
   'p05.9': 'tensor da corrente: flange de 53 × 36 mm com furos a 40 mm, corpo de Ø 25 mm, haste de Ø 10 mm e ponta de Ø 14 mm, lidos nas fotos do JC101034 com a escala do furo do parafuso M6 (6,6 mm, por norma); espessuras e lugar no motor são suposição. A haste está recolhida, como vem na caixa; no motor ela avança até a guia',
   'p05.10': 'anel O do tensor: 10,15 mm por dentro e 1,5 mm de grossura (descrição da peça no catálogo da UG2, prancha 4, item 10); lugar no tensor lido na foto',
   'p05.12': 'junta do tensor: o contorno do flange do tensor, com 0,4 mm de espessura (suposição) e furos de Ø 6,6 mm',
+  'p05.2': 'rolamento 6202: 15 × 35 × 11 mm (código 6202 e catálogo da UG2, prancha 4, item 15); esferas não desenhadas aqui',
+  'p05.3': 'rolamento 12 × 28 × 8 mm (descrição nos dois catálogos); esferas não desenhadas aqui',
+  'p05.4': 'anel elástico interno para furo de 35 mm (o do rolamento maior); espessura de 1,3 mm e abertura são suposição',
+  'p05.5': 'espaçador: Ø 22 mm por fora, 15,2 mm por dentro e 12 mm de comprimento: suposição, com o furo pelo eixo de 15 mm',
+  'p05.7': 'parafuso flangeado M8 × 1 do comando (rosca pela descrição da UG2, prancha 4, item 7); cabeça de Ø 28 mm e comprimento de 25 mm são suposição',
+  'p05.11': 'dois parafusos M6 × 20 (código e descrição do catálogo), no lugar em que prendem o tensor; altura da cabeça e flange são suposição',
+  'p05.14': 'parafuso do pivô da guia móvel: Ø 6,9 mm no corpo, 13,2 mm na cabeça e 26 mm no total: suposição, pela proporção da figura',
+  'p05.15': 'guia fixa e guia móvel: linha e largura de 11 mm da vista por dentro, pela proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala',
   'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
   'p03.6': 'junta do cabeçote: placa de 90 × 110 × 1,5 mm entre o cilindro e o cabeçote: suposição (a de verdade é uma folha de aço com os furos do cilindro e dos prisioneiros)',
   'p01.1': 'tampa do cabeçote: caixa de 135 × 185 × 30 mm sobre o comando: suposição de layout (a caixa do cabeçote da moto L1 tem 150 × 200 mm)',
@@ -78,7 +86,7 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   g.push(balancim('p04.5', FE, '#a9885b'));
 
   // Eixo de comando e a roda dentada, no lado direito (o da tampa da embreagem, manual p. 5-17).
-  const tCam = 0.128, rCirc = 0.0107, ylado = -r.ladoCorrente * 0.062;          // círculo-base Ø 21,4 mm: suposição (o manual dá só a altura total do ressalto)
+  const tCam = 0.128, rCirc = 0.0107, ylado = -EIXO_T[2] / 1000;          // círculo-base Ø 21,4 mm: suposição (o manual dá só a altura total do ressalto)
   // Ressalto: círculo-base e nariz; altura total (calcanhar ao nariz) = fato comando_ressalto_*, atravessando o eixo.
   const lobo = (y: number, alt: number): Forma[] => [
     cil(P(tCam, 0, y), Y, rCirc, 0.008),
@@ -87,7 +95,7 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   const dentesC = 34, passo = 0.00635, dentesV = 17;
   const rC = passo / (2 * Math.sin(Math.PI / dentesC)), rV = passo / (2 * Math.sin(Math.PI / dentesV));
   g.push({ id: 'p05.1', cor: '#c0a060', explosao: esc(e, 0.24), rotulo: P(tCam, 0, 0.06),
-    formas: [cil(P(tCam), Y, 0.009, 0.12), ...lobo(0.022, valor('motor.comando_ressalto_admissao', s)), ...lobo(-0.022, valor('motor.comando_ressalto_escape', s))] });
+    formas: [cil(P(tCam, 0, -0.0129), Y, 0.009, 0.0854), ...lobo(0.008, valor('motor.comando_ressalto_admissao', s)), ...lobo(-0.008, valor('motor.comando_ressalto_escape', s))] });
   const centroC = P(tCam, 0, ylado), centroV = comY(K, ylado);
   g.push({ id: 'p05.6', cor: '#7fa36b', explosao: [0, -r.ladoCorrente * 0.12, 0], rotulo: centroC,
     formas: [{ tipo: 'engrenagem', centro: centroC, eixo: Y, raio: rC, dentes: dentesC, largura: 0.006, furo: 0.011 }] });
@@ -110,6 +118,24 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
     formas: [chapa(-103.2, -92.7, 0, 17.8, 5), chapa(-103.2, -92.7, FT, 6.3, 3.3), chapa(-103.2, -92.7, -FT, 6.3, 3.3), deX(-92.7, -75.4, 12.5), deX(-75.4, -52, 5.1), deX(-55.2, -45.7, 6.9)] });
   g.push({ id: 'p05.10', cor: '#2f343b', explosao: esc(f, -0.13), rotulo: M(-103), formas: [{ tipo: 'toro', centro: M(-103.05), eixo: f, raio: (0.01015 + 0.0015) / 2, secao: 0.00075 }] });
   g.push({ id: 'p05.12', cor: '#7a4630', explosao: esc(f, -0.05), rotulo: M(-92.5, FT), formas: [chapa(-92.7, -92.3, 0, 17.8, 13.2), chapa(-92.7, -92.3, FT, 6.3, 3.3), chapa(-92.7, -92.3, -FT, 6.3, 3.3)] });
+
+  // O que gira com o comando ou o prende, e as guias da corrente. No comando, `z` é a distância do meio do cabeçote para a direita, em mm.
+  const noComando = (z0: number, z1: number): [V3, number] => [P(tCam, 0, -(z0 + z1) / 2000), (z1 - z0) / 1000];
+  const arruela = (z0: number, z1: number, ext: number, int: number): Forma => { const [centro, espessura] = noComando(z0, z1); return { tipo: 'anel', centro, eixo: Y, raioExt: ext / 1000, raioInt: int / 1000, espessura }; };
+  const pinoC = (z0: number, z1: number, raio: number): Forma => { const [c, comp] = noComando(z0, z1); return cil(c, Y, raio / 1000, comp); };
+  const lateral = (mm: number): V3 => [0, (-mm * r.ladoCorrente) / 1000, 0];
+  g.push({ id: 'p05.2', cor: '#b4bac3', explosao: lateral(60), rotulo: P(tCam, 0, -0.0315), formas: [arruela(26.05, 37, 17.5, 7.5)] });
+  g.push({ id: 'p05.3', cor: '#b4bac3', explosao: lateral(-60), rotulo: P(tCam, 0, 0.026), formas: [arruela(-29.9, -21.95, 14, 6)] });
+  g.push({ id: 'p05.4', cor: '#565d69', explosao: lateral(75), rotulo: P(tCam, 0, -0.038), formas: [arruela(37.4, 38.7, 18.3, 15.2)] });
+  g.push({ id: 'p05.5', cor: '#b4bac3', explosao: lateral(90), rotulo: P(tCam, 0, -0.045), formas: [arruela(38.9, 50.9, 11, 7.6)] });
+  g.push({ id: 'p05.7', cor: '#565d69', explosao: lateral(150), rotulo: P(tCam, 0, -0.063), formas: [pinoC(38, 55.95, 3.3), pinoC(55.95, 58.15, 14), pinoC(58.15, 63, 6.6)] });
+  g.push({ id: 'p05.11', semEnvelope: true, cor: '#565d69', explosao: esc(f, -0.15), rotulo: M(-106, FT), formas: [FT, -FT].flatMap((y) => [deX(-102.3, -82.2, 2.95, y), deX(-107.3, -102.3, 5.4, y)]) });
+  const noMotor = (x: number, y: number, z: number): V3 => comY(soma(soma(K, esc(e, 0.223 + y / 1000)), esc(f, x / 1000)), -z / 1000);
+  const pivo = (z0: number, z1: number, raio: number): Forma => cil(noMotor(-47.4, -200.6, (z0 + z1) / 2), Y, raio / 1000, (z1 - z0) / 1000);
+  g.push({ id: 'p05.14', cor: '#565d69', explosao: lateral(60), rotulo: noMotor(-47.4, -200.6, 64), formas: [pivo(38, 59.9, 3.45), pivo(59.9, 64, 6.6)] });
+  const trilho = (p: [number, number][]): Forma => ({ tipo: 'tubo', pontos: p.map(([x, y]) => noMotor(x, y, 54)), raio: 0.0055 });
+  g.push({ id: 'p05.15', cor: '#8a8069', explosao: lateral(40), rotulo: noMotor(-31, -120, 54),
+    formas: [trilho([[-47.4, -206], [-37.5, -175.3], [-33.8, -154], [-31.3, -132.7], [-31, -111.4], [-30.5, -90.1], [-29.6, -58.5]]), trilho([[27.5, -189.5], [35.3, -159.6], [38.6, -128], [38.6, -97], [38.6, -76], [37.7, -45.2]])] });
 
   // Anéis no pistão (o pistão L1 tem Ø 72 mm e 45 mm de altura, centrado 12 mm acima do pino).
   const { pino } = bielaEm(r, 0);

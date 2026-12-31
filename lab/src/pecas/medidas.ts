@@ -63,7 +63,7 @@ function cotasDe(f: Forma): { assinatura: string; cotas: Cota[] } {
     }
     case 'tubo': {
       let L = 0; for (let i = 1; i < f.pontos.length; i++) L += norma(sub(f.pontos[i], f.pontos[i - 1]));
-      return { assinatura: `tubo ${mm(f.raio)}`, cotas: [{ rotulo: `Ø ${mm(2 * f.raio)}, comprimento esticado ≈ ${mm(L)}`, a: f.pontos[0], b: f.pontos[0] }] };
+      return { assinatura: `tubo ${mm(f.raio)} ${mm(L)}`, cotas: [{ rotulo: `Ø ${mm(2 * f.raio)}, comprimento esticado ≈ ${mm(L)}`, a: f.pontos[0], b: f.pontos[0] }] };
     }
   }
 }
@@ -95,7 +95,7 @@ function extremos(f: Forma): V3[] {
 export function medidas(g: Geometria): { n: number; cotas: Cota[] }[] {
   const grupos = new Map<string, { n: number; cotas: Cota[] }>();
   const ax = eixoDa(g);
-  if (ax && g.formas.length > 1) {
+  if (ax && g.formas.length > 1 && !g.semEnvelope) {
     let rMax = 0, hMin = Infinity, hMax = -Infinity;
     for (const f of g.formas) for (const pt of extremos(f)) {
       const d = sub(pt, ax.centro), h = d[0] * ax.eixo[0] + d[1] * ax.eixo[1] + d[2] * ax.eixo[2];

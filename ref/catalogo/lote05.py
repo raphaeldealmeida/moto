@@ -54,7 +54,7 @@ p(5, "5", [("JL511221", "")], 1, "Espaçador do eixo de comando", "Espaçador en
 p(5, "6", [("JL511220", ""), ("JL511231", "BS IV")], 1, "Engrenagem do comando (roda dentada)", "Recebe o movimento da corrente do comando.", principal=True)
 p(5, "7", [("DU101225", "")], 1, "Parafuso especial flangeado do comando", "Prende a roda dentada no eixo de comando.")
 p(5, "8", [("JL511222", "")], 1, "Corrente do comando", "Liga o virabrequim ao eixo de comando.", principal=True)
-p(5, "9", [("JC101034", "")], 1, "Tensor da corrente do comando (conjunto)", "Mantém a corrente do comando esticada.", principal=True)
+p(5, "9", [("JC101034", "")], 1, "Tensor da corrente do comando", "Mantém a corrente do comando esticada.", principal=True)
 p(5, "10", [("39266921", "não ilustrado")], 1, "Anel O do parafuso do tensor", "Veda o parafuso do tensor.", troca=True)
 p(5, "11", [("KADQ0620", "")], 2, "Parafuso sextavado do tensor", "Prende o tensor (2 unidades).")
 p(5, "12", [("CS101128", "")], 1, "Junta do tensor", "Veda o tensor no cilindro.", troca=True)
