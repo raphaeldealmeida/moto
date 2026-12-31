@@ -37,7 +37,7 @@ describe('fichas com as malhas das páginas (P81)', () => {
     }
   }, 120000);
   it('cada malha dos arquivos tem ficha ou está anotada em docs/lotes/malhas-fichas-p81.md', async () => {
-    const pasta = new URL('public/pecas/detalhado/', new URL('../', import.meta.url)), linhas: string[] = [], arquivos = (readdirSync(pasta) as string[]).filter((x) => /^(valv|cambio|freio|susp|arref|oleo|inj|elet|partida|roda|suporte)-.*\.glb$/.test(x)).sort();
+    const pasta = new URL('public/pecas/detalhado/', new URL('../', import.meta.url)), linhas: string[] = [], arquivos = (readdirSync(pasta) as string[]).filter((x) => /^(valv|cambio|freio|susp|arref|oleo|inj|elet|partida|roda|suporte|emb)-.*\.glb$/.test(x)).sort();
     for (const a of arquivos) {
       const arq = `pecas/detalhado/${a}`, s = await sistemaDe(arq), donas = new Map<string, string[]>(), nomes = [...lerGlb(arq).keys(), ...Object.keys(s.geradas ?? {})];
       for (const f of comPartes) if (f.modelo3d.detalhado!.arquivo === arq) for (const p of f.modelo3d.detalhado!.partes!.flatMap((x) => s.conjuntos?.[x] ?? [x])) donas.set(p, [...(donas.get(p) ?? []), f.id]);

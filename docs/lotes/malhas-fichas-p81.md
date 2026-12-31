@@ -272,6 +272,23 @@ Sem ficha: nenhuma.
 
 Sem ficha: farol_corpo, farol_lente, farol_lampada, ventoinha_aro, ventoinha_helice, central, quadro, quadro_cargas, parafuso_terra_3, parafuso_terra_4, parafuso_terra_5, parafuso_terra_1, parafuso_terra_2.
 
+## emb-pecas.glb
+
+| Malha | Fichas |
+|---|---|
+| assento | u17.15 |
+| aco | u17.7 |
+| alma | u17.6 |
+| faixa | u17.6 |
+| alma_estreita | u17.6 |
+| faixa_estreita | u17.6 |
+| anel | u17.16 |
+| mola | u17.10 |
+| parafuso | u17.11 |
+| placa | u17.8 |
+
+Sem ficha: nenhuma.
+
 ## freio-d-disco.glb
 
 | Malha | Fichas |

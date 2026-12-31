@@ -54,6 +54,11 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const a = 10 * RAD, X: V3 = [Math.sin(a), 0, Math.cos(a)], frente: V3 = [Math.cos(a), 0, -Math.sin(a)], tras = frente.map((x) => -x) as V3;
     return { lugar: parte === 'e' ? base(X, frente, [0, 1, 0]) : base(X, tras, [0, -1, 0]), cor: (n) => (n.startsWith('parafuso') ? '#b9bec6' : n === 'braco' ? '#3a3e45' : '#4a4f58') };
   }],
+  ['emb-', async () => {
+    const [{ refTrem }, { lugaresDetalhe }, { comY }] = await Promise.all([import('../pecas/trem-forca'), import('../pecas/embreagem'), import('../pecas/freio-d')]), r = refTrem(), l = lugaresDetalhe();
+    const COR: Record<string, string> = { alma: '#7b7a68', alma_estreita: '#7b7a68', faixa: '#b98645', faixa_estreita: '#b98645', aco: '#a9b1ba', placa: '#8f918c', parafuso: '#aab0b8', mola: '#7d6653', assento: '#55433f', anel: '#3f3330' };   // cores da foto da prancha 17
+    return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], comY(r.eixoEntrada, r.yPrimaria)), cor: (n) => COR[n], copias: (n) => l[n].map((p) => new THREE.Matrix4().makeTranslation(...p)) };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

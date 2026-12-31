@@ -50,3 +50,5 @@ Notas por peça na rodada 6:
 Os três explicaram certo, só pelo desenho, o que gira, o que para e quem aperta. Depois da rodada só mudaram quatro frases do passeio (o semáforo, a força das molas, o parafuso na torre), sem novo julgamento.
 
 **Críticas que ficaram:** platô mais vazado do que na foto; dedos da cesta largos e lisos; abas dos discos grossas; folga pouco visível, mesmo 6 vezes maior; a mola de baixo, cortada, vira pedaços soltos; no passo 3 a torre com o parafuso não aparece cortada.
+
+**Atualização de 31/12/2026 (P92):** o cubo julgado aqui tinha 36 dentes, supostos, com raio de 47 mm. Foi refeito com 30 dentes e 43,4 mm, e os setores do platô, que ficam dentro dele, encolheram para caber; as notas acima são da forma antiga. Detalhes em `docs/pendencias.md`, P92.

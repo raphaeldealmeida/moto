@@ -110,7 +110,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
-| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor feitos (31/12/2026) |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor e embreagem da UG2 feitos (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -997,7 +997,7 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 
 Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para-lama, bolha, banco, aba), levar a nota para a ficha; a forma continua na P76.
 
-**C. Uma foto só, peça simples: 9 fichas, mais as 5 da embreagem da UG2 citadas adiante.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
+**C. Uma foto só, peça simples: 9 fichas.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
 
 **Fora desta pendência:** unidade do ABS (P89); 12 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (cavaletes, protetor da corrente, cubo da coroa, caixa do filtro de ar e outras; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
 
@@ -1005,7 +1005,11 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 
 **Carcaça do motor (`u10.2`), o que falta (31/12/2026):** as 12 fotos são do motor montado; a ChapaMotoParts não tem a carcaça solta. Por fora dá para fazer em nível A; por dentro só há o desenho pequeno da prancha 10 e as medidas dos rolamentos. Antes de modelar, procurar foto da carcaça aberta (JL541025, 52JL1822, 36DT0085, JL501129).
 
-**Embreagem:** não modelar `p18.7` a `p18.10`, que são da moto antiga (quatro molas). As da UG2 (prancha 17, três molas) que ainda não têm 3D detalhado são discos de fricção (`u17.6`), discos de aço (`u17.7`), placa levantadora (`u17.8`), molas (`u17.10`) e parafusos (`u17.11`): formas simples, com foto na própria prancha. Entram no grupo C.
+**Feito em 31/12/2026, embreagem da UG2:** `ref/blender/embreagem_pecas_ug2.py` → `emb-pecas.glb`, um exemplar de cada peça, repetido pela ficha e pela página do trem de força: discos de fricção (`u17.6`), discos de aço (`u17.7`), placa levantadora (`u17.8`), molas (`u17.10`), parafusos (`u17.11`) e o par de anéis da mola anti-trepidação (`u17.15`, `u17.16`). Nenhuma loja tem foto destas peças: a referência é a foto da prancha 17, desdobrada em ângulo e raio.
+- **Correção no que já existia:** os discos de aço têm 30 dentes, e não 36 (contagem igual nos cinco discos; o mesmo programa acertou o número em discos sintéticos de 24 a 45 dentes), com a raiz em 0,79 e a ponta em 0,74 do raio. O cubo, o platô e o modelo simples foram refeitos para engrenar; a faixa de atrito do desenho passou de 48 para 45,5 mm, o dado do anúncio (a foto dá 45,4). O parafuso ficou com os 22 mm da prancha.
+- **Em aberto:** a foto mostra cinco discos de fricção; o sexto, estreito, sai da altura do pacote no manual (25,4 a 26,4 mm).
+- **Juízes às cegas, segunda rodada:** fricção 4,0 e 4,0; aço 4,0 e 4,0; anel 3,5 e 4,0; mola 3,5 e 3,5; placa 3,0 e 3,5; parafuso 2,5 e 3,0; cubo 3,0 (um juiz). Placa, parafuso e cubo ficam abaixo da meta, com o motivo na ficha; só mudam com foto melhor.
+- As fichas `p18.7` a `p18.10` são da moto antiga (quatro molas) e ficam de fora.
 
 **Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. Publicar por grupo: A de duas em duas, depois B, depois C.
 **Pronto:** as 10 do grupo A e as 27 do B abrem na ficha com 3D detalhado e com a nota dos juízes (média ≥ 3,5, ou o motivo escrito); as do grupo C feitas ou com o motivo; `foto_sem_3d.py` só lista o que está em "Fora desta pendência"; as peças do grupo A que aparecem por fora entram também na moto inteira (P91).

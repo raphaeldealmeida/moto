@@ -9587,7 +9587,7 @@
    "id": "u17.6",
    "nome": "Kit de discos de fricção",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
+   "funcao": "As abas de fora encaixam nas fendas da cesta: giram sempre com o motor. Apertados contra os discos de aço, arrastam o cubo e o câmbio.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9602,11 +9602,44 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "alma",
+      "faixa",
+      "alma_estreita",
+      "faixa_estreita"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São seis discos com oito abas. A foto da prancha mostra cinco; o sexto, mais estreito, sai da altura do pacote dada no manual (25,4 a 26,4 mm). As 48 pastilhas de cada face são uma leitura fraca da foto. Juízes às cegas: 4,0 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-discos.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 6 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "816d31995c2f9b022cb130e5e858ff7367b82ca22620a3adf0accef1f97e1247"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -9640,9 +9673,38 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "aco"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "A contagem na foto deu 30 dentes em cada um dos cinco discos; a largura da coroa foi acertada com discos sintéticos, borrados como a foto. Juízes às cegas: 4,0 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-discos.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 7 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "816d31995c2f9b022cb130e5e858ff7367b82ca22620a3adf0accef1f97e1247"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -9677,9 +9739,37 @@
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
     "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
-    "vista": "34t"
+    "vista": "moto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "placa"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Diâmetro e furo do meio pela foto, com a escala do cubo; a espessura, os relevos e o lugar dos três furos são supostos. Juízes às cegas: 3,0 e 3,5 de 5, abaixo da meta de 3,5: a foto só mostra três marcas fracas onde o desenho tem os furos. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    }
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-placa.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 8 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "89915fb3a21581a745f6c7697b3d36596b3e5be8b64ea1dd653edb65de225141"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -9720,7 +9810,7 @@
      "fotos": [
       "catalogo/fotos/ug2-17-cubo.png"
      ],
-     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de dentes e estrias. Nada medido.",
+     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Os 30 dentes e o raio deles são os que servem nos discos de aço, contados e lidos na mesma prancha (31/12/2026; antes eram 36, supostos). Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de estrias. Nada medido. A versão de 30 dentes teve um só juiz às cegas: 3,0 de 5, abaixo da meta de 3,5 (na foto a aba lisa parece mais estreita e os cantos das janelas, mais redondos); os 3,67 são da versão anterior.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-cubo.png",
@@ -9789,9 +9879,38 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "mola"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São três, desenhadas comprimidas, como ficam montadas (36,6 mm; livres têm 44,6 mm no manual). A grossura vem da foto (±2 mm); o arame e o número de voltas são supostos. Juízes às cegas: 3,5 e 3,5 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-molas.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 10 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a2584d90e0f64f93b6e17421e09a71f4134d6742f2526bbc67fcec19c1e6fbf3"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -9825,9 +9944,38 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "parafuso"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "M6 × 22, pelo nome na prancha; a cabeça sextavada com aba e o começo da rosca são supostos. Juízes às cegas: 2,5 e 3,0 de 5, abaixo da meta de 3,5: na foto, muito pequena, a haste parece mais comprida e fina; valem os 22 mm do catálogo. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-parafusos.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 11 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "421927b79a49cb58859275f82a3f1e49c912f76c46837ca560bab2e4620c9474"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -9878,7 +10026,7 @@
    "id": "u17.15",
    "nome": "Assento da mola amortecedora",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 17, Embreagem); a função ainda não foi descrita.",
+   "funcao": "Anel plano em que a mola anti-trepidação se apoia, dentro do último disco de fricção.",
    "noGrafo": false,
    "codigos": [
     {
@@ -9893,16 +10041,45 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "assento"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; largura e espessura são supostas. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-aneis.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 15 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "885468eef229ad7911ccc29f05472cc662775f9877657bf3443867d0e465f401"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "nome original no catálogo UG2: Seat Judder Spring",
-    "3D: coberta por u17.16 (o anel do lado da aba)"
+    "nome original no catálogo UG2: Seat Judder Spring"
    ],
    "catalogoUg2": {
     "prancha": "17",
@@ -9932,9 +10109,38 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto"
+    "nota": "arranjo das fotos do manual e da prancha 17 da UG2; espessuras oficiais, raios por foto, o resto suposto",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/emb-pecas.glb",
+     "partes": [
+      "anel"
+     ],
+     "origem": "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; a largura e o cone raso da mola são supostos. Juízes às cegas: 3,5 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/ug2-17-aneis.png",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+     "local": "prancha 17, item 16 (recorte da figura, no tamanho original)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "885468eef229ad7911ccc29f05472cc662775f9877657bf3443867d0e465f401"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

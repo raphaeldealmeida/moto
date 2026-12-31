@@ -2,8 +2,9 @@
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CAMINHO as DO_PAR, PARTES as CAMBIO, pose, type Par } from '../../pecas/cambio-viva';
-import { deslocar, FORMAS_POR_DISCO, M } from '../../pecas/embreagem';
+import { deslocar, FORMAS_POR_DISCO, lugaresDetalhe, M } from '../../pecas/embreagem';
 import { geometriaTrem } from '../../pecas/trem-forca';
 import { CURSO_PARADA, estadoSusp, PARTES as SUSP, quadroDe } from '../../pecas/susp-viva';
 import { PARTES_VALV, poseValv } from '../../pecas/valv-viva';
@@ -16,7 +17,7 @@ import { v3 } from '../tres';
 import { AMPLIA, AMPLIA_GASTO, brilhoDoCaminho, caminhoAceso, DAS_MOLAS, GASTO, molasAcesas, type Movimento } from './conta';
 import type { VerE } from './definicao';
 import { NOMES, type NomeE } from './nomes';
-import { AJUSTE, ATE_O_PINHAO, CENTRO, COR, CORTE_EIXO, DO_CAMBIO, ELOS, juntar, LUGAR_CAMBIO, LUGAR_MOTOR, partesSimples, pino, pintar as pintura, r, re, TINTAS, Z_PINHAO, type Anda } from './pecas';
+import { AJUSTE, ATE_O_PINHAO, CENTRO, COR, CORTE_EIXO, DO_CAMBIO, ELOS, juntar, lc, LUGAR_CAMBIO, LUGAR_MOTOR, partesSimples, pino, pintar as pintura, r, re, TINTAS, Z_PINHAO, type Anda } from './pecas';
 import { grupoDe, naEmbreagem, noTrem, type FocoE } from './separar';
 
 type Lugar = 'simples' | 'cambio' | 'motor' | 'roda' | 'balanca';
@@ -42,7 +43,7 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
   for (const p of partesSimples()) guardar(p.nome, p.id, p.anda, 'simples', p.geo, p.cor, p.acab, { k: p.k, mola: p.mola, risco: p.risco });
   { const f = geometriaTrem().find((g) => g.id === 'motor.carcaca')!.formas; guardar('carcaca', 'motor.carcaca', 'parada', 'simples', juntar(f, [0, 0, 0]), '#9aa3ad', 'fundido'); }
 
-  let faltam = 7; const carrega = (arq: string, quais: (n: string) => boolean, faz: (o: THREE.Mesh) => void) => new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/${arq}.glb`, (d) => { const l: THREE.Mesh[] = []; d.scene.traverse((o) => { if (o instanceof THREE.Mesh && quais(o.name)) l.push(o); }); l.forEach(faz); faltam--; });
+  let faltam = 8; const carrega = (arq: string, quais: (n: string) => boolean, faz: (o: THREE.Mesh) => void) => new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/${arq}.glb`, (d) => { const l: THREE.Mesh[] = []; d.scene.traverse((o) => { if (o instanceof THREE.Mesh && quais(o.name)) l.push(o); }); l.forEach(faz); faltam--; });
   for (const a of ['entrada', 'saida'] as const) carrega(`cambio-${a}`, (n) => DO_CAMBIO.includes(n) && CAMBIO[n].arquivo === a, (o) => {
     let g = o.geometry as THREE.BufferGeometry; if (o.name === 'eixo_entrada') g = ateOCorte(g);
     const { anda } = CAMBIO[o.name], miudo = /^(arr|trava|bucha|colar|placa|parafusos)/.test(o.name); guardar(o.name, /^(placa|parafusos)_pinhao/.test(o.name) ? 'trans.pinhao' : a === 'entrada' ? 'cambio.eixo_entrada' : 'cambio.eixo_saida', a, 'cambio', g, /^garras/.test(o.name) ? AZUIS.garra : miudo ? AZUIS.miudo : anda.startsWith('solta') ? AZUIS.solta : AZUIS.gira, 'aco');
@@ -52,6 +53,15 @@ export function cenaTrem(est: Estudio, moto: Fantasma) {
   carrega('susp-t-balanca', (n) => SUSP[n]?.arquivo === 'balanca' && /^(balanca|chapa_ponta|esticador_|espacador_roda|tampa_ponta|calco)/.test(n) && SUSP[n].anda !== 'quadro', (o) => { const eixo = !/^(balanca|chapa)/.test(o.name); guardar(o.name, eixo ? 'roda.t.eixo' : 'quadro.balanca', 'parada', 'balanca', o.geometry, eixo ? '#8f98a4' : '#7d8591', eixo ? 'aco' : 'escuro'); });
   // O platô e o cubo detalhados entram no lugar das formas simples, que são as conferidas contra colisão.
   for (const n of ['plato', 'cubo']) carrega(`embreagem-${n}`, () => true, (o) => { o.updateMatrixWorld(true); vivas.get(n)!.m.geometry = o.geometry.clone().applyMatrix4(o.matrixWorld).rotateY(Math.PI / 2); });
+  { // O mesmo com os discos, a placa, os parafusos e os anéis. As molas ficam as simples: a página as comprime.
+    const l = lugaresDetalhe(), QUAIS: Record<string, string[]> = { ...Object.fromEntries(Array.from({ length: re.nF - 1 }, (_, i) => [[`disco_${i}`, ['alma']], [`faixa_${i}`, ['faixa']], [`aco_${i}`, ['aco']]]).flat()), [`disco_${re.nF - 1}`]: ['alma_estreita'], [`faixa_${re.nF - 1}`]: ['faixa_estreita'], 'u17.8': ['placa'], 'u17.11': ['parafuso'], 'u17.16': ['assento', 'anel'] };
+    const giro = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(lc, 0, 0));
+    new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/emb-pecas.glb`, (d) => {
+      const g = new Map<string, THREE.BufferGeometry>(); d.scene.traverse((o) => { if (o instanceof THREE.Mesh) g.set(o.name, o.geometry); });
+      for (const [nome, malhas] of Object.entries(QUAIS)) vivas.get(nome)!.m.geometry = mergeGeometries(malhas.flatMap((n) => (/_\d$/.test(nome) ? [l[n][l[n].length > 1 ? Number(nome.at(-1)) : 0]] : l[n]).map((p) => g.get(n)!.clone().translate(...p).applyMatrix4(giro))));
+      faltam--;
+    });
+  }
   /** O eixo de entrada do câmbio só até onde começa a ponta que entra na embreagem. */
   function ateOCorte(g0: THREE.BufferGeometry) { const g = g0.index ? g0.toNonIndexed() : g0, p = g.getAttribute('position'), fica: number[] = []; for (let i = 0; i < p.count; i += 3) if ([0, 1, 2].every((j) => p.getX(i + j) * 1000 > CORTE_EIXO - 3)) fica.push(i, i + 1, i + 2); const s = g.clone(); s.setIndex(fica); return s; }
 

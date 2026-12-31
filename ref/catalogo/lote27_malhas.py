@@ -132,6 +132,16 @@ JB = "Juízes às cegas: 3,4 e 3,5 de 5, no limite da meta de 3,5: na peça o co
 a("suporte-motor-e"); f("p26.1", "braco", nota="As letras da fundição não são desenhadas. " + JB); f("p26.7", "chapa", nota="Juízes às cegas: 3,5 e 3,0 de 5, abaixo da meta de 3,5: o rebaixo em volta do parafuso de cima e a dobra da aba são mais marcados na peça."); f("u24.9", "parafuso_1 parafuso_2", nota="São quatro, dois de cada lado; aparecem os do lado esquerdo.")
 a("suporte-motor-d"); f("p26.2", "braco", nota="O braço é o espelho do esquerdo; só a chapa do radiador muda de um lado para o outro. As letras da fundição não são desenhadas. " + JB); f("p26.8", "chapa arame", nota="A guia de arame é soldada na chapa. Juízes às cegas: 3,0 e 3,0 de 5, abaixo da meta de 3,5: na peça o degrau entre os parafusos é mais fundo, a aba do furo é mais larga e o arame, mais redondo; as fotos são pequenas e escuras.")
 
+# ---- 10. Embreagem da UG2 (P92): um arquivo com um exemplar de cada; a ficha repete os que são vários
+S["emb-"] = ("F5-TREM", "Ver funcionando", "ref/blender/embreagem_pecas_ug2.py (Blender 4.2), P92: as mesmas peças da página do trem de força", "Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.")
+a("emb-pecas")
+f("u17.6", "alma faixa alma_estreita faixa_estreita", nota="São seis discos com oito abas. A foto da prancha mostra cinco; o sexto, mais estreito, sai da altura do pacote dada no manual (25,4 a 26,4 mm). As 48 pastilhas de cada face são uma leitura fraca da foto. Juízes às cegas: 4,0 e 4,0 de 5.")
+f("u17.7", "aco", nota="A contagem na foto deu 30 dentes em cada um dos cinco discos; a largura da coroa foi acertada com discos sintéticos, borrados como a foto. Juízes às cegas: 4,0 e 4,0 de 5.")
+f("u17.8", "placa", nota="Diâmetro e furo do meio pela foto, com a escala do cubo; a espessura, os relevos e o lugar dos três furos são supostos. Juízes às cegas: 3,0 e 3,5 de 5, abaixo da meta de 3,5: a foto só mostra três marcas fracas onde o desenho tem os furos.")
+f("u17.10", "mola", nota="São três, desenhadas comprimidas, como ficam montadas (36,6 mm; livres têm 44,6 mm no manual). A grossura vem da foto (±2 mm); o arame e o número de voltas são supostos. Juízes às cegas: 3,5 e 3,5 de 5.")
+f("u17.11", "parafuso", nota="M6 × 22, pelo nome na prancha; a cabeça sextavada com aba e o começo da rosca são supostos. Juízes às cegas: 2,5 e 3,0 de 5, abaixo da meta de 3,5: na foto, muito pequena, a haste parece mais comprida e fina; valem os 22 mm do catálogo.")
+f("u17.16", "anel", nota="Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; a largura e o cone raso da mola são supostos. Juízes às cegas: 3,5 e 4,0 de 5."); f("u17.15", "assento", nota="Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; largura e espessura são supostas.")
+
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)

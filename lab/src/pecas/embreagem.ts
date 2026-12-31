@@ -17,8 +17,14 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Discos', valor: '6 de atrito (3,0 mm) e 5 de aço (1,6 mm)', origem: 'manual', fonte: 'Training Notes (espessuras) e prancha 17 da UG2 (5 de aço); 6 de atrito é o que fecha a altura publicada do pacote, 25,4 a 26,4 mm' },
   { o: 'Molas e parafusos', valor: '3 de cada', origem: 'manual', fonte: 'prancha 17 da UG2, itens 10 e 11 (a versão anterior tem 4)' },
   { o: 'Raio externo dos discos', valor: '55 mm', origem: 'anúncio', fonte: 'disco paralelo Newfren da KTM 200 Duke (110 mm de diâmetro); as fotos do manual, p. 6-13, dão o mesmo' },
-  { o: 'Raio interno da faixa de atrito', valor: '45,5 mm (o desenho usa 48)', origem: 'anúncio', fonte: 'mesmo anúncio (91 mm de diâmetro); o desenho ainda não foi ajustado' },
-  { o: 'Dentes do cubo, abas dos discos, janelas e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
+  { o: 'Raio interno da faixa de atrito', valor: '45,5 mm', origem: 'anúncio', fonte: 'mesmo anúncio (91 mm de diâmetro); a foto da prancha 17 da UG2 dá 45,4' },
+  { o: 'Dentes dos discos de aço e do cubo', valor: '30', origem: 'foto', fonte: 'prancha 17 da UG2: a contagem dá 30 em cada um dos cinco discos de aço; no cubo a foto não deixa contar' },
+  { o: 'Coroa dos discos de aço', valor: 'raiz dos dentes em 0,79 do raio e ponta em 0,74', origem: 'foto', fonte: 'mesma foto, comparada com discos sintéticos borrados do mesmo jeito (±0,01)' },
+  { o: 'Abas dos discos de fricção', valor: '8, com um terço do passo', origem: 'foto', fonte: 'prancha 17 da UG2, três discos' },
+  { o: 'Pastilhas dos discos de fricção', valor: 'umas 48', origem: 'foto', fonte: 'prancha 17 da UG2: leitura fraca, em dois discos; a foto do kit da versão anterior também mostra umas 48' },
+  { o: 'Grossura da mola', valor: '18,6 mm', origem: 'foto', fonte: 'prancha 17 da UG2, item 10, com a escala do cubo (±2 mm); arame e voltas são supostos' },
+  { o: 'Parafusos da placa', valor: 'M6 × 22 mm', origem: 'manual', fonte: 'prancha 17 da UG2, item 11' },
+  { o: 'Janelas do cubo e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
   { o: 'Janelas e braços do cubo, torres e furo do platô', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, itens 5 e 9, lidos por dois agentes sem contexto (±8°, ±5 % do raio)' },
   { o: 'Molas apoiadas nos braços, parafusos nas torres, altura e rampa das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas; nenhuma foto mostra a montagem' },
   { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
@@ -48,14 +54,14 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 }
 
 // ---------- Medidas do desenho (m) ----------
-const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.046;
+const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.0435;
 export const M = {
-  ferodo: [0.0480, 0.0550], alma: [0.0476, 0.0553], aba: 0.0604, estreito: 0.0508,
-  aco: [0.0474, 0.0553], acoDente: 0.0453, cuboDente: 0.0470, cuboVale: 0.0450, cuboFuro: 0.0425,
+  ferodo: [0.0455, 0.0550], alma: [0.0453, 0.0553], aba: 0.0604, estreito: 0.0508,
+  aco: [0.0437, 0.0553], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389,
   cestaInt: 0.0572, cestaExt: 0.0606,
   sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
 } as const;
-export const N_DENTES_CUBO = 36, N_ABAS = 8;
+export const N_DENTES_CUBO = 30, N_PASTILHAS = 48, N_ABAS = 8;
 
 const pol = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
 const circ = (r: number, n = 96, cx = 0, cz = 0): P2[] => Array.from({ length: n }, (_, i) => { const p = pol(r, (i * 2 * Math.PI) / n); return [p[0] + cx, p[1] + cz]; });
@@ -119,6 +125,15 @@ export function deslocar(id: string, k: number, afast: number, ex: number, nF: n
   }
 }
 export const FORMAS_POR_DISCO = 3;
+/** Onde fica cada exemplar das malhas de `emb-pecas.glb`: [x, z, s] em metros, com a embreagem fechada. O arquivo tem um de cada (X = x, Y = z, Z = s). */
+export function lugaresDetalhe(s: Subst = {}): Record<string, V3[]> {
+  const e = refEmbreagem(s), disco = (i: number): V3 => [0, 0, e.sPack0 + i * (e.ef + e.ea)], em = (a: (k: number) => number, h: number) => [0, 1, 2].map((k): V3 => [...pol(R_COL, a(k)), h]);
+  const largos = Array.from({ length: e.nF - 1 }, (_, i) => disco(i)), ultimo = [disco(e.nF - 1)];
+  return {
+    alma: largos, faixa: largos, alma_estreita: ultimo, faixa_estreita: ultimo, aco: largos.map(([x, z, h]): V3 => [x, z, h + e.ef]),
+    placa: [[0, 0, e.sPlaca]], parafuso: em(angCol, e.sPlaca + 0.0024), mola: em(angMola, M.sAlmaFim), assento: [[0, 0, e.sPack1 - 0.0028]], anel: [[0, 0, e.sPack1 - 0.001]],
+  };
+}
 /** Quem gira com o motor, quem gira com o câmbio e quem não gira (o acionador). */
 export const LADO: Record<string, 'motor' | 'cambio' | 'acionador'> = {
   'embreagem.cesta': 'motor', 'embreagem.discos': 'motor', 'trans.primaria_motora': 'motor',
@@ -163,9 +178,9 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     const a = e.sPack0 + i * (e.ef + e.ea), t = e.ef;
     const ultimo = i === e.nF - 1, ri = ultimo ? M.estreito : M.ferodo[0];  // o de fora é mais estreito: a mola anti-trepidação cabe dentro dele
     discos.push(
-      placa(a + 0.27 * t, a + 0.73 * t, dentado(M.alma[1], M.aba, N_ABAS, 0.28, 0, 8), [circ(ultimo ? M.estreito : M.alma[0], 144)]),
-      placa(a, a + 0.27 * t, dentado(M.ferodo[1] - 0.0052, M.ferodo[1], 32, 0.8), [circ(ri, 144)]),
-      placa(a + 0.73 * t, a + t, dentado(M.ferodo[1] - 0.0052, M.ferodo[1], 32, 0.8), [circ(ri, 144)]),
+      placa(a + 0.27 * t, a + 0.73 * t, dentado(M.alma[1], M.aba, N_ABAS, 0.34, 0, 8), [circ(ultimo ? M.estreito : M.alma[0], 144)]),
+      placa(a, a + 0.27 * t, dentado((ultimo ? ri : M.ferodo[0]) + 0.0006, M.ferodo[1], N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
+      placa(a + 0.73 * t, a + t, dentado((ultimo ? ri : M.ferodo[0]) + 0.0006, M.ferodo[1], N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
     );
     coresD.push('#8f6236', '#d9a04c', '#d9a04c');
   }
@@ -177,7 +192,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.aco[1], 144), [circ(0.0205, 72), ...cols.map((_, k) => setorRedondo(0.026, 0.041, angMola(k), 26 * GR, 0.003))]),
     placa(M.sPlato[0], M.sPlato[0] + 0.0022, circ(M.aco[1], 144), [circ(0.0205, 72), ...Array.from({ length: 6 }, (_, k) => setorRedondo(0.0245, 0.0455, angCol(0) + (k * 60 + 30) * GR, 26.5 * GR, 0.0025))]),
     // 3 setores altos e largos (foto) e, sobre cada um, a torre que passa pela janela do cubo, com o furo do parafuso.
-    ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setorRedondo(0.0207, 0.0422, angCol(k), 31 * GR, 0.002))),
+    ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setorRedondo(0.0207, 0.0386, angCol(k), 31 * GR, 0.002))),
     ...cols.flatMap(([cx, cz], k) => { const c = setor(0.023, 0.0365, angCol(k) - 20 * GR, angCol(k) + 20 * GR); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, S_TORRE, c, [circ(0.003, 36, cx, cz)])]; }),
     ...cols.map(([cx, cz]) => disco(S_TORRE, e.sPlaca, 0.0062, 0.003, cx, cz)),
   ]);
@@ -186,7 +201,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     const a = e.sPack0 + e.ef + i * (e.ef + e.ea);
     return placa(a, a + e.ea, circ(M.aco[1], 144), [dentado(M.aco[0], M.acoDente, N_DENTES_CUBO, 0.42, passoD / 2)]);
   }));
-  mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, 0.0503, 0.0476), disco(e.sPack1 - 0.001, e.sPack1, 0.0503, 0.0476)]);
+  mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, 0.0503, 0.0465), disco(e.sPack1 - 0.001, e.sPack1, 0.0503, 0.0465)]);
   const janelas = cols.map((_, k) => setorRedondo(0.02, 0.0376, angCol(k), 25 * GR, 0.002));
   const bracos = assentos.map((_, k) => setor(0.017, M.cuboFuro - 2e-5, angMola(k) - 27.5 * GR, angMola(k) + 27.5 * GR)), copos = assentos.map(([cx, cz]) => circ(0.0104, 48, cx, cz));
   mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.aco[1] + 0.006, [
@@ -199,7 +214,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     ...assentos.map(([cx, cz]) => disco(M.sAlmaFim, M.sAlmaFim + 0.002, 0.006, 0, cx, cz)),   // guias das molas
     disco(e.sPack1, e.sPack1 + M.espAba, M.aco[1], M.cuboFuro),
   ]);
-  const fio = 0.0017, rm = 0.0084, voltas = 9;
+  const fio = 0.0016, rm = 0.0077, voltas = 9;
   mais('u17.10', '#7fe0ea', (M.sAlmaFim + e.sPlaca) / 2 + 0.012, R_COL + 0.016, assentos.map(([cx, cz]) => {
     const n = voltas * 18, L0 = M.sAlmaFim + fio, L1 = e.sPlaca - fio;
     const pontos: V3[] = Array.from({ length: n + 1 }, (_, i) => {
@@ -212,11 +227,11 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   }));
   mais('u17.8', '#3d74bd', e.sPlaca + 0.002, -0.046, [
     placa(e.sPlaca, e.sPlaca + 0.0024, circ(0.04, 96), [circ(0.0178, 60), ...cols.map(([cx, cz]) => circ(0.0031, 20, cx, cz))]),
-    disco(e.sPlaca, e.sPlaca + 0.0012, 0.0178, 0.0135),
-    disco(e.sPlaca + 0.0024, e.sPlaca + 0.0036, 0.0388, 0.0352), disco(e.sPlaca + 0.0024, e.sPlaca + 0.0036, 0.0222, 0.0195),   // relevos da foto
+    disco(e.sPlaca, e.sPlaca + 0.0012, 0.0178, 0.0146),
+    disco(e.sPlaca + 0.0024, e.sPlaca + 0.003, 0.0388, 0.0352), disco(e.sPlaca + 0.0024, e.sPlaca + 0.003, 0.0213, 0.0187),   // relevos da foto
   ]);
   mais('u17.11', '#dfe9f5', e.sPlaca + 0.006, R_COL + 0.004, cols.flatMap(([cx, cz]) => [
-    placa(e.sPlaca + 0.0024, e.sPlaca + 0.0064, hex(0.0052, cx, cz)), disco(e.sPlaca - 0.016, e.sPlaca + 0.0024, 0.0029, 0, cx, cz)]));
+    placa(e.sPlaca + 0.0024, e.sPlaca + 0.0036, circ(0.0064, 36, cx, cz)), placa(e.sPlaca + 0.0036, e.sPlaca + 0.008, hex(0.0046, cx, cz)), disco(e.sPlaca + 0.0024 - 0.022, e.sPlaca + 0.0024, 0.0029, 0, cx, cz)]));
   mais('p18.13', '#93a7bd', 0.04, -0.02, [placa(0.0365, 0.043, hex(0.014), [circ(0.0092, 36)])]);
 
   // Acionador (cinza): não gira com o câmbio; só empurra.
