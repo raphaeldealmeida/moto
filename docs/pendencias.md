@@ -107,6 +107,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
+| P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -888,3 +889,29 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Pedido do dono (31/12/2026):** ao clicar numa imagem de referência, abrir ali mesmo um visualizador em tela cheia, com nome, descrição, avançar, voltar e uma grade com todas.
 **Feito:** `lab/src/ui/galeria.ts`, ligado num ponto só (`main.ts`): toda imagem dentro de `<figure>` entra sozinha, junto com as do mesmo quadro (fichas do catálogo e páginas dos sistemas, inclusive as versões anteriores). Na página de prancha, passa por todas as pranchas do catálogo, com link para cada uma. Também amplia, vai à tela cheia do aparelho, aceita teclado e dedo, e o botão de voltar do celular fecha as imagens. Ctrl+clique e botão do meio continuam do navegador. A rodinha do mouse aproxima e afasta no ponto do cursor (também + e −). Conferência: `tests/galeria.mjs`.
 **Fora:** a foto de comparar na moto inteira (`.moto-foto`), que faz parte da cena.
+
+## P89: unidade do ABS em 3D detalhado
+
+**Pedido do dono (31/12/2026):** a unidade do ABS (JR131984) é a peça do sistema que ficou sem 3D detalhado.
+**Ler:** prancha 37 da UG2 (`lab/public/catalogo/fotos/ug2-37.jpg`); ficha `abs.unidade`; a P87; `lab/src/pecas/freio-d.ts` (`abs.unidade`, `r.abs` e as pontas das mangueiras) e `freio-t.ts`; `ref/blender/freio_d_ug2.py` e `abs_ug2.py`; skill `mecanismo-vivo`.
+**Situação:** nas páginas dos dois freios, na moto inteira e na ficha, a unidade é uma caixa roxa de 90 × 75 × 65 mm com um cilindro embaixo. Tamanho e forma são supostos, e o cilindro não aparece nas fotos nem na prancha. A ficha só tem foto da unidade antiga, de um canal (JL131929).
+
+**Referências achadas (ChapaMotoParts, usadas, abrem com `ref/catalogo/chapamoto.py --fotos`; ainda não registradas na ficha):**
+
+| Peça | Anúncio | Fotos que servem |
+|---|---|---|
+| Unidade | `00531606`, `/central-abs-dominar-ns-200-2025-2026-original` | 1 a 4 (a 1 tem a moto ao lado; a 4 é o conector de perto) |
+| Unidade, mais ângulos | `00515363`, `/central-abs-dominar-d200-2023-2025-original` | 1 a 6 |
+| Suporte (JF113852) | `00531679`, `/suporte-central-abs-dominar-ns-200-2025-2026-original` | 1 a 3 |
+| Mangueiras | `00531626`, `/kit-cano-mangueiras-do-abs-dominar-ns-200-2025-2026-original` | 1 a 3 |
+
+**O que as fotos mostram, à primeira vista (confirmar no inventário):** bloco de alumínio usinado, com rebaixos ao longo; numa face, duas tampas redondas grandes e furos pequenos nos cantos; quatro ligações com parafuso oco (banjo), com marca azul em algumas; tampa preta de plástico, chanfrada, com presilhas; conector preto de duas fileiras de pinos, que passa da ponta do bloco.
+**Fazer:**
+1. Registrar as fotos nas fichas `abs.unidade` e na do suporte (skill `referencias`), e procurar cota ou peso publicados. Sem cota, tirar a escala do parafuso banjo ou de outra peça de tamanho conhecido na mesma foto.
+2. Inventário por um juiz sem contexto: bloco, tampa, conector, furos e ligações.
+3. Script no Blender com bloco, tampa, conector e os quatro parafusos banjo em malhas separadas; suporte, guia das mangueiras (JF131975), coxins e parafusos da prancha 37.
+4. Pôr no lugar da caixa nas páginas dos dois freios e na moto inteira. A prancha põe a unidade sobre o suporte, com as ligações para cima; ligar cada mangueira à sua entrada ou saída (manete, pinça dianteira, pedal, pinça traseira). Se nenhuma fonte disser qual é qual, escolher uma ordem e rotular como suposição.
+5. Conferir as fichas dos itens 4 a 13 da prancha 37 e ligar o 3D às que existirem.
+
+**Pronto:** nada atravessa quadro, tanque nem mangueiras; cada mangueira termina na sua ligação; 2 a 3 juízes às cegas, com média ≥ 3,5 ou o motivo na ficha; a ficha abre com a peça nova; as páginas dos freios seguem leves e sem erro de console.
+**Não fazer:** desenhar o miolo (válvulas, bomba, motor) como se fosse visto, porque nenhuma foto o mostra: se entrar numa vista por dentro, só como esquema, rotulado; extrudar contorno de foto; mudar a conta do ABS (E007) ou a posição `abs.x` e `abs.altura` sem fonte; usar a unidade de um canal como modelo.
