@@ -491,3 +491,34 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
 .inj-tempos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px 4px; margin: 0 0 4px; } .inj-tempos em { font-style: normal; font-size: 0.7rem; padding: 0 3px; border-radius: 3px; opacity: 0.55; } .inj-tempos em.agora { opacity: 1; background: var(--tinta); color: var(--papel); }
 .inj-lente { position: absolute; z-index: 1; border: 2px solid var(--tinta); border-radius: 10px; pointer-events: none; } .inj-lente[hidden] { display: none; } .inj-lente span { position: absolute; left: 4px; bottom: 3px; font-size: 0.72rem; padding: 0 5px; border-radius: 4px; background: var(--papel); border: 1px solid var(--linha); }
 @media (max-width: 759px) { .inj-visor { font-size: 0.7rem; gap: 3px; } .inj-visor > div { padding: 3px 6px; } .inj-voltas i { width: 52px; height: 15px; } .inj-voltas b { line-height: 14px; font-size: 0.62rem; } .inj-tempos em { font-size: 0.6rem; } .inj-lente span { font-size: 0.6rem; } }
+
+/* Imagens de referência ocupando a janela (ui/galeria.ts) */
+a.abre-galeria { display: block; cursor: zoom-in; }
+.gal-trava { overflow: hidden; }
+.galeria { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--fundo); color: var(--tinta); }
+.galeria [hidden] { display: none !important; }
+.gal-tela { height: 100%; display: flex; flex-direction: column; background: var(--fundo); }
+.gal-topo { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; max-width: none; margin: 0; padding: 8px 12px; }
+.gal-conta { color: var(--suave); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gal-botoes { display: flex; gap: 6px; }
+.galeria button { font: inherit; color: var(--tinta); background: var(--papel); border: 1px solid var(--linha); border-radius: 8px; cursor: pointer; }
+.galeria button:hover { border-color: var(--diant); }
+.galeria button:focus-visible { outline: 3px solid var(--diant); outline-offset: 1px; }
+.gal-botoes button { display: flex; align-items: center; justify-content: center; gap: 7px; min-width: 44px; min-height: 44px; padding: 6px 12px; font-size: 0.9rem; }
+.gal-palco { flex: 1; min-height: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px; }
+.gal-seta { flex: none; display: grid; place-items: center; width: 52px; height: 72px; }
+.gal-quadro { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; justify-content: center; touch-action: pan-y pinch-zoom; user-select: none; }
+.gal-quadro img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.gal-quadro.perto { display: block; overflow: auto; touch-action: auto; border: 1px solid var(--linha); border-radius: 8px; }
+.gal-quadro.perto img { height: auto; max-width: none; display: block; background: #fff; cursor: zoom-out; }
+.gal-texto { flex: none; width: min(100%, 900px); max-height: 26vh; overflow: auto; margin: 0 auto; padding: 10px 16px 14px; text-align: center; }
+.gal-texto h2 { margin: 0; font-size: 1.1rem; } .gal-texto p { margin: 4px 0 0; font-size: 0.92rem; } .gal-texto small { color: var(--suave); }
+.gal-grade { flex: 1; min-height: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); grid-auto-rows: max-content; gap: 10px; align-content: start; padding: 4px 12px 16px; }
+.gal-grade button { width: 100%; display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left; } .gal-grade button[aria-current] { border-color: var(--diant); box-shadow: 0 0 0 2px var(--diant); }
+.gal-grade img { width: 100%; height: 150px; object-fit: contain; background: #fff; display: block; } .gal-grade span { padding: 7px 9px; font-size: 0.82rem; line-height: 1.3; }
+@media (max-width: 700px) {
+  .gal-botoes button { padding: 6px; } .gal-botoes span { display: none; } .gal-topo { padding: 6px 8px; }
+  .gal-palco { position: relative; padding: 0 6px; } .gal-seta { position: absolute; bottom: 6px; width: 48px; height: 48px; z-index: 1; opacity: 0.92; } .gal-antes { left: 10px; } .gal-depois { right: 10px; }
+  .gal-palco:has(.perto) .gal-seta { display: none; }
+  .gal-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 4px 8px 12px; } .gal-grade img { height: 120px; }
+}

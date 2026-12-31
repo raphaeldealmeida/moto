@@ -3,6 +3,7 @@
 import { experimentos } from './fatos';
 import { enderecoAula, faixaAssuntos, ligacoesDe, nomeAula } from '../../comum/assuntos.js';
 import { grafo } from './pecas/grafo';
+import { ligarGaleria, prepararFotos } from './ui/galeria';
 import { enderecoForaDaqui, GRUPOS_LAB, GRUPOS_MANUTENCAO, GRUPOS_PECAS, lerRota, moduloDaRota, NOME_MODULO, PERGUNTAS_LAB, type Grupo, type Modulo } from './modulos';
 
 const MODULO = (document.documentElement.dataset.modulo ?? 'lab') as Modulo;
@@ -138,7 +139,8 @@ function acertarLinks(raiz: ParentNode) {
     if (t && !a.title) a.title = t;
   });
 }
-new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) acertarLinks(m.target as Element); }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) { acertarLinks(m.target as Element); prepararFotos(m.target as Element); } }).observe(document.body, { childList: true, subtree: true });
+ligarGaleria();   // clicar numa imagem de referência abre todas as do quadro, sem sair da página
 
 function abrir() {
   const { id, arg } = lerRota(location.hash);

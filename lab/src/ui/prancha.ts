@@ -5,6 +5,7 @@ import { catalogoPadrao, catalogosDePranchas, chaveDaFicha, fichaDoItemUg2, fich
 import ug2Json from '../../../dados/catalogo-ug2.json';
 import { grafo } from '../pecas/grafo';
 import { h } from './comum';
+import { porLista } from './galeria';
 
 const ug2 = (ug2Json as unknown as { pranchas: { numero: string; itens: ItemUg2[] }[] }).pranchas;
 const itensUg2 = (chave: string) => ug2.find((p) => p.numero === chave)?.itens ?? [];
@@ -106,11 +107,13 @@ export function montarPranchas(alvo: HTMLElement, arg?: string) {
     }).join('');
     miolo.innerHTML = `<h3>${esc(rotuloPrancha(atual))} <small>· ${esc(atual.titulo)}</small></h3>`
       + `<div class="prancha-duas"><figure class="figura-prancha"><a href="${BASE}${atual.imagem}" target="_blank" rel="noopener"><img src="${BASE}${atual.imagem}" alt="Prancha ${esc(atual.chave)}: ${esc(atual.titulo)}" loading="lazy"></a>`
-      + `<figcaption>Prancha ${esc(atual.chave)} do catálogo de peças da Bajaj (${esc(dadosCat.rotulo)}). Clique para ampliar.</figcaption></figure>`
+      + `<figcaption>Prancha ${esc(atual.chave)} do catálogo de peças da Bajaj (${esc(dadosCat.rotulo)}). Clique para ampliar e passar por todas.</figcaption></figure>`
       + `<div class="tabela-prancha"><p class="peq">${linhasP.length} itens · ${com3d} com 3D · ${comLoja} com loja</p>`
       + `<table class="catalogo"><thead><tr><th>Ref</th><th>Código</th><th>Peça</th><th>Qtd</th><th>3D</th><th></th></tr></thead><tbody>${linhas}</tbody></table>`
       + (linhasP.length ? '' : '<p class="peq">Nenhuma ficha nesta prancha ainda.</p>') + '</div></div>'
       + `<p class="peq">${pranchaAnterior()} · ${pranchaSeguinte()}</p>`;
+    porLista(miolo.querySelector('.figura-prancha')!, () => ({ inicio: pranchas.indexOf(atual), fotos: pranchas.map((p) => ({ src: BASE + p.imagem, nome: `${rotuloPrancha(p)} · ${p.titulo}`, rotulo: rotuloPrancha(p),
+      descricao: `Catálogo de peças da Bajaj (${esc(dadosCat.rotulo)}).${p.chave === atual.chave ? '' : ` <a href="${rota(p.chave)}">Ver as peças desta prancha</a>`}` })) }));
     miolo.querySelector('.linha-destaque')?.scrollIntoView({ block: 'center' });
   }
   const idx = pranchas.findIndex((p) => p.chave === atual.chave);

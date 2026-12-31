@@ -19,6 +19,9 @@ import { chaveDaFicha, itemLimpo } from '../pranchas';
 const BASE = import.meta.env.BASE_URL;
 /** Origem da foto: a página da loja ou o PDF versionado, que fica na raiz do site (não na pasta do módulo). */
 const origemDaFoto = (ft: Ficha['fotos'][number]) => ft.url ?? (ft.documento ? `${BASE.replace(/lab\/$/, '')}${encodeURI(ft.documento)}` : '#');
+/** Na galeria: o que a foto mostra, e o nome curto dela na grade (na ficha, a legenda só traz a loja). */
+const textoDaFoto = (ft: Ficha['fotos'][number]) => (ft.tipo === 'anuncio' && ft.local ? ` data-descricao="${esc(ft.local.charAt(0).toUpperCase() + ft.local.slice(1))}"` : '')
+  + ` data-rotulo="${esc(ft.tipo === 'anuncio' ? `${ft.loja ?? 'Anúncio'}${/^foto (\d+)/.exec(ft.local ?? '') ? `, ${/^foto \d+/.exec(ft.local ?? '')![0]}` : ''}` : (ft.local ?? 'Manual').split(/ \(/)[0].replace(/^p/, 'P'))}"`;
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const nomeSistema = (id: string) => grafo.sistemas.find((s) => s.id === id)?.nome ?? id;
 const seloDetalhado = (f: Ficha) => f.modelo3d.detalhado
@@ -171,7 +174,7 @@ function montarFicha(alvo: HTMLElement, id: string) {
     + (f.trocaObrigatoria !== null ? `<p class="peq">Troca obrigatória ao desmontar: <strong>${f.trocaObrigatoria ? 'sim' : 'não'}</strong></p>` : '')));
 
   grade.append(cartao(`Fotos de referência · ${f.fotos.length}`, f.fotos.length
-    ? `<div class="fotos-catalogo fotos-faixa">${f.fotos.map((ft) => `<figure><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${dataBr(ft.data)} · <a href="${esc(origemDaFoto(ft))}" target="_blank" rel="noopener">origem</a> · sha256 ${ft.sha256.slice(0, 10)}…</figcaption></figure>`).join('')}</div>`
+    ? `<div class="fotos-catalogo fotos-faixa">${f.fotos.map((ft) => `<figure data-nome="${esc(f.nome)}"${textoDaFoto(ft)}><a href="${BASE}${ft.arquivo}" target="_blank" rel="noopener"><img src="${BASE}${ft.arquivo}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${ft.tipo === 'anuncio' ? `${esc(ft.loja ?? '')}${ft.vendedor && ft.vendedor !== ft.loja ? ` · ${esc(ft.vendedor)}` : ''}` : esc(ft.local ?? '')}<br>${dataBr(ft.data)} · <a href="${esc(origemDaFoto(ft))}" target="_blank" rel="noopener">origem</a><span class="so-na-pagina"> · sha256 ${ft.sha256.slice(0, 10)}…</span></figcaption></figure>`).join('')}</div>`
     : '<p class="peq">Sem fotos ainda.</p>', 'larga'));
 
   grade.append(cartao(`Onde comprar · ${f.compra.length}`, f.compra.length

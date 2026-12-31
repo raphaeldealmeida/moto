@@ -56,6 +56,7 @@ cd lab && npm run dev                     # servidor local, site inteiro em /mot
 bash .github/montar-site.sh <pasta> && node tests/navegacao.mjs <pasta>   # depois do build: todas as telas, links e celular
 node tests/tema.mjs <pasta>               # tema claro/escuro e desenhos do início
 node tests/assuntos.mjs <pasta>           # links de assunto: cada passo e peça das aulas, destino e volta
+node tests/galeria.mjs <pasta>             # imagens de referência em tela cheia: abrir, avançar, grade, ampliar, fechar
 node tests/moto-cheia.mjs <endereço/moto/>  # tela cheia de #MOTO, com o servidor local no ar
 ```
 

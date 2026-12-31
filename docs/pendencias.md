@@ -106,6 +106,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
 | P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | aberta |
+| P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -878,3 +879,9 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Fazer:** achar foto do disco com a roda fônica montados (skill `referencias`) e a posição do disco traseiro na balança; corrigir os fatos com fonte; mover fônica, sensor e disco traseiro (com a pinça) para o lugar que as fotos mostram; conferir o diâmetro dos eixos e pôr os rolamentos 6202 e 6302 com o tamanho de norma; ligar as fichas `u31.3` e `u34.16`.
 **Pronto:** nada atravessa o cubo com a roda girando, na dianteira e na traseira; o disco traseiro encosta nos apoios; testes de colisão cobrindo os dois casos.
 **Não fazer:** mudar o raio efetivo dos freios ou outro fato dos modelos físicos só para o desenho encaixar.
+
+## P88: imagens de referência em tela cheia
+
+**Pedido do dono (31/12/2026):** ao clicar numa imagem de referência, abrir ali mesmo um visualizador em tela cheia, com nome, descrição, avançar, voltar e uma grade com todas.
+**Feito:** `lab/src/ui/galeria.ts`, ligado num ponto só (`main.ts`): toda imagem dentro de `<figure>` entra sozinha, junto com as do mesmo quadro (fichas do catálogo e páginas dos sistemas, inclusive as versões anteriores). Na página de prancha, passa por todas as pranchas do catálogo, com link para cada uma. Também amplia, vai à tela cheia do aparelho, aceita teclado e dedo, e o botão de voltar do celular fecha as imagens. Ctrl+clique e botão do meio continuam do navegador. Conferência: `tests/galeria.mjs`.
+**Fora:** a foto de comparar na moto inteira (`.moto-foto`), que faz parte da cena.
