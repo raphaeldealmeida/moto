@@ -103,7 +103,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | aberta |
 | P83 | Catálogo: conferir nas pranchas os códigos das fichas ligadas só pela função, e as malhas sem ficha | dados | feito (31/12/2026): 22 pranchas olhadas. Oito fichas corrigidas (abraçadeiras do radiador, mangueira do injetor, alavanca de câmbio, embreagem de partida, kit da pinça, mangueira do reservatório), cinco códigos de kit de vedação saíram das fichas dos pistões e dez fichas ganharam 3D. Só o kit do mestre traseiro ficou sem confirmar: não é ilustrado. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote28_codigos.py` |
 | P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
-| P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | aberta |
+| P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -829,3 +829,5 @@ Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sis
 **Fazer:** modelar, por script, a placa `u3.7` com os parafusos `u3.8`, a placa-guia `u4.3`, o espaçador curto `p36.21`, os contrapinos (`p37.16`, `u35.16`, `p10.6`) e a presilha `p37.19`. Procurar foto antes; sem foto, a prancha dá a forma e a escala é suposta.
 **Pronto:** cada ficha mostra a sua peça; a página das válvulas usa a placa da UG2; juízes às cegas para a placa e a guia.
 **Não fazer:** mudar os eixos dos balancins ou a corrente.
+
+**Feito (31/12/2026):** laudo em `docs/lotes/conferencia-p85.md`. As oito fichas mostram a sua peça. A placa e os dois M6 da UG2 entraram na página das válvulas; o espaçador II, na suspensão traseira; o contrapino montado, no freio traseiro. As peças que só a ficha mostra estão em `valv-avulsas.glb` e `freio-t-avulsas.glb`. A placa (3,2) e a guia (3,0) ficaram abaixo da meta de 3,5 dos juízes.

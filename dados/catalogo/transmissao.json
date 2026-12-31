@@ -6423,10 +6423,28 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: contrapino do tirante do câmbio, não modelado; antes aparecia a trava do pino das pastilhas"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.16",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-avulsas.glb",
+     "partes": [
+      "contrapino_novo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver um igual no freio traseiro"
+      }
+     ],
+     "nota": "O código é o mesmo da ficha p37.16, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

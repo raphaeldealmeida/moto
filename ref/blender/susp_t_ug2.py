@@ -154,7 +154,9 @@ elif QUAL == "balanca":
             u = 0.75 - g * 0.85; furo(e, rf, *y(110, 140), (2 + 24.5 * math.cos(u), -LB + 24.5 * math.sin(u)), "y", 28)
         furo(e, 4, *y(110, 140), (-34, -LB + 42), "y", 24); furo(e, 8.6, *y(110, 140), (0, -LB), "y"); pronta(e, f"esticador_{n}", 0.5)
         pronta(menos(prisma(casco([(0, -LB, 12.5), (-11, -LB + 13, 3), (11, -LB - 13, 3)]), *y(128.1, 133), "y"), cil(8.6, *y(100, 140), (0, -LB), "y")), f"calco_esticador_{n}", 0.6)
-        pronta(menos(cil(13, *y(66, 92.6), (0, -LB), "y"), cil(8.6, -140, 140, (0, -LB), "y")), f"espacador_roda_{n}", 0.5)
+        # Do lado do disco são dois (prancha 34 da UG2, itens 22 e 23): o curto junto do cubo e o comprido por fora, na proporção do desenho (1 para 1,4).
+        for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6),) if n == "e" else (("espacador_roda_d2", 12.6, 66, 77), ("espacador_roda_d", 13, 77.1, 92.6))):
+            pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(8.6, -140, 140, (0, -LB), "y")), nome, 0.5)
         pronta(menos(prisma([(-16, -597), (20, -597), (20, -606), (-16, -606)], *y(98.5, 117.5), "y")), f"tampa_ponta_{n}", 0.8)
     pronta(mais(cil(8.5, -142, 142, (0, -LB), "y"), cil(12, 133.2, 142, (0, -LB), "y", 6), cil(12, -142, -133.2, (0, -LB), "y", 6)), "eixo_roda", 0.6)
     # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo.

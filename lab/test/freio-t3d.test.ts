@@ -6,7 +6,8 @@ import { ANGULO_T, BORRACHA_FORA_T, COTAS_FREIO_T, deslocarFreioT, estadoFreioT,
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const glb = (q: string) => pecasDoGlb(`../public/pecas/detalhado/freio-t-${q}.glb`);
-const bruto = new Map([...glb('pinca'), ...glb('mestre'), ...glb('reserva'),
+const bruto = new Map([...glb('pinca'), ...glb('mestre'), ...glb('reserva'),   // freio-t-avulsas só aparece nas fichas
+ 
   // O disco tem origem no eixo da roda; a pinça, no raio efetivo.
   ...[...glb('disco')].map(([k, t]) => [k, t.map((v, i) => (i % 3 === 1 ? v - fato('freio.t.raio_efetivo').valor * 1000 : v))] as const)]);
 const fixos = new Map<string, Solido>([...bruto].map(([k, t]) => [k, solido(t)]));
@@ -45,7 +46,7 @@ describe('freio traseiro que se mexe (P39)', () => {
   for (const m of [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1]) it(`nada atravessa nada com o pedal em ${m * 100} %`, () => { expect(colisoes(m)).toEqual([]); });
   it('nem na vista explodida, nem no caminho até ela', () => {
     // As duas borrachas moram em canais mais largos que o furo: para sair, elas se espremem. Só esse par não conta, e só no caminho.
-    const espreme = /^corpo_pinca × (vedador|guarda_po):/;
+    const espreme = /^(corpo_pinca × (vedador|guarda_po)|contrapino × pino_garfo):/;   // o contrapino se endireita para sair do pino; isso não é desenhado
     for (const ex of [0.05, 0.1, 0.2, 0.3, 0.4, 0.5, 0.53, 0.56, 0.59, 0.62, 0.66, 0.7, 0.74, 0.78, 0.82, 0.86, 0.9, 0.95]) expect(colisoes(0, ex).filter((c) => !espreme.test(c)), `explosão ${ex}`).toEqual([]);
     expect(colisoes(0, 1)).toEqual([]);
   });

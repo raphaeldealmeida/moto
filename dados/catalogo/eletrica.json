@@ -2753,9 +2753,9 @@
     "nota": "o mesmo desenho da ficha p04.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "mesmaDe": "p04.8",
     "detalhado": {
-     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "arquivo": "pecas/detalhado/valv-avulsas.glb",
      "partes": [
-      "parafusos_placa"
+      "parafuso_carburada"
      ],
      "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
      "fotos": [],

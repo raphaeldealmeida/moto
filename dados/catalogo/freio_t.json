@@ -2080,10 +2080,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: o contrapino é do pino do garfo do mestre, e ele não foi modelado; antes aparecia a trava do pino das pastilhas"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-avulsas.glb",
+     "partes": [
+      "contrapino_novo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Contrapino novo, com as pernas ainda juntas; montado, elas se abrem em volta do pino, como na página do freio traseiro. Fio de 2 mm e comprimento de 15 mm são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2247,10 +2264,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: na prancha 37 é uma presilha aberta, em C; antes aparecia a cinta que aperta a mangueira no mestre"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-avulsas.glb",
+     "partes": [
+      "presilha"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma lida na foto da prancha 39 do catálogo de 2019: dois grampos em C numa peça só. O tamanho é suposto, e a página do freio traseiro não a mostra, porque o lugar exato na mangueira não foi confirmado. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -3224,10 +3258,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: é a trava do pino do garfo do mestre, que não foi modelada; antes aparecia a trava do pino das pastilhas"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p37.16",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-avulsas.glb",
+     "partes": [
+      "contrapino_novo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

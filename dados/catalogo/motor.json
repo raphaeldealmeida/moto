@@ -2343,19 +2343,19 @@
     "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
     "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "arquivo": "pecas/detalhado/valv-avulsas.glb",
      "partes": [
-      "placa_trava"
+      "placa_carburada"
      ],
      "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
      "fotos": [],
      "porDentro": [
       {
        "rota": "F5-TREM/valvulas",
-       "texto": "Ver funcionando"
+       "texto": "Ver a da UG2 no lugar"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "nota": "É a placa da carburada, pela foto do manual de serviço (p. 5-19). A página das válvulas mostra a da UG2 (u3.7), que é outra peça. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2406,19 +2406,19 @@
     "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
     "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "arquivo": "pecas/detalhado/valv-avulsas.glb",
      "partes": [
-      "parafusos_placa"
+      "parafuso_carburada"
      ],
      "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
      "fotos": [],
      "porDentro": [
       {
        "rota": "F5-TREM/valvulas",
-       "texto": "Ver funcionando"
+       "texto": "Ver a da UG2 no lugar"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "nota": "É o parafuso único da carburada, em pé sobre a torre. A UG2 usa dois M6 deitados (u3.8). Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -10081,10 +10081,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: na UG2 é uma placa curva presa por dois parafusos, diferente da placa da carburada (p04.7), que é a desenhada"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "placa_trava"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Contorno lido na prancha 3 da UG2, com a perspectiva desfeita pelos dois eixos dos balancins; a espessura é suposta, e a mancha clara entre os furos, que pode ser relevo, não foi desenhada. Juízes às cegas: 3,2 de 5, abaixo da meta de 3,5, porque a única referência é um desenho pequeno e borrado. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10117,10 +10134,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: na UG2 são dois parafusos M6; o desenhado é o único M5 da carburada (p04.8)"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-valvulas.glb",
+     "partes": [
+      "parafusos_placa"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São dois. O M6 vem do nome da peça; o comprimento e a forma da cabeça são lidos na prancha, sem o encaixe da chave, que ela não mostra. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -10221,10 +10255,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: na prancha 4 da UG2 é uma placa curta e dobrada, separada das duas guias compridas do kit (item 2); não foi modelada"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/valv-avulsas.glb",
+     "partes": [
+      "placa_guia"
+     ],
+     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/valvulas",
+       "texto": "Ver a corrente e as guias"
+      }
+     ],
+     "nota": "Forma lida na prancha 4 da UG2: pontas planas, meio em arco e duas abas em lados opostos. O tamanho, a espessura e o sentido do arco são supostos. A página das válvulas não a mostra, porque o lugar dela no motor não foi confirmado. Juízes às cegas: 3,0 de 5, abaixo da meta de 3,5, porque a única referência é um desenho pequeno e borrado. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

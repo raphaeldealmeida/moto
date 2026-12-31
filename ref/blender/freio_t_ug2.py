@@ -50,6 +50,23 @@ def varrido(estacoes, n=36, cheio=0.7):
     return malha(vs, fs)
 
 
+def contrapino(esq, dir_, r=0.95):
+    """Arame de meia-cana dobrado: duas pernas (x, z), de cima para baixo, com as faces planas juntas, e um olhal em gota acima delas."""
+    topo = esq[0][1]; R = 1.35; c = topo + 2.6
+    olho = [(R * math.cos(t), c + R * math.sin(t)) for t in [math.radians(205 - 230 * k / 20) for k in range(21)]]
+    P = [Vector((x, 0, z)) for x, z in esq[::-1] + olho + dir_]; vs = []
+    for i, p in enumerate(P):
+        d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized(); n = Vector((-d.z, 0, d.x))      # para fora: à esquerda de quem anda
+        vs += [p + n * (r * math.sin(math.pi * k / 10)) + Vector((0, r * math.cos(math.pi * k / 10), 0)) for k in range(11)]
+    fs = [list(range(11)), list(range(len(vs) - 11, len(vs)))] + [[i * 11 + k, i * 11 + (k + 1) % 11, (i + 1) * 11 + (k + 1) % 11, (i + 1) * 11 + k] for i in range(len(P) - 1) for k in range(11)]
+    return malha(vs, fs)
+
+
+def PRISMA_XZ(ob):
+    """O contorno dos prismas em y é (z, x); aqui ele foi escrito como (x, z)."""
+    ob.data.transform(Matrix(((0, 0, 1, 0), (0, 1, 0, 0), (1, 0, 0, 0), (0, 0, 0, 1)))); ob.data.flip_normals(); return ob
+
+
 if QUAL == "pinca":
     RP, RB = 15, 20                                   # pistão (30 mm supostos) e bojo
     GA, GB, PINO = (47.5, 17), (-4, -33), (-32.4, 17.8)
@@ -180,7 +197,10 @@ elif QUAL == "mestre":
     hs = mais(cil(2.5, 14, 34.2, n=32), esfera(2.55, (0, 0, 34.4)), cil(5, 17.1, 19.6, n=6))
     gf = menos(cil(7, -7.5, 17), menos(caixa(-9, 9, -9, 9, -9, 0), cil(6.95, -10, 10, eixo="y"))); menos(gf, caixa(-20, 20, -3.3, 3.3, -20, 11), cil(3.05, -20, 20, eixo="y", n=32)); mais(hs, gf); pronta(hs, "haste", 0.6, segmentos=1)
     pronta(menos(solido([(circ(4.2), 19.7), (circ(4.4), 20.4), (circ(6.8), 23.9), (circ(6.8), 27.4)]), cil(2.62, 15, 35, n=32)), "coifa_haste", 0.2)     # coifa cônica da haste
-    pg = mais(cil(3, -9.5, 8, eixo="y", n=32), cil(4.6, 7.2, 9, eixo="y", n=32)); pronta(pg, "pino_garfo", 0.3)
+    pg = mais(cil(3, -12.4, 8, eixo="y", n=32), cil(4.6, 7.2, 9, eixo="y", n=32)); menos(pg, cil(1.15, -9, 9, (0, -10), n=20)); pronta(pg, "pino_garfo", 0.3)
+    # Contrapino do pino do garfo, com o olhal para cima e as pernas abertas em volta do pino (manual de serviço, p. 12-9 e 12-17).
+    abre = lambda k: [(k * 0.05, 3.5), (k * 0.05, 0), (k * 0.05, -3.3), (k * 0.5, -4.5), (k * 2.3, -5), (k * 4.2, -3.9), (k * 5, -1.8)]
+    ct = contrapino(abre(-1), abre(1)); ct.data.transform(Matrix.Translation((0, -10, 0))); pronta(ct, "contrapino")
     # Eixo do pedal: passa pelo quadro e leva o braço curto que empurra o garfo da haste.
     cy = lambda r, y0, y1, n=72: cil(r, y0, y1, (0, PIV[0]), eixo="y", n=n)
     ex = mais(cy(7.5, -38, 46), prisma(casco([(0, PIV[0], 11), (0, 0, 6.2)]), -3, 3, "y"), cy(11.5, -6, 6)); fundido(ex, 0.5, 4, 3000)
@@ -203,6 +223,16 @@ elif QUAL == "mestre":
     pronta(tubo([(x0 + 40, 8.6, 9), (x0 + 24, 8.8, 5)] + mv + [(x0 - 10, 33.4, -14), (x0 - 10, 33.6, -30)], 1.3), "mola_pedal")
     exportar(SAIDA, REL, ["escala do mestre (0,2 mm por px)", "interior do mestre: pistão, lábios, mola e furo do reservatório", "curso do pedal", "comprimentos do pedal e do braço (razão 4 suposta)", "lugar exato da mola de retorno"])
 
+elif QUAL == "avulsas":
+    # Contrapino novo, como na prancha 35 da UG2 (item 16): pernas quase juntas, uma mais comprida. Fio de 2 e comprimento de 15 supostos.
+    pronta(contrapino([(-0.05, 0), (-0.05, -6), (-0.15, -15)], [(0.05, 0), (0.05, -6), (1.1, -16.5)]), "contrapino_novo")
+    # Presilha da mangueira (foto na prancha 39 do catálogo de 2019, item 19): dois grampos em C numa peça só, um de boca para baixo e outro de boca para o lado.
+    Px = lambda c, h=4: PRISMA_XZ(prisma(c, -h, h, "y"))
+    e = Px(casco([(0, 0, 7.8), (-6.6, -10, 0.9), (6.6, -10, 0.9)]))                                  # grampo maior: arco e duas pernas que afinam
+    mais(e, Px(casco([(11.5, 6.6, 5.0), (12, 7.5, 5)])), Px(casco([(11, 10.2, 1.5), (18, 8.6, 1.2)])), Px(casco([(11.5, 3.0, 1.4), (16.5, 3.2, 1.1)])), Px(casco([(5, 4, 2.6), (9, 6, 3.2)])))
+    menos(e, cil(5.1, -9, 9, eixo="y"), Px([(-3.4, 0), (3.4, 0), (5.6, -14), (-5.6, -14)], 9), Px(casco([(12, 6.4, 2.7), (12.4, 6.2, 2.7)]), 9), Px(casco([(13, 6.1, 1.9), (25, 5.8, 1.9)]), 9))
+    pronta(e, "presilha", 0.5)
+    exportar(SAIDA, REL, ["fio e comprimento do contrapino", "escala da presilha (vão de 10 mm) e direção do grampo menor"])
 else:
     tp = cil(26, 8, 24.5, n=144)
     for i in range(24):

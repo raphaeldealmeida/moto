@@ -34,7 +34,7 @@ Olhadas as pranchas 1, 2, 3, 5, 10, 11, 12, 13, 16, 17, 20, 22, 31, 34, 36, 41, 
 - **Trocaram de código:** `cambio.eixo_entrada` e `cambio.eixo_saida` mostram o conjunto e tinham o código do eixo nu; agora têm JG551028 e JG551026, e o eixo nu virou `p08.2` (JG551027) e `p08.13` (JG551025), no lugar de `p08.1` e `p08.12`. O 30191038 saiu do pino das pastilhas (`freio.t.pino`) e virou a ficha `p37.14`. O sangrador dianteiro ganhou o código da UG2, DE151046.
 - **Ganharam 3D:** `p37.14`, `p36.15`, `p08.15`, `u7.13`, `u7.5`, `u7.22`, `u12.14`, `u41.7` e `u41.8`.
 - **Código de conjunto ou kit:** a ficha avisa quando o código compra mais (ou menos) do que ela mostra: pistão do motor, virabrequim, primária, pinças, pastilhas, bomba d'água, alívio e engrenagem da bomba de óleo, corpo de borboleta e roda traseira.
-- **Sem malha da peça certa:** as oito que perderam o 3D ficam para a P85.
+- **Sem malha da peça certa:** as oito que perderam o 3D ganharam o desenho certo na P85 (`conferencia-p85.md`).
 - **Sem número em prancha, então sem como conferir:** `injecao.tela_bomba`, `injecao.borboleta`, `freio.d.suporte`, `freio.d.pino`, `freio.d.travas` e `freio.t.pino`.
 - **Cintas sem ficha:** `bracadeira_mestre` e `bracadeira_reserva` apertam a mangueira do reservatório; nenhum item das pranchas foi identificado como elas.
 
@@ -333,6 +333,15 @@ Sem ficha: nenhuma.
 
 Sem ficha: nenhuma.
 
+## freio-t-avulsas.glb
+
+| Malha | Fichas |
+|---|---|
+| contrapino_novo | p37.16, u35.16, p10.6 |
+| presilha | p37.19 |
+
+Sem ficha: nenhuma.
+
 ## freio-t-disco.glb
 
 | Malha | Fichas |
@@ -367,7 +376,7 @@ Sem ficha: nenhuma.
 | parafuso_pedal | u36.6, p38.2, p54.20 |
 | pedal | u36.1, freio.t.pedal |
 
-Sem ficha: nenhuma.
+Sem ficha: contrapino.
 
 ## freio-t-pinca.glb
 
@@ -626,6 +635,7 @@ Sem ficha: nenhuma.
 | calco_esticador_e | p28.13 |
 | calco_esticador_d | p28.13 |
 | espacador_roda_d | p36.20 |
+| espacador_roda_d2 | p36.21 |
 | esticador_d | p28.9 |
 | esticador_e | p28.8 |
 | luva_e | p28.4 |
@@ -654,6 +664,16 @@ Sem ficha: quadro, parafuso_cima.
 |---|---|
 | pneu | p32.5, roda.t |
 | aro | roda.t |
+
+Sem ficha: nenhuma.
+
+## valv-avulsas.glb
+
+| Malha | Fichas |
+|---|---|
+| parafuso_carburada | p23.15, p04.8 |
+| placa_carburada | p04.7 |
+| placa_guia | u4.3 |
 
 Sem ficha: nenhuma.
 
@@ -712,7 +732,6 @@ Sem ficha: cilindro.
 
 | Malha | Fichas |
 |---|---|
-| parafusos_placa | p23.15, p04.8 |
 | arruelas_adm | p04.12, p04.11 |
 | arruelas_esc | p04.12, p04.11 |
 | balancim_adm | p04.4 |
@@ -735,7 +754,8 @@ Sem ficha: cilindro.
 | assentos_esc | p04.10 |
 | retentores_adm | p04.10, p04.1 |
 | retentores_esc | p04.10, p04.1 |
-| placa_trava | p04.7 |
+| parafusos_placa | u3.8 |
+| placa_trava | u3.7 |
 | travas_adm | p04.9 |
 | travas_esc | p04.9 |
 | travasb_adm | p04.9 |

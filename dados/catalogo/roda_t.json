@@ -163,6 +163,28 @@
      "vendedor": "Rota B",
      "data": "2026-12-20",
      "sha256": "67fdd5d567c6256503038459c9506c92afeeb5673ff559b9efe3a421550e0f58"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627259/00515421-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5a289ed0cdbddfc8e80e58743ce01eb155b4db96ee95f8ec7298e8483af7da46"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627262/00515421-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "ee9ddc03009077a328d6cdc1103f3570ce2cc3ec9e44da0ef69003db66633ed4"
     }
    ],
    "compra": [
@@ -1556,7 +1578,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "nota": "Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1572,6 +1594,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627259/00515421-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5a289ed0cdbddfc8e80e58743ce01eb155b4db96ee95f8ec7298e8483af7da46"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627262/00515421-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "ee9ddc03009077a328d6cdc1103f3570ce2cc3ec9e44da0ef69003db66633ed4"
     }
    ],
    "compra": [],
@@ -1616,10 +1660,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda: o espaçador II é o mais curto dos dois do lado do disco, e só o comprido (p36.20) foi desenhado"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-balanca.glb",
+     "partes": [
+      "espacador_roda_d2"
+     ],
+     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Fica junto do cubo, por dentro do espaçador I. Os dois repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1632,6 +1693,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "973bb9f7297fcfe8671004fa225356fb7b9d55cfd0368351fc0e642a1192441a"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627259/00515421-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5a289ed0cdbddfc8e80e58743ce01eb155b4db96ee95f8ec7298e8483af7da46"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151081-espacadores-eixo-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627262/00515421-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/eixo-roda-traseira-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"EIXO RODA TRASEIRA DOMINAR NS 200 2025-2026\"; usada; o eixo com os espaçadores e a porca montados, fora da roda. A ordem dos anéis no eixo solto não é a da moto, e a foto não diz qual é o I e qual é o II; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "ee9ddc03009077a328d6cdc1103f3570ce2cc3ec9e44da0ef69003db66633ed4"
     }
    ],
    "compra": [],

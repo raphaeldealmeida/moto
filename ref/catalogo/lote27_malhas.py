@@ -34,8 +34,14 @@ def g(ficha, de, **x): m = next(t for t in T if t["ficha"] == de); T.append(dict
 a("valv-valvulas")
 f("p04.1", E("retentores")); f("p04.2", "valvulas_adm"); f("p04.3", "valvulas_esc")
 for s, i in (("adm", "p04.4"), ("esc", "p04.5")): f(i, [f"{x}_{s}" for x in ("balancim", "rolete", "pino_rolete", "parafusos", "porcas")])
-f("p04.6", E("eixo_balancim")); f("p04.7", "placa_trava"); f("p04.8", "parafusos_placa")
+f("p04.6", E("eixo_balancim")); f("u3.7", "placa_trava", nota="Contorno lido na prancha 3 da UG2, com a perspectiva desfeita pelos dois eixos dos balancins; a espessura é suposta, e a mancha clara entre os furos, que pode ser relevo, não foi desenhada. Juízes às cegas: 3,2 de 5, abaixo da meta de 3,5, porque a única referência é um desenho pequeno e borrado. Nada medido.")
+f("u3.8", "parafusos_placa", nota="São dois. O M6 vem do nome da peça; o comprimento e a forma da cabeça são lidos na prancha, sem o encaixe da chave, que ela não mostra. Nada medido.")
 f("p04.9", E("travas", "travasb")); f("p04.10", E("molas", "pratos", "assentos", "retentores")); f("p04.12", E("arruelas"), nota="A malha traz também a arruela ondulada (p04.11), que fica entre as duas lisas de cada eixo."); f("p04.11", E("arruelas"), nota="A ondulada é a do meio; a malha traz também as duas lisas de cada eixo (p04.12).")
+a("valv-avulsas")
+SO_UG2 = "Ver a da UG2 no lugar"
+f("p04.7", "placa_carburada", texto=SO_UG2, nota="É a placa da carburada, pela foto do manual de serviço (p. 5-19). A página das válvulas mostra a da UG2 (u3.7), que é outra peça. Nada medido.")
+f("p04.8", "parafuso_carburada", texto=SO_UG2, nota="É o parafuso único da carburada, em pé sobre a torre. A UG2 usa dois M6 deitados (u3.8). Nada medido.")
+f("u4.3", "placa_guia", texto="Ver a corrente e as guias", nota="Forma lida na prancha 4 da UG2: pontas planas, meio em arco e duas abas em lados opostos. O tamanho, a espessura e o sentido do arco são supostos. A página das válvulas não a mostra, porque o lugar dela no motor não foi confirmado. Juízes às cegas: 3,0 de 5, abaixo da meta de 3,5, porque a única referência é um desenho pequeno e borrado. Nada medido.")
 a("valv-motor")
 f("p01.1", "tampa"); g("u1.3", "p01.1"); f("u2.4", "cabecote torre_esquerda torre_direita"); f("motor.pistao", "pistao pino_pistao", nota="O código 36JL0007 é de um kit, com cilindro, pistão, anéis e pino; aqui aparecem só o pistão e o pino. Na UG2, o pistão montado sozinho é o da ficha u5.2."); f("u5.2", "pistao pino_pistao aneis", de="motor.pistao"); f("u5.3", "pino_pistao")
 f("p06.2", "aneis"); f("motor.biela", "biela"); f("motor.virabrequim", "virabrequim", nota="O código é de um kit, que traz também a biela montada; aqui aparece só o virabrequim.")
@@ -69,12 +75,16 @@ a("freio-t-disco"); f("freio.t.disco", "disco"); f("p36.17", [f"parafuso_disco_{
 a("freio-t-mestre")
 f("freio.t.cilindro_mestre", "corpo_mestre cotovelo bracadeira_mestre banjo_mestre pistao_mestre labio_0 labio_1 mola_mestre haste coifa_haste pino_garfo"); f("p37.17", "pistao_mestre labio_0 labio_1 mola_mestre"); g("u35.17", "p37.17"); f("p37.14", "pino_garfo"); g("u35.14", "p37.14")
 f("freio.t.pedal", "pedal"); g("u36.1", "freio.t.pedal"); f("p38.2", "parafuso_pedal"); g("u36.6", "p38.2"); f("p38.3", "eixo_pedal"); g("u36.3", "p38.3"); f("p38.9", "mola_pedal")
+a("freio-t-avulsas")
+f("p37.16", "contrapino_novo", nota="Contrapino novo, com as pernas ainda juntas; montado, elas se abrem em volta do pino, como na página do freio traseiro. Fio de 2 mm e comprimento de 15 mm são supostos. Nada medido."); g("u35.16", "p37.16")
+f("p37.19", "presilha", nota="Forma lida na foto da prancha 39 do catálogo de 2019: dois grampos em C numa peça só. O tamanho é suposto, e a página do freio traseiro não a mostra, porque o lugar exato na mangueira não foi confirmado. Nada medido.")
 a("freio-t-reserva"); f("freio.t.reservatorio", "copo_reserva", nota="Só o copo, que é a peça deste código; a tampa (p37.20) e a mangueira (p37.6) têm código próprio."); f("p37.20", "tampa_reserva"); f("p37.21", "copo_reserva tampa_reserva"); g("u35.20", "p37.21")
 # ---- 4. Suspensão traseira
 a("susp-t-amortecedor"); f("p28.1", "corpo tampa_reservatorio pistao_flutuante bucha_borracha_baixo bucha_aco_baixo tubo anel_mola guia_haste mola haste pistao vedacao_pistao batente prato olhal_cima bucha_borracha_cima bucha_aco_cima")
 a("susp-t-balanca")
 f("quadro.balanca", "balanca suporte_amortecedor chapa_ponta_e chapa_ponta_d"); f("p28.2", "parafuso_baixo", nota="São dois iguais; aparece o de baixo."); f("p28.4", "luva_e luva_d"); f("p28.5", "rolamento_e rolamento_d"); f("p28.7", "tampa_ponta_e tampa_ponta_d"); f("p28.8", "esticador_e"); f("p28.9", "esticador_d"); f("p28.10", "protetor_corrente")
-f("p28.13", "calco_esticador_e calco_esticador_d"); f("p28.14", "espacador_central"); f("p28.17", "eixo_pivo"); f("p28.18", "tampa_pivo_e tampa_pivo_d"); f("p28.19", "porca_pivo"); g("u26.19", "p28.19"); f("roda.t.eixo", "eixo_roda"); f("p36.15", "espacador_roda_e"); f("p36.20", "espacador_roda_d")
+f("p28.13", "calco_esticador_e calco_esticador_d"); f("p28.14", "espacador_central"); f("p28.17", "eixo_pivo"); f("p28.18", "tampa_pivo_e tampa_pivo_d"); f("p28.19", "porca_pivo"); g("u26.19", "p28.19"); f("roda.t.eixo", "eixo_roda"); f("p36.15", "espacador_roda_e"); f("p36.20", "espacador_roda_d", nota="Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.")
+f("p36.21", "espacador_roda_d2", nota="Fica junto do cubo, por dentro do espaçador I. Os dois repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.")
 a("susp-t-roda"); f("roda.t", "pneu aro", nota="Roda em forma simples: o desenho dos raios é suposto. O código JL131209 é só o do aro; o pneu é a ficha p32.5. Nada medido."); f("p32.5", "pneu", nota="Forma simples, com sulcos desenhados por alto; o tamanho vem do código 130/70-17.")
 # ---- 5. Arrefecimento
 a("arref-radiador")
@@ -107,7 +117,7 @@ a("partida-trem"); f("p23.4", "lim_roda lim_mola lim_cubo lim_tampa"); f("p23.5"
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)
-codigo("p35.3", "p37.9", "Ver no freio traseiro"); codigo("p54.20", "p38.2", "Ver no pedal do freio")
+codigo("p10.6", "p37.16", "Ver um igual no freio traseiro"); codigo("p35.3", "p37.9", "Ver no freio traseiro"); codigo("p54.20", "p38.2", "Ver no pedal do freio")
 codigo("p17.4", "p14.3", "Ver na bomba de óleo"); codigo("p16.11", "p14.3", "Ver na bomba de óleo"); codigo("p23.15", "p04.8", "Ver nas válvulas")
 a("valv-comando"); f("p11.7", "anel_trava", de="p05.4", nota=COD.format("p05.4"), texto="Ver no comando")
 

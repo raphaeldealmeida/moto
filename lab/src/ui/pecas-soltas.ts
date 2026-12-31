@@ -44,7 +44,7 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
   ['freio-t-', async (parte) => {
     const [{ refFreioT }, { PARTES_T }] = await Promise.all([import('../pecas/freio-t'), import('../pecas/freio-t-vivo')]);
     const r = refFreioT(), Y: V3 = [0, r.lado, 0], frente = r.t.map((x) => -x) as V3;
-    return { cor: (n) => PARTES_T[n]?.cor ?? '#8f86a8', lugar: parte === 'pinca' ? base(frente, r.c, Y, r.centroPinca) : parte === 'disco' ? base(frente, r.c, Y, [r.eixo[0], r.yDisco, r.eixo[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], parte === 'reserva' ? r.reservatorio : r.fimBraco) };
+    return { cor: (n) => PARTES_T[n]?.cor ?? (n === 'presilha' ? '#b9bec6' : '#8f86a8'), lugar: parte === 'pinca' ? base(frente, r.c, Y, r.centroPinca) : parte === 'disco' ? base(frente, r.c, Y, [r.eixo[0], r.yDisco, r.eixo[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], parte === 'reserva' ? r.reservatorio : r.fimBraco) };
   }],
   ['susp-t-', async (parte) => {
     const s = await import('../pecas/susp-viva'), q = s.quadroDe(parte as 'balanca', s.estadoSusp(0));

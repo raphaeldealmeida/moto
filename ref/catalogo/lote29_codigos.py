@@ -8,17 +8,8 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]
 UG2, V = "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf", "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)"
-# ficha -> por que o 3D saiu
-SEM = {
-    "p37.16": "o contrapino é do pino do garfo do mestre, e ele não foi modelado; antes aparecia a trava do pino das pastilhas",
-    "u35.16": "é a trava do pino do garfo do mestre, que não foi modelada; antes aparecia a trava do pino das pastilhas",
-    "p10.6": "contrapino do tirante do câmbio, não modelado; antes aparecia a trava do pino das pastilhas",
-    "p37.19": "na prancha 37 é uma presilha aberta, em C; antes aparecia a cinta que aperta a mangueira no mestre",
-    "u4.3": "na prancha 4 da UG2 é uma placa curta e dobrada, separada das duas guias compridas do kit (item 2); não foi modelada",
-    "u3.7": "na UG2 é uma placa curva presa por dois parafusos, diferente da placa da carburada (p04.7), que é a desenhada",
-    "u3.8": "na UG2 são dois parafusos M6; o desenhado é o único M5 da carburada (p04.8)",
-    "p36.21": "o espaçador II é o mais curto dos dois do lado do disco, e só o comprido (p36.20) foi desenhado",
-}
+# ficha -> por que o 3D saiu. As oito da P84 foram modeladas na P85 (lote27_malhas.py).
+SEM = {}
 
 
 def cod(codigo, local):

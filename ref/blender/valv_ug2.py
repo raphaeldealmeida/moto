@@ -1,6 +1,6 @@
 """P49: comando de válvulas (comando único, SOHC, quatro válvulas), a partir das fotos.
 
-Uso: blender -b --python ref/blender/valv_ug2.py -- <pasta de saída> [comando|valvulas|motor|depurar]
+Uso: blender -b --python ref/blender/valv_ug2.py -- <pasta de saída> [comando|valvulas|avulsas|motor|depurar]
 Referencial único (mm): origem no eixo do comando, a meio caminho dos dois ressaltos; X para a frente, Y para cima (ao longo do
 cilindro, que na moto fica inclinado), Z para o lado direito, onde está a corrente. Tudo sai montado, com o pistão no alto no
 começo da admissão (0 grau). Quem move é a página (lab/src/pecas/valv-viva.ts), com as mesmas contas repetidas lá.
@@ -43,6 +43,8 @@ def pronta(ob, nome, bisel=0.0):
 SAIDA = sys.argv[sys.argv.index("--") + 1]
 RELATORIO = os.path.expanduser("~/tmp/va-{}.json")
 V = lambda *p: Vector(p)
+
+FUROS = ((7.25, 27.2), (-7.25, 25.9))                              # furos da placa de trava, lidos na prancha 3 da UG2
 
 # ---------- Contas (as mesmas de valv-viva.ts) ----------
 ALFA, XS, YS, LV = math.radians(17), 17, -68.15, 88                # inclinação, centro da sede e comprimento da válvula
@@ -166,6 +168,12 @@ def suave(pts, n=8):
         for i in range(n):
             t = i / n; out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))
     return out + [tuple(pts[-1])]
+
+
+def suave_fechado(pts, n=6):
+    """Curva fechada que passa pelos pontos (Catmull-Rom)."""
+    k = len(pts); cr = lambda a, b, c, d, t: 0.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - d) * t * t + (3 * b - a - 3 * c + d) * t ** 3)
+    return [tuple(cr(*[pts[(i + q) % k][e] for q in (-1, 0, 1, 2)], t / n) for e in (0, 1)) for i in range(k) for t in range(n)]
 
 
 def braco(pts, n=28, passos=7, canto=3):
@@ -413,10 +421,35 @@ def valvulas():
         def travas(lado):
             k = torno([(rh + 0.06, 77), (3.32, 77), (4.4, 83.6), (3.6, 84.2), (rh + 0.06, 84.2), (rh + 0.06, 82.1), (rh - 0.35, 81.5), (rh - 0.35, 80.1), (rh + 0.06, 79.5)], 28); return menos(k, caixa(*sorted((-0.4 * lado, 9 * lado)), -9, 9, 70, 90))
         pronta(peca(lambda: travas(1)), f"travas_{t}"); pronta(peca(lambda: travas(-1)), f"travasb_{t}")
-    # Placa que não deixa os eixos dos balancins saírem: um T de cabeça para baixo, com a lingueta dobrada sobre a torre e um parafuso em pé (p. 5-19)
-    c = mais(prisma(casco([(-19.2, 22.2, 4.6), (19.2, 22.2, 4.6)]), 39.05, 40.6), caixa(-6.4, 6.4, 22, 35.9, 39.05, 40.6)); mais(c, caixa(-6.4, 6.4, 34.4, 35.9, 26, 40.6)); menos(c, cil(2.7, 20, 50, (31.9, 0), "y", 28)); pronta(c, "placa_trava", 0.3)
-    p = mais(cil(2.45, 23, 37, (31.9, 0), "y", 28), cil(4.8, 35.95, 36.9, (31.9, 0), "y", 32), solido([(circ(8 / math.sqrt(3), (31.9, 0), 6), 36.8), (circ(8 / math.sqrt(3), (31.9, 0), 6), 40.2)], "y")); pronta(p, "parafusos_placa", 0.2)
+    # Placa da UG2 (JL511115, prancha 3, item 7): arco que tapa as pontas dos dois eixos e contorna o rolamento do comando, com dois M6 deitados.
+    # Contorno lido na prancha (mm a partir do meio dos furos), com a perspectiva desfeita pelos dois eixos (Ø10 e 35 mm entre eles).
+    # Não é simétrico: na frente (+x) acaba em base larga; atrás, em bico. A mancha clara entre os furos pode ser relevo; não foi desenhada.
+    arco = [(0, 8), (-3, 8.9), (-6, 8.5), (-10, 7.2), (-13.2, 5.6), (-15.9, 2.4), (-16.9, -1.5), (-16.2, -6.5), (-14.6, -11), (-12.8, -12.8), (-10.6, -12.6), (-8, -11.4), (-5, -8.4), (-2.5, -6.7), (1, -6),
+            (5, -6.6), (9, -8.6), (13, -11), (16.4, -11.9), (17.4, -10.3), (17.1, -5.5), (15.9, -0.8), (13.2, 3.7), (9.6, 6.9), (6, 7.9)]
+    c = prisma(suave_fechado([(x, 26.6 + y) for x, y in arco]), 39.05, 40.65)
+    menos(c, *[cil(3.3, 30, 50, f, n=32) for f in FUROS]); pronta(c, "placa_trava", 0.3)
+    ps = []
+    for x, y in FUROS:                                             # cabeça redonda e abaulada, com o dobro da haste menos a folga, como na prancha; o encaixe da chave não aparece
+        q = em(Matrix.Translation((x, y, 0)), torno([(0, 26.6), (2.5, 26.6), (2.9, 27.1), (2.9, 40.72), (5, 40.72), (5, 43.6), (4.4, 45), (2.8, 45.8), (0, 46)], 40)); ps.append(q)
+    pronta(mais(*ps), "parafusos_placa", 0.0)
     exportar(f"{SAIDA}/valv-valvulas.glb", RELATORIO.format("valvulas"), ["válvula de 88 mm inclinada 17 graus", "braços do balancim", "prato, travas, guias e retentores nas proporções da foto da p. 5-24"])
+
+
+def avulsas():
+    """Peças que só a ficha mostra: a placa da carburada, com o M5, e a placa-guia JL531003, que não tem lugar confirmado no motor."""
+    # Carburada: um T de cabeça para baixo, com a lingueta dobrada sobre a torre e um parafuso em pé (manual de serviço, p. 5-19)
+    c = mais(prisma(casco([(-19.2, 22.2, 4.6), (19.2, 22.2, 4.6)]), 39.05, 40.6), caixa(-6.4, 6.4, 22, 35.9, 39.05, 40.6)); mais(c, caixa(-6.4, 6.4, 34.4, 35.9, 26, 40.6)); menos(c, cil(2.7, 20, 50, (31.9, 0), "y", 28)); pronta(c, "placa_carburada", 0.3)
+    p = mais(cil(2.45, 23, 37, (31.9, 0), "y", 28), cil(4.8, 35.95, 36.9, (31.9, 0), "y", 32), solido([(circ(8 / math.sqrt(3), (31.9, 0), 6), 36.8), (circ(8 / math.sqrt(3), (31.9, 0), 6), 40.2)], "y")); pronta(p, "parafuso_carburada", 0.2)
+    # Placa-guia (prancha 4 da UG2, item 3): tira de pontas planas, meio em arco e uma aba em cada ponta, em lados opostos. Comprimento 48 e chapa de 1 mm supostos.
+    C, W, G, F = 48, 14, 1.0, 2.6; a, b = 0.29 * C, 0.85 * C; rr = ((b - a) ** 2 / 4 + F * F) / (2 * F)
+    meio = [(a + (b - a) * k / 28, (rr * rr - ((b - a) * (k / 28 - 0.5)) ** 2) ** 0.5 - (rr - F)) for k in range(29)]
+    linha = [(0, 0)] + meio + [(C, 0)]
+    baixo = [(x, y - G) for x, y in linha]; g = prisma([(x - C / 2, y) for x, y in linha + baixo[::-1]], -W / 2, W / 2)
+    for x, lado, w in ((0.2 * C, -1, 4.6), (0.905 * C, 1, 3.8)):
+        x -= C / 2; q = prisma(casco([(x, lado * (W / 2 + 3.7 - w / 2), w / 2), (x - w / 2 + 0.4, lado * (W / 2 - 1), 0.4), (x + w / 2 - 0.4, lado * (W / 2 - 1), 0.4)]), -G, 0)
+        q.data.transform(Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))); q.data.flip_normals(); mais(g, q)
+    aplicar(g, "DECIMATE", decimate_type="DISSOLVE", angle_limit=0.005); aplicar(g, "TRIANGULATE"); pronta(g, "placa_guia", 0.0)
+    exportar(f"{SAIDA}/valv-avulsas.glb", RELATORIO.format("avulsas"), ["escala, espessura e altura do arco da placa-guia", "sentido do arco da placa-guia"])
 
 
 # ---------- Motor em forma simples: tampa, cabeçote, torres, cilindro, pistão, biela e virabrequim ----------
@@ -459,7 +492,7 @@ def motor():
         tira(w, cil(14.03 if z0 < 0 else 17.53, z0 - 5 if z0 > 0 else z0 + 2.5, z1 + 5), *[cil(5.04, z0 - 5 if z0 > 0 else z0 + 1, z1 + 5, (x, AY)) for x in (AX, -AX)], *[cil(2.6, 24, 50, (zp, x), "y", 24) for x in (13.5, -13.5)])
         tira(w, *[em(quadro((*l.P, z), (*l.u, 0), (*l.v, 0)), cil(12.6, 30, 95)) for l in (ADM, ESC) for z in (13.5, -13.5)])
         if z0 > 0:
-            tira(w, torno([(16, 37.25), (18.45, 37.25), (18.45, 38.85), (16, 38.85)]), cil(2.6, 20, 50, (31.9, 0), "y", 24))
+            tira(w, torno([(16, 37.25), (18.45, 37.25), (18.45, 38.85), (16, 38.85)]), *[cil(3.08, 25.5, 50, f, n=24) for f in FUROS])
         leve(w, 5000); pronta(w, nome)
     t = caixote(-66, 66, -44, 72, 9, 0.4, 14, 0); mais(t, caixote(-63.5, 63.5, -41.5, 69.5, 12, 13, 46, 4)); mais(t, *[cil(9, 40, 48, (z, x), "y") for x in (28, -28) for z in (-18, 24)]); fundido(t, 1.0, 5, 4200)
     o = caixote(-59.5, 59.5, -38, 66, 6, -5, 14); mais(o, caixote(-59.4, 59.4, -37.9, 65.9, 8, 13, 41.5, 3)); tira(t, o, *[cil(4, 30, 60, (z, x), "y", 32) for x in (28, -28) for z in (-18, 24)]); pronta(t, "tampa")
@@ -481,6 +514,6 @@ def motor():
 
 
 QUAIS = [a for a in sys.argv[sys.argv.index("--") + 2:] if a != "depurar"]
-for f in (comando, valvulas, motor):
+for f in (comando, valvulas, avulsas, motor):
     if not QUAIS or f.__name__ in QUAIS:
         limpar(); f()
