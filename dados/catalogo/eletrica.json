@@ -291,9 +291,7 @@
       "terminais_estator",
       "amarra_estator",
       "sensor",
-      "cabo_sensor",
-      "parafuso_sensor_1",
-      "parafuso_sensor_2"
+      "cabo_sensor"
      ],
      "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
      "fotos": [],
@@ -7878,9 +7876,7 @@
       "terminais_estator",
       "amarra_estator",
       "sensor",
-      "cabo_sensor",
-      "parafuso_sensor_1",
-      "parafuso_sensor_2"
+      "cabo_sensor"
      ],
      "origem": "ref/blender/elet_ug2.py (Blender 4.2), P46: as mesmas peças da página da elétrica",
      "fotos": [],

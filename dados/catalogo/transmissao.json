@@ -68,7 +68,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "nota": "O código da UG2 é de um kit, com esta engrenagem e a da cesta da embreagem. Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -274,31 +274,6 @@
    "sistema": "sis.transmissao",
    "funcao": "Recebe o giro da embreagem. As 6 engrenagens estão sempre engrenadas com as do outro eixo (engrenamento constante); a marcha escolhida é a que fica travada no eixo.",
    "noGrafo": true,
-   "codigos": [
-    {
-     "codigo": "JG551027",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 8, item 2"
-     }
-    },
-    {
-     "codigo": "JG551027",
-     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
-     "status": "confirmado",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 7 (Transmission) do catálogo UG2, item 1: SHAFT INPUT T/M COMP"
-     }
-    }
-   ],
-   "catalogo": {
-    "prancha": 8,
-    "item": "2",
-    "quantidade": 1
-   },
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
@@ -336,6 +311,28 @@
     },
     "vista": "moto"
    },
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: o conjunto montado não foi buscado; a UG2 só lista as peças separadas"
+   ],
+   "principal": true,
+   "codigos": [
+    {
+     "codigo": "JG551028",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 1 (conjunto (não ilustrado))"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "1",
+    "quantidade": 1
+   },
+   "compra": [],
    "fotos": [
     {
      "arquivo": "catalogo/fotos/p08-transmissao.jpg",
@@ -347,37 +344,8 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
-    },
-    {
-     "arquivo": "catalogo/fotos/JG551027-mlar-1.webp",
-     "tipo": "anuncio",
-     "url": "https://http2.mlstatic.com/D_NQ_NP_816435-MLA53619397654_022023-O.webp",
-     "documento": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
-     "local": "foto principal do anúncio",
-     "loja": "Mercado Libre",
-     "vendedor": "Fas Motos",
-     "data": "2026-12-20",
-     "sha256": "28766fa45d306d3a94889e849b6557f1ac511237972410ba5220b4e9d8f712e5"
     }
-   ],
-   "compra": [
-    {
-     "url": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
-     "loja": "Mercado Libre",
-     "pais": "AR",
-     "titulo": "Eje Primario De Caja Bajaj Rouser Ns 200 Original Fas Motos (Fas Motos)",
-     "data": "2026-12-20",
-     "verificado": true
-    }
-   ],
-   "trocaObrigatoria": null,
-   "pendencias": [],
-   "principal": true,
-   "catalogoUg2": {
-    "prancha": "7",
-    "item": "1",
-    "quantidade": 1
-   }
+   ]
   },
   {
    "id": "cambio.eixo_saida",
@@ -385,22 +353,6 @@
    "sistema": "sis.transmissao",
    "funcao": "Recebe o giro do par engatado (1ª: 34/12 = 2,83 a 6ª: 22/24 = 0,92) e leva o pinhão na ponta.",
    "noGrafo": true,
-   "codigos": [
-    {
-     "codigo": "JG551025",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 8, item 13 (com bujão)"
-     }
-    }
-   ],
-   "catalogo": {
-    "prancha": 8,
-    "item": "13",
-    "quantidade": 1
-   },
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L2",
@@ -445,6 +397,28 @@
     },
     "vista": "moto"
    },
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "loja: o conjunto montado não foi buscado; a UG2 só lista as peças separadas"
+   ],
+   "principal": true,
+   "codigos": [
+    {
+     "codigo": "JG551026",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 12 (conjunto (não ilustrado))"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "12",
+    "quantidade": 1
+   },
+   "compra": [],
    "fotos": [
     {
      "arquivo": "catalogo/fotos/p08-transmissao.jpg",
@@ -457,13 +431,7 @@
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
     }
-   ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [
-    "loja: não buscada no lote 1 (busca feita só nas peças de desgaste e nas que têm 3D); buscar pelo código"
-   ],
-   "principal": true
+   ]
   },
   {
    "id": "trans.pinhao",
@@ -680,51 +648,20 @@
    ]
   },
   {
-   "id": "p08.1",
-   "nome": "Eixo primário do câmbio (conjunto)",
+   "id": "p08.2",
+   "nome": "Eixo de entrada do câmbio (só o eixo)",
    "sistema": "sis.transmissao",
-   "funcao": "Eixo de entrada do câmbio com as engrenagens motoras montadas.",
+   "funcao": "Recebe o torque da embreagem. A engrenagem da 1ª faz parte dele; as outras têm código próprio.",
    "noGrafo": false,
-   "codigos": [
-    {
-     "codigo": "JG551028",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 8, item 1 (conjunto (não ilustrado))"
-     }
-    }
-   ],
-   "catalogo": {
-    "prancha": 8,
-    "item": "1",
-    "quantidade": 1
-   },
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "o modelo da ficha cambio.eixo_entrada, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha cambio.eixo_entrada; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "cambio.eixo_entrada",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/cambio-entrada.glb",
      "partes": [
-      "eixo_entrada",
-      "arruela_e1",
-      "bucha_e6",
-      "e6",
-      "garras_e6",
-      "arr_e6",
-      "trava_e6",
-      "e34",
-      "garras_e4",
-      "garras_e3",
-      "e5",
-      "arr_e5",
-      "trava_e5",
-      "e2",
-      "arruela_e2"
+      "eixo_entrada"
      ],
      "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
      "fotos": [],
@@ -739,6 +676,49 @@
     },
     "vista": "moto"
    },
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false,
+   "codigos": [
+    {
+     "codigo": "JG551027",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 2"
+     }
+    },
+    {
+     "codigo": "JG551027",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 7 (Transmission) do catálogo UG2, item 1: SHAFT INPUT T/M COMP"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "2",
+    "quantidade": 1
+   },
+   "catalogoUg2": {
+    "prancha": "7",
+    "item": "1",
+    "quantidade": 1
+   },
+   "compra": [
+    {
+     "url": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
+     "loja": "Mercado Libre",
+     "pais": "AR",
+     "titulo": "Eje Primario De Caja Bajaj Rouser Ns 200 Original Fas Motos (Fas Motos)",
+     "data": "2026-12-20",
+     "verificado": true
+    }
+   ],
    "fotos": [
     {
      "arquivo": "catalogo/fotos/p08-transmissao.jpg",
@@ -750,12 +730,19 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
+    },
+    {
+     "arquivo": "catalogo/fotos/JG551027-mlar-1.webp",
+     "tipo": "anuncio",
+     "url": "https://http2.mlstatic.com/D_NQ_NP_816435-MLA53619397654_022023-O.webp",
+     "documento": "https://www.mercadolibre.com.ar/eje-primario-de-caja-bajaj-rouser-ns-200-original-fas-motos/up/MLAU157722877",
+     "local": "foto principal do anúncio",
+     "loja": "Mercado Libre",
+     "vendedor": "Fas Motos",
+     "data": "2026-12-20",
+     "sha256": "28766fa45d306d3a94889e849b6557f1ac511237972410ba5220b4e9d8f712e5"
     }
-   ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [],
-   "principal": false
+   ]
   },
   {
    "id": "p08.3",
@@ -1558,58 +1545,20 @@
    }
   },
   {
-   "id": "p08.12",
-   "nome": "Eixo secundário do câmbio (conjunto)",
+   "id": "p08.13",
+   "nome": "Eixo de saída do câmbio (só o eixo, com bujão)",
    "sistema": "sis.transmissao",
-   "funcao": "Eixo de saída do câmbio com as engrenagens movidas montadas.",
+   "funcao": "Recebe o torque das engrenagens movidas e leva ao pinhão. As engrenagens têm código próprio.",
    "noGrafo": false,
-   "codigos": [
-    {
-     "codigo": "JG551026",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 8, item 12 (conjunto (não ilustrado))"
-     }
-    }
-   ],
-   "catalogo": {
-    "prancha": 8,
-    "item": "12",
-    "quantidade": 1
-   },
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "o modelo da ficha cambio.eixo_saida, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha cambio.eixo_saida; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "cambio.eixo_saida",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/cambio-saida.glb",
      "partes": [
-      "eixo_saida",
-      "arruela_s1",
-      "bucha_s1",
-      "s1",
-      "s6",
-      "garras_s6d",
-      "garras_s6e",
-      "trava_s4",
-      "arr_s4",
-      "s4",
-      "arr_s3",
-      "s3",
-      "arr_s3b",
-      "trava_s3",
-      "s5",
-      "garras_s5d",
-      "garras_s5e",
-      "trava_s2",
-      "bucha_s2",
-      "s2",
-      "arruela_s2",
-      "trava_s2b"
+      "eixo_saida"
      ],
      "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
      "fotos": [],
@@ -1624,6 +1573,26 @@
     },
     "vista": "moto"
    },
+   "trocaObrigatoria": null,
+   "pendencias": [],
+   "principal": false,
+   "codigos": [
+    {
+     "codigo": "JG551025",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 8, item 13 (com bujão)"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 8,
+    "item": "13",
+    "quantidade": 1
+   },
+   "compra": [],
    "fotos": [
     {
      "arquivo": "catalogo/fotos/p08-transmissao.jpg",
@@ -1636,11 +1605,7 @@
      "data": "2026-12-20",
      "sha256": "284d311459ad043b7aaba3a3a529a614ccf3fba8234914969ef19d4957b3209f"
     }
-   ],
-   "compra": [],
-   "trocaObrigatoria": null,
-   "pendencias": [],
-   "principal": false
+   ]
   },
   {
    "id": "p08.14",
@@ -1723,7 +1688,7 @@
    "id": "p08.15",
    "nome": "Arruela especial",
    "sistema": "sis.transmissao",
-   "funcao": "Calço axial no eixo secundário.",
+   "funcao": "Calço da 2ª movida, junto do anel elástico da ponta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -1742,10 +1707,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "Sem forma própria nas outras cenas. No mecanismo vivo (#F5-TREM/cambio, P48, ref/blender/cambio_ug2.py): arruela ao lado da 2ª movida; tamanho suposto"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arruela_s2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1972,9 +1954,9 @@
   },
   {
    "id": "p08.19",
-   "nome": "Arruela da engrenagem da 2ª (eixo primário)",
+   "nome": "Arruela estriada (eixo de saída)",
    "sistema": "sis.transmissao",
-   "funcao": "Calço axial (o catálogo repete o código da arruela estriada).",
+   "funcao": "São duas, cada uma ao lado de um anel elástico: na 3ª e na 4ª movidas.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2001,7 +1983,7 @@
      "arquivo": "pecas/detalhado/cambio-saida.glb",
      "partes": [
       "arr_s4",
-      "arr_s3"
+      "arr_s3b"
      ],
      "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
      "fotos": [],
@@ -2103,7 +2085,7 @@
    "id": "p08.21",
    "nome": "Arruela lisa do eixo secundário",
    "sistema": "sis.transmissao",
-   "funcao": "Calço axial no eixo secundário.",
+   "funcao": "Calço entre a 3ª e a 4ª movidas.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2129,7 +2111,7 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/cambio-saida.glb",
      "partes": [
-      "arruela_s2"
+      "arr_s3"
      ],
      "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
      "fotos": [],
@@ -6441,28 +6423,10 @@
     "quantidade": 2
    },
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "p37.16",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
-     "partes": [
-      "trava_0"
-     ],
-     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-FREIOT",
-       "texto": "Ver no freio traseiro"
-      }
-     ],
-     "nota": "O código é o mesmo da ficha p37.16, e a forma também; o lugar mostrado no link é o de lá. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: contrapino do tirante do câmbio, não modelado; antes aparecia a trava do pino das pastilhas"
    },
    "fotos": [
     {
@@ -7989,9 +7953,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.6, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.6; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.6",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-entrada.glb",
+     "partes": [
+      "arr_e6",
+      "arr_e5"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "São quatro na UG2, iguais: aparecem as duas do eixo de entrada. O nome da peça traz a medida de verdade (16 × 26 × 1 mm); a do desenho é suposta e saiu maior. Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -8007,9 +7991,9 @@
   },
   {
    "id": "u7.11",
-   "nome": "Eixo de saída (bujão)",
+   "nome": "Eixo de saída (só o eixo, com bujão)",
    "sistema": "sis.transmissao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 7, Transmissão (câmbio)); a função ainda não foi descrita.",
+   "funcao": "O eixo sem as engrenagens, que têm código próprio.",
    "noGrafo": false,
    "codigos": [
     {
@@ -8026,8 +8010,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
-    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "origem": "o modelo da ficha p08.13, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.13; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/cambio-saida.glb",
      "partes": [
@@ -8044,7 +8028,8 @@
      "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
      "centrar": true
     },
-    "vista": "moto"
+    "vista": "moto",
+    "mesmaDe": "p08.13"
    },
    "fotos": [],
    "compra": [],
@@ -8077,9 +8062,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.15, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.15; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.15",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arruela_s2"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "O nome da peça traz a medida de verdade (20,2 × 27 × 1 mm); a do desenho é suposta e saiu maior. Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -8367,9 +8371,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p08.26, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p08.26; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p08.26",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/cambio-saida.glb",
+     "partes": [
+      "arruela_s1"
+     ],
+     "origem": "ref/blender/cambio_ug2.py (Blender 4.2), P48: as mesmas peças da página do câmbio",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-TREM/cambio",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; a escala vem da distância entre os eixos, que é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

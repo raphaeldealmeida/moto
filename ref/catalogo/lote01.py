@@ -20,8 +20,8 @@ def p(pr, it, cods, q, nome, funcao, idg=None, troca=False, principal=False):
 
 S = "sis.transmissao"
 # ---- Prancha 8 · Transmissão
-p(8, "1", [("JG551028", "conjunto (não ilustrado)")], 1, "Eixo primário do câmbio (conjunto)", "Eixo de entrada do câmbio com as engrenagens motoras montadas.")
-p(8, "2", [("JG551027", "")], 1, "Eixo primário do câmbio", "Recebe o torque da embreagem e carrega as engrenagens motoras das seis marchas.", "cambio.eixo_entrada", principal=True)
+p(8, "1", [("JG551028", "conjunto (não ilustrado)")], 1, "Eixo primário do câmbio (conjunto)", "Eixo de entrada do câmbio com as engrenagens motoras montadas.", "cambio.eixo_entrada", principal=True)   # P84: a ficha do conjunto estava com o item 2
+p(8, "2", [("JG551027", "")], 1, "Eixo de entrada do câmbio (só o eixo)", "Recebe o torque da embreagem. A engrenagem da 1ª faz parte dele; as outras têm código próprio.")
 p(8, "3", [("39215811", "")], 1, "Arruela lisa", "Calço axial no eixo primário.")
 p(8, "4", [("JG551013", "")], 2, "Bucha da 6ª motora / 2ª movida", "Bucha em que gira a engrenagem livre no eixo.")
 p(8, "5", [("JG551213", "")], 1, "Engrenagem da 6ª motora", "Engrenagem da 6ª marcha no eixo primário.", principal=True)
@@ -31,8 +31,8 @@ p(8, "8", [("JG551214", "")], 1, "Engrenagem dupla motora da 3ª e 4ª", "Engren
 p(8, "9", [("JG551220", "")], 1, "Engrenagem da 5ª motora", "Engrenagem da 5ª marcha no eixo primário.", principal=True)
 p(8, "10", [("JG551227", "")], 1, "Engrenagem da 2ª motora", "Engrenagem da 2ª marcha no eixo primário.", principal=True)
 p(8, "11", [("JG551022", "")], 1, "Arruela lisa da engrenagem da 2ª (eixo primário)", "Calço axial da engrenagem da 2ª.")
-p(8, "12", [("JG551026", "conjunto (não ilustrado)")], 1, "Eixo secundário do câmbio (conjunto)", "Eixo de saída do câmbio com as engrenagens movidas montadas.")
-p(8, "13", [("JG551025", "com bujão")], 1, "Eixo secundário do câmbio", "Recebe o torque das engrenagens movidas e leva ao pinhão.", "cambio.eixo_saida", principal=True)
+p(8, "12", [("JG551026", "conjunto (não ilustrado)")], 1, "Eixo secundário do câmbio (conjunto)", "Eixo de saída do câmbio com as engrenagens movidas montadas.", "cambio.eixo_saida", principal=True)   # P84: a ficha do conjunto estava com o item 13
+p(8, "13", [("JG551025", "com bujão")], 1, "Eixo de saída do câmbio (só o eixo, com bujão)", "Recebe o torque das engrenagens movidas e leva ao pinhão. As engrenagens têm código próprio.")
 p(8, "14", [("DH101235", "")], 1, "Anel elástico (circlip)", "Trava axial no eixo secundário.", troca=True)
 p(8, "15", [("39216611", "")], 1, "Arruela especial", "Calço axial no eixo secundário.")
 p(8, "16", [("JG551228", "")], 1, "Engrenagem da 2ª movida", "Engrenagem da 2ª marcha no eixo secundário.", principal=True)

@@ -1172,7 +1172,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "nota": "O código JG601013 é só o do rotor; as outras peças têm ficha própria. Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1638,9 +1638,9 @@
   },
   {
    "id": "p13.14",
-   "nome": "Parafuso sextavado M6 × 20 (tampa da bomba)",
+   "nome": "Parafuso sextavado M6 × 20",
    "sistema": "sis.arrefecimento",
-   "funcao": "Prende a tampa da bomba d'água (5 unidades).",
+   "funcao": "Na carburada prende a tampa da bomba d'água (5); na UG2, a tampa do termostato (2) e o tensor (2).",
    "noGrafo": false,
    "codigos": [
     {

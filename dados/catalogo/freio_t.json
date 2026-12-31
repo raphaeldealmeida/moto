@@ -32,9 +32,7 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/freio-t-mestre.glb",
      "partes": [
-      "pedal",
-      "parafuso_pedal",
-      "eixo_pedal"
+      "pedal"
      ],
      "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
      "fotos": [],
@@ -256,7 +254,7 @@
   },
   {
    "id": "freio.t.reservatorio",
-   "nome": "Reservatório do freio traseiro (com mangueira)",
+   "nome": "Reservatório do freio traseiro",
    "sistema": "sis.freio_t",
    "funcao": "Guarda o fluido e repõe o que falta quando as pastilhas gastam; fica atrás da pedaleira direita do garupa.",
    "noGrafo": true,
@@ -312,9 +310,7 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/freio-t-reserva.glb",
      "partes": [
-      "copo_reserva",
-      "tampa_reserva",
-      "bracadeira_reserva"
+      "copo_reserva"
      ],
      "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
      "fotos": [],
@@ -324,7 +320,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "nota": "Só o copo, que é a peça deste código; a tampa (p37.20) e a mangueira (p37.6) têm código próprio. Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -509,7 +505,7 @@
      "status": "confirmado",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 32 (Front Master Cylinder) do catálogo UG2, item 11: BOLT -M10X1XL 19XCL 8.8XBRIGHT"
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 4: BOLT -M10X1XL 19XCL 8.8XBRIGHT"
      }
     }
    ],
@@ -561,9 +557,9 @@
     "arruelas de cobre DE191010 (prancha 37, item 8, 4 unidades) sem ficha própria"
    ],
    "catalogoUg2": {
-    "prancha": "32",
-    "item": "11",
-    "quantidade": 4
+    "prancha": "35",
+    "item": "4",
+    "quantidade": 2
    }
   },
   {
@@ -671,7 +667,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "nota": "O código é o da pinça inteira; o pistão, as vedações e as pastilhas têm ficha própria. Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1000,7 +996,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "nota": "O código é o do jogo, com as duas pastilhas; aqui aparece uma. Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1089,7 +1085,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "nota": "O código é o do jogo, com as duas pastilhas; aqui aparece uma. Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1115,25 +1111,15 @@
   },
   {
    "id": "freio.t.pino",
-   "nome": "Pino das pastilhas com contrapino",
+   "nome": "Pino das pastilhas com travas",
    "sistema": "sis.freio_t",
-   "funcao": "Segura as duas pastilhas na pinça; o contrapino trava o pino.",
+   "funcao": "Segura as duas pastilhas na pinça; as travas não o deixam sair.",
    "noGrafo": true,
-   "codigos": [
-    {
-     "codigo": "30191038",
-     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
-     "status": "a confirmar",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-      "local": "prancha 37, item 14"
-     }
-    }
-   ],
+   "codigos": [],
    "catalogo": {
     "prancha": 37,
-    "item": "14",
-    "quantidade": 1
+    "item": null,
+    "quantidade": null
    },
    "principal": false,
    "modelo3d": {
@@ -1176,7 +1162,9 @@
    ],
    "compra": [],
    "trocaObrigatoria": null,
-   "pendencias": []
+   "pendencias": [
+    "o pino das pastilhas não tem número próprio nas pranchas; vem na pinça"
+   ]
   },
   {
    "id": "freio.t.sangrador",
@@ -1200,7 +1188,7 @@
      "status": "confirmado",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 2: SCREW - BLEEDER :- KBX"
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 10: SCREW - BLEEDER :- KBX"
      }
     }
    ],
@@ -1250,8 +1238,8 @@
    "trocaObrigatoria": null,
    "pendencias": [],
    "catalogoUg2": {
-    "prancha": "33",
-    "item": "2",
+    "prancha": "35",
+    "item": "10",
     "quantidade": 1
    }
   },
@@ -1777,7 +1765,7 @@
      "status": "confirmado",
      "fonte": {
       "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 3: CAP - BLEEDER :- KBX"
+      "local": "prancha 35 (Rear Disc Brake System) do catálogo UG2, item 9: CAP - BLEEDER :- KBX"
      }
     }
    ],
@@ -1827,8 +1815,8 @@
    "pendencias": [],
    "principal": false,
    "catalogoUg2": {
-    "prancha": "33",
-    "item": "3",
+    "prancha": "35",
+    "item": "9",
     "quantidade": 1
    }
   },
@@ -2007,10 +1995,73 @@
    }
   },
   {
+   "id": "p37.14",
+   "nome": "Pino do garfo do cilindro mestre",
+   "sistema": "sis.freio_t",
+   "funcao": "Liga o garfo da haste do mestre ao pedal; o contrapino (p37.16) não o deixa sair.",
+   "noGrafo": false,
+   "codigos": [
+    {
+     "codigo": "30191038",
+     "variante": "Pulsar 200 NS/AS BS IV (carburada)",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+      "local": "prancha 37, item 14"
+     }
+    }
+   ],
+   "catalogo": {
+    "prancha": 37,
+    "item": "14",
+    "quantidade": 1
+   },
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
+     "partes": [
+      "pino_garfo"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/p37-freio-traseiro.jpg",
+     "tipo": "catalogo",
+     "url": null,
+     "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
+     "local": "prancha 37 (vista explodida e lista de peças)",
+     "loja": null,
+     "vendedor": null,
+     "data": "2026-12-20",
+     "sha256": "c442f7e580e16a0f1263f0bd49769f92cad4d4ad4a171eab96f575e3847ba5e6"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": true,
+   "pendencias": [],
+   "principal": false
+  },
+  {
    "id": "p37.16",
    "nome": "Contrapino",
    "sistema": "sis.freio_t",
-   "funcao": "Trava do pino das pastilhas.",
+   "funcao": "Trava o pino do garfo do cilindro mestre (p37.14).",
    "noGrafo": false,
    "codigos": [
     {
@@ -2029,27 +2080,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
-    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
-     "partes": [
-      "trava_0"
-     ],
-     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-FREIOT",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: o contrapino é do pino do garfo do mestre, e ele não foi modelado; antes aparecia a trava do pino das pastilhas"
    },
    "fotos": [
     {
@@ -2183,7 +2217,7 @@
   },
   {
    "id": "p37.19",
-   "nome": "Braçadeira (clamp)",
+   "nome": "Presilha da mangueira do reservatório",
    "sistema": "sis.freio_t",
    "funcao": "Prende a mangueira.",
    "noGrafo": false,
@@ -2213,27 +2247,10 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
-    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
-     "partes": [
-      "bracadeira_mestre"
-     ],
-     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-FREIOT",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: na prancha 37 é uma presilha aberta, em C; antes aparecia a cinta que aperta a mangueira no mestre"
    },
    "fotos": [
     {
@@ -3136,9 +3153,9 @@
   },
   {
    "id": "u35.14",
-   "nome": "Pino",
+   "nome": "Pino do garfo do cilindro mestre",
    "sistema": "sis.freio_t",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "funcao": "Liga o garfo da haste do mestre ao pedal.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3155,12 +3172,12 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
-    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "origem": "o modelo da ficha p37.14, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p37.14; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "arquivo": "pecas/detalhado/freio-t-mestre.glb",
      "partes": [
-      "pino"
+      "pino_garfo"
      ],
      "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
      "fotos": [],
@@ -3173,7 +3190,8 @@
      "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
-    "vista": "moto"
+    "vista": "moto",
+    "mesmaDe": "p37.14"
    },
    "fotos": [],
    "compra": [],
@@ -3189,9 +3207,9 @@
   },
   {
    "id": "u35.16",
-   "nome": "Pino trava",
+   "nome": "Trava do pino do garfo",
    "sistema": "sis.freio_t",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 35, Freio a disco traseiro); a função ainda não foi descrita.",
+   "funcao": "Não deixa sair o pino que liga o mestre ao pedal.",
    "noGrafo": false,
    "codigos": [
     {
@@ -3206,28 +3224,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "o modelo da ficha p37.16, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha p37.16; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "p37.16",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
-     "partes": [
-      "trava_0"
-     ],
-     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-FREIOT",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: é a trava do pino do garfo do mestre, que não foi modelada; antes aparecia a trava do pino das pastilhas"
    },
    "fotos": [],
    "compra": [],
@@ -3446,8 +3446,8 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
-    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "origem": "o modelo da ficha freio.t.pedal, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha freio.t.pedal; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/freio-t-mestre.glb",
      "partes": [
@@ -3464,7 +3464,8 @@
      "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
      "centrar": true
     },
-    "vista": "moto"
+    "vista": "moto",
+    "mesmaDe": "freio.t.pedal"
    },
    "fotos": [],
    "compra": [],

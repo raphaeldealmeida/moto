@@ -2,7 +2,7 @@
 
 O catálogo mostra as malhas que as páginas dos sistemas já tinham. A ligação está em `ref/catalogo/lote27_malhas.py`; quem monta é `lab/src/ui/pecas-soltas.ts`. Nenhuma forma foi modelada nem medida aqui: o que era suposto continua suposto.
 
-São 293 fichas com modelo detalhado: 22 da P80, 268 desta pendência (dez entraram na P83) e 3 de antes (`p36.6`, `u17.5`, `u17.9`). Das 268, 54 usam o modelo simples de outra ficha, porque são a mesma peça. As que não tinham modelo simples ganharam um em L1, do tamanho da malha (`dados/simples-da-malha.json`).
+São 294 fichas com modelo detalhado: 270 na tabela desta pendência (depois das correções da P83 e da P84), 21 da P80 e 3 de antes (`p36.6`, `u17.5`, `u17.9`). Das 270, 55 usam o modelo simples de outra ficha, porque são a mesma peça. As que não tinham modelo simples ganharam um em L1, do tamanho da malha (`dados/simples-da-malha.json`).
 
 ## Por que uma malha fica sem ficha
 
@@ -25,6 +25,19 @@ Olhadas uma a uma as pranchas 4, 6, 7, 8, 9, 14, 18, 19, 21, 26, 32, 33 e 35 do 
 - **Sem como confirmar:** `p37.17` e `u35.17` (kit maior do mestre traseiro): as duas tabelas dizem N.I., não ilustrado. O conteúdo segue por comparação com o kit do mestre dianteiro.
 - **Dúvidas do próprio catálogo:** a prancha 15 da carburada pede duas abraçadeiras `p15.8` e só mostra uma, e aponta a `p15.11` em dois lugares pedindo uma; a prancha 33 da UG2 desenha um kit maior (7) que a tabela não lista; `p35.5` repete o código da braçadeira do mestre; `p19.2` é "do duto" na tabela e aparece na luva, do lado do motor, no desenho.
 
+## O resto das fichas com 3D (P84, 31/12/2026)
+
+Olhadas as pranchas 1, 2, 3, 5, 10, 11, 12, 13, 16, 17, 20, 22, 31, 34, 36, 41, 49 e 50 da UG2, e 1, 3, 4, 6, 7, 8, 11, 12, 13, 14, 16, 17, 24, 28, 32, 33, 36, 38, 42, 54, 56 e 56A da carburada. Com a P83, toda ficha com 3D que tem número em prancha foi comparada com o desenho. Nenhuma forma mudou. Correções em `ref/catalogo/lote29_codigos.py`.
+
+- **Perderam o 3D, porque mostravam outra peça:** `p37.16`, `u35.16` e `p10.6` (contrapinos; aparecia a trava do pino das pastilhas), `p37.19` (presilha em C; aparecia uma cinta), `u4.3` (placa curta; aparecia a guia comprida), `u3.7` e `u3.8` (placa e parafusos da UG2; apareciam os da carburada) e `p36.21` (espaçador curto do lado do disco; aparecia o do lado da coroa).
+- **Trocaram de malha:** `u35.14` (é o pino do garfo do mestre, não o das pastilhas), `p36.20` (o espaçador do lado do disco), `p08.21` e `p08.19` (arruelas do eixo de saída), `u4.1` (a moldura do item 1 inclui os dois rolamentos), `p04.10` (o kit inclui o retentor), `freio.t.pedal`, `freio.t.reservatorio`, `roda.t.eixo`, `eletrica.estator` / `u22.2` e `injecao.bomba` (sem as peças que têm número próprio), `injecao.corpo_borboleta` (com o parafuso do injetor).
+- **Trocaram de código:** `cambio.eixo_entrada` e `cambio.eixo_saida` mostram o conjunto e tinham o código do eixo nu; agora têm JG551028 e JG551026, e o eixo nu virou `p08.2` (JG551027) e `p08.13` (JG551025), no lugar de `p08.1` e `p08.12`. O 30191038 saiu do pino das pastilhas (`freio.t.pino`) e virou a ficha `p37.14`. O sangrador dianteiro ganhou o código da UG2, DE151046.
+- **Ganharam 3D:** `p37.14`, `p36.15`, `p08.15`, `u7.13`, `u7.5`, `u7.22`, `u12.14`, `u41.7` e `u41.8`.
+- **Código de conjunto ou kit:** a ficha avisa quando o código compra mais (ou menos) do que ela mostra: pistão do motor, virabrequim, primária, pinças, pastilhas, bomba d'água, alívio e engrenagem da bomba de óleo, corpo de borboleta e roda traseira.
+- **Sem malha da peça certa:** as oito que perderam o 3D ficam para a P85.
+- **Sem número em prancha, então sem como conferir:** `injecao.tela_bomba`, `injecao.borboleta`, `freio.d.suporte`, `freio.d.pino`, `freio.d.travas` e `freio.t.pino`.
+- **Cintas sem ficha:** `bracadeira_mestre` e `bracadeira_reserva` apertam a mangueira do reservatório; nenhum item das pranchas foi identificado como elas.
+
 <!-- lista gerada por lab/test/fichas-malhas.test.ts (GERAR=1); o que está acima desta linha é escrito à mão -->
 
 ## arref-bomba.glb
@@ -37,11 +50,11 @@ Olhadas uma a uma as pranchas 4, 6, 7, 8, 9, 14, 18, 19, 21, 26, 32, 33 e 35 do 
 | porca | arref.bomba, p13.6 |
 | tampa_bomba | arref.bomba, p13.12, u12.12 |
 | parafuso_dreno | p13.17 |
-| parafuso_bomba_1 | p13.14 |
-| parafuso_bomba_2 | p13.14 |
-| parafuso_bomba_3 | p13.14 |
-| parafuso_bomba_4 | p13.14 |
-| parafuso_bomba_5 | p13.14 |
+| parafuso_bomba_1 | p13.14, u12.14 |
+| parafuso_bomba_2 | p13.14, u12.14 |
+| parafuso_bomba_3 | p13.14, u12.14 |
+| parafuso_bomba_4 | p13.14, u12.14 |
+| parafuso_bomba_5 | p13.14, u12.14 |
 
 Sem ficha: carcaca_bomba.
 
@@ -108,21 +121,21 @@ Sem ficha: parafuso_tampa_e, parafuso_tampa_d, trecho_cabecote, bico_derivacao.
 
 | Malha | Fichas |
 |---|---|
-| trava_e6 | p08.7, cambio.eixo_entrada, p08.1 |
-| trava_e5 | p08.7, cambio.eixo_entrada, p08.1 |
-| arr_e6 | p08.6, cambio.eixo_entrada, p08.1 |
-| arr_e5 | p08.6, cambio.eixo_entrada, p08.1 |
-| arruela_e1 | p08.3, cambio.eixo_entrada, p08.1 |
-| arruela_e2 | p08.11, cambio.eixo_entrada, p08.1 |
-| bucha_e6 | p08.4, cambio.eixo_entrada, p08.1 |
-| eixo_entrada | cambio.eixo_entrada, p08.1 |
-| e6 | cambio.eixo_entrada, p08.1, p08.5 |
-| garras_e6 | cambio.eixo_entrada, p08.1, p08.5 |
-| e34 | cambio.eixo_entrada, p08.1, p08.8 |
-| garras_e4 | cambio.eixo_entrada, p08.1, p08.8 |
-| garras_e3 | cambio.eixo_entrada, p08.1, p08.8 |
-| e5 | cambio.eixo_entrada, p08.1, p08.9 |
-| e2 | cambio.eixo_entrada, p08.1, p08.10 |
+| trava_e6 | p08.7, cambio.eixo_entrada |
+| trava_e5 | p08.7, cambio.eixo_entrada |
+| arr_e6 | p08.6, u7.5, cambio.eixo_entrada |
+| arr_e5 | p08.6, u7.5, cambio.eixo_entrada |
+| arruela_e1 | p08.3, cambio.eixo_entrada |
+| arruela_e2 | p08.11, cambio.eixo_entrada |
+| bucha_e6 | p08.4, cambio.eixo_entrada |
+| eixo_entrada | p08.2, cambio.eixo_entrada |
+| e6 | cambio.eixo_entrada, p08.5 |
+| garras_e6 | cambio.eixo_entrada, p08.5 |
+| e34 | cambio.eixo_entrada, p08.8 |
+| garras_e4 | cambio.eixo_entrada, p08.8 |
+| garras_e3 | cambio.eixo_entrada, p08.8 |
+| e5 | cambio.eixo_entrada, p08.9 |
+| e2 | cambio.eixo_entrada, p08.10 |
 
 Sem ficha: nenhuma.
 
@@ -130,30 +143,30 @@ Sem ficha: nenhuma.
 
 | Malha | Fichas |
 |---|---|
-| trava_s2b | p08.14, cambio.eixo_saida, p08.12 |
-| trava_s4 | p08.17, cambio.eixo_saida, p08.12 |
-| trava_s3 | p08.17, cambio.eixo_saida, p08.12 |
+| trava_s2b | p08.14, cambio.eixo_saida |
+| trava_s4 | p08.17, cambio.eixo_saida |
+| trava_s3 | p08.17, cambio.eixo_saida |
 | anel_o | p08.27 |
-| arr_s4 | p08.19, cambio.eixo_saida, p08.12 |
-| arr_s3 | p08.19, cambio.eixo_saida, p08.12 |
-| arruela_s2 | p08.21, cambio.eixo_saida, p08.12 |
-| arruela_s1 | p08.26, cambio.eixo_saida, p08.12 |
-| bucha_s1 | p08.24, cambio.eixo_saida, p08.12 |
+| arruela_s2 | p08.15, u7.13, cambio.eixo_saida |
+| arr_s4 | p08.19, cambio.eixo_saida |
+| arr_s3b | p08.19, cambio.eixo_saida |
+| arruela_s1 | u7.22, p08.26, cambio.eixo_saida |
+| arr_s3 | p08.21, cambio.eixo_saida |
+| bucha_s1 | p08.24, cambio.eixo_saida |
 | colar | p08.28 |
-| eixo_saida | u7.11, cambio.eixo_saida, p08.12 |
-| s1 | cambio.eixo_saida, p08.12, p08.25 |
-| s6 | cambio.eixo_saida, p08.12, p08.23, u7.19 |
-| garras_s6d | cambio.eixo_saida, p08.12, p08.23, u7.19 |
-| garras_s6e | cambio.eixo_saida, p08.12, p08.23, u7.19 |
-| s4 | cambio.eixo_saida, p08.12, p08.22 |
-| s3 | cambio.eixo_saida, p08.12, p08.20, u7.16 |
-| arr_s3b | cambio.eixo_saida, p08.12 |
-| s5 | cambio.eixo_saida, p08.12, p08.18, u7.15 |
-| garras_s5d | cambio.eixo_saida, p08.12, p08.18, u7.15 |
-| garras_s5e | cambio.eixo_saida, p08.12, p08.18, u7.15 |
-| trava_s2 | cambio.eixo_saida, p08.12 |
-| bucha_s2 | cambio.eixo_saida, p08.12 |
-| s2 | cambio.eixo_saida, p08.12, p08.16, u7.14 |
+| eixo_saida | u7.11, p08.13, cambio.eixo_saida |
+| s1 | cambio.eixo_saida, p08.25 |
+| s6 | cambio.eixo_saida, p08.23, u7.19 |
+| garras_s6d | cambio.eixo_saida, p08.23, u7.19 |
+| garras_s6e | cambio.eixo_saida, p08.23, u7.19 |
+| s4 | cambio.eixo_saida, p08.22 |
+| s3 | cambio.eixo_saida, p08.20, u7.16 |
+| s5 | cambio.eixo_saida, p08.18, u7.15 |
+| garras_s5d | cambio.eixo_saida, p08.18, u7.15 |
+| garras_s5e | cambio.eixo_saida, p08.18, u7.15 |
+| trava_s2 | cambio.eixo_saida |
+| bucha_s2 | cambio.eixo_saida |
+| s2 | cambio.eixo_saida, p08.16, u7.14 |
 | parafusos_pinhao | p08.31 |
 | pinhao | trans.pinhao |
 | placa_pinhao | p08.30, u7.26 |
@@ -215,10 +228,10 @@ Sem ficha: parede_direita, parede_esquerda, rolamentos.
 | amarra_estator | u22.2, eletrica.estator |
 | sensor | u22.2, eletrica.estator |
 | cabo_sensor | u22.2, eletrica.estator |
-| parafuso_sensor_1 | u22.2, eletrica.estator, p23.18 |
-| parafuso_sensor_2 | u22.2, eletrica.estator, p23.18 |
 | parafuso_estator | p23.17 |
 | parafuso_rotor | u21.9 |
+| parafuso_sensor_1 | p23.18 |
+| parafuso_sensor_2 | p23.18 |
 | copo_rotor | u22.1, eletrica.rotor |
 | ima | u22.1, eletrica.rotor |
 | tampa_magneto | eletrica.tampa_magneto, u16.1 |
@@ -338,9 +351,9 @@ Sem ficha: nenhuma.
 
 | Malha | Fichas |
 |---|---|
-| bracadeira_mestre | p37.19, freio.t.cilindro_mestre |
 | corpo_mestre | freio.t.cilindro_mestre |
 | cotovelo | freio.t.cilindro_mestre |
+| bracadeira_mestre | freio.t.cilindro_mestre |
 | banjo_mestre | freio.t.cilindro_mestre |
 | pistao_mestre | freio.t.cilindro_mestre, p37.17, u35.17 |
 | labio_0 | freio.t.cilindro_mestre, p37.17, u35.17 |
@@ -348,10 +361,10 @@ Sem ficha: nenhuma.
 | mola_mestre | freio.t.cilindro_mestre, p37.17, u35.17 |
 | haste | freio.t.cilindro_mestre |
 | coifa_haste | freio.t.cilindro_mestre |
-| pino_garfo | freio.t.cilindro_mestre |
-| eixo_pedal | u36.3, p38.3, freio.t.pedal |
+| pino_garfo | freio.t.cilindro_mestre, p37.14, u35.14 |
+| eixo_pedal | u36.3, p38.3 |
 | mola_pedal | p38.9 |
-| parafuso_pedal | u36.6, p38.2, freio.t.pedal, p54.20 |
+| parafuso_pedal | u36.6, p38.2, p54.20 |
 | pedal | u36.1, freio.t.pedal |
 
 Sem ficha: nenhuma.
@@ -361,7 +374,6 @@ Sem ficha: nenhuma.
 | Malha | Fichas |
 |---|---|
 | capa_sangrador | p35.3, p37.9 |
-| trava_0 | p37.16, freio.t.pino, u35.16, p10.6 |
 | vedador | p37.12 |
 | guarda_po | p37.12 |
 | banjo | freio.t.banjo |
@@ -381,7 +393,8 @@ Sem ficha: nenhuma.
 | guia_1 | freio.t.pinca |
 | capa_guia | freio.t.pinca |
 | sanfona | freio.t.pinca |
-| pino | u35.14, freio.t.pino |
+| pino | freio.t.pino |
+| trava_0 | freio.t.pino |
 | trava_1 | freio.t.pino |
 | pistao | freio.t.pistao |
 
@@ -392,10 +405,9 @@ Sem ficha: nenhuma.
 | Malha | Fichas |
 |---|---|
 | copo_reserva | u35.20, p37.21, freio.t.reservatorio |
-| tampa_reserva | u35.20, p37.21, freio.t.reservatorio, p37.20 |
-| bracadeira_reserva | freio.t.reservatorio |
+| tampa_reserva | u35.20, p37.21, p37.20 |
 
-Sem ficha: fluido_reserva.
+Sem ficha: fluido_reserva, bracadeira_reserva.
 
 ## inj-bomba.glb
 
@@ -418,8 +430,8 @@ Sem ficha: fluido_reserva.
 | fio_vermelho | injecao.bomba |
 | fio_preto | injecao.bomba |
 | fio_branco | injecao.bomba |
-| placa_bomba | injecao.bomba |
-| parafusos_bomba | injecao.bomba |
+| parafusos_bomba | u41.8 |
+| placa_bomba | u41.7 |
 
 Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 
@@ -445,8 +457,8 @@ Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 | tmap | injecao.corpo_borboleta, injecao.tmap |
 | anel_tmap | injecao.corpo_borboleta, injecao.tmap |
 | parafuso_tmap | injecao.corpo_borboleta, u18.7 |
+| parafuso_injetor | injecao.corpo_borboleta, u18.4 |
 | luva | injecao.coletor |
-| parafuso_injetor | u18.4 |
 
 Sem ficha: capa_cabo.
 
@@ -607,15 +619,15 @@ Sem ficha: nenhuma.
 | chapa_ponta_e | quadro.balanca |
 | chapa_ponta_d | quadro.balanca |
 | protetor_corrente | p28.10 |
-| eixo_pivo | p28.17 |
 | eixo_roda | roda.t.eixo |
-| esticador_e | roda.t.eixo, p28.8 |
-| esticador_d | roda.t.eixo, p28.9 |
+| eixo_pivo | p28.17 |
 | espacador_central | p28.14 |
+| espacador_roda_e | p36.15 |
 | calco_esticador_e | p28.13 |
 | calco_esticador_d | p28.13 |
-| espacador_roda_e | p36.20 |
-| espacador_roda_d | p36.21 |
+| espacador_roda_d | p36.20 |
+| esticador_d | p28.9 |
+| esticador_e | p28.8 |
 | luva_e | p28.4 |
 | luva_d | p28.4 |
 | parafuso_baixo | p28.2 |
@@ -654,15 +666,15 @@ Sem ficha: nenhuma.
 | eixo_comando | u4.1, p05.1 |
 | ressalto_adm | u4.1, p05.1 |
 | ressalto_esc | u4.1, p05.1 |
+| rolamento_menor | u4.1, p05.1, p05.3, u4.16 |
+| rolamento_maior | u4.1, p05.1, u4.15, p05.2 |
 | elo_par | p05.8, u4.8 |
 | elo_impar | p05.8, u4.8 |
-| rolamento_menor | p05.1, p05.3, u4.16 |
-| rolamento_maior | p05.1, u4.15, p05.2 |
 | roda_comando | p05.6 |
 | marcas_roda | p05.6 |
 | espacador | u4.5, p05.5 |
-| guia_movel | u4.3, p05.15 |
 | junta_tensor | p05.12 |
+| guia_movel | p05.15 |
 | guia_fixa | p05.15 |
 | parafuso_pivo | p05.14 |
 | parafuso_comando | p05.7, u4.7 |
@@ -700,7 +712,7 @@ Sem ficha: cilindro.
 
 | Malha | Fichas |
 |---|---|
-| parafusos_placa | p23.15, p04.8, u3.8 |
+| parafusos_placa | p23.15, p04.8 |
 | arruelas_adm | p04.12, p04.11 |
 | arruelas_esc | p04.12, p04.11 |
 | balancim_adm | p04.4 |
@@ -721,9 +733,9 @@ Sem ficha: cilindro.
 | pratos_esc | p04.10 |
 | assentos_adm | p04.10 |
 | assentos_esc | p04.10 |
-| placa_trava | u3.7, p04.7 |
-| retentores_adm | p04.1 |
-| retentores_esc | p04.1 |
+| retentores_adm | p04.10, p04.1 |
+| retentores_esc | p04.10, p04.1 |
+| placa_trava | p04.7 |
 | travas_adm | p04.9 |
 | travas_esc | p04.9 |
 | travasb_adm | p04.9 |

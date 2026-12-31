@@ -102,6 +102,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | feito (31/12/2026): 258 fichas dos oito sistemas mostram as malhas das páginas, com link para elas; as que não tinham modelo simples ganharam um em L1, do tamanho da malha. Quando o simples tem outro tamanho, as medidas só aparecem com ele. Lista malha → ficha, e o que ficou sem ficha e por quê: `docs/lotes/malhas-fichas-p81.md` |
 | P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | aberta |
 | P83 | Catálogo: conferir nas pranchas os códigos das fichas ligadas só pela função, e as malhas sem ficha | dados | feito (31/12/2026): 22 pranchas olhadas. Oito fichas corrigidas (abraçadeiras do radiador, mangueira do injetor, alavanca de câmbio, embreagem de partida, kit da pinça, mangueira do reservatório), cinco códigos de kit de vedação saíram das fichas dos pistões e dez fichas ganharam 3D. Só o kit do mestre traseiro ficou sem confirmar: não é ilustrado. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote28_codigos.py` |
+| P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
+| P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -819,3 +821,11 @@ Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sis
 **Fazer:** refazer só o pinhão com o passo de 15,875 mm e conferir placa, parafusos, colar e a cena do câmbio, que pode ter sido enquadrada para o menor.
 **Pronto:** diâmetro primitivo de 71,3 mm na malha; página do câmbio sem atravessar nada; a nota da ficha sai.
 **Não fazer:** mudar a distância entre os eixos do câmbio.
+
+## P85: peças que ficaram sem 3D na P84
+
+**Ler:** a seção da P84 em `docs/lotes/malhas-fichas-p81.md`; pranchas 3, 4, 34 e 35 da UG2 e 10, 36 e 37 da carburada.
+**Situação:** as fichas mostravam a malha de outra peça. A página das válvulas ainda desenha a placa da carburada, presa por um parafuso M5; a da UG2 é curva e tem dois M6.
+**Fazer:** modelar, por script, a placa `u3.7` com os parafusos `u3.8`, a placa-guia `u4.3`, o espaçador curto `p36.21`, os contrapinos (`p37.16`, `u35.16`, `p10.6`) e a presilha `p37.19`. Procurar foto antes; sem foto, a prancha dá a forma e a escala é suposta.
+**Pronto:** cada ficha mostra a sua peça; a página das válvulas usa a placa da UG2; juízes às cegas para a placa e a guia.
+**Não fazer:** mudar os eixos dos balancins ou a corrente.

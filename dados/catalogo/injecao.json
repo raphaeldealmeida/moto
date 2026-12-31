@@ -85,9 +85,7 @@
       "regulador_mola",
       "fio_vermelho",
       "fio_preto",
-      "fio_branco",
-      "placa_bomba",
-      "parafusos_bomba"
+      "fio_branco"
      ],
      "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],
@@ -542,7 +540,8 @@
       "parafuso_tps",
       "tmap",
       "anel_tmap",
-      "parafuso_tmap"
+      "parafuso_tmap",
+      "parafuso_injetor"
      ],
      "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
      "fotos": [],
@@ -552,7 +551,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "Na prancha 18 da UG2 o código inclui também o injetor, a presilha e a mangueira, que têm ficha própria. Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

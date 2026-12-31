@@ -327,7 +327,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "nota": "O código é o da bomba inteira (JU571000). Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -438,7 +438,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
+     "nota": "O código é o da bomba inteira (JU571000). Na UG2 a engrenagem tem código próprio, na ficha u13.3. Forma pelas fotos do manual de serviço; a escala vem do rotor de 32 mm, que é suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

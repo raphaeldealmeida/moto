@@ -709,7 +709,12 @@
    "pendencias": [
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "32",
+    "item": "11",
+    "quantidade": 4
+   }
   },
   {
    "id": "freio.d.pinca",
@@ -799,7 +804,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "nota": "O código é o da pinça inteira, com pistões, pastilhas e suporte; aqui aparece só o corpo. Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1136,7 +1141,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "nota": "O código é o do jogo, com as duas pastilhas; aqui aparece uma. Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1227,7 +1232,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
+     "nota": "O código é o do jogo, com as duas pastilhas; aqui aparece uma. Forma pelas fotos dos anúncios e pelas pranchas 32 e 33 da UG2; a escala da pinça e das pastilhas e todo o interior são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1437,6 +1442,15 @@
       "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
       "local": "prancha 35, item 2"
      }
+    },
+    {
+     "codigo": "DE151046",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 33 (Front Disc Brake) do catálogo UG2, item 2: SCREW - BLEEDER :- KBX"
+     }
     }
    ],
    "catalogo": {
@@ -1485,7 +1499,12 @@
    "pendencias": [
     "variante: peça da carburada (sem ABS, disco de 260 mm); a Dominar BR tem ABS de 2 canais e disco de 300 mm, com outros códigos (mestre DJ191056 e pinça DJ151075 na bajajmatriz.com, sem cota; P02)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "2",
+    "quantidade": 1
+   }
   },
   {
    "id": "freio.d.disco",
@@ -2681,7 +2700,12 @@
    "pendencias": [
     "vale para a UG2 (confirmado no catálogo da Bajaj de 2026)"
    ],
-   "principal": false
+   "principal": false,
+   "catalogoUg2": {
+    "prancha": "33",
+    "item": "3",
+    "quantidade": 1
+   }
   },
   {
    "id": "p35.4",

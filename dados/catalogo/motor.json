@@ -51,7 +51,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "nota": "O código 36JL0007 é de um kit, com cilindro, pistão, anéis e pino; aqui aparecem só o pistão e o pino. Na UG2, o pistão montado sozinho é o da ficha u5.2. Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -254,7 +254,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
+     "nota": "O código é de um kit, que traz também a biela montada; aqui aparece só o virabrequim. Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2525,7 +2525,7 @@
    "id": "p04.10",
    "nome": "Kit de reparo de válvula (molas e pratos)",
    "sistema": "sis.motor",
-   "funcao": "Molas, prato e assento da mola, uma por válvula.",
+   "funcao": "Mola, prato, assento da mola e retentor, para cada válvula.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2574,7 +2574,9 @@
       "pratos_adm",
       "pratos_esc",
       "assentos_adm",
-      "assentos_esc"
+      "assentos_esc",
+      "retentores_adm",
+      "retentores_esc"
      ],
      "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
      "fotos": [],
@@ -10064,7 +10066,7 @@
    "id": "u3.7",
    "nome": "Placa de trava",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 3, Válvulas); a função ainda não foi descrita.",
+   "funcao": "Trava os dois eixos dos balancins no lugar; é presa por dois parafusos.",
    "noGrafo": false,
    "codigos": [
     {
@@ -10079,28 +10081,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "o modelo da ficha p04.7, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha p04.7; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "p04.7",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/valv-valvulas.glb",
-     "partes": [
-      "placa_trava"
-     ],
-     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-TREM/valvulas",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: na UG2 é uma placa curva presa por dois parafusos, diferente da placa da carburada (p04.7), que é a desenhada"
    },
    "fotos": [],
    "compra": [],
@@ -10118,7 +10102,7 @@
    "id": "u3.8",
    "nome": "Parafuso flangeado M6x1",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 3, Válvulas); a função ainda não foi descrita.",
+   "funcao": "São dois: prendem a placa que trava os eixos dos balancins.",
    "noGrafo": false,
    "codigos": [
     {
@@ -10133,28 +10117,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "o modelo da ficha p04.8, a mesma peça em outra versão",
-    "nota": "o mesmo desenho da ficha p04.8; as diferenças entre as duas versões não são desenhadas. Nada medido",
-    "mesmaDe": "p04.8",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/valv-valvulas.glb",
-     "partes": [
-      "parafusos_placa"
-     ],
-     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-TREM/valvulas",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "Forma pelas fotos do manual de serviço e pelas pranchas; o que a página das válvulas lista como suposto vale aqui. Nada medido.",
-     "centrar": true
-    },
-    "vista": "moto"
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: na UG2 são dois parafusos M6; o desenhado é o único M5 da carburada (p04.8)"
    },
    "fotos": [],
    "compra": [],
@@ -10196,7 +10162,9 @@
      "partes": [
       "eixo_comando",
       "ressalto_adm",
-      "ressalto_esc"
+      "ressalto_esc",
+      "rolamento_menor",
+      "rolamento_maior"
      ],
      "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
      "fotos": [],
@@ -10236,9 +10204,9 @@
   },
   {
    "id": "u4.3",
-   "nome": "Guia da corrente (lado frouxo)",
+   "nome": "Placa-guia da corrente do comando (lado frouxo)",
    "sistema": "sis.motor",
-   "funcao": "Guia móvel, do lado frouxo da corrente: o tensor empurra esta guia, e ela estica a corrente.",
+   "funcao": "Placa curta e dobrada, separada das duas guias compridas do kit 36JL0001; onde ela fica no motor não foi confirmado.",
    "noGrafo": false,
    "codigos": [
     {
@@ -10253,38 +10221,10 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": "L1",
-    "detalhe": "L1",
-    "origem": "o modelo da ficha p05.15, a mesma peça na versão a carburador",
-    "nota": "modelo simples do lugar, na moto: proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Nada medido",
-    "detalhado": {
-     "arquivo": "pecas/detalhado/valv-comando.glb",
-     "partes": [
-      "guia_movel"
-     ],
-     "origem": "ref/blender/valv_ug2.py (Blender 4.2), P49: as mesmas peças da página das válvulas",
-     "fotos": [],
-     "porDentro": [
-      {
-       "rota": "F5-TREM/valvulas",
-       "texto": "Ver funcionando"
-      }
-     ],
-     "nota": "A guia do lado frouxo, uma das duas do kit 36JL0001. Proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala. Os juízes deram 3,33 de 5 às guias, abaixo da meta de 3,5. Nada medido.",
-     "juizes": [
-      {
-       "rodada": 2,
-       "cego": true,
-       "laudo": "docs/lotes/conferencia-p48-p49.md",
-       "versoes": {
-        "Guias (média de 3 juízes)": 3.33
-       }
-      }
-     ]
-    },
-    "mesmaDe": "p05.15",
-    "vista": "lado",
-    "soForma": 0
+    "nivel": null,
+    "detalhe": null,
+    "origem": null,
+    "nota": "sem 3D ainda: na prancha 4 da UG2 é uma placa curta e dobrada, separada das duas guias compridas do kit (item 2); não foi modelada"
    },
    "fotos": [],
    "compra": [],
@@ -11766,9 +11706,9 @@
   },
   {
    "id": "u12.14",
-   "nome": "Parafuso flangeado pequeno M6x1xL22xBRIGHT",
+   "nome": "Parafuso da tampa da bomba d'água (M6 × 22)",
    "sistema": "sis.motor",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 12, Balanceador, engrenagem intermediária e bomba d'água); a função ainda não foi descrita.",
+   "funcao": "São cinco: prendem a tampa da bomba d'água.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11783,9 +11723,32 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p13.14, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p13.14; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p13.14",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/arref-bomba.glb",
+     "partes": [
+      "parafuso_bomba_1",
+      "parafuso_bomba_2",
+      "parafuso_bomba_3",
+      "parafuso_bomba_4",
+      "parafuso_bomba_5"
+     ],
+     "origem": "ref/blender/arref_ug2.py (Blender 4.2), P42: as mesmas peças da página do arrefecimento",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-ARREF",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos do radiador e do manual de serviço; a escala vem da largura do núcleo. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
