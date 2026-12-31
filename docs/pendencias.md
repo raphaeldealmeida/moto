@@ -109,6 +109,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | aberta |
+| P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -923,9 +924,45 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Ler:** `lab/src/ui/moto.ts` (câmera, `VISTAS`, `irPara`, `voar`, plano de perto em `quadro`); `lab/src/ui/sistema/pagina.ts` (zoom no cursor e dois cliques, que já funcionam lá); `ref/blender/casca_ug2.py` e a P86, para as rodas.
 **Situação:** a câmera gira e aproxima sempre em torno do centro da moto. Arrastar com o botão direito desloca a moto, mas a página não avisa. Em `#MOTO/<peça>` a câmera já começa perto, porém com a moto transparente e a peça em forma simples.
 **Fazer, nesta ordem (cada parte serve sozinha):**
-1. **Foco.** Rodinha e pinça aproximam no cursor; dois cliques (toque duplo no celular) levam a câmera até o ponto tocado, e girar passa a ser em volta dele; botão "Ver a moto inteira" desfaz. Vale nos dois modos. Dizer isso numa linha curta na tela. Pôr junto as rodas da P86 no lugar das do modelo do artista, senão o zoom mostra a parte antiga; se pesar demais no arquivo, dizer quanto e deixar como pendência.
+1. **Foco.** Rodinha e pinça aproximam no cursor; dois cliques (toque duplo no celular) levam a câmera até o ponto tocado, e girar passa a ser em volta dele; botão "Ver a moto inteira" desfaz. Vale nos dois modos. Dizer isso numa linha curta na tela. Pôr junto as rodas da P86 no lugar das do modelo do artista (lote 1 da P91, se ainda não tiver sido feito), senão o zoom mostra a parte antiga; se pesar demais no arquivo, dizer quanto e deixar como pendência.
 2. **Botões "Ver de perto".** Segunda fileira, abaixo das vistas: roda dianteira, roda traseira, motor, painel e guidão, suspensão, escapamento. Cada um com centro, ângulo e distância escolhidos olhando a tela.
 3. **Esconder o que tapa.** Com um ponto em foco, o que fica entre ele e a câmera fica transparente, com botão para ligar e desligar. A casca vem agrupada por acabamento, não por peça: usar os pedaços soltos, como a página já faz para tirar pedaços da moto, ou um corte perto da câmera; escolher o que ficar mais claro na tela.
 
 **Pronto:** o disco traseiro ocupa mais da metade da altura do quadro com dois cliques e pouca rodinha, e continua no meio ao girar uma volta; o mesmo na roda dianteira, no motor e no painel; as vistas prontas e "Comparar com a foto" voltam ao enquadramento de hoje; de perto, nada some cortado pela câmera nem pisca nas faixas da pintura; funciona no celular, na tela cheia e pelo teclado (os botões); `tests/moto-cheia.mjs` cobre foco e volta; console sem erros.
 **Não fazer:** lupa, que só amplia a imagem; câmera livre, em que é fácil se perder; mudar as câmeras da comparação com as fotos.
+
+## P91: moto inteira em 3D só com peças da UG2
+
+**Pedido do dono (31/12/2026):** trocar todas as peças da moto inteira em 3D pela versão UG2.
+**Ler:** `lab/src/ui/moto.ts`; `ref/blender/casca_ug2.py` (`INTEIROS`, `fica`, `mecanica`) e os `casca_ug2_*.py`; as P68, P76, P86, P89 e P90; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
+**Situação (levantada em 31/12/2026):** a tela tem duas metades, e cada uma tem o seu problema.
+
+**A. "Só a moto".** De cerca de 624 mil triângulos, 28 mil (uns 4 %) ainda vêm do modelo da artista, da Pulsar antiga, esticados para caber nas fotos. Em vermelho em `docs/lotes/p91-mapa-antigas.webp`, refeito por `ref/blender/mapa_antigas.py`:
+
+| O que ainda é antigo | Onde achar a da UG2 |
+|---|---|
+| Aros das duas rodas | prontos: `roda-d.glb` e `susp-t-roda.glb` (P86) |
+| Para-lama traseiro interno e o arco de trás, com os suportes | ChapaMotoParts 00531712 e 00515549; o arco, a procurar |
+| Tampas laterais | carenagem lateral: 00531748, 00531749, 00515557 e 00515558 |
+| Carenagem e chapas entre o tanque e o radiador, dos dois lados; caixa sob o tanque | a identificar na prancha antes de buscar; suportes da carenagem: 00531654 e 00531655 |
+| Suportes de pedaleira ("bacalhau"), dianteiros e traseiros | 00531639, 00531640, 00515303, 00515304 e 00515305 |
+| Pedaleiras do piloto e pedal de câmbio | 00531632, 00531633, 00515296 e 00515297; pedal, a procurar |
+| Chapa sob o banco, cabos atrás da coluna, parafusos e peças pequenas soltas | conferir se existem na UG2; se não, tirar |
+
+Esses pedaços ficaram na P68 porque pareciam iguais nas fotos da moto inteira; nenhum foi comparado com a peça solta. Não quer dizer que todos estejam errados.
+
+**B. "Peças por dentro".** São 196 peças em formas simples (L1), feitas de caixas e cilindros. Para 113 delas já existe malha detalhada, que as páginas dos sistemas usam e esta tela não. As outras 83 não têm malha: entre elas, garfo, guidão e mesas, unidade do ABS (P89), mangueiras, farol, painel, lanterna, caixa do filtro de ar, cavaletes, pedaleiras, coroa e corrente. Além disso, 91 das 196 estão em fichas sem código da UG2: na maior parte falta só ligar à prancha, mas é preciso conferir se a peça é a mesma.
+
+**Fazer, em lotes, cada um publicado sozinho:**
+1. **Rodas:** aros da P86 no lugar dos antigos, com as faixas e os pneus de hoje. É a mesma troca que a P90 pede: quem vier primeiro faz.
+2. **Peças por dentro com malha pronta:** carregar as 113 no lugar das formas simples, pelo mesmo caminho das fichas (`modelo3d.detalhado`), com carga só ao abrir o modo e versão aliviada se pesar. Clique, destaque e explosão continuam.
+3. **Por fora, a traseira:** para-lama, arco e suportes.
+4. **Por fora, o meio:** tampas laterais, carenagem e chapas junto ao tanque.
+5. **Pés:** suportes, pedaleiras e pedal de câmbio.
+6. **Miúdos:** conferir um a um; refazer ou tirar.
+7. **Peças por dentro sem malha:** conferir o código da UG2 na prancha e modelar as principais; abrir pendência própria para as que forem grandes. A P89 já cobre a unidade do ABS.
+
+Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script no Blender e silhueta contra foto que não serviu para modelar.
+**Pronto:** `mapa_antigas.py` imprime "ANTIGOS 0"; toda peça de "Peças por dentro" é da UG2 ou está numa lista escrita, com o motivo; silhueta nas fotos separadas igual ou melhor que a de hoje; juízes às cegas com média ≥ 3,5 por peça nova, ou o motivo no laudo; nada atravessa nada nas rodas; arquivo da casca em até 9,5 MB (hoje 9,2) e a tela abre no celular sem travar; o texto "De onde vem esta moto" conta a verdade nova.
+**Crédito:** a base e a deformação partiram do modelo da artista (CC BY-NC). Mesmo sem malha dela, manter o crédito até o dono decidir.
+**Não fazer:** extrudar contorno de foto; ajustar olhando para as fotos separadas; pôr logos ou o "200"; chamar de medida; apagar a casca antiga (três fatos do monoshock vêm dela).
