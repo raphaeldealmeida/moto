@@ -50,6 +50,10 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const s = await import('../pecas/susp-viva'), q = s.quadroDe(parte as 'balanca', s.estadoSusp(0));
     return { lugar: base(q.x, q.y, q.z, emMetros(q.o)), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
   }],
+  ['suporte-motor-', async (parte) => {      // X do arquivo sobe da ponta do motor para as do quadro; Z sai da moto; os 10° para a frente são supostos (prancha 24)
+    const a = 10 * RAD, X: V3 = [Math.sin(a), 0, Math.cos(a)], frente: V3 = [Math.cos(a), 0, -Math.sin(a)], tras = frente.map((x) => -x) as V3;
+    return { lugar: parte === 'e' ? base(X, frente, [0, 1, 0]) : base(X, tras, [0, -1, 0]), cor: (n) => (n.startsWith('parafuso') ? '#b9bec6' : n === 'braco' ? '#3a3e45' : '#4a4f58') };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

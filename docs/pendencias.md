@@ -110,7 +110,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
-| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor feitos (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -974,13 +974,13 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 
 **Pedido do dono (31/12/2026):** o suporte do motor 56JL0601 já tem fotos e segue sem 3D detalhado; procurar as outras peças no mesmo caso e modelar.
 **Ler:** `lab/src/pecas/simples-da-malha.ts` e `ref/catalogo/lote27_malhas.py` (como a ficha ganha malha); `ref/blender/abs_ug2.py` e `solidos.py`; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
-**Situação (31/12/2026):** 67 fichas têm foto que não é de prancha e não têm 3D detalhado (lista viva: `python3 ref/catalogo/foto_sem_3d.py`). Olhadas uma a uma:
+**Situação (31/12/2026, antes dos suportes):** 67 fichas têm foto que não é de prancha e não têm 3D detalhado (lista viva: `python3 ref/catalogo/foto_sem_3d.py`). Olhadas uma a uma:
 
 **A. Só modelar: 10 fichas com 3 a 7 fotos da peça e nenhuma forma própria.** É o centro desta pendência, nesta ordem:
 
 | Ordem | Peça | Código UG2 | Ficha | Fotos |
 |---|---|---|---|---|
-| 1 | Suporte do motor esquerdo | 56JL0601 | `p26.1` | 4, com frente e costas |
+| feito (31/12/2026) | Suportes do motor, esquerdo e direito, com as chapas do radiador | 56JL0601, 56JL0701, JL111092, JL111093 | `p26.1`, `p26.2`, `p26.7`, `p26.8`, `u24.9` | 12 novas |
 | 2 | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
 | 3 | Tanque interno | JL171116 | `u41.1` | 5 |
 | 4 | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; servem ao lote 4 da P91 |
@@ -997,10 +997,16 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 
 Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para-lama, bolha, banco, aba), levar a nota para a ficha; a forma continua na P76.
 
-**C. Uma foto só, peça simples: 9 fichas.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
+**C. Uma foto só, peça simples: 9 fichas, mais as 5 da embreagem da UG2 citadas adiante.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
 
-**Fora desta pendência:** unidade do ABS (P89); 13 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (suporte do motor direito, cavaletes, protetor da corrente, cubo da coroa, caixa do filtro de ar e outras; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
+**Fora desta pendência:** unidade do ABS (P89); 12 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (cavaletes, protetor da corrente, cubo da coroa, caixa do filtro de ar e outras; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
 
-**Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. O suporte do motor direito (`p26.2`) só entra como espelho do esquerdo se a prancha mostrar que é; no desenho da 99rpm os dois têm forma parecida. Publicar por grupo: A de duas em duas, depois B, depois C.
+**Feito em 31/12/2026, suportes do motor:** `ref/blender/suporte_motor_ug2.py`, dois GLB (`suporte-motor-e` e `-d`). O direito tinha dez fotos na ChapaMotoParts (00531652 e 00515311); a lista dizia, errado, que só havia desenho. O braço é espelho do esquerdo (números de fundição JL113400 e JL113401, e os mesmos pontos servem às fotos dos dois lados); a chapa do radiador é diferente em cada lado e foi feita à parte. Quatorze pontos em cinco fotos deram a posição das pontas (erro médio 1,5 px); a escala vem dos furos M8 e é suposta. Silhueta nas mesmas cinco fotos: IoU de 0,83 a 0,86 (só verificação, porque as fotos serviram para montar). Juízes às cegas, terceira rodada: braço 3,4 e 3,5; chapa esquerda 3,5 e 3,0; chapa direita 3,0 e 3,0. As duas chapas ficam abaixo da meta, com o motivo na ficha. Ainda não estão na moto inteira (P91).
+
+**Carcaça do motor (`u10.2`), o que falta (31/12/2026):** as 12 fotos são do motor montado; a ChapaMotoParts não tem a carcaça solta. Por fora dá para fazer em nível A; por dentro só há o desenho pequeno da prancha 10 e as medidas dos rolamentos. Antes de modelar, procurar foto da carcaça aberta (JL541025, 52JL1822, 36DT0085, JL501129).
+
+**Embreagem:** não modelar `p18.7` a `p18.10`, que são da moto antiga (quatro molas). As da UG2 (prancha 17, três molas) que ainda não têm 3D detalhado são discos de fricção (`u17.6`), discos de aço (`u17.7`), placa levantadora (`u17.8`), molas (`u17.10`) e parafusos (`u17.11`): formas simples, com foto na própria prancha. Entram no grupo C.
+
+**Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. Publicar por grupo: A de duas em duas, depois B, depois C.
 **Pronto:** as 10 do grupo A e as 27 do B abrem na ficha com 3D detalhado e com a nota dos juízes (média ≥ 3,5, ou o motivo escrito); as do grupo C feitas ou com o motivo; `foto_sem_3d.py` só lista o que está em "Fora desta pendência"; as peças do grupo A que aparecem por fora entram também na moto inteira (P91).
 **Não fazer:** extrudar contorno de foto; pôr logos, "NS" ou "DTS-i" em relevo; chamar de medida; modelar pela foto do kit ou do desenho da loja como se fosse foto da peça.

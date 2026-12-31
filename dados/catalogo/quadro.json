@@ -1897,10 +1897,22 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/suporte-motor-e.glb",
+     "partes": [
+      "braco"
+     ],
+     "origem": "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "As letras da fundição não são desenhadas. Juízes às cegas: 3,4 e 3,5 de 5, no limite da meta de 3,5: na peça o cotovelo é mais marcado e as torres dos parafusos, mais altas. Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1968,6 +1980,50 @@
      "vendedor": "CHAPAMOTOPARTS",
      "data": "2026-12-28",
      "sha256": "61f003534a94a496ad152cdcd1a1621049e9f05bfcbb30927e5a0b3f40ef2750"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709973/00531651-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "134261c5957e1624f81e68795b0ba1a637f44837d90ff1d58eb094e433ecf801"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709974/00531651-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "524047d5d32040fc4f410981b9ffec1fb6a80ecec8b84d78eb235a17e52be50a"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709975/00531651-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "87354c1dd4dd39aa805d7069c544bcc806dd777329140a213ae88c9ffc9b48dd"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709976/00531651-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "81904c7a3ccc0a370ab9c108ad6c4f7e71a1ca05a6ae7492d762b57d52b965e1"
     }
    ],
    "compra": [
@@ -1981,9 +2037,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: sem cota publicada para o nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "24",
@@ -2032,10 +2086,22 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/suporte-motor-d.glb",
+     "partes": [
+      "braco"
+     ],
+     "origem": "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "O braço é o espelho do esquerdo; só a chapa do radiador muda de um lado para o outro. As letras da fundição não são desenhadas. Juízes às cegas: 3,4 e 3,5 de 5, no limite da meta de 3,5: na peça o cotovelo é mais marcado e as torres dos parafusos, mais altas. Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2059,6 +2125,94 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "3ac729f27a1599925672cb88cbd1b208d3d63ecd153cc587a2d6f719fd4aa1d0"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710026/00531652-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "039dbb231e0ae10d5555c57634dc6af59c5384f776739ac389eb71e940d91205"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710027/00531652-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "3ef629671c9d0aa83ebc2ab7918da55bdc1a2254cada5d48cdc43f6865740c4e"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710028/00531652-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "245c4fd591756137e744f4429d2013cd7ad87b96104783a62c31c0b6c308256c"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710029/00531652-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a8971e66db650c9349c4f808f797e1fb3988ddee345ec86e06e9969e8f5b689b"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-sem-chapa-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642982/00515311-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR D200 2023-2025\"; usado, sem a chapa do radiador; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "cd6cbb6296cd13371de934f84a9bc146fde594af4ee1c431e401495664e9073c"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-sem-chapa-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642983/00515311-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR D200 2023-2025\"; usado, sem a chapa do radiador; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "031fe58db70283e9eb999a90f7eb426448cf08461573e9ba3fe9233d29022bd5"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-sem-chapa-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642984/00515311-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR D200 2023-2025\"; usado, sem a chapa do radiador; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "3b4dc3a4797f6b6c9ded4d47e6d63ddf121084e465af31968f682c4f023dfff9"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-sem-chapa-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642985/00515311-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR D200 2023-2025\"; usado, sem a chapa do radiador; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "b346afc2dd9d530644acbd280f3ad2c1544fa1320661bc0a6ab25cc188729933"
     }
    ],
    "compra": [
@@ -2072,9 +2226,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: sem cota publicada para o nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "24",
@@ -2312,10 +2464,22 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/suporte-motor-e.glb",
+     "partes": [
+      "chapa"
+     ],
+     "origem": "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "Juízes às cegas: 3,5 e 3,0 de 5, abaixo da meta de 3,5: o rebaixo em volta do parafuso de cima e a dobra da aba são mais marcados na peça. Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2328,6 +2492,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709973/00531651-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "134261c5957e1624f81e68795b0ba1a637f44837d90ff1d58eb094e433ecf801"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709974/00531651-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "524047d5d32040fc4f410981b9ffec1fb6a80ecec8b84d78eb235a17e52be50a"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709975/00531651-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "87354c1dd4dd39aa805d7069c544bcc806dd777329140a213ae88c9ffc9b48dd"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0601-suporte-motor-esquerdo-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709976/00531651-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-esquerdo-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"SUPORTE ESQUERDO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111092) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "81904c7a3ccc0a370ab9c108ad6c4f7e71a1ca05a6ae7492d762b57d52b965e1"
     }
    ],
    "compra": [],
@@ -2372,10 +2580,23 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/suporte-motor-d.glb",
+     "partes": [
+      "chapa",
+      "arame"
+     ],
+     "origem": "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "A guia de arame é soldada na chapa. Juízes às cegas: 3,0 e 3,0 de 5, abaixo da meta de 3,5: na peça o degrau entre os parafusos é mais fundo, a aba do furo é mais larga e o arame, mais redondo; as fotos são pequenas e escuras. Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2388,6 +2609,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "5119d3bdc107fa1c4f59a912eff322fb267399a56a959c40eedfe8e01d308854"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710026/00531652-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "039dbb231e0ae10d5555c57634dc6af59c5384f776739ac389eb71e940d91205"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710027/00531652-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "3ef629671c9d0aa83ebc2ab7918da55bdc1a2254cada5d48cdc43f6865740c4e"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710028/00531652-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "245c4fd591756137e744f4429d2013cd7ad87b96104783a62c31c0b6c308256c"
+    },
+    {
+     "arquivo": "catalogo/fotos/56JL0701-suporte-motor-direito-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710029/00531652-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/suporte-direito-motor-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"SUPORTE DIREITO MOTOR DOMINAR NS 200 2025-2026\"; usado, com a chapa de baixo do radiador (JL111093) parafusada; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a8971e66db650c9349c4f808f797e1fb3988ddee345ec86e06e9969e8f5b689b"
     }
    ],
    "compra": [],
@@ -10545,9 +10810,23 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/suporte-motor-e.glb",
+     "partes": [
+      "parafuso_1",
+      "parafuso_2"
+     ],
+     "origem": "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "São quatro, dois de cada lado; aparecem os do lado esquerdo. Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

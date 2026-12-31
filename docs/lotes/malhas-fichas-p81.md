@@ -628,6 +628,27 @@ Sem ficha: marca_roda, marca_cubo.
 
 Sem ficha: nenhuma.
 
+## suporte-motor-d.glb
+
+| Malha | Fichas |
+|---|---|
+| braco | p26.2 |
+| chapa | p26.8 |
+| arame | p26.8 |
+
+Sem ficha: parafuso_1, parafuso_2.
+
+## suporte-motor-e.glb
+
+| Malha | Fichas |
+|---|---|
+| parafuso_1 | u24.9 |
+| parafuso_2 | u24.9 |
+| braco | p26.1 |
+| chapa | p26.7 |
+
+Sem ficha: nenhuma.
+
 ## susp-t-amortecedor.glb
 
 | Malha | Fichas |

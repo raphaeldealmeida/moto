@@ -126,6 +126,12 @@ a("elet-caixas"); f("eletrica.regulador", "regulador chicote_regulador"); f("ele
 a("partida-motor"); f("eletrica.motor_partida", "motor_corpo motor_tampa_frente motor_anel motor_tampa_tras motor_borne pinhao_motor")
 a("partida-trem"); f("p23.4", "lim_roda lim_mola lim_cubo lim_tampa"); f("p23.5", "intermediaria"); f("p23.6", "engrenagem_embreagem agulhas"); f("p23.9", "corpo_embreagem"); f("u21.11", "gaiola trava"); f("p23.11", "arruela_dentada"); g("u21.12", "p23.11"); f("p23.12", "parafuso_embreagem")
 
+# ---- 9. Quadro (P92): peças sem página de sistema; a ficha é o único lugar delas
+S["suporte-motor-"] = (None, "", "ref/blender/suporte_motor_ug2.py (Blender 4.2), P92", "Forma pelas fotos dos anúncios: cinco fotos deram juntas a posição das pontas, dos furos e dos pinos. A escala vem dos furos de parafuso M8 e pode errar uns 8 %; alturas e espessuras são supostas. Nada medido.")
+JB = "Juízes às cegas: 3,4 e 3,5 de 5, no limite da meta de 3,5: na peça o cotovelo é mais marcado e as torres dos parafusos, mais altas."
+a("suporte-motor-e"); f("p26.1", "braco", nota="As letras da fundição não são desenhadas. " + JB); f("p26.7", "chapa", nota="Juízes às cegas: 3,5 e 3,0 de 5, abaixo da meta de 3,5: o rebaixo em volta do parafuso de cima e a dobra da aba são mais marcados na peça."); f("u24.9", "parafuso_1 parafuso_2", nota="São quatro, dois de cada lado; aparecem os do lado esquerdo.")
+a("suporte-motor-d"); f("p26.2", "braco", nota="O braço é o espelho do esquerdo; só a chapa do radiador muda de um lado para o outro. As letras da fundição não são desenhadas. " + JB); f("p26.8", "chapa arame", nota="A guia de arame é soldada na chapa. Juízes às cegas: 3,0 e 3,0 de 5, abaixo da meta de 3,5: na peça o degrau entre os parafusos é mais fundo, a aba do furo é mais larga e o arame, mais redondo; as fotos são pequenas e escuras.")
+
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)
@@ -146,8 +152,8 @@ def aplica():
         if t["de"] and not proprio:
             de = t["de"]; m.update(nivel=fichas[de]["modelo3d"]["nivel"] or "L1", detalhe="L1", origem=f"o modelo da ficha {de}, a mesma peça em outra versão", nota=f"o mesmo desenho da ficha {de}; as diferenças entre as duas versões não são desenhadas. Nada medido", mesmaDe=de)
         elif not proprio:
-            m.pop("mesmaDe", None); m.update(nivel="L1", detalhe="L1", origem=ORIGEM_SIMPLES, nota="modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido")
-        m["detalhado"] = {"arquivo": f"pecas/detalhado/{t['arquivo']}.glb", "partes": t["malhas"], "origem": sis[2], "fotos": [], "porDentro": [{"rota": sis[0], "texto": t.get("texto", sis[1])}], "nota": f"{t.get('nota', '')} {sis[3]}".strip() if "Nada medido" not in t.get("nota", "") else t["nota"], "centrar": True}
+            m.pop("mesmaDe", None); m.update(nivel="L1", detalhe="L1", origem=ORIGEM_SIMPLES, nota="modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha " + ("da página do sistema" if sis[0] else "detalhada") + "; medidas supostas. Nada medido")
+        m["detalhado"] = {"arquivo": f"pecas/detalhado/{t['arquivo']}.glb", "partes": t["malhas"], "origem": sis[2], "fotos": [], "porDentro": [{"rota": sis[0], "texto": t.get("texto", sis[1])}] if sis[0] else [], "nota": f"{t.get('nota', '')} {sis[3]}".strip() if "Nada medido" not in t.get("nota", "") else t["nota"], "centrar": True}
         m["vista"] = "moto"
         x["pendencias"] = [q for q in x["pendencias"] if not q.startswith("3D:")]
     for p, d in arqs.items():
