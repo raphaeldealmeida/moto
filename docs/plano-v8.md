@@ -686,7 +686,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P80 · Catálogo: 3D das peças em volta do tensor (31/12/2026): comando, roda dentada, corrente, guias, rolamentos, trava, espaçador e parafusos, nas fichas da carburada e da UG2; só o que já estava modelado.
 - [ ] P90 · Moto inteira em 3D, ver de perto: zoom no cursor e foco com dois cliques, botões de regiões e esconder o que tapa; com as rodas da P86.
 - [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (aros, para-lama traseiro, tampas laterais, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes.
-- [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: 11 fichas a modelar (a primeira é o suporte do motor 56JL0601), 26 cuja forma já existe na moto inteira e 9 simples com uma foto só.
+- [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: 10 fichas a modelar (a primeira é o suporte do motor 56JL0601), 27 cuja forma já existe na moto inteira e 9 simples com uma foto só.
 - [ ] P89 · Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras; hoje é uma caixa.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.
