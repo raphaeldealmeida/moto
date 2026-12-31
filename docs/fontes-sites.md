@@ -34,6 +34,7 @@ Decisão do dono (28/12/2026): loja ou marca que só vende acessório não serve
 | Site | Acesso | Observação |
 |---|---|---|
 | Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | tensor da corrente do comando novo, com o código JC101034 no anúncio e seis ângulos em fundo branco (`/up/MLBU3848144014`, vendedor Rota B, 31/12/2026); desmanches (CHAPAMOTOPARTS, JUNIORREISRJ, VIPSUCATAS, 299B e outros) têm peça usada da Dominar NS 200 2025/2026 com várias fotos (28/12/2026); fora deles, quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
+| Mercado Livre BR, Walker Motos | abre no Chrome do dono (31/12/2026) | roda traseira nova da NS200 em fundo branco, cinco ângulos (`/up/MLBU3785125562`), indisponível para compra; sem código da Bajaj e com campos errados |
 | Mercado Livre CO | pede verificação (CAPTCHA) também no Chrome do dono (31/12/2026) | não lido |
 | AliExpress | abre no navegador do app | busca devolve peças universais |
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |

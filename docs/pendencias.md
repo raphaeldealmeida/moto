@@ -104,6 +104,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P83 | Catálogo: conferir nas pranchas os códigos das fichas ligadas só pela função, e as malhas sem ficha | dados | feito (31/12/2026): 22 pranchas olhadas. Oito fichas corrigidas (abraçadeiras do radiador, mangueira do injetor, alavanca de câmbio, embreagem de partida, kit da pinça, mangueira do reservatório), cinco códigos de kit de vedação saíram das fichas dos pistões e dez fichas ganharam 3D. Só o kit do mestre traseiro ficou sem confirmar: não é ilustrado. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote28_codigos.py` |
 | P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
 | P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
+| P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -831,3 +832,31 @@ Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sis
 **Não fazer:** mudar os eixos dos balancins ou a corrente.
 
 **Feito (31/12/2026):** laudo em `docs/lotes/conferencia-p85.md`. As oito fichas mostram a sua peça. A placa e os dois M6 da UG2 entraram na página das válvulas; o espaçador II, na suspensão traseira; o contrapino montado, no freio traseiro. As peças que só a ficha mostra estão em `valv-avulsas.glb` e `freio-t-avulsas.glb`. A placa (3,2) e a guia (3,0) ficaram abaixo da meta de 3,5 dos juízes.
+
+## P86: rodas de liga leve pelas fotos
+
+**Ler:** o ramo final de `ref/blender/susp_t_ug2.py` (malha `aro`); `lab/src/pecas/freio-d.ts` (roda dianteira em formas simples); fichas `roda.t`, `roda.d`, `p32.3` e `u30.4`; pranchas 30 e 34 da UG2 e 32 da carburada.
+**Referências (já nas fichas `roda.t`, `u30.4` e `roda.d`):**
+- Traseira, principal: as quatro fotos `JR131246-roda-traseira-ml-*` (anúncio indicado pelo dono, roda nova em fundo branco: três quartos dos dois lados, perfil e frente). Falta a quinta foto do anúncio, as costas de frente; a `chapa-4` cobre.
+- Traseira usada: `JR131246-roda-traseira-chapa-*`; boa para comparar a silhueta, porque é outra roda e outra câmera.
+- Dianteira: `JR131040-roda-dianteira-chapa-*`.
+- As duas em desenho: prancha 30 da UG2 e `99rpm-wheel-rim.jpg`. A forma é a mesma nas fotos e na prancha.
+
+**Situação (31/12/2026, pedido do dono):** o modelo não parece com a peça.
+
+| Parte | Nas fotos | No modelo da traseira |
+|---|---|---|
+| Raios | cinco em Y: dois braços saem juntos do cubo, com um rebaixo entre eles, abrem e dobram de novo perto do aro; dez pontas; face com uma aresta ao longo | dez hastes retas, aos pares, do cubo ao aro |
+| Cubo | tambor largo, com janelas retangulares de canto redondo no lado. Do lado do disco: seis apoios usinados, seis furos redondos na face e um anel central com três furos (roda fônica). Do lado da coroa: aberto, com seis nervuras até o alojamento do rolamento | cilindro fino e liso, com uma flange |
+| Aro | abas, degraus e canal fundo no meio; furo da válvula | faixa quase lisa, com marcas soltas |
+| Encontro do raio com o aro | pé que alarga e se funde | ponta que atravessa a faixa |
+
+A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um toro e dez caixas retas. O cubo dela é menor, com cinco janelas na face.
+**Fazer:**
+1. Inventário por um juiz sem contexto: raios, dobras, janelas, apoios e perfil do aro.
+2. Script no Blender para as duas rodas, com o raio em Y feito uma vez e repetido cinco. Tamanhos: 2,5 × 17 e 3,5 × 17, da prancha 32 da carburada; conferir se a UG2 mantém. O resto pela escala do aro nas fotos.
+3. Pôr a traseira no lugar da atual (suspensão traseira e trem de força) e a dianteira na página do freio dianteiro e nas fichas `roda.d` e `p32.3`; separar cubo e aro só se a peça real for separada (nas fotos é uma só).
+4. Comparar com as rodas da casca da moto inteira, que são do modelo do artista, e dizer se precisam de pendência própria.
+
+**Pronto:** silhueta de frente das duas rodas comparada com foto que não serviu para modelar (`ref/blender/comparar_foto.py`); 3 juízes às cegas, média ≥ 3,5 ou o motivo na ficha; nada atravessa disco, balança, garfo nem corrente; páginas da suspensão, do freio dianteiro e do trem de força sem ficar lentas.
+**Não fazer:** extrudar contorno de foto; mudar pneu, raio de rolagem, massa ou inércia; desenhar a etiqueta e as letras.
