@@ -108,7 +108,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
-| P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | aberta |
+| P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
@@ -921,6 +921,9 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 ## P90: ver de perto na moto inteira em 3D
 
+**Feito (31/12/2026):** dois cliques ou dois toques levam a câmera à peça e o giro passa a ser em volta dela; rodinha e pinça aproximam no cursor; seis botões "Ver de perto"; "Ver a moto inteira" desfaz (`lab/src/ui/moto.ts`). O que tapa o foco vira vulto, por pedaço solto e não por corte, com botão para desligar (`lab/src/ui/moto-pedacos.ts`). Tocar no disco ou no cubo prende o foco no eixo da roda. Rodas da P86 na casca, com os discos e as rodas fônicas da P87, os raios na posição da foto de lado (`rodas()` em `casca_ug2.py`): arquivo de 9,2 para 9,5 MB. Conferido por `tests/moto-cheia.mjs`: só com os dois cliques, o disco traseiro ocupa 57 % da altura e o dianteiro 74 %, com desvio zero ao girar.
+**Fica dito:** só verificação. Nas quatro fotos separadas, com as câmeras paradas, a silhueta média foi de 0,919 para 0,917: a roda da foto está em outra posição de giro em cada lado, e o aro antigo fechava mais o vão. Rodas aliviadas (cerca de um terço dos triângulos); a unidade inteira está nas fichas. Em "Peças por dentro", as rodas ainda são as formas simples (P91, lote 2).
+
 **Pedido do dono (31/12/2026):** ao conferir o disco traseiro em `#MOTO`, teve dificuldade, porque a câmera aponta para o centro da moto.
 **Ler:** `lab/src/ui/moto.ts` (câmera, `VISTAS`, `irPara`, `voar`, plano de perto em `quadro`); `lab/src/ui/sistema/pagina.ts` (zoom no cursor e dois cliques, que já funcionam lá); `ref/blender/casca_ug2.py` e a P86, para as rodas.
 **Situação:** a câmera gira e aproxima sempre em torno do centro da moto. Arrastar com o botão direito desloca a moto, mas a página não avisa. Em `#MOTO/<peça>` a câmera já começa perto, porém com a moto transparente e a peça em forma simples.
@@ -938,11 +941,10 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Ler:** `lab/src/ui/moto.ts`; `ref/blender/casca_ug2.py` (`INTEIROS`, `fica`, `mecanica`) e os `casca_ug2_*.py`; as P68, P76, P86, P89 e P90; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
 **Situação (levantada em 31/12/2026):** a tela tem duas metades, e cada uma tem o seu problema.
 
-**A. "Só a moto".** De cerca de 624 mil triângulos, 28 mil (uns 4 %) ainda vêm do modelo da artista, da Pulsar antiga, esticados para caber nas fotos. Em vermelho em `docs/lotes/p91-mapa-antigas.webp`, refeito por `ref/blender/mapa_antigas.py`:
+**A. "Só a moto".** Depois do lote 1 (P90), 189 pedaços com 22,7 mil faces, de 450,6 mil (uns 5 % das faces), ainda vêm do modelo da artista, da Pulsar antiga, esticados para caber nas fotos. Em vermelho em `docs/lotes/p91-mapa-antigas.webp`, refeito por `ref/blender/mapa_antigas.py`:
 
 | O que ainda é antigo | Onde achar a da UG2 |
 |---|---|
-| Aros das duas rodas | prontos: `roda-d.glb` e `susp-t-roda.glb` (P86) |
 | Para-lama traseiro interno e o arco de trás, com os suportes | ChapaMotoParts 00531712 e 00515549; o arco, a procurar |
 | Tampas laterais | carenagem lateral: 00531748, 00531749, 00515557 e 00515558 |
 | Carenagem e chapas entre o tanque e o radiador, dos dois lados; caixa sob o tanque | a identificar na prancha antes de buscar; suportes da carenagem: 00531654 e 00531655 |
@@ -955,7 +957,7 @@ Esses pedaços ficaram na P68 porque pareciam iguais nas fotos da moto inteira; 
 **B. "Peças por dentro".** São 196 peças em formas simples (L1), feitas de caixas e cilindros. Para 113 delas já existe malha detalhada, que as páginas dos sistemas usam e esta tela não. As outras 83 não têm malha: entre elas, garfo, guidão e mesas, unidade do ABS (P89), mangueiras, farol, painel, lanterna, caixa do filtro de ar, cavaletes, pedaleiras, coroa e corrente. Além disso, 91 das 196 estão em fichas sem código da UG2: na maior parte falta só ligar à prancha, mas é preciso conferir se a peça é a mesma.
 
 **Fazer, em lotes, cada um publicado sozinho:**
-1. **Rodas:** aros da P86 no lugar dos antigos, com as faixas e os pneus de hoje. É a mesma troca que a P90 pede: quem vier primeiro faz.
+1. **Rodas:** feito na P90 (31/12/2026).
 2. **Peças por dentro com malha pronta:** carregar as 113 no lugar das formas simples, pelo mesmo caminho das fichas (`modelo3d.detalhado`), com carga só ao abrir o modo e versão aliviada se pesar. Clique, destaque e explosão continuam.
 3. **Por fora, a traseira:** para-lama, arco e suportes.
 4. **Por fora, o meio:** tampas laterais, carenagem e chapas junto ao tanque.
@@ -964,7 +966,7 @@ Esses pedaços ficaram na P68 porque pareciam iguais nas fotos da moto inteira; 
 7. **Peças por dentro sem malha:** conferir o código da UG2 na prancha e modelar as principais; abrir pendência própria para as que forem grandes. A P89 já cobre a unidade do ABS.
 
 Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script no Blender e silhueta contra foto que não serviu para modelar.
-**Pronto:** `mapa_antigas.py` imprime "ANTIGOS 0"; toda peça de "Peças por dentro" é da UG2 ou está numa lista escrita, com o motivo; silhueta nas fotos separadas igual ou melhor que a de hoje; juízes às cegas com média ≥ 3,5 por peça nova, ou o motivo no laudo; nada atravessa nada nas rodas; arquivo da casca em até 9,5 MB (hoje 9,2) e a tela abre no celular sem travar; o texto "De onde vem esta moto" conta a verdade nova.
+**Pronto:** `mapa_antigas.py` imprime "ANTIGOS 0"; toda peça de "Peças por dentro" é da UG2 ou está numa lista escrita, com o motivo; silhueta nas fotos separadas igual ou melhor que a de hoje; juízes às cegas com média ≥ 3,5 por peça nova, ou o motivo no laudo; nada atravessa nada nas rodas; arquivo da casca em até 9,5 MB (já está em 9,49, depois das rodas: peça nova entra no lugar da antiga ou alivia outra) e a tela abre no celular sem travar; o texto "De onde vem esta moto" conta a verdade nova.
 **Crédito:** a base e a deformação partiram do modelo da artista (CC BY-NC). Mesmo sem malha dela, manter o crédito até o dono decidir.
 **Não fazer:** extrudar contorno de foto; ajustar olhando para as fotos separadas; pôr logos ou o "200"; chamar de medida; apagar a casca antiga (três fatos do monoshock vêm dela).
 

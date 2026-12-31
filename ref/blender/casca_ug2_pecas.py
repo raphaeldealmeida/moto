@@ -175,25 +175,8 @@ def pneus(P, L, RT, RD):
     import casca_ug2_detalhe as d
     for cx, raio, larg, sul in ((0, RT, 0.130, 44), (L, RD, 0.100, 54)):
         d.pneu(P, cx, raio, larg, sul)
-        # cubo da roda, com eixo
-        c = (cx, 0, raio); h = 0.042 if cx else 0.05
-        if not cx:
-            P("aro", revolucao([(0.012, -h), (0.040, -h), (0.050, -h + 0.012), (0.056, 0), (0.050, h - 0.012), (0.040, h), (0.012, h)], c, n=48))
-        else:                                                                  # dianteiro: disco chato, cinco braços que juntam os raios dois a dois e bolsos escuros (foto do dono)
-            h = 0.034; P("aro", revolucao([(0.012, -h), (0.052, -h), (0.057, -h + 0.005), (0.057, h - 0.005), (0.052, h), (0.012, h)], c, n=60))
-            for k in range(5):
-                g = math.radians(63 + 72 * k); e, f = R(math.cos(g), 0, math.sin(g)), R(-math.sin(g), 0, math.cos(g)); q = lambda r, w, y: [R(*c) + e * r + f * w * a + R(0, y * b, 0) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-                P("aro", loft([q(0.040, 0.020, h - 0.004), q(0.060, 0.021, h - 0.006), q(0.074, 0.0245, 0.017), q(0.080, 0.0245, 0.012)], 0.003))
-                g += math.radians(36); e, f = R(math.cos(g), 0, math.sin(g)), R(-math.sin(g), 0, math.cos(g))
-                for s in (1, -1):
-                    P("sulco", (np.array([R(*c) + e * r + f * w + R(0, s * (h + 0.0006), 0) for r, w in ((0.024, -0.004), (0.024, 0.004), (0.043, 0.015), (0.048, 0.009), (0.049, 0), (0.048, -0.009), (0.043, -0.015))]), [list(range(7))]))
-        P("prata", revolucao([(0.001, -0.115 if cx else -0.142), (0.010, -0.115 if cx else -0.142), (0.010, 0.115 if cx else 0.142), (0.001, 0.115 if cx else 0.142)], c, n=24))
-        # anel do ABS, do lado do disco
-        yd = -0.0655 if cx else -0.0925; dentes = []
-        for k in range(48):
-            a0, a1 = 2 * math.pi * k / 48, 2 * math.pi * (k + 0.5) / 48; q = lambda r, a, y: (cx + r * math.cos(a), y, raio + r * math.sin(a))
-            dentes.append(loft([[q(0.058, a0, yd), q(0.058, a1, yd), q(0.075, a1, yd), q(0.075, a0, yd)], [q(0.058, a0, yd - 0.002), q(0.058, a1, yd - 0.002), q(0.075, a1, yd - 0.002), q(0.075, a0, yd - 0.002)]]))
-        P("prata", junta(*dentes), revolucao([(0.056, yd), (0.061, yd), (0.061, yd - 0.0025), (0.056, yd - 0.0025)], c, n=64), revolucao([(0.073, yd), (0.077, yd), (0.077, yd - 0.0025), (0.073, yd - 0.0025)], c, n=64))
+        if cx:                                                                 # eixo dianteiro de 15 mm (P87); o de trás vem com a balança. Aros, cubos, discos e rodas fônicas: rodas(), em casca_ug2.py
+            P("prata", revolucao([(0.001, -0.115), (0.0074, -0.115), (0.0074, 0.115), (0.001, 0.115)], (cx, 0, raio), n=24))
 
 
 # ---------- garfo invertido ----------
@@ -327,8 +310,8 @@ def faixas(P, SAIDA, L, RT, RD):
         for pol in ps:
             for s in (1, -1):
                 P(nome, decalque(pol, pint, de_lado(s), 0.0013, 0.0034))
-    # filete no aro, dos dois lados
-    for cx, r, g0, g1 in ((0, RT, 60, 125), (L, RD, -20, 40)):
+    # filete na borda do aro, dos dois lados: acompanha a face da aba do aro da P86 (perfil_aro, em rodas_base.py), 0,5 mm para fora; raios lidos na giro-05
+    for cx, r, g0, g1, w in ((0, RT, 60, 125, .04445), (L, RD, -20, 40, .03175)):
         for s in (1, -1):
-            V = [(cx + q * math.cos(a), s * y, r + q * math.sin(a)) for a in np.radians(np.linspace(g0, g1, 30)) for q, y in ((.2055, .0385 if cx else .046), (.2145, .0385 if cx else .046))]
-            P("faixa_aro", (np.array(V), [[2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2] for i in range(29)]))
+            arco = np.radians(np.linspace(g0, g1, 40)); V = [(cx + q * math.cos(a), s * (w + y + .0005), r + q * math.sin(a)) for a in arco for q, y in ((.2140, .0028), (.2193, .0050), (.2232, .0057))]
+            P("faixa_aro", (np.array(V), [[3 * i + j, 3 * i + j + 1, 3 * i + j + 4, 3 * i + j + 3] for i in range(len(arco) - 1) for j in (0, 1)]))

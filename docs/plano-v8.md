@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 287 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 288 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -684,8 +684,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P77 · Tensor da corrente do comando por dentro (31/12/2026): é de rosca com fita de mola, pelas fotos do JC101034 e pelos manuais; em corte, com movimento, e separado em `#F5-TREM/valvulas`. Forma 3,83 na segunda rodada; interior suposto. Só verificação; laudo `docs/lotes/conferencia-p77.md`.
 - [x] P78 · Tensor, anel O e junta na ficha do catálogo (31/12/2026): as mesmas malhas da página das válvulas, com links para a vista por dentro.
 - [x] P80 · Catálogo: 3D das peças em volta do tensor (31/12/2026): comando, roda dentada, corrente, guias, rolamentos, trava, espaçador e parafusos, nas fichas da carburada e da UG2; só o que já estava modelado.
-- [ ] P90 · Moto inteira em 3D, ver de perto: zoom no cursor e foco com dois cliques, botões de regiões e esconder o que tapa; com as rodas da P86.
-- [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (aros, para-lama traseiro, tampas laterais, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes.
+- [x] P90 · Moto inteira em 3D, ver de perto (31/12/2026): foco com dois cliques ou toques, zoom no cursor, seis botões de regiões, o que tapa vira vulto, e as rodas da P86 na casca (9,5 MB). Só verificação.
+- [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (para-lama traseiro, tampas laterais, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes; o das rodas foi feito na P90.
 - [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: 10 fichas a modelar (a primeira é o suporte do motor 56JL0601), 27 cuja forma já existe na moto inteira e 9 simples com uma foto só.
 - [ ] P89 · Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras; hoje é uma caixa.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.

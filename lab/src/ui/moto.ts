@@ -28,10 +28,22 @@ import { CORES, materialDe, pintar, type Cor } from './moto-cores';
 import { raioX, vestirRaioX } from './moto-fantasma';
 import { cameraDaFoto, FOTOS } from './moto-foto';
 import { estudioDeFoto } from './moto-luz';
+import { amostrasDe, cobertura, donosEm, obedece, pedacosDe, quemTapa, Sumico, TAPA, vulto, type Cone, type Pedacos } from './moto-pedacos';
 import { malha, v3 } from './tres';
 
 /** Vistas prontas: de onde se olha (graus: 0 = frente, 90 = lado esquerdo) e a altura. */
 const VISTAS: [string, string, number, number][] = [['34f', '3/4 de frente', -40, 10], ['frente', 'Frente', 0, 4], ['tras', 'Traseira', 180, 4], ['dir', 'Lado direito', -90, 3], ['esq', 'Lado esquerdo', 90, 3], ['34t', '3/4 de trás', -140, 12], ['cima', 'De cima', -90, 82], ['baixo', 'Por baixo', -60, -38]];
+/** Ver de perto: onde fica o centro (m: frente, esquerda, cima), de onde se olha (graus, como nas vistas), a distância (m), o raio que tem de ficar livre e a folga antes dele. */
+interface Regiao { id: string; nome: string; p: [number, number, number]; az: number; el: number; d: number; raio: number; folga: number }
+const REGIOES: Regiao[] = [
+  { id: 'roda-d', nome: 'Roda dianteira', p: [1.363, 0, 0.2959], az: -72, el: 6, d: 1.35, raio: 0.1, folga: 0.12 },
+  { id: 'roda-t', nome: 'Roda traseira', p: [0, 0, 0.3069], az: -105, el: 8, d: 1.4, raio: 0.1, folga: 0.12 },
+  { id: 'motor', nome: 'Motor', p: [0.72, 0, 0.4], az: -80, el: 8, d: 1.2, raio: 0.12, folga: 0.21 },
+  { id: 'painel', nome: 'Painel e guidão', p: [1.03, 0, 1.0], az: 180, el: 38, d: 1.25, raio: 0.1, folga: 0.1 },
+  { id: 'suspensao', nome: 'Suspensão', p: [0.4, 0, 0.5], az: -100, el: 8, d: 0.95, raio: 0.08, folga: 0.07 },
+  { id: 'escapamento', nome: 'Escapamento', p: [0.62, -0.03, 0.2], az: -70, el: -6, d: 1.15, raio: 0.1, folga: 0.12 },
+];
+const NADA: ReadonlySet<number> = new Set();
 const IOU_ANTIGA: Record<string, number> = cameras.iouAntigaNaConferencia;
 const media = (l: number[]) => l.reduce((s, x) => s + x, 0) / l.length;
 
@@ -47,8 +59,10 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const par = h('div', { class: 'moto-par' }); par.append(foto, palco); tela.append(par);
   const cheiaB = h('button', { type: 'button', class: 'moto-cheia-b' }); palco.append(cheiaB);
   const vistas = h('div', { class: 'moto-barra', role: 'group', 'aria-label': 'Vistas' }, VISTAS.map(([id, nome]) => `<button type="button" data-vista="${id}">${nome}</button>`).join('') + '<button type="button" class="moto-compara" data-compara>Comparar com a foto</button>');
+  const perto = h('div', { class: 'moto-barra moto-perto', role: 'group', 'aria-label': 'Ver de perto' }, '<span>Ver de perto</span>' + REGIOES.map((r) => `<button type="button" data-perto="${r.id}">${r.nome}</button>`).join(''));
+  const volta = h('div', { class: 'moto-volta' }, '<button type="button" data-inteira>Ver a moto inteira</button><button type="button" data-esconder aria-pressed="true">Esconder o que tapa</button>'); volta.hidden = true; palco.append(volta);
   const passa = h('div', { class: 'moto-barra moto-passa' }, '<button type="button" data-passo="-1" aria-label="Foto anterior">‹</button><span></span><button type="button" data-passo="1" aria-label="Próxima foto">›</button><button type="button" data-compara>Fechar a comparação</button>'); passa.hidden = true;
-  tela.append(vistas, passa);
+  tela.append(vistas, perto, passa);
   const ctl = h('div', { class: 'controles-foto' });
   ctl.innerHTML = '<label>Moto transparente <input type="range" min="0" max="1" step="0.05" value="0.6" data-k="op"></label>'
     + '<label>Separar as peças <input type="range" min="0" max="1" step="0.01" value="0" data-k="ex"></label>';
@@ -57,7 +71,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   tela.append(info);
   const L = valor('moto.entre_eixos');
   const sep = FOTOS.filter((f) => f.conferencia);
-  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Frente, farol, painel, garfo, freios, lados do tanque, viga do quadro, motor, radiador, quilha, escape, corrente, espelhos, amortecedor, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj, pelo catálogo de peças e por fotos de anúncio. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro: peças paramétricas geradas dos fatos (nível L1) e peças do catálogo com medidas aproximadas (nível A).</p>`));
+  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Rodas, frente, farol, painel, garfo, freios, lados do tanque, viga do quadro, motor, radiador, quilha, escape, corrente, espelhos, amortecedor, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj, pelo catálogo de peças e por fotos de anúncio. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro: peças paramétricas geradas dos fatos (nível L1) e peças do catálogo com medidas aproximadas (nível A).</p>`));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -66,7 +80,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const cena = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, 0.01, 50);
   const orbita = new OrbitControls(camera, renderer.domElement);
-  orbita.enableDamping = true;
+  orbita.enableDamping = true; orbita.zoomToCursor = true; orbita.minDistance = 0.12; orbita.maxDistance = 6;
   const pmrem = new THREE.PMREMGenerator(renderer); const salas: Partial<Record<'moto' | 'pecas', THREE.Texture>> = {};
   const sala = (m: 'moto' | 'pecas') => salas[m] ??= m === 'moto' ? pmrem.fromScene(estudioDeFoto(), 0.03).texture : pmrem.fromScene(new RoomEnvironment(), 0.04).texture;   // cada ambiente só é preparado quando o modo dele abre
   const ceu = new THREE.HemisphereLight(0xffffff, 0x5a6478, 1); cena.add(ceu);
@@ -77,12 +91,12 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const grade = new THREE.GridHelper(4, 40, 0x8a8f99, 0x8a8f99);
   (grade.material as THREE.Material).opacity = 0.25; (grade.material as THREE.Material).transparent = true;
   grade.position.copy(v3([L / 2, 0, 0])); cena.add(grade);
-  const piso = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.ShadowMaterial({ opacity: 0.32 })); piso.rotation.x = -Math.PI / 2; piso.position.copy(v3([L / 2, 0, 0])); piso.receiveShadow = true; cena.add(piso);
+  const piso = new THREE.Mesh(new THREE.CircleGeometry(1.75, 64), new THREE.ShadowMaterial({ opacity: 0.32 })); piso.rotation.x = -Math.PI / 2; piso.position.copy(v3([L / 2, 0, 0])); piso.receiveShadow = true; cena.add(piso);
   const alvo0 = v3([L / 2, 0, 0.55]);
   orbita.target.copy(alvo0);
 
   // Peças L1, agrupadas por peça, com o deslocamento de explosão a partir do centro da moto.
-  interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3 }
+  interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3; /** 0: à vista; 1: escondida por tapar o foco. */ some: number; tapa: boolean; am?: Float32Array }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
   for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17(), ...geometriaLote18(), ...geometriaLote19(), ...geometriaLote20(), ...geometriaLote21(), ...geometriaLote22(), ...geometriaLote24()]) {
@@ -96,28 +110,32 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     cena.add(obj);
     const cx = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
     // Explosão: um pouco para fora do centro da moto e, principalmente, ao longo do eixo da peça (g.explosao), na ordem da prancha.
-    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(0.5).add(v3(g.explosao).multiplyScalar(2.5)) });
+    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(0.5).add(v3(g.explosao).multiplyScalar(2.5)), some: 0, tapa: false });
   }
 
   // A casca está no referencial da moto (z para cima); o glTF sai em y para cima, e o laboratório usa v3(x, y, z) = (−y, z, −x).
   // De glTF (x, z, −y) para isso, é um giro de +90° em y. Cada malha tem duas roupas: a cor do acabamento e o raio X.
   let modo: 'moto' | 'pecas' = destaque ? 'pecas' : 'moto', cor: Cor = 'vermelha', comparando = -1;
   const raio = raioX(), solidos = new Map<THREE.Mesh, THREE.MeshStandardMaterial>(), fundo: THREE.Mesh[] = [];
+  let pedacos: Pedacos | null = null, sumico: Sumico | null = null; const some: { value: THREE.Texture | null } = { value: null }, vultoMat = vulto(some, raio.cor);
   new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/terceiros/ns200-ug2.glb`, (gltf) => {
     gltf.scene.rotation.y = Math.PI / 2;
-    gltf.scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) solidos.set(m, materialDe((m.material as THREE.Material).name)); });
+    gltf.scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { m.userData.acabamento = (m.material as THREE.Material).name; solidos.set(m, materialDe(m.userData.acabamento)); } });
     fundo.push(...vestirRaioX([...solidos.keys()], raio));
-    cena.add(gltf.scene); vestir();
-    if (!destacada) info.textContent = 'Arraste para girar; role para aproximar.';
+    cena.add(gltf.scene);
+    pedacos = pedacosDe([...solidos.keys()]); sumico = new Sumico(pedacos); some.value = sumico.tex;
+    for (const [m, s] of solidos) { obedece(s, some); const d = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide }); obedece(d, some); m.customDepthMaterial = d; }   // quem sumiu também não faz sombra
+    vestir(); if (!destacada) info.textContent = DICA;
   }, undefined, () => { info.textContent = 'Não foi possível carregar a moto.'; });
 
+  const DICA = matchMedia('(pointer: coarse)').matches ? 'Arraste para girar; dois toques numa parte para vê-la de perto; dois dedos aproximam.' : 'Arraste para girar; dois cliques numa parte para vê-la de perto; a rodinha aproxima no cursor.';
   const k = (n: string) => ctl.querySelector<HTMLInputElement>(`[data-k="${n}"]`)!;
   /** Só a moto: sólida, com cor e sombra, sem nada por dentro. Peças por dentro: raio X, com as peças. */
   function vestir() {
     const so = modo === 'moto', escuro = document.documentElement.dataset.tema === 'escuro';
     pintar(solidos.values(), comparando >= 0 ? 'branca' : cor);
     for (const [m, s] of solidos) { m.material = so ? s : raio.fundo; m.renderOrder = so ? 0 : 8; m.castShadow = so; m.receiveShadow = so; m.visible = so || +k('op').value > 0; }
-    for (const f of fundo) f.visible = !so;
+    for (const f of fundo) { f.material = so ? vultoMat : raio.frente; f.visible = !so || !!sumico?.algum; }
     raio.op.value = +k('op').value * 1.6; raio.cor.value.set(escuro ? 0x93a6bb : 0x5b6675);
     cena.environment = sala(modo); ceu.intensity = so ? 0 : 2.2; baixo.intensity = so ? 0.35 : 0; atras.intensity = so ? 0.35 : 0; sol.intensity = so ? 0.9 : 2.4; cena.environmentIntensity = so ? 1 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
     ctl.hidden = so; palco.classList.toggle('so-moto', so); explodir();
@@ -127,36 +145,99 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   const temaMudou = new MutationObserver(vestir); temaMudou.observe(document.documentElement, { attributeFilter: ['data-tema'] });
 
   // Vistas prontas: a câmera vai andando em arco até lá.
-  let voo: { de: THREE.Spherical; para: THREE.Spherical; alvoDe: THREE.Vector3; t0: number } | null = null;
+  let voo: { de: THREE.Spherical; para: THREE.Spherical; alvoDe: THREE.Vector3; alvoPara: THREE.Vector3; t0: number } | null = null;
   const longe = () => (palco.clientWidth / Math.max(1, palco.clientHeight) < 1.1 ? 2.7 : 3.0);
-  const esferaDe = (az: number, el: number) => { const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180; return new THREE.Spherical().setFromVector3(v3([Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)]).multiplyScalar(longe())); };
+  /** Distância que dá, em qualquer quadro, o mesmo tamanho no lado menor que `d` dá no quadro largo. */
+  const deCerca = (d: number) => (d * Math.tan((16 * Math.PI) / 180)) / (Math.tan((camera.fov * Math.PI) / 360) * Math.min(1, camera.aspect));
+  const esferaDe = (az: number, el: number, dist = longe()) => { const a = (az * Math.PI) / 180, e = (el * Math.PI) / 180; return new THREE.Spherical().setFromVector3(v3([Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)]).multiplyScalar(dist)); };
+  function voarPara(alvoPara: THREE.Vector3, para: THREE.Spherical, ja = false) {
+    const de = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbita.target)); para.theta = de.theta + Math.atan2(Math.sin(para.theta - de.theta), Math.cos(para.theta - de.theta));
+    voo = { de, para, alvoDe: orbita.target.clone(), alvoPara: alvoPara.clone(), t0: ja || matchMedia('(prefers-reduced-motion: reduce)').matches ? -1e9 : performance.now() };
+  }
   function irPara(id: string, ja = false) {
     const [, , az, el] = VISTAS.find((v) => v[0] === id)!; if (comparando >= 0) comparar(-1);
-    const para = esferaDe(az, el), de = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbita.target));
-    para.theta = de.theta + Math.atan2(Math.sin(para.theta - de.theta), Math.cos(para.theta - de.theta));
-    voo = { de, para, alvoDe: orbita.target.clone(), t0: ja || matchMedia('(prefers-reduced-motion: reduce)').matches ? -1e9 : performance.now() };
+    foco = null; voarPara(alvo0, esferaDe(az, el), ja); soltaVista();
     vistas.querySelectorAll<HTMLElement>('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.vista === id)));
   }
   function voar(t: number) {
     if (!voo) return; const x = Math.min(1, (t - voo.t0) / 700), e = x * x * (3 - 2 * x), mix = (a: number, b: number) => a + (b - a) * e;
-    orbita.target.lerpVectors(voo.alvoDe, alvo0, e);
+    orbita.target.lerpVectors(voo.alvoDe, voo.alvoPara, e);
     camera.position.setFromSpherical(new THREE.Spherical(mix(voo.de.radius, voo.para.radius), mix(voo.de.phi, voo.para.phi), mix(voo.de.theta, voo.para.theta))).add(orbita.target);
     if (x >= 1) voo = null;
   }
-  const soltaVista = () => vistas.querySelectorAll('[data-vista]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+  const soltaVista = () => tela.querySelectorAll('[data-vista], [data-perto]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
   orbita.addEventListener('start', () => { voo = null; soltaVista(); });
+
+  // Ver de perto: com um ponto em foco, a câmera gira em volta dele, e o que o tapa some.
+  let foco: { p: THREE.Vector3; raio: number; folga: number; fica: ReadonlySet<number>; item: Item | null } | null = null, esconder = true;
+  function irRegiao(id: string) {
+    const r = REGIOES.find((x) => x.id === id)!, p = v3(r.p); foco = { p, raio: r.raio, folga: r.folga, fica: NADA, item: null }; voarPara(p, esferaDe(r.az, r.el, deCerca(r.d))); soltaVista();
+    perto.querySelector(`[data-perto="${id}"]`)!.setAttribute('aria-pressed', 'true');
+  }
+  /** Volta ao tamanho da moto inteira sem mudar o lado de onde se olha. */
+  function inteira() { const e = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbita.target)); e.radius = longe(); foco = null; voarPara(alvo0, e); soltaVista(); }
+  const mira = new THREE.Raycaster();
+  /** O que está debaixo do ponteiro, sem contar o que está escondido. Por dentro, as peças vêm antes da casca transparente. */
+  function tocado(x: number, y: number): { p: THREE.Vector3; fica: number; item: Item | null } | null {
+    const b = renderer.domElement.getBoundingClientRect(); mira.setFromCamera(new THREE.Vector2(((x - b.left) / b.width) * 2 - 1, 1 - ((y - b.top) / b.height) * 2), camera);
+    if (modo === 'pecas') { const a = mira.intersectObjects(itens.filter((i) => i.some < 0.5).map((i) => i.obj), true).find((q) => q.object.userData.peca); if (a) return { p: a.point, fica: -1, item: itens.find((i) => i.g.id === a.object.userData.peca) ?? null }; }
+    for (const a of mira.intersectObjects([...solidos.keys()], false)) { const id = ((a.object as THREE.Mesh).geometry as THREE.BufferGeometry).getAttribute('pedaco').getX(a.face!.a); if (modo === 'pecas' || sumico!.aparece(id)) return { p: a.point, fica: id, item: null }; }
+    return null;
+  }
+  /** Tocou no disco ou no cubo de uma roda: o foco vai para o eixo dela, na altura do disco. Sem isso, a porca do eixo, 8 cm à frente, levaria o centro do giro. */
+  function noEixo(p: THREE.Vector3): THREE.Vector3 | null {
+    if (modo === 'pecas' && +k('ex').value > 0) return null; const x = -p.z, y = -p.x, z = p.y;
+    for (const [id, r] of [['roda-d', 0.15], ['roda-t', 0.115]] as const) { const [cx, , cz] = REGIOES.find((q) => q.id === id)!.p; if (Math.hypot(x - cx, z - cz) < r && Math.abs(y) < 0.16) return v3([cx, Math.max(-0.063, Math.min(0.063, y)), cz]); } return null;
+  }
+  function focar(x: number, y: number) {
+    const a = tocado(x, y); if (!a) return; const eixo = noEixo(a.p); foco = eixo ? { p: eixo, raio: 0.07, folga: 0.03, fica: modo === 'moto' ? donosEm(pedacos!, (X, Y, Z) => Math.abs(X - eixo.x) < 0.016 && Math.hypot(Y - eixo.y, Z - eixo.z) < 0.16) : NADA, item: a.item } : { p: a.p.clone(), raio: 0.07, folga: 0.03, fica: a.fica < 0 ? NADA : new Set([pedacos!.dono[a.fica]]), item: a.item };
+    const e = new THREE.Spherical().setFromVector3(camera.position.clone().sub(orbita.target)), d = deCerca(0.7); e.radius = e.radius > d * 1.05 ? d : Math.max(deCerca(0.3), e.radius * 0.6); voarPara(foco.p, e); soltaVista();
+  }
+  // Dois cliques ou dois toques, pela mesma conta: o navegador do celular nem sempre avisa "dblclick".
+  const dedos = new Set<number>(); let toque = { x: 0, y: 0, t: -1e9 }, desceu = { x: 0, y: 0, so: false }, girou = -1e9;
+  // Na pinça, o OrbitControls (three 0.187) mede o meio dos dedos na página e o quadro na janela: com a página rolada, aproximaria do ponto errado. Desconta a rolagem.
+  const oc = orbita as unknown as { _updateZoomParameters?: (x: number, y: number) => void }, contaZoom = oc._updateZoomParameters?.bind(orbita);
+  if (contaZoom) oc._updateZoomParameters = (x, y) => (dedos.size > 1 ? contaZoom(x - scrollX, y - scrollY) : contaZoom(x, y));
+  /** Põe o centro do giro na profundidade do que está debaixo do ponteiro, sem mexer na imagem: daí a rodinha chega até a peça e não a atravessa. Com um ponto em foco, o centro já é ele. */
+  const aprofunda = (x: number, y: number) => { if (comparando >= 0 || voo || (foco && foco.p.distanceTo(orbita.target) < 0.03)) return; const a = tocado(x, y); if (!a) return; const dir = orbita.target.clone().sub(camera.position).normalize(), t = a.p.clone().sub(camera.position).dot(dir); if (t > 0.05) orbita.target.copy(camera.position).addScaledVector(dir, t); };
+  palco.addEventListener('wheel', (e) => { const t = performance.now(); if (e.target === renderer.domElement && e.deltaY < 0 && t - girou > 250) { voo = null; aprofunda(e.clientX, e.clientY); } girou = t; }, { capture: true, passive: true });
+  palco.addEventListener('pointerdown', (e) => { if (e.target !== renderer.domElement) return; if (e.isPrimary) dedos.clear(); dedos.add(e.pointerId); if (dedos.size === 2) { voo = null; aprofunda((desceu.x + e.clientX) / 2, (desceu.y + e.clientY) / 2); } desceu = { x: e.clientX, y: e.clientY, so: dedos.size === 1 && e.button === 0 }; }, { capture: true });
+  for (const ev of ['pointerup', 'pointercancel'] as const) renderer.domElement.addEventListener(ev, (e) => {
+    dedos.delete(e.pointerId); if (ev === 'pointercancel' || comparando >= 0 || !desceu.so || Math.hypot(e.clientX - desceu.x, e.clientY - desceu.y) > 8) { toque.t = -1e9; return; }
+    const t = performance.now(); if (t - toque.t < 400 && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 28) { toque.t = -1e9; focar(e.clientX, e.clientY); } else toque = { x: e.clientX, y: e.clientY, t };
+  });
+  const olhou = new THREE.Vector3(), mirou = new THREE.Vector3(); let foi = '', antesT = 0, sombraVelha = false;
+  /** A cada quadro: quem tapa o foco vai sumindo, quem deixou de tapar volta. */
+  function destapar(t: number) {
+    const dt = Math.min(0.1, (t - antesT) / 1000); antesT = t; const vale = !!foco && esconder && comparando < 0 && !!pedacos, chave = `${vale}|${modo}|${k('ex').value}${foco?.p.x}${foco?.raio}`;
+    if (chave !== foi || ((olhou.distanceToSquared(camera.position) > 1e-8 || mirou.distanceToSquared(orbita.target) > 1e-8))) {
+      foi = chave; olhou.copy(camera.position); mirou.copy(orbita.target);
+      palco.dataset.camera = [...camera.position.toArray(), ...orbita.target.toArray(), camera.fov, camera.aspect, camera.near].map((x) => x.toFixed(4)).join(' ');   // lido por tests/moto-cheia.mjs
+      const perdeu = !!foco && foco.p.distanceTo(orbita.target) > 0.15 && !voo, c: Cone = { olho: camera.position, alvo: voo ? voo.alvoPara : orbita.target, raio: foco?.raio ?? 0, folga: foco?.folga ?? 0, fica: perdeu || !foco ? NADA : foco.fica };
+      if (sumico) sumico.alvo = vale && modo === 'moto' ? quemTapa(pedacos!, c, sumico.alvo) : new Set();
+      for (const it of itens) { it.tapa = false; if (vale && modo === 'pecas' && it !== foco!.item && it !== destacada) { it.am ??= amostrasEm(it); it.tapa = cobertura(it.am, () => 0, 1, c, it.obj.position)[0] > TAPA; } }
+    }
+    if (sumico?.anda(dt)) { sombraVelha = true; if (modo === 'moto') for (const f of fundo) f.visible = true; } else if (sombraVelha) { sombraVelha = false; renderer.shadowMap.needsUpdate = true; if (modo === 'moto') for (const f of fundo) f.visible = sumico!.algum; }
+    for (const it of itens) { const para = it.tapa ? 1 : 0; if (it.some === para) continue; it.some = para > it.some ? Math.min(1, it.some + dt / 0.3) : Math.max(0, it.some - dt / 0.3); apagar(it); }
+    const longeDaMoto = comparando < 0 && !voo?.alvoPara.equals(alvo0) && (orbita.target.distanceTo(alvo0) > 0.05 || camera.position.distanceTo(orbita.target) < 0.85 * longe()); volta.hidden = !longeDaMoto;
+    const eb = volta.querySelector<HTMLElement>('[data-esconder]')!; eb.hidden = !foco; eb.setAttribute('aria-pressed', String(esconder));
+  }
+  const amostrasEm = (it: Item) => { const p = it.obj.position.clone(); it.obj.position.set(0, 0, 0); const a = amostrasDe(it.obj); it.obj.position.copy(p); it.obj.updateMatrixWorld(true); return a; };
+  function apagar(it: Item) {
+    it.obj.traverse((o) => { const m = (o as THREE.Mesh).material as THREE.Material | undefined; if (!m) return; const b = (m.userData.inteiro ??= { op: m.opacity, tr: m.transparent, dw: m.depthWrite }) as { op: number; tr: boolean; dw: boolean }, tr = b.tr || it.some > 0; if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; } m.opacity = b.op * (1 - 0.92 * it.some); m.depthWrite = b.dw && it.some === 0; });
+  }
 
   /** A foto e a moto lado a lado, com a câmera da foto. −1 fecha. */
   function comparar(i: number) {
-    const abre = i >= 0; comparando = abre ? (i + FOTOS.length) % FOTOS.length : -1; voo = null; if (abre) modo = 'moto';
-    foto.hidden = passa.hidden = !abre; vistas.hidden = abre; topo.hidden = abre; par.classList.toggle('comparando', abre); orbita.enabled = !abre;
+    const abre = i >= 0; comparando = abre ? (i + FOTOS.length) % FOTOS.length : -1; voo = null; foco = null; if (abre) modo = 'moto';
+    foto.hidden = passa.hidden = !abre; vistas.hidden = perto.hidden = abre; topo.hidden = abre; par.classList.toggle('comparando', abre); orbita.enabled = !abre;
     if (abre) {
       const f = FOTOS[comparando], img = foto.querySelector('img')!; img.src = `${import.meta.env.BASE_URL}pecas/ug2/${f.id}.png`; img.alt = `Foto da Dominar NS200 branca: ${f.nome}`;
       foto.querySelector('figcaption')!.textContent = 'Foto: Bajaj do Brasil';
       passa.querySelector('span')!.textContent = `${f.nome} (${comparando + 1} de ${FOTOS.length})`;
       info.textContent = `As fotos do site são da moto branca; o modelo fica branco para comparar. Nesta foto a silhueta coincide ${num(100 * f.iou, 0)} %${f.conferencia ? ' (foto que não foi usada para modelar)' : ''}.`;
       cameraDaFoto(camera, f.c, (p) => v3(p), palco.clientWidth / Math.max(1, palco.clientHeight));
-    } else { camera.up.set(0, 1, 0); camera.clearViewOffset(); info.textContent = 'Arraste para girar; role para aproximar.'; orbita.update(); }
+    } else { camera.up.set(0, 1, 0); camera.clearViewOffset(); info.textContent = DICA; orbita.update(); }
     vestir(); tamanho();
   }
   alvo.addEventListener('click', (e) => {
@@ -164,6 +245,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     if (d.modo) { modo = d.modo as typeof modo; vestir(); }
     else if (d.cor) { cor = d.cor as Cor; modo = 'moto'; vestir(); }
     else if (d.vista) irPara(d.vista);
+    else if (d.perto) irRegiao(d.perto); else if ('inteira' in d) inteira(); else if ('esconder' in d) esconder = !esconder;
     else if (d.passo) comparar(comparando + +d.passo + FOTOS.length);
     else if ('compara' in d) { if (comparando >= 0) { comparar(-1); irPara('34f', true); } else comparar(FOTOS.findIndex((f) => f.id === 'giro-03')); }
   });
@@ -210,7 +292,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     const caixa = new THREE.Box3().setFromObject(destacada.obj);
     const c = caixa.getCenter(new THREE.Vector3()), raio = caixa.getSize(new THREE.Vector3()).length() / 2;
     const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está
-    orbita.target.copy(c);
+    orbita.target.copy(c); foco = { p: c.clone(), raio: Math.min(0.12, Math.max(0.03, raio)), folga: raio, fica: NADA, item: destacada }; esconder = false;   // a peça pedida já se destaca pela cor: esconder fica à escolha
     camera.position.copy(c.clone().add(v3([-0.25, lado * 0.75, 0.3])));
     // Selo fixo no canto do palco (não cobre a vista): o nome da peça, com a mesma cor do destaque.
     const f = ficha(destacada.g.id);
@@ -256,7 +338,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     if (modo === 'moto' || Math.hypot(e.clientX - apertou.x, e.clientY - apertou.y) > 5) return;
     const b = renderer.domElement.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
-    const hit = ray.intersectObjects(itens.map((i) => i.obj), true).find((x) => x.object.userData.peca);
+    const hit = ray.intersectObjects(itens.filter((i) => i.some < 0.5).map((i) => i.obj), true).find((x) => x.object.userData.peca);
     if (!hit) return;
     const id = hit.object.userData.peca as string;
     const f = ficha(id);
@@ -275,7 +357,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   tamanho();
   const quadro = () => {
     if (!tela.isConnected) { renderer.dispose(); temaMudou.disconnect(); if (cheia) document.documentElement.classList.remove('sis-trava'); return; }
-    voar(performance.now()); if (comparando < 0) orbita.update();
+    voar(performance.now()); if (comparando < 0) orbita.update(); destapar(performance.now());
     // As faixas ficam a 1 mm da pintura: o plano de perto acompanha a distância, senão a profundidade não as separa.
     const perto = Math.max(0.01, (camera.position.distanceTo(comparando < 0 ? orbita.target : alvo0) - 1.25) * 0.8); if (Math.abs(perto - camera.near) > 0.02 * camera.near) { camera.near = perto; camera.far = perto + 14; camera.updateProjectionMatrix(); } pulsar(performance.now()); renderer.render(cena, camera); requestAnimationFrame(quadro);
   };

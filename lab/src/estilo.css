@@ -114,6 +114,11 @@ html[data-tema="escuro"] .palco3d.so-moto { background: radial-gradient(ellipse 
 .moto-barra button[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); font-weight: 600; }
 .moto-barra button i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--suave); }
 .moto-barra .moto-compara { margin-left: auto; }
+.moto-perto span { font-size: 0.88rem; color: var(--suave); flex: none; }
+.moto-volta { position: absolute; left: 8px; bottom: 8px; z-index: 3; display: flex; flex-wrap: wrap; gap: 6px; } .moto-volta[hidden], .moto-volta button[hidden] { display: none; }
+.moto-volta button { font: inherit; font-size: 0.88rem; min-height: 36px; padding: 5px 12px; border: 1px solid var(--linha); border-radius: 8px; background: var(--papel); color: var(--tinta); cursor: pointer; }
+.moto-volta button[aria-pressed="true"] { border-color: var(--tinta); box-shadow: inset 0 0 0 1px var(--tinta); font-weight: 600; }
+@media (max-width: 760px) { .moto-volta button { min-height: 44px; padding: 5px 9px; } }
 .moto-passa span { min-width: 17em; text-align: center; }
 .moto-par.comparando { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .moto-par.comparando .palco3d.palco-moto { height: auto; min-height: 0; aspect-ratio: 3 / 2; }

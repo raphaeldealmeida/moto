@@ -394,10 +394,10 @@ def paralama(P, dois, L, RD):
 
 # ---------- pneus ----------
 def banda(cx, raio, larg):
-    """Pontos do pneu: t de −1 a 1 atravessa a banda e desce a lateral; a = ângulo."""
+    """Pontos do pneu: t de −1 a 1 atravessa a banda e desce a lateral até a borda do aro da P86 (raio 232 mm); a = ângulo."""
     def f(t, a, h=0.0):
         y = larg / 2 * math.sin(t * math.pi / 2 * 1.16) / math.sin(math.pi / 2) if abs(t) < .86 else larg / 2 * math.copysign(1 - (abs(t) - .86) / .14 * .22, t)
-        r = raio - (raio - .2185) * abs(t) ** 3.1 + h; return (cx + r * math.cos(a), y, raio + r * math.sin(a))
+        r = raio - (raio - .2312) * abs(t) ** 3.1 + h; return (cx + r * math.cos(a), y, raio + r * math.sin(a))
     return f
 
 

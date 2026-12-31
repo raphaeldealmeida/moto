@@ -74,7 +74,7 @@ INTEIROS = {
 }
 
 
-SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023"}
+SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011"}   # os dois últimos: aros, trocados pelos da P86 (rodas())
 
 
 def fica(nome, lo, hi, n):
@@ -229,14 +229,14 @@ def base3(q, o):
     return Matrix([[q["x"][i], q["y"][i], q["z"][i], o[i]] for i in range(3)] + [[0, 0, 0, 1]])
 
 
-def detalhada(arquivo, M, acabs, razao, fora=(), so=None):
+def detalhada(arquivo, M, acabs, razao, fora=(), so=None):   # razao: número, ou {começo do nome: número, "": o resto}
     """Peça detalhada do projeto, aliviada (a casca é para ver de longe) e no lugar em que as páginas a põem."""
     for o in ler(RAIZ / f"lab/public/pecas/detalhado/{arquivo}.glb"):
         nome = o.name.split(".")[0]
         if any(nome.startswith(f) for f in fora) or (so and nome not in so):
             continue
         bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); bm.to_mesh(o.data); bm.free()
-        m = o.modifiers.new("d", "DECIMATE"); m.ratio = min(1, razao); bpy.context.view_layer.update()
+        m = o.modifiers.new("d", "DECIMATE"); m.ratio = min(1, razao if not isinstance(razao, dict) else next((r for p, r in razao.items() if p and nome.startswith(p)), razao[""])); bpy.context.view_layer.update()
         me = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; me.calc_loop_triangles()
         # exportadas sem trocar eixos (export_yup=False): o importador gira +90° em x; desfaz
         V = np.array([M @ Vector((v.co.x, v.co.z, -v.co.y)) if False else M @ (GIRO @ (o.matrix_world @ v.co)) for v in me.vertices])
@@ -249,11 +249,24 @@ GIRO = Matrix.Rotation(-math.pi / 2, 4, "X")
 
 def mecanica():
     d, t = ENC["freioD"], ENC["freioT"]
-    detalhada("freio-d-disco", base3(d, d["disco"]), {"pista": "disco", "parafuso": "prata", "": "fosco"}, 0.25)
+    rodas(d, t)
     detalhada("freio-d-pinca", base3(d, d["pinca"]), {"parafuso": "prata", "capa": "borracha", "arruela": "prata", "": "fosco"}, 0.18, ("vedador", "guarda", "pistao", "mola", "trava", "guia"))
-    detalhada("freio-t-disco", base3(t, t["disco"]), {"parafuso": "prata", "disco": "disco", "": "fosco"}, 0.25)
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
-    b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador", "esticador", "calco", "protetor_corrente"))
+    b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
+
+
+GIRO_RODA = {"d": 55.5, "t": 59.0}                                       # graus, da frente para cima: raios na posição da foto giro-05
+
+
+def rodas(d, t):
+    """P90: rodas da P86 com os discos e as rodas fônicas da P87. Cada roda gira inteira, com o disco, para os raios caírem onde estão na foto de lado; o sensor fica parado."""
+    def gira(c, g):
+        return Matrix.Translation(c) @ Matrix.Rotation(-math.radians(g), 4, "Y") @ Matrix.Translation([-x for x in c])
+    cd, ct = (L, 0, RD), (0, 0, RT); gd, gt = gira(cd, GIRO_RODA["d"]), gira(ct, GIRO_RODA["t"]); disco = {"pista": "disco", "disco": "disco", "parafuso": "prata", "fonica": "prata", "": "fosco"}
+    detalhada("roda-d", gd @ Matrix.Translation(cd), {"aro": "aro", "retentor": "borracha", "valvula": "borracha", "": "prata"}, {"aro": .36, "face": .4, "": .2}, ("pneu",))
+    detalhada("susp-t-roda", gt @ Matrix.Translation(ct), {"aro_usinado": "prata", "aro": "aro", "": "prata"}, {"aro_usinado": .35, "aro": .36, "": .2}, ("pneu",))
+    detalhada("freio-d-disco", gd @ base3(d, d["disco"]), disco, {"fonica": .4, "": .25}, ("sensor", "parafuso_sensor")); detalhada("freio-d-disco", base3(d, d["disco"]), disco, .2, so=("sensor_d", "parafuso_sensor_d"))
+    detalhada("freio-t-disco", gt @ base3(t, t["disco"]), disco, {"fonica": .4, "": .25})
 
 
 # ---------- saída ----------
