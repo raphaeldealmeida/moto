@@ -146,11 +146,12 @@ elif QUAL == "balanca":
             u = 0.75 - g * 0.85; furo(e, rf, *y(110, 140), (2 + 24.5 * math.cos(u), -LB + 24.5 * math.sin(u)), "y", 28)
         furo(e, 4, *y(110, 140), (-34, -LB + 42), "y", 24); furo(e, 8.6, *y(110, 140), (0, -LB), "y"); pronta(e, f"esticador_{n}", 0.5)
         pronta(menos(prisma(casco([(0, -LB, 12.5), (-11, -LB + 13, 3), (11, -LB - 13, 3)]), *y(128.1, 133), "y"), cil(8.6, *y(100, 140), (0, -LB), "y")), f"calco_esticador_{n}", 0.6)
+        # Eixo de 15 mm: é o furo dos rolamentos 6202 e 6302 da prancha 34. Entre os dois espaçadores da direita e o braço da balança fica o olhal do suporte da pinça.
         # Do lado do disco são dois (prancha 34 da UG2, itens 22 e 23): o curto junto do cubo e o comprido por fora, na proporção do desenho (1 para 1,4).
-        for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6),) if n == "e" else (("espacador_roda_d2", 12.6, 66, 77), ("espacador_roda_d", 13, 77.1, 92.6))):
-            pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(8.6, -140, 140, (0, -LB), "y")), nome, 0.5)
+        for nome, r0, h0, h1 in (((f"espacador_roda_{n}", 13, 66, 92.6),) if n == "e" else (("espacador_roda_d2", 12.6, 66.1, 69.1), ("espacador_roda_d", 13, 69.2, 73.9))):
+            pronta(menos(cil(r0, *y(h0, h1), (0, -LB), "y"), cil(7.6, -140, 140, (0, -LB), "y")), nome, 0.5)
         pronta(menos(prisma([(-16, -597), (20, -597), (20, -606), (-16, -606)], *y(98.5, 117.5), "y")), f"tampa_ponta_{n}", 0.8)
-    pronta(mais(cil(8.5, -142, 142, (0, -LB), "y"), cil(12, 133.2, 142, (0, -LB), "y", 6), cil(12, -142, -133.2, (0, -LB), "y", 6)), "eixo_roda", 0.6)
+    pronta(mais(cil(7.5, -142, 142, (0, -LB), "y"), cil(12, 133.2, 142, (0, -LB), "y", 6), cil(12, -142, -133.2, (0, -LB), "y", 6)), "eixo_roda", 0.6)
     # Protetor da corrente: fita dobrada em volta da ponta do braço esquerdo.
     PF = [(0, 0, 27), (-90, 0, 32)]; f = prisma(casco([(z, x, r) for x, z, r in PF] + [(0, -190, 36)]), 81, 104, "y"); menos(f, prisma(casco([(z, x, r - 4) for x, z, r in PF] + [(0, -190, 32)]), 60, 130, "y"), caixa(-300, -175, 60, 130, -80, 80))
     pronta(f, "protetor_corrente", 0.8)

@@ -21,9 +21,9 @@ function trechos(r: number, y: number | number[], cheio: boolean): { meio: numbe
 const perto = (v: number[], alvo: number[], tol: number) => { expect(v).toHaveLength(alvo.length); v.forEach((x, i) => expect(Math.abs(x - alvo[i])).toBeLessThan(tol)); };
 
 describe('roda traseira de liga (P86)', () => {
-  it('o arquivo traz só o pneu, o aro e as faces usinadas dele, fechados e leves', () => {
-    expect([...bruto.keys()].sort()).toEqual(['aro', 'aro_usinado', 'pneu']); for (const [n, t] of bruto) expect([n, abertas(t)]).toEqual([n, 0]);
-    expect([...bruto.values()].reduce((s, t) => s + t.length / 9, 0)).toBeLessThan(47000);
+  it('o arquivo traz o pneu, o aro, as faces usinadas dele, os rolamentos e o tubo entre eles, fechados e leves', () => {
+    expect([...bruto.keys()].sort()).toEqual(['aro', 'aro_usinado', 'luva_t', 'pneu', 'rolamento_t_dir', 'rolamento_t_esq']); for (const [n, t] of bruto) expect([n, abertas(t)]).toEqual([n, 0]);
+    expect([...bruto.values()].reduce((s, t) => s + t.length / 9, 0)).toBeLessThan(50000);
   });
   it('o aro e o pneu não se atravessam', () => { expect(penetra(aro, O, pneu, O) + penetra(pneu, O, aro, O)).toBeLessThanOrEqual(5); });
   it('a casca clara das faces usinadas cobre apoios, anel e ressalto, sem entrar no aro', () => {
@@ -55,12 +55,5 @@ describe('roda traseira de liga (P86)', () => {
     for (const [n, s] of b) for (const [m, r] of S) { const q = penetra(s, d, r, O) + penetra(r, O, s, d); if (q > 5) out.push(`${n} × ${m}: ${q}`); }
     expect(out).toEqual([]);
   });
-  it('o disco do freio e os parafusos dele, no lugar em que a moto os põe (y = -85), ficam fora da roda', () => {
-    const out: string[] = [];
-    for (const [n, t] of pecasDoGlb(`${dir}freio-t-disco.glb`)) for (const lado of [1, -1]) {        // no arquivo o eixo do disco é z; confere virado para os dois lados
-      const v = t.slice(); for (let i = 0; i < t.length; i += 3) { v[i] = lado * t[i]; v[i + 1] = -85 + lado * t[i + 2]; v[i + 2] = t[i + 1]; }
-      const s = solido(v, 0.15, 3), q = penetra(s, O, aro, O) + penetra(aro, O, s, O); if (q > 5) out.push(`${n}: ${q}`);
-    }
-    expect(out).toEqual([]);
-  });
+  // O disco, a fônica e a pinça no lugar da moto: roda-vizinhas.test.ts (P87).
 });

@@ -129,7 +129,7 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
       ...raios,
     ],
   });
-  g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.13, 0.13, 0.0085)] });
+  g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.13, 0.13, 0.0075)] });
   const pivo = r.pivo;
   g.push({
     id: 'quadro.balanca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(esc(soma(A, pivo), 0.5), [0, 0, 0.06]),

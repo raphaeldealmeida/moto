@@ -31,6 +31,7 @@ export const PARTES: Record<string, Parte> = {
   tampa_ponta_e: p('balanca', 'balanca', PRETO, [-30, 0, 0]), tampa_ponta_d: p('balanca', 'balanca', PRETO, [-30, 0, 0]), eixo_roda: p('balanca', 'balanca', AMARRA, [0, 0, -78]), protetor_corrente: p('balanca', 'balanca', PRETO, [265, 60, 0]),
   quadro: p('quadro', 'quadro', QUADRO, [150, 0, 330]), parafuso_cima: p('quadro', 'quadro', AMARRA, [150, 0, 330]),
   pneu: p('roda', 'roda', '#3b3f47', [-330, 0, 0], true), aro: p('roda', 'roda', '#a7afba', [-330, 0, 0]), aro_usinado: p('roda', 'roda', '#f2f4f7', [-330, 0, 0]),
+  rolamento_t_dir: p('roda', 'roda', '#a9b4c4', [-330, 0, 0]), rolamento_t_esq: p('roda', 'roda', '#a9b4c4', [-330, 0, 0]), luva_t: p('roda', 'roda', ACO, [-330, 0, 0], true),
 };
 export const NOMES = Object.keys(PARTES);
 

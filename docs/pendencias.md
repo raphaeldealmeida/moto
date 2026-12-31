@@ -105,7 +105,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
 | P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
 | P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
-| P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | aberta |
+| P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
@@ -879,6 +879,9 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Fazer:** achar foto do disco com a roda fônica montados (skill `referencias`) e a posição do disco traseiro na balança; corrigir os fatos com fonte; mover fônica, sensor e disco traseiro (com a pinça) para o lugar que as fotos mostram; conferir o diâmetro dos eixos e pôr os rolamentos 6202 e 6302 com o tamanho de norma; ligar as fichas `u31.3` e `u34.16`.
 **Pronto:** nada atravessa o cubo com a roda girando, na dianteira e na traseira; o disco traseiro encosta nos apoios; testes de colisão cobrindo os dois casos.
 **Não fazer:** mudar o raio efetivo dos freios ou outro fato dos modelos físicos só para o desenho encaixar.
+
+**Feito (31/12/2026):** rodas fônicas, sensores e disco traseiro refeitos pelas fotos e postos no lugar (gerador comum `ref/blender/abs_ug2.py`); disco e pinça traseiros 22 mm para dentro, encostados no cubo; eixos de 15 mm; 6202 e 6302 de norma nas duas rodas e nas fichas `u31.3` e `u34.16`. A página do freio traseiro ganhou a roda detalhada, e a moto inteira foi refeita. Colisão com a roda girando em `lab/test/roda-vizinhas.test.ts`. Raio efetivo dos freios e modelos físicos não mudaram.
+**Ficou:** sensor (2,75) e parafusos (3,25) abaixo da meta de 3,5 dos juízes; vão dos espaçadores traseiros suposto; retentor traseiro sem desenho. Só verificação; laudo `docs/lotes/conferencia-p87.md`.
 
 ## P88: imagens de referência em tela cheia
 

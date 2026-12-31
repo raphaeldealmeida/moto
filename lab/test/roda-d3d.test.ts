@@ -6,7 +6,7 @@ import { deslocarFreio, estadoFreio, PARTES } from '../src/pecas/freio-vivo';
 import { pecasDoGlb, penetra, solido, type P } from './glb';
 
 const RODA = pecasDoGlb('../public/pecas/detalhado/roda-d.glb'), DISCO = pecasDoGlb('../public/pecas/detalhado/freio-d-disco.glb'), PINCA = pecasDoGlb('../public/pecas/detalhado/freio-d-pinca.glb');
-const r = referencias(), O: P = [0, 0, 0], LASCAS = 5, NOMES = ['aro_d', 'bico_valvula_d', 'bucha_d', 'face_usinada_d', 'pneu_d', 'rolamento_d_dir', 'rolamento_d_esq', 'valvula_d'];
+const r = referencias(), O: P = [0, 0, 0], LASCAS = 5, NOMES = ['aro_d', 'bico_valvula_d', 'bucha_d', 'espacador_d', 'face_usinada_d', 'luva_d', 'pneu_d', 'retentor_d', 'rolamento_d_dir', 'rolamento_d_esq', 'valvula_d'];
 /** O que a cena faz com a pinça e o disco (QUADRO, em freiod/cena.ts), em mm e com a origem no centro da roda. */
 const naRoda = (t: Float64Array, centro: V3, d: P = O) => { const s = t.slice(); for (let i = 0; i < s.length; i += 3) for (let k = 0; k < 3; k++) s[i + k] = (centro[k] - r.eixoRoda[k]) * 1000 + (t[i] + d[0]) * r.t[k] + (t[i + 1] + d[1]) * r.c[k] + (k === 1 ? r.lado * (t[i + 2] + d[2]) : 0); return s; };
 const gira = (t: Float64Array, a: number) => { const s = t.slice(), c = Math.cos(a), n = Math.sin(a); for (let i = 0; i < s.length; i += 3) { s[i] = c * t[i] + n * t[i + 2]; s[i + 2] = c * t[i + 2] - n * t[i]; } return s; };
@@ -18,7 +18,7 @@ const raios = (t: Float64Array, y0: number, y1: number) => { const l: number[] =
 function furos(t: Float64Array, y: number): [number, number][] {
   let g: [number, number][][] = []; const vistos = new Set<string>();
   for (let i = 0; i < t.length; i += 3) {
-    const x = t[i], z = t[i + 2], R = Math.hypot(x, z); if (Math.abs(t[i + 1] - y) > 0.05 || R < 49.8 || R > 59.2) continue;
+    const x = t[i], z = t[i + 2], R = Math.hypot(x, z); if (Math.abs(t[i + 1] - y) > 0.05 || R < 49 || R > 60) continue;
     const ch = `${x.toFixed(2)} ${z.toFixed(2)}`; if (vistos.has(ch)) continue; vistos.add(ch);
     const perto = g.filter((l) => l.some((p) => Math.hypot(p[0] - x, p[1] - z) < 1.6)); g = [...g.filter((l) => !perto.includes(l)), [...perto.flat(), [x, z]]];
   }
@@ -26,7 +26,7 @@ function furos(t: Float64Array, y: number): [number, number][] {
 }
 
 describe('roda dianteira detalhada (P86)', () => {
-  it('traz as peças da lista, dentro do teto de triângulos', () => { expect([...RODA.keys()].sort()).toEqual(NOMES); expect([...RODA.values()].reduce((n, t) => n + t.length / 9, 0)).toBeLessThan(45500); });
+  it('traz as peças da lista, dentro do teto de triângulos', () => { expect([...RODA.keys()].sort()).toEqual(NOMES); expect([...RODA.values()].reduce((n, t) => n + t.length / 9, 0)).toBeLessThan(48500); });
   it('todas as malhas são fechadas: cada aresta tem ida e volta', () => {
     for (const [n, t] of RODA) {
       const ch = (i: number) => `${t[i].toFixed(3)},${t[i + 1].toFixed(3)},${t[i + 2].toFixed(3)}`, saldo = new Map<string, number>();
@@ -36,7 +36,7 @@ describe('roda dianteira detalhada (P86)', () => {
   });
   it('nenhuma peça da roda atravessa outra, e o eixo passa', () => {
     for (const a of NOMES) for (const b of NOMES) if (a < b) expect(batem(S.get(a)!, S.get(b)!), `${a} × ${b}`).toBeLessThanOrEqual(LASCAS);
-    for (const n of NOMES) expect(Math.min(...raios(RODA.get(n)!, -100, 100)), n).toBeGreaterThan(8.5);
+    for (const n of NOMES) expect(Math.min(...raios(RODA.get(n)!, -100, 100)), n).toBeGreaterThan(7.5);
   });
   for (const volta of [0, 0.05, 0.1, 0.13, 0.17]) it(`girada ${volta} de volta, o aro não bate na pinça (solta e apertada); o disco gira junto e não toca nele`, () => {
     const a = volta * 2 * Math.PI, aro = solido(gira(RODA.get('aro_d')!, a)), usinada = solido(gira(RODA.get('face_usinada_d')!, a));

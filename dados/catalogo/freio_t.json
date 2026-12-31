@@ -738,6 +738,39 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "4e2f46e20a9989077364d5123768a924281985b13bacb8b6445a41ec8706ef5b"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131883-pinca-traseira-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709852/00531649-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PINÇA FREIO TRASEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda, com o furo do sensor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "00aafc8343b56e8561f0f9812ef2fa104b0154e19a3aea5c67ae4d4667bf9272"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131883-pinca-traseira-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709855/00531649-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PINÇA FREIO TRASEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda, com o furo do sensor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "03c290f65ef03ec6a29b6484b3701f8de86505ea7e8086e74f86be636b85109c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131883-pinca-traseira-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709854/00531649-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PINÇA FREIO TRASEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda, com o furo do sensor; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "b7069ff2a5798e9f2ba1ef15296582a602bb0fd3d38d349a216486f6cc00adde"
     }
    ],
    "compra": [
@@ -1327,7 +1360,8 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/freio-t-disco.glb",
      "partes": [
-      "disco"
+      "disco",
+      "miolo_disco"
      ],
      "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
      "fotos": [],
@@ -1337,7 +1371,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "nota": "Refeito na P87 pela foto da peça usada (ChapaMotoParts 00515315): redondo, 36 furos, miolo preto com seis abas. Escala pela borda de 230 mm. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1364,6 +1398,28 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "b6bd5229cdf781a589fd842135d79c68fbc7b1e5700fe74f586910df45224e84"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151097-disco-traseiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643004/00515315-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-freio-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"DISCO FREIO TRASEIRO DOMINAR D200 2023-2025\"; usado; redondo, 36 furos e miolo preto com seis abas; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "f93393e1cc1b2ee3608daf37f5cccd4e485adbbfc22589cb86d4780fef181e2a"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK151097-disco-traseiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3643005/00515315-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-freio-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"DISCO FREIO TRASEIRO DOMINAR D200 2023-2025\"; usado; redondo, 36 furos e miolo preto com seis abas; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "514a2050acf68f8e4b62e3aeabd2376022db00c16ab673cf448d8ead7911eeae"
     }
    ],
    "compra": [
@@ -1426,7 +1482,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Cota: raio externo roda.t.fonica_raio (≈ 65 mm, figura do Anexo C); número de dentes desconhecido (desenhada lisa); o resto da forma é L1 (caixas e cilindros), nada medido"
+    "nota": "Cota: raio externo roda.t.fonica_raio (≈ 65 mm, figura do Anexo C); número de dentes desconhecido (desenhada lisa); o resto da forma é L1 (caixas e cilindros), nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-disco.glb",
+     "partes": [
+      "fonica_t"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma, número de janelas e raio pelas fotos das peças usadas (ChapaMotoParts 00531576 e 00515442); a escala vem das três orelhas do cubo, e a espessura é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1439,6 +1512,50 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "84a103bd9eafc745e3bec294b2e6d632e28536de89c33352756ace6b7d36d8f1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3726285/00531576-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"DISCO ABS TRASEIRO DOMINAR NS 200 2025-2026\"; usada; três furos e 48 janelas; bate com a prancha 34 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "817ccee96250b5978ff8ae853825572009d8b8c4009baec8dbabb796b6c45565"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3726290/00531576-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"DISCO ABS TRASEIRO DOMINAR NS 200 2025-2026\"; usada; três furos e 48 janelas; bate com a prancha 34 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "1ad6808d48078816a82dba732ab7185291dcf81f70b763a19f920d75fd92ebb4"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-parafusos-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627685/00515442-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"DISCO ABS TRASEIRO DOMINAR D200 2023-2025\"; usada, com os três parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "0e8b5fe268f351008c3e315a2e0a03c6d7f342134508bb29675d1e0612171325"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-parafusos-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627687/00515442-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"DISCO ABS TRASEIRO DOMINAR D200 2023-2025\"; usada, com os três parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "9e3911d88ffda758dbf527f40d5316195f285111aa51f535f997c6aad3c2d74b"
     }
    ],
    "compra": [],
@@ -1502,7 +1619,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/freio-t.ts (P10.1)",
-    "nota": "Sem cota: posição à frente e abaixo do eixo, como na figura do Anexo C; cabo até a unidade ABS por baixo da balança (trajeto não documentado); o resto da forma é L1 (caixas e cilindros), nada medido"
+    "nota": "Sem cota: posição à frente e abaixo do eixo, como na figura do Anexo C; cabo até a unidade ABS por baixo da balança (trajeto não documentado); o resto da forma é L1 (caixas e cilindros), nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-pinca.glb",
+     "partes": [
+      "sensor_t",
+      "parafuso_sensor_t"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Fica no furo do suporte da pinça, que a foto da JR131883 mostra. Tamanho em proporção ao furo; o cabo é um traço simples. Juízes sem contexto: 2,75, abaixo da meta de 3,5, porque a cabeça dele é pequena demais nas fotos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1515,6 +1650,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "84a103bd9eafc745e3bec294b2e6d632e28536de89c33352756ace6b7d36d8f1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR403608-sensor-traseiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709655/00531603-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/sensor-abs-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SENSOR ABS TRASEIRO DOMINAR NS 200 2025-2026\"; usado; o cabo traz gravado JR403608; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "6299c9b5a2115c891915cdf276fadb90ee55457293a2cfd7f3e047bdb8a3c491"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR403608-sensor-traseiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709656/00531603-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/sensor-abs-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SENSOR ABS TRASEIRO DOMINAR NS 200 2025-2026\"; usado; o cabo traz gravado JR403608; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5d3dbf1516263b3928033724e3796ca68d39f1c586b12d832b0428e154f6a94c"
     }
    ],
    "compra": [],

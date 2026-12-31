@@ -113,7 +113,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   });
   g.push({
     id: 'roda.d.eixo', cor: '#9aa3ad', explosao: [0, -lado * 0.3, 0], rotulo: comY(A, -lado * 0.13),
-    formas: [{ tipo: 'cilindro', centro: A, eixo: Y, raio: 0.0085, comprimento: dg + 0.06 }],
+    formas: [{ tipo: 'cilindro', centro: A, eixo: Y, raio: 0.0075, comprimento: dg + 0.06 }],
   });
 
   // Garfo invertido: tubo interno fino embaixo, externo grosso em cima, nos dois lados.
@@ -129,6 +129,9 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     const pe = comY(soma(A, esc(u, ao)), furo[1]), L = norma(sub(furo, pe));
     tubos.push({ tipo: 'caixa', centro: esc(soma(furo, pe), 0.5), ex: unit(sub(furo, pe)), dims: [L + 0.018, 0.011, 0.018] });
   }
+  // Bojo do sensor de roda, no mesmo pé e à frente do eixo (fotos dos garfos usados): luva furada e braço até a linha do tubo.
+  { const em = comY(soma(A, soma(esc(t, 0.0708), esc(c, 0.005))), yFora(0.014)), h = (em[0] - A[0]) * u[0] + (em[2] - A[2]) * u[2], alvo = comY(soma(A, esc(u, h)), em[1]), v = sub(alvo, em), L = Math.hypot(...v), e = esc(v, 1 / L);
+    tubos.push({ tipo: 'anel', centro: em, eixo: Y, raioExt: 0.009, raioInt: 0.0047, espessura: 0.0095, furos: 0 }, { tipo: 'caixa', centro: soma(em, esc(e, 0.0085 + (L - 0.0085) / 2)), ex: e, dims: [L - 0.0085, 0.009, 0.016] }); }
   g.push({ id: 'garfo.tubos', cor: '#c9a227', explosao: [0, 0, 0], rotulo: comY(soma(A, esc(u, 0.5)), (lado * dg) / 2 + lado * 0.03), formas: tubos });
 
   // Semiguidões presos aos tubos, um pouco abaixo da mesa.
@@ -234,24 +237,24 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'freio.d.disco', cor: '#a9b1bb', explosao: esc(Yl, 0.13), rotulo: comY(soma(A, esc(c, -r.raioDisco - 0.02)), yd),
     formas: [
       { tipo: 'anel', centro: comY(A, yd), eixo: Y, raioExt: r.raioDisco, raioInt: r.raioDisco - 0.042, espessura: ed, furos: 24 },
-      { tipo: 'anel', centro: comY(A, yd - lado * 0.004), eixo: Y, raioExt: r.raioDisco - 0.038, raioInt: 0.045, espessura: 0.004, furos: 5 },
+      { tipo: 'anel', centro: comY(A, yd - lado * 0.0003), eixo: Y, raioExt: r.raioDisco - 0.029, raioInt: 0.0465, espessura: 0.004, furos: 5 },
     ],
   });
-  const yFonica = yd - lado * 0.012;
+  // A fônica vai por fora da aranha do disco, presa pelos mesmos cinco parafusos (prancha 31 da UG2, itens 7 a 9).
+  const yFonica = yFora(0.00275);
   g.push({
     id: 'abs.fonica_d', cor: '#5a6270', explosao: esc(Yl, 0.07), rotulo: comY(soma(A, [0.03, 0, -rFonica - 0.02]), yFonica),
-    formas: [{ tipo: 'anel', centro: comY(A, yFonica), eixo: Y, raioExt: rFonica, raioInt: rFonica - 0.014, espessura: 0.003, furos: Math.round(valor('roda.d.fonica_dentes', s)) }],
+    formas: [{ tipo: 'anel', centro: comY(A, yFonica), eixo: Y, raioExt: rFonica, raioInt: rFonica - 0.0187, espessura: 0.002, furos: Math.round(valor('roda.d.fonica_dentes', s)) }],
   });
 
-  // Sensor Hall de frente para a roda fônica, preso ao pé do garfo, com o cabo subindo até o ABS.
-  const angSensor = Math.PI / 2 + 0.5;
-  const pSensor = comY(soma(A, esc([Math.cos(angSensor), 0, Math.sin(angSensor)], rFonica - 0.007)), yFonica - lado * 0.012);
+  // Sensor Hall de frente para as janelas da fônica, num bojo do pé do garfo à frente do eixo, com o cabo subindo até o ABS. O lugar é o do gerador (freio_d_ug2.py).
+  const noDisco = (tang: number, radial: number, dy: number): V3 => comY(soma(A, soma(esc(t, tang), esc(c, radial))), yFora(dy)), pSensor = noDisco(0.0708, 0.005, 0.0148), saida = noDisco(0.0844, 0.005, 0.031);
   const caboAlto = comY(soma(A, soma(esc(u, Lg - 0.18), esc(atras, 0.05))), lado * 0.06);
   g.push({
     id: 'abs.sensor_d', cor: '#2a2a2a', explosao: soma(esc(Yl, -0.05), [0, 0, 0.05]), rotulo: soma(pSensor, [0, 0, 0.04]),
     formas: [
-      { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.008, comprimento: 0.02 },
-      { tipo: 'tubo', pontos: [pSensor, comY(soma(A, soma(esc(u, 0.1), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), comY(soma(A, soma(esc(u, 0.3), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), caboAlto, soma(r.abs, [0.04, lado * 0.02, 0.02])], raio: 0.0025 },
+      { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
+      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), comY(soma(A, soma(esc(u, 0.1), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), comY(soma(A, soma(esc(u, 0.3), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), caboAlto, soma(r.abs, [0.04, lado * 0.02, 0.02])], raio: 0.0025 },
     ],
   });
 

@@ -853,6 +853,39 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "5ecf4600a2578cab522f61cc5323966a2d3320948ec1e16257d954f569ca6ab9"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL132013-pinca-dianteira-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709997/00531629-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PINÇA FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "89aebf2aed8bf4c9efea1ea5945b2ab81d722bf3dd28f7be3508ad5896665ad3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL132013-pinca-dianteira-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709992/00531629-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PINÇA FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "0d02d8e7cb391020a9bbf2bbd5e89ab8afc7d62bcc1be71ef4e0ca5f78c3046b"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL132013-pinca-dianteira-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709993/00531629-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pinca-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PINÇA FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usada; mostra o lado da roda; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "7fae7a07832ace82e07584e1db1d97ce7c2e0f1e7432d33c37a03d1e9c8c6ad3"
     }
    ],
    "compra": [
@@ -1639,6 +1672,28 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "c02979766cdb8a7f3930003199062ac93e68f9cc708cb16bbca02980fc1a0b10"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131026-disco-dianteiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3726292/00531572-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"DISCO FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usado; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "370642e0c67c99bad6e622c31cf92ba64e1c9979089ffe43aef58b7f93e36809"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131026-disco-dianteiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/12/produto/3726288/00531572-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"DISCO FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usado; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "f076193b23dcf8ffb72667f3fa9b68631b5eebcb76e82934b391ba6f0b014dc0"
     }
    ],
    "compra": [
@@ -1715,7 +1770,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-disco.glb",
+     "partes": [
+      "fonica_d"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma, número de janelas e raio pelas fotos da peça usada (ChapaMotoParts 00531575), com a perspectiva desfeita; a espessura é suposta. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1728,6 +1800,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131041-fonica-dianteira-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709589/00531575-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"DISCO ABS DIANTEIRO DOMINAR NS 200 2025-2026\"; usada; cinco furos e 56 janelas; bate com a prancha 31 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "9c9772eceaccb575f6c35b22fbb938dfd018e5f2d29543cbcd5e0cae4ab31e8e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR131041-fonica-dianteira-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709590/00531575-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"DISCO ABS DIANTEIRO DOMINAR NS 200 2025-2026\"; usada; cinco furos e 56 janelas; bate com a prancha 31 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "0761007cff585db03903beb23286e7a81002383d167ecee75fbf106086a312d2"
     }
    ],
    "compra": [],
@@ -1794,7 +1888,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-disco.glb",
+     "partes": [
+      "sensor_d",
+      "parafuso_sensor_d"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Fica num bojo do pé do garfo, à frente do eixo, visto nas fotos dos garfos usados. Tamanho em proporção; o cabo é um traço simples. Juízes sem contexto: 2,75, abaixo da meta de 3,5, porque a cabeça dele é pequena demais nas fotos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1807,6 +1919,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "8407942a7f86ea35e885a633b19b202ca1dfb3a11b113a329c44e4f33d010062"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR403608-sensor-dianteiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709886/00531604-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/sensor-abs-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"SENSOR ABS DIANTEIRO DOMINAR NS 200 2025-2026\"; usado; o cabo traz gravado JR403608 e 0 265 011 918; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "229803652f0dfe0274e5433f9023290783ab7878a9145d207e214431a5196325"
+    },
+    {
+     "arquivo": "catalogo/fotos/JR403608-sensor-dianteiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709887/00531604-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/sensor-abs-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"SENSOR ABS DIANTEIRO DOMINAR NS 200 2025-2026\"; usado; o cabo traz gravado JR403608 e 0 265 011 918; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "09c7bd6ce2686910630b22441aaab4f8a68407b8bb61ac158d40d1f12a4a8258"
     }
    ],
    "compra": [],

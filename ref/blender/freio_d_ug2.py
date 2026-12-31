@@ -15,6 +15,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidos import *  # noqa: E402,F403
+from abs_ug2 import fonica, rosca, sensor, torx  # noqa: E402
 
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
 limpar()
@@ -126,10 +127,17 @@ elif QUAL == "disco":
         menos(ar, prisma(P, -5, 5))
     for i in range(5):
         t = 2 * math.pi * i / 5 + 0.3; c = (54.5 * math.cos(t), 54.5 * math.sin(t))
-        menos(ar, cil(4.2, -5, 5, c, n=32))
+        menos(ar, cil(5.2, -5, 5, c, n=32))
         t += math.pi / 5; menos(ar, prisma(casco([(55 * math.cos(t - 0.13), 55 * math.sin(t - 0.13), 2.2), (55 * math.cos(t + 0.13), 55 * math.sin(t + 0.13), 2.2)], 20), -5, 5))
     pronta(ar, "aranha", 0.4, segmentos=1)
-    exportar(SAIDA, REL, ["diâmetro do furo central e dos parafusos lidos da foto em proporção", "número e lugar dos furos da pista", "junção da pista com a aranha"])
+    # Roda fônica por fora da aranha, nos mesmos cinco parafusos (prancha 31 da UG2, itens 7 a 9). Parafuso com a parte lisa que centra as duas chapas (foto 00531665).
+    fonica("fonica_d", 1.75, 80.2, 61.5, 56, 65.3, 77.4, 4.0, 5, 54.5, 5.3, 9.1, 5, 0.3)
+    for i in range(5):
+        t = 2 * math.pi * i / 5 + 0.3; c = (54.5 * math.cos(t), 54.5 * math.sin(t))
+        q = mais(rosca(3.95, -18.5, -3.2, 1.25, c), cil(3.5, -3.4, -2, c, n=24), cil(5.0, -2.25, 3.85, c, n=40), solido([(circ(8.1, c, 32), 3.8), (circ(8.3, c, 32), 4.6), (circ(8.1, c, 32), 5.8), (circ(6.6, c, 32), 6.9)])); menos(q, torx(2.6, 3.4, 9, c)); pronta(q, f"parafuso_disco_d_{i}")
+    # Sensor no bojo do pé do garfo, à frente do eixo: nas fotos 00531738 e 00515500, com os dois furos da pinça de régua, o centro cai a 73 a 75 mm do eixo. Aqui, no meio das janelas.
+    sensor("d", (70.8, 5), 4.75, 19, (2, 12.4), (0.85, 0, 0.53))
+    exportar(SAIDA, REL, ["diâmetro do furo central e dos parafusos lidos da foto em proporção", "número e lugar dos furos da pista", "junção da pista com a aranha", "espessura da roda fônica", "tamanho do sensor e folga dele", "comprimento da rosca dos parafusos"])
 
 else:
     # Mestre: o cilindro corre ao longo do guidão; a boca olha para fora (−Y) e a manete gira num pino à frente.

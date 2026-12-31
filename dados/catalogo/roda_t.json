@@ -561,7 +561,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote17.ts (lote 17)",
-    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha"
+    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "rolamento_t_esq"
+     ],
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tamanho de norma (série ISO), pelo nome da peça no catálogo da UG2; esferas e gaiola não são desenhadas. A profundidade no cubo é suposta. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -609,7 +626,24 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote17.ts (lote 17)",
-    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha"
+    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "rolamento_t_dir"
+     ],
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tamanho de norma (série ISO), pelo nome da peça no catálogo da UG2; esferas e gaiola não são desenhadas. A profundidade no cubo é suposta. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -663,10 +697,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "luva_t"
+     ],
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Só o tubo que separa os dois rolamentos; o comprimento é o vão entre os alojamentos, suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -3561,9 +3612,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p36.4, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p36.4; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p36.4",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/susp-t-roda.glb",
+     "partes": [
+      "rolamento_t_dir"
+     ],
+     "origem": "ref/blender/roda_t_ug2.py (Blender 4.2), P86: a mesma roda das páginas da suspensão traseira e do trem de força",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-SUSPT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tamanho de norma (série ISO), pelo nome da peça no catálogo da UG2; esferas e gaiola não são desenhadas. A profundidade no cubo é suposta. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-traseira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -3624,7 +3694,30 @@
     },
     "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DH151040-parafuso-disco-traseiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710630/00531668-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-disco-freio-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PARAFUSO DISCO FREIO TRASEIRO DOMINAR NS 200 2025-2026\"; usados; são seis; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "211e9e096402230aca75dea2f05b40178ea3f3be710b4b9eb7a3893fa08d7a9e"
+    },
+    {
+     "arquivo": "catalogo/fotos/DH151040-parafuso-disco-traseiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710631/00531668-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-disco-freio-traseiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PARAFUSO DISCO FREIO TRASEIRO DOMINAR NS 200 2025-2026\"; usados; são seis; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a5e964af25e6f7e02ea51c82fe4edcb49de998a7217b4cfe2244f7dbe9d14bcf"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -3655,11 +3748,54 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-t-disco.glb",
+     "partes": [
+      "parafuso_fonica_0",
+      "parafuso_fonica_1",
+      "parafuso_fonica_2"
+     ],
+     "origem": "ref/blender/freio_t_ug2.py (Blender 4.2), P39: as mesmas peças da página do freio traseiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-FREIOT",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos dos anúncios e pelas pranchas 35 e 36 da UG2; as escalas e o interior são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-parafusos-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627685/00515442-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"DISCO ABS TRASEIRO DOMINAR D200 2023-2025\"; usada, com os três parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "0e8b5fe268f351008c3e315a2e0a03c6d7f342134508bb29675d1e0612171325"
+    },
+    {
+     "arquivo": "catalogo/fotos/JU131802-fonica-traseira-parafusos-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627687/00515442-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"DISCO ABS TRASEIRO DOMINAR D200 2023-2025\"; usada, com os três parafusos; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "9e3911d88ffda758dbf527f40d5316195f285111aa51f535f997c6aad3c2d74b"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

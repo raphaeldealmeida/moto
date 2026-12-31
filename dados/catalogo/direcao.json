@@ -60,6 +60,28 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "3e2228cb7df6820314c79d614478d0a259f3302be24ba6907825c777c34b492c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL121032-garfo-par-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710920/00531738-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/par-bengalas-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PAR BENGALAS DOMINAR NS 200 2025-2026\"; usadas; o pé direito traz o bojo do sensor de roda, à frente do eixo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "613cec85a4a5c7a628ebd22389f5a003c97632f82b88ce1a34e1ab9a5e512802"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL121032-garfo-par-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710919/00531738-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/par-bengalas-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PAR BENGALAS DOMINAR NS 200 2025-2026\"; usadas; o pé direito traz o bojo do sensor de roda, à frente do eixo; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "aa41243f98f9dd12fae5ee7b4e22237a55c7ceb63d820378b49960b15dd2fd75"
     }
    ],
    "compra": [

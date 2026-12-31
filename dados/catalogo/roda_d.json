@@ -315,10 +315,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "luva_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tubo que separa os dois rolamentos; o comprimento é o vão entre os alojamentos, suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -369,7 +386,25 @@
     "nivel": "L1",
     "detalhe": null,
     "origem": "lab/src/pecas/lote17.ts (lote 17)",
-    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha"
+    "nota": "L1 simples: anel de série ISO (furo × Ø externo × largura); lados e posição no cubo são suposição, cotas na ficha",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "rolamento_d_dir",
+      "rolamento_d_esq"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tamanho de norma (série ISO), pelo nome da peça no catálogo da UG2; esferas e gaiola não são desenhadas. A profundidade no cubo é suposta. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -423,10 +458,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "retentor_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma simples; fica por fora do rolamento do lado do disco, como na prancha 31 da UG2. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -483,10 +535,31 @@
     "quantidade": 6
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/freio-d-disco.glb",
+     "partes": [
+      "parafuso_disco_d_0",
+      "parafuso_disco_d_1",
+      "parafuso_disco_d_2",
+      "parafuso_disco_d_3",
+      "parafuso_disco_d_4"
+     ],
+     "origem": "ref/blender/freio_d_ug2.py (Blender 4.2), P38: as mesmas peças da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Cinco no desenho, um por furo do disco e da roda fônica das fotos; o catálogo da UG2 diz 6. Ressalto, rosca e encaixe Torx pela foto, em proporção (a rosca é de sulcos, sem hélice); comprimento da rosca suposto. Juízes sem contexto: 3,25, abaixo da meta de 3,5. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -499,6 +572,28 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "9118cda675323521178ce1cf006b827cc8c553abf38f8227ce6e76cecd82fde8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JD131811-parafuso-disco-dianteiro-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709879/00531665-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-disco-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PARAFUSO DISCO FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usados; são cinco; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "6eb3e231a5c05190a79a502e17d73c4371c72f2e4c0e49a5b6ed90a0c63e7ab2"
+    },
+    {
+     "arquivo": "catalogo/fotos/JD131811-parafuso-disco-dianteiro-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709880/00531665-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-disco-freio-dianteiro-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PARAFUSO DISCO FREIO DIANTEIRO DOMINAR NS 200 2025-2026\"; usados; são cinco; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a000b2440ad844d9b77d96a6f75260420c64afbaf1f837f59019bc48883333f8"
     }
    ],
    "compra": [],
@@ -1324,9 +1419,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha p33.3, a mesma peça em outra versão",
+    "nota": "o mesmo desenho da ficha p33.3; as diferenças entre as duas versões não são desenhadas. Nada medido",
+    "mesmaDe": "p33.3",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "rolamento_d_dir",
+      "rolamento_d_esq"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tamanho de norma (série ISO), pelo nome da peça no catálogo da UG2; esferas e gaiola não são desenhadas. A profundidade no cubo é suposta. São dois; o mesmo código serve também ao lado da coroa na roda traseira. Forma pelas fotos dos anúncios, com o inventário de um juiz sem contexto (docs/lotes/p86-inventario-dianteira.md); a escala vem do aro de 17 polegadas, e o interior do cubo é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -1359,9 +1474,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/roda-d.glb",
+     "partes": [
+      "espacador_d"
+     ],
+     "origem": "ref/blender/roda_d_ug2.py (Blender 4.2), P86: a mesma roda da página do freio dianteiro",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela prancha 31 da UG2, com a aba do lado do garfo; medidas supostas. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

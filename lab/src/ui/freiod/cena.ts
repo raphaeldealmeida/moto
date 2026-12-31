@@ -21,7 +21,7 @@ const DO_MESTRE = 'freio.d.cilindro_mestre', PINCA = 'freio.d.pinca', M1 = 'frei
 const DA_PINCA = [PINCA, 'freio.d.pistoes', 'freio.d.pastilha_pistao', 'freio.d.pastilha_fixa', 'freio.d.disco', 'freio.d.suporte', 'freio.d.pino', 'freio.d.mola', 'freio.d.travas', 'freio.d.sangrador', 'freio.d.banjo'];
 const FREIO = PECAS_D.filter((g) => !g.lugar).map((g) => g.id), DIRECAO = PECAS_D.filter((g) => /^(direcao|garfo)/.test(g.id)).map((g) => g.id);
 /** De perto, só isto fica em cena; de longe, o que está aqui fica cheio e o resto, translúcido. */
-const PERTO = { pinca: new Set([...DA_PINCA, 'freio.d.parafusos_pinca', 'garfo.tubos', 'roda.d']), mestre: new Set([DO_MESTRE, 'freio.d.manete', M1]) };
+const PERTO = { pinca: new Set([...DA_PINCA, 'abs.fonica_d', 'abs.sensor_d', 'freio.d.parafusos_pinca', 'garfo.tubos', 'roda.d']), mestre: new Set([DO_MESTRE, 'freio.d.manete', M1]) };
 const CHEIO: Record<VerD, Set<string>> = {
   tudo: new Set(FREIO), pinca: PERTO.pinca, mestre: PERTO.mestre, freio: new Set([...FREIO, 'garfo.tubos']), fluido: new Set([DO_MESTRE, 'freio.d.manete', M1, 'abs.unidade', M2, 'freio.d.banjo', PINCA, 'freio.d.pistoes', 'freio.d.sangrador']),
   abs: new Set([DO_MESTRE, 'freio.d.manete', M1, 'abs.unidade', M2, 'abs.sensor_d', 'abs.fonica_d', PINCA]), roda: new Set(['roda.d', 'roda.d.eixo', 'freio.d.disco', 'abs.fonica_d']), direcao: new Set([...DIRECAO, 'roda.d', 'roda.d.eixo', 'quadro.tanque']),
@@ -69,12 +69,12 @@ export function cenaFreioD(est: Estudio) {
 
   // ---------- Peças simples (lugar, ABS, sensor, parafusos do garfo) e detalhadas ----------
   const VIVAS_IDS = new Set(Object.values(PARTES).map((p) => p.peca));
-  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'abs.fonica_d': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'], 'abs.unidade': ['fundido'] };
+  const FEITIO: Record<string, [Acabamento, string?]> = { 'garfo.tubos': ['aco'], 'roda.d.eixo': ['aco'], 'freio.d.parafusos_pinca': ['aco'], 'direcao.coluna': ['aco'], 'direcao.rolamentos': ['latao'], 'direcao.mesa_superior': ['fundido', '#565d68'], 'direcao.mesa_inferior': ['fundido', '#565d68'], 'direcao.guidao': ['escuro'], 'abs.unidade': ['fundido'] };
   for (const g of PECAS_D) {
     const grupo = new THREE.Group(); cena.add(grupo); itens.set(g.id, { grupo, vis: 0, veu: 1, anda: new THREE.Vector3(), explode: v3(g.explosao), lugar: g.lugar });
-    if (g.id === M1 || g.id === M2 || g.id === 'roda.d' || VIVAS_IDS.has(g.id)) continue;   // as mangueiras são fios que acendem; a roda vem do GLB
+    if (g.id === M1 || g.id === M2 || g.id === 'roda.d') continue;   // as mangueiras são fios que acendem; a roda vem do GLB
     const [acab, cor] = FEITIO[g.id] ?? ['plastico'];
-    for (const f of g.formas) { const me = material(cor ?? g.cor, acab); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
+    for (const f of g.formas) { if (VIVAS_IDS.has(g.id) && !(g.id === 'abs.sensor_d' && f.tipo === 'tubo')) continue; const me = material(cor ?? g.cor, acab); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
   }
   const quadroDe = (a: Arquivo, id: string) => { const q = new THREE.Group(); q.applyMatrix4(QUADRO[a]); itens.get(id)!.grupo.add(q); return q; };
   const vivas = new Map<string, THREE.Mesh>(), ACAB = (nome: string): Acabamento => (/vedador|guarda_po|labio|capa/.test(nome) ? 'plastico' : /atrito|placa|aranha|tampa/.test(nome) ? 'escuro' : /^(metade|suporte|corpo|manete|bracadeira)/.test(nome) ? 'fundido' : 'aco');
@@ -140,7 +140,7 @@ export function cenaFreioD(est: Estudio) {
       const mostra = q.perto ? PERTO[q.perto].has(id) && !((id === 'garfo.tubos' || id === 'freio.d.parafusos_pinca') && aberto) && !(id === 'roda.d' && q.corte === 'pinca') : id !== 'quadro.tanque' || q.ver === 'direcao', cheio = q.perto ? !it.lugar : CHEIO[q.ver].has(id);
       it.vis = q.quente ? +mostra : esmaecer(it.vis, mostra, dt); it.veu += ((cheio ? (id === 'quadro.tanque' ? VIDRO : 1) : it.lugar ? SOMBRA + (q.perto ? 0.13 : 0) : FRACO) - it.veu) * k; it.grupo.visible = it.vis > 0.02;
       const m = q.mover[id], simples = !VIVAS_IDS.has(id); aux.copy(it.explode).multiplyScalar(simples ? ex.sistema : 0); if (m) aux.add(new THREE.Vector3(m[0], m[1], m[2]).multiplyScalar(0.001)); it.anda.lerp(aux, k);
-      if (id === 'roda.d' || id === 'abs.fonica_d') girarEmYMoto(it.grupo, r.eixoRoda, q.giro, zero, qId, it.anda); else { it.grupo.position.copy(it.anda); it.grupo.quaternion.identity(); }
+      if (id === 'roda.d') girarEmYMoto(it.grupo, r.eixoRoda, q.giro, zero, qId, it.anda); else { it.grupo.position.copy(it.anda); it.grupo.quaternion.identity(); }
       if (vira && id !== 'quadro.tanque' && id !== 'abs.unidade') { it.grupo.position.sub(PE).applyQuaternion(qVira).add(PE); it.grupo.quaternion.premultiply(qVira); }   // a frente vira inteira em volta do eixo de direção
     }
     for (const { m, me, id, nome } of malhas) {

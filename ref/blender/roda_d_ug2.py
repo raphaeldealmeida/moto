@@ -11,7 +11,7 @@ A roda já sai girada (FASE) para as cinco orelhas caírem nos furos da aranha d
 Ajuste declarado: a face das orelhas fica em y = -57,7, onde a aranha do disco já estava; o inventário leu 63 a 66 mm, com erro de 5. Os furos ficam no raio
 da aranha, 54,5 mm (o inventário leu 55, com erro de 2).
 Supostos: interior do cubo (tubo central, paredes, alojamentos), altura do braço no eixo e inclinação dos flancos, fundo das cavidades,
-espessura das orelhas, três dos cinco rasgos e duas das janelas de trás (repetidos por simetria), rolamentos 35 x 17 x 10 (furo do eixo de 17), pneu e sulcos.
+espessura das orelhas, três dos cinco rasgos e duas das janelas de trás (repetidos por simetria), comprimentos da luva, do retentor e do espaçador, pneu e sulcos.
 """
 import bisect
 import os
@@ -194,7 +194,7 @@ menos(estrela, caixa(-90, 90, COSTAS, 60, -90, 90))
 menos(estrela, caixa(-90, 90, -80, FACE, -90, 90))
 menos(estrela, torno([(23, -48), (39, -48), (42.5, -45), (45, -34), (49, -12), (50.5, 6), (48.5, 22), (46.6, 30), (44.5, 32), (23, 32)], 64))      # oco, com o tubo central
 menos(estrela, cil(42.5, -80, FACE + 2.5, eixo="y", n=80))                                          # a face de dentro fica recuada do lábio usinado
-menos(estrela, cil(17.55, -80, -45.4, eixo="y", n=48), cil(17.55, 29, 80, eixo="y", n=48), cil(13.5, -80, 80, eixo="y", n=24))   # alojamentos e furo do tubo
+menos(estrela, cil(17.55, -80, -39.85, eixo="y", n=48), cil(17.55, 27.95, 80, eixo="y", n=48), cil(13.5, -80, 80, eixo="y", n=24))   # alojamentos e furo do tubo
 for a, v in zip(pares, vaos):
     menos(estrela, girado(cil(4.1, -80, -38, (R_ORELHA, 0), eixo="y", n=24), a))                      # furo do parafuso do disco
     cav = cil(6.7, -30, 0.4, (74.5, 0), eixo="y", n=28)                                              # cavidade cega, com a cruz no fundo
@@ -218,13 +218,16 @@ val = RADIAL([(180.25, 4.3), (184, 4.8), (193, 5.4), (196.5, 6.4), (198.6, 8.6),
 pronta(girado(val, VALVULA), "valvula_d"); pronta(girado(RADIAL([(171.5, 2.6), (172.1, 3.1), (180.2, 3.1)], 24), VALVULA), "bico_valvula_d")
 
 
-def rolamento(y0, y1, nome, vedado):
-    f = lambda y, s: [(17.5, y), (15.2, y), (14.9, y + s), (11.6, y + s), (11.3, y), (8.6, y)] if vedado else [(17.5, y), (8.6, y)]
+def rolamento(y0, y1, nome):
+    f = lambda y, s: [(17.5, y), (15.2, y), (14.9, y + s), (11.6, y + s), (11.3, y), (7.55, y)]
     pronta(torno(f(y0, 0.45) + f(y1, -0.45)[::-1], 48), nome)
 
 
-rolamento(-55.35, -45.45, "rolamento_d_dir", True); rolamento(29.05, 38.95, "rolamento_d_esq", False)          # o da esquerda fica atrás da bucha
-b = torno([(23.5, 39.6), (23.5, 46.2), (22.7, 47), (20.5, 47), (20.5, 59.2), (19.7, 60), (13.3, 60), (12.5, 59.2), (12.5, 45), (8.7, 45), (8.7, 39.05), (17, 39.05), (17, 39.6)], 48)
+rolamento(-50.9, -39.9, "rolamento_d_dir"); rolamento(28, 39, "rolamento_d_esq")          # 6202: 15 x 35 x 11 (série ISO); prancha 31 da UG2, item 3
+pronta(torno([(17.5, -57.3), (17.5, -51), (15.5, -51), (15.5, -55.5), (13.5, -55.5), (13.5, -52), (11.2, -52), (11, -54.5), (11.2, -57), (12, -57.3)], 48), "retentor_d")     # por fora do rolamento: a prancha o põe entre ele e o disco
+pronta(torno([(10.4, -39.85), (10.4, 27.95), (7.6, 27.95), (7.6, -39.85)], 48), "luva_d")                    # tubo que separa os rolamentos (item 5)
+pronta(torno([(10.8, -50.95), (10.8, -62), (13, -62.6), (13, -74), (7.6, -74), (7.6, -50.95)], 48), "espacador_d")   # DT131011, entre o rolamento e o pé do garfo (item 10)
+b = torno([(23.5, 39.6), (23.5, 46.2), (22.7, 47), (20.5, 47), (20.5, 59.2), (19.7, 60), (13.3, 60), (12.5, 59.2), (12.5, 45), (7.6, 45), (7.6, 39.05), (17, 39.05), (17, 39.6)], 48)
 for k in (0, 1):
     menos(b, girado(caixa(-3, 3, 55.5, 70, 5, 30), k * math.pi))                                        # recortes na borda (a foto mostra ao menos um)
 pronta(b, "bucha_d")
@@ -247,4 +250,4 @@ if len(ARGS) > 2:                                                               
     bpy.ops.object.select_all(action="DESELECT"); so = copia(aro); so.data.transform(Matrix.Scale(0.001, 4)); so.select_set(True); bpy.context.view_layer.objects.active = so
     bpy.ops.export_scene.gltf(filepath=ARGS[2], export_format="GLB", use_selection=True, export_yup=True); bpy.data.objects.remove(so)
 exportar(SAIDA, REL, ["interior do cubo e alojamentos", "altura do braço no eixo e inclinação dos flancos", "fundo e profundidade das cavidades e bolsos", "três rasgos do lado e duas janelas das costas, por simetria",
-                      "rolamentos de 35 x 17 x 10 mm", "bucha das costas: degraus e número de recortes", "seção e sulcos do pneu", "face das orelhas em -57,7 mm (a do disco que já estava na moto)"])
+                      "comprimento da luva, do retentor e do espaçador do eixo", "bucha das costas: degraus e número de recortes", "seção e sulcos do pneu", "face das orelhas em -57,7 mm (a do disco que já estava na moto)"])

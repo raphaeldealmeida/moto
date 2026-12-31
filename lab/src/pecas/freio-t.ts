@@ -15,7 +15,6 @@ const Z: V3 = [0, 0, 1];
 const Y_PEDAL = 0.15;        // m do plano do meio: o pedal fica por fora do suporte da pedaleira direita
 const Y_MESTRE = 0.125;      // m: o cilindro mestre fica por dentro do pedal, preso no mesmo suporte
 const ANG_PEDAL = -0.21;     // rad: o braço do pedal desce um pouco para a frente (figura do Anexo C)
-const ANG_SENSOR = -0.5;     // rad: o sensor de roda fica à frente e abaixo do eixo (figura do Anexo C)
 
 export interface RefFreioT {
   eixo: V3; lado: number; yDisco: number; raioDisco: number; raioEfetivo: number;
@@ -49,7 +48,7 @@ export function refFreioT(s: Subst = {}): RefFreioT {
     reservatorio: [A[0] + valor('freio.t.reservatorio_x', s), lado * Y_MESTRE, A[2] + valor('freio.t.reservatorio_z', s)],
     abs: [valor('abs.x', s), 0, valor('abs.altura', s)],
     pivoBalanca: tr.pivo,
-    raioFonica: valor('roda.t.fonica_raio', s), yFonica: yDisco + lado * 0.008,
+    raioFonica: valor('roda.t.fonica_raio', s), yFonica: yDisco + lado * 0.00705,
   };
 }
 
@@ -69,21 +68,21 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     id: 'freio.t.disco', cor: '#a9b1bb', explosao: esc(Yl, 0.12), rotulo: comY(soma(A, [-r.raioDisco - 0.02, 0, -0.03]), yd),
     formas: [
       { tipo: 'anel', centro: comY(A, yd), eixo: Y, raioExt: r.raioDisco, raioInt: r.raioDisco - 0.03, espessura: ed, furos: 18 },
-      { tipo: 'anel', centro: comY(A, yd + lado * 0.003), eixo: Y, raioExt: r.raioDisco - 0.027, raioInt: 0.038, espessura: 0.004, furos: 6 },
+      { tipo: 'anel', centro: comY(A, yd), eixo: Y, raioExt: r.raioDisco - 0.03, raioInt: 0.054, espessura: 0.0037, furos: 6 },
     ],
   });
-  // Roda fônica por fora do miolo do disco e o sensor, à frente e abaixo do eixo, com o cabo até o ABS.
+  // Roda fônica nas três orelhas do cubo, em volta do rolamento (prancha 34 da UG2, itens 20 e 21), e o sensor no furo do suporte da pinça, com o cabo até o ABS.
   g.push({
     id: 'abs.fonica_t', cor: '#5a6270', explosao: esc(Yl, 0.2), rotulo: comY(soma(A, [0.02, 0, -r.raioFonica - 0.02]), r.yFonica),
-    formas: [{ tipo: 'anel', centro: comY(A, r.yFonica), eixo: Y, raioExt: r.raioFonica, raioInt: r.raioFonica - 0.012, espessura: 0.003 }],
+    formas: [{ tipo: 'anel', centro: comY(A, r.yFonica), eixo: Y, raioExt: r.raioFonica, raioInt: r.raioFonica - 0.018, espessura: 0.002, furos: Math.round(valor('roda.t.fonica_dentes', s)) }],
   });
-  const pSensor = comY(soma(A, esc([Math.cos(ANG_SENSOR), 0, Math.sin(ANG_SENSOR)], r.raioFonica - 0.006)), r.yFonica + lado * 0.012);
+  const noSuporte = (frente: number, radial: number, dy: number): V3 => comY(soma(r.centroPinca, soma(esc(t, -frente), esc(c, radial))), yd + lado * dy), pSensor = noSuporte(0.025, -0.0536, 0.0191), saida = noSuporte(0.0373, -0.0446, 0.0317);
   const naBalanca = (f: number, dz: number, dy: number): V3 => comY(soma(soma(A, esc(sub(r.pivoBalanca, A), f)), [0, 0, dz]), lado * dy);
   g.push({
     id: 'abs.sensor_t', cor: '#2a2a2a', explosao: soma(esc(Yl, 0.1), [0.04, 0, -0.06]), rotulo: soma(pSensor, [0.03, 0, -0.04]),
     formas: [
-      { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.008, comprimento: 0.02 },
-      { tipo: 'tubo', raio: 0.0025, pontos: [pSensor, naBalanca(0.2, -0.04, 0.1), naBalanca(0.6, -0.045, 0.1), naBalanca(0.95, 0.03, 0.08), soma(r.abs, [-0.02, lado * 0.03, -0.03])] },
+      { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
+      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), soma(r.abs, [-0.02, lado * 0.03, -0.03])] },
     ],
   });
 

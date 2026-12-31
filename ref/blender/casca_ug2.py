@@ -249,9 +249,9 @@ GIRO = Matrix.Rotation(-math.pi / 2, 4, "X")
 
 def mecanica():
     d, t = ENC["freioD"], ENC["freioT"]
-    detalhada("freio-d-disco", base3(d, d["disco"]), {"pista": "disco", "": "fosco"}, 0.25)
+    detalhada("freio-d-disco", base3(d, d["disco"]), {"pista": "disco", "parafuso": "prata", "": "fosco"}, 0.25)
     detalhada("freio-d-pinca", base3(d, d["pinca"]), {"parafuso": "prata", "capa": "borracha", "arruela": "prata", "": "fosco"}, 0.18, ("vedador", "guarda", "pistao", "mola", "trava", "guia"))
-    detalhada("freio-t-disco", base3(t, t["disco"]), {"parafuso": "prata", "": "disco"}, 0.25)
+    detalhada("freio-t-disco", base3(t, t["disco"]), {"parafuso": "prata", "disco": "disco", "": "fosco"}, 0.25)
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador", "esticador", "calco", "protetor_corrente"))
 

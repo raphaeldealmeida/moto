@@ -23,7 +23,7 @@ const CONJUNTO: Record<string, Caminho> = {
   tampa_pivo_e: [[0, 0.05, [0, 60, 0]], [0.05, 0.1, [0, 60, -110]], [0.3, 0.42, [150, 60, -110]], [0.66, 0.74, [150, 60, 0]]], tampa_pivo_d: [[0, 0.06, [0, -80, 0]], [0.06, 0.2, [150, -80, 0]]],
   porca_pivo: [[0.08, 0.14, [0, -40, 0]], [0.16, 0.3, [150, -40, 0]]], eixo_pivo: [[0.08, 0.24, [0, 300, 0]], [0.34, 0.46, [150, 300, 0]], [0.46, 0.62, [150, 0, 0]]],
   quadro: [[0.24, 0.5, [150, 0, 330]]], parafuso_cima: [[0.24, 0.5, [150, 0, 330]]], protetor_corrente: [[0.62, 0.7, [0, 60, 0]], [0.7, 0.9, [265, 60, 0]]],
-  pneu: [[0.2, 0.52, [-330, 0, 0]]], aro: [[0.2, 0.52, [-330, 0, 0]]], aro_usinado: [[0.2, 0.52, [-330, 0, 0]]], espacador_roda_d: [[0.5, 0.6, [0, 0, -78]]],
+  pneu: [[0.2, 0.52, [-330, 0, 0]]], aro: [[0.2, 0.52, [-330, 0, 0]]], aro_usinado: [[0.2, 0.52, [-330, 0, 0]]], rolamento_t_dir: [[0.2, 0.52, [-330, 0, 0]]], rolamento_t_esq: [[0.2, 0.52, [-330, 0, 0]]], luva_t: [[0.2, 0.52, [-330, 0, 0]]], espacador_roda_d: [[0.5, 0.6, [0, 0, -78]]],
   calco_esticador_e: [[0.22, 0.4, [0, 110, 0]]], calco_esticador_d: [[0.22, 0.4, [0, -110, 0]]], esticador_e: [[0.26, 0.44, [0, 70, 0]]], esticador_d: [[0.26, 0.44, [0, -70, 0]]],
 };
 /** Peças do amortecedor, no tempo dele: sobe inteiro; a haste sai por cima, com o pistão; a mola passa por cima do tubo; por fim abrem o tubo e o reservatório. */

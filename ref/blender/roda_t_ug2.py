@@ -239,6 +239,11 @@ for ob, nome in ((pneu(), "pneu"), (roda, "aro"), (claro, "aro_usinado")):
     pronta(ob, nome); aplicar(ob, "TRIANGULATE", ngon_method="CLIP")
     if nome == "aro":
         limpa(ob)
+# Rolamentos de série ISO no lugar que a prancha 34 da UG2 mostra: 6302 (15 x 42 x 13) do lado do disco, 6202 (15 x 35 x 11) do lado da coroa, e o tubo que os separa (item 15).
+for nome, D, y0, y1 in (("rolamento_t_dir", 42, Y_ANEL + 3.05, Y_ANEL + 15.95), ("rolamento_t_esq", 35, Y_RESSALTO - 13.95, Y_RESSALTO - 3.05)):
+    f = lambda y, s: [(D / 2 - 0.1, y), (D / 2 - 2.6, y), (D / 2 - 2.9, y + s), (11.6, y + s), (11.3, y), (7.55, y)]
+    pronta(torno(f(y0, 0.45) + f(y1, -0.45)[::-1], 48), nome)
+pronta(torno([(10.4, Y_ANEL + 16), (10.4, Y_RESSALTO - 14), (7.6, Y_RESSALTO - 14), (7.6, Y_ANEL + 16)], 48), "luva_t")
 for ob in PECAS:
     normais(ob)
 exportar_suave(["fundo da canaleta dos braços, espessuras de parede (aro, tambor, prato), fundo do prato e do copo", "cavidade no V entre os pés: cega", "profundidade dos alojamentos dos rolamentos e dos furos roscados",

@@ -17,7 +17,7 @@ import { mm, PECAS_F, type VerF } from './definicao';
 const DA_PINCA = ['freio.t.pinca', 'freio.t.pistao', 'freio.t.pastilha_pistao', 'freio.t.pastilha_fixa', 'freio.t.disco', 'freio.t.pino', 'freio.t.sangrador', 'freio.t.banjo'], DO_MESTRE = 'freio.t.cilindro_mestre';
 const M1 = 'freio.t.mangueira_mestre_abs', M2 = 'freio.t.mangueira_abs_pinca', PEDAL = new Set(['freio.t.pedal', DO_MESTRE, 'freio.t.reservatorio']);
 /** De perto, só isto fica em cena; de longe, o que está aqui fica cheio e o resto, translúcido. */
-const PERTO = { pinca: new Set([...DA_PINCA, 'quadro.balanca', 'roda.t.eixo']), mestre: PEDAL };
+const PERTO = { pinca: new Set([...DA_PINCA, 'abs.fonica_t', 'abs.sensor_t', 'quadro.balanca', 'roda.t.eixo']), mestre: PEDAL };
 const CHEIO: Partial<Record<VerF, Set<string>>> = { fluido: new Set(['freio.t.reservatorio', DO_MESTRE, M1, M2, 'abs.unidade', 'freio.t.banjo', 'freio.t.pinca', 'freio.t.pistao', 'freio.t.sangrador']), pedal: PEDAL, abs: new Set(['abs.unidade', 'abs.sensor_t', 'abs.fonica_t']) };
 const FRACO = 0.12, VIDRO = 0.42, APAGA = new THREE.Color(0), REALCE = new THREE.Color(0x4a2c10);
 type NomeSeta = 'pistao' | 'pinca' | 'borrachaVai' | 'borrachaVolta' | 'pe' | 'haste';
@@ -28,7 +28,7 @@ const NOMES: Record<'pinca' | 'mestre', Nome[]> = {
   pinca: [
     { t: 'Pinça (desliza)', parte: 'corpo_pinca', em: [-2, 4, 42.5], corte: [-1, 33, 10] }, { t: 'Suporte (parado)', parte: 'suporte', em: [52, -34, 21], corte: [-1, -62, 14] }, { t: 'Eixo da roda passa aqui', parte: 'arruela_eixo', em: [0, -85.5, 34], corte: null, so: 'fechada' },
     { t: 'Pino-guia da frente', parte: 'guia_0', em: [47.5, 17, 30.5], corte: null, largo: true }, { t: 'Pino-guia de baixo', parte: 'guia_1', em: [-4, -33, 40], corte: [-1, -33, 34], so: 'corte', largo: true }, { t: 'Pino-guia de baixo', parte: 'guia_1', em: [0, -33, 22], so: 'aberta', largo: true },
-    { t: 'Disco', parte: 'disco', em: [-88, 48, 2], corte: null, so: 'fechada' }, { t: 'Disco', parte: 'disco', em: [0, 0, 0], corte: [-1, 72, 0], so: 'corte' }, { t: 'Disco', parte: 'disco', em: [98, 6, 2], so: 'aberta' },
+    { t: 'Sensor da roda', parte: 'sensor_t', em: [25, -53.6, 30], corte: null, largo: true }, { t: 'Roda fônica', parte: 'fonica_t', em: [-34, -34, 8], corte: null, so: 'fechada', largo: true }, { t: 'Disco', parte: 'disco', em: [-88, 48, 2], corte: null, so: 'fechada' }, { t: 'Disco', parte: 'disco', em: [0, 0, 0], corte: [-1, 72, 0], so: 'corte' }, { t: 'Disco', parte: 'disco', em: [98, 6, 2], so: 'aberta' },
     { t: 'Pastilha do pistão', parte: 'pastilha_pistao_atrito', em: [18, 6, 8], corte: [-1, 8, 8] }, { t: 'Outra pastilha', parte: 'pastilha_fixa_atrito', em: [18, 6, -8], corte: [-1, 8, -8] },
     { t: 'Pistão (um só)', parte: 'pistao', em: [6, 13.5, 28], corte: [-1, -13, 30] }, { t: 'Borracha que segura o fluido', parte: 'vedador', em: [6, 16.3, 25.5], corte: [-1, 16.3, 25.5], perto: true }, { t: 'Vão para onde a borracha entorta', parte: 'corpo_pinca', em: [-1, 16.4, 23.2], so: 'corte', perto: true },
     { t: 'Borracha contra poeira', parte: 'guarda_po', em: [-4, -16.4, 20], so: 'aberta', largo: true }, { t: 'Borracha contra poeira', parte: 'guarda_po', em: [-1, 16, 20], so: 'corte', perto: true, largo: true },
@@ -67,12 +67,12 @@ export function cenaFreioT(est: Estudio) {
   const VIVAS_IDS = new Set(Object.values(PARTES_T).map((p) => p.peca));
   for (const g of PECAS_F) {
     const grupo = new THREE.Group(); cena.add(grupo); itens.set(g.id, { grupo, vis: 0, veu: 1, mats: [], anda: new THREE.Vector3(), explode: v3(g.explosao), contexto: 'contexto' in g });
-    if (g.id === M1 || g.id === M2) continue;                                       // as mangueiras são fios que acendem
+    if (g.id === M1 || g.id === M2 || g.id === 'roda.t') continue;                                       // as mangueiras são fios que acendem
     for (const f of g.formas) if (!VIVAS_IDS.has(g.id) || f.tipo === 'tubo') { const me = material(VIVAS_IDS.has(g.id) ? 0x1d1f22 : g.cor, 'plastico'); me.mat.side = THREE.FrontSide; poe(g.id, malha(f, me.mat), me, grupo); }
   }
   const quadroDe = (a: ArquivoT, id: string) => { const q = new THREE.Group(); q.applyMatrix4(QUADRO[a]); itens.get(id)!.grupo.add(q); return q; };
   const vivas = new Map<string, THREE.Mesh>(), ACAB = (nome: string, cor: string): Acabamento => (/vedador|guarda_po|labio|coifa|sanfona|capa|copo|fluido|tampa/.test(nome) ? 'plastico' : /atrito/.test(nome) ? 'escuro' : /^(corpo|suporte|pedal|eixo_pedal)/.test(nome) ? 'fundido' : cor === '#8b8f97' ? 'escuro' : 'aco');
-  let faltam = 4;
+  let faltam = 5;
   for (const arquivo of ['pinca', 'disco', 'mestre', 'reserva'] as ArquivoT[]) new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/freio-t-${arquivo}.glb`, (gltf) => {
     const quadros = new Map<string, THREE.Group>(), lista: THREE.Mesh[] = []; gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh && PARTES_T[o.name]) lista.push(o); });
     for (const o of lista) {
@@ -83,6 +83,14 @@ export function cenaFreioT(est: Estudio) {
     }
     faltam--;
   });
+
+  // Roda detalhada (ref/blender/roda_t_ug2.py), a mesma da suspensão: os apoios do disco e da roda fônica já caem no lugar. Se o arquivo não vier, ficam as formas simples.
+  const naRoda = (m: THREE.Mesh, cor: string, acab: Acabamento, onde: THREE.Object3D) => { const me = material(cor, acab); me.mat.side = THREE.FrontSide; m.material = me.mat; poe('roda.t', m, me, onde); };
+  new GLTFLoader().load(`${import.meta.env.BASE_URL}pecas/detalhado/susp-t-roda.glb`, (gltf) => {
+    const onde = new THREE.Group(), lista: THREE.Mesh[] = []; onde.applyMatrix4(base3([1, 0, 0], [0, 1, 0], [0, 0, 1], r.eixo)); itens.get('roda.t')!.grupo.add(onde); gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) lista.push(o); });
+    for (const o of lista) naRoda(new THREE.Mesh(o.geometry as THREE.BufferGeometry), o.name === 'pneu' ? '#24272c' : o.name === 'aro' ? '#6b727c' : '#c4c8cd', o.name === 'pneu' ? 'plastico' : o.name === 'aro' ? 'fundido' : 'aco', onde);
+    faltam--;
+  }, undefined, () => { PECAS_F.find((g) => g.id === 'roda.t')!.formas.forEach((f, i) => naRoda(malha(f, new THREE.MeshStandardMaterial()), i ? '#6b727c' : '#24272c', 'plastico', itens.get('roda.t')!.grupo)); faltam--; });
 
   // ---------- Fluido, clarões e setas ----------
   const FRIO = new THREE.Color(0xf2b632), QUENTE = new THREE.Color(0xe0301e), cor = new THREE.Color();
@@ -119,7 +127,7 @@ export function cenaFreioT(est: Estudio) {
       const mostra = q.perto ? PERTO[q.perto].has(id) && !(it.contexto && aberto) : true, cheio = !it.contexto && (q.perto || !CHEIO[q.ver] || CHEIO[q.ver]!.has(id));
       it.vis = q.quente ? +mostra : esmaecer(it.vis, mostra, dt); it.veu += ((cheio ? 1 : it.contexto && !q.perto ? 0.07 : FRACO) - it.veu) * k; it.grupo.visible = it.vis > 0.02;
       const m = q.mover[id], simples = !VIVAS_IDS.has(id); aux.copy(it.explode).multiplyScalar(simples ? ex.sistema : 0); if (m) aux.add(new THREE.Vector3(m[0], m[1], m[2]).multiplyScalar(0.001)); it.anda.lerp(aux, k);
-      if (id === 'roda.t' || id === 'abs.fonica_t') girarEmYMoto(it.grupo, r.eixo, q.giro, zero, qId, it.anda); else it.grupo.position.copy(it.anda);
+      if (id === 'roda.t') girarEmYMoto(it.grupo, r.eixo, q.giro, zero, qId, it.anda); else it.grupo.position.copy(it.anda);
     }
     for (const { m, me, id, vidro, nome } of malhas) {
       const it = itens.get(id)!, c = corteDe(id); opaco(me.mat, it.vis * it.veu * (vidro ? VIDRO : 1)); if (vidro) me.mat.depthWrite = false; m.renderOrder = me.mat.opacity < 0.999 ? 5 : 0;
@@ -173,7 +181,7 @@ export function cenaFreioT(est: Estudio) {
     return NOMES[grupo].flatMap((x) => {
       const p = corta ? (x.corte === undefined ? x.em : x.corte) : x.em, m = x.parte === '_pinca' ? fPinca.m : x.parte === '_mestre' ? fMestre.m : vivas.get(x.parte);
       if (!p || !m || (x.largo && estreita) || (x.so === 'corte' && (!corta || aberta)) || (x.so === 'aberta' && !aberta) || (x.so === 'fechada' && aberta) || (POR_DENTRO.has(x.parte) && !corta && !aberta) || (x.perto && corta && !dePerto)) return [];
-      if (x.parte.startsWith('_')) m.getWorldPosition(aux); else if (x.parte === 'disco') aux.copy(naCena('disco', p)); else m.localToWorld(aux.set(p[0] / 1000, p[1] / 1000, p[2] / 1000));   // o disco gira; o nome não
+      if (x.parte.startsWith('_')) m.getWorldPosition(aux); else if (x.parte === 'disco' || x.parte === 'fonica_t') aux.copy(naCena('disco', p)); else m.localToWorld(aux.set(p[0] / 1000, p[1] / 1000, p[2] / 1000));   // o disco gira; o nome não
       const d = spans.get(x)!, f = x.forca?.(q.v) ?? 0, t = f > 0.5 ? `${x.t}: ${N(f)}` : x.t; if (d.textContent !== t) d.textContent = t;
       return projeta(d, aux);
     });

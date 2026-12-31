@@ -278,6 +278,14 @@ Sem ficha: farol_corpo, farol_lente, farol_lampada, ventoinha_aro, ventoinha_hel
 |---|---|
 | pista | freio.d.disco |
 | aranha | freio.d.disco |
+| fonica_d | abs.fonica_d |
+| sensor_d | abs.sensor_d |
+| parafuso_sensor_d | abs.sensor_d |
+| parafuso_disco_d_0 | p33.6 |
+| parafuso_disco_d_1 | p33.6 |
+| parafuso_disco_d_2 | p33.6 |
+| parafuso_disco_d_3 | p33.6 |
+| parafuso_disco_d_4 | p33.6 |
 
 Sem ficha: nenhuma.
 
@@ -347,12 +355,17 @@ Sem ficha: nenhuma.
 | Malha | Fichas |
 |---|---|
 | disco | freio.t.disco |
+| miolo_disco | freio.t.disco |
+| fonica_t | abs.fonica_t |
 | parafuso_disco_0 | u34.19, p36.17 |
 | parafuso_disco_1 | u34.19, p36.17 |
 | parafuso_disco_2 | u34.19, p36.17 |
 | parafuso_disco_3 | u34.19, p36.17 |
 | parafuso_disco_4 | u34.19, p36.17 |
 | parafuso_disco_5 | u34.19, p36.17 |
+| parafuso_fonica_0 | u34.21 |
+| parafuso_fonica_1 | u34.21 |
+| parafuso_fonica_2 | u34.21 |
 
 Sem ficha: nenhuma.
 
@@ -406,6 +419,8 @@ Sem ficha: contrapino.
 | trava_0 | freio.t.pino |
 | trava_1 | freio.t.pino |
 | pistao | freio.t.pistao |
+| sensor_t | abs.sensor_t |
+| parafuso_sensor_t | abs.sensor_t |
 
 Sem ficha: nenhuma.
 
@@ -600,12 +615,15 @@ Sem ficha: marca_roda, marca_cubo.
 | Malha | Fichas |
 |---|---|
 | aro_d | p32.3, roda.d |
+| espacador_d | u31.10 |
+| luva_d | p33.2 |
 | pneu_d | p32.1, roda.d |
+| retentor_d | p33.4 |
 | face_usinada_d | roda.d |
 | valvula_d | roda.d, p32.2 |
 | bico_valvula_d | roda.d, p32.2 |
-| rolamento_d_dir | roda.d |
-| rolamento_d_esq | roda.d |
+| rolamento_d_dir | roda.d, u31.3, p33.3 |
+| rolamento_d_esq | roda.d, u31.3, p33.3 |
 | bucha_d | roda.d |
 
 Sem ficha: nenhuma.
@@ -679,7 +697,10 @@ Sem ficha: quadro, parafuso_cima.
 |---|---|
 | aro | u30.4, roda.t |
 | aro_usinado | u30.4, roda.t |
+| luva_t | p36.5 |
 | pneu | p32.5, roda.t |
+| rolamento_t_dir | p36.4, u34.16 |
+| rolamento_t_esq | p36.3 |
 
 Sem ficha: nenhuma.
 

@@ -1796,36 +1796,36 @@
     {
       "id": "roda.d.fonica_raio",
       "nome": "Raio da roda fônica dianteira",
-      "valor": 0.065,
+      "valor": 0.0802,
       "unidade": "m",
       "faixa": [
-        0.055,
-        0.08
+        0.078,
+        0.0825
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Disco sensor parafusado no cubo, junto ao disco de freio (Anexo C, torques)"
+        "documento": "https://www.chapamotoparts.com.br/disco-abs-dianteiro-dominar-ns-200-2025-2026-original",
+        "local": "fotos 2 e 3 do anúncio 00531575 (roda fônica usada, 2025-2026), com a perspectiva desfeita: 80,5 e 80,2 mm; escala pelos cinco furos, que são os dos parafusos do disco (raio 54,5 mm, lido em proporção ao disco de 300 mm)"
       },
       "variante": "FI USD (Anexo C)"
     },
     {
       "id": "roda.d.fonica_dentes",
       "nome": "Número de janelas da roda fônica dianteira",
-      "valor": 40,
+      "valor": 56,
       "unidade": "1",
       "faixa": [
-        30,
-        60
+        56,
+        56
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "alta",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Valor típico; não encontrado"
+        "documento": "https://www.chapamotoparts.com.br/disco-abs-dianteiro-dominar-ns-200-2025-2026-original",
+        "local": "janelas contadas nas fotos 2 e 3 do anúncio 00531575, uma a cada 6,43 graus"
       },
       "variante": "BR 2026"
     },
@@ -3598,18 +3598,18 @@
     {
       "id": "freio.t.disco_y",
       "nome": "Distância do plano do disco traseiro ao plano do meio da moto",
-      "valor": 0.085,
+      "valor": 0.063,
       "unidade": "m",
       "faixa": [
-        0.07,
-        0.1
+        0.058,
+        0.068
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Não cotada. Só posiciona o desenho: o disco fica entre o cubo e o braço direito da balança (braço a 0,12 m do meio no desenho L1), do lado oposto à coroa (0,105 m)"
+        "documento": "docs/lotes/p86-inventario-traseira.md",
+        "local": "Não cotada. Só posiciona o desenho: a face dos seis apoios do disco no cubo fica a 61 mm do meio da roda (fotos da JR131246, escala pelo aro de 17 polegadas), mais metade da espessura do disco (4 mm)"
       },
       "variante": "NS200"
     },
@@ -3784,18 +3784,36 @@
     {
       "id": "roda.t.fonica_raio",
       "nome": "Raio externo da roda fônica traseira",
-      "valor": 0.065,
+      "valor": 0.0564,
       "unidade": "m",
       "faixa": [
-        0.055,
-        0.075
+        0.054,
+        0.0585
       ],
       "status": "estimado",
-      "confianca": "baixa",
+      "confianca": "media",
       "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/img/tn-fi-usd/abs-mangueiras-traseiro.jpg",
-        "local": "Training Notes FI USD ABS (Anexo C), \"ABS hose routine SOP\", 1ª e última figuras (vista do lado direito, CAD): anel dentado dentro do disco, raio ≈ 65 px (≈ 66 mm); escala pelo disco de 230 mm (raio ≈ 113 px na figura ampliada 4×, ≈ 1,02 mm/px), origem no centro do cubo. A foto BR mostra o anel no mesmo lugar"
+        "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-ns-200-2025-2026-original",
+        "local": "fotos 2 e 3 do anúncio 00531576 e foto 3 do 00515442, com a perspectiva desfeita: 56,6, 56,4 e 55,8 mm; escala pelos três furos, que são os das orelhas do cubo (raio 32,4 mm, lido na foto da roda JR131246 pelo aro de 17 polegadas)"
+      },
+      "variante": "FI USD (Anexo C)"
+    },
+    {
+      "id": "roda.t.fonica_dentes",
+      "nome": "Número de janelas da roda fônica traseira",
+      "valor": 48,
+      "unidade": "1",
+      "faixa": [
+        48,
+        48
+      ],
+      "status": "estimado",
+      "confianca": "alta",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "https://www.chapamotoparts.com.br/disco-abs-traseiro-dominar-ns-200-2025-2026-original",
+        "local": "janelas contadas na foto 3 do anúncio 00531576, uma a cada 7,5 graus"
       },
       "variante": "FI USD (Anexo C)"
     },

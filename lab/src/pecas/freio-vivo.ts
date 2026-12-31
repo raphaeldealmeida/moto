@@ -27,6 +27,9 @@ export const PARTES: Record<string, Parte> = {
   suporte: p('pinca', 'freio.d.suporte', 'garfo', AZUL, [0, -85, 0]), arruela_0: p('pinca', 'freio.d.suporte', 'garfo', ACO, [0, -85, 14]), arruela_1: p('pinca', 'freio.d.suporte', 'garfo', ACO, [0, -85, 14]),
   guia_0: p('pinca', 'freio.d.suporte', 'garfo', '#9fc3ee', [0, -85, 40]), guia_1: p('pinca', 'freio.d.suporte', 'garfo', '#9fc3ee', [0, -85, 40]),
   pista: p('disco', 'freio.d.disco', 'roda', '#aeb5bf', [0, 0, 0]), aranha: p('disco', 'freio.d.disco', 'roda', '#4a4f58', [0, 0, 0]),
+  // A fônica e os parafusos dela saem pouco: o suporte da pinça passa logo por fora. O sensor sai para cima, junto com o cabo.
+  fonica_d: p('disco', 'abs.fonica_d', 'roda', '#9a8f5c', [0, 0, 9]), ...Object.fromEntries([0, 1, 2, 3, 4].map((i) => [`parafuso_disco_d_${i}`, p('disco', 'freio.d.disco', 'roda', ACO, [0, 0, 16.5])])),
+  sensor_d: p('disco', 'abs.sensor_d', 'garfo', '#3a3d43', [60, 0, 12]), parafuso_sensor_d: p('disco', 'abs.sensor_d', 'garfo', ACO, [60, 0, 30]),
   corpo_mestre: p('mestre', 'freio.d.cilindro_mestre', 'mestre', '#7d8794', [0, 0, 0]), tampa: p('mestre', 'freio.d.cilindro_mestre', 'mestre', '#565d68', [0, 0, 35]),
   mola_mestre: p('mestre', 'freio.d.cilindro_mestre', 'molaMestre', '#58b58f', [0, -66, 0]),
   pistao_mestre: p('mestre', 'freio.d.cilindro_mestre', 'pistaoMestre', ACO, [0, -72, 0]), labio_0: p('mestre', 'freio.d.cilindro_mestre', 'pistaoMestre', BORRACHA, [0, -72, 0]), labio_1: p('mestre', 'freio.d.cilindro_mestre', 'pistaoMestre', BORRACHA, [0, -72, 0]),
@@ -83,6 +86,8 @@ export const COTAS_FREIO: Cota[] = [
   { o: 'Dois pistões, do mesmo lado', valor: '2', origem: 'manual', fonte: 'catálogo de peças, prancha 35; desenho repetido na prancha 33 da UG2' },
   { o: 'Contorno da pinça, do suporte e das pastilhas', valor: 'proporções', origem: 'pela foto', fonte: 'fotos das peças JL132013 e JR131827; a foto não traz escala' },
   { o: 'Braços e furos do disco', valor: '11 braços', origem: 'pela foto', fonte: 'foto da peça JR131026; o lugar de cada furo é aproximado' },
+  { o: 'Roda fônica', valor: `raio ${mm('roda.d.fonica_raio')}, ${fato('roda.d.fonica_dentes').valor} janelas`, origem: 'pela foto', fonte: 'fotos da peça usada (ChapaMotoParts 00531575); escala pelos furos dos parafusos do disco' },
+  { o: 'Lugar do sensor da roda', valor: 'bojo do pé do garfo, à frente do eixo', origem: 'pela foto', fonte: 'fotos dos garfos 00531738 e 00515500: o bojo cai a 73 a 75 mm do eixo; o meio das janelas, a 71 mm' },
   { o: 'Diâmetro de cada pistão', valor: mm('freio.d.pistao_pinca_diametro'), origem: 'suposto', fonte: 'típico de 25 a 32 mm; dá a escala da pinça inteira' },
   { o: 'Folga entre pastilha e disco', valor: '0,15 mm', origem: 'suposto', fonte: `desenhada ${FOLGA / FOLGA_REAL} vezes maior, para dar para ver` },
   { o: 'Alojamentos, borrachas, canais e largura da pinça', valor: 'aproximados', origem: 'suposto', fonte: 'nenhuma foto encontrada mostra o interior' },

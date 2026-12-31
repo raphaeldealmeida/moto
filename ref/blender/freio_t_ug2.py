@@ -14,6 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidos import *  # noqa: E402,F403
+from abs_ug2 import borda_com_abas, fonica, juntas, rosca, sensor, torx, trapezio  # noqa: E402
 
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
 limpar()
@@ -109,10 +110,11 @@ if QUAL == "pinca":
     menos(sup, prisma(casco([(25, -93.8, 5), (110, -78.5, 5)]), 15, 40), prisma(casco([(24, -13, 2.4), (75, -6.4, 2.4)]), 15.2, 30))      # canal reto, aberto na frente, e a faixa de cima
     mais(sup, prisma(casco([(13.8, -45.3, 8.6), (25.7, -55.1, 8.6)]), 11, 18.6))
     fundido(sup, 0.55, 7, 7000)
-    menos(sup, caixa(-60, 120, -140, 60, 0, 11.1), cil(18, 25.9, 40, EIXO), cil(8.6, 0, 40, EIXO, n=48), prisma(casco([(13.8, -45.3, 7.35), (25.7, -55.1, 7.35)]), 0, 40))
+    menos(sup, caixa(-60, 120, -140, 60, 0, 11.1), cil(18, 25.9, 40, EIXO), cil(7.7, 0, 40, EIXO, n=48), prisma(casco([(13.8, -45.3, 7.35), (25.7, -55.1, 7.35)]), 0, 40))
     menos(sup, caixa(36, 70, -6, 40, 16.45, 30), cil(4.02, 0, 50, GA, n=40), cil(4.02, 13, 50, GB, n=40)); pronta(sup, "suporte")
-    ins = prisma(casco([(13.8, -45.3, 7.3), (25.7, -55.1, 7.3)]), 12, 23.2); menos(ins, cil(2.4, 0, 40, (14.9, -46), n=32), cil(4.6, 0, 40, (25, -53.6), n=48)); pronta(ins, "inserto_suporte", 0.5)     # peça oblonga de metal, em relevo, com dois furos
-    pronta(menos(cil(17, 25.95, 34, EIXO), cil(8.6, 20, 40, EIXO, n=48)), "arruela_eixo", 0.6)     # luva clara do olhal
+    ins = prisma(casco([(13.8, -45.3, 7.3), (25.7, -55.1, 7.3)]), 12, 23.2); menos(ins, cil(3.05, 0, 40, (14.9, -46), n=32), cil(4.6, 0, 40, (25, -53.6), n=48)); pronta(ins, "inserto_suporte", 0.5)     # peça oblonga de metal, em relevo: o furo grande guia o sensor de roda, o pequeno é do parafuso dele
+    sensor("t", (25, -53.6), 9.05, 23.25, (-10.1, 7.6), (0.75, 0.55, 0.3))
+    pronta(menos(cil(17, 25.95, 29.8, EIXO), cil(7.7, 20, 40, EIXO, n=48)), "arruela_eixo", 0.6)     # luva clara do olhal: termina onde o braço da balança começa
     pronta(mais(cil(4, 11.2, 30.4, GA, n=40), cil(2.6, 30.3, 31, GA, n=40)), "guia_0", 0.3)
     pronta(menos(solido([(circ(7, GA), 27.1), (circ(7, GA), 28.4), (circ(5.8, GA), 29.8)]), cil(4.15, 20, 40, GA, n=40)), "coifa_guia", 0.2)
     pronta(cil(4, 13.05, 44, GB, n=40), "guia_1", 0.4)
@@ -154,21 +156,20 @@ if QUAL == "pinca":
     exportar(SAIDA, REL, ["diâmetro do pistão e escala da pinça", "corpo numa peça só", "alojamento, vedadores e canais", "largura axial, dedo e dorso do lado da roda", "espessura e degraus do suporte", "comprimento das pastilhas", "folga desenhada de 3 mm"])
 
 elif QUAL == "disco":
-    # Borda com seis ondas largas e rasas, uma sobre cada apoio (contadas no desenho da loja; a fundura é suposta).
-    onda = lambda g: max(0.0, math.cos(3 * (g - math.pi / 6)) ** 2 - 0.55) / 0.45
-    di = menos(prisma([((115 - 2.6 * min(1, 1.6 * onda(g))) * math.cos(g), (115 - 2.6 * min(1, 1.6 * onda(g))) * math.sin(g)) for g in [2 * math.pi * k / 240 for k in range(240)]], -2, 2), cil(69.5, -5, 5, n=160))
-    AP = [math.pi / 6 + 2 * math.pi * i / 6 for i in range(6)]
-    for t in AP:                                                                              # seis apoios que avançam para dentro e seis janelas longas e estreitas
-        P = lambda r, g: (r * math.cos(t + g), r * math.sin(t + g))
-        mais(di, prisma(casco([(*P(75, 0.15), 5), (*P(75, -0.15), 5), (*P(66, 0), 7.4)]), -1.9, 1.9)); menos(di, cil(4.1, -5, 5, P(66, 0), n=32))
-        lua = [P(75.6, 0.21 + 0.63 * k / 16) for k in range(17)] + [P(75.6 + 7.6 * math.sin(math.pi * k / 16) ** 0.6, 0.21 + 0.63 * k / 16) for k in range(15, 0, -1)]
-        menos(di, prisma(lua, -5, 5))
-    for i in range(42):
-        t = -2 * math.pi * i / 42; r = (107.5, 100.5, 93.5)[i % 3] - (i % 2) * 1.5; menos(di, cil(2.4, -5, 5, (r * math.cos(t), r * math.sin(t)), n=16))
-    pronta(di, "disco", 0.35, segmentos=1)
-    for i, t in enumerate(AP):
-        c = (66 * math.cos(t), 66 * math.sin(t)); q = mais(cil(4, -8, 2.5, c, n=32), cil(6.6, 2.05, 5, c, n=40)); menos(q, cil(2.6, 3, 6, c, n=6)); pronta(q, f"parafuso_disco_{i}", 0.3)
-    exportar(SAIDA, REL, ["fundura e largura das ondas da borda", "lugar e número dos furos da pista", "raios das janelas e das abas", "largura da pista"])
+    # Disco redondo e miolo preto com seis abas, pela foto 00515315 com a perspectiva desfeita: escala pela borda (230 mm). O círculo dos parafusos deu raio 61,4, o dos apoios do cubo é 61.
+    # FASE põe os parafusos nos apoios da roda como a página a monta: o ângulo da pinça (fato freio.t.angulo_pinca) conta a partir da frente; o cubo, a partir de cima.
+    FASE = (math.pi - 1.42) % (math.pi / 3); AP = [FASE + 2 * math.pi * i / 6 for i in range(6)]; em = lambda r, a: (r * math.cos(a), r * math.sin(a))
+    pista = menos(cil(115, -2, 2, n=240), cil(77, -5, 5, n=160))
+    menos(pista, juntas([cil(3.1, -5, 5, em((105.5, 94, 105.5, 87.5, 99.5, 87.5)[i % 6], FASE + 2 * math.pi * i / 36), n=20) for i in range(36)])); pronta(pista, "disco", 0.3, segmentos=1)
+    mi = menos(cil(76.95, -2, 1.7, n=200), prisma(borda_com_abas(69.6, 6, FASE, trapezio(53.6, 6.9, 0.5, 0.8), 15), -5, 5), juntas([cil(3.2, -5, 5, em(61, a), n=32) for a in AP])); pronta(mi, "miolo_disco", 0.3, segmentos=1)
+    for i, t in enumerate(AP):                                                                 # M6 de cabeça cilíndrica (foto 00531668)
+        c = em(61, t); q = mais(rosca(2.95, -14, 1.9, 1.0, c, 20), cil(5, 1.75, 5.5, c, n=40)); menos(q, torx(2.2, 3.2, 7, c)); pronta(q, f"parafuso_disco_{i}", 0.3, segmentos=1)
+    # Roda fônica nas três orelhas do cubo, em volta do rolamento (prancha 34, itens 20 e 21).
+    FF = math.pi - 1.42
+    fonica("fonica_t", 6.05, 56.4, 38.5, 48, 41.8, 53.8, 3.0, 3, 32.4, 3.2, 6.8, 15, FF)
+    for i in range(3):
+        c = em(32.4, FF + 2 * math.pi * i / 3); q = mais(cil(2.6, -4.5, 8.2, c, n=32), solido([(circ(5.2, c, 28), 8.1), (circ(5.2, c, 28), 9.6), (circ(3.6, c, 28), 10.9)])); menos(q, caixa(c[0] - 2.6, c[0] + 2.6, c[1] - 0.6, c[1] + 0.6, 9, 12), caixa(c[0] - 0.6, c[0] + 0.6, c[1] - 2.6, c[1] + 2.6, 9, 12)); pronta(q, f"parafuso_fonica_{i}")
+    exportar(SAIDA, REL, ["diferença de altura entre a pista e o miolo", "espessura da roda fônica", "encaixe da cabeça dos parafusos"])
 
 elif QUAL == "mestre":
     RM, PIV = 7, (37.5, -25)                          # pivô do pedal em (x, y); z = 0

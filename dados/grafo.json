@@ -836,7 +836,8 @@
       "sistema": "sis.freio_t",
       "nivel": "L1",
       "fatos": [
-        "roda.t.fonica_raio"
+        "roda.t.fonica_raio",
+        "roda.t.fonica_dentes"
       ],
       "funcao": "Anel dentado que gira com a roda; o sensor conta os dentes."
     },
