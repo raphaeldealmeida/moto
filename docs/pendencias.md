@@ -110,6 +110,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | aberta |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas prontas para fazer), a começar pelo suporte do motor 56JL0601 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -966,3 +967,39 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 **Pronto:** `mapa_antigas.py` imprime "ANTIGOS 0"; toda peça de "Peças por dentro" é da UG2 ou está numa lista escrita, com o motivo; silhueta nas fotos separadas igual ou melhor que a de hoje; juízes às cegas com média ≥ 3,5 por peça nova, ou o motivo no laudo; nada atravessa nada nas rodas; arquivo da casca em até 9,5 MB (hoje 9,2) e a tela abre no celular sem travar; o texto "De onde vem esta moto" conta a verdade nova.
 **Crédito:** a base e a deformação partiram do modelo da artista (CC BY-NC). Mesmo sem malha dela, manter o crédito até o dono decidir.
 **Não fazer:** extrudar contorno de foto; ajustar olhando para as fotos separadas; pôr logos ou o "200"; chamar de medida; apagar a casca antiga (três fatos do monoshock vêm dela).
+
+## P92: 3D das peças que já têm foto
+
+**Pedido do dono (31/12/2026):** o suporte do motor 56JL0601 já tem fotos e segue sem 3D detalhado; procurar as outras peças no mesmo caso e modelar.
+**Ler:** `lab/src/pecas/simples-da-malha.ts` e `ref/catalogo/lote27_malhas.py` (como a ficha ganha malha); `ref/blender/abs_ug2.py` e `solidos.py`; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
+**Situação (31/12/2026):** 67 fichas têm foto que não é de prancha e não têm 3D detalhado (lista viva: `python3 ref/catalogo/foto_sem_3d.py`). Olhadas uma a uma:
+
+**A. Só modelar: 11 fichas com 3 a 7 fotos da peça e nenhuma forma própria.** É o centro desta pendência, nesta ordem:
+
+| Ordem | Peça | Código UG2 | Ficha | Fotos |
+|---|---|---|---|---|
+| 1 | Suporte do motor esquerdo | 56JL0601 | `p26.1` | 4, com frente e costas |
+| 2 | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
+| 3 | Tanque interno | JL171116 | `u41.1` | 5 |
+| 4 | Silencioso | JL591342 | `u20.6` | 4; ver antes o que `escape()` da moto inteira já tem |
+| 5 | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; servem ao lote 4 da P91 |
+| 6 | Tampa central do tanque | JL171048 | `p43.17` | 4 |
+| 7 | Moldura interna da rabeta | JL181214 | `p44.10` | 5 |
+| 8 | Aba do painel | JL181712 | `u43.6` | 5 |
+| 9 | Defletores internos do radiador | 56JL244X e 56JL254X | `u55.8`, `u55.13` | nas fotos das tampas do radiador |
+
+**B. A forma já existe na moto inteira: 26 fichas.** Foram feitas na P68 a P75 com estas mesmas fotos, mas só vivem dentro do arquivo da casca. Falta separar cada uma num GLB, fechar as costas quando a foto mostrar, e ligar à ficha:
+- tanque: capa (`u54.1b`, `u54.1d`), abas (`u54.2b`, `u54.3b`) e tampa (`u42.26`);
+- frente: farol, painel, bolha (`u46.1`), moldura (`u46.6`), máscaras laterais (`u54.4b`, `u54.5`), para-lama (`u54.11`), retrovisor (`p39.21`), garfo (`garfo.tubos`);
+- traseira: bancos (`p25.1`, `p25.7`), rabeta (`u54.6b`, `u54.6c`), alça (`u53.4`), lanterna (`p54.1`);
+- meio: grade do radiador (`p15.1`), tampas do radiador (`p41.1`, `p41.8`), quilhas (`u54.7`, `u54.8`), curva do escape (`u20.3`).
+
+Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para-lama, bolha, banco, aba), levar a nota para a ficha; a forma continua na P76.
+
+**C. Uma foto só, peça simples: 9 fichas.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
+
+**Fora desta pendência:** unidade do ABS (P89); 13 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (suporte do motor direito, cavaletes, protetor da corrente, cubo da coroa, caixa do filtro de ar e outras; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
+
+**Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. O suporte do motor direito (`p26.2`) só entra como espelho do esquerdo se a prancha mostrar que é; no desenho da 99rpm os dois têm forma parecida. Publicar por grupo: A de duas em duas, depois B, depois C.
+**Pronto:** as 11 do grupo A e as 26 do B abrem na ficha com 3D detalhado e com a nota dos juízes (média ≥ 3,5, ou o motivo escrito); as do grupo C feitas ou com o motivo; `foto_sem_3d.py` só lista o que está em "Fora desta pendência"; as peças do grupo A que aparecem por fora entram também na moto inteira (P91).
+**Não fazer:** extrudar contorno de foto; pôr logos, "NS" ou "DTS-i" em relevo; chamar de medida; modelar pela foto do kit ou do desenho da loja como se fosse foto da peça.
