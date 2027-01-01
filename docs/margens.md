@@ -928,6 +928,24 @@ As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a
 
 **Resultado (01/01/2027):** a troca saiu da cesta e da bomba, e os cinco pares saíram da lista (81 no total). Saída do radiador a 32 mm do miolo. Balança 3,5 (antes 2,5) e radiador 4,0 (antes 3,17, na segunda rodada). **Não passaram:** a tampa, com a face do emblema a 157 mm (eram 166; a primária só pôde ir a 67 mm, e não 66, pela guia da corrente), e a forma da troca com o tambor, 3,0 nas duas rodadas (antes 1,67). Os motivos estão nas fichas. Nenhuma tela foi aberta. Laudo em `docs/lotes/conferencia-p135.md`.
 
+## P123: caixa de ar, acabamento da tampa e o que é suposto (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+
+**O que se achou antes de modelar:**
+- **A "tampa estreita vista de cima" era a régua.** A câmera da foto 4 (ChapaMotoParts 00515524) usava o X do teto como ponto conhecido, e o X do desenho tem 100 mm de largura, por fora; isso encolhia o resto. Com a câmera presa só pelos três bolsos de parafuso, pela orelha da frente e pela beira da aba (erro médio de 4 pontos da foto de 1024), o X mede uns 77 por 46 mm, e o teto, 123 mm de largura atrás, 132 no meio e 138 na frente (no desenho, 139 em toda parte). A beira de trás do teto, dos lados, fica uns 35 mm para dentro da aba (no desenho, 22). Erro de uns 5 mm.
+- **O recorte do canto da frente tem dois andares** nas fotos 1 e 4; o desenho tem um só, mais fundo. Daí o "bloco interno grande".
+- **Rebaixo suposto junto ao olhal:** a foto 4 da caixa (00515515) mostra a parede de trás lisa da borda até uns 119 mm abaixo, e só dali o canal do amortecedor. A foto da moto sem tanque (`DT581064-tanque-fora-duto-yt-1.jpg`, de uma NS200 indiana) mostra a razão: o olhal de cima pende de um suporte **atrás da travessa do quadro**, e a travessa passa atrás da caixa. No 3D, o olhal fica dentro da parede da caixa. Quem está fora do lugar é o olhal (ou a caixa inteira), e não a parede. O olhal entra na conta da E010, e o lugar da caixa vem do motor. Mover um dos dois não é acabamento: vira pendência, com esta foto. O rebaixo e o tubo 7 mm mais curto ficam, escritos como desvio conhecido da peça real, com o número.
+
+**O que muda na forma:** X, teto e parede de trás pelas medidas acima; recorte em dois andares; nervuras da aba mais grossas e saídas, nos lugares da foto 5 (quatro atrás, cinco de cada lado, quatro na frente); colar com o cordão da solda e nervuras do duto até ele; anéis e nervuras do duto mais altos.
+
+Passa se:
+1. três juízes sem contexto dão média **maior que 3,53** à tampa com o duto (quatro pares foto | modelo), sem arredondar, com a versão de antes junto, as duas pelas mesmas câmeras, letras neutras e ordem trocada, sem dizer qual é a nova; a nova não fica abaixo da de antes. Uma correção é permitida, com três juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+2. cada um dos quatro pontos (largura de cima, nervuras da aba, colar, anéis) deixa de ser o maior desvio apontado por dois dos três juízes;
+3. `inj-vizinhos`, `inj-sistema`, `atravessam` e os testes da injeção passam sem exceção nova; duto a até 10 % dos 347 mm das fotos;
+4. o rebaixo e o tubo curto: medida do desvio e motivo na ficha, sem apresentar como forma da peça;
+5. moto inteira em até 6 MB e 640 mil triângulos; testes, tipos, build e `unittest` passam.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
