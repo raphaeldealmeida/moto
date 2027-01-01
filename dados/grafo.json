@@ -1312,7 +1312,7 @@
         "injecao.bomba_volume_10s"
       ],
       "funcao": "Bomba elétrica de rolos dentro do tanque, presa no fundo pela flange, com o regulador de pressão embutido: manda a gasolina a 2,5–2,9 bar ao injetor e devolve o excesso ao tanque. Arrefecida e lubrificada pela própria gasolina.",
-      "codigo": "JL 1718 56"
+      "codigo": "AA 2013 75"
     },
     {
       "id": "injecao.tela_bomba",
@@ -1340,7 +1340,7 @@
       "fatos": [
         "injecao.bomba_pressao"
       ],
-      "funcao": "Leva a gasolina pressurizada da saída do módulo ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado."
+      "funcao": "Leva a gasolina pressurizada da saída do módulo ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado. O filtro de gasolina em linha existe no plano da UG2 (trocar a cada 15.000 km, manual do usuário, PDF p. 49, item 6), mas a tabela do catálogo da UG2 não o lista. A figura da prancha 41 (PDF p. 85 e 86, quadro \"Bottom Side\") mostra, por baixo do tanque e junto da flange da bomba, um cilindro claro com engates rápidos, sem número. No catálogo da versão anterior (Euro III/IV, prancha 45, item 6) uma peça igual é o filtro fino DT171814, entre a bomba e o regulador. É a melhor pista do lugar, não uma confirmação. O desenho 3D não o mostra."
     },
     {
       "id": "injecao.injetor",

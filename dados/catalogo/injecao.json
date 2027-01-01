@@ -9,6 +9,15 @@
    "noGrafo": true,
    "codigos": [
     {
+     "codigo": "AA201375",
+     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
+     "status": "confirmado",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
+      "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 6: PUMP FUEL"
+     }
+    },
+    {
      "codigo": "JL171856",
      "variante": "Pulsar 160 NS FI e 200 NS FI (BS6, 2021–2023), anúncio",
      "status": "a confirmar",
@@ -33,15 +42,6 @@
      "fonte": {
       "documento": "https://bikeaparts.com/catalog/?series=ns&model=ns200&year=2025&emission=bs6",
       "local": "prancha 46 do catálogo da BikeAparts, item 8: Pump Fuel (bomba de combustível)"
-     }
-    },
-    {
-     "codigo": "AA201375",
-     "variante": "Pulsar NS200 UG2 FI ABS (catálogo Bajaj, 27/03/2026)",
-     "status": "confirmado",
-     "fonte": {
-      "documento": "manuais/bajaj-pulsar-ns200-ug2-fi-abs-parts-catalogue-2026-03.pdf",
-      "local": "prancha 41 (Petrol Tank, Cap Tank and Fuel Pump) do catálogo UG2, item 6: PUMP FUEL"
      }
     },
     {
@@ -337,7 +337,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Da saída da bomba, por baixo do tanque, ao injetor; Ø8 mm no desenho simples e Ø10,4 mm no detalhado. Caminho suposto: o que se sabe são as duas pontas e que ela cabe entre o tanque e o corpo de borboleta. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido",
+    "nota": "Da saída da bomba, por baixo do tanque, ao injetor; Ø8 mm no desenho simples e Ø10,4 mm no detalhado. Caminho suposto: o que se sabe são as duas pontas e que ela cabe entre o tanque e o corpo de borboleta. O filtro de gasolina em linha existe no plano da UG2 (trocar a cada 15.000 km, manual do usuário, PDF p. 49, item 6), mas a tabela do catálogo da UG2 não o lista. A figura da prancha 41 (PDF p. 85 e 86, quadro \"Bottom Side\") mostra, por baixo do tanque e junto da flange da bomba, um cilindro claro com engates rápidos, sem número. No catálogo da versão anterior (Euro III/IV, prancha 45, item 6) uma peça igual é o filtro fino DT171814, entre a bomba e o regulador. É a melhor pista do lugar, não uma confirmação. O desenho 3D não o mostra. Forma L1 (tubo), nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
@@ -360,7 +360,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "confirmar se a versão BR tem filtro de combustível na linha (o manual de 2014 cita, a nota de 2023 não)"
+    "confirmar o código e o lugar do filtro de gasolina em linha da UG2 (P65: a figura da prancha 41 o mostra sem número)"
    ]
   },
   {
@@ -4351,7 +4351,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)",
     "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
@@ -4401,7 +4401,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4449,7 +4449,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4497,7 +4497,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)",
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)",
     "3D: sem cota publicada para o nível A",
     "loja: não buscada no lote 12 (busca por código no Chrome do dono ainda por fazer)"
    ],
@@ -4547,7 +4547,7 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4595,7 +4595,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4643,7 +4643,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4691,7 +4691,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4739,7 +4739,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4787,7 +4787,7 @@
    "compra": [],
    "trocaObrigatoria": true,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4835,7 +4835,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
@@ -4883,7 +4883,7 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan JL171856) e outro tanque, sem cota (P26)"
+    "variante: tanque da carburada (torneira, tubo ao carburador); a Dominar BR é injetada, com a bomba dentro do tanque (módulo Aisan AA201375) e outro tanque, sem cota (P26)"
    ],
    "principal": false
   },
