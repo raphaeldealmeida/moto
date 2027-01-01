@@ -30,7 +30,7 @@
         "E010",
         "E011"
       ],
-      "pagina": "E009"
+      "pagina": "F5-DIRECAO"
     },
     {
       "id": "sis.quadro",
@@ -671,7 +671,7 @@
       "fatos": [
         "direcao.torque_porca_coluna"
       ],
-      "funcao": "Prende o topo dos dois tubos e a coluna; a porca da coluna (49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset."
+      "funcao": "Prende o topo dos dois tubos e a coluna; o parafuso de cima (44 a 49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset."
     },
     {
       "id": "direcao.mesa_inferior",
@@ -687,7 +687,7 @@
       "sistema": "sis.direcao",
       "nivel": "L1",
       "fatos": [],
-      "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade."
+      "funcao": "Deixam a coluna girar leve sem balançar. Graxa a cada revisão, a partir da segunda (manual da UG2). Folga ou aperto demais aqui mudam a estabilidade."
     },
     {
       "id": "freio.t.pedal",
@@ -3052,7 +3052,7 @@
     {
       "id": "proc.folga_direcao",
       "nome": "Verificar e ajustar a folga da direção",
-      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-41 e 2-42 (Steering Play Inspection/Adjustment)",
+      "fonte": "manuais/bajaj_pulsar_200_nsServiceManual.pdf, Periodic Maintenance 2-41 e 2-42 (Steering Play Inspection/Adjustment); versão carburada: o material da UG2 e o da FI ABS não trazem o procedimento",
       "passos": [
         {
           "id": "pd1",
@@ -3122,7 +3122,7 @@
         },
         {
           "id": "pd7",
-          "texto": "Apertar o parafuso da cabeça a 49 N·m e repetir a verificação.",
+          "texto": "Apertar o parafuso da cabeça a 44 a 49 N·m (nota de treinamento da FI ABS) e repetir a verificação.",
           "pecas": [
             "direcao.mesa_superior"
           ],

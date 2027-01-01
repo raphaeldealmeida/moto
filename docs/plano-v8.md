@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 324 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 329 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,17 +583,17 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118 | 01/01/2027 | |
-| 1 | P126 · direção por dentro, em 3D. Pedido do dono; não depende de nenhuma outra, então entra na primeira vaga | em andamento, no CLI | P128 |
-| 2 | P121 · triângulo do câmbio, P111 · corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. A P121 entra aqui porque o pinhão decide a linha da corrente e o pivô | em andamento, no CLI | P118 |
-| 3 | P131 · esticador da corrente em caracol. Erro visto pelo dono em três telas, e curto de acertar; mexe no mesmo arquivo da balança que a P111, por isso vem logo depois dela | espera a 2 | P111 |
-| 4 | P127 · aula "Quadro e direção". Pedido do dono; vem depois da página, para levar a ela | espera a 1 | |
-| 5 | P91, lotes 3 a 6 · o que ainda é da moto antiga | próxima vaga | as que mexem na casca |
-| 6 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | espera a 2 e a 4 | as que mexem na casca |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127 | 01/01/2027 | |
+| 1 | P121 · triângulo do câmbio, P111 · corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. A P121 entra aqui porque o pinhão decide a linha da corrente e o pivô | em andamento, no CLI | P118 |
+| 2 | P91, lotes 3 a 6 · o que ainda é da moto antiga | em andamento, por aqui | as que mexem na casca |
+| 3 | P130 · cubo e platô, P113 · tensor, e P117 · filtro em linha (com navegador), um agente só. Adiantadas em 01/01/2027: não mexem nos arquivos das que estão rodando | em andamento, por aqui | P124 |
+| 4 | P131 · esticador da corrente em caracol. Erro visto pelo dono em três telas, e curto de acertar; mexe no mesmo arquivo da balança que a P111, por isso vem logo depois dela | espera a 1 | P111 |
+| 5 | P132 · altura do guidão na moto inteira, pista e fontes da direção. Erro visível, e a busca do batente serve à P128; o cilindro mestre está com a P112 | espera a 1 | P112 |
+| 6 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | espera a 1 e a 2; a etapa 1 (fotos do quadro nu, medidas e regra) pode começar antes, no CLI | as que mexem na casca |
 | 7 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 6 | as que mexem na casca |
 | 8 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 7 | as que mexem na casca |
-| 9 | P124 · dois enquadramentos, P130 · cubo e platô, P113 · tensor, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 2 | |
-| 10 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
+| 9 | P124 · dois enquadramentos, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 1 | |
+| 10 | P133 · mola do garfo, um valor só. Muda pouco o que se vê, e mexe nos fatos e nos casos, que a P121 também refaz | espera a 1 | P121 |
 | 11 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
@@ -737,12 +737,14 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P123 · Caixa de ar: o que é suposto e o acabamento da tampa.
 - [ ] P124 · Dois enquadramentos: bomba d'água no arrefecimento e "Pistão" na lubrificação (os três nomes fora do quadro estão feitos).
 - [ ] P125 · Traseira do tanque interno, que entra 5 mm na capa.
-- [ ] P126 · Página 3D "Direção por dentro": caixa de direção em corte, folga e trail.
-- [ ] P127 · Aula "Quadro e direção".
+- [x] P126 · Direção por dentro em 3D, em `#F5-DIRECAO` (01/01/2027). Só verificação.
+- [x] P127 · Aula 17, "Quadro e direção" (01/01/2027). Só verificação.
 - [ ] P128 · Quadro em 3D, sozinho: perimetral (*Perimeter Frame*) e por que isso é bom, com os pontos de fixação e o caminho das forças.
 - [ ] P129 · Casca: câmeras novas na comparação com a foto e quatro peças fora do lugar.
 - [ ] P130 · Cubo e platô da embreagem: aba e cavidades.
 - [ ] P131 · Esticador da corrente em caracol também fora da casca (um desenho só).
+- [ ] P132 · Direção: altura do guidão na moto inteira, pista, roscas e fontes.
+- [ ] P133 · Rigidez da mola do garfo: um valor só na Aula 16 e no E009.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.
