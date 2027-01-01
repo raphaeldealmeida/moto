@@ -9581,6 +9581,9 @@
     "nota": "face do motor e contorno pela foto da prancha 17 da UG2; espessuras dos discos oficiais; alturas e torres supostas",
     "detalhado": {
      "arquivo": "pecas/detalhado/embreagem-plato.glb",
+     "partes": ["plato"],
+     "centrar": true,
+     "porDentro": [{"rota": "F5-TREM", "texto": "Ver funcionando"}],
      "origem": "ref/blender/embreagem_plato_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
      "fotos": [
       "catalogo/fotos/ug2-17-plato.png",

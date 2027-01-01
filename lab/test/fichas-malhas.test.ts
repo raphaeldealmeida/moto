@@ -15,6 +15,10 @@ const comPartes = catalogo.filter((f) => f.modelo3d.detalhado?.partes), proprias
 const GERAR = !!process.env.GERAR, raiz = new URL('../../', import.meta.url), tamanho = (o: THREE.Object3D) => new THREE.Box3().setFromObject(o, true).getSize(new THREE.Vector3());
 
 describe('fichas com as malhas das páginas (P81)', () => {
+  it('ficha de arquivo sem material diz as partes: é delas que vem a cor; sem isso a peça sai preta', () => {
+    const preta = catalogo.filter((f) => { const d = f.modelo3d.detalhado; if (!d || d.partes) return false; const b = readFileSync(new URL(`lab/public/${d.arquivo}`, raiz)) as Uint8Array, n = new DataView(b.buffer, b.byteOffset).getUint32(12, true); return !JSON.parse(new TextDecoder().decode(b.subarray(20, 20 + n))).materials?.length; });
+    expect(preta.map((f) => f.id)).toEqual([]);
+  });
   it('toda malha pedida existe no arquivo e monta; toda ficha tem modelo simples e leva à página do sistema', async () => {
     const novo: Record<string, unknown> = {};
     for (const f of comPartes) {
