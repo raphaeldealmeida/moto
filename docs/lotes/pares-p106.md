@@ -22,13 +22,18 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
-- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 12 mm
-- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa superior (`direcao.mesa_superior`): 12 mm
 - Mesa inferior (`direcao.mesa_inferior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 23,4 mm
 - Mesa superior (`direcao.mesa_superior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 22,4 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 19,3 mm
-- Mesa superior (`direcao.mesa_superior`) × Chave de ignição (`p39.18`): 6,4 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 21,8 mm
 - Garfo invertido (dois tubos) (`garfo.tubos`) × Eixo dianteiro (`roda.d.eixo`): 15,1 mm
+
+**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, e a mesa de cima fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
+
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 0,5 mm
+- Mesa superior (`direcao.mesa_superior`) × Porca da direção (`p27.11`): 0,5 mm
+- Mesa inferior (`direcao.mesa_inferior`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,5 mm
+- Mesa superior (`direcao.mesa_superior`) × Parafuso superior da direção (steering top bolt) (`p40a.26`): 0,5 mm
+- Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 0,5 mm
 
 **O comando abraça o guidão; a forma simples é maciça, sem o furo.**
 
@@ -100,12 +105,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 - Discos de aço (5) (`u17.7`) × Cubo central da embreagem (`u17.9`): 0,3 mm
 - Molas da embreagem (3) (`u17.10`) × Cubo central da embreagem (`u17.9`): 0,2 mm
-- Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Haste do acionador (`p16.6`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 2,2 mm
-
-**O platô aperta o primeiro disco de fricção: as faces se encostam, e o alívio da malha entra décimos.**
-
-- Discos de fricção (6) (`embreagem.discos`) × Platô da embreagem (`u17.5`): 0,2 mm
 
 **Galeria: é um furo; o desenho do óleo entra na peça que o recebe ou passa por dentro da parede dela.**
 

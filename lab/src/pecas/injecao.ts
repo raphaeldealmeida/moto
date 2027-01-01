@@ -208,7 +208,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   const polia = daInjecao(corpo, [0, 16, -49.5]);
   g.push({
     id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, ESQUERDA * 0.1, 0.05], rotulo: [0.95, ESQUERDA * 0.03, 0.82],
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, daInjecao(corpo, [26, 16, -49.5]), ...CAPA_CABO.map((p) => daInjecao(corpo, p)), [0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.075, ESQUERDA * 0.03, 0.797], [1.085, DIREITA * 0.012, 0.803], [1.06, DIREITA * 0.055, 0.818], [1.015, DIREITA * 0.13, 0.848], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, daInjecao(corpo, [26, 16, -49.5]), ...CAPA_CABO.map((p) => daInjecao(corpo, p)), [0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.084, ESQUERDA * 0.032, 0.797], [1.096, DIREITA * 0.012, 0.803], [1.068, DIREITA * 0.057, 0.818], [1.015, DIREITA * 0.13, 0.848], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
   });
   // ECU: caixa chata, em pé, com a mesma inclinação da caixa da bateria.
   const incEcu = valor('eletrica.bateria_inclinacao', s), exEcu: V3 = [Math.cos(incEcu), 0, -Math.sin(incEcu)];

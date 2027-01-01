@@ -3462,7 +3462,7 @@
        "texto": "Ver separado"
       }
      ],
-     "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta, segundo os juízes: tirar os pequenos degraus nas pontas do anel de trava, arredondar os cantos das garras, que ficaram um pouco largas, e fazer o rebaixo inclinado ao lado da fenda. A lâmina da chave segue o manual e é mais curta que a da foto. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
+     "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Na P113, garras de 2,4 mm com os cantos em curva, rebaixo de borda inclinada ao lado da fenda, rasgos do fundo que se abrem em curva, e estrela, chave, rasgo do parafuso e ponta da fita girados 30°, como na foto. A fundura do rebaixo é suposta. Ainda falta, segundo os juízes: um degrau pequeno no anel de trava, sobre a garra esquerda, que nenhum dos três deu por limpo; o rebaixo mais fundo; as arestas da fenda arredondadas; e pequenos recortes em volta do furo do fundo. A lâmina da chave segue o manual e é mais curta que a da foto. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
      "juizes": [
       {
        "rodada": 1,
@@ -3497,6 +3497,15 @@
         "P109, com a câmera da foto (média de 3 juízes)": 3.78
        },
        "laudo": "docs/lotes/conferencia-p109.md"
+      },
+      {
+       "rodada": 5,
+       "cego": true,
+       "versoes": {
+        "P109 (média de 3 juízes)": 3.22,
+        "P113 (média de 3 juízes)": 3.89
+       },
+       "laudo": "docs/lotes/conferencia-p113.md"
       }
      ]
     }

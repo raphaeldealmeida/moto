@@ -98,7 +98,7 @@ describe('embreagem em 3D (P36)', () => {
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.5')).toBe(0);
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.9')).toBeGreaterThan(100);
   });
-  it('a face do motor do platô tem o centro saliente, a aba mais baixa e três pares de cavidades, como na foto da prancha 17; uma de cada par atravessa em parte (P110)', () => {
+  it('a face do motor do platô tem o centro saliente, a aba mais baixa e três pares de cavidades, como na foto da prancha 17: um bolso cego e um vão que atravessa (P110 e P130)', () => {
     const t = pecasDoGlb('../public/pecas/detalhado/embreagem-plato.glb').get('plato')!;
     // Primeira superfície que se encontra vindo do motor (s, em mm) no raio q e no ângulo a; Infinity = passa direto.
     const fundo = (q: number, a: number) => {
@@ -111,8 +111,10 @@ describe('embreagem em 3D (P36)', () => {
       return s;
     };
     const volta = (q: number) => Array.from({ length: 360 }, (_, g) => fundo(q, ((g + 0.37) * Math.PI) / 180)), trechos = (v: boolean[]) => v.filter((x, i) => x && !v[(i + 359) % 360]).length;
-    const meio = volta(33.5); expect(trechos(meio.map((s) => s > 19))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(6);
-    const aba = volta(50); expect(Math.min(...aba) - Math.min(...volta(21.8))).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
+    const meio = volta(33.5); expect(trechos(meio.map((s) => s > 20.5))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3);
+    // O bolso cego fica atrás de uma torre, onde há material; o vão, fora dela.
+    for (const k of [0, 1, 2]) { const a = Math.PI / 2 + (k * 2 * Math.PI) / 3; expect(fundo(33.5, a)).toBeCloseTo(1000 * M.sBolso, 1); expect(fundo(33.5, a + (27 * Math.PI) / 180)).toBe(Infinity); }
+    const aba = volta(51.3); expect(Math.min(...aba) - Math.min(...volta(21))).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
   });
   it('os braços do cubo passam dos dentes para o lado do motor, com copos fundos abertos para fora, e a mola montada não muda (P114)', () => {
     const t = pontosDoGlb('cubo').map(([x, z, s]) => ({ q: Math.hypot(x, z) * 1000, a: Math.atan2(z, x), s: s * 1000 })), fim = (l: typeof t) => Math.min(...l.map((p) => p.s));

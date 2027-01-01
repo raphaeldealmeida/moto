@@ -34,9 +34,10 @@ const FOCO = {
   '13': 'alternador 14,5 A, regulador 14,4 V, bateria 12 V 8 Ah, partida, balanço de carga',
   '14': 'onda de pressão, comprimento do coletor, contrapressão, catalisador, emissões',
   '15': 'hidráulica, discos de 300/230 mm, pastilhas, DOT 3/4, ciclo do ABS, distância de parada',
-  '16': 'sag, amortecimento, meia-moto com arfagem numa lomba (roda da frente primeiro, a de trás entre-eixos ÷ velocidade depois), pneu sem carga, frenagem antes da lomba, mergulho, trail'
+  '16': 'sag, amortecimento, meia-moto com arfagem numa lomba (roda da frente primeiro, a de trás entre-eixos ÷ velocidade depois), pneu sem carga, frenagem antes da lomba, mergulho, trail',
+  '17': 'quadro perimetral, torção, caminho das forças, cáster e trail (sentido ao virar o guidão), equilíbrio sem causa única, sinais de folga e de quadro torto'
 };
-const LOTES = [['01', '02', '03', '04'], ['05', '06', '07', '08'], ['09', '10', '11', '12'], ['13', '14', '15', '16']];
+const LOTES = [['01', '02', '03', '04'], ['05', '06', '07', '08'], ['09', '10', '11', '12'], ['13', '14', '15', '16', '17']];
 const arquivos = fs.readdirSync(path.join(raiz, 'aulas')).filter(f => /^\d\d-.*\.html$/.test(f));
 const arqDe = n => arquivos.find(f => f.startsWith(n + '-'));
 

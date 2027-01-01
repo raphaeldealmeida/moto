@@ -50,7 +50,7 @@ describe('assuntos ligados', () => {
     }
   });
   it('sem par, sem link; e todo começo de ficha pega alguma peça', () => {
-    for (const r of ['E008', 'E011', 'MAN/tanque_luzes', 'MAN/cavaletes_banco', 'CAT/u54.13', 'CAT', 'CAT/lista', 'MOTO']) expect(Object.values(ligacoesDe(r)).flat(), r).toEqual([]);
+    for (const r of ['E011', 'MAN/tanque_luzes', 'MAN/cavaletes_banco', 'CAT/u54.13', 'CAT', 'CAT/lista', 'MOTO']) expect(Object.values(ligacoesDe(r)).flat(), r).toEqual([]);
     for (const n of [9, 11]) expect(Object.values(ligacoesDe({ aula: n })).flat(), `aula ${n}`).toEqual([]);
     for (const f of ASSUNTOS.flatMap((a) => a.fichas)) if (!f.endsWith('.')) expect(ficha(f), f).toBeDefined();
   });

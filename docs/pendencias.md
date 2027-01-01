@@ -131,11 +131,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | feito (01/01/2027) |
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
-| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
+| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | feito, com ressalva (01/01/2027) |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
-| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
+| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | feito, com a dúvida mantida (01/01/2027) |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
@@ -144,11 +144,15 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
-| P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
-| P127 | Aula "Quadro e direção" | aula | aberta |
+| P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | feito (01/01/2027) |
+| P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
-| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
+| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | feito (01/01/2027) |
+| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
+| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
+| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
+| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1339,6 +1343,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P113: tensor, acabamento
 
+**Feito (01/01/2027):** garras, rebaixo, rasgos e giro de 30° aprovados, melhor que a P109 nas três vistas. **O anel de trava não passou** (0 de 3): ficou com um degrau pequeno (P134). Laudo em `docs/lotes/conferencia-p113.md`.
+
 **Origem (01/01/2027):** P109. A forma já passou da meta nas três vistas; sobraram detalhes que os juízes apontaram.
 **Ler:** `docs/lotes/conferencia-p109.md`; `tensor()` em `ref/blender/valv_ug2.py`; fotos 1 a 3 do JC101034.
 **Fazer:** tirar os degraus nas pontas do anel de trava; arredondar os cantos das garras e levá-las a 2,4 mm; rebaixo inclinado ao lado da fenda; abrir em curva os rasgos do fundo; girar 30° a estrela e a chave, como na foto 2 (mexe no rasgo do parafuso, na ponta da mola e num teste).
@@ -1375,13 +1381,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P117: código e cotas do filtro em linha
 
+**Feito (01/01/2027):** dúvida mantida. O DT171814 é vendido novo para a NS 200 FI, sem citar a UG2, e nenhum anúncio traz cota. Só a concessionária, pelo chassi, ou olhar debaixo do tanque resolve.
+
 **Origem (01/01/2027):** P103. Os anúncios do Mercado Livre México e do eBay recusaram o acesso sem navegador; os endereços estão em `docs/fontes-sites.md`.
 **Fazer:** abrir os anúncios no navegador de verdade, sem contornar CAPTCHA; registrar código, versão e cotas; acertar a ficha e o tamanho do desenho.
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
 
 ## P118: embreagem assistida e deslizante em 3D
 
-**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: nenhuma foto da NS200 mostra as rampas com clareza, e as da Dominar 400 estão rotuladas. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
+**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: as fotos do cubo YJP88009, achadas na P130, mostram as rampas dele e confirmam o sentido; as do platô seguem a Dominar 400, rotulada. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
 
 **Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
 **Divergência resolvida (01/01/2027):** o dono testou a moto dele, UG2 2026/27, e ela tem as duas funções. Bate com o manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal). A ficha de 2025 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`) só cita a "Slipper Clutch"; não se sabe se a de 2025 já era assistida. O texto da Aula 7 já foi corrigido.
@@ -1451,6 +1459,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P126: direção por dentro, em 3D
 
+**Feito (01/01/2027):** `#F5-DIRECAO` no ar, com sete perguntas, corte, separação, folga da porca, batentes e trail no chão, com a conta do E009. Na UG2 os rolamentos são de esferas em gaiola (prancha 25); cáster e trail continuam os da carburada, e as fotos da UG2 (25° ± 1,5°; 78 a 98 mm) não os contradizem nem confirmam ao milímetro. Forma 3,75; três juízes entendem as cinco perguntas só pelas telas, na 2ª rodada. Conferido no navegador em 1200 e 390 px. Só verificação; supostos e não achados em `docs/lotes/conferencia-p126.md`.
+
 **Pedido do dono (01/01/2027):** primeira de três, com a P127 e a P128. Hoje há só formas simples (`direcao.coluna`, `direcao.rolamentos`, mesas, `garfo.tubos`, `direcao.guidao`), o E009 (cáster e trail) e a manutenção (`proc.folga_direcao`, porca a 49 N·m, graxa).
 **Conferir primeiro:** na UG2, o tipo dos rolamentos (esferas soltas, em gaiola ou roletes cônicos), os códigos, os batentes e a trava; e se o cáster de 26° e o trail de 85 mm, que são do manual da carburada (garfo convencional), valem para ela (garfo invertido). Sem fonte da UG2, dizer de qual versão veio, como manda a ordem das fontes.
 **Ler:** `experimentos/E009-geometria-de-direcao.md`, `lab/src/modelos/direcao.ts`; `proc.folga_direcao` em `dados/grafo.json`; `dados/manutencao/suspensao.json` e `rodas_guidao.json`; pranchas 25, 38 e 39 da UG2; `docs/molde-pecas.md`; skills `mecanismo-vivo` e `referencias`.
@@ -1464,18 +1474,26 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P127: aula "Quadro e direção"
 
+**Feito (01/01/2027):** Aula 17, `aulas/17-quadro-e-direcao.html`: sete passos num desenho só, com as contas do E008 e do E009 e seis perguntas. A Aula 16 passou de 111 para os 85 mm de trail do manual. Seis juízes sem contexto acertaram as sete perguntas pelo texto e por imagens (2ª rodada: texto 3,67, desenho 3,33; os últimos acertos não foram julgados). Conferida no navegador em 1200 e 390 px, claro e escuro. Só verificação; laudo em `docs/lotes/conferencia-p127.md`.
+
 **Pedido do dono (01/01/2027):** segunda das três; depois da P126, para levar à página dela.
 **Ler:** `aulas/16-suspensao.html` (parte de geometria, para não repetir), `aulas/08-transmissao-final.html` como modelo de tamanho, `aulas/lesson.js`, `comum/assuntos.js`; E001, E009 e E010; manuais: "Perimeter type, pressed steel" (carburada), "Bastidor perimetral" (FI ABS) e "Tipo Perimetral" (UG2).
-**Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral comparado com berço e treliça; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
+**Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral (*Perimeter Frame*) comparado com berço e treliça, com as vantagens e as fontes listadas na P128; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
 **Pronto:** os textos de geometria da Aula 16 e da aula nova não se contradizem; três juízes sem contexto respondem às perguntas só pela aula; cada número com fonte e versão; `tests/assuntos.mjs`, `navegacao.mjs` e `tema.mjs` passam; celular, claro e escuro conferidos.
 **Não fazer:** dar rigidez em número (o manual da versão anterior só diz "3 vezes mais rigidez lateral" que outro quadro: citar como frase do fabricante); setas soltas sobre o desenho sem peça que as explique.
 
 ## P128: quadro em 3D, sozinho
 
 **Pedido do dono (01/01/2027):** terceira das três. Espera a P122 (altura do quadro na casca), a P121 com a P111 (pivô da balança) e a P127 (as forças que ele vai mostrar).
+**Tipo do quadro (pedido do dono, 01/01/2027): perimetral (*Perimeter Frame*).** A página diz o nome nos dois idiomas, mostra por que se chama assim (duas vigas saem da caixa de direção, passam pelos lados do motor e chegam à região do pivô da balança) e explica as vantagens.
+- **Que é perimetral:** "Tipo Perimetral" (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`, p. 11 do PDF; é o documento da UG2); "Bastidor perimetral" (manual de serviço da FI ABS, p. 22 e 28); "Pressed steel, Perimeter type" (carburada, p. 18: o aço estampado só tem essa fonte, então rotular).
+- **Vantagens que a Bajaj afirma** (versões anteriores à UG2; citar como frase do fabricante, não como medida): "3 veces más rigidez lateral" que o quadro da Pulsar 220, com bom manejo em alta velocidade e giros precisos (FI ABS, p. 24); quadro rígido para alta velocidade e resistência estrutural superior (FI ABS, p. 26); boa rigidez e estabilidade (`Training Notes pulsar ns200.pdf`, p. 17); com a balança, o escape sob o motor e o monoamortecedor, melhor distribuição de peso e centro de gravidade (`Training note 200NS.pdf`, carburada, p. 4: mérito do conjunto, não só do quadro).
+- **Por que funciona** (fontes abertas em 01/01/2027, em `docs/fontes-sites.md`: página da Bajaj sobre a NS125 e Wikipédia): o caminho quase direto entre a caixa de direção e o pivô ajuda a manter as duas rodas alinhadas quando a moto freia, acelera e faz curva; as vigas afastadas resistem melhor à torção; o motor fica entre elas.
+- **O outro lado** (também geral, a conferir): ocupa largura junto aos joelhos e pode dificultar o acesso ao motor. Dizer, para não virar propaganda.
+
 **Ler:** ficha `u25.1` (52JL1045, 4 fotos com o motor montado) e `p27.1`; prancha 25 da UG2; `lab/public/pecas/detalhado/susp-t-quadro.glb`; quadro da casca em `ref/blender/casca_ug2*.py`; laudos da P116 e da P122; skills `referencias` e `mecanismo-vivo`.
-**Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
-**Pronto:** pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; mostrar o contorno perimetral e as vantagens dele, ligadas ao desenho; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
+**Pronto:** três juízes sem contexto dizem, só pela tela, que o quadro é perimetral, por quê, e duas vantagens; cada vantagem com a fonte e a versão; pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
 **Não fazer:** calcular rigidez, tensão ou deformação (sem espessura dos tubos nem valor publicado para conferir); se só houver foto com o motor montado, dizer que partes foram supostas.
 
 ## P129: acertos da casca vistos na P122
@@ -1486,6 +1504,50 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P130: cubo e platô da embreagem, acabamento
 
+**Feito (01/01/2027):** cubo refeito pelas fotos do próprio YJP88009 (3,67) e platô com bolsos fundos atrás das torres (3,5, no limite). As fotos confirmam o sentido das rampas do cubo; ângulo, e as rampas do platô, seguem supostos. Moto inteira com 625 mil triângulos. Só verificação; laudo em `docs/lotes/conferencia-p130.md`.
+
 **Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
 **Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
 **Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
+
+## P131: esticador da corrente errado fora da casca
+
+**Relato do dono (01/01/2027):** só está certo na moto montada (`#MOTO/p28.9?modo=moto&sep=0&foco=0,-0.063,0.3069&cam=0.089,-0.3486,0.2202&alvo=-0.0026,-0.0741,0.2809`). Está errado em:
+- peças por dentro: `#MOTO?modo=dentro&cam=-0.1773,-0.5943,0.4119&alvo=0.2279,0.3476,0.1156`;
+- catálogo: `#CAT/p28.9` (e o esquerdo, `p28.8`);
+- trem de força e embreagem: `#F5-TREM` (aparece no passo 10, com a roda).
+
+**Causa (conferida nas telas e no código em 01/01/2027):** há dois desenhos. A P69 refez o da casca em caracol, pelo anúncio (`esticador` em `ref/blender/casca_ug2_detalhe.py`). As peças `esticador_e` e `esticador_d` de `susp-t-balanca.glb` continuam a gota com furos redondos da P40 (`ref/blender/susp_t_ug2.py`), e esse arquivo abastece as três telas, mais `#F5-SUSPT`. Os furos vêm do desenho do catálogo; nem o anúncio nem a moto do dono os têm.
+**Ler:** P69 (item f) e `docs/lotes/conferencia-p69.md`; as duas fotos `JL122001-esticador-ml-*.webp`; prancha 26 da UG2, itens 8, 9 e 13; `lab/src/ui/suspt/`, `lab/src/ui/embreagem/cena.ts`; `lab/test/roda-vizinhas.test.ts` e `roda-t3d.test.ts`.
+**Fazer:**
+1. Um desenho só: contorno e raios numa função única, usada pela casca e por `susp_t_ug2.py`.
+2. Refazer `esticador_e` e `esticador_d` como sólidos em caracol, com a garra, os riscos em leque e a borda ondulada. Um é o espelho do outro (marcas L e R). Os números da escala entram se couberem no peso do arquivo; se não, dizer na ficha.
+3. Conferir o encosto: a borda do caracol apoia no pino da balança, que precisa existir em `susp-t-balanca.glb`. Conferir também o calço (`p28.13`), hoje um losango suposto.
+4. Textos: a função nas fichas passa a dizer como ajusta (girar o caracol contra o pino empurra o eixo para trás; os dois lados na mesma marca); trocar a nota "pelos desenhos da balança" e pôr as fotos do anúncio como origem da forma.
+5. Refazer os gerados (fichas, moto por dentro, pares que se atravessam) e o modelo simples das duas fichas.
+
+**Pronto:** as quatro telas do relato e `#F5-SUSPT` mostram o mesmo caracol, no computador e no celular; teste que falha se a forma da casca e a da balança se separarem de novo; garra e pino do lado certo nos dois lados da moto; juízes às cegas contra a foto com 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Não fazer:** mudar a casca, que o dono diz estar certa; mudar a conta do recuo do eixo (`lab/src/modelos/corrente.ts`); chamar de medida: o tamanho vem de proporção de foto de anúncio.
+
+## P132: direção, o que ficou da P126
+
+**Origem (01/01/2027):** P126.
+**Fazer:**
+1. Em `#MOTO`, peças por dentro: guidão simples, manete e cilindro mestre ficam uns 15 cm abaixo do guidão da casca; levar o conjunto ao lugar, com a malha `direcao-guidao.glb`. Conferir antes o que a P112 mudou no cilindro mestre.
+2. Pista do rolamento (3,33 dos juízes) e as roscas da coluna e da porca.
+3. Procurar fonte para o batente do quadro (serve à P128), o pino da trava, as medidas dos rolamentos e o cáster e trail da UG2.
+
+**Pronto:** guidão de dentro e da casca a menos de 10 mm, com cabos e mangueiras ligados; nenhum par novo de peças que se atravessam; pista em 3,5 ou mais, ou o motivo na ficha; cada fonte achada registrada, ou a busca escrita; testes passam.
+**Atenção:** a moto inteira está perto do limite de 640 mil triângulos (638 mil na conta da P126): peça nova precisa aliviar outra que fique escondida.
+
+## P133: rigidez da mola do garfo, um valor só
+
+**Origem (01/01/2027):** P127. A Aula 16 usa 28 N/mm e o E009 usa 14 N/mm, os dois supostos. Um pode ser por perna e o outro o par: conferir antes de mudar.
+**Fazer:** ver o que cada conta entende por esse número; procurar fonte (manuais, anúncio da mola); guardar um fato só, com a faixa, e usá-lo nos dois lugares, no TypeScript e no Python.
+**Pronto:** aula e experimento com o mesmo valor, ou a diferença explicada nos dois; casos e testes refeitos; o caderno do E009 diz o que mudou no resultado.
+
+## P134: degrau do anel do tensor e lado da aba do cubo
+
+**Origem (01/01/2027):** P113 e P130.
+**Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
+**Pronto:** anel aprovado por maioria de três juízes; lado da aba em 3,5 ou mais, ou o motivo na ficha; rampas, pares que se atravessam e testes iguais.

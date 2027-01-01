@@ -65,6 +65,7 @@ Todas as páginas de sistema estão no molde. A elétrica e o freio traseiro for
 | Elétrica (`F5-ELET`) | 12 perguntas | bateria, magneto | `partida`, `dentro`, `mexer`, `desmontar` | sim | nada: é o padrão |
 | Freio traseiro (`F5-FREIOT`) | 6 perguntas | pastilhas | `pinca` (mesma página) | sim | nada: já está no molde |
 | Freio dianteiro (`F5`) | 8 perguntas | pastilhas, pinça, folga da direção | `pinca`; `legada` | sim | nada: já está no molde (P63.1) |
+| Direção (`F5-DIRECAO`) | 7 perguntas | folga da direção | nenhuma | sim, repartida: a frente vira com o guidão (`repartirMoto`) | nada: nasceu no molde (P126) |
 | Suspensão traseira (`F5-SUSPT`) | 8 perguntas | nenhum | `passeio` (mesma página); `legada` | sim | nada: já está no molde (P63.2). Sem procedimento, o modo Desmontar fica com separar e cortar |
 | Trem de força e embreagem (`F5-TREM`) | 10 perguntas | corrente, embreagem | `embreagem` (mesma página, no passo 2); `rampas` (no passo 8); `legada`, `legada/embreagem`; `cambio` tem a página dele, no molde; `valvulas` também | sim | nada: já está no molde (P63.3) |
 | Câmbio (`F5-TREM/cambio`) | 8 perguntas | nenhum | é sub-rota; a antiga em `F5-TREM/legada/cambio` | sim | nada: já está no molde (P63.4). Sem procedimento, o modo Desmontar fica com separar e cortar |

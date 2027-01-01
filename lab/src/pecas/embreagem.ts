@@ -31,10 +31,10 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Parafusos da placa', valor: 'M6 × 22 mm', origem: 'manual', fonte: 'prancha 17 da UG2, item 11' },
   { o: 'Janelas do cubo e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
   { o: 'Janelas e braços do cubo', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, item 9, lido por dois agentes sem contexto (±8°, ±5 % do raio)' },
-  { o: 'Face do platô do lado do motor', valor: 'furo de 0,36 e centro saliente até 0,83 do raio; 3 pares de cavidades', origem: 'foto', fonte: 'prancha 17 da UG2, item 5: a sombra mostra a peça de pé sobre as torres, com a face do motor para cima (±5 % do raio, ±8°). O relevo, de 11,5 mm, e a profundidade dos bolsos são supostos' },
-  { o: 'Molas em copos fundos, nos braços do cubo', valor: 'braços lisos do lado do motor', origem: 'foto', fonte: 'prancha 17 da UG2, item 9: quatro de cinco leitores sem contexto veem o lado dos dentes, com os braços lisos, como no cubo da Pulsar N250. Não é cota: a foto não dá a profundidade' },
+  { o: 'Face do platô do lado do motor', valor: 'furo de 0,36 e centro saliente até 0,83 do raio; 3 pares de cavidades', origem: 'foto', fonte: 'prancha 17 da UG2, item 5: a sombra mostra a peça de pé sobre as torres, com a face do motor para cima (±5 % do raio, ±8°). O relevo, de 9,5 mm, e a profundidade dos bolsos são supostos; o lugar deles, atrás das torres, vem do platô da Pulsar N250, que não é desta moto' },
+  { o: 'Molas em copos fundos, nos braços do cubo', valor: 'braços lisos do lado do motor', origem: 'foto', fonte: 'prancha 17 da UG2, item 9: quatro de cinco leitores sem contexto veem o lado dos dentes, com os braços lisos, como no cubo da Pulsar N250. As fotos do YJP88009 (P130) confirmam os braços e mostram os copos por trás. Não é cota: elas não dão a profundidade' },
   { o: 'Quanto os braços do cubo avançam para o motor, além dos dentes', valor: '8 mm', origem: 'suposta', fonte: 'sem medida; com isso a aba do platô fica a 32 mm da ponta das torres, dentro dos 25 a 45 que a sombra da foto pede' },
-  { o: 'Rampas entre as torres do platô e os braços do cubo', valor: 'o princípio, sem número', origem: 'suposta', fonte: 'fotos do cubo da Pulsar N250 e do platô da Dominar 400, da mesma família, que não são desta moto: os dois lados inclinam para o mesmo lado. Não há ângulo, força nem torque de escape publicado. O manual do proprietário diz só que ela é Assist & Slipper' },
+  { o: 'Rampas entre as torres do platô e os braços do cubo', valor: 'o sentido, sem número', origem: 'suposta', fonte: 'no cubo, o sentido vem das fotos do YJP88009, o desta moto: os dois lados de cada braço inclinam para o mesmo lado. No platô, só o princípio, pela Dominar 400, que não é desta moto. O ângulo é suposto: não há ângulo, força nem torque de escape publicado. O manual do proprietário diz só que ela é Assist & Slipper' },
   { o: 'Parafusos nas torres, altura e largura das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas. Na foto do platô só aparece a ponta de uma, atrás da aba' },
   { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
   { o: 'Mola: quanto fica comprimida', valor: '8 mm', origem: 'suposta', fonte: 'fato da E013, sem fonte' },
@@ -69,7 +69,7 @@ export const M = {
   ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0453, 0.0495], prato: 0.0553,
   aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389, centro: 0.0460, platoFuro: 0.0201,
   cestaInt: 0.0572, cestaExt: 0.0606,
-  sFundo: [0.006, 0.008], sCentro: 0.0172, sCorpo: 0.0235, sPlato: [0.0287, 0.0315], sBolso: 0.0224, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.032, 0.035], espAba: 0.004, sDedo: 0.059,
+  sFundo: [0.006, 0.008], sCentro: 0.0192, sCorpo: 0.0235, sPlato: [0.0287, 0.0315], sBolso: 0.028, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.032, 0.035], espAba: 0.004, sDedo: 0.059,
   bracos: 0.0386, caneca: 0.0393, torre: [0.0206, 0.0366], placa: 0.0384,
 } as const;
 export const N_DENTES_CUBO = 30, N_PASTILHAS = 48, N_ABAS = 8;
@@ -109,8 +109,8 @@ const angMola = (k: number) => angCol(k) + Math.PI / 3;
 const GR = Math.PI / 180;
 /** Meia abertura da janela do cubo e meia largura da torre do platô (rad). O que sobra dos dois lados é a folga de giro entre os dois. */
 export const MEIA_JANELA = 25 * GR, MEIA_TORRE = 23 * GR;
-/** As rampas da embreagem assistida e deslizante (P118): os dois lados de cada torre do platô e de cada braço do cubo inclinam para o mesmo lado, como uma rosca curta. O princípio vem do cubo da Pulsar N250 e do
- *  platô da Dominar 400, que não são desta moto; `avanco` (m por radiano) e as folgas são supostos, só dão forma ao desenho e não entram em conta nenhuma.
+/** As rampas da embreagem assistida e deslizante (P118): os dois lados de cada torre do platô e de cada braço do cubo inclinam para o mesmo lado, como uma rosca curta. No cubo, o sentido aparece nas fotos do YJP88009 (P130);
+ *  no platô, só o princípio, pela Dominar 400, que não é desta moto. `avanco` (m por radiano) e as folgas são supostos, só dão forma ao desenho e não entram em conta nenhuma.
  *  O sentido: com a moto andando para a frente o cubo gira com o alto para trás, que aqui é o ângulo crescendo (de x, a frente, para z, o alto). Adiantar o platô tem de levá-lo para fora (s crescendo), que é apertar. */
 export const RAMPA = { avanco: 0.07, pe: 0.024, meio: 0.0295, topo: 0.035, desvio: -3.5 * GR, encosta: MEIA_JANELA - MEIA_TORRE - 0.3 * GR } as const;
 const inclina = (s: number) => (s - RAMPA.meio) / RAMPA.avanco;
@@ -224,18 +224,17 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   mais('embreagem.discos', '#a35d28', e.sPack0 + e.pilha / 2, M.aba + 0.006, discos, coresD);
 
   // Lado do câmbio (tons frios).
-  const janelasP = cols.map((_, k) => setorRedondo(0.0242, 0.0428, angMola(k) + 11.25 * GR, 5.75 * GR, 0.0016)), bolsosP = cols.flatMap((_, k) => [setorRedondo(0.0244, 0.0426, angMola(k) - 17.75 * GR, 15.25 * GR, 0.0027), setorRedondo(0.0242, 0.0428, angMola(k) + 16.75 * GR, 11.25 * GR, 0.0023)]);
+  const janelasP = cols.map((_, k) => setorRedondo(0.0242, 0.0428, angCol(k) + 27.3 * GR, 11.5 * GR, 0.002)), bolsosP = cols.map((_, k) => setorRedondo(0.0244, 0.0426, angCol(k) - 4.5 * GR, 15 * GR, 0.0027));
+  const fundoBolso = cols.map((_, k) => setorRedondo(0.0248, 0.0375, angCol(k) - 4.5 * GR, 13.5 * GR, 0.0027));
   mais('u17.5', '#2f6db0', M.sPlato[0], -M.prato - 0.004, [
     // Foto da prancha 17, item 5, que mostra a face do motor (P110): centro saliente, aba mais baixa em volta e, entre as torres, três pares de cavidades
-    // (uma com um vão que atravessa, e um bolso fundo).
-    placa(M.sCentro, 0.0207, circ(M.centro, 144), [circ(M.platoFuro, 72), ...bolsosP]),
-    placa(0.0207, M.sBolso, circ(M.centro + 0.001, 144), [circ(M.platoFuro, 72), ...bolsosP]),
-    placa(M.sBolso, M.sCorpo, circ(M.centro + 0.0018, 144), [circ(M.platoFuro, 72), ...janelasP]),
+    // (um bolso cego, atrás da torre, e um vão que atravessa, ao lado: a construção do platô da Pulsar N250, P130).
+    ...([[M.sCentro, 0.0215, 0], [0.0215, 0.0225, 0.001], [0.0225, M.sCorpo, 0.0018]] as const).map(([a, b, r]) => placa(a, b, circ(M.centro + r, 144), [circ(M.platoFuro, 72), ...bolsosP, ...janelasP])),
     // Em volta dos braços do cubo, a caneca que leva à aba; a face de fora da aba aperta o primeiro disco.
     disco(M.sCorpo, M.sPlato[0], M.centro + 0.004, M.caneca), disco(M.sPlato[0], M.sPlato[1], M.prato, M.caneca),
     // 3 torres que sobem entre os braços do cubo, passam pela janela e chegam à placa levantadora, com o furo do parafuso. Em fatias de 1 mm.
     ...cols.flatMap(([cx, cz], k) => [
-      ...[...fatias(M.sCorpo, S_FURO), ...fatias(S_FURO, S_ALTO)].map(([a, b]) => { const [x, z] = torreEm(k, (a + b) / 2), [u, v] = [torreEm(k, a), torreEm(k, b)]; return placa(a, b, setor(M.torre[0], b <= M.sPlato[1] + 1e-6 ? M.caneca + 1e-4 : M.torre[1], Math.min(x, u[0], v[0]), Math.max(z, u[1], v[1])), a > S_FURO - 1e-6 ? [circ(0.003, 36, cx, cz)] : []); }),
+      ...[...fatias(M.sCorpo, S_FURO), ...fatias(S_FURO, S_ALTO)].map(([a, b]) => { const [x, z] = torreEm(k, (a + b) / 2), [u, v] = [torreEm(k, a), torreEm(k, b)]; return placa(a, b, setor(M.torre[0], b <= M.sPlato[1] + 1e-6 ? M.caneca + 1e-4 : M.torre[1], Math.min(x, u[0], v[0]), Math.max(z, u[1], v[1])), a > S_FURO - 1e-6 ? [circ(0.003, 36, cx, cz)] : b < M.sBolso + 1e-6 ? [fundoBolso[k]] : []); }),
       placa(S_ALTO, S_TORRE, setor(M.torre[0], M.torre[1], ...torreEm(k, S_ALTO)), [circ(0.003, 36, cx, cz)]), disco(S_TORRE, e.sPlaca, 0.0067, 0.003, cx, cz)]),
   ]);
   const passoD = (2 * Math.PI) / N_DENTES_CUBO;
@@ -244,7 +243,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     return placa(a, a + e.ea, circ(M.aco[1], 144), [dentado(M.aco[0], M.acoDente, N_DENTES_CUBO, 0.42, passoD / 2)]);
   }));
   mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito[0] + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, M.anel[1], M.anel[0]), disco(e.sPack1 - 0.001, e.sPack1, M.anel[1], M.anel[0])]);
-  const copos = assentos.map(([cx, cz]) => circ(0.0104, 48, cx, cz));
+  const copos = assentos.map(([cx, cz]) => circ(0.0099, 48, cx, cz));
   mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.prato + 0.006, [
     placa(M.sTela[0], e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.5), [circ(M.cuboFuro, 144)]),
     // Os três braços, do fundo dos copos (lado do motor) até a tela que os liga à coroa de dentes; entre eles, as janelas por onde passam as torres. Em fatias de 1 mm.
@@ -252,7 +251,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     ...fatias(M.sTela[0], M.sTela[1]).map(([a, b]) => placa(a, b, circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...copos, ...cols.map((_, k) => { const v = [vaoEm(k, a), vaoEm(k, b)], de = Math.max(v[0][0], v[1][0]), ate = Math.min(v[0][1], v[1][1]); return setorRedondo(0.02, 0.0376, (de + ate) / 2, (ate - de) / 2, 0.001); })])),
     placa(0.0195, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // miolo com furo estriado
     disco(0.0195, M.sAlma, 0.0193, 0.014), disco(M.sAlma, 0.0365, 0.0175, 0.014),
-    ...assentos.map(([cx, cz]) => disco(M.sAlmaFim, M.sAlmaFim + 0.002, 0.006, 0, cx, cz)),   // guias das molas
+    disco(e.sPack1 - 0.0015, e.sPack1, 0.0422, M.cuboFuro),   // os vales dos dentes fecham rente à aba (foto, P130)
     disco(e.sPack1, e.sPack1 + M.espAba, M.prato, M.cuboFuro),
   ]);
   const fio = 0.0016, rm = 0.0077, voltas = 9;

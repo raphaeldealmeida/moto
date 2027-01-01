@@ -1353,7 +1353,7 @@
         "local": "Specifications, Frame: Caster (Rake Angle) 26°, Trail 85 mm"
       },
       "variante": "carburada (garfo convencional)",
-      "nota": "A versão com garfo invertido pode ter geometria diferente; faixa de 25° a 27°."
+      "nota": "Nenhum documento da UG2 nem da FI ABS de antes do TFT publica o cáster (P126: manual UG2 de 2025, manual da Dominar BR, folheto, manual de serviço da FI ABS e notas de treinamento). Conferido na foto de lado da UG2 (giro-05, 1059 × 706): os tubos do garfo ficam a 25° (± 1,5°), o que não contradiz os 26°. Só verificação."
     },
     {
       "id": "dir.trail",
@@ -1372,7 +1372,7 @@
         "local": "Specifications, Frame: Caster (Rake Angle) 26°, Trail 85 mm"
       },
       "variante": "carburada (garfo convencional)",
-      "nota": "Idem; não confirmado para a versão BR."
+      "nota": "Idem. Pelas fotos da UG2 (P126): tubos 45 mm à frente da coluna nas duas mesas e eixo da roda uns 5 mm à frente dos tubos; com 26° e o raio do pneu, isso dá trail de uns 88 mm (78 a 98), o que não contradiz os 85 mm. Só verificação."
     },
     {
       "id": "garfo.massa",
@@ -2808,6 +2808,44 @@
       },
       "variante": "todas",
       "nota": "Depende de como o fabricante mede o raio de giro (no contato dianteiro ou na borda do pneu)."
+    },
+    {
+      "id": "direcao.mesa_avanco",
+      "nome": "Distância da coluna de direção à linha dos dois tubos do garfo, nas mesas",
+      "valor": 0.045,
+      "unidade": "m",
+      "faixa": [
+        0.04,
+        0.05
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "https://www.chapamotoparts.com.br/mesa-inferior-direcao-dominar-ns-200-2025-2026-original",
+        "local": "ChapaMotoParts 00531657 (mesa de baixo, três fotos com a câmera ajustada em 28 pontos, erro médio de 0,7 pixel: 45,9 mm) e 00531656 (mesa de cima, foto de cima: 44,1 mm)"
+      },
+      "variante": "Dominar NS 200 2025-2026 (UG2)",
+      "nota": "A escala é a distância entre os tubos (garfo.distancia_tubos, suposta em 190 mm): se ela mudar, este valor muda junto."
+    },
+    {
+      "id": "direcao.coluna_altura",
+      "nome": "Altura da coluna de direção acima da mesa de baixo",
+      "valor": 0.205,
+      "unidade": "m",
+      "faixa": [
+        0.185,
+        0.225
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "https://www.chapamotoparts.com.br/mesa-inferior-direcao-dominar-ns-200-2025-2026-original",
+        "local": "ChapaMotoParts 00531657, três fotos com a câmera ajustada: do plano de cima da mesa, nos tubos, até a ponta da coluna"
+      },
+      "variante": "Dominar NS 200 2025-2026 (UG2)",
+      "nota": "Mesma escala de direcao.mesa_avanco. A rosca da porca de ajuste fica de 165 a 177 mm."
     },
     {
       "id": "direcao.torque_porca_coluna",
