@@ -215,7 +215,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string, visao?: string)
   const olhou = new THREE.Vector3(), mirou = new THREE.Vector3(); let foi = '', antesT = 0, sombraVelha = false, firme = false;   // firme: a cena parou, e a folga contra piscar não vale mais: o que some depende só de onde se olha, e não de como se chegou
   /** A cada quadro: quem tapa o foco vai sumindo, quem deixou de tapar volta. */
   function destapar(t: number) {
-    const dt = Math.min(0.1, (t - antesT) / 1000); antesT = t; const vale = !!foco && esconder && comparando < 0 && !!pedacos, chave = `${vale}|${modo}|${k('ex').value}${foco?.p.x}${foco?.raio}`;
+    const dt = Math.min(0.1, (t - antesT) / 1000); antesT = t; const vale = !!foco && esconder && comparando < 0 && !!pedacos, chave = `${vale}|${modo}|${k('ex').value}${foco?.p.x}${foco?.raio}|${camera.aspect}`;
     if (chave !== foi || ((olhou.distanceToSquared(camera.position) > 1e-8 || mirou.distanceToSquared(orbita.target) > 1e-8))) {
       foi = chave; olhou.copy(camera.position); mirou.copy(orbita.target);
       palco.dataset.camera = [...camera.position.toArray(), ...orbita.target.toArray(), camera.fov, camera.aspect, camera.near].map((x) => x.toFixed(4)).join(' ');   // lido por tests/moto-cheia.mjs
