@@ -70,16 +70,18 @@ export function montarF5Arrefece(el: HTMLElement, arg = '') {
     });
   }
   function porCima() {
-    const { peTopo } = pg.medidas(); termo.por(desmonta() || estado.sepAlvo > 0 || estado.sep > 0.02 ? null : agora.T, `#${corT(agora.T).getHexString()}`); termo.lugar(pg.estreita(), peTopo);
+    const { peTopo } = pg.medidas(); termo.por(desmonta() || estado.sepAlvo > 0 || estado.sep > 0.02 ? null : agora.T, `#${corT(agora.T).getHexString()}`); termo.marca(olhar() === 'radiador' && historia() !== 'vento', ligada(), livreDoPasso() || respondeu()); termo.lugar(pg.estreita(), peTopo);
   }
 
   // ---------- Textos que mudam com o instante ----------
   const tela = (): Tela => ({ T: agora.T, ligada: ligada(), naConta: estado.ligada, dia: (estado.dia || (historia() === 'ventoinha' ? 'quente' : 'ameno')) as Dia, calor: livreDoPasso() && estado.dia ? estado.calor : 1, tempo: agora.tempo });
   const respondeu = () => !pg.pEnt.querySelector('[data-r]');
   const graficoDe = (x: Tela, sem: boolean) => grafico({ ameno: simulacao('ameno', x.calor).serie, quente: simulacao('quente', x.calor).serie }, String(x.calor), x.tempo === null ? null : { tempo: x.tempo, T: x.T }, sem);
+  /** O nome de cada seta de ar entrega a resposta dos passos 6 e 7: antes dela, a legenda diz só o que se vê. */
+  const doAr = () => (livreDoPasso() ? (ligada() ? LEG.puxado : '') : historia() === 'vento' ? (respondeu() ? LEG.vento : LEG.ar) : LEG.vento + (respondeu() ? LEG.puxado : LEG.movido));
   function escrever() {
     const o = olhar(), junto = estado.sepAlvo === 0, x = tela(), a = parteRadiador(x.T), cinza = a === 0 || a === 1;
-    const legenda = desmonta() ? '' : !junto ? LEG.mola : o === 'bomba' ? LEG.quente + LEG.morno + LEG.frio + LEG.giro : o === 'termostato' ? LEG.quente + LEG.morno + LEG.frio + (cinza ? LEG.parado : '') + LEG.cera + LEG.mola : o === 'tampa' ? LEG.quente + LEG.morno + LEG.frio + (cinza ? LEG.parado : '') : LEG.quente + LEG.morno + LEG.frio + (cinza && !(o === 'radiador' && !livreDoPasso()) ? LEG.parado : '') + (o === 'radiador' ? LEG.ar : '') + (o === 'radiador' && x.ligada ? LEG.giroPas : '') + (!livreDoPasso() && o === 'radiador' ? LEG.tinta : '');
+    const legenda = desmonta() ? '' : !junto ? LEG.mola : o === 'bomba' ? LEG.quente + LEG.morno + LEG.frio + LEG.giro : o === 'termostato' ? LEG.quente + LEG.morno + LEG.frio + (cinza ? LEG.parado : '') + LEG.cera + LEG.mola : o === 'tampa' ? LEG.quente + LEG.morno + LEG.frio + (cinza ? LEG.parado : '') : LEG.quente + LEG.morno + LEG.frio + (cinza && !(o === 'radiador' && !livreDoPasso()) ? LEG.parado : '') + (o === 'radiador' ? doAr() : '') + (o === 'radiador' && x.ligada ? LEG.giro : '') + (!livreDoPasso() && o === 'radiador' ? LEG.tinta : '');
     pg.porPe(desmonta() ? 'Desmontando, com o motor parado' : junto ? `Líquido a <b>${num(x.T, 0)}</b> °C${x.tempo !== null ? ` · parada há <b>${num(x.tempo / 60, 0)}</b> min` : ''}` : 'Separado, com o motor parado', `${(100 * (x.T - T_MIN)) / (T_MAX - T_MIN)}%`, legenda);
     pg.porTempo((x.T - T_MIN) / (T_MAX - T_MIN), `${num(x.T, 0)} °C`); pg.frase.hidden = true;
     if (estado.modo === 'mexer') { poe(fr, frase(x)); poe(cart, pg.emLista(cartoes(x))); poe(graf, graficoDe(x, false)); poe(leit, pg.emLista(leituras(x))); doDia.hidden = !estado.dia; }

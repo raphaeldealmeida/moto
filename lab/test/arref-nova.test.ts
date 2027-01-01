@@ -4,12 +4,13 @@ import { describe, expect, it } from 'vitest';
 import { ficha } from '../src/catalogo';
 import * as AR from '../src/modelos/arrefecimento';
 import { ABRE, AR_QUENTE, COTAS_ARREF, CURSO, curso, deslocar, DESLIGA, DIAS, ENTRADA, INDICE_MOLA, K0, LIGA, naMoto, NOMES as PECAS, PARTES, parteRadiador, PLENO, posMola } from '../src/pecas/arref-viva';
+import { valor } from '../src/parametros';
 import { geometriaArref } from '../src/pecas/arrefecimento';
 import { malha } from '../src/ui/tres';
-import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, sinal, velocidade, T_FRIO, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
+import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, sinal, velocidade, T_FRIO, T_MAX, T_MIN, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
 import { DEFINICAO, PASSOS } from '../src/ui/arref/definicao';
 import { NOMES } from '../src/ui/arref/nomes';
-import { idDe } from '../src/ui/arref/pecas';
+import { COR, idDe } from '../src/ui/arref/pecas';
 import { sensorSai, separar } from '../src/ui/arref/separar';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
@@ -73,6 +74,10 @@ describe('arrefecimento no molde (P63.6)', () => {
   it('cada peça tem ficha; cada nome toca numa peça que existe, uma vez por vista', () => {
     for (const n of [...PECAS, 'sensor']) expect(ficha(idDe(n)) !== undefined && DEFINICAO.pecas.has(idDe(n)), n).toBe(true); for (const n of NOMES) expect(PARTES[n.parte] !== undefined || ['cilindro', 'sensor', 'roda'].includes(n.parte), n.t).toBe(true); expect(PASSOS).toHaveLength(8); expect(COTAS_ARREF).toHaveLength(18);
     for (const n of new Set(NOMES.map((x) => x.t))) for (const l of new Set(NOMES.flatMap((x) => x.l))) expect(NOMES.filter((x) => x.t === n && x.l.includes(l)).length, `${n} em ${l}`).toBeLessThanOrEqual(1);
+  });
+  it('P105: a marca do termômetro é a temperatura de ligar do fato, cabe na escala, e cada coisa tem a sua cor', () => {
+    expect(LIGA).toBeCloseTo(valor('arrefecimento.ventoinha_liga') - 273.15, 6); expect(LIGA).toBeGreaterThan(T_MIN); expect(LIGA).toBeLessThan(T_MAX);
+    const cores = [COR.ar, COR.puxado, COR.tinta, COR.tintaPa, COR.sentido, COR.quente, COR.morno, COR.frio]; expect(new Set(cores).size).toBe(cores.length);
   });
   it('separar: começa montado, acaba na vista explodida de sempre, e nenhuma peça salta', () => {
     for (const n of PECAS) { separar(n, 0).forEach((x) => expect(x).toBeCloseTo(0, 9)); separar(n, 1).forEach((x, i) => expect(x, n).toBeCloseTo(PARTES[n].ex[i], 6)); let a = separar(n, 0); for (let i = 1; i <= 600; i++) { const b = separar(n, i / 600); expect(Math.hypot(...b.map((x, k) => x - a[k])), n).toBeLessThan(12); a = b; } }

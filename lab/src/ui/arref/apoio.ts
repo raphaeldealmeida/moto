@@ -15,7 +15,7 @@ const FOTOS: [string, string][] = [
 ];
 const hex = (c: number) => `#${c.toString(16).padStart(6, '0')}`, claro = ';box-shadow:0 0 0 1px #f4f1e8', escuro = ';box-shadow:0 0 0 1px #20262e';
 const cor = (c: string, t: string) => `<span class="sis-cor" style="background:${c}"></span>${t} `;
-export const LEG = { quente: cor(hex(COR.quente), 'líquido quente'), morno: cor(hex(COR.morno), 'morno'), frio: cor(hex(COR.frio), 'frio'), parado: cor(hex(COR.parado), 'parado'), ar: cor(`#fff${escuro}`, 'ar'), cera: cor(hex(COR.cera), 'cera quente, e o empurrão dela'), mola: cor(hex(COR.mola), 'mola'), tinta: cor(hex(COR.tinta), 'tinta no pneu e numa pá, para seguir o giro'), giroPas: cor(`${hex(COR.giro)}${escuro}`, 'para que lado gira'), giro: cor(`${hex(COR.sentido)}${claro}`, 'para que lado gira') };
+export const LEG = { quente: cor(hex(COR.quente), 'líquido quente'), morno: cor(hex(COR.morno), 'morno'), frio: cor(hex(COR.frio), 'frio'), parado: cor(hex(COR.parado), 'parado'), ar: cor(`#fff${escuro}`, 'ar'), vento: cor(`#fff${escuro}`, 'vento'), movido: cor(hex(COR.puxado), 'ar com a moto parada'), puxado: cor(hex(COR.puxado), 'ar que a ventoinha puxa'), cera: cor(hex(COR.cera), 'cera quente, e o empurrão dela'), mola: cor(hex(COR.mola), 'mola'), tinta: cor(hex(COR.tinta), 'tinta no pneu') + cor(`${hex(COR.tintaPa)}${escuro}`, 'tinta numa pá'), giro: cor(`${hex(COR.sentido)}${claro}`, 'para que lado gira') };
 
 export function apoioArref(): HTMLElement[] {
   const base = import.meta.env.BASE_URL, det = (html: string, classe = 'fatos') => { const d = h('details', { class: classe }); d.innerHTML = html; return d; }, fichas = h('p', { class: 'nota' });
