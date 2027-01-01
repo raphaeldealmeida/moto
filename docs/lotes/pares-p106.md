@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 85 encaixes, 7 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 103 pares: 84 encaixes, 7 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (12)
 
@@ -48,7 +48,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Tampa do magneto (`eletrica.tampa_magneto`): 3,4 mm
 - Tampa do magneto (`eletrica.tampa_magneto`) × Passagem ao câmbio (carcaça esquerda) (`oleo.galeria_cambio`): 2,3 mm
 
-## Encaixe de montagem (85)
+## Encaixe de montagem (84)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -130,7 +130,6 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Discos de aço (5) (`u17.7`) × Cubo central da embreagem (`u17.9`): 0,3 mm
 - Molas da embreagem (3) (`u17.10`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
-- Rolamento do acionador (`p18.14`) × Placa levantadora (`u17.8`): 0,1 mm
 - Haste do acionador (`p16.6`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 2,2 mm
 
 **O platô aperta o primeiro disco de fricção: as faces se encostam, e o alívio da malha entra décimos.**
@@ -165,9 +164,13 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **Peça montada na outra com ajuste justo; o alívio da malha entra poucos décimos.**
 
+- Tampa do termostato (`arref.tampa_termostato`) × Termostato (`arref.termostato`): 0,2 mm
+- Parafusos da pinça (2) (`freio.d.parafusos_pinca`) × Suporte da pinça (`freio.d.suporte`): 0,4 mm
+- Pinça traseira (flutuante, 1 pistão) (`freio.t.pinca`) × Pistão da pinça traseira (`freio.t.pistao`): 0,2 mm
+- Porca do cubo (`p18.13`) × Cubo central da embreagem (`u17.9`): 0,2 mm
+- Espaçador central da balança (`p28.14`) × Eixo do pivô da balança (`p28.17`): 0,4 mm
 - Pistão (Ø72 mm) (`motor.pistao`) × Kit de anéis do pistão (`p06.2`): 0,1 mm
 - Rotor do magneto (volante) (`eletrica.rotor`) × Corpo da embreagem de partida (`p23.9`): 0,4 mm
-- Borboleta (válvula do acelerador) (`injecao.borboleta`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,2 mm
 - Corpo de borboleta (`injecao.corpo_borboleta`) × Injetor de combustível (`injecao.injetor`): 0,2 mm
 - Luva de borracha da admissão (`injecao.coletor`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,3 mm
 - Corpo da pinça (flutuante) (`freio.d.pinca`) × Pistões da pinça (2) (`freio.d.pistoes`): 0,3 mm
@@ -176,18 +179,14 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Rolamento de esferas do cubo (`p33.3`) × Roda dianteira (aro de liga de 5 raios em Y + pneu 100/80-17) (`roda.d`): 0,3 mm
 - Rolamento de esferas (cubo, lado esquerdo) (`p36.3`) × Roda traseira (aro de liga de 5 raios em Y + pneu) (`roda.t`): 0,3 mm
 - Rolamento de esferas (cubo, lado direito) (`p36.4`) × Roda traseira (aro de liga de 5 raios em Y + pneu) (`roda.t`): 0,5 mm
-- Sensor de velocidade da roda traseira (`abs.sensor_t`) × Pinça traseira (flutuante, 1 pistão) (`freio.t.pinca`): 0,2 mm
 
 **No eixo da roda: o eixo passa por dentro; a folga é de décimos.**
 
 - Espaçador do esticador da corrente (`p28.13`) × Eixo da roda traseira (`roda.t.eixo`): 0,3 mm
-- Espaçador do acoplamento (`p36.15`) × Eixo da roda traseira (`roda.t.eixo`): 0,3 mm
-- Espaçador I (`p36.20`) × Eixo da roda traseira (`roda.t.eixo`): 0,2 mm
 
 **Pivô e parafuso do amortecedor montados na balança.**
 
 - Parafuso com soquete M10 × 1,25 × 55 (`p28.2`) × Balança (`quadro.balanca`): 0,5 mm
-- Luva (`p28.4`) × Rolamento de agulhas (`p28.5`): 0,2 mm
 - Rolamento de agulhas (`p28.5`) × Balança (`quadro.balanca`): 0 mm
 
 **Porta-coroa simples, maciço: o eixo, o rolamento, o espaçador e as borrachas ficam dentro dele, e ele dentro do cubo.**

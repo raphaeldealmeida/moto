@@ -14,13 +14,36 @@ export function cruas(arquivo: string): Map<string, Crua> {
 
 /** Erro máximo (m): 0,4 % do tamanho da malha, entre 0,05 e 0,3 mm. */
 export const erroDe = (diagonal: number) => Math.min(0.0003, Math.max(0.00005, diagonal * 0.004));
+/** O peso da direção da luz no alívio. O meshoptimizer o conta sobre a malha levada ao tamanho 1, e não em metros: um valor de milésimos não faz nada. */
+const PESO_DA_NORMAL = 0.015;
+/** Até que ângulo entre duas faces vizinhas a superfície é lisa; daí para cima é quina. */
+const QUINA = Math.cos((38 * Math.PI) / 180);
+/** As normais da malha já aliviada, refeitas. As da origem valiam para os chanfros finos que o alívio tira: nos triângulos grandes que sobram, uma face plana ficava com a luz torta, como se estivesse amassada.
+ *  Cada canto soma as faces em volta do mesmo ponto que fazem menos que a quina com a dele, pelo peso da área e do ângulo. */
+export function sombrear(pos: Float32Array, q: Uint32Array): Crua {
+  const pontos = new Map<string, number>(), de: number[] = [], id = Array.from(q, (v) => { const k = `${pos[v * 3]},${pos[v * 3 + 1]},${pos[v * 3 + 2]}`; let n = pontos.get(k); if (n === undefined) { pontos.set(k, n = de.length); de.push(v); } return n; });
+  const nf = q.length / 3, F = new Float64Array(nf * 3), peso = new Float64Array(q.length), em: number[][] = de.map(() => []), p = (i: number, k: number) => pos[de[id[i]] * 3 + k];
+  for (let f = 0; f < nf; f++) {
+    const e = [0, 1, 2].map((a) => [0, 1, 2].map((k) => p(f * 3 + ((a + 1) % 3), k) - p(f * 3 + a, k))), n = [0, 1, 2].map((k) => e[0][(k + 1) % 3] * e[1][(k + 2) % 3] - e[0][(k + 2) % 3] * e[1][(k + 1) % 3]), dobro = Math.hypot(...n), L = e.map((x) => Math.hypot(...x)); if (!dobro) continue;
+    for (let k = 0; k < 3; k++) { F[f * 3 + k] = n[k] / dobro; const a = (k + 2) % 3; peso[f * 3 + k] = dobro * Math.acos(Math.max(-1, Math.min(1, -(e[k][0] * e[a][0] + e[k][1] * e[a][1] + e[k][2] * e[a][2]) / (L[k] * L[a])))); em[id[f * 3 + k]].push(f * 3 + k); }
+  }
+  const P: number[] = [], N: number[] = [], novos = new Map<string, number>(), ix: number[] = [];
+  for (let f = 0; f < nf; f++) {
+    if (!F[f * 3] && !F[f * 3 + 1] && !F[f * 3 + 2]) continue;   // triângulo sem área
+    for (let k = 0; k < 3; k++) {
+      const i = id[f * 3 + k], s = [0, 0, 0]; for (const c of em[i]) { const g = (c - (c % 3)) / 3; if (F[g * 3] * F[f * 3] + F[g * 3 + 1] * F[f * 3 + 1] + F[g * 3 + 2] * F[f * 3 + 2] >= QUINA) for (let x = 0; x < 3; x++) s[x] += F[g * 3 + x] * peso[c]; }
+      const l = Math.hypot(...s), n = s.map((x) => x / l), chave = `${i},${n.map((x) => Math.round(x * 127))}`; let v = novos.get(chave); if (v === undefined) { novos.set(chave, v = P.length / 3); for (let x = 0; x < 3; x++) { P.push(pos[de[i] * 3 + x]); N.push(n[x]); } } ix.push(v);
+    }
+  }
+  return { pos: Float32Array.from(P), nor: Float32Array.from(N), ix: Uint32Array.from(ix) };
+}
 function aliviar({ pos, nor, ix }: Crua, vezes: number): { pos: Float32Array; nor: Float32Array; ix: Uint32Array } {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], pos[i]); hi[i % 3] = Math.max(hi[i % 3], pos[i]); }
   const erro = erroDe(Math.hypot(...hi.map((x, k) => x - lo[k]))) * (vezes > 1 ? 1.5 : 1);
-  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [erro / 1.2, erro / 1.2, erro / 1.2], null, 0, erro, ['ErrorAbsolute']);   // uma virada de normal pesa como um desvio de forma
-  const novo = Uint32Array.from(q), [mapa, usados] = MeshoptEncoder.reorderMesh(novo, true, true), P = new Float32Array(usados * 3), N = new Float32Array(usados * 3);
-  mapa.forEach((para: number, de: number) => { if (para === 0xffffffff) return; for (let k = 0; k < 3; k++) { P[para * 3 + k] = pos[de * 3 + k]; N[para * 3 + k] = nor[de * 3 + k]; } });
-  return { pos: P, nor: N, ix: novo };
+  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [PESO_DA_NORMAL, PESO_DA_NORMAL, PESO_DA_NORMAL], null, 0, erro, ['ErrorAbsolute']);
+  const c = sombrear(pos, q), [mapa, usados] = MeshoptEncoder.reorderMesh(c.ix, true, true), P = new Float32Array(usados * 3), N = new Float32Array(usados * 3);
+  mapa.forEach((para: number, de: number) => { if (para === 0xffffffff) return; for (let k = 0; k < 3; k++) { P[para * 3 + k] = c.pos[de * 3 + k]; N[para * 3 + k] = c.nor[de * 3 + k]; } });
+  return { pos: P, nor: N, ix: c.ix };
 }
 
 /** Um GLB com as malhas pedidas. `vezes`: quantos exemplares de cada uma a moto mostra (a que se repete é aliviada um pouco mais). */
