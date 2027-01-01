@@ -82,3 +82,27 @@ describe('freio traseiro em 3D (P10.1)', () => {
     for (const g of geos) expect(norma(g.explosao), g.id).toBeGreaterThan(0.05);
   });
 });
+
+describe('os dois pinos do freio traseiro (P104)', () => {
+  it('o das pastilhas fica na pinça, atravessa as duas pastilhas e leva uma trava em cada ponta; não leva código de outra peça', () => {
+    const [pino, ...travas] = geo('freio.t.pino').formas;
+    if (pino.tipo !== 'cilindro') throw new Error('pino');
+    const lado = (y: number) => (y - r.yDisco) * r.lado, meia = pino.comprimento / 2, [de, ate] = [lado(pino.centro[1]) - meia, lado(pino.centro[1]) + meia];
+    const fora = r.espessuraDisco / 2 + r.espessuraPastilha;
+    expect(de).toBeLessThan(-fora); expect(ate).toBeGreaterThan(fora);
+    expect(raioDoEixo(pino.centro) - pino.raio).toBeGreaterThan(r.raioDisco);                                        // por cima da borda do disco
+    expect((pino.centro[0] - r.centroPinca[0]) * r.t[0] + (pino.centro[2] - r.centroPinca[2]) * r.t[2]).toBeGreaterThan(0.025);   // na ponta de trás (manual de serviço, p. 12-14)
+    expect(travas.map((f) => f.tipo)).toEqual(['toro', 'toro']);
+    for (const f of travas) { const y = lado(centro(f)[1]); expect(y).toBeGreaterThan(de); expect(y).toBeLessThan(ate); expect(Math.abs(y)).toBeGreaterThan(fora); }
+    for (const id of ['freio.t.pastilha_pistao', 'freio.t.pastilha_fixa'])
+      expect(geo(id).formas.some((f) => f.tipo === 'caixa' && Math.abs((f.centro[0] - pino.centro[0]) * r.c[0] + (f.centro[2] - pino.centro[2]) * r.c[2]) < f.dims[0] / 2 - pino.raio && Math.abs((f.centro[0] - pino.centro[0]) * r.t[0] + (f.centro[2] - pino.centro[2]) * r.t[2]) < f.dims[2] / 2 - pino.raio), id).toBe(true);
+    const f = ficha('freio.t.pino')!;
+    expect(f.codigos).toEqual([]); expect(grafo.pecas.find((p) => p.id === 'freio.t.pino')).not.toHaveProperty('codigo');
+  });
+
+  it('o do garfo do mestre tem ficha própria, com o código e a prancha de cada versão', () => {
+    for (const [id, codigo, prancha] of [['u35.14', 'LHA00001', 'prancha 35'], ['u35.16', 'KHAA2015', 'prancha 35'], ['p37.14', '30191038', 'prancha 37'], ['p37.16', '39080808', 'prancha 37']]) {
+      const c = ficha(id)!.codigos[0]; expect(c.codigo).toBe(codigo); expect(c.fonte.local).toContain(prancha);
+    }
+  });
+});
