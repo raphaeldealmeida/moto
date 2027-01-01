@@ -194,7 +194,7 @@
  "fisica": [
   {
    "experimento": "E018",
-   "texto": "O modelo da pressão do óleo (E018) é só verificação: dá 11 kPa com o óleo a 110 °C, fora da janela do painel, e 131 kPa a 60 °C e 3.500 rpm, acima dos 0,9 bar do ícone por pouco. A pressão de abertura da válvula de alívio não é publicada (P07 e P24)."
+   "texto": "O modelo da pressão do óleo (E018) é só verificação: dá 12 kPa em marcha lenta com o óleo a 110 °C, fora da janela do painel, e 131 kPa a 60 °C e 3.500 rpm, acima dos 0,9 bar do ícone por pouco. A pressão de abertura da válvula de alívio não é publicada (P07 e P24)."
   },
   {
    "experimento": "E014",
