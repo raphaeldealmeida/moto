@@ -615,6 +615,28 @@ Passa se:
 
 **Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
 
+## P122: altura da casca em relação às rodas (regra escrita antes de comparar parte por parte e de mexer em malha, 01/01/2027)
+
+**Só verificação.** As fotos que medem são as mesmas da montagem; nenhum dado publicado é previsto.
+**O que já se sabia ao escrever a regra:** as câmeras novas, a posição no espaço de 28 pontos lidos nas fotos e, de olhar, que alguns pontos soltos da casca (pivô, tampas do motor) ficam altos. Não se tinha ainda o desvio de cada parte.
+**Medida** (`ref/blender/medir_casca.py`): câmeras de oito fotos do giro achadas pelos dois pneus e por pontos da carroceria com posição livre, sem usar a casca. Antes, as câmeras vinham da silhueta da própria casca.
+
+**Conferência da medida, antes de usá-la:** (a) sobra média dos pontos de até 1,5 pixel; (b) as pontas dos eixos das rodas, que não entram no ajuste, caem a até 3 pixels do lugar nas duas fotos de lado, com a profundidade da P116; (c) a distância do virabrequim ao eixo de entrada fica entre 80 e 90 mm em x (a primária do 3D tem 85).
+
+**Regra de decidir, parte por parte** (quadro, carcaça do motor, tanque e abas, banco, rabeta, tampas laterais, quilha, escape, radiador e defletores, frente):
+1. o desvio de uma parte é a mediana (casca menos foto, em z e em x) dos pontos dela; a faixa é a de dois desvios do sorteio, somada em quadratura com a dispersão entre os pontos da parte. Parte sem ponto é medida pelo contorno nas duas fotos de lado, e a média dos dois lados é o valor;
+2. a parte está fora do lugar se o desvio passa da faixa e de 4 mm;
+3. se as partes de cima que estão fora concordam entre si dentro das faixas, o conjunto anda como um corpo só, pela média delas. Parte que discorda do conjunto fica ou anda sozinha, com o motivo;
+4. se nenhuma passa da faixa, a diferença é da câmera: escreve-se isso e não se mexe em malha.
+
+**Passa se, depois de mexer:**
+1. motor de dentro (virabrequim a 377 mm, que não se move) e carcaça de fora a menos de 8 mm um do outro, em altura, ou o motivo escrito com a medida;
+2. silhueta (IoU) das fotos do giro, com as câmeras novas paradas: média igual ou maior, e nenhuma foto com queda acima de 0,002. Com a rotina de sempre (câmera reajustada pela silhueta em cada versão), a média não cai mais de 0,001;
+3. os encontros com garfo, balança, amortecedor, guidão, apoios e rodas ficam como estavam ou melhores: nenhuma parte entra em roda ou pneu, e nenhum vão novo aparece, conferido peça por peça;
+4. as peças com ficha (capa do tanque, tampa central, tampas laterais, aba do painel, defletores) andam pela mesma origem e com a mesma malha, e por isso as notas delas não mudam;
+5. três juízes sem contexto veem foto | casca A | casca B de lado, às cegas e em ordem trocada, e dizem em qual o corpo está na altura certa em relação às rodas; passa se pelo menos dois preferem a nova ou não veem diferença. Uma rodada só;
+6. arquivo em até 9,5 MB; testes (com `atravessam` e `moto-separar`), tipos, build e `unittest` passam.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
