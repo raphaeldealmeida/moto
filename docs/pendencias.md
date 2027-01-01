@@ -100,7 +100,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P79 | Tensor: garras grossas, funil estreito e lados retos à vista no corte | 3D | aberta |
 | P80 | Catálogo: 3D das peças em volta do tensor (comando, roda, corrente, guias, rolamentos e parafusos) | 3D | feito (31/12/2026): 11 fichas da prancha 5 e 8 da prancha 4 da UG2 mostram as malhas da página das válvulas, além das 3 da P78. O tensor perdeu o "(conjunto)" e diz o que não vem com ele. Na prancha 4 faltam o item 11 (KAEQ0620, na P81) e o 13 (JG511270, sem malha em lugar nenhum) |
 | P81 | Catálogo: mostrar nas fichas os modelos 3D que o site já tem, nos outros sistemas | 3D | feito (31/12/2026): 258 fichas dos oito sistemas mostram as malhas das páginas, com link para elas; as que não tinham modelo simples ganharam um em L1, do tamanho da malha. Quando o simples tem outro tamanho, as medidas só aparecem com ele. Lista malha → ficha, e o que ficou sem ficha e por quê: `docs/lotes/malhas-fichas-p81.md` |
-| P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | aberta |
+| P82 | Câmbio: o pinhão da corrente está desenhado com passo de 12,7 mm, e o da 520 é de 15,875 mm | 3D | feito (01/01/2027) |
 | P83 | Catálogo: conferir nas pranchas os códigos das fichas ligadas só pela função, e as malhas sem ficha | dados | feito (31/12/2026): 22 pranchas olhadas. Oito fichas corrigidas (abraçadeiras do radiador, mangueira do injetor, alavanca de câmbio, embreagem de partida, kit da pinça, mangueira do reservatório), cinco códigos de kit de vedação saíram das fichas dos pistões e dez fichas ganharam 3D. Só o kit do mestre traseiro ficou sem confirmar: não é ilustrado. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote28_codigos.py` |
 | P84 | Catálogo: conferir nas pranchas as outras fichas com 3D | dados | feito (31/12/2026): mais 40 pranchas; toda ficha com 3D e número em prancha foi comparada com o desenho. Oito fichas perderam o 3D por mostrarem outra peça, nove ganharam, e os códigos dos eixos do câmbio, do pino do mestre traseiro e do sangrador dianteiro foram corrigidos. Detalhe em `docs/lotes/malhas-fichas-p81.md`; correções em `ref/catalogo/lote29_codigos.py` |
 | P85 | Catálogo: modelar as peças que perderam o 3D na P84, e pôr na página das válvulas a placa de trava da UG2 | 3D | feito (31/12/2026) |
@@ -120,10 +120,10 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | feito (01/01/2027); tampa com duto em 3,3, ver P101 |
 | P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | aberta |
 | P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | aberta |
-| P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | aberta |
+| P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | feito (01/01/2027) |
 | P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
-| P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | aberta |
-| P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | aberta |
+| P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | feito (01/01/2027) |
+| P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | feito (01/01/2027) |
 | P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | aberta |
 | P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
@@ -850,6 +850,8 @@ Generalizar `pecasSoltas` para receber o arquivo, o lugar e as cores de cada sis
 
 ## P82: câmbio, pinhão da corrente com o passo certo
 
+**Feito (01/01/2027):** o pinhão da página do câmbio ganhou o passo da corrente 520: 71,3 mm no meio dos roletes, antes 57,1 (`ref/blender/cambio_ug2.py`, `cambio-saida.glb`), com teste na malha. O diâmetro do rolete (10,16 mm, ISO 606) não tem documento no projeto; largura, cubo e parafusos são supostos. **Sem conferir:** a folga com a tampa do pinhão. A troca na moto inteira fica na P107. Só verificação.
+
 **Ler:** `ref/blender/cambio_ug2.py` (`roda_corrente(14, 12.7, …)`); `lab/src/pecas/cambio-viva.ts`; a ficha `trans.pinhao`.
 **Situação:** na P81 a ficha do pinhão mostrou a diferença: a malha tem 65 mm de diâmetro, contra 71,3 mm de diâmetro primitivo de um pinhão 520 de 14 dentes. A ficha avisa.
 **Fazer:** refazer só o pinhão com o passo de 15,875 mm e conferir placa, parafusos, colar e a cena do câmbio, que pode ter sido enquadrada para o menor.
@@ -1194,12 +1196,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 ## P101: inclinar a admissão e devolver a forma do duto
 
 **Origem (01/01/2027):** na P99 o duto voltou ao comprimento da foto, mas faz um S na saída da caixa, e a tampa ficou em 3,3. No 3D, corpo de borboleta, injetor, tubo e caixa estão na horizontal; a p. 39 da nota de treinamento e as fotos da tampa (o duto sobe uns 27°) indicam uns 30° com a frente para baixo.
+**Junto:** na página da injeção, o cabeçote simples e a boca da admissão ficam 60 a 70 mm longe do lugar do cabeçote detalhado, e o sensor de temperatura difere por isso (P102); acertar aqui.
 **Ler:** P97, P98 e P99; nota de treinamento da FI USD, p. 36, 37, 39, 45 e 47; `lab/src/pecas/inj-caixa.ts`, `inj-viva.ts`, `injecao.ts`; `ref/blender/caixa_ar_ug2.py`; `lab/test/inj-vizinhos.test.ts`.
 **Fazer:** medir o ângulo em duas figuras ou mais, com a faixa; conferir também o lugar do motor, que no 3D parece uns 3 cm acima e 1 cm à frente do desenho de lado, e decidir se ele entra aqui ou vira pendência própria; girar o conjunto junto, com a saída na boca do cabeçote; refazer duto, mangueira, cabos e câmeras; julgar de novo só a tampa com o duto.
 **Pronto:** ângulo com fonte e faixa; duto sem o S, com o comprimento da foto (±10 %); tampa com média ≥ 3,5, ou o motivo na ficha; nenhuma exceção no teste dos vizinhos; seis perguntas, cortes e "Separar" conferidos em tela larga e no celular.
 **Não fazer:** mudar a conta do consumo (E019); mover o motor sem medir o efeito nas outras páginas; chamar de medida.
 
 ## P102: sensor de temperatura na face de trás do cabeçote
+
+**Feito (01/01/2027):** o sensor foi para a face de trás do cabeçote, à direita e abaixo da boca da admissão (UG2, prancha 2, item 7), no arrefecimento, na injeção e na moto inteira, com o fio até a central. As distâncias à boca são supostas (±10 mm). Na injeção a posição na moto ainda difere 60 a 70 mm, porque o cabeçote simples dali não está no lugar do detalhado (P101). Só verificação.
 
 **Origem (01/01/2027):** visto na P99. A prancha 2 da UG2 mostra o sensor de temperatura do motor na face de trás do cabeçote; o modelo simples o desenha na frente.
 **Ler:** prancha 2 da UG2; `arref.sensor_temperatura` em `lab/src/pecas/` e em `dados/catalogo/`; as páginas do arrefecimento, da injeção e a moto inteira.
@@ -1218,12 +1223,16 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P104: pino das pastilhas traseiras
 
+**Feito (01/01/2027):** o pino das pastilhas traseiras foi para o lugar dele na pinça (`lab/src/pecas/freio-t.ts`), com as duas travas, e perdeu o código 30 1910 38, que é do pino do garfo do mestre. Não tem número próprio nas pranchas: vem na pinça JR131883. Só verificação.
+
 **Origem (01/01/2027):** P51. Em `lab/src/pecas/freio-t.ts`, o comentário e a fonte do `freio.t.pino` citam os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre e a trava dele.
 **Fazer:** conferir a peça na prancha 37 e no manual de serviço (PDF p. 258); corrigir código, ficha, nome e fonte; ver se a peça desenhada na pinça está no lugar certo, na página e na moto inteira; criar a ficha do outro pino, se faltar.
 **Pronto:** cada pino com o seu código, lugar e fonte; testes passam.
 **Não fazer:** mudar a conta do freio (E016).
 
 ## P105: detalhes do passo da ventoinha
+
+**Feito (01/01/2027):** o termômetro marca os 98 °C do fato, o vento virou risco branco e o ar da ventoinha, flecha verde-água, com uma cor para cada coisa. Três de três juízes entenderam na primeira rodada (viram nomes de pastas, sem nada sobre a mudança). Ficaram duas críticas pequenas: o sentido do vento é pouco claro e falta a marca de desligar (92 °C). Só verificação.
 
 **Origem (01/01/2027):** críticas dos juízes da P67: a temperatura de ligar não está marcada no termômetro; as setas do vento e as da ventoinha são iguais; o rosa marca roda, pá e giro ao mesmo tempo.
 **Fazer:** marca da temperatura de ligar no termômetro, tirada do fato; vento e ventoinha com aspecto diferente; uma cor para cada coisa.

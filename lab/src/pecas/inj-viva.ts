@@ -55,7 +55,7 @@ export const PARTES_INJ: Record<string, ParteInj> = {
   engate: p('bomba', '#8a5a33', [0, 0, -70]), mangueira: p('bomba', '#2b2e33', [0, 0, -120], 'parada', true),
   // Motor em forma simples, sensores e central
   cabecote: p('motor', MOTOR, [130, 0, 0]), valvula_admissao: p('motor', '#3a86d8', [130, 0, 0], 'admissao'), valvula_escape: p('motor', '#a4683a', [130, 0, 0], 'escape'), cilindro: p('motor', '#9aa2ad', [130, -60, 0]), pistao: p('motor', '#c9ced6', [130, -150, 0], 'pistao'),
-  tubo_escape: p('motor', '#a08a72', [170, 0, 0]), sonda: p('motor', '#7a5aa8', [170, 40, 0]), sensor_temperatura: p('motor', '#2f8f7a', [130, 40, 0]), rotor: p('motor', '#8f97a5', [0, -60, 0], 'rotor'), sensor_virabrequim: p('motor', '#b0563a', [30, -60, 0]), central: p('motor', '#4a5262', [130, 60, 0]),
+  tubo_escape: p('motor', '#a08a72', [170, 0, 0]), sonda: p('motor', '#7a5aa8', [170, 40, 0]), sensor_temperatura: p('motor', '#2f8f7a', [85, 0, 0]), rotor: p('motor', '#8f97a5', [0, -60, 0], 'rotor'), sensor_virabrequim: p('motor', '#b0563a', [30, -60, 0]), central: p('motor', '#4a5262', [130, 60, 0]),
   // Gasolina
   gas_injetor: g('injetor', 'pressao'), gas_adaptador: g('injetor', 'pressao'), gas_mangueira: g('bomba', 'pressao'), gas_coluna: g('bomba', 'pressao'), gas_bomba: g('bomba', 'pressao'), gas_succao: g('bomba', 'solta'),
 };
@@ -217,6 +217,7 @@ export const COTAS_INJ: CotaInj[] = [
   { o: 'Interior do injetor', valor: 'arranjo do corte', origem: 'manual', fonte: 'corte da p. 54, sem medidas: as espessuras são supostas' },
   { o: 'Injetor preso no corpo de borboleta, depois da borboleta', valor: 'posição e inclinação', origem: 'pela foto', fonte: 'fotos das p. 51, 52 e 57 e prancha 18 da UG2' },
   { o: 'Forma do corpo, da polia, do motor de passo, dos sensores e da bomba', valor: 'proporções', origem: 'pela foto', fonte: 'p. 52, 53 e 57; anúncios do DT611210 e da AA201375; sem escala' },
+  { o: 'Lugar do sensor de temperatura do motor', valor: 'atrás do cabeçote, à direita da admissão', origem: 'pela foto', fonte: 'prancha 2 do catálogo da UG2 e manual de serviço da carburada, p. 4-18 e 5-22; a distância até a admissão é suposta', nova: true },
   { o: 'Voltas da mola da borboleta', valor: 'cerca de 16', origem: 'pela foto', fonte: 'contadas na foto da p. 57; é desenhada parada' },
   { o: 'Furo do corpo de borboleta', valor: mm('injecao.borboleta_diametro'), origem: 'suposto', fonte: 'dá a escala do corpo inteiro' },
   { o: 'Flange da bomba', valor: mm('injecao.bomba_flange_diametro'), origem: 'pela foto', fonte: 'dá a escala da bomba: o tamanho em que ela passa na boca de 55 mm do tanque; na versão anterior desta página ela tem 90 mm' },

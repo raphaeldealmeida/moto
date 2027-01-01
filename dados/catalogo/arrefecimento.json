@@ -678,7 +678,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: corpo de 16 a 22 mm desenhado na frente do cabeçote, lado esquerdo (posição sem fonte); torque de 13 N·m (manual p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido",
+    "nota": "Sem cota: corpo de 16 a 22 mm na face de trás do cabeçote, à direita da boca da admissão (catálogo da UG2, prancha 2, item 7; manual de serviço da carburada, p. 4-18, 5-22 e 17-12); as distâncias até a boca, 21 mm abaixo e 30 mm à direita, são supostas (± 10 mm); sextavado de 18 mm pela chave da p. 4-18; torque de 13 N·m (p. 4-3); o resto da forma é L1 (caixas e cilindros), nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/inj-motor.glb",
      "partes": [
@@ -733,7 +733,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "posição exata no cabeçote sem fonte"
+    "distância exata até a boca da admissão sem fonte: a prancha e as fotos dão a face e o lado"
    ],
    "catalogoUg2": {
     "prancha": "2",

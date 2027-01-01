@@ -245,6 +245,10 @@ ADM = [(57.9, 0, 16.5), (72, -1, 16.3), (88, -8, 15), (102, -21, 13.4), (114, -4
 ESC = [(162, -76, 9.4), (162.4, -65, 9.4), (169, -52, 9.6), (180, -46.5, 10), (185, -46, 10)]
 DE_PE = lambda x, y=0: quadro((x, y, 0), (0, 1, 0), (0, 0, 1))      # Z local para cima
 
+# P102: o sensor de temperatura entra pela face de trás, ao lado direito da boca da admissão (prancha 2 da UG2, item 7; manual de serviço, p. 4-18 e 5-22): 21 mm abaixo e 30 mm
+# à direita do eixo dela (suposto; mais perto, ele bateria na abraçadeira da luva). As mesmas duas medidas estão em lab/src/pecas/arrefecimento.ts (DA_BOCA). Z local para fora, X local para cima.
+SENSOR = quadro((78, -21, 30), (-1, 0, 0), (0, 1, 0))
+
 
 def valvula(r):
     return torno([(0, -74.2), (r, -74.2), (r, -73.4), (r - 1.6, -71.8), (4.6, -67.5), (2.24, -60), (2.24, 16), (0, 16)], 64)
@@ -258,18 +262,20 @@ def virar(o):
 
 def motor():
     g = duto([(58.02, 0, 19.35), (68, 0, 19.35), (78, -0.3, 19.3), (89, -7.4, 18.6), (102, -21, 17), (110, -33, 16)]); virar(g)
-    c = mais(prisma(ret(106, 75.8, 6, (131, -36)), -32, 32), g); fundido(c, 0.9, 4, 3600)
+    c = mais(prisma(ret(106, 75.8, 6, (131, -36)), -32, 32), g, em(SENSOR, cil(12, -20, 0))); fundido(c, 0.9, 4, 3600)
     menos(c, caixa(40, 200, -60, YF, -60, 60), caixa(30, 58.05, -40, 40, -40, 40), duto(ADM), duto(ESC))
     for x, r in ((XA, 12.2), (XE, 10.6)):
         menos(c, em(DE_PE(x), cil(2.34, -74, 60)), em(DE_PE(x), cone(r - 1.55, -71.75, r + 0.05, -73.35)), em(DE_PE(x), cil(r + 0.06, -75, -73.3)))
-    menos(c, em(DE_PE(110), cil(4.05, -20, 60))); pronta(c, "cabecote")
+    menos(c, em(SENSOR, mais(cil(4.05, -16, 9), cil(6.05, -9.5, 9)))); pronta(c, "cabecote")
     pronta(em(DE_PE(XA), valvula(12.2)), "valvula_admissao"); pronta(em(DE_PE(XE), valvula(10.6)), "valvula_escape")
     pronta(em(DE_PE(XC), torno([(36, -148), (41, -148), (41, YF - 0.05), (36, YF - 0.05)], 96)), "cilindro")
     p = em(DE_PE(XC), torno([(0, -75.5), (35.8, -75.5), (35.8, -78.5), (34.9, -78.6), (34.9, -79.8), (35.8, -79.9), (35.8, -82), (34.9, -82.1), (34.9, -83.3), (35.8, -83.4), (35.8, -98), (31, -98), (31, -85), (0, -81.5)], 96))
     pronta(p, "pistao")
     e = menos(cx(14, 184.1, 216, (-46, 0)), cx(11.5, 183, 217, (-46, 0)), em(DE_PE(203), cil(4.06, -46, -14))); mais(e, em(DE_PE(203), menos(cil(6.5, -33.7, -29), cil(4.06, -39, -25)))); pronta(e, "tubo_escape")
     pronta(em(DE_PE(203), mais(cil(4, -40, -28), prisma(circ(7.2, n=6), -28.9, -24), cil(5, -24.5, -10), cil(2.6, -11, -2))), "sonda", 0.3)
-    pronta(em(DE_PE(110), mais(cil(4, -15, 5.5), prisma(circ(7, n=6), 5, 10), cil(5.4, 9.5, 19), prisma(ret(12, 9, 2), 18, 26))), "sensor_temperatura", 0.3)
+    # Sensor de temperatura (JG351400), deitado. Sextavado de 18 mm: é a chave do manual de serviço, p. 4-18. O resto segue a proporção da foto do anúncio (suposto).
+    st = mais(cil(4, -15, 1), cil(6, -9, 1), prisma(circ(9 / math.cos(math.pi / 6), n=6), 0.02, 6), cil(7, 5.5, 14.5), prisma(ret(15, 19, 3.2), 13.5, 33)); menos(st, prisma(ret(12, 16, 2.2), 18, 40)); mais(st, *[caixa(-0.5, 0.5, y - 1.1, y + 1.1, 17.5, 29) for y in (-3.6, 3.6)])
+    pronta(em(SENSOR, st), "sensor_temperatura", 0.3)
     # Rotor do magneto com 23 dentes e uma falha (manual, p. 60) e o sensor do virabrequim
     d = menos(cil(23, -6, 6, n=96), cil(15, -9, 9), cil(5, -9, 9)); mais(d, menos(cil(16, -1.5, 1.5), cil(4, -9, 9)))
     for k in range(23):

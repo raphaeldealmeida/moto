@@ -10,6 +10,7 @@
 // de serviço, cap. 16, p. 16-22, e fotos da FI, p. 60 e 89: o estator sai junto com a tampa do magneto.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
+import { fioDoSensor, refArref } from './arrefecimento';
 import { comY, esc, prismaEm, referencias, soma, unit, type Forma, type Geometria, type V3 } from './freio-d';
 import { refTrem } from './trem-forca';
 
@@ -240,6 +241,7 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
     formas: [
       { tipo: 'tubo', raio: 0.006, pontos: caminhoChicote },
       { tipo: 'caixa', centro: CF, ex: [1, 0, 0], dims: [0.045, 0.02, 0.035] },
+      { tipo: 'tubo', raio: 0.0025, pontos: fioDoSensor(refArref(s)) },          // ramo do sensor de temperatura, até a central
     ],
   });
   // Farol (UG2: LED, JL401029, prancha 46, sem soquete de lâmpada nem potência publicada; a E012 usa a H4 da FI anterior) e painel (JL402425): os consumidores que a E012 soma.

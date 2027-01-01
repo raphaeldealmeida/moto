@@ -25,7 +25,6 @@ const LONGE: Record<string, string> = {
   'freio.d.manete': 'a forma simples é uma barra reta; a malha segue o cilindro mestre da página, com a curva da manete',
   'freio.d.cilindro_mestre': 'mesmo ponto de apoio (referencias().mestre); a malha inclui a braçadeira, e o reservatório da simples é mais alto',
   'freio.d.travas': 'a forma simples tem as duas travas; a página desenha uma',
-  'freio.t.pino': 'o pino simples está do outro lado do pistão; a página o põe no furo das pastilhas',
   'freio.t.pedal': 'lugar suposto nas duas; a página põe o pedal 28 mm mais para fora, livre do cilindro mestre',
   'freio.t.pinca': 'mesma âncora (disco e eixo); a malha inclui o suporte, que vai até o eixo e para a frente',
   'freio.t.reservatorio': 'a caixa da forma simples inclui a mangueira, que continua na moto',

@@ -4,8 +4,8 @@ import { PARTES, QUADROS, type Arquivo, type P3 } from '../../pecas/arref-viva';
 import { PARTES_VALV } from '../../pecas/valv-viva';
 import type { Acabamento } from '../estudio';
 
-/** Uma cor, um papel: vermelho, líquido quente; azul, líquido frio; cinza, líquido parado; branco, o ar; amarelo, a cera e o empurrão dela; verde, a mola; escuro, para que lado gira; rosa, a tinta que marca a roda e a pá, e, claro, para que lado a pá gira. */
-export const COR = { quente: 0xe2362a, morno: 0x9a4fb8, frio: 0x1f78e6, parado: 0x7e8894, ar: 0xffffff, bordaAr: 0x20262e, cera: 0xffc21a, ceraFria: 0xeadfc2, bordaCera: 0x4a3a00, mola: 0x2fa06a, bordaMola: 0x083d20, tinta: 0xe0218a, sentido: 0x2b3038, giro: 0xffb8de, claro: 0xf4f1e8 } as const;
+/** Uma cor, um papel: vermelho, líquido quente; azul, líquido frio; cinza, líquido parado; branco, o vento; verde-água, o ar que a ventoinha puxa e a marca de quando ela liga; amarelo, a cera e o empurrão dela; verde, a mola; escuro, para que lado gira; rosa, a tinta no pneu; limão, a tinta numa pá. */
+export const COR = { quente: 0xe2362a, morno: 0x9a4fb8, frio: 0x1f78e6, parado: 0x7e8894, ar: 0xffffff, bordaAr: 0x20262e, puxado: 0x12b3a8, bordaPuxado: 0x04332f, cera: 0xffc21a, ceraFria: 0xeadfc2, bordaCera: 0x4a3a00, mola: 0x2fa06a, bordaMola: 0x083d20, tinta: 0xe0218a, tintaPa: 0xc6ea1e, sentido: 0x2b3038, claro: 0xf4f1e8 } as const;
 const AZUL = new THREE.Color(COR.frio), ROXO = new THREE.Color(COR.morno), VERM = new THREE.Color(COR.quente);
 /** A cor do líquido a `T` °C: azul até 40, vermelho a partir de 97 (motor quente). */
 export const corT = (T: number, em = new THREE.Color()) => { const f = Math.min(1, Math.max(0, (T - 40) / 57)); return f < 0.5 ? em.lerpColors(AZUL, ROXO, f * 2) : em.lerpColors(ROXO, VERM, f * 2 - 1); };
