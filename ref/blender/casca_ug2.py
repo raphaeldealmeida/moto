@@ -2,9 +2,9 @@
 
 Uso: blender -b --python ref/blender/casca_ug2.py -- <saida.glb> [--base]
 Depois: python3 ref/casca_fantasma.py <saida.glb> ns200-ug2.glb, que arruma, comprime (P100) e grava o arquivo do site.
-Entrada: a casca da artista (lab/public/pecas/terceiros/ns200-casca.glb, CC BY-NC 4.0), as peças detalhadas do projeto e dados/casca-ug2-encaixes.json.
-O que faz: separa a casca em pedaços soltos, guarda os que são iguais na UG2, põe rodas e entre-eixos na medida da ficha,
-encaixa freios, amortecedor e balança do projeto e modela em cima das fotos o que mudou. Referencial: x frente, y esquerda, z cima; metros.
+Entrada: as peças detalhadas do projeto e dados/casca-ug2-encaixes.json. A casca começou sobre o modelo da artista (ns200-casca.glb, CC BY-NC 4.0); desde a P91 nenhum pedaço
+da malha dele entra aqui (ref/blender/mapa_antigas.py confere), e o crédito continua no arquivo.
+O que faz: põe rodas e entre-eixos na medida da ficha, encaixa freios, amortecedor e balança do projeto e modela em cima das fotos o resto. Referencial: x frente, y esquerda, z cima; metros.
 Cada malha sai com o nome do acabamento ('pintura', 'faixa', 'fosco'...): a página dá a cor.
 
 Estado em 28/12/2026: estes scripts geram a casca publicada (P75).
@@ -27,7 +27,6 @@ RAIZ = pathlib.Path(__file__).resolve().parents[2]
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 ENC = json.load(open(RAIZ / "dados/casca-ug2-encaixes.json"))
 L, RT, RD = ENC["entreEixos"], ENC["raioT"], ENC["raioD"]
-ANTIGA = {"L": 1.3853, "RT": 0.3188, "RD": 0.2953, "ZD": 0.3185}                      # medidas da casca da artista (ref/blender/casca.py)
 SAIDA = {}                                                              # acabamento -> [(verts, faces)]
 TIPO = {"mascara": 28, "fume": 40}                                                               # acabamento -> ângulo de quina
 
@@ -37,195 +36,13 @@ def por(acab, V, F):
     SAIDA.setdefault(acab, []).append((lugar.leva(np.asarray(V, float)), [list(f) for f in F]))
 
 
-# ---------- 1. A casca antiga em pedaços ----------
 def ler(caminho):
     bpy.ops.object.select_all(action="DESELECT")
     antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=aberto(caminho))
     return sorted([o for o in bpy.data.objects if o not in antes and o.type == "MESH"], key=lambda o: o.name)
 
 
-def pedacos(o):
-    bm = bmesh.new(); bm.from_mesh(o.data); bm.transform(o.matrix_world)
-    bmesh.ops.remove_doubles(bm, verts=bm.verts[:], dist=1e-5); bmesh.ops.triangulate(bm, faces=bm.faces[:]); bm.faces.ensure_lookup_table()
-    visto, out = set(), []
-    for f0 in bm.faces:
-        if f0.index in visto:
-            continue
-        pilha, fs = [f0], []; visto.add(f0.index)
-        while pilha:
-            f = pilha.pop(); fs.append(f)
-            for v in f.verts:
-                for g in v.link_faces:
-                    if g.index not in visto:
-                        visto.add(g.index); pilha.append(g)
-        ix, V, F = {}, [], []
-        for f in fs:
-            F.append([ix.setdefault(v.index, len(ix)) for v in f.verts])
-            for v in f.verts:
-                if ix[v.index] == len(V):
-                    V.append(tuple(v.co))
-        out.append((np.array(V), F))
-    bm.free(); return out
-
-
-# acabamento de cada objeto que fica inteiro; o que não está aqui (nem em PARCIAL) sai
-INTEIROS = {
-    "Plane.065": "pintura", "Plane.003": "grafite", "Plane.005": "fosco", "Plane.006": "banco", "Plane.063": "banco", "Cylinder.012": "pintura",
-    "Plane.069": "fosco", "Cylinder.014": "fosco", "Cube.067": "radiador", "Cube.013": "fosco", "Cylinder.015": "escape", "Cylinder.023": "protetor",
-    "Cylinder.193": "fosco", "Cylinder.126": "corrente", "Cylinder.009": "aro", "Cylinder.011": "aro",
-    "Cylinder.092": "borracha", "Cylinder.093": "borracha",
-    "Cylinder.020": "motor", "Cylinder.022": "motor", "Cylinder.024": "motor", "Cylinder.025": "motor", "Cylinder.026": "motor", "Cylinder.027": "motor",
-    "Cylinder.028": "motor", "Cylinder.029": "motor", "Cylinder.017": "motor", "Cylinder.019": "motor", "Cylinder.076": "prata", "Cylinder.091": "prata", "Cube.060": "prata", "Plane.002": "prata",
-    "Cylinder.107": "prata", "Cylinder.156": "borracha", "Cube.010": "fosco", "Cube.018": "fosco", "Cube.001": "fosco", "Cube.003": "fosco", "Cylinder.084": "brilho", "Cylinder.008": "brilho", "Cylinder.066": "metal", "Cylinder.007": "metal", "Cylinder.062": "metal",
-}
-
-
-SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011"}   # os dois últimos: aros, trocados pelos da P86 (rodas())
-
-
-def fica(nome, lo, hi, n):
-    """Dos objetos que misturam a moto inteira, o que continua valendo na UG2."""
-    cx, cz = (lo[0] + hi[0]) / 2, (lo[2] + hi[2]) / 2
-    if nome in SAIU or (nome in ("Cylinder.007", "Cylinder.062", "Cylinder.091") and .55 < cx < 1.10 and cz < .72):
-        return False                                                    # P70: viga, motor, radiador, quilha, curva do escape e corrente foram refeitos (casca_ug2_mecanica.py)
-    if nome == "Cylinder.025":
-        return False
-    if nome in ("Cylinder.018", "Cylinder.021", "Cylinder.009", "Cylinder.011", "Cylinder.126", "Plane.065", "Cylinder.012", "Cube.010") or nome.startswith("Cylinder.17") or nome == "Cylinder.181":
-        return True
-    if nome == "Cylinder.084" and hi[1] - lo[1] > 0.06 and abs(hi[1] + lo[1]) > 0.4 and cx < 0.4:
-        return False                                                    # pedaleiras do garupa: na foto estão recolhidas; refeitas
-    if abs(lo[1] + hi[1]) > 0.5 and cx < 0.45:
-        return False
-    if nome in ("Cube.001", "Cylinder.007") and 0.19 < cx < 0.30 and cz > 0.70:
-        return False                                                    # parafuso grande sob a rabeta: não existe na UG2
-    if cz > 0.93 and cx > 0.85:                                         # guidão, painel, coluna: refeitos
-        return False
-    if cx > 1.0 and nome in ("Cube.003", "Cylinder.007", "Cylinder.062", "Cylinder.084") and cx > 1.17:
-        return False                                                    # disco, pinça, parafusos e cabos da frente
-    if nome in ("Cylinder.007", "Cylinder.062", "Cylinder.084", "Cylinder.066", "Cube.003", "Cube.001") and (cx < -0.24 or (cx < 0.2 and cz < 0.5)):
-        return False                                                    # disco traseiro e suporte de placa
-    return True
-
-
-# Deformação do corpo: pontos da casca antiga -> os mesmos pontos na foto do lado direito (giro-05), lidos na mesma régua (câmera travada
-# pelos dois eixos das rodas). Placa fina (thin-plate spline) no plano xz; rodas e balança ficam paradas.
-PARES = [
-    ((-.275, 1.025), (-.199, .925)), ((-.195, 1.04), (-.134, .945)), ((.16, 1.025), (.169, .93)), ((.215, .925), (.215, .858)), ((.40, .905), (.42, .825)),
-    ((.55, .92), (.545, .855)), ((.565, 1.03), (.574, .945)), ((.52, .93), (.53, .865)), ((.74, 1.065), (.78, .988)), ((1.10, .875), (1.075, .862)),
-    ((1.215, .735), (1.175, .71)), ((1.14, .665), (1.09, .645)), ((.99, .665), (.955, .645)), ((.295, .80), (.330, .736)), ((.17, .775), (.180, .713)), ((0, .86), (.006, .812)), ((.62, 1.045), (.605, .966)), ((.67, 1.058), (.665, .984)), ((-.10, .91), (-.10, .868)),
-    ((.50, .655), (.50, .59)), ((.655, .77), (.69, .70)), ((.27, .775), (.29, .72)), ((.505, .605), (.50, .545)), ((.495, .50), (.49, .46)), ((.57, .44), (.565, .405)),
-    ((.37, .69), (.36, .62)), ((.47, .605), (.455, .57)), ((.505, .475), (.50, .445)), ((.56, .37), (.55, .36)), ((.69, .42), (.685, .39)), ((.80, .34), (.80, .305)), ((.80, .66), (.80, .60)),
-    ((.96, .30), (.926, .25)), ((.82, .235), (.786, .195)), ((.63, .28), (.592, .28)), ((1.0, .475), (.99, .465)),
-    ((-.065, .71), (-.06, .64)), ((-.36, .375), (-.36, .32)), ((-.26, .625), (-.24, .555)), ((-.30, .52), (-.28, .49)), ((-.10, .27), (-.09, .27)), ((.015, .72), (-.035, .66)), ((.20, .62), (.20, .56)),
-    ((-.28, .86), (-.210, .808)), ((0, .307), (0, .307)), ((.20, .34), (.20, .34)), ((.40, .36), (.40, .355)), ((0, 0), (0, 0)), ((1.363, .296), (1.363, .296)), ((1.363, 0), (1.363, 0)),
-]
-
-
-def placa_fina(pares, suave=2e-4):
-    A = np.array([a for a, _ in pares], float); D = np.array([b for _, b in pares], float) - A; n = len(A)
-    U = lambda P: (lambda r2: r2 * np.log(r2 + 1e-12))(((P[:, None] - A[None]) ** 2).sum(-1))
-    M = np.zeros((n + 3, n + 3)); M[:n, :n] = U(A) + suave * np.eye(n); M[:n, n] = 1; M[:n, n + 1:] = A; M[n, :n] = 1; M[n + 1:, :n] = A.T
-    W = np.linalg.solve(M, np.vstack([D, np.zeros((3, 2))]))
-    return lambda P: P + U(P) @ W[:n] + W[n] + P @ W[n + 1:]
-
-
-LEVA = placa_fina(PARES)
-LARGURA = {"Plane.065": 0.85, "Plane.005": 0.87, "Plane.069": 0.84, "Plane.006": 0.9, "Plane.063": 0.9, "Cylinder.012": 0.9, "Cylinder.023": 0.93, "Cube.010": 0.95, "Plane.003": 0.9, "Cylinder.014": 0.9}
-
-
-def largura(nome, k):
-    if nome == "Cylinder.025" and k == 108:
-        return 0.93
-    return LARGURA.get(nome, 0.92)
-
-
-def casca():
-    e = L / ANTIGA["L"]; kt, kd = RT / ANTIGA["RT"], RD / ANTIGA["RD"]
-    for o in ler(RAIZ / "lab/public/pecas/terceiros/ns200-casca.glb"):
-        nome = o.name
-        if nome not in INTEIROS:
-            continue
-        for k, (V, F) in enumerate(pedacos(o)):
-            lo, hi = V.min(0), V.max(0)
-            if not fica(nome, lo, hi, len(F)):
-                continue
-            acab = INTEIROS[nome]; V = V.copy(); c = (lo + hi) / 2
-            if nome == "Plane.065" and hi[2] < 0.6:
-                continue                                                # tampa do pinhão: refeita na P70
-            if nome == "Cube.003" and V[:, 0].mean() > .78 * e and V[:, 0].mean() < 1.12 * e and V[:, 2].max() < .80:
-                continue                                                # tampas do radiador e suportes: refeitos na P70
-            if nome == "Cylinder.025" and k == 108:
-                acab = "protetor"
-            tras = nome in ("Cylinder.021", "Cylinder.009") or (acab == "faixa_aro" and c[0] < 0.6); frente = nome in ("Cylinder.018", "Cylinder.011") or (acab == "faixa_aro" and c[0] > 0.6)
-            if tras or frente:
-                larg = (0.130 if tras else 0.100) / 0.1207 if acab == "pneu" else (1.0 if tras else 0.9)
-                ex, ez, r = (0, ANTIGA["RT"], kt) if tras else (ANTIGA["L"], ANTIGA["ZD"], kd); r = r if acab == "pneu" else r * (1.008 if tras else 0.985)
-                V = np.stack([(V[:, 0] - ex) * r + (0 if tras else L), V[:, 1] * larg, (V[:, 2] - ez) * r + (RT if tras else RD)], 1)
-                if acab == "aro":                                       # posição dos raios como nas fotos de lado
-                    g, cx, cz = math.radians(4 if tras else 2), 0 if tras else L, RT if tras else RD; x, z = V[:, 0] - cx, V[:, 2] - cz
-                    V[:, 0], V[:, 2] = cx + x * math.cos(g) - z * math.sin(g), cz + x * math.sin(g) + z * math.cos(g)
-            else:
-                V[:, 0] *= e; V[:, 1] *= largura(nome, k)
-                V[:, [0, 2]] = LEVA(V[:, [0, 2]])
-            if abs(V[:, 1].mean()) > 0.17 and V[:, 2].max() < 0.5 and 0.3 < V[:, 0].mean() < 0.8:
-                V[:, 2] -= 0.006; V[:, 1] *= 0.972                      # pedais e pedaleiras
-            if nome == "Cylinder.015":
-                V[:, 1] += 0.05                                         # curva do escape: na foto desce mais à esquerda
-            if acab == "protetor":
-                V[:, 2] -= 0.016; V[:, 0] -= 0.006; V[:, 1] *= 0.973
-            if nome == "Cube.003" and V[:, 2].min() > .78 and V[:, 2].max() < .90 and V[:, 0].max() > 1.08:
-                continue                                                # suporte solto acima do pisca, da moto antiga
-            if nome == "Cube.001" and -.23 < V[:, 0].min() and V[:, 0].max() < .02 and V[:, 2].min() > .78 and V[:, 2].max() < .88 and np.abs(V[:, 1]).min() > .04:
-                continue                                                # treliça, tambor e chapa do suporte de placa antigo; o da UG2 está em traseira()
-            if nome == "Cube.003" and .34 < V[:, 0].min() and V[:, 0].max() < .50 and V[:, 1].min() > .10 and V[:, 1].max() < .15 and V[:, 2].min() > .48:
-                continue                                                # haste dobrada solta atrás da mola
-            if nome == "Cylinder.084" and V[:, 2].min() > .53 and V[:, 2].max() < .64 and np.ptp(V[:, 1]) > .25 and V[:, 0].min() > .33 and V[:, 0].max() < .55:
-                continue                                                # travessa que cruzava a mola
-            if nome == "Cube.001" and V[:, 0].max() > .70 and V[:, 0].min() < .50 and V[:, 2].max() > .70:
-                continue                                                # reforço interno do quadro antigo
-            if nome == "Cylinder.084" and V[:, 1].max() < -.15 and V[:, 0].max() > .60:
-                continue                                                # pedal do freio: refeito na P70
-            if nome in ("Cube.003", "Cylinder.007") and V[:, 0].min() > .480 and V[:, 0].max() < .524 and V[:, 2].min() > .538 and V[:, 2].max() < .572 and np.abs(V[:, 1]).min() > .128:
-                continue                                                # parafuso e presilha da tampa lateral antiga (P95)
-            if nome == "Cube.003" and V[:, 0].min() < .70 and V[:, 0].max() > 1.10 and V[:, 2].min() > .68:
-                continue                                                # caixa dobrada da moto antiga no lugar da tampa central do tanque (P92)
-            if nome == "Plane.005":
-                V[:, 2] += .004; V[:, 1] += .002 * np.sign(V[:, 1])     # a aba da frente da tampa lateral entra por baixo desta chapa (P95)
-            if 0.19 < V[:, 0].min() and V[:, 0].max() < .48 and V[:, 2].min() > .455 and V[:, 2].max() < .63 and np.abs(V[:, 1]).min() > .11:
-                V = bacalhau(V)
-            if acab == "fosco" and V[:, 0].min() < -.15 and V[:, 0].max() < .02 and V[:, 2].min() > .885 and np.ptp(V[:, 0]) > .1:
-                continue                                                # alças do garupa: refeitas na P71 (casca_ug2_corpo.py)
-            if acab == "fosco" and V[:, 2].min() > .60 and V[:, 2].max() < .97 and ((V[:, 0].max() > 1.15 and V[:, 0].min() > .90) or (V[:, 0].min() > .50 and V[:, 0].max() < .66 and V[:, 2].min() > .84)):
-                continue                                                # chapa atrás da aba e almofada do tanque: refeitas na P71
-            if nome in ("Cube.010", "Cube.013") and len(F) > 200:
-                V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
-            with lugar.corpo(lugar.corpo_antigo(nome, V.min(0), V.max(0))):
-                por(acab, V, F)
-
-
-def bacalhau(V):
-    """P95: o olhal da frente do suporte da pedaleira entrava 5 mm na tampa lateral; recua 10 mm e desce 2 (nas fotos giro-05 e giro-11 ele está de 16 a 20 mm para trás). O resto do suporte não anda."""
-    V = V.copy(); w = np.clip((V[:, 2] - .49) / .06, 0, 1) * np.clip((V[:, 0] - .385) / .045, 0, 1); w = w * w * (3 - 2 * w)
-    V[:, 0] -= .010 * w; V[:, 2] -= .002 * w; return V
-
-
-def alisa(V, F):
-    """Junta os triângulos em quadriláteros e subdivide com curva (Catmull-Clark), guardando as quinas vivas."""
-    bm = bmesh.new(); vs = [bm.verts.new(v) for v in V]
-    for f in F:
-        try:
-            bm.faces.new([vs[i] for i in f])
-        except ValueError:
-            pass
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:]); bmesh.ops.join_triangles(bm, faces=bm.faces[:], angle_face_threshold=math.radians(35), angle_shape_threshold=math.radians(50))
-    c = bm.edges.layers.float.new("crease_edge")
-    for e in bm.edges:
-        e[c] = 1.0 if len(e.link_faces) != 2 else min(1.0, max(0.0, (e.calc_face_angle(0) - math.radians(45)) / math.radians(25)))
-    me = bpy.data.meshes.new("a"); bm.to_mesh(me); bm.free(); o = bpy.data.objects.new("a", me); bpy.context.collection.objects.link(o); m = o.modifiers.new("s", "SUBSURF"); m.levels = 1; bpy.context.view_layer.update()
-    r = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; r.calc_loop_triangles(); out = np.array([v.co[:] for v in r.vertices]), [list(t.vertices) for t in r.loop_triangles]; bpy.data.objects.remove(o); return out
-
-
-# ---------- 2. As peças do projeto no lugar ----------
+# ---------- as peças do projeto no lugar ----------
 def base3(q, o):
     return Matrix([[q["x"][i], q["y"][i], q["z"][i], o[i]] for i in range(3)] + [[0, 0, 0, 1]])
 
@@ -351,7 +168,6 @@ CREDITO = ("Casca adaptada do modelo 3D \"Motorcycle Bajaj Pulsar NS 200\" por N
 
 if __name__ == "__main__":
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    casca()
     mecanica()
     if "--base" not in ARGS:
         sys.path.insert(0, str(RAIZ / "ref/blender")); import casca_ug2_pecas as pecas

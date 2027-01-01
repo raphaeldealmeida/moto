@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 333 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 334 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,12 +583,12 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117; P121, P111 e P112; P131, P132 e P133 | 01/01/2027 | |
-| 1 | P91, lotes 3 a 6 · o que ainda é da moto antiga | em andamento, no CLI | as que mexem na casca |
-| 2 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | em andamento, no CLI, sem mexer na casca | as que mexem na casca |
-| 3 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 1 e a 2 | as que mexem na casca |
-| 4 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 3 | as que mexem na casca |
-| 5 | P124 · dois enquadramentos, P134 · anel do tensor e aba do cubo, P135 · tampa da embreagem e mecanismo de troca, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | próxima vaga | |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117; P121, P111 e P112; P131, P132 e P133; P91, lotes 3 a 6 | 01/01/2027 | |
+| 1 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | em andamento, no CLI, sem mexer na casca | as que mexem na casca |
+| 2 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 1 | as que mexem na casca |
+| 3 | P115 e P136 · quatro peças em 3,0, aba do painel, tampa central e moldura da rabeta | espera a 2 | as que mexem na casca |
+| 4 | P91, lote 7 · peças por dentro ainda em formas simples (garfo, farol, painel, cavaletes e outras). Grande: dividir por sistema quando chegar a vez | próxima vaga | P128 |
+| 5 | P124 · dois enquadramentos, P134 · anel do tensor e aba do cubo, P135 · tampa da embreagem e mecanismo de troca, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | em andamento, no CLI | |
 | 6 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
@@ -699,7 +699,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P78 · Tensor, anel O e junta na ficha do catálogo (31/12/2026): as mesmas malhas da página das válvulas, com links para a vista por dentro.
 - [x] P80 · Catálogo: 3D das peças em volta do tensor (31/12/2026): comando, roda dentada, corrente, guias, rolamentos, trava, espaçador e parafusos, nas fichas da carburada e da UG2; só o que já estava modelado.
 - [x] P90 · Moto inteira em 3D, ver de perto (31/12/2026): foco com dois cliques ou toques, zoom no cursor, seis botões de regiões, o que tapa vira vulto, e as rodas da P86 na casca (9,5 MB). Só verificação.
-- [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (para-lama traseiro, tampas laterais, que são a P95, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes; o das rodas foi feito na P90; a capa do tanque, o tanque e a tampa da embreagem entraram em 31/12/2026. O lote 2 ("Peças por dentro" com as malhas prontas) foi feito em 01/01/2027: 132 das 206 peças.
+- [ ] P91 · Lote 7: peças por dentro ainda sem malha (os lotes 1 a 6 estão feitos: nada da moto antiga na moto inteira).
 - [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: suportes do motor feitos (56JL0601 e 56JL0701, com as chapas do radiador) e as peças da embreagem da UG2 também (com os 30 dentes dos discos de aço corrigidos); a tampa da embreagem, o tanque interno, as tampas laterais e a capa do tanque também (as duas últimas abaixo da meta dos juízes); o grupo A acabou em 01/01/2027 com a tampa central, a moldura da rabeta, a aba do painel e os defletores do radiador; faltam 23 cuja forma já existe na moto inteira e 9 simples com uma foto só.
 - [x] P94 · Capa do tanque refeita, 3,5 e 3,5 dos juízes, na meta (01/01/2027). Só verificação.
 - [x] P95 · Moto inteira em 3D: tampas laterais da UG2 no lugar das antigas, com a viga e a borda do banco acertadas pelas fotos (01/01/2027). Silhueta igual; encontro com as vizinhas 3 e 3 dos juízes. Só verificação.
@@ -742,6 +742,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P133 · Mola do garfo: 14 N/mm na Aula 16 e no E009 (01/01/2027). Só verificação.
 - [ ] P134 · Miúdos: anel do tensor e lado da aba do cubo.
 - [ ] P135 · Tampa da embreagem, mecanismo de troca, saída do radiador e acabamento da balança.
+- [ ] P136 · Quatro peças da casca em 3,0.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

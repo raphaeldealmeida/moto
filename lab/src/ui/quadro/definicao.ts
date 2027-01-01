@@ -6,7 +6,7 @@ import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 
 export type VerQ = 'tudo' | 'quadro' | 'fixa';
 export type FocoQ = 'tudo';
-export type NomeVistaQ = 'lado' | 'cima' | 'alto' | 'fixa' | 'frente' | 'tras' | 'corte' | 'joelho' | 'separada' | 'direita';
+export type NomeVistaQ = 'lado' | 'cima' | 'alto' | 'fixa' | 'frente' | 'tras' | 'corte' | 'joelho' | 'separada' | 'direita' | 'ganha';
 
 /** Ponto da moto (mm: frente, esquerda, cima) na cena. */
 export const naCenaQ = (p: readonly number[]): P3 => [-p[1], p[2], -p[0]];
@@ -14,11 +14,12 @@ const vista = (a: P3, d: P3, w: number, h: number, moto = 0, up?: P3): Vista => 
 const VISTAS: Record<NomeVistaQ, Vista> = {
   lado: vista([640, 0, 590], [0.1, 1, 0.1], 2200, 1280, 1), direita: vista([640, 0, 590], [0.1, -1, 0.1], 2200, 1280, 1), cima: vista([530, 0, 560], [-0.05, 0, 1], 1430, 620, 0, [0, -1, 0]), alto: vista([560, 0, 560], [0.35, 0.8, 0.75], 1300, 900, 0),
   fixa: vista([500, 0, 575], [-0.5, 1, 0.5], 1240, 820, 0), frente: vista([850, 0, 450], [0.42, 1, 0.24], 1580, 1180, 0.35), tras: vista([420, 0, 450], [-0.42, 1, 0.24], 1560, 1150, 0.35),
+  ganha: vista([520, 0, 560], [0.13, 0.5, 1], 1500, 880, 0),
   corte: vista([744, 0, 570], [1, 0.16, 0.3], 480, 520, 0), joelho: vista([560, 0, 590], [-0.75, 0.42, 1], 1100, 1020, 0.55), separada: vista([520, 0, 520], [0.15, 1, 0.22], 2500, 1420, 0),
 };
 /** Em tela estreita a cena larga é vista de mais perto, no pedaço que importa. */
 const EM_PE: Partial<Record<NomeVistaQ, Vista>> = {
-  lado: vista([680, 0, 590], [0.35, 1, 0.16], 1950, 1280, 1), cima: vista([560, 0, 560], [-0.05, 0, 1], 600, 1360, 0, [1, 0, 0]), alto: vista([540, 0, 560], [0.75, 0.6, 0.75], 1130, 1010, 0), fixa: vista([480, 0, 575], [-0.85, 0.8, 0.55], 1100, 1000, 0),
+  lado: vista([680, 0, 590], [0.35, 1, 0.16], 1950, 1280, 1), cima: vista([560, 0, 560], [-0.05, 0, 1], 600, 1360, 0, [1, 0, 0]), alto: vista([540, 0, 560], [0.75, 0.6, 0.75], 1130, 1010, 0), ganha: vista([530, 0, 560], [0.75, 0.3, 1.1], 1290, 1280, 0), fixa: vista([480, 0, 575], [-0.85, 0.8, 0.55], 1100, 1000, 0),
   frente: vista([850, 0, 450], [0.8, 1, 0.3], 1280, 1230, 0.35), tras: vista([360, 0, 450], [-0.8, 1, 0.3], 1280, 1200, 0.35), joelho: vista([540, 0, 590], [-0.9, 0.3, 1], 940, 1060, 0.55), separada: vista([520, 0, 520], [0.6, 1, 0.3], 2200, 1500, 0),
 };
 
@@ -40,7 +41,7 @@ export const PASSOS: PassoQ[] = [
     mais: 'O chão empurra a roda para cima. No buraco é parecido: o golpe vem da borda dele. Como o garfo é comprido, ele age como alavanca: por isso há um rolamento em cima e outro embaixo, longe um do outro, e a luz entra na caixa pelos dois. Veja em <a href="#F5-DIRECAO">Direção por dentro</a>.' },
   { pergunta: 'E quando é a roda de trás que bate?', opcoes: ['Por dois lugares: o pivô e o amortecedor', 'Só pelo pivô', 'Só pela corrente'], certa: 0, resposta: 'Chão, roda e balança. Dali o golpe entra no quadro por dois lugares: o pivô e o parafuso de cima do amortecedor.', ver: 'tudo', sit: 'buraco_t', dura: 9, acende: 0.12, lista: 'buraco_t', cam: [[0, 'lado'], [0.08, 'lado'], [0.4, 'tras']],
     mais: 'A roda sobe e a balança gira no pivô. O amortecedor encolhe e gasta parte do golpe, e empurra a travessa em que está preso. Veja em <a href="#F5-SUSPT">Suspensão traseira</a>.' },
-  { pergunta: 'O que se ganha com uma viga de cada lado do motor?', opcoes: ['A moto gasta menos gasolina', 'Caminho direto, firmeza contra a torção e espaço', 'O motor esfria melhor'], certa: 1, resposta: 'Três coisas: caminho direto da direção ao pivô, resistência à torção e espaço para o motor entre as vigas.', ver: 'quadro', sit: 'contorno', so: true, dura: 9, acende: 0.05, lista: 'ganha', cam: [[0, 'cima'], [0.12, 'cima'], [0.5, 'alto']],
+  { pergunta: 'O que se ganha com uma viga de cada lado do motor?', opcoes: ['A moto gasta menos gasolina', 'Caminho direto, firmeza contra a torção e espaço', 'O motor esfria melhor'], certa: 1, resposta: 'Três coisas: caminho direto da direção ao pivô, resistência à torção e espaço para o motor entre as vigas.', ver: 'quadro', sit: 'contorno', so: true, dura: 9, acende: 0.05, lista: 'ganha', cam: [[0, 'cima'], [0.12, 'cima'], [0.5, 'ganha']],
     mais: `<b>Caminho direto:</b> a viga vai da caixa de direção ao pivô pelo lado do motor, sem descer pela frente e passar por baixo dele. <b>Resiste à torção:</b> duas vigas altas e afastadas uma da outra são mais difíceis de torcer. Esses dois pontos estão numa página da Bajaj sobre a Pulsar NS125, que também é perimetral; é texto de divulgação. <b>Espaço:</b> o motor fica entre elas. Este é explicação geral. <b>O que a Bajaj afirma</b> (manual de serviço da FI ABS, versão anterior à UG2, p. 24 do PDF): ${FRASE_BAJAJ} que o da Pulsar 220. É frase do fabricante; não foi medido nem calculado aqui. Rigidez lateral é o quanto ele resiste a entortar para os lados: é parente da torção, mas não é a mesma medida.` },
   { pergunta: 'Todo desenho de quadro é uma troca. Qual é o preço deste?', opcoes: ['Não tem preço', 'Ele não aguenta garupa', 'Ocupa largura e atrapalha mexer no motor'], certa: 2, resposta: 'As vigas ocupam largura entre o motor e os joelhos, e deixam menos lugar para a mão e a ferramenta.', ver: 'quadro', so: true, dura: 7, acende: 2, lista: 'custa', cam: [[0, 'alto'], [0.1, 'alto'], [0.55, 'joelho']],
     mais: '<b>Largura:</b> as vigas passam entre o motor e os joelhos de quem pilota, e ocupam esse espaço. <b>Acesso ao motor:</b> com uma viga de cada lado, sobra menos lugar para a mão e a ferramenta. As duas coisas são explicação geral, sem número da NS200. Para comparar com o berço e a treliça, veja a <a href="../aulas/17-quadro-e-direcao.html">Aula 17</a>.' },

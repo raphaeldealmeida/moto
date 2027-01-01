@@ -29,11 +29,11 @@ export function livre(x: { sit: Sit | ''; ver: VerQ; corte: boolean; separa: boo
 }
 const cor = (c: string, t: string) => `<span class="sis-cor" style="background:${c}"></span>${t} `;
 export function textoDoPe(x: DoPassoQ & { m: number; corte: boolean }): [texto: string, regua: string, legenda: string] {
-  const base = cor(COR_VIGA, 'vigas e caixa de direção') + cor(COR_TRAS, 'tubos do banco'), s = x.sit && SITUACOES[x.sit];
-  if (x.lista === 'ganha') return ['<b>O que se ganha:</b> caminho direto · resiste à torção · espaço para o motor', '0%', `${base}<br>Caminho direto e torção: Bajaj, página da Pulsar NS125. Espaço: explicação geral.`];
+  const base = cor(COR_VIGA, 'vigas e caixa de direção') + cor(COR_TRAS, 'tubos do banco e motor'), s = x.sit && SITUACOES[x.sit];
+  if (x.lista === 'ganha') return ['<b>O que se ganha:</b> caminho direto · resiste à torção · espaço para o motor', '0%', `${base}${cor(COR_FORCA, 'o contorno')}<br>Caminho direto e torção: Bajaj, página da Pulsar NS125. Espaço: explicação geral.`];
   if (x.lista === 'custa') return ['<b>O preço:</b> largura nos joelhos · menos acesso ao motor', '0%', `${base}<br>Explicação geral, sem número da NS200.`];
   if (x.corte) return ['As duas vigas cortadas, de frente: <b>altas, ocas e afastadas</b>, com o motor no meio', '0%', `${base}<br>O oco e a espessura da chapa (2,5 mm) são supostos: nenhuma fonte mostra a viga por dentro.`];
-  if (s) return [`<b>${s.titulo}</b><br>${s.caminho}`, `${(100 * x.m).toFixed(1)}%`, `${base}${x.sit === 'contorno' ? cor(COR_FORCA, 'o contorno em volta do motor') : `${cor(COR_FORCA, 'por onde a força passa')}<br>As pontas claras andam para onde a força segue. A luz não mostra quanto ela vale.`}`];
+  if (s) return [`<b>${s.titulo}</b><br>${s.caminho}`, `${(100 * x.m).toFixed(1)}%`, `${base}${x.sit === 'contorno' ? cor(COR_FORCA, 'o contorno em volta do motor') : `${cor(COR_FORCA, 'por onde a força passa')}<br>As pontas claras andam para onde a força segue. A luz não mostra quanto ela vale.${/massa/.test(s.caminho) ? ' Massa: o motor, a moto e quem pilota.' : ''}`}`];
   if (x.fixa) return ['<b>Onde cada coisa prende no quadro</b>', '0%', `${base}${cor(COR_FIXA, 'parafuso ou eixo')}`];
   return ['O quadro, no lugar dele na moto', '0%', base];
 }

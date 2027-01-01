@@ -109,7 +109,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | feito (31/12/2026) |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
-| P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
+| P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | lotes 1 a 6 feitos (01/01/2027); falta o 7 |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026); grupo A completo (01/01/2027); faltam os grupos B e C |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | feito (01/01/2027) |
@@ -154,6 +154,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | feito (01/01/2027) |
 | P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
 | P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | aberta |
+| P136 | Casca: para-lama de trás, capa da corrente, suporte do garupa e cilindro mestre de trás, em 3,0 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1002,6 +1003,8 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 ## P91: moto inteira em 3D só com peças da UG2
 
+**Lotes 3 a 6 feitos (01/01/2027):** traseira, chapa sob o tanque, suportes, pedaleiras, câmbio e cilindro mestre de trás refeitos como na UG2; `mapa_antigas.py` imprime "ANTIGOS 0" (eram 168 pedaços). Passam 5 de 9 peças; para-lama de trás, capa da corrente, suporte do garupa e cilindro mestre de trás ficam em 3,0 (P136). A silhueta média das 14 fotos sobe de 0,9168 para 0,9177; a das 4 guardadas cai 0,0005. Só verificação; laudo em `docs/lotes/conferencia-p91.md`. Falta o lote 7 (peças por dentro sem malha).
+
 **Pedido do dono (31/12/2026):** trocar todas as peças da moto inteira em 3D pela versão UG2.
 **Ler:** `lab/src/ui/moto.ts`; `ref/blender/casca_ug2.py` (`INTEIROS`, `fica`, `mecanica`) e os `casca_ug2_*.py`; as P68, P76, P86, P89 e P90; skills `referencias` e `mecanismo-vivo`; `docs/lotes/regua-juizes.md`.
 **Situação (levantada em 31/12/2026):** a tela tem duas metades, e cada uma tem o seu problema.
@@ -1572,3 +1575,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** relatório das três; laudos `cambio-corrente-p121.md` e `bomba-mestre-p112.md`.
 **Fazer:** tampa da embreagem (face do emblema a 143 ± 7 mm do meio nas fotos, 164 a 167 no 3D); mecanismo de troca (a chapa entra 5,9 mm na cesta da embreagem; trinco a 0,9 mm da cesta e a 2,0 da bomba de óleo); saída de baixo do radiador (15 a 20 mm abaixo da foto); reforços e curva da balança, e topo do tambor em degraus, apontados pelos juízes.
 **Pronto:** cada peça dentro da faixa da medida, ou o motivo; nenhum par novo de peças que se atravessam; páginas que as usam conferidas; juízes em 3,5 ou mais onde a forma mudar; testes passam.
+
+## P136: quatro peças da casca em 3,0
+
+**Origem (01/01/2027):** P91, lotes 3 e 5.
+**Fazer:** achar foto da peça solta do para-lama de trás (DT181416), do cilindro mestre de trás e do suporte esquerdo do garupa; refazer as três e a capa da corrente (JL181205) pelos motivos escritos nas fichas.
+**Pronto:** 3,5 ou mais em cada uma, ou o motivo na ficha; silhueta das 14 fotos igual ou melhor; nada entra em roda ou pneu; testes passam.
