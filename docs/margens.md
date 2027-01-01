@@ -773,6 +773,33 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 
 **Resultado (01/01/2027; só verificação):** passa nos seis itens, com uma ressalva no 3, conferido de olho em oito fotos. (1) virabrequim × tampa do magneto: de 20 para 4,6 mm; eixo de entrada × tampa da embreagem: 2,8 mm. (2) câmeras novas: 0,9054 para 0,9085, com as oito fotos subindo; câmera reajustada: 0,9126 para 0,9173, com as catorze subindo. (3) nada entra em pneu; banco, chifre e tampa do pinhão foram acertados para não abrir vão; ressalva: na fresta do nariz do banco, que a foto também tem, uma peça de dentro aparece uns 2 pixels a mais. (4) tampas laterais e defletores descem com o quadro por um número só, com a mesma malha. (5) os três juízes preferiram a nova: 4,5, 4,5 e 4,5/4, contra 2, 2 e 2,5/2; a junta do chifre e um parafuso foram refeitos depois da rodada, sem novo julgamento. (6) 3,78 MB. Laudo: `docs/lotes/altura-casca-p122.md`.
 
+## P91, lotes 3 a 6: o que ainda era da moto antiga na moto inteira (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: fotos e pranchas entram na montagem.
+**Mapa de hoje** (`ref/blender/mapa_antigas.py`): 168 pedaços, 21105 faces. Lote 3: os dois para-lamas de trás. Lote 4: a chapa sob a capa do tanque, a caixa sob o tanque e dois tubos atrás do radiador. Lote 5: suportes das pedaleiras (dianteiros e traseiros), pedaleiras do piloto, pedal e haste do câmbio, cilindro mestre do freio de trás e o que se prende a eles. Lote 6: parafusos e pinos soltos.
+**Identificação:** o que aparece junto da roda não é o "para-lama traseiro interno" dos anúncios 00531712 e 00515549 (JL181209, que fica debaixo da rabeta), como a ficha dizia. São três peças da prancha 45: a capa da corrente com para-lama (JL181205), o acabamento da balança (JL181253) e o para-lama de trás com braços (DT181416).
+**Fotos que não servem para modelar** (ficam para a silhueta): 00531714-3, -4 e -7; 00515555, 00515303, 00515304, 00515296, 00515297, 00515309 e 00515300 inteiros; 00515305-4 a -6; e, na moto montada, giro-03, -07, -10 e -13, como desde a P68. Todas foram vistas em miniatura ao escolher o anúncio; nenhuma cota sai delas.
+**Lugar e escala:** pelas oito câmeras da P122 (`medir_casca.py`), com pontos lidos em duas fotos ou mais. Sem cota publicada.
+**Suposto:** espessuras, fundo dos relevos, o lado que nenhuma foto mostra; suporte traseiro esquerdo como espelho do direito, que é o que tem foto; para-lama de trás sem foto solta, só montado.
+
+Passa, lote por lote (3, 4 e 5), se:
+1. o inventário foi escrito por juiz sem contexto antes do script, e cada item dele está na peça ou na lista do que falta;
+2. três juízes sem contexto, às cegas, com a versão antiga ao lado e a ordem trocada, dão média de 3,5 ou mais à forma de cada peça (foto | modelo pela mesma câmera), sem arredondar. Uma correção por peça, com juízes novos; abaixo da meta, publica assim mesmo, com a nota e o motivo no laudo;
+3. a silhueta nas fotos soltas guardadas é dita peça por peça; nas 14 fotos do giro, com a rotina de sempre, a média não cai mais de 0,001, e nas quatro guardadas a média não cai;
+4. nada entra em roda nem pneu, e nenhum vão novo aparece nos encontros;
+5. sem facetas à vista, sem logo, sem contorno de foto extrudado; casca até 9,5 MB.
+
+Lote 6: cada pedaço é conferido nas fotos. Existe na UG2: é refeito no lugar. Não aparece em foto nenhuma e fica escondido: sai. Nos quatro lotes, o mapa tem de imprimir "ANTIGOS 0", ou o que sobrar fica escrito com o motivo.
+
+**Resultado (01/01/2027; só verificação): passa em parte.**
+1. Inventário: nos pés, antes do script; na traseira e na chapa do meio, **depois** dele. Não passa nesses dois.
+2. Notas: passam o acabamento da balança (4,0), a chapa sob o tanque (4,0), os suportes do piloto (3,67), as pedaleiras (4,0) e o câmbio (4,0). Não passam, com 3,0 cada: capa da corrente, para-lama de trás, suporte do garupa e cilindro mestre de trás. Em todas as peças, todos os juízes preferiram a nova.
+3. Silhueta do giro, com a rotina de sempre: a média das 14 sobe de 0,9168 para 0,9177 (passa) e a das quatro guardadas cai de 0,9269 para 0,9264 (não passa, por 0,0005). Com as câmeras paradas nas do começo, as duas sobem: 0,9180 e 0,9276.
+4. Nada entra em roda nem pneu.
+5. 4,41 MB, sem logo nem contorno extrudado. O mapa imprime "ANTIGOS 0".
+
+Laudo: `docs/lotes/conferencia-p91.md`.
+
 ## P121 e P111: pinhão, eixos do câmbio, pivô e linha da corrente (regra escrita antes de mover qualquer peça e de julgar, 01/01/2027)
 
 **Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.

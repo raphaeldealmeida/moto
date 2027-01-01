@@ -164,9 +164,12 @@ def tudo(por, SAIDA, ENC):
     import casca_ug2_detalhe as d
     import casca_ug2_mecanica as m
     import casca_ug2_corpo as corpo
+    import casca_ug2_meio as meio
+    import casca_ug2_pes as pes
+    import casca_ug2_traseira as tras
     corpo.tudo(P, dois, SAIDA)
     pneus(P, L, RT, RD); garfo(P, L, RD); guidao(P, dois); d.farol(P, dois); d.paralama(P, dois, L, RD); traseira(P, dois); d.lanterna(P, SAIDA)
-    d.amortecedor(P, ENC); m.tudo(P, RT); d.corpo(P, SAIDA); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
+    d.amortecedor(P, ENC); m.tudo(P, RT); meio.tudo(P); tras.tudo(P); pes.tudo(P); d.esticador(P, SAIDA, ENC); d.tampa_tanque(P, SAIDA); faixas(P, SAIDA, L, RT, RD)
     mestre(ENC)
 
 
@@ -282,10 +285,6 @@ def traseira(P, dois):
     sec = lambda x, w, z0, z1: [(x, y, z) for y, z in ((-w, z1), (-w, z0 + .030), (-w * .86, z0 + .008), (-w * .62, z0), (w * .62, z0), (w * .86, z0 + .008), (w, z0 + .030), (w, z1))]
     P("fosco", loft([sec(.150, .070, .712, .745), sec(.200, .086, .690, .745), sec(.262, .090, .668, .735), sec(.318, .090, .650, .725), sec(.352, .088, .652, .725), sec(.395, .090, .664, .738), sec(.448, .088, .668, .738)], .004))
     pisca(P, dois, R(-.248, .062, .806), R(-.004, .120, .004), -1)
-    # pedaleiras do garupa, deitadas para trás ao longo do subquadro (giro-05), com frisos na borracha e a dobradiça embaixo
-    eixo = R(-.050, 0, .080); eixo /= np.linalg.norm(eixo); o = R(.236, .208, .492); l = R(eixo[2], 0, -eixo[0]); q = lambda h, a, b: [o + eixo * h + l * a * i + R(0, b * j, 0) for i, j in ((-1, -.6), (-.6, -1), (.6, -1), (1, -.6), (1, .6), (.6, 1), (-.6, 1), (-1, .6))]
-    P("borracha", *dois(loft([q(.004, .008, .010), q(.012, .011, .013), q(.070, .012, .014), q(.092, .010, .012), q(.100, .005, .007)], .001)), *[m for k in range(9) for m in dois(loft([q(.016 + .008 * k, .0125, .0155), q(.0195 + .008 * k, .0125, .0155)]))])
-    P("prata", *dois(tubo([o + eixo * -.004 + R(0, -.016, 0), o + eixo * -.004 + R(0, .016, 0)], .0065, 14))); P("fosco", *dois(loft([[o + eixo * h + l * a * i + R(0, b, 0) for i, b in ((-1, -.052), (1, -.052), (1, .010), (-1, .010))] for h, a in ((-.024, .010), (-.004, .012))], .003)))
 
 
 def mestre(ENC):

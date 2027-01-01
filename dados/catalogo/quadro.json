@@ -11854,7 +11854,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL113060-suporte-pedaleira-direito-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709944/00531640-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-d-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. D DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531640; peça da Dominar NS 200 2025-2026, a UG2; na face de dentro a fundição grava JL113002, e não o código da prancha; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "44cfba041364fe8990a2b3709106a4d2e4dd17a9d1a6470d4f1041932a9e5487"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113060-suporte-pedaleira-direito-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709945/00531640-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-d-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. D DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531640; peça da Dominar NS 200 2025-2026, a UG2; na face de dentro a fundição grava JL113002, e não o código da prancha; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "4108ce7f045997475dec80863557a1d87b07d11425a2ab1b877c3120dc0c5dbb"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113060-suporte-pedaleira-direito-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709946/00531640-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-d-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. D DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531640; peça da Dominar NS 200 2025-2026, a UG2; na face de dentro a fundição grava JL113002, e não o código da prancha; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "5d1b722ee30c16df48f8d5b12050a68405804bdec78a3255f96e7f3626776783"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113060-suporte-pedaleira-direito-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709947/00531640-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-d-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. D DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531640; peça da Dominar NS 200 2025-2026, a UG2; na face de dentro a fundição grava JL113002, e não o código da prancha; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "c2484702e0008d526b9fb69f03e1e3a1d6cfcfa88de9bf341cf4007439f1c3ce"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113060-suporte-pedaleira-direito-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709948/00531640-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-d-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. D DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531640; peça da Dominar NS 200 2025-2026, a UG2; na face de dentro a fundição grava JL113002, e não o código da prancha; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "3e459274e477ee61a1d6dcb74abd809a47f785ec85953285c79971a382436864"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -11889,7 +11945,85 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709996/00531632-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "c78fc4e63444d5029b88d42f9ea12a8914f5993ab5e0e16e2cf318efdc950e1e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709998/00531632-7.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f0376ce9225dfefab365a940763e445d1b0e03500d79d007fddc83bd38f85f51"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709999/00531632-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "cd0e795248d662f1600b989e4b1b2403357aba2ae5fb587873a98ebee2f87958"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710000/00531632-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "8348f2686deb0bc7f80e60c0a1a4c62e6dbc18aa9d21ee1599a89b80cd1e9228"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710002/00531632-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "3c8a85ad4dffa59a32dc28c68727d73a82d79d2798a3569f64b32a5340bc47b6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710004/00531632-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "4d0d4b8500e0299099222f96752721d33a016cc14de9ff05ce312c09c0031fcd"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF113006-pedaleira-direita-chapamoto-7.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710006/00531632-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-direi-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 7 do anúncio \"PEDALEIRA DIANTEIRA DIREI C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531632; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "78fba5410bfbaa5a91a7f0f94e1c9e7b72ecf14d65ad9d4b828cbceb2546f799"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -11994,7 +12128,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL113057-suporte-pedaleira-esquerdo-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709963/00531639-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-e-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. E DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531639; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "ddedccbdddc57413eead64f62a23285c385544da1bf2d6c031440b06fb75013a"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113057-suporte-pedaleira-esquerdo-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709964/00531639-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-e-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. E DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531639; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f95ad08214db1bd1e5067d2e40d7d91f154d322b1e024d825349f8f95c745fcc"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113057-suporte-pedaleira-esquerdo-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709965/00531639-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-e-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. E DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531639; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b57f57b692a193fa513ed582d681dd9af79f9d9056eb1c6cf81a01ecc0005e9e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113057-suporte-pedaleira-esquerdo-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709966/00531639-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-e-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. E DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531639; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "09653b34cabc279912c71fccb24d62ffbd6eeb72714dd118715e39bca924c684"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113057-suporte-pedaleira-esquerdo-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709967/00531639-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-diant-e-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"BACALHAU SUPORTE PEDALEIRA DIANT. E DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531639; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "d6d240c1d7a2601851d7c519b1393eb7db7261a08a4edd6766c1361c793b14de"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -12029,7 +12219,63 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL113009-pedaleira-esquerda-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710001/00531633-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-esque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PEDALEIRA DIANTEIRA ESQUE C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531633; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "6a8e465ed5508ff06fa852fab399bce5f9e923b997c389b3630184e6dfe07e82"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113009-pedaleira-esquerda-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710003/00531633-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-esque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PEDALEIRA DIANTEIRA ESQUE C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531633; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "7ffcd01949d5e8a53ac3b1ec9a942a53290baa2d0f08e5512cbf8bd81dc18d33"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113009-pedaleira-esquerda-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710005/00531633-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-esque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PEDALEIRA DIANTEIRA ESQUE C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531633; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "0aa531f315960f49447d6b4be97b43cb912b5f2cfd61f93fcebe1cfb9b2cd903"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113009-pedaleira-esquerda-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710007/00531633-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-esque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PEDALEIRA DIANTEIRA ESQUE C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531633; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "bf014e791eac08f373a7f2b09e117fa8900b31abfc6ac2819a281fe2f0a005a6"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113009-pedaleira-esquerda-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710008/00531633-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-dianteira-esque-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"PEDALEIRA DIANTEIRA ESQUE C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531633; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "dfa18106897c371a9a49cd6b0d1d1d5da10bc4257c9f1cab51f0eec959a5f8be"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -12173,7 +12419,8 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "nome original no catálogo UG2: STEP HOLDER PILLON LH JL113013 SATIN BLK"
+    "nome original no catálogo UG2: STEP HOLDER PILLON LH JL113013 SATIN BLK",
+    "P91: na moto inteira (nível A), nota 3,0 de três juízes, abaixo da meta de 3,5, nas duas rodadas. O que falta: as duas orelhas do garfo, grandes e separadas, e o protetor de calcanhar mais fino e em relevo. Não há foto deste lado: é o espelho do direito. docs/lotes/conferencia-p91.md"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -12274,7 +12521,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL113016-pedaleira-garupa-direita-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642977/00515310-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"PEDALEIRA TRASEIRA DIREITA DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515310; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "86d30624b179b3646e0488159cd30742dde70a696fe2054f8e39f526743e80b3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113016-pedaleira-garupa-direita-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642978/00515310-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"PEDALEIRA TRASEIRA DIREITA DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515310; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b7bf885c7b3741dcfe29fc04e64bfc78329498b9f38bebdc39b55132d4e6d19e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113016-pedaleira-garupa-direita-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642979/00515310-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"PEDALEIRA TRASEIRA DIREITA DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515310; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "013c403c93e2d8805ef6fed264bf59e87c47eaab4ace9c3b546e00c130546b88"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113016-pedaleira-garupa-direita-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642980/00515310-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedaleira-traseira-direita-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"PEDALEIRA TRASEIRA DIREITA DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515310; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "dece7a025036f81aa98e0a083172d94f65153b22fda45418fbe66e59eea4fe82"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -12309,11 +12601,79 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642952/00515305-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f5ddf5c4da7672bf320d4e09211437c3971c4ad35b5fdafd95e88848a0819165"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642953/00515305-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "3c165071ce3d81d3b28469288495f8e28c3493402d7c552f8c8cc28c613ae3e3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642954/00515305-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "d52821676e69322359d3d9335e659f7c26ff3c4c5f19a4ecbeb7dfa7bd3bb716"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642955/00515305-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "7521df1df8ce866b6b29d07fbd5552b0ff836523c998274e9505cb2d83732fbf"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642956/00515305-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "c54b91dbe808b77bd1fd364c0993888191a59134479d9dae1dda8ce675748d1d"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL113015-suporte-pedaleira-garupa-direito-chapamoto-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3642957/00515305-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/bacalhau-suporte-pedaleira-tras-dir-dominar-d200-2023-2025-original",
+     "local": "foto 6 do anúncio \"BACALHAU SUPORTE PEDALEIRA TRAS. DIR. DOMINAR D200 2023-2025 - ( Original )\"; peça usada original, código da loja 00515305; a página diz D200 2023-2025, versão anterior; a mesma peça na prancha da UG2 (suposto); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "aa8ecdef1582ce6dcf9d01366a3cf0e20e4b986b509ebcc72cd0efd7a487b385"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "nome original no catálogo UG2: STEP HOLDER PILLON RH JL113015 SATIN BLK"
+    "nome original no catálogo UG2: STEP HOLDER PILLON RH JL113015 SATIN BLK",
+    "P91: na moto inteira (nível A), nota 3,0 de três juízes, abaixo da meta de 3,5, nas duas rodadas. O que falta: as duas orelhas do garfo, grandes e separadas, e o protetor de calcanhar mais fino e em relevo. docs/lotes/conferencia-p91.md"
    ],
    "catalogoUg2": {
     "prancha": "27",
@@ -13044,7 +13404,74 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711410/00531712-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f4c9254d01ce4bede4d79ce3cbf233d40ca5e169c04f2073db03032bd030ce26"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711411/00531712-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b980092b77466369e2de2d3b1e8592a10ac59771a3c2bdbe5d6ff57c558f7093"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711412/00531712-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "0ea157061e6c23a1f2510e52782508a15bb29c81bda9b040c709e1581c627d63"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711413/00531712-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "4d3a563f804f375fe6f328aab43f54098647d5665950f3e37467af0b1d076de1"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711414/00531712-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 5 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "b3b15391747043c729243b3196dc6bef9add758e1560c8320228be9d5ff29996"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181209-para-lama-interno-chapamoto-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711415/00531712-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/para-lama-traseiro-interno-dominar-ns-200-2025-2026-original",
+     "local": "foto 6 do anúncio \"PARA-LAMA TRASEIRO INTERNO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531712; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "8bb62bcc0e4204039ab16306da821c9db372d52099586270f6b78c3851d9298c"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
