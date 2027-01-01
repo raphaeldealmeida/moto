@@ -594,6 +594,39 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "b8ca10b5eed98fd4e3940b2045315828818dce020b6e6192e8f9ad512a7381c9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627446/00515440-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "919c0e9fcc3758c9107dbd30e150ba28330a3215ea61b25543266b6eef06e674"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627448/00515440-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "5a1c121c9a3a0144d6b0bdf64a9ba4318e25c36649c9225f11bd2b65a0eaad28"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627449/00515440-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "e43f0e85b6437f1699df5f2f6afc019594eacf2878c5d5c97f22490c5bd139a9"
     }
    ],
    "compra": [],
@@ -11239,7 +11272,41 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627446/00515440-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "919c0e9fcc3758c9107dbd30e150ba28330a3215ea61b25543266b6eef06e674"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627448/00515440-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "5a1c121c9a3a0144d6b0bdf64a9ba4318e25c36649c9225f11bd2b65a0eaad28"
+    },
+    {
+     "arquivo": "catalogo/fotos/DK181075-porca-capa-parafuso-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627449/00515440-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/parafuso-coluna-direcao-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"PARAFUSO COLUNA DIREÇÃO DOMINAR D200 2023-2025 - ( Original )\"; usados, código da loja 00515440; a lista da loja diz 2025-2026 e a página, 2023-2025; iguais aos do anúncio 00531663, de 2025-2026. Da esquerda para a direita, na primeira foto: capa (DK181076), parafuso de cima, porca (DK181075) e a pista de dentro do rolamento de cima; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "e43f0e85b6437f1699df5f2f6afc019594eacf2878c5d5c97f22490c5bd139a9"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -19134,7 +19201,52 @@
     "detalhe": null,
     "origem": null
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710554/00531656-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "c8a5ff8324a6b645f9d78abd169ed9c9bba6180b780bc7c1a41b8bef8b5aa9ac"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710555/00531656-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "b8f9cf22f04c31b6a2aa36422b0190f72a5867b12a2076b87f3b64252d6968aa"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710558/00531656-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "6a39cbaf999a0224c92151e17faaccfc21e98f38c4f5b2c0500b8549c34cf5db"
+    },
+    {
+     "arquivo": "catalogo/fotos/JF151067-mesa-superior-chapa-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3710556/00531656-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/mesa-superior-direcao-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"MESA SUPERIOR DIREÇÃO DOMINAR NS 200 2025-2026 - ( Original )\"; usada, 2025-2026, código da loja 00531656; o número JF151067 está fundido na face de baixo (foto 5), o mesmo da prancha 55 da UG2, item 3; o anúncio mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "ChapaMotoParts",
+     "data": "2027-01-01",
+     "sha256": "b05a5e6aabcca4be36c0f097211c70bb7b8846ead3ce4c79fe54a8a9b458008d"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
