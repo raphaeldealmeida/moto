@@ -9578,32 +9578,35 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/embreagem.ts (P36)",
-    "nota": "arranjo da prancha 17 da UG2 e das fotos do manual; espessuras oficiais, raios por foto, o resto suposto",
+    "nota": "face do motor e contorno pela foto da prancha 17 da UG2; espessuras dos discos oficiais; alturas e torres supostas",
     "detalhado": {
      "arquivo": "pecas/detalhado/embreagem-plato.glb",
-     "origem": "ref/blender/embreagem_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
+     "origem": "ref/blender/embreagem_plato_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
      "fotos": [
-      "catalogo/fotos/ug2-17-plato.png"
+      "catalogo/fotos/ug2-17-plato.png",
+      "catalogo/fotos/YJP88014-embreagem-ns200-2024-99rpm-1.jpg"
      ],
-     "nota": "Prato com furo de 0,37 do raio, degrau em 0,78, 3 setores altos e largos e 3 recortes entre eles: lidos da prancha 17 por dois agentes sem contexto. Supostos: todas as alturas, as torres sobre os setores, a rampa de um lado delas (função do deslizante), o encosto e a rosca dos parafusos e as nervuras do lado do motor. Nada medido. Abaixo da meta de 3,5: 3,17 de 5 na P36 e, na P53, com três juízes novos, 2,0 pela face das torres e 2,8 pela face do motor. Na foto não se veem as torres, o colar do meio é mais grosso e fundo, e há cinco ou seis cavidades pequenas; a única foto tem uns 85 px.",
+     "nota": "A foto da prancha 17 mostra a face do lado do motor, com a peça de pé sobre as torres: a sombra diz. Dela vêm o centro saliente até 0,83 do raio, a aba mais baixa em volta, o furo de 0,36 do raio com colar e os três pares de cavidades. Supostos: todas as alturas, a profundidade das cavidades, as rampas, o furo dos parafusos e as torres inteiras, que a foto não mostra (só a ponta de uma parece surgir atrás da aba). O relevo do centro tem 3,5 mm no desenho, porque a folga entre os discos é desenhada 6 vezes maior e não sobra espaço até a cesta. Nada medido. Juízes às cegas: 3,5, 3,5 e 3,5 de 5 na face do motor (a forma anterior teve 2, 2 e 2). A face das torres, sem foto, teve 2,83 de plausibilidade contra peças da Dominar 400 e da Pulsar N250. A única foto desta peça tem uns 90 px; a da loja 99rpm é a mesma.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-plato.png",
        "vista": "frente",
-       "iou": 0.442,
+       "iou": 0.526,
        "independente": false,
        "imagem": "pecas/detalhado/embreagem-plato-conferencia-ug2.png",
-       "nota": "foto oblíqua de uns 85 px, com sombra, usada também para ler a forma: o número diz pouco e não valida nada. Não há foto independente desta peça da UG2"
+       "nota": "silhueta de frente contra foto inclinada, com sombra, usada também para ler a forma: o número diz pouco e não valida nada. A comparação na mesma posição está em docs/lotes/conferencia-p110.md"
       }
      ],
      "juizes": [
       {
-       "rodada": 6,
+       "rodada": 2,
        "cego": true,
        "versoes": {
-        "Blender v2 (média de 3 juízes)": 3.17
+        "P110, face do motor (média de 3 juízes)": 3.5,
+        "versão anterior, face do motor": 2.0,
+        "P110, face das torres (só plausibilidade)": 2.83
        },
-       "laudo": "docs/lotes/conferencia-p36-embreagem.md"
+       "laudo": "docs/lotes/conferencia-p110.md"
       }
      ]
     },

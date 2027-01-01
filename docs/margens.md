@@ -495,6 +495,8 @@ Passa se:
 A **face das torres** não aparece em foto nenhuma desta peça. Os mesmos juízes dão a ela uma nota de plausibilidade contra as peças da família (b), informada à parte e rotulada assim: não conta como semelhança com a peça.
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
 
+**Resultado (01/01/2027):** os cinco itens passam, com uma correção, e o quinto no limite. Face: de pé sobre as torres, a aba fica a 41 mm da mesa e a sombra sai 25 mm para o lado; deitada, 5 e 3 mm; na foto são uns 16 mm. Os seis juízes, sem saber da hipótese, disseram face do motor (75 a 85 % de certeza). Primeira rodada da forma nova: 3,5, 3,5 e 3 (média 3,33), não passou. Segunda, com juízes novos: 3,5, 3,5 e 3,5; a forma anterior teve 2 dos seis. Face das torres, só plausibilidade: 3, 2,5 e 3 (2,83), igual à anterior. Laudo em `docs/lotes/conferencia-p110.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -571,3 +573,4 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 | 01/01/2027 | P79 · Tensor: garras, anel de trava, fundo e haste que não gira (regra escrita antes, em commit próprio; só verificação) | nenhuma | Rodada única. Três de três explicam por que a haste não gira; média 3,61 contra 3,33 da P77; fundo 3 a 0. **Não passou** na boca: preferência 1 a 2, garras grossas 0 de 3 e anel embutido 0 de 3. A forma nova ficou, como a regra previa, com a falha escrita |
 
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
+| 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
