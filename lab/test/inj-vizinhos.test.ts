@@ -22,9 +22,9 @@ function daCena(o: THREE.Object3D): [string, Solido][] {
     for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i).applyMatrix4(x.matrixWorld); t.set([-v.z * 1000, -v.x * 1000, v.y * 1000], i * 3); } r.push([x.name, solido(t, 0.15, 3)]); });
   return r;
 }
-/** A malha detalhada da ficha; sem ela, o modelo simples. */
+/** A malha detalhada da ficha; sem ela, o modelo simples. A malha do sensor de temperatura é a da página da injeção: na moto ela vai para o centro do modelo simples, e é ele que dá o lugar. */
 async function peca(id: string): Promise<[string, Solido][]> {
-  const d = ficha(id)?.modelo3d.detalhado; if (d?.partes) return daCena(await montada(d.arquivo, d.partes)).map(([n, s]) => [`${id} ${n}`, s]);
+  const d = ficha(id)?.modelo3d.detalhado; if (d?.partes && id !== 'arref.sensor_temperatura') return daCena(await montada(d.arquivo, d.partes)).map(([n, s]) => [`${id} ${n}`, s]);
   const g = new THREE.Group(); for (const f of todasGeometrias().find((p) => p.g.id === id)!.g.formas) g.add(malha(f, new THREE.MeshBasicMaterial())); return daCena(g).map(([, s]) => [id, s]);
 }
 const IDS = ['p28.1', 'quadro.balanca', 'eletrica.bateria', 'arref.radiador', 'arref.ventoinha', 'arref.termostato', 'arref.tampa_termostato', 'arref.mangueira_termostato_radiador', 'arref.sensor_temperatura'];
@@ -44,6 +44,7 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
   it('o sensor de temperatura e os cabos elétricos não entram na unidade do ABS nem na caixa de ar (P99)', async () => {
     const ABS = DENTRO_DO_ABS(), CAIXA = MINHAS.filter(([n]) => n in PARTES_CAIXA), ruim: string[] = [];
     for (const id of ['arref.sensor_temperatura', ...ELETRICA]) for (const [n, s] of await peca(id)) for (const [m, t] of [...ABS, ...CAIXA]) { const q = penetra(s, O, t, O) + penetra(t, O, s, O); if (q > LASCAS) ruim.push(`${n} × ${m}: ${q}`); }
+    for (const id of ['arref.ventoinha', 'arref.radiador']) for (const [n, s] of await peca('arref.sensor_temperatura')) for (const [m, t] of await peca(id)) if (penetra(s, O, t, O) + penetra(t, O, s, O) > LASCAS) ruim.push(`${n} × ${m}`);
     expect(ruim).toEqual([]);
   }, 60000);
   it('o duto tem o comprimento da foto, 347 mm do lado de fora da tampa, com 10 % de folga (P99)', () => {
