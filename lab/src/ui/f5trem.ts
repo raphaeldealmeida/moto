@@ -336,7 +336,7 @@ export function montarF5Trem(el: HTMLElement, arg?: string) {
   /** Onde a linha de cada nome toca a peça: [s, altura sobre o eixo], na face do corte e fora dele. */
   const meio = re.sPack0 + 1 * (re.ef + re.ea) + re.ef / 2, noAco = re.sPack0 + re.ef + 3 * (re.ef + re.ea) + re.ea / 2, frente = re.sPack1 + M.espAba;
   const ANCORAS: Record<string, [[number, number], [number, number]]> = {
-    'embreagem.cesta': [[0, 0.05], [0, r.distPrimaria * T.primaria / (1 + T.primaria) - 0.004]], 'u17.5': [[0.021, 0.0425], [0.021, 0.05]], 'embreagem.discos': [[meio, 0.0525], [meio, 0.058]],
+    'embreagem.cesta': [[0, 0.05], [0, r.distPrimaria * T.primaria / (1 + T.primaria) - 0.004]], 'u17.5': [[0.03, 0.0425], [0.03, 0.05]], 'embreagem.discos': [[meio, 0.0525], [meio, 0.058]],
     'u17.7': [[noAco, 0.0515], [noAco, 0.0545]],
     'u17.9': [[re.sPack1 + 0.002, 0.049], [frente, 0.049]], 'u17.10': [[0.048, 0.036], [0.05, 0.036]], 'u17.8': [[re.sPlaca + 0.0012, 0.037], [re.sPlaca + 0.003, 0.034]],
     'u17.11': [[re.sPlaca + 0.004, 0.028], [re.sPlaca + 0.004, 0.028]], 'u17.16': [[re.sPack1 - 0.001, 0.049], [re.sPack1 - 0.001, 0.049]], 'p18.13': [[0.041, 0.012], [0.041, 0.012]],

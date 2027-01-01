@@ -47,9 +47,9 @@ for nome, r0, r1 in (("", 45.5, 55), ("_estreita", 50, 54.75)):
     a = pastilhas(r0 + .1, r1 - E, E, T0); b = pastilhas(r0 + .1, r1 - E, T1, 3 - E); pronta(mais(a, b), f"faixa{nome}", .16, segmentos=1)
 pronta(menos(prisma(c(55 - E, 180), E, 1.6 - E), prisma(dentado(43.7, 40.9 + E, 30, .34, .04, math.pi / 30), -1, 3)), "aco", .22, segmentos=2)
 
-# Placa levantadora: disco com o assento do rolamento rebaixado no furo, dois relevos em anel e três furos
-ob = menos(cil(40 - E, 0 + E, 2.4 - E, n=144), cil(14.6 + E, -1, 5, n=96), cil(17.8 - E, 1.2 - E, 5, n=96))
-ob = mais(ob, menos(cone(38.8 - E, 2, 38.2, 3 - E, n=144), cil(35.2 + E, 1, 5, n=144)), menos(cone(21.3 - E, 2, 20.8, 3 - E, n=96), cil(18.7 + E, 1, 5, n=96)))
+# Placa levantadora (entra no copo da aba do cubo quando a manete é puxada: raio de 38,4 mm, 4 % menos que os 40 da foto, dentro do erro de 1 px): disco com o assento do rolamento rebaixado no furo, dois relevos em anel e três furos
+ob = menos(cil(38.4 - E, 0 + E, 2.4 - E, n=150), cil(14.6 + E, -1, 5, n=96), cil(17.8 - E, 1.2 - E, 5, n=96))
+ob = mais(ob, menos(cone(37.2 - E, 2.1, 36.7, 3 - E, n=150), cil(35 + E, 1, 5, n=150)), menos(cone(21.3 - E, 2, 20.8, 3 - E, n=96), cil(18.7 + E, 1, 5, n=96)))
 for k in range(3):
     ob = menos(ob, cil(3.1 + E, -1, 6, pol(28, math.pi / 2 + k * 2 * math.pi / 3), n=36))
 pronta(ob, "placa", .45)

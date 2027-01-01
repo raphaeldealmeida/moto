@@ -9581,15 +9581,22 @@
     "nota": "face do motor e contorno pela foto da prancha 17 da UG2; espessuras dos discos oficiais; alturas e torres supostas",
     "detalhado": {
      "arquivo": "pecas/detalhado/embreagem-plato.glb",
-     "partes": ["plato"],
+     "partes": [
+      "plato"
+     ],
      "centrar": true,
-     "porDentro": [{"rota": "F5-TREM", "texto": "Ver funcionando"}],
+     "porDentro": [
+      {
+       "rota": "F5-TREM",
+       "texto": "Ver funcionando"
+      }
+     ],
      "origem": "ref/blender/embreagem_plato_ug2.py (Blender 4.2), nível A (aproximado); cabe no modelo simples com folga de 0,15 mm (lab/test/embreagem3d.test.ts)",
      "fotos": [
       "catalogo/fotos/ug2-17-plato.png",
       "catalogo/fotos/YJP88014-embreagem-ns200-2024-99rpm-1.jpg"
      ],
-     "nota": "A foto da prancha 17 mostra a face do lado do motor, com a peça de pé sobre as torres: a sombra diz. Dela vêm o centro saliente até 0,83 do raio, a aba mais baixa em volta, o furo de 0,36 do raio com colar e os três pares de cavidades. Supostos: todas as alturas, a profundidade das cavidades, as rampas, o furo dos parafusos e as torres inteiras, que a foto não mostra (só a ponta de uma parece surgir atrás da aba). O relevo do centro tem 3,5 mm no desenho, porque a folga entre os discos é desenhada 6 vezes maior e não sobra espaço até a cesta. Nada medido. Juízes às cegas: 3,5, 3,5 e 3,5 de 5 na face do motor (a forma anterior teve 2, 2 e 2). A face das torres, sem foto, teve 2,83 de plausibilidade contra peças da Dominar 400 e da Pulsar N250. A única foto desta peça tem uns 90 px; a da loja 99rpm é a mesma.",
+     "nota": "A foto da prancha 17 mostra a face do lado do motor, com a peça de pé sobre as torres: a sombra diz. Dela vêm o centro saliente até 0,83 do raio, a aba mais baixa em volta, o furo de 0,36 do raio com colar e os três pares de cavidades. Supostos: todas as alturas, a profundidade das cavidades, as rampas, o furo dos parafusos e as torres inteiras, que a foto não mostra (só a ponta de uma parece surgir atrás da aba). Na P114 a aba ficou 8 mm mais perto das torres, porque os braços do cubo avançam para dentro do platô: o centro sai 11,5 mm e, de pé sobre as torres, a sombra da aba cai de 25 para 20 mm (na foto, uns 16). Nada medido. Juízes às cegas na P114, primeira rodada: 2, 3 e 3 de 5 na face do motor, abaixo da meta de 3,5 (a forma da P110, na mesma rodada, 2,5 dos três; na rodada dela tinha tido 3,5). A única foto desta peça tem uns 90 px; a da loja 99rpm é a mesma.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-plato.png",
@@ -9610,6 +9617,15 @@
         "P110, face das torres (só plausibilidade)": 2.83
        },
        "laudo": "docs/lotes/conferencia-p110.md"
+      },
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P114, face do motor (média de 3 juízes)": 2.67,
+        "versão anterior, na mesma rodada": 2.5
+       },
+       "laudo": "docs/lotes/conferencia-p114-p118.md"
       }
      ]
     },
@@ -9820,7 +9836,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Diâmetro e furo do meio pela foto, com a escala do cubo; a espessura, os relevos e o lugar dos três furos são supostos. Juízes às cegas: 3,0 e 3,5 de 5, abaixo da meta de 3,5: a foto só mostra três marcas fracas onde o desenho tem os furos. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "nota": "Diâmetro e furo do meio pela foto, com a escala do cubo; na P114 o raio passou de 40 para 38,4 mm, dentro do erro de 1 px, para a placa entrar no copo da aba do cubo; a espessura, os relevos e o lugar dos três furos são supostos. Juízes às cegas: 3,0 e 3,5 de 5, abaixo da meta de 3,5: a foto só mostra três marcas fracas onde o desenho tem os furos. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
      "centrar": true
     }
    },
@@ -9852,7 +9868,7 @@
    "id": "u17.9",
    "nome": "Cubo central da embreagem",
    "sistema": "sis.transmissao",
-   "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote.",
+   "funcao": "Estriado no eixo de entrada do câmbio. Os dentes de fora levam os discos de aço; a aba é a parede contra a qual o platô aperta o pacote; os três braços levam as molas em copos fundos.",
    "noGrafo": true,
    "codigos": [
     {
@@ -9877,7 +9893,7 @@
      "fotos": [
       "catalogo/fotos/ug2-17-cubo.png"
      ],
-     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Os 30 dentes e o raio deles são os que servem nos discos de aço, contados e lidos na mesma prancha (31/12/2026; antes eram 36, supostos). Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de estrias. Nada medido. Na P53 os cantos das janelas ficaram mais redondos e saíram os rebaixos dos braços, que a foto não mostra. Três juízes às cegas: 3,5, 3,5 e 3,5 de 5, no limite da meta; a versão anterior teve 3,0 dos três. Na foto a aba lisa sobra menos para fora dos dentes, e o furo do meio parece menor e sem estrias.",
+     "nota": "A foto da prancha 17 mostra o lado dos dentes, com os três braços lisos e fechados (quatro de cinco leitores sem contexto; a primeira leitura, com dois, empatou). É a construção do cubo da Pulsar N250 (YJR05011), que não é desta moto: os braços avançam para o motor, além dos dentes, e levam por fora os copos fundos das molas. Da foto vêm também as 3 janelas de 50°, entre 0,36 e 0,68 do raio, e o ressalto central; os 30 dentes são os dos discos de aço, da mesma prancha. Supostos: todas as alturas, quanto os braços passam dos dentes (8 mm), a profundidade dos copos, os furos de óleo e o número de estrias. Nada medido. Juízes às cegas na P114, primeira rodada: 2,5, 2,5 e 3 de 5, abaixo da meta de 3,5 (a forma anterior, na mesma rodada, 3, 3 e 2,5): na foto a aba lisa sobra menos para fora dos dentes e as janelas têm um lado inclinado. Pela construção, contra a peça da família: 3,5, 3,5 e 2,5 (a anterior, 2,5, 2,5 e 1,5).",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-cubo.png",
@@ -9896,6 +9912,15 @@
         "Blender v2 (média de 3 juízes)": 3.67
        },
        "laudo": "docs/lotes/conferencia-p36-embreagem.md"
+      },
+      {
+       "rodada": 1,
+       "cego": true,
+       "versoes": {
+        "P114, semelhança com a foto (média de 3 juízes)": 2.67,
+        "versão anterior, na mesma rodada": 2.83
+       },
+       "laudo": "docs/lotes/conferencia-p114-p118.md"
       }
      ]
     }

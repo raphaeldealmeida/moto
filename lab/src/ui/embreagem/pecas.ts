@@ -96,7 +96,7 @@ const GR = Math.PI / 180;
 export const A_CESTA = 22.5 * GR, A_CUBO = 60 * GR;
 /** Na cesta (engrenagem, dedo e ponta), no cubo, na placa e na ponta do eixo; no pinhão; e no pneu, para contar a volta. */
 export const TINTAS: Tinta[] = [
-  { nome: 'marca_cesta', id: 'embreagem.cesta', em: 'cesta', raio: [0.0568, 0.074], eixo: [-0.001, 0.056], larga: 0.0105, a: A_CESTA },
+  { nome: 'marca_cesta', id: 'embreagem.cesta', em: 'cesta', raio: [0.0568, 0.074], eixo: [-0.001, 0.064], larga: 0.0105, a: A_CESTA },
   { nome: 'marca_cubo', id: 'u17.9', em: 'cubo', raio: [0.0435, 0.0565], eixo: [re.sPack1 + 0.001, re.sPack1 + 0.012], larga: 0.0105, a: A_CUBO },
   { nome: 'marca_placa', id: 'u17.8', em: 'u17.8', raio: [0.0235, 0.041], eixo: [re.sPlaca + 0.0006, re.sPlaca + 0.006], larga: 0.0105, a: A_CUBO },
   { nome: 'marca_eixo', id: 'cambio.eixo_entrada', em: 'ponta_entrada', raio: [0.001, 0.03], eixo: [-0.03, 0.0295], larga: 0.005, a: A_CUBO + Math.PI },

@@ -6,24 +6,28 @@ Fonte da forma: prancha 17 do catálogo UG2, item 9 (foto de ~85 px), lida por d
 entre 0,36 e 0,68 do raio, braços de ~70°, ressalto de 0,35 R.
 Construção geral (dentes, aba, furo estriado, marcas de punção) das fotos da versão anterior (manual p. 6-10 a 6-13 e DT551401).
 Dentes do cubo: 30, os dos discos de aço contados na mesma prancha (P92); o raio deles segue o dos dentes dos discos.
-Supostos: alturas, tela do cubo recuada, copos das molas, roscas e raios de canto. Nada foi extrudado de contorno de foto.
+A foto mostra o lado dos dentes, com os braços lisos e fechados: os copos das molas abrem para fora e os braços avançam para o motor, como no cubo da Pulsar N250 (P114, docs/lotes/conferencia-p114-p118.md).
+Supostos: alturas, profundidade dos copos (os braços passam 8 mm dos dentes), roscas e raios de canto. Nada foi extrudado de contorno de foto.
 As medidas são as do modelo simples (lab/src/pecas/embreagem.ts): lab/test/embreagem3d.test.ts confere que o detalhado cabe nele.
 Referencial ISO, origem no eixo e no plano da engrenagem primária; s cresce para fora do motor (y = −s). Trabalha em mm.
 """
 import json
 import math
+import pathlib
 import sys
 
 import bmesh
 import bpy
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from embreagem_vao import G, setor, torre, vao_em  # noqa: E402
+
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 R, RCOL = 55.3, 28.0
-S_PACK1 = 49.5
+S_PACK1 = 57.5
 E = 0.02                                             # folga de 0,02 mm para ficar dentro do modelo simples
 pol = lambda r, a: (r * math.cos(a), r * math.sin(a))
-torre = lambda k: math.pi / 2 + k * 2 * math.pi / 3
 braco = lambda k: torre(k) + math.pi / 3
 circ = lambda r, n=144, c=(0, 0): [(c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
 
@@ -62,27 +66,6 @@ mais = lambda a, b: op(a, b, "UNION")
 menos = lambda a, b: op(a, b, "DIFFERENCE")
 
 
-def setor(r0, r1, meio, meia, canto, n=20):
-    """Setor de coroa com cantos arredondados (canto em mm)."""
-    pts = []
-    for r, sinal, dr in ((r1, 1, -1), (r0, -1, 1)):
-        cc = r + dr * canto
-        if sinal > 0:
-            arco = [pol(r, meio - meia + canto / cc + (2 * (meia - canto / cc)) * i / n) for i in range(n + 1)]
-        else:
-            arco = [pol(r, meio + meia - canto / cc - (2 * (meia - canto / cc)) * i / n) for i in range(n + 1)]
-        # canto de saída do arco: gira 90° até o lado radial
-        a = meio + sinal * (meia - canto / cc); c = pol(cc, a)
-        ini = a if dr < 0 else a + math.pi
-        cantos = [(c[0] + canto * math.cos(ini + t * math.pi / 12), c[1] + canto * math.sin(ini + t * math.pi / 12)) for t in range(1, 6)]
-        # canto de entrada
-        a2 = meio - sinal * (meia - canto / cc); c2 = pol(cc, a2)
-        fim = a2 if dr < 0 else a2 + math.pi
-        entrada = [(c2[0] + canto * math.cos(fim - t * math.pi / 12), c2[1] + canto * math.sin(fim - t * math.pi / 12)) for t in range(5, 0, -1)]
-        pts += entrada + arco + cantos
-    return pts
-
-
 def dentado(baixo, alto, n, topo, flanco, fase=0.0):
     """Dentes de flanco inclinado: `topo` e `flanco` em fração do passo."""
     p = 2 * math.pi / n; out = []
@@ -94,31 +77,32 @@ def dentado(baixo, alto, n, topo, flanco, fase=0.0):
 
 
 assert QUAL == "cubo", "o platô é de embreagem_plato_ug2.py"
-ob = prisma(dentado(40.7, 43.4 - E, 30, 0.36, 0.06), 24 + E, S_PACK1 + 0.5)
-mais(ob, cone(R - E, S_PACK1 + E, R - E, 53.5 - E))
-menos(ob, solido([(circ(38.9 + E), 32 - E), (circ(38.9 + E), 47), (circ(39.9), 54)]))     # copo do lado da aba, abrindo na borda
-menos(ob, cone(38.9 + E, 23, 38.9 + E, 29 + E))                                           # tela recuada do lado dos dentes
-for k in range(3):
-    mais(ob, solido([(setor(15.7, 39.8, braco(k), math.radians(26.6), 0.6), 24 + E), (setor(15.7, 39.8, braco(k), math.radians(27.4), 0.6), 30)]))   # braços até a face dos dentes
+FUNDO, COPO, TELA = 24, 27, (32, 35)                                                        # fundo dos braços (lado do motor), assento das molas e tela
+ob = prisma(dentado(40.7, 43.4 - E, 30, 0.36, 0.06), TELA[0] + E, S_PACK1 + 0.5)
+mais(ob, cone(R - E, S_PACK1 + E, R - E, S_PACK1 + 4 - E))
+menos(ob, solido([(circ(38.9 + E), TELA[1] - E), (circ(38.9 + E), S_PACK1 - 2.5), (circ(39.9), S_PACK1 + 4.5)]))     # copo do lado da aba, abrindo na borda
+for k in range(3):                                                                         # três braços lisos do lado do motor, mais altos que os dentes (foto da prancha 17; o quanto é suposto)
+    em = lambda s: (vao_em(k, s)[1], vao_em(k + 1, s)[0])
+    mais(ob, solido([(setor(15.7, 36.9, *em(FUNDO), 1.2), FUNDO + E), (setor(15.7, 38.3, *em(FUNDO + 1.6), 1.2), FUNDO + 1.6)] + [(setor(15.7, 38.6 - E, *em(s), 1.2), s) for s in range(27, 34)]))
 mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
 mais(ob, cone(17.5 - E, 23.5, 17.0, 36.5 - E))                                            # e do lado da aba
 for k in range(3):
-    menos(ob, prisma(setor(20.0, 37.6, torre(k), math.radians(25), 3.0), 23, 33))         # janelas; canto 0,5 mm menor que o do modelo simples, para caber nele
+    menos(ob, solido([(setor(20.0, 37.6, vao_em(k, s)[0] + .1 * G, vao_em(k, s)[1] - .1 * G, 1.5), s) for s in (TELA[0] - .1, TELA[0] + 1, TELA[0] + 2, TELA[1] + .5)]))        # a janela, na tela
     c = pol(RCOL, braco(k))
-    menos(ob, cone(10.4 - 2 * E, 27 + E, 10.4 - 2 * E, 33, c, 64))                        # copo da mola
-    mais(ob, cone(6.0 - E, 26.5, 5.4, 29 - E, c, 48))                                     # guia da mola
+    menos(ob, cone(10.4 - 2 * E, COPO + E, 10.4 - 2 * E, TELA[1] + 1, c, 64))             # copo fundo da mola, aberto para fora
+    mais(ob, cone(6.0 - E, COPO - 0.5, 5.4, COPO + 2 - E, c, 48))                          # guia da mola
 menos(ob, cone(14.5, 19, 13.5, 22.0))                                                     # copo do ressalto
 menos(ob, prisma(dentado(9.2 + E, 10.4, 14, 0.47, 0.03), 15, 40))                         # furo estriado
 for k in range(10):                                                                       # furos de óleo no vale dos dentes
     a = (k * 3 + 0.5) * 2 * math.pi / 30
-    bpy.ops.mesh.primitive_cylinder_add(radius=1.1, depth=8, vertices=12, location=(40 * math.cos(a), -(37 if k % 2 else 43), 40 * math.sin(a)), rotation=(0, math.pi / 2 - a, 0))
+    bpy.ops.mesh.primitive_cylinder_add(radius=1.1, depth=8, vertices=12, location=(40 * math.cos(a), -(45 if k % 2 else 51), 40 * math.sin(a)), rotation=(0, math.pi / 2 - a, 0))
     menos(ob, bpy.context.active_object)
 for a in (1.2, 1.2 + math.pi):                                                            # marcas de punção na aba
-    menos(ob, cone(1.0, 52.6, 1.3, 54, pol(49.5, a), 20))
-bisel, supos = 0.45, ["alturas", "tela recuada entre os braços", "copo e guia das molas", "furos de óleo", "número de estrias (14)"]
+    menos(ob, cone(1.0, S_PACK1 + 3.1, 1.3, S_PACK1 + 4.5, pol(49.5, a), 20))
+bisel, supos = 0.45, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "profundidade dos copos e guia das molas", "furos de óleo", "número de estrias (14)"]
 ob.name = QUAL
 aplicar(ob, "WELD", merge_threshold=0.01)
-aplicar(ob, "BEVEL", width=bisel, segments=3, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True, harden_normals=False)
+aplicar(ob, "BEVEL", width=bisel, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True, harden_normals=False)
 ob.scale = (0.001,) * 3
 bpy.ops.object.select_all(action="DESELECT"); ob.select_set(True); bpy.context.view_layer.objects.active = ob
 bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)

@@ -113,6 +113,12 @@ describe('embreagem em 3D (P36)', () => {
     const meio = volta(33.5); expect(trechos(meio.map((s) => s > 19))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(6);
     const aba = volta(50); expect(Math.min(...aba) - Math.min(...volta(21.8))).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
   });
+  it('os braços do cubo passam dos dentes para o lado do motor, com copos fundos abertos para fora, e a mola montada não muda (P114)', () => {
+    const t = pontosDoGlb('cubo').map(([x, z, s]) => ({ q: Math.hypot(x, z) * 1000, a: Math.atan2(z, x), s: s * 1000 })), fim = (l: typeof t) => Math.min(...l.map((p) => p.s));
+    const dentes = fim(t.filter((p) => p.q > 41.5)), bracos = fim(t.filter((p) => p.q > 24 && p.q < 34)); expect(dentes - bracos).toBeCloseTo(8, 1);
+    expect(e.molaMontada).toBeCloseTo(0.0366, 9); expect(fato('embreagem.mola_livre').valor).toBe(0.0446); expect(M.sTela[1] - M.sAlmaFim).toBeCloseTo(0.008, 9);
+    const aba = (e.sPlaca - (M.sPlato[0] + M.sPlato[1]) / 2) * 1000; expect(aba).toBeGreaterThan(25); expect(aba).toBeLessThan(45);      // o que a sombra da foto pede, de pé sobre as torres (P110)
+  });
   it('discos, anéis, placa e parafusos do Blender também cabem no modelo simples; a faixa larga no lugar da estreita, não (P53)', () => {
     for (const [nome, id] of [['alma', 'embreagem.discos'], ['faixa', 'embreagem.discos'], ['alma_estreita', 'embreagem.discos'], ['faixa_estreita', 'embreagem.discos'], ['aco', 'u17.7'], ['assento', 'u17.16'], ['anel', 'u17.16'], ['placa', 'u17.8'], ['parafuso', 'u17.11']]) expect(foraDoSimples(pontosDaPeca(nome), id), nome).toBe(0);
     const [[, , s0], [, , s5]] = [lugaresDetalhe().faixa[0], lugaresDetalhe().faixa_estreita[0]];
