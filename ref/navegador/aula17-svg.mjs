@@ -17,7 +17,7 @@ export function svg(S, tema = 'creme') {
     corpo = corpo.replace(/<(g|path|circle|text) id="([\w-]+)"([^>]*?)(\/?)>/g, (m, t, id, resto, f) => { const a = at[id] ?? {}; for (const k of Object.keys(a)) resto = resto.replace(new RegExp(` ${k}="[^"]*"`), ''); return `<${t} id="${id}"${resto}${Object.entries(a).map(([k, v]) => ` ${k}="${v}"`).join('')}${f}>${tx[id] ?? ''}`; });
   }
   const c = { ...TEMA[tema], ...Object.fromEntries(Object.entries(CORES[tema]).map(([k, v]) => [`q-${k}`, v])) };
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 500" width="1120" height="1000" font-family="DejaVu Sans, sans-serif" font-weight="600"><rect width="560" height="500" fill="${c.stage}"/><g fill="${c['k-ink']}">${corpo}</g></svg>`.replace(/var\(--([\w-]+)\)/g, (_, k) => c[k] ?? 'magenta');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 524" width="1120" height="1048" font-family="DejaVu Sans, sans-serif" font-weight="600"><rect width="560" height="500" fill="${c.stage}"/><g fill="${c['k-ink']}">${corpo}</g></svg>`.replace(/var\(--([\w-]+)\)/g, (_, k) => c[k] ?? 'magenta');
 }
 export function estadoEq(v, op, t) { const r = empurrao({ v: v / 3.6, ...op }), i = Math.min(r.s.length - 1, Math.round(t / 0.02)); return { eq: r.s[i], rastro: r.s.slice(0, i + 1).map((a) => [a.x, a.y]), caiu: r.caiu && i === r.s.length - 1 }; }
 const B = { step: 0, t: 0, tipo: 'perimetral', sit: 'frear', sinal: 'certo', guidao: 0 };

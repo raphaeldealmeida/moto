@@ -114,18 +114,21 @@ Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) 
 
 ## Quadro perimetral e equilíbrio (P127, 01/01/2027)
 
-**Nenhuma página foi aberta nesta rodada:** a busca na web estava desligada na sessão e o `curl` foi negado. O que vai para a aula saiu de `manuais/` ou está rotulado como explicação geral.
-
 | Onde | O que traz | Versão |
 |---|---|---|
 | `service station manual pulsar ns200.pdf`, PDF p. 34 e 38 | tabela "Double cradle" (Pulsar 200 antiga) contra "Perimeter" (200 NS); "What is a perimeter frame?": aço estampado, "over three times the lateral stiffness of a P220 frame" | primeira 200 NS, carburada |
 | manual de serviço da FI ABS, PDF p. 24 e 26 | "3 veces más rigidez lateral", manejo, resistência estrutural | FI ABS, antes da UG2 |
 | `bajaj_pulsar_200_nsServiceManual.pdf`, PDF p. 410 | guia de defeitos: guidão que puxa para um lado, pesado ou vibrando | carburada |
 
-**A abrir, para trocar "explicação geral" por fonte:**
-- en.wikipedia.org: *Motorcycle frame*, *Bicycle and motorcycle dynamics*, *Bicycle and motorcycle geometry*;
-- livros: Cossalter, *Motorcycle Dynamics* (citado no plano), e Foale, *Motorcycle Handling and Chassis Design* (lembrado de memória);
-- Kooijman, Meijaard, Papadopoulos, Ruina e Schwab, *A bicycle can be self-stable without gyroscopic or caster effects*, Science, 2011. Lembrado de memória, não aberto; por isso não aparece na aula.
+**Páginas abertas em 01/01/2027 (com `curl`):**
+
+| Página | O que traz |
+|---|---|
+| bajajauto.com/en-ec/blogs/why-the-pulsar-ns125-perimeter-frame-makes-every-ride-more-stable | da Bajaj, sobre a NS125, divulgação: liga a caixa de direção ao pivô de modo mais direto e rígido; não dobra nem torce na curva; leva a força da frente para trás em linha reta |
+| en.wikipedia.org/wiki/Motorcycle_frame | perimetral (*beam*, *twin spar*): duas vigas em volta do motor, na menor distância; geralmente de chapa prensada; berço e treliça |
+| eurekalert.org/news-releases/908183 | nota da TU Delft sobre Kooijman e outros, *Science*, 2011: giro e trail ajudam, mas não são essenciais. O artigo não foi lido |
+
+**Ainda sem fonte:** largura junto aos joelhos e acesso ao motor. revzilla.com e repository.tudelft.nl recusam o `curl` (403). Livros a procurar: Cossalter, *Motorcycle Dynamics*; Foale, *Motorcycle Handling and Chassis Design*.
 
 ## Como usar
 

@@ -17,7 +17,9 @@ import { BATENTE, chaveEq, empurrao, esterco, FAIXAS, RAD } from './direcao-cont
 // ---- Dos manuais: quadro perimetral (UG2, FI ABS e carburada); aço estampado, cáster de 26° e trail de 85 mm (só a carburada publica).
 // ---- Conta: esterço e trail de lab/src/modelos/direcao.ts (E009); equilíbrio de lab/src/modelos/whipple.ts (E008).
 // ---- Suposto: largura e altura das vigas, motor, tanque e banco do desenho. Exagerado de propósito: torção, folga e quadro torto.
-document.head.appendChild(Object.assign(document.createElement('style'), { textContent: cssCores() }));
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: `${cssCores()}
+/* letras grandes: no celular o desenho cabe inteiro, sem rolar para o lado como nas outras aulas */
+@media (max-width: 900px) { #stage:has(> svg#sys) { height: auto; max-height: none; overflow: hidden; } #stage > svg#sys { width: 100%; } }` }));
 
 const DO_PASSO = { tipo: 1, lado: 2, sit: 3, guidao: 4, vel: 5, trail: 5, giro: 5, piloto: 5, sinal: 6 }, GRAFICO = { t: 4, q: 5 };
 const kmh = (v) => fmt(v * 3.6, 0), faixa = (k) => (FAIXAS[k] ? `${kmh(FAIXAS[k][0])} a ${kmh(FAIXAS[k][1])} km/h` : 'nenhuma');
@@ -42,7 +44,7 @@ const SINAL = {
 };
 
 const M0 = mountLesson({
-  num: 17, title: 'Quadro e direção', prev: '16-suspensao.html', kit: true, viewBox: '0 0 560 500',
+  num: 17, title: 'Quadro e direção', prev: '16-suspensao.html', kit: true, viewBox: '0 0 560 524',
   aria: 'Moto em três dimensões com o quadro em destaque: o que ele segura, o caminho das forças, o trail no chão e o equilíbrio',
   state: { eq: null, rastro: null, caiu: false },
   inputsTitle: 'Mexa e veja o que acontece',
@@ -140,8 +142,9 @@ const M0 = mountLesson({
       <p><b>Acesso ao motor:</b> com uma viga de cada lado, sobra menos lugar para a mão e a ferramenta.</p>
       <p class="try">Experimente: volte para "A torção" e compare.</p>` : `
       <p>Numa curva ou num buraco, a roda da frente tenta inclinar para um lado enquanto a de trás fica. Isso é <b>torcer</b> o quadro. O apoio do pneu também sai para o lado. Se o quadro cede muito, as rodas deixam de apontar juntas, e a moto fica imprecisa.</p>
-      <p><b>Explicação geral</b> das vantagens do perimetral:</p>
+      <p><b>As vantagens do perimetral:</b></p>
       <p><b>Caminho direto:</b> a viga vai da caixa de direção ao pivô pelo lado do motor, sem descer pela frente e passar por baixo dele. <b>Resiste à torção:</b> duas vigas altas e afastadas uma da outra são mais difíceis de torcer. <b>Espaço:</b> o motor fica entre elas.</p>
+      <p class="src">Os dois primeiros pontos estão numa página da Bajaj sobre a Pulsar NS125, que também é perimetral: o quadro liga a caixa de direção ao pivô de modo mais direto e rígido, e não dobra nem torce na curva. É texto de divulgação. O do espaço é explicação geral.</p>
       <p><b>O que a Bajaj afirma</b> (manual de serviço da FI ABS, versão anterior à UG2, p. 24 do PDF): o quadro "entrega 3 vezes mais rigidez lateral" que o da Pulsar 220, com muito bom manejo em alta velocidade e giros precisos. É frase do fabricante; não foi medido aqui. <b>Rigidez lateral</b> é o quanto ele resiste a entortar para os lados. É parente da torção, mas não é a mesma medida.</p>
       <p>A nota de treinamento da carburada também fala em melhor distribuição de peso. Mas dá o mérito ao conjunto: quadro, balança, escape sob o motor e amortecedor único.</p>
       <p class="try">Experimente: olhe as marcas vermelhas no chão. Elas mostram onde cada pneu apoia. A torção é exagerada, e o desenho não compara este quadro com os outros tipos. Depois escolha "O que custa".</p>`) },
@@ -161,7 +164,7 @@ const M0 = mountLesson({
       <p>O que faz a roda virar? <b>Não é uma coisa só.</b> Estas três ajudam:</p>
       <p><b>1. O trail.</b> O pneu toca atrás da linha da direção. Com a moto inclinada, o chão e o peso empurram a roda para o lado da queda.<br><b>2. O giro das rodas.</b> Uma roda girando que é inclinada tende a virar para esse mesmo lado. É o efeito do pião, ou giroscópico.<br><b>3. Quem pilota.</b> Corrige no guidão e com o corpo, quase sem perceber.</p>
       <p>Na nossa conta, sem ninguém no guidão, a moto se endireita sozinha de <b>24 a 42 km/h</b>. Sem o trail, só de 18 a 21. Sem o giro das rodas, em nenhuma velocidade testada: a roda ainda vira para o lado da queda, mas atrasada. A moto passa do ponto, balança cada vez mais de um lado para o outro e pode cair até do lado oposto ao do empurrão. Com alguém corrigindo, ela fica em pé nos três casos.</p>
-      <p>Isso vale para <b>este modelo</b>: o de Meijaard e outros (2007), com massas estimadas da NS200 e sem a maciez do pneu. Não quer dizer que toda moto precise das três. Abaixo de 24 km/h ela balança e cai; acima de 42, cai tão devagar que qualquer pessoa corrige sem notar.</p>
+      <p>Isso vale para <b>este modelo</b>: o de Meijaard e outros (2007), com massas estimadas da NS200 e sem a maciez do pneu. Não quer dizer que toda moto precise das três: em 2011, pesquisadores de Delft montaram uma bicicleta sem trail e sem efeito de giro que se equilibra sozinha. Os dois <b>ajudam, mas não são indispensáveis</b>. Abaixo de 24 km/h ela balança e cai; acima de 42, cai tão devagar que qualquer pessoa corrige sem notar.</p>
       <p class="try">Experimente: a 30 km/h, desligue "Com trail", depois "Com o giro das rodas". Por fim, ligue "Alguém corrige no guidão". Os traços claros no chão são a faixa da estrada.</p>` },
     { title: 'Cuidados e sinais', text: (S) => `
       ${SINAL[S.sinal]}
@@ -186,7 +189,8 @@ const M0 = mountLesson({
   ] },
   notes: `<b>Dos manuais:</b> quadro perimetral (UG2 Colômbia 2025, PDF p. 11; FI ABS, PDF p. 22, 24 e 28; carburada, PDF p. 18); aço estampado, cáster de 26° e trail de 85 mm (só a carburada, PDF p. 18); berço duplo na Pulsar 200 antiga (manual de oficina da primeira 200 NS, PDF p. 34); causas de a moto puxar para um lado (carburada, PDF p. 410); conferência e ajuste da folga (carburada, PDF p. 61 e 62); revisões (Dominar BR).<br>
     <b>Frases da Bajaj, não medidas:</b> 3 vezes mais rigidez lateral que a Pulsar 220 (FI ABS, PDF p. 24); melhor distribuição de peso, pelo conjunto (carburada, nota de treinamento, PDF p. 4).<br>
-    <b>Explicação geral, sem fonte aberta:</b> caminho direto, torção, largura nos joelhos, acesso ao motor, berço, treliça e o caminho das forças.<br>
+    <b>De páginas da internet (abertas em 01/01/2027):</b> caminho direto e torção (Bajaj, página sobre o quadro da Pulsar NS125); vigas em volta do motor, berço e treliça (Wikipédia em inglês, "Motorcycle frame"); bicicleta que se equilibra sem trail e sem giro (TU Delft, sobre o artigo de Kooijman e outros, Science, 2011).<br>
+    <b>Explicação geral, sem fonte aberta:</b> largura nos joelhos, acesso ao motor e o caminho das forças.<br>
     <b>Contas do projeto:</b> trail ao virar (E009), equilíbrio (E008, modelo de Meijaard, Papadopoulos, Ruina e Schwab, 2007) e peso na frente ao frear (E001). Só verificação.<br>
     <b>Suposto ou exagerado:</b> medidas das vigas, do motor, do tanque e do banco no desenho; torção, folga e quadro torto; quem corrige no guidão.`,
   frame: (S, M, dts, svg, $) => {
