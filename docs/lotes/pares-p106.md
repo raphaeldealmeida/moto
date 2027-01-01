@@ -2,17 +2,11 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 85 pares: 78 encaixes, 5 folgas e 2 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 84 pares: 79 encaixes, 5 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
-## Erro que espera outra pendência (2)
+## Erro que espera outra pendência (0)
 
-**Tampa da bomba de água sobre a tampa da embreagem: a malha da tampa não tem o recorte onde a bomba é aparafusada.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
 
-- Bomba d'água (rotor e tampa) (`arref.bomba`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 6,7 mm
-
-**O corpo do cilindro mestre encosta no tubo direito do garfo: está perto demais do meio da moto.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
-
-- Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Garfo invertido (dois tubos) (`garfo.tubos`): 11,7 mm
 
 ## Folga de desenho (5)
 
@@ -24,7 +18,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Bomba de óleo (trocoidal) (`oleo.bomba`) × Trinco do tambor (conjunto) (`p11.17`): 2 mm
 - Engrenagem da bomba de óleo (`oleo.engrenagem_bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,5 mm
 
-## Encaixe de montagem (78)
+## Encaixe de montagem (79)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -78,6 +72,10 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 **Parafuso rosqueado na orelha do garfo, que a forma simples desenha sem o furo.**
 
 - Parafusos da pinça (2) (`freio.d.parafusos_pinca`) × Garfo invertido (dois tubos) (`garfo.tubos`): 4,6 mm
+
+**O eixo da bomba de água é a ponta do balanceador (prancha 12 da UG2), que a forma simples desenha maciço.**
+
+- Bomba d'água (rotor e tampa) (`arref.bomba`) × Balanceador (conjunto) (`p13.1`): 7,2 mm
 
 **Engrenagem primária montada na ponta do virabrequim, junto com a roda da corrente do comando.**
 

@@ -1154,7 +1154,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/arrefecimento.ts (P10.2)",
-    "nota": "Sem cota: tampa de Ø 80 mm e rotor de Ø 60 mm com 6 janelas desenhados no lado direito, à frente e abaixo do virabrequim (eixo do balanceador, prancha 13; fotos do manual p. 4-9); parafusos da tampa 11 N·m; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): carcaça em caracol e rotor de 6 pás contadas na foto do manual (p. 4-10); medidas supostas",
+    "nota": "Sem cota: tampa de Ø 80 mm e rotor de Ø 60 mm com 6 janelas desenhados no lado direito, à frente do virabrequim e da tampa da embreagem, na ponta do eixo do balanceador (prancha 12 da UG2; fotos do manual p. 4-9); lugar lido pelos cinco parafusos nas fotos do giro da UG2 (P112: ±3 mm à frente e na altura, ±5 mm para o lado; só verificação); parafusos da tampa 11 N·m; o resto da forma é L1 (caixas e cilindros), nada medido. Na página F5-ARREF/dentro a peça é outra, refeita a partir de fotos (ref/blender/arref_ug2.py, P42): carcaça em caracol e rotor de 6 pás contadas na foto do manual (p. 4-10); medidas supostas",
     "detalhado": {
      "arquivo": "pecas/detalhado/arref-bomba.glb",
      "partes": [

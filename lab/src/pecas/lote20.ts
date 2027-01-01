@@ -11,8 +11,7 @@ export const COTAS_LOTE20: Record<string, string> = {
 
 export function geometriaLote20(s: Subst = {}): Geometria[] {
   const fr = referencias(s), ft = refFreioT(s);
-  const dg = valor('garfo.distancia_tubos', s);
-  const M: V3 = comY(soma(fr.guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.07));       // mesmo ponto do cilindro mestre dianteiro
+  const M: V3 = fr.mestre;
   const cd = soma(M, [0.03, 0, -0.012]);
   const ct = soma(ft.pivoPedal, [0.05, 0, 0.03]);
   return [

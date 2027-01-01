@@ -15,7 +15,7 @@ export const COTAS_LOTE22: Record<string, string> = {
   'p22.1': `silencioso: caixa baixa sob o motor, à frente da roda traseira, com a torre atrás da viga do quadro, coxins no topo e ponteira à direita, como na prancha 20 do catálogo UG2 e no anúncio da peça (P70); tamanho lido nas fotos do site da Bajaj (suposição de forma), sem cota publicada. O topo da torre é suposto: ficou 63 mm mais baixo que o da casca, para a caixa de ar inclinada caber (P101 e P116)`,
   'p02.5': `unidade do SAI (válvula de ar secundário): caixa 50 × 40 × 35 mm (${SUP}) sobre a tampa do cabeçote, à esquerda do duto de ar (suposição de posição); a unidade da BR BS VI pode ser outra`,
   'p02.1': `tubo do SAI com mangueira e braçadeira: tubo Ø 10 mm (${SUP}) da unidade do SAI à saída do escape, na face da frente do cabeçote (suposição de caminho)`,
-  'p13.1': `balanceador: eixo Ø 30 × 120 mm com contrapeso (setor de Ø 70 × 30 mm fora do centro) (${SUP}); posição no eixo da bomba d'água, a 72 mm do virabrequim (distância lida na foto de lado do manual de serviço da FI ABS, p. 93 do PDF, na escala da distância do virabrequim ao pinhão, ±5 mm); os rolamentos do balanceador são 6203 e 6204N (20 × 47 × 14), do catálogo da UG2, e não foram desenhados; a massa e o ângulo do contrapeso não são publicados`,
+  'p13.1': `balanceador: eixo Ø 30 × 85 mm com contrapeso (setor de Ø 70 × 30 mm fora do centro) (${SUP}); posição no eixo da bomba d'água, a 68 mm do virabrequim (lugar da bomba nas fotos do giro da UG2, ±3 mm; a foto de lado do manual de serviço da FI ABS, p. 93 do PDF, dá 72 ± 5); os rolamentos do balanceador são 6203 e 6204N (20 × 47 × 14), do catálogo da UG2, e não foram desenhados; a massa e o ângulo do contrapeso não são publicados`,
   'p13.7': `engrenagem movida do balanceador: 40 dentes, raio primitivo 32 mm e largura 8 mm (suposição: nenhuma fonte dá o número de dentes), no eixo do balanceador`,
   'p12.7': `interruptor do indicador de ponto morto: cilindro Ø 16 × 20 mm (${SUP}) na lateral do cárter, no lado da corrente, na ponta do tambor seletor (suposição de posição)`,
   'p11.17': `trinco do tambor: caixa 30 × 10 × 30 mm (${SUP}) na ponta do tambor seletor, do lado oposto à corrente (suposição de posição); a mola e o rolete não foram desenhados`,
@@ -49,11 +49,11 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
     formas: [{ tipo: 'tubo', raio: 0.005, pontos: [cab(0.165, 0.031, 0.12), cab(0.163, 0.042, 0.118), cab(0.142, 0.055, 0.1), cab(0.095, 0.06, 0.064), cab(0.074, 0.08, 0.045), cab(0.07, 0.085, 0.029)] }] });
 
   // Balanceador: eixo com contrapeso e a engrenagem movida.
-  const B: V3 = comY(refArref(s).bomba, 0);   // o mesmo eixo da bomba d'água, que fica na ponta dele: a 72 mm do virabrequim, a distância que se lê na foto de lado do manual de serviço da FI ABS (p. 93 do PDF), na escala da distância do virabrequim ao pinhão
+  const B: V3 = comY(refArref(s).bomba, 0);   // o mesmo eixo da bomba d'água, que fica na ponta dele: a 68 mm do virabrequim (P112). A engrenagem fica na outra ponta: prancha 12 da UG2
   g.push({ id: 'p13.1', cor: '#9aa3ad', explosao: [0.1, 0, -0.08], rotulo: B,
-    formas: [{ tipo: 'cilindro', centro: B, eixo: Y, raio: 0.015, comprimento: 0.12 }, { tipo: 'cilindro', centro: soma(B, [0.0067, 0, -0.01]), eixo: Y, raio: 0.035, comprimento: 0.03 }] });
-  g.push({ id: 'p13.7', cor: '#7fa36b', explosao: [0.1, -lc * 0.1, -0.08], rotulo: comY(B, -lc * 0.05),
-    formas: [{ tipo: 'engrenagem', centro: comY(B, -lc * 0.05), eixo: Y, raio: 0.032, dentes: 40, largura: 0.008, furo: 0.015 }] });
+    formas: [{ tipo: 'cilindro', centro: comY(B, lc * 0.0115), eixo: Y, raio: 0.015, comprimento: 0.085 }, { tipo: 'cilindro', centro: soma(B, [0.012, 0, 0]), eixo: Y, raio: 0.035, comprimento: 0.03 }] });
+  g.push({ id: 'p13.7', cor: '#7fa36b', explosao: [0.1, lc * 0.1, -0.08], rotulo: comY(B, lc * 0.05),
+    formas: [{ tipo: 'engrenagem', centro: comY(B, lc * 0.05), eixo: Y, raio: 0.032, dentes: 40, largura: 0.008, furo: 0.015 }] });
 
   // Tambor seletor (mesmo ponto do lote 21): interruptor de neutro e trinco.
   const tN: V3 = [O[0] + TAMBOR[1] / 1000, 0, O[2] + TAMBOR[0] / 1000];   // o interruptor fica na ponta do tambor, no lugar em que a página do câmbio o desenha

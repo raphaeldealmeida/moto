@@ -13,6 +13,7 @@ export const PODEM_SE_TOCAR: Grupo[] = [
   { classe: 'encaixe', motivo: 'os dois fios se juntam na emenda ou no mesmo conector', pares: [['eletrica.cabo_carga', 'eletrica.chicote', 5.5], ['eletrica.cabo_carga', 'eletrica.fios_estator', 2.7]] },
   { classe: 'encaixe', motivo: 'a mangueira entra no terminal, no cotovelo ou na presilha', pares: [['freio.d.banjo', 'freio.d.mangueira_abs_pinca', 2.2], ['freio.d.mangueira_abs_pinca', 'freio.d.presilha', 5.9], ['freio.t.banjo', 'freio.t.mangueira_abs_pinca', 1.4], ['freio.t.cilindro_mestre', 'freio.t.mangueira_mestre_abs', 1.3], ['freio.t.cilindro_mestre', 'freio.t.reservatorio', 4.3]] },
   { classe: 'encaixe', motivo: 'parafuso rosqueado na orelha do garfo, que a forma simples desenha sem o furo', pares: [['freio.d.parafusos_pinca', 'garfo.tubos', 4.6]] },
+  { classe: 'encaixe', motivo: 'o eixo da bomba de água é a ponta do balanceador (prancha 12 da UG2), que a forma simples desenha maciço', pares: [['arref.bomba', 'p13.1', 7.2]] },
   { classe: 'encaixe', motivo: 'engrenagem primária montada na ponta do virabrequim, junto com a roda da corrente do comando', pares: [['motor.virabrequim', 'trans.primaria_motora', 9.3], ['p07.8', 'trans.primaria_motora', 3.8]] },
   { classe: 'encaixe', motivo: 'dentes engrenados; o alívio da malha entra poucos décimos', pares: [['embreagem.cesta', 'oleo.engrenagem_bomba', 0.9], ['embreagem.cesta', 'trans.primaria_motora', 1.1]] },
   { classe: 'encaixe', motivo: 'a corrente passa em volta da roda dentada; aqui ela é um tubo, sem elos', pares: [['trans.coroa', 'trans.corrente', 3.6], ['trans.corrente', 'trans.pinhao', 4.3]] },
@@ -31,6 +32,4 @@ export const PODEM_SE_TOCAR: Grupo[] = [
   { classe: 'encaixe', motivo: 'bico do respiro soldado no tanque (lugar suposto)', pares: [['injecao.canister', 'u41.1', 3.7]] },
   { classe: 'encaixe', motivo: 'o tubo de escape entra no silencioso', pares: [['p22.1', 'p22.2', 4.7]] },
   { classe: 'folga', motivo: 'mecanismo de troca e trinco entre a parede do cárter e a cesta, junto da bomba: o lugar deles de lado a lado da moto é suposto nos dois lados, e a sobra é menor que a faixa (o filtro deixou de encostar com a P121)', pares: [['embreagem.cesta', 'p10.10', 5.9], ['embreagem.cesta', 'p11.17', 0.9], ['oleo.bomba', 'p10.10', 0.5], ['oleo.bomba', 'p11.17', 2], ['oleo.engrenagem_bomba', 'p10.10', 2.5]] },
-  { classe: 'erro', espera: 'P112 (tampa da bomba de água e cilindro mestre dianteiro)', motivo: 'tampa da bomba de água sobre a tampa da embreagem: a malha da tampa não tem o recorte onde a bomba é aparafusada', pares: [['arref.bomba', 'u15.1', 6.7]] },
-  { classe: 'erro', espera: 'P112 (tampa da bomba de água e cilindro mestre dianteiro)', motivo: 'o corpo do cilindro mestre encosta no tubo direito do garfo: está perto demais do meio da moto', pares: [['freio.d.cilindro_mestre', 'garfo.tubos', 11.7]] },
 ];
