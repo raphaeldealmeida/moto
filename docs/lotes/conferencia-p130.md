@@ -10,6 +10,14 @@ O anúncio `MCOU6038851662` do Mercado Livre da Colômbia (TUMOTOBOGOTA) traz qu
 
 Do platô YJP88014 não apareceu outra foto. O da N250 (YJR05015, outra moto) mostrou onde fica o bolso cego: atrás da torre.
 
+## As rampas nas fotos do cubo
+
+As fotos 1, 2 e 3 mostram os lados dos três braços, do lado do motor. Na foto 2, vista dali, o flanco horário dos três braços fica à vista e o outro some sob a face (nas fotos 1 e 3, a inclinação da câmera esconde o horário do braço da esquerda): os dois lados inclinam para o mesmo lado, como numa rosca curta. Afastando-se do motor, o braço avança no sentido horário, que por fora da moto é o anti-horário, o do giro do cubo com ela andando para a frente. É o sentido da página, e o de `embreagem-rampas.test.ts`: nada precisou mudar na forma.
+
+Dois leitores sem contexto, sem saber o que se procurava, viram as fotos: os dois dizem que os lados inclinam para o mesmo lado, e no sentido horário (confiança de 90 e 92 no flanco à vista; de 75 e 80 no escondido, que é prova indireta). Os dois dizem que o ângulo não sai das fotos.
+
+**O que elas não dão:** o ângulo, porque a altura dos braços não é conhecida, nem se os dois flancos são paralelos. As rampas do platô YJP88014 continuam sem foto: seguem o princípio da Dominar 400, que não é desta moto.
+
 ## Juízes
 
 Três, sem contexto, com nomes neutros e a ordem trocada. Nova / anterior:
@@ -32,6 +40,8 @@ Queixas que ficam: dentes do cubo estreitos e em pé demais; braços sem a ondul
 - `embreagem-rampas.test.ts` passa sem mudar uma linha: sentido, folga e contato nas três situações.
 - No `embreagem3d.test.ts` mudou só o teste da face do motor, que descreve a forma: bolso atrás da torre, vão ao lado.
 - Nenhum fato mudou.
+- Na moto inteira, dois pares deixaram de se tocar com as malhas novas: discos × platô e mola anti-trepidação × cubo. Saíram da lista de `pares-por-dentro.ts`; nenhum par novo entrou.
+- As malhas publicadas são as julgadas (mesmo sha256). As pranchas dos três juízes existem, com a ordem trocada; as respostas deles não ficaram gravadas, e as notas desta página são as que o autor da rodada anotou.
 
 ## Suposto
 

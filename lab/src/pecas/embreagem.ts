@@ -32,9 +32,9 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Janelas do cubo e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
   { o: 'Janelas e braços do cubo', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, item 9, lido por dois agentes sem contexto (±8°, ±5 % do raio)' },
   { o: 'Face do platô do lado do motor', valor: 'furo de 0,36 e centro saliente até 0,83 do raio; 3 pares de cavidades', origem: 'foto', fonte: 'prancha 17 da UG2, item 5: a sombra mostra a peça de pé sobre as torres, com a face do motor para cima (±5 % do raio, ±8°). O relevo, de 9,5 mm, e a profundidade dos bolsos são supostos; o lugar deles, atrás das torres, vem do platô da Pulsar N250, que não é desta moto' },
-  { o: 'Molas em copos fundos, nos braços do cubo', valor: 'braços lisos do lado do motor', origem: 'foto', fonte: 'prancha 17 da UG2, item 9: quatro de cinco leitores sem contexto veem o lado dos dentes, com os braços lisos, como no cubo da Pulsar N250. Não é cota: a foto não dá a profundidade' },
+  { o: 'Molas em copos fundos, nos braços do cubo', valor: 'braços lisos do lado do motor', origem: 'foto', fonte: 'prancha 17 da UG2, item 9: quatro de cinco leitores sem contexto veem o lado dos dentes, com os braços lisos, como no cubo da Pulsar N250. As fotos do YJP88009 (P130) confirmam os braços e mostram os copos por trás. Não é cota: elas não dão a profundidade' },
   { o: 'Quanto os braços do cubo avançam para o motor, além dos dentes', valor: '8 mm', origem: 'suposta', fonte: 'sem medida; com isso a aba do platô fica a 32 mm da ponta das torres, dentro dos 25 a 45 que a sombra da foto pede' },
-  { o: 'Rampas entre as torres do platô e os braços do cubo', valor: 'o princípio, sem número', origem: 'suposta', fonte: 'fotos do cubo da Pulsar N250 e do platô da Dominar 400, da mesma família, que não são desta moto: os dois lados inclinam para o mesmo lado. Não há ângulo, força nem torque de escape publicado. O manual do proprietário diz só que ela é Assist & Slipper' },
+  { o: 'Rampas entre as torres do platô e os braços do cubo', valor: 'o sentido, sem número', origem: 'suposta', fonte: 'no cubo, o sentido vem das fotos do YJP88009, o desta moto: os dois lados de cada braço inclinam para o mesmo lado. No platô, só o princípio, pela Dominar 400, que não é desta moto. O ângulo é suposto: não há ângulo, força nem torque de escape publicado. O manual do proprietário diz só que ela é Assist & Slipper' },
   { o: 'Parafusos nas torres, altura e largura das torres', valor: '—', origem: 'suposta', fonte: 'dedução: as torres só cabem nas janelas. Na foto do platô só aparece a ponta de uma, atrás da aba' },
   { o: 'Mola: comprimento livre', valor: '44,6 mm', origem: 'manual', fonte: 'Training Notes, item 17; pode ser a mola da versão de 4 molas' },
   { o: 'Mola: quanto fica comprimida', valor: '8 mm', origem: 'suposta', fonte: 'fato da E013, sem fonte' },
@@ -109,8 +109,8 @@ const angMola = (k: number) => angCol(k) + Math.PI / 3;
 const GR = Math.PI / 180;
 /** Meia abertura da janela do cubo e meia largura da torre do platô (rad). O que sobra dos dois lados é a folga de giro entre os dois. */
 export const MEIA_JANELA = 25 * GR, MEIA_TORRE = 23 * GR;
-/** As rampas da embreagem assistida e deslizante (P118): os dois lados de cada torre do platô e de cada braço do cubo inclinam para o mesmo lado, como uma rosca curta. O princípio vem do cubo da Pulsar N250 e do
- *  platô da Dominar 400, que não são desta moto; `avanco` (m por radiano) e as folgas são supostos, só dão forma ao desenho e não entram em conta nenhuma.
+/** As rampas da embreagem assistida e deslizante (P118): os dois lados de cada torre do platô e de cada braço do cubo inclinam para o mesmo lado, como uma rosca curta. No cubo, o sentido aparece nas fotos do YJP88009 (P130);
+ *  no platô, só o princípio, pela Dominar 400, que não é desta moto. `avanco` (m por radiano) e as folgas são supostos, só dão forma ao desenho e não entram em conta nenhuma.
  *  O sentido: com a moto andando para a frente o cubo gira com o alto para trás, que aqui é o ângulo crescendo (de x, a frente, para z, o alto). Adiantar o platô tem de levá-lo para fora (s crescendo), que é apertar. */
 export const RAMPA = { avanco: 0.07, pe: 0.024, meio: 0.0295, topo: 0.035, desvio: -3.5 * GR, encosta: MEIA_JANELA - MEIA_TORRE - 0.3 * GR } as const;
 const inclina = (s: number) => (s - RAMPA.meio) / RAMPA.avanco;

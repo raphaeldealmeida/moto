@@ -45,4 +45,6 @@
 - As arestas da fenda são vivas; na foto, arredondadas. Falta a linha vertical do corpo, à esquerda dela.
 - Recortes pequenos em volta do furo do fundo, no pé dos rasgos.
 
+**Registro:** a malha publicada é a julgada (mesmo sha256) e as pranchas dos três juízes existem, com a ordem trocada; as respostas deles não ficaram gravadas, e as notas são as que o autor da rodada anotou.
+
 **Suposto:** a fundura do rebaixo (0,8 mm), dos rasgos e da canaleta, e tudo o que fica por dentro.
