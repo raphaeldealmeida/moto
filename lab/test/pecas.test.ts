@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
 import { grafo, liberados, ordemTopologica, problemasDoGrafo, type Grafo } from '../src/pecas/grafo';
-import { geometriaFreioD, referencias, norma, sub, type Forma, type Geometria, type V3 } from '../src/pecas/freio-d';
+import { geometriaFreioD, noMestre, referencias, norma, sub, type Forma, type Geometria, type V3 } from '../src/pecas/freio-d';
 import { geometriaDirecao } from '../src/pecas/direcao';
 import { geometriaFreioT } from '../src/pecas/freio-t';
 import { geometriaArref } from '../src/pecas/arrefecimento';
@@ -133,7 +133,7 @@ describe('geometria do freio dianteiro, a partir dos fatos', () => {
   it('as mangueiras ligam o que o grafo diz que ligam', () => {
     const ponta = (id: string) => { const f = geo(id).formas[0]; if (f.tipo !== 'tubo') throw new Error(); return [f.pontos[0], f.pontos[f.pontos.length - 1]] as const; };
     const [m0, m1] = ponta('freio.d.mangueira_mestre_abs');
-    expect(norma(sub(m0, centro(geo('freio.d.cilindro_mestre').formas[0])))).toBeLessThan(0.04);
+    expect(norma(sub(m0, noMestre([0, 51, 0])))).toBeLessThan(0.025);   // no bocal, que desce do fundo do cilindro (P132)
     expect(norma(sub(m1, r.abs))).toBeLessThan(0.08);
     const [a0, a1] = ponta('freio.d.mangueira_abs_pinca');
     expect(norma(sub(a0, r.abs))).toBeLessThan(0.08);

@@ -145,6 +145,17 @@
      "vendedor": null,
      "data": "2026-12-20",
      "sha256": "b8ca10b5eed98fd4e3940b2045315828818dce020b6e6192e8f9ad512a7381c9"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL111233-quadro-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/b/o/body_frame_pulsar_ns200_bsiv.jpg",
+     "documento": "https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bsiv.html",
+     "local": "foto 1 do anúncio \"Bajaj Pulsar NS200 (BS4, 2017-19): Body Frame\"; quadro da NS200 BS4 (2017-2019), versão anterior; o anúncio não mostra o código da peça",
+     "loja": "99rpm",
+     "vendedor": "99rpm.com",
+     "data": "2027-01-01",
+     "sha256": "b0a88d0040dfc3a48ef34e70eda96fb6b6a67670a31aacd41de63fddfd8f0243"
     }
    ],
    "compra": [],
@@ -585,7 +596,8 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/direcao-conjunto.glb",
      "partes": [
-      "porca"
+      "porca",
+      "rosca_porca"
      ],
      "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
      "fotos": [],
@@ -595,7 +607,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido. Juízes às cegas: 4, 4 e 4 de 5 (sem a rosca desenhada).",
+     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido. A P132 desenhou a rosca (passo suposto de 1 mm), alargou o degrau e os rasgos e os deixou mais rasos, como na foto. Juízes às cegas na P132: 4, 4 e 4 de 5; a versão de antes, 3, 3 e 2,5 na mesma rodada. Ainda apontam: a borda do degrau viva demais e a rosca rasa.",
      "centrar": true,
      "juizes": [
       {
@@ -605,6 +617,15 @@
         "P126 (média de 3 juízes)": 4.0
        },
        "laudo": "docs/lotes/conferencia-p126.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "P132 (média de 3 juízes)": 4,
+        "P126, na mesma rodada": 2.83
+       },
+       "laudo": "docs/lotes/conferencia-p132.md"
       }
      ]
     },
@@ -11175,6 +11196,17 @@
      "vendedor": null,
      "data": "2026-12-28",
      "sha256": "ad6ebb370414e6a642ae487a01ceb3f0cb8411a814a0628d0a00bd8cb9ca4cc8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL111246-quadro-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/p/u/pulsar_200_bs6_2020_21_body_frame.jpg",
+     "documento": "https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bs6-2021-22.html",
+     "local": "foto 1 do anúncio \"Bajaj Pulsar NS200 (BS6, 2020-2023): Perimeter Chassis Frame\"; quadro da NS200 BS6 (2021-2023), antes da UG2; foto do quadro com a caixa de direção; o anúncio não mostra o código da peça",
+     "loja": "99rpm",
+     "vendedor": "99rpm.com",
+     "data": "2027-01-01",
+     "sha256": "e31d79f54a42610e5303665ddc0a82901da25054b8f0bb919feafb7d77addc59"
     }
    ],
    "compra": [],
@@ -11262,7 +11294,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido."
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. A P132 refez a garganta numa curva só: 4 de 5 por três juízes às cegas."
     },
     "vista": "moto"
    },
@@ -11658,7 +11690,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. A P132 refez a garganta numa curva só: 4 de 5 por três juízes às cegas.",
      "centrar": true
     },
     "vista": "moto"
@@ -11712,7 +11744,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. A P132 refez a garganta numa curva só: 4 de 5 por três juízes às cegas.",
      "centrar": true
     },
     "vista": "moto"

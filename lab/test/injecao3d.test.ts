@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { ficha } from '../src/catalogo';
 import { fato } from '../src/fatos';
-import { norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
+import { naBarra, norma, sub, type Forma, type V3 } from '../src/pecas/freio-d';
 import { anguloBoia, geometriaInjecao, refInjecao } from '../src/pecas/injecao';
 import { CORPO_MOTO, daGlb, noTanque } from '../src/pecas/inj-tanque';
 import { pecasDoGlb } from './glb';
@@ -103,7 +103,7 @@ describe('injeção em 3D (P10.5)', () => {
     expect(r.ecu[0]).toBeLessThan(r.caixaFiltro[0] - r.dimsCaixa[0] / 2);
     const cabo = tubo('injecao.cabo_acelerador');
     expect(cabo[0][1]).toBeGreaterThan(0);
-    expect(dist(cabo.at(-1)!, r.manopla)).toBeLessThan(1e-12);
+    expect(dist(cabo.at(-1)!, naBarra(-0.205))).toBeLessThan(0.03);   // entra no comando do punho, na barra do guidão (P132)
     expect(r.manopla[1]).toBeLessThan(-0.2);
   });
 

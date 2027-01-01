@@ -18,7 +18,7 @@ const caso = (nome: string, o: { delta?: number; u?: number; abre?: number; a?: 
 const cruza = (A: Solido, B: Solido) => { for (let k = 0; k < 3; k++) if (A.min[k] >= B.max[k] || A.max[k] <= B.min[k]) return 0; let n = 0; for (const [X, Y] of [[A, B], [B, A]]) { const a = X.amostras; for (let i = 0; i < a.length; i += 3) if (a[i] > Y.min[0] && a[i] < Y.max[0] && a[i + 1] > Y.min[1] && a[i + 1] < Y.max[1] && a[i + 2] > Y.min[2] && a[i + 2] < Y.max[2] && dentro(Y, a[i], a[i + 1], a[i + 2])) n++; } return n; };
 const prontos = new Map<string, Solido>(), S = (nome: string, o: Parameters<typeof caso>[1] = {}, recuo = RECUO) => { const g = PARTES_DIR[nome].gira, k = [nome, recuo, g ? o.delta ?? 0 : 0, o.u ?? 0, o.abre ?? 0, g === 1 ? o.a ?? 0 : 0].join(); let s = prontos.get(k); if (!s) prontos.set(k, s = solido(caso(nome, o), recuo, 2)); return s; };
 /** O que é montado uma na outra, com ajuste: a lâmina usinada na mesa, a coluna prensada na mesa e a rosca. */
-const JUNTAS = (a: string, b: string) => [a, b].sort().join() in { 'coluna,porca': 1, 'coluna,parafuso': 1 } || a.replace('_usinada', '') === b.replace('_usinada', '');
+const JUNTAS = (a: string, b: string) => [a, b].sort().join() in { 'coluna,porca': 1, 'coluna,parafuso': 1, 'coluna,rosca_coluna': 1, 'porca,rosca_porca': 1 } || a.replace('_usinada', '') === b.replace('_usinada', '');
 beforeAll(() => { for (const a of ['caixa', 'conjunto', 'guidao'] as ArquivoDir[]) for (const [n, t] of pecasDoGlb(`../public/pecas/detalhado/direcao-${a}.glb`)) { expect(PARTES_DIR[n]?.arquivo, n).toBe(a); malhas.set(n, t); } });
 
 describe('direção por dentro (P126)', () => {

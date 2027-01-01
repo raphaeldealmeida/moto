@@ -132,6 +132,20 @@ Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) 
 
 **Ainda sem fonte:** largura junto aos joelhos e acesso ao motor. revzilla.com e repository.tudelft.nl recusam o `curl` (403). Livros a procurar: Cossalter, *Motorcycle Dynamics*; Foale, *Motorcycle Handling and Chassis Design*.
 
+## Direção: batente, trava, rolamentos e geometria (P132, 01/01/2027)
+
+| Onde | O que traz | Versão |
+|---|---|---|
+| [99rpm, quadro BS6](https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bs6-2021-22.html) | quadro `JL111246`, com desenho em cores que mostra a caixa de direção e a fila dos rolamentos; jogo de pistas com quatro números equivalentes (`36JG0011`, `36DK0159`, `36DV0008`, `36DV0011`). Um tubinho sai da frente da caixa, perto da boca de cima: **pode** ser o encaixe da trava, mas a página não diz. Sem cota | BS6 2021-23, antes da UG2 |
+| [99rpm, quadro BS4](https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bsiv.html) | quadro `JL111233`, outro ângulo: caixa com as duas bocas alargadas e o mesmo tubinho na frente | BS4 2017-19 |
+| [moglix, SKF VKWY62001](https://www.moglix.com/skf-steering-race-bearing-kit-for-two-three-wheelers-vkwy62001-pack-of-10/mp/msnl5glddl4yk4) | 4 pistas e 46 esferas de 3/16 de polegada, soltas | **Pulsar 150 e 180**, não a NS200: não vira fato |
+| [underthehood](https://underthehood.co.in/products/bajaj-steering-cone-kit-36dk0159-dominar-pulsar-220-200) | `36DK0159` serve Dominar 400 e 250, Pulsar 220, RS200, NS200 e NS160 (lido no resumo da busca; a página deu 429) | sem cota |
+| [sclmotos](https://sclmotos.com/productview/Steering-Ball-Race-Comp.-BAJAJ-36JG0011-Kit-Steering-Head-Bearing-for-Plusar-NS150-160-200-AS150-Dominar-250-SCL-2023100270) | `36JG0011` para NS150, 160, 200, AS150 e Dominar 250 | sem cota |
+| [nmwracing](https://nmwracing.com/product/bajaj-pulsar-ns200-steering-taper-bearing-tapered-cone-set) | jogo de rolos cônicos NMWP2129, de reposição: outro tipo de rolamento, não serve | sem cota (resumo da busca) |
+| [NBC, duas rodas](https://www.nbcbearings.com/nbc-two-wheeler.pdf) | catálogo lido inteiro: só há rolamento de direção para outra marca | nada da Bajaj |
+
+**Não achados**, com buscas em português, inglês e espanhol: o batente do quadro e o ângulo dele; o pino da trava; diâmetro e número de esferas e medida das pistas (`DK181050`, `DK181051`, `36DK0159`); cáster e trail da UG2. As fichas da UG2 (Bajaj, Autocar India, car.blog.br, motoo) não publicam geometria; 26° e 85 mm aparecem num blog de 2014 e no manual da carburada. Recusaram: Amazon.in (503) e underthehood (429).
+
 ## Como usar
 
 1. Procure pelo código Bajaj (catálogo em `dados/catalogo/*.json`) e pelo nome, em português, inglês e espanhol (amortiguador, balancín, horquilla, ventilador).

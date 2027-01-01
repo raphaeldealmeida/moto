@@ -43,9 +43,9 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     return { lugar: LUGAR_CAMBIO, cor: (n) => aparencia(n).cor, geradas: { mola_garra: () => ({ pontos: c.posMola(0), indice: c.INDICE_MOLA }) } };
   }],
   ['freio-d-', async (parte) => {
-    const [{ referencias }, { PARTES }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/freio-vivo')]);
-    const r = referencias(), Y: V3 = [0, r.lado, 0];
-    return { cor: (n) => PARTES[n].cor, lugar: parte === 'pinca' ? base(r.t, r.c, Y, r.centroPinca) : parte === 'disco' ? base(r.t, r.c, Y, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], r.mestre) };
+    const [{ eixosDoMestre, referencias }, { PARTES }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/freio-vivo')]);
+    const r = referencias(), m = eixosDoMestre(), Y: V3 = [0, r.lado, 0];
+    return { cor: (n) => PARTES[n].cor, lugar: parte === 'pinca' ? base(r.t, r.c, Y, r.centroPinca) : parte === 'disco' ? base(r.t, r.c, Y, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]) : base(m.x, m.y, m.z, m.o) };
   }],
   ['freio-t-', async (parte) => {
     const [{ refFreioT }, { PARTES_T }] = await Promise.all([import('../pecas/freio-t'), import('../pecas/freio-t-vivo')]);

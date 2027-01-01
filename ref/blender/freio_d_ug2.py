@@ -186,5 +186,5 @@ else:
     pronta(ab, "bracadeira")
     for k, z in enumerate((-15.5, 15.5)):
         pronta(mais(ligar((-50, 15, z), (-33.2, 15, z), 2.5), ligar((-50, 15, z), (-45.2, 15, z), 4.4, 6)), f"parafuso_bracadeira_{k}", 0.3)
-    pronta(mais(cil(8, 47.6, 54.4, eixo="y"), cil(5.6, 54.3, 59.4, eixo="y", n=6), ligar((-7, 51, 0), (-22, 51, 0), 3.2)), "saida_mangueira", 0.4)
+    pronta(mais(cil(8, 47.6, 54.4, eixo="y"), cil(5.6, 54.3, 59.4, eixo="y", n=6), ligar((0, 51, -7), (0, 51, -22), 3.2)), "saida_mangueira", 0.4)   # o bocal desce: para trás ele entraria no suporte do guidão (P132)
     exportar(SAIDA, REL, ["curso do pistão do mestre", "furo do reservatório e sua posição", "comprimentos da manete, com razão 5 da base", "medidas externas do corpo"])

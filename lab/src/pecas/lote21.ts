@@ -2,7 +2,7 @@
 // Nenhuma tem cota publicada: tamanho típico e posição ancorada nos eixos do câmbio, no guidão e na corrente do modelo
 // (suposição declarada em cada ficha). Nada entra em conta.
 import { valor, type Subst } from '../parametros';
-import { comY, esc, norma, referencias, soma, sub, unit, type Forma, type Geometria, type V3 } from './freio-d';
+import { comY, esc, naBarra, norma, referencias, soma, sub, unit, type Forma, type Geometria, type V3 } from './freio-d';
 import { refTrem } from './trem-forca';
 import { EIXO_T, TAMBOR, VARAO } from './cambio-viva';
 
@@ -10,7 +10,7 @@ const Y: V3 = [0, 1, 0];
 const SUP = 'suposição de tamanho típico';
 
 export const COTAS_LOTE21: Record<string, string> = {
-  'p39.11': `manete da embreagem com suporte: suporte 40 × 30 × 25 mm e alavanca de Ø 9 mm e 110 mm (${SUP}) na extremidade esquerda do semiguidão do modelo, mais para dentro que os comandos (suposição de posição)`,
+  'p39.11': `manete da embreagem com suporte: suporte 60 × 26 × 26 mm e alavanca de Ø 12 mm e 185 mm (${SUP}) na barra do guidão, mais para dentro que os comandos, no lugar e com a curva da casca da moto (fotos do giro)`,
   'p48.2': 'cabo da embreagem: tubo Ø 6 mm da manete esquerda, pela frente do garfo, ao acionador no lado direito do motor, por fora da tampa da embreagem; o caminho é suposição, o comprimento e a bainha não são publicados',
   'p09.1': `tambor seletor: cilindro Ø 40 × 100 mm (${SUP}) abaixo dos eixos do câmbio, no lugar lido no câmbio aberto do manual da FI ABS (p. 90); as ranhuras dos garfos não foram desenhadas`,
   'p09.7': `garfo seletor da entrada: placa 50 × 6 × 30 mm (${SUP}) no pacote de engrenagens do eixo primário (suposição de posição)`,
@@ -27,16 +27,14 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   const g: Geometria[] = [];
   const cx = (c: V3, dims: V3, ex: V3 = [1, 0, 0]): Forma => ({ tipo: 'caixa', centro: c, ex, dims });
 
-  // Guidão: mesmo ponto da extremidade do semiguidão esquerdo usado no lote 19.
-  const H = fr.guidao;
-  const ponta = (de: number): V3 => soma(comY(soma(H, [-0.03, 0, -0.01]), dg / 2 + 0.13), esc(unit([-0.12, 1, -0.06]), de));
-  const perch = ponta(0.17);
+  // Manete da embreagem: presa à barra (freio-d.ts), com a curva da alavanca da casca da moto.
+  const naFrente = (y: number, x: number, z: number): V3 => soma(naBarra(y, s), [x, 0, z]), perch = naFrente(0.177, 0.015, -0.003);
   g.push({ id: 'p39.11', cor: '#8c6bb1', explosao: [0.06, 0.06, 0], rotulo: perch,
-    formas: [cx(perch, [0.04, 0.03, 0.025]), { tipo: 'tubo', pontos: [soma(perch, [0.015, 0, -0.005]), soma(perch, [0.075, 0.008, -0.02]), soma(perch, [0.12, 0.012, -0.035])], raio: 0.0045 }] });
+    formas: [cx(perch, [0.06, 0.026, 0.026]), { tipo: 'tubo', pontos: [naFrente(0.184, 0.037, 0), naFrente(0.2, 0.041, 0), naFrente(0.23, 0.044, 0), naFrente(0.3, 0.047, 0), naFrente(0.37, 0.04, 0), naFrente(0.384, 0.039, 0)], raio: 0.006 }] });
   // Cabo: da manete, pela frente da coluna, ao acionador do lado oposto à corrente.
   const acionador: V3 = [I[0] + 0.004, -lc * 0.17, I[2] + 0.004];   // por fora da tampa da embreagem, no eixo do acionador (P106)
-  g.push({ id: 'p48.2', cor: '#2f343b', explosao: [0.05, -0.05, 0.03], rotulo: soma(perch, [0.1, 0, -0.25]),
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.12, 0.012, -0.035]), [1.19, 0.2, 0.84], [1.195, 0.02, 0.815], [1.188, -0.105, 0.805], [1.14, -0.158, 0.755], [0.98, -0.135, 0.63], [0.84, -lc * 0.15, 0.51], [0.735, -lc * 0.172, 0.43], acionador] }] });
+  g.push({ id: 'p48.2', cor: '#2f343b', explosao: [0.05, -0.05, 0.03], rotulo: [1.18, 0.07, 0.88],
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.02, -0.012, 0]), soma(perch, [0.045, -0.04, -0.004]), [1.1, 0.115, 1.01], [1.16, 0.09, 0.94], [1.19, 0.06, 0.86], [1.195, 0.02, 0.815], [1.188, -0.105, 0.805], [1.14, -0.158, 0.755], [0.98, -0.135, 0.63], [0.84, -lc * 0.15, 0.51], [0.735, -lc * 0.172, 0.43], acionador] }] });
 
   // Tambor e garfos seletores, abaixo e entre os eixos do câmbio.
   const noCambio = ([y, z]: readonly number[], lado = 0): V3 => [O[0] + z / 1000, lado, O[2] + y / 1000], [xT, , zT] = noCambio(TAMBOR);   // os mesmos lugares da página do câmbio (P121)

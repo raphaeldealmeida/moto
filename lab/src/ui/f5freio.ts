@@ -7,7 +7,7 @@ import { fato } from '../fatos';
 import { cadeiaFreio, limitesFrenagem } from '../modelos/freio';
 import { cgTotal, entradaCadeia, valor } from '../parametros';
 import { geometriaDirecao } from '../pecas/direcao';
-import { geometriaFreioD, referencias, esc, soma, type Geometria, type V3 } from '../pecas/freio-d';
+import { eixosDoMestre, geometriaFreioD, noMestre, referencias, esc, soma, type Geometria, type V3 } from '../pecas/freio-d';
 import { grafo, peca } from '../pecas/grafo';
 import { CAUDA, COTAS_FREIO, deslocarFreio, estadoFreio, FOLGA, FOLGA_REAL, FUNDO_MESTRE, FUNDO_PINCA, maneteParaForca, MOLA_M, PARTES, PIVO, PONTA_MESTRE, torcao, torce, XP, type Arquivo, type P3 } from '../pecas/freio-vivo';
 import { G, h, num } from './comum';
@@ -61,7 +61,7 @@ export function montarF5Freio(el: HTMLElement, arg?: string) {
   cena.add(new THREE.HemisphereLight(0xffffff, 0x445066, 2.2));
   const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(-1.5, 2.5, 1.2); cena.add(sol);
   const luzDaCamera = new THREE.DirectionalLight(0xffffff, 1.2); luzDaCamera.position.set(-0.3, 0.4, 1); camera.add(luzDaCamera); cena.add(camera);
-  const r = referencias();
+  const r = referencias(), EM = eixosDoMestre(), doMestre = (x: number, y: number, z: number): V3 => soma(soma(esc(EM.x, x), esc(EM.y, y)), esc(EM.z, z));
   const chao = new THREE.GridHelper(2.4, 24, 0x8a8f99, 0x8a8f99);
   (chao.material as THREE.Material).opacity = 0.25; (chao.material as THREE.Material).transparent = true;
   chao.position.copy(v3([r.eixoRoda[0] - 0.4, 0, 0])); cena.add(chao);
@@ -76,7 +76,7 @@ export function montarF5Freio(el: HTMLElement, arg?: string) {
 
   // Dois cortes: na pinça, de través pelo meio do pistão de cima (sai o lado de cima); no mestre, ao comprido (sai a metade de trás).
   const corte = new THREE.Plane().setFromNormalAndCoplanarPoint(v3(esc(r.t, -1)).normalize(), v3(soma(r.centroPinca, esc(r.t, (XP + 0.15) / 1000))));
-  const corteMestre = new THREE.Plane().setFromNormalAndCoplanarPoint(v3([1, 0, 0]), v3(r.mestre));
+  const corteMestre = new THREE.Plane().setFromNormalAndCoplanarPoint(v3(EM.x), v3(EM.o));
   const DO_MESTRE = new Set(['freio.d.cilindro_mestre']);
   const CORTADAS = new Set(['freio.d.pinca', 'freio.d.pistoes', 'freio.d.pastilha_pistao', 'freio.d.pastilha_fixa', 'freio.d.disco', 'freio.d.suporte', 'freio.d.pino', 'freio.d.mola', 'freio.d.travas', 'freio.d.sangrador', 'freio.d.banjo', ...DO_MESTRE]);
   /** O que fica à vista em "Só a pinça" e em "Só a manete e o mestre". */
@@ -106,7 +106,7 @@ export function montarF5Freio(el: HTMLElement, arg?: string) {
   const base3 = (x: V3, y: V3, z: V3, pos: V3) => new THREE.Matrix4().makeBasis(v3(x), v3(y), v3(z)).setPosition(v3(pos));
   const Yl: V3 = [0, r.lado, 0];
   const QUADRO: Record<Arquivo, THREE.Matrix4> = {
-    pinca: base3(r.t, r.c, Yl, r.centroPinca), disco: base3(r.t, r.c, Yl, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]), mestre: base3([1, 0, 0], [0, 1, 0], [0, 0, 1], r.mestre),
+    pinca: base3(r.t, r.c, Yl, r.centroPinca), disco: base3(r.t, r.c, Yl, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]), mestre: base3(EM.x, EM.y, EM.z, EM.o),
   };
   const quadroDe = (arquivo: Arquivo, id: string) => {
     const q = new THREE.Group(); q.applyMatrix4(QUADRO[arquivo]); itens.get(id)!.grupo.add(q); return q;
@@ -172,9 +172,9 @@ export function montarF5Freio(el: HTMLElement, arg?: string) {
   }
 
   // Câmera inicial: de lado e um pouco à frente, olhando o conjunto do garfo.
-  const alvo = v3(soma(r.eixoRoda, esc(r.u, 0.33)));
+  const alvo = v3([1.2, 0, 0.53]);
   ctl.target.copy(alvo);
-  camera.position.copy(alvo.clone().add(v3([0.6, r.lado * 1.6, 0.25])));
+  camera.position.copy(alvo.clone().add(v3([0.9, r.lado * 2.5, 0.38])));
   ctl.zoomToCursor = true;
 
   // ---------- Controles ----------
@@ -214,14 +214,14 @@ export function montarF5Freio(el: HTMLElement, arg?: string) {
   const naPinca = (b: number, p: number, w: number): V3 => soma(soma(r.centroPinca, esc(r.t, b / 1000)), soma(esc(r.c, p / 1000), [0, (r.lado * w) / 1000, 0]));
   const dir = (b: number, p: number, w: number): V3 => soma(soma(esc(r.t, b), esc(r.c, p)), [0, r.lado * w, 0]);
   const VISTAS: Record<string, () => [V3, V3]> = {
-    lado: () => [soma(r.eixoRoda, esc(r.u, 0.33)), [0.6, r.lado * 1.6, 0.25]],
-    frente: () => [soma(r.eixoRoda, esc(r.u, 0.33)), [1.7, r.lado * 0.35, 0.3]],
+    lado: () => [[1.2, 0, 0.53], [0.9, r.lado * 2.5, 0.38]],
+    frente: () => [[1.2, 0, 0.53], [2.6, r.lado * 0.53, 0.45]],
     pinca: () => [naPinca(8, -8, 12), dir(0.12, 0.13, 0.36)],
     pincaCorte: () => [naPinca(XP, 1, 10), dir(0.235, -0.08, 0.035)],
     pincaAberta: () => [naPinca(-14, -8, 40), dir(0.3, 0.46, 0.2)],
-    guidao: () => [soma(r.mestre, [0.012, -0.05, 0.008]), [-0.2, r.lado * 0.09, 0.37]],
+    guidao: () => [noMestre([12, -50, 8]), doMestre(-0.2, r.lado * 0.09, 0.37)],
     borracha: () => [naPinca(XP, 12.5, 23), dir(0.045, -0.009, 0.005)],
-    guidaoCorte: () => [soma(r.mestre, [0.006, -0.014, 0.007]), [-0.22, -0.035, 0.15]],
+    guidaoCorte: () => [noMestre([6, -14, 7]), doMestre(-0.22, -0.035, 0.15)],
     abs: () => [r.abs, [0.1, r.lado * 0.45, 0.3]],
   };
   let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null;

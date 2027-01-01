@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
 import { refDirecao } from '../../pecas/direcao';
-import { esc, soma, type V3 } from '../../pecas/freio-d';
+import { eixosDoMestre, esc, soma, type V3 } from '../../pecas/freio-d';
 import { CAUDA, FUNDO_MESTRE, FUNDO_PINCA, MOLA_M, PARTES, PIVO, PONTA_MESTRE, torcao, torce, XP, type Arquivo, type Estado } from '../../pecas/freio-vivo';
 import { absNaCena, COM_FLUIDO, DO_ABS } from '../abs-na-cena';
 import { esmaecer } from '../deslize';
@@ -64,7 +64,7 @@ export function cenaFreioD(est: Estudio) {
   interface Item { grupo: THREE.Group; vis: number; veu: number; anda: THREE.Vector3; explode: THREE.Vector3; lugar: boolean }
   const itens = new Map<string, Item>(), malhas: { m: THREE.Mesh; me: MaterialDeEstudio; id: string; nome?: string }[] = [];
   const base3 = (x: V3, y: V3, z: V3, pos: V3) => new THREE.Matrix4().makeBasis(v3(x), v3(y), v3(z)).setPosition(v3(pos)), Yl: V3 = [0, r.lado, 0];
-  const QUADRO: Record<Arquivo, THREE.Matrix4> = { pinca: base3(r.t, r.c, Yl, r.centroPinca), disco: base3(r.t, r.c, Yl, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]), mestre: base3([1, 0, 0], [0, 1, 0], [0, 0, 1], r.mestre) };
+  const EM = eixosDoMestre(), QUADRO: Record<Arquivo, THREE.Matrix4> = { pinca: base3(r.t, r.c, Yl, r.centroPinca), disco: base3(r.t, r.c, Yl, [r.eixoRoda[0], r.yDisco, r.eixoRoda[2]]), mestre: base3(EM.x, EM.y, EM.z, EM.o) };
   const naCena = (a: Arquivo, p: P3) => new THREE.Vector3(p[0], p[1], p[2]).multiplyScalar(0.001).applyMatrix4(QUADRO[a]);
   const poe = (id: string, m: THREE.Mesh, me: MaterialDeEstudio, onde: THREE.Object3D, nome?: string) => { m.userData.peca = id; m.castShadow = !itens.get(id)!.lugar; onde.add(m); malhas.push({ m, me, id, nome }); };
 
@@ -115,14 +115,14 @@ export function cenaFreioD(est: Estudio) {
 
   // ---------- Mangueiras: o próprio tubo acende com a pressão ----------
   // A primeira sai da conexão do cilindro da manete (a peça modelada); o resto do caminho é o do catálogo de posições.
-  const pontos = (id: string): V3[] => { const f = PECAS_D.find((g) => g.id === id)!.formas[0]; if (f.tipo !== 'tubo') throw new Error(id); return f.pontos; }, daConexao = (x: number, y: number, z: number): V3 => soma(r.mestre, [x / 1000, y / 1000, z / 1000]);
+  const pontos = (id: string): V3[] => { const f = PECAS_D.find((g) => g.id === id)!.formas[0]; if (f.tipo !== 'tubo') throw new Error(id); return f.pontos; };
   const ENTRE = 170, LUZ = luz('255,90,60'), AZUL = luz('60,155,255'), AMARELA = luz('255,190,50');
-  const tubos = [[M1, [daConexao(-17, 53.5, 0), daConexao(-34, 54, -6), daConexao(-52, 60, -45), ...pontos(M1).slice(2)]], [M2, pontos(M2)]].map(([id, p]) => { const f = fioAceso(cena, { cor: '#3a3f47', r: 4.5, p: (p as V3[]).map(mm) }, ENTRE); f.m.userData.peca = id; f.m.material.color.set(0x4a4f58); return { id: id as string, f, desloca: 0 }; });
+  const tubos = [[M1, pontos(M1)], [M2, pontos(M2)]].map(([id, p]) => { const f = fioAceso(cena, { cor: '#3a3f47', r: 4.5, p: (p as V3[]).map(mm) }, ENTRE); f.m.userData.peca = id; f.m.material.color.set(0x4a4f58); return { id: id as string, f, desloca: 0 }; });
   const PERCURSO = tubos[0].f.q.L + tubos[1].f.q.L;
 
   // ---------- Cortes: na pinça, de través pelo meio do pistão de cima (sai o lado de cima); no mestre, ao comprido (sai a metade de trás) ----------
   const plano = (n: V3, em: V3) => new THREE.Plane().setFromNormalAndCoplanarPoint(v3(n).normalize(), v3(em)), CORTE = {
-    pinca: { p: plano(esc(r.t, -1), soma(r.centroPinca, esc(r.t, (XP + 0.15) / 1000))), c: 0, k: 0, fora: 0.14, tem: new Set(DA_PINCA) }, mestre: { p: plano([1, 0, 0], r.mestre), c: 0, k: 0, fora: 0.055, tem: new Set([DO_MESTRE]) },
+    pinca: { p: plano(esc(r.t, -1), soma(r.centroPinca, esc(r.t, (XP + 0.15) / 1000))), c: 0, k: 0, fora: 0.14, tem: new Set(DA_PINCA) }, mestre: { p: plano(EM.x, EM.o), c: 0, k: 0, fora: 0.055, tem: new Set([DO_MESTRE]) },
   };
   for (const x of Object.values(CORTE)) x.c = x.p.constant;
   const corteDe = (id: string) => Object.values(CORTE).find((x) => x.k > 0.004 && x.tem.has(id));

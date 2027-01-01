@@ -148,7 +148,31 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-guidao.glb",
+     "partes": [
+      "suporte_e",
+      "suporte_d",
+      "barra_e",
+      "barra_d",
+      "manopla_e",
+      "manopla_d",
+      "peso_e",
+      "peso_d"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126; lugar na moto pela P132",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Duas metades, cada uma com o suporte alto, a barra, o punho e o peso da ponta. A forma e o lugar são os da casca da moto, lidos nas fotos do giro da UG2 (nível A, mais ou menos 20 mm); nada medido. Não passou por juízes sozinho. Até a P132, o guidão de dentro estava uns 154 mm mais baixo e 53 mm mais à frente que o da casca; agora é a mesma barra, e manetes, comandos, cilindro mestre, cabos e mangueira saem dela.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -234,7 +258,8 @@
     "detalhado": {
      "arquivo": "pecas/detalhado/direcao-conjunto.glb",
      "partes": [
-      "coluna"
+      "coluna",
+      "rosca_coluna"
      ],
      "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
      "fotos": [],
@@ -244,7 +269,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); é uma peça só com a mesa de baixo. Por dentro é suposta, maciça; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido. Juízes às cegas: 3,5, 4 e 3,5, junto com a mesa de baixo, que é a mesma peça de 5 (sem a rosca desenhada na ponta).",
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); é uma peça só com a mesa de baixo. Por dentro é suposta, maciça; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido. Juízes às cegas: 3,5, 4 e 3,5, junto com a mesa de baixo, que é a mesma peça de 5 (na época, sem a rosca da ponta; a P132 a desenhou, com passo suposto de 1 mm).",
      "centrar": true,
      "juizes": [
       {
@@ -652,7 +677,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. Juízes às cegas: 3,5, 3 e 3,5 de 5 (abaixo de 3,5: degraus a mais no lugar da garganta côncava contínua, borda fina, furo pequeno e face de baixo sem o degrau da foto. Só a pista foi julgada: das esferas e da gaiola não há foto).",
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido. Juízes às cegas na P132: 4, 4 e 4 de 5, com a garganta numa curva só, da boca à beira, a beira grossa e o rebaixo da face de baixo; a versão da P126 teve 2,5, 2,5 e 2,5 na mesma rodada (3,5, 3 e 3,5 na rodada dela). Ainda apontam: o risco da face de baixo fino e raso, o lábio um pouco alto e o degrau da beira fraco. Só a pista foi julgada: das esferas e da gaiola não há foto. Medida das pistas, número e tamanho das esferas foram procurados e não achados (busca no laudo da P132).",
      "juizes": [
       {
        "rodada": 1,
@@ -661,6 +686,15 @@
         "P126 (média de 3 juízes)": 3.33
        },
        "laudo": "docs/lotes/conferencia-p126.md"
+      },
+      {
+       "rodada": 2,
+       "cego": true,
+       "versoes": {
+        "P132 (média de 3 juízes)": 4,
+        "P126, na mesma rodada": 2.5
+       },
+       "laudo": "docs/lotes/conferencia-p132.md"
       }
      ]
     },
@@ -4274,7 +4308,8 @@
       "mesa_inferior",
       "mesa_inferior_usinada",
       "retentor",
-      "coluna"
+      "coluna",
+      "rosca_coluna"
      ],
      "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
      "fotos": [],

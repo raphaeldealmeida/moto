@@ -873,6 +873,8 @@ Passa se:
 
 O diâmetro, o número de esferas e as medidas das pistas continuam supostos se nenhuma fonte os der: a nota dos juízes é da forma, não da medida.
 
+**Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

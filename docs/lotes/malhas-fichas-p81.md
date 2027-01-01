@@ -298,6 +298,7 @@ Sem ficha: nenhuma.
 | Malha | Fichas |
 |---|---|
 | coluna | direcao.coluna, u39.16 |
+| rosca_coluna | direcao.coluna, u39.16 |
 | mesa_inferior | direcao.mesa_inferior, u39.16 |
 | mesa_inferior_usinada | direcao.mesa_inferior, u39.16 |
 | retentor | direcao.mesa_inferior, u39.16 |
@@ -318,6 +319,7 @@ Sem ficha: nenhuma.
 | pista_quadro_cima | direcao.rolamentos, u25.4 |
 | capa | u25.8 |
 | porca | p27.11 |
+| rosca_porca | p27.11 |
 
 Sem ficha: nenhuma.
 
@@ -325,8 +327,16 @@ Sem ficha: nenhuma.
 
 | Malha | Fichas |
 |---|---|
+| suporte_e | direcao.guidao |
+| suporte_d | direcao.guidao |
+| barra_e | direcao.guidao |
+| barra_d | direcao.guidao |
+| manopla_e | direcao.guidao |
+| manopla_d | direcao.guidao |
+| peso_e | direcao.guidao |
+| peso_d | direcao.guidao |
 
-Sem ficha: suporte_e, suporte_d, barra_e, barra_d, manopla_e, manopla_d, peso_e, peso_d.
+Sem ficha: nenhuma.
 
 ## elet-alternador.glb
 

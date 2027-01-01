@@ -13,7 +13,7 @@
 // O cilindro é inclinado para a frente: a admissão sai do cabeçote para trás e para cima, rumo à caixa do filtro, sob o tanque.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
-import { esc, referencias, soma, sub, unit, type Geometria, type V3 } from './freio-d';
+import { esc, naBarra, referencias, soma, sub, unit, type Geometria, type V3 } from './freio-d';
 import { DUTO_AR } from './inj-caixa';
 import { CAPA_CABO } from './inj-viva';
 import { BRACO, daGlb, FILTRO, INCLINA, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, noFiltro, noTanque, PIVO_NA_MOTO, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
@@ -48,6 +48,9 @@ export interface RefInjecao {
 /** Do referencial dos GLB da injeção (mm, no eixo da borboleta, inclinado com a admissão) para a moto (m). */
 export const daInjecao = (corpo: V3, p: P3): V3 => { const [x, y, z] = daGlb(p); return [corpo[0] + x / 1000, corpo[1] - z / 1000, corpo[2] + y / 1000]; };
 
+/** O cabo do acelerador de debaixo do tanque até o comando do punho, que fica na barra do guidão (caminho suposto). A página da injeção desenha o mesmo. */
+export const caboAoPunho = (s: Subst = {}): V3[] => [[0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.084, ESQUERDA * 0.032, 0.797], [1.096, DIREITA * 0.012, 0.803], [1.068, DIREITA * 0.057, 0.818], [1.02, DIREITA * 0.082, 0.858], [0.982, DIREITA * 0.118, 0.925], [0.967, DIREITA * 0.165, 0.985], soma(naBarra(DIREITA * 0.205, s), [0.004, 0, -0.026])];
+
 export function refInjecao(s: Subst = {}): RefInjecao {
   const tr = refTrem(s);
   const fr = referencias(s);
@@ -75,7 +78,7 @@ export function refInjecao(s: Subst = {}): RefInjecao {
     ecu: [0.365, 0.06, 0.768],
     canister: [0.185, 0, 0.822],
     purga: soma(corpo, [-0.037, DIREITA * 0.072, -0.013]),
-    manopla: soma(fr.guidao, [0, DIREITA * 0.33, 0]),
+    manopla: naBarra(DIREITA * 0.3115, s),
     cabecote, e, f,
   };
 }
@@ -204,11 +207,11 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   });
 
   // ---------- Comando ----------
-  // Cabo do acelerador: manopla direita → pela frente da coluna de direção, cruzando para a esquerda, e por baixo do tanque → polia do corpo de borboleta.
+  // Cabo do acelerador: do comando direito → pela frente da coluna de direção, cruzando para a esquerda, e por baixo do tanque → polia do corpo de borboleta.
   const polia = daInjecao(corpo, [0, 16, -49.5]);
   g.push({
     id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, ESQUERDA * 0.1, 0.05], rotulo: [0.95, ESQUERDA * 0.03, 0.82],
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, daInjecao(corpo, [26, 16, -49.5]), ...CAPA_CABO.map((p) => daInjecao(corpo, p)), [0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.084, ESQUERDA * 0.032, 0.797], [1.096, DIREITA * 0.012, 0.803], [1.068, DIREITA * 0.057, 0.818], [1.015, DIREITA * 0.13, 0.848], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, daInjecao(corpo, [26, 16, -49.5]), ...CAPA_CABO.map((p) => daInjecao(corpo, p)), ...caboAoPunho(s)] }],
   });
   // ECU: caixa chata, em pé, com a mesma inclinação da caixa da bateria.
   const incEcu = valor('eletrica.bateria_inclinacao', s), exEcu: V3 = [Math.cos(incEcu), 0, -Math.sin(incEcu)];

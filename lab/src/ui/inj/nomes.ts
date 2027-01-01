@@ -1,11 +1,15 @@
 // Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm); nas peças do módulo da bomba, no do módulo. `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
 import { MANGUEIRA, noFiltro, noModulo, noTanque } from '../../pecas/inj-tanque';
 import { doMotor, noInjetor, type P3 } from '../../pecas/inj-viva';
+import { naBarra, type V3 } from '../../pecas/freio-d';
+import { caboAoPunho } from '../../pecas/injecao';
 import { LEVA_ROTOR, paraGlb } from './pecas';
 
 export type Lista = 'tubo' | 'sobra' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'abertaCaixa' | 'ar' | 'tudo' | 'evap' | 'desmonta';
 export interface NomeI { t: string; p: string; em: P3; l: Lista[]; /** só em tela larga. */ largo?: true }
 const J = noInjetor;
+/** Ponto da moto (m), `sobe` mm mais alto. */
+const naMoto = ([x, y, z]: V3, sobe: number): P3 => paraGlb([-1000 * y, 1000 * z + sobe, -1000 * x]);
 /** No sensor de rotação, que vai com o rotor à ponta do virabrequim. */
 const NO_SENSOR: P3 = [47 + LEVA_ROTOR[0], -89 + LEVA_ROTOR[1], -24];
 export const NOMES: NomeI[] = [
@@ -28,8 +32,8 @@ export const NOMES: NomeI[] = [
   { t: 'Bobina', p: 'inj_bobina', em: J(19, -5), l: ['injetor', 'abertaInj'] }, { t: 'Sede', p: 'inj_sede', em: J(3, 2.4), l: ['injetor', 'abertaInj'] },
   { t: 'Filtro', p: 'inj_filtro', em: J(44, 1.6), l: ['abertaInj'] }, { t: 'Conector elétrico', p: 'inj_capa', em: J(32, 21), l: ['injetor', 'abertaInj'] },
   { t: 'Placa com furinhos', p: 'inj_placa', em: J(0.5, 0), l: ['abertaInj'] }, { t: 'Tubo da agulha', p: 'inj_tubo', em: J(14, 0), l: ['abertaInj'] }, { t: 'Entrada da mangueira', p: 'adaptador', em: J(62, 2), l: ['abertaInj'] },
-  { t: 'Punho do acelerador', p: '@punho', em: paraGlb([410, 900, -1078]), l: ['punho'] },
-  { t: 'Cabo', p: '@cabo', em: paraGlb([60, 814, -1080]), l: ['punho'] },
+  { t: 'Punho do acelerador', p: '@punho', em: naMoto(naBarra(-0.34), 20), l: ['punho'] },
+  { t: 'Cabo', p: '@cabo', em: naMoto(caboAoPunho()[6], 3), l: ['punho'] },
   { t: 'Polia', p: 'polia', em: [-6, -14, -52], l: ['punho', 'corpo'] },
   { t: 'Central', p: '@central', em: paraGlb([-60, 782, -365]), l: ['central', 'tudo'] },
   { t: 'Sensor da borboleta', p: 'tps', em: [0, -26, 46], l: ['central', 'corpo'] },
