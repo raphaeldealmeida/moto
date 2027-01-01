@@ -478,6 +478,23 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 
 **Resultado (01/01/2027):** os cinco itens passam, com uma correção. Primeira rodada: fricção 4, 4 e 4,5 (média 4,17); aço 4, 4 e 3,5 (3,83); anéis 3,5, 3,5 e 3,5; cubo 3, 3 e 3, não passou. Nos anéis os três preferiram a versão antiga, mais larga: a largura foi medida na foto (4,2 mm, ±1) e corrigida. No cubo saíram os rebaixos dos braços, que eram supostos. Segunda rodada, com juízes novos: cubo 3,5, 3,5 e 3,5 (versão antiga: 3, 3 e 3); anéis 4,5, 4,5 e 4,5 (antiga: 4, 4 e 4). O platô, que não mudou, teve 2, 2 e 2 pela face das torres e 3, 2,5 e 3 pela face do motor: fica abaixo da meta. A foto do cubo não serviu para conferir o raio nem o número dos dentes dele.
 
+## P110: platô da embreagem em 3D (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto. A foto da peça entra na montagem e no julgamento.
+**Referências:** (a) a foto da prancha 17 da UG2, item 5, a única da peça `YJP88014`; a loja 99rpm a repete um pouco mais nítida e confirma o código, mas é a mesma foto; (b) fotos de peças da mesma família e do mesmo fabricante (F.C.C.), que **não** são da NS200: cubo da Pulsar N250 (`YJR05011`) e conjunto da Dominar 400. Servem só para entender a construção; nenhuma cota sai delas.
+
+**Qual face a foto mostra** (hipótese a testar com um desenho em cena, com mesa, luz e a cesta vizinha para acertar a luz): a do motor, com o platô de pé sobre as torres. Conta feita antes: a sombra está uns 16 mm para o lado, e com a luz que a cesta indica a aba estaria a 25 mm ou mais da mesa; deitado sobre a face do motor, estaria a 5 mm e quase não faria sombra. A hipótese cai se o desenho deitado sobre a face do motor der sombra parecida com a da foto.
+
+Passa se:
+1. o teste da face, acima, separar as duas posições;
+2. nenhuma peça atravessar outra com a manete solta, no meio e puxada, e ao separar (`embreagem3d.test.ts` e `embreagem-nova.test.ts`), sem exceção nova; a malha do Blender couber no modelo simples com 0,15 mm;
+3. a tampa continuar a mais externa em #MOTO (`moto-separar.test.ts`, sem mudar o teste);
+4. nenhum fato mudar e nenhuma conta de experimento mudar;
+5. três juízes sem contexto derem média de 3,5 ou mais à **face do motor**, contra a foto (a), com a versão anterior junto, em ordem trocada e sem dizer qual é a nova.
+
+A **face das torres** não aparece em foto nenhuma desta peça. Os mesmos juízes dão a ela uma nota de plausibilidade contra as peças da família (b), informada à parte e rotulada assim: não conta como semelhança com a peça.
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
