@@ -943,6 +943,67 @@ As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a
 
 **Resultado (01/01/2027):** a troca saiu da cesta e da bomba, e os cinco pares saíram da lista (81 no total). Saída do radiador a 32 mm do miolo. Balança 3,5 (antes 2,5) e radiador 4,0 (antes 3,17, na segunda rodada). **Não passaram:** a tampa, com a face do emblema a 157 mm (eram 166; a primária só pôde ir a 67 mm, e não 66, pela guia da corrente), e a forma da troca com o tambor, 3,0 nas duas rodadas (antes 1,67). Os motivos estão nas fichas. Nenhuma tela foi aberta. Laudo em `docs/lotes/conferencia-p135.md`.
 
+## P123: caixa de ar, acabamento da tampa e o que é suposto (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+
+**O que se achou antes de modelar:**
+- **A "tampa estreita vista de cima" era a régua.** A câmera da foto 4 (ChapaMotoParts 00515524) usava o X do teto como ponto conhecido, e o X do desenho tem 100 mm de largura, por fora; isso encolhia o resto. Com a câmera presa só pelos três bolsos de parafuso, pela orelha da frente e pela beira da aba (erro médio de 4 pontos da foto de 1024), o X mede uns 77 por 46 mm, e o teto, 123 mm de largura atrás, 132 no meio e 138 na frente (no desenho, 139 em toda parte). A beira de trás do teto, dos lados, fica uns 35 mm para dentro da aba (no desenho, 22). Erro de uns 5 mm.
+- **O recorte do canto da frente tem dois andares** nas fotos 1 e 4; o desenho tem um só, mais fundo. Daí o "bloco interno grande".
+- **Rebaixo suposto junto ao olhal:** a foto 4 da caixa (00515515) mostra a parede de trás lisa da borda até uns 119 mm abaixo, e só dali o canal do amortecedor. A foto da moto sem tanque (`DT581064-tanque-fora-duto-yt-1.jpg`, de uma NS200 indiana) mostra a razão: o olhal de cima pende de um suporte **atrás da travessa do quadro**, e a travessa passa atrás da caixa. No 3D, o olhal fica dentro da parede da caixa. Quem está fora do lugar é o olhal (ou a caixa inteira), e não a parede. O olhal entra na conta da E010, e o lugar da caixa vem do motor. Mover um dos dois não é acabamento: vira pendência, com esta foto. O rebaixo e o tubo 7 mm mais curto ficam, escritos como desvio conhecido da peça real, com o número.
+
+**O que muda na forma:** X, teto e parede de trás pelas medidas acima; recorte em dois andares; nervuras da aba mais grossas e saídas, nos lugares da foto 5 (quatro atrás, cinco de cada lado, quatro na frente); colar com o cordão da solda e nervuras do duto até ele; anéis e nervuras do duto mais altos.
+
+**Emenda antes de julgar (01/01/2027):** as larguras e a beira de trás acima saíram só da foto 4, que confunde inclinação da câmera com comprimento. A foto 5, também sem o X, põe a beira de trás dos lados a uns 20 mm da borda (± 8). As duas juntas dão o que se desenhou: teto com uns 132, 139 e 143 mm, beira a 25 mm, X de uns 82 por 52 mm. As versões de antes e de agora são vistas pela mesma câmera nova.
+
+Passa se:
+1. três juízes sem contexto dão média **maior que 3,53** à tampa com o duto (quatro pares foto | modelo), sem arredondar, com a versão de antes junto, as duas pelas mesmas câmeras, letras neutras e ordem trocada, sem dizer qual é a nova; a nova não fica abaixo da de antes. Uma correção é permitida, com três juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+2. cada um dos quatro pontos (largura de cima, nervuras da aba, colar, anéis) deixa de ser o maior desvio apontado por dois dos três juízes;
+3. `inj-vizinhos`, `inj-sistema`, `atravessam` e os testes da injeção passam sem exceção nova; duto a até 10 % dos 347 mm das fotos;
+4. o rebaixo e o tubo curto: medida do desvio e motivo na ficha, sem apresentar como forma da peça;
+5. moto inteira em até 6 MB e 640 mil triângulos; testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** passa. Tampa com duto: 3,7, 3,75 e 3,6, média 3,68; a de antes, 3,45, 3,4 e 3,45, média 3,43. São três juízes novos, depois da primeira rodada (médias perto de 3,5, sem diferença clara entre as versões) e da única correção. Nenhum dos quatro pontos é mais o maior desvio: agora é o recorte do canto, visto por dentro. Testes da injeção e `atravessam` sem exceção nova. O rebaixo e o tubo curto ficam, com o motivo na ficha (P137).
+
+## P125: traseira do tanque interno (regra escrita antes de mudar a forma, 01/01/2027)
+
+**Só verificação.** As fotos e o volume publicado entram na conta; nada é previsto.
+
+**O que se achou antes de mudar** (`ref/blender/folga_tanque_capa.py`, que repete os números da P94: −4,9, −1,0 e −1,2 mm):
+- **A escala não é a causa.** Os manuais dão 12 L (UG2 e versões anteriores). O tanque desenhado, na escala de hoje (0,975), leva 12,16 L até a ponta de baixo do tubo da boca, que é até onde ele enche. O volume vai com o cubo da escala: 12,0 L pede 0,971, e 12,3 (com uns 0,3 L ocupados pela bomba, suposto), 0,979. A escala está certa a cerca de ± 1 %, e não ± 4 %: uns 2,5 mm na traseira, e não 15. Supostos: que os 12 L vão até o tubo, e o comprimento dele (29 mm; 10 mm a mais ou a menos mudam uns 0,4 L, 1 % na escala).
+- **Quem entra são três detalhes:** só a ponta do gancho de trás (e não os dois suportes, que têm folga), o prisioneiro de trás do sensor e as beiras das duas orelhas da ponte.
+- **O gancho está comprido demais.** Na foto 1 do JL171116 ele acaba uns 17 mm antes da beira do flange e sobe em vez de descer; no desenho, chega à beira e desce.
+
+**O que muda, só no tanque:** gancho mais curto e virado para cima, dentro do espaço que a capa deixa; prisioneiros do sensor 1,5 mm mais curtos; orelhas da ponte 1,5 mm mais estreitas de cada lado (emenda antes de publicar: o texto dizia "1,5 mm para a frente", mas o toque é pelos lados). Escala, lugar, bomba, boca e mangueira ficam.
+
+Passa se:
+1. nenhuma parte do tanque entra na capa, na peça preta nem nas presilhas, pelo mesmo programa, e nenhuma folga que já existia fica negativa;
+2. as outras malhas do tanque saem iguais, e a sede da bomba e a mangueira ficam no mesmo lugar (`injecao3d`, `inj-sistema` e `inj-vizinhos` passam sem mudar o teste);
+3. o volume até a boca continua entre 11,7 e 12,6 L;
+4. nenhum juiz: a mudança tem de 1 a 10 mm em três detalhes, e a nota da peça é a da P92. O gancho de antes e de agora aparece ao lado da foto no laudo;
+5. testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** passa, menos um par. Gancho com 4,6 mm de folga (entrava 4,9) e prisioneiro com 0,3 (entrava 1,0). **As orelhas da ponte ainda entram 1,2 mm nas presilhas da capa:** elas cruzam o plano da presilha inclinadas 29°, na janela em que as duas se prendem; estreitá-las não mudou nada, então voltaram à largura de antes. Só sairiam endireitando a orelha, e a inclinação é a da foto. Volume até a boca: 12,16 L.
+
+## P134: anel de trava do tensor e lado da aba do cubo (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos são as da P113 (JC101034) e da P130 (YJP88009), pelas mesmas câmeras.
+
+**O que muda:**
+- **Anel:** a abertura entre as pontas cai no meio da garra esquerda, com 5°, e a luz faz dela um degrau. Passa a ter 1,5° e fica junto da borda da janela, na mesma garra, onde a linha da peça já quebra. As fotos mostram de que lado ela está, não a largura: suposta.
+- **Cubo, lado da aba:** na foto 4, cada copo tem uma parede que nasce rente ao ressalto do meio, sobe para fora e se junta à parede da coroa, abrindo para os lados. No desenho o copo é um furo raso na tela. A parede sobe uns 10 mm acima da tela (suposto: a foto não dá a altura).
+- **Cubo, dentes:** mais largos e em trapézio, como na foto 2: a ponta com uns 0,42 do passo e a raiz com 0,55 (eram 0,36 e 0,48). Cabem nos vãos dos discos de aço (0,58).
+
+O modelo simples acompanha, porque o detalhado tem de caber nele. Raios, rampas, braços, aba e cotas dos discos não mudam.
+
+Passa se:
+1. **anel:** três juízes sem contexto veem a boca e o lado, de perto, antes e agora, sem saber qual é qual, e dizem se há degrau ou emenda estranha no anel que a foto não mostra. Aprovado com pelo menos dois "não" na nova;
+2. **lado da aba:** os mesmos juízes dão nota de 1 a 5 à semelhança com a foto 4: média de 3,5 ou mais, sem arredondar, e não pior que a de antes na mesma rodada; o lado dos dentes também recebe nota, e não pode cair abaixo da de antes. Uma correção é permitida, com três juízes novos; abaixo de 3,5, publica com a nota e o motivo na ficha;
+3. `embreagem-rampas.test.ts` e `tensor3d.test.ts` passam sem mudar uma linha; `embreagem3d.test.ts` e `atravessam.test.ts` passam sem exceção nova;
+4. moto inteira em até 6 MB e 640 mil triângulos, sem aliviar a embreagem; testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** anel limpo para três de três (o de antes, para nenhum): passa. Lado da aba: primeira rodada 2,5, 3,0 e 3,0 (a de antes, 3,1, 2,8 e 2,8), por pontas agudas ao lado dos copos; depois da única correção, três juízes novos deram 3,1, 3,2 e 3,0, média 3,1 (a de antes, 2,6, 2,6 e 2,5): **não passa nos 3,5**, mas é melhor que a de antes. Dentes: 3,6, 3,5 e 3,4, iguais aos de antes. Rampas e tensor sem mudar uma linha de teste.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

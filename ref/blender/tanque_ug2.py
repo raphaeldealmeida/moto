@@ -6,7 +6,8 @@ Fontes: anúncio MLB-8110191802 da ChapaMotoParts (cinco fotos da peça usada, 2
 bocas, prisioneiros, pontas) deram juntos a câmera de cada foto e o lugar de cada ponto (quase todos com erro abaixo de 1,5 pixel); o contorno do flange, traçado em cada foto e levado
 ao plano da solda, coincide entre as cinco a menos de uns 5 mm. As cotas daqui saem dessas câmeras. O corpo é simétrico por
 suposição, menos o fundo, cujo lado direito foi ajustado às silhuetas das fotos 1 e 5.
-Escala: os seis furos de M5 da tampa caem num círculo de raio 44,6 mm; a tampa já lida em outro anúncio dá 43,5. Daí o fator ESCALA. Não é medida: erro possível de uns 4 %.
+Escala conferida pelo volume (P125): 12,16 L até o tubo da boca, para os 12 L dos manuais; o erro fica em uns 1 %, e não 4 %.
+Escala: os seis furos de M5 da tampa caem num círculo de raio 44,6 mm; a tampa já lida em outro anúncio dá 43,5. Daí o fator ESCALA. Não é medida.
 Referencial (mm): origem no centro da boca do gargalo, na altura da borda; X para a frente da moto; Y para a esquerda; Z para cima, perpendicular ao plano da solda.
 
 O casco é uma função de distância: parede que segue uma curva de controle na planta, com saída de estampo, e duas alturas (topo e fundo) por estações em X. Rebaixos,
@@ -383,7 +384,7 @@ pronta(torno([(16.5, -4), (18, -4), (18, 5), (20, 6.6), (22.5, 6), (25.5, 3.4), 
 pris = []
 for g in (0, 90, 180, 270, 318):
     u, v = 36.5 * math.cos(math.radians(g)), 36.5 * math.sin(math.radians(g)); c = lugar(u, v, 0)
-    pris.append(pino([(4.4, -1), (4.4, 2.4), (2.6, 3), (2.6, 6)] + rosca(3.05, 6.2, 13.5), c, NZ))
+    pris.append(pino([(4.4, -1), (4.4, 2.4), (2.6, 3), (2.6, 6)] + rosca(3.05, 6.2, 12.0), c, NZ))
 pronta(junta(pris), "prisioneiros")
 
 # ---------- sede da bomba ----------
@@ -428,9 +429,9 @@ menos(s_[0], cil(2.8, 140, 162, (-134.4, 90.2), "y", 20), cil(2.8, 140, 162, (-1
 ref.append(placa(cima, de_lado, lambda u, v: ret(u, v, (-204, -67), (28, 15), 6), (-204, -67)))          # suporte de cima, só do lado esquerdo
 YS = 78.0; pc = lambda x: parede(cima, x, -64) + 2.6
 s_ = fita([(-228, pc(-228), -64), (-220.5, pc(-220) + .4, -64), (-219.5, YS, -64), (-198, YS, -64), (-197, pc(-197) + .4, -64), (-187, pc(-187), -64)], (0, 0, 1), 20, 2.2, (3, 3), 2.5); menos(s_, cil(2.6, 71, 87, (-66, -208.8), "y", 20)); sup.append(s_)
-# gancho da borracha de trás, na quina de cima
+# gancho da borracha de trás, na quina de cima: curto e virado para cima, e acaba antes da beira do flange (foto 1 do JL171116; P125). Na foto ele sobe uns 7 mm; aqui, 3, que é o que o avesso da capa deixa
 ref.append(placa(cima, de_tras, lambda u, v: ret(u, v, (2, 26), (14, 20), 5), (2, 26)))
-sup.append(fita([(-236, 3, -41), (-244, 3, -45), (-249, 3, -44), (-255, 3, -41), (-258, 3, -47)], (0, 1, 0), [(0, 14), (1, 10)], 1.6, (2, 2), 2))
+sup.append(fita([(-234.5, 3, -40.4), (-240.5, 3, -44.6), (-243.6, 3, -45), (-245.6, 3, -42.4)], (0, 1, 0), [(0, 14), (1, 10)], 1.6, (2, 1.2), 2))
 ref.append(placa(baixo, lambda u, v: (np.stack([np.full(u.shape, -215.), u, np.full(u.shape, -125.)], 1), np.stack([-np.cos(v / 38), 0 * v, -np.sin(v / 38)], 1)), lambda u, v: ret(u, v, (-11, 50), (33, 25), 3), (-11, 50)))     # reforço na quina de trás, debaixo da ponte
 pronta(junta(sup), "suportes"); pronta(junta(ref), "reforcos_lado")
 
@@ -510,6 +511,6 @@ def sai(saida, relatorio, suposicoes):
 
 
 sai(SAIDA, REL, [{"item": a, "usado": b, "faixa": c} for a, b, c in (
-    ("escala (círculo dos furos da tampa)", "0,975", "0,94 a 1,01"), ("simetria do casco, menos o fundo (diferença entre os lados)", "0 mm", "0 a 5 mm"), ("espessura da chapa do casco", "1,2 mm", "0,8 a 1,5 mm"), ("espessura dos suportes", "2,0 a 2,5 mm", "1,5 a 3,0 mm"),
+    ("escala (círculo dos furos da tampa)", "0,975", "0,965 a 0,985"), ("simetria do casco, menos o fundo (diferença entre os lados)", "0 mm", "0 a 5 mm"), ("espessura da chapa do casco", "1,2 mm", "0,8 a 1,5 mm"), ("espessura dos suportes", "2,0 a 2,5 mm", "1,5 a 3,0 mm"),
     ("fundo do copo do gargalo abaixo da boca", "10 mm", "6 a 18 mm"), ("comprimento do tubo da boca para dentro", "29 mm", "10 a 60 mm"), ("altura dos relevos do topo", "0,9 mm", "0,5 a 2 mm"), ("altura dos coxins do ombro", "1,6 mm", "0,5 a 3 mm"),
     ("altura dos ressaltos do fundo", "3,3 mm", "1,5 a 5 mm"), ("raio das dobras dos suportes", "1 a 6 mm", "1 a 8 mm"), ("folga entre a ponte e o casco", "2 a 10 mm", "1 a 12 mm"), ("passo da trilha de solda do flange", "cerca de 4,8 mm", "1,5 a 5 mm"), ("raio dos cordões de solda", "1,1 a 3 mm", "1 a 4 mm"))])

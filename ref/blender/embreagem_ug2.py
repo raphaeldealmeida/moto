@@ -81,11 +81,11 @@ def op_anel(fora, dentro, s0, s1):
 
 
 assert QUAL == "cubo", "o platô é de embreagem_plato_ug2.py"
-FUNDO, COPO, TELA = 24, 27, (32, 35)                                                        # fundo dos braços (lado do motor), assento das molas e tela
-ob = prisma(dentado(40.7, 43.4 - E, 30, 0.36, 0.06), TELA[0] + E, S_PACK1 + 0.5)
+FUNDO, COPO, TELA, TOPO_COPO = 24, 27, (32, 35), 49                                                        # fundo dos braços (lado do motor), assento das molas e tela
+ob = prisma(dentado(40.7, 43.4 - E, 30, 0.42, 0.055), TELA[0] + E, S_PACK1 + 0.5)            # dentes largos, em trapézio (foto 2; P134)
 mais(ob, cone(42.2 - E, S_PACK1 - 1.5 + E, 42.2 - E, S_PACK1 + .5))                         # os vales fecham numa soleira, rente à aba
 mais(ob, solido([(circ(R - E), S_PACK1 + E), (circ(R - E), S_PACK1 + 1.6), (circ(R - 3.1), S_PACK1 + 4 - E)]))           # aba, com a borda de trás quebrada
-menos(ob, op_anel(50.0, 43.6, S_PACK1 - 1, S_PACK1 + .7))                                   # degrau: só de 50 mm para fora o último disco encosta
+menos(ob, op_anel(50.03, 43.6, S_PACK1 - 1, S_PACK1 + .7))                                   # degrau: só de 50 mm para fora o último disco encosta
 menos(ob, solido([(circ(38.9 + E), TELA[1] - E), (circ(38.9 + E), S_PACK1 - 2.5), (circ(39.9), S_PACK1 + 4.5)]))     # copo do lado da aba, abrindo na borda
 for k in range(3):                                                                         # três braços lisos do lado do motor, mais altos que os dentes (o quanto é suposto)
     em = lambda s: (vao_em(k, s)[1], vao_em(k + 1, s)[0])
@@ -95,14 +95,24 @@ for k in range(3):                                                              
 mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
 mais(ob, cone(17.5 - E, 23.5, 16.0, 35.0))                                                # e do lado da aba: a alma, e o anel usinado onde a porca encosta
 mais(ob, cone(13.0, 34.5, 12.7, 36.5 - E))
+def parede(k):
+    """A parede de cada copo, do lado da aba (foto 4; P134): nasce rente à tela junto do ressalto, sobe para fora e se junta à coroa, abrindo para os lados em linha reta, sem pontas (correção depois dos juízes). A altura é suposta."""
+    c, s = math.cos(braco(k)), math.sin(braco(k)); roda = lambda u, v: (u * c - v * s, u * s + v * c); t = [(RCOL + 12.3 * math.cos(q), 12.3 * math.sin(q)) for q in [math.pi * i / 40 for i in range(21, 60)]]
+    f = [(39.3 * math.cos(q * G), 39.3 * math.sin(q * G)) for q in [-24 + 48 * i / 24 for i in range(25)]]
+    p = prisma([roda(*q) for q in f + t], TELA[1] - 1.5, TOPO_COPO + .5); lado = lambda u: [roda(*q) for q in ((-6, -32), (u, -32), (u, 32), (-6, 32))]
+    menos(p, solido([(lado(15.8), TELA[1] - .13), (lado(38.9 + 23.1 * 4 / (TOPO_COPO - TELA[1])), TOPO_COPO + 4)])); return p
+
+
+for k in range(3):
+    mais(ob, parede(k))
 for k in range(3):
     menos(ob, solido([(setor(20.0, 37.6, vao_em(k, s)[0] + .1 * G, vao_em(k, s)[1] - .1 * G, 1.2), s) for s in (TELA[0] - .1, TELA[0] + 1, TELA[0] + 2, TELA[1] + .5)]))        # a janela, na tela
     c = pol(RCOL, braco(k))
-    menos(ob, cone(9.9, COPO + E, 10.4 - 2 * E, TELA[1] + 1, c, 64))                      # copo fundo da mola, aberto para fora e de fundo liso
+    menos(ob, cone(9.9 + E, COPO + E, 10.9, TOPO_COPO + 2, c, 64))                      # copo fundo da mola, aberto para fora e de fundo liso
     menos(ob, cone(.9, S_PACK1 + 3.1, 1.5, S_PACK1 + 4.5, pol(47.5, torre(k)), 20))       # marca na aba, no meio de cada janela
 menos(ob, solido([(circ(16.9), 19), (circ(16.6), 20.4), (circ(10.6), 23.6)]))             # cava cônica do ressalto
 menos(ob, prisma(dentado(9.2 + E, 10.4, 14, 0.47, 0.03), 15, 40))                         # furo estriado
-bisel, supos = 0.28, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "ângulo das rampas dos braços", "profundidade dos copos", "fundura do degrau da aba e da cava do ressalto", "número de estrias (14)"]
+bisel, supos = 0.28, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "ângulo das rampas dos braços", "profundidade dos copos e altura da parede deles do lado da aba (14 mm acima da tela)", "fundura do degrau da aba e da cava do ressalto", "número de estrias (14)"]
 ob.name = QUAL
 aplicar(ob, "WELD", merge_threshold=0.08)      # pontos quase juntos das booleanas: sem soldar, a malha da moto inteira não alivia
 aplicar(ob, "BEVEL", width=bisel, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True, harden_normals=False)

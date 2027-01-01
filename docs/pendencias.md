@@ -141,9 +141,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | feito (01/01/2027) |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
-| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | pela metade (01/01/2027), parada |
+| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | feito (01/01/2027) |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | feito (01/01/2027) |
-| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | pela metade (01/01/2027), parada |
+| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | feito (01/01/2027); um par de 1,2 mm com motivo |
 | P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | feito (01/01/2027) |
 | P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | feito (01/01/2027) |
@@ -152,9 +152,10 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | feito (01/01/2027) |
 | P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | feito (01/01/2027) |
 | P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | feito (01/01/2027) |
-| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | pela metade (01/01/2027), parada |
+| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | feito (01/01/2027); lado da aba em 3,1 |
 | P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | feito (01/01/2027); tampa 7 mm além da faixa e troca em 3,0 |
 | P136 | Casca: para-lama de trás, capa da corrente, suporte do garupa e cilindro mestre de trás, em 3,0 | 3D | aberta |
+| P137 | Olhal de cima do amortecedor: no 3D fica dentro da parede da caixa de ar; na foto, atrás da travessa do quadro | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1450,7 +1451,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P123: caixa de ar, acabamento
 
-**Pela metade (01/01/2027):** tampa da caixa de ar refeita e julgada uma vez (sem correção fechada). O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
+**Feito (01/01/2027):** tampa e duto refeitos com a câmera corrigida; juízes 3,68 (antes 3,43 na mesma rodada). O rebaixo e o tubo curto ficam, com o motivo: o olhal do amortecedor está fora do lugar no 3D, e não a parede da caixa (P137). Só verificação; `docs/margens.md`.
 
 **Origem (01/01/2027):** P116. Rebaixo junto ao olhal do amortecedor e tubo 7 mm mais curto são supostos; juízes ainda apontam tampa estreita vista de cima, nervuras da aba quase sumidas, colar liso e anéis rasos (3,53).
 **Fazer e pronto:** tirar o que é suposto com foto ou cota; acertar os quatro pontos; nota dos juízes maior que 3,53, ou o motivo na ficha.
@@ -1467,7 +1468,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P125: traseira do tanque interno
 
-**Pela metade (01/01/2027):** regra e medidor prontos, tanque em mudança. O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
+**Feito (01/01/2027):** gancho e prisioneiros de trás já não entram na capa; a escala confere pelo volume (12,16 L para 12 L). Resta um par: as orelhas da ponte entram 1,2 mm nas presilhas, onde as duas se prendem; motivo em `docs/margens.md`. Só verificação.
 
 **Origem (01/01/2027):** P94. Os suportes de trás do tanque entram 5,0 mm na capa e os prisioneiros 1,1 mm; a escala do tanque pode errar 4 %, uns 15 mm ali atrás.
 **Fazer:** achar foto ou cota que prenda a escala da traseira; acertar suportes e prisioneiros no tanque, e não na capa. Se sobrar tempo, na capa: aresta do lado mais viva, painel preto mais saliente, degrau dos assentos mais nítido.
@@ -1574,7 +1575,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P134: degrau do anel do tensor e lado da aba do cubo
 
-**Pela metade (01/01/2027):** regra pronta, forma começada. O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
+**Feito (01/01/2027):** anel do tensor limpo para três juízes de três. Cubo: copos com parede do lado da aba, 3,1 (antes 2,57 na mesma rodada), ainda abaixo dos 3,5; motivo na ficha. Só verificação.
 
 **Origem (01/01/2027):** P113 e P130.
 **Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
@@ -1593,3 +1594,10 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P91, lotes 3 e 5.
 **Fazer:** achar foto da peça solta do para-lama de trás (DT181416), do cilindro mestre de trás e do suporte esquerdo do garupa; refazer as três e a capa da corrente (JL181205) pelos motivos escritos nas fichas.
 **Pronto:** 3,5 ou mais em cada uma, ou o motivo na ficha; silhueta das 14 fotos igual ou melhor; nada entra em roda ou pneu; testes passam.
+
+## P137: lugar do olhal de cima do amortecedor
+
+**Origem (01/01/2027):** P123. Na foto de uma NS200 indiana sem o tanque (`DT581064-tanque-fora-duto-yt-1.jpg`), o olhal pende de um suporte atrás da travessa do quadro, e a travessa passa atrás da caixa de ar. No 3D, ele fica dentro da parede da caixa, que por isso tem um rebaixo que a peça não tem.
+**Ler:** P116, P121 e P128 (`docs/lotes/referencias-p128.md`: olhal em (499,3; 694,5), travessa em (522; 717)); fatos `monoshock.*`; E010.
+**Fazer:** decidir pelas fotos se sai do lugar o olhal ou a caixa inteira; mover um deles; refazer a conta da E010, se for o olhal; tirar o rebaixo e devolver os 7 mm do tubo de ligação.
+**Pronto:** caixa com a parede lisa da foto; nenhum par novo de peças que se atravessam; E010 com o antes e o depois; testes passam.

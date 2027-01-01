@@ -320,7 +320,7 @@ def tensor(fim):
     for k in range(4):
         w = menos(comum(prisma(ret(7.4, 1.55, 0.35, (0, 15.625)), 8, 14, "x"), cil(11.95, 10, 20, n=96)), cil(9.65, 15.1, 20, n=96)); mais(w, caixa(8, 10.4, -3.65, 3.65, 14.65, 15.1)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
     menos(p, *[torno([(r0, 16.4 - f), (r1, 16.4 - f), (r1, 18), (r0, 18)], 64) for r0, r1, f in ((10.95, 11.22, 0.6), (10.3, 10.48, 0.4))], prisma(chato(5.5, 4.5), 10, 20)); aplicar(p, "WELD", merge_threshold=0.06); assert abertas(p) == 0; out["placa_tensor"] = (p, 0.0)   # sem lascas na beira do furo, que manchavam o domo
-    a = torno([(11.25, 16.52), (12.0, 16.52), (12.0, 17.38), (11.25, 17.38)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (46, 51)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
+    a = torno([(11.25, 16.52), (12.0, 16.52), (12.0, 17.38), (11.25, 17.38)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (66.5, 68)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5), junto da borda da janela: no meio da garra, a abertura parecia um degrau (P134)
     # Parafuso: ponta com rasgo (chave e fita da mola), encosto liso, onde a fita se enrola, e a rosca.
     f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, em(Matrix.Rotation(GIRO_E, 4, "Z"), caixa(-5, 5, -0.55, 0.55, -8, 6.2))); out["parafuso_tensor"] = (f, 0.0)
     # Haste: rosca por dentro, dois lados retos por fora; a ponta redonda é outra peça, com o furinho do lado.

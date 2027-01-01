@@ -32,6 +32,7 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Janelas do cubo e furos', valor: 'forma aproximada', origem: 'foto', fonte: 'fotos do manual e da prancha 17' },
   { o: 'Janelas e braços do cubo', valor: '3 janelas de 50°, de 0,36 a 0,68 do raio', origem: 'foto', fonte: 'prancha 17 da UG2, item 9, lido por dois agentes sem contexto (±8°, ±5 % do raio)' },
   { o: 'Face do platô do lado do motor', valor: 'furo de 0,36 e centro saliente até 0,83 do raio; 3 pares de cavidades', origem: 'foto', fonte: 'prancha 17 da UG2, item 5: a sombra mostra a peça de pé sobre as torres, com a face do motor para cima (±5 % do raio, ±8°). O relevo, de 9,5 mm, e a profundidade dos bolsos são supostos; o lugar deles, atrás das torres, vem do platô da Pulsar N250, que não é desta moto' },
+  { o: 'Parede dos copos, do lado da aba', valor: 'até 14 mm acima da tela', origem: 'suposta', fonte: 'a foto 4 do YJP88009 mostra a parede, que sobe para fora e se junta à coroa de dentes; a altura não sai dela (P134)' },
   { o: 'Molas em copos fundos, nos braços do cubo', valor: 'braços lisos do lado do motor', origem: 'foto', fonte: 'prancha 17 da UG2, item 9: quatro de cinco leitores sem contexto veem o lado dos dentes, com os braços lisos, como no cubo da Pulsar N250. As fotos do YJP88009 (P130) confirmam os braços e mostram os copos por trás. Não é cota: elas não dão a profundidade' },
   { o: 'Quanto os braços do cubo avançam para o motor, além dos dentes', valor: '8 mm', origem: 'suposta', fonte: 'sem medida; com isso a aba do platô fica a 32 mm da ponta das torres, dentro dos 25 a 45 que a sombra da foto pede' },
   { o: 'Rampas entre as torres do platô e os braços do cubo', valor: 'o sentido, sem número', origem: 'suposta', fonte: 'no cubo, o sentido vem das fotos do YJP88009, o desta moto: os dois lados de cada braço inclinam para o mesmo lado. No platô, só o princípio, pela Dominar 400, que não é desta moto. O ângulo é suposto: não há ângulo, força nem torque de escape publicado. O manual do proprietário diz só que ela é Assist & Slipper' },
@@ -72,6 +73,8 @@ export const M = {
   sFundo: [0.006, 0.008], sCentro: 0.0192, sCorpo: 0.0235, sPlato: [0.0287, 0.0315], sBolso: 0.028, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.032, 0.035], espAba: 0.004, sDedo: 0.059,
   bracos: 0.0386, caneca: 0.0393, torre: [0.0206, 0.0366], placa: 0.0384,
 } as const;
+/** Até onde sobe a parede de cada copo de mola, do lado da aba (m). Suposta: a foto 4 do YJP88009 mostra a parede, não a altura (P134). */
+export const S_PAREDE_COPO = 0.049;
 export const N_DENTES_CUBO = 30, N_PASTILHAS = 48, N_ABAS = 8;
 
 const pol = (r: number, a: number): P2 => [r * Math.cos(a), r * Math.sin(a)];
@@ -102,6 +105,16 @@ function setorRedondo(r0: number, r1: number, meio: number, meia: number, canto:
     quina(meio + s * da, 0, Math.PI / 2);
   }
   return pts;
+}
+/** A parede do copo `k` na altura `s`: começa rente ao ressalto do meio e sobe para fora, até a coroa de dentes. Contorno em volta do meio furo do copo. */
+function paredeDoCopo(ang: number, s: number): { contorno: P2[]; furo: boolean } {
+  const c0 = 0.028, rf = 0.0099, u0 = 0.0155 + ((s - 0.035) / (S_PAREDE_COPO - 0.035)) * 0.0232, A = 24.6 * (Math.PI / 180), roda = ([u, v]: P2): P2 => [u * Math.cos(ang) - v * Math.sin(ang), u * Math.sin(ang) + v * Math.cos(ang)];
+  const volta: P2[] = [...Array.from({ length: 25 }, (_, i): P2 => pol(0.03888, -A + (2 * A * i) / 24)), ...Array.from({ length: 41 }, (_, i): P2 => { const q = pol(0.0126, (Math.PI * (20 + i)) / 40); return [c0 + q[0], q[1]]; })];
+  const corta = volta.flatMap((p, i): P2[] => { const q = volta[(i + 1) % volta.length], dentro = p[0] >= u0, r: P2[] = dentro ? [p] : []; if (dentro !== q[0] >= u0) { const t = (u0 - p[0]) / (q[0] - p[0]); r.push([u0, p[1] + t * (q[1] - p[1])]); } return r; });
+  if (u0 <= c0 - rf || u0 >= c0 + rf) return { contorno: corta.map(roda), furo: u0 < c0 };
+  const h = Math.sqrt(rf * rf - (u0 - c0) ** 2), a = Math.atan2(h, u0 - c0), arco = Array.from({ length: 25 }, (_, i): P2 => { const q = pol(rf, a - (2 * a * i) / 24); return [c0 + q[0], q[1]]; });      // do lado de cima para o de baixo, por fora
+  const i = corta.findIndex((p, n) => p[0] === u0 && corta[(n + 1) % corta.length][0] === u0);
+  return { contorno: [...corta.slice(0, i + 1), ...arco, ...corta.slice(i + 1)].map(roda), furo: false };
 }
 /** Torres do platô (e parafusos): no meio das janelas do cubo. Molas: nos braços, entre as janelas. */
 const angCol = (k: number) => Math.PI / 2 + (k * 2 * Math.PI) / N_COL;
@@ -245,10 +258,11 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito[0] + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, M.anel[1], M.anel[0]), disco(e.sPack1 - 0.001, e.sPack1, M.anel[1], M.anel[0])]);
   const copos = assentos.map(([cx, cz]) => circ(0.0099, 48, cx, cz));
   mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.prato + 0.006, [
-    placa(M.sTela[0], e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.5), [circ(M.cuboFuro, 144)]),
+    placa(M.sTela[0], e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.56), [circ(M.cuboFuro, 144)]),
     // Os três braços, do fundo dos copos (lado do motor) até a tela que os liga à coroa de dentes; entre eles, as janelas por onde passam as torres. Em fatias de 1 mm.
     ...assentos.flatMap((_, k) => fatias(M.sAlma, M.sTela[0]).map(([a, b]) => { const v = [a, (a + b) / 2, b].map((s) => [vaoEm(k, s)[1], vaoEm((k + 1) % 3, s)[0] + (k === 2 ? 2 * Math.PI : 0)]); return placa(a, b, setor(0.017, M.bracos, Math.min(...v.map((x) => x[0])), Math.max(...v.map((x) => x[1]))), a >= M.sAlmaFim - 1e-6 ? [copos[k]] : []); })),
     ...fatias(M.sTela[0], M.sTela[1]).map(([a, b]) => placa(a, b, circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...copos, ...cols.map((_, k) => { const v = [vaoEm(k, a), vaoEm(k, b)], de = Math.max(v[0][0], v[1][0]), ate = Math.min(v[0][1], v[1][1]); return setorRedondo(0.02, 0.0376, (de + ate) / 2, (ate - de) / 2, 0.001); })])),
+    ...assentos.flatMap((_, k) => Array.from({ length: 7 }, (_, i) => { const a = M.sTela[1] + i * 0.002, { contorno, furo } = paredeDoCopo(angMola(k), a); return placa(a, a + 0.002, contorno, furo ? [copos[k]] : []); })),   // a parede dos copos, do lado da aba
     placa(0.0195, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // miolo com furo estriado
     disco(0.0195, M.sAlma, 0.0193, 0.014), disco(M.sAlma, 0.0365, 0.0175, 0.014),
     disco(e.sPack1 - 0.0015, e.sPack1, 0.0422, M.cuboFuro),   // os vales dos dentes fecham rente à aba (foto, P130)
