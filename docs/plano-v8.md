@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 322 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 323 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -738,7 +738,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P125 · Traseira do tanque interno, que entra 5 mm na capa.
 - [ ] P126 · Página 3D "Direção por dentro": caixa de direção em corte, folga e trail.
 - [ ] P127 · Aula "Quadro e direção".
-- [ ] P128 · Quadro em 3D, sozinho, com os pontos de fixação e o caminho das forças.
+- [ ] P128 · Quadro em 3D, sozinho: perimetral (*Perimeter Frame*) e por que isso é bom, com os pontos de fixação e o caminho das forças.
 - [ ] P129 · Casca: câmeras novas na comparação com a foto e quatro peças fora do lugar.
 - [ ] P130 · Cubo e platô da embreagem: aba e cavidades.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
