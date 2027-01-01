@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { TrackballControls } from 'three/examples/jsm/controls/TrackballControls.js';
 import { CSS2DObject, CSS2DRenderer } from 'three/examples/jsm/renderers/CSS2DRenderer.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import type { Geometria } from '../pecas/freio-d';
 import { eixoDa, medidas } from '../pecas/medidas';
 import { malha, v3 } from './tres';

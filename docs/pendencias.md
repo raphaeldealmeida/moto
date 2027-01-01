@@ -118,7 +118,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | feito (01/01/2027) |
 | P99 | Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar, que disputam o mesmo espaço | 3D | feito (01/01/2027); tampa com duto em 3,3, ver P101 |
-| P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | aberta |
+| P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | feito (01/01/2027) |
 | P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | aberta |
 | P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | feito (01/01/2027) |
 | P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
@@ -126,6 +126,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | feito (01/01/2027) |
 | P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | aberta |
 | P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | aberta |
+| P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1186,6 +1187,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P100: abrir espaço no arquivo da moto inteira
 
+**Feito (01/01/2027):** casca da moto inteira comprimida sem perda (meshopt): de 9,49 para 3,39 MB, e de 6,09 para 2,24 MB na rede, com os mesmos 637.085 triângulos bit a bit. Em 390 px com 4G rápido simulado, a moto aparece em 6,7 s, antes 10,5 s. `ref/casca_fantasma.py` já comprime ao gravar (`lab/ferramentas/glb.mjs`), e `lab/test/glb-compacto.test.ts` acusa arquivo sem o passo. Só verificação. Em "Ver de perto: Suspensão", mudou quais peças miúdas somem (2,7 % dos pixels), porque o sorteio segue a ordem dos triângulos (P108). **Sem conferir:** celular de verdade.
+
 **Origem (01/01/2027):** com as tampas da P95, `lab/public/pecas/terceiros/ns200-ug2.glb` tem 9.493.192 bytes, e o limite é 9,5 MB. Nenhuma peça nova cabe (P92, P94, P91 e P76) sem piorar outra.
 **Situação:** o arquivo só usa `KHR_mesh_quantization`; as malhas não têm compressão (`EXT_meshopt_compression` ou Draco). Os arquivos de `lab/public/pecas/detalhado/` podem estar no mesmo caso.
 **Ler:** o fim de `ref/blender/casca_ug2.py` (como o GLB é gravado); `lab/src/ui/moto.ts` e quem mais carrega o arquivo; os testes que leem GLB (`lab/test/glb.ts`, `casca-ug2.test.ts`, `moto-pedacos.test.ts`, `facetas.test.ts`); `tests/moto-cheia.mjs`.
@@ -1253,3 +1256,10 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** pôr a balança, o amortecedor e as peças deles no lugar da moto parada, na ordem certa ao separar; depois da P82, usar o pinhão corrigido.
 **Pronto:** clique, destaque e separação funcionam; nada atravessa a roda, a caixa de ar nem a corrente sem estar na lista da P106; arquivos da tela seguem leves.
 **Não fazer:** mudar os fatos do monoshock (P05).
+
+## P108: comprimir `detalhado/` e fixar o sorteio
+
+**Origem (01/01/2027):** P100. O mesmo passo leva `lab/public/pecas/detalhado/` de 65,4 para 27,6 MB (na rede, de 39,0 para 18,7), com posição exata e erro de normal de até 0,006°. Não foi aplicado porque outros trabalhos estavam regravando arquivos dali.
+**Fazer:** com nenhuma outra tarefa mexendo em `detalhado/`, rodar `node lab/ferramentas/glb.mjs comprimir lab/public/pecas/detalhado/*.glb` e, em `lab/`, `GERAR=1 npx vitest run test/moto-por-dentro.test.ts test/fichas-malhas.test.ts`. Em `lab/src/ui/moto-pedacos.ts`, sortear as amostras em ordem que não dependa da ordem dos triângulos no arquivo.
+**Pronto:** todos os testes; cada página de sistema com imagem igual à de antes; regravar a casca não muda quais peças somem (teste).
+**Não fazer:** arredondar a posição: com 0,009 mm de erro, 55 testes de colisão falham.

@@ -12,6 +12,7 @@ import { referencias } from '../src/pecas/freio-d';
 import { refFreioT } from '../src/pecas/freio-t';
 import { CURSO_PARADA, estadoSusp, quadroDe } from '../src/pecas/susp-viva';
 import { ACABAMENTOS, CORES } from '../src/ui/moto-cores';
+import { bytesDoGlb } from './apoio/ler-glb';
 import { daFoto, FOTO_A, FOTO_L, FOTOS } from '../src/ui/moto-foto';
 
 const ARQ = new URL('../../dados/casca-ug2-encaixes.json', import.meta.url), PUB = '../public/';
@@ -37,7 +38,7 @@ it('encaixes da casca nova iguais aos das páginas', () => {
 });
 
 describe('casca da UG2 (P68)', () => {
-  const b = readFileSync(new URL(`${PUB}pecas/terceiros/ns200-ug2.glb`, import.meta.url)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
+  const b = bytesDoGlb(new URL(`${PUB}pecas/terceiros/ns200-ug2.glb`, import.meta.url)), j = JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString());
   it('traz o crédito da artista e só acabamentos que a página sabe colorir', () => {
     expect(j.asset.copyright).toMatch(/Nicole Rozas.*CC BY-NC 4\.0/);
     const nomes: string[] = j.materials.map((m: { name: string }) => m.name); expect(nomes.filter((n) => !ACABAMENTOS.includes(n))).toEqual([]);

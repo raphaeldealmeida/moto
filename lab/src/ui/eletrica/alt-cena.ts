@@ -1,7 +1,7 @@
 // A cena viva do alternador na moto: peças, fios acesos, diodos e luzes, e como elas ficam em cada instante. Quem chama diz o instante, a
 // vista e o que aparece. Usada pela página da elétrica (f5unica.ts).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { ALT, EXEMPLARES, faseDoDente, fluxo, PARTES_ELET, retificada, type ArquivoElet, type EstadoElet, type Fio, type P3 } from '../../pecas/elet-viva';
 import { poseAberta, TAMPA_SOME, type FalhaElet, type InstanteElet } from '../../pecas/elet-viva2';
 import { balanco, chegadaMoto, conduz as conduzDiodo, conjuntoDe, DENTRO, DIODOS, ENTRE_CLAROES, FIOS_DENTRO, FIOS_MOTO, levar, NA_MOTO, NESTA_CENA, NOMES_DENTRO, travessia, type FioDentro, type FioMoto, type Lugar } from '../../pecas/elet-moto';

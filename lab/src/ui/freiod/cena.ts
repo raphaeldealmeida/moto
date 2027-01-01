@@ -1,7 +1,7 @@
 // A cena do freio dianteiro: as peças modeladas das fotos no lugar delas, o fluido, as mangueiras que acendem, as setas e os cortes.
 // O que acontece com cada posição da manete vem de ../../pecas/freio-vivo.ts; aqui só se desenha. Milímetros da cena: o `v3` de ../tres.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { refDirecao } from '../../pecas/direcao';
 import { esc, soma, type V3 } from '../../pecas/freio-d';
 import { CAUDA, FUNDO_MESTRE, FUNDO_PINCA, MOLA_M, PARTES, PIVO, PONTA_MESTRE, torcao, torce, XP, type Arquivo, type Estado } from '../../pecas/freio-vivo';

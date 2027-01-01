@@ -18,6 +18,7 @@ AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 exec(compile((AQUI / "tanque_ug2.py").read_text().split("\nfora_c = rede(")[0], "tanque_ug2.py", "exec"))  # só as funções da forma e das peças
 from mathutils.bvhtree import BVHTree  # noqa: E402
+sys.path.insert(0, str(AQUI.parent)); from glb_aberto import aberto  # noqa: E402
 
 PUB = AQUI.parents[1] / "lab/public/pecas/detalhado"
 # ---------- lugares ----------
@@ -88,7 +89,7 @@ pronta(tubo([sai(-40.1)] + [tuple(q) for q in C if s_(q) > 68.1 or q[2] < -12], 
 
 # ---------- folgas ----------
 def bvh(arquivo, tirar=(), m=None):
-    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=str(PUB / arquivo)); novos = [o for o in bpy.data.objects if o not in antes]; out = {}
+    antes = set(bpy.data.objects); bpy.ops.import_scene.gltf(filepath=aberto(PUB / arquivo)); novos = [o for o in bpy.data.objects if o not in antes]; out = {}
     for o in novos:
         if o.type == "MESH" and o.name.split(".")[0] not in tirar:
             M = (m or Matrix()) @ Matrix.Scale(1000, 4); out[o.name] = BVHTree.FromPolygons([M @ v.co for v in o.data.vertices], [q.vertices[:] for q in o.data.polygons])

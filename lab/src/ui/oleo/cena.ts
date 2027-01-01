@@ -1,7 +1,7 @@
 // A cena da lubrificação: as peças dos GLB de sempre no lugar delas na moto, o óleo que se enche, os vãos, as marcas e as setas. O que se move vem de ../../pecas/oleo-viva.ts
 // e de ./conta.ts; aqui só se desenha. Metros na cena: X para a direita da moto, Y para cima, Z para trás. As peças ficam num grupo no referencial dos GLB (LUGAR_GLB).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { CAMINHOS, giroOleo, INDICE_MOLA_OLEO, PARTES_OLEO, PONTOS_VAO, posMolaOleo, poseOleo, RASGOS, ROTOR, VALVULA, vaos, type ArquivoOleo, type P3, type Vao } from '../../pecas/oleo-viva';
 import { geometriaOleo, refOleo } from '../../pecas/lubrificacao';
 import { PARTES_VALV, poseValv } from '../../pecas/valv-viva';

@@ -18,6 +18,8 @@ for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):   # um
 
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
+
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 W, H = 1059, 706
 DENSO = None                                                            # amostra densa, só para o IoU final
@@ -122,7 +124,7 @@ def ajustar(arg):
 
 def ler_casca(caminho):
     import bpy
-    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=caminho); V, F, n = [], [], 0
+    bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=aberto(caminho)); V, F, n = [], [], 0
     dep = bpy.context.evaluated_depsgraph_get()
     for o in bpy.context.scene.objects:
         if o.type != "MESH":
@@ -130,7 +132,10 @@ def ler_casca(caminho):
         me = o.evaluated_get(dep).data; me.calc_loop_triangles(); v = np.empty(len(me.vertices) * 3); me.vertices.foreach_get("co", v)
         M = np.array(o.matrix_world); v = v.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]
         f = np.empty(len(me.loop_triangles) * 3, int); me.loop_triangles.foreach_get("vertices", f); V.append(v); F.append(f.reshape(-1, 3) + n); n += len(v)
-    return np.concatenate(V), np.concatenate(F)
+    V, F = np.concatenate(V), np.concatenate(F)
+    # Triângulos sempre na mesma ordem, a começar pelo mesmo canto: a amostra sorteada não muda quando só a ordem do arquivo muda (P100).
+    rep = np.unique(np.round(V * 1e7).astype(np.int64), axis=0, return_inverse=True)[1].reshape(-1)[F]; k = rep.argmin(1); i = np.arange(len(F))[:, None]; g = (k[:, None] + np.arange(3)) % 3
+    F, rep = F[i, g], rep[i, g]; return V, F[np.lexsort(rep.T[::-1])]
 
 
 def ler_alfa(caminho):

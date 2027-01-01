@@ -5,7 +5,7 @@
 // O contexto (carcaça, cilindro, virabrequim, embreagem, eixo de entrada e pistão) vem do trem de força.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import * as LU from '../modelos/lubrificacao';
 import { entradaOleo, valor } from '../parametros';
 import { CAMINHO_OLEO, centrosRotores, FORMAS_ROTORES, geometriaOleo, LOBOS_ROTOR, refOleo } from '../pecas/lubrificacao';

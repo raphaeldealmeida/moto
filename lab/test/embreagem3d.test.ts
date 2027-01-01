@@ -1,6 +1,5 @@
 // P36: a embreagem em 3D. Pilha contra a altura publicada, nada atravessa nada em nenhuma posição da manete, e a lógica da manete.
-// @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
 import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
@@ -58,7 +57,7 @@ function colisoes(afast: number, ex: number): string[] {
 
 /** Pontos (x, z, s) do GLB em ISO: vértices, meios das arestas e centros dos triângulos. glTF (x, y, z) = ISO (x, −z, y); s = −y. */
 function pontosDoGlb(nome: string): [number, number, number][] {
-  const b = readFileSync(new URL(`../public/pecas/detalhado/embreagem-${nome}.glb`, import.meta.url)), nj = b.readUInt32LE(12);
+  const b = bytesDoGlb(new URL(`../public/pecas/detalhado/embreagem-${nome}.glb`, import.meta.url)), nj = b.readUInt32LE(12);
   const j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8, pr = j.meshes[0].primitives[0];
   const inicio = (a: { bufferView: number; byteOffset?: number }) => bin + (j.bufferViews[a.bufferView].byteOffset ?? 0) + (a.byteOffset ?? 0);
   const ap = j.accessors[pr.attributes.POSITION], ai = j.accessors[pr.indices], ip = inicio(ap), ii = inicio(ai), tam = ai.componentType === 5125 ? 4 : 2;

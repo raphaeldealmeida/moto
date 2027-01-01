@@ -10,8 +10,9 @@ A malha `pneu` fica de fora. Leva alguns minutos por foto. IoU alto em foto usad
 import bpy, sys, math, json, os
 import numpy as np
 from mathutils import Matrix, Vector
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
 glb, foto, pref, lado, lim = sys.argv[sys.argv.index("--") + 1:][:5]; marcas = [float(v) for v in sys.argv[-1].split(",")]; lim = float(lim); N = 360
-bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=glb)
+bpy.ops.wm.read_factory_settings(use_empty=True); S = bpy.context.scene; bpy.ops.import_scene.gltf(filepath=aberto(glb))
 G = Matrix.Rotation(-math.pi / 2, 4, "X")                       # de volta ao referencial do arquivo: eixo em Y
 for o in list(bpy.data.objects):
     if o.type != "MESH" or o.name == "pneu": bpy.data.objects.remove(o); continue

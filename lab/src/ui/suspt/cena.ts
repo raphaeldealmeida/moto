@@ -1,7 +1,7 @@
 // A cena da suspensão traseira: as peças modeladas das fotos, a mola que se tinge com a força, o óleo que passa pelos furos, a bancada e a lomba.
 // O lugar de cada peça vem de ../../pecas/susp-viva.ts; aqui só se desenha. Milímetros da moto [frente, esquerda, cima]: o `v3` de ../tres os leva à cena.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import type { V3 } from '../../pecas/freio-d';
 import { camaras, CURSO_MAX, DESENHO, ENTRADA, estadoSusp, INDICE_MOLA, PARTES, posMola, quadroDe, type Anda, type Arquivo, type EstadoSusp, type P3 } from '../../pecas/susp-viva';
 import { num } from '../comum';

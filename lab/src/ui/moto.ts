@@ -1,7 +1,7 @@
 // F8.0 e P68 · A moto inteira em 3D. "Só a moto": a casca sólida como a Dominar NS200 UG2 (nível A), nas quatro cores da Bajaj, com vistas prontas
 // e a foto ao lado, no mesmo ângulo. "Peças por dentro": a casca vira raio X e as peças aparecem no lugar, com as malhas das páginas dos sistemas (./por-dentro.ts) ou, onde não há malha, em formas simples.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import cameras from '../../../dados/casca-ug2-cameras.json';

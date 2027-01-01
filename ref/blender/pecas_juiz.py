@@ -15,6 +15,8 @@ import sys
 import bpy
 from mathutils import Matrix, Vector
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
+
 cfg = json.load(open(sys.argv[sys.argv.index("--") + 1]))
 saida = os.path.abspath(cfg["saida"]); os.makedirs(saida, exist_ok=True)
 
@@ -29,7 +31,7 @@ def matriz(ops):
 def cena(pecas):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     for a in cfg["glbs"]:
-        bpy.ops.import_scene.gltf(filepath=os.path.abspath(a))
+        bpy.ops.import_scene.gltf(filepath=aberto(os.path.abspath(a)))
     base = {}
     for o in list(bpy.context.scene.objects):
         o.data.transform(Matrix.Rotation(-math.pi / 2, 4, "X") @ o.matrix_world); o.matrix_world = Matrix(); base[o.name] = o

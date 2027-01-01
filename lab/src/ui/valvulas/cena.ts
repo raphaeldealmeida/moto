@@ -1,7 +1,7 @@
 // A cena das válvulas: as peças dos GLB de sempre, no lugar delas na moto, movidas pela conta de ../../pecas/valv-viva.ts. Aqui só se desenha.
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás. As peças ficam no referencial do motor (X para a frente, Y ao longo do cilindro, Z para a direita).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { CAMINHOS, COROA, D, descida, elo, ELOS, INDICE_MOLAS, LADOS, LEVANTAMENTO, PARTES_VALV, PASSO, poseValv, posMolas, Y_GAXETA, Z_CORRENTE, type ArquivoValv, type EstadoValv, type LadoId, type P2, type P3 } from '../../pecas/valv-viva';
 import { doTensor, EIXO_T, emCenaT, INDICE_FITA, posFita, poseT, separarT, type EstadoT } from '../../pecas/tensor-vivo';
 import { LUGAR_MOTOR } from '../cambio-no-lugar';
