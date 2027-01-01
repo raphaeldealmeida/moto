@@ -58,13 +58,13 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 }
 
 // ---------- Medidas do desenho (m) ----------
-const R_COL = 0.028, N_COL = 3, S_FURO = 0.0435;
+const R_COL = 0.028, N_COL = 3, S_TORRE = 0.0566, S_FURO = 0.0435;
 export const M = {
   // Publicados (anúncio Newfren, P37 e P53): fricção 110 × 91 mm, o último 109,5 × 100, e aço de 110. `prato` é a borda do platô e do cubo, pela foto.
   ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0453, 0.0495], prato: 0.0553,
   aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389, centro: 0.0460, platoFuro: 0.0201,
   cestaInt: 0.0572, cestaExt: 0.0606,
-  sFundo: [0.006, 0.008], sCentro: 0.0172, sPlato: [0.0207, 0.0235], sBolso: 0.0227, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
+  sFundo: [0.006, 0.008], sCentro: 0.0172, sPlato: [0.0207, 0.0235], sBolso: 0.0224, sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
 } as const;
 export const N_DENTES_CUBO = 30, N_PASTILHAS = 48, N_ABAS = 8;
 
@@ -192,16 +192,16 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   mais('embreagem.discos', '#a35d28', e.sPack0 + e.pilha / 2, M.aba + 0.006, discos, coresD);
 
   // Lado do câmbio (tons frios).
-  const janelasP = cols.map((_, k) => setorRedondo(0.0240, 0.0430, angMola(k) + 17 * GR, 11.5 * GR, 0.002)), bolsosP = cols.map((_, k) => setorRedondo(0.0244, 0.0426, angMola(k) - 17.75 * GR, 15.25 * GR, 0.0027));
+  const janelasP = cols.map((_, k) => setorRedondo(0.0242, 0.0428, angMola(k) + 11.25 * GR, 5.75 * GR, 0.0016)), bolsosP = cols.flatMap((_, k) => [setorRedondo(0.0244, 0.0426, angMola(k) - 17.75 * GR, 15.25 * GR, 0.0027), setorRedondo(0.0242, 0.0428, angMola(k) + 16.75 * GR, 11.25 * GR, 0.0023)]);
   mais('u17.5', '#2f6db0', M.sPlato[0], -M.prato - 0.004, [
     // Foto da prancha 17, item 5, que mostra a face do motor (P110): centro saliente, aba mais baixa em volta e, entre as torres, três pares de cavidades
-    // (uma janela que atravessa e um bolso fundo).
-    placa(M.sCentro, M.sPlato[0], circ(M.centro, 144), [circ(M.platoFuro, 72), ...janelasP, ...bolsosP]),
-    placa(M.sPlato[0], M.sBolso, circ(M.prato, 144), [circ(M.platoFuro, 72), ...janelasP, ...bolsosP]),
+    // (uma com um vão que atravessa, e um bolso fundo).
+    placa(M.sCentro, M.sPlato[0], circ(M.centro, 144), [circ(M.platoFuro, 72), ...bolsosP]),
+    placa(M.sPlato[0], M.sBolso, circ(M.prato, 144), [circ(M.platoFuro, 72), ...bolsosP]),
     placa(M.sBolso, M.sPlato[1], circ(M.prato, 144), [circ(M.platoFuro, 72), ...janelasP]),
     // 3 setores altos e largos e, sobre cada um, a torre que passa pela janela do cubo e chega à placa levantadora, com o furo do parafuso.
     ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setor(M.platoFuro, 0.0386, angCol(k) - 31 * GR, angCol(k) + 31 * GR))),
-    ...cols.flatMap(([cx, cz], k) => { const c = setorRedondo(0.0215, 0.0368, angCol(k), 22 * GR, 0.003); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, e.sPlaca, c, [circ(0.003, 36, cx, cz)])]; }),
+    ...cols.flatMap(([cx, cz], k) => { const c = setorRedondo(0.0206, 0.0368, angCol(k), 23 * GR, 0.003); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, S_TORRE, c, [circ(0.003, 36, cx, cz)]), disco(S_TORRE, e.sPlaca, 0.0067, 0.003, cx, cz)]; }),
   ]);
   const passoD = (2 * Math.PI) / N_DENTES_CUBO;
   mais('u17.7', '#9cc8f2', e.sPack0 + e.pilha / 2, -M.aco[1] - 0.012, Array.from({ length: e.nF - 1 }, (_, i) => {

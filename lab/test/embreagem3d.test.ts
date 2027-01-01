@@ -97,7 +97,7 @@ describe('embreagem em 3D (P36)', () => {
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.5')).toBe(0);
     expect(foraDoSimples(pontosDoGlb('plato'), 'u17.9')).toBeGreaterThan(100);
   });
-  it('a face do motor do platô tem o centro saliente, a aba mais baixa e três pares de cavidades, como na foto da prancha 17; janela atravessa, bolso não (P110)', () => {
+  it('a face do motor do platô tem o centro saliente, a aba mais baixa e três pares de cavidades, como na foto da prancha 17; uma de cada par atravessa em parte (P110)', () => {
     const t = pecasDoGlb('../public/pecas/detalhado/embreagem-plato.glb').get('plato')!;
     // Primeira superfície que se encontra vindo do motor (s, em mm) no raio q e no ângulo a; Infinity = passa direto.
     const fundo = (q: number, a: number) => {
@@ -110,8 +110,8 @@ describe('embreagem em 3D (P36)', () => {
       return s;
     };
     const volta = (q: number) => Array.from({ length: 360 }, (_, g) => fundo(q, ((g + 0.37) * Math.PI) / 180)), trechos = (v: boolean[]) => v.filter((x, i) => x && !v[(i + 359) % 360]).length;
-    const meio = volta(33.5); expect(trechos(meio.map((s) => s > 18))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(3);
-    const aba = volta(51); expect(Math.min(...aba) - Math.min(...meio)).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
+    const meio = volta(33.5); expect(trechos(meio.map((s) => s > 19))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(6);
+    const aba = volta(50); expect(Math.min(...aba) - Math.min(...volta(21.8))).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
   });
   it('discos, anéis, placa e parafusos do Blender também cabem no modelo simples; a faixa larga no lugar da estreita, não (P53)', () => {
     for (const [nome, id] of [['alma', 'embreagem.discos'], ['faixa', 'embreagem.discos'], ['alma_estreita', 'embreagem.discos'], ['faixa_estreita', 'embreagem.discos'], ['aco', 'u17.7'], ['assento', 'u17.16'], ['anel', 'u17.16'], ['placa', 'u17.8'], ['parafuso', 'u17.11']]) expect(foraDoSimples(pontosDaPeca(nome), id), nome).toBe(0);

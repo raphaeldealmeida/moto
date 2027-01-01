@@ -9620,6 +9620,17 @@
      "vendedor": null,
      "data": "2026-12-24",
      "sha256": "42e8e34f21674976db3e90f56ccd9e3fa0e679cfdadb551bd9e83ac7b9c3b927"
+    },
+    {
+     "arquivo": "catalogo/fotos/YJP88014-embreagem-ns200-2024-99rpm-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://www.99rpm.com/media/catalog/product/cache/7/image/1800x/9a78f71f122e46b8368bfe0b8f2ae15a/n/s/ns200_led_drl_2024_clutch_components-2-2.jpg",
+     "documento": "https://www.99rpm.com/bajaj/parts/powertrain/clutch/clutch-components-pulsar-ns200-led-drl-2024.html",
+     "local": "foto 1 do anúncio \"Clutch Components Pulsar NS200 (LED DRL, 2024)\"; a página lista o platô YJP88014 e o cubo YJP88009, os mesmos da UG2; a foto do platô é a mesma da prancha 17, um pouco mais nítida: não é outra fonte; o anúncio mostra o código da peça",
+     "loja": "99rpm",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "419ba4476d62740722c3245b93cbe52edac9a60ed86e7caa63b135cdaf0be555"
     }
    ],
    "compra": [],
