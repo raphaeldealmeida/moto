@@ -2,8 +2,8 @@
 // Referencial do motor (./valv-viva.ts). O eixo do tensor é o X: a haste avança para +X, até a guia. As peças saem de ref/blender/valv_ug2.py com a haste recolhida.
 export type P3 = [number, number, number];
 export const EIXO_T: P3 = [-92.7, -106, 54];
-/** Onde a lente corta: o meio da espessura da placa (X, mm). */
-export const X_PLACA = EIXO_T[0] + 15.75;
+/** Onde a lente corta: a base da placa (X, mm), abaixo do sulco, onde o furo de lados retos e as abas aparecem como uma peça só. */
+export const X_PLACA = EIXO_T[0] + 14.95;
 /** Passo da rosca e quanto a haste anda, da chave até a guia (supostos). */
 export const PASSO_T = 2.5, CURSO_T = 6;
 const DOIS = 2 * Math.PI;
