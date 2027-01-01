@@ -17,9 +17,18 @@ const lado = (id: string, f: number) => { const p = pecas.get(id)!; return [p.ca
 const COBERTAS = [...PECAS_EMBREAGEM, 'trans.primaria_motora', 'oleo.bomba', 'oleo.engrenagem_bomba', 'p07.8', 'cambio.eixo_entrada', 'cambio.eixo_saida'];
 
 describe('separar as peças na moto inteira', () => {
-  it.each([0.25, 0.5, 1])('com a separação em %f, a tampa da embreagem começa depois do fim de todas as peças que cobre', (f) => {
+  it.each([0.5, 0.75, 1])('com a separação em %f, a tampa da embreagem começa depois do fim de todas as peças que cobre', (f) => {
     const tampa = lado('u15.1', f)[0];
     for (const id of COBERTAS) expect(lado(id, f)[1], id).toBeLessThan(tampa);
+  });
+  it.each([0.1, 0.25])('com a separação em %f, ela já é a mais externa; só o acionador ainda está dentro dela', (f) => {
+    const [dentro, fora] = lado('u15.1', f);
+    for (const id of COBERTAS) { expect(lado(id, f)[1], id).toBeLessThan(fora); if (!['p16.6', 'p18.14'].includes(id)) expect(lado(id, f)[1], id).toBeLessThan(dentro); }
+  });
+  it('a 100 %, o espaço entre a tampa e a última peça é o mesmo que há, em média, entre as da fileira', () => {
+    const fila = PECAS_EMBREAGEM.map((id) => lado(id, 1)).sort((a, b) => a[0] - b[0]), vaos = fila.slice(1).map((p, i) => p[0] - fila[i][1]), media = vaos.reduce((s, v) => s + v, 0) / vaos.length;
+    const vao = lado('u15.1', 1)[0] - Math.max(...fila.map((p) => p[1]));
+    expect(vao, `média ${media}`).toBeGreaterThan(media * 0.8); expect(vao, `média ${media}`).toBeLessThan(media * 1.2);
   });
   it('montada, a tampa encosta na embreagem: nada foi mexido no lugar dela', () => {
     expect(lado('u15.1', 0)[0]).toBeLessThan(lado('p16.6', 0)[1]); expect(lado('u15.1', 0)[0]).toBeCloseTo(0.123, 3);

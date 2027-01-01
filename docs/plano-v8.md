@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 296 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 297 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -689,7 +689,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: suportes do motor feitos (56JL0601 e 56JL0701, com as chapas do radiador) e as peças da embreagem da UG2 também (com os 30 dentes dos discos de aço corrigidos); a tampa da embreagem, o tanque interno, as tampas laterais e a capa do tanque também (as duas últimas abaixo da meta dos juízes); faltam 5 fichas a modelar, a começar pela tampa central do tanque, 23 cuja forma já existe na moto inteira e 9 simples com uma foto só.
 - [ ] P94 · Capa do tanque, terceira rodada: vincos do topo, peça preta de trás e os pontos em que o tanque encosta nela.
 - [ ] P95 · Moto inteira em 3D: trocar as tampas laterais antigas pelas novas e testar o encaixe (era parte do lote 4 da P91).
-- [x] P96 · Moto inteira em 3D: ao separar as peças, a tampa da embreagem sai por fora de todas, e a câmera acompanha a peça em destaque (31/12/2026). Só verificação.
+- [x] P96 · Moto inteira em 3D: ao separar as peças, a tampa da embreagem sai por fora de todas, com o mesmo espaço que há entre as outras, e a câmera acompanha a peça em destaque (31/12/2026). Só verificação.
 - [ ] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos achadas em 31/12/2026, com tampa, duto e elemento; hoje é uma caixa.
 - [ ] P98 · Injeção: trocar o tanque em forma de caixa de `#F5-INJ` pelo tanque interno detalhado, com a bomba, o sensor e a gasolina no lugar.
 - [ ] P89 · Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras; hoje é uma caixa.
