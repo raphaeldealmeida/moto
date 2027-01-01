@@ -19,7 +19,9 @@ const PESO_DA_NORMAL = 0.015;
 /** Malhas em que o alívio vai mais longe, e quantas vezes: as da direção (P126) ficam quase todas escondidas dentro do tubo do quadro ou entre o tanque e o painel, e as mesas vêm de uma rede fina.
  *  Os aros e a caixa do filtro cedem um pouco (até 0,45 mm de desvio) para as peças da direção caberem no limite da tela.
  *  Soldas e flange do tanque e a mola da borboleta são miúdos e escondidos: o triplo de um erro de décimos de milímetro. */
-const FROUXAS: [RegExp, number][] = [[/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$|^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3]];
+const FROUXAS: [RegExp, number][] = [[/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$|^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3],
+  // P135: o câmbio mora inteiro atrás da embreagem e das tampas
+  [/^cambio-(troca|seletor)\/(?!pedal|borracha|pino_pedal|tirante|braco_externo)/, 2]];
 export const frouxo = (nome: string) => FROUXAS.find(([re]) => re.test(nome))?.[1] ?? 1;
 /** Até que ângulo entre duas faces vizinhas a superfície é lisa; daí para cima é quina. */
 const QUINA = Math.cos((38 * Math.PI) / 180);

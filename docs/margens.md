@@ -926,6 +926,8 @@ Passa se:
 
 As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a largura de cada peça do câmbio, a espessura da embreagem, a altura da tampa (± 5 mm) e o braço direito da balança.
 
+**Resultado (01/01/2027):** a troca saiu da cesta e da bomba, e os cinco pares saíram da lista (81 no total). Saída do radiador a 32 mm do miolo. Balança 3,5 (antes 2,5) e radiador 4,0 (antes 3,17, na segunda rodada). **Não passaram:** a tampa, com a face do emblema a 157 mm (eram 166; a primária só pôde ir a 67 mm, e não 66, pela guia da corrente), e a forma da troca com o tambor, 3,0 nas duas rodadas (antes 1,67). Os motivos estão nas fichas. Nenhuma tela foi aberta. Laudo em `docs/lotes/conferencia-p135.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -1018,3 +1020,4 @@ As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a
 | 01/01/2027 | P130 · Cubo e platô da embreagem, acabamento (regra escrita antes, commits aa1b1f3 e 191e5d7; só verificação) | emenda antes de mudar a forma: o cubo passou a ser julgado contra fotos do próprio YJP88009, achadas na busca; nenhum fato mudou | Passou na primeira rodada: cubo 3,67 (dentes 4,0; aba 3,33; anterior 3,33 e 2,5), platô 3,5, no limite (anterior 3,0). Três de três preferem a nova nas quatro vistas. Silhueta do cubo um pouco menor (0,903 contra 0,915) |
 | 01/01/2027 | P113 · Tensor, acabamento (regra escrita antes, commit aa1b1f3; só verificação) | nenhuma | Rodada única. Nova contra P109: boca 4,0 e 3,5, fundo 4,0 e 2,83, de lado 3,67 e 3,33, 3 a 0 nas três. Garras, rebaixo, rasgos e ângulo passaram. **Não passou** o anel de trava: 0 de 3 o dão por limpo. A forma nova ficou, com a falha escrita |
 | 01/01/2027 | P133, rigidez da mola do garfo (sem dado publicado; só verificação) | nenhuma; `garfo.rigidez` fica em 14 N/mm no par de pernas, faixa de 9 a 22, suposto | A Aula 16 usava 28 N/mm, também no par; passa ao fato, com pré-carga suposta de 600 N que mantém o sag em 30 %. Mergulho da aula a 6 m/s²: de 23 para 45 mm. E009, E010 e casos de referência não mudam. Nenhuma fonte dá a constante (`docs/fontes-sites.md`) |
+| 01/01/2027 | P135 · Tampa da embreagem, troca, radiador, balança e tambor (regra escrita antes, commit 9261e85; só verificação) | nenhuma | Troca livre da cesta e da bomba; radiador a 32 mm (29 e 35 nas fotos); balança 3,5, radiador 4,0 na segunda rodada. **Não passaram:** emblema da tampa a 157 mm, para 143 ± 7, e a forma da troca, 3,0 |

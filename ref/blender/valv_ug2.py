@@ -393,8 +393,9 @@ def comando():
     fundido(g, 0.5, 4, 9000)
     m_ = 24; qa, qb = q0 + (q1 - q0) * 0.1, q0 + (q1 - q0) * 0.52; can = [pt(qa + (qb - qa) * i / m_, rf - 3) for i in range(m_ + 1)] + [pt(qb - (qb - qa) * i / m_, rf - 7.4) for i in range(m_ + 1)]
     menos(g, prisma(can, ZC + 2, ZC + 9), prisma(can, ZC - 9, ZC - 2))                      # canal raso ao longo da guia, dos dois lados
-    menos(g, cil(3.6, 30, 80, PV, n=32)); leve(g, 7000); pronta(g, "guia_movel")
-    print("PIVO", PV); p = torno([(0, 38), (3.45, 38), (3.45, ZC + 5.9), (6.6, ZC + 5.9), (6.6, ZC + 7), (5.6, ZC + 10), (0, ZC + 10)], 36); menos(p, hexa(5, ZC + 7.5, 90)); em(Matrix.Translation((*PV, 0)), p); pronta(p, "parafuso_pivo", 0.3)
+    # P135: o olhal e a cabeça do parafuso são baixos do lado da embreagem, que passa rente a eles (espessuras supostas)
+    menos(g, cil(10.5, ZC + 1.9, ZC + 9, PV, n=48)); menos(g, cil(3.6, 30, 80, PV, n=32)); leve(g, 7000); pronta(g, "guia_movel")
+    print("PIVO", PV); p = torno([(0, 38), (3.45, 38), (3.45, ZC + 2), (6.6, ZC + 2), (6.6, ZC + 2.6), (6.0, ZC + 3.5), (0, ZC + 3.5)], 36); menos(p, hexa(4, ZC + 2.3, 90)); em(Matrix.Translation((*PV, 0)), p); pronta(p, "parafuso_pivo", 0.3)
     # Guia da frente (fixa): trilho reto com canaleta e dois ganchos
     d = Vector((F2[0] - F1[0], F2[1] - F1[1], 0)).normalized(); nx = Vector((-d.y, d.x, 0)); Q = quadro((F1[0], F1[1], ZC), (0, 0, 1), d); T = math.dist(F1, F2)   # local: x desce, y para a frente
     s = 1 if nx.x > 0 else -1; y0 = s * 2.45; yy = lambda k: y0 + s * k; L0, L1 = 42, T - 34

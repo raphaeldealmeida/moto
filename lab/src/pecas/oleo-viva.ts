@@ -20,9 +20,11 @@ export interface ParteOleo { arquivo: ArquivoOleo; anda: AndaOleo; cor: string; 
 export const ROTOR = { N: 4, R: 16, e: 2.1, Rc: 17.5, rho: 8.7, folga: 0.04, h: 12.9, z0: 0.1 };
 export const DENTES = { motor: valor('trans.z_primaria_motora'), embreagem: valor('trans.z_primaria_movida'), bomba: 35 };
 const MOD = (2 * 85) / (DENTES.motor + DENTES.embreagem);
+/** Da embreagem para a bomba (rad): 70° abaixo da horizontal, para a frente; ±6°. Foto da p. 6-10 do manual de serviço da carburada, com o eixo de entrada, o virabrequim e a bomba juntos (P135). */
+export const ANG_BOMBA = -1.22;
 /** Voltas da bomba para cada volta do motor. A engrenagem da embreagem fica no meio e não muda a conta. */
 export const RAZAO_BOMBA = DENTES.motor / DENTES.bomba;
-export const EIXO_EMBREAGEM: P2 = (() => { const d = (MOD * (DENTES.embreagem + DENTES.bomba)) / 2, a = Math.PI - 1.92; return [d * Math.cos(a), d * Math.sin(a)]; })();   // direção da foto do 7-4, a mesma da página antiga
+export const EIXO_EMBREAGEM: P2 = (() => { const d = (MOD * (DENTES.embreagem + DENTES.bomba)) / 2, a = Math.PI + ANG_BOMBA; return [d * Math.cos(a), d * Math.sin(a)]; })();
 /** Do eixo de entrada ao virabrequim, no lugar dos dois na moto (P116). */
 const ATE_O_VIRA: P2 = (({ virabrequim: k, eixoEntrada: i }) => [1000 * (k[0] - i[0]), 1000 * (k[2] - i[2])] as P2)(refTrem());
 export const EIXO_MOTOR: P2 = [EIXO_EMBREAGEM[0] + ATE_O_VIRA[0], EIXO_EMBREAGEM[1] + ATE_O_VIRA[1]];
@@ -56,7 +58,8 @@ const TAU = 2 * Math.PI, rot = ([x, y]: P2, a: number): P2 => [x * Math.cos(a) -
 const direcao = (a: P2, b: P2) => Math.atan2(b[1] - a[1], b[0] - a[0]);
 /** Ângulo com que a roda B encaixa os dentes nos vãos da roda A, parada em zero. */
 const encaixe = (a: P2, b: P2, zA: number, zB: number) => { const d = direcao(a, b); return d + Math.PI + (Math.PI + zA * d) / zB; };
-const F_BOMBA = encaixe(EIXO_EMBREAGEM, [0, 0], DENTES.embreagem, DENTES.bomba), F_MOTOR = encaixe(EIXO_EMBREAGEM, EIXO_MOTOR, DENTES.embreagem, DENTES.motor);
+/** Doze dentes para trás: o vão acompanhado começa a volta vazio, como antes de a bomba mudar de lado (P135). */
+const F_BOMBA = encaixe(EIXO_EMBREAGEM, [0, 0], DENTES.embreagem, DENTES.bomba) - (12 * TAU) / DENTES.bomba, F_MOTOR = encaixe(EIXO_EMBREAGEM, EIXO_MOTOR, DENTES.embreagem, DENTES.motor);
 export interface Giro { motor: number; embreagem: number; eixo: number; fora: number }
 /** Ângulos (rad, vistos do lado direito, positivo contra o relógio) para `voltas` do motor. Ele gira como a roda da moto: a favor do relógio visto da direita. */
 export function giroOleo(voltas: number): Giro {
@@ -151,13 +154,13 @@ export function poseOleo(nome: string, g: Giro, abertura: number, ex: number): P
 }
 
 /** Eixo da tela (mm, no referencial dos GLB): à frente e abaixo do tambor seletor do câmbio, no fundo do motor (P106). É LUGAR_TELA em ref/blender/oleo_ug2.py. */
-export const TELA: P2 = [112, -22];
+export const TELA: P2 = [44, -22];
 const naTela = (l: P3[]): P3[] => l.map(([x, y, z]) => [x + TELA[0], y + TELA[1], z]);
 /** Caminho do óleo pelos canais (mm). */
 export const CAMINHOS: Record<'entra' | 'tela' | 'puxa' | 'empurra' | 'filtro' | 'filtro2' | 'sai', { cor: CorOleo; p: P3[] }> = {
-  entra: { cor: 'puxado', p: naTela([[-35, 0, -165.5], [-17, 0, -165.5], [-4, 0, -164], [0, 0, -150], [0, 0, -128]]) },
-  tela: { cor: 'puxado', p: naTela([[0, 0, -128], [0, 0, -112], [-7, 0, -104], [-16.1, 0, -98], [-16.1, 0, -72], [-15, 0, -57], [-1, 0, -52]]) },
-  puxa: { cor: 'puxado', p: [[112, -22, -50], [110.5, -22, -42], [101, -20.5, -34], [80, -16, -27], [52, -11.2, -24], [20, -6.5, -23], [0, -5, -21], [-10.5, -4.5, -12.5], [-10.3, 0, -3]] },
+  entra: { cor: 'puxado', p: naTela([[-35, 0, -156.5], [-17, 0, -156.5], [-4, 0, -155], [0, 0, -141], [0, 0, -119]]) },
+  tela: { cor: 'puxado', p: naTela([[0, 0, -119], [0, 0, -103], [-7, 0, -95], [-16.1, 0, -89], [-16.1, 0, -63], [-15, 0, -48], [-1, 0, -43]]) },
+  puxa: { cor: 'puxado', p: [[44, -22, -41], [43, -22, -34], [37, -20, -28], [27, -15.5, -25], [15, -10.5, -23.5], [3, -6.5, -21.5], [-5, -5, -18], [-10.5, -4.5, -12.5], [-10.3, 0, -3]] },
   empurra: { cor: 'empurrado', p: [[10, 0, -5], [16, -3, -12.6], [35, -5, -13], [50, -5, -13.3], [59, -7, -16.4], [66, -1.4, -15.4], [67.4, 0, -8]] },
   filtro: { cor: 'empurrado', p: [[67.4, 0, -8], [67.3, 0, 10], [67.3, 0, 30], [72, 0, 40], [80, 0, 41]] },
   filtro2: { cor: 'empurrado', p: [[67.4, 0, -8], [90, 0, -4], [112.6, 0, -2], [112.7, 0, 14], [108, 0, 24], [100, 0, 25]] },
@@ -175,6 +178,7 @@ export const COTAS_OLEO: CotaOleo[] = [
   { o: 'Filtro de papel', valor: '41 × 69 mm', origem: 'manual', fonte: 'desenho cotado do HF155, de anúncio que o dá para a Dominar 200' },
   { o: 'O óleo atravessa o papel de fora para dentro', valor: 'setas c e d', origem: 'manual', fonte: 'manual de serviço, p. 7-4, foto do filtro' },
   { o: 'Dentes da engrenagem do motor e da embreagem', valor: `${DENTES.motor} e ${DENTES.embreagem}`, origem: 'manual', fonte: 'relação primária do manual' },
+  { o: 'Lado da bomba em relação à embreagem', valor: '70° abaixo, para a frente, com erro de 6°', origem: 'pela foto', fonte: 'manual de serviço da versão a carburador, p. 6-10: eixo de entrada, virabrequim e bomba na mesma foto' },
   { o: 'Dentes da engrenagem da bomba', valor: `${DENTES.bomba}, com erro de 1`, origem: 'pela foto', fonte: 'contados no contorno da foto da p. 7-12; os 8 furos também' },
   { o: 'Rotores', valor: '4 pontas e 5 vãos', origem: 'pela foto', fonte: 'fotos das p. 7-11 e 7-12; a curva é calculada para os dois nunca se atravessarem' },
   { o: 'Corpo da bomba, três orelhas, tubo da válvula e rasgos do motor', valor: 'proporções', origem: 'pela foto', fonte: 'fotos das p. 7-10 a 7-12, sem escala' },

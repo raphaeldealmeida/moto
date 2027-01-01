@@ -148,7 +148,7 @@ def bomba():
     pronta(faixa(SUCCAO, 2.22, -5.95, -0.02), "oleo_rasgo_succao"); pronta(faixa(RECALQUE, 2.22, -5.95, -0.02), "oleo_rasgo_recalque")
     pronta(mais(cil(4.52, X_PISTAO, 13.5, (YV, ZV), "x"), triangulo(0.82, 0, ZV)), "oleo_alivio")
     pronta(menos(oval(1.95, 0, ZV), cil(5.66, -30, 30, (YV, ZV), "x")), "oleo_retorno")
-    pronta(mais(menos(tubo(suave([(-10.3, 1, -5.9), (-10.5, -4.5, -12.5), (0, -5, -21), (20, -6.5, -23), (52, -11.2, -24), (80, -16, -27), (101, -20.5, -34), (110.5, -22, -42), (112, -22, -45), (112, -22, -47.4)]), 3.2, 24), caixa(-40, 60, -20, 20, -5.96, 5), caixa(80, 140, -50, 10, -60, -47.45))), "oleo_succao")
+    pronta(mais(menos(tubo(suave([(-10.3, 1, -5.9), (-10.5, -4.5, -12.5), (-5, -5, -18), (3, -6.5, -21.5), (15, -10.5, -23.5), (27, -15.5, -25), (37, -20, -28), (43, -22, -33.5), (44, -22, -36.5), (44, -22, -38.4)]), 3.2, 24), caixa(-40, 60, -20, 20, -5.96, 5), caixa(20, 70, -50, 10, -60, -38.45))), "oleo_succao")
     pronta(menos(tubo(suave([(10, 1, -4), (10, 0.5, -9), (16, -3, -12.6), (35, -5, -13), (50, -5, -13.3), (59, -7, -16.4), (66, -1.4, -15.4), (67.4, 0, -12.6), (67.4, 0, -9.5)]), 2.5, 24), caixa(-20, 30, -20, 20, -5.96, 5)), "oleo_recalque")
     exportar(f"{SAIDA}/oleo-bomba.glb", os.path.expanduser("~/tmp/ol-bomba.json"), ["escala: rotor de 32 mm", "interior da válvula", "galerias: caminho"])
 
@@ -217,10 +217,10 @@ def _toro(rr, rs, c, n=96, m=16):
     return malha(vs, [[i * m + j, ((i + 1) % n) * m + j, ((i + 1) % n) * m + (j + 1) % m, i * m + (j + 1) % m] for i in range(n) for j in range(m)])
 
 
-XT, ZT = 45.0, -50.5                                              # eixo da tela e fundo do alojamento; a tampa fica do lado esquerdo
+XT, ZT = 45.0, -41.5                                              # eixo da tela e fundo do alojamento; a tampa fica do lado esquerdo
 # A tela é construída em XT e levada ao lugar dela (P106): à frente e abaixo do tambor seletor, no fundo do motor, como na foto de lado do manual de
 # serviço da FI ABS (p. 93 do PDF) e na prancha 11 da UG2. O ponto exato é suposição (±25 mm); é TELA em lab/src/pecas/oleo-viva.ts.
-LUGAR_TELA = (112.0 - XT, -22.0, 0.0)
+LUGAR_TELA = (44.0 - XT, -22.0, 0.0)                                   # P135: a bomba andou 68 mm para a frente e 9 para dentro; a tela ficou no lugar dela
 
 
 def tela():

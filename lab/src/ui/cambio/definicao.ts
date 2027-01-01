@@ -16,7 +16,7 @@ const VISTAS: Record<NomeVistaC, Vista> = {
   cima: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 330, 272), soltas: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 330, 272),
   par4: v(noEixos(50, 20, 0), dir(-1, 0.12, -0.1), 142, 104), garras: v([100, 3, 0], dir(0.5, 0.42, -0.8), 88, 84), dentes: v(noEixos(88, 20, 0), dir(0.12, TRAS[1], TRAS[2]), 128, 112),
   pedal: v([84, -72, -42], dir(-0.55, -0.27, 0.9), 300, 210), seletor: v([62, -66, -36], dir(-0.12, -0.58, 0.8), 330, 240), sulco: v([80, -30, 0], dir(0, -0.8, -0.62), 128, 112), sulcoCorte: v([84, -50, -3], dir(0, -0.84, -0.54), 92, 80),
-  trinco: v([-26, TAMBOR[0] - 16, TAMBOR[1] - 8], dir(-1, 0.12, 0.2), 112, 92), voltas: v(noEixos(8, 17, 0), dir(-1, 0.14, 0.1), 152, 116),
+  trinco: v([-5, TAMBOR[0] - 27, TAMBOR[1] - 14], dir(-1, 0.12, 0.2), 128, 112), voltas: v(noEixos(8, 17, 0), dir(-1, 0.14, 0.1), 152, 116),
   aberta: v(naVista(-35, -14, 0), dir(0, naVista(0, 0.05, -1)[1], naVista(0, 0.05, -1)[2]), 600, 420),
 };
 /** Em tela estreita, o que é comprido é visto mais de perto ou de outro lado. */

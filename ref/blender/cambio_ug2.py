@@ -40,6 +40,10 @@ def pronta(ob, nome, bisel=0.0):
     return _pronta(ob, nome, bisel, segmentos=1)
 
 
+def entra(ob):
+    return desloca(ob, (0.0, 0.0), DENTRO)
+
+
 # ---------- Lugar de cada eixo, no plano (Y, Z). Os mesmos números estão em lab/src/pecas/cambio-viva.ts ----------
 R_TAMBOR = 21.5; R_VARAO = 34.5                                             # raio do tambor e distância dele aos eixos dos garfos
 A = 62.0                                                                  # distância entre os eixos com que as rodas foram desenhadas
@@ -62,7 +66,8 @@ if dist(VA_E, O) < dist(encontro(I, R_VE, D, R_VARAO, 1), O): VA_E = encontro(I,
 T = (-115.0, -29.8)                                                        # eixo da alavanca de troca, lido na carcaça da p. 89 impressa (606; 291 na moto)
 L_T = dist(D, T); SDIR = ((T[0] - D[0]) / L_T, (T[1] - D[1]) / L_T); ALONGA = L_T - 44.0; APERTA = 33.5 / (33.5 + ALONGA)      # a chapa e a garra foram desenhadas para 44 mm: esticam, e os dentes guardam a largura
 girado = lambda g, r: (D[0] + r * (SDIR[0] * math.cos(g) - SDIR[1] * math.sin(g)), D[1] + r * (SDIR[0] * math.sin(g) + SDIR[1] * math.cos(g)))      # a partir do tambor, contado do eixo de troca
-PT = girado(math.radians(-60), 32.06)                                                        # pino do braço do trinco
+PT = girado(math.radians(-70), 40.0)                                                         # pino do braço do trinco: foto da p. 9-24, com os 69,6 mm do tambor ao eixo de troca como régua (P135)
+DENTRO = 21.0                                                             # P135: quanto a estrela, a unha, a chapa e o trinco entraram no motor. Foram desenhados 21 mm para fora, na ponta de uma luva lisa que a foto da p. 90 impressa da FI ABS não mostra
 G30 = math.radians(30)
 RODIR = tuple(a - b for a, b in zip(girado(math.radians(13.8), 1.0), D)); R_ROL = 5.6; R_PONTA, C_PONTA, R_VALE = 2.2, 17.1, 12.9     # rolete; pontas quase triangulares da estrela
 # Proporções da foto da p. 214, tomando o círculo dos pinos (10,5 mm) como régua: ponta a 19,3 e vale a 12,9. Lados retos, do vale até a ponta redonda.
@@ -357,16 +362,16 @@ def seletor():
     menos(t, *[menos(cx(B + 4, a, b, D, 96), cx(r, a - 1, b + 1, D, 96)) for a, b, r in ((22.6, 24.4, B - 2.0), (44.0, 46.6, B - 2.2))])
     menos(t, *[sulco(p) for p in CANAL])
     furos = [ligar((70.6, D[0] + 7.5 * math.cos(a), D[1] + 7.5 * math.sin(a)), (70.6, D[0] + 30 * math.cos(a), D[1] + 30 * math.sin(a)), 5.3, 36) for a in (0.2, 1.77, 3.34, 4.7)]
-    menos(t, *furos); mais(t, cx(16.8, 10.0, 16, D, 72), cx(12.4, 95.5, 111, D, 64)); menos(t, cx(7, 60, 140, D, 40), cx(2.6, -30, 70, D, 32)); pronta(t, "tambor")
-    # O tambor é mais curto que a carcaça do desenho: duas luvas lisas (supostas) levam as pontas dele até os mancais
-    pronta(juntar(menos(cx(15.6, -14.5, 9.9, D, 72), cx(2.6, -30, 20, D, 32)), menos(cx(12.0, 111.1, 127, D, 64), cx(7, 100, 130, D, 40))), "luva_tambor")
+    menos(t, *furos); mais(t, cx(16.8, 12.9, 16, D, 72), cx(12.4, 95.5, 111, D, 64)); menos(t, cx(7, 60, 140, D, 40), cx(2.6, -30, 70, D, 32)); pronta(t, "tambor")
+    # O topo do tambor desce em degraus até a estrela (foto da p. 90 impressa da FI ABS). Nas duas pontas, quem chega até ele é a parede, e não uma luva
+    pronta(juntar(menos(cx(12.6, 6.4, 12.8, D, 72), cx(2.6, -30, 20, D, 32), cx(1.6, 0, 9, (D[0] + 8.2, D[1] + 2), 24))), "luva_tambor")
     garfo("s6", "garfo_6", 17 * E, 25.2 * E, 37.6 * E); garfo("s5", "garfo_5", 17 * E, 25.2 * E, 41.2 * E); garfo("e34", "garfo_34", 16 * E, 21.3 * E, 35.4 * E)
     for nome, v, a, b in (("varao_saida", VA_S, -2, 116), ("varao_entrada", VA_E, -8, 122)):
         w = solido([(circ(5.2, v, 56), a), (circ(5.9875, v, 56), a + 0.8), (circ(5.9875, v, 56), b - 0.8), (circ(5.2, v, 56), b)], "x"); menos(w, cx(3.4, a - 1, a + 14, v, 32), cx(3.4, b - 14, b + 1, v, 32)); pronta(w, nome)
     pronta(mola(VA_S, -7.7, 6, 2.7, 0.42, 9), "mola_varao_1"); pronta(mola(VA_S, 108, 121.7, 2.7, 0.42, 9), "mola_varao_2")
     e = px(estrela_contorno(), -24, -17); mais(e, cx(12.6, -25.2, -23.8, D, 72), cx(11.8, -17.2, -14.7, D, 48)); menos(e, cx(6.2, -30, -20.5, D, 40), cx(3.1, -30, -5, D, 32))
-    rep = angulo(D, T); mais(e, *[solido([(circ(1.7, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -31), (circ(2.1, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -30.4), (circ(2.1, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -23.5)], "x") for q in (rep + G(30 + 60 * k) for k in range(6))]); pronta(e, "estrela", 0.0)
-    b = mais(cx(5.6, -24.4, -20.6, D, 40), cx(2.45, -21, -2, D, 28)); menos(b, px(circ(2.6, D, 6), -26, -22)); pronta(b, "parafuso_estrela", 0.25)
+    rep = angulo(D, T); mais(e, *[solido([(circ(1.7, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -31), (circ(2.1, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -30.4), (circ(2.1, (D[0] + 10.5 * math.cos(q), D[1] + 10.5 * math.sin(q)), 28), -23.5)], "x") for q in (rep + G(30 + 60 * k) for k in range(6))]); entra(pronta(e, "estrela", 0.0))
+    b = mais(cx(5.6, -24.4, -20.6, D, 40), cx(2.45, -21, -2, D, 28)); menos(b, px(circ(2.6, D, 6), -26, -22)); entra(pronta(b, "parafuso_estrela", 0.25))
     exportar(f"{SAIDA}/cambio-seletor.glb", RELATORIO.format("seletor"), ["desenho dos sulcos", "lugar do tambor e dos eixos dos garfos", "ponto morto num vale raso entre a 1ª e a 2ª"])
 
 
@@ -389,32 +394,33 @@ def troca():
     larga = lambda t: 5.0 + 0.9 * t / 0.55 - 0.9 * math.sin(math.pi * min(1, t / 0.55)) if t < 0.55 else 5.9 + 2.9 * suave((t - 0.55) / 0.45)
     P = [(q0[0] + (PT[0] - q0[0]) * t + fora[0] * 1.9 * math.sin(math.pi * t), q0[1] + (PT[1] - q0[1]) * t + fora[1] * 1.9 * math.sin(math.pi * t), larga(t)) for t in (k / 14 for k in range(15))]
     b = px(contorno_faixa(P), -27.7, -24.95)
-    mais(b, cx(6.6, -25.4, -16.8, PT, 48)); menos(b, cx(4.15, -40, 0, PT, 40), cx(1.75, -40, 0, q0, 28)); mais(b, cx(1.3, -28.2, -26, (P[8][0] + fora[0] * (P[8][2] - 0.6), P[8][1] + fora[1] * (P[8][2] - 0.6)), 24)); pronta(b, "braco_trinco", 0.45)
-    r = mais(cx(R_ROL, -24.6, -21.4, q0, 56), cx(1.65, -28.0, -22, q0, 28), cx(2.7, -28.2, -27.8, q0, 32)); pronta(r, "rolete", 0.25)
-    p = mais(cx(4.0, -28.4, -8, PT, 40), cx(7.6, -29.2, -27.85, PT, 48), px(circ(6.2, PT, 48), -30.6, -29)); menos(p, px(circ(2.9, PT, 6), -33, -29.2)); pronta(p, "pino_trinco", 0.3)
+    mais(b, cx(6.6, -25.4, -16.8, PT, 48)); menos(b, cx(4.15, -40, 0, PT, 40), cx(1.75, -40, 0, q0, 28)); mais(b, cx(1.3, -28.2, -26, (P[8][0] + fora[0] * (P[8][2] - 0.6), P[8][1] + fora[1] * (P[8][2] - 0.6)), 24)); entra(pronta(b, "braco_trinco", 0.45))
+    r = mais(cx(R_ROL, -24.6, -21.4, q0, 56), cx(1.65, -28.0, -22, q0, 28), cx(2.7, -28.2, -27.8, q0, 32)); entra(pronta(r, "rolete", 0.25))
+    p = mais(cx(4.0, -28.4, -8, PT, 40), cx(7.6, -29.2, -27.85, PT, 48), px(circ(6.2, PT, 48), -30.6, -29)); menos(p, px(circ(2.9, PT, 6), -33, -29.2)); entra(pronta(p, "pino_trinco", 0.3))
     k = 28; nv = 4; ga = (P[8][0] + fora[0] * (P[8][2] - 1), P[8][1] + fora[1] * (P[8][2] - 1)); f0 = angulo(PT, ga)
     voltas = [(-23.6 + 6.2 * i / (nv * k), PT[0] + 8.4 * math.cos(2 * math.pi * i / k + f0), PT[1] + 8.4 * math.sin(2 * math.pi * i / k + f0)) for i in range(nv * k + 1)]
-    pronta(tubo([(-24.1, *ga), (-23.8, ga[0] * 0.8 + PT[0] * 0.2, ga[1] * 0.8 + PT[1] * 0.2)] + voltas + [(-17.4, PT[0] + 8.4 * math.cos(f0) - 8 * math.sin(f0), PT[1] + 8.4 * math.sin(f0) + 8 * math.cos(f0))], 0.65, 10), "mola_trinco")
+    entra(pronta(tubo([(-24.1, *ga), (-23.8, ga[0] * 0.8 + PT[0] * 0.2, ga[1] * 0.8 + PT[1] * 0.2)] + voltas + [(-17.4, PT[0] + 8.4 * math.cos(f0) - 8 * math.sin(f0), PT[1] + 8.4 * math.sin(f0) + 8 * math.cos(f0))], 0.65, 10), "mola_trinco"))
     # Eixo com a chapa principal soldada: duas pontas viradas (batentes), aba da mola de retorno e janela da mola da garra
-    e = solido([(circ(5.6, (0, 0), 56), -44), (circ(6.5, (0, 0), 56), -43), (circ(6.5, (0, 0), 56), 167)], "x"); ser = [(r * math.cos(2 * math.pi * i / 80), r * math.sin(2 * math.pi * i / 80)) for i in range(80) for r in ((6.45 if i % 4 < 2 else 5.8),)]
+    e = solido([(circ(5.6, (0, 0), 56), DENTRO - 44), (circ(6.5, (0, 0), 56), DENTRO - 43), (circ(6.5, (0, 0), 56), 167)], "x"); ser = [(r * math.cos(2 * math.pi * i / 80), r * math.sin(2 * math.pi * i / 80)) for i in range(80) for r in ((6.45 if i % 4 < 2 else 5.8),)]
     menos(e, menos(cx(9, 152, 180, O), px(ser, 150, 181)), menos(cx(9, 161, 163.4, O), cx(5.2, 160, 164.4, O))); pronta(tr(e), "eixo_troca")
-    L = ALONGA; ch = px(casco([(0, 0, 11.5), (21 + L, 13, 5.5), (21 + L, -13, 5.5)], 48), -36, -33)
-    for s in (1, -1):
-        C = [(20, s * 13, 6.0), (29, s * 21, 4.6), (36, s * 26, 3.8), (43, s * 28.4, 3.0), (47.5, s * 26.4, 2.0)] if s > 0 else [(20, s * 13, 6.0), (28, s * 21, 4.6), (34, s * 27, 3.6), (39, s * 29.4, 2.8), (42.5, s * 28.0, 2.0)]
-        C = [(a + L, b, c) for a, b, c in C]
-        for c0, c1 in zip(C, C[1:]): mais(ch, px(casco([c0, c1], 36), -36, -33))
-        q = C[-1]; mais(ch, px(casco([(q[0] - 0.4, q[1] + s * 0.6, 1.7), (q[0] - 4, q[1] + s * 1.6, 1.7)], 28), -34, -26))
-    mais(ch, px(casco([(0, 0, 11.5), (-19, 0, 4.2)], 40), -36, -33), px([(-21, -3), (-17, -3), (-17, 3), (-21, 3)], -34, -17.5))
-    fundido(ch, 0.35, 8, 5000); menos(ch, px(casco([(12.2, 0, 3.6), (19.8, 0, 3.6)], 32), -40, -30), cx(6.6, -40, -30, O)); pronta(tr(ch), "chapa_troca")
+    # Chapa pela foto da p. 9-24 (P135), medida em (p, q) com os 69,6 mm do eixo de troca ao tambor como régua: um chifre alto e virado atrás, bico curto na frente,
+    # cava em volta da estrela, janela comprida da mola da unha e, embaixo, a aba com o rasgo do pino de retorno
+    L = ALONGA; y = lambda p, q, r: (p, TRAS * q, r); faixa = lambda *C: [px(casco([c0, c1], 36), -36, -33) for c0, c1 in zip(C, C[1:])]
+    ch = mais(px(casco([y(0, 0, 9.5), y(18, 7.5, 7), y(43, 13.5, 7.5), y(46, -8.5, 7), y(30, -14, 7), y(4, -4, 9)], 48), -36, -33), px(casco([y(5, -8, 7), y(15.5, -21.3, 11.5), y(31, -13, 7)], 48), -36, -33),
+              *faixa(y(43, 14.5, 7.5), y(50, 21.8, 4.4), y(56.2, 24.6, 3.0), y(60.5, 23.6, 2.2)), *faixa(y(45, -9.5, 7), y(49.5, -16.0, 3.4), y(52.5, -21.5, 2.4)))
+    mais(ch, px(casco([y(60.3, 23.8, 1.7), y(56.5, 26.0, 1.7)], 28), -34, -26), px([giraT(u, v) for u, v in ((-21, -3), (-17, -3), (-17, 3), (-21, 3))], -34, -17.5)); menos(ch, cx(19.4, -40, -30, (L_T, 0), 96))
+    fundido(ch, 0.35, 8, 5000); menos(ch, px(casco([(p, q, 1.2) for p in (12.6, 30.6) for q in (-4.4, 4.4)], 40), -40, -30), px(casco([(37.2, 0, 4.9), (42, 0, 4.9)], 40), -40, -30), cx(6.6, -40, -30, O))
+    for k in range(-3, 3): menos(ch, px(casco([(*giraT(-27.5 * math.cos(G(5 * k + j)), -27.5 * math.sin(G(5 * k + j))), 4.0) for j in (0, 5)], 32), -40, -30))
+    entra(pronta(tr(ch), "chapa_troca"))
     # Garra que desliza na chapa: rasgo no eixo, dois dentes que pegam os pinos da estrela, e o pino onde a mola encosta
     g = px(casco([(0, 0, 11), (20 + L, 0, 10.6)], 48), -31.6, -28.4)
     dente = lambda s: [((rr + L) * math.cos(G(an * APERTA)), (rr + L) * math.sin(G(an * APERTA))) for rr, an in ((22, s * 2), (30.6, s * 6), (30.6, s * 12.15), (36.4, s * 12.15), (36.6, s * 14.5), (33, s * 19), (24, s * 21))][::s]
-    mais(g, px(dente(1), -31.6, -28.4), px(dente(-1), -31.6, -28.4)); menos(g, px(casco([(-0.4, 0, 6.7), (4.4, 0, 6.7)], 48), -40, -20)); mais(g, cx(3.2, -40.4, -31, (16.6, 0), 32)); menos(g, *[]); pronta(tr(g), "garra", 0.25)
+    mais(g, px(dente(1), -31.6, -28.4), px(dente(-1), -31.6, -28.4)); menos(g, px(casco([(-0.4, 0, 6.7), (4.4, 0, 6.7)], 48), -40, -20)); mais(g, cx(4.2, -38.4, -31, (41.6, 0), 40), px([(27.6, -3.4), (30, -3.4), (30, 3.4), (27.6, 3.4)], -39.2, -31)); menos(g, *[]); entra(pronta(tr(g), "garra", 0.25))
     # Mola de retorno: corpo parado e duas pernas que a aba empurra, uma de cada vez
-    W = 16; pronta(tr(tubo([(-26.4 + 7.6 * i / (3 * W), 10 * math.cos(2 * math.pi * i / W + 2.75), 10 * math.sin(2 * math.pi * i / W + 2.75)) for i in range(3 * W + 1)], 0.9, 10)), "mola_retorno")
+    W = 16; entra(pronta(tr(tubo([(-26.4 + 7.6 * i / (3 * W), *giraT(10 * math.cos(2 * math.pi * i / W + 2.75), 10 * math.sin(2 * math.pi * i / W + 2.75))) for i in range(3 * W + 1)], 0.9, 10)), "mola_retorno"))
     for nome, s, x in (("perna_1", 1, -24.4), ("perna_2", -1, -20.6)):
-        pronta(tr(tubo([(x, -12.4, s * 4.3), (x, -33, s * 4.3)], 0.9, 10)), nome)
-    pr = mais(cx(3.2, -28, -9, (-27.5, 0), 40), px(circ(6.2, (-27.5, 0), 6), -17.4, -14.2)); pronta(tr(pr), "pino_retorno", 0.3)
+        entra(pronta(tr(tubo([(x, *giraT(-12.4, s * 4.3)), (x, *giraT(-33, s * 4.3))], 0.9, 10)), nome))
+    pr = mais(cx(3.2, -35, -9, giraT(-27.5, 0), 40), cx(4.7, -17.4, -14.2, giraT(-27.5, 0), 40)); entra(pronta(tr(pr), "pino_retorno", 0.3))
     # Braço de fora, tirante e pedal (as três peças formam um paralelogramo)
     lig = lambda a, bb, r: ligar(a, bb, r, 28)
     y0, z0 = T; b2 = mais(cx(10, 153, 160, T, 48), px(casco([(y0, z0, 7.5), (y0 - 34, z0, 5.5)], 48), 153.6, 159.4), cx(3, 158, 171, (y0 - 34, z0), 28)); menos(b2, px([(y0 - 0, z0 - 0.8), (y0 + 14, z0 - 0.8), (y0 + 14, z0 + 0.8), (y0, z0 + 0.8)], 150, 164), cx(6.62, 150, 164, T, 48))
@@ -430,14 +436,20 @@ def troca():
     # Paredes da carcaça e rolamentos, em forma simples
     fora = casco([(*O, 60 * E), (*I, 48 * E), (*D, 32), (*T, 22), (*PT, 14), (T[0] - 24, T[1] - 11, 8)], 72)
     furos = lambda a, bb, l: [cx(r, a, bb, c, 56) for c, r in l]
-    d = menos(px(fora, -14, -8.2), *furos(-20, 0, [(O, 19.2 * E), (I, 22.2 * E), (D, 22.2), (T, 6.8), (PT, 4.1), (noT(-27.5), 3.3)])); mais(d, *[menos(cx(8.4, -8.3, -4 if v is VA_S else -4, v, 40), cx(6.1, -8.2, 0, v, 40)) for v in ()]); pronta(d, "parede_direita")
-    es = menos(px(fora, 122.2, 128), *furos(110, 140, [(O, 22.2 * E), (I, 19.2 * E), (D, 12.2), (T, 6.8)])); pronta(es, "parede_esquerda")
-    rol = [menos(cx(b0, x0, x1, c, 56), cx(a0, x0 - 1, x1 + 1, c, 56)) for c, a0, b0, x0, x1 in ((O, 9.8 * E, 19.1 * E, -14, -5), (I, 13.65 * E, 22.1 * E, -14, -5), (D, 15.75, 22.1, -14, -8.2), (O, 15.6 * E, 22.1 * E, 120, 128), (I, 9.6 * E, 19.1 * E, 119, 128))]; pronta(juntar(*rol), "rolamentos")
+    # A troca mora num rebaixo da parede (P135): boca aberta do lado da embreagem, beirada em volta e fundo rente ao tambor, com folga para as rodas dos dois eixos
+    boca = lambda f: casco([(*D, 24 + f), (*PT, 12 + f), (*T, 17 + f), *[(*mmT(*giraT(-33, v)), 7 + f) for v in (16, -16)], *[(*mmT(p * math.cos(v) - TRAS * q * math.sin(v), p * math.sin(v) + TRAS * q * math.cos(v)), r + f) for p, q, r in ((60.3, 24, 4), (43, 14.5, 9), (51, -15, 4), (31, -14, 8), (21, -26.5, 8.5), (9, -24, 9)) for v in (G(-15), 0.0, G(15))]], 72)
+    d = menos(px(fora, -14, -8.2), px(boca(0), -20, 0)); mais(d, menos(px(boca(3), -14, 9.8), px(boca(0), -20, 7.0))); menos(d, *furos(-20, 20, [(O, 19.2 * E), (I, 22.2 * E), (D, 19.6), (T, 6.8), (PT, 4.1), (mmT(*giraT(-27.5, 0)), 3.3), (VA_S, 8.2), (VA_E, 8.2)]), cx(39.5, -8.1, 20, O, 72), cx(24, -8.1, 20, I, 72))
+    pronta(d, "parede_direita")
+    es = mais(px(fora, 122.2, 128), cx(16.5, 101, 124, D, 64)); menos(es, *furos(100, 121, [(D, 12.7)]), *furos(110, 140, [(O, 22.2 * E), (I, 19.2 * E), (T, 6.8)])); pronta(es, "parede_esquerda")
+    rol = [menos(cx(b0, x0, x1, c, 56), cx(a0, x0 - 1, x1 + 1, c, 56)) for c, a0, b0, x0, x1 in ((O, 9.8 * E, 19.1 * E, -14, -5), (I, 13.65 * E, 22.1 * E, -14, -5), (D, 12.75, 19.5, 6.4, 9.8), (O, 15.6 * E, 22.1 * E, 120, 128), (I, 9.6 * E, 19.1 * E, 119, 128))]; pronta(juntar(*rol), "rolamentos")
     exportar(f"{SAIDA}/cambio-troca.glb", RELATORIO.format("troca"), ["lugar do eixo da troca e do trinco", "comprimento do pedal, do braço e do tirante", "carcaça em forma simples"])
 
 
 PED = (T[0], T[1] - 92.0)                                                  # pino do pedal, atrás do eixo da troca
-noT = lambda p: (T[0] + p * math.cos(angulo(T, D)), T[1] + p * math.sin(angulo(T, D)))
+mmT = lambda p, q: (T[0] + p * math.cos(angulo(T, D)) - q * math.sin(angulo(T, D)), T[1] + p * math.sin(angulo(T, D)) + q * math.cos(angulo(T, D)))      # do referencial da unha para o do câmbio
+_q = -(PT[0] - T[0]) * math.sin(angulo(T, D)) + (PT[1] - T[1]) * math.cos(angulo(T, D)); TRAS = -1.0 if _q > 0 else 1.0     # lado de trás da moto, na unha: o contrário do pino do trinco
+_g = math.radians(180 - 48) * TRAS                                         # P135: o pino de retorno fica à frente e abaixo do eixo de troca (foto da p. 9-24), e não atrás dele
+giraT = lambda p, q: (p * math.cos(_g) - q * math.sin(_g), p * math.sin(_g) + q * math.cos(_g))
 
 if __name__ == "__main__":
     QUAIS = [a for a in sys.argv[sys.argv.index("--") + 2:] if a != "depurar"]

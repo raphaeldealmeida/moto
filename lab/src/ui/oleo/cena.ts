@@ -35,7 +35,7 @@ const F = 90;   // eixo do filtro (mm, X dos GLB)
 
 /** O lugar de cada ponto do óleo na régua, por volume. */
 const REGUA: Record<string, (x: number, y: number, z: number) => number> = {
-  oleo_entrada: (x) => S.tela + Math.max(0, x - (TELA[0] - 27)), oleo_tela: (_x, _y, z) => 8 + Math.max(0, Math.min(1, (z + 168) / 116)) * 115, oleo_tela_saida: () => S.puxa - 6,
+  oleo_entrada: (x) => S.tela + Math.max(0, x - (TELA[0] - 27)), oleo_tela: (_x, _y, z) => 8 + Math.max(0, Math.min(1, (z + 159) / 116)) * 115, oleo_tela_saida: () => S.puxa - 6,
   oleo_succao: peloCaminho(PUXA, S.puxa), oleo_rasgo_succao: () => S.bomba, oleo_rasgo_recalque: () => S.bomba + 14, oleo_retorno: () => S.bomba, oleo_alivio: () => S.empurra - 4,
   oleo_recalque: peloCaminho(EMPURRA, S.empurra), oleo_filtro_fora: (_x, _y, z) => S.fora + Math.max(0, Math.min(1, (z + 9) / 70)) * (S.pregas - S.fora),
   oleo_pregas: (x, y) => S.pregas + Math.max(0, Math.min(1, (20 - Math.hypot(x - F, y)) / 10)) * (S.dentro - S.pregas), oleo_filtro_dentro: (_x, _y, z) => S.dentro + Math.max(0, Math.min(1, (58 - z) / 65)) * 25,
@@ -116,7 +116,7 @@ export function cenaOleo(est: Estudio) {
   const F_ = {
     entrada: { f: fita(gG, 1), p: caminho([[-27, -20, 11], [-20, -16, 11], [-12, -9, 11], [-9.6, 0, 11]]), m: 1.15 }, saida: { f: fita(gG, 1), p: caminho([[10.5, 12, 11], [17, 9, 11], [22, 8, 11], [27, 8, 11]]), m: 1.15 },
     retorno: { f: fita(gG, 1), p: caminho([[2.8, 27.4, 11], [0.2, 26.5, 11], [-0.5, 22, 11], [-6, 17, 11], [-9.6, 10, 11], [-10.4, 2, 11]]), m: 1.25 },
-    puxa: { f: fita(gG, 1), p: caminho(CAMINHOS.puxa.p.map(([x, y, z]) => [x, y + 4, z] as P3)), m: 1.3 }, empurra: { f: fita(gG, 1), p: caminho(CAMINHOS.empurra.p.map(([x, y, z]) => [x, y + 3.2, z] as P3)), m: 1.3 }, tela: { f: fita(gG, 1), p: caminho(([[0, 0.5, -132], [0, 0.5, -110], [-9, 0.5, -101], [-15, 0.5, -90]] as P3[]).map(([x, y, z]) => [x + TELA[0], y + TELA[1], z] as P3)), m: 1.3 }, sai: { f: fita(gG, 1), p: caminho([[90, 0.5, 40], [90, 0.5, 22], [90, 0.5, 4], [90, 0.5, -12]]), m: 1.3 },
+    puxa: { f: fita(gG, 1), p: caminho(CAMINHOS.puxa.p.map(([x, y, z]) => [x, y + 4, z] as P3)), m: 1.3 }, empurra: { f: fita(gG, 1), p: caminho(CAMINHOS.empurra.p.map(([x, y, z]) => [x, y + 3.2, z] as P3)), m: 1.3 }, tela: { f: fita(gG, 1), p: caminho(([[0, 0.5, -123], [0, 0.5, -101], [-9, 0.5, -92], [-15, 0.5, -81]] as P3[]).map(([x, y, z]) => [x + TELA[0], y + TELA[1], z] as P3)), m: 1.3 }, sai: { f: fita(gG, 1), p: caminho([[90, 0.5, 40], [90, 0.5, 22], [90, 0.5, 4], [90, 0.5, -12]]), m: 1.3 },
   };
   const cruza = [[1, 18], [1, 44], [-1, 18], [-1, 44]].map(([s, z]) => ({ f: fita(gG, 1), p: caminho([[90 + 23.5 * s, 0.6, z], [90 + 16 * s, 0.6, z], [90 + 7 * s, 0.6, z]]) }));
   const fPistao = fita(gG, 1), fMola = fita(gG, 1);
