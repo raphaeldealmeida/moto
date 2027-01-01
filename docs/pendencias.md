@@ -138,6 +138,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
+| P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1378,3 +1379,16 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Pedido do dono (01/01/2027):** em `#MOTO`, separada a 100 %, a placa levantadora, o cubo, os discos de aço e o platô tinham detalhes grosseiros, bem diferentes das fichas.
 **Feito (01/01/2027):** a forma estava a menos de 0,3 mm da ficha; o errado era a direção da luz. O alívio tirava os chanfros finos e guardava as normais deles, e as faces planas ficavam com a luz torta (97 % da área da placa levantadora, 89 % do cubo). O peso que devia impedir isso estava na unidade errada. `lab/test/apoio/aliviar.ts` agora refaz as normais depois do alívio e usa o peso certo; vale para todas as peças que vêm de malha. Os arquivos de `pecas/moto/` foram de 4,6 para 5,4 MB, e o limite, de 5 para 6. Teste novo em `moto-por-dentro.test.ts`. Comparação em `docs/lotes/conferencia-p119.jpg` (antes, depois e ficha). Só verificação.
+
+## P120: endereço que guarda a visão da moto inteira
+
+**Pedido do dono (01/01/2027):** `#MOTO/p36.6` já leva a uma peça, mas quem abre `#MOTO`, gira e entra em "Peças por dentro" continua com o mesmo endereço. Ele quer mandar o endereço do que está vendo, no lugar de um print, inclusive para relatar erro.
+**Ler:** `lab/src/ui/moto.ts` (câmera, `modo`, `cor`, `comparando`, `foco`, `esconder`, controles `op` e `ex`, tela cheia); `lerRota` e `abrir` em `lab/src/main.ts`; `tests/moto-cheia.mjs`, `tests/navegacao.mjs`, `tests/assuntos.mjs`.
+**Fazer:**
+1. Quando a cena para (e não a cada quadro), escrever a visão no endereço, depois da rota: posição e alvo da câmera, modo, cor, separação, transparência, "esconder o que tapa" e o ponto em foco, e a foto, se estiver comparando. Só entra o que difere do que a tela já abre, com poucas casas, em formato curto e legível. Trocar o endereço sem recarregar a página e sem encher o botão "voltar" do navegador.
+2. Ao abrir um endereço com visão, montar a tela igual, sem o voo de entrada por cima. Vale com peça em destaque (`#MOTO/u17.5` mais a visão) e sem. As malhas chegam depois: a câmera guardada não pode ser deslocada quando elas chegam.
+3. Colar outro endereço de visão na mesma aba também funciona.
+4. Um botão "Copiar link desta visão" junto de "Tela cheia", também no celular e em tela cheia, com aviso de copiado; sem permissão para copiar, mostrar o endereço para seleção.
+5. Endereço estragado ou com valor fora do limite abre a tela normal, sem erro.
+**Pronto:** `#MOTO` e `#MOTO/<peça>` de hoje continuam iguais; teste de ida e volta (visão → endereço → visão) com a câmera a menos de 1 mm e tudo o mais igual, montada, separada, com e sem peça; teste de endereço estragado; duas capturas, da tela original e da aberta pelo endereço, iguais na mesma janela; proporção de janela diferente mostra o mesmo ponto no centro; celular, claro e escuro conferidos; `AGENTS.md` diz como abrir e fotografar um endereço desses; testes passam.
+**Não fazer:** guardar qualquer dado da pessoa ou do aparelho no endereço; mudar câmera, limites ou gestos; estender às páginas de sistema (`#F5-…`), que fica para outra pendência se esta agradar.

@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 315 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 316 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -586,14 +586,15 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 | feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103 | 01/01/2027 | |
 | 1 | P94 · capa do tanque | em andamento, no CLI | as que mexem na casca |
 | 2 | P116 · lugar do motor. Passou à frente da P111 porque a corrente, o pivô e a balança dependem dele, e da folga debaixo do tanque depende a tampa do filtro | em andamento, no CLI | P111, P114, P113 |
-| 3 | P114 · copos das molas, e P118 · embreagem assistida e deslizante em 3D, um agente só. Subiram porque a P118 é pedido do dono e mostra algo que nenhuma tela mostra; a P114 vai junto, porque o cubo e as molas certos vêm antes das rampas. Esperam a P116, que pode mudar o lugar da embreagem | espera a 2 | P116, P111 |
-| 4 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só | espera a 3 | P116, P118 |
-| 5 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 1 | as que mexem na casca |
-| 6 | P76 · banco, aba, para-lama e máscara | espera a 5 | as que mexem na casca |
-| 7 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 6 | as que mexem na casca |
-| 8 | P113 · tensor, acabamento. A peça já passou da meta | espera a 2 | |
-| 9 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
-| 10 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
+| 3 | P120 · endereço que guarda a visão da moto inteira. Entra na primeira vaga, sem esperar a P94 nem a P116: é curta, mexe só na página da moto e facilita relatar erro em todas as outras | espera vaga | |
+| 4 | P114 · copos das molas, e P118 · embreagem assistida e deslizante em 3D, um agente só. Subiram porque a P118 é pedido do dono e mostra algo que nenhuma tela mostra; a P114 vai junto, porque o cubo e as molas certos vêm antes das rampas. Esperam a P116, que pode mudar o lugar da embreagem | espera a 2 | P116, P111 |
+| 5 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só | espera a 4 | P116, P118 |
+| 6 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 1 | as que mexem na casca |
+| 7 | P76 · banco, aba, para-lama e máscara | espera a 6 | as que mexem na casca |
+| 8 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 7 | as que mexem na casca |
+| 9 | P113 · tensor, acabamento. A peça já passou da meta | espera a 2 | |
+| 10 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
+| 11 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -730,6 +731,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P116 · Lugar do motor no 3D: altura, cilindro e triângulo do câmbio.
 - [ ] P117 · Filtro em linha: código e cotas pelos anúncios que só abrem no navegador.
 - [ ] P118 · Embreagem assistida e deslizante funcionando em 3D, com a Aula 7 e a página do trem de força dizendo o mesmo.
+- [ ] P120 · Moto inteira: endereço que guarda a visão, para compartilhar e relatar erro.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.
