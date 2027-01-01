@@ -111,11 +111,11 @@ const CALC = {
     ['Torque do 2T', 'curva estimada com pico perto de 8.000 rpm', 'O 2T rende mais na faixa da "expansão" do escape e menos fora dela. A curva e a perda por lavagem (10–35%) são estimadas.']
   ],
   16: [
-    ['Sag', 'sag = carga no eixo ÷ rigidez da mola (traseiro: (carga − pré-carga) ÷ rigidez)', 'Carga = massa × g × fração no eixo (50/50, ou 46/54 com passageiro). Molas de 28 N/mm (frente) e 30 N/mm (trás) e pré-carga de 100 N por muesca são estimativas.'],
+    ['Sag', 'sag = (carga no eixo − pré-carga) ÷ rigidez da mola', 'Carga = massa × g × fração no eixo (50/50, ou 46/54 com passageiro). Molas de 14 N/mm (garfo, as duas pernas juntas; o mesmo valor do E009) e 30 N/mm (trás), pré-carga de 600 N no garfo e de 100 N por muesca atrás são estimativas.'],
     ['Frequência', 'f = √(k ÷ m) ÷ 2π', 'Massa suspensa do eixo (massa total − ~25 kg não suspensos, dividida por eixo). É a frequência com que a moto balançaria sem amortecedor.'],
     ['Amortecimento', 'c = ζ × 2 × √(k × m); compressão = 55% do retorno', 'ζ da frente 0,45 e da traseira 0,2 + 0,06 × cliques (estimativas). O retorno amortece mais para a roda voltar sem pular.'],
     ['Resposta à lomba', 'm·y″ = k·(w − y) + c·(w′ − y′), com arfagem (meia moto)', 'A lomba é um meio seno de 1,5 m. A roda de trás a recebe entre-eixos ÷ velocidade depois da frente. Corpo com subida e arfagem (raio de giração 0,5 m), massas não suspensas de 11 e 14 kg e pneus como molas que só empurram (a roda pode sair do chão). Integração a cada 0,5 ms; no fim do curso entra uma mola de batente (300 N/mm). Tudo estimado, exceto o entre-eixos.'],
-    ['Mergulho na frenagem', 'ΔF = massa × a × h ÷ entre-eixos; mergulho = ΔF ÷ k', 'Altura do centro de gravidade h = 0,62 m (estimativa) e entre-eixos de 1,363 m (manual). O trail = (R·sen(caster) − offset) ÷ cos(caster), com R = 296 mm do pneu 100/80-17. O offset (53,4 mm) foi calculado para dar os 85 mm de trail com 26° do manual da versão carburada.']
+    ['Mergulho na frenagem', 'ΔF = massa × a × h ÷ entre-eixos; mergulho = ΔF ÷ k, até o fim do curso', 'Altura do centro de gravidade h = 0,62 m (estimativa) e entre-eixos de 1,363 m (manual). O trail = (R·sen(caster) − offset) ÷ cos(caster), com R = 296 mm do pneu 100/80-17. O offset (53,4 mm) foi calculado para dar os 85 mm de trail com 26° do manual da versão carburada.']
   ],
   17: [
     ['Trail ao virar o guidão', 'gira a roda em volta do eixo inclinado e mede, no chão, do toque do pneu até a linha do eixo', 'A mesma conta do E009. Entram 26° e 85 mm (manual da carburada) e o raio do pneu, 295,9 mm. Roda fina e moto em pé.'],

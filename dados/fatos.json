@@ -2731,7 +2731,7 @@
         "local": "Molas típicas de garfo de 200 cm³ (5 a 10 N/mm por perna), sem pré-carga nem progressividade"
       },
       "variante": "BR 2026",
-      "nota": "Sem fonte da NS200. Pré-carga, amortecimento e o ar do garfo ficam de fora. 21/12/2026 (P18): as Training Notes (2023) só dão o comprimento livre da mola (370 mm) e o óleo (210 ml por perna), sem constante, diâmetro de arame nem espiras; a rigidez segue suposta. Ver garfo.mola_comprimento_livre."
+      "nota": "Sem fonte da NS200. Pré-carga, amortecimento e o ar do garfo ficam de fora. 21/12/2026 (P18): as Training Notes (2023) só dão o comprimento livre da mola (370 mm) e o óleo (210 ml por perna), sem constante, diâmetro de arame nem espiras; a rigidez segue suposta. Ver garfo.mola_comprimento_livre. 01/01/2027 (P133): procurado de novo (manuais, anúncios, motos parecidas), sem constante. É o valor único do par de pernas: E009, E010 e Aula 16, que usava 28 N/mm, também no par. Com o sag suposto de 30 % do curso e o piloto de 75 kg, pede uns 600 N de pré-carga nas duas molas."
     },
     {
       "id": "garfo.mola_comprimento_livre",

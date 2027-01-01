@@ -146,6 +146,21 @@ Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) 
 
 **Não achados**, com buscas em português, inglês e espanhol: o batente do quadro e o ângulo dele; o pino da trava; diâmetro e número de esferas e medida das pistas (`DK181050`, `DK181051`, `36DK0159`); cáster e trail da UG2. As fichas da UG2 (Bajaj, Autocar India, car.blog.br, motoo) não publicam geometria; 26° e 85 mm aparecem num blog de 2014 e no manual da carburada. Recusaram: Amazon.in (503) e underthehood (429).
 
+## Constante da mola do garfo (P133, 01/01/2027)
+
+Nenhuma fonte dá a constante, o diâmetro do arame nem o número de espiras da mola da NS200. Três rodadas de busca (português, espanhol e inglês; NS200, RS200, Rouser, Endurance), sem navegador.
+
+| Onde | O que tem |
+|---|---|
+| `manuais/Training Notes pulsar ns200.pdf`, p. 91 impressa (FI de garfo invertido, painel de antes do TFT) | mola de 370 mm livres e 210 ml de óleo por perna; sem constante |
+| `manuais/bajaj_pulsar_200_nsServiceManual.pdf` (carburada, garfo convencional) | mola de 478 mm livres; sem constante |
+| [Teknik Motorsport, KTM 200 Duke 2013](https://www.teknikmotorsport.com/complist/ktm/200-duke/2013/) | moto parecida: pré-carga de 10 mm; a constante não aparece no texto da página |
+| [Manual da KTM 200 Duke 2015, ManualsLib](https://www.manualslib.com/manual/1069181/Ktm-2015-200-Duke.html?page=161) | recusou a leitura (403); não insistido |
+| Race Tech (Ninja 300) e Sonic Springs | endereços não existem mais (404) |
+| Mercado Livre, lojas de molas de garfo | só outras motos (Titan, Bros, Fazer); nada da NS200 |
+
+O valor segue suposto: `garfo.rigidez`, 14 N/mm nas duas pernas juntas, faixa de 9 a 22.
+
 ## Como usar
 
 1. Procure pelo código Bajaj (catálogo em `dados/catalogo/*.json`) e pelo nome, em português, inglês e espanhol (amortiguador, balancín, horquilla, ventilador).
