@@ -79,6 +79,22 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const COR: Record<string, string> = { capa: '#b3161c', faixa: '#b9bcc0', traseira_preta: '#1d1f22' };
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.8173, 0, 0.9924]), cor: (n) => COR[n] ?? '#26282b', aspereza: (n) => (n === 'capa' ? 0.3 : n === 'faixa' ? 0.45 : 0.9) };
   }],
+  ['tampa-central', async () => {      // X para a frente, Z para cima, origem no meio dos dois furos de cima; na moto, deitada 35,1°, pela borda da capa e das abas (P92)
+    const a = -35.1 * RAD;
+    return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [0.9551, 0, 0.9343]), cor: () => '#2a2c31' };
+  }],
+  ['moldura-rabeta', async () => {      // X para a frente, Z para cima, origem entre os quatro furos dos discos; na moto, deitada 16°, pelo encaixe na rabeta (P92)
+    const a = 16 * RAD;
+    return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [-0.047, 0, 0.876]), cor: (n) => (n === 'moldura' ? '#2a2c31' : n.startsWith('pino') ? '#17181a' : '#9a9da3') };
+  }],
+  ['aba-painel', async () => {      // a chapa do fundo no plano X = 0, Z para cima nela; na moto, deitada 45,6°, em volta do painel (P92)
+    const a = 45.6 * RAD;
+    return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [1.14, 0, 0.978]), cor: (n) => (n === 'corpo' ? '#2a2c31' : '#33363c') };
+  }],
+  ...(['lh', 'rh'] as const).map((l): [string, () => Promise<Sistema>] => [`defletor-${l}`, async () => {      // origem no furo de baixo, X para ele e Z para fora; a peça LH vai no lado direito da moto, pelas pranchas 40 e 55 e pelas fotos do giro (P92)
+    const s = l === 'lh' ? -1 : 1, a = 26.45 * RAD, c = Math.cos(a), n = Math.sin(a);
+    return { lugar: base([-n, 0, -c], [-s * c, 0, s * n], [0, s, 0], [0.938, s * 0.175, 0.511]), cor: () => '#2a2c31' };
+  }]),
   ...(['e', 'd'] as const).map((l): [string, () => Promise<Sistema>] => [`tampa-lateral-${l}`, async () => {      // eixos da moto, origem no furo da orelha de cima; lugar pela tela na casca (P92)
     const COR: Record<string, string> = { tela: '#17181a', moldura: '#1b1c1f', parafusos: '#5b6067' };
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763]), cor: (n) => COR[n] ?? '#2a2c31' };

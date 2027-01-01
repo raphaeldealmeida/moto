@@ -40,6 +40,16 @@ Olhadas as pranchas 1, 2, 3, 5, 10, 11, 12, 13, 16, 17, 20, 22, 31, 34, 36, 41, 
 
 <!-- lista gerada por lab/test/fichas-malhas.test.ts (GERAR=1); o que está acima desta linha é escrito à mão -->
 
+## aba-painel.glb
+
+| Malha | Fichas |
+|---|---|
+| corpo | u43.6 |
+| perna_e | u43.6 |
+| perna_d | u43.6 |
+
+Sem ficha: nenhuma.
+
 ## abs-unidade.glb
 
 | Malha | Fichas |
@@ -256,6 +266,22 @@ Sem ficha: parede_direita, parede_esquerda, rolamentos.
 | faixa | u54.1, u54.1c, u54.1b, u54.1d |
 | traseira_preta | u54.1, u54.1c, u54.1b, u54.1d |
 | presilhas | u54.1, u54.1c, u54.1b, u54.1d |
+
+Sem ficha: nenhuma.
+
+## defletor-lh.glb
+
+| Malha | Fichas |
+|---|---|
+| defletor | u55.8 |
+
+Sem ficha: nenhuma.
+
+## defletor-rh.glb
+
+| Malha | Fichas |
+|---|---|
+| defletor | u55.13 |
 
 Sem ficha: nenhuma.
 
@@ -609,6 +635,20 @@ Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_es
 
 Sem ficha: gasolina, gas_mangueira.
 
+## moldura-rabeta.glb
+
+| Malha | Fichas |
+|---|---|
+| moldura | p44.10 |
+| bucha_e | p44.10 |
+| bucha_d | p44.10 |
+| porca_e | p44.10 |
+| porca_d | p44.10 |
+| pino_e | p44.10 |
+| pino_d | p44.10 |
+
+Sem ficha: nenhuma.
+
 ## oleo-bomba.glb
 
 | Malha | Fichas |
@@ -813,6 +853,14 @@ Sem ficha: quadro, parafuso_cima.
 | pneu | p32.5, roda.t |
 | rolamento_t_dir | p36.4, u34.16 |
 | rolamento_t_esq | p36.3 |
+
+Sem ficha: nenhuma.
+
+## tampa-central.glb
+
+| Malha | Fichas |
+|---|---|
+| casca | p43.17 |
 
 Sem ficha: nenhuma.
 

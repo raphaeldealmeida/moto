@@ -110,7 +110,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | feito (31/12/2026) |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
-| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026); grupo A completo (01/01/2027); faltam os grupos B e C |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | feito (01/01/2027) |
@@ -133,6 +133,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
+| P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1028,10 +1029,10 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 | feito (31/12/2026) | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
 | feito (31/12/2026) | Tanque interno | JL171116 | `u41.1` | 5 |
 | feito (31/12/2026) | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; falta pô-las na moto inteira (lote 4 da P91) |
-| 5 | Tampa central do tanque | JL171048 | `p43.17` | 4 |
-| 6 | Moldura interna da rabeta | JL181214 | `p44.10` | 5 |
-| 7 | Aba do painel | JL181712 | `u43.6` | 5 |
-| 8 | Defletores internos do radiador | 56JL244X e 56JL254X | `u55.8`, `u55.13` | nas fotos das tampas do radiador |
+| feito (01/01/2027) | Tampa central do tanque | JL171048 | `p43.17` | 4 |
+| feito (01/01/2027) | Moldura interna da rabeta | JL181214 | `p44.10` | 5 |
+| feito (01/01/2027) | Aba do painel | JL181712 | `u43.6` | 5 |
+| feito (01/01/2027) | Defletores internos do radiador | 56JL244X e 56JL254X | `u55.8`, `u55.13` | nas fotos das tampas do radiador |
 
 **B. A forma já existe na moto inteira: 27 fichas.** Foram feitas na P68 a P75 com estas mesmas fotos, mas só vivem dentro do arquivo da casca. Falta separar cada uma num GLB, fechar as costas quando a foto mostrar, e ligar à ficha:
 - tanque: capa (`u54.1` a `u54.1d`): feita de novo, das fotos, em 31/12/2026; faltam as abas (`u54.2b`, `u54.3b`) e a tampa (`u42.26`);
@@ -1046,6 +1047,8 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 **Fora desta pendência:** unidade do ABS (P89); 12 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (cavaletes, protetor da corrente, cubo da coroa, e outras; a caixa do filtro de ar já tem fotos e virou a P97; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
 
 **Feito em 31/12/2026, suportes do motor:** `ref/blender/suporte_motor_ug2.py`, dois GLB (`suporte-motor-e` e `-d`). O direito tinha dez fotos na ChapaMotoParts (00531652 e 00515311); a lista dizia, errado, que só havia desenho. O braço é espelho do esquerdo (números de fundição JL113400 e JL113401, e os mesmos pontos servem às fotos dos dois lados); a chapa do radiador é diferente em cada lado e foi feita à parte. Quatorze pontos em cinco fotos deram a posição das pontas (erro médio 1,5 px); a escala vem dos furos M8 e é suposta. Silhueta nas mesmas cinco fotos: IoU de 0,83 a 0,86 (só verificação, porque as fotos serviram para montar). Juízes às cegas, terceira rodada: braço 3,4 e 3,5; chapa esquerda 3,5 e 3,0; chapa direita 3,0 e 3,0. As duas chapas ficam abaixo da meta, com o motivo na ficha. Ainda não estão na moto inteira (P91).
+
+**Feito em 01/01/2027, fim do grupo A:** tampa central do tanque (`tampa_central_ug2.py`), moldura interna da rabeta (`moldura_rabeta_ug2.py`), aba do painel (`aba_painel_ug2.py`) e defletores do radiador (`defletor_radiador_ug2.py`), nas fichas; todas menos a moldura, que fica escondida, também na moto inteira. Juízes às cegas, segunda rodada: defletores 3,67, na meta; tampa 3,33, moldura 3,0 e aba 2,67, abaixo, com o motivo na ficha (P115). A peça LH do defletor (56JL244X) vai no lado **direito** da moto, e a RH no esquerdo: pranchas 40 e 55, gravação no verso e fotos do giro. Escalas com erro de 3 a 8 %; espessuras supostas. Só os defletores tiveram foto que não serviu para modelar. Silhueta média nas 14 fotos do giro igual (0,910); casca com 3,66 MB. Só verificação.
 
 **Carcaça do motor (`u10.2`), o que falta (31/12/2026):** as 12 fotos são do motor montado; a ChapaMotoParts não tem a carcaça solta. Por fora dá para fazer em nível A; por dentro só há o desenho pequeno da prancha 10 e as medidas dos rolamentos. Antes de modelar, procurar foto da carcaça aberta (JL541025, 52JL1822, 36DT0085, JL501129).
 
@@ -1327,3 +1330,11 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** decidir pela fonte; se confirmar, rever cubo, molas, placa, acionador e torres juntos, e julgar de novo.
 **Pronto:** decisão escrita com a fonte; sem colisão com a manete solta, no meio e puxada; tampa a mais externa na moto inteira.
 **Não fazer:** mudar o comprimento da mola (44,6 mm) nem conta de experimento; usar cota da N250 como se fosse da NS200.
+
+## P115: tampa central, moldura da rabeta e aba do painel, acabamento
+
+**Origem (01/01/2027):** P92, grupo A. Ficaram abaixo da meta de 3,5: aba do painel 2,67, moldura 3,0 e tampa central 3,33.
+**Ler:** os scripts das três peças, `ref/blender/pele.py` e `chapas.py`; `docs/lotes/conferencia-p92-*.jpg`; `docs/lotes/regua-juizes.md`.
+**Fazer, nesta ordem:** aba do painel (pernas em placas planas de canto vivo, pescoço largo, lábio da boca, degraus da borda); tampa central (vincos vivos na chapa do meio, bolso do parafuso da ponta fechado, raiz da lingueta); moldura (dentes dos engates, canal em V com fundo e parede).
+**Pronto:** média ≥ 3,5 em cada uma ou o motivo na ficha; moto inteira regravada com a silhueta igual ou melhor; testes passam.
+**Não fazer:** extrudar contorno de foto; logos.

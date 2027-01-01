@@ -8134,9 +8134,24 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/aba-painel.glb",
+     "partes": [
+      "corpo",
+      "perna_e",
+      "perna_d"
+     ],
+     "origem": "ref/blender/aba_painel_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "Peça usada, 2025-2026; o anúncio não mostra o código, mas a forma é a do desenho de baixo da prancha 43 da UG2 (a do painel novo), com a janela da tomada do carregador à esquerda. Aliviada, é também a da moto inteira. Espumas, letras e as presilhas do verso não são desenhadas. Juízes às cegas, segunda rodada: 3,0, 2,5 e 2,5 de 5, abaixo da meta de 3,5. A chapa do fundo, a janela e os furos batem com as fotos; na peça, as pernas são feitas de placas planas de canto vivo, a capa entra nelas por um pescoço largo, a boca tem um lábio plano e a borda de fora tem degraus. Forma pelas cinco fotos do anúncio, que deram juntas as câmeras. A escala vem do furo de passagem dos parafusos M8 das pernas (9 mm) e pode errar uns 8 %. Com ela a aba cerca o painel da moto inteira sem ajuste. Espessura (2,3 mm), raio das quinas, caixa da tomada, dobras de dentro e a igualdade das duas pernas são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

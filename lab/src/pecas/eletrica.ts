@@ -53,7 +53,7 @@ const FAROL_UG2: Forma[] = [
   prismaEm([1.27, 0, 0.86], [[1.238, 0.93], [1.29, 0.915], [1.322, 0.875], [1.332, 0.855], [1.326, 0.8108], [1.322, 0.7928], [1.25, 0.7919], [1.238, 0.86]], -0.043, 0.043),
   ...[1, -1].map((s): Forma => ({ tipo: 'tubo', pontos: luzDiurna(s), raio: 0.004, fechado: true })),
 ];
-const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.113, 0, 0.993], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
+const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.123, 0, 0.989], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
 
 export function refEletrica(s: Subst = {}): RefEletrica {
   const tr = refTrem(s);
@@ -235,7 +235,7 @@ export function geometriaEletrica(s: Subst = {}): Geometria[] {
   // Chicote principal (do lado dos consumidores): emenda na saída do regulador → caixa de fusíveis (7,5 A e 15 A) → ao longo do quadro, sob o tanque →
   // farol e painel. O desenho só mostra o caminho da corrente de consumo. Desde a P99 o chicote, os fios do estator e o cabo de carga contornam a caixa do filtro de ar; o caminho é suposto. Na frente, ele passa por baixo do tanque e ao lado da coluna de direção, entre as duas mesas (P106).
   const CF = r.caixaFusiveis;
-  const caminhoChicote: V3[] = [soma(CF, [0.02, 0, 0]), [0.12, ESQUERDA * 0.068, 0.85], [0.3, ESQUERDA * 0.088, 0.79], [0.45, ESQUERDA * 0.098, 0.72], emenda, [0.65, ESQUERDA * 0.089, 0.722], [0.72, ESQUERDA * 0.096, 0.73], [0.8, ESQUERDA * 0.098, 0.73], [0.94, ESQUERDA * 0.1, 0.75], [1.02, ESQUERDA * 0.075, 0.81], [1.1, ESQUERDA * 0.045, 0.86], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [0.04, 0, -0.045])];
+  const caminhoChicote: V3[] = [soma(CF, [0.02, 0, 0]), [0.12, ESQUERDA * 0.068, 0.85], [0.3, ESQUERDA * 0.088, 0.79], [0.45, ESQUERDA * 0.098, 0.72], emenda, [0.65, ESQUERDA * 0.089, 0.722], [0.72, ESQUERDA * 0.096, 0.73], [0.8, ESQUERDA * 0.098, 0.73], [0.94, ESQUERDA * 0.1, 0.75], [1.02, ESQUERDA * 0.075, 0.81], [1.1, ESQUERDA * 0.045, 0.86], soma(r.farol, [-0.07, 0, 0.0]), soma(r.painel, [0.05, 0, -0.049])];
   g.push({
     id: 'eletrica.chicote', cor: '#2f5fa8', explosao: [0, ESQUERDA * 0.12, 0.08], rotulo: soma(caminhoChicote[5], [0, 0, 0.05]),
     formas: [
