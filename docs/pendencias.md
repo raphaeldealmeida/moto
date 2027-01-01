@@ -128,10 +128,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | feito (01/01/2027) |
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
 | P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | feito (01/01/2027) |
-| P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | aberta |
+| P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | feito (01/01/2027) |
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
+| P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1290,6 +1291,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P110: platô da embreagem em 3D
 
+**Feito (01/01/2027):** a foto da prancha 17 mostra a face do motor, com o platô de pé sobre as torres (a sombra diz; seis juízes concordam). Platô refeito em `ref/blender/embreagem_plato_ug2.py`: centro saliente, colar, três pares de cavidades e torres fundidas à base. Face do motor 3,5 (antes 2,0), na segunda rodada; face das torres, sem foto, 2,83 de plausibilidade. Não achei foto melhor; alturas e torres são supostas. O limite de triângulos de "Peças por dentro" foi de 620 para 640 mil. Só verificação; laudo `docs/lotes/conferencia-p110.md`.
+
 **Origem (01/01/2027):** P53. Os seis juízes dizem que a foto não mostra as torres altas do modelo (YJP88014): notas 2 na face das torres e 2,83 na do motor. A foto sugere colar grosso e fundo, borda em degrau e cinco ou seis cavidades.
 **Fazer:** procurar foto melhor (skill `referencias`); decidir qual face a prancha 17 da UG2 mostra; rever as torres, que são supostas.
 **Pronto:** média ≥ 3,5 ou o motivo na ficha; sem colisão, montada e separada; a tampa continua a mais externa na moto inteira.
@@ -1316,3 +1319,11 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** tirar os degraus nas pontas do anel de trava; arredondar os cantos das garras e levá-las a 2,4 mm; rebaixo inclinado ao lado da fenda; abrir em curva os rasgos do fundo; girar 30° a estrela e a chave, como na foto 2 (mexe no rasgo do parafuso, na ponta da mola e num teste).
 **Pronto:** regra escrita antes; três juízes numa rodada, com o anel aprovado por maioria e nenhuma vista abaixo da P109; `tensor3d.test.ts` e `tensor-ficha.test.ts` passam.
 **Não fazer:** inventar cota interna sem rotular.
+
+## P114: embreagem, copos das molas e altura das torres
+
+**Origem (01/01/2027):** P110. No cubo da Pulsar N250 (`YJR05011`), as molas entram em copos fundos voltados para o motor, e o disco de aço da UG2 (`YJR05012`) tem o mesmo código do da N250. Se o cubo da UG2 for igual, as molas assentam mais para dentro, a placa desce e as torres encurtam uns 10 mm, o que combina com a sombra da foto e com o parafuso de 22 mm.
+**Ler:** `docs/lotes/conferencia-p110.md` e a lista "não lidos" do relatório, em `docs/fontes-sites.md`; a nota de treinamento da Pulsar 250; prancha 17 da UG2.
+**Fazer:** decidir pela fonte; se confirmar, rever cubo, molas, placa, acionador e torres juntos, e julgar de novo.
+**Pronto:** decisão escrita com a fonte; sem colisão com a manete solta, no meio e puxada; tampa a mais externa na moto inteira.
+**Não fazer:** mudar o comprimento da mola (44,6 mm) nem conta de experimento; usar cota da N250 como se fosse da NS200.

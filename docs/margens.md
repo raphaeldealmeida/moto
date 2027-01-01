@@ -494,6 +494,25 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 
 **Resultado (01/01/2027):** os cinco itens passam, com uma correção. Primeira rodada: fricção 4, 4 e 4,5 (média 4,17); aço 4, 4 e 3,5 (3,83); anéis 3,5, 3,5 e 3,5; cubo 3, 3 e 3, não passou. Nos anéis os três preferiram a versão antiga, mais larga: a largura foi medida na foto (4,2 mm, ±1) e corrigida. No cubo saíram os rebaixos dos braços, que eram supostos. Segunda rodada, com juízes novos: cubo 3,5, 3,5 e 3,5 (versão antiga: 3, 3 e 3); anéis 4,5, 4,5 e 4,5 (antiga: 4, 4 e 4). O platô, que não mudou, teve 2, 2 e 2 pela face das torres e 3, 2,5 e 3 pela face do motor: fica abaixo da meta. A foto do cubo não serviu para conferir o raio nem o número dos dentes dele.
 
+## P110: platô da embreagem em 3D (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto. A foto da peça entra na montagem e no julgamento.
+**Referências:** (a) a foto da prancha 17 da UG2, item 5, a única da peça `YJP88014`; a loja 99rpm a repete um pouco mais nítida e confirma o código, mas é a mesma foto; (b) fotos de peças da mesma família e do mesmo fabricante (F.C.C.), que **não** são da NS200: cubo da Pulsar N250 (`YJR05011`) e conjunto da Dominar 400. Servem só para entender a construção; nenhuma cota sai delas.
+
+**Qual face a foto mostra** (hipótese a testar com um desenho em cena, com mesa, luz e a cesta vizinha para acertar a luz): a do motor, com o platô de pé sobre as torres. Conta feita antes: a sombra está uns 16 mm para o lado, e com a luz que a cesta indica a aba estaria a 25 mm ou mais da mesa; deitado sobre a face do motor, estaria a 5 mm e quase não faria sombra. A hipótese cai se o desenho deitado sobre a face do motor der sombra parecida com a da foto.
+
+Passa se:
+1. o teste da face, acima, separar as duas posições;
+2. nenhuma peça atravessar outra com a manete solta, no meio e puxada, e ao separar (`embreagem3d.test.ts` e `embreagem-nova.test.ts`), sem exceção nova; a malha do Blender couber no modelo simples com 0,15 mm;
+3. a tampa continuar a mais externa em #MOTO (`moto-separar.test.ts`, sem mudar o teste);
+4. nenhum fato mudar e nenhuma conta de experimento mudar;
+5. três juízes sem contexto derem média de 3,5 ou mais à **face do motor**, contra a foto (a), com a versão anterior junto, em ordem trocada e sem dizer qual é a nova.
+
+A **face das torres** não aparece em foto nenhuma desta peça. Os mesmos juízes dão a ela uma nota de plausibilidade contra as peças da família (b), informada à parte e rotulada assim: não conta como semelhança com a peça.
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
+
+**Resultado (01/01/2027):** os cinco itens passam, com uma correção, e o quinto no limite. Face: de pé sobre as torres, a aba fica a 41 mm da mesa e a sombra sai 25 mm para o lado; deitada, 5 e 3 mm; na foto são uns 16 mm. Os seis juízes, sem saber da hipótese, disseram face do motor (75 a 85 % de certeza). Primeira rodada da forma nova: 3,5, 3,5 e 3 (média 3,33), não passou. Segunda, com juízes novos: 3,5, 3,5 e 3,5; a forma anterior teve 2 dos seis. Face das torres, só plausibilidade: 3, 2,5 e 3 (2,83), igual à anterior. Laudo em `docs/lotes/conferencia-p110.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -571,3 +590,4 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 | 01/01/2027 | P109 · Tensor, vista da boca com a câmera da foto (regra escrita antes, commit ed4bfc6; só verificação) | nenhuma | Rodada única. Boca: três de três escolhem a nova entre três formas, média 3,67 (P79 2,83; P77 2,50): passou. Fundo 4,17 contra 3,17 e de lado 3,50 contra 3,00, 3 a 0 nas duas: passou. Sulco, borda do flange e proporção do fundo, 3 de 3 cada. **Não passou** um item: anel de trava sem degraus, 1 de 3. A forma nova ficou, como a regra previa. As fotos são as mesmas da modelagem |
 
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
+| 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |

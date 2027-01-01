@@ -96,8 +96,8 @@ describe('peças por dentro com as malhas das páginas (P91)', () => {
     expect(em('p28.1').min.y).toBeGreaterThan(em('p28.2').min.y); expect(em('p36.15').min.x).toBeLessThan(0); expect(em('p36.20').min.x).toBeGreaterThan(0);   // o espaçador esquerdo sai para a esquerda, os direitos para a direita
     expect(em('p36.15').max.x).toBeLessThan(caixaDe(simples('p36.7')).translate(vai('p36.7')).min.x); expect(em('p36.21').max.x).toBeLessThan(em('p36.20').max.x);
   });
-  it('o peso: até 5 MB e 620 mil triângulos no total', () => {
+  it('o peso: até 5 MB e 640 mil triângulos no total', () => {
     expect(REGIOES_DENTRO.reduce((s, [r]) => s + (readFileSync(new URL(`${r}.glb`, pasta)) as Uint8Array).length, 0)).toBeLessThan(5e6);
-    expect([...novas.values()].reduce((s, g) => s + g.index!.count / 3, 0)).toBeLessThan(620000);
+    expect([...novas.values()].reduce((s, g) => s + g.index!.count / 3, 0)).toBeLessThan(640000);   // 600 na P91; balança e amortecedor (P107) e platô novo (P110) trouxeram mais
   });
 });

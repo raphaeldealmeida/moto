@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 309 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 310 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,15 +583,15 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109 | 01/01/2027 | |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110 | 01/01/2027 | |
 | 1 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | em andamento, no CLI | as que mexem na casca |
-| 2 | P110 · platô da embreagem | em andamento, no CLI | |
-| 3 | P101 · inclinar a admissão, e P103 · filtro em linha | espera vaga | P111, P112 |
-| 4 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. Vêm logo depois da P101 porque tiram os últimos erros de uma tela já publicada, e depois dela porque o lugar do motor pode mudar | espera a 3 | P101 |
-| 5 | P94 · capa do tanque | espera a 1 | as que mexem na casca |
-| 6 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 5 | as que mexem na casca |
-| 7 | P76 · banco, aba, para-lama e máscara | espera a 6 | as que mexem na casca |
-| 8 | P113 · tensor, acabamento. Fica no fim porque a peça já passou da meta e é pequena; antes da P108, porque regrava um arquivo de `detalhado/` | espera vaga | |
+| 2 | P101 · inclinar a admissão, e P103 · filtro em linha | em andamento, no CLI | P111, P112 |
+| 3 | P111 · linha da corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. Vêm logo depois da P101 porque tiram os últimos erros de uma tela já publicada, e depois dela porque o lugar do motor pode mudar | espera a 2 | P101 |
+| 4 | P94 · capa do tanque | espera a 1 | as que mexem na casca |
+| 5 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 4 | as que mexem na casca |
+| 6 | P76 · banco, aba, para-lama e máscara | espera a 5 | as que mexem na casca |
+| 7 | P114 · copos das molas da embreagem. Vem antes da P113 porque pode mudar como a peça funciona no desenho, e não só o acabamento | espera vaga | |
+| 8 | P113 · tensor, acabamento. A peça já passou da meta; antes da P108, porque regrava um arquivo de `detalhado/` | espera vaga | |
 | 9 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
@@ -720,10 +720,11 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P107 · "Peças por dentro" com a balança, o amortecedor e o pinhão corrigido (01/01/2027). Só verificação.
 - [ ] P108 · Comprimir os arquivos de `detalhado/` (65 para 28 MB) e fixar o sorteio das peças que somem de perto.
 - [x] P109 · Tensor: vista da boca aprovada por três juízes, média 3,67 (01/01/2027). Só verificação.
-- [ ] P110 · Platô da embreagem em 3D por foto melhor.
+- [x] P110 · Platô da embreagem refeito pela face que a foto mostra; juízes 3,5, antes 2,0 (01/01/2027). Só verificação.
 - [ ] P111 · Linha da corrente, largura da balança e pivô.
 - [ ] P112 · Tampa da bomba d'água e cilindro mestre dianteiro que entram em peças vizinhas.
 - [ ] P113 · Tensor: acabamento do anel de trava, das garras e do fundo.
+- [ ] P114 · Embreagem: copos das molas no cubo e altura das torres.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.
