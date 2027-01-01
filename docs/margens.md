@@ -939,6 +939,8 @@ As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a
 
 **O que muda na forma:** X, teto e parede de trás pelas medidas acima; recorte em dois andares; nervuras da aba mais grossas e saídas, nos lugares da foto 5 (quatro atrás, cinco de cada lado, quatro na frente); colar com o cordão da solda e nervuras do duto até ele; anéis e nervuras do duto mais altos.
 
+**Emenda antes de julgar (01/01/2027):** as larguras e a beira de trás acima saíram só da foto 4, que confunde inclinação da câmera com comprimento. A foto 5, também sem o X, põe a beira de trás dos lados a uns 20 mm da borda (± 8). As duas juntas dão o que se desenhou: teto com uns 132, 139 e 143 mm, beira a 25 mm, X de uns 82 por 52 mm. As versões de antes e de agora são vistas pela mesma câmera nova.
+
 Passa se:
 1. três juízes sem contexto dão média **maior que 3,53** à tampa com o duto (quatro pares foto | modelo), sem arredondar, com a versão de antes junto, as duas pelas mesmas câmeras, letras neutras e ordem trocada, sem dizer qual é a nova; a nova não fica abaixo da de antes. Uma correção é permitida, com três juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
 2. cada um dos quatro pontos (largura de cima, nervuras da aba, colar, anéis) deixa de ser o maior desvio apontado por dois dos três juízes;
