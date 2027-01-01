@@ -17,6 +17,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lugar_motor  # noqa: E402
 from mathutils import Matrix
 from solidos import (caixa, casco, cil, cone, exportar, limpar, mais, malha, menos, prisma, pronta)
 
@@ -172,9 +173,9 @@ def rotor():
 
 
 # ---- Carcaça: só uma placa de fundo com borda, e os eixos das intermediárias ----
-C1 = (74 * math.cos(math.radians(65)), 74 * math.sin(math.radians(65)))
-LIM = (C1[0] + 41.25 * math.cos(math.radians(40)), C1[1] + 41.25 * math.sin(math.radians(40)))
-MOT = (LIM[0] + 27.5 * math.cos(math.radians(110)), LIM[1] + 27.5 * math.sin(math.radians(110)))
+# P116: o trem gira com o cilindro em volta do virabrequim; as direções 65, 40 e 110 foram escritas com ele a 20,05° (a mesma conta de lab/src/pecas/partida-viva.ts)
+RECUA = 20.05 - math.degrees(lugar_motor.PHI)
+C1 = polar(74, 65 - RECUA); LIM = polar(41.25, 40 - RECUA, C1); MOT = polar(27.5, 110 - RECUA, LIM)
 
 
 def carcaca():

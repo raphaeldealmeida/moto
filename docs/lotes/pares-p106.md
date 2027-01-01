@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 85 encaixes, 7 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 101 pares: 84 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (12)
 
@@ -33,7 +33,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 - Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Garfo invertido (dois tubos) (`garfo.tubos`): 11,7 mm
 
-## Folga de desenho (7)
+## Folga de desenho (5)
 
 **Mecanismo de troca da página do câmbio junto da bomba, do filtro e da embreagem: os dois lados têm lugar suposto, e a sobra é menor que a faixa deles.**
 
@@ -43,12 +43,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Filtro de óleo (papel) (`oleo.filtro`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 1,8 mm
 - Filtro de óleo (papel) (`oleo.filtro`) × Trinco do tambor (conjunto) (`p11.17`): 1,4 mm
 
-**Ponta do eixo junto da tampa do magneto, desenhada redonda e sem o recorte do câmbio; as duas larguras são supostas.**
-
-- Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Tampa do magneto (`eletrica.tampa_magneto`): 3,4 mm
-- Tampa do magneto (`eletrica.tampa_magneto`) × Passagem ao câmbio (carcaça esquerda) (`oleo.galeria_cambio`): 2,3 mm
-
-## Encaixe de montagem (85)
+## Encaixe de montagem (84)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -169,7 +164,6 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Rotor do magneto (volante) (`eletrica.rotor`) × Corpo da embreagem de partida (`p23.9`): 0,4 mm
 - Borboleta (válvula do acelerador) (`injecao.borboleta`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,2 mm
 - Corpo de borboleta (`injecao.corpo_borboleta`) × Injetor de combustível (`injecao.injetor`): 0,2 mm
-- Luva de borracha da admissão (`injecao.coletor`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,3 mm
 - Corpo da pinça (flutuante) (`freio.d.pinca`) × Pistões da pinça (2) (`freio.d.pistoes`): 0,3 mm
 - Pino das pastilhas (`freio.d.pino`) × Travas do pino (snap pins) (`freio.d.travas`): 0,2 mm
 - Disco do freio traseiro (230 mm) (`freio.t.disco`) × Roda traseira (aro de liga de 5 raios em Y + pneu) (`roda.t`): 0,3 mm

@@ -7,7 +7,7 @@ import { KPA, LENTA, RPM, SEM_VENTOINHA, type Historia } from './conta';
 import { naCena } from './pecas';
 
 /** O termostato fica à direita do meio da moto: o corte e as vistas dele passam por aqui (mm). */
-const YT = QUADROS.termostato.o[1];
+const TO = QUADROS.termostato.o, YT = TO[1];
 export type VerA = 'tudo' | 'circuito' | 'bomba' | 'termostato' | 'radiador' | 'tampa';
 export type NomeVistaA = 'lado' | 'moto' | 'conjunto' | 'cima' | 'frente' | 'bomba' | 'termostato' | 'cera' | 'vento' | 'radiador' | 'tampa' | 'aberta' | 'desmonta';
 /** Alvo e direção no referencial da moto: X para a frente, Y para a esquerda, Z para cima. A moto translúcida só aparece de longe: de perto, o contorno dela riscaria as peças. */
@@ -15,7 +15,7 @@ const v = (a: P3, d: P3, w: number, h: number, moto = 0): Vista => ({ a: naCena(
 const VISTAS: Record<NomeVistaA, Vista> = {
   lado: v([680, 0, 500], [0.1, -1, 0.1], 2150, 1240, 1), moto: v([940, -20, 490], [-0.62, -0.9, 0.3], 900, 620, 0.75),
   conjunto: v([918, -28, 500], [-0.66, -0.88, 0.42], 500, 505), cima: v([930, -20, 500], [-0.12, -0.3, 1], 470, 470), frente: v([1000, -10, 560], [0.86, -0.42, 0.26], 520, 440),
-  bomba: v([822, -140, 352], [0.12, -1, 0.1], 150, 146), termostato: v([931, YT, 552], [0.06, -1, 0.1], 142, 158), cera: v([920, YT, 555], [0.06, -1, 0.1], 118, 112),
+  bomba: v([822, -140, 333], [0.12, -1, 0.1], 150, 146), termostato: v([TO[0] + 7, YT, TO[2] - 11], [0.06, -1, 0.1], 142, 158), cera: v([TO[0] + 1, YT, TO[2] - 7], [0.06, -1, 0.1], 118, 112),
   vento: v([1150, -40, 382], [-0.95, -0.85, 0.26], 760, 750), radiador: v([1010, -10, 565], [-0.72, -0.62, 0.4], 420, 330), tampa: v([986, -178, 596], [-0.6, -0.72, 0.26], 210, 300),
   aberta: v([1030, -90, 545], [0.42, -1.41, 0.42], 740, 800), desmonta: v([1010, -60, 560], [-0.5, -1, 0.45], 760, 640),
 };

@@ -1,19 +1,21 @@
 // Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm); nas peças do módulo da bomba, no do módulo. `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
 import { MANGUEIRA, noFiltro, noModulo, noTanque } from '../../pecas/inj-tanque';
-import { noInjetor, type P3 } from '../../pecas/inj-viva';
-import { paraGlb } from './pecas';
+import { doMotor, noInjetor, type P3 } from '../../pecas/inj-viva';
+import { LEVA_ROTOR, paraGlb } from './pecas';
 
 export type Lista = 'tubo' | 'sobra' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'abertaCaixa' | 'ar' | 'tudo' | 'evap' | 'desmonta';
 export interface NomeI { t: string; p: string; em: P3; l: Lista[]; /** só em tela larga. */ largo?: true }
 const J = noInjetor;
+/** No sensor de rotação, que vai com o rotor à ponta do virabrequim. */
+const NO_SENSOR: P3 = [47 + LEVA_ROTOR[0], -89 + LEVA_ROTOR[1], -24];
 export const NOMES: NomeI[] = [
   { t: 'Injetor', p: 'inj_capa', em: J(48, 8), l: ['tubo', 'ciclo', 'central', 'corpo', 'tudo'] },
   { t: 'Borboleta', p: 'disco', em: [0, -9, 0], l: ['tubo', 'corpo', 'punho', 'ciclo', 'central'] },
   { t: 'Ar', p: '@ar', em: [-58, 12, -3], l: ['tubo'] },
   { t: 'Jato de gasolina', p: '@jato', em: [42, -2, -2], l: ['tubo'] },
-  { t: 'Válvula de admissão', p: 'valvula_admissao', em: [116, 7, 0], l: ['tubo', 'ciclo', 'tudo'] },
-  { t: 'Pistão', p: 'pistao', em: [158, -43, 0], l: ['ciclo', 'aberta'] },
-  { t: 'Virabrequim', p: '@vira', em: [122, -179, 0], l: ['ciclo'] },
+  { t: 'Válvula de admissão', p: 'valvula_admissao', em: doMotor([116, 7, 0]), l: ['tubo', 'ciclo', 'tudo'] },
+  { t: 'Pistão', p: 'pistao', em: doMotor([158, -43, 0]), l: ['ciclo', 'aberta'] },
+  { t: 'Virabrequim', p: '@vira', em: doMotor([122, -179, 0]), l: ['ciclo'] },
   { t: 'Tanque', p: 'tanque', em: noTanque([-96, -60, -96]), l: ['sobra', 'tudo', 'aberta'] },
   { t: 'Bomba', p: 'bomba_motor', em: [-22, 222, 0], l: ['sobra', 'tudo', 'aberta'] },
   { t: 'Tela', p: 'bomba_tela', em: [-84, 192, -24], l: ['sobra'] },
@@ -32,9 +34,9 @@ export const NOMES: NomeI[] = [
   { t: 'Central', p: '@central', em: paraGlb([-60, 782, -365]), l: ['central', 'tudo'] },
   { t: 'Sensor da borboleta', p: 'tps', em: [0, -26, 46], l: ['central', 'corpo'] },
   { t: 'Sensor do ar', p: 'tmap', em: [6, 46, 28], l: ['central', 'corpo'] },
-  { t: 'Temperatura do motor', p: 'sensor_temperatura', em: [50, -14.7, 40], l: ['central'], largo: true },
-  { t: 'Giro do motor', p: 'sensor_virabrequim', em: [174, -167, -24], l: ['central'] },
-  { t: 'Oxigênio do escape', p: 'sonda', em: [195, 37, 0], l: ['central'], largo: true },
+  { t: 'Temperatura do motor', p: 'sensor_temperatura', em: doMotor([50, -14.7, 40]), l: ['central'], largo: true },
+  { t: 'Giro do motor', p: 'sensor_virabrequim', em: NO_SENSOR, l: ['central'] },
+  { t: 'Oxigênio do escape', p: 'sonda', em: doMotor([195, 37, 0]), l: ['central'], largo: true },
   { t: 'Motor de passo', p: 'motor_passo', em: [-24, 54, -32], l: ['corpo'] },
   { t: 'Caixa do filtro de ar', p: 'caixa_baixo', em: [-170, -40, 66], l: ['tudo', 'ar', 'aberta'] },
   { t: 'Entrada do ar', p: 'duto', em: [90, 62, -8], l: ['ar'] }, { t: 'Duto de entrada', p: 'duto', em: [60, 74, 66], l: ['abertaCaixa'] },

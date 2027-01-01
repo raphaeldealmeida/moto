@@ -19,18 +19,20 @@ AQUI = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
 exec(compile((AQUI / "tanque_ug2.py").read_text().split("\nfora_c = rede(")[0], "tanque_ug2.py", "exec"))  # só as funções da forma e das peças
 from mathutils.bvhtree import BVHTree  # noqa: E402
+import lugar_motor  # noqa: E402
 sys.path.insert(0, str(AQUI.parent)); from glb_aberto import aberto  # noqa: E402
 
 PUB = AQUI.parents[1] / "lab/public/pecas/detalhado"
 # ---------- lugares ----------
 INC = math.radians(6.15)                                                   # inclinação do tanque na moto (pecas-soltas.ts, P92)
-CORPO = (712.0, 0.0, 611.0)                                          # eixo da borboleta na moto (refInjecao)
+CORPO = (lugar_motor.CORPO[0], 0.0, lugar_motor.CORPO[1])                  # eixo da borboleta na moto (P116: sai do lugar do motor)
+DM = lambda x, y, z: (x - CORPO[0], y - CORPO[2], z)                       # de mm da moto (frente, altura, direita) para os eixos da moto a partir da borboleta
 T = Matrix(((math.cos(INC), 0, math.sin(INC), 821.8 - CORPO[0]), (-math.sin(INC), 0, math.cos(INC), 965 - CORPO[2]), (0, -1, 0, 0), (0, 0, 0, 1)))    # tanque (mm) -> eixos da moto, a partir da borboleta
 NO_TANQUE = T @ Matrix.Scale(ESCALA, 4)                                    # cotas de tanque_ug2.py (antes da escala) -> GLB
 K = .8                                                                     # módulo da bomba: flange de 72 mm em vez de 90
 SEDE = (BOMBA[0] * ESCALA, BOMBA[1] * ESCALA, -219.2 * ESCALA)
 MODULO = T @ Matrix(((K, 0, 0, SEDE[0] - 40 * K), (0, 0, -K, SEDE[1]), (0, K, 0, SEDE[2] - 9.5 * K - 165 * K), (0, 0, 0, 1)))        # inj-bomba.glb (mm) -> GLB
-ADM = next(f["valor"] for f in json.load(open(AQUI.parents[1] / "dados/fatos.json", encoding="utf-8"))["fatos"] if f["id"] == "injecao.admissao_inclinacao")
+ADM = lugar_motor.ADM
 DO_GLB = Matrix(((math.cos(ADM), math.sin(ADM), 0, 0), (-math.sin(ADM), math.cos(ADM), 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))                            # referencial dos GLB -> eixos da moto
 PONTA, EIXO = np.array(DO_GLB @ Vector((21.5, 16.5, 0))), np.array(DO_GLB @ Vector((-1, 1, 0))) / math.sqrt(2)
 no_inj = lambda s: tuple(PONTA + EIXO * s)
@@ -87,7 +89,7 @@ bo = prisma(casco([(PIVO.x + L - 5, PIVO.y, 8.5), (PIVO.x + L + 5, PIVO.y, 8.5)]
 # A prancha 41 da UG2 o desenha ali, ao comprido da moto e à esquerda da flange da bomba, com um tubo de cada lado, sem número nem medida. A forma vem da foto do DT171814, da versão anterior:
 # corpo de plástico claro, com uma tampa de aba de um lado e o fundo abaulado do outro. A escala é suposta: bico de 6,3 mm. Na foto a tampa tem um T com uma terceira boca, para o regulador que
 # lá fica fora da bomba; aqui ela não é desenhada, porque a prancha 41 não deixa ver se existe.
-FX, FY, FZ, FL = 122.0, 97.0, -50.0, 96.0                                  # ponta do bico da frente (eixos da moto, mm, a partir da borboleta) e o comprimento
+FX, FY, FZ = DM(834.0, 708.0, -50.0); FL = 96.0                            # ponta do bico da frente (em mm da moto) e o comprimento
 fil = lambda perfil, n=64: torno(perfil, (FX, FY, FZ), (-1, 0, 0), n)
 pronta(fil([(3.15, 0), (3.15, 12), (4.6, 12.6), (4.6, 14.4), (3.7, 15), (3.7, 17.6), (14.6, 17.6), (16.6, 18.4), (16.6, 23.4), (15, 24), (14.4, 58), (14, 67), (12, 73.5), (8, 77.6), (3.7, 79), (3.7, 81), (4.6, 81.6), (4.6, 83.4), (3.15, 84), (3.15, FL),
   (1.9, FL), (1.9, 76.2), (7.4, 75.6), (10.8, 72), (12.5, 66.4), (12.9, 58), (13.3, 20), (1.9, 19.4), (1.9, 0)]), "filtro_corpo")
@@ -107,9 +109,9 @@ g1 = fil([(.01, -6), (1.7, -6), (1.7, 19.8), (12.7, 20.6), (12.3, 58), (11.9, 66
 
 # ---------- mangueiras: da saída da bomba, em laço, à frente do filtro; e de trás dele ao injetor ----------
 sai = lambda z: tuple(MODULO @ Vector((26, 155.4, z))); s_ = lambda q: float((np.array(q) - PONTA) @ EIXO)
-C1 = curva([sai(-43), sai(-50), (115.6, 119.5, -44.2), (114.3, 120.1, -51.9), (118.4, 118.8, -58.9), (125, 116.3, -63), (131.7, 113.1, -65), (138.8, 109.7, -64.9), (143.8, 105.1, -61.9), (144.3, 100.5, -56.3), (139.6, 97.6, -51.3), (132, 97, -50), (FX + 6.2, FY, FZ)], 5)          # achado por conta de folga: 5 mm ou mais até as peças, menos na saída da bomba
+C1 = curva([sai(-43), sai(-50), DM(827.6, 730.5, -44.2), DM(826.3, 731.1, -51.9), DM(830.4, 729.8, -58.9), DM(837, 727.3, -63), DM(843.7, 724.1, -65), DM(850.8, 720.7, -64.9), DM(855.8, 716.1, -61.9), DM(856.3, 711.5, -56.3), DM(851.6, 708.6, -51.3), DM(844, 708, -50), (FX + 6.2, FY, FZ)], 5)          # achado por conta de folga: 5 mm ou mais até as peças, menos na saída da bomba
 h1 = tubo([sai(-42.3)] + [tuple(q) for q in C1], 5.2, 20); menos(h1, tubo([sai(-41)] + [tuple(q) for q in C1] + [(FX - 2, FY, FZ)], 2.3, 20)); pronta(h1, "mangueira_filtro")
-C = curva([(FX - FL - 6.2, FY, FZ), (FX - FL - 9, FY, FZ), (12.2, 97.9, -48.8), (6.6, 101.3, -44), (4, 105.3, -37.7), (3.5, 108.3, -30.3), (3.7, 109.9, -22.4), (3.9, 108.7, -15.1), (3.7, 104.3, -9.3), (2.7, 98, -4.2), (1, 90.9, -0.5), no_inj(82), no_inj(75), no_inj(68), no_inj(57)], 5)
+C = curva([(FX - FL - 6.2, FY, FZ), (FX - FL - 9, FY, FZ), DM(721.5, 707.7, -49.6), DM(711, 707.8, -45.2), DM(703.3, 709, -37.7), DM(698.6, 709.6, -30.3), DM(694.6, 708.8, -22.4), DM(690.6, 705.1, -15.1), DM(686.1, 698.3, -9.3), DM(680.9, 689.6, -4.2), DM(675, 680, -0.5), no_inj(82), no_inj(75), no_inj(68), no_inj(57)], 5)
 h = tubo([tuple(q) for q in C], 5.2, 20); menos(h, tubo([(FX - FL - 2, FY, FZ)] + [tuple(q) for q in C] + [no_inj(52)], 2.3, 20), ligar(no_inj(50), no_inj(69), 4.2, 32), ligar(no_inj(40), no_inj(56.5), 9)); pronta(h, "mangueira")
 pronta(junta([tubo([sai(-40.1)] + [tuple(q) for q in C1], 2.1, 20), tubo([tuple(q) for q in C if s_(q) > 67.9 or q[2] < -12], 2.1, 20)]), "gas_mangueira")
 

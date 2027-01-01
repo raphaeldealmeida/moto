@@ -54,7 +54,7 @@ As figuras concordam em 12 mm e em 2°. **O conjunto do motor muda de lugar**, p
 
 ## Tudo o que depende do lugar, e de onde lê
 
-Levantado de dois jeitos: pela leitura do código, e movendo o motor num rascunho e comparando a caixa de cada uma das 407 peças simples e das 148 malhas antes e depois.
+Levantado de dois jeitos: pela leitura do código, e movendo o motor num rascunho e comparando a caixa de cada uma das 379 peças simples e das 148 malhas antes e depois.
 
 **1. Seguem sozinhas** (leem `refTrem`, direto ou por `refOleo`, `refArref`, `refInjecao`, `refEletrica`, `LUGAR_MOTOR`):
 

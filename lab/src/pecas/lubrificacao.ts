@@ -65,7 +65,7 @@ export function refOleo(s: Subst = {}): RefOleo {
   // (para medir a pressão no lugar dele o manual manda tirar o tanque e a caixa do filtro de ar, p. 7-13).
   const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.08));
   const eixoInterruptor = esc(f, -1);
-  const interruptor = comY(soma(soma(cabecote, esc(f, -0.075 - 0.012)), esc(e, 0.015)), -DIREITA * 0.06);
+  const interruptor = comY(soma(soma(cabecote, esc(f, -0.075 - 0.012)), esc(e, 0.015)), -DIREITA * 0.0635);      // para a esquerda, livre do suporte do cabo do acelerador (P116)
   const bico = comY(soma(soma(K, esc(e, tr.manivela + 0.035)), esc(f, -0.04)), ESQUERDA * 0.03);
   return {
     bomba, engrenagem, raioEngrenagem, raioRotor: valor('oleo.bomba_rotor_diametro', s) / 2,

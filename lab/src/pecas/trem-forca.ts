@@ -23,7 +23,6 @@ export interface RefTrem {
 
 // Constantes de arranjo (sem fonte, só posicionam as peças no desenho; não entram em conta nenhuma).
 const ANG_CAMBIO = 0.75;   // rad: eixo de entrada acima e à frente do de saída
-const ANG_PRIMARIA = 0.1;  // rad: virabrequim à frente do eixo de entrada
 /** Lugar de cada marcha (1ª a 6ª) no eixo, contado do lado oposto ao pinhão: a fila é 1ª, 6ª, 4ª, 3ª, 5ª, 2ª
  *  (foto do eixo de saída numerado no manual de serviço da versão a carburador, p. 9-28). */
 const LUGAR_MARCHA = [0, 5, 3, 2, 4, 1];
@@ -39,7 +38,9 @@ export function refTrem(s: Subst = {}): RefTrem {
   const distCambio = valor('trans.distancia_eixos_cambio', s);
   const distPrimaria = valor('trans.distancia_primaria', s);
   const eixoEntrada = noPlano(pinhao, ANG_CAMBIO, distCambio);
-  const virabrequim = noPlano(eixoEntrada, ANG_PRIMARIA, distPrimaria);
+  // Virabrequim (P116): a altura é a lida nas fotos; para a frente, a distância das engrenagens da primária a partir do eixo de entrada.
+  const sobe = Math.max(-0.99, Math.min(0.99, (valor('motor.virabrequim_altura', s) - eixoEntrada[2]) / distPrimaria));
+  const virabrequim = noPlano(eixoEntrada, Math.asin(sobe), distPrimaria);
   const phi = valor('motor.inclinacao_cilindro', s);
   const zEntrada = [1, 2, 3, 4, 5, 6].map((i) => valor(`trans.marcha${i}_z_entrada`, s));
   const zSaida = [1, 2, 3, 4, 5, 6].map((i) => valor(`trans.marcha${i}_z_saida`, s));
