@@ -68,3 +68,57 @@ A chapa preta em losango com o parafuso, logo abaixo do tanque, dos dois lados (
 **Encontros:** longe de roda e pneu.
 
 **Suposto:** a profundidade (y) da chapa. O parafuso saiu do cruzamento de três fotos (erro de 0,5 pixel ou menos).
+
+## Lote 5: pés
+
+Suportes das pedaleiras do piloto (JL113060 à direita, JL113057 à esquerda) e do garupa (JL113015 e JL113013), as quatro pedaleiras, o pedal de câmbio com haste e alavanca (52JL2034) e o cilindro mestre do freio de trás visto por fora. Pranchas 27 e 9 da UG2; script `ref/blender/casca_ug2_pes.py`. Imagens, na ordem foto, depois, antes: `conferencia-p91-pes.jpg` (na moto) e `conferencia-p91-pes-soltas.jpg` (peças soltas).
+
+**Fotos.** 40 novas da ChapaMotoParts, nas fichas u27.1, .2, .7, .8, .15, .16 e u9.7, com endereço, vendedor, data e sha256. Uma diferença: o anúncio do suporte direito (JL113060 na prancha) traz uma peça com JL113002 gravado na fundição.
+
+**Cotas.** Os furos, pivôs e juntas saíram do cruzamento das fotos do giro com as câmeras da P122 (até 0,7 pixel nas três juntas do câmbio).
+
+**Inventário**, por um juiz sem contexto e, neste lote, **antes** do script:
+
+| Peça | Está na peça | Ficou de fora |
+|---|---|---|
+| Suportes do piloto | dois olhais, braço, bolso fechado, garfo, placa de calcanhar com janela, tubo com orelha furada à direita, pivô do câmbio à esquerda | nervuras do verso, três pinos atrás da placa direita |
+| Suporte do garupa | o A com a travessa, braços com aresta, filete, protetor vazado | presilha metálica, verso. O lado esquerdo é espelho do direito: não há foto dele |
+| Pedaleiras | garfo, corpo afilado, desenho da borracha, fenda na do garupa | mola e trava |
+| Câmbio | pedal, borracha com anéis, duas juntas, haste recartilhada, alavanca em S, braçadeira com fenda | estrias por dentro da braçadeira |
+| Cilindro mestre | corpo, fole, duas orelhas com parafuso, conexão e mangueira | corpo fundido de verdade: não há foto dele solto |
+
+**Juízes** (nova / antiga; ordem trocada). Os seis preferiram a nova nas cinco peças:
+
+| Juiz | Suportes do piloto | Suporte do garupa | Pedaleiras | Câmbio | Cilindro mestre |
+|---|---|---|---|---|---|
+| 1 | 3 / 1 | 3 / 2 | 4 / 1 | 3 / 1 | 2 / 1 |
+| 2 | 3 / 2 | 3 / 2 | 4 / 1 | 4 / 1 | 2 / 1 |
+| 3 | 3 / 1 | 3 / 2 | 4 / 1 | 3 / 1 | 3 / 1 |
+| 4, depois da correção | 4 / 1 | 3 / 2 | 4 / 1 | 4 / 1 | 3 / 1 |
+| 5, depois da correção | 4 / 1 | 3 / 2 | 4 / 1 | 4 / 1 | 3 / 1 |
+| 6, depois da correção | 3 / 1 | 3 / 2 | 4 / 1 | 4 / 1 | 3 / 1 |
+| **Média final** | **3,67: passa** | **3,0: não passa** | **4,0: passa** | **4,0: passa** | **3,0: não passa** |
+
+As pedaleiras já tinham passado na primeira rodada e não mudaram. Duas ressalvas: as peças antigas soltas foram recortadas da malha e vêm com restos, o que pode ter baixado a nota delas; e os juízes avisam que a do cilindro mestre é a menos segura, porque a foto é escura ali.
+
+O que falta nas duas que não passam: no garupa, as orelhas do garfo são maiores e mais separadas (a nossa parece um carretel), e o protetor é mais fino. No cilindro mestre, o corpo fundido com a flange e a conexão em cotovelo.
+
+**Silhueta da peça solta** (IoU). Em negrito, as guardadas:
+
+| Peça | Fotos |
+|---|---|
+| Suporte direito | **00515303: 0,858; 0,796; 0,832; 0,852; 0,798**. De modelar, 00531640: 0,847; 0,780; 0,866 |
+| Suporte esquerdo | **00515304: 0,867; 0,858; 0,744; 0,856; 0,863**. De modelar, 00531639: 0,837; 0,872; 0,857 |
+| Suporte do garupa | **00515305, -4 a -6: 0,724; 0,726; 0,757**. De modelar, -1 a -3: 0,756; 0,659; 0,696 |
+| Pedaleira do piloto | **00515296: 0,947; 0,946; 0,919; 0,934** |
+| Pedaleira do garupa | sem foto guardada. De modelar, 00515310: 0,907; 0,923 |
+| Pedal de câmbio | **00515309, -1 e -3: 0,805; 0,865**; a -2 deu 0,73, com câmera incerta; a -4 é um detalhe e não serve |
+| Haste e alavanca | **00515300: 0,53; 0,56; 0,717; 0,750**. Nas duas primeiras a câmera não casou: as juntas giram livres, e no anúncio estão em outro ângulo |
+
+As correções dos suportes não subiram a silhueta: a direita guardada tinha 0,824 de média e ficou com 0,827; a do garupa, 0,730 e 0,735. O ganho foi no relevo, que a silhueta não vê.
+
+**Silhueta nas 14 fotos do giro:** de 0,9182 para 0,9186; nas quatro guardadas, de 0,9268 para 0,9281. Passa.
+
+**Encontros.** Nada cruza roda, pneu, disco ou corrente. Menores folgas: corrente, 52,9 mm; pneu, 96,2; aro, 124,4; disco, 181,1.
+
+**Suposto:** espessuras, fundo dos bolsos, face de dentro e o cilindro mestre quase todo.

@@ -244,8 +244,8 @@ def protetor(P):
 def pedal(P):
     """Pedal do freio traseiro: braço fino que sai do eixo sob a pedaleira e acaba antes da quilha (giro-05)."""
     a = lambda x, y, z, w, h: [(x, y - w, z - h), (x, y + w, z - h), (x, y + w, z + h), (x, y - w, z + h)]
-    P("brilho", tubo([(.428, -.128, .289), (.428, -.168, .289)], .0135, 20), loft([a(.428, -.158, .289, .005, .011), a(.480, -.160, .291, .005, .009), a(.545, -.166, .303, .005, .007), a(.590, -.170, .314, .005, .006)], .003), loft([a(.577, -.186, .315, .020, .006), a(.606, -.188, .316, .020, .006)], .003))
-    parafusos(P, -1, .167, [(.428, .289)], .0060, .004)
+    P("brilho", tubo([(.4215, -.116, .3060), (.4215, -.1706, .3060)], .0132, 28), loft([a(.4215, -.122, .3060, .005, .013), a(.480, -.140, .2960, .005, .009), a(.545, -.163, .303, .005, .007), a(.590, -.170, .314, .005, .006)], .003), loft([a(.577, -.186, .315, .020, .006), a(.606, -.188, .316, .020, .006)], .003))
+    parafusos(P, -1, .1700, [(.4215, .3060)], .0060, .004)          # o eixo é o tubo do suporte direito (casca_ug2_pes.TUBO_D)
 
 
 CHAPA_SUB = {1: [(.3116, .6928), (.4052, .6500), (.4740, .6150), (.4820, .6000), (.4820, .5750), (.4679, .5641), (.4366, .5621), (.4131, .5894), (.3720, .5980), (.3450, .5980), (.3156, .6244), (.3000, .6439), (.2941, .6693)],
@@ -253,13 +253,13 @@ CHAPA_SUB = {1: [(.3116, .6928), (.4052, .6500), (.4740, .6150), (.4820, .6000),
 
 
 def sob_a_tampa(P):
-    """P95: o que se vê por baixo e pela fresta da tampa lateral: fundo escuro entre ela e a viga e a chapa do subquadro em que o bacalhau se prende (contorno da giro-05; profundidade suposta)."""
+    """P95: o que se vê por baixo e pela fresta da tampa lateral: fundo escuro entre ela e a viga e a chapa do subquadro em que o suporte do garupa se prende (contorno da giro-05; profundidade suposta)."""
     for s in (1, -1):
         P("fosco", painel([(.490, .545), (.522, .566), (.600, .615), (.700, .674), (.760, .710), (.800, .738), (.838, .752), (.838, .790), (.775, .775), (.760, .740), (.700, .705), (.600, .655), (.490, .590)], lado(chato(.1045), s), 0, .008, .001, .025, tampa=True))
         P("fosco", painel(arredonda(CHAPA_SUB[s], .006), lado(chato(.1120), s), 0, .008, .0015, .018, [arredonda([(.3068, .6547), (.3165, .6537), (.3165, .6362), (.3078, .6391)], .002)] if s > 0 else [], tampa=True))
         with lugar.corpo(None):
             P("fosco", painel([(.285, .725), (.330, .715), (.480, .715), (.520, .728), (.640, .775), (.650, .800), (.635, .822), (.585, .795), (.540, .775), (.330, .765), (.285, .785)], lado(chato(.0990), s), 0, .006, .001, .025, tampa=True))          # fundo escuro sob o banco, que fecha a fresta entre ele e a aba da tampa
-            P("fosco", *[tubo([(x, s * .106, z), (x, s * y, z)], .0085, 20) for x, y, z in ((.360, .136, .611), (.446, .124, .575))])          # pinos do bacalhau, que não anda
+            P("fosco", *[tubo([(x, s * .106, z), (x, s * y, z)], .0085, 20) for x, y, z in ((.3543, .1215, .6237), (.4472, .1215, .5742))])          # pinos dos dois olhais do suporte do garupa (casca_ug2_pes.OLHAIS_G), que não anda com o quadro
         P("fosco", tubo([(.4778, s * .104, .5755), (.4778, s * .1332, .5755)], .0049, 16)); parafusos(P, s, .1335, [(.4778, .5755)], .0050, .004)          # parafuso de baixo da tampa (M6 suposto), que aparece na giro-11
 
 

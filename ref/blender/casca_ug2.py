@@ -82,7 +82,8 @@ INTEIROS = {
 
 SAIU = {"Plane.065", "Cylinder.012", "Plane.006", "Plane.063", "Plane.003", "Cube.018", "Cube.067", "Cylinder.015", "Cylinder.017", "Cylinder.019", "Cylinder.020", "Cylinder.022", "Cylinder.024", "Cylinder.026", "Cylinder.027", "Cylinder.028", "Cylinder.029", "Cylinder.193", "Cylinder.126", "Cylinder.008", "Cylinder.023", "Cylinder.009", "Cylinder.011",   # os dois últimos: aros, trocados pelos da P86 (rodas())
         "Cube.010", "Cube.013",   # P91, lote 3: para-lamas de trás, refeitos em casca_ug2_traseira.py
-        "Plane.005", "Plane.002"}   # P91, lote 4: chapa preta sob a tampa do tanque e o parafuso, refeitos em casca_ug2_meio.py
+        "Plane.005", "Plane.002",   # P91, lote 4: chapa preta sob a tampa do tanque e o parafuso, refeitos em casca_ug2_meio.py
+        "Cube.001", "Cube.003", "Cylinder.007", "Cylinder.092", "Cylinder.093", "Cylinder.107", "Cylinder.156"}   # P91, lote 5: suportes e pedaleiras, câmbio e mestre de trás, refeitos em casca_ug2_pes.py
 
 
 def fica(nome, lo, hi, n):
@@ -191,6 +192,8 @@ def casca():
                 continue                                                # parafuso e presilha da tampa lateral antiga (P95)
             if nome == "Cube.003" and V[:, 0].min() < .70 and V[:, 0].max() > 1.10 and V[:, 2].min() > .68:
                 continue                                                # caixa dobrada da moto antiga no lugar da tampa central do tanque (P92)
+            if nome == "Cylinder.084" and ((V[:, 0].min() > .33 and V[:, 0].max() < .54) or V[:, 0].max() < .28 and abs(V[:, 1].mean()) > .2 or V[:, 1].min() > .14):
+                continue                                                # pedaleiras, tubo e parafusos dos suportes e a alavanca do câmbio (P91, lote 5)
             if nome == "Cube.003" and V[:, 0].min() > .66 and V[:, 1].min() < -.10 and V[:, 1].max() > .10:
                 continue                                                # caixa sob o tanque e os dois tubos atrás do radiador: não aparecem em foto nem prancha da UG2 (P91, lote 4)
             if 0.19 < V[:, 0].min() and V[:, 0].max() < .48 and V[:, 2].min() > .455 and V[:, 2].max() < .63 and np.abs(V[:, 1]).min() > .11:

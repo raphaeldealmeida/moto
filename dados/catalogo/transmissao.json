@@ -8977,7 +8977,96 @@
     },
     "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/52JL2034-pedal-de-cambio-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711165/00531636-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedal-cambio-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"PEDAL CAMBIO C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531636; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "371cbceadfa43c11e685056a7bfcd5afbf22ecdcf205559dd3a3cbe2452b9d89"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-pedal-de-cambio-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711166/00531636-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedal-cambio-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"PEDAL CAMBIO C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531636; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "c454d50e5e48ed4e1185e7413d4d63f64f0bf77f62aa47114a22b4bf5896a09e"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-pedal-de-cambio-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711167/00531636-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedal-cambio-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"PEDAL CAMBIO C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531636; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f2c517f9459a80d95058032ce31aea35b0e332b175a3d35db5aff1266cef89d6"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-pedal-de-cambio-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711168/00531636-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/pedal-cambio-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"PEDAL CAMBIO C/DETALHE DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531636; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "00d92c1d5a66546bc14075e7ceb4532e738a1392fb4d159f984f215e7a58df0c"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-haste-do-cambio-chapamoto-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709952/00531646-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/haste-pedal-cambio-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"HASTE PEDAL CAMBIO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531646; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "f91c881dd02fc364e51b7d3afbf41d97c9699c5c761b08952331bc255a7e5c4c"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-haste-do-cambio-chapamoto-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709953/00531646-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/haste-pedal-cambio-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"HASTE PEDAL CAMBIO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531646; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "89af20eebf5aae483b681c36edd5e3cbbce02a7020c12af8843c20f2a2a2911d"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-haste-do-cambio-chapamoto-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709954/00531646-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/haste-pedal-cambio-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"HASTE PEDAL CAMBIO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531646; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "5de4267460ffd23f8471010458f210fd871023c68806c448953dbfa1de6e65dc"
+    },
+    {
+     "arquivo": "catalogo/fotos/52JL2034-haste-do-cambio-chapamoto-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3709955/00531646-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/haste-pedal-cambio-dominar-ns-200-2025-2026-original",
+     "local": "foto 4 do anúncio \"HASTE PEDAL CAMBIO DOMINAR NS 200 2025-2026 - ( Original )\"; peça usada original, código da loja 00531646; peça da Dominar NS 200 2025-2026, a UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2027-01-01",
+     "sha256": "68df7ed4b0284145b6828fc6fbe77fd2f58a63e84cd7706546416cfe41a6ed11"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
