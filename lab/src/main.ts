@@ -8,7 +8,7 @@ import { enderecoForaDaqui, GRUPOS_LAB, GRUPOS_MANUTENCAO, GRUPOS_PECAS, lerRota
 
 const MODULO = (document.documentElement.dataset.modulo ?? 'lab') as Modulo;
 
-const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
+const MONTAR: Record<string, (el: HTMLElement, arg?: string, visao?: string) => void> = {
   E001: (el) => { void import('./ui/e001').then((m) => m.montarE001(el)); },
   E002: (el) => { void import('./ui/e002').then((m) => m.montarE002(el)); },
   E003: (el) => { void import('./ui/e003').then((m) => m.montarE003(el)); },
@@ -45,7 +45,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string) => void> = {
   'F5-INJ': (el, arg) => { void import('./ui/f5injeta').then((m) => m.montarF5Injeta(el, arg)); },
   'F5-FOTO': (el) => { void import('./ui/f5foto').then((m) => m.montarF5Foto(el)); },
   CAT: (el, arg) => { void import('./ui/catalogo').then((m) => m.montarCatalogo(el, arg)); },
-  MOTO: (el, arg) => { void import('./ui/moto').then((m) => m.montarMoto(el, arg || undefined)); },
+  MOTO: (el, arg, visao) => { void import('./ui/moto').then((m) => m.montarMoto(el, arg || undefined, visao)); },   // `?cam=…`, no fim, abre a visão guardada no endereço (P120)
   MAN: (el, arg) => { void import('./ui/manutencao').then((m) => m.montarManutencao(el, arg || undefined)); },
 };
 
@@ -143,7 +143,7 @@ new MutationObserver((ms) => { for (const m of ms) if (m.addedNodes.length) { ac
 ligarGaleria();   // clicar numa imagem de referência abre todas as do quadro, sem sair da página
 
 function abrir() {
-  const { id, arg } = lerRota(location.hash);
+  const { id, arg, visao } = lerRota(location.hash);
   // Endereços antigos (/moto/lab/#CAT, #MOTO, #MAN, #F5...) seguem para o módulo certo, com o resto do caminho.
   const fora = enderecoForaDaqui(location.hash, MODULO);
   if (fora) { location.replace(fora); return; }
@@ -162,7 +162,7 @@ function abrir() {
   const alto = ehLegada ? [paragrafo('nota legada', `Esta é a versão anterior desta página. <a href="${caminho(rota, resto)}">Abrir a versão atual</a>.`)] : [];
   const embaixo = LEGADAS[rota] && !ehLegada ? [paragrafo('nota legada', `<a href="${caminho(`${rota}/legada`, arg)}">Versão anterior desta página</a>`)] : [];
   conteudo.replaceChildren(...alto, secao, ...embaixo, ...(faixa ? [faixa] : []), fimDaPagina(rota, arg));
-  if (ehLegada) LEGADAS[rota](secao, resto); else MONTAR[rota](secao, arg);
+  if (ehLegada) LEGADAS[rota](secao, resto); else MONTAR[rota](secao, arg, visao);
   // Logo abaixo do título: as peças em 3D do experimento e o caminho de volta para a aula.
   const linhas: string[] = [];
   const aulas = ligacoesDe(onde).aulas;

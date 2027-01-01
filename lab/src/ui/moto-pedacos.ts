@@ -83,6 +83,17 @@ export function donosEm(P: Pedacos, dentro: (x: number, y: number, z: number) =>
   return new Set([...tem.keys()].filter((d) => tem[d] > 0 && cabe[d] >= 0.9 * tem[d]));
 }
 
+/** O dono do pedaço cuja superfície passa mais perto do ponto (na cena): acha de novo a peça tocada quando só se sabe onde foi o toque (P120). */
+export function donoPerto(malhas: THREE.Mesh[], P: Pedacos, p: THREE.Vector3): number {
+  const tri = new THREE.Triangle(), q = new THREE.Vector3(), l = new THREE.Vector3(), caixa = new THREE.Box3(); let d = Infinity, quem = 0;
+  for (const m of malhas) {
+    const g = m.geometry as THREE.BufferGeometry, pos = g.getAttribute('position'), ids = g.getAttribute('pedaco'), ix = g.index!, escala = m.matrixWorld.getMaxScaleOnAxis(); l.copy(p).applyMatrix4(m.matrixWorld.clone().invert());
+    if (!g.boundingBox) g.computeBoundingBox(); if (g.boundingBox!.distanceToPoint(l) * escala >= d) continue;
+    for (let i = 0; i < ix.count; i += 3) { const a = ix.getX(i); tri.a.fromBufferAttribute(pos, a); tri.b.fromBufferAttribute(pos, ix.getX(i + 1)); tri.c.fromBufferAttribute(pos, ix.getX(i + 2)); if (caixa.setFromPoints([tri.a, tri.b, tri.c]).distanceToPoint(l) * escala >= d) continue; const k = tri.closestPointToPoint(l, q).distanceTo(l) * escala; if (k < d) { d = k; quem = P.dono[ids.getX(a)]; } }
+  }
+  return quem;
+}
+
 /** O quanto cada pedaço aparece (1: inteiro; 0: sumiu), numa textura lida pelos materiais. */
 export class Sumico {
   readonly dados: Uint8Array; readonly tex: THREE.DataTexture; private k: Float32Array; alvo = new Set<number>(); private largura = 256;

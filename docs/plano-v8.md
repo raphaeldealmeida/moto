@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 318 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 319 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,17 +583,16 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94 | 01/01/2027 | |
-| 1 | P120 · endereço que guarda a visão da moto inteira | em andamento, no CLI | |
-| 2 | P114 · copos das molas, e P118 · embreagem assistida e deslizante em 3D, um agente só. Pedido do dono | em andamento, no CLI | P111, P124 |
-| 3 | P122 · casca alta em relação às rodas. Vem antes dos lotes da P91, que constroem sobre a casca | próxima vaga | as que mexem na casca |
-| 4 | P121 · triângulo do câmbio, P111 · corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. A P121 entra aqui porque o pinhão decide a linha da corrente e o pivô | espera a 2 | P118 |
-| 5 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 3 | as que mexem na casca |
-| 6 | P76 · banco, aba, para-lama e máscara | espera a 5 | as que mexem na casca |
-| 7 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 6 | as que mexem na casca |
-| 8 | P124 · três nomes fora do quadro, P113 · tensor, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 4 | |
-| 9 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
-| 10 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120 | 01/01/2027 | |
+| 1 | P114 · copos das molas, e P118 · embreagem assistida e deslizante em 3D, um agente só. Pedido do dono | em andamento, no CLI | P111, P124 |
+| 2 | P122 · casca alta em relação às rodas. Vem antes dos lotes da P91, que constroem sobre a casca | em andamento, no CLI | as que mexem na casca |
+| 3 | P121 · triângulo do câmbio, P111 · corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. A P121 entra aqui porque o pinhão decide a linha da corrente e o pivô | espera a 1 | P118 |
+| 4 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a 2 | as que mexem na casca |
+| 5 | P76 · banco, aba, para-lama e máscara | espera a 4 | as que mexem na casca |
+| 6 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 5 | as que mexem na casca |
+| 7 | P124 · três nomes fora do quadro, P113 · tensor, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 3 | |
+| 8 | P117 · filtro em linha, código. Precisa de navegador e pode não achar nada; muda pouco o desenho | espera vaga, por aqui | |
+| 9 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -730,7 +729,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P116 · Motor no lugar lido em sete figuras: virabrequim a 377 mm do chão e cilindro a 10° (01/01/2027); o câmbio ficou para a P121. Só verificação.
 - [ ] P117 · Filtro em linha: código e cotas pelos anúncios que só abrem no navegador.
 - [ ] P118 · Embreagem assistida e deslizante funcionando em 3D, com a Aula 7 e a página do trem de força dizendo o mesmo.
-- [ ] P120 · Moto inteira: endereço que guarda a visão, para compartilhar e relatar erro.
+- [x] P120 · Moto inteira: o endereço guarda a visão, com botão de copiar o link (01/01/2027).
 - [ ] P121 · Triângulo do câmbio: medida melhor.
 - [ ] P122 · Casca 14 a 20 mm alta em relação às rodas.
 - [ ] P123 · Caixa de ar: o que é suposto e o acabamento da tampa.

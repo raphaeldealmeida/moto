@@ -138,7 +138,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
-| P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | aberta |
+| P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
@@ -1390,6 +1390,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Feito (01/01/2027):** a forma estava a menos de 0,3 mm da ficha; o errado era a direção da luz. O alívio tirava os chanfros finos e guardava as normais deles, e as faces planas ficavam com a luz torta (97 % da área da placa levantadora, 89 % do cubo). O peso que devia impedir isso estava na unidade errada. `lab/test/apoio/aliviar.ts` agora refaz as normais depois do alívio e usa o peso certo; vale para todas as peças que vêm de malha. Os arquivos de `pecas/moto/` foram de 4,6 para 5,4 MB, e o limite, de 5 para 6. Teste novo em `moto-por-dentro.test.ts`. Comparação em `docs/lotes/conferencia-p119.jpg` (antes, depois e ficha). Só verificação.
 
 ## P120: endereço que guarda a visão da moto inteira
+
+**Feito (01/01/2027):** o endereço de `#MOTO` e de `#MOTO/<peça>` guarda a visão (câmera, modo, cor, separação, transparência, foco e foto), com o botão "Copiar link desta visão". A conta está em `lab/src/ui/moto-visao.ts`; testes em `moto-visao.test.ts`, `moto-endereco.test.ts` e, no Chrome, `tests/moto-endereco.mjs`. Conferido no Chrome em 1300 e 390 px: câmera a 0,00 mm e imagem igual em sete visões, colar, voltar, endereço estragado e copiar. Não guarda tema, tamanho da janela nem tela cheia.
 
 **Pedido do dono (01/01/2027):** `#MOTO/p36.6` já leva a uma peça, mas quem abre `#MOTO`, gira e entra em "Peças por dentro" continua com o mesmo endereço. Ele quer mandar o endereço do que está vendo, no lugar de um print, inclusive para relatar erro.
 **Ler:** `lab/src/ui/moto.ts` (câmera, `modo`, `cor`, `comparando`, `foco`, `esconder`, controles `op` e `ex`, tela cheia); `lerRota` e `abrir` em `lab/src/main.ts`; `tests/moto-cheia.mjs`, `tests/navegacao.mjs`, `tests/assuntos.mjs`.
