@@ -26,6 +26,7 @@ from mathutils import Matrix, Vector
 import bpy
 from solidos import (PECAS, abertas, anel, aplicar, caixa, circ, comum, cone, copia, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, solido, volume)
 from solidos import casco as _casco
+from facetas import alisa
 
 casco = lambda cs, n=36: _casco(cs, n)
 cil = lambda r, h0, h1, c=(0, 0), eixo="z", n=48: cone(r, h0, r, h1, c, eixo, n)
@@ -197,6 +198,7 @@ def exportar(saida, relatorio, suposicoes):
         ob.data.materials.clear(); ob.data.shade_smooth(); ob.data.set_sharp_from_angle(angle=math.radians(32))
         rel[ob.name] = {"triangulos": sum(len(p.vertices) - 2 for p in ob.data.polygons), "dimensoes_mm": [round(d * 1000, 1) for d in ob.dimensions]}
     bpy.ops.export_scene.gltf(filepath=saida, export_format="GLB", export_apply=True, use_selection=True, export_yup=False)
+    alisa(saida)                                                   # como em solidos.py (P93): só regrava as normais se passar do limite
     json.dump({"pecas": rel, "suposicoes": suposicoes}, open(relatorio, "w"), indent=1, ensure_ascii=False)
     print("OK", {k: v["triangulos"] for k, v in rel.items()})
 
@@ -251,6 +253,7 @@ def rolamento(ri, re, z0, z1, rb, n):
 # Tensor (P77). Fotos do JC101034 (JC101034-tensor-ml-*.webp), com a escala do furo de 6,6 mm do parafuso M6: 0,0957 mm por ponto na foto de trás.
 FT, TY = 20.1, -106                                                  # meia distância entre os parafusos e altura no cilindro
 XT = -92.7                                                           # face do flange: a peça nova vem recolhida pela chave, com a ponta a 47 mm dela (foto), e ainda anda o curso até a guia
+BOCA = 9.35                                                          # raio de dentro das garras: 12,05 por fora menos 2,7 de espessura (foto 3)
 PASSO_T, FIO_T, FOLGA_T, CURSO_T = 2.5, (2.7, 3.5), 0.14, 6           # rosca de mão direita: passo, raios do fundo e da crista, folga; curso desenhado (supostos)
 
 
@@ -273,21 +276,26 @@ def tensor(fim):
     los = lambda r, q, f=0.0: casco([(0, 0, r - f), (0, FT, q - f), (0, -FT, q - f)], 64)
     out = {}
     # Corpo: flange, luva fendida, assento do anel O, rosca do tampão e os seis rasgos que seguram a chave.
-    b = solido([(anel_l(0.9), -9.5), (anel_l(0), -8.6), (anel_l(0), 0)]); mais(b, cil(10.05, -10.5, -8), cone(12.7, -1, 12.0, 18.6))
-    menos(b, cil(10.05, -3.6, 30), cil(5, -20, -6.5), cone(7.2, -10.6, 5, -9), cil(2.45, -8, 0), cil(3.1, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
-    for k in range(3):
-        w = caixa(-4.9, 4.9, -0.7, 0.7, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
+    # Boca (P79, fotos 1, 3, 4 e 5): garras de 2,7 mm, beirada de 1,15 mm na frente do anel, janelas de 8,2 mm. O miolo de trás das garras não aparece: suposto igual.
+    b = solido([(anel_l(0.9), -9.5), (anel_l(0), -8.6), (anel_l(0), 0)]); mais(b, cone(9.85, -10.05, 11.4, -9.3, n=64), cil(9.85, -10.5, -8, n=64), torno([(0, -1), (12.7, -1), (12.02, 18.1), (11.88, 18.42), (11.55, 18.6), (0, 18.6)], 64))
+    menos(b, torno([(0, -3.6), (BOCA, -3.6), (BOCA, 18.35), (BOCA + 0.25, 18.6), (BOCA + 0.25, 30), (0, 30)], 64))
     menos(b, caixa(8, 16, -1.7, 1.7, 0.15, 16))                       # a fenda comprida, por onde sai a ponta da mola
     menos(b, caixa(11.7, 16, 1, 7, 0.15, 5.4))                        # o rebaixo ao lado da fenda, onde a ponta da fita se apoia
     for k in range(4):
-        w = caixa(8, 16, -4.8, 4.8, 15, 20); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)
-    menos(b, torno([(11.3, 16.45), (14, 16.45), (14, 17.35), (11.3, 17.35)], 64)); out["tensor"] = (b, 0.0)
+        w = caixa(8, 16, -4.1, 4.1, 14.5, 20); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)
+    menos(b, torno([(11, 16.45), (14, 16.45), (14, 17.45), (11, 17.45)], 64))   # canaleta aberta para fora: o anel fica rente
+    aplicar(b, "WELD", merge_threshold=0.005); aplicar(b, "BEVEL", width=0.2, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True); assert abertas(b) == 0   # quinas da boca, antes de usinar o fundo
+    # Fundo (foto 2): anel plano de 6,6 a 9,85 mm de raio; o rebaixo, onde assenta o anel O, e o funil têm a fundura suposta.
+    menos(b, cil(5, -20, -6.5), torno([(0, -20), (6.6, -20), (6.6, -9.5), (4.6, -7.9), (0, -7.9)], 64), cil(2.45, -8, 0), cil(3.1, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
+    for k in range(3):
+        w = caixa(-5.3, 5.3, -0.6, 0.6, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
+    out["tensor"] = (b, 0.0)
     # Placa com quatro abas: o furo de lados retos não deixa a haste girar. O anel de arame a prende.
-    p = solido([(circ(9.95), 15.2), (circ(9.95), 16.4)])
+    p = solido([(circ(BOCA - 0.15), 15.1), (circ(BOCA - 0.15), 16.4)])
     for k in range(4):
-        w = caixa(8, 11.9, -4.4, 4.4, 15.2, 16.4); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
-    mais(p, torno([(4, 16)] + [(7 + 2.7 * math.cos(q), 16.2 + 1.1 * math.sin(q)) for q in [math.pi * (1 - i / 10) for i in range(11)]] + [(9.8, 16)], 64)); menos(p, prisma(chato(5.25, 4.5), 10, 20)); out["placa_tensor"] = (p, 0.0)
-    a = torno([(11.35, 16.5), (12.08, 16.5), (12.08, 17.3), (11.35, 17.3)], 64); menos(a, caixa(-16, -8, -1.2, 1.2, 10, 20)); out["anel_tensor"] = (a, 0.0)
+        w = comum(caixa(8, 14, -3.7, 3.7, 15.1, 16.4), cil(11.95, 10, 20, n=96)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
+    mais(p, torno([(4, 16)] + [(6.45 + 2.15 * math.cos(q), 16.2 + 1.5 * math.sin(q)) for q in [math.pi * (1 - i / 10) for i in range(11)]] + [(8.61, 16)], 64)); menos(p, prisma(chato(5.25, 4.5), 10, 20)); out["placa_tensor"] = (p, 0.0)
+    a = torno([(11.06, 16.5), (12.0, 16.5), (12.0, 17.4), (11.06, 17.4)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (41, 56)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
     # Parafuso: ponta com rasgo (chave e fita da mola), encosto liso, onde a fita se enrola, e a rosca.
     f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, caixa(-5, 5, -0.55, 0.55, -8, 6.2)); out["parafuso_tensor"] = (f, 0.0)
     # Haste: rosca por dentro, dois lados retos por fora; a ponta redonda é outra peça, com o furinho do lado.

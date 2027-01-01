@@ -9,7 +9,7 @@ import { pagina, trilho, type Agora, type Quadro, type QuadroDaVista } from './s
 import { apoioValvulas, CORES, grafico, quadros } from './valvulas/apoio';
 import { cenaValvulas, type Lente, type Olhar } from './valvulas/cena';
 import { AMPLIA, anguloEm, batidaDe, cartoes, casoDe, CASOS, doComando, DURACAO, folgaEm, fraseFolga, fraseMarcas, fraseTempos, leituras, momento, momentoDa, RPM_LENTA, RPM_MAX, tempoDe, tocou, valorDaPeca, volta, type CasoFolga } from './valvulas/conta';
-import { CURSO_T, estadoEm, SEPARADO_T, faseEm, fraseT, PASSO_T, PRONTO, T as TEMPO_T } from '../pecas/tensor-vivo';
+import { CURSO_T, EIXO_T, estadoEm, SEPARADO_T, faseEm, fraseT, PASSO_T, PRONTO, T as TEMPO_T, X_PLACA } from '../pecas/tensor-vivo';
 import { DEFINICAO, PASSOS, type FocoV, type VerV } from './valvulas/definicao';
 import { COR } from './valvulas/pecas';
 import { moldura, visor } from './valvulas/visor';
@@ -72,23 +72,24 @@ export function montarF5Valvulas(el: HTMLElement, trecho = '') {
       girou: !indo && hist === 'metade' ? volta(Math.max(0, f - 1e-6)) / 360 : null, sentido: !indo && junto && (lv ? o === 'tudo' || o === 'ressalto' : hist === 'empurra' || hist === 'mola' || hist === 'corrente' && subiu() > 0.9), tempos: !indo && junto && o === 'tempos', folga: naFolga() ? g : null, foco: estado.foco, tensor: noTensor() ? estadoEm(estado.tT) : PRONTO, mostraT: !indo && noTensor() ? ({ avanca: 'avanca', segura: 'segura' } as const)[faseEm(estado.tT) as 'avanca'] ?? null : null, bateu: o !== 'folga' && tocou(f, estado.salto) && Math.abs(salto - estado.salto) < 0.01,
     });
   }
-  /** A lente: a folga de verdade, a borda da válvula na sede, ou as marcas da roda. */
-  function qualLente(): { em: P3; campo: number; legenda: string; dentro: [string, string] | null; setas: boolean; alto: P2; ponta: boolean } | null {
+  /** A lente: a folga de verdade, a borda da válvula na sede, ou a placa do tensor cortada, vista da ponta da haste. `marca`: lado do quadradinho na cena (mm), quando não é o que a lente abrange. */
+  function qualLente(): { em: P3; campo: number; legenda: string; dentro: [string, string] | null; setas: boolean; alto: P2; ponta: boolean; daPonta?: boolean; marca?: number } | null {
     const hist = historia(), l = LADOS.esc, { h: alt } = pg.medidas(); if (estado.sepAlvo > 0 || pg.ida.indo || cena.cortada() < 0.98) return null;
     const pxmm = alt / (2 * Math.tan(15 * (Math.PI / 180)) * est.camera.position.distanceTo(est.ctl.target) * 1000);
     if (hist === 'folga' || (livreDoPasso() && olhar() === 'ressalto')) { const campo = ladoL() / (ZOOM * pxmm); return { em: [...l.no(88 - l.abertura(fc) + 0.02), 16] as P3, campo, legenda: `A ponta do parafuso e a haste, ${ZOOM} vezes maiores`, dentro: ['parafuso', 'haste'], setas: false, alto: l.u, ponta: true }; }
     if (naFolga()) return { em: [...l.no(6), 14] as P3, campo: 36, legenda: 'A válvula e a sede, de perto', dentro: null, setas: true, alto: [0, 1], ponta: false };
+    if (noTensor()) return { em: [X_PLACA, EIXO_T[1], EIXO_T[2]], campo: 28, legenda: 'Corte na placa: os lados retos do furo não deixam a haste girar', dentro: null, setas: false, alto: [0, 1], ponta: false, daPonta: true, marca: 12 };
     return null;
   }
   const ladoL = () => { const { w } = pg.medidas(); return pg.estreita() ? 108 : Math.round(Math.min(230, Math.max(150, w * 0.24))); }, pa = new THREE.Vector3();
-  const temLente = () => estado.sepAlvo === 0 && (livreDoPasso() ? ['ressalto', 'folga'].includes(olhar()) : ['folga', 'semFolga'].includes(historia()));
+  const temLente = () => estado.sepAlvo === 0 && (livreDoPasso() ? ['ressalto', 'folga', 'tensor'].includes(olhar()) : ['folga', 'semFolga'].includes(historia()));
   function porCima() {
     const hist = historia(), o = olhar(), { w, h: alt, peTopo } = pg.medidas(), voltas = hist === 'metade' ? { vira: volta(Math.max(0, f - 1e-6)) / 360, comando: volta(Math.max(0, f - 1e-6)) / 720 } : null;
     vis.por(estado.sepAlvo > 0 || pg.ida.indo ? null : { voltas, tempo: o === 'tempos' ? Math.floor(volta(f) / 180) : null }); vis.lugar(pg.estreita(), peTopo);
     const L = ladoL(), lv = pg.livre(); pg.margem.dir = temLente() ? L + (pg.estreita() ? 8 : 18) : 0; const q = temLente() ? qualLente() : null; if (!q) { lente = null; mol.por(null); return; }
     const x = Math.round(lv.x1 + (pg.estreita() ? 4 : 8)), y = Math.round(pg.topoLivre() + (pg.estreita() ? 66 : 46)); pa.copy(cena.naCena(q.em)).project(est.camera); const pxmm = alt / (2 * Math.tan(15 * (Math.PI / 180)) * est.camera.position.distanceTo(est.ctl.target) * 1000);
-    const temaEscuro = document.documentElement.dataset.tema === 'escuro'; lente = { em: q.em, campo: q.campo, alto: q.alto, ponta: q.ponta, x, y, L, fundo: temaEscuro ? '#232a33' : '#e9edf1', setas: q.setas };
-    mol.por({ x, y, L, legenda: q.legenda, dentro: q.dentro, de: { x: Math.round(((pa.x + 1) / 2) * w), y: Math.round(((1 - pa.y) / 2) * alt), lado: Math.round(q.campo * pxmm) } });
+    const temaEscuro = document.documentElement.dataset.tema === 'escuro'; lente = { em: q.em, campo: q.campo, alto: q.alto, ponta: q.ponta, daPonta: q.daPonta, x, y, L, fundo: temaEscuro ? '#232a33' : '#e9edf1', setas: q.setas };
+    mol.por({ x, y, L, legenda: q.legenda, dentro: q.dentro, de: { x: Math.round(((pa.x + 1) / 2) * w), y: Math.round(((1 - pa.y) / 2) * alt), lado: Math.round((q.marca ?? q.campo) * pxmm) } });
   }
   { const desenha = est.desenhar; est.desenhar = () => { desenha(); if (lente && cena.pronta()) cena.lente(lente, lente.fundo, lente.setas); }; }
 
