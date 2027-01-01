@@ -57,6 +57,14 @@ const TOM: Record<string, [string, Acabamento]> = {
   'embreagem.cesta': ['#cf7a26', 'escuro'], 'u17.5': ['#2b62a6', 'escuro'], 'u17.9': ['#4f8ed6', 'escuro'], 'u17.7': ['#8fbcec', 'aco'], 'u17.16': ['#1b8c9c', 'aco'], 'u17.10': ['#7fd3e6', 'aco'], 'u17.8': ['#2f6db8', 'aco'], 'u17.11': ['#c8d6e6', 'aco'], 'p18.13': ['#8ea6c0', 'aco'], 'p18.14': ['#b9bec6', 'aco'], 'p16.6': ['#8b9098', 'aco'],
 };
 const ANDA: Record<string, Anda> = Object.fromEntries(PECAS_EMBREAGEM.map((id) => [id, LADO[id] === 'motor' ? 'cesta' : LADO[id] === 'cambio' ? 'entrada' : 'acionador']));
+/** Coroa e pinhão, com os vales onde os roletes assentam. Também os mostra a moto inteira (../pecas-soltas.ts). */
+export function rodasDaCorrente(): Parte[] {
+  const naPlano = (g: THREE.BufferGeometry) => { g.translate(-r.yCorrente, 0, 0); g.deleteAttribute('uv'); return g; };
+  return [
+    { id: 'trans.coroa', nome: 'coroa', anda: 'roda', geo: naPlano(daCorrente(r.rCoroa, Z_COROA, 0.006, 0.04, faseDe(r.eixoTraseiro))), cor: '#d2c49a', acab: 'aco', risco: 1 },
+    { id: 'trans.pinhao', nome: 'pinhao', anda: 'saida', geo: naPlano(daCorrente(r.rPinhao, Z_PINHAO, 0.008, 0.008, faseDe(r.pinhao))), cor: '#c2b07c', acab: 'aco', risco: -1 },
+  ];
+}
 export function partesSimples(): Parte[] {
   const out: Parte[] = [], mais = (id: string, nome: string, anda: Anda, formas: Forma[], cor: THREE.ColorRepresentation, acab: Acabamento, x: Partial<Parte> = {}) => out.push({ id, nome, anda, geo: juntar(formas, CENTRO[anda]), cor, acab, risco: RISCO.has(id) ? -1 : 1, ...x });
   for (const g of geometriaEmbreagem(r)) {
@@ -73,10 +81,7 @@ export function partesSimples(): Parte[] {
   mais('trans.primaria_motora', 'primaria', 'vira', de('trans.primaria_motora').formas, '#d98a33', 'aco'); out.at(-1)!.geo.rotateX(FASE_PRIMARIA);
   mais('motor.virabrequim', 'eixo_vira', 'vira', [de('motor.virabrequim').formas[0]], '#9aa3ad', 'aco');
   mais('roda.t.eixo', 'eixo_roda', 'roda', de('roda.t.eixo').formas, '#9aa3ad', 'aco');
-  const naPlano = (g: THREE.BufferGeometry) => { g.translate(-r.yCorrente, 0, 0); g.deleteAttribute('uv'); return g; };
-  out.push({ id: 'trans.coroa', nome: 'coroa', anda: 'roda', geo: naPlano(daCorrente(r.rCoroa, Z_COROA, 0.006, 0.04, faseDe(r.eixoTraseiro))), cor: '#d2c49a', acab: 'aco', risco: 1 });
-  out.push({ id: 'trans.pinhao', nome: 'pinhao', anda: 'saida', geo: naPlano(daCorrente(r.rPinhao, Z_PINHAO, 0.008, 0.008, faseDe(r.pinhao))), cor: '#c2b07c', acab: 'aco', risco: -1 });
-  return out;
+  out.push(...rodasDaCorrente()); return out;
 }
 /** Meio dente entre a engrenagem do virabrequim e a da cesta: um dente de uma entra no vão da outra. */
 const FASE_PRIMARIA = ((): number => {

@@ -1,33 +1,18 @@
 // F8.0 e P68 · A moto inteira em 3D. "Só a moto": a casca sólida como a Dominar NS200 UG2 (nível A), nas quatro cores da Bajaj, com vistas prontas
-// e a foto ao lado, no mesmo ângulo. "Peças por dentro": a casca vira raio X e as peças da F5 (L1) e do catálogo (A) aparecem no lugar.
+// e a foto ao lado, no mesmo ângulo. "Peças por dentro": a casca vira raio X e as peças aparecem no lugar, com as malhas das páginas dos sistemas (./por-dentro.ts) ou, onde não há malha, em formas simples.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import cameras from '../../../dados/casca-ug2-cameras.json';
 import { ficha, NIVEIS } from '../catalogo';
-import { geometriaArref } from '../pecas/arrefecimento';
-import { geometriaDirecao } from '../pecas/direcao';
-import { geometriaEletrica } from '../pecas/eletrica';
-import { geometriaInjecao } from '../pecas/injecao';
-import { geometriaFreioD, type Geometria } from '../pecas/freio-d';
-import { geometriaFreioT } from '../pecas/freio-t';
-import { geometriaOleo } from '../pecas/lubrificacao';
-import { geometriaTrem } from '../pecas/trem-forca';
-import { geometriaLote01 } from '../pecas/lote01';
-import { geometriaLote17 } from '../pecas/lote17';
-import { geometriaLote18 } from '../pecas/lote18';
-import { geometriaLote19 } from '../pecas/lote19';
-import { geometriaLote20 } from '../pecas/lote20';
-import { geometriaLote21 } from '../pecas/lote21';
-import { geometriaLote22 } from '../pecas/lote22';
-import { geometriaLote24 } from '../pecas/lote24';
-import { geometriaDaMalha, NA_MOTO } from '../pecas/simples-da-malha';
+import type { Geometria } from '../pecas/freio-d';
 import { valor } from '../parametros';
 import { h, num } from './comum';
 import { CORES, materialDe, pintar, type Cor } from './moto-cores';
 import { raioX, vestirRaioX } from './moto-fantasma';
-import { pecasSoltas } from './pecas-soltas';
+import { fontesDeDentro, pecasDeDentro } from '../pecas/por-dentro';
+import { carregarPorDentro } from './por-dentro';
 import { cameraDaFoto, FOTOS } from './moto-foto';
 import { estudioDeFoto } from './moto-luz';
 import { amostrasDe, cobertura, donosEm, obedece, pedacosDe, quemTapa, Sumico, TAPA, vulto, type Cone, type Pedacos } from './moto-pedacos';
@@ -73,7 +58,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   tela.append(info);
   const L = valor('moto.entre_eixos');
   const sep = FOTOS.filter((f) => f.conferencia);
-  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Rodas, frente, farol, painel, garfo, freios, lados do tanque, tampas laterais, viga do quadro, motor, radiador, quilha, escape, corrente, espelhos, amortecedor, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj, pelo catálogo de peças e por fotos de anúncio. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro: peças paramétricas geradas dos fatos (nível L1) e peças do catálogo com medidas aproximadas (nível A).</p>`));
+  alvo.append(h('details', { class: 'peq' }, `<summary>De onde vem esta moto, e o quanto ela confere</summary><p>Forma aproximada (nível A): serve para reconhecer a moto e situar as peças, não para tirar medida. Partiu do modelo da Pulsar NS200 de Nicole Rozas (CC BY-NC 4.0). Rodas, frente, farol, painel, garfo, freios, lados do tanque, tampas laterais, viga do quadro, motor, radiador, quilha, escape, corrente, espelhos, amortecedor, para-lamas e traseira foram refeitos pelas fotos da UG2 no site da Bajaj, pelo catálogo de peças e por fotos de anúncio. O entre-eixos (${num(L * 1000, 0)} mm) e os raios dos pneus são os da ficha.</p><p>Nas ${sep.length} fotos que ficaram fora da modelagem, a silhueta coincide ${num(100 * media(sep.map((f) => f.iou)), 0)} % com a da foto (área em comum sobre a área total); a casca anterior chegava a ${num(100 * media(Object.values(IOU_ANTIGA)), 0)} %. É conferência de silhueta, não medida de peça. Logos, nomes e o "200" do tanque ficaram de fora.</p><p>Por dentro são ${pecasDeDentro().length} peças. ${fontesDeDentro().size} têm a forma detalhada das páginas dos sistemas, modelada por fotos e pranchas, aqui com menos triângulos; as outras ainda são formas simples, feitas dos fatos ou com medidas supostas. Nenhuma foi medida, e cada uma fica onde a página do sistema dela a desenha. As cores são para distinguir umas das outras.</p>`));
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -101,8 +86,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3; /** 0: à vista; 1: escondida por tapar o foco. */ some: number; tapa: boolean; am?: Float32Array }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
-  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17(), ...geometriaLote18(), ...geometriaLote19(), ...geometriaLote20(), ...geometriaLote21(), ...geometriaLote22(), ...geometriaLote24(), ...geometriaDaMalha().filter((g) => g.id in NA_MOTO)]) {
-    if (g.contexto) continue;
+  for (const g of pecasDeDentro()) {
     const obj = new THREE.Group();
     for (const f of g.formas) {
       const m = malha(f, new THREE.MeshStandardMaterial({ color: g.cor, metalness: 0.25, roughness: 0.55 }));
@@ -114,19 +98,20 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     itens.push({ g, obj, base: obj.position.clone(), dir: aoSepararNaMoto(cx, centro, g.explosao), some: 0, tapa: false });
   }
 
-  /** Peças com malha detalhada: a forma simples segura o lugar até o arquivo chegar, na primeira vez que "Peças por dentro" abre. */
+  /** As peças detalhadas (P91): a forma simples segura o lugar até o arquivo chegar, na primeira vez que "Peças por dentro" abre. */
   let pediu = false;
   function detalhar() {
-    if (pediu) return; pediu = true;
-    for (const it of itens) {
-      const d = it.g.id in NA_MOTO ? ficha(it.g.id)?.modelo3d.detalhado : undefined; if (!d?.partes) continue;
-      pecasSoltas(d.arquivo, d.partes).then((nova) => {
-        const antiga = (it.obj.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
-        nova.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.userData.peca = it.g.id; if (it === destacada) m.material = antiga; else Object.assign(m.material, { transparent: antiga.transparent, opacity: antiga.opacity, depthWrite: antiga.depthWrite }); });
-        it.obj.clear(); it.obj.add(nova); it.am = undefined; if (it.some > 0) { it.some = 0; olhou.set(9, 9, 9); }
-      }).catch((e) => console.warn(`Forma detalhada de ${it.g.id} não abriu; fica a simples:`, e));
-    }
+    if (pediu) return; pediu = true; const t0 = performance.now(); palco.dataset.dentro = 'chegando';
+    void carregarPorDentro(itens.map((i) => i.g), (id, { geo, doisLados }) => {
+      const it = itens.find((i) => i.g.id === id)!, antes = new THREE.Box3().setFromObject(it.obj).getCenter(new THREE.Vector3()), velhas = it.obj.children as THREE.Mesh[], mat = velhas[0].material as THREE.MeshStandardMaterial;
+      for (const m of velhas) { m.geometry.dispose(); if (m.material !== mat) (m.material as THREE.Material).dispose(); } it.obj.clear();   // o material da forma simples continua: traz o destaque, a transparência e o sumiço do momento
+      if (it !== destacada) { mat.vertexColors = true; mat.color.set(0xffffff); } if (doisLados) mat.side = THREE.DoubleSide; mat.needsUpdate = true;
+      const m = new THREE.Mesh(geo, mat); m.userData.peca = id; it.obj.add(m); it.am = undefined; foi = '';
+      if (it === destacada) { contornar(m); const anda = new THREE.Box3().setFromObject(it.obj).getCenter(new THREE.Vector3()).sub(antes); if (foco?.item === it) { foco.p.add(anda); orbita.target.add(anda); camera.position.add(anda); } }   // onde a malha fica longe da forma simples, a câmera vai junto
+    }, () => tela.isConnected, destacada?.g.id).then(() => { palco.dataset.dentro = `pronto ${Math.round(performance.now() - t0)}`; });   // lido por tests/moto-cheia.mjs
   }
+  /** Contorno branco da peça em destaque. As arestas são procuradas em mm: em metros, o arredondamento do Three.js juntaria pontos vizinhos. */
+  function contornar(m: THREE.Mesh) { const a = new THREE.EdgesGeometry(m.geometry.clone().scale(1000, 1000, 1000), 35).scale(0.001, 0.001, 0.001); m.add(new THREE.LineSegments(a, new THREE.LineBasicMaterial({ color: 0xffffff }))); }
 
   // A casca está no referencial da moto (z para cima); o glTF sai em y para cima, e o laboratório usa v3(x, y, z) = (−y, z, −x).
   // De glTF (x, z, −y) para isso, é um giro de +90° em y. Cada malha tem duas roupas: a cor do acabamento e o raio X.
@@ -310,7 +295,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     k('op').value = '0.35';
     const malhas: THREE.Mesh[] = [];
     destacada.obj.traverse((m) => { if ((m as THREE.Mesh).isMesh) malhas.push(m as THREE.Mesh); });
-    for (const mm of malhas) mm.add(new THREE.LineSegments(new THREE.EdgesGeometry(mm.geometry, 30), new THREE.LineBasicMaterial({ color: 0xffffff })));
+    malhas.forEach(contornar);
     k('ex').value = '0.3'; explodir();
     const caixa = new THREE.Box3().setFromObject(destacada.obj);
     const c = caixa.getCenter(new THREE.Vector3()), raio = caixa.getSize(new THREE.Vector3()).length() / 2;

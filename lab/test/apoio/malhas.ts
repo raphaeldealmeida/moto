@@ -15,7 +15,7 @@ export function lerGlb(arquivo: string): Map<string, THREE.BufferGeometry> {
   lidos.set(arquivo, r); return r;
 }
 /** As malhas da ficha, no lugar delas, como a página as monta. */
-export async function montada(arquivo: string, partes: string[]) { const g = montarSoltas(await sistemaDe(arquivo), partes, lerGlb(arquivo)); g.updateMatrixWorld(true); return g; }
+export async function montada(arquivo: string, partes: string[], naMoto = false) { const g = montarSoltas(await sistemaDe(arquivo), partes, arquivo.endsWith('.glb') ? lerGlb(arquivo) : new Map(), naMoto); g.updateMatrixWorld(true); return g; }
 
 /** Triângulos (na cena, m) de cada pedaço solto de uma malha. */
 function pedacos(m: THREE.Mesh): Float64Array[] {

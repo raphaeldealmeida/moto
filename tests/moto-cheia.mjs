@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Tela cheia da moto em 3D (P69): entra e sai em "Só a moto", "Peças por dentro" e na comparação, no computador e em 390 px, com toque de verdade
 // P90: foco com dois cliques e com dois toques, rodinha, pinça, volta inteira girando, botões "Ver de perto" e a volta à moto inteira.
-// (tela cheia do navegador) e onde o navegador não oferece (iPhone: só pelo estilo). Uso: node tests/moto-cheia.mjs <endereço base, com /moto/> [cheia|perto] [1300|390]. GPU=1 usa a placa de vídeo, bem mais rápido.
+// (tela cheia do navegador) e onde o navegador não oferece (iPhone: só pelo estilo). Uso: node tests/moto-cheia.mjs <endereço base, com /moto/> [cheia|perto|dentro] [1300|390]. GPU=1 usa a placa de vídeo, bem mais rápido.
 import { spawn } from 'node:child_process'; import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 const B = process.argv[2] ?? 'http://localhost:5173/moto/', porta = 20000 + process.pid % 12000, perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'cheia-')), d = (ms) => new Promise((r) => setTimeout(r, ms));
 const ch = spawn(process.env.CHROME ?? 'google-chrome', ['--headless=new', '--no-sandbox', ...(process.env.GPU ? ['--use-angle=gl', '--ignore-gpu-blocklist'] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']), `--remote-debugging-port=${porta}`, `--user-data-dir=${perfil}`, 'about:blank'], { stdio: 'ignore' });
@@ -10,14 +10,14 @@ let t, falhas = 0; for (let i = 0; i < 60 && !t; i++) { try { t = (await (await 
 const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((r) => ws.addEventListener('open', r)); let n = 0; const P = new Map(), erros = [];
 ws.addEventListener('message', (e) => { const m = JSON.parse(e.data); if (m.id) { P.get(m.id)?.(m); P.delete(m.id); } else if (m.method === 'Runtime.exceptionThrown') erros.push(m.params.exceptionDetails.exception?.description); else if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') erros.push(m.params.args.map((a) => a.value ?? a.description).join(' ')); });
 const c = (method, params = {}) => new Promise((r) => { const id = ++n; P.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
-const PARTE = process.argv[3];   // 'cheia' ou 'perto': só essa parte (para rodar as duas ao mesmo tempo)
+const PARTE = process.argv[3];   // 'cheia', 'perto' ou 'dentro': só essa parte (para rodar todas ao mesmo tempo)
 const js = async (x) => { const r = await c('Runtime.evaluate', { expression: `(()=>{${x}})()`, returnByValue: true }); if (r.result.exceptionDetails) throw new Error(r.result.exceptionDetails.exception?.description); return r.result.result.value; };
 const ok = (b, x) => { if (!b) falhas++; console.log(b ? '✓' : '✗', x); };
 const tocar = async (sel) => { const [x, y] = await js(`const b=document.querySelector('${sel}');b.scrollIntoView({block:'nearest'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]`); for (const type of ['mousePressed', 'mouseReleased']) await c('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1 }); await d(700); };
 const esc = async () => { for (const type of ['keyDown', 'keyUp']) await c('Input.dispatchKeyEvent', { type, key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 }); await d(500); };
 const estado = () => js(`const m=document.querySelector('.moto-tela'),r=m.getBoundingClientRect(),p=document.querySelector('.palco-moto').getBoundingClientRect(),v=document.querySelector('.palco-moto canvas').getBoundingClientRect(),b=document.querySelector('.moto-cheia-b').getBoundingClientRect();return {cheia:m.classList.contains('moto-cheia'),nativa:!!document.fullscreenElement,cobre:r.x<=0&&r.y<=0&&r.right>=innerWidth&&r.bottom>=innerHeight,parte:p.height/innerHeight,tela:Math.abs(v.width-p.width)<4,botao:b.x>=0&&b.right<=innerWidth&&b.y>=0,larga:document.documentElement.scrollWidth<=innerWidth}`);
 await c('Page.enable'); await c('Runtime.enable');
-if (PARTE !== 'perto') for (const [w, h] of [[1300, 880], [390, 844]]) for (const nativa of [true, false]) {
+if (!PARTE || PARTE === 'cheia') for (const [w, h] of [[1300, 880], [390, 844]]) for (const nativa of [true, false]) {
   await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 }); await c('Page.navigate', { url: 'about:blank' }); await c('Page.navigate', { url: `${B}pecas/#MOTO` });
   for (let i = 0; i < 40; i++) { await d(300); if (await js(`return !!document.querySelector('.moto-cheia-b')&&!!document.querySelector('.palco-moto canvas')`)) break; } await d(1500);
   if (!nativa) await js('Element.prototype.requestFullscreen=undefined');
@@ -38,7 +38,7 @@ const parada = async () => { const r = await c('Runtime.evaluate', { awaitPromis
 const rato = (type, x, y, o = {}) => c('Input.dispatchMouseEvent', { type, x, y, button: 'left', clickCount: 1, ...o }), dedo = (type, ...p) => c('Input.dispatchTouchEvent', { type, touchPoints: p.map(([x, y], id) => ({ x, y, id })) });
 const visivel = (sel) => js(`const e=document.querySelector('${sel}');return !!e&&e.getClientRects().length>0`), marcado = (sel) => js(`return document.querySelector('${sel}').getAttribute('aria-pressed')==='true'`);
 const RODA_T = [0, -0.063, 0.3069], RODA_D = [1.363, -0.06, 0.2959];
-if (PARTE !== 'cheia') for (const [w, h] of [[1300, 880], [390, 844]].filter(([x]) => !process.argv[4] || x === +process.argv[4])) {
+if (!PARTE || PARTE === 'perto') for (const [w, h] of [[1300, 880], [390, 844]].filter(([x]) => !process.argv[4] || x === +process.argv[4])) {
   const cel = w < 500; await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: cel }); await c('Emulation.setTouchEmulationEnabled', { enabled: cel }); await c('Page.navigate', { url: 'about:blank' }); await c('Page.navigate', { url: `${B}pecas/#MOTO` });
   for (let i = 0; i < 60; i++) { await d(300); if (await js(`return /Arraste/.test(document.querySelector('.moto-tela')?.textContent??'')&&!!document.querySelector('.palco-moto').dataset.camera`)) break; }
   await js(`document.querySelector('[data-vista="dir"]').click()`); const antes = await parada(); ok(!(await visivel('[data-inteira]')), `${w} px: de longe, sem o botão de voltar`);
@@ -58,5 +58,15 @@ if (PARTE !== 'cheia') for (const [w, h] of [[1300, 880], [390, 844]].filter(([x
   }
   for (const id of ['roda-d', 'roda-t', 'motor', 'painel', 'suspensao', 'escapamento']) { await js(`const b=document.querySelector('[data-perto="${id}"]');b.focus();`); for (const type of ['keyDown', 'keyUp']) await c('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) }); const q = await parada(); ok(await marcado(`[data-perto="${id}"]`) && q.slice(3, 6).some((x, i) => Math.abs(x - antes[i + 3]) > 0.05), `   botão ${id}, pelo teclado`); }
   await js(`document.querySelector('[data-vista="dir"]').click()`); const dep = await parada(); ok(dep.slice(0, 8).every((x, i) => Math.abs(x - antes[i]) < 0.02), '   a vista pronta volta ao mesmo enquadramento'); ok(await js('return document.documentElement.scrollWidth<=innerWidth'), '   sem rolagem lateral');
+}
+// ---------- Peças por dentro com as malhas detalhadas (P91): só baixam quando o modo abre, chegam todas, e o toque continua achando a peça ----------
+if (!PARTE || PARTE === 'dentro') for (const [w, h] of [[1300, 880], [390, 844]].filter(([x]) => !process.argv[4] || x === +process.argv[4])) {
+  await c('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 500 }); await c('Page.navigate', { url: 'about:blank' }); await c('Page.navigate', { url: `${B}pecas/#MOTO` });
+  for (let i = 0; i < 60; i++) { await d(300); if (await js(`return /Arraste/.test(document.querySelector('.moto-tela')?.textContent??'')&&!!document.querySelector('.palco-moto').dataset.camera`)) break; }
+  const baixou = () => js(`return performance.getEntriesByType('resource').filter((r)=>r.name.includes('/pecas/moto/')&&r.responseEnd>0).length`), pronto = async () => { for (let i = 0; i < 200; i++) { if (await js(`return document.querySelector('.palco-moto')?.dataset.dentro?.startsWith('pronto')??false`)) return true; await d(200); } return false; };
+  ok(await baixou() === 0, `${w} px: em "Só a moto", nenhum arquivo das peças de dentro`); await js(`document.querySelector('[data-modo="pecas"]').click();document.querySelector('[data-vista="dir"]').click()`); ok(await pronto() && await baixou() === 6, '   "Peças por dentro" aberto: as 6 regiões chegaram'); await d(900);
+  const c0 = await parada(), [x0, y0, W, H] = await quadro();
+  for (const [id, P] of [['roda.d', [1.363, -0.05, 0.02]], ['u15.1', [0.7, -0.167, 0.3]], ['freio.t.disco', [-0.095, -0.065, 0.307]]]) { const [px, py] = naTela(c0, P), X = x0 + px * W, Y = y0 + py * H; await rato('mousePressed', X, Y); await rato('mouseReleased', X, Y); await d(300); const achou = await js(`return [...document.querySelectorAll('.moto-tela a[href^="#CAT/"]')].pop()?.hash`); ok(achou === `#CAT/${id}`, `   clique em ${id} abre a linha da ficha (${achou})`); }
+  await c('Page.navigate', { url: 'about:blank' }); await c('Page.navigate', { url: `${B}pecas/#MOTO/u15.1` }); await d(800); ok(await pronto(), '   #MOTO/u15.1 abre com as malhas');
 }
 ok(erros.length === 0, `console sem erros ${erros.slice(0, 3).join(' | ')}`); ws.close(); ch.kill(); await d(500); fs.rmSync(perfil, { recursive: true, force: true }); console.log(falhas ? `${falhas} falhas` : 'tudo certo'); process.exit(falhas ? 1 : 0);

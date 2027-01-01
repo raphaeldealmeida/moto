@@ -2,6 +2,7 @@
 // e o eixo e os rolamentos do pivô da balança, em L1. Nenhuma tem cota publicada: tamanho típico e posição ancorada no
 // cabeçote, no virabrequim, no tambor seletor e no pivô do modelo (suposição declarada em cada ficha). Nada entra em conta.
 import { type Subst } from '../parametros';
+import { TAMBOR } from './cambio-viva';
 import { comY, esc, prismaEm, soma, type Forma, type Geometria, type V3 } from './freio-d';
 import { refTrem } from './trem-forca';
 
@@ -15,7 +16,7 @@ export const COTAS_LOTE22: Record<string, string> = {
   'p02.1': `tubo do SAI com mangueira e braçadeira: tubo Ø 10 mm (${SUP}) da unidade do SAI à face da frente do cabeçote (suposição de caminho)`,
   'p13.1': `balanceador: eixo Ø 30 × 120 mm com contrapeso (setor de Ø 70 × 30 mm fora do centro) (${SUP}); posição 100 mm à frente e 40 mm abaixo do virabrequim é suposição; os rolamentos do balanceador são 6203 e 6204N (20 × 47 × 14), do catálogo da UG2, e não foram desenhados; a massa e o ângulo do contrapeso não são publicados`,
   'p13.7': `engrenagem movida do balanceador: 40 dentes, raio primitivo 32 mm e largura 8 mm (suposição: nenhuma fonte dá o número de dentes), no eixo do balanceador`,
-  'p12.7': `interruptor do indicador de ponto morto: cilindro Ø 16 × 20 mm (${SUP}) na lateral do cárter, no lado da corrente, no nível do tambor seletor (suposição de posição)`,
+  'p12.7': `interruptor do indicador de ponto morto: cilindro Ø 16 × 20 mm (${SUP}) na lateral do cárter, no lado da corrente, na ponta do tambor seletor (suposição de posição)`,
   'p11.17': `trinco do tambor: caixa 30 × 10 × 30 mm (${SUP}) na ponta do tambor seletor, do lado oposto à corrente (suposição de posição); a mola e o rolete não foram desenhados`,
   'p28.17': `eixo do pivô da balança: cilindro Ø 18 × 260 mm (${SUP}), no pivô do modelo (fato balanca.comprimento e balanca.angulo_pivo, foto-calibrados); diâmetro e comprimento são suposição`,
   'p28.5': `rolamentos de agulhas do pivô (quantidade 2): anéis de 22 × 16 × 16 mm (${SUP}; o catálogo não dá a medida do DG171018) a ±100 mm do plano médio, no eixo do pivô (suposição de posição)`,
@@ -53,9 +54,9 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
     formas: [{ tipo: 'engrenagem', centro: comY(B, -lc * 0.05), eixo: Y, raio: 0.032, dentes: 40, largura: 0.008, furo: 0.015 }] });
 
   // Tambor seletor (mesmo ponto do lote 21): interruptor de neutro e trinco.
-  const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2;
-  g.push({ id: 'p12.7', cor: '#8c6bb1', explosao: [0, lc * 0.1, 0], rotulo: [xT, lc * 0.09, zT],
-    formas: [{ tipo: 'cilindro', centro: [xT, lc * 0.09, zT], eixo: Y, raio: 0.008, comprimento: 0.02 }] });
+  const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2, tN: V3 = [O[0] + TAMBOR[1] / 1000, 0, O[2] + TAMBOR[0] / 1000];   // o interruptor fica na ponta do tambor, no lugar em que a página do câmbio o desenha
+  g.push({ id: 'p12.7', cor: '#8c6bb1', explosao: [0, lc * 0.1, 0], rotulo: comY(tN, lc * 0.098),
+    formas: [{ tipo: 'cilindro', centro: comY(tN, lc * 0.098), eixo: Y, raio: 0.008, comprimento: 0.02 }] });
   g.push({ id: 'p11.17', cor: '#8c6bb1', explosao: [0, -lc * 0.1, -0.03], rotulo: [xT + 0.02, -lc * 0.07, zT + 0.02], formas: [cx([xT + 0.02, -lc * 0.07, zT + 0.02], [0.03, 0.01, 0.03])] });
 
   // Pivô da balança: eixo e dois rolamentos de agulhas.
