@@ -114,6 +114,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
+| P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | aberta |
+| P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | aberta |
+| P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -898,7 +901,7 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 
 ## P89: unidade do ABS em 3D detalhado
 
-**Pedido do dono (31/12/2026):** a unidade do ABS (JR131984) é a peça do sistema que ficou sem 3D detalhado.
+**Pedido do dono (31/12/2026):** a unidade do ABS (JR131984) é a peça do sistema que ficou sem 3D detalhado. Pedido repetido no mesmo dia, junto com a caixa do filtro de ar (P97).
 **Ler:** prancha 37 da UG2 (`lab/public/catalogo/fotos/ug2-37.jpg`); ficha `abs.unidade`; a P87; `lab/src/pecas/freio-d.ts` (`abs.unidade`, `r.abs` e as pontas das mangueiras) e `freio-t.ts`; `ref/blender/freio_d_ug2.py` e `abs_ug2.py`; skill `mecanismo-vivo`.
 **Situação:** nas páginas dos dois freios, na moto inteira e na ficha, a unidade é uma caixa roxa de 90 × 75 × 65 mm com um cilindro embaixo. Tamanho e forma são supostos, e o cilindro não aparece nas fotos nem na prancha. A ficha só tem foto da unidade antiga, de um canal (JL131929).
 
@@ -1002,7 +1005,7 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 
 **C. Uma foto só, peça simples: 9 fichas.** Velas (`p24.1`, `p24.2`), tubos do guidão (`direcao.guidao`, `p39.7`), discos da embreagem, rolamento do acionador (`p18.14`), interruptor do freio (`p34.9`), ECU e chave de ignição (`p39.18`). Dá para fazer com medida de norma ou de fato já registrado; dizer na ficha que o outro lado é suposto.
 
-**Fora desta pendência:** unidade do ABS (P89); 12 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (cavaletes, protetor da corrente, cubo da coroa, caixa do filtro de ar e outras; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
+**Fora desta pendência:** unidade do ABS (P89); 12 fichas que só têm o desenho de conjunto da 99rpm, e a corrente, que só tem a foto do kit: precisam de foto antes (cavaletes, protetor da corrente, cubo da coroa, e outras; a caixa do filtro de ar já tem fotos e virou a P97; os cavaletes têm anúncio na ChapaMotoParts: 00531634 e 00531637); carcaça do motor (`u10.2`) e quadro (`u25.1`), cujas fotos mostram o motor montado e não a peça; e quatro peças da embreagem antiga, sem código da UG2 (`p18.7` a `p18.10`).
 
 **Feito em 31/12/2026, suportes do motor:** `ref/blender/suporte_motor_ug2.py`, dois GLB (`suporte-motor-e` e `-d`). O direito tinha dez fotos na ChapaMotoParts (00531652 e 00515311); a lista dizia, errado, que só havia desenho. O braço é espelho do esquerdo (números de fundição JL113400 e JL113401, e os mesmos pontos servem às fotos dos dois lados); a chapa do radiador é diferente em cada lado e foi feita à parte. Quatorze pontos em cinco fotos deram a posição das pontas (erro médio 1,5 px); a escala vem dos furos M8 e é suposta. Silhueta nas mesmas cinco fotos: IoU de 0,83 a 0,86 (só verificação, porque as fotos serviram para montar). Juízes às cegas, terceira rodada: braço 3,4 e 3,5; chapa esquerda 3,5 e 3,0; chapa direita 3,0 e 3,0. As duas chapas ficam abaixo da meta, com o motivo na ficha. Ainda não estão na moto inteira (P91).
 
@@ -1066,3 +1069,61 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 **Aberto na forma (3,1 e 3,1 de 5):** vincos moles, lado de dentro ondulado, ponta de trás aguda. Só mexer se aparecer na moto inteira.
 **Pronto:** nenhum pedaço antigo das tampas em `mapa_antigas.py`; nada atravessa nada à vista, de perto e dos dois lados; silhueta nas fotos do giro igual ou melhor; casca até 9,5 MB (está em 9,34); `tests/moto-cheia.mjs` passa (com `GPU=1`, em partes, é bem mais rápido).
 **Não fazer:** esticar a peça para caber; desenhar o adesivo.
+
+## P96: a tampa da embreagem sai por fora ao separar as peças
+
+**Pedido do dono (31/12/2026):** na vista explodida de `#MOTO/u15.1`, a tampa deve ficar do lado de fora, respeitando a ordem de montagem, e não no meio da embreagem. (O pedido diz "rampa"; `u15.1` é a tampa, e é ela que aparece no lugar errado.)
+**Ler:** `lab/src/pecas/simples-da-malha.ts` (`NA_MOTO`); `deslocar` em `lab/src/pecas/embreagem.ts`; a linha `dir:` em `lab/src/ui/moto.ts`; pranchas 15 a 17 da UG2.
+**Causa (vista no código e na tela):** com "Separar as peças" no máximo, `moto.ts` multiplica o deslocamento de cada peça por 2,5. A tampa anda 0,12 × 2,5 = 0,30 m para a direita. As peças da embreagem, que ficam por dentro dela, andam de 0,11 m (`u17.5`) a 0,95 m (`p16.6`, a haste do acionador). A tampa para no meio dos discos.
+**Fazer:**
+1. Dar à tampa um deslocamento maior que o da última peça de dentro (hoje 0,381), com folga para a espessura dela. Tirar o número do maior `deslocar`, e não escrever outro à mão, para não voltar a errar quando a embreagem mudar.
+2. Conferir, pelas pranchas, a ordem das outras peças que a tampa cobre do lado direito, e corrigir as que ficarem por fora dela sem motivo.
+3. Conferir a mesma regra no tanque interno (`u41.1`), a outra peça de `NA_MOTO`.
+4. Teste: com a separação em 25, 50 e 100 %, a tampa fica mais para fora que todas as peças da embreagem.
+
+**Pronto:** em `#MOTO/u15.1`, separando aos poucos, a tampa sai primeiro e nenhuma peça da embreagem a atravessa; em 0 % tudo volta ao lugar; a tampa continua alcançável na tela, também no celular; testes passam e console sem erros.
+**Não fazer:** mudar a posição montada da tampa; encolher a separação da embreagem em `#F5-TREM`, que usa a mesma função.
+
+## P97: caixa do filtro de ar em 3D detalhado
+
+**Pedido do dono (31/12/2026):** modelo 3D da DT581064.
+**Ler:** prancha 19 da UG2 (`lab/public/catalogo/fotos/ug2-19.jpg`); ficha `injecao.caixa_filtro_ar`; `lab/src/pecas/injecao.ts` (`caixaFiltro`); `SOLTAS` em `lab/src/ui/inj/cena.ts`; `ref/blender/solidos.py` e `inj_ug2.py`; `docs/lotes/regua-juizes.md`; skills `referencias` e `mecanismo-vivo`.
+**Situação:** na página da injeção, na moto inteira e na ficha ela é uma caixa de 200 × 180 × 160 mm com outra menor, de tamanho, forma e lugar supostos (`injecao.caixa_filtro_x`). A ficha só tem desenho.
+
+**Referências achadas em 31/12/2026 (ChapaMotoParts, abrem com `ref/catalogo/chapamoto.py --fotos`; ainda não registradas na ficha):**
+
+| Peça | Anúncio | Fotos que servem |
+|---|---|---|
+| Caixa de baixo, com o tubo de saída | `00515515`, `/caixa-de-ar-dominar-d200-2023-2025-original` | 1 a 5 (dois lados, frente, costas e por dentro) |
+| Caixa de baixo, sem o tubo | `00531750`, `/caixa-de-ar-dominar-ns-200-2025-2026-original` | 1 a 3 (a 1 tem a moto ao lado) |
+| Tampa com o duto de entrada | `00515524`, `/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original` | 1 a 6 (por fora, por dentro e os lados) |
+
+As imagens seguintes de cada anúncio são de outros produtos. Falta foto do elemento (DT581062) e das juntas (DT581028): procurar. Os anúncios não citam o código DT581064; a forma bate com a prancha 19, e isso fica dito na ficha.
+
+**O que as fotos mostram, à primeira vista (confirmar no inventário):** caixa alta de plástico preto, que afina para baixo, com o fundo inclinado e um rebaixo arredondado nas costas; saída redonda na face da frente, perto do topo; bico do respiro ao lado e dreno embaixo; quatro orelhas na boca; tampa com um X em relevo e nervuras; duto de entrada sanfonado, curvo, preso à tampa.
+**Fazer:**
+1. Registrar as fotos na ficha e procurar cota publicada, da caixa ou do elemento. Sem cota, tirar a escala do tubo de saída, que encaixa no corpo de borboleta já modelado, ou do parafuso M6 × 30 (KBUA0630; a medida é leitura do código, a confirmar).
+2. Inventário por um juiz sem contexto.
+3. Script no Blender com malhas separadas: caixa, tampa, duto, elemento, duas juntas, tubo de saída (JL581046), abraçadeiras, respiro, dreno e quatro parafusos.
+4. Pôr no lugar da caixa atual em `#F5-INJ`, na moto inteira e na ficha, com a saída na boca do corpo de borboleta; transparente onde hoje é. Ligar as fichas dos itens 2 a 11 da prancha que existirem.
+5. Vista explodida na ordem da prancha: parafusos, tampa com duto, junta, elemento, junta, caixa.
+6. Em "O caminho do ar e da gasolina" e "Só o caminho do ar", o ar entra pelo duto, atravessa o elemento e sai pelo tubo.
+
+**Pronto:** nada atravessa quadro, amortecedor, bateria nem tanque; a saída encontra o corpo de borboleta; 2 a 3 juízes às cegas com média ≥ 3,5, ou o motivo na ficha; `facetas.test.ts` e os outros testes passam; página leve e sem erro de console.
+**Não fazer:** extrudar contorno de foto; copiar a etiqueta da loja; usar a caixa da carburada como modelo; chamar de medida; mudar a conta do consumo (E019).
+
+## P98: tanque detalhado na página da injeção
+
+**Pedido do dono (31/12/2026):** em `#F5-INJ`, com "O que ver" em "O caminho do ar e da gasolina", o tanque transparente não parece um modelo 3D detalhado.
+**Ler:** `lab/src/ui/inj/cena.ts` (opacidade do `tanque`, gasolina `nivel`), `pecas.ts` e `separar.ts`; `ref/blender/inj_ug2.py` (malha `tanque` e a bomba) e `tanque_ug2.py`; a entrada `tanque-interno` em `lab/src/ui/pecas-soltas.ts`; a parte do tanque na P92.
+**Situação:** o tanque da página é uma caixa de cantos redondos, aberta em cima, de 218 × 118 × 86 mm, feita só para o corte da bomba. O tanque detalhado da UG2 já existe (`tanque-interno.glb`, ficha `u41.1`), com uns 440 × 296 × 259 mm, e não é usado aqui. Não é só trocar o arquivo: bomba, boia, mangueira e gasolina foram postas para a caixa pequena.
+**Fazer:**
+1. Usar `tanque-interno.glb` em todas as vistas em que o tanque aparece: "tudo", "gasolina", "EVAP", "Separar" e "Desmontar". Um arquivo só, sem cópia da forma.
+2. Pôr a flange da bomba na `sede_bomba` do tanque e o sensor de nível na abertura dele, e refazer o caminho da mangueira até o injetor. Conferir `injecao.bomba_x` (suposto, 0,72 m) contra esse lugar: pela caixa da malha `sede_bomba`, o centro dela cai perto de 0,85 m, conta rápida a refazer; se mudar o fato, atualizar a proveniência e quem o usa.
+3. Gasolina com a forma de dentro do tanque, cortada na altura do nível, no lugar da caixa amarela. O nível segue os litros do controle; se for aproximado, dizer na página.
+4. Transparência que deixe ler a forma: contorno, solda, gargalo e relevos visíveis, com a bomba e a gasolina à vista por dentro, nos temas claro e escuro.
+5. No corte "A bomba no tanque", usar o mesmo tanque cortado. Se a vista de perto ficar pior, manter a caixa só nela e dizer por quê.
+6. Conferir as etiquetas ("Tanque", "Bomba", "Mangueira") e as câmeras `tanque`, `porTanque`, `bomba` e `evap`.
+
+**Pronto:** visto de lado, o tanque é reconhecível como o da ficha `u41.1` e cabe sob a capa; bomba e sensor nas aberturas dele; nada atravessa o casco; a gasolina não sai do tanque em nenhum nível; conferido nas seis perguntas, em "Separar" e no celular; dois juízes às cegas preferem o novo ao atual; testes passam e console sem erros.
+**Não fazer:** mudar a forma do tanque da ficha; mudar a conta do consumo; chamar de medida.
