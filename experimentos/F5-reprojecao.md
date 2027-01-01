@@ -42,6 +42,12 @@ Câmera ajustada nas âncoras: 424 px/m, guinada +13,5° (a câmera fica à fren
 
 **Diagnóstico da rodada 1: erro de método, não de modelo.** "Deixa uma peça fora" só protege a peça julgada. Se outra peça está muito errada, como o pivô a 10 cm, ela entra na câmera que julga as demais e contamina todas. Os pneus, que têm medida oficial, "falharam" por causa disso. A regra foi revista **depois de ver a rodada 1**, e isso fica registrado: os vereditos das rodadas 3 e 4 não são cegos. A revisão segue o contrato do resto do laboratório, em que dado de calibração não valida. As âncoras ajustam a câmera e mostram o erro do próprio ajuste; elas provam que a foto serve, mas não são validadas por ela.
 
+## Atualização de 01/01/2027 (P121 e P111)
+
+- **O pivô não vem mais desta foto.** As oito fotos do giro da UG2, com as câmeras da P122, o põem a 571 mm do eixo da roda e 0,166 rad acima da horizontal (`docs/lotes/cambio-corrente-p121.md`). Esta foto, sozinha, dava 553 mm e 0,134 rad: a marca dela fica a 25 mm do lugar novo e virou conferência. As duas leituras supõem que a porca grande da chapa é a do pivô.
+- **A tampa da embreagem passou a cair perto.** O câmbio mudou de lugar pelas fotos do giro, e esta foto não entrou naquela conta. O erro caiu de 19,4 para 12,8 mm, e o veredito foi de "falha" para "a foto não resolve". É conferência, não validação: a marca supõe que o emblema fica sobre o eixo de entrada.
+- As tabelas e os achados abaixo guardam os números de cada rodada.
+
 ## Achados
 
 - **Disco do lado direito.** O disco e a roda fônica aparecem na frente dos raios na foto do lado direito. Na foto do lado esquerdo do manual colombiano, o disco aparece atrás dos raios.

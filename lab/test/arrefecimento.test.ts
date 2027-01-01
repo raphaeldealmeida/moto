@@ -76,7 +76,7 @@ describe('arrefecimento em 3D (P10.2)', () => {
     if (caixa.tipo !== 'caixa') throw new Error('cabeçote');
     expect(norma(sub(caixa.centro, r.cabecote))).toBeLessThan(1e-12);   // mesmo cabeçote do trem de força
     expect(dot(sub(r.termostato, r.cabecote), r.e)).toBeGreaterThan(0.02);
-    expect(r.bomba[1]).toBeLessThan(-0.11);   // por fora da carcaça (±0,11 m), lado direito
+    expect(r.bomba[1]).toBeCloseTo(-0.053, 9);   // lado direito, à frente da tampa da embreagem, e não por fora dela: fotos do giro (P112)
     expect(r.bomba[2]).toBeLessThan(r.cabecote[2] - 0.15);
   });
 

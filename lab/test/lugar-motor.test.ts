@@ -25,7 +25,7 @@ describe('lugar do motor (P116)', () => {
   });
   it('as malhas presas ao motor andam com ele: bomba e termostato, engrenagem da primária, elétrica, partida e admissão', () => {
     const a = refArref(), q = QUADROS.termostato, t = [q.o[0] / 1000 - K[0], q.o[2] / 1000 - K[2]], f = [r.cilindro[2], -r.cilindro[0]];
-    QUADROS.bomba.o.forEach((x, i) => expect(x / 1000).toBeCloseTo(a.bomba[i], 9)); expect(a.bomba[0] - K[0]).toBeCloseTo(0.04, 9); expect(a.bomba[2] - K[2]).toBeCloseTo(-0.06, 9);
+    QUADROS.bomba.o.forEach((x, i) => expect(x / 1000).toBeCloseTo(a.bomba[i], 9)); expect(a.bomba[0] - K[0]).toBeCloseTo(0.0674, 9); expect(a.bomba[2] - K[2]).toBeCloseTo(-0.007, 9);
     expect(t[0] * r.cilindro[0] + t[1] * r.cilindro[2]).toBeCloseTo(0.2055, 6); expect(t[0] * f[0] + t[1] * f[1]).toBeCloseTo(0.0798, 6);
     expect(EIXO_MOTOR[0] - EIXO_EMBREAGEM[0]).toBeCloseTo(1000 * (K[0] - r.eixoEntrada[0]), 6); expect(EIXO_MOTOR[1] - EIXO_EMBREAGEM[1]).toBeCloseTo(1000 * (K[2] - r.eixoEntrada[2]), 6);
     expect(Math.abs(MOTO[0])).toBeCloseTo(1000 * K[0], 6); expect(refEletrica().virabrequim).toEqual(K); expect(Math.atan2(EIXOS.inter[1], EIXOS.inter[0]) * G - 65).toBeCloseTo(inclina - 20.05, 6);

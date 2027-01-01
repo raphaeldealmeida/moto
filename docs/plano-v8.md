@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 331 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 332 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,17 +583,14 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117 | 01/01/2027 | |
-| 1 | P121 · triângulo do câmbio, P111 · corrente, balança e pivô, e P112 · bomba d'água e cilindro mestre, um agente só. A P121 entra aqui porque o pinhão decide a linha da corrente e o pivô | em andamento, no CLI | P118 |
-| 2 | P91, lotes 3 a 6 · o que ainda é da moto antiga | em andamento, no CLI | as que mexem na casca |
-| 3 | P131 · esticador da corrente em caracol. Erro visto pelo dono em três telas, e curto de acertar; mexe no mesmo arquivo da balança que a P111, por isso vem logo depois dela | espera a 1 | P111 |
-| 4 | P132 · altura do guidão na moto inteira, pista e fontes da direção. Erro visível, e a busca do batente serve à P128; o cilindro mestre está com a P112 | espera a 1 | P112 |
-| 5 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | espera a 1 e a 2; a etapa 1 (fotos do quadro nu, medidas e regra) pode começar antes, no CLI | as que mexem na casca |
-| 6 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 5 | as que mexem na casca |
-| 7 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 6 | as que mexem na casca |
-| 8 | P124 · dois enquadramentos, P134 · anel do tensor e aba do cubo, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | espera a 1 | |
-| 9 | P133 · mola do garfo, um valor só. Muda pouco o que se vê, e mexe nos fatos e nos casos, que a P121 também refaz | espera a 1 | P121 |
-| 10 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117; P121, P111 e P112 | 01/01/2027 | |
+| 1 | P91, lotes 3 a 6 · o que ainda é da moto antiga | em andamento, no CLI | as que mexem na casca |
+| 2 | P131 · esticador da corrente em caracol, P132 · altura do guidão, pista e fontes da direção, e P133 · mola do garfo, um agente só. Erros vistos pelo dono e na conferência | em andamento, no CLI | |
+| 3 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | espera a 1; a etapa 1 (fotos do quadro nu, medidas e regra) pode começar antes, no CLI | as que mexem na casca |
+| 4 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 3 | as que mexem na casca |
+| 5 | P115 · aba do painel, tampa central e moldura da rabeta | espera a 4 | as que mexem na casca |
+| 6 | P124 · dois enquadramentos, P134 · anel do tensor e aba do cubo, P135 · tampa da embreagem e mecanismo de troca, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | próxima vaga | |
+| 7 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -722,8 +719,8 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P108 · Comprimir os arquivos de `detalhado/` (65 para 28 MB) e fixar o sorteio das peças que somem de perto.
 - [x] P109 · Tensor: vista da boca aprovada por três juízes, média 3,67 (01/01/2027). Só verificação.
 - [x] P110 · Platô da embreagem refeito pela face que a foto mostra; juízes 3,5, antes 2,0 (01/01/2027). Só verificação.
-- [ ] P111 · Linha da corrente, largura da balança e pivô.
-- [ ] P112 · Tampa da bomba d'água e cilindro mestre dianteiro que entram em peças vizinhas.
+- [x] P111 · Linha da corrente, pivô e balança no lugar (01/01/2027). Só verificação.
+- [x] P112 · Bomba d'água no lugar; mestre espera o guidão (P132) (01/01/2027). Só verificação.
 - [x] P113 · Tensor: acabamento, menos o degrau do anel (P134) (01/01/2027). Só verificação.
 - [x] P114 · Molas da embreagem em copos, pela foto da UG2; cubo e platô abaixo da meta (P130) (01/01/2027). Só verificação.
 - [ ] P115 · Tampa central, moldura da rabeta e aba do painel: subir à meta dos juízes.
@@ -731,7 +728,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P117 · Filtro em linha: código da UG2 não confirmado, dúvida mantida (01/01/2027). Só verificação.
 - [x] P118 · Embreagem assistida e deslizante em 3D: rampas, dois passos novos e controle; três de três juízes entendem só pela tela (01/01/2027). Só verificação.
 - [x] P120 · Moto inteira: o endereço guarda a visão, com botão de copiar o link (01/01/2027).
-- [ ] P121 · Triângulo do câmbio: medida melhor.
+- [x] P121 · Câmbio, pinhão e embreagem no lugar lido nas fotos (01/01/2027). Só verificação.
 - [x] P122 · Lados da casca na altura das fotos; motor de dentro a 4,6 mm da carcaça (01/01/2027). Só verificação.
 - [ ] P123 · Caixa de ar: o que é suposto e o acabamento da tampa.
 - [ ] P124 · Dois enquadramentos: bomba d'água no arrefecimento e "Pistão" na lubrificação (os três nomes fora do quadro estão feitos).
@@ -745,6 +742,7 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [ ] P132 · Direção: altura do guidão na moto inteira, pista, roscas e fontes.
 - [ ] P133 · Rigidez da mola do garfo: um valor só na Aula 16 e no E009.
 - [ ] P134 · Miúdos: anel do tensor e lado da aba do cubo.
+- [ ] P135 · Tampa da embreagem, mecanismo de troca, saída do radiador e acabamento da balança.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

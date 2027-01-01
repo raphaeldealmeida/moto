@@ -110,5 +110,5 @@ export const CORTE_EIXO = -22;
 /** Fora do desenho: o pinhão (o daqui engrena na corrente) e o que não gira. */
 export const DO_CAMBIO = Object.keys(CAMBIO).filter((n) => ['entrada', 'saida'].includes(CAMBIO[n].arquivo) && n !== 'pinhao' && n !== 'anel_o');
 /** O que segura o pinhão acompanha o lugar dele. */
-export const AJUSTE: Record<string, number> = { placa_pinhao: -2.6, parafusos_pinhao: -2.6 };
+export const AJUSTE: Record<string, number> = { placa_pinhao: 0.4, parafusos_pinhao: 0.4 };
 export { DESVIO_CAMBIO, EIXO_E, LUGAR_CAMBIO, LUGAR_MOTOR, pintar, type Tinta };

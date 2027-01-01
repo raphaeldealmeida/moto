@@ -1,7 +1,9 @@
 // P48: o câmbio que trabalha. Nada atravessa nada, um só par preso por vez, e a relação de cada marcha na cena é a dos dentes do manual.
 import { describe, expect, it } from 'vitest';
 import { valor } from '../src/parametros';
-import { ALVO, Caixa, CAMINHO, COTAS, curso, DURACAO, INDICE_MOLA, NOMES, PARTES, pose, POSICAO, posMola, PRENDE, presos, relacao, SEQUENCIA, total, type Desliza, type Estado, type Marcha, type Par } from '../src/pecas/cambio-viva';
+import { ALVO, Caixa, CAMINHO, COTAS, curso, DURACAO, EIXO_E, EIXO_T, INDICE_MOLA, NOMES, PARTES, pose, POSICAO, posMola, PRENDE, presos, relacao, SEQUENCIA, TAMBOR, total, type Desliza, type Estado, type Marcha, type Par } from '../src/pecas/cambio-viva';
+import { refTrem } from '../src/pecas/trem-forca';
+import { DESVIO_CAMBIO } from '../src/ui/cambio-no-lugar';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const PASTA = '../public/pecas/detalhado', bruto = new Map((['entrada', 'saida', 'seletor', 'troca'] as const).flatMap((a) => [...pecasDoGlb(`${PASTA}/cambio-${a}.glb`)]));
@@ -39,7 +41,7 @@ describe('câmbio que trabalha (P48)', () => {
   }, 240000);
   it('P82: o pinhão tem os dentes e o passo da corrente 520: vale do rolete no raio primitivo menos o raio do vale (5,15 mm)', () => {
     const z = valor('trans.z_pinhao'), rp = (valor('corrente.passo') * 1000) / 2 / Math.sin(Math.PI / z), t = bruto.get('pinhao')!, fundos = new Map<number, number>(); let ponta = 0;
-    for (let i = 0; i < t.length; i += 3) { const r = Math.hypot(t[i + 1], t[i + 2]), k = (Math.atan2(t[i + 2], t[i + 1]) / (2 * Math.PI)) * z, d = Math.round(k); ponta = Math.max(ponta, r); if (Math.abs(k - d) < 0.005 && t[i] > 148 && t[i] < 151.5 && r > 24) fundos.set((d + z) % z, r); }
+    for (let i = 0; i < t.length; i += 3) { const r = Math.hypot(t[i + 1], t[i + 2]), k = (Math.atan2(t[i + 2], t[i + 1]) / (2 * Math.PI)) * z, d = Math.round(k); ponta = Math.max(ponta, r); if (Math.abs(k - d) < 0.005 && t[i] > 141 && t[i] < 144.5 && r > 24) fundos.set((d + z) % z, r); }
     expect(2 * rp).toBeCloseTo(71.3, 1); expect(fundos.size).toBe(z); for (const r of fundos.values()) expect(r + 5.15).toBeCloseTo(rp, 1);
     expect(ponta - rp).toBeGreaterThan(3); expect(ponta - rp).toBeLessThan(5);      // a ponta do dente passa do rolete, sem chegar à placa de fora da corrente
   });
@@ -69,5 +71,11 @@ describe('câmbio que trabalha (P48)', () => {
     const c = emMarcha(1); c.pede(0); rodar(c, DURACAO + 3); const b = c.B, a = c.A; rodar(c, 1); expect(c.B).toBeCloseTo(b, 6); expect(a - c.A).toBeGreaterThan(1);
     const d = emMarcha(1); d.pede(6); let A = d.A, B = d.B, pior = 0; for (let i = 0; i < 60 * DURACAO * 8; i++) { d.passo(DT, W); pior = Math.max(pior, Math.abs(d.A - A), Math.abs(d.B - B)); A = d.A; B = d.B; } expect(d.marcha).toBe(6); expect(pior).toBeLessThan(0.12);
   });
-  it('o que não tem fonte aparece como suposto', () => { for (const t of ['Distância entre os dois eixos', 'Desenho dos sulcos do tambor', 'Folga da garra na janela']) expect(COTAS.find((c) => c.o === t)?.origem).toBe('suposto'); });
+  it('o que não tem fonte aparece como suposto', () => { for (const t of ['Lugar dos eixos dos garfos e do trinco', 'Desenho dos sulcos do tambor', 'Folga da garra na janela']) expect(COTAS.find((c) => c.o === t)?.origem).toBe('suposto'); });
+  it('P121: a entrada fica à frente e abaixo da saída; o tambor e o eixo da troca, abaixo dos dois; e a malha é a desse lugar', () => {
+    expect(EIXO_E[1]).toBeGreaterThan(38); expect(EIXO_E[0]).toBeLessThan(-15); expect(TAMBOR[0]).toBeLessThan(EIXO_E[0] - 20); expect(EIXO_T[1]).toBeLessThan(-20);
+    for (const [n, c] of [['eixo_entrada', EIXO_E], ['eixo_saida', [0, 0]], ['tambor', TAMBOR], ['eixo_troca', EIXO_T]] as const) { const v = bruto.get(n)!, l = [1, 2].map((e) => { let a = 1e9, b = -1e9; for (let i = e; i < v.length; i += 3) { a = Math.min(a, v[i]); b = Math.max(b, v[i]); } return (a + b) / 2; }); l.forEach((x, i) => expect(Math.abs(x - c[i]), n).toBeLessThan(0.3)); }
+    let a = 1e9, b = -1e9; const v = bruto.get('pinhao')!; for (let i = 0; i < v.length; i += 3) if (Math.hypot(v[i + 1], v[i + 2]) > 33) { a = Math.min(a, v[i]); b = Math.max(b, v[i]); }
+    expect(Math.abs((a + b) / 2 - DESVIO_CAMBIO - Math.abs(refTrem().yCorrente) * 1000)).toBeLessThan(0.5);      // os dentes do pinhão na linha da corrente
+  });
 });

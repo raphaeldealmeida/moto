@@ -70,7 +70,7 @@ export function referencias(s: Subst = {}): Referencias {
     raioEfetivo,
     centroPinca: comY(soma(eixoRoda, esc(c, raioEfetivo)), yDisco),
     furosGarfo: [[0.0507, -0.0224], [0.008, -0.0546]],
-    mestre: comY(soma(guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.07)),
+    mestre: comY(soma(guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.083)),   // ±7 mm, pelo reservatório e pelo parafuso da mangueira em duas fotos do giro (P112); a altura é a do guidão simples
     topoGarfo, guidao,
     abs: [valor('abs.x', s), 0, valor('abs.altura', s)], tanque: [0.92, 0, 0.78],
     espessuraDisco: valor('freio.d.disco_espessura', s),

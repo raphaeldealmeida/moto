@@ -3,7 +3,7 @@
 import { fato } from '../fatos';
 import { abertura, simular, type EntradaArrefecimento } from '../modelos/arrefecimento';
 import { entradaArrefecimento } from '../parametros';
-import { refArref } from './arrefecimento';
+import { DA_BOMBA, refArref } from './arrefecimento';
 
 export type P3 = [number, number, number];
 export type Arquivo = 'radiador' | 'termostato' | 'bomba' | 'mangueiras';
@@ -34,7 +34,7 @@ export const PARTES: Record<string, Parte> = {
     const ex: P3 = m === 'mangueira_quente' ? [70, 0, 165] : m === 'mangueira_fria' ? [150, -40, -60] : [70, 0, -45], f = m === 'mangueira_quente' ? 'mangueira_termostato_radiador' : m === 'mangueira_fria' ? 'mangueira_radiador_t' : 'mangueira_derivacao';
     return [[m, p('mangueiras', 'fixa', PRETO, ex, f, true)], ...[1, 2].map((i) => [`abracadeira_${m}_${i}`, p('mangueiras', 'fixa', ACO, ex, f)])];
   })),
-  tubo_t: p('mangueiras', 'fixa', '#b58fc9', [115, -70, -110], 'tubo_t'), parafuso_t_1: p('mangueiras', 'fixa', AMARRA, [134, -70, -110], 'tubo_t'), parafuso_t_2: p('mangueiras', 'fixa', AMARRA, [134, -70, -110], 'tubo_t'),
+  tubo_t: p('mangueiras', 'fixa', '#b58fc9', [115, -70, -110], 'tubo_t'), parafuso_t_1: p('mangueiras', 'fixa', AMARRA, [172, -70, -110], 'tubo_t'), parafuso_t_2: p('mangueiras', 'fixa', AMARRA, [172, -70, -110], 'tubo_t'),
 };
 export const NOMES = Object.keys(PARTES);
 /** Líquido parado dentro do radiador (sólidos do GLB). */
@@ -44,10 +44,10 @@ export const AGUAS = ['agua_tubos', 'agua_tanque_e', 'agua_tanque_d'];
 export interface Quadro { x: P3; y: P3; z: P3; o: P3 }
 const R0 = refArref(), mil = (v: readonly number[]): P3 => [v[0] * 1000, v[1] * 1000, v[2] * 1000];
 /** P116: o termostato anda com o cabeçote (205,5 mm do virabrequim ao longo do cilindro, 79,8 para a frente, e mais 15° tombado que ele); a bomba, o tubo em T e a ponta de baixo das mangueiras, com o
- *  virabrequim. Os pontos desses três foram escritos com a bomba em (812,6; 336,3), e `T` os leva ao lugar dela. A mesma conta está em ref/blender/arref_ug2.py. */
-const VIRA = mil(R0.bomba).map((x, k) => x - [40, 0, -60][k]) as P3, GT = Math.atan2(R0.e[0], R0.e[2]) + (14.98 * Math.PI) / 180;
+ *  virabrequim. Os pontos desses três foram escritos com a bomba em (830; 370), o lugar que as fotos do giro dão (P112), e `T` os leva ao lugar dela. A mesma conta está em ref/blender/arref_ug2.py. */
+const VIRA = mil(R0.bomba).map((x, k) => x - [DA_BOMBA.frente * 1000, 0, DA_BOMBA.acima * 1000][k]) as P3, GT = Math.atan2(R0.e[0], R0.e[2]) + (14.98 * Math.PI) / 180;
 const noCilindro = (e: number, f: number, y: number): P3 => [VIRA[0] + e * R0.e[0] + f * R0.f[0], y, VIRA[2] + e * R0.e[2] + f * R0.f[2]];
-const T = (x: number, y: number, z: number, k = 1): P3 => [x + k * (VIRA[0] - 772.6), y, z + k * (VIRA[2] - 396.3)];
+const T = (x: number, y: number, z: number, k = 1): P3 => [x + k * (VIRA[0] - 762.6), y, z + k * (VIRA[2] - 377)];
 export const QUADROS: Record<Arquivo, Quadro> = {
   radiador: { x: [...R0.n] as P3, y: [0, 1, 0], z: [...R0.w] as P3, o: mil(R0.radiador) },
   termostato: { x: [Math.cos(GT), 0, -Math.sin(GT)], y: [0, 1, 0], z: [Math.sin(GT), 0, Math.cos(GT)], o: noCilindro(205.5, 79.8, mil(R0.termostato)[1]) },
@@ -97,9 +97,9 @@ export const INDICE_MOLA: number[] = (() => {
 
 // ---------- Por onde o líquido anda (mm, na moto) ----------
 const Rd = (x: number, y: number, z: number) => naMoto('radiador', [x, y, z]), Te = (x: number, y: number, z: number) => naMoto('termostato', [x, y, z]), Bo = (x: number, y: number, z: number) => naMoto('bomba', [x, y, z]);
-const g = Math.PI / 180, RA = T(923, -121.5, 362.6), RB = T(955, -110.7, 350), T_ALTO = [T(934, -119, 404), T(931.3, -119, 386.2), T(926, -120, 367), T(923, -121.5, 362.6)], T_BAIXO = [T(923, -121.5, 362.6), T(913, -126, 350), T(896, -135.5, 340.2), T(874, -142, 336.3), T(851, -142, 336.3)];
+const g = Math.PI / 180, RA = T(911.3, -86.3, 383.2), RB = T(943, -75.7, 371.3), T_ALTO = [T(920, -93, 406), T(916, -88, 393.5), T(911, -86.5, 382.5)], T_BAIXO = [T(911, -86.5, 382.5), T(900.5, -87.5, 373), T(887, -89, 370), T(868.4, -89, 370)];
 /** A derivação entre o bico do cabeçote, em cima, que recuou, e o tubo em T, que desceu (caminho suposto). */
-const DERIVACAO: P3[] = [[929, -49, 471], [938, -56, 449], [955.5, -67, 419], [974, -80, 389], [980, -90, 363], T(973, -100.5, 353)];
+const DERIVACAO: P3[] = [[929, -49, 471], [938, -52, 449], [951, -56, 424], [963, -61, 401], [968, -67, 383], T(959, -71, 374.5)];
 /** Trechos com o raio do líquido (mm) e quem leva o líquido: `motor` sempre; `radiador` só com a válvula aberta; `derivacao` só com ela fechada. */
 export interface Trecho { pts: P3[]; raio: number; quem: 'motor' | 'radiador' | 'derivacao' | 'sobra'; cor: 'motor' | 'radiador' | 'mistura' }
 export const TRECHOS: Record<string, Trecho> = {
@@ -108,15 +108,15 @@ export const TRECHOS: Record<string, Trecho> = {
   derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), ...DERIVACAO, RB, RA] },
   /** O que passa pela tampa de pressão e vai, pela mangueira fina, ao reservatório. */
   sobra: { quem: 'sobra', cor: 'motor', raio: 2.8, pts: [Rd(0, -159.4, 102.7), Rd(-29, -159.4, 102.7), Rd(-44, -159.4, 102.7), Rd(-55, -166, 102), Rd(-59, -184, 98), Rd(-59, -200, 88), Rd(-59, -206, 70), Rd(-59, -206, -78), Rd(-62, -206, -92), Rd(-75, -205, -104), Rd(-88, -204, -103), Rd(-92, -204, -96), Rd(-92, -204, -68)] },
-  volta: { quem: 'motor', cor: 'mistura', raio: 7.6, pts: [...T_BAIXO, Bo(20, 0, 17)] },
+  volta: { quem: 'motor', cor: 'mistura', raio: 7.6, pts: [...T_BAIXO, Bo(20, 0, 36)] },
   /** Do canal da bomba, por dentro do motor (forma suposta): uma volta na camisa do cilindro, o cabeçote e a câmara do termostato. */
-  motor: { quem: 'motor', cor: 'motor', raio: 6.5, pts: [Bo(20, 40, -5), Bo(19, 57, -4), T(830, -100, 402), noCilindro(52.2, 50.6, -64), ...[0, 1, 2, 3, 4, 5, 6].map((i): P3 => { const a = (-100 + 60 * i) * g, s = 98 + 6 * i, c = 50 * Math.cos(a), y = 50 * Math.sin(a); return noCilindro(s, c, y); }), Te(-46, -14, -20), Te(-30, 0, -18), Te(-15, 0, -18)] },
+  motor: { quem: 'motor', cor: 'motor', raio: 6.5, pts: [Bo(20, 40, -5), Bo(19, 57, -4), noCilindro(52.2, 50.6, -56), ...[0, 1, 2, 3, 4, 5, 6].map((i): P3 => { const a = (-100 + 60 * i) * g, s = 98 + 6 * i, c = 50 * Math.cos(a), y = 50 * Math.sin(a); return noCilindro(s, c, y); }), Te(-46, -14, -20), Te(-30, 0, -18), Te(-15, 0, -18)] },
 };
 /** No rotor: do centro para a borda, no sentido em que ele gira, e pela borda até o canal que sobe. Um caminho para cada saída. */
 export const ESPIRAIS: P3[][] = [165, 245, 325].map((fim, k) => {
-  const v: P3[] = [[14, 0, 17], [5, 0, 15], [2 * Math.cos((fim - 95) * g), 2 * Math.sin((fim - 95) * g), 8]];
+  const v: P3[] = [[14, 0, 36], [4, 0, 34], [1, 0, 22], [2 * Math.cos((fim - 95) * g), 2 * Math.sin((fim - 95) * g), 8]];
   for (let i = 0; i <= 6; i++) { const r = 8 + (14.5 * i) / 6, a = (fim - 75 + (75 * i) / 6) * g; v.push([r * Math.cos(a), r * Math.sin(a), 1.2]); }
-  if (k) return v.slice(3).map((q) => Bo(...q));                       // pela borda até o canal, um caminho basta: os outros se juntam a ele
+  if (k) return v.slice(4).map((q) => Bo(...q));                       // pela borda até o canal, um caminho basta: os outros se juntam a ele
   for (let a = fim + 15; a <= 372; a += 15) { const r = 22.5 + (5.5 * (a - 130)) / 230; v.push([r * Math.cos(a * g), r * Math.sin(a * g), 1.2]); }
   v.push([24, 20, 1.2], [20.5, 38, 1.2], [19, 57, 1.2]); return v.map((q) => Bo(...q));
 });
@@ -144,6 +144,7 @@ export const COTAS_ARREF: Cota[] = [
   { o: 'Tampa de pressão', valor: '137 kPa (1,4 bar)', origem: 'manual', fonte: 'manual de serviço, cap. 4, e a gravação na própria tampa' },
   { o: 'Volta do reservatório ao radiador', valor: 'quando o motor esfria', origem: 'manual', fonte: 'nota de treinamento da Pulsar 200 NS: a tampa tem uma válvula de vácuo, além da de pressão' },
   { o: 'Caminho do líquido', valor: 'entra no alto da esquerda, sai embaixo na direita', origem: 'manual', fonte: 'nota de treinamento, p. 67, e fluxograma do manual de serviço, p. 4-4' },
+  { o: "Lugar da bomba e do tubo em T", valor: '830 mm à frente do eixo de trás, 53 mm à direita do meio', origem: 'pela foto', fonte: 'os cinco parafusos da tampa e o tubo, em quatro fotos do giro da UG2, com as câmeras calibradas; ±3 mm de lado e ±6 mm na largura' },
   { o: 'Rotor da bomba', valor: '6 pás', origem: 'pela foto', fonte: 'contadas na foto do manual de serviço, p. 4-10; o lado para onde o caracol abre, na mesma foto, dá o sentido do giro' },
   { o: 'Núcleo do radiador', valor: '21 fileiras de aletas', origem: 'pela foto', fonte: 'contadas na foto do JL601200; a proporção entre largura e altura (1,31) é a dessa foto' },
   { o: 'Ventoinha', valor: '5 pás', origem: 'pela foto', fonte: 'quatro aparecem no desenho JP601235; a distância entre elas dá cinco' },

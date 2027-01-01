@@ -4,7 +4,7 @@ Página: aba **E015**. Modelo: [`ref/modelos/corrente.py`](../ref/modelos/corren
 
 **Modelo:**
 - **Caminho da corrente:** contorna a coroa (no eixo) e o pinhão (no quadro). O comprimento muda com o ângulo da balança.
-- **Geometria:** a da E010, com o pivô medido na foto, a distância pinhão–coroa calculada dos 108 elos e a altura do pinhão estimada.
+- **Geometria:** a da E010, com o pivô e a altura do pinhão estimados pelas fotos do giro (desde 01/01/2027) e a distância pinhão–coroa calculada dos 108 elos.
 - **Folga do manual:** 15 a 25 mm, medida **no cavalete**, com a suspensão toda estendida. A nota da FI USD diz 15 a 20 mm.
 - **Excesso de corrente:** sai da flecha de um trecho frouxo: excesso = 8·δ²/(3·vão), com a folga = 2·δ.
 
@@ -21,7 +21,22 @@ Página: aba **E015**. Modelo: [`ref/modelos/corrente.py`](../ref/modelos/corren
 
 **Próxima pergunta (sua):** ___
 
-## Resultado (base) e o achado
+## Atualização de 01/01/2027: lugar novo do pinhão e do pivô (P121 e P111)
+
+A conta não mudou. O pinhão passou de 3,4° para **8,9°** e o pivô de 7,7° para **9,5°** acima da horizontal do eixo, os dois lidos nas fotos do giro (`docs/lotes/cambio-corrente-p121.md`).
+
+| Saída | Antes | Agora |
+|---|---|---|
+| Sobra no ponto mais apertado, com 15 mm de folga | faltam 16 mm | **falta 1,4 mm**, a 91 mm de curso |
+| Faixa RSS | de −31 a +0,7 mm | de −6,9 a +0,8 mm |
+| Recuo do esticador com a corrente no limite | 15,5 mm | 15,5 mm |
+
+- **O que isso diz:** o achado de 20/12/2026 apontava o lado certo. Ele dizia que o pinhão tinha de estar perto da linha eixo–pivô, e a foto o põe a 0,6° dela.
+- **O que falta fechar:** 1,4 mm de corrente. Cabe na faixa do lugar: a sobra fica positiva com o pinhão a partir de ~9,7° (0,17 rad; a faixa vai até 0,18) ou com o pivô um grau mais baixo.
+- **É só verificação.** A folga do manual não serviu para achar o pinhão, mas o achado já era conhecido quando as fotos foram lidas, e a folga publicada não prevê um número, só um sinal.
+- A seção abaixo guarda os números de 20/12/2026.
+
+## Resultado (base em 20/12/2026) e o achado
 
 - **Folga de 15 mm:** no vão de ~0,6 m, equivale a só **0,24 mm** de corrente sobrando. Uma corrente quase reta já tem muita folga vertical.
 - **Com a geometria da E010,** o pinhão fica 10 cm à frente do pivô. Ao comprimir, o caminho cresce **16 mm**: **a corrente teria de esticar.**
@@ -47,11 +62,11 @@ Por isso a altura do pinhão continua estimada. Fechar isso é pendência do pla
 1. **Depende de onde está o pinhão.**
    - Se ele está à frente e abaixo da linha eixo–pivô, a corrente estica ao comprimir.
    - Se está em cima da linha, quase não muda.
-   - Na geometria atual do modelo, estica.
-2. **Com a geometria da E010, não:** faltam 16 mm.
-   - A conclusão honesta é que a geometria do modelo está errada, não o manual.
+   - Com os lugares de 01/01/2027 ele está quase na linha, e a corrente muda pouco.
+2. **Por pouco, não:** falta 1,4 mm, menos que a faixa do lugar. Com os lugares estimados antes faltavam 16 mm.
+   - A conclusão de então se confirmou: a geometria do modelo é que estava errada, não o manual.
    - Uma moto de verdade com essa folga não pode ter a corrente esticando.
-3. **Na linha que liga o eixo da roda ao pivô da balança,** a ~7,8° acima da horizontal do eixo.
+3. **Na linha que liga o eixo da roda ao pivô da balança,** a ~9,5° acima da horizontal do eixo (era ~7,7° com o pivô antigo).
 
 </details>
 

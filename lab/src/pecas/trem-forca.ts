@@ -14,15 +14,16 @@ export const raioCoroa = (passo: number, dentes: number) => passo / (2 * Math.si
 
 export interface RefTrem {
   eixoTraseiro: V3; pinhao: V3; eixoEntrada: V3; virabrequim: V3; cilindro: V3; ladoCorrente: number;
-  /** Pivô da balança: comprimento e ângulo calibrados na foto lateral do manual BR (dados/fotos.json). */
+  /** Pivô da balança: comprimento e ângulo lidos nas fotos do giro da UG2 (P111, docs/lotes/cambio-corrente-p121.md). */
   pivo: V3;
   rPinhao: number; rCoroa: number; yCorrente: number; manivela: number; biela: number;
   zEntrada: number[]; zSaida: number[]; distCambio: number; distPrimaria: number;
   yPares: number[]; yPrimaria: number;
 }
 
-// Constantes de arranjo (sem fonte, só posicionam as peças no desenho; não entram em conta nenhuma).
-const ANG_CAMBIO = 0.75;   // rad: eixo de entrada acima e à frente do de saída
+// Constantes de arranjo (só posicionam as peças no desenho; não entram em conta nenhuma).
+/** Ângulo (rad) do eixo de saída (o do pinhão) para o de entrada: à frente e 27° abaixo. Lido no câmbio aberto e no motor solto do manual da FI ABS, pelo fundo do cárter (P121, docs/lotes/cambio-corrente-p121.md). */
+export const ANG_CAMBIO = -0.47;
 /** Lugar de cada marcha (1ª a 6ª) no eixo, contado do lado oposto ao pinhão: a fila é 1ª, 6ª, 4ª, 3ª, 5ª, 2ª
  *  (foto do eixo de saída numerado no manual de serviço da versão a carburador, p. 9-28). */
 const LUGAR_MARCHA = [0, 5, 3, 2, 4, 1];
@@ -50,7 +51,7 @@ export function refTrem(s: Subst = {}): RefTrem {
     cilindro: [Math.sin(phi), 0, Math.cos(phi)],
     rPinhao: raioCoroa(passo, valor('trans.z_pinhao', s)),
     rCoroa: raioCoroa(passo, valor('trans.z_coroa', s)),
-    yCorrente: lc * 0.105,
+    yCorrente: lc * 0.101,   // do meio da moto ao meio da corrente: pelos pinos dela nas fotos do giro (P111)
     manivela: valor('motor.curso', s) / 2,
     biela: valor('motor.biela', s),
     zEntrada, zSaida, distCambio, distPrimaria,
@@ -130,11 +131,13 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
       ...raios,
     ],
   });
-  g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.13, 0.13, 0.0075)] });
-  const pivo = r.pivo;
+  g.push({ id: 'roda.t.eixo', cor: '#9aa3ad', explosao: [0, -lc * 0.3, 0], rotulo: comY(A, -lc * 0.15), formas: [eixoY(A, -0.17, 0.17, 0.0075)] });
+  const pivo = r.pivo, Lb = norma(sub(pivo, A)), ub = unit(sub(pivo, A));
+  // Cada braço em quatro trechos: rente à corrente no pivô, por fora dela e da coroa perto da roda (P111, docs/lotes/cambio-corrente-p121.md).
+  const BRACO: [number, number, number][] = [[-0.05, 0.14, 0.136], [0.14, 0.31, 0.125], [0.31, 0.45, 0.109], [0.45, Lb + 0.023, 0.098]];
   g.push({
     id: 'quadro.balanca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(esc(soma(A, pivo), 0.5), [0, 0, 0.06]),
-    formas: [1, -1].map((sy) => ({ tipo: 'caixa', centro: comY(esc(soma(A, pivo), 0.5), sy * 0.12), ex: unit(sub(pivo, A)), dims: [norma(sub(pivo, A)) + 0.05, 0.03, 0.06] }) as Forma),
+    formas: [1, -1].flatMap((sy) => BRACO.map(([a, b, y]) => ({ tipo: 'caixa', centro: comY(soma(A, esc(ub, (a + b) / 2)), sy * y), ex: ub, dims: [b - a, 0.03, 0.056] }) as Forma)),
   });
 
   // Coroa, corrente e pinhão.
@@ -213,7 +216,7 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
   g.push({
     id: 'motor.carcaca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(K, [0.02, 0, -0.12]),
     formas: [{ tipo: 'caixa', centro: soma(esc(soma(K, O), 0.5), [0.01, 0, 0.0]), ex: unit(sub(K, O)), dims: [norma(sub(K, O)) + 0.16, 0.22, 0.17] },
-      { tipo: 'caixa', centro: [K[0] - 0.02, 0, K[2] - 0.12], ex: [1, 0, 0], dims: [0.12, 0.22, 0.05] }],   // o fundo, onde ficam o filtro e a tela do óleo (P106); tamanho suposto
+      { tipo: 'caixa', centro: [K[0] - 0.06, 0, K[2] - 0.11], ex: [1, 0, 0], dims: [0.2, 0.22, 0.07] }],   // o fundo, onde ficam o filtro, a tela e a bomba do óleo (P106 e P121); tamanho suposto
   });
   return g;
 }

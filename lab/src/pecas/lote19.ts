@@ -24,7 +24,7 @@ export const COTAS_LOTE19: Record<string, string> = {
   'p24.7': `bobina de ignição esquerda, da vela central: cilindro Ø 40 × 70 mm (${SUP}) logo atrás da coluna de direção, entre as longarinas do quadro e sob o tanque (manual de serviço da FI ABS, p. 46 e 144; o ponto exato é suposição, ±30 mm)`,
   'p24.8': `bobina de ignição direita, de saída dupla, das duas velas laterais: cilindro Ø 40 × 70 mm (${SUP}), ao lado da esquerda (mesmas fontes; o ponto exato é suposição, ±30 mm)`,
   'p31.10': `interruptor do cavalete lateral: caixa 25 × 20 × 15 mm (${SUP}), no pivô do cavalete lateral (suposição de posição)`,
-  'p29.2': `pedaleira do piloto, direita: pino Ø 18 mm × 70 mm e suporte de 40 × 20 × 60 mm (${SUP}); posição x = 0,58 m, z = 0,36 m, y = ±0,20 m (suposição, sem foto calibrada)`,
+  'p29.2': `pedaleira do piloto, direita: pino Ø 18 mm × 70 mm e suporte de 40 × 20 × 60 mm (${SUP}); posição x = 0,5845 m, z = 0,36 m, y = ±0,20 m (suposição, sem foto calibrada)`,
   'p29.14': `pedaleira do piloto, esquerda: espelho da direita (suposição de tamanho e posição)`,
   'p29.10': `pedaleira do garupa, direita: pino Ø 18 mm × 60 mm e suporte (${SUP}); posição x = 0,20 m, z = 0,42 m, y = ±0,20 m (suposição)`,
   'p29.17': `pedaleira do garupa, esquerda: espelho da direita (suposição de tamanho e posição)`,
@@ -76,7 +76,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
     g.push({ id, cor: '#3b6fb6', explosao: [0, sy * 0.1, 0.02], rotulo: c, formas: [{ tipo: 'cilindro', centro: c, eixo: fr.u, raio: 0.02, comprimento: 0.07 }] });
   }
   const cLat: V3 = [0.72, 0.11, 0.24];
-  const cSw: V3 = soma(cLat, [0.02, 0, 0.02]);
+  const cSw: V3 = soma(cLat, [-0.012, 0, 0.02]);   // atrás da tela do óleo, que recuou com o motor (P121)
   g.push({ id: 'p31.10', cor: '#8c6bb1', explosao: [0, 0.1, 0], rotulo: cSw, formas: [cx(cSw, [0.025, 0.02, 0.015])] });
 
   // Pedaleiras: suporte e pino, nos dois lados do piloto e da garupa.
@@ -85,7 +85,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
     return { id, cor: '#9aa3ad', explosao: [0, sy * 0.15, -0.05], rotulo: c,
       formas: [cx(soma(c, [0, -sy * 0.03, 0.015]), [0.04, 0.06, 0.02]), { tipo: 'cilindro', centro: soma(c, [0, sy * (comp / 2 - 0.02), 0]), eixo: Y, raio: 0.009, comprimento: comp }] };
   };
-  g.push(pedal('p29.2', 0.588, 0.36, R, 0.07), pedal('p29.14', 0.588, 0.36, L, 0.07));
+  g.push(pedal('p29.2', 0.5845, 0.36, R, 0.07), pedal('p29.14', 0.5845, 0.36, L, 0.07));
   g.push(pedal('p29.10', 0.20, 0.42, R, 0.06), pedal('p29.17', 0.20, 0.42, L, 0.06));
 
   // Cavaletes.

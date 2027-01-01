@@ -773,6 +773,28 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 
 **Resultado (01/01/2027; só verificação):** passa nos seis itens, com uma ressalva no 3, conferido de olho em oito fotos. (1) virabrequim × tampa do magneto: de 20 para 4,6 mm; eixo de entrada × tampa da embreagem: 2,8 mm. (2) câmeras novas: 0,9054 para 0,9085, com as oito fotos subindo; câmera reajustada: 0,9126 para 0,9173, com as catorze subindo. (3) nada entra em pneu; banco, chifre e tampa do pinhão foram acertados para não abrir vão; ressalva: na fresta do nariz do banco, que a foto também tem, uma peça de dentro aparece uns 2 pixels a mais. (4) tampas laterais e defletores descem com o quadro por um número só, com a mesma malha. (5) os três juízes preferiram a nova: 4,5, 4,5 e 4,5/4, contra 2, 2 e 2,5/2; a junta do chifre e um parafuso foram refeitos depois da rodada, sem novo julgamento. (6) 3,78 MB. Laudo: `docs/lotes/altura-casca-p122.md`.
 
+## P121 e P111: pinhão, eixos do câmbio, pivô e linha da corrente (regra escrita antes de mover qualquer peça e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+**Medida** (tabelas, faixas e lista do que depende do lugar em `docs/lotes/cambio-corrente-p121.md`): pinhão em 634 a 637 mm à frente e 403 a 416 de altura, contada dos eixos das rodas; 46,7 ± 2,0 mm entre os eixos do câmbio (45,3 e 49,5 por outros dois caminhos); pivô em 563 e 401; linha da corrente a 101 ± 4 mm do meio da moto.
+**Regra de decidir:** só se move se pelo menos três caminhos concordarem em 15 mm no pinhão, e dois, independentes, em 5 mm na distância entre os eixos. Concordam em 13 e em 4. Se não concordassem, nada se moveria. Esta regra foi escrita depois de medir e antes de mover: os cortes de 15 e 5 mm não são cegos.
+**O que muda:** `trans.angulo_balanca` 0,06 → 0,155; `trans.distancia_eixos_cambio` 62 → 47 mm; `balanca.comprimento` 553 → 571 mm; `balanca.angulo_pivo` 0,134 → 0,166; linha da corrente 105 → 101 mm; entrada 27° abaixo da saída.
+
+Passa se:
+1. cada número tem fonte e faixa em `dados/fatos.json` ou está dito como suposto, e o lugar sai de um ponto só do código (`refTrem`, com `lugar_motor.py` igual);
+2. a distância do pinhão à coroa continua 643,8 mm, a da corrente de 108 elos;
+3. as malhas do câmbio, do seletor e da balança andam com a forma simples; nas seis marchas e no neutro, com a manete e nas três situações das rampas, nada se atravessa nas páginas delas;
+4. os 10 pares da P111 saem da lista de `pares-por-dentro.ts` ou ganham o motivo escrito, e nenhum par novo entra como erro;
+5. nenhuma conta de experimento muda; onde o resultado muda, o caderno e a página dizem quanto; Python e TypeScript concordam em 1e-6;
+6. nas vistas das páginas tocadas, as peças nomeadas ficam dentro do quadro, em tela larga e em 390 pixels, pela conta da câmera;
+7. testes, tipos, build e `unittest` passam.
+
+**Juízes (balança e câmbio, só se a forma mudar):** três sem contexto dão nota de 1 a 5 à semelhança de foto | modelo, com a versão de antes junto, letras neutras e ordem trocada, sem dizer qual é a nova. Passa com média de 3,5 ou mais **e** a nova não pior que a anterior. Uma correção é permitida, com três juízes novos. Abaixo disso, publica assim mesmo, com a nota e o motivo na ficha: o lugar certo vale mais que a forma de antes. As fotos são as mesmas que serviram para montar.
+
+**Expectativa, escrita antes:** na E010 a traseira passa a afundar mais na arrancada, porque o pinhão sobe mais que o pivô; na E015 a corrente fica mais folgada na linha do piloto, perto da ponta da faixa antiga.
+
+**Resultado (01/01/2027; só verificação):** o lugar mudou, tudo de uma vez, e as duas coisas esperadas aconteceram. E010: de subir 9,2 mm para abaixar 0,7 mm na largada (anti-agachamento de 130 para 99 %). E015: de faltarem 16 mm de corrente para faltar 1,4 mm. Os 10 pares da P111 saíram da lista. Entraram dois pares de folga entre lugares supostos (trinco × cesta, 0,9 mm; trinco × bomba de óleo, 2,0 mm), e a chapa de troca passou a entrar mais na cesta (de 2,7 para 5,9 mm): motivo escrito na lista. **Juízes (três, sem contexto, ordem trocada):** balança 3,5, 4 e 3,5, média 3,7, contra 2,5, 3 e 2,5 da anterior; câmbio 3,5, 3,5 e 3,5 contra 2,5, 2,5 e 2,5. Passa nas duas, sem usar a correção. Conferência que não entrou na conta: na foto do manual do proprietário, o emblema da tampa da embreagem errava 19,4 mm e erra 12,8.
+
 ## P130: cubo e platô da embreagem, acabamento (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: a foto da prancha 17 (e a cópia da 99rpm) entra na montagem e no julgamento, e não há foto independente.

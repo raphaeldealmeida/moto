@@ -176,7 +176,7 @@ export function montarE015(alvo: HTMLElement) {
     'Onde o pinhão teria de ficar para a folga quase não mudar?',
   ]);
   const { visual, lado, dl, graficos } = layout(alvo);
-  selo(visual, 'Só verificação. Com a geometria da E010, a corrente teria de esticar ~16 mm; ela só fecha se o pinhão estiver na linha eixo–pivô (~7,8°). Nessa altura, a E010 inverte: a traseira abaixa na largada.', 'erro');
+  selo(visual, 'Só verificação. Com o pinhão e o pivô estimados pelas fotos do giro (01/01/2027), falta 1,4 mm de corrente no ponto mais apertado, dentro da faixa do lugar (de −6,9 a +0,8 mm); com os lugares de antes faltavam 16 mm. A conta é a mesma.', 'peq');
   const p = painel(lado, [
     doFato('trans.angulo_balanca', 'Altura do pinhão (ângulo eixo → pinhão)', 0.005, (v) => `${num((v * 180) / Math.PI, 1)}°`, [0, 0.2]),
     doFato('corrente.folga_manual', 'Folga medida no cavalete', 0.001, (v) => `${num(v * 1000, 0)} mm`),

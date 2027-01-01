@@ -38,7 +38,25 @@ Página: aba **E010** do laboratório. O modelo é [`ref/modelos/arfagem.py`](..
 | Python × TypeScript | 8 casos com séries no tempo, dentro de 10⁻⁶ |
 | Conta à mão do mergulho (pergunta 2) | ~100 mm × 92 mm do modelo: mesma ordem de grandeza |
 
-## Resultado (base)
+## Atualização de 01/01/2027: lugar novo do pinhão e do pivô (P121 e P111)
+
+A conta não mudou. Mudaram três fatos, que passaram a vir das oito fotos do giro da UG2 (seguem estimados, com faixa menor; `docs/lotes/cambio-corrente-p121.md`): altura do pinhão (`trans.angulo_balanca`) de 0,06 para 0,155 rad, comprimento da balança de 553 para 571 mm e altura do pivô de 0,134 para 0,166 rad.
+
+| Saída | Antes | Agora |
+|---|---|---|
+| Anti-agachamento geométrico | 130 % | **99 %** |
+| Traseira na largada | sobe 9,2 mm | **quase parada: abaixa 0,7 mm** |
+| Arfagem na largada | 1,45° | 1,86° |
+| Faixa RSS do agachamento | de −23,8 a +10,1 mm | de −5,6 a +7,8 mm |
+| Monte Carlo pela fonte (90 %) | de −20,4 a +8,4 mm, mediana −6,1 | de −3,5 a +7,4 mm, mediana +1,4 |
+| Freada de 150 N: garfo no fim | 81,9 mm | 81,1 mm |
+
+- **O que isso diz:** a corrente cancela quase sozinha a carga que passa para trás. O sentido continua sem garantia, mas a faixa encolheu para menos da metade.
+- **O que mais pesa** ainda é a altura do pinhão (de −3,2 a +5,3 mm) e, logo depois, a do pivô (de +3,4 a −2,5 mm).
+- **É só verificação:** não há dado publicado de agachamento desta moto.
+- As seções abaixo guardam os números de cada data. Onde elas dizem "130 %" ou "sobe 9 mm", valem os lugares antigos.
+
+## Resultado (base em 20/12/2026)
 
 - **Anti-agachamento geométrico: ~130 %.** A linha do contato traseiro pelo cruzamento da corrente com a balança sobe mais que a linha do contato ao CG.
 - **Largada em 1ª, a 6.000 rpm, com 0,2 s de embreagem:** força de 1.313 N, cerca de 0,56 g.
@@ -102,11 +120,11 @@ A resposta da pergunta 1 pode estar invertida. Veja o caderno da E015: o achado 
 
 <details><summary>Abrir</summary>
 
-1. **Na base, ela levanta**, mas pouco, e com dúvida.
+1. **Com os lugares de 01/01/2027, ela quase não se mexe** (abaixa 0,7 mm), e o sentido tem dúvida. Com os lugares estimados antes, ela levantava 9 mm.
    - Ao acelerar, a carga passa para trás (E001), e isso sozinho comprimiria a mola traseira.
    - Só que a corrente puxa a coroa para a frente, por cima do eixo, e o pinhão fica acima da linha da balança. A tensão da corrente gira a balança no sentido de estender.
    - Quando a reta "contato traseiro → cruzamento corrente/balança" fica acima da reta "contato → CG", o efeito da corrente vence: é o anti-agachamento acima de 100 %.
-   - Com a altura do pinhão e do pivô incertas, o resultado vai de levantar 19 mm a abaixar 9 mm.
+   - Com as faixas de hoje, o resultado vai de levantar 5,6 mm a abaixar 7,8 mm.
 2. **~90 mm: o garfo vai ao fim do curso.**
    - Conta à mão: a 0,84 g passam ~600 N para a frente. Ao longo do garfo, isso dá 600 × cos 26° ≈ 540 N.
    - A componente da própria força de frenagem ao longo do garfo é ~2.000 × sen 26° ≈ 870 N. O total, ~1.400 N, dividido pela mola de 14 N/mm, dá ~100 mm. O curso que sobra depois do sag é de 91 mm, então ele bate.

@@ -72,7 +72,7 @@ describe('arrefecimento no molde (P63.6)', () => {
     expect(Math.max(...SEM_VENTOINHA.serie.ventoinha)).toBe(0); expect(instante('ventoinha', 30, true).T).toBeGreaterThan(LIGA); expect(instante('ventoinha', 30, true).ligada).toBe(false); expect(SEM_VENTOINHA.tEquilibrioSem).toBeCloseTo(DIAS.quente.tEquilibrioSem, 9); expect(QUENTE).toBeLessThan(LIGA);
   });
   it('cada peça tem ficha; cada nome toca numa peça que existe, uma vez por vista', () => {
-    for (const n of [...PECAS, 'sensor']) expect(ficha(idDe(n)) !== undefined && DEFINICAO.pecas.has(idDe(n)), n).toBe(true); for (const n of NOMES) expect(PARTES[n.parte] !== undefined || ['cilindro', 'sensor', 'roda'].includes(n.parte), n.t).toBe(true); expect(PASSOS).toHaveLength(8); expect(COTAS_ARREF).toHaveLength(19);
+    for (const n of [...PECAS, 'sensor']) expect(ficha(idDe(n)) !== undefined && DEFINICAO.pecas.has(idDe(n)), n).toBe(true); for (const n of NOMES) expect(PARTES[n.parte] !== undefined || ['cilindro', 'sensor', 'roda'].includes(n.parte), n.t).toBe(true); expect(PASSOS).toHaveLength(8); expect(COTAS_ARREF).toHaveLength(20);
     for (const n of new Set(NOMES.map((x) => x.t))) for (const l of new Set(NOMES.flatMap((x) => x.l))) expect(NOMES.filter((x) => x.t === n && x.l.includes(l)).length, `${n} em ${l}`).toBeLessThanOrEqual(1);
   });
   it('P105: a marca do termômetro é a temperatura de ligar do fato, cabe na escala, e cada coisa tem a sua cor', () => {

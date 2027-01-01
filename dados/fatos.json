@@ -2233,20 +2233,21 @@
     {
       "id": "trans.distancia_eixos_cambio",
       "nome": "Distância entre o eixo de entrada e o de saída do câmbio",
-      "valor": 0.062,
+      "valor": 0.047,
       "unidade": "m",
       "faixa": [
-        0.044,
-        0.075
+        0.045,
+        0.05
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Somas de dentes 45 a 47 com módulo de ~2,7 mm, típico de câmbio de 200 cm³ (62 mm). As fotos dão menos: cerca de 44 mm pela escala do canal do garfo e 48 a 52 mm pela das arruelas (P48); as duas escalas discordam, então o valor segue suposto e a faixa cobre as estimativas. Só posiciona peças no desenho, não entra em conta"
+        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
+        "local": "p. 90 impressa (94 do PDF), foto \"Retire Cigüeñal\": os três eixos na mesma foto, com o rolamento de 68 mm do virabrequim (28 × 68 × 18, prancha 10 da UG2) como régua: 46,7 ± 2,0 mm. Conferida por dois outros caminhos: motor solto 52JL1822 (45,3) e carcaça da p. 89 (49,5)"
       },
-      "variante": "BR 2026"
+      "variante": "BR 2026",
+      "nota": "Versão anterior, com painel de antes do TFT; os códigos dos eixos e das engrenagens são os da prancha 7 da UG2. Dá módulo de 2,03 mm para 46 dentes, ao lado do 2 padrão. Até 01/01/2027 era 62 mm, suposto. Só posiciona peças no desenho, não entra em conta. Medida: docs/lotes/cambio-corrente-p121.md."
     },
     {
       "id": "trans.distancia_primaria",
@@ -2307,20 +2308,21 @@
     {
       "id": "trans.angulo_balanca",
       "nome": "Ângulo da linha eixo traseiro → pinhão, acima da horizontal",
-      "valor": 0.06,
+      "valor": 0.155,
       "unidade": "rad",
       "faixa": [
-        0.0,
-        0.15
+        0.135,
+        0.18
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Fotos laterais: pinhão pouco acima do eixo traseiro"
+        "documento": "https://bajaj.com.br/dominar-ns-200/",
+        "local": "fotos 09 a 12 do giro da UG2 (dados/fotos-ug2.json): pela corrente, 0,171 (0,163 a 0,180 foto a foto); pelo eixo de saída do motor solto 52JL1822, 0,149; pela carcaça do manual da FI ABS, p. 89 impressa, 0,157"
       },
-      "variante": "BR 2026"
+      "variante": "BR 2026",
+      "nota": "P121. Contado do eixo da roda, e não do chão. Até 01/01/2027 era 0,06 rad (0 a 0,15), suposto. Muda o resultado da E010, da E011 e da E015 (cada caderno diz quanto). Medida: docs/lotes/cambio-corrente-p121.md."
     },
     {
       "id": "trans.lado_corrente",
@@ -2399,40 +2401,40 @@
     {
       "id": "balanca.comprimento",
       "nome": "Comprimento da balança (pivô ao eixo traseiro), no plano lateral",
-      "valor": 0.553,
+      "valor": 0.571,
       "unidade": "m",
       "faixa": [
-        0.54,
-        0.57
+        0.563,
+        0.579
       ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
-        "local": "Pivô marcado na porca grande da chapa do quadro (u = 497, v = 441 px) e retroprojetado com a câmera ajustada nos pneus e no disco (dados/fotos.json, regra das âncoras)"
+        "documento": "https://bajaj.com.br/dominar-ns-200/",
+        "local": "oito fotos do giro da UG2 (04 a 07 e 09 a 12), com as câmeras da P122: pivô a 563,3 ± 3,4 mm do eixo da roda e 94,4 ± 2 mm acima dele"
       },
       "variante": "BR 2026",
-      "nota": "Supõe que a porca é a do pivô. Antes era uma constante de arranjo sem fonte (6 cm à frente do pinhão, 0,705 m), que a foto pôs 15 cm à frente do lugar. Calibrado nesta foto: a balança deixa de ser validada por ela."
+      "nota": "P111. Antes: 0,553 m, de uma foto só do manual do proprietário (dados/fotos.json, marca pivo-balanca), que agora volta a servir de conferência. Os dois supõem que a porca grande da chapa do quadro é a do pivô."
     },
     {
       "id": "balanca.angulo_pivo",
       "nome": "Ângulo da linha eixo traseiro → pivô da balança, acima da horizontal (moto em pé, sem piloto)",
-      "valor": 0.134,
+      "valor": 0.166,
       "unidade": "rad",
       "faixa": [
-        0.12,
-        0.15
+        0.155,
+        0.178
       ],
       "status": "estimado",
       "confianca": "media",
       "metodo": "foto-calibrada",
       "fonte": {
-        "documento": "manuais/img/om-br/localizacao-pecas.jpg",
-        "local": "Mesma marcação do comprimento da balança"
+        "documento": "https://bajaj.com.br/dominar-ns-200/",
+        "local": "mesma medida do comprimento da balança, nas oito fotos do giro"
       },
       "variante": "BR 2026",
-      "nota": "Antes: 0,077 rad, pela constante de arranjo."
+      "nota": "P111. Antes: 0,134 rad, da foto do manual do proprietário; antes ainda, 0,077, por uma constante de arranjo."
     },
     {
       "id": "pneu.rigidez_radial",

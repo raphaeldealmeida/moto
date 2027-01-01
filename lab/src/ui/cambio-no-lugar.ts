@@ -5,7 +5,7 @@ import { h } from './comum';
 import { v3 } from './tres';
 
 const r = refTrem();
-/** Do câmbio: mm, X para a esquerda da moto, Y para cima, Z para a frente, origem no eixo de saída. O eixo fica 1,5 mm para dentro do pinhão, para a ponta caber na embreagem. */
+/** Do câmbio: mm, X para a esquerda da moto, Y para cima, Z para a frente, origem no eixo de saída. O pinhão cai na linha da corrente, a 101 mm do meio da moto. */
 export const DESVIO_CAMBIO = 41.5;
 export const LUGAR_CAMBIO = new THREE.Matrix4().makeRotationY(Math.PI).setPosition(v3([r.pinhao[0], -DESVIO_CAMBIO / 1000, r.pinhao[2]]));
 /** Do motor: mm, X para a frente, Y ao longo do cilindro, Z para a direita, origem no eixo do comando, 223 mm acima do virabrequim. */

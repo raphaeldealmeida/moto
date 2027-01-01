@@ -13,8 +13,8 @@ const Y: V3 = [0, 1, 0];
 const Z: V3 = [0, 0, 1];
 
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
-const Y_PEDAL = 0.15;        // m do plano do meio: o pedal fica por fora do suporte da pedaleira direita
-const Y_MESTRE = 0.125;      // m: o cilindro mestre fica por dentro do pedal, preso no mesmo suporte
+const Y_PEDAL = 0.158;        // m do plano do meio: o pedal fica por fora do suporte da pedaleira direita
+const Y_MESTRE = 0.133;      // m: o cilindro mestre fica por dentro do pedal, preso no mesmo suporte, e por fora da balança (8 mm a mais desde a P111, que a alargou)
 const ANG_PEDAL = -0.21;     // rad: o braço do pedal desce um pouco para a frente (figura do Anexo C)
 
 export interface RefFreioT {
@@ -171,7 +171,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   const doPedal = ponta(r.abs, 'mestreT'), aPinca = ponta(r.abs, 'pincaT');
   g.push({
     id: 'freio.t.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(M, [0.15, 0, 0.25]), lado * 0.08),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, 0, 0.03]), [0.5725, -0.1, 0.563], [0.6, -0.1, 0.6], [0.69, -0.102, 0.655], [0.76, -0.107, 0.692], ...doPedal.caminho.reverse()] }, doPedal.olhal],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, -r.lado * 0.008, 0.03]), [0.5725, -0.1, 0.563], [0.6, -0.1, 0.6], [0.69, -0.102, 0.655], [0.76, -0.107, 0.692], ...doPedal.caminho.reverse()] }, doPedal.olhal],
   });
   g.push({
     id: 'freio.t.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: naBalanca(0.5, 0.07, 0.11),

@@ -12,8 +12,8 @@ export type NomeVistaE = 'lado' | 'cima' | 'esquerda' | 'corrente' | 'cambio' | 
 const E: P3 = [-r.yPrimaria * 1000, r.eixoEntrada[2] * 1000, -r.eixoEntrada[0] * 1000], deE = (s: number, y = 0, z = 0): P3 => [E[0] + s, E[1] + y, E[2] + z];
 const VISTAS: Record<NomeVistaE, Vista> = {
   lado: { a: [0, 470, -620], d: [1, 0.1, 0.05], w: 2150, h: 1240, moto: 1 }, cima: { a: [10, 335, -318], d: [0.62, 0.72, 0.36], w: 1300, h: 740, moto: 0.3 },
-  esquerda: { a: [-60, 345, -330], d: [-1, 0.3, 0.12], w: 1320, h: 660, moto: 0.35 }, corrente: { a: [-105, 325, -300], d: [-0.95, 0.3, 0.3], w: 1040, h: 330, moto: 0.12 },
-  cambio: { a: [-20, 370, -668], d: [0.25, 0.8, 0.75], w: 280, h: 190, moto: 0 }, motor: { a: [10, 458, -785], d: [0.85, 0.2, 0.55], w: 330, h: 350, moto: 0.12 },
+  esquerda: { a: [-60, 345, -330], d: [-1, 0.3, 0.12], w: 1320, h: 660, moto: 0.35 }, corrente: { a: [-101, 335, -300], d: [-0.95, 0.3, 0.3], w: 1040, h: 330, moto: 0.12 },
+  cambio: { a: [-20, 398, -660], d: [0.25, 0.8, 0.75], w: 280, h: 190, moto: 0 }, motor: { a: [10, 458, -785], d: [0.85, 0.2, 0.55], w: 330, h: 350, moto: 0.12 },
   semaforo: { a: [30, 362, -520], d: [0.8, 0.3, -0.52], w: 550, h: 330, moto: 0.12 },
   fora: { a: deE(38, 0, -16), d: [1, 0.26, 0.5], w: 215, h: 164, moto: 0 }, lados: { a: deE(38, 0), d: [0.85, 0.36, 0.95], w: 185, h: 158, moto: 0 }, proc: { a: deE(95, -4), d: [0.74, 0.4, 0.92], w: 330, h: 190, moto: 0 }, aberta: { a: deE(210, -4), d: [0.74, 0.4, 0.92], w: 560, h: 250, moto: 0 },
   meio: { a: deE(38), d: [0.13, 0.08, 1], w: 172, h: 146, moto: 0 }, folgas: { a: deE(47, 24), d: [0.05, 0.05, 1], w: 100, h: 88, moto: 0 },

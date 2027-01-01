@@ -11,7 +11,10 @@ sulco 4,60 a 4,70; furo do garfo 12,000 a 12,027; eixo do garfo 11,966 a 11,984.
 Quem desliza, pela foto e pela prancha: só três peças têm canal de garfo e bucha estriada: a dupla 3ª/4ª da entrada, a 6ª e a 5ª da saída.
 Quem gira solta: as que têm bucha lisa (1ª e 2ª da saída, 6ª da entrada) ou ficam entre arruela dentada e trava (3ª e 4ª da saída, 5ª da entrada).
 Contados em foto: 5 garras e 5 janelas (p. 216), 6 estrias (desenho da p. 212), 6 pontas e 6 pinos na estrela (p. 214).
-Supostos: distância entre os eixos (62 mm, trans.distancia_eixos_cambio), que dá a escala; larguras, lugar do tambor e dos garfos; desenho dos sulcos.
+Lugar dos eixos (P121, docs/lotes/cambio-corrente-p121.md): distância e ângulo entre os dois por lugar_motor.py; tambor e eixo de troca lidos na p. 90 e na p. 89 impressas
+do manual da FI ABS. Os eixos, as engrenagens e as garras foram desenhados com 62 mm entre os eixos e são reduzidos na exportação (`encolhe`); garfo, canal, pino, sulco, eixo do
+garfo e pinhão da corrente ficam com as medidas publicadas.
+Supostos: larguras, lugar dos eixos dos garfos, folgas e desenho dos sulcos.
 """
 import math
 import os
@@ -21,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Matrix, Vector
 from solidos import (PECAS, abertas, casco, circ, cone, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, solido, tubo)
 from solidos import pronta as _pronta
+import lugar_motor as lugar
 
 SAIDA = sys.argv[sys.argv.index("--") + 1]
 RELATORIO = os.path.expanduser("~/tmp/ca-{}.json")
@@ -38,10 +42,11 @@ def pronta(ob, nome, bisel=0.0):
 
 # ---------- Lugar de cada eixo, no plano (Y, Z). Os mesmos números estão em lab/src/pecas/cambio-viva.ts ----------
 R_TAMBOR = 21.5; R_VARAO = 34.5                                             # raio do tambor e distância dele aos eixos dos garfos
-A = 62.0                                                                  # distância entre os eixos (suposta)
-U = (math.sin(0.75), math.cos(0.75)); N = (-U[1], U[0])                   # da saída para a entrada; e perpendicular, para a frente e para baixo
+A = 62.0                                                                  # distância entre os eixos com que as rodas foram desenhadas
+REAL = lugar.FATOS["trans.distancia_eixos_cambio"] * 1000; E = REAL / A     # a medida, e quanto os eixos e as rodas encolhem na exportação
+U = (math.sin(lugar.ANG_CAMBIO), math.cos(lugar.ANG_CAMBIO)); N = (-U[1], U[0])                   # da saída para a entrada; e perpendicular, para baixo e para trás
 noP = lambda p, q: (p * U[0] + q * N[0], p * U[1] + q * N[1])
-O, I, D = (0.0, 0.0), noP(A, 0), noP(26, 67.5)
+O, I0, I, D = (0.0, 0.0), noP(A, 0), noP(REAL, 0), noP(35, 47)                # I0: a entrada no desenho de 62 mm; I: no lugar. O tambor foi lido entre (32; 36) e (40; 45) e fica onde não toca as rodas
 dist = lambda p, q: math.hypot(p[0] - q[0], p[1] - q[1])
 
 
@@ -50,14 +55,16 @@ def encontro(c0, r0, c1, r1, s):
     return (c0[0] + x * e[0] - s * h * e[1], c0[1] + x * e[1] + s * h * e[0])
 
 
-VA_S, VA_E = encontro(O, 56, D, R_VARAO, 1), encontro(I, 46, D, R_VARAO, -1)    # eixos dos garfos: o da saída (dois garfos) e o da entrada (um)
-if dist(VA_S, I) < dist(encontro(O, 56, D, R_VARAO, -1), I): VA_S = encontro(O, 56, D, R_VARAO, -1)
-if dist(VA_E, O) < dist(encontro(I, 46, D, R_VARAO, 1), O): VA_E = encontro(I, 46, D, R_VARAO, 1)
-SDIR = (-0.9, -math.sqrt(1 - 0.81)); L_T = 44.0
-T = (D[0] + L_T * SDIR[0], D[1] + L_T * SDIR[1])                           # eixo da alavanca de troca
-PT = (D[0] - 26.52, D[1] + 18.02)                                                        # pino do braço do trinco
+R_VS, R_VE = 43.5, 36.5                                                    # dos eixos do câmbio aos dos garfos (supostos: o que deixa o garfo entrar sem tocar a roda vizinha)
+VA_S, VA_E = encontro(O, R_VS, D, R_VARAO, 1), encontro(I, R_VE, D, R_VARAO, -1)    # eixos dos garfos: o da saída (dois garfos) e o da entrada (um)
+if dist(VA_S, I) < dist(encontro(O, R_VS, D, R_VARAO, -1), I): VA_S = encontro(O, R_VS, D, R_VARAO, -1)
+if dist(VA_E, O) < dist(encontro(I, R_VE, D, R_VARAO, 1), O): VA_E = encontro(I, R_VE, D, R_VARAO, 1)
+T = (-115.0, -29.8)                                                        # eixo da alavanca de troca, lido na carcaça da p. 89 impressa (606; 291 na moto)
+L_T = dist(D, T); SDIR = ((T[0] - D[0]) / L_T, (T[1] - D[1]) / L_T); ALONGA = L_T - 44.0; APERTA = 33.5 / (33.5 + ALONGA)      # a chapa e a garra foram desenhadas para 44 mm: esticam, e os dentes guardam a largura
+girado = lambda g, r: (D[0] + r * (SDIR[0] * math.cos(g) - SDIR[1] * math.sin(g)), D[1] + r * (SDIR[0] * math.sin(g) + SDIR[1] * math.cos(g)))      # a partir do tambor, contado do eixo de troca
+PT = girado(math.radians(-60), 32.06)                                                        # pino do braço do trinco
 G30 = math.radians(30)
-RODIR = (-0.77, -math.sqrt(1 - 0.77 ** 2)); R_ROL = 5.6; R_PONTA, C_PONTA, R_VALE = 2.2, 17.1, 12.9     # rolete; pontas quase triangulares da estrela
+RODIR = tuple(a - b for a, b in zip(girado(math.radians(13.8), 1.0), D)); R_ROL = 5.6; R_PONTA, C_PONTA, R_VALE = 2.2, 17.1, 12.9     # rolete; pontas quase triangulares da estrela
 # Proporções da foto da p. 214, tomando o círculo dos pinos (10,5 mm) como régua: ponta a 19,3 e vale a 12,9. Lados retos, do vale até a ponta redonda.
 _a, _b = R_VALE * math.cos(G30) - C_PONTA, R_VALE * math.sin(G30); T_LADO = math.atan2(_b, _a) - math.acos(R_PONTA / math.hypot(_a, _b)); C_LADO = R_VALE * math.cos(G30 - T_LADO)
 RO0 = (C_LADO + R_ROL) / math.cos(T_LADO - G30)                            # rolete assentado no vale, encostado nos dois lados
@@ -92,12 +99,17 @@ def roda(k, lado, x0, x1):
     zi, zo = Z[k]
     c, b, b2, ra, rf, rp = dentes(zi, zi + zo, None, ANG_OI + math.pi, True) if lado == "entrada" else dentes(zo, zi + zo, None, ANG_OI, False)
     ob = solido([(b, x0), (b2, x0 + 0.35), (c, x0 + 0.9), (c, x1 - 0.9), (b2, x1 - 0.35), (b, x1)], "x")
-    if lado == "entrada": desloca(ob, I)
+    if lado == "entrada": desloca(ob, I0)
     return ob, ra, rf
 
 
 def desloca(ob, c, x=0.0):
     ob.data.transform(Matrix.Translation((x, c[0], c[1]))); return ob
+
+
+def encolhe():
+    """Leva as peças do desenho de 62 mm para a distância medida: só no plano dos eixos; ao longo deles nada muda."""
+    for q in PECAS: q.data.transform(Matrix.Diagonal((1, E, E, 1)))
 
 
 def setor(r0, r1, meio, meia, n=8, canto=0.0):
@@ -172,6 +184,7 @@ def eixo(c, trechos, est, canais, recuo=1.0):
 
 # ---------- Eixo de entrada ----------
 def entrada():
+    I = I0
     e = eixo(I, [(9.5, 113.9, 130), (13.5, -24, 0.6), (11.5, -56, -23.4), (9.4, -59, -55.4)], (13.4, 114.1), [(32.25, 33.55), (80.15, 81.35)], 0.8)
     r1, _, _ = roda(1, "entrada", 0, 14); mais(e, r1)
     ev = [(r * math.cos(2 * math.pi * i / 72), r * math.sin(2 * math.pi * i / 72)) for i in range(72) for r in ((11.2 if i % 4 in (0, 1) else 9.6),)]
@@ -194,15 +207,15 @@ def entrada():
     pronta(g, "e5"); dentada("arr_e5", I, 81.4, 82.4, 15.3); trava("trava_e5", I, 80.2, 81.3)
     g, _, _ = roda(2, "entrada", 98.4, 114); menos(g, desloca(px(estrias(0.1, 0.8), 90, 120), I)); pronta(g, "e2")
     pronta(arruela(9.65, 16, 114.2, 115.2, I), "arruela_e2")
-    exportar(f"{SAIDA}/cambio-entrada.glb", RELATORIO.format("entrada"), ["escala: 62 mm entre os eixos", "larguras e folgas"])
+    encolhe(); exportar(f"{SAIDA}/cambio-entrada.glb", RELATORIO.format("entrada"), ["larguras e folgas"])
 
 
 # ---------- Eixo de saída ----------
 def saida():
-    e = eixo(O, [(9.7, -14, 13.4), (12, 117.7, 141), (10.6, 140.4, 144.2), (12, 143.6, 168)], (13.2, 118.4), [(46.65, 47.75), (70.25, 71.35), (104.35, 105.25), (118.25, 119.25)], 0.8)
+    e = eixo(O, [(9.7, -14, 13.4), (12, 117.7, 134), (10.6, 133.4, 137.2), (12, 136.6, 161)], (13.2, 118.4), [(46.65, 47.75), (70.25, 71.35), (104.35, 105.25), (118.25, 119.25)], 0.8)
     for k in range(6):                                                    # estrias do pinhão, abertas na ponta, como na p. 214
-        f = lambda w: [(9.6, -2.3 * w), (14, -2.8 * w), (14, 2.8 * w), (9.6, 2.3 * w)]; c = solido([(f(0.12), 140.8), (f(1), 145.2), (f(1), 174)], "x"); c.data.transform(Matrix.Rotation(G(60 * k + 30), 4, "X")); menos(e, c)
-    menos(e, menos(cx(14, 160.5, 162.2, O), cx(10.4, 156, 165, O)), kx(4.5, 120, 4.5, 175, O, 32)); pronta(e, "eixo_saida")
+        f = lambda w: [(9.6, -2.3 * w), (14, -2.8 * w), (14, 2.8 * w), (9.6, 2.3 * w)]; c = solido([(f(0.12), 133.8), (f(1), 138.2), (f(1), 167)], "x"); c.data.transform(Matrix.Rotation(G(60 * k + 30), 4, "X")); menos(e, c)
+    menos(e, menos(cx(14, 153.5, 155.2, O), cx(10.4, 149, 158, O)), kx(4.5, 113, 4.5, 168, O, 32)); pronta(e, "eixo_saida")
     pronta(arruela(9.9, 17, -1.3, -0.15, O), "arruela_s1")
     bucha("bucha_s1", O, 9.85, 13.3, 0, 13)
     g, _, _ = roda(1, "saida", 0, 13); menos(g, menos(cx(39, -3, 3.5, O), cx(15.7, -4, 5, O)), cx(13.45, -5, 20, O), *janelas(15.9, 28.2, 21, -4, 20)); pronta(g, "s1")
@@ -220,16 +233,16 @@ def saida():
     trava("trava_s2", O, 104.4, 105.2, 13.4); bucha("bucha_s2", O, 12.15, 14.4, 105.3, 117)
     g, _, _ = roda(2, "saida", 105.3, 117); menos(g, menos(cx(35.5, 110.8, 130, O), cx(15.75, 100, 140, O)), cx(14.55, 100, 130, O), *janelas(15.9, 28.2, 21, 100, 130)); pronta(g, "s2")
     pronta(arruela(12.15, 18, 117.1, 118.1, O), "arruela_s2"); trava("trava_s2b", O, 118.3, 119.2, 15)
-    # Colar com anel de borracha, pinhão de 14 dentes, placa e dois parafusos
-    pronta(arruela(12.1, 15.5, 121.5, 139.5, O), "colar", 0.5)
-    pronta(malha(*toro(0, 0, 142.3, 11.9, 1.2)), "anel_o")
-    pr = roda_corrente(14, 15.875, 147, 152.5, 5.15); mais(pr, cx(23.2, 145.6, 153.2, O)); f = px([(r * math.cos(G(a)), r * math.sin(G(a))) for k in range(6) for r, a in ((12.15, 60 * k - 20), (12.15, 60 * k - 10), (12.15, 60 * k), (12.15, 60 * k + 10), (12.15, 60 * k + 20), (10.0, 60 * k + 23), (9.95, 60 * k + 30), (10.0, 60 * k + 37))], 140, 170)
-    menos(pr, f); menos(pr, *[cx(2.6, 140, 160, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 24) for a in (30, 210)]); pronta(pr, "pinhao", 0.3)
-    p = px(casco([(0, 0, 15.5), (19.0 * math.cos(G(30)), 19.0 * math.sin(G(30)), 5.2), (-19.0 * math.cos(G(30)), -19.0 * math.sin(G(30)), 5.2)]), 153.3, 155.3)
-    menos(p, cx(12.3, 150, 160, O), *[cx(3.2, 150, 160, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 24) for a in (30, 210)]); pronta(p, "placa_pinhao", 0.2)
-    pf = [mais(px(circ(5.2, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 6), 156.2, 159.4), cx(5.6, 155.4, 156.4, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 32), cx(2.45, 146.5, 156, (19.0 * math.cos(G(a)), 19.0 * math.sin(G(a))), 24)) for a in (30, 210)]
+    # Colar com anel de borracha, pinhão de 14 dentes, placa e dois parafusos. O pinhão é o da corrente 520, no tamanho dele: `r_` desfaz a redução da exportação. Os parafusos ficam a uns 20 mm do centro na foto da p. 89
+    pronta(arruela(12.1, 15.5, 121.5, 132.5, O), "colar", 0.5); r_ = 1 / E; pf_ = lambda a: (19.0 * r_ * math.cos(G(a)), 19.0 * r_ * math.sin(G(a)))
+    pronta(malha(*toro(0, 0, 135.3, 11.9, 1.2)), "anel_o")
+    pr = roda_corrente(14, 15.875 * r_, 140, 145.5, 5.15 * r_, r_); mais(pr, cx(23.2 * r_, 138.6, 146.2, O)); f = px([(r * math.cos(G(a)), r * math.sin(G(a))) for k in range(6) for r, a in ((12.15, 60 * k - 20), (12.15, 60 * k - 10), (12.15, 60 * k), (12.15, 60 * k + 10), (12.15, 60 * k + 20), (10.0, 60 * k + 23), (9.95, 60 * k + 30), (10.0, 60 * k + 37))], 133, 163)
+    menos(pr, f); menos(pr, *[cx(2.6 * r_, 133, 153, pf_(a), 24) for a in (30, 210)]); pronta(pr, "pinhao", 0.3)
+    p = px(casco([(0, 0, 15.5), (*pf_(30), 5.2 * r_), (*pf_(210), 5.2 * r_)]), 146.3, 148.3)
+    menos(p, cx(12.3, 143, 153, O), *[cx(3.2 * r_, 143, 153, pf_(a), 24) for a in (30, 210)]); pronta(p, "placa_pinhao", 0.2)
+    pf = [mais(px(circ(5.2 * r_, pf_(a), 6), 149.2, 152.4), cx(5.6 * r_, 148.4, 149.4, pf_(a), 32), cx(2.45 * r_, 139.5, 149, pf_(a), 24)) for a in (30, 210)]
     pronta(juntar(*pf), "parafusos_pinhao")
-    exportar(f"{SAIDA}/cambio-saida.glb", RELATORIO.format("saida"), ["escala: 62 mm entre os eixos", "larguras e folgas"])
+    encolhe(); exportar(f"{SAIDA}/cambio-saida.glb", RELATORIO.format("saida"), ["larguras e folgas"])
 
 
 def toro(y, z, x, R, r, n=56, k=12):
@@ -237,16 +250,16 @@ def toro(y, z, x, R, r, n=56, k=12):
     return vs, [[i * k + j, i * k + (j + 1) % k, ((i + 1) % n) * k + (j + 1) % k, ((i + 1) % n) * k + j] for i in range(n) for j in range(k)]
 
 
-def roda_corrente(z, passo, a, b, rr):
-    """Roda da corrente de `z` dentes e passo `passo`. `rr`: raio do vale; o rolete da 520 (passo de 5/8 pol, fatos corrente.passo) tem 10,16 mm de diâmetro (ISO 606)."""
+def roda_corrente(z, passo, a, b, rr, r_=1.0):
+    """Roda da corrente de `z` dentes e passo `passo`. `r_`: aumento que a exportação desfaz. `rr`: raio do vale; o rolete da 520 (passo de 5/8 pol, fatos corrente.passo) tem 10,16 mm de diâmetro (ISO 606)."""
     rp = passo / (2 * math.sin(math.pi / z)); P = []
     for i in range(z):
         c = 2 * math.pi * i / z                                           # vão do rolo em c, dente em c + passo/2
         for k in range(9):
             t = G(125) * (k / 4 - 1); P.append((rp * math.cos(c) - rr * math.cos(c + t), rp * math.sin(c) - rr * math.sin(c + t)))
-        d = c + math.pi / z; P += [((rp + 4.0) * math.cos(d - 0.035), (rp + 4.0) * math.sin(d - 0.035)), ((rp + 4.0) * math.cos(d + 0.035), (rp + 4.0) * math.sin(d + 0.035))]
+        d = c + math.pi / z; P += [((rp + 4.0 * r_) * math.cos(d - 0.035), (rp + 4.0 * r_) * math.sin(d - 0.035)), ((rp + 4.0 * r_) * math.cos(d + 0.035), (rp + 4.0 * r_) * math.sin(d + 0.035))]
     lim = lambda q: [((min(math.hypot(*p), q) / math.hypot(*p)) * p[0], (min(math.hypot(*p), q) / math.hypot(*p)) * p[1]) for p in P]
-    return solido([(lim(rp + 1.5), a), (P, a + 1.4), (P, b - 1.4), (lim(rp + 1.5), b)], "x")
+    return solido([(lim(rp + 1.5 * r_), a), (P, a + 1.4), (P, b - 1.4), (lim(rp + 1.5 * r_), b)], "x")
 
 
 # ---------- Tambor, garfos e estrela ----------
@@ -314,8 +327,9 @@ def garfo(peca, nome, rfundo, rfora, corta, esp=4.965):
     c, v, xm = CENTRO[peca], VARAO[peca], CANAL[peca]; L = dist(c, v); a = angulo(c, v); h = esp / 2; fino = 1.7; fim = 90; M = 36
     # referencial local: origem no centro da engrenagem, +p para o eixo do garfo
     def ponto(t):
-        q = G(fim * t); w = 3.3 - 1.1 * math.sin(math.pi * min(1, abs(t) * 1.15)) + (0.0 if abs(t) < 0.8 else 2.6 * (abs(t) - 0.8)); lim = (rfora - rfundo - 0.45) / 2; w -= max(0, w - lim) * suave(min(1, abs(t) / 0.3))
-        rm = rfundo + 0.25 + w + 3.2 * (1 - abs(t)) ** 2; return (rm * math.cos(q), rm * math.sin(q), w)
+        q = G(fim * t); u = math.sqrt(t * t + 0.0324) - 0.18 * (1 - abs(t)) - 0.01603 * abs(t)      # |t| com o bico do meio arredondado: com raio pequeno, a faixa se cruzava ali
+        w = 3.3 - 1.1 * math.sin(math.pi * min(1, u * 1.15)) + (0.0 if abs(t) < 0.8 else 2.6 * (abs(t) - 0.8)); lim = (rfora - rfundo - 0.45) / 2; w -= max(0, w - lim) * suave(min(1, abs(t) / 0.3))
+        rm = rfundo + 0.25 + w + 3.2 * (1 - u) ** 2; return (rm * math.cos(q), rm * math.sin(q), w)
     C = [ponto(k / M) for k in range(-M, M + 1)]; raiz = C[M][0]
     ob = cx(10.0, xm - 13.5, xm + 13.5, (L, 0), 96)
     haste = lambda p, w: casco([(L, 0, 7.43), (p, 0, w)], 47)
@@ -346,7 +360,7 @@ def seletor():
     menos(t, *furos); mais(t, cx(16.8, 10.0, 16, D, 72), cx(12.4, 95.5, 111, D, 64)); menos(t, cx(7, 60, 140, D, 40), cx(2.6, -30, 70, D, 32)); pronta(t, "tambor")
     # O tambor é mais curto que a carcaça do desenho: duas luvas lisas (supostas) levam as pontas dele até os mancais
     pronta(juntar(menos(cx(15.6, -14.5, 9.9, D, 72), cx(2.6, -30, 20, D, 32)), menos(cx(12.0, 111.1, 127, D, 64), cx(7, 100, 130, D, 40))), "luva_tambor")
-    garfo("s6", "garfo_6", 17, 25.2, 37.6); garfo("s5", "garfo_5", 17, 25.2, 41.2); garfo("e34", "garfo_34", 16, 21.3, 35.4)
+    garfo("s6", "garfo_6", 17 * E, 25.2 * E, 37.6 * E); garfo("s5", "garfo_5", 17 * E, 25.2 * E, 41.2 * E); garfo("e34", "garfo_34", 16 * E, 21.3 * E, 35.4 * E)
     for nome, v, a, b in (("varao_saida", VA_S, -2, 116), ("varao_entrada", VA_E, -8, 122)):
         w = solido([(circ(5.2, v, 56), a), (circ(5.9875, v, 56), a + 0.8), (circ(5.9875, v, 56), b - 0.8), (circ(5.2, v, 56), b)], "x"); menos(w, cx(3.4, a - 1, a + 14, v, 32), cx(3.4, b - 14, b + 1, v, 32)); pronta(w, nome)
     pronta(mola(VA_S, -7.7, 6, 2.7, 0.42, 9), "mola_varao_1"); pronta(mola(VA_S, 108, 121.7, 2.7, 0.42, 9), "mola_varao_2")
@@ -384,16 +398,17 @@ def troca():
     # Eixo com a chapa principal soldada: duas pontas viradas (batentes), aba da mola de retorno e janela da mola da garra
     e = solido([(circ(5.6, (0, 0), 56), -44), (circ(6.5, (0, 0), 56), -43), (circ(6.5, (0, 0), 56), 167)], "x"); ser = [(r * math.cos(2 * math.pi * i / 80), r * math.sin(2 * math.pi * i / 80)) for i in range(80) for r in ((6.45 if i % 4 < 2 else 5.8),)]
     menos(e, menos(cx(9, 152, 180, O), px(ser, 150, 181)), menos(cx(9, 161, 163.4, O), cx(5.2, 160, 164.4, O))); pronta(tr(e), "eixo_troca")
-    ch = px(casco([(0, 0, 11.5), (21, 13, 5.5), (21, -13, 5.5)], 48), -36, -33)
+    L = ALONGA; ch = px(casco([(0, 0, 11.5), (21 + L, 13, 5.5), (21 + L, -13, 5.5)], 48), -36, -33)
     for s in (1, -1):
         C = [(20, s * 13, 6.0), (29, s * 21, 4.6), (36, s * 26, 3.8), (43, s * 28.4, 3.0), (47.5, s * 26.4, 2.0)] if s > 0 else [(20, s * 13, 6.0), (28, s * 21, 4.6), (34, s * 27, 3.6), (39, s * 29.4, 2.8), (42.5, s * 28.0, 2.0)]
+        C = [(a + L, b, c) for a, b, c in C]
         for c0, c1 in zip(C, C[1:]): mais(ch, px(casco([c0, c1], 36), -36, -33))
         q = C[-1]; mais(ch, px(casco([(q[0] - 0.4, q[1] + s * 0.6, 1.7), (q[0] - 4, q[1] + s * 1.6, 1.7)], 28), -34, -26))
     mais(ch, px(casco([(0, 0, 11.5), (-19, 0, 4.2)], 40), -36, -33), px([(-21, -3), (-17, -3), (-17, 3), (-21, 3)], -34, -17.5))
     fundido(ch, 0.35, 8, 5000); menos(ch, px(casco([(12.2, 0, 3.6), (19.8, 0, 3.6)], 32), -40, -30), cx(6.6, -40, -30, O)); pronta(tr(ch), "chapa_troca")
     # Garra que desliza na chapa: rasgo no eixo, dois dentes que pegam os pinos da estrela, e o pino onde a mola encosta
-    g = px(casco([(0, 0, 11), (20, 0, 10.6)], 48), -31.6, -28.4)
-    dente = lambda s: [(rr * math.cos(G(an)), rr * math.sin(G(an))) for rr, an in ((22, s * 2), (30.6, s * 6), (30.6, s * 12.15), (36.4, s * 12.15), (36.6, s * 14.5), (33, s * 19), (24, s * 21))][::s]
+    g = px(casco([(0, 0, 11), (20 + L, 0, 10.6)], 48), -31.6, -28.4)
+    dente = lambda s: [((rr + L) * math.cos(G(an * APERTA)), (rr + L) * math.sin(G(an * APERTA))) for rr, an in ((22, s * 2), (30.6, s * 6), (30.6, s * 12.15), (36.4, s * 12.15), (36.6, s * 14.5), (33, s * 19), (24, s * 21))][::s]
     mais(g, px(dente(1), -31.6, -28.4), px(dente(-1), -31.6, -28.4)); menos(g, px(casco([(-0.4, 0, 6.7), (4.4, 0, 6.7)], 48), -40, -20)); mais(g, cx(3.2, -40.4, -31, (16.6, 0), 32)); menos(g, *[]); pronta(tr(g), "garra", 0.25)
     # Mola de retorno: corpo parado e duas pernas que a aba empurra, uma de cada vez
     W = 16; pronta(tr(tubo([(-26.4 + 7.6 * i / (3 * W), 10 * math.cos(2 * math.pi * i / W + 2.75), 10 * math.sin(2 * math.pi * i / W + 2.75)) for i in range(3 * W + 1)], 0.9, 10)), "mola_retorno")
@@ -413,11 +428,11 @@ def troca():
     bo = mais(cx(8.4, 182, 222.6, pe, 40), cx(11.4, 219.6, 223.4, pe, 40), cx(10.6, 181.6, 184.4, pe, 40), *[cx(9.8, 186.2 + 3.7 * k, 188.4 + 3.7 * k, pe, 40) for k in range(9)]); menos(bo, cx(5.4, 170, 230, pe, 40)); pronta(bo, "borracha_pedal", 0.3)
     pronta(mais(cx(6, 156, 184, Q, 40), px(circ(9, Q, 6), 183.4, 188)), "pino_pedal", 0.3)
     # Paredes da carcaça e rolamentos, em forma simples
-    fora = casco([(*O, 60), (*I, 48), (*D, 32), (*T, 22), (*PT, 14), (T[0] - 24, T[1] - 11, 8)], 72)
+    fora = casco([(*O, 60 * E), (*I, 48 * E), (*D, 32), (*T, 22), (*PT, 14), (T[0] - 24, T[1] - 11, 8)], 72)
     furos = lambda a, bb, l: [cx(r, a, bb, c, 56) for c, r in l]
-    d = menos(px(fora, -14, -8.2), *furos(-20, 0, [(O, 19.2), (I, 22.2), (D, 22.2), (T, 6.8), (PT, 4.1), (noT(-27.5), 3.3)])); mais(d, *[menos(cx(8.4, -8.3, -4 if v is VA_S else -4, v, 40), cx(6.1, -8.2, 0, v, 40)) for v in ()]); pronta(d, "parede_direita")
-    es = menos(px(fora, 122.2, 128), *furos(110, 140, [(O, 22.2), (I, 19.2), (D, 12.2), (T, 6.8)])); pronta(es, "parede_esquerda")
-    rol = [menos(cx(b0, x0, x1, c, 56), cx(a0, x0 - 1, x1 + 1, c, 56)) for c, a0, b0, x0, x1 in ((O, 9.8, 19.1, -14, -5), (I, 13.65, 22.1, -14, -5), (D, 15.75, 22.1, -14, -8.2), (O, 15.6, 22.1, 120, 128), (I, 9.6, 19.1, 119, 128))]; pronta(juntar(*rol), "rolamentos")
+    d = menos(px(fora, -14, -8.2), *furos(-20, 0, [(O, 19.2 * E), (I, 22.2 * E), (D, 22.2), (T, 6.8), (PT, 4.1), (noT(-27.5), 3.3)])); mais(d, *[menos(cx(8.4, -8.3, -4 if v is VA_S else -4, v, 40), cx(6.1, -8.2, 0, v, 40)) for v in ()]); pronta(d, "parede_direita")
+    es = menos(px(fora, 122.2, 128), *furos(110, 140, [(O, 22.2 * E), (I, 19.2 * E), (D, 12.2), (T, 6.8)])); pronta(es, "parede_esquerda")
+    rol = [menos(cx(b0, x0, x1, c, 56), cx(a0, x0 - 1, x1 + 1, c, 56)) for c, a0, b0, x0, x1 in ((O, 9.8 * E, 19.1 * E, -14, -5), (I, 13.65 * E, 22.1 * E, -14, -5), (D, 15.75, 22.1, -14, -8.2), (O, 15.6 * E, 22.1 * E, 120, 128), (I, 9.6 * E, 19.1 * E, 119, 128))]; pronta(juntar(*rol), "rolamentos")
     exportar(f"{SAIDA}/cambio-troca.glb", RELATORIO.format("troca"), ["lugar do eixo da troca e do trinco", "comprimento do pedal, do braço e do tirante", "carcaça em forma simples"])
 
 

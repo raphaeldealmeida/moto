@@ -47,14 +47,14 @@ export const garfoDe = (d: Desliza) => ({ s6: 'garfo_6', s5: 'garfo_5', e34: 'ga
 // ---------- A força, do eixo de entrada ao pinhão ----------
 /** Onde (X, mm) ela larga o eixo de entrada e onde pega o de saída, em cada marcha. */
 export const LARGA: Record<Par, number> = { 1: 13.5, 2: PAR_X[2] + 3, 3: PAR_X[3], 4: PAR_X[4], 5: 57, 6: 57 }, ONDE: Record<Desliza, number> = { s6: 30, e34: 57, s5: 88 };
-export const COMECO = -90, FIM = 170;
+export const COMECO = -90, FIM = 163;
 export const PEGA = (k: Par) => ONDE[k <= 4 ? PRENDE[k] : k === 5 ? 's5' : 's6'];
 /** `entra`: até que X o eixo de entrada está aceso; `sai`: de `pega` até que X está o de saída; `pecas`: quanto cada uma já acendeu (0 a 1). */
 export interface Forca { entra: number; pega: number; sai: number; pecas: Record<string, number> }
 const VEL = 95, POR_PECA = 0.45;
 export function forcaEm(k: Par, t: number): Forca {
   const meio = CAMINHO[k].slice(1, -2), t1 = (LARGA[k] - COMECO) / VEL, pega = PEGA(k), t2 = t1 + meio.length * POR_PECA, u = (x: number) => Math.max(0, Math.min(1, x));
-  const pecas: Record<string, number> = {}; meio.forEach((n, i) => { pecas[n] = u((t - t1 - i * POR_PECA) / POR_PECA); }); const sai = pega + Math.max(0, t - t2) * VEL; pecas.pinhao = u((sai - 146) / 20);
+  const pecas: Record<string, number> = {}; meio.forEach((n, i) => { pecas[n] = u((t - t1 - i * POR_PECA) / POR_PECA); }); const sai = pega + Math.max(0, t - t2) * VEL; pecas.pinhao = u((sai - 139) / 20);
   return { entra: Math.min(LARGA[k], COMECO + Math.max(0, t) * VEL), pega, sai: Math.min(FIM, sai), pecas };
 }
 /** Segundos até a força sair pelo pinhão. */

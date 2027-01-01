@@ -69,6 +69,8 @@ Uma armadilha apareceu no caminho e está registrada no código: a guinada ψ pa
   | 4 N·m·s/rad | 168 km/h |
   | 8 N·m·s/rad | 235 km/h |
 
+**01/01/2027 (P121 e P111):** o pinhão, o pivô e o comprimento da balança passaram a ser os das fotos do giro. A conta não mudou, e o resultado também não: os modos mudam na quinta casa (wobble a 130 km/h de −1,18496 para −1,18494 /s) e o limite continua em 142 km/h. Em linha reta e sem acelerar, a corrente não puxa.
+
 ## Sensibilidade e Monte Carlo (página Sensibilidade)
 
 - **Saída medida:** o crescimento do wobble a 130 km/h, de mãos soltas.
