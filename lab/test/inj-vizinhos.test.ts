@@ -1,4 +1,4 @@
-// P97 e P98: a caixa do filtro, o tanque e a mangueira de gasolina no meio das outras peças da moto. Nada entra no amortecedor, na bateria, no radiador, na unidade do ABS nem nas quatro mangueiras de freio.
+// P97, P98 e P99: a caixa do filtro com o duto, o tanque com a placa da bomba e a mangueira de gasolina no meio das outras peças da moto, sem exceção. Nada entra no amortecedor, na bateria, no radiador, na unidade do ABS nem nas quatro mangueiras de freio.
 // Tudo em mm, nos eixos da moto: [frente, esquerda, cima]. O quadro não tem peça modelada: só existe na casca do artista, e fica de fora desta conta.
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
@@ -6,6 +6,7 @@ import { ficha } from '../src/catalogo';
 import { percurso, solidoFio } from '../src/pecas/elet-viva';
 import { geometriaFreioD, referencias } from '../src/pecas/freio-d';
 import { geometriaFreioT } from '../src/pecas/freio-t';
+import { DUTO_AR, PARTES_CAIXA } from '../src/pecas/inj-caixa';
 import { refInjecao } from '../src/pecas/injecao';
 import { todasGeometrias } from '../src/pecas/todas';
 import { malha } from '../src/ui/tres';
@@ -26,7 +27,9 @@ async function peca(id: string): Promise<[string, Solido][]> {
   const d = ficha(id)?.modelo3d.detalhado; if (d?.partes) return daCena(await montada(d.arquivo, d.partes)).map(([n, s]) => [`${id} ${n}`, s]);
   const g = new THREE.Group(); for (const f of todasGeometrias().find((p) => p.g.id === id)!.g.formas) g.add(malha(f, new THREE.MeshBasicMaterial())); return daCena(g).map(([, s]) => [id, s]);
 }
-const IDS = ['p28.1', 'quadro.balanca', 'eletrica.bateria', 'arref.radiador', 'arref.ventoinha'];
+const IDS = ['p28.1', 'quadro.balanca', 'eletrica.bateria', 'arref.radiador', 'arref.ventoinha', 'arref.termostato', 'arref.tampa_termostato', 'arref.mangueira_termostato_radiador', 'arref.sensor_temperatura'];
+const ELETRICA = ['eletrica.chicote', 'eletrica.fios_estator', 'eletrica.cabo_carga', 'eletrica.cabo_partida', 'eletrica.cabo_terra', 'eletrica.regulador'];
+const DENTRO_DO_ABS = (): [string, Solido][] => { const abs = referencias().abs.map((x) => x * 1000); return [...pecasDoGlb('../public/pecas/detalhado/abs-unidade.glb')].map(([n, t]) => [n, solido(t.map((v, i) => v + abs[i % 3]), 0.15, 3)]); };
 const mangueiras = [...geometriaFreioD(), ...geometriaFreioT()].filter((g) => /mangueira_|abs\.sensor/.test(g.id)).flatMap((g) => g.formas.flatMap((f): [string, Solido][] => { if (f.tipo !== 'tubo') return [];
   const { pos, ix } = solidoFio({ cor: '', r: f.raio * 1000, p: f.pontos.map((p) => p.map((x) => x * 1000) as P) }); return [[g.id, solido(Float64Array.from(ix.flatMap((i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]])), 0.15, 3)]]; }));
 const batem = (V: [string, Solido][]) => { const r: string[] = []; for (const [n, s] of MINHAS) for (const [m, t] of V) { const q = penetra(s, O, t, O) + penetra(t, O, s, O); if (q > LASCAS) r.push(`${n} × ${m}: ${q}`); } return r; };
@@ -34,9 +37,19 @@ const batem = (V: [string, Solido][]) => { const r: string[] = []; for (const [n
 describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97 e P98)', () => {
   it.each(IDS)('não entram em %s', async (id) => { const V = await peca(id); expect(V.length).toBeGreaterThan(0); expect(batem(V)).toEqual([]); }, 60000);
   it('não entram na unidade do ABS, no suporte nem nos parafusos das mangueiras', () => {
-    const abs = referencias().abs.map((x) => x * 1000), V = [...pecasDoGlb('../public/pecas/detalhado/abs-unidade.glb')].map(([n, t]): [string, Solido] => [n, solido(t.map((v, i) => v + abs[i % 3]), 0.15, 3)]); // Sobra conhecida: a placa da bomba e as cabeças dos parafusos das mangueiras disputam até uns 7 mm de altura. Os dois lugares são estimados (abs.altura e a sede da bomba), e baixar a unidade a leva ao radiador e ao motor.
-    expect(batem(V).filter((x) => !/^(placa|parafusos)_bomba × (banjo|arruela|olhal|guia)/.test(x))).toEqual([]);
+    const V = DENTRO_DO_ABS();
+    expect(batem(V)).toEqual([]);
   }, 60000);
   it('não entram nas quatro mangueiras de freio nem nos cabos dos sensores', () => { expect(new Set(mangueiras.map(([n]) => n)).size).toBe(6); expect(batem(mangueiras)).toEqual([]); }, 60000);
+  it('o sensor de temperatura e os cabos elétricos não entram na unidade do ABS nem na caixa de ar (P99)', async () => {
+    const ABS = DENTRO_DO_ABS(), CAIXA = MINHAS.filter(([n]) => n in PARTES_CAIXA), ruim: string[] = [];
+    for (const id of ['arref.sensor_temperatura', ...ELETRICA]) for (const [n, s] of await peca(id)) for (const [m, t] of [...ABS, ...CAIXA]) { const q = penetra(s, O, t, O) + penetra(t, O, s, O); if (q > LASCAS) ruim.push(`${n} × ${m}: ${q}`); }
+    expect(ruim).toEqual([]);
+  }, 60000);
+  it('o duto tem o comprimento da foto, 347 mm do lado de fora da tampa, com 10 % de folga (P99)', () => {
+    const fora = DUTO_AR.filter(([x]) => x > -55); let L = 0; for (let i = 1; i < fora.length; i++) L += Math.hypot(...fora[i].map((v, k) => v - fora[i - 1][k])); expect(Math.abs(L - 347)).toBeLessThan(34.7);
+    const duto = MINHAS.find(([n]) => n === 'duto')![1], ponta = DUTO_AR[0]; expect(duto.max[0]).toBeGreaterThan(corpo[0] + Math.max(...DUTO_AR.map((p) => p[0])) + 20); expect(Math.abs(duto.max[1] + ponta[2])).toBeLessThan(2);   // a malha segue o caminho
+  });
+  it('o teste acusa uma colisão forçada: a placa da bomba 25 mm para baixo entra no duto', () => { const a = MINHAS.find(([n]) => n === 'placa_bomba')![1], b = MINHAS.find(([n]) => n === 'duto')![1]; expect(penetra(a, [0, 0, -25], b, O) + penetra(b, O, a, [0, 0, -25])).toBeGreaterThan(LASCAS); });
   it('o teste acusa uma colisão forçada: a caixa 30 mm para trás entra no amortecedor', async () => { const V = await peca('p28.1'); let q = 0; for (const [, s] of MINHAS) for (const [, t] of V) q += penetra(s, [-30, 0, 0], t, O); expect(q).toBeGreaterThan(LASCAS); }, 60000);
 });

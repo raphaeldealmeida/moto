@@ -19,7 +19,7 @@ export const paraGlb = ([x, y, z]: P3): P3 => [ORIGEM[2] - z, y - ORIGEM[1], x -
 
 // ---------- O virabrequim por baixo do pistão (formas simples, desenhadas aqui) ----------
 /** O pino do pistão, com ele no alto (mm, GLB). */
-export const PINO: P3 = [143, -55, 0];
+export const PINO: P3 = [143, -89, 0];
 export const MANIVELA = (valor('motor.curso') * 1000) / 2, BIELA = valor('motor.biela') * 1000;
 export const EIXO_VIRA: P3 = [PINO[0], PINO[1] - MANIVELA - BIELA, 0];
 /** O rotor e o sensor de rotação vão para a ponta do virabrequim, do lado esquerdo (na versão anterior ficavam fora do lugar, para caber). */

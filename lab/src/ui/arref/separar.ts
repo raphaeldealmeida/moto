@@ -12,7 +12,7 @@ function trechos(nome: string): Trecho[] {
   if (ficha === 'arref.tubo_t') return [[0.68, 0.7, [30, null, null]], [0.7, 0.75, [30, f[1], f[2]]], [0.75, 0.78, f]];
   if (nome.includes('quente')) return [[0.14, 0.2, [-10, 0, 60]], [0.2, 0.27, [-20, 0, f[2]]], [0.44, 0.48, f]];   // recua e sobe por trás do radiador; só avança depois que ele saiu
   if (nome.includes('derivacao') && arquivo === 'mangueiras') return [[0.56, 0.62, [64, 20, null]], [0.76, 0.8, f]];
-  if (arquivo === 'mangueiras') return [[0.2, 0.3, f]];
+  if (arquivo === 'mangueiras') return [[0.2, 0.23, [70, 0, -25]], [0.23, 0.3, f]];   // sai para a frente, entre o bico do radiador e o tubo em T, e só depois desce
   if (nome === 'tampa_pressao') return [[0.24, 0.3, [null, null, 60]], [0.3, 0.44, f]];
   if (arquivo === 'radiador') return [[0.3, 0.44, f]];
   if (arquivo === 'termostato') return nome.startsWith('parafuso_tampa') ? [[0.42, 0.48, f]] : nome === 'tampa_termostato' ? [[0.46, 0.53, f]] : [[0.5, 0.57, f]];

@@ -14,13 +14,13 @@ export interface Parte { arquivo: Arquivo; anda: Anda; cor: string; ex: P3; borr
 const ACO = '#c9ced6', PRETO = '#4a4e56', BORRACHA = '#33373e', AZUL = '#4f86c6', AMARRA = '#8f86a8', VERDE = '#58b58f';
 const p = (arquivo: Arquivo, anda: Anda, cor: string, ex: P3, ficha: string, borracha = false): Parte => ({ arquivo, anda, cor, ex, ficha: `arref.${ficha}`, borracha });
 /** Vista explodida: o radiador vai para a frente e solta a ventoinha em camadas; o termostato sobe pelo eixo dele; a bomba abre para a direita. */
-const RX: P3 = [290, 0, 30], TS = 60;
+const RX: P3 = [160, 0, 246], TS = 60, soRad = (x: number, y = 0, z = 0): P3 => [RX[0] + x, RX[1] + y, RX[2] + z];   // no referencial do radiador, que pende para a frente: na moto, para a frente e um pouco para cima
 const rad = (nome: string) => [nome, p('radiador', 'fixa', nome.startsWith('bico') ? ACO : '#7f8895', RX, 'radiador')] as const;
 export const PARTES: Record<string, Parte> = {
   ...Object.fromEntries(['tanque_e', 'tanque_d', 'chapa_e', 'chapa_d', 'travessa_cima', 'travessa_baixo', 'cinta_e', 'bico_entrada', 'bico_saida'].map(rad)),
   tubos: p('radiador', 'fixa', '#d5dae1', RX, 'radiador'), aletas: p('radiador', 'fixa', '#59606b', RX, 'radiador'),
-  tampa_pressao: p('radiador', 'fixa', '#d9b43c', [290, -12, 90], 'tampa'),
-  moldura: p('radiador', 'fixa', '#565c66', [175, 0, 30], 'ventoinha'), pas: p('radiador', 'pas', '#5f8fd0', [228, 0, 30], 'ventoinha'), motor_ventoinha: p('radiador', 'fixa', VERDE, [105, 0, 30], 'ventoinha'),
+  tampa_pressao: p('radiador', 'fixa', '#d9b43c', soRad(0, -12, 60), 'tampa'),
+  moldura: p('radiador', 'fixa', '#565c66', soRad(-115), 'ventoinha'), pas: p('radiador', 'pas', '#5f8fd0', soRad(-62), 'ventoinha'), motor_ventoinha: p('radiador', 'fixa', VERDE, soRad(-185), 'ventoinha'),
   reservatorio: p('radiador', 'fixa', '#a9c9a0', [40, -210, 40], 'reservatorio'), tampa_reservatorio: p('radiador', 'fixa', PRETO, [40, -210, 80], 'reservatorio'), mangueira_ladrao: p('radiador', 'fixa', BORRACHA, [40, -210, 40], 'mangueira_reservatorio', true),
   mangueira_respiro: p('radiador', 'fixa', BORRACHA, [40, -210, 65], 'reservatorio', true), ...Object.fromEntries([1, 2].map((i) => [`parafuso_reservatorio_${i}`, p('radiador', 'fixa', AMARRA, [10, -210, 40], 'reservatorio')])),
   trecho_cabecote: p('termostato', 'fixa', '#9aa3ae', [0, 0, 0], 'termostato'), bico_derivacao: p('termostato', 'fixa', ACO, [0, 0, 0], 'mangueira_derivacao'),
@@ -92,13 +92,13 @@ export const INDICE_MOLA: number[] = (() => {
 
 // ---------- Por onde o líquido anda (mm, na moto) ----------
 const Rd = (x: number, y: number, z: number) => naMoto('radiador', [x, y, z]), Te = (x: number, y: number, z: number) => naMoto('termostato', [x, y, z]), Bo = (x: number, y: number, z: number) => naMoto('bomba', [x, y, z]);
-const g = Math.PI / 180, RA: P3 = [958, -121.5, 352], RB: P3 = [990, -110.7, 339.4], T_ALTO: P3[] = [[1015, -133, 399], [1004, -129.5, 385.5], [985, -123.5, 367], [960, -121, 353]], T_BAIXO: P3[] = [[960, -121, 353], [930, -128, 342.5], [900, -139, 337], [874, -142, 336.3], [851, -142, 336.3]];
+const g = Math.PI / 180, RA: P3 = [923, -121.5, 362.6], RB: P3 = [955, -110.7, 350], T_ALTO: P3[] = [[934, -119, 404], [931.3, -119, 386.2], [926, -120, 367], [923, -121.5, 362.6]], T_BAIXO: P3[] = [[923, -121.5, 362.6], [913, -126, 350], [896, -135.5, 340.2], [874, -142, 336.3], [851, -142, 336.3]];
 /** Trechos com o raio do líquido (mm) e quem leva o líquido: `motor` sempre; `radiador` só com a válvula aberta; `derivacao` só com ela fechada. */
 export interface Trecho { pts: P3[]; raio: number; quem: 'motor' | 'radiador' | 'derivacao' | 'sobra'; cor: 'motor' | 'radiador' | 'mistura' }
 export const TRECHOS: Record<string, Trecho> = {
   quente: { quem: 'radiador', cor: 'motor', raio: 7.6, pts: [Te(0, 0, 14), Te(0, 0, 42), Te(0, 3, 52), Te(0, 13, 58), Te(1, 27, 59.5), Te(3, 70, 62), Te(4.5, 84, 64), Rd(-60.5, 108, 33.1), Rd(-56, 116, 42), Rd(-46, 134, 62), Rd(-39, 145, 71), Rd(-28, 150, 74), Rd(-14, 150, 74)] },
-  fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -148, -112), Rd(-3, -148, -117), Rd(-9, -144, -129), Rd(-27, -136, -143), ...T_ALTO] },
-  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(62, 0, -52), [962, -11, 463], [987, -36, 440], [1007, -66, 406], [1015, -87, 370], [1008, -100, 342], RB, RA] },
+  fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -148, -112), Rd(-3, -148, -117), Rd(-2, -144, -128), Rd(1, -134.5, -143), ...T_ALTO] },
+  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), [944.5, -12, 464], [950, -27, 445], [964, -48, 419], [979, -70, 395], [982, -87, 375], [973, -100.5, 353], RB, RA] },
   /** O que passa pela tampa de pressão e vai, pela mangueira fina, ao reservatório. */
   sobra: { quem: 'sobra', cor: 'motor', raio: 2.8, pts: [Rd(0, -159.4, 102.7), Rd(-29, -159.4, 102.7), Rd(-44, -159.4, 102.7), Rd(-55, -166, 102), Rd(-59, -184, 98), Rd(-59, -200, 88), Rd(-59, -206, 70), Rd(-59, -206, -78), Rd(-62, -206, -92), Rd(-75, -205, -104), Rd(-88, -204, -103), Rd(-92, -204, -96), Rd(-92, -204, -68)] },
   volta: { quem: 'motor', cor: 'mistura', raio: 7.6, pts: [...T_BAIXO, Bo(20, 0, 17)] },

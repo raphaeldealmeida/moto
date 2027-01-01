@@ -60,7 +60,7 @@ describe('injeção que trabalha (P45)', () => {
       const g = gota(i, 120, fase, regime(k)); if (!g) continue; const [x, y, z] = g.em, topo = CILINDRO.pistao - movimento(fase, regime(k)).pistao;
       expect(z).toBeLessThan(0);
       if (g.onde === 'voo' || g.onde === 'espera') noDuto(g.em, 0.5).forEach((v, j) => expect(v).toBeCloseTo(g.em[j], 6));
-      if (g.onde === 'cilindro' || y < -42) { expect(Math.hypot(x - CILINDRO.x, z)).toBeLessThan(CILINDRO.r); expect(y).toBeGreaterThan(topo); }
+      if (g.onde === 'cilindro' || y < CILINDRO.teto - 2) { expect(Math.hypot(x - CILINDRO.x, z)).toBeLessThan(CILINDRO.r); expect(y).toBeGreaterThan(topo); }
     }
   });
   it('o curso desenhado é maior que o do manual e a tela diz isso; o que não tem fonte aparece como suposto', () => {
