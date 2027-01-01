@@ -704,6 +704,14 @@ Passa se:
 
 A construção por baixo (cubo inclinado e face das torres) recebe nota de plausibilidade contra as peças da família, à parte. Uma correção é permitida depois da primeira rodada, com juízes novos; não há terceira. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha; se dois de três preferirem a anterior nas duas rodadas, a malha anterior volta.
 
+### Emenda da P130, antes de mudar a forma (01/01/2027)
+
+A regra acima dizia que não há outra foto da peça. Ao procurar a N250, apareceu uma do **próprio cubo**: anúncio do Mercado Livre da Colômbia (`MCOU6038851662`, TUMOTOBOGOTA), "Porta Discos Pulsar NS 200 FI UG (slipper clutch) original", com o código YJP88009 na ficha, o mesmo da UG2. São quatro fotos nítidas, das duas faces. Nenhuma forma tinha mudado quando a emenda foi escrita.
+- **Cubo:** passa a ser montado e julgado contra duas delas, o lado dos dentes (foto 2) e o lado da aba (foto 4), no lugar da prancha 17. Câmera em perspectiva ajustada pela borda da aba e pelo ressalto, com a forma da P118 (erro mediano de 1 ponto da foto de 1200 na foto 2 e de 6 na foto 4); distância suposta, 350 mm. A nota do item 5 é a média das duas vistas, e vai também a nota de cada uma. A meta continua 3,5.
+- **O que elas mostram, e o modelo não tinha:** degrau na aba, com a faixa junto dos dentes mais funda; nenhum furo de óleo nos vales; cava cônica no ressalto; copos sem guia no fundo; três marcas na aba, uma por janela; quebra no lado de trás da borda. A aba tem a largura que o modelo já tinha: a queixa de "aba larga" vinha da câmera.
+- **Rampas:** o sentido visto na peça é o do modelo. O ângulo e a folga não mudam nesta pendência.
+- **Platô:** para o YJP88014 não apareceu outra foto, e ele continua julgado contra a prancha 17. Seis fotos de um platô da N250 (YJR05015), que não é desta moto, servem só para a construção: o bolso cego fica atrás da torre, onde há material, e por isso pode ser fundo; o vão fica ao lado. Como os pares mudam de lugar em relação às torres, o giro da peça na mesa muda junto, para os pares caírem nos mesmos ângulos da foto. A câmera não muda.
+
 ## P113: tensor, acabamento (regra escrita antes de modelar e de julgar, 01/01/2027)
 
 **Só verificação.** As fotos do JC101034 entram na montagem e no julgamento. **Câmeras:** as mesmas três da P109 (boca, fundo e de lado), sem reajuste.
