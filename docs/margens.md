@@ -615,6 +615,95 @@ Passa se:
 
 **Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
 
+## P127: aula "Quadro e direção" (fontes e regra escritas antes de desenhar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto. A aula explica; não mede nem calcula rigidez.
+
+**O que vai para a tela, e de onde vem**
+
+| O quê | Fonte e versão |
+|---|---|
+| O quadro é perimetral (*Perimeter Frame*) | UG2: "Tipo Perimetral" (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`, PDF p. 11). FI ABS: PDF p. 22, 24 e 28. Carburada: PDF p. 18, a única que diz "pressed steel" (aço estampado) |
+| Forma das vigas | prancha 27 do catálogo de antes da UG2 (`manuais/img/pecas/p27-chassi.jpg`) e fotos do quadro com o motor. O desenho é próprio e simplificado; larguras e alturas das vigas são supostas |
+| "3 vezes mais rigidez lateral" que a Pulsar 220, bom manejo em alta velocidade e giros precisos | **frase da Bajaj**, FI ABS, PDF p. 24 (o manual de oficina da primeira 200 NS, PDF p. 38, diz o mesmo). Não é medida nossa |
+| Resistência estrutural superior | frase da Bajaj, FI ABS, PDF p. 26 |
+| Melhor distribuição de peso | frase da Bajaj, carburada (`Training note 200NS.pdf`, PDF p. 4): mérito do conjunto |
+| A Pulsar 200 antiga tinha berço duplo | manual de oficina da primeira 200 NS, PDF p. 34 |
+| Caminho direto, torção, largura nos joelhos, acesso ao motor, berço e treliça | **explicação geral**: nenhuma fonte aberta nesta execução (busca na web desligada e `curl` negado). Vai rotulada |
+| Cáster 26° e trail 85 mm | **carburada**, PDF p. 18 (garfo convencional). Nem a UG2 nem a FI ABS publicam |
+| Trail com o guidão virado | `lab/src/modelos/direcao.ts` (E009) |
+| Por que ela se equilibra | modelo de Whipple, de Meijaard e outros (2007), já no E008, com os parâmetros estimados da NS200. Tirar o trail ou o giro das rodas é conta nossa sobre esse modelo |
+| Guidão puxa para um lado, pesado ou vibrando: causas | manual de serviço da carburada, PDF p. 410 |
+| Folga da direção | carburada, 2-41 e 2-42 (PDF p. 61 e 62) |
+
+**Conta do equilíbrio, feita antes de desenhar:** completa, a moto se endireita sozinha de 24 a 42 km/h; sem o trail, só de 18 a 21 km/h; sem o giro das rodas, em nenhuma velocidade até 160 km/h. Roda fina, sem pneu e com piloto parado: vale a comparação, não o número.
+
+Passa se:
+1. três juízes sem contexto, só com o texto da aula e as imagens do desenho, acertam as sete perguntas abaixo;
+2. o esterço, o trail e os sentidos do desenho saem da conta de `lab/src/modelos/direcao.ts`, e as matrizes do equilíbrio, de `whipple.ts`, com diferença menor que 1e-6 (teste);
+3. ao cair para um lado, a roda da frente vira para esse lado, no desenho e na conta (teste);
+4. a Aula 16 e a 17 dão o mesmo cáster e o mesmo trail (teste), e um juiz sem contexto não acha contradição de geometria entre as duas;
+5. cada número da tela tem fonte e versão; frase da Bajaj aparece como frase da Bajaj; explicação geral aparece como geral;
+6. nenhum número de rigidez aparece como nosso, e a tela diz que a torção é exagerada e igual nos três quadros;
+7. todo nome fica dentro do desenho, e nenhum tem menos de 10 pixels num celular de 390 (pela conta da escala);
+8. a aula leva a #F5-DIRECAO, E001, E008, E009, E010, manutenção e glossário, e cada um traz de volta (`assuntos.test.ts`);
+9. testes, tipos, build e `unittest` passam.
+
+**As sete perguntas, com o gabarito**
+- Q1. O que o quadro segura? *Liga a caixa de direção (garfo e roda da frente) ao pivô da balança (roda de trás), e nele se prendem motor, amortecedor, tanque e banco.*
+- Q2. Como se chama o tipo do quadro, nos dois idiomas, e por quê? *Perimetral, Perimeter Frame: duas vigas saem da caixa de direção, passam pelos lados do motor e chegam ao pivô, em volta dele.*
+- Q3. Duas vantagens e um custo; o que é frase da Bajaj? *Caminho direto, resiste à torção, motor entre as vigas; custa largura nos joelhos e acesso ao motor. Da Bajaj: 3 vezes mais rigidez lateral que a Pulsar 220.*
+- Q4. Por onde a força passa ao frear? *Do chão ao pneu, roda, garfo, caixa de direção e vigas, até a massa da moto e de quem pilota.*
+- Q5. O que é o trail, o que acontece com ele ao virar o guidão, e de que versão são os números? *Distância no chão entre a linha do eixo de direção e o toque do pneu; diminui; da carburada.*
+- Q6. Por que a moto se equilibra andando? É uma causa só? *Não: trail, giro das rodas e quem pilota levam a roda para o lado da queda.*
+- Q7. Como se percebe folga na direção e quadro torto? *Folga: batida ou jogo ao frear, e ao empurrar e puxar o garfo. Torto: puxa para um lado, rodas fora de linha; mas há outras causas.*
+
+Uma correção é permitida, com juízes novos. Nenhuma tela é aberta em navegador: as imagens vêm do mesmo código do desenho, convertido fora do navegador. A conferência nas telas vem depois.
+
+**Resultado (01/01/2027):** seis juízes em duas rodadas, todos com as sete respostas certas. Notas de texto e desenho: 3,5/3, 3,5/3 e 4/3 na primeira; 3,5/3,5, 3,5/3,5 e 4/3 na segunda, depois da correção permitida. Dois juízes compararam com a Aula 16 e não acharam contradição de geometria. Os itens 1 a 5 e 9 passam. O item 6 passa em parte: nenhum número de rigidez é nosso e a torção aparece como exagerada, mas só o perimetral é torcido; a tela diz isso no lugar de "igual nos três". Os itens 7 e 8 passam nos testes e faltam nas telas. A última leva de acertos (sentido do empurrão no chão, um nome cortado, legendas e termos) **não foi vista por juiz**. Laudo em `docs/lotes/conferencia-p127.md`.
+
+## P126: direção por dentro, em 3D (fontes e regra escritas antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as fotos e os manuais entram na montagem.
+
+**O que a UG2 tem, e de onde veio cada coisa**
+
+| O quê | Achado | Versão e fonte |
+|---|---|---|
+| Tipo dos rolamentos | **esferas em gaiola**, uma gaiola em cima e outra embaixo, cada uma entre duas pistas | UG2: prancha 25, itens 17 (`DK181050`, "cage bearing steering top") e 18 (`DK181051`, "bottom"), com as esferas desenhadas. O manual de serviço da carburada diz o mesmo ("ball bearings in the cages", 2-42) e traz a foto (14-8) |
+| Códigos | jogo de pistas com graxa `36DK0159`; porca `DK181075`; capa `DK181076`; mesa de baixo com a coluna `JF121093`; mesa de cima `JF151067` (pintada, `56JF33Y9`) | UG2: pranchas 25, 39 (item 16) e 55 (item 3); o número `JF151067` aparece fundido na foto da peça |
+| Parafuso de cima | flangeado, sextavado | UG2: foto do anúncio de 2025-2026. **Código não achado** na UG2; o `JL151036` é da carburada |
+| Batentes | dois chifres na parte de trás da mesa de baixo, com a face usinada, um de cada lado da coluna | UG2: fotos da peça. A parte do quadro em que eles encostam e **o ângulo não foram achados** |
+| Ângulo do batente | 36°, calculado pelo raio mínimo de giro de 2,5 m (E009) | raio: manuais da FI ABS de antes do TFT e da carburada; o da UG2 não traz. Continua **calibrado, não medido** |
+| Trava | pela chave, com o guidão virado. Manual da Dominar BR e nota da FI ABS: **só para a esquerda**. Manual da UG2 da Colômbia (p. 16): "derecho o izquierdo" | os dois ficam escritos; na página vale o da Dominar BR. O pino da trava e onde ele entra **não foram achados** |
+| Aperto | porca de ajuste 0,5 a 0,6 kgf·m (4,9 a 5,9 N·m); parafuso de cima 4,5 a 5,0 kgf·m (44 a 49 N·m) | FI ABS com garfo invertido, antes do TFT (nota de treinamento, PDF p. 101 e 102). A UG2 não traz |
+| Procedimento da folga | o do manual de serviço da carburada (2-41 e 2-42) | nem a UG2 nem a FI ABS trazem; rotulado |
+| Graxa e prazo | UG2: limpar e engraxar a cada revisão a partir da 2ª, graxa Limaplex; Dominar BR: 10.000, 20.000 e 30.000 km, Shell Gadus S3 V220C2 | os dois manuais |
+| Cáster e trail | 26° e 85 mm | **carburada** (garfo convencional). Nem a UG2 nem a FI ABS publicam. Nas fotos da UG2: tubos a 25° ± 1,5°, e trail de uns 88 mm (78 a 98). Não contradizem; não confirmam ao milímetro |
+| Diâmetro, número de esferas, medida das pistas, folga em milímetro, esforço para girar | **não achados** | o desenho é suposto, e a tela diz |
+
+Passa se:
+1. três juízes sem contexto, só pelas telas sem o texto que responde, acertam as cinco perguntas abaixo;
+2. nada se atravessa de batente a batente (passos de 3°) nem ao separar (no meio do caminho também), e o teste acusa uma colisão forçada;
+3. no batente, o chifre encosta na peça do quadro (menos de 0,5 mm) no ângulo do E009, dos dois lados;
+4. o esterço e o trail da tela saem de `lab/src/modelos/direcao.ts`, sem conta nova; roda e guidão viram juntos, para o mesmo lado, em volta do eixo inclinado (teste);
+5. a explosão corre pelo eixo da direção, com espaço igual entre vizinhas, e a mais externa por último na ponta;
+6. três juízes às cegas dão média de 3,5 ou mais à forma das peças contra as fotos (mesa de baixo com a coluna, mesa de cima, porca, capa, parafuso e pista). Não há versão anterior detalhada: a forma simples de antes entra junto, em ordem trocada e sem dizer qual é qual;
+7. todo nome fica dentro do quadro da vista dele, em tela larga e em 390 pixels, pela conta da câmera;
+8. o que é suposto aparece como suposto na tela; folga e aperto são ilustração, com o exagero dito;
+9. testes, tipos, build e `unittest` passam; GLB da moto inteira em até 6 MB e 640 mil triângulos.
+
+**As cinco perguntas, com o gabarito**
+- Q1. O que gira e o que fica parado quando o guidão vira? *Giram guidão, as duas mesas, a coluna, os tubos e a roda; o tubo do quadro fica parado.*
+- Q2. Para que servem os rolamentos, e por que são dois, um longe do outro? *As esferas deixam a coluna girar no tubo do quadro sem raspar; um em cima e outro embaixo impedem que ela balance.*
+- Q3. Como se percebe a folga? *A coluna bate dentro do tubo: o garfo se mexe para a frente e para trás, com um toque, ao frear ou ao empurrar e puxar.*
+- Q4. Como se percebe o aperto demais? *O guidão prende: não vai sozinho até o batente.*
+- Q5. O que limita o giro, e o que acontece com a distância desenhada no chão quando a roda vira? *O ressalto da mesa de baixo encosta no quadro; a distância (trail) diminui.*
+
+Uma correção é permitida em cada julgamento, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo da margem, publica com a nota e o motivo na ficha. As telas dos juízes são feitas no Blender com a cena e a câmera do código do site, porque esta execução não abre navegador: a conferência nas telas de verdade vem depois. As fotos julgadas são as mesmas que serviram para modelar.
+
+**Resultado (01/01/2027):** os nove itens passam por testes, contas e imagens do Blender; nenhuma tela foi aberta. **Forma:** média de 3,75 nos três juízes, na primeira rodada (a forma simples teve 1,1, 1,3 e 1,1); a pista, sozinha, teve 3,33. **Entendimento:** na primeira rodada, a Q2 não passou: os três disseram que as telas não mostravam por que os rolamentos são dois. A correção permitida tira o de baixo no fim do passo 2, e a coluna tomba até o tubo. Com três juízes novos, as cinco respostas batem com o gabarito. Os três disseram que o "gira leve, sem raspar" da Q2 foi em parte deduzido do desenho, porque nenhuma legenda o escreve. Depois dessa rodada houve acertos que nenhum juiz viu (lista no laudo). Laudo em `docs/lotes/conferencia-p126.md`.
+
 ## P114: copos das molas no cubo e altura das torres (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as fotos entram na montagem.
@@ -809,6 +898,9 @@ Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P126, direção por dentro | regra escrita antes de modelar e de julgar; só verificação | Forma 3,75 (passa); entendimento passa na segunda rodada, com a correção permitida. Cáster e trail continuam os da carburada; o ângulo do batente continua calculado pelo raio de giro |
+| 01/01/2027 | P127, aula Quadro e direção (regra escrita antes, commit a7fdc45; só verificação) | nenhuma; nenhum fato mudou | Seis juízes acertam as sete perguntas; texto 3,67 e desenho 3,33 na segunda rodada. Item 6 em parte: só o perimetral é torcido. Aula 16 passa de 111 para 85 mm de trail, o do manual da carburada |
+
 | 01/01/2027 | P114 · Copos das molas do cubo (regra escrita antes, commits f8ae80f, 6ae5ef2 e 7639931; só verificação) | nenhuma; nenhum fato mudou | Construção confirmada por quatro de cinco leitores; a profundidade (8 mm) é suposta. Juízes abaixo da meta nas duas rodadas: cubo 2,67 e 3,17, platô 2,67 e 2,67 |
 | 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |
 

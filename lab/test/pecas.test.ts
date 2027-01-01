@@ -39,7 +39,7 @@ describe('grafo de interfaces', () => {
 
   it('cada peça aparece na página 3D do seu sistema', () => {
     const freioEDirecao = new Set([...geos, ...geometriaDirecao()].map((g) => g.id));
-    const naPagina = { F5: freioEDirecao, E009: freioEDirecao, 'F5-TREM': new Set(geometriaTrem().map((g) => g.id)), 'F5-FREIOT': new Set(geometriaFreioT().map((g) => g.id)), 'F5-ARREF': new Set(geometriaArref().map((g) => g.id)), 'F5-OLEO': new Set(geometriaOleo().map((g) => g.id)), 'F5-ELET': new Set(geometriaEletrica().map((g) => g.id)), 'F5-INJ': new Set(geometriaInjecao().map((g) => g.id)) } as Record<string, Set<string>>;
+    const naPagina = { F5: freioEDirecao, 'F5-DIRECAO': freioEDirecao, 'F5-TREM': new Set(geometriaTrem().map((g) => g.id)), 'F5-FREIOT': new Set(geometriaFreioT().map((g) => g.id)), 'F5-ARREF': new Set(geometriaArref().map((g) => g.id)), 'F5-OLEO': new Set(geometriaOleo().map((g) => g.id)), 'F5-ELET': new Set(geometriaEletrica().map((g) => g.id)), 'F5-INJ': new Set(geometriaInjecao().map((g) => g.id)) } as Record<string, Set<string>>;
     for (const p of grafo.pecas) {
       const pag = grafo.sistemas.find((s) => s.id === p.sistema)!.pagina;
       expect(naPagina[pag].has(p.id), `${p.id} em ${pag}`).toBe(true);

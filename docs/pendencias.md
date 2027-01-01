@@ -144,12 +144,14 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
-| P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
-| P127 | Aula "Quadro e direção" | aula | aberta |
+| P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | feito (01/01/2027) |
+| P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
 | P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
+| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
+| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1452,6 +1454,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P126: direção por dentro, em 3D
 
+**Feito (01/01/2027):** `#F5-DIRECAO` no ar, com sete perguntas, corte, separação, folga da porca, batentes e trail no chão, com a conta do E009. Na UG2 os rolamentos são de esferas em gaiola (prancha 25); cáster e trail continuam os da carburada, e as fotos da UG2 (25° ± 1,5°; 78 a 98 mm) não os contradizem nem confirmam ao milímetro. Forma 3,75; três juízes entendem as cinco perguntas só pelas telas, na 2ª rodada. Conferido no navegador em 1200 e 390 px. Só verificação; supostos e não achados em `docs/lotes/conferencia-p126.md`.
+
 **Pedido do dono (01/01/2027):** primeira de três, com a P127 e a P128. Hoje há só formas simples (`direcao.coluna`, `direcao.rolamentos`, mesas, `garfo.tubos`, `direcao.guidao`), o E009 (cáster e trail) e a manutenção (`proc.folga_direcao`, porca a 49 N·m, graxa).
 **Conferir primeiro:** na UG2, o tipo dos rolamentos (esferas soltas, em gaiola ou roletes cônicos), os códigos, os batentes e a trava; e se o cáster de 26° e o trail de 85 mm, que são do manual da carburada (garfo convencional), valem para ela (garfo invertido). Sem fonte da UG2, dizer de qual versão veio, como manda a ordem das fontes.
 **Ler:** `experimentos/E009-geometria-de-direcao.md`, `lab/src/modelos/direcao.ts`; `proc.folga_direcao` em `dados/grafo.json`; `dados/manutencao/suspensao.json` e `rodas_guidao.json`; pranchas 25, 38 e 39 da UG2; `docs/molde-pecas.md`; skills `mecanismo-vivo` e `referencias`.
@@ -1465,6 +1469,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P127: aula "Quadro e direção"
 
+**Feito (01/01/2027):** Aula 17, `aulas/17-quadro-e-direcao.html`: sete passos num desenho só, com as contas do E008 e do E009 e seis perguntas. A Aula 16 passou de 111 para os 85 mm de trail do manual. Seis juízes sem contexto acertaram as sete perguntas pelo texto e por imagens (2ª rodada: texto 3,67, desenho 3,33; os últimos acertos não foram julgados). Conferida no navegador em 1200 e 390 px, claro e escuro. Só verificação; laudo em `docs/lotes/conferencia-p127.md`.
+
 **Pedido do dono (01/01/2027):** segunda das três; depois da P126, para levar à página dela.
 **Ler:** `aulas/16-suspensao.html` (parte de geometria, para não repetir), `aulas/08-transmissao-final.html` como modelo de tamanho, `aulas/lesson.js`, `comum/assuntos.js`; E001, E009 e E010; manuais: "Perimeter type, pressed steel" (carburada), "Bastidor perimetral" (FI ABS) e "Tipo Perimetral" (UG2).
 **Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral (*Perimeter Frame*) comparado com berço e treliça, com as vantagens e as fontes listadas na P128; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
@@ -1477,7 +1483,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Tipo do quadro (pedido do dono, 01/01/2027): perimetral (*Perimeter Frame*).** A página diz o nome nos dois idiomas, mostra por que se chama assim (duas vigas saem da caixa de direção, passam pelos lados do motor e chegam à região do pivô da balança) e explica as vantagens.
 - **Que é perimetral:** "Tipo Perimetral" (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`, p. 11 do PDF; é o documento da UG2); "Bastidor perimetral" (manual de serviço da FI ABS, p. 22 e 28); "Pressed steel, Perimeter type" (carburada, p. 18: o aço estampado só tem essa fonte, então rotular).
 - **Vantagens que a Bajaj afirma** (versões anteriores à UG2; citar como frase do fabricante, não como medida): "3 veces más rigidez lateral" que o quadro da Pulsar 220, com bom manejo em alta velocidade e giros precisos (FI ABS, p. 24); quadro rígido para alta velocidade e resistência estrutural superior (FI ABS, p. 26); boa rigidez e estabilidade (`Training Notes pulsar ns200.pdf`, p. 17); com a balança, o escape sob o motor e o monoamortecedor, melhor distribuição de peso e centro de gravidade (`Training note 200NS.pdf`, carburada, p. 4: mérito do conjunto, não só do quadro).
-- **Por que funciona** (explicação geral, sem fonte ainda: achar uma antes de ir para a tela): o caminho quase direto entre a caixa de direção e o pivô ajuda a manter as duas rodas alinhadas quando a moto freia, acelera e faz curva; as vigas afastadas resistem melhor à torção; o motor fica entre elas.
+- **Por que funciona** (fontes abertas em 01/01/2027, em `docs/fontes-sites.md`: página da Bajaj sobre a NS125 e Wikipédia): o caminho quase direto entre a caixa de direção e o pivô ajuda a manter as duas rodas alinhadas quando a moto freia, acelera e faz curva; as vigas afastadas resistem melhor à torção; o motor fica entre elas.
 - **O outro lado** (também geral, a conferir): ocupa largura junto aos joelhos e pode dificultar o acesso ao motor. Dizer, para não virar propaganda.
 
 **Ler:** ficha `u25.1` (52JL1045, 4 fotos com o motor montado) e `p27.1`; prancha 25 da UG2; `lab/public/pecas/detalhado/susp-t-quadro.glb`; quadro da casca em `ref/blender/casca_ug2*.py`; laudos da P116 e da P122; skills `referencias` e `mecanismo-vivo`.
@@ -1515,3 +1521,20 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Pronto:** as quatro telas do relato e `#F5-SUSPT` mostram o mesmo caracol, no computador e no celular; teste que falha se a forma da casca e a da balança se separarem de novo; garra e pino do lado certo nos dois lados da moto; juízes às cegas contra a foto com 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
 **Não fazer:** mudar a casca, que o dono diz estar certa; mudar a conta do recuo do eixo (`lab/src/modelos/corrente.ts`); chamar de medida: o tamanho vem de proporção de foto de anúncio.
+
+## P132: direção, o que ficou da P126
+
+**Origem (01/01/2027):** P126.
+**Fazer:**
+1. Em `#MOTO`, peças por dentro: guidão simples, manete e cilindro mestre ficam uns 15 cm abaixo do guidão da casca; levar o conjunto ao lugar, com a malha `direcao-guidao.glb`. Conferir antes o que a P112 mudou no cilindro mestre.
+2. Pista do rolamento (3,33 dos juízes) e as roscas da coluna e da porca.
+3. Procurar fonte para o batente do quadro (serve à P128), o pino da trava, as medidas dos rolamentos e o cáster e trail da UG2.
+
+**Pronto:** guidão de dentro e da casca a menos de 10 mm, com cabos e mangueiras ligados; nenhum par novo de peças que se atravessam; pista em 3,5 ou mais, ou o motivo na ficha; cada fonte achada registrada, ou a busca escrita; testes passam.
+**Atenção:** a moto inteira está perto do limite de 640 mil triângulos (638 mil na conta da P126): peça nova precisa aliviar outra que fique escondida.
+
+## P133: rigidez da mola do garfo, um valor só
+
+**Origem (01/01/2027):** P127. A Aula 16 usa 28 N/mm e o E009 usa 14 N/mm, os dois supostos. Um pode ser por perna e o outro o par: conferir antes de mudar.
+**Fazer:** ver o que cada conta entende por esse número; procurar fonte (manuais, anúncio da mola); guardar um fato só, com a faixa, e usá-lo nos dois lugares, no TypeScript e no Python.
+**Pronto:** aula e experimento com o mesmo valor, ou a diferença explicada nos dois; casos e testes refeitos; o caderno do E009 diz o que mudou no resultado.

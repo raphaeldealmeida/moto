@@ -285,6 +285,49 @@ Sem ficha: nenhuma.
 
 Sem ficha: nenhuma.
 
+## direcao-caixa.glb
+
+| Malha | Fichas |
+|---|---|
+| caixa | u25.1 |
+
+Sem ficha: nenhuma.
+
+## direcao-conjunto.glb
+
+| Malha | Fichas |
+|---|---|
+| coluna | direcao.coluna, u39.16 |
+| mesa_inferior | direcao.mesa_inferior, u39.16 |
+| mesa_inferior_usinada | direcao.mesa_inferior, u39.16 |
+| retentor | direcao.mesa_inferior, u39.16 |
+| mesa_superior | direcao.mesa_superior, u55.3 |
+| mesa_superior_usinada | direcao.mesa_superior, u55.3 |
+| allen_1_e | u39.17 |
+| allen_1_d | u39.17 |
+| allen_2_e | u39.17 |
+| allen_2_d | u39.17 |
+| parafuso | p40a.26 |
+| pista_mesa | direcao.rolamentos, u25.4 |
+| gaiola_baixo | direcao.rolamentos, u25.18 |
+| esferas_baixo | direcao.rolamentos, u25.18 |
+| pista_quadro_baixo | direcao.rolamentos, u25.4 |
+| pista_porca | direcao.rolamentos, u25.4 |
+| gaiola_cima | direcao.rolamentos, u25.17 |
+| esferas_cima | direcao.rolamentos, u25.17 |
+| pista_quadro_cima | direcao.rolamentos, u25.4 |
+| capa | u25.8 |
+| porca | p27.11 |
+
+Sem ficha: nenhuma.
+
+## direcao-guidao.glb
+
+| Malha | Fichas |
+|---|---|
+
+Sem ficha: suporte_e, suporte_d, barra_e, barra_d, manopla_e, manopla_d, peso_e, peso_d.
+
 ## elet-alternador.glb
 
 | Malha | Fichas |
