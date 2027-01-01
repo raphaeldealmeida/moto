@@ -17,6 +17,7 @@ import bmesh
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
+from mathutils.geometry import tessellate_polygon
 
 RAIZ = pathlib.Path(__file__).resolve().parents[2]
 ARGS = sys.argv[sys.argv.index("--") + 1:]
@@ -65,7 +66,7 @@ def pedacos(o):
 # acabamento de cada objeto que fica inteiro; o que não está aqui (nem em PARCIAL) sai
 INTEIROS = {
     "Plane.065": "pintura", "Plane.003": "grafite", "Plane.005": "fosco", "Plane.006": "banco", "Plane.063": "banco", "Cylinder.012": "pintura",
-    "Plane.069": "fosco", "Cylinder.014": "fosco", "Cube.067": "radiador", "Cube.017": "fosco", "Cube.013": "fosco", "Cylinder.015": "escape", "Cylinder.023": "protetor",
+    "Plane.069": "fosco", "Cylinder.014": "fosco", "Cube.067": "radiador", "Cube.013": "fosco", "Cylinder.015": "escape", "Cylinder.023": "protetor",
     "Cylinder.193": "fosco", "Cylinder.126": "corrente", "Cylinder.009": "aro", "Cylinder.011": "aro",
     "Cylinder.092": "borracha", "Cylinder.093": "borracha",
     "Cylinder.020": "motor", "Cylinder.022": "motor", "Cylinder.024": "motor", "Cylinder.025": "motor", "Cylinder.026": "motor", "Cylinder.027": "motor",
@@ -124,7 +125,7 @@ def placa_fina(pares, suave=2e-4):
 
 
 LEVA = placa_fina(PARES)
-LARGURA = {"Plane.065": 0.85, "Plane.005": 0.87, "Plane.069": 0.84, "Plane.006": 0.9, "Plane.063": 0.9, "Cylinder.012": 0.9, "Cylinder.023": 0.93, "Cube.010": 0.95, "Plane.003": 0.9, "Cube.017": 0.9, "Cylinder.014": 0.9}
+LARGURA = {"Plane.065": 0.85, "Plane.005": 0.87, "Plane.069": 0.84, "Plane.006": 0.9, "Plane.063": 0.9, "Cylinder.012": 0.9, "Cylinder.023": 0.93, "Cube.010": 0.95, "Plane.003": 0.9, "Cylinder.014": 0.9}
 
 
 def largura(nome, k):
@@ -179,15 +180,25 @@ def casca():
                 continue                                                # reforço interno do quadro antigo
             if nome == "Cylinder.084" and V[:, 1].max() < -.15 and V[:, 0].max() > .60:
                 continue                                                # pedal do freio: refeito na P70
+            if nome in ("Cube.003", "Cylinder.007") and V[:, 0].min() > .480 and V[:, 0].max() < .524 and V[:, 2].min() > .538 and V[:, 2].max() < .572 and np.abs(V[:, 1]).min() > .128:
+                continue                                                # parafuso e presilha da tampa lateral antiga (P95)
+            if nome == "Plane.005":
+                V[:, 2] += .004; V[:, 1] += .002 * np.sign(V[:, 1])     # a aba da frente da tampa lateral entra por baixo desta chapa (P95)
+            if 0.19 < V[:, 0].min() and V[:, 0].max() < .48 and V[:, 2].min() > .455 and V[:, 2].max() < .63 and np.abs(V[:, 1]).min() > .11:
+                V = bacalhau(V)
             if acab == "fosco" and V[:, 0].min() < -.15 and V[:, 0].max() < .02 and V[:, 2].min() > .885 and np.ptp(V[:, 0]) > .1:
                 continue                                                # alças do garupa: refeitas na P71 (casca_ug2_corpo.py)
             if acab == "fosco" and V[:, 2].min() > .60 and V[:, 2].max() < .97 and ((V[:, 0].max() > 1.15 and V[:, 0].min() > .90) or (V[:, 0].min() > .50 and V[:, 0].max() < .66 and V[:, 2].min() > .84)):
                 continue                                                # chapa atrás da aba e almofada do tanque: refeitas na P71
             if nome in ("Cube.010", "Cube.013") and len(F) > 200:
                 V, F = alisa(V, F)                                      # para-lamas de trás: eram facetados, nas fotos são lisos
-            if nome == "Cube.017":
-                V, F = recolhe(V, F)
             por(acab, V, F)
+
+
+def bacalhau(V):
+    """P95: o olhal da frente do suporte da pedaleira entrava 5 mm na tampa lateral; recua 10 mm e desce 2 (nas fotos giro-05 e giro-11 ele está de 16 a 20 mm para trás). O resto do suporte não anda."""
+    V = V.copy(); w = np.clip((V[:, 2] - .49) / .06, 0, 1) * np.clip((V[:, 0] - .385) / .045, 0, 1); w = w * w * (3 - 2 * w)
+    V[:, 0] -= .010 * w; V[:, 2] -= .002 * w; return V
 
 
 def alisa(V, F):
@@ -206,30 +217,12 @@ def alisa(V, F):
     r = o.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; r.calc_loop_triangles(); out = np.array([v.co[:] for v in r.vertices]), [list(t.vertices) for t in r.loop_triangles]; bpy.data.objects.remove(o); return out
 
 
-def recolhe(V, F):
-    """Tampa lateral: na UG2 ela acaba na beirada de cima da viga; o que passava por cima da viga vai para trás dela."""
-    bm = bmesh.new(); vs = [bm.verts.new(v) for v in V]
-    for f in F:
-        try:
-            bm.faces.new([vs[i] for i in f])
-        except ValueError:
-            pass
-    L = [(.470, .5625), (.512, .5890), (.600, .6335), (.700, .6860), (.817, .7500), (.90, .7950)]          # um pouco abaixo da beirada da viga
-    for (x0, z0), (x1, z1) in zip(L, L[1:]):                             # corta a malha exatamente na linha e tira o que fica embaixo dela
-        bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(x0, 0, z0), plane_no=(-(z1 - z0), 0, x1 - x0))
-        for x, z in ((x0, z0), (x1, z1)):
-            bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], dist=1e-6, plane_co=(x, 0, z), plane_no=(1, 0, 0))
-    linha = lambda x: np.interp(x, [a for a, _ in L], [b for _, b in L]); fora = [f for f in bm.faces if (lambda c: c.x > .505 and c.z < linha(c.x))(f.calc_center_median())]
-    bmesh.ops.delete(bm, geom=fora, context="FACES")
-    bm.verts.index_update(); r = np.array([v.co for v in bm.verts]), [[v.index for v in f.verts] for f in bm.faces]; bm.free(); return r
-
-
 # ---------- 2. As peças do projeto no lugar ----------
 def base3(q, o):
     return Matrix([[q["x"][i], q["y"][i], q["z"][i], o[i]] for i in range(3)] + [[0, 0, 0, 1]])
 
 
-def detalhada(arquivo, M, acabs, razao, fora=(), so=None):   # razao: número, ou {começo do nome: número, "": o resto}
+def detalhada(arquivo, M, acabs, razao, fora=(), so=None, face=None):   # razao: número, ou {começo do nome: número, "": o resto}; face: só os triângulos virados para lá
     """Peça detalhada do projeto, aliviada (a casca é para ver de longe) e no lugar em que as páginas a põem."""
     for o in ler(RAIZ / f"lab/public/pecas/detalhado/{arquivo}.glb"):
         nome = o.name.split(".")[0]
@@ -241,6 +234,9 @@ def detalhada(arquivo, M, acabs, razao, fora=(), so=None):   # razao: número, o
         # exportadas sem trocar eixos (export_yup=False): o importador gira +90° em x; desfaz
         V = np.array([M @ Vector((v.co.x, v.co.z, -v.co.y)) if False else M @ (GIRO @ (o.matrix_world @ v.co)) for v in me.vertices])
         F = [list(t.vertices) for t in me.loop_triangles]
+        if face:
+            T = V[np.array(F)]; n = np.cross(T[:, 1] - T[:, 0], T[:, 2] - T[:, 0]); k = (n / (np.linalg.norm(n, axis=1)[:, None] + 1e-15)) @ np.array(face) > .8
+            F = np.array(F)[k]; usa = np.unique(F); V, F = V[usa], np.searchsorted(usa, F).tolist()
         por(next((a for p, a in acabs.items() if nome.startswith(p)), acabs[""]), V, F)
 
 
@@ -254,10 +250,23 @@ def mecanica():
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
     tampa_embreagem()
-    detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
+    detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
+    tampas_laterais()
 
 
 FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)
+
+ORELHA_TAMPA = (.5442, .1044, .7628)                                    # furo da orelha de cima da tampa lateral (P92, tampas_laterais_ug2.py): a tela cai onde está nas fotos do giro
+ATRAS_DA_TELA = [(.5842, .1586, .6758), (.5546, .1598, .6861), (.5235, .1608, .6941), (.4924, .1611, .6991), (.4608, .1597, .7014), (.4295, .1569, .7035), (.3973, .1532, .7054), (.3652, .1503, .7067), (.3333, .1477, .7044), (.3531, .1492, .6941), (.3732, .1517, .6877), (.3935, .1546, .6824), (.4139, .1571, .6769), (.4340, .1586, .6699), (.4538, .1601, .6637), (.4747, .1613, .6578), (.4959, .1620, .6503), (.4911, .1580, .6258)]          # contorno da tela, uns 4 mm para dentro
+
+
+def tampas_laterais():
+    """P95: tampas laterais da UG2 (52JL1940 e 52JL2019), no tamanho da ficha. Da tela furada entra só a face de fora, com os furos de verdade, e um fundo escuro atrás dela."""
+    for lado, s in (("e", 1), ("d", -1)):
+        M = Matrix.Translation((ORELHA_TAMPA[0], s * ORELHA_TAMPA[1], ORELHA_TAMPA[2]))
+        detalhada(f"tampa-lateral-{lado}", M, {"moldura": "grafite", "parafusos": "prata", "": "fosco"}, {"casca": .22, "": .15}, ("tela",))
+        detalhada(f"tampa-lateral-{lado}", M, {"": "tela"}, 1, so=("tela",), face=(0, s, 0))
+        V = [(x, s * y, z) for x, y, z in ATRAS_DA_TELA]; por("sulco", V, [list(t) for t in tessellate_polygon([[Vector(v) for v in V]])])
 
 
 def tampa_embreagem():
