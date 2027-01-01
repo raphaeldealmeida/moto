@@ -72,7 +72,7 @@ A embreagem assistida e deslizante está na página do trem de força (`#F5-TREM
 |---|---|---|
 | A moto tem as duas funções; manete leve, sem tranco ao reduzir, leve pulsação | manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF) | o que o piloto sente |
 | Os dois lados dos braços e das torres inclinam para o mesmo lado | fotos do cubo da Pulsar N250 (`YJR05011`) e do cubo e do platô da Dominar 400, que **não** são da NS200 | só o princípio |
-| Foto das rampas da NS200 | nenhuma com clareza: prancha 17 e a loja 99rpm são a mesma foto, de uns 90 px | nada |
+| Foto das rampas da NS200 | nenhuma com clareza: prancha 17 e a loja 99rpm são a mesma foto, de uns 90 px. **Depois, na P130,** apareceram quatro fotos do próprio cubo (YJP88009), que mostram as dos braços (`conferencia-p130.md`); as do platô continuam sem foto | nada |
 
 Três fotos da Dominar 400 entraram nas fichas do cubo e do platô, com "NÃO é da NS200" na legenda. **Não lidas:** a nota de treinamento da Pulsar 250 e as páginas da N250 fora da loja (o download pedia aprovação).
 

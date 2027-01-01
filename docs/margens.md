@@ -773,6 +773,49 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 
 **Resultado (01/01/2027; só verificação):** passa nos seis itens, com uma ressalva no 3, conferido de olho em oito fotos. (1) virabrequim × tampa do magneto: de 20 para 4,6 mm; eixo de entrada × tampa da embreagem: 2,8 mm. (2) câmeras novas: 0,9054 para 0,9085, com as oito fotos subindo; câmera reajustada: 0,9126 para 0,9173, com as catorze subindo. (3) nada entra em pneu; banco, chifre e tampa do pinhão foram acertados para não abrir vão; ressalva: na fresta do nariz do banco, que a foto também tem, uma peça de dentro aparece uns 2 pixels a mais. (4) tampas laterais e defletores descem com o quadro por um número só, com a mesma malha. (5) os três juízes preferiram a nova: 4,5, 4,5 e 4,5/4, contra 2, 2 e 2,5/2; a junta do chifre e um parafuso foram refeitos depois da rodada, sem novo julgamento. (6) 3,78 MB. Laudo: `docs/lotes/altura-casca-p122.md`.
 
+## P130: cubo e platô da embreagem, acabamento (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: a foto da prancha 17 (e a cópia da 99rpm) entra na montagem e no julgamento, e não há foto independente.
+**Câmera e luz, acertadas com a forma da P118 e só com ela.** Cubo: câmera em perspectiva ajustada na foto (`ref/blender/cubo_na_mesa.py`, trocado na emenda por `cubo_nas_fotos.py`), com erro de até 3 pontos da foto; a distância, 400 mm, é suposta. Platô: a pose da P110 (`plato_na_mesa.py`), com a peça girada 30° (−30 no script) no próprio eixo, para os três pares de cavidades caírem nos ângulos da foto; a P114 mostrou a peça sem esse giro. Todas as formas são vistas pela mesma câmera, e ela não se reajusta depois.
+**Lido na foto com a câmera, antes de modelar:**
+- **aba do cubo:** os 30 dentes aparecem a uns 45 mm do centro (43 a 47), e no desenho, a 42 ou 43. A foto tem 1 ponto por milímetro: a diferença cabe no erro. A aba não pode ser menor que os 54,75 mm do último disco de fricção, que se apoia nela. Boa parte da queixa vinha da câmera. A aba tem uma faixa escura por dentro e uma clara por fora, com a divisa entre 50 e 53 mm: é lida como um **degrau**, igual ao do cubo da N250, e bate com o último disco, que só encosta de 50 mm para fora;
+- **ressalto do cubo:** uns 12 % menor que o do desenho;
+- **platô:** a faixa escura junto da parede da cavidade da direita tem uns 6 mm de largura na imagem; com a luz da P110 (0,65 mm de sombra por milímetro de altura) pede uns 10 mm de fundura. O centro sai da aba menos do que os 11,5 mm do desenho; a foto não dá o valor.
+**Limites:** o fundo do centro do platô não desce além dos braços do cubo (s = 24 mm), e a folga ampliada 6 vezes não deixa crescer para o motor. Fundura a mais só cabe por fora dos braços, na parede da caneca, e nos vãos.
+**Nota de treinamento da Pulsar 250 e fotos da N250:** procurar de novo; só foto pode ser baixada sem perguntar. O que se achar serve para a construção, e nenhuma cota sai da N250.
+
+Passa se:
+1. o teste das rampas (`embreagem-rampas.test.ts`) passa **sem mudar uma linha**: sentido, folga e contato nas três situações;
+2. nada se atravessa com a manete solta, no meio e puxada, e ao separar (`embreagem3d.test.ts`, `embreagem-nova.test.ts`), sem exceção nova; as malhas cabem no modelo simples com 0,15 mm. No `embreagem3d.test.ts` só pode mudar o que descreve a forma da face do motor;
+3. a tampa continua a mais externa e nenhum par novo se atravessa na moto inteira (`moto-separar.test.ts`, `atravessam.test.ts`);
+4. nenhum fato muda, e a E013 dá o mesmo resultado;
+5. três juízes sem contexto, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova, dão média de **3,5 ou mais ao cubo** e **3,5 ou mais à face do motor do platô**, contra a foto.
+
+A construção por baixo (cubo inclinado e face das torres) recebe nota de plausibilidade contra as peças da família, à parte. Uma correção é permitida depois da primeira rodada, com juízes novos; não há terceira. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha; se dois de três preferirem a anterior nas duas rodadas, a malha anterior volta.
+
+### Emenda da P130, antes de mudar a forma (01/01/2027)
+
+A regra acima dizia que não há outra foto da peça. Ao procurar a N250, apareceu uma do **próprio cubo**: anúncio do Mercado Livre da Colômbia (`MCOU6038851662`, TUMOTOBOGOTA), "Porta Discos Pulsar NS 200 FI UG (slipper clutch) original", com o código YJP88009 na ficha, o mesmo da UG2. São quatro fotos nítidas, das duas faces. Nenhuma forma tinha mudado quando a emenda foi escrita.
+- **Cubo:** passa a ser montado e julgado contra duas delas, o lado dos dentes (foto 2) e o lado da aba (foto 4), no lugar da prancha 17. Câmera em perspectiva ajustada pela borda da aba e pelo ressalto, com a forma da P118 (erro mediano de 1 ponto da foto de 1200 na foto 2 e de 6 na foto 4); distância suposta, 350 mm. A nota do item 5 é a média das duas vistas, e vai também a nota de cada uma. A meta continua 3,5.
+- **O que elas mostram, e o modelo não tinha:** degrau na aba, com a faixa junto dos dentes mais funda; nenhum furo de óleo nos vales; cava cônica no ressalto; copos sem guia no fundo; três marcas na aba, uma por janela; quebra no lado de trás da borda. A aba tem a largura que o modelo já tinha: a queixa de "aba larga" vinha da câmera.
+- **Rampas:** o sentido visto na peça é o do modelo. O ângulo e a folga não mudam nesta pendência.
+- **Platô:** para o YJP88014 não apareceu outra foto, e ele continua julgado contra a prancha 17. Seis fotos de um platô da N250 (YJR05015), que não é desta moto, servem só para a construção: o bolso cego fica atrás da torre, onde há material, e por isso pode ser fundo; o vão fica ao lado. Como os pares mudam de lugar em relação às torres, o giro da peça na mesa muda junto, para os pares caírem nos mesmos ângulos da foto. A câmera não muda.
+
+## P113: tensor, acabamento (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos do JC101034 entram na montagem e no julgamento. **Câmeras:** as mesmas três da P109 (boca, fundo e de lado), sem reajuste.
+**Lido nas fotos, antes de modelar:** garras com os cantos em curva (raio de 0,5 a 0,8 mm) e 2,4 mm de espessura; anel de trava contínuo na janela, sem vão visível até as garras; ao lado da fenda, um rebaixo com o canto junto da fenda em curva e a borda que desce para o flange; na estrela do fundo, rasgos de 1,3 mm que se abrem em curva para o centro a partir de 3,8 mm de raio; estrela e chave giradas 30° em relação ao modelo (a chave vai do alto à esquerda ao pé à direita, vista por trás). **Suposto:** a fundura do rebaixo e da canaleta, e tudo o que fica por dentro.
+**Giram juntos 30°:** a estrela, a chave, o rasgo do parafuso e a ponta de dentro da fita. A rosca do parafuso e os lados retos da haste não giram.
+
+Três juízes novos, sem contexto, numa rodada só, com a P109 e a nova em ordem trocada, nomes neutros, mesma luz e mesmas cores. Passa se:
+1. o **anel de trava** é aprovado por maioria: dois de três dizem que a região dele está limpa, sem degraus que a foto não mostra;
+2. **nenhuma vista fica abaixo da P109**: em cada uma das três, a média da nova é igual ou maior que a da P109 na mesma rodada, e dois de três não preferem a P109;
+3. perguntas de sim ou não sobre a nova, com dois sins de três cada: cantos das garras em curva e espessura como na foto; rebaixo ao lado da fenda como na foto; rasgos do fundo que se abrem em curva; estrela e chave no ângulo da foto;
+4. `tensor3d.test.ts` e `tensor-ficha.test.ts` passam, com os erros forçados; neles só pode mudar a medida das cotas da chave, que passa a ser tirada no plano dela, e entra a conferência de que chave, rasgo, estrela e ponta da fita estão alinhados;
+5. as outras peças do comando ficam idênticas, ponto a ponto. Podem mudar corpo, placa, anel de trava, parafuso e chave.
+
+Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à forma da P109 quando der para separar; senão, fica o que dois de três preferirem, com a falha escrita na ficha e no laudo.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -862,3 +905,5 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 | 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |
 
 | 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |
+| 01/01/2027 | P130 · Cubo e platô da embreagem, acabamento (regra escrita antes, commits aa1b1f3 e 191e5d7; só verificação) | emenda antes de mudar a forma: o cubo passou a ser julgado contra fotos do próprio YJP88009, achadas na busca; nenhum fato mudou | Passou na primeira rodada: cubo 3,67 (dentes 4,0; aba 3,33; anterior 3,33 e 2,5), platô 3,5, no limite (anterior 3,0). Três de três preferem a nova nas quatro vistas. Silhueta do cubo um pouco menor (0,903 contra 0,915) |
+| 01/01/2027 | P113 · Tensor, acabamento (regra escrita antes, commit aa1b1f3; só verificação) | nenhuma | Rodada única. Nova contra P109: boca 4,0 e 3,5, fundo 4,0 e 2,83, de lado 3,67 e 3,33, 3 a 0 nas três. Garras, rebaixo, rasgos e ângulo passaram. **Não passou** o anel de trava: 0 de 3 o dão por limpo. A forma nova ficou, com a falha escrita |

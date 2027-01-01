@@ -1,7 +1,7 @@
 // P77: o tensor por dentro. Nada atravessa nada, no curso todo e ao separar; o sentido é o dos manuais; a fita não muda de comprimento.
 import { describe, expect, it } from 'vitest';
 import { PARTES_VALV, COTAS_VALV } from '../src/pecas/valv-viva';
-import { arcoDoGiro, COMPRIMENTO, CURSO_T, EIXO_T, emCenaT, estadoEm, faseEm, FITA, giroDoParafuso, INDICE_FITA, linhaDaFita, noLugarT, PARTES_T, PASSO_T, poseT, posFita, PRONTO, raioDaFita, separarT, T, type EstadoT, type PoseT, X_PLACA } from '../src/pecas/tensor-vivo';
+import { arcoDoGiro, COMPRIMENTO, CURSO_T, EIXO_T, emCenaT, estadoEm, faseEm, FITA, GIRO_E, giroDoParafuso, INDICE_FITA, linhaDaFita, noLugarT, PARTES_T, PASSO_T, poseT, posFita, PRONTO, raioDaFita, separarT, T, type EstadoT, type PoseT, X_PLACA } from '../src/pecas/tensor-vivo';
 import { pecasDoGlb, penetra, solido, type P } from './glb';
 
 const bruto = new Map([...pecasDoGlb('../public/pecas/detalhado/valv-comando.glb'), ...pecasDoGlb('../public/pecas/detalhado/valv-motor.glb')]);
@@ -60,8 +60,18 @@ describe('tensor da corrente do comando por dentro (P77)', () => {
     for (const passo of [4, 9, 18]) expect(furo.some((r, j) => r < haste[(j + passo) % 72] - 0.1), `girada ${passo * 5}°`).toBe(true);            // girada 20, 45 ou 90 graus, não cabe
     expect(Math.max(...furo) - Math.min(...furo)).toBeGreaterThan(0.6);
   });
+  /** Vértices da peça em [ao longo do eixo, ao longo da lâmina, através dela], com a lâmina girada de GIRO_E em volta do eixo. */
+  const noPlanoDaChave = (nome: string, giro = GIRO_E) => { const t = bruto.get(nome)!, c = Math.cos(giro), s = Math.sin(giro), out: P[] = []; for (let i = 0; i < t.length; i += 3) { const u = t[i + 2] - EIXO_T[2], w = EIXO_T[1] - t[i + 1]; out.push([t[i] - EIXO_T[0], u * c + w * s, w * c - u * s]); } return out; };
+  it('P113: a estrela do fundo, a chave, o rasgo do parafuso e a ponta de dentro da fita estão no mesmo ângulo, girado 30° como na foto 2', () => {
+    expect(GIRO_E).toBeCloseTo(-Math.PI / 6, 9);
+    const fim = linhaDaFita(0).at(-1)!, meia = (x: number) => Math.abs(Math.sin(x)); expect(meia(Math.atan2(fim[1], fim[0]) - GIRO_E)).toBeLessThan(1e-6);
+    // No parafuso, as paredes do rasgo estão a 0,55 mm do plano da lâmina; no corpo, as do rasgo da estrela, a 0,65. Sem o giro, não.
+    const parede = (nome: string, meiaLargura: number, giro?: number) => noPlanoDaChave(nome, giro).filter(([x, l, a]) => x < -4.5 && x > -7.2 && Math.abs(l) > 1.2 && Math.abs(Math.abs(a) - meiaLargura) < 0.005).length;
+    const corpo = (giro?: number) => noPlanoDaChave('tensor', giro).filter(([x, l, a]) => x < -4.5 && x > -7.2 && Math.abs(l) > 4.7 && Math.abs(l) < 5.4 && Math.abs(Math.abs(a) - 0.65) < 0.01).length;
+    expect(parede('parafuso_tensor', 0.55)).toBeGreaterThan(4); expect(parede('parafuso_tensor', 0.55, 0)).toBe(0); expect(corpo()).toBeGreaterThan(4); expect(corpo(0)).toBe(0);
+  });
   it('as cotas do manual estão na chave, e o que não tem fonte aparece como suposto', () => {
-    const t = bruto.get('chave_tensor')!, faixa = (k: number) => { let a = Infinity, b = -Infinity; for (let i = k; i < t.length; i += 3) { a = Math.min(a, t[i]); b = Math.max(b, t[i]); } return b - a; }; expect(faixa(0)).toBeCloseTo(18, 1); expect(faixa(2)).toBeCloseTo(8.5, 1);
+    const t = noPlanoDaChave('chave_tensor'), faixa = (k: number) => Math.max(...t.map((p) => p[k])) - Math.min(...t.map((p) => p[k])); expect(faixa(0)).toBeCloseTo(18, 1); expect(faixa(1)).toBeCloseTo(8.5, 1); expect(faixa(2)).toBeLessThan(1);
     for (const o of ['Tensor por dentro', 'Quanto a haste avança']) expect(COTAS_VALV.find((c) => c.o === o)?.origem, o).toBe('suposto');
   });
 });

@@ -131,11 +131,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | feito (01/01/2027) |
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
-| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
+| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | feito, com ressalva (01/01/2027) |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
-| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
+| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | feito, com a dúvida mantida (01/01/2027) |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
@@ -148,10 +148,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
-| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
+| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | feito (01/01/2027) |
 | P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
 | P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
 | P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
+| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1342,6 +1343,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P113: tensor, acabamento
 
+**Feito (01/01/2027):** garras, rebaixo, rasgos e giro de 30° aprovados, melhor que a P109 nas três vistas. **O anel de trava não passou** (0 de 3): ficou com um degrau pequeno (P134). Laudo em `docs/lotes/conferencia-p113.md`.
+
 **Origem (01/01/2027):** P109. A forma já passou da meta nas três vistas; sobraram detalhes que os juízes apontaram.
 **Ler:** `docs/lotes/conferencia-p109.md`; `tensor()` em `ref/blender/valv_ug2.py`; fotos 1 a 3 do JC101034.
 **Fazer:** tirar os degraus nas pontas do anel de trava; arredondar os cantos das garras e levá-las a 2,4 mm; rebaixo inclinado ao lado da fenda; abrir em curva os rasgos do fundo; girar 30° a estrela e a chave, como na foto 2 (mexe no rasgo do parafuso, na ponta da mola e num teste).
@@ -1378,13 +1381,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P117: código e cotas do filtro em linha
 
+**Feito (01/01/2027):** dúvida mantida. O DT171814 é vendido novo para a NS 200 FI, sem citar a UG2, e nenhum anúncio traz cota. Só a concessionária, pelo chassi, ou olhar debaixo do tanque resolve.
+
 **Origem (01/01/2027):** P103. Os anúncios do Mercado Livre México e do eBay recusaram o acesso sem navegador; os endereços estão em `docs/fontes-sites.md`.
 **Fazer:** abrir os anúncios no navegador de verdade, sem contornar CAPTCHA; registrar código, versão e cotas; acertar a ficha e o tamanho do desenho.
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
 
 ## P118: embreagem assistida e deslizante em 3D
 
-**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: nenhuma foto da NS200 mostra as rampas com clareza, e as da Dominar 400 estão rotuladas. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
+**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: as fotos do cubo YJP88009, achadas na P130, mostram as rampas dele e confirmam o sentido; as do platô seguem a Dominar 400, rotulada. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
 
 **Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
 **Divergência resolvida (01/01/2027):** o dono testou a moto dele, UG2 2026/27, e ela tem as duas funções. Bate com o manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal). A ficha de 2025 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`) só cita a "Slipper Clutch"; não se sabe se a de 2025 já era assistida. O texto da Aula 7 já foi corrigido.
@@ -1499,6 +1504,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P130: cubo e platô da embreagem, acabamento
 
+**Feito (01/01/2027):** cubo refeito pelas fotos do próprio YJP88009 (3,67) e platô com bolsos fundos atrás das torres (3,5, no limite). As fotos confirmam o sentido das rampas do cubo; ângulo, e as rampas do platô, seguem supostos. Moto inteira com 625 mil triângulos. Só verificação; laudo em `docs/lotes/conferencia-p130.md`.
+
 **Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
 **Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
 **Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
@@ -1538,3 +1545,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P127. A Aula 16 usa 28 N/mm e o E009 usa 14 N/mm, os dois supostos. Um pode ser por perna e o outro o par: conferir antes de mudar.
 **Fazer:** ver o que cada conta entende por esse número; procurar fonte (manuais, anúncio da mola); guardar um fato só, com a faixa, e usá-lo nos dois lugares, no TypeScript e no Python.
 **Pronto:** aula e experimento com o mesmo valor, ou a diferença explicada nos dois; casos e testes refeitos; o caderno do E009 diz o que mudou no resultado.
+
+## P134: degrau do anel do tensor e lado da aba do cubo
+
+**Origem (01/01/2027):** P113 e P130.
+**Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
+**Pronto:** anel aprovado por maioria de três juízes; lado da aba em 3,5 ou mais, ou o motivo na ficha; rampas, pares que se atravessam e testes iguais.
