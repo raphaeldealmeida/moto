@@ -441,8 +441,8 @@ function montarDentro(el: HTMLElement) {
   fila('puxaCabo', 'gas', [[0, 24, -49.5], [14, 24, -49.5], [28, 24, -49.5]], 0x1d7a4a, 13, 2.6);
 
   // Fios de sinal: roxo do sensor para a central; vermelho da central para o injetor, aceso só enquanto ela manda abrir.
-  const SINAIS: [string, P3[]][] = [['borboleta', [[0, -34, 44], [30, -20, 80], [100, 40, 70], [128, 80, 6]]], ['ar', [[-14, 42, 30], [20, 70, 44], [90, 84, 30], [130, 80, 2]]], ['temperatura', [[45, -21, 30], [40, -10, 60], [90, 50, 60], [136, 80, 4]]],
-    ['virabrequim', [[42, -98, 0], [90, -112, -10], [196, -84, -20], [226, 0, -10], [214, 60, 0], [178, 80, 0]]], ['oxigenio', [[203, 20, 0], [202, 44, 4], [186, 62, 4], [170, 80, 0]]]];
+  const SINAIS: [string, P3[]][] = [['borboleta', [[0, -34, 44], [30, -20, 80], [100, 40, 70], [128, 80, 6]]], ['ar', [[-14, 42, 30], [20, 70, 44], [90, 84, 30], [130, 80, 2]]], ['temperatura', [[42, -15, 34], [40, 0, 60], [90, 54, 60], [136, 80, 4]]],
+    ['virabrequim', [[42, -98, 0], [90, -112, -10], [196, -84, -20], [226, 0, -10], [214, 60, 0], [178, 80, 0]]], ['oxigenio', [[195, 44, 0], [197, 58, 4], [186, 72, 4], [170, 80, 0]]]];
   const COR_SINAL = 0x7a4fd0, COR_MANDA = 0xd6281e, fios: THREE.Mesh[] = [];
   const fio = (pts: P3[], cor: number) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(V)), 48, 0.00075, 8), new THREE.MeshBasicMaterial({ color: cor, depthTest: false, transparent: true, opacity: 0.85 })); m.renderOrder = 7; cena.add(m); return m; };
   for (const [k, pts] of SINAIS) { fios.push(fio(pts, COR_SINAL)); fila(`s-${k}`, 'sinal', pts, COR_SINAL, 46, 2.2); }
@@ -481,7 +481,7 @@ function montarDentro(el: HTMLElement) {
   // ---------- Vistas: [para onde olha, de onde] em mm; a terceira medida é a largura que precisa caber ----------
   const VISTAS: Record<string, [P3, P3, number]> = {
     geral: [[46, 54, -20], [70, 90, 960], 350], geralEmPe: [[52, 58, -20], [70, 90, 960], 345], tudoAberto: [[40, 175, -20], [-480, 290, 1370], 600], aberta: [[-24, 88, 0], [58, 50, 345], 185], bomba: [[-2, 112, -10], [60, 70, 690], 245], injetor: [[3, 31, 0], [14, 12, 200], 74],
-    corpo: [[78, -12, 0], [-440, 156, -420], 284], grafico: [[82, -66, -10], [30, 40, 640], 215], graficoEmPe: [[88, -62, -10], [40, 60, 700], 238],
+    corpo: [[78, -12, 0], [-440, 156, -420], 284], grafico: [[80, -40, -10], [30, 40, 640], 215], graficoEmPe: [[84, -36, -10], [40, 60, 700], 238],
   };
   let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null, vistaAtual = 'geral';
   const irPara = (x: string, ja = false) => {
@@ -511,16 +511,16 @@ function montarDentro(el: HTMLElement) {
   interface Nome { t: string; parte: string; em: P3; l: string; d: [number, number]; larga?: true }
   const J = noInjetor, NOMES: Nome[] = [
     { t: 'Tanque', parte: 'tanque', em: [-100, 254, -30], l: 'geral', d: [10, -34] }, { t: 'Bomba de gasolina', parte: 'bomba_carcaca', em: [-16, 230, 0], l: 'geral', d: [20, -62] }, { t: 'Mangueira', parte: 'mangueira', em: [-44, 100, -20], l: 'geral', d: [-68, -6] }, { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'geral', d: [58, -32] },
-    { t: 'Borboleta', parte: 'disco', em: [0, 0, 0], l: 'geral', d: [-20, 62] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [124, 12, 0], l: 'geral', d: [30, -44] }, { t: 'Pistão', parte: 'pistao', em: [143, -80, 0], l: 'geral', d: [92, 26] },
+    { t: 'Borboleta', parte: 'disco', em: [0, 0, 0], l: 'geral', d: [-20, 62] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [116, 50, 0], l: 'geral', d: [30, -44] }, { t: 'Pistão', parte: 'pistao', em: [135, -33, 0], l: 'geral', d: [92, 26] },
     { t: 'Filtro', parte: 'inj_filtro', em: J(44, 0), l: 'aberta', d: [-66, 22] }, { t: 'Mola', parte: 'inj_mola', em: J(26, 0), l: 'aberta', d: [-66, 34] }, { t: 'Agulha', parte: 'inj_agulha', em: J(12, 0), l: 'aberta', d: [-66, 38] }, { t: 'Tubo da agulha', parte: 'inj_tubo', em: J(14, 0), l: 'aberta', d: [-80, 38] }, { t: 'Sede', parte: 'inj_sede', em: J(3, 0), l: 'aberta', d: [-66, 28] }, { t: 'Placa com furinhos', parte: 'inj_placa', em: J(0.5, 0), l: 'aberta', d: [30, 42] },
     { t: 'Bobina', parte: 'inj_bobina', em: J(22, 4), l: 'aberta', d: [76, -20] }, { t: 'Conector elétrico', parte: 'inj_capa', em: J(30, 21), l: 'aberta', d: [92, -26] }, { t: 'Entrada da mangueira', parte: 'adaptador', em: J(62, 2), l: 'aberta', d: [112, -18] },
     { t: 'Filtro', parte: 'inj_filtro', em: J(44, 1.6), l: 'injetor', d: [96, -84] }, { t: 'Conector elétrico', parte: 'inj_capa', em: J(31, 22), l: 'injetor', d: [104, -44] }, { t: 'Mola', parte: 'inj_mola', em: J(27, -0.6), l: 'injetor', d: [-196, 96] }, { t: 'Bobina', parte: 'inj_bobina', em: J(20, -5), l: 'injetor', d: [-176, 92] }, { t: 'Agulha', parte: 'inj_agulha', em: J(9, -0.6), l: 'injetor', d: [-116, 88] }, { t: 'Sede', parte: 'inj_sede', em: J(3, 2.2), l: 'injetor', d: [150, -34] },
     { t: 'Tela', parte: 'bomba_tela', em: [-84, 226, -24], l: 'bomba', d: [-22, -72] }, { t: 'Roda da bomba', parte: 'bomba_roda', em: [-40.8, 226, 0], l: 'bomba', d: [-62, -98], larga: true }, { t: 'Motor elétrico', parte: 'bomba_motor', em: [-16, 222, 0], l: 'bomba', d: [22, -72] }, { t: 'Regulador de pressão', parte: 'regulador', em: [26, 247, 0], l: 'bomba', d: [72, -58] }, { t: 'Gasolina do tanque', parte: 'tanque', em: [80, 186, -10], l: 'bomba', d: [30, 62] },
     { t: 'Mangueira', parte: 'mangueira', em: [-44, 100, -20], l: 'bomba', d: [-72, 0] }, { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'bomba', d: [66, -24] },
     { t: 'Central', parte: 'central', em: [160, 118, -11], l: 'corpo', d: [-96, -14] }, { t: 'Injetor', parte: 'inj_capa', em: J(60, 0, 0), l: 'corpo', d: [64, -66] }, { t: 'Motor de passo', parte: 'motor_passo', em: [-24, 54, -32], l: 'corpo', d: [-30, -84] }, { t: 'Sensor do ar', parte: 'tmap', em: [-12, 40, 26], l: 'corpo', d: [84, -22] }, { t: 'Sensor da borboleta', parte: 'tps', em: [0, -20, 46], l: 'corpo', d: [70, 44] },
-    { t: 'Borboleta', parte: 'disco', em: [0, 0, 6], l: 'corpo', d: [70, 82] }, { t: 'Polia do cabo', parte: 'polia', em: [-4, -12, -55], l: 'corpo', d: [-20, 62] }, { t: 'Cabo do acelerador', parte: 'capa_cabo', em: [84, 32, -52], l: 'corpo', d: [-128, 62], larga: true },
-    { t: 'Temperatura do motor', parte: 'sensor_temperatura', em: [58, -21, 38], l: 'corpo', d: [-112, 34], larga: true }, { t: 'Oxigênio do escape', parte: 'sonda', em: [203, -22, 0], l: 'corpo', d: [-96, 10], larga: true }, { t: 'Giro do motor', parte: 'sensor_virabrequim', em: [47, -86, 0], l: 'corpo', d: [-76, 20] },
-    { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'grafico', d: [64, -30] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [124, 8, 0], l: 'grafico', d: [-34, -52] }, { t: 'Pistão', parte: 'pistao', em: [152, -80, 0], l: 'grafico', d: [98, 0] },
+    { t: 'Borboleta', parte: 'disco', em: [0, 0, 6], l: 'corpo', d: [70, 82] }, { t: 'Polia do cabo', parte: 'polia', em: [-4, -12, -55], l: 'corpo', d: [-20, 62] }, { t: 'Cabo do acelerador', parte: 'capa_cabo', em: [58, 40, -72], l: 'corpo', d: [-128, 62], larga: true },
+    { t: 'Temperatura do motor', parte: 'sensor_temperatura', em: [55, -15, 38], l: 'corpo', d: [-112, 34], larga: true }, { t: 'Oxigênio do escape', parte: 'sonda', em: [195, 26, 0], l: 'corpo', d: [-96, 10], larga: true }, { t: 'Giro do motor', parte: 'sensor_virabrequim', em: [47, -86, 0], l: 'corpo', d: [-76, 20] },
+    { t: 'Injetor', parte: 'inj_capa', em: J(27, 19), l: 'grafico', d: [64, -30] }, { t: 'Válvula de admissão', parte: 'valvula_admissao', em: [116, 46, 0], l: 'grafico', d: [-34, -52] }, { t: 'Pistão', parte: 'pistao', em: [144, -33, 0], l: 'grafico', d: [98, 0] },
   ];
   const spans = NOMES.map((n) => { const d = h('span', {}, n.t); d.style.display = 'none'; rotulos.append(d); return d; }), pa = new THREE.Vector3();
   const tracos = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); tracos.setAttribute('class', 'chamadas'); tracos.setAttribute('aria-hidden', 'true'); palco.insertBefore(tracos, rotulos);

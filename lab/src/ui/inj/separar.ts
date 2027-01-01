@@ -1,7 +1,7 @@
 // O caminho de cada peça ao separar. O lugar final é o da vista explodida de sempre (`ex` em ../../pecas/inj-viva.ts). Milímetros, no referencial dos GLB.
 // Puro: o teste de colisão usa isto.
 import { PARTES_INJ, poseInj, type Movimento, type P3 } from '../../pecas/inj-viva';
-import { dirModulo, giroDoSensor, NO_MODULO, PIVO_SENSOR } from '../../pecas/inj-tanque';
+import { aoGlb, daGlb, dirModulo, giroDoSensor, NO_MODULO, PIVO_SENSOR } from '../../pecas/inj-tanque';
 import { PARTES_CAIXA, separarCaixa } from '../../pecas/inj-caixa';
 import { LEVA_ROTOR, NO_VIRA } from './pecas';
 
@@ -19,7 +19,7 @@ const TRECHOS: Record<string, Trecho[]> = {
   inj_arruela: [[0.33, 0.67, [36, N, N]], [0.67, 1, [N, 38, N]]],
   inj_anel_baixo: [[0.66, 1, [45, 38, 0]]],
   presilha: [[0, 0.33, [96, N, N]], [0.33, 0.66, [N, 38, N]]],
-  adaptador: [[0, 0.2, [104, 38, 0]]],
+  adaptador: [[0, 0.2, [104, 38, 64]], [0.86, 1, [N, N, 0]]],
   disco: [[0, 0.5, [-75, 0, 0]]],
   eixo: [[0, 0.2, [-150, N, N]], [0.25, 1, [0, 0, -100]]],
   motor_passo: [[0, 0.2, [N, N, 320]], [0.7, 1, [-42.43, 42.43, 0]]],
@@ -37,8 +37,8 @@ const TRECHOS: Record<string, Trecho[]> = {
   tanque: [[0, 0.3, [0, 250, 0]]],
   sensor_base: [[0, 0.3, [0, 500, 0]], [0.32, 1, [-190, 300, 0]]],
   sensor_braco: [[0, 0.3, [0, 500, 0]], [0.32, 1, [-190, 300, 0]]],
-  placa_bomba: [[0.3, 1, dirModulo([0, 95, 0])]],
-  parafusos_bomba: [[0.3, 1, dirModulo([0, 65, 0])]],
+  placa_bomba: [[0.3, 1, daGlb(dirModulo([0, 95, 0]))]],
+  parafusos_bomba: [[0.3, 1, daGlb(dirModulo([0, 65, 0]))]],
   engate: [[0, 0.2, [0, 0, -70]]],
   mangueira: [[0.26, 0.38, [0, 0, -120]]],
   pistao: [[0, 0.2, [130, -150, 0]]],
@@ -48,6 +48,7 @@ const TRECHOS: Record<string, Trecho[]> = {
 export const lugarFinal = (nome: string): P3 => (nome.startsWith('abracadeira') ? PARTES_INJ.luva.ex : PARTES_INJ[nome]?.ex ?? [0, 0, 0]);
 /** Quem espera o quê: o módulo da bomba, o tanque sair de cima; as peças do corpo de borboleta e do injetor, a caixa do filtro sair de trás. */
 export const COMECO = { bomba: 0.3, injetor: 0.5 } as const;
+/** As do tanque não pendem com a admissão: sobem na vertical da moto. */
 const CEDO = new Set(['tanque', 'sensor_base', 'sensor_braco', 'placa_bomba', 'parafusos_bomba', 'mangueira']);
 /** Quanto a peça já andou ao separar. As do módulo da bomba (NO_MODULO) andam no referencial dele, menor e deitado com o tanque. */
 export function separar(nome: string, u: number): P3 {
@@ -56,7 +57,7 @@ export function separar(nome: string, u: number): P3 {
   if (u <= 0) return [0, 0, 0];
   const injetor = PARTES_INJ[nome]?.arquivo === 'injetor', f = lugarFinal(nome), ate: P3 = injetor ? [RAIZ * (f[1] - f[0]), RAIZ * (f[0] + f[1]), f[2]] : f;
   let d: P3 = [0, 0, 0]; for (const [a, b, para] of TRECHOS[nome] ?? [[0, 1, ate] as Trecho]) { const k = entre(u, a, b); d = d.map((x, i) => x + ((para[i] ?? x) - x) * k) as P3; }
-  return injetor ? [RAIZ * (d[1] - d[0]), RAIZ * (d[0] + d[1]), d[2]] : d;
+  return injetor ? [RAIZ * (d[1] - d[0]), RAIZ * (d[0] + d[1]), d[2]] : CEDO.has(nome) ? aoGlb(d) : d;
 }
 
 /** Quanto a esfera do regulador sobe (mm), e o comprimento da mola dele, que encurta junto. */

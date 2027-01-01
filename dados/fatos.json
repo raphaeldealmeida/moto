@@ -5115,7 +5115,7 @@
     {
       "id": "injecao.caixa_filtro_x",
       "nome": "Caixa do filtro de ar: posição do centro à frente do eixo traseiro",
-      "valor": 0.58,
+      "valor": 0.573,
       "unidade": "m",
       "faixa": [
         0.48,
@@ -5129,7 +5129,7 @@
         "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco. O lugar é o que encosta o tubo de ligação na boca do corpo de borboleta, com a profundidade da caixa tirada do elemento (injecao.elemento_filtro_comprimento)"
       },
       "variante": "Pulsar 200 NS FI ABS",
-      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575)."
+      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575). Na P101 ela pende para a frente com a admissão, e o centro passou de 0,58 para 0,573."
     },
     {
       "id": "injecao.elemento_filtro_comprimento",

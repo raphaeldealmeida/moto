@@ -3,7 +3,8 @@ cima, a placa e os parafusos da bomba nos furos da sede, e a mangueira da bomba 
 
 Uso: blender -b --python-exit-code 1 --python ref/blender/inj_tanque.py -- <saida.glb> <relatorio.json>
 O tanque não é refeito aqui: as contas da forma dele são lidas de tanque_ug2.py, e o arquivo dele é usado na página como está.
-Referencial: o dos GLB da injeção (mm; origem no eixo da borboleta; X para a frente, Y para cima, Z para a direita), com as peças já no lugar.
+Referencial: o dos GLB da injeção (mm; origem no eixo da borboleta; X para a frente, Y para cima, Z para a direita, inclinado com a admissão), com as peças já no lugar.
+As contas são feitas nos mesmos eixos sem a inclinação (o Y é a vertical da moto), e só no fim tudo gira para o referencial do arquivo (P101).
 Fontes: abertura, furos da sede e prisioneiros, do tanque (fotos do JL171116). Placa JR171820, parafusos e sensor JL402602, da prancha 41 da UG2, que não tem
 medida: a forma do sensor, o comprimento do braço dele e o caminho da mangueira são supostos. O módulo da bomba é o de inj-bomba.glb, na escala em que o
 gargalo dele passa na boca de Ø55 da sede (injecao.bomba_flange_diametro).
@@ -23,13 +24,15 @@ sys.path.insert(0, str(AQUI.parent)); from glb_aberto import aberto  # noqa: E40
 PUB = AQUI.parents[1] / "lab/public/pecas/detalhado"
 # ---------- lugares ----------
 INC = math.radians(6.15)                                                   # inclinação do tanque na moto (pecas-soltas.ts, P92)
-CORPO = (717.1418, 0.0, 651.7184)                                          # eixo da borboleta na moto (refInjecao)
-T = Matrix(((math.cos(INC), 0, math.sin(INC), 821.8 - CORPO[0]), (-math.sin(INC), 0, math.cos(INC), 965 - CORPO[2]), (0, -1, 0, 0), (0, 0, 0, 1)))    # tanque (mm) -> GLB
+CORPO = (712.0, 0.0, 611.0)                                          # eixo da borboleta na moto (refInjecao)
+T = Matrix(((math.cos(INC), 0, math.sin(INC), 821.8 - CORPO[0]), (-math.sin(INC), 0, math.cos(INC), 965 - CORPO[2]), (0, -1, 0, 0), (0, 0, 0, 1)))    # tanque (mm) -> eixos da moto, a partir da borboleta
 NO_TANQUE = T @ Matrix.Scale(ESCALA, 4)                                    # cotas de tanque_ug2.py (antes da escala) -> GLB
 K = .8                                                                     # módulo da bomba: flange de 72 mm em vez de 90
 SEDE = (BOMBA[0] * ESCALA, BOMBA[1] * ESCALA, -219.2 * ESCALA)
 MODULO = T @ Matrix(((K, 0, 0, SEDE[0] - 40 * K), (0, 0, -K, SEDE[1]), (0, K, 0, SEDE[2] - 9.5 * K - 165 * K), (0, 0, 0, 1)))        # inj-bomba.glb (mm) -> GLB
-PONTA, EIXO = np.array([21.5, 16.5, 0]), np.array([-1, 1, 0]) / math.sqrt(2)
+ADM = next(f["valor"] for f in json.load(open(AQUI.parents[1] / "dados/fatos.json", encoding="utf-8"))["fatos"] if f["id"] == "injecao.admissao_inclinacao")
+DO_GLB = Matrix(((math.cos(ADM), math.sin(ADM), 0, 0), (-math.sin(ADM), math.cos(ADM), 0, 0), (0, 0, 1, 0), (0, 0, 0, 1)))                            # referencial dos GLB -> eixos da moto
+PONTA, EIXO = np.array(DO_GLB @ Vector((21.5, 16.5, 0))), np.array(DO_GLB @ Vector((-1, 1, 0))) / math.sqrt(2)
 no_inj = lambda s: tuple(PONTA + EIXO * s)
 
 
@@ -82,7 +85,7 @@ bo = prisma(casco([(PIVO.x + L - 5, PIVO.y, 8.5), (PIVO.x + L + 5, PIVO.y, 8.5)]
 
 # ---------- mangueira: da saída da bomba, por baixo do tanque, até o injetor ----------
 sai = lambda z: tuple(MODULO @ Vector((26, 155.4, z)))
-PTS = [sai(-43), sai(-50), (117, 74.5, -53), (109, 70, -62), (89, 68, -66), (66, 70.5, -50), (44, 74, -37), (16, 78, -42), (-14, 85, -50), (-36, 95, -42), (-46, 96, -24), (-44.5, 87, -8), no_inj(80), no_inj(68), no_inj(57)]
+PTS = [sai(-43), sai(-50), (122, 115, -53), (114, 110, -62), (94, 107.5, -67), (73, 108, -60), (54, 112, -48), (38, 117, -34), (24, 117, -19), (11, 109, -6), no_inj(86), no_inj(77), no_inj(68), no_inj(57)]
 C = curva(PTS, 9); s_ = lambda q: float((np.array(q) - PONTA) @ EIXO)
 h = tubo([sai(-42.1)] + [tuple(q) for q in C], 5.2, 20); menos(h, tubo([sai(-41)] + [tuple(q) for q in C] + [no_inj(52)], 2.3, 20), ligar(no_inj(50), no_inj(69), 4.2, 32), ligar(no_inj(40), no_inj(56.5), 9)); pronta(h, "mangueira")
 pronta(tubo([sai(-40.1)] + [tuple(q) for q in C if s_(q) > 68.1 or q[2] < -12], 2.1, 20), "gas_mangueira")
@@ -100,10 +103,12 @@ def bvh(arquivo, tirar=(), m=None):
 
 bpy.context.scene.render.fps = 24
 IMP = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))      # o importador põe Z para cima; volta aos eixos do arquivo
-viz = {**bvh("tanque-interno.glb", m=T @ IMP), **bvh("inj-corpo.glb", m=IMP), **bvh("inj-motor.glb", ("central",), m=IMP), **bvh("inj-injetor.glb", ("adaptador", "gas_adaptador", "presilha"), m=IMP)}
+viz = {**bvh("tanque-interno.glb", m=T @ IMP), **bvh("inj-corpo.glb", m=DO_GLB @ IMP), **bvh("inj-motor.glb", ("central",), m=DO_GLB @ IMP), **bvh("inj-injetor.glb", ("adaptador", "gas_adaptador", "presilha"), m=DO_GLB @ IMP), **bvh("inj-caixa.glb", m=DO_GLB @ IMP)}
 meio = [Vector(q) for q in C if s_(q) > 70 or q[2] < -12]; folga = sorted((round(min((t.find_nearest(q)[3] for q in meio)) - 5.2, 1), n) for n, t in viz.items())[:8]
 raio = min((np.linalg.norm(a - b) * np.linalg.norm(b - c) * np.linalg.norm(c - a) / max(2 * np.linalg.norm(np.cross(b - a, c - a)), 1e-9), tuple(b.round())) for a, b, c in zip(C[:-6:3], C[3:-3:3], C[6::3]))
 print("FOLGA DA MANGUEIRA", folga, "RAIO MENOR", raio)
 print("MODULO", [[round(v, 5) for v in r] for r in MODULO], "PIVO", tuple(round(v, 2) for v in PIVO), "L", L)
+for o in PECAS:
+    o.data.transform(DO_GLB.inverted())
 exportar(SAIDA, REL, ["comprimento da haste e do braço do sensor", "caminho da mangueira", "folga de 0,9 mm entre a gasolina e a chapa", "espessura da placa da bomba"])
 d = json.load(open(REL)); d.update(litros_ate_o_teto=round(TOTAL, 2), nivel_por_meio_litro=NIVEL, folga_mangueira_mm=folga[:4]); json.dump(d, open(REL, "w"), indent=1, ensure_ascii=False)

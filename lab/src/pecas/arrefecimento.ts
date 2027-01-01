@@ -75,7 +75,7 @@ export function refArref(s: Subst = {}): RefArref {
 
 /** Sensor de temperatura: distância ao eixo da boca da admissão, na face de trás do cabeçote (m). Lado pela prancha 2 da UG2 (item 7); as duas medidas são supostas (± 10 mm).
  *  As mesmas estão em ref/blender/inj_ug2.py (SENSOR), para a página da injeção. */
-export const DA_BOCA = { abaixo: 0.021, direita: 0.03 };
+export const DA_BOCA = { abaixo: 0.021, direita: 0.032 };
 /** Altura do eixo da boca da admissão no cabeçote detalhado (ref/blender/valv_ug2.py), a partir do meio dele, ao longo do cilindro (m). */
 const BOCA_ADMISSAO = -0.019;
 /** Fio do sensor, do conector dele à central: ramo do chicote (pecas/eletrica.ts). Sobe pelo lado direito, junto ao quadro (manual de serviço, p. 17-12); o resto é suposto. */

@@ -2,17 +2,9 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 83 encaixes, 7 folgas e 14 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 85 encaixes, 7 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
-## Erro que espera outra pendência (14)
-
-**Lugar da caixa de ar, que depende da inclinação da admissão e do lugar do motor.** Espera: P101.
-
-- Caixa do filtro de ar (`injecao.caixa_filtro_ar`) × Amortecedor traseiro (monoshock) (`p28.1`): 1,5 mm
-
-**Ponta do coletor na junta da tampa do cabeçote: depende da inclinação da admissão.** Espera: P101.
-
-- Luva de borracha da admissão (`injecao.coletor`) × Junta da tampa do cabeçote (borracha) (`p01.2`): 0,6 mm
+## Erro que espera outra pendência (12)
 
 **A linha da corrente (105 mm do meio) e a largura da balança são supostas e não combinam.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
 
@@ -56,7 +48,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Tampa do magneto (`eletrica.tampa_magneto`): 3,4 mm
 - Tampa do magneto (`eletrica.tampa_magneto`) × Passagem ao câmbio (carcaça esquerda) (`oleo.galeria_cambio`): 2,3 mm
 
-## Encaixe de montagem (83)
+## Encaixe de montagem (85)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -135,6 +127,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Cubo central da embreagem (`u17.9`): 1,3 mm
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Porca do cubo (`p18.13`): 1,7 mm
+- Discos de fricção (6) (`embreagem.discos`) × Platô da embreagem (`u17.5`): 0,2 mm
 - Discos de aço (5) (`u17.7`) × Cubo central da embreagem (`u17.9`): 0,3 mm
 - Molas da embreagem (3) (`u17.10`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
@@ -173,6 +166,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Rotor do magneto (volante) (`eletrica.rotor`) × Corpo da embreagem de partida (`p23.9`): 0,4 mm
 - Borboleta (válvula do acelerador) (`injecao.borboleta`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,2 mm
 - Corpo de borboleta (`injecao.corpo_borboleta`) × Injetor de combustível (`injecao.injetor`): 0,2 mm
+- Luva de borracha da admissão (`injecao.coletor`) × Corpo de borboleta (`injecao.corpo_borboleta`): 0,3 mm
 - Corpo da pinça (flutuante) (`freio.d.pinca`) × Pistões da pinça (2) (`freio.d.pistoes`): 0,3 mm
 - Pino das pastilhas (`freio.d.pino`) × Travas do pino (snap pins) (`freio.d.travas`): 0,2 mm
 - Disco do freio traseiro (230 mm) (`freio.t.disco`) × Roda traseira (aro de liga de 5 raios em Y + pneu) (`roda.t`): 0,3 mm

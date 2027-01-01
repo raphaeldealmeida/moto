@@ -538,6 +538,8 @@ Passa se:
 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Abaixo de 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
 
+**Resultado (01/01/2027):** os itens 1 a 7 passam; **o 8 não passou**. Duto com 317 mm, a 17° da tampa. Primeira rodada: 3,0, 2,6 e 2,7 (média 2,77; a forma da P99, 2,13). Segunda, depois da correção e com juízes novos: 2,8, 3,2 e 2,9 (média 2,97; a da P99, 2,27). Os seis acham a nova mais parecida. Publicada assim, com o motivo na ficha: a tampa é rasa e o duto sobe pouco porque o tanque e o motor do 3D não deixam espaço, e o cotovelo ficou fechado demais. Laudo em `docs/lotes/conferencia-p101.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -616,3 +618,4 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Abaixo
 
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
+| 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
