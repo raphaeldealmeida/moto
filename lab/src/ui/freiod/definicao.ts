@@ -2,6 +2,8 @@
 // Milímetros, na cena: X para a direita da moto, Y para cima, Z para trás (o `v3` de ../tres).
 import { geometriaDirecao, refDirecao } from '../../pecas/direcao';
 import { esc, geometriaFreioD, referencias, soma, type V3 } from '../../pecas/freio-d';
+import { LIGACOES } from '../../pecas/abs-unidade';
+import { ABS_NO_CATALOGO, juntoDoAbs } from '../abs-na-cena';
 import type { Definicao, NomeDePeca, P3, Pergunta, Vista } from '../sistema/definicao';
 import { MAN_100, MAN_200, VEZES } from './conta';
 
@@ -12,7 +14,7 @@ export type NomeVistaD = 'lado' | 'frente' | 'freio' | 'caminho' | 'pinca' | 'pi
 export const r = referencias();
 /** Tudo o que está na cena. Roda, garfo, guidão, coluna e tanque dão o lugar; ficam cheios quando a pessoa pede a roda ou a direção. */
 const LUGAR = /^(roda\.d|garfo|direcao|quadro)/;
-export const PECAS_D = [...geometriaFreioD(), ...geometriaDirecao()].map((g) => ({ ...g, lugar: LUGAR.test(g.id) }));
+export const PECAS_D = [...geometriaFreioD(), ...geometriaDirecao(), ...juntoDoAbs()].map((g) => ({ ...g, lugar: LUGAR.test(g.id) }));
 /** Ponto da moto (ISO, m) na cena (mm). */
 export const mm = (p: V3): P3 => [-p[1] * 1000, p[2] * 1000, -p[0] * 1000];
 
@@ -22,7 +24,7 @@ const L = r.lado, dir = (x: number, y: number, z: number): V3 => soma(soma(esc(r
 const vista = (a: V3, d: V3, w: number, h: number, moto = 0): Vista => ({ a: mm(a), d: mm(d), w, h, moto }), noMestre = (x: number, y: number, z: number): V3 => soma(r.mestre, [x / 1000, y / 1000, z / 1000]);
 const VISTAS: Record<NomeVistaD, Vista> = {
   lado: vista([0.62, 0, 0.52], [0.16, L, 0.1], 2150, 1180, 1), frente: vista([1.2, 0, 0.52], [1, L * 0.22, 0.12], 1100, 1150, 1), freio: vista([1.14, 0, 0.56], [0.3, L, 0.1], 1000, 900, 0.8),
-  caminho: vista([1.09, L * 0.06, 0.6], [-0.32, L, 0.24], 860, 760, 0.75), abs: vista([1.07, L * 0.04, 0.62], [-0.32, L, 0.24], 860, 760, 0.6), abs2: vista([0.95, 0, 0.79], [0.25, L, 0.4], 420, 330, 0.35),
+  caminho: vista([1.09, L * 0.06, 0.6], [-0.32, L, 0.24], 860, 760, 0.75), abs: vista([1.07, L * 0.04, 0.62], [-0.32, L, 0.24], 860, 760, 0.6), abs2: vista(soma(r.abs, [0.02, 0, 0.004]), [-0.55, L, 0.75], 250, 200, 0.06),
   roda: vista([1.363, 0, 0.32], [0.45, L, 0.18], 760, 700, 0.3), direcao: vista([1.16, 0, 0.5], [0.75, L, 0.28], 1050, 1120, 0.35), separado: vista([1.12, L * 0.12, 0.55], [0.45, L, 0.28], 1250, 1080, 0.35),
   pinca: vista(naPinca(6, -22, 12), dir(0.12, 0.13, 0.36), 330, 250), pincaFora: vista(naPinca(6, 10, 30), dir(0.12, 0.13, 0.36), 420, 360), pincaSai: vista(naPinca(20, 40, 30), dir(0.1, 0.05, 0.4), 560, 480),
   pincaCorte: vista(naPinca(18.6, -9, 7), dir(0.24, -0.06, 0), 136, 106), pincaAberta: vista(naPinca(-8, -8, 44), dir(0.3, 0.46, 0.2), 370, 320), borracha: vista(naPinca(18.6, 14, 24.2), dir(0.045, -0.009, 0.004), 23, 15.5),
@@ -63,8 +65,10 @@ export const PASSOS: PassoD[] = [
 // ---------- Nomes de longe e de médio ----------
 const g = (id: string) => PECAS_D.find((x) => x.id === id)!, meio = (id: string): V3 => { const f = g(id).formas[0]; return f.tipo === 'tubo' ? f.pontos[Math.floor(f.pontos.length / 2)] : f.centro; }, n = (id: string, t: string, em: V3, extra: Partial<NomeDePeca> = {}): NomeDePeca => ({ id, t, em: mm(em), ...extra });
 const d9 = refDirecao(), noTubo = (s: number, y: number): V3 => soma(soma(r.eixoRoda, esc(r.u, s)), [0, y, 0]), noEixo = (s: number): V3 => soma(noTubo(s, 0), esc(r.atras, d9.offset));
+const noAbs = (x: number, y: number, z: number): V3 => soma(r.abs, [x / 1000, y / 1000, z / 1000]);
 const NOMES: NomeDePeca[] = [
-  n('freio.d.manete', 'Manete', noMestre(30, -60, 0), { g: true, m: true }), n('freio.d.cilindro_mestre', 'Cilindro mestre e reservatório', noMestre(0, 20, 28), { g: true, m: true }), n('abs.unidade', 'Unidade do ABS', r.abs, { g: true, m: true }),
+  n('freio.d.manete', 'Manete', noMestre(30, -60, 0), { g: true, m: true }), n('freio.d.cilindro_mestre', 'Cilindro mestre e reservatório', noMestre(0, 20, 28), { g: true, m: true }), n('abs.unidade', 'Unidade do ABS', noAbs(15, -20, -10), { g: true, m: true }),
+  n('u37.13', 'Suporte da unidade', noAbs(72, 2, -21)), n('u37.6', 'Guia das mangueiras', noAbs(-16, -11, 22)), n('u37.4', 'Parafuso oco da ligação', noAbs(LIGACOES.pincaT[0], LIGACOES.pincaT[1], 35)),
   n('freio.d.mangueira_mestre_abs', 'Mangueira da manete ao ABS', noMestre(-52, 60, -45), { g: true }), n('freio.d.mangueira_abs_pinca', 'Mangueira do ABS à pinça', soma(noTubo(0.4, L * 0.115), esc(r.atras, 0.045)), { g: true }), n('freio.d.presilha', 'Presilha da mangueira', meio('freio.d.presilha')),
   n('freio.d.disco', 'Disco', soma(r.eixoRoda, [0.09, r.yDisco, 0.09]), { g: true, m: true }), n('freio.d.pinca', 'Pinça', naPinca(20, 30, 24), { g: true, m: true }), n('freio.d.suporte', 'Suporte (parado)', naPinca(30, -38, 33)), n('freio.d.parafusos_pinca', 'Parafusos da pinça no garfo', naPinca(50.7, -22.4, 41)),
   n('freio.d.pastilha_pistao', 'Pastilha do pistão', naPinca(0, 0, 11)), n('freio.d.pastilha_fixa', 'Outra pastilha', naPinca(0, 0, -11)), n('freio.d.pino', 'Pino das pastilhas', naPinca(-42, 14.8, 0)), n('freio.d.travas', 'Trava do pino', naPinca(-44, 18, 28.6)), n('freio.d.mola', 'Mola das pastilhas', naPinca(0, 20, 0)), n('freio.d.pistoes', 'Pistões', naPinca(18.6, 0, 25)),
@@ -87,5 +91,6 @@ export const DEFINICAO: Definicao<VerD, FocoD> = {
   vistaDoProc: (proc, feitos) => (!proc ? 'lado' : proc === 'proc.folga_direcao' ? 'direcao' : proc === 'proc.pinca_d' ? 'pincaSai' : feitos.includes('pp2') ? 'pincaFora' : 'pinca'),
   mover: (p) => { const m = p.movimento, d = mm(esc(m.direcao === 'radial' ? r.c : m.direcao === 'tras' ? [-1, 0, 0] : m.direcao === 'cima' ? [0, 0, 1] : [0, L, 0], m.direcao === 'esterco' ? 0 : m.distancia)); return Object.fromEntries(p.pecas.map((id) => [id, d])); },
   // A unidade do ABS fica sob o tanque (Anexo C da nota de treinamento da FI ABS).
+  soNoCatalogo: ABS_NO_CATALOGO,
   sobACarenagem: [{ id: 'abs.unidade', pontos: [mm(r.abs)] }],
 };

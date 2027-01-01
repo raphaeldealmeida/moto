@@ -2,6 +2,7 @@
 // Referencial ISO 8855 da base: x para a frente a partir do contato traseiro, y para a esquerda, z para cima. Metros.
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
+import { naBoca, ponta, SOBE_MANGUEIRA } from './abs-unidade';
 
 export type V3 = [number, number, number];
 /** Prisma com o contorno dado em coordenadas da moto (x, z), e não relativo ao centro. */
@@ -43,7 +44,7 @@ export interface Referencias {
   /** Furos do suporte no garfo: [tangencial, radial] a partir do centro da pinça, pela foto da JL132013. */
   furosGarfo: [number, number][];
   mestre: V3;
-  centroPinca: V3; topoGarfo: V3; guidao: V3; abs: V3; espessuraDisco: number; espessuraPastilha: number;
+  centroPinca: V3; topoGarfo: V3; guidao: V3; abs: V3; /** âncora do tanque simples; era a unidade do ABS, que mudou de lugar na P89. */ tanque: V3; espessuraDisco: number; espessuraPastilha: number;
 }
 
 export function referencias(s: Subst = {}): Referencias {
@@ -71,7 +72,7 @@ export function referencias(s: Subst = {}): Referencias {
     furosGarfo: [[0.0507, -0.0224], [0.008, -0.0546]],
     mestre: comY(soma(guidao, [0.005, 0, 0.012]), -(dg / 2 + 0.07)),
     topoGarfo, guidao,
-    abs: [valor('abs.x', s), 0, valor('abs.altura', s)],
+    abs: [valor('abs.x', s), 0, valor('abs.altura', s)], tanque: [0.92, 0, 0.78],
     espessuraDisco: valor('freio.d.disco_espessura', s),
     espessuraPastilha: valor('freio.d.pastilha_espessura', s),
   };
@@ -155,19 +156,22 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     formas: [{ tipo: 'caixa', centro: soma(M, [0.055, -0.095, -0.01]), ex: unit([0.12, -1, 0]), dims: [0.18, 0.016, 0.012] }],
   });
 
-  // Unidade ABS abaixo do tanque.
+  // Unidade do ABS embaixo do tanque, com as ligações para cima: bloco, caixa eletrônica com a tampa e conector, no tamanho das fotos (abs-unidade.ts, P89).
+  const noAbs = (x: number, y: number, z: number): V3 => soma(r.abs, [x / 1000, y / 1000, z / 1000]);
   g.push({
-    id: 'abs.unidade', cor: '#7b4fb8', explosao: [0, 0, 0.14], rotulo: soma(r.abs, [0, 0, 0.07]),
+    id: 'abs.unidade', cor: '#8b9098', explosao: [0, 0, 0], rotulo: soma(r.abs, [0, 0, 0.04]), cores: ['#b9bdc2', '#30343a', '#25282d'],
     formas: [
-      { tipo: 'caixa', centro: r.abs, ex: [1, 0, 0], dims: [0.09, 0.075, 0.065] },
-      { tipo: 'cilindro', centro: soma(r.abs, [-0.02, 0, -0.05]), eixo: [0, 0, 1], raio: 0.022, comprimento: 0.04 },
+      { tipo: 'caixa', centro: noAbs(-16.3, -10.9, -8), ex: [1, 0, 0], dims: [0.035, 0.0848, 0.0548] },
+      { tipo: 'caixa', centro: noAbs(19.1, 0.5, -7.6), ex: [1, 0, 0], dims: [0.036, 0.1072, 0.0544] },
+      { tipo: 'caixa', centro: noAbs(-0.4, 43.8, -7.9), ex: [1, 0, 0], dims: [0.006, 0.018, 0.041] },
     ],
+    resumo: [{ tipo: 'caixa', centro: noAbs(0.4, 0.4, -8), ex: [1, 0, 0], dims: [0.0734, 0.1075, 0.0552] }],
   });
   g.push({
-    id: 'quadro.tanque', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(r.abs, [0, 0, 0.22]),
+    id: 'quadro.tanque', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(r.tanque, [0, 0, 0.22]),
     formas: [
-      { tipo: 'caixa', centro: soma(r.abs, [-0.12, 0, 0.17]), ex: unit([1, 0, 0.25]), dims: [0.46, 0.32, 0.2] },
-      { tipo: 'tubo', pontos: [soma(r.topoGarfo, esc(atras, 0.05)), soma(r.abs, [0.02, 0, 0.1]), soma(r.abs, [-0.5, 0, 0.05])], raio: 0.02 },
+      { tipo: 'caixa', centro: soma(r.tanque, [-0.12, 0, 0.17]), ex: unit([1, 0, 0.25]), dims: [0.46, 0.32, 0.2] },
+      { tipo: 'tubo', pontos: [soma(r.topoGarfo, esc(atras, 0.05)), soma(r.tanque, [0.02, 0, 0.1]), soma(r.tanque, [-0.5, 0, 0.05])], raio: 0.02 },
       // Caixa de direção do quadro, em volta do eixo de direção (entre as duas mesas).
       { tipo: 'cilindro', centro: soma(soma(A, esc(atras, valor('pneu.d.raio', s) * Math.sin(valor('dir.caster', s)) - valor('dir.trail', s) * Math.cos(valor('dir.caster', s)))), esc(u, Lg - 0.12)), eixo: u, raio: 0.028, comprimento: 0.15 },
     ],
@@ -249,12 +253,13 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
 
   // Sensor Hall de frente para as janelas da fônica, num bojo do pé do garfo à frente do eixo, com o cabo subindo até o ABS. O lugar é o do gerador (freio_d_ug2.py).
   const noDisco = (tang: number, radial: number, dy: number): V3 => comY(soma(A, soma(esc(t, tang), esc(c, radial))), yFora(dy)), pSensor = noDisco(0.0708, 0.005, 0.0148), saida = noDisco(0.0844, 0.005, 0.031);
-  const caboAlto = comY(soma(A, soma(esc(u, Lg - 0.18), esc(atras, 0.05))), lado * 0.06);
+  // Pelo lado de fora do tubo, entre ele e a mangueira, e por trás da mesa de baixo: caminho suposto, só para não atravessar nada.
+  const noGarfo = (sobe: number, tras: number, fora: number): V3 => comY(soma(A, soma(esc(u, sobe), esc(atras, tras))), lado * (dg / 2 + fora));
   g.push({
     id: 'abs.sensor_d', cor: '#2a2a2a', explosao: soma(esc(Yl, -0.05), [0, 0, 0.05]), rotulo: soma(pSensor, [0, 0, 0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), comY(soma(A, soma(esc(u, 0.1), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), comY(soma(A, soma(esc(u, 0.3), esc(atras, 0.04))), (lado * dg) / 2 + lado * 0.02), caboAlto, soma(r.abs, [0.04, lado * 0.02, 0.02])], raio: 0.0025 },
+      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), noGarfo(0.1, 0.015, 0.03), noGarfo(0.28, 0.015, 0.03), noGarfo(0.35, 0.033, 0.003), noGarfo(0.42, 0.075, -0.01), noGarfo(0.52, 0.1, -0.02), [1.01, -0.068, 0.752], soma(r.abs, [0.06, -0.062, 0.036]), soma(r.abs, [0.05, 0.03, 0.034]), soma(r.abs, [0.02, 0.064, 0.022]), soma(r.abs, [-0.03, 0.062, 0.004]), ...naBoca(r.abs, 6).slice(1)], raio: 0.0025 },
     ],
   });
 
@@ -264,23 +269,22 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'freio.d.presilha', cor: '#222', explosao: esc(Yl, 0.06), rotulo: soma(presilha, [0.03, lado * 0.02, 0]),
     formas: [{ tipo: 'caixa', centro: presilha, ex: atras, dims: [0.03, 0.012, 0.03] }],
   });
-  const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]);
+  const saidaMestre: V3 = soma(M, [0, lado * 0.0, -0.025]), doMestre = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');
   g.push({
-    id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, 0.04], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), comY(soma(H, [-0.07, 0, -0.1]), -0.04), soma(r.abs, [0.05, -0.02, 0.03]), soma(r.abs, [0.045, -0.015, 0])] }],
+    id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: soma(comY(H, -0.05), [-0.06, 0, -0.08]),
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [saidaMestre, soma(saidaMestre, [-0.01, 0.02, -0.06]), [1.005, -0.103, 0.805], [0.975, -0.104, 0.778], ...doMestre.caminho.reverse()] }, doMestre.olhal],
   });
   const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({
-    id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, lado * 0.02, 0.03], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
+    id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
-        soma(r.abs, [0.045, lado * 0.015, 0]), soma(r.abs, [0.09, lado * 0.03, 0.02]),
-        comY(soma(A, soma(esc(u, Lg - 0.2), esc(atras, 0.06))), lado * 0.07),
+        ...aPinca.caminho, [1.0, -0.13, 0.758], [1.03, -0.142, 0.75], [1.065, -0.146, 0.725], [1.11, -0.142, 0.68],
         comY(soma(A, soma(esc(u, 0.4), esc(atras, 0.045))), (lado * dg) / 2 + lado * 0.02),
         presilha,
         naPinca(r.raioEfetivo + 0.075, 0.05, 0.02), naPinca(r.raioEfetivo + 0.07, -0.02, 0.01), naPinca(r.raioEfetivo + 0.045, -0.06, 0.006), fimBanjo,
       ],
-    }],
+    }, aPinca.olhal],
   });
 
   return g;

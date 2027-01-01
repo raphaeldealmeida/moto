@@ -107,7 +107,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P86 | Rodas de liga leve: refazer a traseira e fazer a dianteira em 3D detalhado, pelas fotos | 3D | feito (31/12/2026) |
 | P87 | Peças em volta das rodas novas que não encaixam no cubo: roda fônica e sensor dianteiros, disco traseiro, eixo e rolamentos | 3D | feito (31/12/2026) |
 | P88 | Imagens de referência em tela cheia, sem sair da página: nome, descrição, avançar, voltar e grade | site | feito (31/12/2026) |
-| P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
+| P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | feito (31/12/2026) |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
@@ -900,6 +900,10 @@ A dianteira não tem modelo detalhado: a página do freio dianteiro desenha um t
 **Fora:** a foto de comparar na moto inteira (`.moto-foto`), que faz parte da cena.
 
 ## P89: unidade do ABS em 3D detalhado
+
+**Feito (31/12/2026):** unidade JR131984, suporte, guia das mangueiras, coxins e parafusos em 3D detalhado (`ref/blender/abs_unidade_ug2.py`, `abs-unidade.glb`) nas páginas dos dois freios, na ficha e em `#MOTO`, com cada mangueira na ligação dela (ordem pela nota de treinamento da FI USD, p. 126 e 127, e pela prancha 37). 18 fotos registradas. Juízes às cegas: 3,83 (unidade 4,00; suporte 3,67), com as mesmas fotos que serviram para modelar. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
+**Suposto:** `abs.x` foi a 0,89 m (suposição: o desenho da nota dá uns 0,94, mas ali o suporte bate no radiador do 3D); `abs.altura` a 0,706 m (lida no desenho, confiança baixa); o caminho das mangueiras. A escala vem da cabeça do parafuso banjo (14 mm), com erro possível de uns 6 %.
+**Sem conferir:** a folga com o quadro, que não existe como peça própria, e a das mangueiras com a casca. Os dois parafusos da unidade (`u3.8`) não aparecem em `#MOTO`.
 
 **Pedido do dono (31/12/2026):** a unidade do ABS (JR131984) é a peça do sistema que ficou sem 3D detalhado. Pedido repetido no mesmo dia, junto com a caixa do filtro de ar (P97).
 **Ler:** prancha 37 da UG2 (`lab/public/catalogo/fotos/ug2-37.jpg`); ficha `abs.unidade`; a P87; `lab/src/pecas/freio-d.ts` (`abs.unidade`, `r.abs` e as pontas das mangueiras) e `freio-t.ts`; `ref/blender/freio_d_ug2.py` e `abs_ug2.py`; skill `mecanismo-vivo`.

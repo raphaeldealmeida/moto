@@ -60,7 +60,7 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const dimsCaixa: V3 = [0.2, 0.18, 0.16];
   const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, 0.68];
   // Tanque: a mesma caixa inclinada que o freio dianteiro desenha (contexto), para pôr a bomba no fundo dele.
-  const tanque = soma(fr.abs, [-0.12, 0, 0.17]);
+  const tanque = soma(fr.tanque, [-0.12, 0, 0.17]);
   const exTanque = unit([1, 0, 0.25]);
   const zTanque: V3 = [-exTanque[2], 0, exTanque[0]];
   const fundo = soma(tanque, esc(zTanque, -ALTURA_TANQUE / 2));

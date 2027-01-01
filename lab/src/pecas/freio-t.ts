@@ -6,6 +6,7 @@
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
 import { comY, esc, norma, soma, sub, unit, type Forma, type Geometria, type V3 } from './freio-d';
+import { naBoca, ponta, SOBE_MANGUEIRA } from './abs-unidade';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -82,7 +83,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     id: 'abs.sensor_t', cor: '#2a2a2a', explosao: soma(esc(Yl, 0.1), [0.04, 0, -0.06]), rotulo: soma(pSensor, [0.03, 0, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), soma(r.abs, [-0.02, lado * 0.03, -0.03])] },
+      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), [0.6, -0.1, 0.53], [0.7, -0.088, 0.612], [0.765, -0.05, 0.69], [0.805, 0, 0.697], ...naBoca(r.abs, -6)] },
     ],
   });
 
@@ -163,20 +164,19 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   });
 
   // Mangueiras pela unidade ABS (Anexo C: mestre T → ABS; ABS → pinça T pela presilha metálica e pelas guias da balança).
-  const absEntrada = soma(r.abs, [-0.045, lado * 0.02, -0.01]);
-  const absSaida = soma(r.abs, [-0.045, lado * 0.035, -0.02]);
+  const doPedal = ponta(r.abs, 'mestreT'), aPinca = ponta(r.abs, 'pincaT');
   g.push({
-    id: 'freio.t.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, lado * 0.03, 0.05], rotulo: comY(soma(M, [0.15, 0, 0.25]), lado * 0.08),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, 0, 0.03]), comY(soma(M, [0.12, 0, 0.22]), lado * 0.09), comY([r.abs[0] - 0.2, 0, r.abs[2] - 0.08], lado * 0.06), absEntrada] }],
+    id: 'freio.t.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(M, [0.15, 0, 0.25]), lado * 0.08),
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, 0, 0.03]), [0.5725, -0.1, 0.563], [0.6, -0.1, 0.6], [0.69, -0.098, 0.655], [0.76, -0.096, 0.692], ...doPedal.caminho.reverse()] }, doPedal.olhal],
   });
   g.push({
-    id: 'freio.t.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, lado * 0.05, 0.03], rotulo: naBalanca(0.5, 0.07, 0.11),
+    id: 'freio.t.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: naBalanca(0.5, 0.07, 0.11),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
-        absSaida, comY([r.abs[0] - 0.22, 0, r.abs[2] - 0.12], lado * 0.08), naBalanca(1.0, 0.1, 0.1),
+        ...aPinca.caminho, [0.76, -0.112, 0.68], [0.68, -0.113, 0.635], [0.6, -0.113, 0.555], naBalanca(1.0, 0.1, 0.1),
         naBalanca(0.75, 0.05, 0.11), naBalanca(0.4, 0.045, 0.11), soma(banjo, [0.035, lado * 0.02, -0.012]), banjo,
       ],
-    }],
+    }, aPinca.olhal],
   });
   return g;
 }

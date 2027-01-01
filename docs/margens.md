@@ -389,6 +389,22 @@ Passa se:
 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar. O assento do tensor no cilindro muda para caber a peça na medida nova; as outras peças ficam idênticas.
 
+## P89: unidade do ABS em 3D detalhado (regra escrita antes de pôr no site e de julgar, 31/12/2026)
+
+**Só verificação.** Nenhum dado publicado é previsto: fotos, prancha e nota de treinamento entram na montagem. O modelo já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada.
+**Fontes:** seis fotos da unidade e quatro do suporte (ChapaMotoParts 00515363, 00531606 e 00531679), prancha 37 da UG2 e a nota de treinamento da FI USD, p. 126 e 127 (versão anterior, painel de antes do TFT), para as ligações e o lugar.
+**Escala:** sem cota publicada; a cabeça do parafuso banjo, de 14 mm entre faces (chave da nota de treinamento). Segunda leitura pelo desenho da nota. Não é medida.
+**Suposto:** altura e bolsos da guia das mangueiras, espessura da chapa, profundidade dos furos, inclinação da unidade na moto, caminho de cada mangueira entre as pontas. O miolo não é desenhado.
+
+Passa se:
+1. três juízes sem contexto dão média de 3,5 ou mais à forma (média das notas das pranchas da unidade e do suporte, foto | modelo, pela mesma câmera), sem arredondar;
+2. nenhuma peça da unidade, do suporte ou da guia atravessa outra, montada e separando, e o teste acusa uma colisão forçada;
+3. a unidade montada não atravessa o tanque interno da P92, a direção nem o radiador, e as quatro mangueiras não atravessam o tanque, a unidade nem umas às outras;
+4. cada mangueira termina a menos de 2 mm da borda do olhal dela, na altura dele e apontada para o meio, na ligação que os manuais indicam (emenda de antes de conferir: o texto dizia "do meio do olhal", onde passa o parafuso);
+5. a ficha abre com a peça nova, e as páginas dos dois freios e #MOTO abrem em tela larga e em 390 px sem erro no console.
+
+Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -455,3 +471,4 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 | 28/12/2026 | P74 · Para-lama, máscara, aba e banco (regra escrita antes, commit e9796d4; só verificação) | nenhum corte mudou; a instrução dos juízes foi reescrita, porque o texto da P73 não estava guardado | Preferência 3 a 0 nas quatro peças. Forma: **0 sim em 12, nenhuma peça passou**. Silhueta 0,9183 (P73: 0,9174). Arquivo 8,92 MB. Publicada como a regra previa. A expectativa errou a forma nas quatro |
 | 28/12/2026 | P75 · Régua no ângulo da foto e quatro peças da casca (regra escrita antes, commit 23a087d; só verificação) | nenhum corte mudou | Régua serve: P74 2,92 contra P72 2,42, juízes a até 1 ponto nos 4 itens. Peças (nota nova, P74; preferência): para-lama 3,33, 2,67, 3 a 0; bolha 3,00, 2,00, 3 a 0; banco 2,67, 3,00, 1 a 1; aba 2,33, 2,67, 1 a 1. **Nenhuma chegou a 3,5**; banco e aba voltaram à P74. Silhueta 0,9186. Arquivo 8,94 MB |
 | 31/12/2026 | P77 · Tensor da corrente do comando por dentro (regra escrita antes, commit 2a91d5c; só verificação) | nenhuma | 3,44 na primeira rodada, não passou; 3,83 na segunda, com juízes novos. A imagem dos juízes ganhou luz ambiente entre as duas |
+| 31/12/2026 | P89 · Unidade do ABS em 3D (regra escrita antes, commit 452dcf1; só verificação) | uma emenda antes de conferir, no critério 4: a mangueira termina na borda do olhal, e não no meio | Primeira rodada: unidade 4, 4, 4 e suporte 3, 3, 3, média 3,50, no limite. Depois da correção permitida, com juízes novos: 4, 4, 4 e 3, 4, 4, **média 3,83: passou**; preferência 3 a 0 nas duas pranchas. Julgada com as mesmas fotos que serviram para modelar |

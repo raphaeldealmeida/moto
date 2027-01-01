@@ -40,6 +40,38 @@ Olhadas as pranchas 1, 2, 3, 5, 10, 11, 12, 13, 16, 17, 20, 22, 31, 34, 36, 41, 
 
 <!-- lista gerada por lab/test/fichas-malhas.test.ts (GERAR=1); o que está acima desta linha é escrito à mão -->
 
+## abs-unidade.glb
+
+| Malha | Fichas |
+|---|---|
+| luva_1 | p15.4 |
+| luva_2 | p15.4 |
+| coxins | p15.3 |
+| arruela_1a | u37.5 |
+| arruela_1b | u37.5 |
+| arruela_2a | u37.5 |
+| arruela_2b | u37.5 |
+| arruela_3a | u37.5 |
+| arruela_3b | u37.5 |
+| arruela_4a | u37.5 |
+| arruela_4b | u37.5 |
+| arruela_lisa | u37.11 |
+| guia | u37.6 |
+| banjo_1 | u37.4 |
+| banjo_2 | u37.4 |
+| banjo_3 | u37.4 |
+| banjo_4 | u37.4 |
+| parafusos_suporte | u37.12 |
+| suporte | u37.13 |
+| almofada | u37.13 |
+| bloco | abs.unidade |
+| tampoes | abs.unidade |
+| caixa | abs.unidade |
+| tampa | abs.unidade |
+| pinos | abs.unidade |
+
+Sem ficha: olhal_1, olhal_2, olhal_3, olhal_4, parafuso_unidade_1, parafuso_unidade_2.
+
 ## arref-bomba.glb
 
 | Malha | Fichas |
