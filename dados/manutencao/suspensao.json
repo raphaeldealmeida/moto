@@ -195,9 +195,9 @@
     "Tirar a perna do garfo da moto e soltar o tubo externo da rosca da tampa superior.",
     "Segurar a porca de trava na haste do pistão com uma chave de 18 mm, tirar a tampa superior e a porca; esvaziar o óleo.",
     "Tirar a capa, o guarda-pó e a trava do retentor, com chave de fenda e sem marcar o tubo interno. Puxar para separar os tubos e tirar o retentor e a arruela.",
-    "Prender o tubo interno no bloco de fixação (ferramenta 37004505) na morsa, sem óleo no tubo, e aquecer com soprador térmico no modo rápido a 40 mm do tubo, por 2 a 3 minutos (o calor solta a trava-rosca); desligar e guardar o soprador.",
+    "Prender o tubo interno no bloco de fixação (ferramenta 37004505) na morsa, sem óleo no tubo, e aquecer com soprador térmico no modo rápido a 40 mm do tubo, por 2 a 3 minutos (para amolecer a trava-rosca, explicação do projeto); desligar e guardar o soprador.",
     "Soltar a tampa de rosca do tubo interno com chave de 30 mm e tirar a haste do pistão com a tampa; tirar a mola principal e os espaçadores (a quantidade e a espessura dos espaçadores variam: anotar).",
-    "Lavar as peças de metal com querosene ou diesel (não as borrachas) e soprar com ar de baixa pressão.",
+    "Lavar as peças de metal com querosene ou diesel (não as borrachas), limpar as roscas com escova de nylon e soprar com ar de baixa pressão.",
     "Na montagem: pôr a mola, os espaçadores e o pistão no tubo interno; pingar 2 a 3 gotas de trava-rosca Loctite 243 só na rosca da tampa e apertar com a chave de 30 mm.",
     "Passar no tubo interno a capa, o guarda-pó novo, a trava, o retentor novo (molhado em óleo do garfo) e a arruela (trocar se estiver torta); pôr o tubo externo.",
     "Encaixar a arruela e o retentor no tubo externo com a ferramenta do retentor, até a ranhura da trava aparecer; pôr a trava (ela faz um estalo), o guarda-pó e a capa.",
@@ -216,7 +216,8 @@
    "passos": [
     "Roda dianteira fora do chão (o manual da carburada usa um macaco). Girar o guidão de batente a batente: o movimento tem de ser suave, sem pontos duros nem folga.",
     "Segurar os tubos do garfo por baixo e empurrar e puxar para frente e para trás: qualquer batida na coluna é folga.",
-    "Se houver folga ou ponto duro: desmontar, limpar e engraxar os rolamentos (graxa do quadro acima) e reapertar a porca castelo só até a pré-carga (0,5–0,6 kgf·m)."
+    "Se houver folga ou ponto duro, primeiro ajustar sem desmontar: tirar o tanque, soltar o parafuso da coluna e girar a porca castelo no máximo 1/8 de volta por vez (apertar se há folga, soltar se está presa); reapertar o parafuso e conferir de novo.",
+    "Se não resolver: desmontar a coluna, limpar e engraxar os rolamentos (graxa do quadro acima), trocar os gastos e ajustar outra vez. A porca castelo leva só a pré-carga (0,5–0,6 kgf·m)."
    ],
    "fonte": {
     "documento": "manuais/manual-dominar-ns200.pdf",

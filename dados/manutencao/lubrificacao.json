@@ -155,12 +155,12 @@
     "Soltar a tampa do filtro (2 parafusos, chave de 8 mm, do lado direito, acima do escapamento), tirar o filtro de papel e trocar por um novo com o anel O novo.",
     "Lavar a tela do óleo (malha) com querosene ou diesel e soprar de dentro para fora, com ar a 2 bar; recolocar com o anel O e a tampa, apertando com 8–10 N·m.",
     "Apertar a tampa do filtro com 10–12 N·m.",
-    "Encher com 1.200 ml do óleo recomendado, esperar alguns minutos e conferir o nível no visor entre as marcas superior e inferior; completar se faltar.",
-    "Ligar, ver se a luz de pressão apaga e conferir vazamentos."
+    "Encher com 1.200 ml do óleo recomendado. Ligar e deixar alguns minutos em marcha lenta, para o filtro novo encher; ver se a luz de pressão apaga e se há vazamento.",
+    "Desligar, esperar de 2 a 3 minutos e conferir o nível no visor entre as marcas superior e inferior; completar se faltar."
    ],
    "fonte": {
     "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-    "local": "Reemplazo del Aceite del Motor e del Filtro, p. 35–36 impressas (PDF p. 39–40): sequência; chave da tampa do filtro, quantidade e torques em manuais/Training Notes pulsar ns200.pdf, PDF p. 89, 27 e 72; posição acima do escapamento em manuais/service station manual pulsar ns200.pdf, PDF p. 51, da carburada; espera antes de ver o nível em manuais/bajaj_pulsar_200_nsServiceManual.pdf, PDF p. 172; óleo em manuais/manual-dominar-ns200.pdf, p. 66, Training Notes, PDF p. 23, e manual da UG2, p. 39 e 49; anel O novo no filtro é recomendação do projeto"
+    "local": "Reemplazo del Aceite del Motor e del Filtro, p. 35–36 impressas (PDF p. 39–40): a tela e o filtro, que lá são dois procedimentos; chave da tampa do filtro, quantidade e torques em manuais/Training Notes pulsar ns200.pdf, PDF p. 89, 27 e 72; posição acima do escapamento em manuais/service station manual pulsar ns200.pdf, PDF p. 51, da carburada; encher o filtro em marcha lenta, espera e anel O novo na tampa do filtro em manuais/bajaj_pulsar_200_nsServiceManual.pdf, PDF p. 174, 172 e 47, da carburada; óleo em manuais/manual-dominar-ns200.pdf, p. 66, Training Notes, PDF p. 23, e manual da UG2, p. 39 e 49"
    },
    "variante": "Pulsar 200 NS FI ABS 2014 (sequência); Pulsar NS200 FI ABS USD 2023 (quantidade e torques)"
   }

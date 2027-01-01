@@ -58,7 +58,7 @@
   {
    "operacao": "Tubo de dreno da caixa do filtro de ar: limpar",
    "intervalo": 10000000,
-   "texto": "a cada 10.000 km (na 1ª, 3ª, 5ª e 7ª revisões); as Training Notes da FI USD dizem 20.000 km",
+   "texto": "a cada 10.000 km (na 3ª, 5ª e 7ª revisões); as Training Notes da FI USD dizem 20.000 km",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 7 (manuais/manual-dominar-ns200.pdf, p. 67); Training Notes, Periodic Service Chart, item 7"
@@ -115,14 +115,14 @@
    "titulo": "Trocar o elemento do filtro de ar",
    "passos": [
     "Tirar o tanque: o filtro fica embaixo dele.",
-    "Soltar a tampa da caixa: 4 parafusos flangeados (item 9 da prancha 20). Os 6 de cabeça panela (item 3) unem as partes da própria tampa e ficam.",
+    "Soltar a tampa da caixa: 4 parafusos flangeados (item 9 da prancha 20). Os 6 de cabeça panela (item 3) unem as partes da própria tampa e ficam. Soltar o duto de entrada da braçadeira.",
     "Tirar o elemento do filtro (item 8 da prancha 20) e trocar por um novo. O de papel não se lava: nem gasolina, nem diesel, nem água.",
     "Conferir a vedação da tampa e o duto de entrada; limpar o tubo de dreno.",
     "Fechar a tampa com os 4 parafusos e montar o tanque."
    ],
    "fonte": {
     "documento": "manuais/service station manual pulsar ns200.pdf",
-    "local": "Periodic Maintenance Points, p. 50–51 impressas (PDF p. 55–56): tanque, 4 parafusos da tampa e cuidados com o papel; peças em manuais/bajaj-pulsar-ns200-parts-manual.pdf, prancha 20; conferir vedação e duto é do projeto"
+    "local": "Periodic Maintenance Points, p. 50–51 impressas (PDF p. 55–56): tanque, 4 parafusos da tampa e cuidados com o papel; peças em manuais/bajaj-pulsar-ns200-parts-manual.pdf, prancha 20; conferir vedação e duto é do projeto; limpar o dreno é o item 7 da tabela do manual BR (p. 67)"
    },
    "variante": "Pulsar 200 NS carburada, caixa do filtro"
   }
@@ -133,11 +133,11 @@
    "causas": [
     "filtro de ar entupido",
     "filtro de gasolina entupido ou pressão da bomba baixa",
-    "TPS ou sensor de temperatura e pressão do ar (TMAP) com defeito (a ECU passa a calcular a carga pelo outro sensor; marcha lenta e dirigibilidade pioram)"
+    "TPS ou sensor de temperatura e pressão do ar (TMAP) com defeito (a ECU passa a calcular a carga pelo outro sensor; a dirigibilidade piora, e com o TPS a marcha lenta também)"
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "tabela de códigos de falha (P0122/P0123: sensor de posição da borboleta; drivability afetada); causas de diagnóstico geral"
+    "local": "tabela de códigos de falha (P0122/P0123: sensor de posição da borboleta; P0107/P0108: pressão do ar; PDF p. 59; drivability afetada); causas de diagnóstico geral"
    }
   },
   {
