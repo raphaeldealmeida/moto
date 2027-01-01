@@ -127,10 +127,11 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | feito (01/01/2027) |
 | P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | feito (01/01/2027) |
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
-| P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | aberta |
+| P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | feito (01/01/2027) |
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | aberta |
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
+| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1279,6 +1280,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P109: tensor, vista da boca
 
+**Feito (01/01/2027):** tensor com sulco fundo entre a placa e as garras, canaleta do anel sem quinas quebradas, borda do flange em arco, furo do fundo de 9,2 mm e ponta de 14,4 mm (`valv_ug2.py`), julgado com a câmera da foto (`ref/blender/perspectiva_pecas.py`). Boca 3 a 0, média 3,67 contra 2,83 da P79; fundo 4,17 e de lado 3,50. **Não passou:** anel de trava sem degraus, 1 de 3 (P113). Só verificação; laudo `docs/lotes/conferencia-p109.md`.
+
 **Origem (01/01/2027):** P79. Na vista da boca, os três juízes ainda acham as garras finas, e dois de três preferem a forma da P77.
 **Ler:** `docs/lotes/conferencia-p79.md`; `tensor()` em `ref/blender/valv_ug2.py`; as seis fotos do JC101034.
 **Fazer:** aprofundar o sulco entre a placa e as garras; limpar os degraus perto do anel; arredondar a borda do flange; rever o fundo (na foto os setores claros acabam em 9,2 mm de diâmetro, e o furo do modelo tem 10 mm por causa do tampão). Julgar com a câmera em perspectiva da foto (`ref/blender/comparar_perspectiva.py`), porque parte da diferença pode vir da imagem sem perspectiva.
@@ -1305,3 +1308,11 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P106. A tampa da bomba entra 6,7 mm na tampa da embreagem, e o cilindro mestre, 11,7 mm no tubo direito do garfo.
 **Fazer:** acertar os dois lugares pelas fotos do giro e pelas pranchas da UG2.
 **Pronto:** os dois pares saem da lista; páginas do arrefecimento, da embreagem e do freio dianteiro conferidas; testes passam.
+
+## P113: tensor, acabamento
+
+**Origem (01/01/2027):** P109. A forma já passou da meta nas três vistas; sobraram detalhes que os juízes apontaram.
+**Ler:** `docs/lotes/conferencia-p109.md`; `tensor()` em `ref/blender/valv_ug2.py`; fotos 1 a 3 do JC101034.
+**Fazer:** tirar os degraus nas pontas do anel de trava; arredondar os cantos das garras e levá-las a 2,4 mm; rebaixo inclinado ao lado da fenda; abrir em curva os rasgos do fundo; girar 30° a estrela e a chave, como na foto 2 (mexe no rasgo do parafuso, na ponta da mola e num teste).
+**Pronto:** regra escrita antes; três juízes numa rodada, com o anel aprovado por maioria e nenhuma vista abaixo da P109; `tensor3d.test.ts` e `tensor-ficha.test.ts` passam.
+**Não fazer:** inventar cota interna sem rotular.

@@ -253,7 +253,7 @@ def rolamento(ri, re, z0, z1, rb, n):
 # Tensor (P77). Fotos do JC101034 (JC101034-tensor-ml-*.webp), com a escala do furo de 6,6 mm do parafuso M6: 0,0957 mm por ponto na foto de trás.
 FT, TY = 20.1, -106                                                  # meia distância entre os parafusos e altura no cilindro
 XT = -92.7                                                           # face do flange: a peça nova vem recolhida pela chave, com a ponta a 47 mm dela (foto), e ainda anda o curso até a guia
-BOCA = 9.35                                                          # raio de dentro das garras: 12,05 por fora menos 2,7 de espessura (foto 3)
+BOCA, DOMO = 9.55, 8.8                                              # raios de dentro das garras e de fora do domo da placa, pela foto 3 com a câmera dela (P109): o sulco fica entre os dois
 PASSO_T, FIO_T, FOLGA_T, CURSO_T = 2.5, (2.7, 3.5), 0.14, 6           # rosca de mão direita: passo, raios do fundo e da crista, folga; curso desenhado (supostos)
 
 
@@ -276,43 +276,56 @@ def tensor(fim):
     los = lambda r, q, f=0.0: casco([(0, 0, r - f), (0, FT, q - f), (0, -FT, q - f)], 64)
     out = {}
     # Corpo: flange, luva fendida, assento do anel O, rosca do tampão e os seis rasgos que seguram a chave.
-    # Boca (P79, fotos 1, 3, 4 e 5): garras de 2,7 mm, beirada de 1,15 mm na frente do anel, janelas de 8,2 mm. O miolo de trás das garras não aparece: suposto igual.
-    b = solido([(anel_l(0.9), -9.5), (anel_l(0), -8.6), (anel_l(0), 0)]); mais(b, cone(9.85, -10.05, 11.4, -9.3, n=64), cil(9.85, -10.5, -8, n=64), torno([(0, -1), (12.7, -1), (12.02, 18.1), (11.88, 18.42), (11.55, 18.6), (0, 18.6)], 64))
-    menos(b, torno([(0, -3.6), (BOCA, -3.6), (BOCA, 18.35), (BOCA + 0.25, 18.6), (BOCA + 0.25, 30), (0, 30)], 64))
+    # Boca (fotos 1, 3, 4 e 5): garras de 2,5 mm (a foto dá 2,4), janelas de 8,2 mm. O miolo de trás das garras não aparece: suposto igual.
+    # Flange (P109, fotos 1, 2 e 6): a borda de trás é um arco de 1,2 mm de raio, e o pé do anel plano sobe em curva côncava.
+    RB = 1.2; arco = [math.pi / 2 * i / 6 for i in range(7)]; b = solido([(anel_l(RB + 0.4), -9.5)] + [(anel_l(RB * (1 - math.sin(q))), -9.5 + RB * (1 - math.cos(q))) for q in arco] + [(anel_l(0), 0)])
+    mais(b, torno([(0, -1), (12.7, -1), (12.0, 18.6), (0, 18.6)], 144))
+    menos(b, cil(BOCA, -3.6, 30, n=64))
     menos(b, caixa(8, 16, -1.7, 1.7, 0.15, 16))                       # a fenda comprida, por onde sai a ponta da mola
     menos(b, caixa(11.7, 16, 1, 7, 0.15, 5.4))                        # o rebaixo ao lado da fenda, onde a ponta da fita se apoia
     for k in range(4):
         w = caixa(8, 16, -4.1, 4.1, 14.5, 20); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); menos(b, w)
-    menos(b, torno([(11, 16.45), (14, 16.45), (14, 17.45), (11, 17.45)], 64))   # canaleta aberta para fora: o anel fica rente
-    aplicar(b, "WELD", merge_threshold=0.005); aplicar(b, "BEVEL", width=0.2, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True); assert abertas(b) == 0   # quinas da boca, antes de usinar o fundo
-    # Fundo (foto 2): anel plano de 6,6 a 9,85 mm de raio; o rebaixo, onde assenta o anel O, e o funil têm a fundura suposta.
-    menos(b, cil(5, -20, -6.5), torno([(0, -20), (6.6, -20), (6.6, -9.5), (4.6, -7.9), (0, -7.9)], 64), cil(2.45, -8, 0), cil(3.1, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
+    aplicar(b, "WELD", merge_threshold=0.005); aplicar(b, "BEVEL", width=0.22, segments=1, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True); assert abertas(b) == 0   # quinas da boca, antes de usinar o fundo; numa faixa só, porque duas mancham o sombreado das faces grandes
+    menos(b, torno([(11.15, 16.39), (14, 16.39), (14, 17.51), (11.15, 17.51)], 64))   # canaleta aberta para fora: o anel fica rente, sem quina quebrada, que parecia degrau (P109)
+    # Fundo (foto 2): anel plano de 6,6 a 9,85 mm de raio; furo de 9,2 mm, onde acabam os setores claros (3,3 a 4,6); rasgos de 1,3. O rebaixo, onde assenta o anel O, e o funil têm a fundura suposta.
+    pe = [(9.85 + 2.2 * (1 - math.cos(q)), -10.3 + 0.78 * math.sin(q)) for q in arco]
+    mais(b, torno([(0, -10.5), (9.85, -10.5)] + pe + [(13.6, -9.503), (13.6, -8), (0, -8)], 64))
+    menos(b, torno([(0, -20), (6.6, -20), (6.6, -9.5), (4.6, -7.6), (4.6, -6.5), (0, -6.5)], 64), cil(2.45, -8, 0), cil(3.3, -8, -4.9), *[cil(3.3, -20, 5, (0, k * FT), n=32) for k in (1, -1)])
     for k in range(3):
-        w = caixa(-5.3, 5.3, -0.6, 0.6, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
+        w = caixa(-5.3, 5.3, -0.65, 0.65, -7, -4.6); em(Matrix.Rotation(math.pi * k / 3, 4, "Z"), w); menos(b, w)
     out["tensor"] = (b, 0.0)
     # Placa com quatro abas: o furo de lados retos não deixa a haste girar. O anel de arame a prende.
-    p = solido([(circ(BOCA - 0.15), 15.1), (circ(BOCA - 0.15), 16.4)])
+    # P109 (foto 3): entre o domo e as garras o sulco é aberto até dentro do corpo; em frente às abas ele tem fundo, a ponte, com fundura suposta. Os dois riscos da aba aparecem na foto.
+    p = torno([(3, 14.65), (DOMO, 14.65), (DOMO, 16.1)] + [(7.0 + (DOMO - 7.0) * math.cos(q), 16.1 + 1.6 * math.sin(q)) for q in [math.pi / 2 * i / 8 for i in range(1, 9)]] + [(7.0 - 2.9 * math.sin(q), 16.3 + 1.4 * math.cos(q)) for q in [math.pi / 2 * i / 8 for i in range(1, 9)]] + [(3, 16.3)], 64)
     for k in range(4):
-        w = comum(caixa(8, 14, -3.7, 3.7, 15.1, 16.4), cil(11.95, 10, 20, n=96)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
-    mais(p, torno([(4, 16)] + [(6.45 + 2.15 * math.cos(q), 16.2 + 1.5 * math.sin(q)) for q in [math.pi * (1 - i / 10) for i in range(11)]] + [(8.61, 16)], 64)); menos(p, prisma(chato(5.25, 4.5), 10, 20)); out["placa_tensor"] = (p, 0.0)
-    a = torno([(11.06, 16.5), (12.0, 16.5), (12.0, 17.4), (11.06, 17.4)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (41, 56)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
+        w = menos(comum(prisma(ret(7.4, 1.55, 0.35, (0, 15.625)), 8, 14, "x"), cil(11.95, 10, 20, n=96)), cil(9.65, 15.1, 20, n=96)); mais(w, caixa(8, 10.4, -3.65, 3.65, 14.65, 15.1)); em(Matrix.Rotation(math.pi * k / 2, 4, "Z"), w); mais(p, w)
+    menos(p, *[torno([(r0, 16.4 - f), (r1, 16.4 - f), (r1, 18), (r0, 18)], 64) for r0, r1, f in ((10.95, 11.22, 0.6), (10.3, 10.48, 0.4))], prisma(chato(5.5, 4.5), 10, 20)); aplicar(p, "WELD", merge_threshold=0.06); assert abertas(p) == 0; out["placa_tensor"] = (p, 0.0)   # sem lascas na beira do furo, que manchavam o domo
+    a = torno([(11.25, 16.5), (12.0, 16.5), (12.0, 17.4), (11.25, 17.4)], 96); menos(a, prisma([(0, 0)] + [(20 * math.cos(math.radians(q)), 20 * math.sin(math.radians(q))) for q in (41, 56)], 10, 20)); out["anel_tensor"] = (a, 0.0)   # aberto do lado do gancho da mola (fotos 1, 4 e 5)
     # Parafuso: ponta com rasgo (chave e fita da mola), encosto liso, onde a fita se enrola, e a rosca.
     f = rosca(5, 25); mais(f, cil(3.4, -3.5, 5.3), cil(2.3, -5.2, -3)); menos(f, caixa(-5, 5, -0.55, 0.55, -8, 6.2)); out["parafuso_tensor"] = (f, 0.0)
     # Haste: rosca por dentro, dois lados retos por fora; a ponta redonda é outra peça, com o furinho do lado.
     z = fim - CURSO_T; h = prisma(chato(5.1, 4.35), 6.6, z - 4.05); menos(h, rosca(6.6 - PASSO_T, 6.6 - PASSO_T + 9 * PASSO_T - 1.4, FOLGA_T)); out["haste_tensor"] = (h, 0.0)
-    c = torno([(0, z - 4), (5.45, z - 4), (5.45, z - 9.2), (5.9, z - 9.6), (6.6, z - 9.6), (6.9, z - 9.2)] + [(6.9 * math.cos(q) ** 0.85, z - 5.6 + 5.6 * math.sin(q)) for q in [math.pi / 2 * i / 10 for i in range(10)]] + [(0, z)], 56)
+    # Ponta com 14,4 mm de diâmetro: as fotos 1 e 3, com a câmera de cada uma, dão 14,5.
+    c = torno([(0, z - 4), (5.45, z - 4), (5.45, z - 9.2), (5.9, z - 9.6), (6.9, z - 9.6), (7.2, z - 9.2)] + [(7.2 * math.cos(q) ** 0.85, z - 5.6 + 5.6 * math.sin(q)) for q in [math.pi / 2 * i / 10 for i in range(10)]] + [(0, z)], 56)
     menos(c, cil(0.55, 5, 9, (0, z - 7.4), "x", 16)); out["ponta_tensor"] = (c, 0.0)
     # Chave do manual (p. 5-13): lâmina de 3,5 x 11 e cabeça de 8,5 x 7; a espessura é suposta.
     k = caixa(-1.75, 1.75, -0.45, 0.45, -5.5, 6); mais(k, caixa(-4.25, 4.25, -0.45, 0.45, -12, -5)); out["chave_tensor"] = (k, 0.12)
-    # Tampão com anel O, junta e os dois parafusos.
-    t = mais(cil(4.85, -11.4, -6.9), cil(7.6, -12.5, -11.1), hexa(10, -17.5, -12)); out["tampa_tensor"] = (t, 0.3)
+    # Tampão com anel O, junta e os dois parafusos. O tampão não foi medido: a ponta tem 8,9 mm porque o furo da foto 2 tem 9,2 (P109).
+    t = mais(cil(4.85, -11.4, -9.5), cil(4.45, -10, -6.9), cil(7.6, -12.5, -11.1), hexa(10, -17.5, -12)); out["tampa_tensor"] = (t, 0.3)
     r = [(5.72 + 0.72 * math.cos(math.pi * i / 6), -10.36 + 0.72 * math.sin(math.pi * i / 6)) for i in range(12)]; out["anelo_tensor"] = (torno(r, 48), 0.0)
     j = prisma(los(17.4, 6.1), 0.03, 0.45); menos(j, cil(13.8, -5, 5), *[cil(3.35, -5, 5, (0, s * FT), n=32) for s in (1, -1)]); out["junta_tensor"] = (j, 0.0)
     q = [mais(cil(2.95, -9.8, 10.5, (0, s * FT), n=28), em(Matrix.Translation((0, s * FT, 0)), hexa(8, -14.6, -10.6)), cil(5.4, -10.9, -9.55, (0, s * FT), n=28)) for s in (1, -1)]; out["parafusos_tensor"] = (mais(*q), 0.0)
     return out
 
 
-anel_l = lambda f: anel([(0, 0, 17.8 - f), (0, FT, 6.3 - f), (0, -FT, 6.3 - f)], 120)       # losango do flange, recuado `f`
+def anel_l(f, n=144):
+    """Losango do flange, recuado `f`: um ponto para cada direção da borda. Camadas recuadas casam em faces planas, e a borda em arco sai sem manchas."""
+    out = []
+    for i in range(n):
+        c, s = math.cos(2 * math.pi * i / n), math.sin(2 * math.pi * i / n); y, r = max(((0, 17.8), (FT, 6.3), (-FT, 6.3)), key=lambda q: q[0] * s + q[1]); out.append(((r - f) * c, y + (r - f) * s))
+    return out
+
+
 # ---------- Comando, corrente, guias e tensor ----------
 def comando():
     e = torno([(0, -29.8), (5.5, -29.8), (5.98, -29.3), (5.98, -21.8), (10.5, -21.8), (11.9, -20.8), (11.9, -19.4), (11.4, -19.2), (11.4, -18.8), (11.9, -18.6), (11.9, -13.05), (9.4, -13.05), (9.4, -2.95), (11.6, -2.95), (11.6, 2.95), (9.4, 2.95), (9.4, 13.05), (12.1, 13.05), (12.1, 24.6), (10.6, 25.95), (7.47, 25.95), (7.47, ZC + 1), (6.9, ZC + 1.6), (0, ZC + 1.6)], 44)

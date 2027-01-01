@@ -16,7 +16,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
 
 GLB, FITA, PASTA, *RESTO = sys.argv[sys.argv.index("--") + 1:]; D = float(RESTO[0]) if RESTO else 0.0; PASTA = os.path.abspath(PASTA); os.makedirs(PASTA, exist_ok=True)
-EIXO, PASSO_ROSCA, X_PLACA = Vector((-92.7, -106, 54)), 2.5, -76.95        # os de tensor-vivo.ts
+EIXO, PASSO_ROSCA, X_PLACA = Vector((-92.7, -106, 54)), 2.5, -77.75        # os de tensor-vivo.ts
 CORES = {"tensor": "7a838f", "placa_tensor": "a07f55", "anel_tensor": "565d69", "parafuso_tensor": "cfd4db", "haste_tensor": "434a55", "ponta_tensor": "434a55", "chave_tensor": "e0218a", "mola_tensor": "2fa06a", "parafusos_tensor": "b4bac3", "junta_tensor": "5a4038", "guia_movel": "8a8069"}
 
 

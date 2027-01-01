@@ -115,7 +115,7 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   const chapa = (x0: number, x1: number, y: number, ext: number, int: number): Forma => ({ tipo: 'anel', centro: M((x0 + x1) / 2, y), eixo: f, raioExt: ext / 1000, raioInt: int / 1000, espessura: (x1 - x0) / 1000 });
   const FT = 20.1, tras = esc(f, -0.09);
   g.push({ id: 'p05.9', cor: '#7a838f', explosao: tras, rotulo: M(-98),
-    formas: [chapa(-103.2, -92.7, 0, 17.8, 5), chapa(-103.2, -92.7, FT, 6.3, 3.3), chapa(-103.2, -92.7, -FT, 6.3, 3.3), deX(-92.7, -75.4, 12.5), deX(-75.4, -52, 5.1), deX(-55.2, -45.7, 6.9)] });
+    formas: [chapa(-103.2, -92.7, 0, 17.8, 5), chapa(-103.2, -92.7, FT, 6.3, 3.3), chapa(-103.2, -92.7, -FT, 6.3, 3.3), deX(-92.7, -75.4, 12.5), deX(-75.4, -52, 5.1), deX(-55.2, -45.7, 7.2)] });
   g.push({ id: 'p05.10', cor: '#2f343b', explosao: esc(f, -0.13), rotulo: M(-103), formas: [{ tipo: 'toro', centro: M(-103.05), eixo: f, raio: (0.01015 + 0.0015) / 2, secao: 0.00075 }] });
   g.push({ id: 'p05.12', cor: '#7a4630', explosao: esc(f, -0.05), rotulo: M(-92.5, FT), formas: [chapa(-92.7, -92.3, 0, 17.8, 13.2), chapa(-92.7, -92.3, FT, 6.3, 3.3), chapa(-92.7, -92.3, -FT, 6.3, 3.3)] });
 

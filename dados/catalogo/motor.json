@@ -3462,7 +3462,7 @@
        "texto": "Ver separado"
       }
      ],
-     "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta: garras mais grossas na boca do corpo, com o anel de trava embutido, e funil do fundo mais estreito. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
+     "nota": "Como vem na caixa: haste recolhida e chave encaixada. Por fora, seis fotos da peça nova. Por dentro, a rosca, a fita da mola e o quanto a haste anda são supostos: não há foto dele aberto. Ainda falta, segundo os juízes: tirar os pequenos degraus nas pontas do anel de trava, arredondar os cantos das garras, que ficaram um pouco largas, e fazer o rebaixo inclinado ao lado da fenda. A lâmina da chave segue o manual e é mais curta que a da foto. O tampão não aparece aqui; ele está na vista por dentro. Nada medido.",
      "juizes": [
       {
        "rodada": 1,
@@ -3479,6 +3479,24 @@
         "P77, corrigida (média de 3 juízes)": 3.83
        },
        "laudo": "docs/lotes/conferencia-p77.md"
+      },
+      {
+       "rodada": 3,
+       "cego": true,
+       "versoes": {
+        "P77 (média de 3 juízes)": 3.33,
+        "P79 (média de 3 juízes)": 3.61
+       },
+       "laudo": "docs/lotes/conferencia-p79.md"
+      },
+      {
+       "rodada": 4,
+       "cego": true,
+       "versoes": {
+        "P79, com a câmera da foto (média de 3 juízes)": 3.0,
+        "P109, com a câmera da foto (média de 3 juízes)": 3.78
+       },
+       "laudo": "docs/lotes/conferencia-p109.md"
       }
      ]
     }
