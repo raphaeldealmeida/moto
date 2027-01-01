@@ -58,9 +58,12 @@ node tests/tema.mjs <pasta>               # tema claro/escuro e desenhos do iní
 node tests/assuntos.mjs <pasta>           # links de assunto: cada passo e peça das aulas, destino e volta
 node tests/galeria.mjs <pasta>             # imagens de referência em tela cheia: abrir, avançar, grade, ampliar, fechar
 node tests/moto-cheia.mjs <endereço/moto/>  # tela cheia de #MOTO, com o servidor local no ar
+node lab/ferramentas/glb.mjs comprimir <arquivo.glb>...   # último passo de todo GLB do site (casca: ref/casca_fantasma.py já chama); `abrir` e `medir` no mesmo arquivo
 ```
 
 **Arquivos temporários:** use `~/tmp`, não `/tmp` (é memória, com cota). Rode os testes com `export TMPDIR=~/tmp`.
+
+**GLB do site:** podem estar comprimidos (meshopt). Nas páginas, importe `GLTFLoader` de `lab/src/ui/leitor-glb.ts`; nos testes, leia com `bytesDoGlb` (`lab/test/apoio/ler-glb.ts`); em Python e no Blender, passe o caminho por `aberto` (`ref/glb_aberto.py`). `lab/test/glb-compacto.test.ts` acusa arquivo gravado sem o passo.
 
 Para conferir uma página sem navegador do agente: `ref/navegador/captura.mjs` (Chrome sem interface; imagem e erros de console). Blender 4.2: `~/.local/bin/blender -b --python ref/blender/<script>.py -- <args>`.
 
