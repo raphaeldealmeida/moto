@@ -2,7 +2,7 @@
 // Metros na cena: X para a direita da moto, Y para cima, Z para trás. As peças ficam no referencial do câmbio (X para a esquerda, Z para a frente).
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
-import { CAMINHO, CANAL, EIXO_E, EIXO_S, INDICE_MOLA, PAR_X, naVista, PARTES, pose, posMola, TAMBOR, VARAO, type ArquivoCambio, type Desliza, type Estado, type P3, type Par } from '../../pecas/cambio-viva';
+import { CAMINHO, CANAL, DIST, EIXO_E, EIXO_S, INDICE_MOLA, noEixos, PAR_X, PARTES, pose, posMola, TAMBOR, UNHA, VARAO, type ArquivoCambio, type Desliza, type Estado, type P3, type Par } from '../../pecas/cambio-viva';
 import { DESVIO_CAMBIO, LUGAR_CAMBIO } from '../cambio-no-lugar';
 import { esmaecer, suave } from '../deslize';
 import { clarao, comCorte, material, type Estudio, type MaterialDeEstudio } from '../estudio';
@@ -29,7 +29,7 @@ const DO_PAR4 = ['eixo_entrada', 'eixo_saida', 'e34', 's4', 'arr_s3'], DAS_GARRA
 const TRINCO = ['braco_trinco', 'rolete', 'pino_trinco', 'mola_trinco'], DO_TRINCO = ['estrela', 'parafuso_estrela', 'braco_trinco', 'rolete', 'pino_trinco', 'mola_trinco', 'garra', 'mola_garra', 'eixo_troca'], GARFOS = ['garfo_34', 'garfo_6', 'garfo_5'], DESLIZAM: string[] = ['e34', 's6', 's5'];
 const ELO: Record<string, Elo> = { pedal: 'pedal', borracha_pedal: 'pedal', tirante: 'haste', braco_externo: 'haste', eixo_troca: 'eixo', chapa_troca: 'eixo', garra: 'unha', estrela: 'tambor', tambor: 'tambor', luva_tambor: 'tambor' };
 /** Do eixo de saída para o de entrada (rad, no referencial do câmbio). */
-const CIMA = Math.PI / 2 - 0.75;
+const CIMA = Math.atan2(EIXO_E[1], EIXO_E[0]);
 const garrasDe = (d: string) => (d === 'e34' ? ['garras_e3', 'garras_e4'] : [`garras_${d}e`, `garras_${d}d`]);
 
 export function cenaCambio(est: Estudio) {
@@ -48,7 +48,7 @@ export function cenaCambio(est: Estudio) {
   /** Plano do referencial do câmbio (normal e ponto) para a cena. */
   const plano = (p: THREE.Plane, n: P3, em: P3) => p.setFromNormalAndCoplanarPoint(new THREE.Vector3(-n[0], n[1], -n[2]).normalize(), noMundo(em));
   /** Plano que passa pelo tambor e pelo eixo do garfo, e o lado de quem olha. */
-  const doSulco = (d: Desliza) => { const v = VARAO[d], e = new THREE.Vector2(v[0] - TAMBOR[0], v[1] - TAMBOR[1]).normalize(), m: P3 = [0, -e.y, e.x]; return m[2] < 0 ? ([0, e.y, -e.x] as P3) : m; };
+  const doSulco = (d: Desliza) => { const v = VARAO[d], e = new THREE.Vector2(v[0] - TAMBOR[0], v[1] - TAMBOR[1]).normalize(), m: P3 = [0, -e.y, e.x]; return m[1] > 0 ? ([0, e.y, -e.x] as P3) : m; };   // por baixo e por trás, de onde o tambor se vê sem as rodas na frente
   const corta = (nome: string): keyof typeof P | null => (avanco.par4 > 0.004 && DO_PAR4.includes(nome) ? 'par4' : avanco.garras > 0.004 && (nome === 's2' || nome === 'bucha_s2') ? 'garras' : avanco.voltas === 1 && nome === 'eixo_saida' ? 'voltas' : avanco.sulco > 0.004 && (nome === 'tambor' || nome === garfoDe(q.foco)) ? 'sulco' : null);
 
   // ---------- Marcas de tinta, ponteiros e o clarão do contato ----------
@@ -106,7 +106,7 @@ export function cenaCambio(est: Estudio) {
       const v = vivas.get(r.em), quer = gr === q.marcas && r.feita && !!v && v.op > 0.7 && (!r.secao || avanco.par4 > 0.98) && (gr !== 'voltas' || (q.ponteiros === 6) !== /1$/.test(r.nome) || r.nome === 'v_eixo_s' || r.nome === 'v_ponta'); r.vis = quente ? +quer : Math.max(0, Math.min(1, r.vis + (quer ? dt : -dt) / 0.3)); r.m.visible = r.vis > 0.02; if (!r.m.visible || !v) continue;
       r.mat.opacity = r.vis; const cx = r.secao ? null : corta(r.em); r.mat.clippingPlanes = cx ? P[cx] : []; r.mat.clipIntersection = true; r.m.quaternion.copy(v.m.quaternion); r.m.position.copy(v.m.position); if (r.secao) r.m.position.x = -0.0004;
     }
-    pontas.forEach((m, i) => { const k = q.ponteiros, mat = m.material as THREE.MeshStandardMaterial; mat.opacity = Math.max(0, Math.min(1, mat.opacity + (k ? dt : -dt) / 0.3)); m.visible = mat.opacity > 0.02; if (!k) return; const raio = (i ? RAIO(k).s : RAIO(k).e) + 12; m.userData.r = m.userData.r ? m.userData.r + (raio - m.userData.r) * Math.min(1, dt * 5) : raio; mm(naVista(k === 6 ? 20 : 3, i ? -m.userData.r : 62 + m.userData.r, 0), m.position); const u = naVista(0, i ? -1 : 1, 0); m.quaternion.setFromUnitVectors(Y, aux.set(0, u[1], u[2])); });
+    pontas.forEach((m, i) => { const k = q.ponteiros, mat = m.material as THREE.MeshStandardMaterial; mat.opacity = Math.max(0, Math.min(1, mat.opacity + (k ? dt : -dt) / 0.3)); m.visible = mat.opacity > 0.02; if (!k) return; const raio = (i ? RAIO(k).s : RAIO(k).e) + 12; m.userData.r = m.userData.r ? m.userData.r + (raio - m.userData.r) * Math.min(1, dt * 5) : raio; mm(noEixos(k === 6 ? 20 : 3, i ? -m.userData.r : DIST + m.userData.r, 0), m.position); const u = noEixos(0, i ? -1 : 1, 0); m.quaternion.setFromUnitVectors(Y, aux.set(0, u[1], u[2])); });
     sentidos(dt, quente);
     // Onde os dentes do par se encostam, enquanto a força passa.
     const acende = q.forca && q.k ? Math.min(1, 3 * Math.min(...Object.values(Object.fromEntries(Object.entries(q.forca.pecas).filter(([n]) => /^[es]\d/.test(n)))))) : 0; toque.visible = acende > 0.02 && ex === 0; if (toque.visible) { toque.material.opacity = 0.75 * acende; toque.position.copy(noMundo(contato(q.k as Par, PAR_X[q.k as Par]))); }
@@ -115,7 +115,7 @@ export function cenaCambio(est: Estudio) {
   function sentidos(dt: number, quente: boolean) {
     camera.getWorldDirection(olho); olho.set(olho.x, -olho.y, olho.z); const lado = new THREE.Vector3(0, olho.y, olho.z).normalize().multiplyScalar(13.6), dx = Math.sign(olho.x) || 1, F = q.forca, comSeta = !!F && !!q.k && q.seta && ex === 0;
     if (comSeta) {
-      const k = q.k as Par, x = PAR_X[k] + 9 * dx, fim = 186, c: P3[] = [[-120, ...EIXO_E], [x, ...EIXO_E], [x, ...EIXO_S], [fim, ...EIXO_S]], p = arredonda(c.map(([a, y, z]): P3 => [a + lado.x, y + lado.y, z + lado.z])), meio = Object.entries(F.pecas).filter(([n]) => n !== 'pinhao').map(([, v]) => v);
+      const k = q.k as Par, x = PAR_X[k] + 9 * dx, fim = 179, c: P3[] = [[-120, ...EIXO_E], [x, ...EIXO_E], [x, ...EIXO_S], [fim, ...EIXO_S]], p = arredonda(c.map(([a, y, z]): P3 => [a + lado.x, y + lado.y, z + lado.z])), meio = Object.entries(F.pecas).filter(([n]) => n !== 'pinhao').map(([, v]) => v);
       const l1 = x + 120, l2 = Math.hypot(EIXO_E[0] - EIXO_S[0], EIXO_E[1] - EIXO_S[1]), l3 = fim - x, u = (v: number) => Math.max(0, Math.min(1, v)), ate = l1 * u((F.entra + 90) / (LARGA[k] + 90)) + l2 * (meio.reduce((s, v) => s + v, 0) / meio.length) + l3 * u((F.sai - F.pega) / (FIM - F.pega));
       porForca(seta, p, ate, olho, [78, l1 + l2 / 2 - 4, l1 + l2 + l3 - 62], COR.forca, q.olhar === 'dentes' ? 1.5 : 2.3);
     } seta.mostra(comSeta, dt, quente);
@@ -125,7 +125,7 @@ export function cenaCambio(est: Estudio) {
       else { porArco(arcos, EIXO_E, X_CORTE - 1.5, r.e + 6.5, CIMA + 0.1, -2.0, 0x2b3038, 0xf4f1e8); porArco(arcos, EIXO_S, X_CORTE - 1.5, r.s + 6.5, CIMA + Math.PI - 2.05, 2.0, 0x2b3038, 0xf4f1e8); } } arcos.mostra(comArco, dt, quente);
     const gi = q.girou, comGiro = !!gi && !!q.ponteiros && ex === 0; if (comGiro) { const k = q.ponteiros as Par, x = k === 6 ? 13 : -3, r = RAIO(k), o = { meia: 1.5, cresce: 4, cauda: false }; girados.comeca(); porArco(girados, EIXO_E, x, r.e + 6.5, CIMA, -2 * Math.PI * gi.entrada, COR.marca, 0xf4f1e8, o); porArco(girados, EIXO_S, x, r.s + 6.5, CIMA + Math.PI, 2 * Math.PI * gi.saida, COR.marca, 0xf4f1e8, o); } girados.mostra(comGiro, dt, quente);
     // Onde a unha empurra o pino da estrela: uma ponta dela na subida das marcha, a outra na descida.
-    const p = pose('garra', q.e), [ly, lz] = q.sobe > 0 ? [28.6, 22.3] : [35.2, 8.6], bate = q.elos && q.olhar === 'trinco' ? Math.min(1, q.elos.tambor) : 0; puxa.visible = bate > 0.02; if (puxa.visible) { puxa.material.opacity = bate; puxa.position.copy(noMundo([-33, p.c[0] + p.o[1] + ly * Math.cos(p.a) - lz * Math.sin(p.a), p.c[1] + p.o[2] + ly * Math.sin(p.a) + lz * Math.cos(p.a)])); }
+    const p = pose('garra', q.e), au = UNHA.meio + (q.sobe > 0 ? 1 : -1) * UNHA.meia, [ly, lz] = [UNHA.raio * Math.cos(au), UNHA.raio * Math.sin(au)], bate = q.elos && q.olhar === 'trinco' ? Math.min(1, q.elos.tambor) : 0; puxa.visible = bate > 0.02; if (puxa.visible) { puxa.material.opacity = bate; puxa.position.copy(noMundo([-33, p.c[0] + p.o[1] + ly * Math.cos(p.a) - lz * Math.sin(p.a), p.c[1] + p.o[2] + ly * Math.sin(p.a) + lz * Math.cos(p.a)])); }
   }
   /** A força tinge a peça por onde passa: nos eixos, só o trecho entre a entrada e a engrenagem. */
   function forcaNaPeca(v: Viva, dt: number, quente: boolean) {

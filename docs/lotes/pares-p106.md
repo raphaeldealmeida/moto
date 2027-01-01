@@ -2,81 +2,64 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 101 pares: 84 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 87 pares: 82 encaixes, 5 folgas e 0 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
-## Erro que espera outra pendência (12)
+## Erro que espera outra pendência (0)
 
-**A linha da corrente (105 mm do meio) e a largura da balança são supostas e não combinam.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
 
-- Balança (`quadro.balanca`) × Coroa (40 dentes) (`trans.coroa`): 14,7 mm
-- Balança (`quadro.balanca`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 7,4 mm
-- Deslizador da corrente (`p28.10`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 2,9 mm
-- Tampa do tubo da balança (`p28.7`) × Coroa (40 dentes) (`trans.coroa`): 4,4 mm
-- Cubo da coroa (acoplamento) (`p36.7`) × Balança (`quadro.balanca`): 2,4 mm
-
-**A corrente passa na altura do pivô, por cima da ponta do eixo dele: falta o lugar certo do pivô e da corrente.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
-
-- Eixo do pivô da balança (`p28.17`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 7,2 mm
-- Luva (`p28.4`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 3,6 mm
-- Rolamento de agulhas (`p28.5`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 2,9 mm
-
-**A torre do silencioso e a mangueira do freio cruzam a balança, cuja altura e largura são supostas.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
-
-- Silencioso (conjunto) (`p22.1`) × Balança (`quadro.balanca`): 10,7 mm
-- Mangueira: unidade ABS → pinça traseira (`freio.t.mangueira_abs_pinca`) × Balança (`quadro.balanca`): 2,5 mm
-
-**Tampa da bomba de água sobre a tampa da embreagem: a malha da tampa não tem o recorte onde a bomba é aparafusada.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
-
-- Bomba d'água (rotor e tampa) (`arref.bomba`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 6,7 mm
-
-**O corpo do cilindro mestre encosta no tubo direito do garfo: está perto demais do meio da moto.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
-
-- Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Garfo invertido (dois tubos) (`garfo.tubos`): 11,7 mm
 
 ## Folga de desenho (5)
 
-**Mecanismo de troca da página do câmbio junto da bomba, do filtro e da embreagem: os dois lados têm lugar suposto, e a sobra é menor que a faixa deles.**
+**Mecanismo de troca e trinco entre a parede do cárter e a cesta, junto da bomba: o lugar deles de lado a lado da moto é suposto nos dois lados, e a sobra é menor que a faixa (o filtro deixou de encostar com a P121).**
 
-- Cesta da embreagem com a engrenagem primária movida (72 dentes) (`embreagem.cesta`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,7 mm
-- Bomba de óleo (trocoidal) (`oleo.bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 1,4 mm
-- Engrenagem da bomba de óleo (`oleo.engrenagem_bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,3 mm
-- Filtro de óleo (papel) (`oleo.filtro`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 1,8 mm
-- Filtro de óleo (papel) (`oleo.filtro`) × Trinco do tambor (conjunto) (`p11.17`): 1,4 mm
+- Cesta da embreagem com a engrenagem primária movida (72 dentes) (`embreagem.cesta`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 5,9 mm
+- Cesta da embreagem com a engrenagem primária movida (72 dentes) (`embreagem.cesta`) × Trinco do tambor (conjunto) (`p11.17`): 0,9 mm
+- Bomba de óleo (trocoidal) (`oleo.bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 0,5 mm
+- Bomba de óleo (trocoidal) (`oleo.bomba`) × Trinco do tambor (conjunto) (`p11.17`): 2 mm
+- Engrenagem da bomba de óleo (`oleo.engrenagem_bomba`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 2,5 mm
 
-## Encaixe de montagem (84)
+## Encaixe de montagem (82)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
 - Mesa inferior (`direcao.mesa_inferior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 23,4 mm
 - Mesa superior (`direcao.mesa_superior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 22,4 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 21,8 mm
 - Garfo invertido (dois tubos) (`garfo.tubos`) × Eixo dianteiro (`roda.d.eixo`): 15,1 mm
 
-**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, e a mesa de cima fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
+**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, a coluna passa por dentro da pista de cima e da mesa de cima, a décimos delas, e a mesa fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
 
 - Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 0,5 mm
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa superior (`direcao.mesa_superior`): 0,3 mm
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,3 mm
 - Mesa superior (`direcao.mesa_superior`) × Porca da direção (`p27.11`): 0,5 mm
 - Mesa inferior (`direcao.mesa_inferior`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,5 mm
 - Mesa superior (`direcao.mesa_superior`) × Parafuso superior da direção (steering top bolt) (`p40a.26`): 0,5 mm
 - Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 0,5 mm
 
-**O comando abraça o guidão; a forma simples é maciça, sem o furo.**
+**O comando e o suporte da manete abraçam a barra do guidão; a forma simples é maciça, sem o furo.**
 
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`): 10,6 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado esquerdo (`p39.19`): 13,8 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado direito (`p39.20`): 13,4 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Manete da embreagem com suporte (conjunto) (`p39.11`): 13 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado esquerdo (`p39.19`): 23,5 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Comando do lado direito (`p39.20`): 23,7 mm
+
+**O suporte do guidão é parafusado na mesa de cima e fica encostado na ponta do tubo do garfo (P132).**
+
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Mesa superior (`direcao.mesa_superior`): 1 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 1 mm
+
+**A braçadeira do cilindro mestre abraça a barra, com 0,1 mm de folga no furo; o alívio da malha entra poucos décimos (P132).**
+
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`): 0,5 mm
 
 **O cabo entra no punho ou na polia que ele puxa.**
 
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Cabo do acelerador (`injecao.cabo_acelerador`): 5,4 mm
 - Cabo do acelerador (`injecao.cabo_acelerador`) × Comando do lado direito (`p39.20`): 13,6 mm
 - Cabo do acelerador (`injecao.cabo_acelerador`) × Corpo de borboleta (`injecao.corpo_borboleta`): 1,7 mm
-- Manete da embreagem com suporte (conjunto) (`p39.11`) × Cabo da embreagem (`p48.2`): 2,4 mm
+- Manete da embreagem com suporte (conjunto) (`p39.11`) × Cabo da embreagem (`p48.2`): 4,5 mm
 
 **Interruptor encaixado no suporte da manete.**
 
 - Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Interruptor do freio dianteiro (`p34.9`): 1,7 mm
-- Interruptor da embreagem (6 A, com diodo) (`p39.13`) × Comando do lado esquerdo (`p39.19`): 0,4 mm
 
 **O fio entra no conector, no borne ou no furo de passagem da outra peça.**
 
@@ -93,6 +76,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **A mangueira entra no terminal, no cotovelo ou na presilha.**
 
+- Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Mangueira: cilindro mestre → unidade ABS (`freio.d.mangueira_mestre_abs`): 4,2 mm
 - Parafuso banjo e arruelas de cobre (`freio.d.banjo`) × Mangueira: unidade ABS → pinça (`freio.d.mangueira_abs_pinca`): 2,2 mm
 - Mangueira: unidade ABS → pinça (`freio.d.mangueira_abs_pinca`) × Presilha da mangueira e do cabo do sensor (`freio.d.presilha`): 5,9 mm
 - Parafuso banjo (pinça traseira) (`freio.t.banjo`) × Mangueira: unidade ABS → pinça traseira (`freio.t.mangueira_abs_pinca`): 1,4 mm
@@ -102,6 +86,10 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 **Parafuso rosqueado na orelha do garfo, que a forma simples desenha sem o furo.**
 
 - Parafusos da pinça (2) (`freio.d.parafusos_pinca`) × Garfo invertido (dois tubos) (`garfo.tubos`): 4,6 mm
+
+**O eixo da bomba de água é a ponta do balanceador (prancha 12 da UG2), que a forma simples desenha maciço.**
+
+- Bomba d'água (rotor e tampa) (`arref.bomba`) × Balanceador (conjunto) (`p13.1`): 7,2 mm
 
 **Engrenagem primária montada na ponta do virabrequim, junto com a roda da corrente do comando.**
 
@@ -118,23 +106,15 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Coroa (40 dentes) (`trans.coroa`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 3,6 mm
 - Corrente 520 com retentores (O-ring) (`trans.corrente`) × Pinhão (14 dentes) (`trans.pinhao`): 4,3 mm
 
-**Pino do garfo dentro do rasgo do tambor, e garfo dentro do rasgo da engrenagem.**
+**Pino do garfo dentro do rasgo do tambor.**
 
 - Tambor seletor (conjunto) (`p09.1`) × Garfo seletor da saída (2 peças) (`p09.8`): 3 mm
-- Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Garfo seletor da entrada (`p09.7`): 0,4 mm
 
 **Peças da embreagem montadas no estriado do eixo ou uma sobre a outra.**
 
-- Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Cubo central da embreagem (`u17.9`): 1,3 mm
-- Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Porca do cubo (`p18.13`): 1,7 mm
 - Discos de aço (5) (`u17.7`) × Cubo central da embreagem (`u17.9`): 0,3 mm
 - Molas da embreagem (3) (`u17.10`) × Cubo central da embreagem (`u17.9`): 0,2 mm
-- Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Haste do acionador (`p16.6`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 2,2 mm
-
-**O platô aperta o primeiro disco de fricção: as faces se encostam, e o alívio da malha entra décimos.**
-
-- Discos de fricção (6) (`embreagem.discos`) × Platô da embreagem (`u17.5`): 0,2 mm
 
 **Galeria: é um furo; o desenho do óleo entra na peça que o recebe ou passa por dentro da parede dela.**
 
@@ -180,12 +160,11 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **No eixo da roda: o eixo passa por dentro; a folga é de décimos.**
 
-- Espaçador do esticador da corrente (`p28.13`) × Eixo da roda traseira (`roda.t.eixo`): 0,3 mm
+- Espaçador I (`p36.20`) × Eixo da roda traseira (`roda.t.eixo`): 0,2 mm
 
-**Pivô e parafuso do amortecedor montados na balança.**
+**Parafuso do amortecedor montado na balança.**
 
 - Parafuso com soquete M10 × 1,25 × 55 (`p28.2`) × Balança (`quadro.balanca`): 0,5 mm
-- Rolamento de agulhas (`p28.5`) × Balança (`quadro.balanca`): 0 mm
 
 **Porta-coroa simples, maciço: o eixo, o rolamento, o espaçador e as borrachas ficam dentro dele, e ele dentro do cubo.**
 

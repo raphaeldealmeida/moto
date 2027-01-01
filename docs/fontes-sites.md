@@ -35,9 +35,11 @@ Decisão do dono (28/12/2026): loja ou marca que só vende acessório não serve
 |---|---|---|
 | Mercado Livre BR | 403 no app e no agente; abre no Chrome do dono (Claude in Chrome) | tensor da corrente do comando novo, com o código JC101034 no anúncio e seis ângulos em fundo branco (`/up/MLBU3848144014`, vendedor Rota B, 31/12/2026); desmanches (CHAPAMOTOPARTS, JUNIORREISRJ, VIPSUCATAS, 299B e outros) têm peça usada da Dominar NS 200 2025/2026 com várias fotos (28/12/2026); fora deles, quase só anúncios genéricos de importação; campos de peso e diâmetro às vezes são placeholder (1 cm, 1 g) |
 | Mercado Livre BR, Walker Motos | abre no Chrome do dono (31/12/2026) | roda traseira nova da NS200 em fundo branco, cinco ângulos (`/up/MLBU3785125562`), indisponível para compra; sem código da Bajaj e com campos errados |
-| Mercado Livre MX | 403 no agente (01/01/2027) | filtro de gasolina `DT171814`: `listado.mercadolibre.com.mx/dt171814`, não lido; abrir no Chrome do dono |
-| eBay, filtro `DT171814` | 403 no agente (01/01/2027) | `ebay.com/itm/286170983795`, `ebay.de/itm/387629369259` e `ebay.de/itm/355326799113`, não lidos; podem ter cota |
-| Mercado Livre CO | pede verificação (CAPTCHA) também no Chrome do dono (31/12/2026) | não lido |
+| Mercado Livre MX | 403 no agente; abre no Chrome do dono, sem login (01/01/2027) | filtro de gasolina `DT171814` novo, na caixa da Bajaj, etiqueta SOGEFI XEP 218 (`/up/MLMU3822463866`, DISTRIBUIDORA_MOTOPARTES_LM): cita NS 200 FI, RS 200 e Dominar, não a UG2; sem cota |
+| eBay, filtro `DT171814` | 403 no agente; `ebay.com` abre no Chrome do dono (01/01/2027) | `286170983795`: paralelo para KTM Duke e RC, sem cota. `267809661880`: paralelo da KTM 390 com cotas desenhadas (corpo 66, total 92, tubo 8 mm), mas de outra forma: não serve. `ebay.de/itm/387629369259` e `355326799113`: página de erro, não lidos |
+| bikeaparts.com (catálogos por ano) | abre no Chrome do dono (01/01/2027) | NS200 2023 BS6, prancha 47: o quadro do filtro da UG2 com os números (`DT171814`, `DT171087`, `DT171089`). NS200 2025 BS6, prancha 46: bomba Aisan `AA201375`, sem filtro em linha |
+| Mercado Livre CO | abriu no Chrome do dono em 01/01/2027, sem login e sem verificação (em 31/12/2026 pedia CAPTCHA) | **cubo da embreagem deslizante da NS200 FI UG, `YJP88009`**, quatro fotos das duas faces (`/up/MCOU6038851662`, TUMOTOBOGOTA); sem cota. O platô `YJP88014` não aparece |
+| elgaragedemimoto.com (México) | abre no Chrome do dono (01/01/2027) | platô da Pulsar N250 (`YJR05015`), três fotos nítidas; não é o da NS200 |
 | AliExpress | abre no navegador do app | busca devolve peças universais |
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
 | eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | **alguns anúncios trazem cotas desenhadas na segunda foto**: virabrequim BS3/BS4 com 82, 49, 18, 75 e 17 mm (`/itm/389927448446`, achado do dono, 28/12/2026). NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |
@@ -129,6 +131,35 @@ Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) 
 | eurekalert.org/news-releases/908183 | nota da TU Delft sobre Kooijman e outros, *Science*, 2011: giro e trail ajudam, mas não são essenciais. O artigo não foi lido |
 
 **Ainda sem fonte:** largura junto aos joelhos e acesso ao motor. revzilla.com e repository.tudelft.nl recusam o `curl` (403). Livros a procurar: Cossalter, *Motorcycle Dynamics*; Foale, *Motorcycle Handling and Chassis Design*.
+
+## Direção: batente, trava, rolamentos e geometria (P132, 01/01/2027)
+
+| Onde | O que traz | Versão |
+|---|---|---|
+| [99rpm, quadro BS6](https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bs6-2021-22.html) | quadro `JL111246`, com desenho em cores que mostra a caixa de direção e a fila dos rolamentos; jogo de pistas com quatro números equivalentes (`36JG0011`, `36DK0159`, `36DV0008`, `36DV0011`). Um tubinho sai da frente da caixa, perto da boca de cima: **pode** ser o encaixe da trava, mas a página não diz. Sem cota | BS6 2021-23, antes da UG2 |
+| [99rpm, quadro BS4](https://www.99rpm.com/bajaj/body-frame-pulsar-ns200-bsiv.html) | quadro `JL111233`, outro ângulo: caixa com as duas bocas alargadas e o mesmo tubinho na frente | BS4 2017-19 |
+| [moglix, SKF VKWY62001](https://www.moglix.com/skf-steering-race-bearing-kit-for-two-three-wheelers-vkwy62001-pack-of-10/mp/msnl5glddl4yk4) | 4 pistas e 46 esferas de 3/16 de polegada, soltas | **Pulsar 150 e 180**, não a NS200: não vira fato |
+| [underthehood](https://underthehood.co.in/products/bajaj-steering-cone-kit-36dk0159-dominar-pulsar-220-200) | `36DK0159` serve Dominar 400 e 250, Pulsar 220, RS200, NS200 e NS160 (lido no resumo da busca; a página deu 429) | sem cota |
+| [sclmotos](https://sclmotos.com/productview/Steering-Ball-Race-Comp.-BAJAJ-36JG0011-Kit-Steering-Head-Bearing-for-Plusar-NS150-160-200-AS150-Dominar-250-SCL-2023100270) | `36JG0011` para NS150, 160, 200, AS150 e Dominar 250 | sem cota |
+| [nmwracing](https://nmwracing.com/product/bajaj-pulsar-ns200-steering-taper-bearing-tapered-cone-set) | jogo de rolos cônicos NMWP2129, de reposição: outro tipo de rolamento, não serve | sem cota (resumo da busca) |
+| [NBC, duas rodas](https://www.nbcbearings.com/nbc-two-wheeler.pdf) | catálogo lido inteiro: só há rolamento de direção para outra marca | nada da Bajaj |
+
+**Não achados**, com buscas em português, inglês e espanhol: o batente do quadro e o ângulo dele; o pino da trava; diâmetro e número de esferas e medida das pistas (`DK181050`, `DK181051`, `36DK0159`); cáster e trail da UG2. As fichas da UG2 (Bajaj, Autocar India, car.blog.br, motoo) não publicam geometria; 26° e 85 mm aparecem num blog de 2014 e no manual da carburada. Recusaram: Amazon.in (503) e underthehood (429).
+
+## Constante da mola do garfo (P133, 01/01/2027)
+
+Nenhuma fonte dá a constante, o diâmetro do arame nem o número de espiras da mola da NS200. Três rodadas de busca (português, espanhol e inglês; NS200, RS200, Rouser, Endurance), sem navegador.
+
+| Onde | O que tem |
+|---|---|
+| `manuais/Training Notes pulsar ns200.pdf`, p. 91 impressa (FI de garfo invertido, painel de antes do TFT) | mola de 370 mm livres e 210 ml de óleo por perna; sem constante |
+| `manuais/bajaj_pulsar_200_nsServiceManual.pdf` (carburada, garfo convencional) | mola de 478 mm livres; sem constante |
+| [Teknik Motorsport, KTM 200 Duke 2013](https://www.teknikmotorsport.com/complist/ktm/200-duke/2013/) | moto parecida: pré-carga de 10 mm; a constante não aparece no texto da página |
+| [Manual da KTM 200 Duke 2015, ManualsLib](https://www.manualslib.com/manual/1069181/Ktm-2015-200-Duke.html?page=161) | recusou a leitura (403); não insistido |
+| Race Tech (Ninja 300) e Sonic Springs | endereços não existem mais (404) |
+| Mercado Livre, lojas de molas de garfo | só outras motos (Titan, Bros, Fazer); nada da NS200 |
+
+O valor segue suposto: `garfo.rigidez`, 14 N/mm nas duas pernas juntas, faixa de 9 a 22.
 
 ## Como usar
 

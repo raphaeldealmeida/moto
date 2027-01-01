@@ -129,9 +129,17 @@ def usinada_cima():
     ps.append(revolve([(14.4, 205.5), (20.6, 205.5), (20.6, 206.05), (14.4, 206.05)])); return reune(ps)
 
 
+PASSO = 1.0                                                                                       # da rosca da coluna e da porca: suposto
+
+
+def rosca_coluna():
+    """O fio da ponta da coluna, em malha à parte: a moto inteira não o mostra, porque a mesa de cima o cobre."""
+    fio = [(r, 164.6 + k * PASSO + z) for k in range(11) for r, z in ((15, .1), (15, .25), (14.35, .6), (14.35, .75))]
+    return revolve([(13.9, 164.7), *fio, (13.9, 175.3)])
+
+
 def coluna():
-    rosca = [(15 - (.45 if k % 2 else 0), 165 + k * .75) for k in range(16)]
-    fora = [(.01, -35.5), (14.7, -35.5), (14.7, 6.6), (13.5, 8), (13.5, 118), (15, 121), (15, 164.6), *rosca, (14.2, 176.7), (14.2, 203.6), (13.2, 204.6), (10, 204.6), (10, 200), (7, 197.5), (7, 164), (.01, 160)]
+    fora = [(.01, -35.5), (14.4, -35.5), (14.7, -35.2), (14.7, 6.6), (13.5, 8), (13.5, 118), (15, 121), (15, 164.4), (14.35, 164.9), (14.35, 175.6), (14.2, 175.8), (14.2, 203.6), (13.2, 204.6), (10, 204.6), (10, 200), (7, 197.5), (7, 164), (.01, 160)]
     return revolve(fora)
 
 
@@ -140,16 +148,34 @@ def coluna():
 BAIXO, CIMA = (21.5, 3.6, 20, 25.5), (19.5, 157.6, 18, 23.5)                                      # raio da fila, altura do centro das esferas, quantas, raio de fora da pista do quadro
 
 
+LABIO = -.25                                                                                       # o alto do lábio, abaixo do centro das esferas: na foto inclinada ele passa a beira em 0,13 a 0,15 do raio, uns 3 mm
+
+
+def garganta(rf, r0, z0, r1):
+    """A face em que as esferas correm: uma curva só, sem degrau, do lábio junto ao furo (r0, z0), onde é quase de pé, até a beira (r1), onde é quase deitada (fotos da pista da UG2).
+    É um quarto de elipse; a altura dele sai da conta que o deixa a seis centésimos da esfera, sem a atravessar. Referencial da fila: z = 0 no centro das esferas."""
+    curva = lambda b, n: [(r1 - (r1 - r0) * math.cos(u * math.pi / 2 / n), z0 - b * math.sin(u * math.pi / 2 / n)) for u in range(n + 1)]
+    perto = lambda b: min(math.hypot(r - rf, z) for r, z in curva(b, 400)); lo, hi = 1, 9
+    for _ in range(40):
+        m = (lo + hi) / 2; lo, hi = (m, hi) if perto(m) < ESFERA + .06 else (lo, m)
+    return curva(hi, 28)
+
+
+def perfil_pista(rf, ri, ra, z0, zf):
+    """Furo, lábio fino, garganta, beira grossa com a quina quebrada e, na face de baixo, o rebaixo da volta toda, atrás de um risco fundo."""
+    g = garganta(rf, ri + .6, z0, ra - .45); k = ri + .64 * (ra - ri)
+    return [(ri, zf + .5), (ri + .5, zf), (k, zf), (k + .15, zf + .75), (k + .6, zf + .75), (k + .75, zf + .35), (ra - .4, zf + .35), (ra, zf + .75), (ra, g[-1][1] - .4), *g[::-1], (ri + .15, z0), (ri, z0 - .2)]
+
+
 def pista_coluna(rf, zc, sentido, ri, ra):
     """Pista que gira com a coluna. `sentido`: 1, apoiada por baixo (a de baixo); −1, espelhada (a de cima)."""
-    g = arco((rf, 0), ESFERA + .06, 198, 285, 14); p = [(ri, -7.6), (ra, -7.6), (ra, -4.2), (ra - 1.2, -3.4), *g[::-1], (rf - ESFERA - .9, 1.6), (ri + .6, 1.6), (ri, .9)]
-    return revolve([(r, zc + sentido * z) for r, z in p])
+    return revolve([(r, zc + sentido * z) for r, z in perfil_pista(rf, ri, ra, LABIO, -7.6)], 128)
 
 
 def pista_quadro(rf, zc, sentido, re):
-    """Pista prensada no tubo do quadro."""
-    g = arco((rf, 0), ESFERA + .06, 18, 105, 14); p = [(re, -1), (re, 5.9), (rf - 2.2, 5.9), (rf - 2.2, 3.8), *g[::-1], (rf + ESFERA + .9, -1)]
-    return revolve([(r, zc + sentido * z) for r, z in p])
+    """Pista prensada no tubo do quadro: a mesma forma, virada do avesso em volta da fila de esferas."""
+    g = [(2 * rf - r, -z) for r, z in garganta(rf, 2 * rf - re + .6, LABIO, rf + 2.2)]; rh = rf - 2.65
+    return revolve([(r, zc + sentido * z) for r, z in [(re, .8), (re, 5.5), (re - .4, 5.9), (rh + .4, 5.9), (rh, 5.5), (rh, g[-1][1] + .3), *g[::-1], (re - .2, .6)]], 128)
 
 
 def gaiola(rf, zc, n, sentido):
@@ -180,10 +206,16 @@ def capa():
 
 
 def porca():
-    p = revolve([(15.1, 167.6), (15.7, 167), (24.4, 167), (25, 167.6), (25, 175), (24.4, 175.6), (20, 175.6), (19.6, 177), (15.9, 177), (15.1, 176.2)])
+    p = revolve([(15.9, 167), (24.5, 167), (25, 167.5), (25, 174.5), (24.5, 175), (21.9, 175), (21.5, 175.4), (21.1, 177), (15.9, 177)], 128)
     for k in range(4):
-        b = caixa(21.8, 30, -2.4, 2.4, 160, 180); b.data.transform(Matrix.Rotation(math.radians(20 + 90 * k), 4, "Z")); menos(p, b)
+        b = caixa(22.6, 30, -2.9, 2.9, 160, 180); b.data.transform(Matrix.Rotation(math.radians(20 + 90 * k), 4, "Z")); menos(p, b)
     return p
+
+
+def rosca_porca():
+    """O fio por dentro da porca, encaixado no da coluna com décimos de folga. Também em malha à parte."""
+    fio = [(r, 166.6 + k * PASSO + z) for k in range(11) for r, z in ((15.15, .05), (15.15, .3), (14.5, .55), (14.5, .8))]; fio = [(r, z) for r, z in fio if 167.5 < z < 176.5]
+    return revolve([(15.95, 167), (15.5, 167), (15.2, 167.4), *fio, (15.2, 176.6), (15.5, 177), (15.95, 177)], 128)
 
 
 def parafuso():
@@ -259,7 +291,7 @@ BARRA0, BARRA1 = np.array([51.5, 90, 325.]), np.array([-24.6, 400, 347.]); EIXO 
 
 def suporte(x, y, z):
     base = np.maximum(casco_sdf(x, y, [(AX, AY, 26), (40.5, 51, 7), (21.5, 70, 7)]), np.maximum(z - 217, 204.3 - z)); base = forte(base, z - 217, 2)
-    p = np.stack([x, y, z], -1) - BARRA0; t = p @ EIXO; r = np.linalg.norm(p - t[..., None] * EIXO, axis=-1); luva = forte(r - 19.5, np.maximum(-4 - t, t - 68), 2.5)
+    p = np.stack([x, y, z], -1) - BARRA0; t = p @ EIXO; r = np.linalg.norm(p - t[..., None] * EIXO, axis=-1); luva = forte(r - 19.5, np.maximum(-4 - t, t - 52), 2.5)   # até 145 mm do meio da moto (a foto de trás do giro dá 151, mais ou menos 7): aí começa a barra nua, e logo depois a braçadeira do cilindro mestre (P132)
     k = np.clip((z - 212) / (322 - 212), 0, 1); cx, cy = AX - 5 + 10 * k, AY - 8 + 30 * k; a, b = 24 - 10 * k, 27 - 6 * k; coluna_ = np.maximum((np.hypot((x - cx) / a, (y - cy) / b) - 1) * 15, np.maximum(z - 322, 212 - z))
     d = suave(suave(base, coluna_, 10), luva, 9); d = np.maximum(d, 204.3 - z); d = np.maximum(d, 11.2 - r)
     d = np.maximum(d, -np.maximum(np.hypot(x - AX, y - AY) - 21.8, z - 214)); janela = np.maximum(np.hypot((x - cx - 1) / (a * .42), (z - 268) / 30) - 1, 0) * 12 - .1; d = np.maximum(d, -np.maximum(janela, cy - y - 2))
@@ -284,11 +316,11 @@ if SO in ("", "caixa"):
     limpar(); poe(caixa_direcao(), "caixa"); grava("direcao-caixa", ["tudo no tubo: diâmetro, parede, assentos e comprimento (saem das pistas e da altura da rosca da porca)", "encosto do batente: largura calculada do esterço máximo do E009", "começo das vigas"])
 if SO in ("", "conjunto"):
     limpar()
-    poe(menos(rede(mesa_baixo, (-50, -130, -48), (82, 130, 20), .9, False, 30000), *[cil(3, -6, 30, (43, s * 55.5), n=32) for s in (1, -1)]), "mesa_inferior"); poe(usinada_baixo(), "mesa_inferior_usinada"); poe(coluna(), "coluna", .3, segmentos=1)
+    poe(menos(rede(mesa_baixo, (-50, -130, -48), (82, 130, 20), .9, False, 30000), *[cil(3, -6, 30, (43, s * 55.5), n=32) for s in (1, -1)]), "mesa_inferior"); poe(usinada_baixo(), "mesa_inferior_usinada"); poe(coluna(), "coluna", .3, segmentos=1); poe(rosca_coluna(), "rosca_coluna")
     poe(revolve([(14.9, -4.5), (27.6, -4.5), (28, -4.1), (28, -1.6), (27.2, .6), (26.3, .6), (26, -1.6), (25.9, -3.9), (14.9, -3.9)]), "retentor")
     rf, zc, n, re = BAIXO; poe(pista_coluna(rf, zc + .15, 1, 14.75, 25.5), "pista_mesa"); poe(gaiola(rf, zc, n, 1), "gaiola_baixo"); poe(esferas(rf, zc, n), "esferas_baixo"); poe(pista_quadro(rf, zc, 1, re - .03), "pista_quadro_baixo")
     rf, zc, n, re = CIMA; poe(pista_coluna(rf, zc, -1, 15.1, 23), "pista_porca"); poe(gaiola(rf, zc, n, -1), "gaiola_cima"); poe(esferas(rf, zc, n), "esferas_cima"); poe(pista_quadro(rf, zc, -1, re - .03), "pista_quadro_cima")
-    poe(capa(), "capa"); poe(porca(), "porca", .4, segmentos=2); poe(parafuso(), "parafuso")
+    poe(capa(), "capa"); poe(porca(), "porca"); poe(rosca_porca(), "rosca_porca"); poe(parafuso(), "parafuso")
     poe(rede(mesa_cima, (-30, -128, 145), (96, 128, 210), .9, False, 34000), "mesa_superior"); poe(usinada_cima(), "mesa_superior_usinada")
     for i, h in enumerate((-16, -35)):                                                             # parafusos Allen M8 da mesa de baixo (JY121011)
         o = mais(cil(4, 65.5, 72, (74, h), "x", 32), cil(6.5, 71, 78.5, (74, h), "x", 40)); menos(o, cil(3.4, 74, 90, (74, h), "x", 6)); dois(o, f"allen_{i + 1}", .3, segmentos=1)

@@ -12,6 +12,10 @@ import { refTrem } from './trem-forca';
 const Y: V3 = [0, 1, 0];
 
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
+/** Do virabrequim ao eixo da bomba (m: à frente, para a direita, acima), pelos cinco parafusos da tampa dela em quatro fotos do giro da UG2 (P112, ref/blender/medir_bomba_mestre.py); ±3 mm de lado e ±6 na largura. */
+export const DA_BOMBA = { frente: 0.0674, direita: 0.053, acima: -0.007 };
+/** Quanto a boca da tampa fica mais para fora que o plano da bomba (m), pelo tubo nas mesmas fotos. */
+const BOCA_BOMBA = 0.036;
 const LADO_BOMBA = -1;      // a bomba fica do lado direito (y < 0), junto da tampa da embreagem (manual 4-9, fotos)
 const N_PAS = 5;            // pás da ventoinha desenhadas (o manual não conta as pás)
 const PASSO_PA = 0.5;       // rad: inclinação das pás
@@ -53,8 +57,8 @@ export function refArref(s: Subst = {}): RefArref {
   const saidaTermostato = comY(soma(soma(topo, esc(e, 0.02)), esc(f, 0.075)), yTermostato);
   const yTanque = largura / 2 + 0.015;
   const meiaAltura = altura / 2 - 0.03;
-  const bomba: V3 = comY(soma(K, [0.04, 0, -0.06]), lado * 0.125);
-  const entradaBomba = soma(bomba, [0.055, 0, 0.012]);
+  const bomba: V3 = comY(soma(K, [DA_BOMBA.frente, 0, DA_BOMBA.acima]), lado * DA_BOMBA.direita);
+  const entradaBomba = soma(bomba, [0.049, lado * BOCA_BOMBA, 0]);
   const dimsReservatorio: V3 = [0.09, 0.035, 0.12];
   return {
     lado, radiador, n, w: wTopo, largura, altura, espessura,
@@ -66,7 +70,7 @@ export function refArref(s: Subst = {}): RefArref {
     entradaRadiador: comY(soma(soma(radiador, esc(wTopo, meiaAltura)), esc(n, -(espessura / 2 + 0.02))), -lado * yTanque),
     saidaRadiador: comY(soma(soma(radiador, esc(wTopo, -meiaAltura)), esc(n, -(espessura / 2 + 0.02))), lado * yTanque),
     gargalo: comY(soma(radiador, esc(wTopo, altura / 2 + 0.02)), lado * yTanque),
-    bomba, entradaBomba, juncaoT: comY(soma(entradaBomba, [0.05, 0, 0.09]), lado * 0.115),
+    bomba, entradaBomba, juncaoT: soma(entradaBomba, [0.036, 0, 0.02]),
     reservatorio: comY(soma(radiador, [-0.08, 0, 0.0]), lado * (largura / 2 + 0.05)), dimsReservatorio,
     raioMangueira: valor('arrefecimento.mangueira_diametro', s) / 2,
     cursoTermostato: valor('arrefecimento.termostato_curso', s),
@@ -188,8 +192,8 @@ export function geometriaArref(s: Subst = {}): Geometria[] {
   g.push({
     id: 'arref.tubo_t', cor: '#b9c0c8', explosao: [0.06, lado * 0.12, -0.08], rotulo: soma(r.juncaoT, [0.05, lado * 0.03, -0.02]),
     formas: [
-      { tipo: 'tubo', raio: rm * 0.85, pontos: [soma(r.juncaoT, [0, 0, 0.025]), r.juncaoT, soma(r.juncaoT, [-0.02, 0, -0.05]), soma(r.entradaBomba, [0.03, 0, 0.01]), r.entradaBomba] },
-      { tipo: 'cilindro', centro: soma(r.juncaoT, [-0.015, 0, 0]), eixo: [1, 0, 0], raio: rm * 0.6, comprimento: 0.03 },   // ramo da derivação
+      { tipo: 'tubo', raio: rm * 0.85, pontos: [soma(r.juncaoT, [0, 0, 0.025]), r.juncaoT, soma(r.juncaoT, [-0.012, 0, -0.014]), soma(r.entradaBomba, [0.008, 0, 0]), r.entradaBomba] },
+      { tipo: 'cilindro', centro: soma(r.juncaoT, [0.012, 0, 0]), eixo: [1, 0, 0], raio: rm * 0.6, comprimento: 0.03 },   // ramo da derivação
     ],
   });
   // Derivação (by-pass): do cabeçote, antes da válvula, até o T. Com o termostato fechado, o líquido só circula por aqui.
@@ -197,8 +201,8 @@ export function geometriaArref(s: Subst = {}): Geometria[] {
     id: 'arref.mangueira_derivacao', cor: '#2b2b2b', explosao: [0.02, lado * 0.1, 0.03], rotulo: soma(r.derivacao, [0.03, lado * 0.04, -0.06]),
     formas: [{
       tipo: 'tubo', raio: rm * 0.6, pontos: [
-        r.derivacao, soma(r.derivacao, esc(f, 0.03)), comY(soma(esc(soma(r.derivacao, r.juncaoT), 0.5), [0.02, 0, 0]), lado * 0.09),
-        soma(r.juncaoT, [-0.06, 0, 0.01]), soma(r.juncaoT, [-0.03, 0, 0]),
+        r.derivacao, soma(r.derivacao, esc(f, 0.03)), comY(soma(esc(soma(r.derivacao, r.juncaoT), 0.5), [0.03, 0, 0]), lado * 0.06),
+        soma(r.juncaoT, [0.05, lado * -0.01, 0.01]), soma(r.juncaoT, [0.027, 0, 0]),
       ],
     }],
   });
@@ -209,7 +213,8 @@ export function geometriaArref(s: Subst = {}): Geometria[] {
     formas: [
       { tipo: 'cilindro', centro: B, eixo: Y, raio: 0.04, comprimento: 0.025 },
       { tipo: 'anel', centro: comY(B, B[1] - lado * 0.008), eixo: Y, raioExt: 0.03, raioInt: 0.006, espessura: 0.004, furos: 6 },   // rotor
-      { tipo: 'cilindro', centro: soma(B, [0.04, 0, 0.008]), eixo: [1, 0, 0], raio: rm * 0.85, comprimento: 0.035 },
+      { tipo: 'cilindro', centro: soma(B, [0, lado * 0.028, 0]), eixo: Y, raio: 0.0156, comprimento: 0.048 },   // o cotovelo, que sai para a direita
+      { tipo: 'cilindro', centro: soma(B, [0.022, lado * BOCA_BOMBA, 0]), eixo: [1, 0, 0], raio: rm * 0.95, comprimento: 0.044 },
     ],
   });
 

@@ -110,7 +110,8 @@ describe('regra das âncoras, foto lateral do manual BR', () => {
     expect(de('freio.d.pinca').veredito).toBe('a foto não resolve');
     expect(de('garfo.tubos').veredito).toBe('falha');
     expect(de('garfo.tubos').erro).toBeGreaterThan(0.015);
-    expect(de('embreagem.cesta').veredito).toBe('falha');
+    expect(de('embreagem.cesta').veredito).toBe('a foto não resolve');   // falhava por 19 mm até o câmbio mudar de lugar (P121): agora erra 13
+    expect(de('embreagem.cesta').erro).toBeLessThan(0.015);
     expect(de('quadro.balanca').veredito).toBe('calibrada pela foto');
   });
 
@@ -123,13 +124,13 @@ describe('regra das âncoras, foto lateral do manual BR', () => {
     expect(P[2] - A[2]).toBeCloseTo(valor('monoshock.z_foto'), 3);
   });
 
-  it('a balança calibrada é a que a foto mostra: pivô retroprojetado bate com os fatos', () => {
+  it('o pivô não sai mais desta foto (P111): a marca dela confere o das fotos do giro, e fica a menos de 30 mm', () => {
     const m = foto.marcas.find((x) => x.id === 'pivo-balanca')!;
-    expect(m.calibra).toEqual(['balanca.comprimento', 'balanca.angulo_pivo']);
+    expect(m.calibra).toBeUndefined();
     const P = retroprojetar(r.global.c, m.pontos[0], -0.12);
     const A = refTrem().eixoTraseiro;
-    expect(Math.hypot(P[0], P[2] - A[2])).toBeCloseTo(valor('balanca.comprimento'), 3);
-    expect(Math.atan2(P[2] - A[2], P[0])).toBeCloseTo(valor('balanca.angulo_pivo'), 2);
+    expect(Math.hypot(P[0], P[2] - A[2])).toBeCloseTo(0.553, 3);   // o que esta foto dizia, com a câmera dela
+    expect(Math.hypot(P[0] - refTrem().pivo[0], P[2] - refTrem().pivo[2])).toBeLessThan(0.03);
   });
 
   it('o lado do disco não sai do ajuste: o espelho (disco à esquerda, câmera atrás) dá o mesmo custo', () => {

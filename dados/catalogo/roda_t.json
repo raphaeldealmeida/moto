@@ -339,7 +339,7 @@
     "nivel": "L1",
     "detalhe": "L0",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com larguras supostas",
+    "nota": "geometria paramétrica a partir dos fatos; na página F5-SUSPT, forma aproximada a partir das fotos JL122013 e das pranchas (ref/blender/susp_t_ug2.py), com a largura e a abertura dos braços pela foto de cima da JL122013 (P111); o braço direito é o espelho do esquerdo, suposto; três juízes às cegas: 3,7 de 5 (a anterior, 2,7)",
     "detalhado": {
      "arquivo": "pecas/detalhado/susp-t-balanca.glb",
      "partes": [
@@ -1718,7 +1718,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
+     "nota": "Fica por fora, encostado no braço da balança. Os dois espaçadores do lado do disco enchem o que sobra entre o cubo, o suporte da pinça e o braço; com a balança mais larga da P111, eles não seguem mais a proporção do desenho da prancha (1 para 1,4). Comprimentos supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -1817,7 +1817,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Fica junto do cubo, por dentro do espaçador I. Os dois repartem o vão na proporção do desenho da prancha (1 para 1,4); o vão é suposto. Nada medido.",
+     "nota": "Fica junto do cubo, por dentro do espaçador I. Os dois enchem o que sobra entre o cubo, o suporte da pinça e o braço da balança, e não seguem mais a proporção do desenho da prancha, 1 para 1,4 (P111). Comprimentos supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2451,7 +2451,7 @@
    "id": "p28.8",
    "nome": "Esticador da corrente (esquerdo)",
    "sistema": "sis.roda_t",
-   "funcao": "Ajusta a folga da corrente movendo o eixo traseiro.",
+   "funcao": "Ajusta a folga da corrente. Com a porca do eixo solta, girar este caracol faz a borda, cada vez mais larga, apoiar no pino do braço da balança e empurrar o eixo para trás. Os dois lados têm de ficar na mesma marca, senão a roda sai torta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2488,15 +2488,18 @@
      "partes": [
       "esticador_e"
      ],
-     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
-     "fotos": [],
+     "origem": "ref/blender/esticador_solido.py e susp_t_ug2.py (Blender 4.2), P131: as mesmas peças da página da suspensão traseira",
+     "fotos": [
+      "catalogo/fotos/JL122001-esticador-ml-1.webp",
+      "catalogo/fotos/JL122001-esticador-ml-2.webp"
+     ],
      "porDentro": [
       {
        "rota": "F5-SUSPT",
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "nota": "Forma pelas fotos do anúncio (JL122001-esticador-ml-1 e -2): caracol com 50 riscos, números pares e garra; o mesmo desenho da casca (ref/blender/esticador_corrente.py). Montagem pela nota de treinamento da FI (p. 30 do PDF) e pelas fotos do giro. São supostos o tamanho (proporção de foto de anúncio), a espessura, a fundura dos riscos, o lado da dobra da garra e a marca 10 no pino. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2550,7 +2553,7 @@
    "id": "p28.9",
    "nome": "Esticador da corrente (direito)",
    "sistema": "sis.roda_t",
-   "funcao": "Ajusta a folga da corrente movendo o eixo traseiro.",
+   "funcao": "Ajusta a folga da corrente. Com a porca do eixo solta, girar este caracol faz a borda, cada vez mais larga, apoiar no pino do braço da balança e empurrar o eixo para trás. Os dois lados têm de ficar na mesma marca, senão a roda sai torta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2587,15 +2590,18 @@
      "partes": [
       "esticador_d"
      ],
-     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
-     "fotos": [],
+     "origem": "ref/blender/esticador_solido.py e susp_t_ug2.py (Blender 4.2), P131: as mesmas peças da página da suspensão traseira",
+     "fotos": [
+      "catalogo/fotos/JL122001-esticador-ml-1.webp",
+      "catalogo/fotos/JL122001-esticador-ml-2.webp"
+     ],
      "porDentro": [
       {
        "rota": "F5-SUSPT",
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "nota": "Forma pelas fotos do anúncio (JL122001-esticador-ml-1 e -2): caracol com 50 riscos, números pares e garra; o mesmo desenho da casca (ref/blender/esticador_corrente.py). Montagem pela nota de treinamento da FI (p. 30 do PDF) e pelas fotos do giro. São supostos o tamanho (proporção de foto de anúncio), a espessura, a fundura dos riscos, o lado da dobra da garra e a marca 10 no pino. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -2832,7 +2838,7 @@
    "id": "p28.13",
    "nome": "Espaçador do esticador da corrente",
    "sistema": "sis.roda_t",
-   "funcao": "Espaçador entre o esticador e a balança.",
+   "funcao": "Fica na janela da parede de dentro do braço, em volta do eixo, e anda com ele quando se ajusta a corrente. O aperto da porca passa por ele, entre o espaçador da roda e o braço.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2870,7 +2876,7 @@
       "calco_esticador_e",
       "calco_esticador_d"
      ],
-     "origem": "ref/blender/susp_t_ug2.py (Blender 4.2), P40: as mesmas peças da página da suspensão traseira",
+     "origem": "ref/blender/esticador_solido.py e susp_t_ug2.py (Blender 4.2), P131: as mesmas peças da página da suspensão traseira",
      "fotos": [],
      "porDentro": [
       {
@@ -2878,7 +2884,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do amortecedor e pelos desenhos da balança; larguras, espessuras e o interior são supostos. Nada medido.",
+     "nota": "Forma pela prancha 26 da UG2, que o desenha do lado de dentro do braço; as fotos da moto não o mostram por fora. Tamanho e janela supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

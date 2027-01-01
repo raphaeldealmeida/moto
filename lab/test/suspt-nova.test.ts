@@ -23,8 +23,8 @@ function colisoes(foco: FocoS, u: number, erro: Record<string, P> = {}): string[
   const l = [...S.keys()]; for (const a of l) for (const b of l) if (a < b && penetra(S.get(a)!, o, S.get(b)!, o) + penetra(S.get(b)!, o, S.get(a)!, o) > 5) out.push(`${a} × ${b}`); return out;
 }
 describe('suspensão traseira no molde (P63.2)', () => {
-  it('moto parada e fim do curso: as leituras que a versão anterior mostra', () => {
-    expect(Object.fromEntries(leituras(estadoSusp(CURSO_PARADA)))).toEqual({ 'Roda subiu': '36 mm', 'Amortecedor encurtou': '14,2 mm', 'Comprimento do amortecedor': '300 mm', 'Balança girou': '3,8°', 'Força da mola (suposta)': '290 kg de força (2.800 N)', 'Roda ÷ amortecedor': '2,5 para 1' });
+  it('moto parada e fim do curso: as leituras que a versão anterior mostra, com a balança de 571 mm (P111)', () => {
+    expect(Object.fromEntries(leituras(estadoSusp(CURSO_PARADA)))).toEqual({ 'Roda subiu': '36 mm', 'Amortecedor encurtou': '13,8 mm', 'Comprimento do amortecedor': '300 mm', 'Balança girou': '3,7°', 'Força da mola (suposta)': '300 kg de força (2.900 N)', 'Roda ÷ amortecedor': '2,6 para 1' });
     const e = estadoSusp(CURSO_MAX); expect(Object.fromEntries(leituras(e))['Força da mola (suposta)']).toBe(kgN(e.forca)); expect(e.curso / e.encurtou).toBeCloseTo(RAZAO, 1); expect(PARADA * CURSO_MAX).toBeCloseTo(CURSO_PARADA, 9);
   });
   it('a lomba da cena é a da conta, com e sem óleo, em todos os pontos da tabela', () => {

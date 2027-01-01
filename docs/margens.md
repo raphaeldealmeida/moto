@@ -800,6 +800,108 @@ Lote 6: cada pedaço é conferido nas fotos. Existe na UG2: é refeito no lugar.
 
 Laudo: `docs/lotes/conferencia-p91.md`.
 
+## P121 e P111: pinhão, eixos do câmbio, pivô e linha da corrente (regra escrita antes de mover qualquer peça e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+**Medida** (tabelas, faixas e lista do que depende do lugar em `docs/lotes/cambio-corrente-p121.md`): pinhão em 634 a 637 mm à frente e 403 a 416 de altura, contada dos eixos das rodas; 46,7 ± 2,0 mm entre os eixos do câmbio (45,3 e 49,5 por outros dois caminhos); pivô em 563 e 401; linha da corrente a 101 ± 4 mm do meio da moto.
+**Regra de decidir:** só se move se pelo menos três caminhos concordarem em 15 mm no pinhão, e dois, independentes, em 5 mm na distância entre os eixos. Concordam em 13 e em 4. Se não concordassem, nada se moveria. Esta regra foi escrita depois de medir e antes de mover: os cortes de 15 e 5 mm não são cegos.
+**O que muda:** `trans.angulo_balanca` 0,06 → 0,155; `trans.distancia_eixos_cambio` 62 → 47 mm; `balanca.comprimento` 553 → 571 mm; `balanca.angulo_pivo` 0,134 → 0,166; linha da corrente 105 → 101 mm; entrada 27° abaixo da saída.
+
+Passa se:
+1. cada número tem fonte e faixa em `dados/fatos.json` ou está dito como suposto, e o lugar sai de um ponto só do código (`refTrem`, com `lugar_motor.py` igual);
+2. a distância do pinhão à coroa continua 643,8 mm, a da corrente de 108 elos;
+3. as malhas do câmbio, do seletor e da balança andam com a forma simples; nas seis marchas e no neutro, com a manete e nas três situações das rampas, nada se atravessa nas páginas delas;
+4. os 10 pares da P111 saem da lista de `pares-por-dentro.ts` ou ganham o motivo escrito, e nenhum par novo entra como erro;
+5. nenhuma conta de experimento muda; onde o resultado muda, o caderno e a página dizem quanto; Python e TypeScript concordam em 1e-6;
+6. nas vistas das páginas tocadas, as peças nomeadas ficam dentro do quadro, em tela larga e em 390 pixels, pela conta da câmera;
+7. testes, tipos, build e `unittest` passam.
+
+**Juízes (balança e câmbio, só se a forma mudar):** três sem contexto dão nota de 1 a 5 à semelhança de foto | modelo, com a versão de antes junto, letras neutras e ordem trocada, sem dizer qual é a nova. Passa com média de 3,5 ou mais **e** a nova não pior que a anterior. Uma correção é permitida, com três juízes novos. Abaixo disso, publica assim mesmo, com a nota e o motivo na ficha: o lugar certo vale mais que a forma de antes. As fotos são as mesmas que serviram para montar.
+
+**Expectativa, escrita antes:** na E010 a traseira passa a afundar mais na arrancada, porque o pinhão sobe mais que o pivô; na E015 a corrente fica mais folgada na linha do piloto, perto da ponta da faixa antiga.
+
+**Resultado (01/01/2027; só verificação):** o lugar mudou, tudo de uma vez, e as duas coisas esperadas aconteceram. E010: de subir 9,2 mm para abaixar 0,7 mm na largada (anti-agachamento de 130 para 99 %). E015: de faltarem 16 mm de corrente para faltar 1,4 mm. Os 10 pares da P111 saíram da lista. Entraram dois pares de folga entre lugares supostos (trinco × cesta, 0,9 mm; trinco × bomba de óleo, 2,0 mm), e a chapa de troca passou a entrar mais na cesta (de 2,7 para 5,9 mm): motivo escrito na lista. **Juízes (três, sem contexto, ordem trocada):** balança 3,5, 4 e 3,5, média 3,7, contra 2,5, 3 e 2,5 da anterior; câmbio 3,5, 3,5 e 3,5 contra 2,5, 2,5 e 2,5. Passa nas duas, sem usar a correção. Conferência que não entrou na conta: na foto do manual do proprietário, o emblema da tampa da embreagem errava 19,4 mm e erra 12,8.
+
+## P130: cubo e platô da embreagem, acabamento (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: a foto da prancha 17 (e a cópia da 99rpm) entra na montagem e no julgamento, e não há foto independente.
+**Câmera e luz, acertadas com a forma da P118 e só com ela.** Cubo: câmera em perspectiva ajustada na foto (`ref/blender/cubo_na_mesa.py`, trocado na emenda por `cubo_nas_fotos.py`), com erro de até 3 pontos da foto; a distância, 400 mm, é suposta. Platô: a pose da P110 (`plato_na_mesa.py`), com a peça girada 30° (−30 no script) no próprio eixo, para os três pares de cavidades caírem nos ângulos da foto; a P114 mostrou a peça sem esse giro. Todas as formas são vistas pela mesma câmera, e ela não se reajusta depois.
+**Lido na foto com a câmera, antes de modelar:**
+- **aba do cubo:** os 30 dentes aparecem a uns 45 mm do centro (43 a 47), e no desenho, a 42 ou 43. A foto tem 1 ponto por milímetro: a diferença cabe no erro. A aba não pode ser menor que os 54,75 mm do último disco de fricção, que se apoia nela. Boa parte da queixa vinha da câmera. A aba tem uma faixa escura por dentro e uma clara por fora, com a divisa entre 50 e 53 mm: é lida como um **degrau**, igual ao do cubo da N250, e bate com o último disco, que só encosta de 50 mm para fora;
+- **ressalto do cubo:** uns 12 % menor que o do desenho;
+- **platô:** a faixa escura junto da parede da cavidade da direita tem uns 6 mm de largura na imagem; com a luz da P110 (0,65 mm de sombra por milímetro de altura) pede uns 10 mm de fundura. O centro sai da aba menos do que os 11,5 mm do desenho; a foto não dá o valor.
+**Limites:** o fundo do centro do platô não desce além dos braços do cubo (s = 24 mm), e a folga ampliada 6 vezes não deixa crescer para o motor. Fundura a mais só cabe por fora dos braços, na parede da caneca, e nos vãos.
+**Nota de treinamento da Pulsar 250 e fotos da N250:** procurar de novo; só foto pode ser baixada sem perguntar. O que se achar serve para a construção, e nenhuma cota sai da N250.
+
+Passa se:
+1. o teste das rampas (`embreagem-rampas.test.ts`) passa **sem mudar uma linha**: sentido, folga e contato nas três situações;
+2. nada se atravessa com a manete solta, no meio e puxada, e ao separar (`embreagem3d.test.ts`, `embreagem-nova.test.ts`), sem exceção nova; as malhas cabem no modelo simples com 0,15 mm. No `embreagem3d.test.ts` só pode mudar o que descreve a forma da face do motor;
+3. a tampa continua a mais externa e nenhum par novo se atravessa na moto inteira (`moto-separar.test.ts`, `atravessam.test.ts`);
+4. nenhum fato muda, e a E013 dá o mesmo resultado;
+5. três juízes sem contexto, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova, dão média de **3,5 ou mais ao cubo** e **3,5 ou mais à face do motor do platô**, contra a foto.
+
+A construção por baixo (cubo inclinado e face das torres) recebe nota de plausibilidade contra as peças da família, à parte. Uma correção é permitida depois da primeira rodada, com juízes novos; não há terceira. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha; se dois de três preferirem a anterior nas duas rodadas, a malha anterior volta.
+
+### Emenda da P130, antes de mudar a forma (01/01/2027)
+
+A regra acima dizia que não há outra foto da peça. Ao procurar a N250, apareceu uma do **próprio cubo**: anúncio do Mercado Livre da Colômbia (`MCOU6038851662`, TUMOTOBOGOTA), "Porta Discos Pulsar NS 200 FI UG (slipper clutch) original", com o código YJP88009 na ficha, o mesmo da UG2. São quatro fotos nítidas, das duas faces. Nenhuma forma tinha mudado quando a emenda foi escrita.
+- **Cubo:** passa a ser montado e julgado contra duas delas, o lado dos dentes (foto 2) e o lado da aba (foto 4), no lugar da prancha 17. Câmera em perspectiva ajustada pela borda da aba e pelo ressalto, com a forma da P118 (erro mediano de 1 ponto da foto de 1200 na foto 2 e de 6 na foto 4); distância suposta, 350 mm. A nota do item 5 é a média das duas vistas, e vai também a nota de cada uma. A meta continua 3,5.
+- **O que elas mostram, e o modelo não tinha:** degrau na aba, com a faixa junto dos dentes mais funda; nenhum furo de óleo nos vales; cava cônica no ressalto; copos sem guia no fundo; três marcas na aba, uma por janela; quebra no lado de trás da borda. A aba tem a largura que o modelo já tinha: a queixa de "aba larga" vinha da câmera.
+- **Rampas:** o sentido visto na peça é o do modelo. O ângulo e a folga não mudam nesta pendência.
+- **Platô:** para o YJP88014 não apareceu outra foto, e ele continua julgado contra a prancha 17. Seis fotos de um platô da N250 (YJR05015), que não é desta moto, servem só para a construção: o bolso cego fica atrás da torre, onde há material, e por isso pode ser fundo; o vão fica ao lado. Como os pares mudam de lugar em relação às torres, o giro da peça na mesa muda junto, para os pares caírem nos mesmos ângulos da foto. A câmera não muda.
+
+## P113: tensor, acabamento (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos do JC101034 entram na montagem e no julgamento. **Câmeras:** as mesmas três da P109 (boca, fundo e de lado), sem reajuste.
+**Lido nas fotos, antes de modelar:** garras com os cantos em curva (raio de 0,5 a 0,8 mm) e 2,4 mm de espessura; anel de trava contínuo na janela, sem vão visível até as garras; ao lado da fenda, um rebaixo com o canto junto da fenda em curva e a borda que desce para o flange; na estrela do fundo, rasgos de 1,3 mm que se abrem em curva para o centro a partir de 3,8 mm de raio; estrela e chave giradas 30° em relação ao modelo (a chave vai do alto à esquerda ao pé à direita, vista por trás). **Suposto:** a fundura do rebaixo e da canaleta, e tudo o que fica por dentro.
+**Giram juntos 30°:** a estrela, a chave, o rasgo do parafuso e a ponta de dentro da fita. A rosca do parafuso e os lados retos da haste não giram.
+
+Três juízes novos, sem contexto, numa rodada só, com a P109 e a nova em ordem trocada, nomes neutros, mesma luz e mesmas cores. Passa se:
+1. o **anel de trava** é aprovado por maioria: dois de três dizem que a região dele está limpa, sem degraus que a foto não mostra;
+2. **nenhuma vista fica abaixo da P109**: em cada uma das três, a média da nova é igual ou maior que a da P109 na mesma rodada, e dois de três não preferem a P109;
+3. perguntas de sim ou não sobre a nova, com dois sins de três cada: cantos das garras em curva e espessura como na foto; rebaixo ao lado da fenda como na foto; rasgos do fundo que se abrem em curva; estrela e chave no ângulo da foto;
+4. `tensor3d.test.ts` e `tensor-ficha.test.ts` passam, com os erros forçados; neles só pode mudar a medida das cotas da chave, que passa a ser tirada no plano dela, e entra a conferência de que chave, rasgo, estrela e ponta da fita estão alinhados;
+5. as outras peças do comando ficam idênticas, ponto a ponto. Podem mudar corpo, placa, anel de trava, parafuso e chave.
+
+Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à forma da P109 quando der para separar; senão, fica o que dois de três preferirem, com a falha escrita na ficha e no laudo.
+
+## P131: esticador da corrente em caracol, um desenho só (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem e no julgamento; o tamanho vem de proporção de foto de anúncio, não de medida.
+**Lido antes de modelar:**
+- **Forma** (`JL122001-esticador-ml-1.webp` e `-2.webp`): 50 riscos, um por número, com os pares de 2 a 50 escritos perto da borda, de pé para quem olha do furo para fora; borda em ondas, uma por risco, fundas do lado largo e quase lisas do lado estreito; garra que sai da chapa por uma dobra; letra L ou R junto da garra. A razão entre os raios (frente, cima, trás, baixo) é 1 : 1,26 : 1,72 : 2,03 na foto e 1 : 1,34 : 1,72 : 2,00 na casca: o contorno é o mesmo, e a casca não muda.
+- **Montagem** (nota de treinamento da FI, com o painel de antes do TFT, `Training Notes pulsar ns200.pdf`, p. 30 do PDF; fotos 05 e 11 do giro da UG2): o pino sai do braço, à frente do eixo e quase na altura dele, e encosta na borda do caracol, no começo da espiral; a garra fica embaixo; por fora há uma arruela redonda e a porca, sem o losango. O manual da carburada (2-30 impressa) chama o pino de "projection on the swingarm" e manda pôr a mesma marca nos dois lados.
+- **Calço** (`JL122004`): a prancha 26 da UG2 o desenha do lado de dentro do braço, junto da janela da parede de dentro, e as fotos não o mostram por fora. Sai de fora do esticador e vai para essa janela.
+
+**Suposto:** a escala (a da casca), a espessura da chapa (3,5 mm; a foto em perspectiva dá uns 3), a fundura dos riscos e a altura dos números, o lado para onde a garra dobra (para fora: é o lado que a luz da foto da nota sugere), o raio do pino, o tamanho do calço e da janela.
+
+Passa se:
+1. o contorno sai de um módulo só, sem Blender, que repete os números da casca ponto a ponto, e um teste compara a malha publicada da casca com a da balança: acusa diferença acima de 1,2 mm no raio, e é visto falhar com a gota antiga;
+2. os dois são espelho um do outro, com a garra embaixo e o pino à frente nos dois lados; a distância do pino à borda fica entre 0 e 0,3 mm, e a espiral cresce para quem vem de cima: girar empurra o eixo para trás;
+3. nenhum par novo de peças que se atravessam em `#MOTO`, na suspensão (parada e ao separar) e em volta da roda;
+4. três juízes sem contexto, contra as duas fotos do anúncio, com a gota antiga junto, em ordem trocada e sem dizer qual é a nova, dão média de 3,5 ou mais à forma nova; uma correção é permitida, com juízes novos. Abaixo disso, fica publicado com a nota e o motivo na ficha;
+5. a conta do recuo do eixo (`corrente.ts`, `corrente.py`) e a casca não mudam; testes, tipos, build e `unittest` passam.
+
+**Resultado (01/01/2027):** os cinco passam, o da forma no limite. Caracol: 3,5, 3,5 e 3,5; a gota antiga, 1, 1 e 1, numa rodada só. O pino fica a 27,3 mm do eixo, entre os 25 e os 30 mm das duas fotos que não serviram para pô-lo lá: o lugar sai do contorno. Laudo em `docs/lotes/conferencia-p131.md`.
+
+## P132: altura do guidão, pista e fontes da direção (regra escrita antes de mudar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: o lugar vem da casca da moto e das fotos do giro, que já serviram para montar o modelo.
+
+Passa se:
+1. **guidão:** o de dentro (`referencias()`) e o da casca diferem menos de 10 mm em seis pontos da barra (dos dois lados, a 90, 250 e 400 mm do meio), pela conta do teste, com as medidas de `casca_ug2_pecas.py`;
+2. **uma origem só:** a barra é escrita uma vez, em `freio-d.ts`; guidão, punhos, comandos, manetes, cilindro mestre, interruptores, cabos e mangueira saem dela (teste: mudar a origem leva todos);
+3. **ligados:** a ponta de cada cabo e da mangueira fica a menos de 3 mm da peça em que entra;
+4. **nada novo se atravessa:** a lista de pares que se cruzam na moto inteira só ganha par que é encaixe de verdade (o comando abraça a barra), com o motivo escrito;
+5. **telas:** em `#F5/pinca`, na página da direção, na da injeção (vista do punho), na do freio antiga, no E009 e no E011, o que a vista promete cabe na área livre, em tela larga e em 390 pixels, pela conta da câmera; o corte do cilindro continua passando pelo eixo do pistão;
+6. **pista do rolamento:** três juízes sem contexto dão média de 3,5 ou mais à forma contra as três fotos do anúncio da ChapaMotoParts (as mesmas da P126; a primeira versão desta regra dizia, por engano, "foto do manual de serviço", e foi acertada antes de qualquer juiz), com a de hoje (nota 3,33 na P126) e a nova em ordem trocada e sem dizer qual é qual. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+7. **fontes:** o que for achado entra com endereço, data e versão; o que não for, entra como busca feita, com as palavras usadas. Desenho sem escala não vira medida;
+8. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
+
+O diâmetro, o número de esferas e as medidas das pistas continuam supostos se nenhuma fonte os der: a nota dos juízes é da forma, não da medida.
+
+**Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -889,3 +991,6 @@ Laudo: `docs/lotes/conferencia-p91.md`.
 | 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |
 
 | 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |
+| 01/01/2027 | P130 · Cubo e platô da embreagem, acabamento (regra escrita antes, commits aa1b1f3 e 191e5d7; só verificação) | emenda antes de mudar a forma: o cubo passou a ser julgado contra fotos do próprio YJP88009, achadas na busca; nenhum fato mudou | Passou na primeira rodada: cubo 3,67 (dentes 4,0; aba 3,33; anterior 3,33 e 2,5), platô 3,5, no limite (anterior 3,0). Três de três preferem a nova nas quatro vistas. Silhueta do cubo um pouco menor (0,903 contra 0,915) |
+| 01/01/2027 | P113 · Tensor, acabamento (regra escrita antes, commit aa1b1f3; só verificação) | nenhuma | Rodada única. Nova contra P109: boca 4,0 e 3,5, fundo 4,0 e 2,83, de lado 3,67 e 3,33, 3 a 0 nas três. Garras, rebaixo, rasgos e ângulo passaram. **Não passou** o anel de trava: 0 de 3 o dão por limpo. A forma nova ficou, com a falha escrita |
+| 01/01/2027 | P133, rigidez da mola do garfo (sem dado publicado; só verificação) | nenhuma; `garfo.rigidez` fica em 14 N/mm no par de pernas, faixa de 9 a 22, suposto | A Aula 16 usava 28 N/mm, também no par; passa ao fato, com pré-carga suposta de 600 N que mantém o sag em 30 %. Mergulho da aula a 6 m/s²: de 23 para 45 mm. E009, E010 e casos de referência não mudam. Nenhuma fonte dá a constante (`docs/fontes-sites.md`) |

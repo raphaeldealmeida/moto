@@ -21,6 +21,8 @@ const MAIS: Record<string, Fonte> = {
   'embreagem.discos': { arquivo: `${D}emb-pecas.glb`, partes: ['alma', 'faixa', 'alma_estreita', 'faixa_estreita'] },
   'u17.5': { arquivo: `${D}embreagem-plato.glb`, partes: ['plato'] }, 'u17.9': { arquivo: `${D}embreagem-cubo.glb`, partes: ['cubo'] }, 'p36.6': { arquivo: `${D}p36.6-borracha.glb`, partes: ['borracha_JL131232'] },
 };
+/** A rosca da coluna e a da porca (P132) ficam na página da direção: aqui a mesa de cima as cobre. */
+MAIS['direcao.coluna'] = { arquivo: `${D}direcao-conjunto.glb`, partes: ['coluna'] }; MAIS['p27.11'] = { arquivo: `${D}direcao-conjunto.glb`, partes: ['porca'] };
 /** Coroa da página do trem de força, que a faz em código (ui/embreagem/pecas.ts), com os vales onde os roletes da corrente assentam. O pinhão é o da página do câmbio, que desde a P82 tem o passo da 520. */
 export const DO_TREM = 'trem-rodas';
 MAIS['trans.coroa'] = { arquivo: DO_TREM, partes: ['coroa'] };

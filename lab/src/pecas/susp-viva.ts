@@ -26,7 +26,7 @@ export const PARTES: Record<string, Parte> = {
   eixo_pivo: p('balanca', 'quadro', AMARRA, [150, 0, 0]), porca_pivo: p('balanca', 'quadro', AMARRA, [150, -40, 0]), espacador_central: p('balanca', 'quadro', ACO, [150, 0, 0]),
   luva_e: p('balanca', 'quadro', ACO, [150, 0, 0]), luva_d: p('balanca', 'quadro', ACO, [150, 0, 0]), rolamento_e: p('balanca', 'balanca', '#58b58f', [0, 0, 0]), rolamento_d: p('balanca', 'balanca', '#58b58f', [0, 0, 0]),
   tampa_pivo_e: p('balanca', 'quadro', PRETO, [150, 60, 0]), tampa_pivo_d: p('balanca', 'quadro', PRETO, [150, -80, 0]),
-  chapa_ponta_e: p('balanca', 'balanca', AZUL2, [0, 0, 0]), chapa_ponta_d: p('balanca', 'balanca', AZUL2, [0, 0, 0]), calco_esticador_e: p('balanca', 'balanca', '#d9b43c', [0, 110, 0]), calco_esticador_d: p('balanca', 'balanca', '#d9b43c', [0, -110, 0]),
+  chapa_ponta_e: p('balanca', 'balanca', AZUL2, [0, 0, 0]), chapa_ponta_d: p('balanca', 'balanca', AZUL2, [0, 0, 0]), calco_esticador_e: p('balanca', 'balanca', '#d9b43c', [0, -32, 0]), calco_esticador_d: p('balanca', 'balanca', '#d9b43c', [0, 32, 0]),
   esticador_e: p('balanca', 'balanca', '#58b58f', [0, 70, 0]), esticador_d: p('balanca', 'balanca', '#58b58f', [0, -70, 0]), espacador_roda_e: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d: p('balanca', 'balanca', ACO, [0, 0, -78]), espacador_roda_d2: p('balanca', 'balanca', '#a9b4c4', [0, 0, -78]),
   tampa_ponta_e: p('balanca', 'balanca', PRETO, [-30, 0, 0]), tampa_ponta_d: p('balanca', 'balanca', PRETO, [-30, 0, 0]), eixo_roda: p('balanca', 'balanca', AMARRA, [0, 0, -78]), protetor_corrente: p('balanca', 'balanca', PRETO, [265, 60, 0]),
   quadro: p('quadro', 'quadro', QUADRO, [150, 0, 330]), parafuso_cima: p('quadro', 'quadro', AMARRA, [150, 0, 330]),
@@ -42,7 +42,8 @@ const mil = 1000, { Lb, alMax, alMin, al0 } = ENTRADA;
 export const DESENHO = 308;
 /** Altura do eixo da roda (m, a partir do chão da moto parada) para um ângulo da balança. */
 const alturaDe = (al: number) => MONO.P[1] - Lb * Math.sin(al);
-export const CURSO_MAX = (alturaDe(alMin) - alturaDe(alMax)) * mil;
+/** O curso publicado. O modelo o converte em ângulo pela média da alavanca, e a diferença (meio milímetro) fica de folga no fim. */
+export const CURSO_MAX = Math.min(fato('balanca.curso').valor, alturaDe(alMin) - alturaDe(alMax)) * mil;
 /** Onde a roda fica com a moto em pé, parada, sem piloto (mm de curso já usado). */
 export const CURSO_PARADA = (alturaDe(al0) - alturaDe(alMax)) * mil;
 export const anguloDe = (curso: number) => Math.asin((MONO.P[1] - alturaDe(alMax) - curso / mil) / Lb);
@@ -142,12 +143,13 @@ export const COTAS_SUSP: Cota[] = [
   { o: 'Pneu 130/70-17: raio sem carga', valor: mm('pneu.t.raio'), origem: 'manual', fonte: 'conta pela medida do pneu na ficha técnica' },
   { o: 'Reservatório do lado direito da moto', valor: 'fotos e pranchas', origem: 'pela foto', fonte: 'na foto do JL122006 o reservatório sai na direção do furo do olhal, que é a do parafuso, de lado a lado da moto; nas pranchas 26 e 28 ele aparece do lado oposto ao da corrente' },
   { o: 'Ponta dourada embaixo, haste em cima', valor: 'pranchas', origem: 'manual', fonte: 'catálogo UG2, prancha 26, e catálogo BS IV, prancha 28: as duas mostram a ponta do reservatório presa à balança' },
-  { o: 'Balança: do pivô ao eixo da roda', valor: mm('balanca.comprimento'), origem: 'pela foto', fonte: 'foto do manual do proprietário, com a câmera calibrada' },
+  { o: 'Balança: do pivô ao eixo da roda', valor: mm('balanca.comprimento'), origem: 'pela foto', fonte: 'oito fotos do giro da UG2, com as câmeras calibradas; pode ir de 563 a 579 mm' },
+  { o: 'Largura da balança e abertura dos braços', valor: 'pela proporção', origem: 'pela foto', fonte: 'foto de cima da peça JL122013, na escala do vão da roda; o braço direito é o espelho do esquerdo (suposto)' },
   { o: 'Proporções do amortecedor e voltas da mola', valor: '9 voltas', origem: 'pela foto', fonte: 'fotos das peças JL122006 e JF122134; as fotos não trazem escala' },
   { o: 'Comprimento do amortecedor, de olhal a olhal', valor: mm('monoshock.comprimento'), origem: 'suposto', fonte: 'anúncios de reposição dão de 290 a 338 mm' },
   { o: 'Onde o amortecedor prende na balança', valor: `${mm('monoshock.dist_pivo')} do pivô, ${mm('monoshock.altura_balanca')} acima da linha até a roda`, origem: 'pela foto', fonte: 'medido na proporção do desenho da balança no catálogo da UG2 (prancha 26); pode ir de 200 a 250 mm. Um modelo 3D de artista dá 190 mm' },
   { o: 'Força da mola', valor: `${br(MONO.ks / mil, 0)} N por mm`, origem: 'suposto', fonte: 'calculada para a moto afundar como o esperado; pelo arame e pelas voltas da mola nas fotos do JL122006, daria de 65 a 155 N por mm' },
   { o: 'Freio do óleo', valor: `${br(fato('suspensao.amortecimento').valor * 100, 0)} % do amortecimento crítico`, origem: 'suposto', fonte: 'típico de moto de rua' },
   { o: 'Haste, pistão, furos, óleo, gás e canal do reservatório', valor: 'aproximados', origem: 'suposto', fonte: 'nenhuma foto encontrada mostra o interior; é o arranjo comum deste tipo de amortecedor' },
-  { o: 'Larguras da balança, quadro e roda', valor: 'aproximados', origem: 'suposto', fonte: 'formas simples; o quadro é só um trecho, para mostrar onde as peças prendem' },
+  { o: 'Espessuras da balança, quadro e roda', valor: 'aproximados', origem: 'suposto', fonte: 'formas simples; o quadro é só um trecho, para mostrar onde as peças prendem' },
 ];

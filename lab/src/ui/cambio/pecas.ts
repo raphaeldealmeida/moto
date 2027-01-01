@@ -1,5 +1,5 @@
 // As peças do câmbio na página do molde: que material, que ficha, e onde ficam as marcas de tinta. As formas são os GLB de sempre; nada muda aqui.
-import { COR as COR0, DENTES, DIST, naVista, PARTES, type P3, type Par } from '../../pecas/cambio-viva';
+import { COR as COR0, DENTES, DIST, ESCALA, noEixos, PARTES, type P3, type Par } from '../../pecas/cambio-viva';
 import { DESVIO_CAMBIO } from '../cambio-no-lugar';
 import type { Acabamento } from '../estudio';
 import { refTrem } from '../../pecas/trem-forca';
@@ -34,11 +34,11 @@ const G = Math.PI / 180, passoR = (k: Par, q: 0 | 1) => (DIST * DENTES[k][q]) / 
 /** Raio em que os dentes do par se tocam (mm), na entrada e na saída. */
 export const RAIO = (k: Par) => ({ e: passoR(k, 0), s: passoR(k, 1) });
 /** Onde os dentes do par `k` se encostam (mm, no câmbio), com X em `x`. */
-export const contato = (k: Par, x: number): P3 => naVista(x, passoR(k, 1), 0);
+export const contato = (k: Par, x: number): P3 => noEixos(x, passoR(k, 1), 0);
 /** Uma marca: a peça que a leva e o pedaço que a tinta cobre. `raio` e `x`, em mm; `larga`, mm. `secao`: um risco reto posto sobre a face do corte, em vez de tinta na superfície. */
 export interface Marca { nome: string; em: string; raio: [number, number]; x: [number, number]; larga: number; secao?: true; /** só pode ficar em lugares que se repetem de tanto em tanto (rad), a partir de `de`. */ de?: number; cada?: number }
 export const X_CORTE = 50.5;
-export const MARCAS: Record<string, Marca[]> = {
+const DESENHO: Record<string, Marca[]> = {
   par4: [
     { nome: 'r_eixo_e', em: 'eixo_entrada', raio: [0, 11.5], x: [X_CORTE - 0.5, X_CORTE], larga: 2.6, secao: true }, { nome: 'r_e4', em: 'e34', raio: [14.5, 30], x: [X_CORTE - 0.5, X_CORTE], larga: 2.6, secao: true },
     { nome: 'r_eixo_s', em: 'eixo_saida', raio: [0, 11], x: [X_CORTE - 0.5, X_CORTE], larga: 2.6, secao: true }, { nome: 'r_s4', em: 's4', raio: [13.6, 35], x: [X_CORTE - 0.5, X_CORTE], larga: 2.6, secao: true, de: 36 * G, cada: 72 * G },
@@ -49,3 +49,5 @@ export const MARCAS: Record<string, Marca[]> = {
   trinco: [{ nome: 't_estrela', em: 'estrela', raio: [4, 20], x: [-32, -20], larga: 3 }],
   voltas: [{ nome: 'v_ponta', em: 'eixo_entrada', raio: [2, 13], x: [-90, -84], larga: 3.2 }, { nome: 'v_e1', em: 'eixo_entrada', raio: [3, 18], x: [-2, 7], larga: 3.2 }, { nome: 'v_s1', em: 's1', raio: [14, 49], x: [-1, 5], larga: 3.2 }, { nome: 'v_e6', em: 'e6', raio: [14, 37], x: [14, 22], larga: 3.2 }, { nome: 'v_s6', em: 's6', raio: [14, 34], x: [18, 26], larga: 3.2 }, { nome: 'v_eixo_s', em: 'eixo_saida', raio: [2, 13], x: [-15, -10], larga: 3.2 }],
 };
+/** Os raios acima são os do desenho de 62 mm; os eixos e as rodas encolheram, o tambor e a estrela não. */
+export const MARCAS: Record<string, Marca[]> = Object.fromEntries(Object.entries(DESENHO).map(([g, l]) => [g, l.map((m): Marca => (['entrada', 'saida'].includes(PARTES[m.em].arquivo) ? { ...m, raio: [m.raio[0] * ESCALA, m.raio[1] * ESCALA] } : m))]));

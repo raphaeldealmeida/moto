@@ -22,8 +22,10 @@ import { corte, mola, parafuso, cota } from './desenho.js';
 // ---- Estimativas: massa (158 kg em ordem de marcha + piloto), massa não suspensa (25 kg), taxa das molas, amortecimento, pré-carga por muesca,
 // altura do centro de gravidade (0,62 m), forma da lomba, faixa de sag recomendada (25–35%),
 // raio de giração em arfagem, massas não suspensas por eixo e rigidez dos pneus.
+// KF é o fato garfo.rigidez (dados/fatos.json), o mesmo do E009 e do E010: as duas pernas juntas, 7 N/mm em cada uma (suposição, faixa de 9 a 22 no par).
+// PREF, a pré-carga das duas molas do garfo, é suposta: a que dá 30% de sag (fato suspensao.sag_dianteiro) com o piloto de 75 kg.
 const G = 9.81, MK = 158, MUN = 25, L = 1.363, H = 0.62, TF = 130, TR = 120;
-const KF = 28000, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.0534;
+const KF = 14000, PREF = 600, KR = 30000, KSTOP = 300000, PAS = 70, RW = 0.296, OFFS = 0.0534;
 const KMH = 1 / 3.6;
 const TT = 1.2, NS = 240;
 
@@ -31,7 +33,7 @@ function params(S) {
   const mt = MK + S.rider + (S.pax ? PAS : 0), sh = S.pax ? 0.46 : 0.5;
   const Wf = sh * mt * G, Wr = (1 - sh) * mt * G, pre = 100 * (S.notch - 1);
   const msF = Math.max(30, Wf / G - MUN / 2), msR = Math.max(30, Wr / G - MUN / 2);
-  const sagF = Wf / KF * 1000, sagR = Math.max(0, (Wr - pre) / KR * 1000);
+  const sagF = Math.max(0, Math.min(TF, (Wf - PREF) / KF * 1000)), sagR = Math.max(0, (Wr - pre) / KR * 1000);
   const zF = 0.45, zR = 0.2 + 0.06 * S.clicks;
   return { mt, Wf, Wr, pre, msF, msR, sagF, sagR, zF, zR, fF: Math.sqrt(KF / msF) / 2 / Math.PI, fR: Math.sqrt(KR / msR) / 2 / Math.PI };
 }
@@ -52,7 +54,7 @@ function simMoto(S, P, dF) {
   const ms = P.mt - MUN, b = (S.pax ? 0.46 : 0.5) * L, a = L - b, Iy = ms * RG * RG;
   const eixo = (k, msA, z, sag0, trav, Ft0, kt, mu) => ({ k, cr: z * 2 * Math.sqrt(k * msA), sag0, trav, Ft0, kt, mu, ct: 2 * 0.04 * Math.sqrt(kt * mu),
     ys: [], ws: [], us: [], ds: [], mx: 0, comp: 0, bot: false, fmin: Infinity, ar: 0, salto: 0 });
-  const A = [eixo(KF, P.msF, P.zF, P.sagF + dF / KF * 1000, TF, P.Wf + dF, KTF, MUF),
+  const A = [eixo(KF, P.msF, P.zF, Math.min(TF, P.sagF + dF / KF * 1000), TF, P.Wf + dF, KTF, MUF),
              eixo(KR, P.msR, P.zR, Math.max(0, P.sagR - dF / KR * 1000), TR, Math.max(1, P.Wr - dF), KTR, MUR)];
   const lomba = t => (t >= 0 && t <= T ? h * Math.sin(Math.PI * t / T) ** 2 : 0);
   let zb = 0, vb = 0, th = 0, wt = 0;                                  // corpo: subida no CG e arfagem (rad, nariz para cima +)
@@ -86,7 +88,7 @@ function simMoto(S, P, dF) {
 function model(S) {
   const P = params(S);
   // frenagem (aula 15): transferência de peso
-  const a = S.a, dF = P.mt * a * H / L, dive = dF / KF * 1000, rise = dF / KR * 1000;
+  const a = S.a, dF = P.mt * a * H / L, dive = Math.min(dF / KF * 1000, TF - P.sagF), rise = dF / KR * 1000;
   const lift = P.mt * G * (1 - (S.pax ? 0.46 : 0.5)) * L / H / P.mt;       // desacel. em que a traseira sai do chão
   const pitch = (dive + rise) / 1000 / L * 57.2958;
   const eps = S.caster, rake = eps - pitch;
@@ -414,7 +416,7 @@ mountLesson({
     { id: 'b', title: 'Mergulho do garfo × desaceleração', cap: 'Frear transfere peso para a frente: carga extra = massa × a × h ÷ entre-eixos. Ponto: valor atual (sag + mergulho, o mesmo total da etapa 5). Linha tracejada: fim do curso (130 mm).',
       draw: (S, M) => {
         const x0 = 32, x1 = 312, y0 = 8, y1 = 108, X = a => x0 + a / 10 * (x1 - x0), Y = d => y1 - d / 140 * (y1 - y0);
-        let d = ''; for (let a = 0; a <= 10; a += 0.5) d += `${a ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(M.P.sagF + M.P.mt * a * H / L / KF * 1000).toFixed(1)}`;
+        let d = ''; for (let a = 0; a <= 10; a += 0.5) d += `${a ? 'L' : 'M'}${X(a).toFixed(1)} ${Y(Math.min(TF, M.P.sagF + M.P.mt * a * H / L / KF * 1000)).toFixed(1)}`;
         let h = `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#0b1322" stroke="#243049"/><line x1="${x0}" x2="${x1}" y1="${Y(TF)}" y2="${Y(TF)}" stroke="#f87171" stroke-dasharray="4 3"/>
           <path d="${d}" fill="none" stroke="#38bdf8" stroke-width="2.4"/><circle cx="${X(S.a)}" cy="${Y(M.totD)}" r="5" fill="#fff" stroke="#0b1220" stroke-width="2"/>
           <text x="${X(S.a) + (S.a > 3 ? -8 : 8)}" y="${Y(M.totD) - 10}" text-anchor="${S.a > 3 ? 'end' : 'start'}">${fmt(M.totD, 0)} mm = ${fmt(M.P.sagF, 0)} + ${fmt(M.dive, 0)}</text>`;
@@ -430,7 +432,7 @@ mountLesson({
       <p class="try">Experimente: toque no garfo, no amortecedor, no pneu e na massa suspensa.</p>` },
     { title: 'Mola, carga e sag', text: (S, M) => `
       <p>Só com a moto parada e o piloto sentado, a mola já cede: é o <b>sag</b>. Aqui: frente <code>${fmt(M.P.sagF, 0)} mm</code> e traseira <code>${fmt(M.P.sagR, 0)} mm</code>, que são ${fmt(M.P.sagF / TF * 100, 0)}% e ${fmt(M.P.sagR / TR * 100, 0)}% do curso (130 e 120 mm do manual antigo). A regra prática de 25–35% deixa curso para subir e para descer.</p>
-      <p>A <b>pré-carga</b> traseira (muescas) desloca esse ponto sem mudar a rigidez da mola. Com passageiro o peso na traseira aumenta e o sag cresce.</p>
+      <p>A <b>pré-carga</b> traseira (muescas) desloca esse ponto sem mudar a rigidez da mola. No garfo ela vem de fábrica, sem regulagem: aqui, ${fmt(PREF, 0)} N nas duas molas juntas (estimativa). Com passageiro o peso na traseira aumenta e o sag cresce.</p>
       <p class="try">Experimente: ligue "Com passageiro" e depois suba a muesca para compensar.</p>` },
     { title: 'O amortecedor', text: (S, M) => `
       <p>A mola sozinha ficaria balançando: o <b>amortecedor</b> força o óleo por orifícios finos e transforma o movimento em calor. Medimos o quanto ele amortece pelo <b>fator ζ</b>: abaixo de 0,3 a moto balança; entre 0,4 e 0,7 fica controlada; acima disso, "seca".</p>
@@ -461,7 +463,7 @@ mountLesson({
     { q: "Por que o manual da NS200 proíbe alterar o curso da suspensão em uma moto com ABS?", opts: [["Porque o ABS foi calibrado para o comportamento original da moto",1],["Porque a suspensão perde a garantia",0],["Porque o curso não tem efeito algum",0]],
       why: "O manual do ABS cita expressamente: alterações no curso da suspensão prejudicam a função do ABS." }
   ] },
-  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica, curso de 130/120 mm, caster de 26° e trail de 85 mm (manual antigo, garfo convencional; o offset de 53,4 mm é calculado deles).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (28 e 30 N/mm), amortecimento (ζ), pré-carga por muesca (100 N), centro de gravidade (0,62 m), faixa de sag de 25–35%, raio de giração em arfagem (0,5 m), massas não suspensas (11 kg na frente, 14 kg atrás), rigidez dos pneus (160 e 190 N/mm) e o formato da lomba (senoidal, 1,5 m de comprimento como a lombada tipo A do CONTRAN).',
+  notes: '<b>Do manual:</b> garfo invertido Ø33 mm, 210 ml de PRF-001 por perna (versão USD brasileira); mola do garfo com 370 mm livres; monoamortecedor com Nitrox; entre-eixos 1.363 mm; altura livre 168 mm; pneus 100/80-17 e 130/70-17; 25 psi (frente), 28 psi (trás) e 32 psi (com passageiro); óleo, retentor e guarda-pó a cada 30.000 km; torques; não alterar o curso da suspensão (ABS); 2ª muesca de fábrica, curso de 130/120 mm, caster de 26° e trail de 85 mm (manual antigo, garfo convencional; o offset de 53,4 mm é calculado deles).<br><b>Estimativas:</b> massa e distribuição, taxas das molas (garfo: 14 N/mm nas duas pernas juntas, 7 em cada uma, o mesmo valor do experimento E009; traseira: 30 N/mm na roda), amortecimento (ζ), pré-carga do garfo (600 N) e por muesca atrás (100 N), centro de gravidade (0,62 m), faixa de sag de 25–35%, raio de giração em arfagem (0,5 m), massas não suspensas (11 kg na frente, 14 kg atrás), rigidez dos pneus (160 e 190 N/mm) e o formato da lomba (senoidal, 1,5 m de comprimento como a lombada tipo A do CONTRAN).',
   frame: (S, M, dts, svg, $, dt) => {
     const m = model(S);
     let i = 0; const play = tb >= 0;

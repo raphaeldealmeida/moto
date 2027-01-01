@@ -258,7 +258,7 @@ elif QUAL == "bomba":
         P = [((23.4 + 9 * (a - 130) / 230 + e) * cos(g(a)), (23.4 + 9 * (a - 130) / 230 + e) * sen(g(a))) for a in range(130, 361, 5)]
         P += [(32 + e, 14), (31 + e, 40), (27 + e, 60), (24 + e * 0.7, 62 + e), (13 - e * 0.7, 62 + e), (10 - e, 60), (9 - e, 40)]
         return P + ([(8.4, 24)] + [(22.6 * cos(g(a)), 22.6 * sen(g(a))) for a in range(72, 130, 6)] if e == 0 else [(9 - e, 27.5)] + [((22.6 + e) * cos(g(a)), (22.6 + e) * sen(g(a))) for a in range(100, 130, 6)])
-    LUG = [(-27, -22), (26, -30), (-4, 34), (41, 34), (18, 74)]
+    LUG = [(-28, -19), (31, -29), (0, 32), (37, 31), (12, 72)]      # os cinco parafusos, triangulados nas fotos do giro (P112), contados do eixo da bomba
     def flange(h0, h1):
         f = prisma(contorno(6), h0, h1)
         for x, y in LUG:
@@ -280,8 +280,8 @@ elif QUAL == "bomba":
     n = cil(7, -2.1, 3.4, n=6); mais(n, cil(7.7, -2.1, -0.9), solido([(circ(5.4), 3.2), (circ(4.8), 5), (circ(2.6), 6.6)]))
     menos(n, cil(3.05, -9, 1.5, n=24)); pronta(n, "porca")
     # Tampa: chapa com a mesma borda, o cotovelo que leva o líquido ao centro e a boca com duas orelhas virada para a frente.
-    t = flange(0, 5.5); ZD = 17
-    mais(t, prisma(contorno(3.2), 4, 9), solido([(circ(24), 5), (circ(22), 12), (circ(16.5), 15), (circ(15.6), 31), (circ(13.6), 33)]), cil(15, 0, 41, (0, ZD), "x"))
+    t = flange(0, 5.5); ZD = 36      # a boca fica 36 mm para fora da junta, pelo tubo nas fotos do giro (P112)
+    mais(t, prisma(contorno(3.2), 4, 9), solido([(circ(24), 5), (circ(22), 12), (circ(16.5), 15), (circ(15.6), ZD + 14), (circ(13.6), ZD + 16)]), cil(15, 0, 41, (0, ZD), "x"))
     for y in (-9, 0, 9):                                           # três nervuras na boca
         mais(t, caixa(13, 37, y - 1.4, y + 1.4, ZD, ZD + 16.6))
     mais(t, cil(6.2, -41, -8, (14, 0), "y"))
@@ -305,23 +305,23 @@ else:
     RX, RZ, RI = 1022, 567.5, -0.594
     R = lambda x, y, z: Vector((RX + cos(RI) * x - sen(RI) * z, y, RZ + sen(RI) * x + cos(RI) * z))
     YT = -44                                                      # o termostato fica à direita da saída do escape (P106)
-    # P116: o termostato anda com o cabeçote; a bomba, o tubo em T e a ponta de baixo das mangueiras, com o virabrequim (os pontos foram escritos com ele em 772,6 e 396,3).
+    # P116: o termostato anda com o cabeçote; a bomba, o tubo em T e a ponta de baixo das mangueiras, com o virabrequim (os pontos foram escritos com ele em 762,6 e 377, e a bomba em 830 e 370, P112).
     import lugar_motor
     TO, GT = lugar_motor.no_motor(205.5, 79.8), lugar_motor.PHI + math.radians(14.98)
     T = lambda x, y, z: Vector((TO[0] + cos(GT) * x + sen(GT) * z, YT + y, TO[1] - sen(GT) * x + cos(GT) * z))
-    DZ = lugar_motor.K[1] - 396.3; W = lambda x, y, z: Vector((x + lugar_motor.K[0] - 772.6, y, z + DZ))
+    DZ = lugar_motor.K[1] - 377; W = lambda x, y, z: Vector((x + lugar_motor.K[0] - 762.6, y, z + DZ))
     def mang(nome, P, ro, ri, g0, g1):
         C = curva(P, retas="if"); pronta(cano(C, ro, ri), nome)
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
     mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-15, 50, 60), T(-15, 95, 62), T(-6, 128, 68), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
-    u = Vector((0.15, 0, 0.99)).normalized(); P0 = W(934, -119, 404); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
+    u = Vector((0.28, -0.35, 0.89)).normalized(); P0 = W(920, -93, 406); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
     mang("mangueira_fria", [BF - w * 15, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
-    # Tubo em T: sobe quase em pé, como na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.
-    P = curva([P0, P0 - u * 18, W(926, -120, 367), W(913, -126, 350), W(896, -135.5, 340.2), W(874, -142, 336.3), W(851, -142, 336.3)], retas="if")
-    RA, RB = W(923, -121.5, 362.6), W(955, -110.7, 350); X0 = 856.8 + lugar_motor.K[0] - 772.6; OR = ((-153, 351.3 + DZ), (-131, 321.3 + DZ))      # as duas orelhas da base
+    # Tubo em T: sobe como nas fotos do giro e na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.
+    P = curva([P0, P0 - u * 14, W(910, -86.5, 381), W(900.5, -87.5, 373), W(887, -89, 370), W(868.4, -89, 370)], retas="if")
+    RA, RB = W(911.3, -86.3, 383.2), W(943, -75.7, 371.3); X0 = 874.2 + lugar_motor.K[0] - 762.6; OR = ((-100, 385 + DZ), (-78, 355 + DZ))      # as duas orelhas da base
     t = tubo(P, 9.9, 32); mais(t, ligar(RA, RB, 8.1, 32), ligar(RA, RA + (RB - RA) * 0.42, 10.4, 32))
-    mais(t, prisma([(y, z) for y, z in casco([(-142, 336.3 + DZ, 15.5), (*OR[0], 6), (*OR[1], 6)])], X0, X0 + 5.4, "x"))
+    mais(t, prisma([(y, z) for y, z in casco([(-89, 370 + DZ, 15.5), (*OR[0], 6), (*OR[1], 6)])], X0, X0 + 5.4, "x"))
     menos(t, tubo([P[0] + (P[0] - P[1])] + P + [P[-1] + (P[-1] - P[-2])], 7.9, 32), ligar(RA, RB + (RB - RA) * 0.2, 6.5, 32))
     for y, z in OR:
         furo(t, 3.1, X0 - 9, X0 + 12, (y, z), "x"); furo(t, 7.2, X0 + 5.45, X0 + 14, (y, z), "x")
@@ -329,5 +329,5 @@ else:
     for i, (y, z) in enumerate(OR):
         pronta(parafuso((X0 + 5.6, y, z), (1, 0, 0), 14), f"parafuso_t_{i + 1}", 0.3)
     # Derivação em "C": sai do cabeçote para a frente, desce e volta para trás até o ramo do T.
-    mang("mangueira_derivacao", [T(40, 0, -52), T(66, 0, -52), Vector((929, -49, 471)), Vector((938, -56, 449)), Vector((955.5, -67, 419)), Vector((974, -80, 389)), Vector((980, -90, 363)), W(973, -100.5, 353), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
+    mang("mangueira_derivacao", [T(40, 0, -52), T(66, 0, -52), Vector((929, -49, 471)), Vector((938, -52, 449)), Vector((951, -56, 424)), Vector((963, -61, 401)), Vector((968, -67, 383)), W(959, -71, 374.5), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
     exportar(SAIDA, REL, ["percurso das mangueiras entre as pontas; diâmetros pelas abraçadeiras da prancha 14 da UG2 (23 e 19 mm)"])

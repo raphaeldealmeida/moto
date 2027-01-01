@@ -52,7 +52,7 @@ describe('E010 arfagem', () => {
   });
 
   it('anti-agachamento acima de 100 %: a traseira estende ao acelerar; abaixo de 100 %, comprime', () => {
-    for (const [s, acima] of [[{}, true], [{ 'balanca.angulo_pivo': 0.0 }, false], [{ 'trans.angulo_balanca': 0.15 }, false], [{ 'balanca.angulo_pivo': 0.25 }, true]] as const) {
+    for (const [s, acima] of [[{ 'trans.angulo_balanca': 0.06 }, true], [{ 'balanca.angulo_pivo': 0.0 }, false], [{ 'trans.angulo_balanca': 0.19 }, false], [{ 'balanca.angulo_pivo': 0.25 }, true]] as const) {
       const e = entradaArfagem('arrancada', s, 150, { tFim: 3.0 });
       const as = antiAgachamento(e).porcento;
       const r = simular(e).resumo;
@@ -61,10 +61,11 @@ describe('E010 arfagem', () => {
     }
   }, 60000);
 
-  it('base: ~130 % de anti-agachamento (a traseira sobe ao acelerar) e a frente mergulha ao frear', () => {
+  it('base: ~100 % de anti-agachamento (a traseira quase não se mexe ao acelerar; ~130 % antes da P121) e a frente mergulha ao frear', () => {
     const e = entradaArfagem('arrancada');
-    expect(antiAgachamento(e).porcento).toBeGreaterThan(120);
-    expect(antiAgachamento(e).porcento).toBeLessThan(140);
+    expect(antiAgachamento(e).porcento).toBeGreaterThan(95);
+    expect(antiAgachamento(e).porcento).toBeLessThan(104);
+    expect(Math.abs(simular(e).resumo.compTFim)).toBeLessThan(0.002);
     const fr = simular(entradaArfagem('freada')).resumo;
     expect(fr.compDFim).toBeGreaterThan(0.02);
     expect(fr.thetaFim).toBeLessThan(0);

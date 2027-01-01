@@ -2,7 +2,7 @@
 // A disposição, a câmera, os modos e o laço de quadro são do molde (./sistema/pagina.ts); peças, contas e textos vêm de ./cambio.
 // Quem manda é a marcha pedida; a troca inteira (pedal, tambor, garfo, garras e os giros) sai da conta de ../pecas/cambio-viva.ts.
 import { h, num } from './comum';
-import { ETAPAS, relacao, SEQUENCIA, type Desliza, type Marcha, type Par } from '../pecas/cambio-viva';
+import { EIXO_E, ETAPAS, relacao, SEQUENCIA, type Desliza, type Marcha, type Par } from '../pecas/cambio-viva';
 import { apoioCambio, CORES, grafico } from './cambio/apoio';
 import { cenaCambio, type Olhar } from './cambio/cena';
 import { cartoes, empurrao, entreEles, ENTRADA_TOTAL, forcaEm, frase as fraseDe, garra, GRAUS, leituras, LUGAR, maisPerto, Movimento, nomeMarcha, quemAnda, resto, valorDaPeca, VOLTA } from './cambio/conta';
@@ -14,7 +14,7 @@ import { linha, slider } from './sistema/controles';
 import { pagina, trilho, type Agora, type Quadro, type QuadroDaVista } from './sistema/pagina';
 
 /** Direção dos dentes que se encostam, vista do eixo de saída (rad; 0: para cima; cresce para a frente). */
-const PARA_CIMA = Math.PI / 2 - 0.75;
+const PARA_CIMA = Math.atan2(EIXO_E[1], EIXO_E[0]);
 /** Passo das voltas: segundos por volta do eixo de entrada, e a espera com o resultado à vista. */
 const UMA_VOLTA = 5, OLHE = 3;
 /** Passo 1: quando a câmera chega perto (s). */
@@ -46,7 +46,7 @@ export function montarF5CambioNovo(el: HTMLElement) {
     const { A, B } = mov.caixa;
     if (gr === 'par4') { const s = cena.repinta(gr, 'r_s4', Math.PI * 0.9 + A / relacao(4)); cena.repinta(gr, 'r_eixo_s', s - A / relacao(4) - B); cena.repinta(gr, 'r_eixo_e', -A); cena.repinta(gr, 'r_e4', -A); }
     if (gr === 'garras') { const a = -118 * GRAUS - B, rel = mov.caixa.marcha === 2 && !mov.trocando ? entreEles(2, A, B) : mov.previsto(2, passo().vai[0][1]); deltas = -rel; cena.repinta(gr, 'm_s5', a); cena.repinta(gr, 'm_s2', a - rel); }
-    if (gr === 'troca') cena.repinta(gr, 't_tambor', 28 * GRAUS);
+    if (gr === 'troca') cena.repinta(gr, 't_tambor', 70 * GRAUS);
     if (gr === 'trinco') cena.repinta(gr, 't_estrela', -60 * GRAUS);
     if (gr === 'voltas') { const e = PARA_CIMA, s = PARA_CIMA + Math.PI; cena.repinta(gr, 'v_e1', e - A); cena.repinta(gr, 'v_ponta', e - A); cena.repinta(gr, 'v_e6', e + B * relacao(6)); cena.repinta(gr, 'v_s1', s + A / relacao(1)); cena.repinta(gr, 'v_s6', s - B); cena.repinta(gr, 'v_eixo_s', s - B); }
     pintada = gr;

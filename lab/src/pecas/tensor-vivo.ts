@@ -23,7 +23,9 @@ export const faseEm = (t: number): FaseT => { const s = ((t % T.volta) + T.volta
 
 // ---------- A fita da mola ----------
 /** Espessura e largura da fita, raio de dentro e de fora do rolo, passo do rolo apertado, e voltas com a haste recolhida (supostos; a largura, pela foto). */
-export const FITA = { grossa: 0.28, de: 0.7, ate: 4.9, ri: 3.72, ro: 9.05, junto: 0.38, voltas: 8.5 } as const;
+export const FITA = { grossa: 0.28, de: 0.7, ate: 4.9, ri: 3.72, ro: 9.05, junto: 0.38, voltas: 8.5 - 1 / 12 } as const;
+/** Quanto a estrela do fundo, a chave, o rasgo do parafuso e a ponta de dentro da fita estão girados em volta do eixo (rad), como na foto 2 do JC101034 (P113). O mesmo GIRO_E de ref/blender/valv_ug2.py. */
+export const GIRO_E = -Math.PI / 6;
 const FIO = Math.asin(1.35 / FITA.ro), NE = 40, voltasEm = (d: number) => FITA.voltas - FIO / DOIS - d / PASSO_T;
 /** Raio ao longo do rolo, de fora (0) para dentro (n voltas): um pedaço apertado junto do miolo ou junto da luva, e o resto solto. */
 function rolo(n: number, k: number, dentro: boolean) {

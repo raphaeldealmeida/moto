@@ -129,17 +129,17 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
 | P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | feito (01/01/2027) |
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | feito (01/01/2027) |
-| P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
-| P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
-| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
+| P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | feito (01/01/2027) |
+| P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | feito, com ressalva (01/01/2027) |
+| P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | feito, com ressalva (01/01/2027) |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
-| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
+| P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | feito, com a dúvida mantida (01/01/2027) |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
-| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
+| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | feito (01/01/2027) |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
@@ -148,10 +148,12 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
-| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
-| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
-| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | aberta |
-| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | aberta |
+| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | feito (01/01/2027) |
+| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | feito (01/01/2027) |
+| P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | feito (01/01/2027) |
+| P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | feito (01/01/2027) |
+| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
+| P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1327,6 +1329,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P111: linha da corrente, largura da balança e lugar do pivô
 
+**Feito (01/01/2027):** corrente a 101 ± 4 mm do meio e pivô em 563; 401 mm; balança refeita por fora da corrente e da coroa (juízes: 3,67). Os 10 pares saíram da lista. Só verificação; mesmo laudo da P121.
+
 **Origem (01/01/2027):** P106. A corrente a 105 mm do meio da moto e a largura da balança são supostas e não combinam: a balança entra 14,7 mm na coroa e 7,4 mm na corrente, que ainda passa na altura do pivô. A torre do silencioso e a mangueira do freio traseiro também cruzam a balança. São 10 dos 14 erros da lista.
 **Ler:** `docs/lotes/pares-p106.md`; `lab/test/apoio/pares-por-dentro.ts`; P05 (monoshock); pranchas da balança, da roda traseira e do quadro na UG2; fotos do giro por trás e por baixo.
 **Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
@@ -1336,11 +1340,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P112: tampa da bomba d'água e cilindro mestre dianteiro
 
+**Feito (01/01/2027):** bomba d'água à frente da tampa da embreagem, por cinco parafusos; cilindro mestre 13 mm mais para fora. Os dois pares saíram. **Falta** a altura do mestre, que depende do guidão (P132). Sem juízes. Só verificação; `docs/lotes/bomba-mestre-p112.md`.
+
 **Origem (01/01/2027):** P106. A tampa da bomba entra 6,7 mm na tampa da embreagem, e o cilindro mestre, 11,7 mm no tubo direito do garfo.
 **Fazer:** acertar os dois lugares pelas fotos do giro e pelas pranchas da UG2.
 **Pronto:** os dois pares saem da lista; páginas do arrefecimento, da embreagem e do freio dianteiro conferidas; testes passam.
 
 ## P113: tensor, acabamento
+
+**Feito (01/01/2027):** garras, rebaixo, rasgos e giro de 30° aprovados, melhor que a P109 nas três vistas. **O anel de trava não passou** (0 de 3): ficou com um degrau pequeno (P134). Laudo em `docs/lotes/conferencia-p113.md`.
 
 **Origem (01/01/2027):** P109. A forma já passou da meta nas três vistas; sobraram detalhes que os juízes apontaram.
 **Ler:** `docs/lotes/conferencia-p109.md`; `tensor()` em `ref/blender/valv_ug2.py`; fotos 1 a 3 do JC101034.
@@ -1378,13 +1386,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P117: código e cotas do filtro em linha
 
+**Feito (01/01/2027):** dúvida mantida. O DT171814 é vendido novo para a NS 200 FI, sem citar a UG2, e nenhum anúncio traz cota. Só a concessionária, pelo chassi, ou olhar debaixo do tanque resolve.
+
 **Origem (01/01/2027):** P103. Os anúncios do Mercado Livre México e do eBay recusaram o acesso sem navegador; os endereços estão em `docs/fontes-sites.md`.
 **Fazer:** abrir os anúncios no navegador de verdade, sem contornar CAPTCHA; registrar código, versão e cotas; acertar a ficha e o tamanho do desenho.
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
 
 ## P118: embreagem assistida e deslizante em 3D
 
-**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: nenhuma foto da NS200 mostra as rampas com clareza, e as da Dominar 400 estão rotuladas. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
+**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: as fotos do cubo YJP88009, achadas na P130, mostram as rampas dele e confirmam o sentido; as do platô seguem a Dominar 400, rotulada. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
 
 **Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
 **Divergência resolvida (01/01/2027):** o dono testou a moto dele, UG2 2026/27, e ela tem as duas funções. Bate com o manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal). A ficha de 2025 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`) só cita a "Slipper Clutch"; não se sabe se a de 2025 já era assistida. O texto da Aula 7 já foi corrigido.
@@ -1418,6 +1428,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Não fazer:** guardar qualquer dado da pessoa ou do aparelho no endereço; mudar câmera, limites ou gestos; estender às páginas de sistema (`#F5-…`), que fica para outra pendência se esta agradar.
 
 ## P121: triângulo do câmbio
+
+**Feito (01/01/2027):** pinhão em 636; 406 mm e eixos do câmbio a 47 mm (eram 62), por três caminhos que concordam em 13 mm; câmbio, embreagem e corrente movidos juntos, com os 643,8 mm do pinhão à coroa mantidos. E010, E011 e E015 dizem o que mudou (falta de corrente: de 16 para 1,4 mm). Juízes: 3,5. Só verificação; `docs/lotes/cambio-corrente-p121.md`.
 
 **Origem (01/01/2027):** P116. Nas figuras o pinhão fica a 623–637 mm à frente do contato traseiro e 402 mm do chão; no 3D, a 643 e 346. A distância entre os eixos do câmbio varia de 36 a 59 mm nas figuras, fraca demais para mover.
 **Ler:** `docs/lotes/lugar-motor-p116.md`, `docs/lotes/conferencia-p116.md`; P111; `trans.angulo_balanca` em `dados/fatos.json` (0,06 rad; lido, uns 0,15).
@@ -1496,14 +1508,20 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
 **Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
 **Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
+**Da P121 (01/01/2027):** a casca ainda guarda balança, amortecedor e mestre antigos; refazer com o `dados/casca-ug2-encaixes.json` novo.
+**Da P131 e da P132 (01/01/2027), linhas para a casca trocar:** em `casca_ug2_detalhe.esticador`, usar `esticador_corrente` (`ec.contorno(cz)`, `ec.raio`, `ec.ponto(g, r, cz)`, graus `ec.grau(n)` de 10 a 49) e tirar o pino próprio; em `casca_ug2_pecas.py`, `guidao`: `tubo([G(0.088), G(0.143)], 0.0195, 24)`; `mestre`: origem (1,0069; −0,1780; 1,0435), girada com a barra, eixo Y do arquivo (0,2437; 0,9689; 0,0437). A forma do esticador não pode mudar: o dono diz que está certa.
 
 ## P130: cubo e platô da embreagem, acabamento
+
+**Feito (01/01/2027):** cubo refeito pelas fotos do próprio YJP88009 (3,67) e platô com bolsos fundos atrás das torres (3,5, no limite). As fotos confirmam o sentido das rampas do cubo; ângulo, e as rampas do platô, seguem supostos. Moto inteira com 625 mil triângulos. Só verificação; laudo em `docs/lotes/conferencia-p130.md`.
 
 **Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
 **Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
 **Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
 
 ## P131: esticador da corrente errado fora da casca
+
+**Feito (01/01/2027):** caracol também na suspensão, no trem de força, no catálogo e nas peças por dentro, com pino no braço e calço por dentro; teste acusa se a forma se separar da casca. Juízes 3,5 (antes 1). Conferido no navegador nos endereços do relato. Falta a casca chamar o módulo único `ref/blender/esticador_corrente.py` (P129). Só verificação; `docs/lotes/conferencia-p131.md`.
 
 **Relato do dono (01/01/2027):** só está certo na moto montada (`#MOTO/p28.9?modo=moto&sep=0&foco=0,-0.063,0.3069&cam=0.089,-0.3486,0.2202&alvo=-0.0026,-0.0741,0.2809`). Está errado em:
 - peças por dentro: `#MOTO?modo=dentro&cam=-0.1773,-0.5943,0.4119&alvo=0.2279,0.3476,0.1156`;
@@ -1524,6 +1542,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P132: direção, o que ficou da P126
 
+**Feito (01/01/2027):** guidão, punhos, manetes, cabos e cilindro mestre por uma origem só (`BARRA`, em `lab/src/pecas/freio-d.ts`), a menos de 1 mm da barra da casca; pista e porca em 4,0. **Não achados:** batente do quadro, pino da trava, medidas dos rolamentos, cáster e trail da UG2. Com o guidão virado, cabos e mangueira não foram conferidos. Só verificação; `docs/lotes/conferencia-p132.md`.
+
 **Origem (01/01/2027):** P126.
 **Fazer:**
 1. Em `#MOTO`, peças por dentro: guidão simples, manete e cilindro mestre ficam uns 15 cm abaixo do guidão da casca; levar o conjunto ao lugar, com a malha `direcao-guidao.glb`. Conferir antes o que a P112 mudou no cilindro mestre.
@@ -1535,6 +1555,20 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P133: rigidez da mola do garfo, um valor só
 
+**Feito (01/01/2027):** as duas contas usam o par de pernas, e eram suposições diferentes; agora 14 N/mm nas duas (faixa de 9 a 22, suposto), com teste que acusa divergência. Na Aula 16 o mergulho a 6 m/s² vai de 23 para 45 mm; o E009 não muda. Constante publicada não achada.
+
 **Origem (01/01/2027):** P127. A Aula 16 usa 28 N/mm e o E009 usa 14 N/mm, os dois supostos. Um pode ser por perna e o outro o par: conferir antes de mudar.
 **Fazer:** ver o que cada conta entende por esse número; procurar fonte (manuais, anúncio da mola); guardar um fato só, com a faixa, e usá-lo nos dois lugares, no TypeScript e no Python.
 **Pronto:** aula e experimento com o mesmo valor, ou a diferença explicada nos dois; casos e testes refeitos; o caderno do E009 diz o que mudou no resultado.
+
+## P134: degrau do anel do tensor e lado da aba do cubo
+
+**Origem (01/01/2027):** P113 e P130.
+**Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
+**Pronto:** anel aprovado por maioria de três juízes; lado da aba em 3,5 ou mais, ou o motivo na ficha; rampas, pares que se atravessam e testes iguais.
+
+## P135: o que ficou da P121, da P111 e da P112
+
+**Origem (01/01/2027):** relatório das três; laudos `cambio-corrente-p121.md` e `bomba-mestre-p112.md`.
+**Fazer:** tampa da embreagem (face do emblema a 143 ± 7 mm do meio nas fotos, 164 a 167 no 3D); mecanismo de troca (a chapa entra 5,9 mm na cesta da embreagem; trinco a 0,9 mm da cesta e a 2,0 da bomba de óleo); saída de baixo do radiador (15 a 20 mm abaixo da foto); reforços e curva da balança, e topo do tambor em degraus, apontados pelos juízes.
+**Pronto:** cada peça dentro da faixa da medida, ou o motivo; nenhum par novo de peças que se atravessam; páginas que as usam conferidas; juízes em 3,5 ou mais onde a forma mudar; testes passam.

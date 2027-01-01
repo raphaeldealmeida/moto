@@ -26,7 +26,7 @@ EIXO_Z, PONTA_X = -59.0, 99.3                                             # o tu
 LUGAR = Matrix(((1, 0, 0, -30.7 - PONTA_X), (0, 0, 1, -EIXO_Z), (0, -1, 0, 0), (0, 0, 0, 1)))
 PAREDE = 2.2
 # A parede de trás fica uns 5 mm mais para dentro do que as fotos pedem, e o rebaixo dela sobe até perto da borda e é mais fundo (P116): com o motor no lugar, a admissão recuou, e o
-# olhal de cima do amortecedor, que não anda porque entra na conta da E010, passa ali. O tubo de ligação, pelo mesmo motivo, é 7 mm mais curto do que a proporção das fotos (era 106,3).
+# olhal de cima do amortecedor, que não anda porque entra na conta da E010, passa ali. Na P121 o motor recuou mais 9,7 mm e o olhal subiu 17 com o pivô: o rebaixo foi junto. O tubo de ligação, pelo mesmo motivo, é 7 mm mais curto do que a proporção das fotos (era 106,3).
 FUNDO_A = 33.5                                                            # inclinação do fundo (graus)
 CANTOS = [(sx * 95.0, sy * 56.0) for sx in (-1, 1) for sy in (-1, 1)]      # as quatro orelhas: duas na frente, duas atrás
 
@@ -83,7 +83,7 @@ def corpo_f(x, y, z):
     d = forte(w, f, 7)
     # rebaixo de trás, para o amortecedor: canal de topo redondo, mais fundo no meio
     topo_ = -119.0; a = np.where(z > topo_ - 40, np.hypot(y, r_(z - (topo_ - 40), 0) * 1.12), np.abs(y)); p = 23.0 * np.sqrt(np.clip(1 - (a / 46.5) ** 2, 0, 1)) * rampa(-(z - topo_), 0, 11)
-    olho = 15.0 * rampa(-(np.abs(y) - 23), 0, 6) * rampa(-(z + 39), 0, 9); prato = 26.0 * np.sqrt(np.clip(1 - (np.abs(y) / 50) ** 2, 0, 1)) * rampa(-(z + 78), 0, 16)      # o olhal, e abaixo dele o prato da mola
+    olho = 25.5 * rampa(-(np.abs(y) - 23), 0, 6) * rampa(-(z + 20.8), 0, 2.6); prato = 34.0 * np.sqrt(np.clip(1 - (np.abs(y) / 50) ** 2, 0, 1)) * rampa(-(z + 78), 0, 16)      # o olhal, e abaixo dele o prato da mola
     return forte(d, (xb + r_(p, r_(olho, prato)) - x) * .8, 5)
 
 
@@ -99,7 +99,7 @@ def caixa_f(x, y, z):
     for cx, cy in CANTOS:
         d = r_(d, -(np.hypot(x - cx, y - cy) - 4.8))
     d = r_(d, z - sela(x))
-    d = m_(d, r_(np.abs(y) - 5, r_(np.abs(z + 33) - 13, r_(-70.3 - x, x + 64.5 + .25 * (z + 20)))))           # aba de dentro, na parede de trás (foto 00515515-5)
+    d = m_(d, r_(np.abs(y) - 5, r_(np.abs(z + 37) - 10, r_(-47.3 - x, x + 41.5 + .25 * (z + 20)))))           # aba de dentro, na parede de trás (foto 00515515-5)
     # bicos e ressaltos
     resp = np.hypot(y + 52, z + 177) - 6.4; d = suave(d, r_(resp, r_(x - 95, 60 - x)), 3); d = r_(d, -r_(np.hypot(y + 52, z + 177) - 4, 50 - x))
     dre = np.hypot(x + 56, y + 52); d = suave(d, r_(dre - 6.3, r_(z + 246, -305 - z)), 2); d = suave(d, r_(np.minimum(np.abs(y + 52), np.abs(x + 56)) - 1.2, r_(r_(np.abs(x + 56), np.abs(y + 52)) - (11 + .4 * (z + 262)), r_(r_(z + 246, -279.5 - z), r_(-69 - x, -62 - y)))), 1); d = r_(d, -r_(dre - 3.8, z + 240))

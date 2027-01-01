@@ -28,7 +28,7 @@ const e = r.cilindro, aoLongo = (d: number): P3 => [0, d * e[2], -d * e[0]];
 const TREM: Record<string, [number, number, P3][]> = {
   embreagem: [[0, 0.35, [230, 0, 0]]], primaria: [[0.05, 0.4, [120, 0, 0]]], corrente: [[0, 0.35, [-230, 0, 0]]], pinhao: [[0.08, 0.42, [-120, 0, 0]]], coroa: [[0.08, 0.42, [-130, 0, 0]]],
   cilindro: [[0.1, 0.5, aoLongo(300)]], pistao: [[0.16, 0.56, aoLongo(170)]], biela: [[0.22, 0.6, aoLongo(80)]], vira: [[0.3, 0.65, [0, -10, -90]]],
-  entrada: [[0.5, 0.95, [0, 120, 0]]], saida: [[0.5, 0.95, [0, -110, 30]]], eixo_roda: [[0.1, 0.4, [320, 0, 0]]], roda: [[0.42, 0.9, [0, 0, 330]]], carcaca: [[0.1, 0.5, [0, 0, -330]]], balanca: [],
+  entrada: [[0.5, 0.95, [0, -120, 0]]], saida: [[0.5, 0.95, [0, 110, 30]]], eixo_roda: [[0.1, 0.4, [320, 0, 0]]], roda: [[0.42, 0.9, [0, 0, 330]]], carcaca: [[0.1, 0.5, [0, 0, -330]]], balanca: [],
 };
 export const grupoDe = (nome: string, id: string): string => (/^(pinhao|placa_pinhao|parafusos_pinhao|marca_pinhao)$/.test(nome) ? 'pinhao' : nome === 'primaria' ? 'primaria' : id === 'trans.corrente' ? 'corrente' : id === 'trans.coroa' ? 'coroa' : id === 'motor.pistao' ? 'pistao' : id === 'motor.biela' ? 'biela' : id === 'motor.virabrequim' ? 'vira' : id === 'motor.cilindro' ? 'cilindro' : id === 'motor.carcaca' ? 'carcaca'
   : id === 'cambio.eixo_saida' ? 'saida' : id === 'cambio.eixo_entrada' && nome !== 'ponta_entrada' ? 'entrada' : id === 'roda.t' ? 'roda' : id === 'roda.t.eixo' ? 'eixo_roda' : id === 'quadro.balanca' ? 'balanca' : 'embreagem');

@@ -20,6 +20,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mathutils import Matrix
 from solidos import (caixa, casco, cil, circ, cone, exportar, fundido, limpar, mais, malha, menos, prisma, pronta, solido, tubo)
+import lugar_motor
 
 _pronta = pronta
 pronta = lambda ob, nome, bisel=0.0: _pronta(ob, nome, bisel, segmentos=1)       # arquivo mais leve
@@ -139,11 +140,12 @@ def alternador():
     for y in (16.5, -16.5):                                        # colunas onde o sensor é parafusado
         q = menos(cil(4.4, -13.9, 27, (73, y), n=36), cil(2.6, -15, 12, (73, y))); q.data.transform(Matrix.Rotation(math.radians(172), 4, "Z")); mais(t, q)
     fenda = caixa(58, 96, -17, 17, 14, 28.5); fenda.data.transform(Matrix.Rotation(math.radians(140), 4, "Z")); passa = caixa(76, 98, -4.4, 4.4, -52, -12.5); passa.data.transform(Matrix.Rotation(math.radians(172), 4, "Z")); menos(t, fenda, passa)     # passagem dos fios do estator e do cabo do sensor
-    # Recorte do câmbio (P116): a tampa de verdade não é redonda. Com o motor no lugar, a ponta dos eixos do câmbio, a do tambor e a tela do óleo entram nela por trás e por baixo; cada uma ganha um
-    # rebaixo na junta ou um alojamento com parede. Lugares das peças do 3D, em relação ao virabrequim (X para trás, Y para cima); as folgas de 2 mm são supostas.
-    for c, r, z1 in (((84.3, 10.8), 14.5, -26), ((64.6, -63.2), 12.5, -7), ((4.8, -100.6), 19, -3)):
+    # Recorte do câmbio (P116): a tampa de verdade não é redonda. Com o motor no lugar, a ponta do eixo de entrada do câmbio, a 2ª da saída e a tela do óleo entram nela por trás e por baixo; cada uma ganha um
+    # rebaixo na junta ou um alojamento com parede. Lugares das peças do 3D, em relação ao virabrequim (X para trás, Y para cima); as folgas de 2 mm são supostas. Com os eixos no lugar da P121, o tambor ficou fora da tampa.
+    ENT, SAI = [(lugar_motor.K[0] - q[0], q[1] - lugar_motor.K[1]) for q in (lugar_motor.ENTRADA, lugar_motor.PINHAO)]
+    for c, r, z1 in ((ENT, 11.5, -26), ((4.8, -100.6), 19, -3)):
         q = menos(cil(r + 2.6, -50, z1 + 2.6, c, n=64), torno([(83.9, -60), (160, -60), (160, 20), (83.9, 20)])); mais(t, q); menos(t, cil(r, -60, z1, c, n=64))
-    menos(t, cil(24.5, -60, -42.5, (84.3, 10.8), n=72), cil(23.5, -60, -45.5, (64.6, -63.2), n=72), cil(50.5, -60, -44.5, (129.7, -31.5), n=96))
+    menos(t, cil(19, -60, -42.5, ENT, n=72), cil(38.8, -60, -44.5, SAI, n=96))
     pronta(t, "tampa_magneto")
     car = torno([(20, -51), (92, -51), (92, -64), (88, -68), (30, -68), (20, -68)]); pronta(car, "carcaca")
     exportar(f"{SAIDA}/elet-alternador.glb", os.path.expanduser("~/tmp/el-alternador.json"), ["12 ímãs", "espessuras", "tampa e carcaça simples"])

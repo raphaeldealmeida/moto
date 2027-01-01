@@ -21,13 +21,13 @@ const vista = (a: P3, d: V3, w: number, h: number, moto = 0): Vista => ({ a: mm(
 const PISTAO = ((): P3 => { const e = estadoSusp(CURSO_MAX / 2), q = quadroDe('amortecedor', e); return [0, 1, 2].map((k) => q.o[k] + (e.L - 153) * q.z[k]) as P3; })();
 const VISTAS: Record<NomeVistaS, Vista> = {
   lado: vista([620, 0, 470], [0.05, -1, 0.1], 2150, 1240, 1), traseira: vista([215, 0, 385], [-0.12, -1, 0.14], 1060, 860, 0.5), tras: vista([240, 0, 420], [-1.05, -0.95, 0.85], 900, 800, 0.35),
-  amort: vista([425, 0, 540], [-0.3, -0.9, 0.12], 480, 425), medidas: vista([150, -100, 370], [0, -1, 0.02], 1080, 800),
+  amort: vista([440, 0, 560], [-0.3, -0.9, 0.12], 480, 425), medidas: vista([158, -100, 380], [0, -1, 0.02], 1080, 800),
   corteTras: vista(noAmort(0, -14, 158), [-0.8, -0.02, 0.19], 330, 345), corteLado: vista(noAmort(0, 0, 155), [0, -1, 0.02], 380, 370, 0.12), furos: vista(PISTAO, [-0.8, -0.02, 0.19], 96, 70),
-  aberto: vista([525, 0, 625], [-0.1, -1, 0.16], 620, 480), separado: vista([300, 0, 600], [0.1, -1, 0.2], 1650, 1120, 0.15), lomba: vista([300, 0, 484], [0.02, -1, 0.07], 1080, 1010, 0.9),
+  aberto: vista([540, 0, 645], [-0.1, -1, 0.16], 620, 480), separado: vista([300, 0, 600], [0.1, -1, 0.2], 1650, 1120, 0.15), lomba: vista([300, 0, 484], [0.02, -1, 0.07], 1080, 1010, 0.9),
 };
 /** Em tela estreita a peça grande demais para a largura é vista mais de perto, no pedaço que importa. */
 const EM_PE: Partial<Record<NomeVistaS, Vista>> = {
-  lado: vista([470, 0, 470], [0.05, -1, 0.1], 1500, 1150, 1), lomba: vista([190, 0, 560], [0.02, -1, 0.07], 970, 1180, 0.9), aberto: vista([540, 0, 600], [-0.1, -1, 0.16], 560, 560),
+  lado: vista([470, 0, 470], [0.05, -1, 0.1], 1500, 1150, 1), lomba: vista([190, 0, 560], [0.02, -1, 0.07], 970, 1180, 0.9), aberto: vista([555, 0, 620], [-0.1, -1, 0.16], 560, 560),
 };
 
 // ---------- Passeio ----------
