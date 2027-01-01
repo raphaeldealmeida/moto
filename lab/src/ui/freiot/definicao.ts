@@ -24,7 +24,7 @@ const frente = esc(r.t, -1), dir = (x: number, y: number, z: number): V3 => soma
 const vista = (a: V3, d: V3, w: number, h: number, moto = 0): Vista => ({ a: mm(a), d: mm(d), w, h, moto }), L = r.lado;
 const VISTAS: Record<NomeVistaF, Vista> = {
   lado: vista([0.52, 0, 0.5], [0.05, L, 0.12], 2150, 1180, 1), cima: vista([0.45, L * 0.05, 0.4], [0.02, L * 0.15, 1.6], 1350, 560, 0.7), separado: vista([0.46, L * 0.12, 0.49], [0.35, L, 0.35], 1500, 1180, 0.5),
-  fluido: vista([0.47, L * 0.08, 0.52], [0.25, L, 0.3], 1200, 780, 0.6), abs: vista([0.42, L * 0.06, 0.54], [0.3, L, 0.4], 1200, 840, 0.5), abs2: vista(soma(r.abs, [0.02, 0, 0.004]), [-0.55, L, 0.75], 250, 200, 0.2),
+  fluido: vista([0.47, L * 0.08, 0.52], [0.25, L, 0.3], 1200, 780, 0.6), abs: vista([0.42, L * 0.06, 0.54], [0.3, L, 0.4], 1200, 840, 0.5), abs2: vista(soma(r.abs, [0.02, 0, 0.004]), [-0.55, L, 0.75], 250, 200, 0.06),
   pinca: vista(naPinca(4, -34, 12), dir(-0.23, 0.197, 0.493), 360, 300), pincaFora: vista(naPinca(4, 14, 30), dir(-0.23, 0.197, 0.493), 460, 410), pincaCorte: vista(naPinca(0, -4, 8), dir(0.3, 0.045, 0.06), 170, 150), pincaAberta: vista(naPinca(6, 16, 72), dir(0.68, 0.17, 0.33), 420, 420),
   borracha: vista(naPinca(-1, 14.2, 24), dir(0.05, -0.008, 0.005), 30, 21),
   pedal: vista(soma(r.fimBraco, [0.075, 0, 0.07]), [0.14, L * 0.86, 0.2], 460, 360, 0.35), pedalCorte: vista(soma(r.fimBraco, [0.108, L * 0.01, 0.028]), [0.055, L * 0.56, 0.1], 360, 262), pedalAberto: vista(soma(r.fimBraco, [0.06, 0, 0.02]), [0.3, L * 0.86, 0.2], 520, 470),

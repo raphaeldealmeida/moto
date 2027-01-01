@@ -6,6 +6,7 @@ Fontes: ChapaMotoParts 00531606 e 00515363 (unidade) e 00531679 (suporte); pranc
 Como se mediu: 39 pontos marcados em seis fotos deram juntos a forma e a câmera de cada foto (erro médio de 1 a 3 pixels). Escala: a cabeça do parafuso banjo, de 14 mm
 entre faces (chave da nota de treinamento); dá 85 mm de bloco, e o desenho da nota, medido do mesmo jeito, dá 88 mm. Erro possível de uns 6 %. Não é medida.
 O suporte saiu de oito pontos em quatro fotos, com a escala da distância entre os dois furos que o prendem ao bloco; o resto caiu nos lugares previstos.
+O reforço em gancho do suporte saiu do perfil que as fotos 1, 3 e 4 dão juntas no plano x = 9,5 mm; o relevo da tampa, de duas fotos de lados opostos (P89, segunda rodada).
 A guia das mangueiras só aparece nos desenhos: a altura dela é suposta. O miolo (válvulas, bomba, motor) não aparece em foto nenhuma e não é desenhado.
 Referencial (mm): o da moto, X para a frente, Y para a esquerda, Z para cima; origem no meio da unidade. As fotos medem por (l, w, h): l desde a ponta do conector,
 w desde a face das ligações, h desde a junta com a caixa, positivo para o lado dos canais.
@@ -66,7 +67,8 @@ menos(bloco, furo("y", 7.2, DIR - 1, DIR + .35, c(25.3, 14.5)), cone(3.3, DIR - 
 FUNDO = Z(W); b = lambda l, h: (X(h), Y(l))
 for l in (19.1, 64.6):                                                    # as duas tampas grandes, na face de baixo
     menos(bloco, furo("z", 9.3, FUNDO - 1, FUNDO + .7, b(l, 22.6), 64), furo("z", 8.0, FUNDO, FUNDO + 1.5, b(l, 22.6), 64), furo("z", 7.0, FUNDO, FUNDO + 4.4, b(l, 22.6), 64))
-    t = furo("z", 6.95, FUNDO + 1.9, FUNDO + 4.3, b(l, 22.6), 64); menos(t, cone(5.5, FUNDO + 1, 5.0, FUNDO + 2.7, b(l, 22.6), n=64)); tampoes.append(t)
+    t = furo("z", 6.95, FUNDO + .5, FUNDO + 4.3, b(l, 22.6), 64); menos(t, cone(6.3, FUNDO - .1, 5.9, FUNDO + 3.2, b(l, 22.6), n=64))          # copo: borda fina, canal em volta e fundo saliente
+    mais(t, solido([(circ(4.5, b(l, 22.6), 64), FUNDO + 1.5), (circ(5.0, b(l, 22.6), 64), FUNDO + 1.9), (circ(5.0, b(l, 22.6), 64), FUNDO + 3.6)], "z")); tampoes.append(t)
 for l, h in ((14.8, 8.5), (5.7, 26.1), (69.9, 7.9), (79.0, 25.7)):
     menos(bloco, furo("z", 3.1, FUNDO - 1, FUNDO + 15, b(l, h)))
 menos(bloco, furo("z", 4.6, FUNDO - 1, FUNDO + .35, b(5.3, 14.3)), cone(3.2, FUNDO - .5, 2.5, FUNDO + 1.4, b(5.3, 14.3)), furo("z", 2.55, FUNDO + 1, FUNDO + 13, b(5.3, 14.3)))      # o outro M6
@@ -107,21 +109,23 @@ for i in range(8):
 pronta(pinos, "pinos", .12)
 T0, T1 = -20.75, -35.9                                                      # a tampa vai da aba ao topo
 tampa = casca(camada(-22.3, L - .2, .2, W - .2, 7.8, T0), camada(-22.1, L - .4, .4, W - .4, 7.6, T0 - 1.2), camada(-21.0, L - 1.5, 1.5, W - 1.5, 6.6, T0 - 1.5), camada(-20.6, L - 1.9, 1.9, W - 1.9, 6.3, -30.3), camada(-14.6, L - 7.9, 8.0, W - 8.0, 2.2, T1))
-sulco = lambda a, b_, e=.45: (lambda d: prisma([(a[0] + d[0], a[1] + d[1]), (b_[0] + d[0], b_[1] + d[1]), (b_[0] - d[0], b_[1] - d[1]), (a[0] - d[0], a[1] - d[1])], X(T1) - .35, X(T1) + 1, "x"))((lambda n: (-(b_[1] - a[1]) / n * e, (b_[0] - a[0]) / n * e))(math.hypot(b_[0] - a[0], b_[1] - a[1])))
 yz = lambda l, w: (Y(l), Z(w))
-for a, b_ in (((-1, 20.5), (64, 20.5)), ((-1, 34), (26.5, 34)), ((34.5, 34), (64, 34)), ((34.5, 33.6), (34.5, 45.5)), ((36.5, 15), (36.5, 9)), ((-1, 34), (-13, 45)), ((-1, 20.5), (-13, 10)), ((64, 34), (75.5, 45)), ((64, 20.5), (75.5, 10))):
-    menos(tampa, sulco(yz(*a), yz(*b_)))
-mais(tampa, furo("x", 2.3, X(T1) - .5, X(T1) + .35, yz(31.3, 27.4)))
+# Relevo do topo: quatro painéis e uma faixa central, separados por canais rasos (retroprojetado de duas fotos, de lados opostos; o desenho é igual girado de meia volta)
+canto = [(1.4, 16.5), (-12.6, 6.6), (-16.5, 10.6), (-6.8, 22.2), (1.4, 22.2)]; reto = [(1.3, 16.5), (1.3, 22.2), (60.1, 22.2), (60.1, 16.5)]; passa = [(27.3, 4), (27.3, 16.6), (33.7, 16.6), (33.7, 4)]
+for q in (canto, [(61.4 - l, w) for l, w in canto], reto, passa):
+    for volta in (q, [(l, 52.6 - w) for l, w in q]):
+        pts = [yz(*x) for x in volta]; area = sum(a[0] * b_[1] - b_[0] * a[1] for a, b_ in zip(pts, pts[1:] + pts[:1])); menos(tampa, prisma(pts if area > 0 else pts[::-1], X(T1) - .4, X(T1) + 1, "x"))
+menos(tampa, cone(.5, X(T1) - .7, 1.7, X(T1) + .01, yz(30.7, 26.6), "x", 32))
 vao_da_aba = lambda h=-12: casca(camada(-22.95, L + .45, -.45, W + .45, 8.6, h), camada(-22.95, L + .45, -.45, W + .45, 8.6, -20.95))      # a aba larga da caixa, com folga
-for w in (23.6, 27.4, 31.2):                                                # três dentes no meio de cada lado curto: descem do chanfro até a aba
+for w in (23.8, 26.4, 29.0):                                                # três dentes no meio de cada lado curto: descem do chanfro até a aba
     for fora, s in ((-22.3, 1), (L - .2, -1)):
         q = [(T0 + 2.2, -.9), (T0 - .9, -.9), (T0 - 1.6, 0), (-30.6, .3), (-35.0, 5.3), (-34.2, 7.2), (-30.0, 3.2), (T0 - .3, 3.0), (T0 - .3, .2), (T0 + 2.2, .2)]
-        pts = [(X(h), Y(fora + s * d)) for h, d in q]; dente = prisma(pts, Z(w + .95), Z(w - .95))
+        pts = [(X(h), Y(fora + s * d)) for h, d in q]; dente = prisma(pts, Z(w + .7), Z(w - .7))
         menos(dente, vao_da_aba()); mais(tampa, dente)          # o dente contorna a aba larga, sem entrar nela
 for l in (-4.4, 68.3):                                                      # presilhas: alça estreita que desce da tampa e abraça o dente da caixa
     for s, w in ((-1, .2), (1, W - .2)):
         zz = lambda a, b_: sorted((Z(w + s * a), Z(w + s * b_)))
-        al = caixa(X(-14.0), X(-21.6), Y(l + 2.4), Y(l - 2.4), *zz(-.6, 1.1)); menos(al, caixa(X(-15.0), X(-17.2), Y(l + 1.3), Y(l - 1.3), *zz(-3, 3)))
+        al = caixa(X(-14.4), X(-21.6), Y(l + 2.0), Y(l - 2.0), *zz(-.6, .9)); menos(al, caixa(X(-15.2), X(-17.2), Y(l + 1.1), Y(l - 1.1), *zz(-3, 3)))
         menos(al, vao_da_aba(-16.4)); menos(al, copia(caixa_e)); mais(tampa, al)
 pronta(tampa, "tampa", .3)
 
@@ -138,11 +142,13 @@ anelz = lambda re, ri, a, b_, p: menos(cil(re, a, b_, p, n=40), cil(ri, a - 1, b
 for i, (l, h) in enumerate(PORTAS, 1):
     p, z = b(l, h), E0
     pronta(anelz(8.0, 5.1, z, z + ARRUELA, p), f"arruela_{i}a", .2); z += ARRUELA
-    ol = mais(anelz(8.5, 5.25, z, z + OLHAL, p), anelz(8.5, 8.1, E0 + .35, z + 1, p)); pronta(ol, f"olhal_{i}", .15)          # a capa de borracha desce e esconde a arruela de baixo, como nas fotos
+    f = z + .03; perfil_o = [(8.33, E0 + .35), (8.38, f), (8.62, z + 1.6), (8.6, z + 4.2), (8.2, z + 6.3), (7.5, z + OLHAL - .25), (7.2, z + OLHAL - .03), (5.25, z + OLHAL - .03), (5.25, f), (8.1, f), (8.1, E0 + .35)]
+    k_ = len(perfil_o); ol = malha([(x_, y_, h_) for r, h_ in perfil_o for x_, y_ in circ(r, p, 40)], [[a * 40 + n_, a * 40 + (n_ + 1) % 40, (a + 1) % k_ * 40 + (n_ + 1) % 40, (a + 1) % k_ * 40 + n_] for a in range(k_) for n_ in range(40)])          # borracha abaulada, que afina para a cabeça e esconde a arruela de baixo, como nas fotos
+    pronta(ol, f"olhal_{i}", .15)          # a capa de borracha desce e esconde a arruela de baixo, como nas fotos
     z += OLHAL
-    pronta(anelz(8.0, 5.1, z, z + ARRUELA, p), f"arruela_{i}b", .2); z += ARRUELA
+    pronta(anelz(7.55, 5.1, z, z + ARRUELA, p), f"arruela_{i}b", .3); z += ARRUELA
     giro = [25, 8, 40, 0][i - 1]; hexa = [(p[0] + 14 / math.sqrt(3) * math.cos(math.radians(giro + 60 * k)), p[1] + 14 / math.sqrt(3) * math.sin(math.radians(giro + 60 * k))) for k in range(6)]
-    cab = comum(prisma(hexa, z, z + CABECA), solido([(circ(9, p, 48), z - 1), (circ(9, p, 48), z + CABECA - 1.2), (circ(6.9, p, 48), z + CABECA)]))
+    cab = mais(comum(prisma(hexa, z + .5, z + CABECA), solido([(circ(7.2, p, 48), z), (circ(9, p, 48), z + 1.5), (circ(9, p, 48), z + CABECA - 1.2), (circ(6.9, p, 48), z + CABECA)])), cil(6.8, z, z + 1, p, n=48))
     mais(cab, cil(4.95, NZ - 13, z + .5, p, n=40)); menos(cab, cil(2.6, NZ - 14, NZ + 6.5, p, n=32), furo("x", 1.5, p[0] - 7, p[0] + 7, (p[1], E0 + ARRUELA + OLHAL / 2), 24))      # oco, com o furo de lado por onde o fluido passa
     pronta(cab, f"banjo_{i}", .2)
 
@@ -171,46 +177,76 @@ CH, TOPO = 2.5, -39.4                                                       # es
 INC = math.radians(36)                                                     # a aba da frente sobe 36 graus em relação à chapa
 NA_ABA = lambda s, y, e=0: (47.0 + s * math.cos(INC) - e * math.sin(INC), y, TOPO + s * math.sin(INC) + e * math.cos(INC))
 M6A, M6B = (X(14.3), Y(5.3)), (X(14.5), Z(25.3))                            # o de baixo (x, y) e o da ponta (x, z)
-chapa = prisma(casco([(-16.5, 29.5, 6.5), (-17, -40.5, 6), (46.9, 39.4, .1), (46.9, -45.5, .1), (-4, 39.3, .1)], 40), TOPO - CH, TOPO)
 n_aba = lambda x: (x - 47.0) / math.cos(INC)
 N1, N2, N3 = (n_aba(17.2), 65.4), (n_aba(79.4), 29.4), (n_aba(80.5), -27.7)
-chata = casco([(*N2, 8.5), (*N3, 8.5), (-.6, -45.4, .1), (-.6, 39.3, .1)], 48)
-lado = casco([(*N1, 9), (*N2, 8.5), (-.6, 39.3, .1), (-46.5, 41, 1.5)], 48)          # braço da terceira porca, mais baixo que a chapa
 def no_plano(c_, e0, e1):
     """Prisma de contorno (s, y) no plano inclinado, entre as alturas e0 e e1."""
     n = len(c_); return malha([NA_ABA(a_, y_, e) for e in (e0, e1) for a_, y_ in c_], [list(range(n)), list(range(n, 2 * n))] + [[k, (k + 1) % n, n + (k + 1) % n, n + k] for k in range(n)])
 
 
+def degrau(t):
+    t = max(0.0, min(1.0, t)); return t * t * (3 - 2 * t)
+
+
+def altura(x, y):
+    """Face de cima da estampa: a chapa, a aba inclinada e, do lado esquerdo, o degrau que desce da chapa até o braço da terceira porca. Dobras com raio, como na foto."""
+    d = (47.0 - x) * math.tan(INC); k = 2.2; sobe = k * math.log1p(math.exp(d / k)) if d < 60 else d
+    return TOPO - d + sobe * degrau((42.8 + 9 * degrau((9.5 - x) / 2.5) - y) / 6.0)          # para trás do braço a chapa segue plana até a beira
+
+
+PASSO = 1.0; xs = [-28 + PASSO * i for i in range(int(122 / PASSO) + 1)]; ys = [-50 + PASSO * i for i in range(int(130 / PASSO) + 1)]; nx, ny = len(xs), len(ys)
+def normal(x, y, e=.25):
+    return Vector((-(altura(x + e, y) - altura(x - e, y)) / (2 * e), -(altura(x, y + e) - altura(x, y - e)) / (2 * e), 1)).normalized()
+
+
+cima = [Vector((x, y, altura(x, y))) for x in xs for y in ys]; baixo = [v - normal(v.x, v.y) * CH for v in cima]; q_ = nx * ny; i_ = lambda i, j: i * ny + j
+faces = []
+for i in range(nx - 1):
+    for j in range(ny - 1):
+        a_, b_, c_, d_ = i_(i, j), i_(i + 1, j), i_(i + 1, j + 1), i_(i, j + 1)
+        faces += [[a_, b_, c_], [a_, c_, d_], [q_ + c_, q_ + b_, q_ + a_], [q_ + d_, q_ + c_, q_ + a_]]
+beira = [i_(i, 0) for i in range(nx)] + [i_(nx - 1, j) for j in range(1, ny)] + [i_(i, ny - 1) for i in range(nx - 2, -1, -1)] + [i_(0, j) for j in range(ny - 2, 0, -1)]
+faces += [[a_, q_ + a_, q_ + b_, b_] for a_, b_ in zip(beira, beira[1:] + beira[:1])]
+estampa = malha([tuple(v) for v in cima + baixo], faces)
+fundido(estampa, .5, 14, 60000)                                            # alisa antes de recortar o contorno: a dobra ganha raio e a beira não afina
 ym, R_ = (N2[1] + N3[1]) / 2, 110                                          # borda da frente, côncava entre as duas porcas
-chata = menos(no_plano(chata, -CH, 0), no_plano([(N3[0] + 8.5 + R_ - 3.6 + R_ * math.cos(2 * math.pi * k / 200), ym + R_ * math.sin(2 * math.pi * k / 200)) for k in range(200)], -CH - 9, 9))
-lado = menos(no_plano(lado, -CH, 0), no_plano([(N3[0] + 8.5 + R_ - 3.6 + R_ * math.cos(2 * math.pi * k / 200), ym + R_ * math.sin(2 * math.pi * k / 200)) for k in range(200)], -CH - 9, 9))
-parede = [(-4.0, TOPO), (47, TOPO), (47, TOPO - 2.2), (8.4, TOPO - 1.8 - 38.6 * math.tan(INC)), (2, TOPO - 14)]            # parede entre a chapa e o braço
-YT = DIR - 4.4                                                             # plano da orelha da ponta
-tira = lambda *c_: prisma([(z, x) for x, z in casco(c_, 40)], YT - CH, YT, "y")
-partes = [chata, lado, prisma([(z, x) for x, z in parede], 37.2, 39.7, "y"), caixa(-9, 12, YT - CH, -44, TOPO - CH, TOPO),
-          tira((M6B[0], M6B[1], 10.3), (1, -23, 9)), tira((1, -23, 9), (-6.5, TOPO - 1, 1.4), (10.5, TOPO - 1, 1.4)),
-          caixa(8, 10.5, YT - 7, 38.5, TOPO - 10.5, TOPO - .5)]              # por último, o reforço em pé por baixo da chapa, da parede até a orelha (foto 4)
+cava = lambda: no_plano([(N3[0] + 8.5 + R_ - 2.6 + R_ * math.cos(2 * math.pi * k / 200), ym + R_ * math.sin(2 * math.pi * k / 200)) for k in range(200)], -60, 60)
+reta = lambda c_: prisma([(47 + a_ * math.cos(INC), y_) for a_, y_ in casco(c_, 48)], -80, 40)          # raios medidos no plano da aba
+plano_ = prisma(casco([(-16.5, 29.5, 6.5), (-12.6, -34.9, 10.4), (47, 39.4, .1), (47, -45.5, .1), (9, 35.4, .1)], 40), -81, 41)
+mais(plano_, reta([(*N2, 8.5), (*N3, 8.5), (-1, -45.4, .1), (-1, 39.3, .1)]), reta([(*N1, 9), (*N2, 8.5), (-1, 34, .1), (-45.6, 34.5, .6)]))
+chapa = comum(estampa, plano_)
+YT = DIR - 4.4; RD = 4.6                                                   # plano da orelha da ponta; raio de dentro da dobra do braço
+arco = lambda r_, a0, a1, n=12: [(YT + RD + r_ * math.cos(math.radians(a0 + (a1 - a0) * k / n)), TOPO + RD + r_ * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+braco = prisma([(-42.0, TOPO), (-42.0, TOPO - CH)] + arco(RD + CH, 270, 180) + [(YT - CH, -30), (YT, -30)] + arco(RD, 180, 270), -9, 12.3, "x")          # sai da chapa e vira para cima
+ORELHA = [(12.3, -33), (12.1, -24), (11.2, -19.5), (8.9, -14.9), (3.9, -9.8)] + [(M6B[0] + 10.3 * math.cos(math.radians(g_)), M6B[1] + 10.3 * math.sin(math.radians(g_))) for g_ in range(40, 241, 8)] + [(-14.6, -19.6), (-11.4, -23.2), (-9.5, -27.5), (-9, -33)]          # contorno da foto 2
+orelha_s = prisma([(z, x) for x, z in ORELHA], YT - CH, YT, "y")
+# reforço em pé por baixo da chapa, da parede até passar da orelha, onde sobe em gancho: o perfil (y, z) coincide nas fotos 1, 3 e 4
+GANCHO = [(33, TOPO - 1), (33, TOPO - 10), (-50, TOPO - 9.6), (-56, TOPO - 8.4), (-61, TOPO - 6.0), (-65, TOPO - 2.2), (-67.2, TOPO + 3.4), (-67.6, TOPO + 9), (-67.4, TOPO + 17.4), (-66.6, TOPO + 18.2), (-59.6, TOPO + 18.4), (-59.6, TOPO + 4), (-58.0, TOPO - 1)]
+gancho = prisma(GANCHO, 8, 10.5, "x")
+filete = [prisma([(-6, -43), (-6, -50), (-9.3, -50)][::1] + [(-9.2 - 6 * (1 - math.cos(math.radians(a_))), -50.4 + 6 * math.sin(math.radians(a_))) for a_ in (20, 45, 70, 90)] + [(-15.2, -42)], TOPO - CH, TOPO)]
+partes = [braco, orelha_s, gancho, *filete]
 for s, y in (N1, N2, N3):                                                  # porcas soldadas, de dois lados retos
-    partes += [ligar(NA_ABA(s, y, -CH - 3.2), NA_ABA(s, y, -.5), 6.6, 40), no_plano([(s + a_, y + b_) for a_, b_ in arredondado(-6.1, 6.1, -8.3, 8.3, 4.6)], -.5, 1.3)]
+    partes += [ligar(NA_ABA(s, y, -CH - 3.2), NA_ABA(s, y, -.5), 6.6, 40), no_plano([(s + a_, y + b_) for a_, b_ in arredondado(-6.1, 6.1, -8.3, 8.3, 4.6)], -.5, 1.8)]
 bpy.ops.object.select_all(action="DESELECT"); [o.select_set(True) for o in (*partes, chapa)]; bpy.context.view_layer.objects.active = chapa; bpy.ops.object.join()
-fundido(chapa, .4, 8, 12000)                                                # estampada: as dobras saem com raio
+fundido(chapa, .36, 14, 22000)                                                # estampada: as dobras saem com raio
 menos(chapa, prisma([(24 + .1 + u, -11.1 + v) for u, v in arredondado(-7.2, 7.2, -8.8, 8.8, 6.6)], TOPO - 9, TOPO + 4))          # furo oblongo
 menos(chapa, cil(6.3, TOPO - 9, TOPO + 4, M6A), furo("y", 6.3, YT - 9, YT + 9, (M6B[1], M6B[0])))
 for s, y in (N1, N2, N3):
     menos(chapa, ligar(NA_ABA(s, y, -CH - 9), NA_ABA(s, y, 9), 2.75, 32))
+menos(chapa, cava())
 pronta(chapa, "suporte")
-pronta(prisma(arredondado(-22, 3.8, -44.4, -16, 3), TOPO + .02, FUNDO - .02), "almofada", .3)
+pronta(comum(prisma([(-23.4, -16.4), (-23.4, -46), (5.6, -46), (5.6, -41.2), (3.7, -14.7)], TOPO + .05, TOPO + 1.6), prisma(casco([(-16.5, 29.5, 6), (-12.6, -34.9, 9.9), (30, 0, 1), (30, -44.8, .1)], 40), TOPO - 1, TOPO + 3)), "almofada", .15)          # lâmina fina colada na chapa; espessura suposta
 
 
 def coxim(eixo, f0, s, c_):
     """Borracha com gola dos dois lados da chapa; f0: face da chapa que olha para o bloco; s: sentido em que fica o bloco."""
-    k = [(9.6, f0), (9.6, f0 + s * 3.0), (8.8, f0 + s * 3.7)]; q = [(9.6, f0 - s * (CH + 3.0)), (9.6, f0 - s * CH)]
+    k = [(9.6, f0 + s * .08), (9.6, f0 + s * 3.0), (8.8, f0 + s * 3.7)]; q = [(9.6, f0 - s * (CH + 3.0)), (9.6, f0 - s * (CH + .08))]
     o = solido([(circ(r, c_, 40), h) for r, h in k][::s], eixo); mais(o, solido([(circ(r, c_, 40), h) for r, h in q][::s], eixo), cil(6.2, *sorted((f0 - s * (CH + .5), f0 + s * .5)), c_, eixo, 40))
     return menos(o, cil(4.55, f0 - 12, f0 + 12, c_, eixo, 48))
 
 
 def luva(eixo, f0, face, s, c_):
-    o = mais(cil(4.45, *sorted((f0 - s * (CH + 3.6), face - s * .02)), c_, eixo, 48), cil(8.0, *sorted((f0 - s * (CH + 3.05), f0 - s * (CH + 4.3))), c_, eixo, 48))
+    o = (cil(4.45, *sorted((f0 - s * (CH + 4.3), face - s * .02)), c_, eixo, 48))
     return menos(o, cil(3.15, f0 - 15, f0 + 15, c_, eixo, 40))
 
 
@@ -232,5 +268,5 @@ pronta(menos(ligar(a[0], a[1], 7.5, 48), ligar(a[0] - n_ * 3, a[1] + n_ * 3, 3.2
 
 exportar(SAIDA, REL, [
     "escala: cabeça do parafuso banjo com 14 mm entre faces (nota de treinamento, freio dianteiro); erro possível de uns 6 %",
-    "guia das mangueiras: só nos desenhos; altura, espessura e bolsos supostos", "espessura da chapa do suporte (2,5 mm) e comprimento dos parafusos", "profundidade dos furos e dos tampões",
+    "guia das mangueiras: só nos desenhos; altura, espessura e bolsos supostos", "espessura da chapa do suporte (2,5 mm) e da almofada (1,6 mm), e comprimento dos parafusos", "profundidade dos furos e dos tampões",
     "olhais e canais da guia: altura lida nas pontas cortadas das fotos", "miolo não desenhado"])
