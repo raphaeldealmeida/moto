@@ -158,8 +158,8 @@ f("u41.1", "casco_cima casco_baixo flange_solda gargalo boca reforco_sensor cola
 # ---- 13. Tampas laterais (P92)
 S["tampa-lateral-"] = (None, "", "ref/blender/tampas_laterais_ug2.py (Blender 4.2), P92", "Forma pelas cinco fotos do anúncio da tampa esquerda, com ajuda de duas da direita. A escala vem do tamanho da tela nas fotos da moto inteira e pode errar uns 5 %; a espessura da parede (2,5 mm) e os raios são supostos. Nada medido.")
 JL_ = "Juízes às cegas, terceira rodada: 3,1 e 3,1 de 5, abaixo da meta de 3,5. Contorno, orelhas, pinos e parafusos batem com as fotos; na peça, os vincos são mais vivos, o lado de dentro é mais plano e a ponta de trás, mais redonda."
-a("tampa-lateral-e"); f("u54.9", "casca tela moldura parafusos pinos", nota="Peça usada, 2025-2026; o anúncio não mostra o código. O adesivo não é desenhado. A cor é mais clara que a real, para o relevo aparecer. " + JL_)
-a("tampa-lateral-d"); f("u54.10", "casca tela moldura parafusos pinos", nota="É o espelho da esquerda, conferido nas fotos da direita; só a torre do pino da frente muda, uns 17 mm mais alta. O adesivo não é desenhado. A cor é mais clara que a real. " + JL_)
+a("tampa-lateral-e"); f("u54.9", "casca tela moldura parafusos pinos", nota="Peça usada, 2025-2026; o anúncio não mostra o código. O adesivo não é desenhado. A cor é mais clara que a real, para o relevo aparecer. Aliviada, é também a da moto inteira (P95). " + JL_)
+a("tampa-lateral-d"); f("u54.10", "casca tela moldura parafusos pinos", nota="É o espelho da esquerda, conferido nas fotos da direita; só a torre do pino da frente muda, uns 17 mm mais alta. O adesivo não é desenhado. A cor é mais clara que a real. Aliviada, é também a da moto inteira (P95). " + JL_)
 
 # ---- 14. Capa do tanque (P92)
 S["capa-tanque"] = ("MOTO/u41.1", "Ver o tanque que fica embaixo dela", "ref/blender/capa_tanque_ug2.py (Blender 4.2), P92", "Forma pelas fotos dos anúncios; o lugar na moto, pelas fotos em volta dela. A escala vem do furo da boca, que recebe a tampa do tanque. A espessura (2,5 mm) é suposta. Nada medido.")

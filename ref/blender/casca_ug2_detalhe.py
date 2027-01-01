@@ -254,19 +254,6 @@ def tampa_tanque(P, SAIDA):
 
 # ---------- abas do tanque, tampas laterais, protetor da corrente ----------
 def corpo(P, SAIDA):
-    # tampas laterais: na casca da artista havia um vão; a da UG2 é fechada, com uma tela de colmeia em cavidade
-    fecha = [(.330, .690), (.360, .640), (.420, .612), (.500, .592), (.540, .609), (.600, .640), (.640, .661), (.655, .680), (.600, .690), (.480, .694), (.380, .694)]; rede = [(.334, .7035), (.420, .7055), (.500, .699), (.545, .686), (.584, .675), (.490, .631), (.494, .649)]
-    y = lambda x, z: .1665 - .10 * max(0, .625 - z) - .05 * max(0, x - .56)
-    for s in (1, -1):
-        S = lambda x, z: ((x, s * y(x, z), z), R(0, s, 0)); P("fosco", painel(arredonda(fecha, .010), S, 0, .010, .002, .012, tampa=True))
-        yr = lambda x, z: float(np.interp(z, [.630, .660, .678, .690, .706], [.1700, .1722, .1722, .1690, .1575])) - .05 * max(0, x - .54); T = lambda x, z: ((x, s * yr(x, z), z), R(0, s, 0))
-        P("tela", painel(rede, T, 0, .006, .0005, .008)); F, V = [], []
-        for x in np.arange(.34, .585, .0062):
-            for j, z in enumerate(np.arange(.633, .706, .0054)):
-                a = x + (.0031 if j % 2 else 0)
-                if dentro_de(np.array([a]), np.array([z]), rede)[0] > .0035:
-                    k = len(V); V += [(a + .0023 * math.sin(q), s * (yr(a, z) + .0006), z + .0023 * math.cos(q)) for q in np.radians(range(0, 360, 60))]; F.append(list(range(k, k + 6)))
-        P("sulco", (np.array(V), F)); q = reamostra(rede, .01); P("grafite", tubo([(x, s * (yr(x, z) + .0002), z) for x, z in q + q[:1]], .0017, 8))
     # protetor da corrente: chapa cheia com a janela em cunha e dois parafusos
     S = lambda x, z: ((x, .1005 + .012 * max(0, x - .2), z), R(0, 1, 0)); chapa = [(.400, .474), (.180, .468), (.0, .457), (-.155, .447), (-.050, .4375), (.030, .396), (.055, .384), (.130, .399), (.165, .411), (.300, .430), (.352, .436)]
     P("fosco", painel(arredonda(chapa, .006), S, 0, .003, .0018, .010, [arredonda([(.168, .432), (.125, .4415), (.012, .4405), (.046, .417), (.085, .414)], .003)], tampa=True), loft([[(.400, y, .474), (.0, y, .457), (-.155, y, .447), (-.155, y, .444), (.0, y, .454), (.400, y, .471)] for y in (.060, .099)]))
