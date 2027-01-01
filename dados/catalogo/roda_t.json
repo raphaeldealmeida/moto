@@ -297,7 +297,7 @@
   },
   {
    "id": "quadro.balanca",
-   "nome": "Balança (contexto)",
+   "nome": "Balança",
    "sistema": "sis.roda_t",
    "funcao": "Braço que liga o eixo traseiro ao quadro e oscila com o monoamortecedor; o pivô fica perto do pinhão para a corrente variar pouco.",
    "noGrafo": true,

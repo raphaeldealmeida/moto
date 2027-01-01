@@ -16,7 +16,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from solidos import (caixa, casco, cil, circ, comum, cone, copia, esfera, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, solido, tubo)
+from mathutils import Matrix
+from solidos import (PECAS, caixa, casco, cil, circ, comum, cone, copia, esfera, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, solido, tubo)
 
 _pronta = pronta
 pronta = lambda ob, nome, bisel=0.0: _pronta(ob, nome, bisel, segmentos=1)       # arquivo mais leve
@@ -147,8 +148,8 @@ def bomba():
     pronta(faixa(SUCCAO, 2.22, -5.95, -0.02), "oleo_rasgo_succao"); pronta(faixa(RECALQUE, 2.22, -5.95, -0.02), "oleo_rasgo_recalque")
     pronta(mais(cil(4.52, X_PISTAO, 13.5, (YV, ZV), "x"), triangulo(0.82, 0, ZV)), "oleo_alivio")
     pronta(menos(oval(1.95, 0, ZV), cil(5.66, -30, 30, (YV, ZV), "x")), "oleo_retorno")
-    pronta(mais(menos(tubo(suave([(-10.3, 1, -5.9), (-11, 0.5, -14), (4, 0, -30), (32, 0, -37), (43.5, 0, -41), (45, 0, -44.5), (45, 0, -47.4)]), 3.2, 24), caixa(-40, 60, -20, 20, -5.96, 5), caixa(20, 80, -20, 20, -60, -47.45))), "oleo_succao")
-    pronta(menos(tubo(suave([(10, 1, -4), (10, 0.5, -10.5), (18, 0, -15.5), (45, 0, -16.5), (60, 0, -16.2), (66.6, 0, -14), (67.4, 0, -11.5), (67.4, 0, -9.5)]), 2.5, 24), caixa(-20, 30, -20, 20, -5.96, 5)), "oleo_recalque")
+    pronta(mais(menos(tubo(suave([(-10.3, 1, -5.9), (-10.5, -4.5, -12.5), (0, -5, -21), (20, -6.5, -23), (52, -11.2, -24), (80, -16, -27), (101, -20.5, -34), (110.5, -22, -42), (112, -22, -45), (112, -22, -47.4)]), 3.2, 24), caixa(-40, 60, -20, 20, -5.96, 5), caixa(80, 140, -50, 10, -60, -47.45))), "oleo_succao")
+    pronta(menos(tubo(suave([(10, 1, -4), (10, 0.5, -9), (16, -3, -12.6), (35, -5, -13), (50, -5, -13.3), (59, -7, -16.4), (66, -1.4, -15.4), (67.4, 0, -12.6), (67.4, 0, -9.5)]), 2.5, 24), caixa(-20, 30, -20, 20, -5.96, 5)), "oleo_recalque")
     exportar(f"{SAIDA}/oleo-bomba.glb", os.path.expanduser("~/tmp/ol-bomba.json"), ["escala: rotor de 32 mm", "interior da válvula", "galerias: caminho"])
 
 
@@ -217,6 +218,9 @@ def _toro(rr, rs, c, n=96, m=16):
 
 
 XT, ZT = 45.0, -50.5                                              # eixo da tela e fundo do alojamento; a tampa fica do lado esquerdo
+# A tela é construída em XT e levada ao lugar dela (P106): à frente e abaixo do tambor seletor, no fundo do motor, como na foto de lado do manual de
+# serviço da FI ABS (p. 93 do PDF) e na prancha 11 da UG2. O ponto exato é suposição (±25 mm); é TELA em lab/src/pecas/oleo-viva.ts.
+LUGAR_TELA = (112.0 - XT, -22.0, 0.0)
 
 
 def tela():
@@ -252,6 +256,8 @@ def tela():
     menos(t, cil(5, z(154), z(146), T), menos(cil(18, z(126), z(123.5), T), cil(15.8, z(127), z(122), T))); pronta(t, "tampa_tela", 0.4)
     pronta(o, "oleo_tela")
     pronta(cil(3.35, z(-0.02), z(-2.95), T), "oleo_tela_saida"); pronta(cil(3.95, 18, XT - 17.1, (0, z(115)), "x"), "oleo_entrada")
+    for ob in PECAS:
+        ob.data.transform(Matrix.Translation(LUGAR_TELA))
     exportar(f"{SAIDA}/oleo-tela.glb", os.path.expanduser("~/tmp/ol-tela.json"), ["alojamento, malha e entrada do óleo"])
 
 

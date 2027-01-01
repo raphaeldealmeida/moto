@@ -124,11 +124,13 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
 | P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | feito (01/01/2027) |
 | P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | feito (01/01/2027) |
-| P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | aberta |
-| P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | aberta |
+| P106 | Moto inteira, "Peças por dentro": peças que ainda se atravessam (tela e galerias de óleo com o câmbio; escape com o termostato; velas com o comando; bobinas com o corpo de borboleta) | 3D | feito (01/01/2027) |
+| P107 | Moto inteira, "Peças por dentro": pôr a balança e o amortecedor, que já têm malha, e o pinhão da página do câmbio depois da P82 | 3D | feito (01/01/2027) |
 | P108 | Comprimir sem perda os arquivos de `lab/public/pecas/detalhado/` (65 para 28 MB) e fixar a ordem do sorteio das peças que somem em "Ver de perto" | site | aberta |
 | P109 | Tensor, vista da boca: sulco entre a placa e as garras, degraus junto do anel de trava e borda do flange | 3D | aberta |
 | P110 | Platô da embreagem (`u17.5`) em 3D: refazer por foto melhor; as torres altas são supostas | 3D | aberta |
+| P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
+| P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1206,6 +1208,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Origem (01/01/2027):** na P99 o duto voltou ao comprimento da foto, mas faz um S na saída da caixa, e a tampa ficou em 3,3. No 3D, corpo de borboleta, injetor, tubo e caixa estão na horizontal; a p. 39 da nota de treinamento e as fotos da tampa (o duto sobe uns 27°) indicam uns 30° com a frente para baixo.
 **Junto:** na página da injeção, o cabeçote simples e a boca da admissão ficam 60 a 70 mm longe do lugar do cabeçote detalhado, e o sensor de temperatura difere por isso (P102); acertar aqui.
+**Junto (P106):** a caixa de ar entra no amortecedor e o coletor na junta da tampa (dois pares da lista em `lab/test/apoio/pares-por-dentro.ts`). O triângulo virabrequim, entrada e saída do câmbio parece girado uns 50° em relação à foto da p. 89 do manual de serviço da FI ABS: conferir junto com o lugar do motor.
 **Ler:** P97, P98 e P99; nota de treinamento da FI USD, p. 36, 37, 39, 45 e 47; `lab/src/pecas/inj-caixa.ts`, `inj-viva.ts`, `injecao.ts`; `ref/blender/caixa_ar_ug2.py`; `lab/test/inj-vizinhos.test.ts`.
 **Fazer:** medir o ângulo em duas figuras ou mais, com a faixa; conferir também o lugar do motor, que no 3D parece uns 3 cm acima e 1 cm à frente do desenho de lado, e decidir se ele entra aqui ou vira pendência própria; girar o conjunto junto, com a saída na boca do cabeçote; refazer duto, mangueira, cabos e câmeras; julgar de novo só a tampa com o duto.
 **Pronto:** ângulo com fonte e faixa; duto sem o S, com o comprimento da foto (±10 %); tampa com média ≥ 3,5, ou o motivo na ficha; nenhuma exceção no teste dos vizinhos; seis perguntas, cortes e "Separar" conferidos em tela larga e no celular.
@@ -1250,6 +1253,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P106: peças que se atravessam em "Peças por dentro"
 
+**Feito (01/01/2027):** tela do óleo, termostato, escape, velas e bobinas foram para onde os manuais mostram, e fios e galerias ficaram livres; as distâncias exatas são supostas. De 176 pares que se tocavam ficaram 104, todos em `docs/lotes/pares-p106.md` com o motivo, e `lab/test/atravessam.test.ts` acusa par novo. 14 são erros que esperam a P101 (2), a P111 (10) e a P112 (2). Só verificação. (Os "254" da origem contavam os dois sentidos: eram 142 pares.)
+
 **Origem (01/01/2027):** com as malhas do lote 2 da P91, os pares que se atravessam caíram de 417 para 254, mas ficaram à vista conflitos entre páginas que supuseram cada uma o seu lugar: a tela de óleo, a galeria de recalque e a do câmbio atravessam o tambor seletor; o tubo de escape simples atravessa o termostato, a tampa dele e a mangueira de derivação; as velas atravessam o comando; as bobinas, o corpo de borboleta.
 **Ler:** P91 (lote 2); `lab/test/moto-por-dentro.test.ts` (`LONGE`); `lab/src/pecas/oleo*.ts`, `cambio*.ts`, `valv-viva.ts`, `arref-viva.ts`; manuais de serviço (cárter, bomba de óleo, tambor seletor, cabeçote).
 **Fazer:** listar os 254 pares por script e separar encaixe de montagem, folga de desenho e erro; decidir cada erro pelo manual, e não pela página mais fácil de mudar; acertar a página do sistema e a moto inteira juntas; teste com a lista do que pode se tocar, e por quê.
@@ -1257,6 +1262,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Não fazer:** encolher peça para caber; mudar conta de experimento.
 
 ## P107: balança, amortecedor e pinhão em "Peças por dentro"
+
+**Feito (01/01/2027):** balança, amortecedor e as peças deles entraram em "Peças por dentro" na posição da moto parada, e o pinhão é o da página do câmbio, com o passo da 520. Os arquivos da tela foram de 4,10 para 4,29 MB. Só verificação.
 
 **Origem (01/01/2027):** a balança e o amortecedor têm malha (`susp-t-*.glb`) e nunca entraram nessa tela. O pinhão usa a forma da página do trem de força, porque o do câmbio estava pequeno para a corrente 520 (P82).
 **Fazer:** pôr a balança, o amortecedor e as peças deles no lugar da moto parada, na ordem certa ao separar; depois da P82, usar o pinhão corrigido.
@@ -1284,3 +1291,17 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** procurar foto melhor (skill `referencias`); decidir qual face a prancha 17 da UG2 mostra; rever as torres, que são supostas.
 **Pronto:** média ≥ 3,5 ou o motivo na ficha; sem colisão, montada e separada; a tampa continua a mais externa na moto inteira.
 **Não fazer:** mudar conta de experimento; extrudar contorno de foto.
+
+## P111: linha da corrente, largura da balança e lugar do pivô
+
+**Origem (01/01/2027):** P106. A corrente a 105 mm do meio da moto e a largura da balança são supostas e não combinam: a balança entra 14,7 mm na coroa e 7,4 mm na corrente, que ainda passa na altura do pivô. A torre do silencioso e a mangueira do freio traseiro também cruzam a balança. São 10 dos 14 erros da lista.
+**Ler:** `docs/lotes/pares-p106.md`; `lab/test/apoio/pares-por-dentro.ts`; P05 (monoshock); pranchas da balança, da roda traseira e do quadro na UG2; fotos do giro por trás e por baixo.
+**Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
+**Pronto:** os 10 pares saem da lista ou ganham o motivo escrito; páginas do trem de força, da suspensão traseira e do freio traseiro conferidas; testes passam.
+**Não fazer:** mudar os fatos do monoshock sem fonte nem a conta de experimento; encolher peça para caber.
+
+## P112: tampa da bomba d'água e cilindro mestre dianteiro
+
+**Origem (01/01/2027):** P106. A tampa da bomba entra 6,7 mm na tampa da embreagem, e o cilindro mestre, 11,7 mm no tubo direito do garfo.
+**Fazer:** acertar os dois lugares pelas fotos do giro e pelas pranchas da UG2.
+**Pronto:** os dois pares saem da lista; páginas do arrefecimento, da embreagem e do freio dianteiro conferidas; testes passam.

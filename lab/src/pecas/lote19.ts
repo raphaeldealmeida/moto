@@ -21,8 +21,8 @@ export const COTAS_LOTE19: Record<string, string> = {
   'p39.13': `interruptor da embreagem: caixa 22 × 16 × 14 mm (${SUP}), na base da manete esquerda (suposição de posição)`,
   'p39.18': `chave de ignição: cilindro Ø 30 × 28 mm (${SUP}), sobre a mesa do garfo (suposição de posição; na moto de verdade fica perto do painel)`,
   'p24.3': `CDI: caixa 80 × 52 × 25 mm (${SUP}), acima da bateria (a bateria vem dos fatos eletrica.bateria_x e _z; o lugar do CDI é suposição, e a UG2 injetada tem ECU em vez de CDI)`,
-  'p24.7': `bobina de ignição esquerda: cilindro Ø 40 × 70 mm (${SUP}) atrás do cabeçote, à esquerda (suposição de posição)`,
-  'p24.8': `bobina de ignição direita: cilindro Ø 40 × 70 mm (${SUP}) atrás do cabeçote, à direita (suposição de posição)`,
+  'p24.7': `bobina de ignição esquerda, da vela central: cilindro Ø 40 × 70 mm (${SUP}) logo atrás da coluna de direção, entre as longarinas do quadro e sob o tanque (manual de serviço da FI ABS, p. 46 e 144; o ponto exato é suposição, ±30 mm)`,
+  'p24.8': `bobina de ignição direita, de saída dupla, das duas velas laterais: cilindro Ø 40 × 70 mm (${SUP}), ao lado da esquerda (mesmas fontes; o ponto exato é suposição, ±30 mm)`,
   'p31.10': `interruptor do cavalete lateral: caixa 25 × 20 × 15 mm (${SUP}), no pivô do cavalete lateral (suposição de posição)`,
   'p29.2': `pedaleira do piloto, direita: pino Ø 18 mm × 70 mm e suporte de 40 × 20 × 60 mm (${SUP}); posição x = 0,58 m, z = 0,36 m, y = ±0,20 m (suposição, sem foto calibrada)`,
   'p29.14': `pedaleira do piloto, esquerda: espelho da direita (suposição de tamanho e posição)`,
@@ -68,13 +68,12 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
   const cChave = soma(fr.topoGarfo, [0.0, 0, 0.012]);
   g.push({ id: 'p39.18', cor: '#b9c0c9', explosao: [0, 0, 0.1], rotulo: cChave, formas: [{ tipo: 'cilindro', centro: cChave, eixo: [0, 0, 1], raio: 0.015, comprimento: 0.028 }] });
 
-  // CDI sobre a bateria e bobinas atrás do cabeçote.
-  const cCdi: V3 = naBateria(el, 0, 0, el.dimsBateria[2] / 2 + 0.03);
+  // CDI sobre a bateria e bobinas atrás da coluna de direção.
+  const cCdi: V3 = naBateria(el, 0, 0, el.dimsBateria[2] / 2 + 0.036);
   g.push({ id: 'p24.3', cor: '#6b7480', explosao: [0, 0, 0.12], rotulo: cCdi, formas: [{ tipo: 'caixa', centro: cCdi, ex: el.frenteBat, dims: [0.08, 0.052, 0.025] }] });
-  const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.1));
   for (const [id, sy] of [['p24.7', L], ['p24.8', R]] as [string, number][]) {
-    const c = comY(soma(cabecote, esc(f, -0.11)), sy * 0.045);
-    g.push({ id, cor: '#3b6fb6', explosao: [-0.1 * f[0], 0, -0.1 * f[2]], rotulo: c, formas: [{ tipo: 'cilindro', centro: c, eixo: f, raio: 0.02, comprimento: 0.07 }] });
+    const c: V3 = [0.975, sy * 0.042, 0.79];
+    g.push({ id, cor: '#3b6fb6', explosao: [0, sy * 0.1, 0.02], rotulo: c, formas: [{ tipo: 'cilindro', centro: c, eixo: fr.u, raio: 0.02, comprimento: 0.07 }] });
   }
   const cLat: V3 = [0.72, 0.11, 0.24];
   const cSw: V3 = soma(cLat, [0.02, 0, 0.02]);
@@ -86,7 +85,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
     return { id, cor: '#9aa3ad', explosao: [0, sy * 0.15, -0.05], rotulo: c,
       formas: [cx(soma(c, [0, -sy * 0.03, 0.015]), [0.04, 0.06, 0.02]), { tipo: 'cilindro', centro: soma(c, [0, sy * (comp / 2 - 0.02), 0]), eixo: Y, raio: 0.009, comprimento: comp }] };
   };
-  g.push(pedal('p29.2', 0.58, 0.36, R, 0.07), pedal('p29.14', 0.58, 0.36, L, 0.07));
+  g.push(pedal('p29.2', 0.588, 0.36, R, 0.07), pedal('p29.14', 0.588, 0.36, L, 0.07));
   g.push(pedal('p29.10', 0.20, 0.42, R, 0.06), pedal('p29.17', 0.20, 0.42, L, 0.06));
 
   // Cavaletes.

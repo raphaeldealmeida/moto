@@ -11,7 +11,7 @@ export interface Sistema {
   cor: (malha: string) => string;
   /** 0 = espelho, 1 = fosco; sem isto, 0,6. */ aspereza?: (malha: string) => number;
   /** Onde fica cada exemplar, no referencial do arquivo; sem isto, um só, como veio do Blender. */ copias?: (malha: string) => THREE.Matrix4[] | undefined;
-  /** Malhas feitas em código, em mm. */ geradas?: Record<string, () => Gerada>;
+  /** Malhas feitas em código, em mm. `naMoto`: como a peça está na moto parada, quando isso muda a forma dela (a mola do amortecedor). */ geradas?: Record<string, (naMoto?: boolean) => Gerada>;
   /** Onde a malha fica em #MOTO, quando `lugar` só serve à ficha (peça centrada, suspensão esticada): o lugar em que a página do sistema a desenha. */ naMoto?: (malha: string) => THREE.Matrix4 | undefined;
   /** Nome na ficha → malhas do arquivo que o formam. */ conjuntos?: Record<string, string[]>;
 }
@@ -51,8 +51,9 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     return { cor: (n) => PARTES_T[n]?.cor ?? (n === 'presilha' ? '#b9bec6' : '#8f86a8'), lugar: parte === 'pinca' ? base(frente, r.c, Y, r.centroPinca) : parte === 'disco' ? base(frente, r.c, Y, [r.eixo[0], r.yDisco, r.eixo[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], parte === 'reserva' ? r.reservatorio : r.fimBraco) };
   }],
   ['susp-t-', async (parte) => {
-    const s = await import('../pecas/susp-viva'), em = (curso: number) => { const q = s.quadroDe(parte as 'balanca', s.estadoSusp(curso)); return base(q.x, q.y, q.z, emMetros(q.o)); }, parada = em(s.CURSO_PARADA);
-    return { lugar: em(0), naMoto: () => parada, cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
+    const s = await import('../pecas/susp-viva'), e0 = s.estadoSusp(0), parada = s.estadoSusp(s.CURSO_PARADA), em = (e: typeof e0, n?: string) => { const q = s.quadroDe(parte as 'balanca', e, n ? s.PARTES[n]?.anda : undefined); return base(q.x, q.y, q.z, emMetros(q.o)); };
+    // na ficha, a balança solta e o amortecedor do comprimento do desenho; em #MOTO, tudo na posição da moto parada: a haste entra no corpo e a mola encurta, como na página da suspensão
+    return { lugar: em(e0), naMoto: (n) => em(parada, n).multiply(new THREE.Matrix4().makeTranslation(...emMetros(s.deslocarSusp(n, parada, 0)))), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: (naMoto) => ({ pontos: s.posMola(naMoto ? parada.L : s.DESENHO), indice: s.INDICE_MOLA }) } };
   }],
   ['suporte-motor-', async (parte) => {      // X do arquivo sobe da ponta do motor para as do quadro; Z sai da moto; os 10° para a frente são supostos (prancha 24)
     const a = 10 * RAD, X: V3 = [Math.sin(a), 0, Math.cos(a)], frente: V3 = [Math.cos(a), 0, -Math.sin(a)], tras = frente.map((x) => -x) as V3;
@@ -148,7 +149,7 @@ export function sistemaDe(arquivo: string): Promise<Sistema> {
 export function montarSoltas(s: Sistema, nomes: string[], doArquivo: Map<string, THREE.BufferGeometry>, naMoto = false): THREE.Group {
   const g = new THREE.Group(), volta = s.lugar.clone().invert();
   for (const n of nomes.flatMap((x) => s.conjuntos?.[x] ?? [x])) {
-    const nova = s.geradas?.[n]?.(); let geo = doArquivo.get(n);
+    const nova = s.geradas?.[n]?.(naMoto); let geo = doArquivo.get(n);
     if (nova) { geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(Array.from(nova.pontos, (x) => x / 1000), 3)); geo.setIndex(nova.indice); geo.computeVertexNormals(); }
     if (!geo) throw new Error(`peça sem malha: ${n}`);
     const mat = new THREE.MeshStandardMaterial({ color: s.cor(n), metalness: 0, roughness: s.aspereza?.(n) ?? 0.6, side: nova?.fita ? THREE.DoubleSide : THREE.FrontSide });

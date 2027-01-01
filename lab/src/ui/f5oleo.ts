@@ -12,7 +12,7 @@ import { CAMINHO_OLEO, centrosRotores, FORMAS_ROTORES, geometriaOleo, LOBOS_ROTO
 import { esc, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d';
 import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
-import { CAMINHOS, COTAS_OLEO, EIXO_EMBREAGEM, EIXO_MOTOR, estadoOleo, GIRO_MAX, GIRO_MIN, giroOleo, INDICE_MOLA_OLEO, P_ABRE, PARTES_OLEO, PONTOS_VAO, posMolaOleo, poseOleo, RASGOS, RAZAO_BOMBA, ROTOR, VALVULA, vaos, type ArquivoOleo, type CorOleo, type EstadoOleo, type P2, type P3, type Vao } from '../pecas/oleo-viva';
+import { CAMINHOS, COTAS_OLEO, EIXO_EMBREAGEM, EIXO_MOTOR, estadoOleo, GIRO_MAX, GIRO_MIN, giroOleo, INDICE_MOLA_OLEO, P_ABRE, PARTES_OLEO, PONTOS_VAO, posMolaOleo, poseOleo, RASGOS, RAZAO_BOMBA, ROTOR, TELA, VALVULA, vaos, type ArquivoOleo, type CorOleo, type EstadoOleo, type P2, type P3, type Vao } from '../pecas/oleo-viva';
 import { h, num } from './comum';
 import { chamadas, cortar, materialDeCorte, passeio, type Chamada } from './mecanismo';
 import { girarEmYMoto, malha, mostrarFicha as ficharPeca, procedimentos, v3 } from './tres';
@@ -484,6 +484,8 @@ function montarDentro(el: HTMLElement) {
 
   // ---------- Aparência ----------
   const PLANOS: Record<Exclude<Corte, 'nao'>, THREE.Plane> = { valvula: new THREE.Plane(new THREE.Vector3(0, -1, 0), VALVULA.y / 1000), frente: new THREE.Plane(new THREE.Vector3(0, 0, -1), VALVULA.z / 1000), cima: new THREE.Plane(new THREE.Vector3(0, -1, 0), 0) };
+  /** A tela fica mais baixa que a bomba e o filtro: o corte de cima desce um degrau para passar por ela. */
+  const DEGRAU = new THREE.Plane(new THREE.Vector3(0, -1, 0), TELA[1] / 1000);
   const CASCA = new Set(['alojamento_filtro', 'alojamento_tela', 'tampa_filtro']), GRANDE = new Set(['oleo_filtro_fora', 'oleo_tela', 'oleo_pregas', 'oleo_filtro_dentro']), INTEIRA = new Set(['malha_tela']);
   function aplicar() {
     const { corte, ver } = estado, aberta = estado.exAlvo > 0, planos = corte === 'nao' ? null : [PLANOS[corte]];
@@ -491,7 +493,7 @@ function montarDentro(el: HTMLElement) {
       const p = PARTES_OLEO[nome], daBomba = p.arquivo === 'bomba' && !['oleo_succao', 'oleo_recalque'].includes(nome);
       m.visible = (ver === 'tudo' || daBomba) && !((corte === 'frente' || corte === 'valvula') && (!daBomba || nome.startsWith('parafuso'))) && !(corte === 'valvula' && ['engrenagem_bomba', 'trava', 'rotor_dentro'].includes(nome)) && !(corte === 'cima' && p.arquivo === 'motor') && !(aberta && !!p.oleo) && !(corte === 'nao' && GRANDE.has(nome));
       const vidro = corte === 'nao' && !aberta && CASCA.has(nome); mat.opacity = vidro ? 0.22 : 1; mat.depthWrite = !vidro; m.renderOrder = vidro ? 5 : 0;
-      cortar(mat, planos); if (INTEIRA.has(nome)) mat.userData.corte.value = 0; mat.needsUpdate = true;
+      cortar(mat, corte === 'cima' && p.arquivo === 'tela' ? [DEGRAU] : planos); if (INTEIRA.has(nome)) mat.userData.corte.value = 0; mat.needsUpdate = true;
     }
     for (const c of cheios) { c.m.visible = !aberta; cortar(c.mat, planos); c.mat.needsUpdate = true; }
     luz2.intensity = aberta ? 2.8 : 0.8; fim.visible = ver === 'tudo' && corte === 'nao' && !aberta;
@@ -504,12 +506,12 @@ function montarDentro(el: HTMLElement) {
   const NOMES: Nome[] = [
     { t: 'Engrenagem do motor', parte: 'engrenagem_motor', em: [EIXO_MOTOR[0] + 8, EIXO_MOTOR[1] + 12, 33], l: ['geral'] }, { t: 'Engrenagem da embreagem', parte: 'engrenagem_embreagem', em: [EIXO_EMBREAGEM[0] + 6, EIXO_EMBREAGEM[1] + 61, 32.5], l: ['geral'] },
     { t: 'Engrenagem da bomba', parte: 'engrenagem_bomba', em: [-20, -18, 32], l: ['geral', 'grafico'] }, { t: 'Engrenagem', parte: 'engrenagem_bomba', em: [0, 27, 31.5], l: ['aberta', 'bomba'] },
-    { t: 'Tela', parte: 'gaiola_tela', em: [45, 16, -130], l: ['geral'] }, { t: 'Filtro de papel', parte: 'papel', em: [90, 12, 45], l: ['geral', 'grafico'] }, { t: 'Para o virabrequim, o comando e o câmbio', parte: 'oleo_saida', em: [111, 73, -22.5], l: ['geral'] },
+    { t: 'Tela', parte: 'gaiola_tela', em: [112, -6, -130], l: ['geral'] }, { t: 'Filtro de papel', parte: 'papel', em: [90, 12, 45], l: ['geral', 'grafico'] }, { t: 'Para o virabrequim, o comando e o câmbio', parte: 'oleo_saida', em: [111, 73, -22.5], l: ['geral'] },
     { t: 'Face do motor, com os dois rasgos', parte: 'face_motor', em: [-20, 20, -0.1], l: ['aberta'] }, { t: 'Rotor de dentro', parte: 'rotor_dentro', em: [0, 9, 12.9], l: ['aberta'] }, { t: 'Rotor de fora', parte: 'rotor_fora', em: [0, 17.5, 8], l: ['aberta'] },
     { t: 'Corpo', parte: 'corpo_bomba', em: [17, 12, 14], l: ['aberta', 'bomba'] }, { t: 'Trava', parte: 'trava', em: [-6.3, 0, 32.9], l: ['aberta'] },
     { t: 'Pistão', parte: 'pistao_alivio', em: [-2, 32.6, 8.2], l: ['aberta'] }, { t: 'Mola', parte: 'mola_alivio', em: [-12, 31.4, 8.2], l: ['aberta'] }, { t: 'Arruela', parte: 'arruela_alivio', em: [-27.4, 32.4, 8.2], l: ['aberta'], larga: true },
     { t: 'Cresce e puxa', parte: 'corpo_bomba', em: [-9, 8, 8.2], l: ['frente'], vao: 'puxado' }, { t: 'Encolhe e empurra', parte: 'corpo_bomba', em: [9, 8, 8.2], l: ['frente'], vao: 'empurrado' }, { t: 'Válvula de alívio', parte: 'corpo_bomba', em: [-14, 27.4, 8.2], l: ['frente'], larga: true },
-    { t: 'Tela', parte: 'gaiola_tela', em: [59.6, 0, -92], l: ['cima'] }, { t: 'Bomba', parte: 'corpo_bomba', em: [18.2, 0, 9], l: ['cima'] }, { t: 'Papel em pregas', parte: 'papel', em: [105, 0, 40], l: ['cima'] }, { t: 'Óleo limpo', parte: 'oleo_filtro_dentro', em: [92, 0, 48], l: ['cima'] }, { t: 'Boca de borracha', parte: 'boca_filtro', em: [101, 0, -5], l: ['cima'], larga: true },
+    { t: 'Tela', parte: 'gaiola_tela', em: [126.6, -22, -92], l: ['cima'] }, { t: 'Bomba', parte: 'corpo_bomba', em: [18.2, 0, 9], l: ['cima'] }, { t: 'Papel em pregas', parte: 'papel', em: [105, 0, 40], l: ['cima'] }, { t: 'Óleo limpo', parte: 'oleo_filtro_dentro', em: [92, 0, 48], l: ['cima'] }, { t: 'Boca de borracha', parte: 'boca_filtro', em: [101, 0, -5], l: ['cima'], larga: true },
     { t: 'Vem da saída da bomba', parte: 'corpo_bomba', em: [10.4, 27.4, -3], l: ['valvula'] }, { t: 'Volta para a entrada', parte: 'corpo_bomba', em: [0.3, 27.4, -3.6], l: ['valvula'] }, { t: 'Furo de retorno', parte: 'corpo_bomba', em: [2.8, 27.4, 1.4], l: ['valvula'] },
     { t: 'Pistão', parte: 'pistao_alivio', em: [5.8, 27.4, 11], l: ['valvula'] }, { t: 'Mola', parte: 'mola_alivio', em: [-19, 27.4, 11.7], l: ['valvula'] }, { t: 'Arruela', parte: 'arruela_alivio', em: [-26.6, 27.4, 12], l: ['valvula'], larga: true },
   ];

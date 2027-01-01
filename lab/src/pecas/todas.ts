@@ -2,7 +2,7 @@
 import { geometriaArref } from './arrefecimento';
 import { geometriaDirecao } from './direcao';
 import { geometriaEletrica } from './eletrica';
-import { geometriaFreioD, type Geometria } from './freio-d';
+import { geometriaFreioD, type Geometria, type V3 } from './freio-d';
 import { geometriaFreioT } from './freio-t';
 import { geometriaInjecao } from './injecao';
 import { geometriaOleo } from './lubrificacao';
@@ -39,4 +39,8 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null; /** S�
     ...geometriaDaMalha().map((g) => ({ g, pagina: null, ...(g.id in NA_MOTO ? {} : { soFicha: true as const }) })),
   ];
 }
+/** A balança é contexto (translúcida) nas páginas do freio e do trem de força, e peça como as outras na moto inteira (P107), onde se separa para cá (m). */
+export const CONTEXTO_NA_MOTO: Record<string, V3> = { 'quadro.balanca': [0.0215, 0, -0.0088] };
+/** A peça aparece em "Peças por dentro" da moto inteira (#MOTO)? */
+export const apareceNaMoto = (x: { g: Geometria; soFicha?: true }) => !x.soFicha && (!x.g.contexto || x.g.id in CONTEXTO_NA_MOTO);
 export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);

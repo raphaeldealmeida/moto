@@ -304,13 +304,14 @@ else:
     # Radiador: x, z (mm) e inclinação dos fatos arrefecimento.radiador_x, _z e _inclinacao; o topo pende para a frente (P99).
     RX, RZ, RI = 1022, 567.5, -0.594
     R = lambda x, y, z: Vector((RX + cos(RI) * x - sen(RI) * z, y, RZ + sen(RI) * x + cos(RI) * z))
-    T = lambda x, y, z: Vector((918 + 0.819 * x + 0.574 * z, y, 562 - 0.574 * x + 0.819 * z))
+    YT = -44                                                      # o termostato fica à direita da saída do escape (P106)
+    T = lambda x, y, z: Vector((918 + 0.819 * x + 0.574 * z, YT + y, 562 - 0.574 * x + 0.819 * z))
     B = lambda x, y, z: Vector((812.6 + x, -125 - z, 336.3 + y))
     def mang(nome, P, ro, ri, g0, g1):
         C = curva(P, retas="if"); pronta(cano(C, ro, ri), nome)
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
-    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(0, 3, 52), T(0, 13, 58), T(1, 27, 59.5), T(3, 70, 62), T(4.5, 84, 64), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
+    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-15, 50, 60), T(-15, 95, 62), T(-6, 128, 68), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
     u = Vector((0.15, 0, 0.99)).normalized(); P0 = Vector((934, -119, 404)); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
     mang("mangueira_fria", [BF - w * 15, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
     # Tubo em T: sobe quase em pé, como na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.
@@ -325,5 +326,5 @@ else:
     for i, (y, z) in enumerate(((-153, 351.3), (-131, 321.3))):
         pronta(parafuso((X0 + 5.6, y, z), (1, 0, 0), 14), f"parafuso_t_{i + 1}", 0.3)
     # Derivação em "C": sai do cabeçote para a frente, desce e volta para trás até o ramo do T.
-    mang("mangueira_derivacao", [T(40, 0, -52), T(66, 0, -52), Vector((944.5, -12, 464)), Vector((950, -27, 445)), Vector((964, -48, 419)), Vector((979, -70, 395)), Vector((982, -87, 375)), Vector((973, -100.5, 353)), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
+    mang("mangueira_derivacao", [T(40, 0, -52), T(66, 0, -52), Vector((944.5, -49, 464)), Vector((950, -56, 445)), Vector((964, -67, 419)), Vector((979, -80, 395)), Vector((982, -90, 375)), Vector((973, -100.5, 353)), RB + (RB - RA) * 0.06, RB - (RB - RA) * 0.42], 10.8, 8.25, 0.6, 1.0)
     exportar(SAIDA, REL, ["percurso das mangueiras entre as pontas; diâmetros pelas abraçadeiras da prancha 14 da UG2 (23 e 19 mm)"])

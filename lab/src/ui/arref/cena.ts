@@ -132,7 +132,7 @@ export function cenaArref(est: Estudio) {
   // ---------- Quadro ----------
   function pintar(novo: QuadroA) {
     q = novo; const { dt, quente, T } = q, passo = (de: number, ate: number, s: number) => (quente ? ate : de + Math.sign(ate - de) * Math.min(Math.abs(ate - de), dt / s)); ex = passo(ex, q.abre, q.abre > ex ? 7 : 3); porMola(T);
-    kTermo = passo(kTermo, +(q.corte === 'termostato'), 1.1); kBomba = passo(kBomba, +(q.corte === 'bomba'), 1.1); planoT.constant = 0.045 * (1 - suave(kTermo)); planoB.constant = 0.1262 + 0.034 * (1 - suave(kBomba)); vPas += ((q.ligada ? (q.estrada ? PAS_DEVAGAR : 5) : 0) - vPas) * Math.min(1, dt * 2.5); if (q.anda) giroPas -= vPas * dt;
+    kTermo = passo(kTermo, +(q.corte === 'termostato'), 1.1); kBomba = passo(kBomba, +(q.corte === 'bomba'), 1.1); planoT.constant = -QUADROS.termostato.o[1] / 1000 + 0.045 * (1 - suave(kTermo)); planoB.constant = 0.1262 + 0.034 * (1 - suave(kBomba)); vPas += ((q.ligada ? (q.estrada ? PAS_DEVAGAR : 5) : 0) - vPas) * Math.min(1, dt * 2.5); if (q.anda) giroPas -= vPas * dt;
     const a = parteRadiador(T); corT(T, cq); corFria(T, cr); cm.copy(cq).lerp(cr, a); const vivaR = a > 0.02 ? 1 : 0, vivaD = 1 - a > 0.02 ? 1 : 0;
     for (const v of vivas.values()) {
       const quer = opacidade(v); v.op = quente ? quer : quer > v.op ? Math.min(quer, esmaecer(v.op, true, dt)) : Math.max(quer, esmaecer(v.op, false, dt)); v.m.visible = v.op > 0.02; if (!v.m.visible) continue; const { nome, me, arquivo } = v, mat = me.mat;

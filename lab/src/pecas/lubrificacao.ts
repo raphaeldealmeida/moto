@@ -9,6 +9,7 @@
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
 import { comY, esc, soma, type Geometria, type V3 } from './freio-d';
+import { CAMINHOS, TELA } from './oleo-viva';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -50,12 +51,14 @@ export function refOleo(s: Subst = {}): RefOleo {
   const raioFiltro = valor('oleo.filtro_diametro', s) / 2;
   const comprimentoFiltro = valor('oleo.filtro_comprimento', s);
   // Filtro: embaixo, entre o virabrequim e a embreagem, logo atrás da bomba d'água; o elemento entra de fora para dentro.
-  const filtroXZ: V3 = [K[0] - 0.038, 0, K[2] - 0.086];
+  const filtroXZ: V3 = [engrenagem[0] + 0.09, 0, engrenagem[2]];   // 90 mm à frente da bomba, como nas malhas (ref/blender/oleo_ug2.py)
   const filtro = comY(filtroXZ, DIREITA * (Y_CARCACA - comprimentoFiltro / 2));
   const tampaFiltro = comY(filtroXZ, DIREITA * (Y_CARCACA + 0.006));
   const raioTela = valor('oleo.tela_diametro', s) / 2;
   const comprimentoTela = valor('oleo.tela_comprimento', s);
-  const telaXZ: V3 = [(K[0] + I[0]) / 2 - 0.03, 0, K[2] - 0.095];
+  // Tela: no fundo do motor, à frente e abaixo do tambor seletor do câmbio. Foto de lado do motor no manual de serviço da FI ABS (p. 89; versão anterior,
+  // painel de antes do TFT): a boca da tela fica a uns 90 mm do tambor, e a prancha 11 da UG2 a mostra entrando por baixo de tudo. O ponto é suposição, ±25 mm (P106).
+  const telaXZ: V3 = [engrenagem[0] + TELA[0] / 1000, 0, engrenagem[2] + TELA[1] / 1000];
   const tela = comY(telaXZ, ESQUERDA * (Y_CARCACA - comprimentoTela / 2));
   const tampaTela = comY(telaXZ, ESQUERDA * (Y_CARCACA + 0.008));
   // Cabeçote: o mesmo centro que o trem de força e o arrefecimento desenham. O interruptor fica atrás, no alto
@@ -143,44 +146,47 @@ export function geometriaOleo(s: Subst = {}): Geometria[] {
   });
 
   // Galerias (furos da carcaça, do cilindro e do cabeçote): só o caminho do óleo.
+  // Caminho suposto, entre as pontas certas, livre do tambor, dos garfos, do virabrequim e das engrenagens (P106). Os dois primeiros são os das malhas da página do óleo.
   const rg = 0.004;
+  const daMalha = ([x, y, z]: readonly number[]): V3 => [r.engrenagem[0] + x / 1000, r.engrenagem[1] + DIREITA * (z - 27.5) / 1000, r.engrenagem[2] + y / 1000];
   const fimTela = comY(r.tela, ESQUERDA * (Y_CARCACA - r.comprimentoTela));
   g.push({
     id: 'oleo.galeria_succao', cor: '#6b4a1e', explosao: [0, 0, -0.08], rotulo: soma(esc(soma(fimTela, B), 0.5), [0, 0, -0.05]),
-    formas: [{ tipo: 'tubo', raio: rg * 1.4, pontos: [fimTela, soma(fimTela, [0, -ESQUERDA * 0.02, -0.004]), comY(soma(esc(soma(fimTela, B), 0.5), [0, 0, -0.01]), -0.03), comY(B, B[1] - DIREITA * 0.012), B] }],
+    formas: [{ tipo: 'tubo', raio: 0.0032, pontos: [fimTela, ...CAMINHOS.puxa.p.slice(1, -1).map(daMalha), B] }],
   });
   const dentroFiltro = comY(r.filtro, DIREITA * (Y_CARCACA - r.comprimentoFiltro));
   g.push({
     id: 'oleo.galeria_recalque', cor: '#a0522d', explosao: [0, 0, -0.12], rotulo: soma(esc(soma(B, dentroFiltro), 0.5), [0, 0, 0.05]),
-    formas: [{ tipo: 'tubo', raio: rg, pontos: [soma(B, [0.045, 0, 0.012]), soma(B, [0.06, -DIREITA * 0.01, 0.0]), comY(soma(dentroFiltro, [-0.02, 0, 0.0]), dentroFiltro[1] - DIREITA * 0.008), dentroFiltro] }],
+    formas: [{ tipo: 'tubo', raio: 0.0025, pontos: [...CAMINHOS.empurra.p.slice(0, -1).map(daMalha), daMalha([67.4, 0, -9.5])] }],
   });
-  // Pelo centro do filtro até a tampa da embreagem, que leva o óleo à ponta do virabrequim (manual 7-4, e → f).
-  const yTampa = DIREITA * (Y_CARCACA + 0.002);
-  const pontaVira = comY(r.virabrequim, DIREITA * 0.09);
+  // Pelo centro do filtro até a tampa da embreagem, que leva o óleo à ponta do virabrequim (manual 7-4, e → f): o canal corre dentro da parede da tampa, por fora da embreagem.
+  const yTampa = DIREITA * 0.131;
+  const pontaVira = comY(r.virabrequim, DIREITA * 0.096);
   g.push({
     id: 'oleo.galeria_virabrequim', cor: '#a0522d', explosao: soma(esc(Yd, 0.1), [0, 0, 0.04]), rotulo: soma(pontaVira, [0.04, DIREITA * 0.03, 0.03]),
-    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * (Y_CARCACA - 0.004)), comY(soma(r.filtro, [-0.012, 0, 0.03]), yTampa), comY(soma(r.virabrequim, [-0.02, 0, -0.03]), yTampa), comY(r.virabrequim, yTampa), pontaVira] }],
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * (Y_CARCACA - 0.004)), comY(soma(r.filtro, [0.002, 0, 0.004]), DIREITA * 0.124), comY(soma(r.filtro, [0.01, 0, 0.03]), yTampa), comY(soma(r.virabrequim, [-0.003, 0, -0.02]), yTampa), comY(r.virabrequim, DIREITA * 0.125), pontaVira] }],
   });
-  // Sobe pela carcaça e pelo cilindro (ao lado da camisa) até o cabeçote: comando de válvulas e o interruptor (7-4, g).
+  // Da boca do filtro, sobe entre o virabrequim e o câmbio e pelo cilindro (ao lado da camisa) até o cabeçote: comando de válvulas e o interruptor (7-4, g).
   const base = comY(soma(soma(r.virabrequim, esc(e, 0.05)), esc(f, -0.06)), DIREITA * 0.045);
-  const alto = comY(soma(soma(r.cabecote, esc(e, 0.0)), esc(f, -0.06)), DIREITA * 0.045);
+  const noCilindro = (alto: number, y: number): V3 => comY(soma(soma(r.virabrequim, esc(e, alto)), esc(f, -0.06)), y);
+  const alto = comY(soma(r.cabecote, esc(f, -0.06)), ESQUERDA * 0.03);
   g.push({
     id: 'oleo.galeria_cabecote', cor: '#a0522d', explosao: soma(esc(e, 0.12), esc(f, -0.08)), rotulo: soma(esc(soma(base, alto), 0.5), soma(esc(f, -0.05), [0, DIREITA * 0.03, 0])),
-    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(soma(r.filtro, [-0.01, 0, 0.025]), DIREITA * 0.07), soma(base, esc(e, -0.03)), base, alto, comY(soma(r.interruptor, esc(r.eixoInterruptor, -0.012)), -DIREITA * 0.01), soma(r.interruptor, esc(r.eixoInterruptor, -0.006))] }],
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * 0.0405), comY(soma(r.filtro, [0, 0, 0.006]), DIREITA * 0.034), comY(soma(r.filtro, [0, 0, 0.028]), DIREITA * 0.036), comY(soma(r.filtro, [-0.0145, 0, 0.062]), DIREITA * 0.045), comY(soma(r.filtro, [-0.023, 0, 0.102]), DIREITA * 0.045), base, noCilindro(0.075, DIREITA * 0.03), noCilindro(0.112, DIREITA * 0.026), noCilindro(0.135, ESQUERDA * 0.001), noCilindro(0.16, ESQUERDA * 0.022), alto, comY(soma(r.interruptor, esc(r.eixoInterruptor, -0.02)), r.interruptor[1]), soma(r.interruptor, esc(r.eixoInterruptor, -0.006))] }],
   });
-  // Lado esquerdo: atravessa a carcaça até os eixos do câmbio e o bico do pistão (7-5, h → i → j).
-  const yCambio = ESQUERDA * 0.085;
-  const travessia = comY(soma(r.filtro, [-0.02, 0, 0.012]), ESQUERDA * 0.06);
+  // Lado esquerdo: da boca do filtro, passa à frente do tambor seletor e sobe entre ele e o virabrequim até os eixos do câmbio e o bico do pistão (7-5, h → i → j).
+  const yCambio = ESQUERDA * 0.067;
+  const travessia = comY(soma(r.filtro, [0.002, 0, 0.037]), ESQUERDA * 0.058);
   g.push({
     id: 'oleo.galeria_cambio', cor: '#a0522d', explosao: esc(Ye, 0.14), rotulo: soma(comY(r.embreagem, yCambio), [0, 0, -0.05]),
-    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * 0.07), comY(r.filtro, 0), travessia, comY(soma(r.embreagem, [0.02, 0, -0.03]), yCambio), comY(r.embreagem, yCambio)] }],
+    formas: [{ tipo: 'tubo', raio: rg, pontos: [comY(r.filtro, DIREITA * 0.042), comY(soma(r.filtro, [0.002, 0, 0.016]), 0), travessia, comY(soma(r.embreagem, [0.03, 0, -0.03]), yCambio), comY(r.embreagem, yCambio)] }],
   });
   // Bico (jet) que esguicha óleo por baixo do pistão, alimentado pela galeria do câmbio.
   g.push({
     id: 'oleo.bico_pistao', cor: '#3c8f5a', explosao: soma(esc(e, -0.05), esc(Ye, 0.12)), rotulo: soma(r.bico, soma(esc(f, -0.05), [0, 0, 0.02])),
     formas: [
       { tipo: 'cilindro', centro: r.bico, eixo: e, raio: 0.0035, comprimento: 0.014 },
-      { tipo: 'tubo', raio: 0.0025, pontos: [travessia, comY(soma(travessia, [0, 0, 0.04]), r.bico[1]), soma(r.bico, esc(e, -0.007))] },
+      { tipo: 'tubo', raio: 0.0025, pontos: [travessia, comY(soma(travessia, [-0.012, 0, 0.06]), ESQUERDA * 0.059), comY(soma(r.bico, esc(e, -0.03)), ESQUERDA * 0.056), soma(r.bico, esc(e, -0.007))] },
     ],
   });
 

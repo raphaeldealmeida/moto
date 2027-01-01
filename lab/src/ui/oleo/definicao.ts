@@ -17,7 +17,7 @@ const VISTAS: Record<NomeVistaO, Vista> = {
   bomba: g([0, 9, 8], [0, 0, 1], 70, 62),
   rotores: g([0, 1, 8], [0, 0, 1], 52, 46),
   valvula: g([-5, 19, 8], [0, 0, 1], 66, 60),
-  linha: g([50, 0, -56], [0, 1, 0.001], 272, 170, 0, [1, 0, 0]),
+  linha: g([54, 0, -56], [0, 1, 0.001], 272, 186, 0, [1, 0, 0]),
   filtro: g([90, 0, 28], [0, 1, 0.001], 108, 100, 0, [1, 0, 0]),
   motor: c([30, 456, -712], [0.82, 0.24, -0.55], 260, 385, 0.4),
   esquerda: c([0, 420, -712], [-1, 0.2, -0.2], 340, 400, 0.6),
@@ -27,7 +27,7 @@ const VISTAS: Record<NomeVistaO, Vista> = {
   desmonta: c([60, 310, -700], [1, 0.34, -0.55], 460, 330, 0.25),
 };
 /** Em tela estreita, o que é comprido é visto de outro jeito. */
-const EM_PE: Partial<Record<NomeVistaO, Vista>> = { lado: c([0, 500, -780], [1, 0.1, -0.1], 1500, 1150, 1), linha: g([50, 0, -58], [0, 1, 0.001], 170, 300, 0, [0, 0, -1]) };
+const EM_PE: Partial<Record<NomeVistaO, Vista>> = { lado: c([0, 500, -780], [1, 0.1, -0.1], 1500, 1150, 1), linha: g([54, 0, -58], [0, 1, 0.001], 186, 300, 0, [0, 0, -1]) };
 
 export interface PassoO extends Pergunta<VerO> { historia: Historia; /** segundos até o fim do caminho da câmera. */ dura?: number; cam: [number, NomeVistaO][] }
 const uni = (cor: string, t: string) => `<b style="color:color-mix(in srgb, ${cor} 68%, currentColor)">${t}</b>`;
@@ -39,7 +39,7 @@ export const PASSOS: PassoO[] = [
   { pergunta: 'Dentro da bomba há dois rotores. Como eles levam o óleo?', opcoes: ['O de dentro bate o óleo, como uma hélice', 'O vão entre eles cresce de um lado e puxa, encolhe do outro e empurra', 'Um pistão vai e volta dentro deles'], certa: 1, resposta: 'Pelos vãos. Cada vão cresce num lado e puxa o óleo para dentro; depois encolhe no outro lado e o empurra para fora.', ver: 'bomba', historia: 'vaos', cam: [[0, 'rotores']],
     mais: `A bomba cortada, vista do lado direito da moto. O rotor de dentro tem 4 pontas e gira fora do centro do rotor de fora, que tem 5 vãos. Por isso o espaço entre os dois muda de tamanho ao longo da volta. Siga o vão de contorno preto: enquanto cresce ele fica ${puxa('azul')} e puxa óleo do canal de entrada; enquanto encolhe fica ${empurra('vermelho')} e o empurra para o canal de saída. O medidor mostra o tamanho dele (suposto). O rotor de fora dá 4 voltas enquanto o de dentro dá 5. Os dois canais chegam por trás da bomba; aqui aparecem por cima, como num raio X, e o desenho deles é suposto.` },
   { pergunta: 'Tela, bomba e filtro de papel: em que ordem o óleo passa por eles?', opcoes: ['Filtro de papel, bomba, tela', 'Bomba, tela, filtro de papel', 'Tela, bomba, filtro de papel'], certa: 2, resposta: 'Tela, bomba, filtro de papel. A tela, de malha larga, protege a bomba; o papel, fino, vem depois dela.', ver: 'linha', historia: 'ordem', cam: [[0, 'linha']],
-    mais: `O corte visto de cima. Siga o óleo se enchendo: primeiro a tela, no fundo do motor, depois a bomba, depois o filtro de papel. A tela tem malha larga: segura as lascas grandes, que estragariam os rotores, e quase não atrapalha a bomba a puxar. Um papel fino ali dificultaria a sucção; por isso ele fica depois da bomba, que tem força para empurrar o óleo por ele. O óleo é ${sujo('marrom')} até atravessar o papel, e ${limpo('amarelo')} depois. O lugar das três peças e os canais entre elas são aproximados: foram postos na mesma altura para caberem num corte só.` },
+    mais: `O corte visto de cima; ele desce um degrau para passar pela tela, que fica mais baixa. Siga o óleo se enchendo: primeiro a tela, no fundo do motor, depois a bomba, depois o filtro de papel. A tela tem malha larga: segura as lascas grandes, que estragariam os rotores, e quase não atrapalha a bomba a puxar. Um papel fino ali dificultaria a sucção; por isso ele fica depois da bomba, que tem força para empurrar o óleo por ele. O óleo é ${sujo('marrom')} até atravessar o papel, e ${limpo('amarelo')} depois. O lugar das três peças e os canais entre elas são aproximados.` },
   { pergunta: 'No filtro de papel, por onde o óleo atravessa o papel?', opcoes: ['De uma ponta à outra, no comprido', 'De dentro para fora', 'De fora para dentro, e sai limpo pelo meio'], certa: 2, resposta: 'De fora para dentro. A sujeira fica do lado de fora do papel, e o óleo limpo sai pelo meio.', ver: 'filtro', historia: 'filtro', cam: [[0, 'filtro']],
     mais: `O filtro cortado no comprido. O óleo ${sujo('sujo')} chega e enche o espaço em volta do papel. Ele atravessa as pregas de fora para dentro, a sujeira (os pontos pretos) fica presa no lado de fora, e o óleo ${limpo('limpo')} junta no meio e sai pelo furo da borracha. As pregas servem para caber muito papel em pouco espaço. Com o tempo o papel entope: por isso o filtro se troca, e não se lava. Os pontos de sujeira são só do desenho.` },
   { pergunta: 'Com o óleo frio e grosso, o motor acelera e a pressão sobe demais. O que acontece na bomba?', opcoes: ['Um pistão recua contra uma mola, abre um furo e solta parte do óleo', 'A bomba para de girar', 'O filtro de papel abre e o óleo passa direto'], certa: 0, resposta: 'A válvula de alívio abre: o pistão recua contra a mola, destapa o furo e solta parte do óleo. No desenho ele volta à entrada da bomba; isso é suposto.', ver: 'valvula', historia: 'valvula', cam: [[0, 'valvula']],

@@ -9,6 +9,7 @@ import { catalogo, ficha } from '../src/catalogo';
 import { valor } from '../src/parametros';
 import { PECAS_EMBREAGEM } from '../src/pecas/embreagem';
 import { FICA_O_TUBO, fontesDeDentro, nomeDoArquivo, pecasDeDentro, regiaoDe, REGIOES_DENTRO, SEGUE_SIMPLES } from '../src/pecas/por-dentro';
+import { CURSO_PARADA, estadoSusp } from '../src/pecas/susp-viva';
 import { sistemaDe } from '../src/ui/pecas-soltas';
 import { pecaDeDentro, porArquivo } from '../src/ui/por-dentro';
 import { aoSepararNaMoto, malha, v3 } from '../src/ui/tres';
@@ -40,6 +41,7 @@ const LONGE: Record<string, string> = {
   'injecao.tmap': 'lugar no corpo de borboleta pela foto da página da injeção', 'injecao.coletor': 'a página leva a luva do corpo ao cabeçote; a simples estava abaixo do eixo do corpo',
   'injecao.bomba': 'módulo na sede do tanque (P98); a malha inclui o conector, para trás', 'injecao.tela_bomba': 'vai com o módulo (P98)', 'injecao.boia': 'o sensor está na abertura do tanque (P98); a malha inclui o braço, na horizontal',
   ...Object.fromEntries(['p05.2', 'p05.3', 'p05.4', 'p05.5', 'p05.6', 'p05.7'].map((id) => [id, 'eixo do comando 223 mm acima do virabrequim, onde a corrente e os balancins das páginas o pedem; a forma simples estava 24 mm mais alta'])),
+  ...Object.fromEntries(['p28.7', 'p28.8', 'p28.9', 'p28.13', 'p36.15', 'p36.20', 'p36.21'].map((id) => [id, 'a forma simples é a da ficha, com a balança solta e a roda 40 mm mais baixa; a malha fica onde a balança está com a moto parada'])),
   'p01.1': 'pé da tampa a 223 mm do virabrequim, na junta do cabeçote da página; a forma simples estava mais alta',
   'p09.1': 'o tambor das páginas do câmbio fica onde os garfos o alcançam; o da forma simples era suposto', 'p09.7': 'abraça a engrenagem que ele desliza', 'p09.8': 'abraçam as engrenagens que deslizam',
   'p10.10': 'eixo de troca onde a garra alcança o tambor da página; o da forma simples era suposto, atrás do câmbio', 'p10.1': 'vai com o eixo de troca, pelo tirante', 'p11.17': 'encosta na estrela do tambor da página',
@@ -61,7 +63,7 @@ describe('peças por dentro com as malhas das páginas (P91)', () => {
     const gemeas = (id: string) => catalogo.filter((f) => f.modelo3d.detalhado && (f.modelo3d.mesmaDe === id || f.id === ficha(id)?.modelo3d.mesmaDe)).map((f) => f.id);
     for (const { id } of PECAS) { if (id in SEGUE_SIMPLES) { expect(SEGUE_SIMPLES[id].length, id).toBeGreaterThan(10); continue; } if (ficha(id)?.modelo3d.detalhado || gemeas(id).length) expect(novas.has(id), `${id} tem malha (${gemeas(id).join(', ') || 'na ficha'}) e aparece na forma simples`).toBe(true); }
     for (const id of Object.keys(SEGUE_SIMPLES)) expect(PECAS.some((p) => p.id === id), id).toBe(true);
-    expect([PECAS.length, novas.size]).toEqual([206, 132]);   // mudou a conta: confira se a peça nova tem malha
+    expect([PECAS.length, novas.size]).toEqual([221, 147]);   // mudou a conta: confira se a peça nova tem malha
   });
   it('nenhuma malha está em duas peças, nenhuma peça ficou vazia e nenhuma ocupa o lugar exato de outra', () => {
     const todas = [...FONTES.values()].flatMap((f) => f.partes.map((p) => `${f.arquivo} ${p}`)); expect(new Set(todas).size).toBe(todas.length);
@@ -84,8 +86,18 @@ describe('peças por dentro com as malhas das páginas (P91)', () => {
     for (const f of [0.5, 1]) for (const id of [...PECAS_EMBREAGEM, 'trans.primaria_motora', 'oleo.bomba', 'oleo.engrenagem_bomba', 'p07.8', 'cambio.eixo_entrada', 'cambio.eixo_saida']) expect(lado(id, f)[1], `${id} a ${f}`).toBeLessThan(lado('u15.1', f)[0]);
     const fila = ['p23.9', 'eletrica.rotor', 'eletrica.estator', 'eletrica.tampa_magneto']; for (const [i, id] of fila.entries()) if (i) expect(lado(id, 1)[1], `${id} por fora de ${fila[i - 1]}`).toBeLessThan(lado(fila[i - 1], 1)[1]);
   });
-  it('o peso: até 5 MB e 600 mil triângulos no total', () => {
+  it('a balança e o amortecedor ficam na posição da moto parada, encaixados na roda, e separam na ordem da prancha (P107)', () => {
+    const c = (id: string) => novas.get(id)!.boundingBox!.getCenter(new THREE.Vector3()).multiplyScalar(1000), e = estadoSusp(CURSO_PARADA);
+    for (const id of ['p36.15', 'p36.20', 'p36.21', 'roda.t.eixo', 'p36.3']) { expect(Math.abs(c(id).y - c('roda.t').y), id).toBeLessThan(1.5); expect(Math.abs(c(id).z - c('roda.t').z), id).toBeLessThan(1.5); }   // no eixo da roda
+    const mola = novas.get('p28.1')!.boundingBox!; expect(mola.min.y * 1000).toBeGreaterThan(e.D[2] - 45); expect(mola.max.y * 1000).toBeLessThan(e.U[2] + 20); expect(Math.abs(mola.max.y * 1000 - e.U[2] - 17)).toBeLessThan(3);   // o olhal de cima está no quadro: a haste entrou no corpo
+    const centro = v3([valor('moto.entre_eixos') / 2, 0, 0.5]), vai = (id: string) => { const g = PECAS.find((p) => p.id === id)!; return aoSepararNaMoto(caixaDe(simples(id)).getCenter(new THREE.Vector3()), centro, g.explosao); }, em = (id: string) => { const b = novas.get(id)!.boundingBox!.clone(); return b.translate(vai(id)); };
+    for (const id of ['p28.5', 'p28.4', 'p28.14', 'p28.17', 'p28.18', 'p28.19']) expect(Math.abs(vai(id).z - vai('quadro.balanca').z), `${id} sai em fila por baixo do pivô`).toBeLessThan(0.002);
+    const desce = ['p28.5', 'p28.4', 'p28.17', 'p28.18'].map((id) => vai(id).y); expect([...desce].sort((a, b) => b - a)).toEqual(desce); expect(vai('quadro.balanca').y).toBeGreaterThan(desce[0]);
+    expect(em('p28.1').min.y).toBeGreaterThan(em('p28.2').min.y); expect(em('p36.15').min.x).toBeLessThan(0); expect(em('p36.20').min.x).toBeGreaterThan(0);   // o espaçador esquerdo sai para a esquerda, os direitos para a direita
+    expect(em('p36.15').max.x).toBeLessThan(caixaDe(simples('p36.7')).translate(vai('p36.7')).min.x); expect(em('p36.21').max.x).toBeLessThan(em('p36.20').max.x);
+  });
+  it('o peso: até 5 MB e 620 mil triângulos no total', () => {
     expect(REGIOES_DENTRO.reduce((s, [r]) => s + (readFileSync(new URL(`${r}.glb`, pasta)) as Uint8Array).length, 0)).toBeLessThan(5e6);
-    expect([...novas.values()].reduce((s, g) => s + g.index!.count / 3, 0)).toBeLessThan(600000);
+    expect([...novas.values()].reduce((s, g) => s + g.index!.count / 3, 0)).toBeLessThan(620000);
   });
 });
