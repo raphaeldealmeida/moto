@@ -2,7 +2,7 @@
 // do monoshock da E010. Corte, vista explodida, medidas lado a lado, lomba com e sem óleo e passeio de 6 passos.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import type { V3 } from '../pecas/freio-d';
 import { camaras, COTAS_SUSP, CURSO_MAX, CURSO_PARADA, deslocarSusp, ENTRADA, estadoSusp, INDICE_MOLA, LOMBA, PARTES, passarLomba, posMola, quadroDe, RAZAO, type Anda, type Arquivo, type EstadoSusp, type P3 } from '../pecas/susp-viva';
 import { G, h, num } from './comum';

@@ -1,6 +1,6 @@
 // A unidade do ABS nas páginas dos dois freios: as mesmas malhas (P89), cada uma na peça dela, e para onde vão ao separar o sistema.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { ficha } from '../catalogo';
 import { JUNTO_DO_ABS, PARTES_ABS, separarAbs, SOBE_MANGUEIRA } from '../pecas/abs-unidade';
 import { referencias, type Geometria } from '../pecas/freio-d';

@@ -1,7 +1,7 @@
 // A cena viva da partida: peças do motor de partida ao virabrequim, a força que passa por elas, clarões, nomes e medidores, em qualquer
 // instante da história. Usada pela página da elétrica (f5unica.ts), que escolhe as cores e o rotor.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { EIXOS, PARTES, pose, REDUCAO, type ArquivoPartida, type P3 } from '../../pecas/partida-viva';
 import { EVENTOS, saida, suave, type Falha, type Instante } from '../../pecas/partida-viva2';
 import { h } from '../comum';

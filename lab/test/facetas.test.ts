@@ -1,13 +1,14 @@
 // @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { bytesDoGlb } from './apoio/ler-glb';
 
 // P93: curva suave sem normal suave aparece em facetas na tela. Quem falhar aqui: python3 ref/blender/facetas.py alisar
 const PASTA = new URL('../public/pecas/detalhado/', import.meta.url);
 const LEITOR = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array } as const;
 
 function facetadas(nome: string): { suaves: number; facetadas: number; nulas: number } {
-  const d = readFileSync(new URL(nome, PASTA)), n = d.readUInt32LE(12), j = JSON.parse(d.toString('utf8', 20, 20 + n)), bin = d.subarray(28 + n), r = { suaves: 0, facetadas: 0, nulas: 0 };
+  const d = bytesDoGlb(new URL(nome, PASTA)), n = d.readUInt32LE(12), j = JSON.parse(d.toString('utf8', 20, 20 + n)), bin = d.subarray(28 + n), r = { suaves: 0, facetadas: 0, nulas: 0 };
   const le = (i: number) => { const a = j.accessors[i], v = j.bufferViews[a.bufferView], ini = (v.byteOffset ?? 0) + (a.byteOffset ?? 0), T = LEITOR[a.componentType as 5126], q = a.count * (a.type === 'SCALAR' ? 1 : 3); return new T(new Uint8Array(bin.subarray(ini, ini + q * T.BYTES_PER_ELEMENT)).buffer); };
   for (const m of j.meshes) for (const p of m.primitives) {
     const P = le(p.attributes.POSITION), N = le(p.attributes.NORMAL), I = le(p.indices), ids = new Map<string, number>(), ponto = new Int32Array(P.length / 3);

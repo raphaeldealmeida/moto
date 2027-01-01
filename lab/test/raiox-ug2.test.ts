@@ -1,8 +1,7 @@
 // P69 e P70 · Farol, painel e silencioso do raio X (L1) no lugar da peça da casca: ≥ 95 % das amostras dentro da caixa que ela ocupa (docs/margens.md, P69).
 // A caixa vem do GLB, pelos acabamentos de cada peça; a do painel vai da tela até a moldura
 // (medidas da moldura em painel_instrumentos, casca_ug2_detalhe.py), porque a moldura tem o mesmo acabamento de outras peças.
-// @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 import * as THREE from 'three';
 import { describe, expect, it } from 'vitest';
 import { geometriaEletrica } from '../src/pecas/eletrica';
@@ -10,7 +9,7 @@ import { geometriaLote22 } from '../src/pecas/lote22';
 import { malha } from '../src/ui/tres';
 
 type Caixa = [number[], number[]];
-const b = readFileSync(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8, no = j.nodes[0];
+const b = bytesDoGlb(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8, no = j.nodes[0];
 function caixa(acabamentos: string[], vale: (p: number[]) => boolean = () => true, menos = [0, 0, 0], mais = [0, 0, 0]): Caixa {
   const lo = [9, 9, 9], hi = [-9, -9, -9];
   for (const pr of j.meshes[0].primitives) {

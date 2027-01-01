@@ -1,7 +1,7 @@
 // A moto inteira como fundo translúcido ("raio X"): só a superfície da frente, com a borda mais forte, para situar um mecanismo
 // no lugar dele. Serve a qualquer sistema. Casca L0 de terceiros, sem texturas nem logos (a mesma da página da moto, como a UG2: ref/blender/casca_ug2.py; CREDITOS.md).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 
 /** Ordem de desenho: tudo o que fica dentro da moto vem antes de 8. */
 const FUNDO = 8, FRENTE = 9;

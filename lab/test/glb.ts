@@ -1,11 +1,10 @@
 // Conferência de colisão entre peças de GLB: serve para qualquer mecanismo vivo cujas peças saiam fechadas do Blender.
-// @ts-expect-error o projeto não instala os tipos do Node; o Vitest roda nele
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 
 export type P = [number, number, number];
 /** Triângulos (mm) de cada peça do arquivo, no referencial dele. */
 export function pecasDoGlb(caminho: string): Map<string, Float64Array> {
-  const b = readFileSync(new URL(caminho, import.meta.url)), nj = b.readUInt32LE(12);
+  const b = bytesDoGlb(new URL(caminho, import.meta.url)), nj = b.readUInt32LE(12);
   const j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8, out = new Map<string, Float64Array>();
   const ini = (a: { bufferView: number; byteOffset?: number }) => bin + (j.bufferViews[a.bufferView].byteOffset ?? 0) + (a.byteOffset ?? 0);
   for (const n of j.nodes) {
@@ -70,7 +69,7 @@ export function penetra(A: Solido, da: P, B: Solido, db: P): number {
 /** A carenagem do 3D vista de lado, a cada milímetro: até onde ela vai para a esquerda e para a direita em cada ponto (x, y) da cena.
  *  `descoberto` diz se um ponto aparece por fora, olhando da esquerda ou da direita. */
 export function carenagem(caminho: string, moto: P, [x0, x1, y0, y1]: [number, number, number, number]): { descoberto: (p: ArrayLike<number>) => boolean } {
-  const b = readFileSync(new URL(caminho, import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8;
+  const b = bytesDoGlb(new URL(caminho, import.meta.url)), nj = b.readUInt32LE(12), j = JSON.parse(b.subarray(20, 20 + nj).toString()), bin = 20 + nj + 8;
   const n = j.nodes[0], prs = j.meshes[0].primitives, vs = prs.map((pr: { attributes: { POSITION: number } }) => { const ap = j.accessors[pr.attributes.POSITION], vp = j.bufferViews[ap.bufferView]; return { ap, ip: bin + (vp.byteOffset ?? 0) + (ap.byteOffset ?? 0), st: vp.byteStride ?? 6 }; });
   if (vs.some(({ ap }: { ap: { componentType: number; normalized?: boolean } }) => ap.componentType !== 5122 || !ap.normalized) || n.rotation || n.matrix) throw new Error('formato da carenagem mudou');
   const W = x1 - x0;

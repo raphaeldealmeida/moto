@@ -2,7 +2,7 @@
 // isolamento, corte, ficha de cada peça a partir do grafo e procedimento do manual com precedência.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { fato } from '../fatos';
 import { cadeiaFreio, limitesFrenagem } from '../modelos/freio';
 import { cgTotal, entradaCadeia, valor } from '../parametros';

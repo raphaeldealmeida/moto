@@ -1,7 +1,7 @@
 // F5 · Trem de força no lugar, em 3D: do pistão ao pneu traseiro, girando com as relações oficiais,
 // com os números da E004 em cada peça, vista explodida, isolamento, ficha e procedimento do manual.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { bielaManivela, cadeiaTorque, interpolar } from '../modelos/trem';
 import { capacidade } from '../modelos/embreagem';

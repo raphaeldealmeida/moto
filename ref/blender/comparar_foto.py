@@ -16,13 +16,15 @@ import sys
 import bpy
 import numpy as np
 
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
+
 args = sys.argv[sys.argv.index("--") + 1:]
 modelo, foto, saida, relatorio = args[:4]
 vista = args[4] if len(args) > 4 else "frente"
 N = 320
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=modelo)
+bpy.ops.import_scene.gltf(filepath=aberto(modelo))
 obs = [o for o in bpy.context.scene.objects if o.type == "MESH"]
 pts = np.array([o.matrix_world @ v.co for o in obs for v in o.data.vertices])
 centro = pts.mean(axis=0); raio = np.linalg.norm(pts - centro, axis=1).max()

@@ -1,6 +1,5 @@
 // P90: os pedaços da casca e a regra de quem tapa o ponto em foco.
-// @ts-expect-error o projeto não traz os tipos do Node; o Vitest roda nele
-import { readFileSync } from 'node:fs';
+import { bytesDoGlb } from './apoio/ler-glb';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { describe, expect, it } from 'vitest';
@@ -19,7 +18,7 @@ describe('quem tapa o foco', () => {
 it('o que cabe na região é achado inteiro', () => { const Q = pedacosDe([caixa(0, 0, 0, 0.1), caixa(1, 0, 0, 0.1)]); expect([...donosEm(Q, (x) => x < 0.5)]).toEqual([0]); expect([...donosEm(Q, (x) => x < 0)]).toEqual([]); });
 
 it('na casca publicada, olhando o disco traseiro pela esquerda, a roda some e o disco fica', async () => {
-  const b = readFileSync(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url)), g = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, ''), l: THREE.Mesh[] = [];
+  const b = bytesDoGlb(new URL('../public/pecas/terceiros/ns200-ug2.glb', import.meta.url)), g = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer, ''), l: THREE.Mesh[] = [];
   g.scene.traverse((o) => { if (o instanceof THREE.Mesh) { o.userData.acabamento = (o.material as THREE.Material).name; l.push(o); } }); const t0 = performance.now(), P = pedacosDe(l), ms = performance.now() - t0;
   // glTF da casca: x para a frente, y para cima, z para a direita.
   const acab = new Map<number, string>(); for (const m of l) { const q = (m.geometry as THREE.BufferGeometry).getAttribute('pedaco'); for (let i = 0; i < q.count; i++) acab.set(q.getX(i), m.userData.acabamento as string); }

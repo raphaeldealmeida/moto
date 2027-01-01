@@ -1,7 +1,7 @@
 // P91, lote 2: as malhas detalhadas de "Peças por dentro" (#MOTO). Chegam aliviadas, um arquivo por região da moto (test/moto-por-dentro.test.ts os escreve), e cada peça
 // vira uma malha só, já no lugar dela, com a cor em cada vértice: assim são tantos desenhos por quadro quantas peças, e não quantas malhas.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import type { Geometria } from '../pecas/freio-d';
 import { FICA_O_TUBO, fontesDeDentro, nomeDoArquivo, regiaoDe, REGIOES_DENTRO } from '../pecas/por-dentro';
 import { NA_MOTO } from '../pecas/simples-da-malha';
@@ -49,7 +49,7 @@ export function porArquivo(cena: THREE.Object3D): Map<string, Map<string, THREE.
 
 /** Busca as regiões ao mesmo tempo e entrega as peças uma a uma, devolvendo a vez ao navegador entre elas para a tela não travar. `primeiro`: a peça em destaque. */
 export async function carregarPorDentro(pecas: Geometria[], chegou: (id: string, x: { geo: THREE.BufferGeometry; doisLados: boolean }) => void, segue: () => boolean, primeiro?: string) {
-  const { MeshoptDecoder } = await import('three/examples/jsm/libs/meshopt_decoder.module.js'), abre = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), F = fontesDeDentro(), dela = primeiro && F.get(primeiro) ? regiaoDe(F.get(primeiro)!.arquivo) : '';
+  const abre = new GLTFLoader(), F = fontesDeDentro(), dela = primeiro && F.get(primeiro) ? regiaoDe(F.get(primeiro)!.arquivo) : '';
   const ordem = REGIOES_DENTRO.map(([r]) => r).sort((a, b) => Number(b === dela) - Number(a === dela)), vez = () => new Promise<void>((r) => { setTimeout(r); });
   const chegam = ordem.map((r) => { const p = abre.loadAsync(`${import.meta.env.BASE_URL}pecas/moto/${r}.glb`); p.catch(() => { /* tratado na vez dela */ }); return p; }); let t = performance.now();
   for (const [i, r] of ordem.entries()) {

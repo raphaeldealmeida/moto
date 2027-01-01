@@ -6,7 +6,7 @@
 // O contexto (carcaça, cilindro, pistão, virabrequim, tanque, bateria e rotor do magneto) vem das outras páginas.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from './leitor-glb';
 import * as CS from '../modelos/consumo';
 import { reducaoTotal } from '../modelos/trem';
 import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../parametros';

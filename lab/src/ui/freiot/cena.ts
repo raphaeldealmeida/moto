@@ -1,7 +1,7 @@
 // A cena do freio traseiro: as peças modeladas das fotos no lugar delas, o fluido, as mangueiras acesas, as setas e os cortes.
 // O que acontece com cada posição do pedal vem de ../../pecas/freio-t-vivo.ts; aqui só se desenha. Milímetros da cena: o `v3` de ../tres.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { GLTFLoader } from '../leitor-glb';
 import { esc, soma, type V3 } from '../../pecas/freio-d';
 import { CAUDA_T, deslocarFreioT, estadoFreioT, FUNDO_MESTRE_T, FUNDO_PINCA_T, giroFreioT, MOLA_T, PARTES_T, PONTA_T, torcaoT, torceT, type ArquivoT, type EstadoT } from '../../pecas/freio-t-vivo';
 import { refFreioT } from '../../pecas/freio-t';
