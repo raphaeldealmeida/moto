@@ -5,6 +5,7 @@ import { fato } from '../src/fatos';
 import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, lugaresDetalhe, M, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
 import type { Forma } from '../src/pecas/freio-d';
 import { refTrem } from '../src/pecas/trem-forca';
+import { giroNaEmbreagem } from '../src/ui/embreagem/separar';
 import { pecasDoGlb } from './glb';
 
 const r = refTrem(), g = geometriaEmbreagem(r), e = refEmbreagem(), lc = r.ladoCorrente;
@@ -40,7 +41,7 @@ function solido(id: string, k: number, f: Forma): Solido {
 const solidos = g.flatMap((x) => x.formas.map((f, k) => solido(x.id, k, f)));
 
 function colisoes(afast: number, ex: number): string[] {
-  const out: string[] = [], tol = 2e-5;
+  const out: string[] = [], tol = 2e-5, passos = (id: string) => (((Math.round((giroNaEmbreagem(id, ex, afast, 0) * NA) / (2 * Math.PI)) % NA) + NA) % NA);      // quanto a peça gira contra o cubo, em casas do mapa
   const pos = solidos.map((s) => { const d = deslocar(s.id, s.k, afast, ex, e.nF); return [s.s0 + d, s.id === 'u17.10' && ex === 0 ? s.s1 - afast : s.s1 + d]; });
   for (let a = 0; a < solidos.length; a++) for (let b = a + 1; b < solidos.length; b++) {
     const A = solidos[a], B = solidos[b];
@@ -49,7 +50,7 @@ function colisoes(afast: number, ex: number): string[] {
     // a exceção são as abas dos discos nas fendas da cesta, que são do mesmo lado.
     const juntos = LADO[A.id] === LADO[B.id];
     let n = 0;
-    if (juntos) for (let i = 0; i < A.mapa.length; i++) n += A.mapa[i] & B.mapa[i];
+    if (juntos) { const ga = passos(A.id), gb = passos(B.id); for (let i = 0; i < NR; i++) if (A.raios[i] & B.raios[i]) for (let j = 0; j < NA; j++) n += A.mapa[i * NA + ((j - ga + NA) % NA)] & B.mapa[i * NA + ((j - gb + NA) % NA)]; }
     else for (let i = 0; i < NR; i++) n += A.raios[i] & B.raios[i];
     if (n) out.push(`${A.id}[${A.k}] × ${B.id}[${B.k}]: ${n}`);
   }
@@ -112,6 +113,12 @@ describe('embreagem em 3D (P36)', () => {
     const volta = (q: number) => Array.from({ length: 360 }, (_, g) => fundo(q, ((g + 0.37) * Math.PI) / 180)), trechos = (v: boolean[]) => v.filter((x, i) => x && !v[(i + 359) % 360]).length;
     const meio = volta(33.5); expect(trechos(meio.map((s) => s > 19))).toBe(6); expect(trechos(meio.map((s) => s === Infinity))).toBe(3); expect(trechos(meio.map((s) => s > 22 && s < 23))).toBe(6);
     const aba = volta(50); expect(Math.min(...aba) - Math.min(...volta(21.8))).toBeCloseTo(1000 * (M.sPlato[0] - M.sCentro), 1); expect(Math.max(...aba) - Math.min(...aba)).toBeLessThan(0.05);
+  });
+  it('os braços do cubo passam dos dentes para o lado do motor, com copos fundos abertos para fora, e a mola montada não muda (P114)', () => {
+    const t = pontosDoGlb('cubo').map(([x, z, s]) => ({ q: Math.hypot(x, z) * 1000, a: Math.atan2(z, x), s: s * 1000 })), fim = (l: typeof t) => Math.min(...l.map((p) => p.s));
+    const dentes = fim(t.filter((p) => p.q > 41.5)), bracos = fim(t.filter((p) => p.q > 24 && p.q < 34)); expect(dentes - bracos).toBeCloseTo(8, 1);
+    expect(e.molaMontada).toBeCloseTo(0.0366, 9); expect(fato('embreagem.mola_livre').valor).toBe(0.0446); expect(M.sTela[1] - M.sAlmaFim).toBeCloseTo(0.008, 9);
+    const aba = (e.sPlaca - (M.sPlato[0] + M.sPlato[1]) / 2) * 1000; expect(aba).toBeGreaterThan(25); expect(aba).toBeLessThan(45);      // o que a sombra da foto pede, de pé sobre as torres (P110)
   });
   it('discos, anéis, placa e parafusos do Blender também cabem no modelo simples; a faixa larga no lugar da estreita, não (P53)', () => {
     for (const [nome, id] of [['alma', 'embreagem.discos'], ['faixa', 'embreagem.discos'], ['alma_estreita', 'embreagem.discos'], ['faixa_estreita', 'embreagem.discos'], ['aco', 'u17.7'], ['assento', 'u17.16'], ['anel', 'u17.16'], ['placa', 'u17.8'], ['parafuso', 'u17.11']]) expect(foraDoSimples(pontosDaPeca(nome), id), nome).toBe(0);

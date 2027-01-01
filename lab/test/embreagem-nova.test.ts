@@ -11,7 +11,7 @@ import { AMPLIA_GASTO, brilhoDoCaminho, CAMINHO, caminhoAceso, escorregao, GASTO
 import { DEFINICAO, PASSOS, VOLTAS } from '../src/ui/embreagem/definicao';
 import { NOMES } from '../src/ui/embreagem/nomes';
 import { partesSimples, pintar, re, TINTAS } from '../src/ui/embreagem/pecas';
-import { naEmbreagem, noTrem, type FocoE } from '../src/ui/embreagem/separar';
+import { giroNaEmbreagem, naEmbreagem, noTrem, type FocoE } from '../src/ui/embreagem/separar';
 import { penetra, solido, type P, type Solido } from './glb';
 
 const T = trem(), curva = curvaTorque(), e013 = entradaEmbreagem(), RAD = Math.PI / 180, O: P = [0, 0, 0];
@@ -19,8 +19,8 @@ const posto = (m: Partial<Movimento> & { marcha?: Marcha }) => { const x = new M
 
 /** Quem atravessa quem na embreagem: `u` do separar, `afast` do platô (m), e quanto o lado do câmbio está girado contra o do motor. */
 const prontos = new Map<string, Solido>();
-function colisoes(u: number, afast: number, giro = 0, erro: Record<string, P> = {}): string[] {
-  const l = SOLIDAS.map((s) => { const k = LADO[s.id] === 'cambio' ? giro : 0, ch = `${s.nome}|${k}`; if (!prontos.has(ch)) prontos.set(ch, solido(girada(s.t, k), 0.06, 3)); const x = erro[s.nome] ?? O; return { ...s, S: prontos.get(ch)!, d: [naEmbreagem(s.id, s.k, u) + 1000 * deslocar(s.id, s.k, afast, 0, re.nF) + x[0], x[1], x[2]] as P }; });
+function colisoes(u: number, afast: number, giro = 0, erro: Record<string, P> = {}, lado = 0): string[] {
+  const l = SOLIDAS.map((s) => { const k = (LADO[s.id] === 'cambio' ? giro : 0) + giroNaEmbreagem(s.id, u, afast, lado), ch = `${s.nome}|${k.toFixed(5)}`; if (!prontos.has(ch)) prontos.set(ch, solido(girada(s.t, k), 0.06, 3)); const x = erro[s.nome] ?? O; return { ...s, S: prontos.get(ch)!, d: [naEmbreagem(s.id, s.k, u) + 1000 * deslocar(s.id, s.k, afast, 0, re.nF) + x[0], x[1], x[2]] as P }; });
   const out: string[] = []; for (let a = 0; a < l.length; a++) for (let b = a + 1; b < l.length; b++) { const A = l[a], B = l[b]; if (A.id === B.id || (afast && [A.id, B.id].includes('u17.10'))) continue; if ((B.id === 'u17.10' ? 0 : penetra(A.S, A.d, B.S, B.d)) + (A.id === 'u17.10' ? 0 : penetra(B.S, B.d, A.S, A.d)) > 4) out.push(`${A.nome} × ${B.nome}`); } return out;
 }
 
@@ -77,7 +77,7 @@ describe('trem de força e embreagem no molde (P63.3)', () => {
     const P = partesSimples(); for (const t of TINTAS) { const p = P.find((x) => x.nome === t.em); if (!p) continue; const g = pintar(p.geo, t).getAttribute('position'); expect(g.count, t.nome).toBeGreaterThan(0); for (let i = 0; i < g.count; i++) { const R = Math.hypot(g.getY(i), g.getZ(i)); expect(R).toBeLessThan(t.raio[1] + 0.002); expect(g.getX(i)).toBeGreaterThan(t.eixo[0] - 0.001); expect(g.getX(i)).toBeLessThan(t.eixo[1] + 0.001); } }
   });
   it('os passos declaram a manete, e todo nome é de uma peça que existe', () => {
-    for (const p of PASSOS) { expect(p.de).toBeGreaterThanOrEqual(0); expect(p.ate).toBeLessThanOrEqual(1); expect(!!p.corte).toBe(['molas', 'manete', 'sair', 'gasto'].includes(p.historia)); }
+    for (const p of PASSOS) { expect(p.de).toBeGreaterThanOrEqual(0); expect(p.ate).toBeLessThanOrEqual(1); expect(!!p.corte).toBe(['molas', 'manete', 'sair', 'gasto', 'assiste', 'desliza'].includes(p.historia)); }
     const ids = new Set(grafo.pecas.map((p) => p.id)); for (const n of NOMES) expect(ids.has(n.id), n.t).toBe(true);
   });
 });

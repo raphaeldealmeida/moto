@@ -132,22 +132,23 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
-| P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
+| P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
-| P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
+| P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
-| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
+| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
 | P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
 | P127 | Aula "Quadro e direção" | aula | aberta |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
+| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1346,6 +1347,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P114: embreagem, copos das molas e altura das torres
 
+**Feito (01/01/2027):** as molas entram em copos: a foto da UG2 (prancha 17, item 9) mostra o lado dos dentes, com braços lisos, para 4 de 5 leitores sem contexto; copos de 8 mm supostos. **Não chegou à meta:** cubo 3,17 e platô 2,67 dos juízes (P130). Só verificação; laudo em `docs/lotes/conferencia-p114-p118.md`.
+
 **Origem (01/01/2027):** P110. No cubo da Pulsar N250 (`YJR05011`), as molas entram em copos fundos voltados para o motor, e o disco de aço da UG2 (`YJR05012`) tem o mesmo código do da N250. Se o cubo da UG2 for igual, as molas assentam mais para dentro, a placa desce e as torres encurtam uns 10 mm, o que combina com a sombra da foto e com o parafuso de 22 mm.
 **Ler:** `docs/lotes/conferencia-p110.md` e a lista "não lidos" do relatório, em `docs/fontes-sites.md`; a nota de treinamento da Pulsar 250; prancha 17 da UG2.
 **Fazer:** decidir pela fonte; se confirmar, rever cubo, molas, placa, acionador e torres juntos, e julgar de novo.
@@ -1377,6 +1380,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
 
 ## P118: embreagem assistida e deslizante em 3D
+
+**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: nenhuma foto da NS200 mostra as rampas com clareza, e as da Dominar 400 estão rotuladas. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
 
 **Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
 **Divergência resolvida (01/01/2027):** o dono testou a moto dele, UG2 2026/27, e ela tem as duas funções. Bate com o manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal). A ficha de 2025 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`) só cita a "Slipper Clutch"; não se sabe se a de 2025 já era assistida. O texto da Aula 7 já foi corrigido.
@@ -1432,6 +1437,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P124: nomes de peça fora do quadro
 
+**Feito (01/01/2027):** os três nomes ("Embreagem", "Roda traseira", "Três fios") cabem no quadro e saíram das exceções. **Falta:** os dois enquadramentos vistos depois (bomba d'água em `#F5-ARREF` e "Pistão" em `#F5-OLEO`).
+
 **Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
 **Mais dois, vistos nas telas da P116:** em `#F5-ARREF`, passo 1, a bomba d'água passa do fundo da área livre, atrás dos leitores; em `#F5-OLEO`, passo 5, o nome "Pistão: encostado" fica atrás do manômetro (a página pode declarar o manômetro em `pg.margem.quadros`, como a da injeção faz com a lente).
 **Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.
@@ -1476,3 +1483,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
 **Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
 **Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
+
+## P130: cubo e platô da embreagem, acabamento
+
+**Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
+**Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
+**Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.

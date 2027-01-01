@@ -615,6 +615,49 @@ Passa se:
 
 **Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
 
+## P114: copos das molas no cubo e altura das torres (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as fotos entram na montagem.
+**Pergunta:** no cubo da UG2 (`YJP88009`), as molas entram em copos fundos que avançam para o motor, como no da Pulsar N250 (`YJR05011`)?
+**Como se decide:** dois leitores sem contexto olham a foto do cubo da UG2 (prancha 17, item 9) ao lado de fotos dos dois lados de cubos da mesma família, sem saber da pergunta. **Confirma** se os dois disserem que a foto da UG2 mostra o lado dos dentes, com braços lisos e fechados, e que a construção é a do cubo da N250. Nesse lado, braço liso quer dizer copo fechado para o motor e aberto para fora.
+**Primeira leitura: não fechou.** Os dois viram braços lisos (75 % cada um), mas um disse lado dos dentes (75 %) e o outro lado da aba (70 %). O recorte tinha 85 px ampliados dez vezes, e a cópia da foto na 99rpm, com uns 130 px, não foi mostrada.
+**Segunda leitura (emenda escrita antes de fazê-la):** os dois recortes da mesma foto lado a lado, menos ampliados, e três leitores novos, com as mesmas perguntas. Confirma só se os **três** disserem lado dos dentes com braços lisos. Somando as duas leituras, é no mínimo quatro de cinco. Se um discordar, a P114 não se confirma: o cubo não muda, e a dúvida fica escrita.
+**O que a foto não dá:** a profundidade do copo. Ela fica **suposta**. Limites: a sombra do platô pede a aba a uns 25 a 45 mm da mesa (P110); a mola montada tem 36,6 mm; o parafuso, 22 mm. Nenhuma cota sai da N250.
+**Se confirmar, o desenho muda assim:** o fundo dos copos, a placa, o acionador e a ponta das torres ficam onde estão ao longo do eixo; a coroa de dentes, os discos, a aba do cubo, a aba do platô e a cesta andam 8 mm para fora. É o mesmo que afundar os copos 8 mm, e não invade o fundo da cesta.
+
+Passa se:
+1. a decisão está escrita com a fonte;
+2. nenhuma peça atravessa outra com a manete solta, no meio e puxada, e no caminho do separar (`embreagem3d.test.ts` e `embreagem-nova.test.ts`), sem exceção nova; as malhas do Blender cabem no modelo simples com 0,15 mm;
+3. a tampa continua a mais externa em #MOTO (`moto-separar.test.ts`, sem mudar o teste), e nenhum par novo se atravessa na moto inteira (`atravessam.test.ts`);
+4. o comprimento da mola (44,6 mm livre, 36,6 montada), os fatos e as contas de experimento não mudam;
+5. três juízes sem contexto dão média de 3,5 ou mais ao cubo e à face do motor do platô, contra as fotos da prancha 17, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova.
+
+A face das torres e a construção por baixo (copos e rampas) não têm foto da UG2: os juízes dão só nota de plausibilidade contra as peças da família, à parte.
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
+**Segunda rodada (escrita antes de julgar):** a correção é o degrau do platô mais brando e os lados inclinados dos braços e das torres (rampas da P118). O cubo passa a ser mostrado sobre uma mesa clara e com perspectiva, as duas versões do mesmo jeito: sem isso a aba, que fica 30 mm mais longe, parecia larga demais. A distância da câmera (400 mm) é suposta. Três juízes novos, mesmas perguntas e mesma meta; não há terceira rodada.
+
+**Resultado (01/01/2027):** itens 1 a 4 passam; **o item 5 não**. Primeira rodada: cubo 2,67 e platô 2,67 (anterior, 2,83 e 2,5). Segunda, com três juízes novos: **cubo 3,17 e platô 2,67** (anterior, 2,67 e 2,83), abaixo de 3,5. Queixa comum: a aba do cubo larga demais e as cavidades do platô rasas. Publicadas com a nota e o motivo na ficha. Laudo em `docs/lotes/conferencia-p114-p118.md`.
+
+## P118: embreagem assistida e deslizante em 3D (regra escrita antes de desenhar as rampas e de julgar, 01/01/2027)
+
+**Só verificação.** Não há ângulo, força nem torque de escape publicado (P52): o desenho mostra o princípio, e nenhum número de rampa aparece na tela.
+**Fontes do princípio:** manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, PDF p. 38: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete); fotos do cubo da N250 e do platô da Dominar 400, da mesma família, que **não** são da NS200.
+**O sentido, deduzido antes de olhar as fotos da família em detalhe:** com a moto andando para a frente, o cubo gira ao contrário da roda (o alto vai para trás), porque a primária inverte o giro. Acelerando, os discos adiantam o platô em relação ao cubo; para apertar, adiantar tem de levar o platô para fora. Reduzindo, o cubo passa à frente, o platô se atrasa, e atrasar tem de levá-lo para o motor. As duas coisas pedem rampas inclinadas para o mesmo lado, como os dois flancos de uma rosca curta.
+**Conferência pela foto:** olhando do lado do motor, o flanco dos braços do cubo que vai na frente do giro (sentido horário) tem de ficar à vista, e o de trás, escondido. Se a foto da N250 mostrar o contrário, a dedução está errada e o desenho para.
+
+Passa se:
+1. um teste prende o sentido das rampas ao giro do cubo com a moto andando para a frente (mesma convenção de `girarEmYMoto`), e acusa se a rampa for espelhada;
+2. nada se atravessa acelerando, reduzindo de uma vez, com a manete puxada e ao separar, com as malhas do Blender; e as rampas se encostam do lado certo em cada situação;
+3. nenhum número de ângulo, força ou torque de escape aparece na tela; a conta da E013 não muda; a tela e a ficha dizem que as rampas são supostas, pelo princípio visto em peças da família;
+4. três juízes sem contexto, só com as imagens da tela, explicam o que acontece ao acelerar e ao reduzir de uma vez. Passa com a maioria (dois de três) certa nas duas perguntas.
+
+**Perguntas aos juízes:** Q1. Acelerando: quem empurra quem, e o que isso faz com os discos? Q2. Reduzindo de uma vez: quem empurra quem, e o que acontece com os discos? Q3. O que muda entre a manete puxada e a redução de uma vez?
+**Gabarito:** Q1, o motor, pelos discos, empurra o platô contra a rampa do cubo, e a rampa o leva na direção que **aperta** os discos, somando-se às molas. Q2, a roda, pelo câmbio e pelo cubo, empurra a rampa do outro lado, que **afasta** o platô (vence parte das molas); os discos ficam menos apertados e **escorregam**. Q3, com a manete puxada quem afasta o platô é a haste, e os discos soltam de todo; na redução são as rampas, sem a manete, e só em parte (Q3 é informada, não decide).
+Sem navegador, as imagens saem do Blender com as peças, as posições, as cores e a câmera da página, e com os textos que a tela mostra escritos embaixo, **menos a resposta**. Uma correção é permitida depois da primeira rodada, com juízes novos.
+**Emenda ao modo de fazer as imagens (escrita antes de julgar):** em vez do Blender, a própria cena da página (`lab/src/ui/embreagem/cena.ts`) é montada sem navegador e desenhada por um programa, com a câmera, o corte, as setas, as cores e os nomes dela. É mais fiel: nada é remontado à mão. Luz e sombra são simplificadas. As três opções da pergunta também ficam de fora, para não darem a resposta. São sete telas: começo, meio e perto em cada passo, e a manete puxada.
+
+**Resultado (01/01/2027):** os quatro itens passam. Os três juízes acertaram as duas perguntas (3 de 3) na primeira rodada, e também a Q3. Depois dela, a legenda ganhou as setas e a linha embaixo da cena, o caminho da força, que eles pediram; isso não foi julgado. Nada foi visto num navegador. Laudo em `docs/lotes/conferencia-p114-p118.md`.
+
 ## P122: altura da casca em relação às rodas (regra escrita antes de comparar parte por parte e de mexer em malha, 01/01/2027)
 
 **Só verificação.** As fotos que medem são as mesmas da montagem; nenhum dado publicado é previsto.
@@ -723,4 +766,7 @@ Passa se:
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P114 · Copos das molas do cubo (regra escrita antes, commits f8ae80f, 6ae5ef2 e 7639931; só verificação) | nenhuma; nenhum fato mudou | Construção confirmada por quatro de cinco leitores; a profundidade (8 mm) é suposta. Juízes abaixo da meta nas duas rodadas: cubo 2,67 e 3,17, platô 2,67 e 2,67 |
+| 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |
+
 | 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |

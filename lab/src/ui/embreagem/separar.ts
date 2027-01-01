@@ -1,6 +1,6 @@
 // O caminho de cada peça ao separar: a embreagem, de fora para dentro ao longo do eixo; o trem inteiro, por grupos. Milímetros, na cena. Puro: o teste de colisão usa isto.
 // Na embreagem o lugar final é o da vista explodida de sempre (`deslocar`, em ../../pecas/embreagem.ts), menos o da porca do cubo: lá ela ia parar depois da placa, que teria de atravessar.
-import { deslocar } from '../../pecas/embreagem';
+import { COM_O_PLATO, deslocar, giroDoPlato, RAMPA } from '../../pecas/embreagem';
 import { r, re } from './pecas';
 import type { P3 } from '../sistema/definicao';
 
@@ -16,6 +16,11 @@ const VEZ: Record<string, [number, number]> = {
 export function naEmbreagem(id: string, k: number, u: number): number {
   const fim = id === 'p18.13' ? PORCA : deslocar(id, k, 0, 1, re.nF) * 1000, i = id === 'embreagem.discos' ? 2 * Math.floor(k / 3) : id === 'u17.7' ? 2 * k + 1 : 0;
   const [a, b] = VEZ[id] ?? (id === 'u17.5' ? [0.5, 1] : [0.36 + (10 - i) * 0.012, 0.88 + (10 - i) * 0.012]); return fim * entre(u, a, b);
+}
+/** Quanto a peça gira contra o cubo (rad, no sentido do giro): o platô encosta numa das rampas (`lado`) ou recua por elas (`afast`, m, desenhado); ao separar, ele se desenrosca do cubo enquanto as rampas se cobrem. */
+export function giroNaEmbreagem(id: string, u: number, afast: number, lado: number): number {
+  if (!COM_O_PLATO.has(id)) return 0; const g = giroDoPlato(afast, lado * Math.max(0, 1 - 10 * u)); if (id !== 'u17.5' || !u) return g;
+  return g - Math.max(0, Math.min(RAMPA.topo - RAMPA.pe, (naEmbreagem('u17.9', 0, u) - naEmbreagem('u17.5', 0, u)) / 1000)) / RAMPA.avanco;
 }
 
 const e = r.cilindro, aoLongo = (d: number): P3 => [0, d * e[2], -d * e[0]];

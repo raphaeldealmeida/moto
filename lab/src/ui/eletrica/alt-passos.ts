@@ -86,7 +86,7 @@ export const NOMES: Nome[] = [
   { t: 'Bobinas', em: [0, 50, 4], v: ['aberta'], ex: 'nucleo_estator' }, { t: 'Sensor de rotação', em: [-74, 14, -12], v: ['aberta'], ex: 'sensor', larga: true }, { t: 'Tampa', em: [0, 70, 10], v: ['aberta'], ex: 'tampa_magneto' },
   { t: 'Bobina', em: [40, 3.5, 14], v: ['folga', 'bobina'] }, { t: 'Folga', em: [50.4, 3, 13.4], v: ['folga'] }, { t: 'Dente de aço', em: [47.4, -3.4, 13], v: ['bobina'] }, { t: 'Ímãs do rotor', em: [53.6, 4.6, 13.4], v: ['folga', 'bobina'] },
   { t: 'Diodo', em: de('regulador', [DENTRO.diodoSaida, DENTRO.linha[0], DENTRO.fundo]), v: ['diodos'] }, { t: 'Fio de saída', em: de('regulador', [9, 58, 4]), v: ['diodos'] }, { t: 'Três fios do alternador', em: de('regulador', [-14, 58, 4]), v: ['diodos'] }, { t: 'Ligação com o metal da moto', em: de('regulador', [DENTRO.volta, -12, DENTRO.fundo]), v: ['diodos'], larga: true },
-  { t: 'Rotor', em: [46, 36.5, 15], v: ['frente', 'chegando'] }, { t: 'Ímãs', em: [39, -36, 13], v: ['frente', 'chegando'] }, { t: 'Bobinas', em: [27, 27, 15], v: ['frente', 'chegando'] }, { t: 'Três fios', em: [-66, 118, 6], v: ['frente', 'chegando'] },
+  { t: 'Rotor', em: [46, 36.5, 15], v: ['frente', 'chegando'] }, { t: 'Ímãs', em: [39, -36, 13], v: ['frente', 'chegando'] }, { t: 'Bobinas', em: [27, 27, 15], v: ['frente', 'chegando'] }, { t: 'Três fios', em: [-68, 76, 17], v: ['frente', 'chegando'] },
 ];
 
 // ---------- Legenda de cores, por vista ----------
