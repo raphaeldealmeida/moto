@@ -2,9 +2,10 @@
 import { bytesDoGlb } from './apoio/ler-glb';
 import { describe, expect, it } from 'vitest';
 import { fato } from '../src/fatos';
-import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
+import { afastamento, AMPLIA, aperto, deslocar, geometriaEmbreagem, LADO, lugaresDetalhe, M, passoCubo, PECAS_EMBREAGEM, refEmbreagem } from '../src/pecas/embreagem';
 import type { Forma } from '../src/pecas/freio-d';
 import { refTrem } from '../src/pecas/trem-forca';
+import { pecasDoGlb } from './glb';
 
 const r = refTrem(), g = geometriaEmbreagem(r), e = refEmbreagem(), lc = r.ladoCorrente;
 const I = r.eixoEntrada;
@@ -69,24 +70,46 @@ function pontosDoGlb(nome: string): [number, number, number][] {
   }
   return out;
 }
+/** O mesmo para uma malha de emb-pecas.glb (X = x, Y = z, Z = s), em todos os lugares em que a página a põe. */
+const PECAS_GLB = pecasDoGlb('../public/pecas/detalhado/emb-pecas.glb');
+function pontosDaPeca(nome: string): [number, number, number][] {
+  const t = PECAS_GLB.get(nome)!, out: [number, number, number][] = [];
+  for (const lugar of lugaresDetalhe()[nome]) for (let i = 0; i < t.length; i += 9) for (const [c0, c1, c2] of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5], [1 / 3, 1 / 3, 1 / 3]])
+    out.push([0, 1, 2].map((n) => (c0 * t[i + n] + c1 * t[i + 3 + n] + c2 * t[i + 6 + n]) / 1000 + lugar[n]) as [number, number, number]);
+  return out;
+}
 /** Quantos pontos do GLB ficam a mais de `folga` do modelo simples, que é o conferido contra colisão. */
-function foraDoSimples(nome: string, id: string, folga = 0.00015): number {
+function foraDoSimples(pontos: [number, number, number][], id: string, folga = 0.00015): number {
   const formas = g.find((x) => x.id === id)!.formas.map((f) => {
     if (f.tipo !== 'prisma') throw new Error(f.tipo);
     const a = -lc * f.y0, b = -lc * f.y1;
     return { f, s0: Math.min(a, b) - folga, s1: Math.max(a, b) + folga };
   });
   const viz = [[0, 0], [folga, 0], [-folga, 0], [0, folga], [0, -folga]];
-  return pontosDoGlb(nome).filter(([x, z, s]) => !formas.some(({ f, s0, s1 }) => s >= s0 && s <= s1
+  return pontos.filter(([x, z, s]) => !formas.some(({ f, s0, s1 }) => s >= s0 && s <= s1
     && viz.some(([dx, dz]) => noPoligono(f.contorno, x + dx, z + dz) && !(f.furos ?? []).some((h) => noPoligono(h, x + dx, z + dz))))).length;
 }
 
 describe('embreagem em 3D (P36)', () => {
   it('o platô e o cubo detalhados (Blender) cabem no modelo simples, com 0,15 mm de folga; trocados, não cabem', () => {
     expect(lc).toBe(1);                              // os GLB são feitos para a embreagem à direita
-    expect(foraDoSimples('cubo', 'u17.9')).toBe(0);
-    expect(foraDoSimples('plato', 'u17.5')).toBe(0);
-    expect(foraDoSimples('plato', 'u17.9')).toBeGreaterThan(100);
+    expect(foraDoSimples(pontosDoGlb('cubo'), 'u17.9')).toBe(0);
+    expect(foraDoSimples(pontosDoGlb('plato'), 'u17.5')).toBe(0);
+    expect(foraDoSimples(pontosDoGlb('plato'), 'u17.9')).toBeGreaterThan(100);
+  });
+  it('discos, anéis, placa e parafusos do Blender também cabem no modelo simples; a faixa larga no lugar da estreita, não (P53)', () => {
+    for (const [nome, id] of [['alma', 'embreagem.discos'], ['faixa', 'embreagem.discos'], ['alma_estreita', 'embreagem.discos'], ['faixa_estreita', 'embreagem.discos'], ['aco', 'u17.7'], ['assento', 'u17.16'], ['anel', 'u17.16'], ['placa', 'u17.8'], ['parafuso', 'u17.11']]) expect(foraDoSimples(pontosDaPeca(nome), id), nome).toBe(0);
+    const [[, , s0], [, , s5]] = [lugaresDetalhe().faixa[0], lugaresDetalhe().faixa_estreita[0]];
+    expect(foraDoSimples(pontosDaPeca('faixa').map(([x, z, s]) => [x, z, s - s0 + s5]), 'embreagem.discos')).toBeGreaterThan(100);
+  });
+  it('os discos têm as cotas publicadas (P37 e P53), e os dentes do cubo entram nos do aço por dentro da faixa de atrito', () => {
+    expect(M.ferodo).toEqual([fato('embreagem.raio_interno').valor, fato('embreagem.raio_externo').valor]);
+    expect(M.estreito).toEqual([0.05, 0.05475]); expect(M.aco[1]).toBe(0.055); expect(M.alma).toEqual(M.ferodo);
+    // As mesmas cotas nas malhas do Blender: o menor e o maior raio de cada uma (mm).
+    const raios = (n: string) => { const t = PECAS_GLB.get(n)!; let a = 1e9, b = 0; for (let i = 0; i < t.length; i += 3) { const q = Math.hypot(t[i], t[i + 1]); a = Math.min(a, q); b = Math.max(b, q); } return [a, b]; };
+    for (const [n, a, b] of [['faixa', 45.5, 55], ['faixa_estreita', 50, 54.75], ['aco', 40.9, 55]] as const) { const [x, y] = raios(n); expect(Math.abs(x - a), n).toBeLessThan(0.15); expect(Math.abs(y - b), n).toBeLessThan(0.15); }
+    expect(M.acoDente).toBeLessThan(M.cuboDente); expect(M.cuboDente).toBeLessThan(M.aco[0]); expect(M.aco[0]).toBeLessThan(M.ferodo[0]); expect(M.cuboVale).toBeLessThan(M.acoDente);
+    expect(M.anel[1]).toBeLessThan(M.estreito[0]); expect(M.cuboDente).toBeLessThan(M.anel[0]);
   });
   it('6 discos de fricção e 5 de aço dão a altura publicada do pacote; com 5 de fricção não daria', () => {
     const [min, max] = fato('embreagem.altura_pacote').faixa;

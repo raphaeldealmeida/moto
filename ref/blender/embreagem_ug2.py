@@ -103,7 +103,7 @@ if QUAL == "cubo":
     mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
     mais(ob, cone(17.5 - E, 23.5, 17.0, 36.5 - E))                                            # e do lado da aba
     for k in range(3):
-        menos(ob, prisma(setor(20.0, 37.6, torre(k), math.radians(25), 2.0), 23, 33))         # janelas
+        menos(ob, prisma(setor(20.0, 37.6, torre(k), math.radians(25), 3.0), 23, 33))         # janelas; canto 0,5 mm menor que o do modelo simples, para caber nele
         c = pol(RCOL, braco(k))
         menos(ob, cone(10.4 - 2 * E, 27 + E, 10.4 - 2 * E, 33, c, 64))                        # copo da mola
         mais(ob, cone(6.0 - E, 26.5, 5.4, 29 - E, c, 48))                                     # guia da mola

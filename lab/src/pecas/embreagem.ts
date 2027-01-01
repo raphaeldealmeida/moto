@@ -18,8 +18,11 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Molas e parafusos', valor: '3 de cada', origem: 'manual', fonte: 'prancha 17 da UG2, itens 10 e 11 (a versão anterior tem 4)' },
   { o: 'Raio externo dos discos', valor: '55 mm', origem: 'anúncio', fonte: 'disco paralelo Newfren da KTM 200 Duke (110 mm de diâmetro); as fotos do manual, p. 6-13, dão o mesmo' },
   { o: 'Raio interno da faixa de atrito', valor: '45,5 mm', origem: 'anúncio', fonte: 'mesmo anúncio (91 mm de diâmetro); a foto da prancha 17 da UG2 dá 45,4' },
+  { o: 'Sexto disco de fricção, o de fora', valor: '54,75 mm de raio por fora e 50 por dentro', origem: 'anúncio', fonte: 'mesmo anúncio (109,5 × 100 mm). Ele diz 3,7 mm de espessura; o desenho usa os 3,0 do manual, que fecham a altura do pacote' },
+  { o: 'Anéis dentro do sexto disco', valor: '46,5 a 49,5 mm de raio', origem: 'suposta', fonte: 'o que cabe no furo de 50 mm' },
   { o: 'Dentes dos discos de aço e do cubo', valor: '30', origem: 'foto', fonte: 'prancha 17 da UG2: a contagem dá 30 em cada um dos cinco discos de aço; no cubo a foto não deixa contar' },
-  { o: 'Coroa dos discos de aço', valor: 'raiz dos dentes em 0,79 do raio e ponta em 0,74', origem: 'foto', fonte: 'mesma foto, comparada com discos sintéticos borrados do mesmo jeito (±0,01)' },
+  { o: 'Dentes dos discos de aço: raio da raiz e da ponta', valor: '43,7 e 40,9 mm', origem: 'foto', fonte: 'mesma foto, comparada com discos sintéticos borrados do mesmo jeito (±0,6 mm), em duas medições. O disco da KTM 200 Duke teria 45,25 e 42,75, que não batem com a foto da UG2' },
+  { o: 'Raio externo dos dentes do cubo', valor: '43,4 mm', origem: 'suposta', fonte: 'o que entra nos dentes dos discos de aço com 0,3 mm de folga' },
   { o: 'Abas dos discos de fricção', valor: '8, com um terço do passo', origem: 'foto', fonte: 'prancha 17 da UG2, três discos' },
   { o: 'Pastilhas dos discos de fricção', valor: 'umas 48', origem: 'foto', fonte: 'prancha 17 da UG2: leitura fraca, em dois discos; a foto do kit da versão anterior também mostra umas 48' },
   { o: 'Grossura da mola', valor: '18,6 mm', origem: 'foto', fonte: 'prancha 17 da UG2, item 10, com a escala do cubo (±2 mm); arame e voltas são supostos' },
@@ -56,8 +59,9 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 // ---------- Medidas do desenho (m) ----------
 const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.0435;
 export const M = {
-  ferodo: [0.0455, 0.0550], alma: [0.0453, 0.0553], aba: 0.0604, estreito: 0.0508,
-  aco: [0.0437, 0.0553], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389,
+  // Publicados (anúncio Newfren, P37 e P53): fricção 110 × 91 mm, o último 109,5 × 100, e aço de 110. `prato` é a borda do platô e do cubo, pela foto.
+  ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0465, 0.0495], prato: 0.0553,
+  aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389,
   cestaInt: 0.0572, cestaExt: 0.0606,
   sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
 } as const;
@@ -176,21 +180,21 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
   const discos: Forma[] = [], coresD: string[] = [];
   for (let i = 0; i < e.nF; i++) {
     const a = e.sPack0 + i * (e.ef + e.ea), t = e.ef;
-    const ultimo = i === e.nF - 1, ri = ultimo ? M.estreito : M.ferodo[0];  // o de fora é mais estreito: a mola anti-trepidação cabe dentro dele
+    const ultimo = i === e.nF - 1, [ri, rf] = ultimo ? M.estreito : M.ferodo;  // o de fora é mais estreito: a mola anti-trepidação cabe dentro dele
     discos.push(
-      placa(a + 0.27 * t, a + 0.73 * t, dentado(M.alma[1], M.aba, N_ABAS, 0.34, 0, 8), [circ(ultimo ? M.estreito : M.alma[0], 144)]),
-      placa(a, a + 0.27 * t, dentado((ultimo ? ri : M.ferodo[0]) + 0.0006, M.ferodo[1], N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
-      placa(a + 0.73 * t, a + t, dentado((ultimo ? ri : M.ferodo[0]) + 0.0006, M.ferodo[1], N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
+      placa(a + 0.27 * t, a + 0.73 * t, dentado(M.alma[1], M.aba, N_ABAS, 0.34, 0, 8), [circ(ultimo ? ri : M.alma[0], 144)]),
+      placa(a, a + 0.27 * t, dentado(ri + 0.0006, rf, N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
+      placa(a + 0.73 * t, a + t, dentado(ri + 0.0006, rf, N_PASTILHAS, 0.84, 0, 2), [circ(ri, 144)]),
     );
     coresD.push('#8f6236', '#d9a04c', '#d9a04c');
   }
   mais('embreagem.discos', '#a35d28', e.sPack0 + e.pilha / 2, M.aba + 0.006, discos, coresD);
 
   // Lado do câmbio (tons frios).
-  mais('u17.5', '#2f6db0', M.sPlato[0], -M.aco[1] - 0.004, [
+  mais('u17.5', '#2f6db0', M.sPlato[0], -M.prato - 0.004, [
     // Fundido: chapa com 3 janelas e, do lado do motor, borda e centro salientes (foto da prancha 17, item 5).
-    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.aco[1], 144), [circ(0.0205, 72), ...cols.map((_, k) => setorRedondo(0.026, 0.041, angMola(k), 26 * GR, 0.003))]),
-    placa(M.sPlato[0], M.sPlato[0] + 0.0022, circ(M.aco[1], 144), [circ(0.0205, 72), ...Array.from({ length: 6 }, (_, k) => setorRedondo(0.0245, 0.0455, angCol(0) + (k * 60 + 30) * GR, 26.5 * GR, 0.0025))]),
+    placa(M.sPlato[0] + 0.0022, M.sPlato[1], circ(M.prato, 144), [circ(0.0205, 72), ...cols.map((_, k) => setorRedondo(0.026, 0.041, angMola(k), 26 * GR, 0.003))]),
+    placa(M.sPlato[0], M.sPlato[0] + 0.0022, circ(M.prato, 144), [circ(0.0205, 72), ...Array.from({ length: 6 }, (_, k) => setorRedondo(0.0245, 0.0455, angCol(0) + (k * 60 + 30) * GR, 26.5 * GR, 0.0025))]),
     // 3 setores altos e largos (foto) e, sobre cada um, a torre que passa pela janela do cubo, com o furo do parafuso.
     ...cols.map((_, k) => placa(M.sPlato[1], M.sTela[0] - 0.0002, setorRedondo(0.0207, 0.0386, angCol(k), 31 * GR, 0.002))),
     ...cols.flatMap(([cx, cz], k) => { const c = setor(0.023, 0.0365, angCol(k) - 20 * GR, angCol(k) + 20 * GR); return [placa(M.sTela[0] - 0.0002, S_FURO, c), placa(S_FURO, S_TORRE, c, [circ(0.003, 36, cx, cz)])]; }),
@@ -201,10 +205,10 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     const a = e.sPack0 + e.ef + i * (e.ef + e.ea);
     return placa(a, a + e.ea, circ(M.aco[1], 144), [dentado(M.aco[0], M.acoDente, N_DENTES_CUBO, 0.42, passoD / 2)]);
   }));
-  mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, 0.0503, 0.0465), disco(e.sPack1 - 0.001, e.sPack1, 0.0503, 0.0465)]);
-  const janelas = cols.map((_, k) => setorRedondo(0.02, 0.0376, angCol(k), 25 * GR, 0.002));
+  mais('u17.16', '#1fa3a3', e.sPack1 - 0.002, M.estreito[0] + 0.018, [disco(e.sPack1 - 0.0028, e.sPack1 - 0.0012, M.anel[1], M.anel[0]), disco(e.sPack1 - 0.001, e.sPack1, M.anel[1], M.anel[0])]);
+  const janelas = cols.map((_, k) => setorRedondo(0.02, 0.0376, angCol(k), 25 * GR, 0.0035));
   const bracos = assentos.map((_, k) => setor(0.017, M.cuboFuro - 2e-5, angMola(k) - 27.5 * GR, angMola(k) + 27.5 * GR)), copos = assentos.map(([cx, cz]) => circ(0.0104, 48, cx, cz));
-  mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.aco[1] + 0.006, [
+  mais('u17.9', '#69a8e8', e.sPack1 + 0.002, M.prato + 0.006, [
     placa(M.sAlma, e.sPack1, dentado(M.cuboVale, M.cuboDente, N_DENTES_CUBO, 0.5), [circ(M.cuboFuro, 144)]),
     // Tela recuada, com as janelas; nos braços o metal vai até a face dos dentes e forma o copo de cada mola.
     placa(M.sTela[0], M.sTela[1], circ(M.cuboFuro - 2e-5, 144), [circ(0.014, 48), ...janelas, ...copos]),
@@ -212,7 +216,7 @@ export function geometriaEmbreagem(r: RefTrem, s: Subst = {}): Geometria[] {
     placa(0.0195, 0.0365, circ(0.014 - 2e-5, 48), [dentado(0.0092, 0.0104, 14, 0.5)]),   // miolo com furo estriado
     disco(0.0195, M.sAlma, 0.0193, 0.014), disco(M.sAlma, 0.0365, 0.0175, 0.014),
     ...assentos.map(([cx, cz]) => disco(M.sAlmaFim, M.sAlmaFim + 0.002, 0.006, 0, cx, cz)),   // guias das molas
-    disco(e.sPack1, e.sPack1 + M.espAba, M.aco[1], M.cuboFuro),
+    disco(e.sPack1, e.sPack1 + M.espAba, M.prato, M.cuboFuro),
   ]);
   const fio = 0.0016, rm = 0.0077, voltas = 9;
   mais('u17.10', '#7fe0ea', (M.sAlmaFim + e.sPlaca) / 2 + 0.012, R_COL + 0.016, assentos.map(([cx, cz]) => {
