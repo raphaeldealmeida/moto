@@ -639,6 +639,8 @@ Passa se:
 5. três juízes sem contexto veem foto | casca A | casca B de lado, às cegas e em ordem trocada, e dizem em qual o corpo está na altura certa em relação às rodas; passa se pelo menos dois preferem a nova ou não veem diferença. Uma rodada só;
 6. arquivo em até 9,5 MB; testes (com `atravessam` e `moto-separar`), tipos, build e `unittest` passam.
 
+**Resultado (01/01/2027; só verificação):** passa nos seis itens, com uma ressalva no 3, conferido de olho em oito fotos. (1) virabrequim × tampa do magneto: de 20 para 4,6 mm; eixo de entrada × tampa da embreagem: 2,8 mm. (2) câmeras novas: 0,9054 para 0,9085, com as oito fotos subindo; câmera reajustada: 0,9126 para 0,9173, com as catorze subindo. (3) nada entra em pneu; banco, chifre e tampa do pinhão foram acertados para não abrir vão; ressalva: na fresta do nariz do banco, que a foto também tem, uma peça de dentro aparece uns 2 pixels a mais. (4) tampas laterais e defletores descem com o quadro por um número só, com a mesma malha. (5) os três juízes preferiram a nova: 4,5, 4,5 e 4,5/4, contra 2, 2 e 2,5/2; a junta do chifre e um parafuso foram refeitos depois da rodada, sem novo julgamento. (6) 3,78 MB. Laudo: `docs/lotes/altura-casca-p122.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -721,3 +723,4 @@ Passa se:
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
+| 01/01/2027 | P122 · Altura da casca (regra escrita antes, commit d101edd; só verificação) | emenda antes de mexer em malha: as pontas dos eixos entraram no ajuste das câmeras | Lados da casca 10 a 16 mm altos, porque as câmeras da montagem erravam a elevação; topo no lugar. Corrigidos quadro, carcaça e escape. Motor de dentro × carcaça: 20 para 4,6 mm. Silhueta: 0,9126 para 0,9173 |

@@ -57,8 +57,8 @@ def leva_xz(pontos, nome):
 
 def chifre(a, d, e):
     """Lâmina de cima da aba: a borda de fora (d, e) desce com a aba; a de dentro (a), junto ao garfo e à capa do tanque, já estava no lugar e só desce no nariz."""
-    fora = np.array([0, 0, QUADRO]); tras = np.array([-.006 * (1 - rampa(a[0], .878, .915)), 0, 0])          # a ponta de trás avança sobre a capa, para não abrir fresta
-    return a + fora * rampa(a[0], 1.09, 1.15), d + fora + tras, e + fora + tras
+    solta = rampa(a[0], .878, .935); fora = np.array([0, 0, QUADRO]); tras = np.array([-.003 * (1 - solta), 0, 0])          # atrás, onde assenta na capa, desce metade: nem fresta nem quina
+    return a + fora * rampa(a[0], 1.09, 1.15), d + fora * (.5 + .5 * solta) + tras, e + fora * (.5 + .5 * solta) + tras
 
 
 def saia_banco(linhas):
@@ -70,7 +70,7 @@ def saia_banco(linhas):
 # Pedaços da casca da artista que ainda estão nela: os que não aparecem aqui ficam parados.
 def corpo_antigo(nome, lo, hi):
     """Corpo de um pedaço da casca da artista, pelo objeto e pela caixa dele (já no lugar da UG2)."""
-    if nome in ("Plane.005", "Plane.002"):
+    if nome == "Plane.005":                                             # o parafuso dela (Plane.002) fica: na foto ele está até mais alto
         return "sob a capa"
     if nome in ("Cylinder.076", "Cube.060"):
         return "quadro"                                                 # parafusos do motor
