@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 83 encaixes, 7 folgas e 14 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 105 pares: 84 encaixes, 7 folgas e 14 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (14)
 
@@ -56,7 +56,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Tampa do magneto (`eletrica.tampa_magneto`): 3,4 mm
 - Tampa do magneto (`eletrica.tampa_magneto`) × Passagem ao câmbio (carcaça esquerda) (`oleo.galeria_cambio`): 2,3 mm
 
-## Encaixe de montagem (83)
+## Encaixe de montagem (84)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -140,6 +140,10 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Rolamento do acionador (`p18.14`) × Placa levantadora (`u17.8`): 0,1 mm
 - Haste do acionador (`p16.6`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 2,2 mm
+
+**O platô aperta o primeiro disco de fricção: as faces se encostam, e o alívio da malha entra décimos.**
+
+- Discos de fricção (6) (`embreagem.discos`) × Platô da embreagem (`u17.5`): 0,2 mm
 
 **Galeria: é um furo; o desenho do óleo entra na peça que o recebe ou passa por dentro da parede dela.**
 
