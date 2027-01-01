@@ -634,6 +634,7 @@ Passa se:
 
 A face das torres e a construção por baixo (copos e rampas) não têm foto da UG2: os juízes dão só nota de plausibilidade contra as peças da família, à parte.
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
+**Segunda rodada (escrita antes de julgar):** a correção é o degrau do platô mais brando e os lados inclinados dos braços e das torres (rampas da P118). O cubo passa a ser mostrado sobre uma mesa clara e com perspectiva, as duas versões do mesmo jeito: sem isso a aba, que fica 30 mm mais longe, parecia larga demais. A distância da câmera (400 mm) é suposta. Três juízes novos, mesmas perguntas e mesma meta; não há terceira rodada.
 
 ## P118: embreagem assistida e deslizante em 3D (regra escrita antes de desenhar as rampas e de julgar, 01/01/2027)
 
@@ -651,6 +652,7 @@ Passa se:
 **Perguntas aos juízes:** Q1. Acelerando: quem empurra quem, e o que isso faz com os discos? Q2. Reduzindo de uma vez: quem empurra quem, e o que acontece com os discos? Q3. O que muda entre a manete puxada e a redução de uma vez?
 **Gabarito:** Q1, o motor, pelos discos, empurra o platô contra a rampa do cubo, e a rampa o leva na direção que **aperta** os discos, somando-se às molas. Q2, a roda, pelo câmbio e pelo cubo, empurra a rampa do outro lado, que **afasta** o platô (vence parte das molas); os discos ficam menos apertados e **escorregam**. Q3, com a manete puxada quem afasta o platô é a haste, e os discos soltam de todo; na redução são as rampas, sem a manete, e só em parte (Q3 é informada, não decide).
 Sem navegador, as imagens saem do Blender com as peças, as posições, as cores e a câmera da página, e com os textos que a tela mostra escritos embaixo, **menos a resposta**. Uma correção é permitida depois da primeira rodada, com juízes novos.
+**Emenda ao modo de fazer as imagens (escrita antes de julgar):** em vez do Blender, a própria cena da página (`lab/src/ui/embreagem/cena.ts`) é montada sem navegador e desenhada por um programa, com a câmera, o corte, as setas, as cores e os nomes dela. É mais fiel: nada é remontado à mão. Luz e sombra são simplificadas. As três opções da pergunta também ficam de fora, para não darem a resposta. São sete telas: começo, meio e perto em cada passo, e a manete puxada.
 
 ## Histórico
 
