@@ -204,7 +204,7 @@ export const JATO: P3[] = [noInjetor(-1), noInjetor(-8), noInjetor(-15), [48, -3
 
 const br = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFractionDigits: casas });
 const mm = (id: string) => `${br(fato(id).valor * 1000, 1)} mm`;
-export interface CotaInj { o: string; valor: string; origem: 'manual' | 'pela foto' | 'suposto'; fonte: string }
+export interface CotaInj { o: string; valor: string; origem: 'manual' | 'publicado' | 'pela foto' | 'suposto'; fonte: string; /** só vale para a página no molde, não para a versão anterior. */ nova?: true }
 export const COTAS_INJ: CotaInj[] = [
   { o: 'Pressão da gasolina', valor: '2,5 a 2,9 bar', origem: 'manual', fonte: 'manual de serviço da FI ABS, p. 68; a tabela da nota de treinamento se contradiz (3,5 bar e 2,5 kg/cm², que são 2,45 bar)' },
   { o: 'Quanto a bomba manda', valor: '110 ml em 10 segundos', origem: 'manual', fonte: 'nota de treinamento da FI, com a mangueira solta; o manual de serviço, p. 67, traz 180 ml' },
@@ -220,10 +220,13 @@ export const COTAS_INJ: CotaInj[] = [
   { o: 'Voltas da mola da borboleta', valor: 'cerca de 16', origem: 'pela foto', fonte: 'contadas na foto da p. 57; é desenhada parada' },
   { o: 'Furo do corpo de borboleta', valor: mm('injecao.borboleta_diametro'), origem: 'suposto', fonte: 'dá a escala do corpo inteiro' },
   { o: 'Flange da bomba', valor: mm('injecao.bomba_flange_diametro'), origem: 'pela foto', fonte: 'dá a escala da bomba: o tamanho em que ela passa na boca de 55 mm do tanque; na versão anterior desta página ela tem 90 mm' },
-  { o: 'Tanque', valor: 'forma e lugar', origem: 'pela foto', fonte: 'o da ficha JL171116: cinco fotos de anúncio, com a escala do círculo de furos da tampa (pode errar uns 4 %)' },
-  { o: 'Altura da gasolina para cada litro', valor: 'volume de dentro do tanque desenhado', origem: 'suposto', fonte: 'aproximada, com a moto em pé e sem descontar a bomba; cheio até o teto, o desenho leva 13,2 litros, e o manual diz 12' },
-  { o: 'Sensor de nível', valor: 'haste, braço e boia', origem: 'suposto', fonte: 'o lugar é a abertura de cima do tanque; o tamanho do braço é suposto, e perto do vazio a boia para antes do fundo' },
-  { o: 'Mangueira da gasolina', valor: 'caminho', origem: 'suposto', fonte: 'só as pontas são conhecidas: a saída da bomba e o injetor' },
+  { o: 'Tanque', valor: 'forma e lugar', origem: 'pela foto', fonte: 'o da ficha JL171116: cinco fotos de anúncio, com a escala do círculo de furos da tampa (pode errar uns 4 %)', nova: true },
+  { o: 'Altura da gasolina para cada litro', valor: 'volume de dentro do tanque desenhado', origem: 'suposto', fonte: 'aproximada, com a moto em pé e sem descontar a bomba; cheio até o teto, o desenho leva 13,2 litros, e o manual diz 12', nova: true },
+  { o: 'Sensor de nível', valor: 'haste, braço e boia', origem: 'suposto', fonte: 'o lugar é a abertura de cima do tanque; o tamanho do braço é suposto, e perto do vazio a boia para antes do fundo', nova: true },
+  { o: 'Elemento do filtro de ar', valor: '160 × 175 × 26 mm', origem: 'publicado', fonte: 'fichas de dois elementos paralelos (BMC FM01021 e K&N BA-3717), vendidos no lugar do DT581062; dá a escala da caixa', nova: true },
+  { o: 'Caixa do filtro de ar', valor: 'forma e proporções', origem: 'pela foto', fonte: 'catorze fotos de anúncio de peça usada', nova: true },
+  { o: 'Duto de entrada do ar', valor: 'altura por onde passa', origem: 'suposto', fonte: 'a curva vista de cima é a das fotos; a altura foi escolhida para caber embaixo do tanque desenhado', nova: true },
+  { o: 'Mangueira da gasolina', valor: 'caminho', origem: 'suposto', fonte: 'só as pontas são conhecidas: a saída da bomba e o injetor', nova: true },
   { o: 'Tamanho do injetor', valor: 'anel de borracha de 14,6 mm', origem: 'suposto', fonte: 'dá a escala; tamanho comum neste tipo de injetor' },
   { o: 'Gasolina que passa com o injetor aberto', valor: `${br(VAZAO_ABERTO)} mm³ por milissegundo`, origem: 'suposto', fonte: 'não é publicada; escolhida para o tempo caber na faixa do manual. Todos os tempos da tela dependem dela' },
   { o: 'Gasolina e ar por ciclo, andando', valor: `${KMH_MIN} a ${KMH_MAX} km/h em 6ª`, origem: 'suposto', fonte: 'conta da E019 (consumo), não medida; acima dessa velocidade ela pede mais ar do que cabe no cilindro' },

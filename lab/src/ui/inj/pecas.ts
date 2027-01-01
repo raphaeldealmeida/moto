@@ -1,5 +1,6 @@
 // As peças da injeção na página do molde: onde os GLB ficam na moto, que ficha cada um abre, material e as cores do que se move. Nada muda nas formas.
 import { PARTES_INJ, ROTOR, type P3 } from '../../pecas/inj-viva';
+import { PARTES_CAIXA } from '../../pecas/inj-caixa';
 import { refInjecao } from '../../pecas/injecao';
 import { valor } from '../../parametros';
 import type { Acabamento } from '../estudio';
@@ -30,6 +31,7 @@ export const FORA = new Set(['central']);
 
 /** A ficha de cada peça dos GLB. */
 export function idDe(nome: string): string {
+  if (PARTES_CAIXA[nome]) return PARTES_CAIXA[nome].ficha;
   if (/^inj_|^adaptador|^presilha|^gas_injetor|^gas_adaptador|^parafuso_injetor/.test(nome)) return 'injecao.injetor';
   if (nome === 'disco' || nome === 'eixo' || nome === 'porca_eixo') return 'injecao.borboleta';
   if (nome === 'capa_cabo') return 'injecao.cabo_acelerador';
@@ -51,7 +53,8 @@ export function idDe(nome: string): string {
 }
 /** Cor e acabamento de cada peça. As cores de função (ar, gasolina, sinal, força) ficam só para o que se move e as molas. */
 export function aparencia(nome: string): { cor: string; acab: Acabamento; risco: 1 | -1 } {
-  const x = (cor: string, acab: Acabamento, risco: 1 | -1 = 1) => ({ cor, acab, risco }) as const, p = PARTES_INJ[nome];
+  const x = (cor: string, acab: Acabamento, risco: 1 | -1 = 1) => ({ cor, acab, risco }) as const, p = PARTES_INJ[nome], da = PARTES_CAIXA[nome];
+  if (da) return x(da.cor, da.acab);
   if (nome === 'sensor_base') return x('#aab1bb', 'aco'); if (nome === 'sensor_braco') return x('#8a5a3c', 'plastico'); if (nome === 'gasolina') return x(HEX(COR.solta), 'plastico');
   if (p.borracha) return x('#2b2f36', 'plastico');
   if (/mola/.test(nome)) return x(HEX(COR.forca), 'escuro');

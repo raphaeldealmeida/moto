@@ -5075,7 +5075,7 @@
     {
       "id": "injecao.caixa_filtro_x",
       "nome": "Caixa do filtro de ar: posição do centro à frente do eixo traseiro",
-      "valor": 0.575,
+      "valor": 0.58,
       "unidade": "m",
       "faixa": [
         0.48,
@@ -5086,10 +5086,67 @@
       "metodo": "suposicao",
       "fonte": {
         "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco; prancha 20 do catálogo (caixa alta, com a saída na frente). Posição lida a olho, sem escala"
+        "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco. O lugar é o que encosta o tubo de ligação na boca do corpo de borboleta, com a profundidade da caixa tirada do elemento (injecao.elemento_filtro_comprimento)"
       },
       "variante": "Pulsar 200 NS FI ABS",
-      "nota": "Só desenha (P10.5)."
+      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575)."
+    },
+    {
+      "id": "injecao.elemento_filtro_comprimento",
+      "nome": "Elemento do filtro de ar: comprimento por fora, da frente para trás",
+      "valor": 0.175,
+      "unidade": "m",
+      "faixa": [
+        0.173,
+        0.178
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art",
+        "local": "ficha do FM01021, vendido no lugar do Bajaj DT581062: \"Outside Length 175 mm\" (a K&N, no BA-3717, dá 176 mm)"
+      },
+      "variante": "Pulsar NS200 FI (DT581062)",
+      "nota": "Medida de dois elementos paralelos, não do original. Dá a escala da caixa do filtro (P97); só desenha."
+    },
+    {
+      "id": "injecao.elemento_filtro_largura",
+      "nome": "Elemento do filtro de ar: largura por fora",
+      "valor": 0.16,
+      "unidade": "m",
+      "faixa": [
+        0.158,
+        0.162
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art",
+        "local": "ficha do FM01021: \"Outside Width 160 mm\"; a K&N (BA-3717) dá o mesmo"
+      },
+      "variante": "Pulsar NS200 FI (DT581062)",
+      "nota": "Medida de dois elementos paralelos, não do original. Só desenha (P97)."
+    },
+    {
+      "id": "injecao.elemento_filtro_altura",
+      "nome": "Elemento do filtro de ar: altura",
+      "valor": 0.026,
+      "unidade": "m",
+      "faixa": [
+        0.022,
+        0.032
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "documento",
+      "fonte": {
+        "documento": "https://www.knfilters.com/ba-3717-replacement-air-filter",
+        "local": "ficha do BA-3717, equivalente ao Bajaj DT581062: altura 1,031 pol. (26 mm); lida no resumo da busca, porque a página recusa leitura automática (31/12/2026)"
+      },
+      "variante": "Pulsar NS200 FI (DT581062)",
+      "nota": "Medida de um elemento paralelo, não do original. Só desenha (P97)."
     },
     {
       "id": "combustivel.estequiometrica",

@@ -648,7 +648,7 @@ function montarDentro(el: HTMLElement) {
   convite.addEventListener('click', () => { volta.comecar(); palco.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
 
   const base = import.meta.env.BASE_URL, cotas = h('details', { class: 'fatos' });
-  cotas.innerHTML = '<summary>De onde vem cada medida e cada número (e o que é suposto)</summary><table><tbody>' + COTAS_INJ.map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
+  cotas.innerHTML = '<summary>De onde vem cada medida e cada número (e o que é suposto)</summary><table><tbody>' + COTAS_INJ.filter((c) => !c.nova).map((c) => `<tr><td>${c.o}<br><small>${c.fonte}</small></td><td>${c.valor}</td><td><span class="selo ${c.origem === 'manual' ? 'oficial' : 'estimado'}">${c.origem}</span></td></tr>`).join('')
     + '</tbody></table><p class="nota">As cores da borboleta, da agulha, da sede, das molas, da roda da bomba e das válvulas são do desenho. As partes pretas, brancas e de alumínio têm a cor das fotos. O cabeçote, o cilindro, o escape e a central têm forma simples.</p>';
   const refs = h('details', { class: 'fatos referencias' }), fig = (a: string, l: string) => `<figure><img loading="lazy" src="${base}pecas/${a}" alt="${l}"><figcaption>${l}</figcaption></figure>`;
   refs.innerHTML = '<summary>Imagens de referência</summary><div class="figs">' + fig('injecao-sensores-atuadores.jpg', 'Manual de serviço da FI ABS, cap. 5: sensores e atuadores') + fig('injecao-bomba-aisan.jpg', 'Nota de treinamento da FI: bomba no tanque e filtro de sucção') + fig('injecao-localizacao.jpg', 'Manual de serviço da FI ABS: onde fica cada peça') + '</div>';

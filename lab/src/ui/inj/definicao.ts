@@ -9,7 +9,7 @@ import { PRESSAO, type Historia } from './conta';
 import { dirGlb, doGlb } from './pecas';
 
 export type VerI = 'tudo' | 'ar' | 'gasolina' | 'comando' | 'evap' | 'tubo' | 'corpo' | 'injetor' | 'bomba' | 'ciclo';
-export type NomeVistaI = 'lado' | 'tubo' | 'tanque' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'bomba' | 'evap' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'desmonta' | 'direita' | 'esquerda' | 'admissao' | 'porTanque' | 'cima';
+export type NomeVistaI = 'lado' | 'tubo' | 'tanque' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'bomba' | 'evap' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'abertaCaixa' | 'desmonta' | 'direita' | 'esquerda' | 'admissao' | 'porTanque' | 'cima';
 /** Vista dada no referencial dos GLB. */
 const g = (a: P3, d: P3, w: number, h: number, moto = 0, up?: P3): Vista => ({ a: doGlb(a), d: dirGlb(d), w, h, moto, ...(up ? { up: dirGlb(up) } : {}) });
 /** Vista dada no referencial da cena. */
@@ -26,9 +26,10 @@ const VISTAS: Record<NomeVistaI, Vista> = {
   corpo: g([6, 6, -4], [-0.75, 0.3, -0.5], 190, 150),
   bomba: g(noModulo([-4, 210, -6]), [0.36, 0.28, 0.89], 210, 130),
   evap: c([0, 820, -590], [0.75, 0.45, 0.5], 720, 480, 0.3),
-  aberta: g([20, 200, -20], [-0.32, 0.2, 0.93], 860, 900),
+  aberta: g([-120, 180, -20], [-0.32, 0.2, 0.93], 1120, 1120),
   abertaInj: g([-24, 88, 0], [0.16, 0.14, 0.98], 185, 200),
   abertaBomba: g(noModulo([-20, 340, -10]), [0.08, 0.09, 1], 264, 240),
+  abertaCaixa: g([-430, 30, 0], [0.5, 0.3, 0.8], 560, 620),
   desmonta: c([60, 720, -700], [1, 0.34, -0.55], 560, 430, 0.25),
   direita: c([30, 700, -720], [1, 0.12, -0.15], 900, 740, 0.6),
   esquerda: c([-30, 700, -720], [-1, 0.12, -0.15], 900, 740, 0.6),
@@ -72,17 +73,17 @@ const IDS = ['bomba', 'tela_bomba', 'boia', 'mangueira_combustivel', 'injetor', 
 const LADO: Record<string, number> = Object.fromEntries(geometriaInjecao().map((q) => { const f = q.formas[0]; return [q.id, Math.sign(f.tipo === 'tubo' ? f.pontos[0][1] : f.centro[1]) || -1]; }));
 /** Quanto o tanque sobe (mm) ao sair, no procedimento da bomba. */
 const SOBE_TANQUE = 260;
-export const DEFINICAO: Definicao<VerI, 'tudo' | 'injetor' | 'bomba'> = {
+export const DEFINICAO: Definicao<VerI, 'tudo' | 'injetor' | 'bomba' | 'caixa'> = {
   titulo: 'Injeção por dentro', linha: 'Momento do ciclo', perguntas: PASSOS, vistas: (x, estreita) => (estreita && EM_PE[x as NomeVistaI]) || VISTAS[x as NomeVistaI], moto: { origem: [0, 0, 0], giro: Math.PI / 2 },
   paraQue: { entender: 'Seis perguntas, de onde o ar encontra a gasolina a quantos jatos há por ciclo.', mexer: 'Mude a velocidade, a marcha e os litros do tanque. Clique numa peça para abrir a ficha.', desmontar: 'Siga os procedimentos do manual (corpo de borboleta, injetor, tanque e bomba), separe as peças ou veja os cortes.' },
   deOnde: [['lado', 'De lado, a moto inteira'], ['direita', 'Lado direito'], ['esquerda', 'Lado esquerdo'], ['admissao', 'Corpo de borboleta e injetor'], ['porTanque', 'Bomba no fundo do tanque'], ['cima', 'De cima']],
   oQueVer: [{ v: 'tudo', t: 'O caminho do ar e da gasolina', vista: 'direita' }, { v: 'ar', t: 'Só o caminho do ar', vista: 'direita' }, { v: 'gasolina', t: 'Só o caminho da gasolina', vista: 'direita' }, { v: 'comando', t: 'Sensores, central e comando', vista: 'central' }, { v: 'evap', t: 'EVAP (vapor do tanque)', vista: 'evap' },
     { v: 'tubo', t: 'O tubo, a borboleta e o jato, em corte', vista: 'tubo', perto: true }, { v: 'corpo', t: 'Borboleta e sensores, de perto', vista: 'corpo', perto: true }, { v: 'injetor', t: 'O injetor, em corte', vista: 'injetor', perto: true }, { v: 'bomba', t: 'A bomba no tanque, em corte', vista: 'bomba', perto: true }, { v: 'ciclo', t: 'O motor e o ciclo, em corte', vista: 'ciclo', perto: true }],
-  separar: [{ v: 'tudo', t: 'todas as peças', vista: 'aberta' }, { v: 'injetor', t: 'o injetor', vista: 'abertaInj' }, { v: 'bomba', t: 'a bomba', vista: 'abertaBomba' }],
+  separar: [{ v: 'tudo', t: 'todas as peças', vista: 'aberta' }, { v: 'injetor', t: 'o injetor', vista: 'abertaInj' }, { v: 'bomba', t: 'a bomba', vista: 'abertaBomba' }, { v: 'caixa', t: 'a caixa do filtro', vista: 'abertaCaixa' }],
   cortes: [{ v: 'tubo', t: 'Tubo de admissão e motor ao meio', vista: 'tubo' }, { v: 'injetor', t: 'Injetor ao meio', vista: 'injetor' }, { v: 'bomba', t: 'Tanque e bomba ao meio', vista: 'bomba' }],
   nomes: [],   // os nomes mudam com o que se vê: estão em ./nomes.ts
-  pecas: new Set([...IDS, 'motor.cilindro', 'motor.pistao', 'motor.biela', 'motor.virabrequim', 'u41.1', 'eletrica.rotor', 'eletrica.estator', 'arref.sensor_temperatura']),
-  soNoCatalogo: { 'u41.1': { nome: ficha('u41.1')!.nome, funcao: ficha('u41.1')!.funcao } },
+  pecas: new Set([...IDS, 'motor.cilindro', 'motor.pistao', 'motor.biela', 'motor.virabrequim', 'u41.1', 'u19.2', 'u19.3', 'u19.4', 'u19.6', 'u19.7', 'u19.8', 'u19.9', 'u19.10', 'u19.11', 'eletrica.rotor', 'eletrica.estator', 'arref.sensor_temperatura']),
+  soNoCatalogo: Object.fromEntries(['u41.1', 'u19.2', 'u19.3', 'u19.4', 'u19.6', 'u19.7', 'u19.8', 'u19.9', 'u19.10', 'u19.11'].map((id) => [id, { nome: ficha(id)!.nome, funcao: ficha(id)!.funcao }])),
   sobACarenagem: [], vistaDoProc: () => 'desmonta',
   mover: ({ id: passo, pecas, movimento: { direcao, distancia } }) => {
     const anda: Record<string, P3> = Object.fromEntries(pecas.map((id): [string, P3] => [id, (direcao === 'cima' ? [0, 1, 0] : direcao === 'radial' ? [0, 0, -1] : [-(LADO[id] ?? -1), 0, 0] as P3).map((x) => x * distancia * 1000) as P3]));

@@ -2,6 +2,7 @@
 // Puro: o teste de colisão usa isto.
 import { PARTES_INJ, poseInj, type Movimento, type P3 } from '../../pecas/inj-viva';
 import { dirModulo, giroDoSensor, NO_MODULO, PIVO_SENSOR } from '../../pecas/inj-tanque';
+import { PARTES_CAIXA, separarCaixa } from '../../pecas/inj-caixa';
 import { LEVA_ROTOR, NO_VIRA } from './pecas';
 
 const entre = (x: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -39,15 +40,19 @@ const TRECHOS: Record<string, Trecho[]> = {
   placa_bomba: [[0.3, 1, dirModulo([0, 95, 0])]],
   parafusos_bomba: [[0.3, 1, dirModulo([0, 65, 0])]],
   engate: [[0, 0.2, [0, 0, -70]]],
-  mangueira: [[0, 0.2, [0, 0, -120]]],
+  mangueira: [[0.26, 0.38, [0, 0, -120]]],
   pistao: [[0, 0.2, [130, -150, 0]]],
   rotor: [[0, 0.4, [-60, N, N]], [0.45, 1, [0, -60, 0]]],
 };
 /** Onde a peça para. É o lugar da vista explodida de sempre; as braçadeiras, que são anéis apertados na luva, vão com ela. */
 export const lugarFinal = (nome: string): P3 => (nome.startsWith('abracadeira') ? PARTES_INJ.luva.ex : PARTES_INJ[nome]?.ex ?? [0, 0, 0]);
+/** Quem espera o quê: o módulo da bomba, o tanque sair de cima; as peças do corpo de borboleta e do injetor, a caixa do filtro sair de trás. */
+export const COMECO = { bomba: 0.3, injetor: 0.5 } as const;
+const CEDO = new Set(['tanque', 'sensor_base', 'sensor_braco', 'placa_bomba', 'parafusos_bomba', 'mangueira']);
 /** Quanto a peça já andou ao separar. As do módulo da bomba (NO_MODULO) andam no referencial dele, menor e deitado com o tanque. */
 export function separar(nome: string, u: number): P3 {
-  if (NO_MODULO.has(nome)) u = (u - 0.3) / 0.7;   // espera o tanque sair de cima
+  if (PARTES_CAIXA[nome]) return separarCaixa(nome, u);
+  if (NO_MODULO.has(nome)) u = (u - COMECO.bomba) / (1 - COMECO.bomba); else if (!CEDO.has(nome)) u = (u - COMECO.injetor) / (1 - COMECO.injetor);
   if (u <= 0) return [0, 0, 0];
   const injetor = PARTES_INJ[nome]?.arquivo === 'injetor', f = lugarFinal(nome), ate: P3 = injetor ? [RAIZ * (f[1] - f[0]), RAIZ * (f[0] + f[1]), f[2]] : f;
   let d: P3 = [0, 0, 0]; for (const [a, b, para] of TRECHOS[nome] ?? [[0, 1, ate] as Trecho]) { const k = entre(u, a, b); d = d.map((x, i) => x + ((para[i] ?? x) - x) * k) as P3; }

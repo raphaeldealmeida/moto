@@ -974,7 +974,7 @@
    "id": "injecao.caixa_filtro_ar",
    "nome": "Caixa do filtro de ar",
    "sistema": "sis.injecao",
-   "funcao": "Caixa com o elemento de papel: o ar entra pelo snorkel, passa pelo filtro e sai pelo duto até o corpo de borboleta.",
+   "funcao": "Caixa com o elemento de papel: o ar entra pelo duto da tampa, atravessa o filtro de cima para baixo e sai pelo tubo de ligação até o corpo de borboleta.",
    "noGrafo": true,
    "codigos": [
     {
@@ -1041,8 +1041,40 @@
    "modelo3d": {
     "nivel": "L1",
     "detalhe": "L1",
-    "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caixa de 200 × 180 × 160 mm (desenho) com o centro em injecao.caixa_filtro_x (suposição); forma (alta, snorkel em cima, saída na frente) pela prancha 20. Forma L1, nada medido"
+    "origem": "lab/src/pecas/injecao.ts (P10.5, P97)",
+    "nota": "Duas caixas (baixo e tampa), o elemento e dois tubos, no tamanho tirado do elemento (160 × 175 mm); lugar em injecao.caixa_filtro_x. Forma L1, nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "caixa_baixo",
+      "caixa_buchas",
+      "tampa",
+      "duto",
+      "parafusos_caixa",
+      "junta_cima",
+      "elemento_quadro",
+      "elemento_papel",
+      "junta_baixo",
+      "tubo_ligacao",
+      "abracadeira_tubo_1",
+      "abracadeira_tubo_2",
+      "respiro_tubo",
+      "respiro_presilhas",
+      "dreno_tubo",
+      "dreno_presilha"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "NOTA",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -1066,6 +1098,160 @@
      "vendedor": null,
      "data": "2026-12-21",
      "sha256": "6897da212b076f4a9307afb5a24db7f267bb1bd7f6231804c51a6bcf7dc1431a"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628696/00515515-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "f0070beb35b91d1d8aac6e77a787ae4c41271b4f07d9504c515de441f2210bf9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628703/00515515-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "a490bb49a89ac2b6e6fd9d3fca8d1efab3acadacee4dd7e0a4d3037bcb7b4df0"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628701/00515515-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "aa2d2aab726a7e5fa64324928c371338e22694e20a6fbcaf228b13751f5fafe9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628699/00515515-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "6dedb51bb8e722da36ef5fce7b53aca98d00121d461a5433c0a8d7c42c9e8aa0"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628698/00515515-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "9890416e8eef0683162ff3d26bb95fb58161d72ce8cdd9b932a0df9ac4fec941"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-sem-tubo-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711477/00531750-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"Caixa de ar Dominar NS 200 2025-2026 original\"; Peça usada, original, código da loja 00531750: a caixa de baixo da moto de 2025-2026, sem o tubo de ligação. Na primeira foto há uma moto ao lado, que não é a peça; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "be95c2d0ecf23b22cf65f8294534a54d5c50dfb99a48b6856aa14f16e785afe4"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-sem-tubo-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711478/00531750-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-ns-200-2025-2026-original",
+     "local": "foto 2 do anúncio \"Caixa de ar Dominar NS 200 2025-2026 original\"; Peça usada, original, código da loja 00531750: a caixa de baixo da moto de 2025-2026, sem o tubo de ligação. Na primeira foto há uma moto ao lado, que não é a peça; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "85a7f176d3ab2a180e4572702258d137ee4b8f1b64ad354c1bcb65eb6e4ea8f2"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-sem-tubo-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711479/00531750-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-ns-200-2025-2026-original",
+     "local": "foto 3 do anúncio \"Caixa de ar Dominar NS 200 2025-2026 original\"; Peça usada, original, código da loja 00531750: a caixa de baixo da moto de 2025-2026, sem o tubo de ligação. Na primeira foto há uma moto ao lado, que não é a peça; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "d2ea0028f2a70e59b0c316ae047cfe56bd242485908b02e1aefae19df63ff6b5"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628750/00515524-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "eb2da841c52f5fdbce3ae7b9d9a705d68baa150a74d4058f00c05ed586bbeb55"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628761/00515524-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "ba10e93d482971fd9c352b0651e0f520a9303f24019972008869c8f158eedf58"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628758/00515524-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "5051ea989b24de7dbdb53af132f52234d4da257416ca3467e1688d7c144bcd8f"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628752/00515524-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "12b727ebe5627d68f5271090cd920d092c54ff17b01f0515b768ab8e5e4dc86a"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628756/00515524-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "393a7ae7882fda33e80c111dd1684b1bde90878ae8d1fcfe5af4f6e0fbe617bc"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-tampa-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628754/00515524-6.JPG",
+     "documento": "https://www.chapamotoparts.com.br/tampa-caixa-filtro-ar-dominar-d200-2023-2025-original",
+     "local": "foto 6 do anúncio \"Tampa da caixa do filtro de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515524: a tampa com o duto de entrada, de seis lados. O anúncio não cita DT581064: a forma é a da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "36fe04048bff45a2f23fac3c34ce378d8b68bd23f4c7c78c2fd3b5dd906b3b03"
     }
    ],
    "compra": [
@@ -1080,7 +1266,7 @@
    ],
    "trocaObrigatoria": null,
    "pendencias": [
-    "cotas e código da caixa da FI (o catálogo local é da carburada)"
+    "cota de fábrica da caixa (a escala vem de elementos paralelos)"
    ],
    "catalogoUg2": {
     "prancha": "19",
@@ -5060,7 +5246,7 @@
    "id": "u19.2",
    "nome": "Parafuso cabeça abaulada",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Prendem a tampa e o elemento à caixa de baixo: atravessam as orelhas das três peças e entram nas buchas de metal.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5075,9 +5261,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "parafusos_caixa"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "M6 × 30 mm lido do código KBUA0630 (leitura, a confirmar); cabeça abaulada pelo nome da prancha 19. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5095,7 +5299,7 @@
    "id": "u19.3",
    "nome": "Elemento do filtro de ar",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Filtra o ar antes do motor. Fica deitado entre a caixa e a tampa, e o ar o atravessa de cima para baixo.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5110,11 +5314,64 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "elemento_quadro",
+      "elemento_papel"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Contorno, cantos e quatro orelhas pelas fotos do BMC FM01021, feito para o lugar do DT581062; 160 × 175 mm (BMC) e 26 mm de altura (K&N BA-3717), medidas de dois elementos paralelos. O papel dobrado (quantas dobras e em que direção) é suposto: não achei foto do original solto. Nada medido por nós.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DT581062-elemento-filtro-ar-bmc-1.webp",
+     "tipo": "anuncio",
+     "url": "https://www.bmcairfilters.com/sites/default/files/styles/product_slider/public/products/img_8465.png.webp",
+     "documento": "https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art",
+     "local": "foto 1 do anúncio \"FM01021\"; Elemento paralelo esportivo (BMC FM01021), lavável, vendido no lugar do DT581062: o contorno e as quatro orelhas são os da caixa; a cor e o meio filtrante não são os do original. Medidas do fabricante: 160 x 175 mm; o anúncio não mostra o código da peça",
+     "loja": "BMC Air Filters",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "b931cd46adb895eb6313f6179f4fb18b9acc6533a8b40652ea783fac37d9a946"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581062-elemento-filtro-ar-bmc-2.webp",
+     "tipo": "anuncio",
+     "url": "https://www.bmcairfilters.com/sites/default/files/styles/product_slider/public/products/img_8466.png.webp",
+     "documento": "https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art",
+     "local": "foto 2 do anúncio \"FM01021\"; Elemento paralelo esportivo (BMC FM01021), lavável, vendido no lugar do DT581062: o contorno e as quatro orelhas são os da caixa; a cor e o meio filtrante não são os do original. Medidas do fabricante: 160 x 175 mm; o anúncio não mostra o código da peça",
+     "loja": "BMC Air Filters",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "5c73818c4a79eed69cc9b7f4838cd6e6cc175906a147f815d02fc88131f050fb"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581062-elemento-filtro-ar-bmc-3.webp",
+     "tipo": "anuncio",
+     "url": "https://www.bmcairfilters.com/sites/default/files/styles/product_slider/public/products/img_8467.png.webp",
+     "documento": "https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art",
+     "local": "foto 3 do anúncio \"FM01021\"; Elemento paralelo esportivo (BMC FM01021), lavável, vendido no lugar do DT581062: o contorno e as quatro orelhas são os da caixa; a cor e o meio filtrante não são os do original. Medidas do fabricante: 160 x 175 mm; o anúncio não mostra o código da peça",
+     "loja": "BMC Air Filters",
+     "vendedor": null,
+     "data": "2026-12-31",
+     "sha256": "a71e4227d865642f4e66e50e8be8605163e60f37dcf940e915613cac0860908a"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
@@ -5130,7 +5387,7 @@
    "id": "u19.4",
    "nome": "Vedação da tampa superior",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Duas juntas iguais, uma acima e outra abaixo do elemento: não deixam entrar ar sem filtrar.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5145,9 +5402,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "junta_cima",
+      "junta_baixo"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Contorno pelo canal da boca da caixa (foto) e pela prancha 19; a grossura do cordão é suposta. Não achei foto da peça solta.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5165,7 +5441,7 @@
    "id": "u19.5",
    "nome": "Tubo do respiro (conjunto)",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Leva os vapores de dentro do motor para a caixa do filtro, onde voltam a ser queimados.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5180,9 +5456,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "respiro_tubo",
+      "respiro_presilhas"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "O bico da caixa é o das fotos. O joelho segue a prancha 19, que não dá medida; para onde ele vai depois não é desenhado. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5200,7 +5495,7 @@
    "id": "u19.6",
    "nome": "Tubo do respiro",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Joelho de borracha no bico da caixa do filtro; por ele chegam os vapores de dentro do motor.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5215,9 +5510,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "respiro_tubo"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Joelho pela prancha 19, que não dá medida; diâmetro tirado do bico nas fotos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5235,7 +5548,7 @@
    "id": "u19.7",
    "nome": "Abraçadeira",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Duas presilhas de arame que apertam o joelho do respiro.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5250,9 +5563,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "respiro_presilhas"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela prancha 19 e pela presilha do dreno, que aparece nas fotos; lugar suposto.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5270,7 +5601,7 @@
    "id": "u19.8",
    "nome": "Abraçadeira do tubo de ligação",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Duas abraçadeiras de parafuso do tubo de ligação com o corpo de borboleta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5285,9 +5616,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "abracadeira_tubo_1",
+      "abracadeira_tubo_2"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela prancha 19. A da ponta fica na cinta lisa do tubo, que se vê nas fotos; o lugar da segunda é suposto.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5305,7 +5655,7 @@
    "id": "u19.9",
    "nome": "Tubo de dreno (H101)",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Tampinha de borracha no ponto mais baixo da caixa: junta a água e o óleo que escorrem, para esvaziar na revisão.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5320,9 +5670,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "dreno_tubo"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma e lugar pelas fotos da caixa; a medida vem da escala da caixa. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5340,7 +5708,7 @@
    "id": "u19.10",
    "nome": "Abraçadeira (tubo do respiro)",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Presilha de arame que aperta a borracha do dreno.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5355,9 +5723,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "dreno_presilha"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma e lugar pelas fotos da caixa. O nome do catálogo fala em respiro, mas a prancha 19 a desenha no dreno.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -5375,7 +5761,7 @@
    "id": "u19.11",
    "nome": "Tubo de ligação",
    "sistema": "sis.injecao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 19, Caixa do filtro de ar); a função ainda não foi descrita.",
+   "funcao": "Tubo de borracha que leva o ar limpo da caixa do filtro à boca do corpo de borboleta.",
    "noGrafo": false,
    "codigos": [
     {
@@ -5390,11 +5776,85 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-caixa.glb",
+     "partes": [
+      "tubo_ligacao"
+     ],
+     "origem": "ref/blender/caixa_ar_ug2.py (Blender 4.2), P97: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Por fora, cinta, nervuras e colar pelas fotos; o furo foi feito para vestir a boca do corpo de borboleta já desenhado (44,8 mm), e a proporção das fotos dá uns 43 mm. Por dentro da caixa a boca vira para baixo: aparece em parte numa foto, e o resto é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
-   "fotos": [],
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628696/00515515-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "f0070beb35b91d1d8aac6e77a787ae4c41271b4f07d9504c515de441f2210bf9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628703/00515515-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "a490bb49a89ac2b6e6fd9d3fca8d1efab3acadacee4dd7e0a4d3037bcb7b4df0"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628701/00515515-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "aa2d2aab726a7e5fa64324928c371338e22694e20a6fbcaf228b13751f5fafe9"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628699/00515515-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "6dedb51bb8e722da36ef5fce7b53aca98d00121d461a5433c0a8d7c42c9e8aa0"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-caixa-filtro-ar-caixa-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3628698/00515515-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/caixa-de-ar-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"Caixa de ar Dominar D200 2023-2025 original\"; Peça usada, original, código da loja 00515515: caixa de baixo com o tubo de ligação, o respiro e o dreno, de cinco lados. O anúncio não cita DT581064: a peça foi reconhecida pela forma, igual à da prancha 19 da UG2; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": "Chapamotoparts",
+     "data": "2026-12-31",
+     "sha256": "9890416e8eef0683162ff3d26bb95fb58161d72ce8cdd9b932a0df9ac4fec941"
+    }
+   ],
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [

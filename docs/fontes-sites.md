@@ -72,6 +72,8 @@ Decisão do dono (21/12/2026): a moto do Brasil tem garfo de **33 mm**. A NS200 
 | motorgenic.com | kit 72 mm com pino de 17 mm |
 | maxiscoot.com | filtro HF155 (Ø41 × 69 mm) |
 | latinafy.com | radiador original Rouser NS200 (JL601200), revenda de anúncio do Mercado Livre Argentina |
+| [bmcairfilters.com](https://www.bmcairfilters.com/en/eng/standard-bike-filters/fm01021/1630/art) | **elemento do filtro de ar com medida** (31/12/2026): FM01021, equivalente ao DT581062, 160 × 175 mm, três fotos limpas, cita a NS200 FI de 2015 em diante; abre com leitura automática |
+| knfilters.com | BA-3717, equivalente ao DT581062: 176 × 160 × 26 mm; recusa leitura automática (403), os números aparecem no resumo da busca |
 | Fras-le, Vesrah, EBC | pastilhas para NS200 e Dominar (sem μ publicado) |
 
 ## Documentos Bajaj e de terceiros (para ler)

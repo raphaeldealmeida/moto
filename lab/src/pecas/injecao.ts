@@ -14,6 +14,7 @@
 // Puro (sem Three.js): a cena converte; os testes conferem as relações geométricas.
 import { valor, type Subst } from '../parametros';
 import { esc, referencias, soma, sub, unit, type Geometria, type V3 } from './freio-d';
+import { DUTO_AR } from './inj-caixa';
 import { BRACO, INCLINA, MANGUEIRA, nivelDe, noTanque, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
 import { refTrem } from './trem-forca';
 
@@ -60,8 +61,9 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const pontaInjetor = soma(soma(corpo, esc(d, -DEPOIS_DO_DISCO)), esc(cima, raioFuro));
   const eixoInjetor = unit(esc(soma(d, cima), -1));                     // jato a 45°: para baixo e para o cabeçote
   const injetor = soma(pontaInjetor, esc(eixoInjetor, -PONTA_INJETOR));
-  const dimsCaixa: V3 = [0.2, 0.18, 0.16];
-  const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, 0.68];
+  // Caixa do filtro (prancha 19): a boca acompanha o elemento por fora; o eixo do tubo de saída, 59 mm abaixo dela, é o do corpo de borboleta dos GLB (P97).
+  const dimsCaixa: V3 = [valor('injecao.elemento_filtro_comprimento', s) - 0.015, valor('injecao.elemento_filtro_largura', s) - 0.013, 0.19];
+  const caixaFiltro: V3 = [valor('injecao.caixa_filtro_x', s), 0, corpo[2] + 0.059 - dimsCaixa[2] / 2];
   // Tanque: o detalhado, no lugar dele na moto (P92). A bomba fica na sede, no fundo; o sensor de nível, na abertura de cima (P98).
   const exTanque: V3 = [Math.cos(INCLINA), 0, -Math.sin(INCLINA)], zTanque: V3 = [-exTanque[2], 0, exTanque[0]], sede = daInjecao(corpo, SEDE);
   const flange = soma(sede, esc(exTanque, (valor('injecao.bomba_x', s) - sede[0]) / exTanque[0]));
@@ -94,17 +96,17 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   const R = r.raioFuro;
 
   // ---------- Caminho do ar ----------
-  // Caixa do filtro (prancha 20): caixa alta com o elemento de papel; a entrada (snorkel) em cima e o duto de saída na frente.
-  const C = r.caixaFiltro, [cx, cy, cz] = r.dimsCaixa;
-  const saidaCaixa: V3 = [C[0] + cx / 2, 0, C[2] - 0.01];
-  const fimCorpo = soma(corpo, esc(d, COMPRIMENTO_CORPO / 2));
+  // Caixa do filtro (prancha 19 da UG2): a caixa de baixo, com o elemento na boca, a tampa com o duto de entrada e, na frente, o tubo de ligação.
+  const C = r.caixaFiltro, [cx, cy, cz] = r.dimsCaixa, hElemento = valor('injecao.elemento_filtro_altura', s), boca = C[2] + cz / 2;
+  const saidaCaixa: V3 = [C[0] + cx / 2, 0, corpo[2]], fimCorpo = soma(corpo, esc(d, COMPRIMENTO_CORPO / 2));
   g.push({
     id: 'injecao.caixa_filtro_ar', cor: '#3b6fb6', explosao: [-0.2, 0, 0.04], rotulo: soma(C, [0, 0, cz / 2 + 0.05]),
     formas: [
       { tipo: 'caixa', centro: C, ex: [1, 0, 0], dims: [cx, cy, cz] },
-      { tipo: 'caixa', centro: soma(C, [0, 0, 0.01]), ex: [1, 0, 0], dims: [cx * 0.85, cy + 0.004, 0.025] },          // elemento (borda)
-      { tipo: 'tubo', raio: R + 0.004, pontos: [saidaCaixa, soma(saidaCaixa, [0.015, 0, 0.0]), soma(fimCorpo, esc(d, 0.02)), soma(fimCorpo, esc(d, 0.004))] },
-      { tipo: 'tubo', raio: 0.018, pontos: [soma(C, [0.04, 0, cz / 2]), soma(C, [0.07, 0, cz / 2 + 0.05]), soma(C, [0.12, 0, cz / 2 + 0.07])] },   // snorkel
+      { tipo: 'caixa', centro: [C[0], 0, boca + 0.0075 - hElemento / 2], ex: [1, 0, 0], dims: [cx + 0.015, cy + 0.013, hElemento] },          // elemento
+      { tipo: 'tubo', raio: R + 0.01, pontos: [saidaCaixa, soma(saidaCaixa, [0.012, 0, 0.0]), soma(fimCorpo, esc(d, 0.008)), soma(fimCorpo, esc(d, 0.004))] },
+      { tipo: 'caixa', centro: [C[0], 0, boca + 0.036], ex: [1, 0, 0], dims: [cx, cy - 0.01, 0.052] },          // tampa
+      { tipo: 'tubo', raio: 0.019, pontos: DUTO_AR.map((p) => daInjecao(corpo, p)).reverse() },          // duto de entrada, a partir da tampa
     ],
   });
   // Corpo de borboleta: furo de R, eixo da borboleta paralelo ao y; a polia do cabo fica do lado esquerdo, longe do furo (a mola de retorno vai no meio).
@@ -231,7 +233,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.valvula_purga', cor: '#5b4a8a', explosao: [0, DIREITA * 0.14, 0.04], rotulo: soma(Pu, [0, DIREITA * 0.03, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: Pu, eixo: [1, 0, 0], raio: 0.009, comprimento: 0.03 },
-      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
+      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), [0.36, DIREITA * 0.085, 0.82], [0.45, DIREITA * 0.103, 0.72], [0.6, DIREITA * 0.103, 0.615], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
       { tipo: 'tubo', raio: 0.003, pontos: [soma(Pu, [0.015, 0, 0]), soma(Pu, [0.03, 0, 0.01]), soma(tomada, [0, DIREITA * 0.01, -0.01]), tomada] },
     ],
   });

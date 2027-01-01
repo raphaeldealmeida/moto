@@ -484,6 +484,29 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 
 Sem ficha: placa_bomba, parafusos_bomba, tanque, engate, mangueira, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 
+## inj-caixa.glb
+
+| Malha | Fichas |
+|---|---|
+| respiro_presilhas | u19.7, injecao.caixa_filtro_ar, u19.5 |
+| dreno_presilha | u19.10, injecao.caixa_filtro_ar |
+| abracadeira_tubo_1 | u19.8, injecao.caixa_filtro_ar |
+| abracadeira_tubo_2 | u19.8, injecao.caixa_filtro_ar |
+| caixa_baixo | injecao.caixa_filtro_ar |
+| caixa_buchas | injecao.caixa_filtro_ar |
+| tampa | injecao.caixa_filtro_ar |
+| duto | injecao.caixa_filtro_ar |
+| parafusos_caixa | injecao.caixa_filtro_ar, u19.2 |
+| junta_cima | injecao.caixa_filtro_ar, u19.4 |
+| elemento_quadro | injecao.caixa_filtro_ar, u19.3 |
+| elemento_papel | injecao.caixa_filtro_ar, u19.3 |
+| junta_baixo | injecao.caixa_filtro_ar, u19.4 |
+| tubo_ligacao | injecao.caixa_filtro_ar, u19.11 |
+| respiro_tubo | injecao.caixa_filtro_ar, u19.6, u19.5 |
+| dreno_tubo | injecao.caixa_filtro_ar, u19.9 |
+
+Sem ficha: nenhuma.
+
 ## inj-corpo.glb
 
 | Malha | Fichas |
