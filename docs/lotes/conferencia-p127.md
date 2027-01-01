@@ -49,5 +49,5 @@ Médias: texto 3,67 nas duas rodadas; desenho 3,0 na primeira e 3,33 na segunda.
 
 ## O que não foi feito
 
-- A busca na web estava desligada e o `curl`, negado. Caminho direto, torção, largura, acesso ao motor, berço e treliça ficam como **explicação geral, sem fonte aberta**. O que abrir está em `docs/fontes-sites.md`, seção P127.
+- Quem fez a aula não tinha busca na web. Ao juntar (01/01/2027) foram abertas a página da Bajaj sobre a NS125, a Wikipédia e a nota da TU Delft: caminho direto, torção, berço, treliça e equilíbrio passaram a ter fonte (`docs/fontes-sites.md`). Largura, acesso ao motor e o caminho das forças continuam como **explicação geral**. Os juízes não viram essas frases novas.
 - `tests/assuntos.mjs`, `navegacao.mjs`, `tema.mjs` e `verificar.mjs` não rodaram: abrem navegador.
