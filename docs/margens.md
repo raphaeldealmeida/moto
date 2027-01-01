@@ -857,6 +857,22 @@ Passa se:
 
 **Resultado (01/01/2027):** os cinco passam, o da forma no limite. Caracol: 3,5, 3,5 e 3,5; a gota antiga, 1, 1 e 1, numa rodada só. O pino fica a 27,3 mm do eixo, entre os 25 e os 30 mm das duas fotos que não serviram para pô-lo lá: o lugar sai do contorno. Laudo em `docs/lotes/conferencia-p131.md`.
 
+## P132: altura do guidão, pista e fontes da direção (regra escrita antes de mudar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: o lugar vem da casca da moto e das fotos do giro, que já serviram para montar o modelo.
+
+Passa se:
+1. **guidão:** o de dentro (`referencias()`) e o da casca diferem menos de 10 mm em seis pontos da barra (dos dois lados, a 90, 250 e 400 mm do meio), pela conta do teste, com as medidas de `casca_ug2_pecas.py`;
+2. **uma origem só:** a barra é escrita uma vez, em `freio-d.ts`; guidão, punhos, comandos, manetes, cilindro mestre, interruptores, cabos e mangueira saem dela (teste: mudar a origem leva todos);
+3. **ligados:** a ponta de cada cabo e da mangueira fica a menos de 3 mm da peça em que entra;
+4. **nada novo se atravessa:** a lista de pares que se cruzam na moto inteira só ganha par que é encaixe de verdade (o comando abraça a barra), com o motivo escrito;
+5. **telas:** em `#F5/pinca`, na página da direção, na da injeção (vista do punho), na do freio antiga, no E009 e no E011, o que a vista promete cabe na área livre, em tela larga e em 390 pixels, pela conta da câmera; o corte do cilindro continua passando pelo eixo do pistão;
+6. **pista do rolamento:** três juízes sem contexto dão média de 3,5 ou mais à forma contra a foto do manual de serviço, com a de hoje (nota 3,33 na P126) e a nova em ordem trocada e sem dizer qual é qual. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+7. **fontes:** o que for achado entra com endereço, data e versão; o que não for, entra como busca feita, com as palavras usadas. Desenho sem escala não vira medida;
+8. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
+
+O diâmetro, o número de esferas e as medidas das pistas continuam supostos se nenhuma fonte os der: a nota dos juízes é da forma, não da medida.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
