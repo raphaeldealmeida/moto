@@ -615,6 +615,41 @@ Passa se:
 
 **Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
 
+## P114: copos das molas no cubo e altura das torres (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as fotos entram na montagem.
+**Pergunta:** no cubo da UG2 (`YJP88009`), as molas entram em copos fundos que avançam para o motor, como no da Pulsar N250 (`YJR05011`)?
+**Como se decide:** dois leitores sem contexto olham a foto do cubo da UG2 (prancha 17, item 9) ao lado de fotos dos dois lados de cubos da mesma família, sem saber da pergunta. **Confirma** se os dois disserem que a foto da UG2 mostra o lado dos dentes, com braços lisos e fechados, e que a construção é a do cubo da N250. Nesse lado, braço liso quer dizer copo fechado para o motor e aberto para fora.
+**O que a foto não dá:** a profundidade do copo. Ela fica **suposta**. Limites: a sombra do platô pede a aba a uns 25 a 45 mm da mesa (P110); a mola montada tem 36,6 mm; o parafuso, 22 mm. Nenhuma cota sai da N250.
+**Se confirmar, o desenho muda assim:** o fundo dos copos, a placa, o acionador e a ponta das torres ficam onde estão ao longo do eixo; a coroa de dentes, os discos, a aba do cubo, a aba do platô e a cesta andam 8 mm para fora. É o mesmo que afundar os copos 8 mm, e não invade o fundo da cesta.
+
+Passa se:
+1. a decisão está escrita com a fonte;
+2. nenhuma peça atravessa outra com a manete solta, no meio e puxada, e no caminho do separar (`embreagem3d.test.ts` e `embreagem-nova.test.ts`), sem exceção nova; as malhas do Blender cabem no modelo simples com 0,15 mm;
+3. a tampa continua a mais externa em #MOTO (`moto-separar.test.ts`, sem mudar o teste), e nenhum par novo se atravessa na moto inteira (`atravessam.test.ts`);
+4. o comprimento da mola (44,6 mm livre, 36,6 montada), os fatos e as contas de experimento não mudam;
+5. três juízes sem contexto dão média de 3,5 ou mais ao cubo e à face do motor do platô, contra as fotos da prancha 17, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova.
+
+A face das torres e a construção por baixo (copos e rampas) não têm foto da UG2: os juízes dão só nota de plausibilidade contra as peças da família, à parte.
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Abaixo de 3,5, a peça fica publicada com a nota e o motivo na ficha.
+
+## P118: embreagem assistida e deslizante em 3D (regra escrita antes de desenhar as rampas e de julgar, 01/01/2027)
+
+**Só verificação.** Não há ângulo, força nem torque de escape publicado (P52): o desenho mostra o princípio, e nenhum número de rampa aparece na tela.
+**Fontes do princípio:** manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, PDF p. 38: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete); fotos do cubo da N250 e do platô da Dominar 400, da mesma família, que **não** são da NS200.
+**O sentido, deduzido antes de olhar as fotos da família em detalhe:** com a moto andando para a frente, o cubo gira ao contrário da roda (o alto vai para trás), porque a primária inverte o giro. Acelerando, os discos adiantam o platô em relação ao cubo; para apertar, adiantar tem de levar o platô para fora. Reduzindo, o cubo passa à frente, o platô se atrasa, e atrasar tem de levá-lo para o motor. As duas coisas pedem rampas inclinadas para o mesmo lado, como os dois flancos de uma rosca curta.
+**Conferência pela foto:** olhando do lado do motor, o flanco dos braços do cubo que vai na frente do giro (sentido horário) tem de ficar à vista, e o de trás, escondido. Se a foto da N250 mostrar o contrário, a dedução está errada e o desenho para.
+
+Passa se:
+1. um teste prende o sentido das rampas ao giro do cubo com a moto andando para a frente (mesma convenção de `girarEmYMoto`), e acusa se a rampa for espelhada;
+2. nada se atravessa acelerando, reduzindo de uma vez, com a manete puxada e ao separar, com as malhas do Blender; e as rampas se encostam do lado certo em cada situação;
+3. nenhum número de ângulo, força ou torque de escape aparece na tela; a conta da E013 não muda; a tela e a ficha dizem que as rampas são supostas, pelo princípio visto em peças da família;
+4. três juízes sem contexto, só com as imagens da tela, explicam o que acontece ao acelerar e ao reduzir de uma vez. Passa com a maioria (dois de três) certa nas duas perguntas.
+
+**Perguntas aos juízes:** Q1. Acelerando: quem empurra quem, e o que isso faz com os discos? Q2. Reduzindo de uma vez: quem empurra quem, e o que acontece com os discos? Q3. O que muda entre a manete puxada e a redução de uma vez?
+**Gabarito:** Q1, o motor, pelos discos, empurra o platô contra a rampa do cubo, e a rampa o leva na direção que **aperta** os discos, somando-se às molas. Q2, a roda, pelo câmbio e pelo cubo, empurra a rampa do outro lado, que **afasta** o platô (vence parte das molas); os discos ficam menos apertados e **escorregam**. Q3, com a manete puxada quem afasta o platô é a haste, e os discos soltam de todo; na redução são as rampas, sem a manete, e só em parte (Q3 é informada, não decide).
+Sem navegador, as imagens saem do Blender com as peças, as posições, as cores e a câmera da página, e com os textos que a tela mostra escritos embaixo, **menos a resposta**. Uma correção é permitida depois da primeira rodada, com juízes novos.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
