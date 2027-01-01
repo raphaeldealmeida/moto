@@ -252,7 +252,7 @@ mountLesson({
   status: (S, M) => {
     const cls = M.led ? 'bad' : (M.relief || M.bypass || S.level < 55) ? 'warn' : 'ok';
     const txt = S.off ? 'Motor desligado, ignição ligada: luz acesa (sem pressão)' : M.led ? 'Luz vermelha ACESA: pressão baixa' : M.starve < 1 ? 'Nível baixo: a bomba aspira ar' : M.bypass ? 'Filtro entupido: bypass aberto (óleo sem filtrar)' : M.relief ? 'Válvula de alívio aberta (óleo frio e grosso)' : 'Pressão normal';
-    return `<span class="pill ${cls}">${txt}</span><br>Manual da versão injetada: <b>&gt; 1 bar</b> a 1.400 ± 50 rpm (marcha lenta) · versão carburada: 0,6–1,0 bar a 1.300–1.500 rpm e 50 °C · alívio (estimado): <b>${fmt(RELIEF, 1)} bar</b> · luz acende abaixo de <b>${fmt(LED, 2)} bar</b> (estimado)`;
+    return `<span class="pill ${cls}">${txt}</span><br>Manual da versão injetada: <b>&gt; 1 bar</b> a 1.400 ± 50 rpm (marcha lenta daquela versão; a da UG2 é 1.500 ± 100) · versão carburada: 0,6–1,0 bar a 1.300–1.500 rpm e 50 °C · alívio (estimado): <b>${fmt(RELIEF, 1)} bar</b> · luz acende abaixo de <b>${fmt(LED, 2)} bar</b> (estimado)`;
   },
   charts: [
     { id: 'pr', title: 'Pressão × rotação (na temperatura atual)', cap: 'A escala se ajusta: com óleo quente a curva cabe em poucos bar. Tracejado amarelo: abertura do alívio (aparece quando cabe na escala). Vermelho: limite da luz. Barra verde: especificação da versão injetada (acima de 1 bar a 1.400 rpm); faixa cinza: a da carburada (0,6–1,0 bar a 1.300–1.500 rpm e 50 °C). Fora desses pontos a curva é só do modelo, que supõe óleo a 50 °C na medição.',

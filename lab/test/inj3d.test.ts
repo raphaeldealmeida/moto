@@ -41,7 +41,7 @@ describe('injeção que trabalha (P45)', () => {
   it('gasolina e ar por ciclo são os da conta da E019', () => {
     const e = entradaConsumo();
     for (const k of [KMH_MIN, 90, KMH_MAX]) { const r = regime(k), v = k / 3.6, vazao = v / ponto(e, v).economia; expect(r.gasolina).toBeCloseTo((vazao * 1e9 * 120) / r.rpm, 9); expect(r.enchimento).toBeLessThanOrEqual(1); }
-    expect(regime(KMH_MIN).gasolina).toBeGreaterThan(regime(0).gasolina); expect(regime(0).rpm).toBeCloseTo(1400, 0);
+    expect(regime(KMH_MIN).gasolina).toBeGreaterThan(regime(0).gasolina); expect(regime(0).rpm).toBeCloseTo(1500, 0);
   });
   it('mais tempo aberto, mais gasolina, e o tempo cabe na faixa do manual', () => {
     let antes = 0; for (const k of [0, 70, 80, 90, 100, 105]) { const r = regime(k); expect(r.tempo).toBeCloseTo(r.gasolina / VAZAO_ABERTO, 9); expect(r.tempo).toBeGreaterThan(antes); antes = r.tempo; expect(r.tempo).toBeGreaterThanOrEqual(TEMPO_MANUAL[0]); expect(r.tempo).toBeLessThanOrEqual(TEMPO_MANUAL[1]); }

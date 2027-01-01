@@ -15,7 +15,7 @@ Página: aba **E012**. Modelo: [`ref/modelos/eletrica.py`](../ref/modelos/eletri
 
 ## Suas previsões (antes de abrir a aba)
 
-1. **Em marcha lenta (1400 rpm), com farol e ventoinha ligados, a bateria carrega ou descarrega?**
+1. **Em marcha lenta (1500 rpm), com farol e ventoinha ligados, a bateria carrega ou descarrega?**
    - Previsão: ___
 2. **A partir de que rotação o alternador dá conta de tudo ligado?**
    - Previsão: ___ rpm
@@ -54,10 +54,12 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 
 ## Resultado (base)
 
-| Situação | Consumo | Começa a carregar em | Em marcha lenta (1400 rpm) |
+| Situação | Consumo | Começa a carregar em | Em marcha lenta (1500 rpm) |
 |---|---|---|---|
-| Farol ligado, sem ventoinha | 9,5 A | **1310 rpm** | carrega ~1 A |
-| Farol e ventoinha ligados | 13,5 A | **1824 rpm** | **descarrega 3 A** (a bateria de 8 Ah iria a zero em ~2,7 h) |
+| Farol ligado, sem ventoinha | 9,5 A | **1310 rpm** | carrega 1,9 A |
+| Farol e ventoinha ligados | 13,5 A | **1824 rpm** | **descarrega 2,1 A** (a bateria de 8 Ah iria a zero em ~3,8 h) |
+
+Números com a lâmpada H4 de 55 W da FI anterior. A moto do dono tem farol de LED: com ele, a marcha lenta com tudo ligado fica perto do empate (veja "A marcha lenta da UG2").
 
 ---
 
@@ -65,8 +67,8 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 
 <details><summary>Abrir</summary>
 
-1. **Descarrega**, uns 3 A.
-   - Em marcha lenta, o alternador entrega ~10,5 A, e tudo ligado pede ~13,5 A.
+1. **Com a lâmpada H4, descarrega**, uns 2 A. **Com o farol de LED da UG2, fica perto do empate** (potência suposta; veja "A marcha lenta da UG2").
+   - Em marcha lenta, o alternador entrega ~11,4 A, e tudo ligado, com a H4, pede ~13,5 A.
    - No trânsito parado com a ventoinha girando, a bateria ajuda. Basta acelerar um pouco que ela volta a carregar.
 2. **Perto de 1800 rpm.** Abaixo disso, a bateria completa a diferença.
 3. **Com a H4 da FI anterior, o farol**: 55 W (~3,8 A em 14,4 V) mais as luzes de posição dão ~4,5 A, contra ~4 A da ventoinha (suposta). É quase um empate, e só o facho já fica um pouco abaixo dela. **Com o LED da UG2, provavelmente a ventoinha** (veja "O farol de LED da UG2").
@@ -75,7 +77,7 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 5. **A reatância das próprias bobinas.** A tensão induzida cresce com a rotação, mas a reatância (indutância × frequência) também. Acima de alguns milhares de rpm as duas crescem juntas e a corrente tende a um teto: no modelo, 14,3 A a 2000 rpm, 17,2 A a 4000, 17,7 A a 6000, 18,0 A a 10.000 e no máximo 18,2 A. É uma proteção natural: o alternador de ímã permanente não "dispara" em rotação alta.
 6. **Vira calor.** Num alternador de ímã permanente não dá para desligar o campo (os ímãs estão sempre lá). O regulador mais comum nesse caso (em paralelo, "shunt") desvia a corrente que sobra, quase em curto, e ela esquenta o regulador e o estator. Por isso as aletas ao ar, longe do calor do motor. A E012 não modela essa parte: ela supõe que a bateria aceita todo o saldo. O tipo do regulador da NS200 não está confirmado em fonte.
 7. **Só a que entra na bateria ou sai dela.** No diagrama de carga da nota de treinamento da FI (p. 131), o fio do regulador encontra a emenda de onde saem as cargas, e o fusível de 30 A ("Location on Starter Relay") fica no ramo entre essa emenda e a bateria.
-   - Com só o farol, a 4000 rpm, o alternador entrega ~17,2 A, as cargas levam ~9,5 A e pelo fusível passam ~7,7 A, entrando na bateria. Em marcha lenta com tudo ligado passam ~3 A, saindo dela.
+   - Com só o farol, a 4000 rpm, o alternador entrega ~17,2 A, as cargas levam ~9,5 A e pelo fusível passam ~7,7 A, entrando na bateria. Em marcha lenta com tudo ligado (e a H4) passam ~2 A, saindo dela.
    - O motor de partida (40 a 45 A) tem cabo próprio, pelo relé, e não passa pelo fusível.
    - O lugar faz sentido porque quem pode despejar corrente num curto é a bateria, não o alternador, que para perto de 18 A (pergunta 5). Perto da bateria, o fusível protege o cabo quase inteiro.
    - Até 25/12/2026 esta pergunta dizia que a corrente de carga inteira passava pelo fusível; estava errado.
@@ -89,14 +91,14 @@ Responda antes de abrir a página. Ela mostra o caminho da corrente nas peças (
 
 <details><summary>Resultado do teste (não leia antes de responder às previsões 1 e 2)</summary>
 
-| Tensão em vazio a 4000 rpm | Começa a carregar, só farol | Começa a carregar, com ventoinha | Em marcha lenta com tudo |
-|---|---|---|---|
-| 30 V | 2287 rpm | 2888 rpm | descarrega 13,5 A |
-| 40 V | 1768 rpm | 2361 rpm | descarrega 9,0 A |
-| 55 V (base) | 1311 rpm | 1824 rpm | descarrega 3,0 A |
-| 70 V | 1039 rpm | 1474 rpm | descarrega 0,4 A |
+| Tensão em vazio a 4000 rpm | Começa a carregar, só farol | Começa a carregar, com ventoinha | Marcha lenta com tudo, a 1400 rpm (P47) | A 1500 rpm (P60) |
+|---|---|---|---|---|
+| 30 V | 2287 rpm | 2888 rpm | descarrega 13,5 A | descarrega 13,5 A |
+| 40 V | 1768 rpm | 2361 rpm | descarrega 9,0 A | descarrega 7,3 A |
+| 55 V (base) | 1311 rpm | 1824 rpm | descarrega 3,0 A | descarrega 2,1 A |
+| 70 V | 1039 rpm | 1474 rpm | descarrega 0,4 A | empate (sobram 0,1 A) |
 
-**A conclusão muda em parte.** Com tudo ligado, a marcha lenta descarrega nos quatro casos. Já "só com o farol, carrega em marcha lenta" depende de a tensão em vazio ser de pelo menos ~51 V. A expectativa escrita antes acertou.
+**A conclusão muda em parte.** A 1400 rpm, com tudo ligado, a marcha lenta descarregava nos quatro casos; a 1500 rpm, com 70 V, empata. "Só com o farol, carrega em marcha lenta" depende de a tensão em vazio ser de pelo menos ~48 V (a 1400 rpm eram ~51 V). A expectativa da P47, escrita antes, acertou a 1400 rpm.
 
 </details>
 
@@ -106,16 +108,34 @@ A UG2, que é a Dominar NS200 BR, tem farol de LED (manual do usuário UG2 2025,
 
 <details><summary>Resultado (não leia antes de responder às previsões 1 a 3)</summary>
 
-| Farol | Farol e luzes de posição | Começa a carregar, só farol | Começa a carregar, com ventoinha | Em marcha lenta (1400 rpm) com tudo |
+| Farol | Farol e luzes de posição | Começa a carregar, só farol | Começa a carregar, com ventoinha | Marcha lenta com tudo, a 1400 rpm (P59) |
 |---|---|---|---|---|
 | H4 de 55 W (base) | 4,5 A | 1311 rpm | 1824 rpm | descarrega 3,0 A |
 | LED de 36 W (suposto) | 3,2 A | 1213 rpm | 1599 rpm | descarrega 1,7 A |
 | LED de 24 W (suposto) | 2,4 A | 1161 rpm | 1492 rpm | descarrega 0,9 A |
 | LED de 15 W (suposto) | 1,7 A | 1125 rpm | 1423 rpm | descarrega 0,2 A |
 
-**A conclusão muda em parte.** A marcha lenta com tudo ligado ainda descarrega em toda a faixa, mas bem menos. A ventoinha passa a pesar mais que o farol nos três casos. A expectativa escrita antes acertou.
+**O que a P59 concluiu, a 1400 rpm:** a marcha lenta com tudo ligado ainda descarregava em toda a faixa, mas bem menos. A ventoinha passa a pesar mais que o farol nos três casos, e isso não depende da rotação. A 1500 rpm, a primeira parte muda: veja a seção seguinte.
 
-**Cuidado com a marcha lenta:** a E012 usa 1400 rpm, da FI anterior; os manuais da UG2 dão 1500 ± 100 rpm. A 1500 rpm e com LED de 24 W, a conta dá empate (sobra 0,1 A). Isso ficou para a P60.
+</details>
+
+## A marcha lenta da UG2 (P60, 01/01/2027)
+
+A E012 usava 1400 ± 50 rpm, do manual de serviço da FI ABS anterior. O manual do usuário da UG2 (PDF p. 11) diz **1500 ± 100 rpm**, e a UG2 vem primeiro na ordem das fontes. Regra em `docs/margens.md`, escrita antes de rodar; só verificação.
+
+<details><summary>Resultado (não leia antes de responder às previsões 1 a 3)</summary>
+
+| Marcha lenta com tudo ligado | Antes (1400 rpm) | Agora (1500 rpm) | A 1600 rpm |
+|---|---|---|---|
+| Corrente do alternador | 10,5 A | 11,4 A | 12,2 A |
+| H4 de 55 W (base) | descarrega 3,0 A | descarrega 2,1 A | descarrega 1,3 A |
+| LED de 36 W (suposto) | descarrega 1,7 A | descarrega 0,8 A | empate (sobram 0,0 A) |
+| LED de 24 W (suposto) | descarrega 0,9 A | **empate (sobram 0,1 A)** | carrega 0,8 A |
+| LED de 15 W (suposto) | empate (faltam 0,2 A) | carrega 0,7 A | carrega 1,5 A |
+
+**A conclusão muda para a moto do dono.** Com a H4, a marcha lenta com farol e ventoinha continua descarregando em toda a faixa. Com o farol de LED, a resposta depende da potência, que ninguém publica: com os 24 W supostos dá empate, e a faixa inteira vai de descarregar 1,7 A a carregar 1,5 A. "Empate" aqui é menos de 0,5 A, menos do que a faixa da rotação mexe na conta.
+
+O veredito da validação não muda (inconclusivo): ele compara a rotação em que a carga começa, que não usa a marcha lenta.
 
 </details>
 

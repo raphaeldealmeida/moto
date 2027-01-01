@@ -363,7 +363,7 @@ def entrada_vento(s=None):
 
 
 def entrada_oleo(s=None):
-    """E018: calibração do manual (50 °C, ~1400 rpm), viscosidades do 20W-50 e o cenário quente em marcha lenta."""
+    """E018: calibração do manual (50 °C, 1400 rpm, o meio dos 1300 a 1500 do teste; não é a marcha lenta), viscosidades do 20W-50 e o cenário quente em marcha lenta."""
     import math
     return {"pCal": valor("oleo.pressao_50c", s), "tCal": 323.15, "wCal": 1400 * math.pi / 30,
             "nu40": valor("oleo.viscosidade_40c", s), "nu100": valor("oleo.viscosidade_100c", s),

@@ -2817,7 +2817,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
-        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\". É do estator da carburada (0,8 Ω); nenhum manual da FI publica a tensão em vazio (P47): com os 17,2 A da FI, abaixo de ~51 V a E012 deixaria de carregar em marcha lenta só com o farol"
+        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\". É do estator da carburada (0,8 Ω); nenhum manual da FI publica a tensão em vazio (P47): com os 17,2 A da FI, abaixo de ~48 V a E012 deixaria de carregar em marcha lenta só com o farol"
       },
       "variante": "Pulsar 200NS carburada (Kawasaki)",
       "nota": "\"55 V ou mais\": a faixa vai de 55 a 70 V. É de outra variante: o estator da carburada tem 0,8 Ω e o da FI, 0,4 a 0,6 Ω. Calibra o alternador da E012, mas varia na sensibilidade: a incerteza dele entra na faixa da previsão."
@@ -3011,20 +3011,21 @@
     {
       "id": "motor.rot_marcha_lenta",
       "nome": "Rotação de marcha lenta",
-      "valor": 146.6077,
+      "valor": 157.0796,
       "unidade": "rad/s",
       "faixa": [
-        141.3717,
-        151.8436
+        146.6077,
+        167.5516
       ],
       "status": "oficial",
       "confianca": "alta",
       "metodo": "documento",
       "fonte": {
-        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "Especificaciones: \"Velocidad de Ralentí: 1400 ± 50 rpm\""
+        "documento": "manuais/MU Pulsar 200 NS FI ABS UG2 2025.pdf",
+        "local": "PDF p. 11, especificações: \"Ralentí 1500 ± 100 rpm\"; o manual BR (manuais/manual-dominar-ns200.pdf, p. 6) diz \"1500 + 100 RPM\""
       },
-      "variante": "Pulsar 200 NS FI ABS (LatAm)"
+      "variante": "UG2 (Pulsar 200 NS FI ABS UG2 2025; Dominar NS200 BR)",
+      "nota": "P60. Até 01/01/2027 o fato usava 1400 ± 50 rpm, do manual de serviço da FI ABS anterior. O mesmo manual BR, na p. 93 (emissões), diz 1.400 ± 150 rpm."
     },
     {
       "id": "embreagem.molas",

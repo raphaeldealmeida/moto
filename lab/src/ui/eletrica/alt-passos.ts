@@ -2,6 +2,8 @@
 import { ALT, ENTRADA_ELET, estadoElet, LENTA_RPM, type P3 } from '../../pecas/elet-viva';
 import { ALTA_RPM, REGULA_RPM, type Demora, type FalhaElet, type Historia } from '../../pecas/elet-viva2';
 import { DENTRO, FAROL_ACESO, levar } from '../../pecas/elet-moto';
+import { consumo } from '../../modelos/eletrica';
+import { entradaEletrica } from '../../parametros';
 import { num } from '../comum';
 
 export const LARANJA = 0xff7a00, AZUL = 0x2f7fd6, FALHA = 0xd6281e, NORTE = 0x7a3fb5, SUL = 0xcdb9ec, VREG = ENTRADA_ELET.Vreg, G = Math.PI / 180;
@@ -37,6 +39,8 @@ export interface Passo {
   /** câmera: [valor de t, vista]. Nas histórias que se repetem, vale a fração; em `onda`, só a primeira vez. */ cam: [number, NomeVista][];
   ver: Ver; painel?: Painel; falha?: { qual: FalhaElet; botao: string; aviso: string };
 }
+/** A mesma moto com o farol de LED de potência suposta (P59, P60). */
+const LED = entradaEletrica({}, 'eletrica.farol_led');
 const lentaT = estadoElet(LENTA_RPM, true, true), altaT = estadoElet(ALTA_RPM, true, true), regT = estadoElet(4000, true, true), topoT = estadoElet(REGULA_RPM[1], true, true);
 export const MARCOS_BOBINA: [string, number][] = [['ímã norte na frente', 0], ['troca de N por S', 0.25], ['ímã sul na frente', 0.5], ['troca de S por N', 0.75]];
 export const MARCOS_FIOS: [string, number][] = [['pico do fio 1', 0.25], ['pico do fio 2', 0.25 + 1 / 3], ['pico do fio 3', 0.25 + 2 / 3]];
@@ -63,10 +67,10 @@ export const PASSOS: Passo[] = [
     falha: { qual: 'naoLimita', botao: 'E se ele não limitar a tensão?', aviso: `Ilustração: a saída subiria junto com a rotação, até ${num(topoT.vazio, 1)} volts a ${num(topoT.rpm, 0)} voltas, e estragaria a bateria e a central.` },
     mais: `O regulador faz dois serviços. O primeiro: a bateria só carrega com corrente num sentido, e ele tem seis diodos, que são portas de mão única, dois para cada fio. Quando a corrente chega por um fio, passa pelo diodo da esquerda e segue para a saída; quando ela volta por esse fio, vem do metal da moto pelo diodo da direita. O outro fica apagado: barrou a corrente. Assim, o que chega indo e voltando sai por um fio só, sempre para o mesmo lado. O arranjo dentro da caixa é do desenho, e os seis diodos são supostos (é o comum para três fios): nenhum manual mostra o regulador por dentro. O segundo: a ${num(regT.rpm, 0)} voltas, o alternador desligado do resto daria ${num(regT.vazio, 0)} volts (número do manual da versão a carburador). A barra "sem regulador" mostra essa tensão, a do alternador sem nada ligado nele: ligado, ele não chega lá, porque o regulador segura a saída em ${num(VREG, 1)} volts. A corrente passa sempre por dois diodos em seguida, e cada um consome uns ${num(ENTRADA_ELET.Vd, 1)} volt (valor típico): ${num(2 * ENTRADA_ELET.Vd, 1)} volt vezes ${A(regT.alternador)} dá perto de ${num(regT.diodos, 0)} watts de calor, que as aletas jogam no ar. Como ele limita a tensão não está nos manuais.` },
   { pergunta: 'Parado no sinal, com farol e ventoinha ligados: a bateria enche ou esvazia?', opcoes: ['Enche', 'Esvazia', 'Nem uma coisa nem outra'], certa: 1,
-    resposta: 'Esvazia devagar: em marcha lenta falta corrente, e a bateria completa. Com o motor acelerado sobra, e ela recarrega.',
+    resposta: 'Esvazia devagar: em marcha lenta falta corrente, e a bateria completa. Acelerado sobra, e ela recarrega. Isso com a lâmpada de 55 W da conta; com o farol de LED da sua moto, deve ficar perto do empate.',
     historia: 'estrada', lenta: 400, rpm: ALTA_RPM, barra: 1, marcos: [['marcha lenta', 0.15], ['acelerando', 0.46], ['estrada', 0.7]], cam: [[0, 'baixo']], ver: 'tudo', painel: 'giro',
     falha: { qual: 'semCorrente', botao: 'E se o alternador parar de mandar corrente?', aviso: `Ilustração: a bateria alimentaria tudo sozinha, com ${A(lentaT.consumo)}, em qualquer rotação.` },
-    mais: `Farol e ventoinha estão ligados, e a moto gasta ${A(lentaT.consumo)}. Em marcha lenta, a ${num(LENTA_RPM, 0)} voltas, o alternador dá só ${A(lentaT.alternador)}: a bateria cede os ${A(-lentaT.saldo)} que faltam (${azul('azul')}). A ${num(ALTA_RPM, 0)} voltas ele dá ${A(altaT.alternador)}, e a bateria recebe os ${A(altaT.saldo)} que sobram (${lar('laranja')}). Acima de 4.000 voltas a corrente quase não sobe mais, porque as próprias bobinas a seguram. Desligue a ventoinha ou mude a rotação, em "Mexer sozinho". Bateria já cheia aceita bem menos do que sobra. As correntes são calculadas, não medidas, e o consumo da ventoinha e da central é suposto. O do farol é o da lâmpada de 55 W da versão anterior: o da UG2 é de LED, deve gastar menos, e aí falta menos corrente em marcha lenta (veja a <a href="#E012">E012</a>).` },
+    mais: `Farol e ventoinha estão ligados, e a moto gasta ${A(lentaT.consumo)}. Em marcha lenta, a ${num(LENTA_RPM, 0)} voltas, o alternador dá só ${A(lentaT.alternador)}: a bateria cede os ${A(-lentaT.saldo)} que faltam (${azul('azul')}). A ${num(ALTA_RPM, 0)} voltas ele dá ${A(altaT.alternador)}, e a bateria recebe os ${A(altaT.saldo)} que sobram (${lar('laranja')}). Acima de 4.000 voltas a corrente quase não sobe mais, porque as próprias bobinas a seguram. Desligue a ventoinha ou mude a rotação, em "Mexer sozinho". Bateria já cheia aceita bem menos do que sobra. As correntes são calculadas, não medidas, e o consumo da ventoinha e da central é suposto. O do farol é o da lâmpada de 55 W da versão anterior: o da UG2 é de LED e deve gastar menos. Com um LED de ${num(LED.farol, 0)} W (suposto), a marcha lenta fica no empate: o alternador dá ${A(lentaT.alternador)}, e o gasto é de ${A(consumo(LED, true, true))} (veja a <a href="#E012">E012</a>).` },
 ];
 /** Fora do passeio, o que cada escolha de "o que ver" mostra. */
 export const LIVRE: Record<Ver, { vista: NomeVista; painel: Painel }> = { tudo: { vista: 'baixo', painel: 'giro' }, alternador: { vista: 'frente', painel: 'tres' }, regulador: { vista: 'regulador', painel: 'reg' }, diodos: { vista: 'diodos', painel: 'reg' } };

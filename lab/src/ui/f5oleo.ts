@@ -367,7 +367,7 @@ const PERGUNTAS_DENTRO = [
   'Se o óleo estiver frio e grosso, a pressão sobe demais. Por onde ela pode escapar?',
 ];
 /** Câmera lenta fixa: a mesma em todos os giros, para dar para comparar. */
-const LENTA = 100, F_COR: Record<CorOleo, number> = { puxado: 0x3a86d8, empurrado: 0xe0701a, limpo: 0xe8b923 };
+const RPM_LENTA = Math.round((entradaOleo().wLenta * 30) / Math.PI), LENTA = 100, F_COR: Record<CorOleo, number> = { puxado: 0x3a86d8, empurrado: 0xe0701a, limpo: 0xe8b923 };
 type Corte = 'nao' | 'frente' | 'cima' | 'valvula';
 type Ver = 'tudo' | 'bomba';
 
@@ -443,7 +443,7 @@ function montarDentro(el: HTMLElement) {
 
   // ---------- Estado e controles ----------
   const TC = (c: number) => c + 273.15;
-  const estado = { rpm: 1400, alvo: 1400, T: 80, girar: true, ex: 0, exAlvo: 0, corte: 'nao' as Corte, ver: 'tudo' as Ver, nomes: true, setas: SETAS_GERAL, modo: 'geral', grafico: false, vao: false, ciclo: null as [number, number] | null };
+  const estado = { rpm: RPM_LENTA, alvo: RPM_LENTA, T: 80, girar: true, ex: 0, exAlvo: 0, corte: 'nao' as Corte, ver: 'tudo' as Ver, nomes: true, setas: SETAS_GERAL, modo: 'geral', grafico: false, vao: false, ciclo: null as [number, number] | null };
   const form = h('form', { class: 'controles' }); form.addEventListener('submit', (e) => e.preventDefault());
   const slider = (rot: string, min: number, max: number, passo: number, v: number, fmt: (x: number) => string, aoMudar: (x: number) => void, onde: HTMLElement) => {
     const lab = h('label'), out = h('output'), i = document.createElement('input'); lab.append(h('span', {}, rot), out, i);
@@ -451,7 +451,7 @@ function montarDentro(el: HTMLElement) {
     const mostra = () => { out.textContent = fmt(Number(i.value)); }; i.addEventListener('input', () => { mostra(); aoMudar(Number(i.value)); }); onde.append(lab); mostra();
     return (x: number) => { i.value = String(x); mostra(); };
   };
-  const poeRpm = slider('Rotação do motor', GIRO_MIN, GIRO_MAX, 100, 1400, (x) => `${num(x, 0)} voltas por minuto`, (x) => { estado.rpm = estado.alvo = x; estado.ciclo = null; }, comando);
+  const poeRpm = slider('Rotação do motor', GIRO_MIN, GIRO_MAX, 100, RPM_LENTA, (x) => `${num(x, 0)} voltas por minuto`, (x) => { estado.rpm = estado.alvo = x; estado.ciclo = null; }, comando);
   const poeT = slider('Temperatura do óleo', 20, 120, 1, 80, (x) => `${num(x, 0)} °C`, (x) => { estado.T = x; estado.ciclo = null; tracar(); }, comando);
   const frase = h('p', { class: 'frase' }); comando.append(frase);
   const poeEx = slider('Vista explodida', 0, 1, 0.01, 0, (x) => `${num(x * 100, 0)} %`, (x) => { estado.exAlvo = x; if (x > 0 && estado.corte !== 'nao') { estado.corte = 'nao'; selCorte.value = 'nao'; } estado.modo = x > 0 ? 'aberta' : 'geral'; aplicar(); }, form);
@@ -595,7 +595,7 @@ function montarDentro(el: HTMLElement) {
   interface Cena1 { vista: string; modo: string; ex?: number; corte?: Corte; ver?: Ver; setas: string[]; rpm?: number; T?: number; ciclo?: [number, number]; grafico?: boolean; vao?: boolean }
   const cena1 = (c: Cena1) => {
     estado.exAlvo = c.ex ?? 0; poeEx(estado.exAlvo); estado.corte = c.corte ?? 'nao'; selCorte.value = estado.corte; estado.ver = c.ver ?? 'tudo'; selVer.value = estado.ver; estado.modo = c.modo; estado.setas = c.setas;
-    estado.T = c.T ?? 80; poeT(estado.T); tracar(); estado.rpm = estado.alvo = c.ciclo?.[0] ?? c.rpm ?? 1400; poeRpm(estado.rpm); estado.ciclo = c.ciclo ?? null; parada = 0; estado.grafico = !!c.grafico; estado.vao = !!c.vao; estado.girar = true; poeGirar(true); irPara(c.vista); aplicar();
+    estado.T = c.T ?? 80; poeT(estado.T); tracar(); estado.rpm = estado.alvo = c.ciclo?.[0] ?? c.rpm ?? RPM_LENTA; poeRpm(estado.rpm); estado.ciclo = c.ciclo ?? null; parada = 0; estado.grafico = !!c.grafico; estado.vao = !!c.vao; estado.girar = true; poeGirar(true); irPara(c.vista); aplicar();
   };
   const azul = (x: string) => `<b style="color:#2f6fd0">${x}</b>`, lar = (x: string) => `<b style="color:#c25a10">${x}</b>`, ouro = (x: string) => `<b style="color:#96700a">${x}</b>`;
   const p = (n: number, T: number) => bar(estadoOleo(n, TC(T)).p), pAbre = `${num(P_ABRE / 1e5, 0)} bar`;

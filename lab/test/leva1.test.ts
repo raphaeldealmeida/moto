@@ -30,17 +30,20 @@ describe('E012 elétrica', () => {
     expect(t.barras.some((i) => i.id === 'eletrica.farol_led')).toBe(false);
   }, 120000);
 
-  it('P59, regra escrita antes: com LED de 15 a 36 W (suposto) a marcha lenta com tudo ainda descarrega, e a ventoinha pesa mais que o farol', () => {
+  it('P59 e P60: com LED de 15 a 36 W (suposto) a ventoinha pesa mais que o farol; a 1500 rpm (UG2), com tudo ligado, a H4 descarrega e o LED de 24 W empata', () => {
     const base = entradaEletrica();
     expect(base.farol).toBe(55);
     for (const w of [15, 24, 36]) {
       const e = entradaEletrica({ 'eletrica.farol_led': w }, 'eletrica.farol_led'), r = EL.resumo(e);
       expect(e.farol).toBe(w);
-      expect(r.sobraLentaTudo).toBeLessThan(0);
       expect(r.sobraLentaTudo).toBeGreaterThan(EL.resumo(base).sobraLentaTudo);
       expect((e.farol + e.posicao) / e.Vreg).toBeLessThan(e.ventoinha);
     }
     expect((base.farol + base.posicao) / base.Vreg).toBeGreaterThan(base.ventoinha);
+    const sobra = (w: number, rpm: number) => { const e = { ...entradaEletrica({ 'eletrica.farol_led': w }, 'eletrica.farol_led'), w_lenta: (rpm * Math.PI) / 30 }; return EL.resumo(e).sobraLentaTudo; };
+    expect((base.w_lenta * 30) / Math.PI).toBeCloseTo(1500, 2);
+    expect(EL.resumo(base).sobraLentaTudo).toBeCloseTo(-2.08, 2); expect(Math.abs(sobra(24, 1500))).toBeLessThan(0.5);
+    for (const w of [15, 24, 36]) expect(sobra(w, 1400)).toBeLessThan(0);   // o que a P59 tinha achado, a 1400 rpm
   });
 });
 

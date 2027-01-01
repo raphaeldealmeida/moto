@@ -65,14 +65,14 @@ describe('um rotor só (P58, etapa 1)', () => {
 });
 
 describe('dois relógios, um diretor', () => {
-  const c = { historia: 'onda' as const, rpm: 1400, farol: true, ventoinha: false };
+  const c = { historia: 'onda' as const, rpm: 1500, farol: true, ventoinha: false };
   it('da partida para o alternador, e de volta, o rotor não sai do lugar', () => {
     let d = passaParaPartida(novoDiretor(), 1.234, 0.8); expect(tetaDe(d, c)).toBeCloseTo(1.234, 12);
     d = { ...d, tP: DURA }; expect(partidaAcabou(d)).toBe(true); const teta = tetaDe(d, c); d = passaParaAlternador(d, teta, 0, c, false); expect(d.manda).toBe('alternador'); expect(tetaDe(d, c)).toBeCloseTo(teta, 9);
     d = { ...d, tA: 3.7 }; const depois = tetaDe(d, c); expect(depois).toBeGreaterThan(teta); expect(tetaDe(passaParaPartida(d, depois, 10.2), c)).toBeCloseTo(depois, 9);
   });
   it('com os marcos em fase, o acerto é de no máximo 30 graus', () => { for (let i = 0; i < 60; i++) { const teta = i * 0.37, d = passaParaAlternador(novoDiretor(), teta, 0, c, true); expect(Math.abs(tetaDe(d, c) - teta)).toBeLessThanOrEqual(30 * R + 1e-9); } });
-  it('na volta do trecho e ao ligar um "e se", o rotor segue de onde estava', () => { const d = passaParaPartida(novoDiretor(), 0, 6.3), teta = tetaDe(d, c); for (const f of ['naoSolta', 'naoEscorrega'] as const) expect(tetaDe(passaParaPartida(d, teta, 0.8, f), c, f)).toBeCloseTo(teta, 9); expect(instante(DURA).rpmRotor).toBeCloseTo(1400, 0); });
+  it('na volta do trecho e ao ligar um "e se", o rotor segue de onde estava', () => { const d = passaParaPartida(novoDiretor(), 0, 6.3), teta = tetaDe(d, c); for (const f of ['naoSolta', 'naoEscorrega'] as const) expect(tetaDe(passaParaPartida(d, teta, 0.8, f), c, f)).toBeCloseTo(teta, 9); expect(instante(DURA).rpmRotor).toBeCloseTo(1500, 0); });
   it('os doze passos estão em três capítulos, em ordem, e os endereços antigos abrem o capítulo certo', () => {
     expect(CAPITULOS.flatMap((x) => x.passos)).toEqual(Array.from({ length: 12 }, (_, i) => i)); expect(capituloDe(10)).toBe(2);
     for (const a of ['', 'partida', 'nova', 'nova/partida']) expect(abertura(a)).toEqual({ modo: 'entender', passo: 0 }); for (const a of ['dentro', 'nova/dentro']) expect(abertura(a)).toEqual({ modo: 'entender', passo: 6 });
@@ -131,7 +131,7 @@ describe('no lugar, na moto (P58, etapa 2)', () => {
   it('o teste acusa: o relé levado para dentro da bateria', () => { expect(batem(naMoto({ 'eletrica.rele_partida': [130, 110, 70] }).filter(([n]) => /rele|_bateria/.test(n)), (a, b) => /rele/.test(a) !== /rele/.test(b)).length).toBeGreaterThan(0); });
   it('os fios que levam corrente começam onde o anterior termina, e o que entra na emenda é o que sai dela', () => {
     for (const n of ['cargas', 'rele', 'painel'] as const) expect(FIOS_U[n].p[0]).toEqual(FIOS_U.saida.p.at(-1));
-    for (const rpm of [1400, 5000]) for (const f of [true, false]) { const e = estadoElet(rpm, f, true), i = (n: FioU) => correnteNoFio(n, e); expect(i('saida')).toBeCloseTo(i('cargas') + i('painel') + i('rele'), 9); expect(i('cargas')).toBeCloseTo(i('farol') + i('ventoinha'), 9); expect(i('bateria')).toBe(i('rele')); }
+    for (const rpm of [1500, 5000]) for (const f of [true, false]) { const e = estadoElet(rpm, f, true), i = (n: FioU) => correnteNoFio(n, e); expect(i('saida')).toBeCloseTo(i('cargas') + i('painel') + i('rele'), 9); expect(i('cargas')).toBeCloseTo(i('farol') + i('ventoinha'), 9); expect(i('bateria')).toBe(i('rele')); }
   });
   it('toda malha e todo fio levam a uma peça do grafo, e as fichas citadas existem', () => {
     for (const n of [...Object.keys(PARTES_ELET).filter(NESTA_PAGINA), ...Object.keys(PARTES)]) expect(() => peca(pecaDaMalha(n)), n).not.toThrow(); for (const id of Object.values(PECA_DO_FIO)) expect(() => peca(id)).not.toThrow();
