@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 293 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 294 (31/12/2026). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -685,8 +685,10 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P78 · Tensor, anel O e junta na ficha do catálogo (31/12/2026): as mesmas malhas da página das válvulas, com links para a vista por dentro.
 - [x] P80 · Catálogo: 3D das peças em volta do tensor (31/12/2026): comando, roda dentada, corrente, guias, rolamentos, trava, espaçador e parafusos, nas fichas da carburada e da UG2; só o que já estava modelado.
 - [x] P90 · Moto inteira em 3D, ver de perto (31/12/2026): foco com dois cliques ou toques, zoom no cursor, seis botões de regiões, o que tapa vira vulto, e as rodas da P86 na casca (9,5 MB). Só verificação.
-- [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (para-lama traseiro, tampas laterais, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes; o das rodas foi feito na P90; a capa do tanque, o tanque e a tampa da embreagem entraram em 31/12/2026.
+- [ ] P91 · Moto inteira em 3D só com peças da UG2: trocar os cerca de 4 % que ainda são da moto antiga (para-lama traseiro, tampas laterais, que são a P95, pedaleiras) e usar em "Peças por dentro" as 113 malhas detalhadas que já existem. Em sete lotes; o das rodas foi feito na P90; a capa do tanque, o tanque e a tampa da embreagem entraram em 31/12/2026.
 - [ ] P92 · Catálogo: 3D detalhado para as peças que já têm foto: suportes do motor feitos (56JL0601 e 56JL0701, com as chapas do radiador) e as peças da embreagem da UG2 também (com os 30 dentes dos discos de aço corrigidos); a tampa da embreagem, o tanque interno, as tampas laterais e a capa do tanque também (as duas últimas abaixo da meta dos juízes); faltam 5 fichas a modelar, a começar pela tampa central do tanque, 23 cuja forma já existe na moto inteira e 9 simples com uma foto só.
+- [ ] P94 · Capa do tanque, terceira rodada: vincos do topo, peça preta de trás e os pontos em que o tanque encosta nela.
+- [ ] P95 · Moto inteira em 3D: trocar as tampas laterais antigas pelas novas e testar o encaixe (era parte do lote 4 da P91).
 - [ ] P89 · Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras; hoje é uma caixa.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

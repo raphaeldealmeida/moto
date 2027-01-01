@@ -112,6 +112,8 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
+| P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
+| P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -961,7 +963,7 @@ Esses pedaços ficaram na P68 porque pareciam iguais nas fotos da moto inteira; 
 1. **Rodas:** feito na P90 (31/12/2026).
 2. **Peças por dentro com malha pronta:** carregar as 113 no lugar das formas simples, pelo mesmo caminho das fichas (`modelo3d.detalhado`), com carga só ao abrir o modo e versão aliviada se pesar. Clique, destaque e explosão continuam.
 3. **Por fora, a traseira:** para-lama, arco e suportes.
-4. **Por fora, o meio:** tampas laterais, carenagem e chapas junto ao tanque.
+4. **Por fora, o meio:** carenagem e chapas junto ao tanque. As tampas laterais têm pendência própria (P95); a capa do tanque entrou em 31/12/2026.
 5. **Pés:** suportes, pedaleiras e pedal de câmbio.
 6. **Miúdos:** conferir um a um; refazer ou tirar.
 7. **Peças por dentro sem malha:** conferir o código da UG2 na prancha e modelar as principais; abrir pendência própria para as que forem grandes. A P89 já cobre a unidade do ABS.
@@ -1018,10 +1020,10 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 
 As duas entraram na moto inteira em 31/12/2026 (abaixo).
 
-**Feito em 31/12/2026, tampas laterais:** `ref/blender/tampas_laterais_ug2.py`, dois GLB (`tampa-lateral-e` e `-d`; casca, tela furada, moldura, cinco parafusos, dois pinos). A direita é o espelho da esquerda, menos a torre do pino da frente. Silhueta de 0,95 a 0,97 (só verificação: são as fotos do ajuste). Juízes às cegas: 3,3 e 2,9; 3,4 e 2,75; na terceira rodada 3,1 e 3,1, **abaixo da meta**: vincos moles, lado de dentro ondulado, ponta de trás aguda. A função das duas fichas foi escrita. **Falta:** trocar as da casca por elas (a aba de cima e a chapa da frente ocupam lugar de outras peças; colisão não testada).
+**Feito em 31/12/2026, tampas laterais:** `ref/blender/tampas_laterais_ug2.py`, dois GLB (`tampa-lateral-e` e `-d`; casca, tela furada, moldura, cinco parafusos, dois pinos). A direita é o espelho da esquerda, menos a torre do pino da frente. Silhueta de 0,95 a 0,97 (só verificação: são as fotos do ajuste). Juízes às cegas: 3,3 e 2,9; 3,4 e 2,75; na terceira rodada 3,1 e 3,1, **abaixo da meta**: vincos moles, lado de dentro ondulado, ponta de trás aguda. A função das duas fichas foi escrita. Trocar as da casca por elas é a P95.
 
 **Feito em 31/12/2026, capa do tanque, e o tanque e a tampa da embreagem na moto inteira** (pedido do dono: posicionar o tanque pela capa e pela boca):
-- **Capa:** `ref/blender/capa_tanque_ug2.py` → `capa-tanque.glb`, pintada por fora e fosca por dentro. Dez fotos da ChapaMotoParts (seis novas, 00515522, em `u54.1d`) e duas da Part On Wheels, que vende a mesma peça para a NS160 e a NS200 de garfo invertido. Os manuais só trazem desenho e código; a NS200 antiga tem outro código. Juízes às cegas: 3,1 e 2,8; na segunda rodada 3,2 e 3,1, **abaixo da meta**: vincos do topo ondulados atrás do furo, aresta lateral mole, peça preta com pouco relevo. Começar por aí numa terceira rodada.
+- **Capa:** `ref/blender/capa_tanque_ug2.py` → `capa-tanque.glb`, pintada por fora e fosca por dentro. Dez fotos da ChapaMotoParts (seis novas, 00515522, em `u54.1d`) e duas da Part On Wheels, que vende a mesma peça para a NS160 e a NS200 de garfo invertido. Os manuais só trazem desenho e código; a NS200 antiga tem outro código. Juízes às cegas: 3,1 e 2,8; na segunda rodada 3,2 e 3,1, **abaixo da meta**: vincos do topo ondulados atrás do furo, aresta lateral mole, peça preta com pouco relevo. A terceira rodada é a P94.
 - **Lugar:** achado nas fotos do giro: furo da boca em x 0,817 e z 0,992 m, inclinado 9,6°. A casca o tinha 45 mm à frente e com 17°. A escala vem do raio do furo.
 - **Tanque (`u41.1`):** preso à capa pelos quatro parafusos, boca 26 mm abaixo do furo, 6° de inclinação. O casco fica a 2,8 mm da capa no ponto mais justo; o flange passa 0,5 mm, os prisioneiros 1,9 e os suportes de trás 4,9: contato de montagem ou erro de forma, não separado. Os parafusos correspondentes são leitura das fotos.
 - **Tampa da embreagem (`u15.1`):** na casca, pelos parafusos em duas fotos (erro médio 0,7 px); as fotos dão a peça 5,5 % menor que a ficha, dentro da incerteza dela. Em "Peças por dentro", no eixo da embreagem desenhada.
@@ -1041,3 +1043,26 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 **Fazer:** corrigir `exportar` com ângulo de quina de uns 32 graus; gravar as normais nos GLB já publicados sem mudar a forma (pós-processamento do próprio arquivo, para não rodar tudo de novo); conferir por imagem antes e depois.
 **Pronto:** `facetas.py` abaixo de 10 % em todos; triângulos e dimensões iguais aos de hoje; arquivos do mesmo tamanho ou menores; quinas vivas continuam vivas; testes passam.
 **Não fazer:** mudar a forma, os nomes das malhas ou as notas dos juízes.
+
+## P94: capa do tanque, terceira rodada
+
+**Pedido do dono (31/12/2026):** deixar registrado para fazer depois. A capa (`u54.1` a `u54.1d`) está publicada e no lugar certo, mas com 3,2 e 3,1 de 5 dos juízes, abaixo da meta de 3,5.
+**Ler:** `ref/blender/capa_tanque_ug2.py`; a parte "capa do tanque" da P92; `docs/lotes/regua-juizes.md`. Fotos: `56JL222V-…`, `JL171825-capa-tanque-preta-…` e `56JL227T-partonwheels-…` em `lab/public/catalogo/fotos/`.
+**Fazer, nesta ordem:**
+1. **Vincos do topo:** na peça são duas dobras retas que saem de junto do furo e somem aos poucos para trás. No modelo ondulam e acabam em gancho, com um degrau atravessado atrás do furo. Causa provável: a grade de controle é grossa ali; três tentativas só de alisar não resolveram, então refinar a grade ou tratar cada vinco como uma curva única.
+2. **Peça preta de trás:** painel central mais saliente, com quinas; janelas mais largas e fundas.
+3. **Aresta do lado:** viva da ponta da peça preta até o canto da frente.
+4. **Menores:** rebaixo do parafuso direito, bico da frente, orelhas de fixação grandes demais, canais por dentro mais fundos.
+5. **Encaixe do tanque:** hoje o flange de solda passa 0,5 mm da capa, os prisioneiros do sensor 1,9 mm e os suportes de trás 4,9 mm. Separar o que é contato de montagem do que é erro de forma, com as fotos do tanque montado (`JL171116-tanque-interno-montado-…`, com os coxins de borracha).
+**Pronto:** dois juízes novos às cegas com média ≥ 3,5, ou o motivo na ficha; furo, origem e escala no mesmo lugar; folga do tanque igual ou melhor, com cada contato explicado; casca (`ns200-ug2.glb`) regravada, até 9,5 MB, e silhueta nas fotos do giro igual ou melhor; testes passam.
+**Não fazer:** mudar a posição do furo sem foto que peça; desenhar o nome em relevo ou logos; extrudar contorno de foto; chamar de medida.
+
+## P95: tampas laterais novas na moto inteira
+
+**Pedido do dono (31/12/2026):** deixar registrado para fazer depois. As tampas novas só aparecem nas fichas `u54.9` e `u54.10`; a moto inteira ainda usa as antigas, do modelo da artista. Saiu do lote 4 da P91.
+**Ler:** `ref/blender/casca_ug2.py` (`capa-tanque` e `tampa_embreagem` mostram como pôr uma peça detalhada; `Cube.017` e `recolhe` são as tampas antigas); `corpo` em `casca_ug2_detalhe.py` (a tela e o que fica em volta); `ref/blender/tampas_laterais_ug2.py`.
+**Situação:** o lugar já foi achado pela tela nas fotos: furo da orelha de cima em x 0,544, y ±0,105 e z 0,763 m. A peça vai de x 0,271 a 0,798 e de z 0,566 a 0,823; a atual para em x 0,655 e z 0,694. A aba de cima e a chapa da frente vão ocupar o lugar de outras chapas da casca, e a colisão não foi testada. A escala pode errar uns 5 %.
+**Fazer:** tirar as antigas e as chapas que só imitavam partes delas; pôr as novas, aliviadas, dos dois lados; conferir o encontro com o banco, a viga do quadro, a capa do tanque e a rabeta; acertar o lugar pelas fotos do giro se precisar.
+**Aberto na forma (3,1 e 3,1 de 5):** vincos moles, lado de dentro ondulado, ponta de trás aguda. Só mexer se aparecer na moto inteira.
+**Pronto:** nenhum pedaço antigo das tampas em `mapa_antigas.py`; nada atravessa nada à vista, de perto e dos dois lados; silhueta nas fotos do giro igual ou melhor; casca até 9,5 MB (está em 9,34); `tests/moto-cheia.mjs` passa (com `GPU=1`, em partes, é bem mais rápido).
+**Não fazer:** esticar a peça para caber; desenhar o adesivo.
