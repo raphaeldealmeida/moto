@@ -8,6 +8,7 @@ import math
 
 import numpy as np
 
+import casca_lugar as lugar
 from casca_ug2_detalhe import arredonda, painel, sup
 from casca_ug2_pecas import R, bvh, chanfra, de_lado, decalque, espelho, junta, loft, revolucao, tubo
 
@@ -85,7 +86,9 @@ def motor(P):
     car = [(.600, .330), (.600, .430), (.625, .470), (.700, .492), (.760, .482), (.850, .482), (.872, .440), (.868, .360), (.835, .318), (.790, .290), (.640, .288)]
     P("motor", loft([[(x, y, z) for x, z in car] for y in (-.098, -.092, .086, .092)], .004))
     P("borracha", loft([[(x, y, z) for x, z in ((.560, .560), (.700, .575), (.840, .665), (.840, .745), (.620, .720), (.540, .620))] for y in (-.085, .085)], .010))          # caixa de ar e vão do quadro, escuros atrás da viga
-    cilindro(P); direita(P); esquerda(P)
+    cilindro(P); direita(P)
+    with lugar.corpo("magneto"):
+        esquerda(P)
     # motor de partida e corpo de borboleta, atrás do cilindro
     P("motor", tubo([(.680, -.072, .518), (.680, -.066, .518), (.680, .050, .518), (.680, .058, .518)], [.024, .028, .028, .022], 36), tubo([(.680, -.074, .518), (.680, -.079, .518)], [.018, .014], 24))
     P("borracha", tubo([CIL(-.050, 0, .118), CIL(-.085, 0, .128), CIL(-.120, 0, .132)], [.024, .027, .026], 28)); P("motor", tubo([CIL(-.120, 0, .132), CIL(-.165, 0, .136)], .028, 28))
@@ -135,6 +138,7 @@ def esquerda(P):
     # tampa do pinhão: chapa com um arco em relevo, aberto para trás
     pin = [(.591, .490), (.609, .485), (.641, .471), (.659, .456), (.666, .436), (.665, .409), (.655, .391), (.640, .377), (.612, .366), (.575, .350), (.566, .362), (.575, .377), (.581, .404), (.586, .429), (.581, .456), (.582, .480)]
     arco = [(.572, .450), (.606, .4455), (.625, .433), (.631, .418), (.626, .403), (.607, .3945), (.572, .388)]; base = [(.581, .456), (.606, .4455), (.625, .433), (.631, .418), (.626, .403), (.607, .3945), (.577, .3885), (.584, .418)]
+    pin = [(a - lugar.MAGNETO[0] * (a < .60), b) for a, b in pin]          # P122: a tampa foi para a frente; a borda de trás continua escondida pela viga
     P("motor", painel(arredonda(pin, .006), S, .016, .030, .005, .0055, [arredonda(base, .004)], tampa=False), painel(arredonda([(.6 + (a - .6) * 1.03, .418 + (b - .418) * 1.05) for a, b in base], .004), S, .0075, .004, .001, .006))
     for a, b in (((.596, .4405), (.612, .4365)), ((.6235, .426), (.6240, .409)), ((.610, .3995), (.593, .3955))):
         P("sulco", tubo([(a[0], .1108, a[1]), (b[0], .1108, b[1])], .0014, 6))
@@ -253,11 +257,15 @@ def sob_a_tampa(P):
     for s in (1, -1):
         P("fosco", painel([(.490, .545), (.522, .566), (.600, .615), (.700, .674), (.760, .710), (.800, .738), (.838, .752), (.838, .790), (.775, .775), (.760, .740), (.700, .705), (.600, .655), (.490, .590)], lado(chato(.1045), s), 0, .008, .001, .025, tampa=True))
         P("fosco", painel(arredonda(CHAPA_SUB[s], .006), lado(chato(.1120), s), 0, .008, .0015, .018, [arredonda([(.3068, .6547), (.3165, .6537), (.3165, .6362), (.3078, .6391)], .002)] if s > 0 else [], tampa=True))
-        P("fosco", painel([(.285, .725), (.330, .715), (.480, .715), (.520, .728), (.640, .775), (.650, .800), (.635, .822), (.585, .795), (.540, .775), (.330, .765), (.285, .785)], lado(chato(.0990), s), 0, .006, .001, .025, tampa=True))          # fundo escuro sob o banco, que fecha a fresta entre ele e a aba da tampa
-        P("fosco", *[tubo([(x, s * .106, z), (x, s * y, z)], .0085, 20) for x, y, z in ((.360, .136, .611), (.446, .124, .575))])
+        with lugar.corpo(None):
+            P("fosco", painel([(.285, .725), (.330, .715), (.480, .715), (.520, .728), (.640, .775), (.650, .800), (.635, .822), (.585, .795), (.540, .775), (.330, .765), (.285, .785)], lado(chato(.0990), s), 0, .006, .001, .025, tampa=True))          # fundo escuro sob o banco, que fecha a fresta entre ele e a aba da tampa
+            P("fosco", *[tubo([(x, s * .106, z), (x, s * y, z)], .0085, 20) for x, y, z in ((.360, .136, .611), (.446, .124, .575))])          # pinos do bacalhau, que não anda
         P("fosco", tubo([(.4778, s * .104, .5755), (.4778, s * .1332, .5755)], .0049, 16)); parafusos(P, s, .1335, [(.4778, .5755)], .0050, .004)          # parafuso de baixo da tampa (M6 suposto), que aparece na giro-11
 
 
 def tudo(P, cz):
-    protetor(P); pedal(P); sob_a_tampa(P)
-    quadro(P); motor(P); radiador(P); quilha(P); escape(P)
+    pedal(P)
+    with lugar.corpo("quadro"):
+        protetor(P); sob_a_tampa(P); quadro(P); motor(P); radiador(P); quilha(P)
+    with lugar.corpo("escape"):
+        escape(P)

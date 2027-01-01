@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 102 pares: 85 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 101 pares: 84 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (12)
 
@@ -43,7 +43,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Filtro de óleo (papel) (`oleo.filtro`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 1,8 mm
 - Filtro de óleo (papel) (`oleo.filtro`) × Trinco do tambor (conjunto) (`p11.17`): 1,4 mm
 
-## Encaixe de montagem (85)
+## Encaixe de montagem (84)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -167,7 +167,6 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Tampa do termostato (`arref.tampa_termostato`) × Termostato (`arref.termostato`): 0,2 mm
 - Parafusos da pinça (2) (`freio.d.parafusos_pinca`) × Suporte da pinça (`freio.d.suporte`): 0,4 mm
 - Pinça traseira (flutuante, 1 pistão) (`freio.t.pinca`) × Pistão da pinça traseira (`freio.t.pistao`): 0,2 mm
-- Porca do cubo (`p18.13`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Espaçador central da balança (`p28.14`) × Eixo do pivô da balança (`p28.17`): 0,4 mm
 - Pistão (Ø72 mm) (`motor.pistao`) × Kit de anéis do pistão (`p06.2`): 0,1 mm
 - Rotor do magneto (volante) (`eletrica.rotor`) × Corpo da embreagem de partida (`p23.9`): 0,4 mm

@@ -132,21 +132,24 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P111 | Linha da corrente, largura da balança e lugar do pivô: as três medidas supostas não combinam, e peças se atravessam ali | 3D | aberta |
 | P112 | Tampa da bomba d'água que entra na da embreagem, e cilindro mestre dianteiro que entra no garfo | 3D | aberta |
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
-| P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
+| P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | feito (01/01/2027) |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
-| P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
+| P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | feito (01/01/2027) |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
-| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
+| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
-| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
+| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
 | P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
 | P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | aberta |
 | P127 | Aula "Quadro e direção" | aula | aberta |
 | P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
+| P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
+| P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | aberta |
+| P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1327,6 +1330,7 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** achar a linha da corrente por fonte ou por foto com escala (pneu, cubo, coroa) e acertar a balança e o pivô com ela; desviar a mangueira e a torre.
 **Pronto:** os 10 pares saem da lista ou ganham o motivo escrito; páginas do trem de força, da suspensão traseira e do freio traseiro conferidas; testes passam.
 **Não fazer:** mudar os fatos do monoshock sem fonte nem a conta de experimento; encolher peça para caber.
+**Da P122 (01/01/2027):** nas fotos do giro, com as câmeras novas, o pivô da balança fica a 401–405 mm do chão; no 3D está a 381.
 
 ## P112: tampa da bomba d'água e cilindro mestre dianteiro
 
@@ -1343,6 +1347,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Não fazer:** inventar cota interna sem rotular.
 
 ## P114: embreagem, copos das molas e altura das torres
+
+**Feito (01/01/2027):** as molas entram em copos: a foto da UG2 (prancha 17, item 9) mostra o lado dos dentes, com braços lisos, para 4 de 5 leitores sem contexto; copos de 8 mm supostos. **Não chegou à meta:** cubo 3,17 e platô 2,67 dos juízes (P130). Só verificação; laudo em `docs/lotes/conferencia-p114-p118.md`.
 
 **Origem (01/01/2027):** P110. No cubo da Pulsar N250 (`YJR05011`), as molas entram em copos fundos voltados para o motor, e o disco de aço da UG2 (`YJR05012`) tem o mesmo código do da N250. Se o cubo da UG2 for igual, as molas assentam mais para dentro, a placa desce e as torres encurtam uns 10 mm, o que combina com a sombra da foto e com o parafuso de 22 mm.
 **Ler:** `docs/lotes/conferencia-p110.md` e a lista "não lidos" do relatório, em `docs/fontes-sites.md`; a nota de treinamento da Pulsar 250; prancha 17 da UG2.
@@ -1375,6 +1381,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
 
 ## P118: embreagem assistida e deslizante em 3D
+
+**Feito (01/01/2027):** rampas no platô e no cubo, com o sentido preso ao giro por teste; passos 8 e 9, controle "Quem empurra quem" e três situações em `#F5-TREM/rampas`; Aula 7, glossário e fichas ligados. Três de três juízes sem contexto explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, ditos na tela e sem número: nenhuma foto da NS200 mostra as rampas com clareza, e as da Dominar 400 estão rotuladas. Conferido no navegador em 1200, 390 e 360 px, claro e escuro.
 
 **Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
 **Divergência resolvida (01/01/2027):** o dono testou a moto dele, UG2 2026/27, e ela tem as duas funções. Bate com o manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal). A ficha de 2025 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`) só cita a "Slipper Clutch"; não se sabe se a de 2025 já era assistida. O texto da Aula 7 já foi corrigido.
@@ -1417,6 +1425,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P122: casca alta em relação às rodas
 
+**Feito (01/01/2027):** a casca estava alta só dos lados, por erro de elevação das câmeras guardadas: quadro, abas, quilha, radiador e tampas laterais desceram 10,5 mm, a tampa do magneto 15 e o escape 16,5 (`ref/blender/casca_lugar.py`); tanque, rabeta e topo do banco ficam. Motor de dentro e carcaça: de 20 para 4,6 mm em altura; silhueta de 0,9126 para 0,9173; três juízes às cegas preferiram a nova (retoques finais não julgados de novo). Só verificação; laudo em `docs/lotes/altura-casca-p122.md`.
+
 **Origem (01/01/2027):** P116. Quadro e carcaça da casca estão 14 a 20 mm altos em relação às rodas, e o motor de dentro aparece até uns 20 mm abaixo da carcaça de fora.
 **Fazer:** depois da P94, medir nas fotos do giro e acertar o que for da casca, sem perder a silhueta.
 **Pronto:** motor de dentro e carcaça de fora a menos de 8 mm um do outro, ou o motivo; silhueta por foto igual ou melhor; testes passam.
@@ -1427,6 +1437,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer e pronto:** tirar o que é suposto com foto ou cota; acertar os quatro pontos; nota dos juízes maior que 3,53, ou o motivo na ficha.
 
 ## P124: nomes de peça fora do quadro
+
+**Feito (01/01/2027):** os três nomes ("Embreagem", "Roda traseira", "Três fios") cabem no quadro e saíram das exceções. **Falta:** os dois enquadramentos vistos depois (bomba d'água em `#F5-ARREF` e "Pistão" em `#F5-OLEO`).
 
 **Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
 **Mais dois, vistos nas telas da P116:** em `#F5-ARREF`, passo 1, a bomba d'água passa do fundo da área livre, atrás dos leitores; em `#F5-OLEO`, passo 5, o nome "Pistão: encostado" fica atrás do manômetro (a página pode declarar o manômetro em `pg.margem.quadros`, como a da injeção faz com a lente).
@@ -1455,14 +1467,51 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Pedido do dono (01/01/2027):** segunda das três; depois da P126, para levar à página dela.
 **Ler:** `aulas/16-suspensao.html` (parte de geometria, para não repetir), `aulas/08-transmissao-final.html` como modelo de tamanho, `aulas/lesson.js`, `comum/assuntos.js`; E001, E009 e E010; manuais: "Perimeter type, pressed steel" (carburada), "Bastidor perimetral" (FI ABS) e "Tipo Perimetral" (UG2).
-**Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral comparado com berço e treliça; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
+**Fazer:** aula nova no padrão das outras, com esboço antes e desenho próprio que se mexe: o que o quadro segura; perimetral (*Perimeter Frame*) comparado com berço e treliça, com as vantagens e as fontes listadas na P128; por onde a força passa ao frear, acelerar e passar num buraco; caixa de direção, cáster e trail; por que a moto se equilibra andando (efeito do trail, do giro das rodas e de quem pilota, sem dar um só como causa); cuidados e sinais de quadro torto ou de direção com folga. Perguntas no fim, glossário e ligações de assunto.
 **Pronto:** os textos de geometria da Aula 16 e da aula nova não se contradizem; três juízes sem contexto respondem às perguntas só pela aula; cada número com fonte e versão; `tests/assuntos.mjs`, `navegacao.mjs` e `tema.mjs` passam; celular, claro e escuro conferidos.
 **Não fazer:** dar rigidez em número (o manual da versão anterior só diz "3 vezes mais rigidez lateral" que outro quadro: citar como frase do fabricante); setas soltas sobre o desenho sem peça que as explique.
 
 ## P128: quadro em 3D, sozinho
 
 **Pedido do dono (01/01/2027):** terceira das três. Espera a P122 (altura do quadro na casca), a P121 com a P111 (pivô da balança) e a P127 (as forças que ele vai mostrar).
+**Tipo do quadro (pedido do dono, 01/01/2027): perimetral (*Perimeter Frame*).** A página diz o nome nos dois idiomas, mostra por que se chama assim (duas vigas saem da caixa de direção, passam pelos lados do motor e chegam à região do pivô da balança) e explica as vantagens.
+- **Que é perimetral:** "Tipo Perimetral" (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`, p. 11 do PDF; é o documento da UG2); "Bastidor perimetral" (manual de serviço da FI ABS, p. 22 e 28); "Pressed steel, Perimeter type" (carburada, p. 18: o aço estampado só tem essa fonte, então rotular).
+- **Vantagens que a Bajaj afirma** (versões anteriores à UG2; citar como frase do fabricante, não como medida): "3 veces más rigidez lateral" que o quadro da Pulsar 220, com bom manejo em alta velocidade e giros precisos (FI ABS, p. 24); quadro rígido para alta velocidade e resistência estrutural superior (FI ABS, p. 26); boa rigidez e estabilidade (`Training Notes pulsar ns200.pdf`, p. 17); com a balança, o escape sob o motor e o monoamortecedor, melhor distribuição de peso e centro de gravidade (`Training note 200NS.pdf`, carburada, p. 4: mérito do conjunto, não só do quadro).
+- **Por que funciona** (explicação geral, sem fonte ainda: achar uma antes de ir para a tela): o caminho quase direto entre a caixa de direção e o pivô ajuda a manter as duas rodas alinhadas quando a moto freia, acelera e faz curva; as vigas afastadas resistem melhor à torção; o motor fica entre elas.
+- **O outro lado** (também geral, a conferir): ocupa largura junto aos joelhos e pode dificultar o acesso ao motor. Dizer, para não virar propaganda.
+
 **Ler:** ficha `u25.1` (52JL1045, 4 fotos com o motor montado) e `p27.1`; prancha 25 da UG2; `lab/public/pecas/detalhado/susp-t-quadro.glb`; quadro da casca em `ref/blender/casca_ug2*.py`; laudos da P116 e da P122; skills `referencias` e `mecanismo-vivo`.
-**Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
-**Pronto:** pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Fazer:** procurar fotos do quadro nu por três ângulos ou mais; modelar quadro e subchassi, com a caixa de direção da P126; marcar onde prendem motor, balança, amortecedor, apoios, tanque e banco; mostrar o contorno perimetral e as vantagens dele, ligadas ao desenho; página ou vista com três situações (frear, acelerar, buraco) que acendem o caminho da força, com a mesma explicação da aula; pôr na ficha e na moto inteira, no lugar do trecho simples.
+**Pronto:** três juízes sem contexto dizem, só pela tela, que o quadro é perimetral, por quê, e duas vantagens; cada vantagem com a fonte e a versão; pontos de fixação a menos de 5 mm dos lugares do motor, do pivô e do amortecedor já no 3D, ou o motivo; juízes às cegas com média de 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
 **Não fazer:** calcular rigidez, tensão ou deformação (sem espessura dos tubos nem valor publicado para conferir); se só houver foto com o motor montado, dizer que partes foram supostas.
+
+## P129: acertos da casca vistos na P122
+
+**Origem (01/01/2027):** P122. A comparação com a foto em `#MOTO` ainda usa as câmeras antigas, ajustadas pela própria casca; as novas saem dos pneus e da carroceria e existem para oito fotos.
+**Fazer:** achar as câmeras das seis fotos que faltam e trocar na página; tampas laterais (ponta de baixo uns 10 mm baixa, peça uns 8 mm para trás); parafuso lateral da capa (uns 52 mm à frente do lugar); para-lama dianteiro (10 a 14 mm alto) e copo do freio traseiro (uns 10 mm alto).
+**Pronto:** comparação com a foto melhor ou igual em cada uma das 14; cada peça dentro da faixa da medida; notas das formas mantidas, ou julgadas de novo se a malha mudar; testes passam.
+
+## P130: cubo e platô da embreagem, acabamento
+
+**Origem (01/01/2027):** P114. Cinco de seis juízes acham a aba do cubo larga demais (na foto os dentes chegam quase à borda); as cavidades do platô são rasas e regulares demais, e o centro sai demais da aba. Cubo 3,17 e platô 2,67.
+**Fazer:** rever a aba contra o diâmetro dos discos; aprofundar as cavidades pela foto; procurar a nota de treinamento da Pulsar 250 e as fotos da N250, para a profundidade dos copos e as rampas.
+**Pronto:** juízes às cegas em 3,5 ou mais, ou o motivo na ficha; os testes das rampas e das peças que se atravessam continuam passando; E013 igual.
+
+## P131: esticador da corrente errado fora da casca
+
+**Relato do dono (01/01/2027):** só está certo na moto montada (`#MOTO/p28.9?modo=moto&sep=0&foco=0,-0.063,0.3069&cam=0.089,-0.3486,0.2202&alvo=-0.0026,-0.0741,0.2809`). Está errado em:
+- peças por dentro: `#MOTO?modo=dentro&cam=-0.1773,-0.5943,0.4119&alvo=0.2279,0.3476,0.1156`;
+- catálogo: `#CAT/p28.9` (e o esquerdo, `p28.8`);
+- trem de força e embreagem: `#F5-TREM` (aparece no passo 10, com a roda).
+
+**Causa (conferida nas telas e no código em 01/01/2027):** há dois desenhos. A P69 refez o da casca em caracol, pelo anúncio (`esticador` em `ref/blender/casca_ug2_detalhe.py`). As peças `esticador_e` e `esticador_d` de `susp-t-balanca.glb` continuam a gota com furos redondos da P40 (`ref/blender/susp_t_ug2.py`), e esse arquivo abastece as três telas, mais `#F5-SUSPT`. Os furos vêm do desenho do catálogo; nem o anúncio nem a moto do dono os têm.
+**Ler:** P69 (item f) e `docs/lotes/conferencia-p69.md`; as duas fotos `JL122001-esticador-ml-*.webp`; prancha 26 da UG2, itens 8, 9 e 13; `lab/src/ui/suspt/`, `lab/src/ui/embreagem/cena.ts`; `lab/test/roda-vizinhas.test.ts` e `roda-t3d.test.ts`.
+**Fazer:**
+1. Um desenho só: contorno e raios numa função única, usada pela casca e por `susp_t_ug2.py`.
+2. Refazer `esticador_e` e `esticador_d` como sólidos em caracol, com a garra, os riscos em leque e a borda ondulada. Um é o espelho do outro (marcas L e R). Os números da escala entram se couberem no peso do arquivo; se não, dizer na ficha.
+3. Conferir o encosto: a borda do caracol apoia no pino da balança, que precisa existir em `susp-t-balanca.glb`. Conferir também o calço (`p28.13`), hoje um losango suposto.
+4. Textos: a função nas fichas passa a dizer como ajusta (girar o caracol contra o pino empurra o eixo para trás; os dois lados na mesma marca); trocar a nota "pelos desenhos da balança" e pôr as fotos do anúncio como origem da forma.
+5. Refazer os gerados (fichas, moto por dentro, pares que se atravessam) e o modelo simples das duas fichas.
+
+**Pronto:** as quatro telas do relato e `#F5-SUSPT` mostram o mesmo caracol, no computador e no celular; teste que falha se a forma da casca e a da balança se separarem de novo; garra e pino do lado certo nos dois lados da moto; juízes às cegas contra a foto com 3,5 ou mais, ou o motivo na ficha; nenhum par novo de peças que se atravessam; testes passam.
+**Não fazer:** mudar a casca, que o dono diz estar certa; mudar a conta do recuo do eixo (`lab/src/modelos/corrente.ts`); chamar de medida: o tamanho vem de proporção de foto de anúncio.

@@ -25,7 +25,7 @@ export const AULAS = {
 
 /** Nome de cada página nos links. Guias e experimentos têm de ser iguais aos das telas de entrada (lab/src/modulos.ts). */
 export const TITULOS = {
-  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-DIRECAO': 'Direção em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-TREM/cambio': 'Câmbio por dentro, em 3D', 'F5-TREM/valvulas': 'Válvulas por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
+  F5: 'Freio dianteiro em 3D', 'F5/pinca': 'Freio por dentro, em 3D', 'F5-FREIOT': 'Freio traseiro em 3D', 'F5-FREIOT/pinca': 'Freio traseiro por dentro, em 3D', 'F5-DIRECAO': 'Direção em 3D', 'F5-SUSPT': 'Suspensão traseira em 3D', 'F5-TREM': 'Trem de força em 3D', 'F5-TREM/embreagem': 'Embreagem por dentro, em 3D', 'F5-TREM/rampas': 'Rampas da embreagem, em 3D', 'F5-TREM/cambio': 'Câmbio por dentro, em 3D', 'F5-TREM/valvulas': 'Válvulas por dentro, em 3D', 'F5-ARREF': 'Arrefecimento em 3D', 'F5-ARREF/dentro': 'Arrefecimento por dentro, em 3D',
   'F5-OLEO': 'Lubrificação em 3D', 'F5-OLEO/dentro': 'Bomba de óleo por dentro, em 3D', 'F5-ELET': 'Elétrica em 3D', 'F5-ELET/dentro': 'Alternador por dentro, em 3D', 'F5-ELET/partida': 'Partida por dentro, em 3D', 'F5-INJ': 'Injeção em 3D', 'F5-INJ/dentro': 'Injetor por dentro, em 3D', 'MOTO/p22.1': 'Silencioso na moto',
   'MOTO/p05.1': 'Comando de válvulas na moto', 'MOTO/garfo.tubos': 'Garfo na moto', 'MOTO/roda.d': 'Roda dianteira na moto',
   'CAT/ug2/prancha-20': 'Escapamento, no desenho da Bajaj',
@@ -49,7 +49,7 @@ export const ASSUNTOS = [
   { id: 'injecao', aulas: [4], pecas: ['F5-INJ/dentro', 'F5-INJ'], guias: ['MAN/injecao'], testes: ['E019'], fichas: ['injecao.', 'p20.8'] },
   { id: 'oleo', aulas: [5], pecas: ['F5-OLEO/dentro', 'F5-OLEO'], guias: ['MAN/lubrificacao'], testes: ['E018'], fichas: ['oleo.'] },
   { id: 'arrefecimento', aulas: [6], pecas: ['F5-ARREF/dentro', 'F5-ARREF'], guias: ['MAN/arrefecimento'], testes: ['E017'], fichas: ['arref.'] },
-  { id: 'embreagem', aulas: [7], pecas: ['F5-TREM/embreagem', 'F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E013'], fichas: ['embreagem.', 'trans.primaria_motora', 'p18.', 'u17.', 'p16.6'] },
+  { id: 'embreagem', aulas: [7], pecas: ['F5-TREM/embreagem', 'F5-TREM/rampas', 'F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E013'], fichas: ['embreagem.', 'trans.primaria_motora', 'p18.', 'u17.', 'p16.6'] },
   { id: 'cambio', aulas: [7], pecas: ['F5-TREM/cambio', 'F5-TREM'], guias: ['MAN/cambio_escape'], testes: ['E004'], fichas: ['cambio.'] },
   { id: 'corrente', aulas: [8], pecas: ['F5-TREM'], guias: ['MAN/trem_forca'], testes: ['E015'], fichas: ['trans.pinhao', 'trans.corrente', 'trans.coroa'] },
   { id: 'potencia', aulas: [10], pecas: [], guias: [], testes: ['E014', 'E005', 'E019'], fichas: [] },
@@ -103,7 +103,7 @@ export const PONTOS = {
     },
   },
   7: {
-    passos: { 2: [ver('trans.primaria_motora', 'Ver a engrenagem primária na moto')], 3: [['F5-TREM/embreagem', 'Ver a embreagem abrir e fechar, em 3D'], ['E013', 'Testar: gasta, ela ainda aguenta?']], 4: [['F5-TREM/cambio', 'Ver o câmbio por dentro, em 3D'], ver('cambio.eixo_saida', 'Ver o câmbio na moto')], 6: [['MAN/trem_forca/sintomas', 'Cuidar: sintomas de embreagem gasta']] },
+    passos: { 2: [ver('trans.primaria_motora', 'Ver a engrenagem primária na moto')], 3: [['F5-TREM/embreagem', 'Ver a embreagem abrir e fechar, em 3D'], ['E013', 'Testar: gasta, ela ainda aguenta?']], 4: [['F5-TREM/cambio', 'Ver o câmbio por dentro, em 3D'], ver('cambio.eixo_saida', 'Ver o câmbio na moto')], 6: [['F5-TREM/rampas', 'Ver as rampas: acelerando e reduzindo, em 3D'], ['MAN/trem_forca/sintomas', 'Cuidar: sintomas de embreagem gasta']] },
     pecas: {
       'Pinhão do virabrequim (transmissão primária)': [ver('trans.primaria_motora', 'Ver a engrenagem na moto')], 'Cesto da embreagem (engrenagem primária)': [ver('embreagem.cesta', 'Ver o cesto na moto')],
       'Discos da embreagem': [ver('embreagem.discos', 'Ver os discos na moto'), ['E013', 'Testar: gastos, ainda aguentam?']], 'Eixo primário': [ver('cambio.eixo_entrada', 'Ver o eixo na moto')],

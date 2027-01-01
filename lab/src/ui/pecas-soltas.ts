@@ -20,6 +20,8 @@ const base = (x: V3, y: V3, z: V3, o: V3 = [0, 0, 0]) => new THREE.Matrix4().mak
 const emMetros = (p: readonly number[]) => p.map((x) => x / 1000) as V3;
 const giroZ = (a: number, o: readonly number[]) => new THREE.Matrix4().makeRotationZ(a).setPosition(o[0] / 1000, o[1] / 1000, o[2] / 1000);
 const RAD = Math.PI / 180;
+/** O que se prende ao quadro na casca desceu isto na P122 (m): a casca usa o mesmo número, em ref/blender/casca_lugar.py (QUADRO); test/casca-lugar.test.ts confere. */
+export const DESCE_QUADRO = -0.0105;
 /** Moto vista do lado esquerdo: X para trás, Y para cima, Z para a esquerda (alternador e partida). */
 const DA_ESQUERDA = base([-1, 0, 0], [0, 0, 1], [0, 1, 0]);
 /** O mesmo, com a origem no virabrequim, onde a página da elétrica inteira a põe. `moto`: a origem da moto naquele desenho (mm). */
@@ -93,11 +95,11 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
   }],
   ...(['lh', 'rh'] as const).map((l): [string, () => Promise<Sistema>] => [`defletor-${l}`, async () => {      // origem no furo de baixo, X para ele e Z para fora; a peça LH vai no lado direito da moto, pelas pranchas 40 e 55 e pelas fotos do giro (P92)
     const s = l === 'lh' ? -1 : 1, a = 26.45 * RAD, c = Math.cos(a), n = Math.sin(a);
-    return { lugar: base([-n, 0, -c], [-s * c, 0, s * n], [0, s, 0], [0.938, s * 0.175, 0.511]), cor: () => '#2a2c31' };
+    return { lugar: base([-n, 0, -c], [-s * c, 0, s * n], [0, s, 0], [0.938, s * 0.175, 0.511 + DESCE_QUADRO]), cor: () => '#2a2c31' };
   }]),
   ...(['e', 'd'] as const).map((l): [string, () => Promise<Sistema>] => [`tampa-lateral-${l}`, async () => {      // eixos da moto, origem no furo da orelha de cima; lugar pela tela na casca (P92)
     const COR: Record<string, string> = { tela: '#17181a', moldura: '#1b1c1f', parafusos: '#5b6067' };
-    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763]), cor: (n) => COR[n] ?? '#2a2c31' };
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763 + DESCE_QUADRO]), cor: (n) => COR[n] ?? '#2a2c31' };
   }]),
   ['abs-', async () => {      // eixos da moto, origem no centro da unidade (P89)
     const [{ referencias }, { PARTES_ABS }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/abs-unidade')]), LISO: Record<string, number> = { fundido: 0.55, plastico: 0.75, escuro: 0.7, aco: 0.35, latao: 0.4 };

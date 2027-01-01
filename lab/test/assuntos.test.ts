@@ -19,6 +19,7 @@ describe('assuntos ligados', () => {
       if (id === 'MOTO') { expect(geometriaDe(arg!), r).toBeDefined(); expect(geometriaDe(arg!)!.g.contexto, `${r}: a moto inteira não mostra peça de contexto`).toBeFalsy(); }
       else if (dono === 'lab') { expect(GRUPOS_LAB.flatMap((g) => g.ids), r).toContain(r); expect(TITULOS[r], r).toBe(PERGUNTAS_LAB[r]); }
       else if (r === 'F5-TREM/embreagem') expect(TITULOS[r], r).toBe('Embreagem por dentro, em 3D');   // passeio dentro da página do trem
+      else if (r === 'F5-TREM/rampas') expect(TITULOS[r], r).toBe('Rampas da embreagem, em 3D');   // idem, no passo delas
       else if (r === 'F5/pinca') expect(TITULOS[r], r).toBe('Freio por dentro, em 3D');   // idem, na página do freio
       else if (r === 'F5-FREIOT/pinca') expect(TITULOS[r], r).toBe('Freio traseiro por dentro, em 3D');
       else if (r === 'F5-OLEO/dentro') expect(TITULOS[r], r).toBe('Bomba de óleo por dentro, em 3D');   // cena própria na página do sistema

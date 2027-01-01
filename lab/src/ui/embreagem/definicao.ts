@@ -1,4 +1,4 @@
-// O que a página do trem de força e da embreagem declara para o molde (../sistema/pagina.ts): as 8 perguntas, vistas, cortes e o que ver.
+// O que a página do trem de força e da embreagem declara para o molde (../sistema/pagina.ts): as 10 perguntas, vistas, cortes e o que ver.
 // Milímetros, na cena: X para a direita da moto, Y para cima, Z para trás (o `v3` de ../tres).
 import { grafo, type Passo as PassoDoManual } from '../../pecas/grafo';
 import { num } from '../comum';
@@ -7,7 +7,7 @@ import { AMPLIA, r, T } from './conta';
 import type { FocoE } from './separar';
 
 export type VerE = 'tudo' | 'embreagem' | 'motor' | 'transmissao' | 'roda' | 'caminho';
-export type NomeVistaE = 'lado' | 'cima' | 'esquerda' | 'corrente' | 'cambio' | 'motor' | 'semaforo' | 'fora' | 'lados' | 'proc' | 'aberta' | 'meio' | 'folgas' | 'quarto' | 'separado';
+export type NomeVistaE = 'lado' | 'cima' | 'esquerda' | 'corrente' | 'cambio' | 'motor' | 'semaforo' | 'fora' | 'lados' | 'proc' | 'aberta' | 'meio' | 'folgas' | 'quarto' | 'rampas' | 'rampa' | 'separado';
 /** O centro da embreagem, no plano da engrenagem dela. */
 const E: P3 = [-r.yPrimaria * 1000, r.eixoEntrada[2] * 1000, -r.eixoEntrada[0] * 1000], deE = (s: number, y = 0, z = 0): P3 => [E[0] + s, E[1] + y, E[2] + z];
 const VISTAS: Record<NomeVistaE, Vista> = {
@@ -17,20 +17,22 @@ const VISTAS: Record<NomeVistaE, Vista> = {
   semaforo: { a: [30, 362, -520], d: [0.8, 0.3, -0.52], w: 550, h: 330, moto: 0.12 },
   fora: { a: deE(38, 0, -16), d: [1, 0.26, 0.5], w: 215, h: 164, moto: 0 }, lados: { a: deE(38, 0), d: [0.85, 0.36, 0.95], w: 185, h: 158, moto: 0 }, proc: { a: deE(95, -4), d: [0.74, 0.4, 0.92], w: 330, h: 190, moto: 0 }, aberta: { a: deE(210, -4), d: [0.74, 0.4, 0.92], w: 560, h: 250, moto: 0 },
   meio: { a: deE(38), d: [0.13, 0.08, 1], w: 172, h: 146, moto: 0 }, folgas: { a: deE(47, 24), d: [0.05, 0.05, 1], w: 100, h: 88, moto: 0 },
-  quarto: { a: deE(38), d: [0.4, 0.36, 1], w: 176, h: 146, moto: 0 }, separado: { a: [20, 400, -330], d: [0.75, 0.6, 0.6], w: 1500, h: 1040, moto: 0.1 },
+  quarto: { a: deE(38), d: [0.4, 0.36, 1], w: 176, h: 146, moto: 0 },
+  // De cima, com a frente da moto no alto da tela: o corte passa pelas rampas. A segunda chega perto de uma torre.
+  rampas: { a: deE(41, 29), d: [0.1, 1, 0.3], up: [0, 0, -1], w: 152, h: 128, moto: 0 }, rampa: { a: deE(30, 29, -2), d: [0.1, 1, 0.3], up: [0, 0, -1], w: 122, h: 98, moto: 0 }, separado: { a: [20, 400, -330], d: [0.75, 0.6, 0.6], w: 1500, h: 1040, moto: 0.1 },
 };
 /** Em tela estreita a peça grande demais para a largura é vista mais de perto, no pedaço que importa. */
 const EM_PE: Partial<Record<NomeVistaE, Vista>> = {
   lado: { ...VISTAS.lado, a: [0, 470, -470], w: 1500, h: 1150 }, cima: { ...VISTAS.cima, a: [10, 300, -345], d: [0.95, 0.72, 0.42], w: 1080, h: 860 }, semaforo: { ...VISTAS.semaforo, a: [40, 372, -575], w: 370, h: 330 }, fora: { ...VISTAS.fora, w: 190 }, meio: { ...VISTAS.meio, w: 140 }, quarto: { ...VISTAS.quarto, w: 150 },
-  aberta: { ...VISTAS.aberta, d: [0.95, 0.62, 0.6], w: 420, h: 330 }, folgas: { ...VISTAS.folgas, a: deE(45, 16), w: 98, h: 118 },
+  aberta: { ...VISTAS.aberta, d: [0.95, 0.62, 0.6], w: 420, h: 330 }, folgas: { ...VISTAS.folgas, a: deE(45, 16), w: 98, h: 118 }, rampas: { ...VISTAS.rampas, w: 116 }, rampa: { ...VISTAS.rampa, w: 82, h: 96 },
 };
 
 const cor = (k: 'motor' | 'cambio', x: string) => `<span class="cor-${k}">${x}</span>`;
 export const VOLTAS = (m: number) => T.primaria * T.marchas[m - 1] * T.final;
 /** O que move a cena em cada passo: a força pelo caminho; as peças abertas, um lado de cada vez; as molas; a manete; as voltas até a roda; os discos gastos. */
-export type Historia = 'caminho' | 'lados' | 'molas' | 'manete' | 'parar' | 'sair' | 'gasto' | 'voltas';
+export type Historia = 'caminho' | 'lados' | 'molas' | 'manete' | 'parar' | 'sair' | 'gasto' | 'assiste' | 'desliza' | 'voltas';
 export interface PassoE extends Pergunta<VerE> {
-  historia: Historia; /** a manete vai de um a outro (0 a 1); iguais: fica parada. */ de: number; ate: number; /** espera em cada ponta (s). */ pausa?: number; /** segundos até o fim do caminho da câmera. */ dura?: number; abre?: true; corte?: 'meio' | 'quarto'; cam: [number, NomeVistaE][];
+  historia: Historia; /** a manete vai de um a outro (0 a 1); iguais: fica parada. */ de: number; ate: number; /** espera em cada ponta (s). */ pausa?: number; /** segundos até o fim do caminho da câmera. */ dura?: number; abre?: true; corte?: 'meio' | 'quarto' | 'rampas'; cam: [number, NomeVistaE][];
 }
 export const PASSOS: PassoE[] = [
   { pergunta: 'A queima empurra o pistão. Por onde essa força chega à roda?', opcoes: ['Por uma corrente ligada ao pistão', 'Por engrenagens, discos e uma corrente', 'Pelo óleo, sob pressão'], certa: 1, resposta: 'Do pistão ao virabrequim, à embreagem, às engrenagens do câmbio e, pela corrente, à roda.', ver: 'tudo', historia: 'caminho', de: 0, ate: 0, dura: 7, cam: [[0, 'lado'], [0.15, 'lado'], [0.62, 'cima']],
@@ -47,6 +49,10 @@ export const PASSOS: PassoE[] = [
     mais: `Soltando devagar, os discos se encostam antes de prender. O ${cor('motor', 'motor')} gira mais rápido e arrasta o ${cor('cambio', 'câmbio')} aos poucos: é a patinação, que faz a moto sair sem tranco. O atrito vira calor (vermelho nos discos), e o óleo o leva embora. No fim, a haste deixa de segurar a placa e toda a força das molas volta para os discos.` },
   { pergunta: 'Com os anos, os discos ficam finos. O que muda, com a manete solta?', opcoes: ['A mola aperta menos, e eles escorregam', 'A mola aperta mais', 'Nada, até quebrar'], certa: 0, resposta: 'A pilha fica mais fina, a mola se estica e aperta menos: o motor gira mais que o câmbio.', ver: 'embreagem', historia: 'gasto', de: 0, ate: 0, dura: 6, corte: 'quarto', cam: [[0, 'quarto']],
     mais: 'Ilustração. Primeiro, discos novos: as molas apertam forte (amarelas), e tudo gira junto. Depois eles afinam, o amarelo enfraquece, e só então os discos escorregam (vermelho). Disco gasto deixa a pilha mais fina; a mola estica um pouco mais, aperta menos, e a embreagem pode patinar mesmo com a manete solta: o motor acelera e a moto não acompanha. O desenho mostra o desgaste do limite do manual, ampliado 2,5 vezes. Quanto ela escorrega aqui é ilustrativo; a conta está na <a href="#E013">E013</a>.' },
+  { pergunta: 'Você acelera forte. O que faz a rampa entre o platô e o cubo?', opcoes: ['Solta um pouco os discos', 'Ajuda as molas a apertar os discos', 'Nada: só as molas apertam'], certa: 1, resposta: 'O motor empurra o platô contra a rampa do cubo; ela o leva para fora, e os discos apertam mais.', ver: 'embreagem', historia: 'assiste', de: 0, ate: 0, dura: 4, corte: 'rampas', cam: [[0, 'rampas'], [0.25, 'rampas'], [0.8, 'rampa']],
+    mais: `É a parte <b>assistida</b>. Vista de cima, cortada na altura das rampas; a câmera gira junto com o cubo, e por isso ele parece parado. Os discos empurram o platô para a frente do giro, a torre dele encosta na rampa do braço do ${cor('cambio', 'cubo')} e desliza por ela, como numa rosca. A rampa o leva na mesma direção em que as molas já o puxam. Como a força do motor ajuda a apertar, as molas podem ser mais fracas, e a manete fica leve. A barra mostra isso em proporção de desenho, sem medida: não há força nem ângulo publicado. O ângulo das rampas é suposto; o princípio vem de peças da mesma família (cubo da Pulsar N250 e platô da Dominar 400), que não são desta moto.` },
+  { pergunta: 'Você reduz de uma vez e solta a manete. O que evita o tranco na roda?', opcoes: ['A outra rampa alivia os discos, e eles escorregam', 'As molas apertam os discos com mais força', 'O motor se desliga da corrente'], certa: 0, resposta: 'A roda empurra o cubo; a outra rampa afasta o platô, e os discos escorregam até os giros igualarem.', ver: 'embreagem', historia: 'desliza', de: 0, ate: 0, dura: 4, corte: 'rampas', cam: [[0, 'rampas'], [0.25, 'rampas'], [0.8, 'rampa']],
+    mais: `É a parte <b>deslizante</b>. Agora quem empurra é a roda: pela corrente e pelo câmbio, o ${cor('cambio', 'cubo')} passa à frente do platô e encosta do outro lado da torre. Essa rampa leva o platô para o lado do motor, contra as molas. Os discos ficam menos apertados e escorregam (vermelho), em vez de arrastar o motor de uma vez e frear a roda de trás. Ninguém tocou na manete, e os discos não soltam de todo, como soltariam com ela puxada. A placa vai e vem com o platô: é a leve pulsação na manete, normal segundo o manual do proprietário. O afastamento desenhado é exagerado, e quanto ela escorrega é ilustração: não há medida publicada.` },
   { pergunta: 'Em 1ª marcha, quantas voltas o motor dá para a roda dar uma?', opcoes: ['Uma', `Cerca de ${num(VOLTAS(6), 0)}`, `Cerca de ${num(VOLTAS(1), 0)}`], certa: 2, resposta: `${num(VOLTAS(1), 1)} em 1ª e ${num(VOLTAS(6), 1)} em 6ª. Menos giro na roda, mais força nela.`, ver: 'tudo', historia: 'voltas', de: 0, ate: 0, dura: 4, cam: [[0, 'esquerda']],
     mais: 'São três reduções em seguida: a primária (do virabrequim à cesta), o par da marcha e a corrente. Em cada uma, uma roda pequena move uma maior: o giro cai e a força de torção cresce na mesma medida, menos as perdas. O pinhão e a coroa giram no mesmo sentido, porque a corrente os liga por fora. O virabrequim também gira no sentido da roda: são duas inversões, uma na primária e outra no par da marcha. Os dentes de todas as engrenagens são oficiais (manual de serviço).' },
 ];
@@ -54,11 +60,11 @@ export const PASSOS: PassoE[] = [
 const DO_TREM = new Set(['sis.motor', 'sis.transmissao', 'sis.roda_t']);
 export const DEFINICAO: Definicao<VerE, FocoE> = {
   titulo: 'Trem de força e embreagem', linha: 'Manete', perguntas: PASSOS, vistas: (x, estreita) => (estreita && EM_PE[x as NomeVistaE]) || VISTAS[x as NomeVistaE], moto: { origem: [0, 0, 0], giro: Math.PI / 2 },
-  paraQue: { entender: 'Oito perguntas, do pistão ao pneu e por dentro da embreagem.', mexer: 'Puxe a manete, troque de marcha e mude a rotação do motor. Clique numa peça para abrir a ficha.', desmontar: 'Siga um procedimento do manual, separe as peças ou corte a embreagem.' },
+  paraQue: { entender: 'Dez perguntas, do pistão ao pneu e por dentro da embreagem.', mexer: 'Puxe a manete, acelere e reduza para ver as rampas, troque de marcha e mude a rotação do motor. Clique numa peça para abrir a ficha.', desmontar: 'Siga um procedimento do manual, separe as peças ou corte a embreagem.' },
   deOnde: [['lado', 'De lado, a moto inteira'], ['cima', 'De cima'], ['esquerda', 'Lado da corrente'], ['fora', 'Lado da embreagem'], ['motor', 'Pistão, biela e virabrequim'], ['cambio', 'Câmbio de perto'], ['corrente', 'Corrente, pinhão e coroa']],
   oQueVer: [{ v: 'tudo', t: 'Tudo, no lugar', vista: 'cima' }, { v: 'embreagem', t: 'Só a embreagem', vista: 'fora', perto: true }, { v: 'motor', t: 'Só o motor', vista: 'motor' }, { v: 'transmissao', t: 'Só a transmissão', vista: 'cima' }, { v: 'roda', t: 'Só a roda e a balança', vista: 'esquerda' }, { v: 'caminho', t: 'Só o caminho da força, na marcha engatada', vista: 'cima' }],
   separar: [{ v: 'embreagem', t: 'a embreagem', vista: 'aberta' }, { v: 'trem', t: 'o trem de força', vista: 'separado' }],
-  cortes: [{ v: 'quarto', t: 'Embreagem sem um quarto', vista: 'quarto' }, { v: 'meio', t: 'Embreagem cortada ao meio, com o motor parado', vista: 'meio' }],
+  cortes: [{ v: 'quarto', t: 'Embreagem sem um quarto', vista: 'quarto' }, { v: 'meio', t: 'Embreagem cortada ao meio, com o motor parado', vista: 'meio' }, { v: 'rampas', t: 'Embreagem cortada nas rampas, vista de cima', vista: 'rampas' }],
   nomes: [],   // as peças giram e se afastam: os nomes seguem cada uma, em ./cena.ts
   pecas: new Set(grafo.pecas.filter((p) => DO_TREM.has(p.sistema)).map((p) => p.id)), sobACarenagem: [],
   vistaDoProc: (proc) => (proc === 'proc.embreagem' ? 'proc' : proc === 'proc.folga_corrente' ? 'corrente' : 'cima'),
