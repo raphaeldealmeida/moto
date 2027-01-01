@@ -504,6 +504,32 @@ Uma correção é permitida por peça, com juízes novos. Se não chegar a 3,5, 
 Os itens 1, 3, 4 e 5 passam nas quatro. A moldura fica escondida e não entra na moto inteira. Silhueta média das 14 fotos do giro: 0,90986 antes, 0,90981 depois; casca com 3,66 MB. Fotos que não serviram para modelar: só nos defletores sobraram (00515552-3 e -5; nelas só a câmera foi resolvida, pelos furos, pela fenda e, numa delas, pela dobra), com IoU de 0,90 nas duas, contra 0,87 a 0,95 nas usadas. Os defletores cruzavam a parede que a casca dava às tampas do radiador, funda demais; ela foi afinada onde as orelhas passam por trás.
 **Lado dos defletores:** a peça que a prancha 55 chama de LH, com LH gravado no verso, vai no lado direito da moto, e a RH no esquerdo. As pranchas 40 e 55, a gravação e as fotos do giro concordam.
 
+## P94: capa do tanque, terceira rodada (regra escrita antes de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as fotos julgadas são as que serviram para modelar. A versão nova já estava pronta quando esta regra foi escrita; nenhuma nota dela tinha sido dada.
+**Fontes:** os dois anúncios da ChapaMotoParts da P92, mais duas fotos de capas da mesma forma vistas de cima (só para os vincos e a frente), e as fotos do giro. A escala continua a do furo da boca.
+**Suposto:** espessura, fundo do assento dos parafusos da frente, do encaixe da peça preta e da concha do guidão, níveis da peça preta, raio das quinas e tudo o que é moldado por dentro.
+
+Passa se:
+1. dois juízes novos, sem contexto, dão média de 3,5 ou mais à forma, sem arredondar: foto | modelo pela mesma câmera, em seis vistas, com a versão antiga junto, sem dizer qual é qual e com a ordem trocada de um juiz para o outro;
+2. o furo, a origem e a escala não mudam;
+3. a folga com o tanque interno fica igual ou melhor em cada parte, medida pelo mesmo programa nas duas versões, e cada contato que sobrar é explicado (contato de montagem ou erro de forma);
+4. a silhueta nas fotos soltas não cai mais de 0,005 na média, e a das 14 fotos do giro não cai (0,910 antes);
+5. a malha é fechada, sem facetas, e a casca da moto inteira fica até 9,5 MB, sem par novo de peças que se atravessam que não esteja explicado.
+
+Uma correção é permitida, com juízes novos. Abaixo de 3,5, publica com a nota e o motivo na ficha.
+
+**Resultado (01/01/2027):** os cinco itens passam, no limite no primeiro. A versão nova teve 3,5 dos quatro juízes; a antiga, 3,0 dos quatro.
+
+| Rodada | Juiz | X | Y | Nova | Antiga |
+|---|---|---|---|---|---|
+| 1ª | A | antiga | nova | 3,5 | 3,0 |
+| 1ª | B | nova | antiga | 3,5 | 3,0 |
+| 2ª, depois da correção | C | antiga | nova | **3,5** | 3,0 |
+| 2ª, depois da correção | D | nova | antiga | **3,5** | 3,0 |
+
+A correção única refez o que os dois primeiros juízes acharam pior que antes: assento dos parafusos mole, furo oval e lábio que escondia a peça preta. O juiz D ainda prefere os assentos e o encaixe da peça preta da versão antiga; o C empata os assentos e prefere a peça preta nova. Folga, silhueta, encontros e o que ainda difere: `docs/lotes/conferencia-p94.md`.
+
 ## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
@@ -665,6 +691,7 @@ Passa se:
 | 01/01/2027 | P79 · Tensor: garras, anel de trava, fundo e haste que não gira (regra escrita antes, em commit próprio; só verificação) | nenhuma | Rodada única. Três de três explicam por que a haste não gira; média 3,61 contra 3,33 da P77; fundo 3 a 0. **Não passou** na boca: preferência 1 a 2, garras grossas 0 de 3 e anel embutido 0 de 3. A forma nova ficou, como a regra previa, com a falha escrita |
 | 01/01/2027 | P109 · Tensor, vista da boca com a câmera da foto (regra escrita antes, commit ed4bfc6; só verificação) | nenhuma | Rodada única. Boca: três de três escolhem a nova entre três formas, média 3,67 (P79 2,83; P77 2,50): passou. Fundo 4,17 contra 3,17 e de lado 3,50 contra 3,00, 3 a 0 nas duas: passou. Sulco, borda do flange e proporção do fundo, 3 de 3 cada. **Não passou** um item: anel de trava sem degraus, 1 de 3. A forma nova ficou, como a regra previa. As fotos são as mesmas da modelagem |
 
+| 01/01/2027 | P94 · Capa do tanque, terceira rodada (regra escrita antes, commit 45cbc63; só verificação) | nenhuma | Nova 3,5 e 3,5 (antiga 3,0 e 3,0), na meta; folga do tanque igual ou melhor em cada parte; silhueta do giro igual (0,9098, câmeras paradas) |
 | 01/01/2027 | P92, grupo A · Tampa central, moldura da rabeta, aba do painel e defletores (regra escrita antes, commit f8283ee; só verificação) | nenhuma | Só os defletores chegaram à meta (3,67); tampa central 3,33, moldura 3,0 e aba 2,67 entram com o motivo na ficha |
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |

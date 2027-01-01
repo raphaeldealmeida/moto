@@ -112,7 +112,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026); grupo A completo (01/01/2027); faltam os grupos B e C |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
-| P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
+| P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | feito (01/01/2027) |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | feito (01/01/2027) |
 | P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
@@ -143,6 +143,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
 | P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
 | P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
+| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1099,6 +1100,8 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 
 ## P94: capa do tanque, terceira rodada
 
+**Feito (01/01/2027):** capa refeita em `ref/blender/capa_tanque_ug2.py`: vincos do topo em curva única, painel da frente quase plano, assentos dos parafusos rebaixados, peça preta com encaixe. Juízes às cegas 3,5 e 3,5, na meta, no limite (a antiga, 3,0 e 3,0); silhueta do giro igual (0,9098); casca com 3,78 MB. Os suportes de trás do tanque ainda entram 5 mm na capa: o acerto é no tanque (P125). Só verificação; laudo em `docs/lotes/conferencia-p94.md`.
+
 **Pedido do dono (31/12/2026):** deixar registrado para fazer depois. A capa (`u54.1` a `u54.1d`) está publicada e no lugar certo, mas com 3,2 e 3,1 de 5 dos juízes, abaixo da meta de 3,5.
 **Ler:** `ref/blender/capa_tanque_ug2.py`; a parte "capa do tanque" da P92; `docs/lotes/regua-juizes.md`. Fotos: `56JL222V-…`, `JL171825-capa-tanque-preta-…` e `56JL227T-partonwheels-…` em `lab/public/catalogo/fotos/`.
 **Fazer, nesta ordem:**
@@ -1422,3 +1425,9 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 **Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
 **Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.
+
+## P125: traseira do tanque interno
+
+**Origem (01/01/2027):** P94. Os suportes de trás do tanque entram 5,0 mm na capa e os prisioneiros 1,1 mm; a escala do tanque pode errar 4 %, uns 15 mm ali atrás.
+**Fazer:** achar foto ou cota que prenda a escala da traseira; acertar suportes e prisioneiros no tanque, e não na capa. Se sobrar tempo, na capa: aresta do lado mais viva, painel preto mais saliente, degrau dos assentos mais nítido.
+**Pronto:** nenhuma parte do tanque entra na capa, ou o motivo; lugar da bomba e da mangueira iguais; testes passam.
