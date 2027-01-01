@@ -31,7 +31,7 @@ import { pecasSoltas } from './pecas-soltas';
 import { cameraDaFoto, FOTOS } from './moto-foto';
 import { estudioDeFoto } from './moto-luz';
 import { amostrasDe, cobertura, donosEm, obedece, pedacosDe, quemTapa, Sumico, TAPA, vulto, type Cone, type Pedacos } from './moto-pedacos';
-import { malha, v3 } from './tres';
+import { aoSepararNaMoto, malha, v3 } from './tres';
 
 /** Vistas prontas: de onde se olha (graus: 0 = frente, 90 = lado esquerdo) e a altura. */
 const VISTAS: [string, string, number, number][] = [['34f', '3/4 de frente', -40, 10], ['frente', 'Frente', 0, 4], ['tras', 'Traseira', 180, 4], ['dir', 'Lado direito', -90, 3], ['esq', 'Lado esquerdo', 90, 3], ['34t', '3/4 de trás', -140, 12], ['cima', 'De cima', -90, 82], ['baixo', 'Por baixo', -60, -38]];
@@ -111,8 +111,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     }
     cena.add(obj);
     const cx = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
-    // Explosão: um pouco para fora do centro da moto e, principalmente, ao longo do eixo da peça (g.explosao), na ordem da prancha.
-    itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(0.5).add(v3(g.explosao).multiplyScalar(2.5)), some: 0, tapa: false });
+    itens.push({ g, obj, base: obj.position.clone(), dir: aoSepararNaMoto(cx, centro, g.explosao), some: 0, tapa: false });
   }
 
   /** Peças com malha detalhada: a forma simples segura o lugar até o arquivo chegar, na primeira vez que "Peças por dentro" abre. */
@@ -280,8 +279,15 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   };
   cheiaB.addEventListener('click', () => { void alternarCheia(); }); document.addEventListener('fullscreenchange', aoMudarCheia); document.addEventListener('keydown', aoTeclar); rotuloCheia();
 
+  let acompanha: THREE.Vector3 | null = null;   // para onde vai a peça em destaque
+  let separado = 0;   // a separação de antes, para a câmera acompanhar a peça em destaque
   function explodir() {
     const f = +k('ex').value;
+    if (acompanha && foco?.item?.dir === acompanha) {   // só enquanto ela está em foco: a câmera fica entre o lugar da peça na moto e onde ela está, e se afasta o bastante para mostrar os dois (P96)
+      const anda = acompanha.clone().multiplyScalar(f - separado), olho = camera.position.clone().sub(orbita.target); voo = null;
+      olho.setLength(Math.max(0.3, olho.length() + acompanha.length() * (f - separado) * 0.8)); orbita.target.addScaledVector(anda, 0.5); foco.p.addScaledVector(anda, 0.5); camera.position.copy(orbita.target).add(olho);
+    }
+    separado = f;
     for (const it of itens) { it.obj.position.copy(it.base).addScaledVector(it.dir, f); it.obj.visible = modo === 'pecas'; }
   }
   k('op').addEventListener('input', vestir);
@@ -310,7 +316,8 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     const c = caixa.getCenter(new THREE.Vector3()), raio = caixa.getSize(new THREE.Vector3()).length() / 2;
     const lado = c.x < 0 ? 1 : -1;   // Three.js x = −y da moto: vê a peça pelo lado em que ela está
     orbita.target.copy(c); foco = { p: c.clone(), raio: Math.min(0.12, Math.max(0.03, raio)), folga: raio, fica: NADA, item: destacada }; esconder = false;   // a peça pedida já se destaca pela cor: esconder fica à escolha
-    camera.position.copy(c.clone().add(v3([-0.25, lado * 0.75, 0.3])));
+    // A que anda muito (a tampa da embreagem) é vista mais de lado, para a fileira de onde ela saiu aparecer na ordem.
+    camera.position.copy(c.clone().add(v3(destacada.dir.length() > 0.8 ? [0.6, lado * 0.5, 0.3] : [-0.25, lado * 0.75, 0.3]))); acompanha = destacada.dir;
     // Selo fixo no canto do palco (não cobre a vista): o nome da peça, com a mesma cor do destaque.
     const f = ficha(destacada.g.id);
     const selo = document.createElement('div');

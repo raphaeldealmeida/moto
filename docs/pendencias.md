@@ -114,7 +114,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | aberta |
-| P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | aberta |
+| P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | aberta |
 | P98 | Injeção (`#F5-INJ`): trocar o tanque em forma de caixa pelo tanque interno detalhado (JL171116), transparente | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
@@ -1071,6 +1071,9 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 **Não fazer:** esticar a peça para caber; desenhar o adesivo.
 
 ## P96: a tampa da embreagem sai por fora ao separar as peças
+
+**Feito (31/12/2026):** a tampa anda 0,08 m a mais que a peça da embreagem que mais se afasta, número tirado de `deslocar` (`pontaDaEmbreagem`, em `simples-da-malha.ts`); de 25 % em diante está toda por fora. Ao mexer em "Separar as peças", a câmera acompanha a peça em destaque, e a tampa abre vista mais de lado, para a fileira aparecer na ordem. Teste `lab/test/moto-separar.test.ts`, que falha com o valor antigo.
+**Ordem das outras:** primária, bomba de óleo, engrenagem dela e câmbio ficam por dentro da tampa. O filtro de óleo (prancha 10) e a bomba d'água (prancha 12) têm tampa própria e, pelo manual de serviço, não precisam sair para tirar a da embreagem (p. 6-7): ficaram como estavam. No tanque, a tampa de abastecimento sobe acima dele e a bomba desce. **Fica dito:** abaixo de uns 20 % a haste ainda está dentro da tampa, como na peça montada; a boia sai pelo lado do tanque, e não pela abertura de cima (assunto da P98, que põe o sensor no lugar).
 
 **Pedido do dono (31/12/2026):** na vista explodida de `#MOTO/u15.1`, a tampa deve ficar do lado de fora, respeitando a ordem de montagem, e não no meio da embreagem. (O pedido diz "rampa"; `u15.1` é a tampa, e é ela que aparece no lugar errado.)
 **Ler:** `lab/src/pecas/simples-da-malha.ts` (`NA_MOTO`); `deslocar` em `lab/src/pecas/embreagem.ts`; a linha `dir:` em `lab/src/ui/moto.ts`; pranchas 15 a 17 da UG2.
