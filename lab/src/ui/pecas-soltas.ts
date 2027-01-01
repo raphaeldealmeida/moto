@@ -103,6 +103,10 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const [{ referencias }, { PARTES_ABS }] = await Promise.all([import('../pecas/freio-d'), import('../pecas/abs-unidade')]), LISO: Record<string, number> = { fundido: 0.55, plastico: 0.75, escuro: 0.7, aco: 0.35, latao: 0.4 };
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().abs), cor: (n) => PARTES_ABS[n].cor, aspereza: (n) => LISO[PARTES_ABS[n].acab] };
   }],
+  ['direcao-', async () => {      // origem no eixo de direção, na boca de baixo do tubo do quadro; Z no eixo (P126)
+    const { lugarDirecao, PARTES_DIR } = await import('../pecas/direcao-viva'), l = lugarDirecao(), LISO: Record<string, number> = { fundido: 0.6, plastico: 0.8, escuro: 0.7, aco: 0.35, latao: 0.4 };
+    return { lugar: base(l.x, l.y, l.z, l.o), cor: (n) => PARTES_DIR[n].cor, aspereza: (n) => LISO[PARTES_DIR[n].acab] };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

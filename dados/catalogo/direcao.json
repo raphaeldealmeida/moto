@@ -230,7 +230,24 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "coluna"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); é uma peça só com a mesa de baixo. Por dentro é suposta, maciça; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -297,7 +314,7 @@
    "id": "direcao.mesa_superior",
    "nome": "Mesa superior",
    "sistema": "sis.direcao",
-   "funcao": "Prende o topo dos dois tubos e a coluna; a porca da coluna (49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset.",
+   "funcao": "Prende o topo dos dois tubos e a coluna; o parafuso de cima (44 a 49 N·m) aperta tudo. A distância entre os tubos e a coluna é o offset.",
    "noGrafo": true,
    "codigos": [
     {
@@ -319,7 +336,25 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "mesa_superior",
+      "mesa_superior_usinada"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF151067, ChapaMotoParts); escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -417,7 +452,26 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "mesa_inferior",
+      "mesa_inferior_usinada",
+      "retentor"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); os dois ressaltos do batente aparecem nas fotos, e a altura deles no eixo é aproximada; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -498,7 +552,7 @@
    "id": "direcao.rolamentos",
    "nome": "Rolamentos da coluna (em cima e embaixo)",
    "sistema": "sis.direcao",
-   "funcao": "Deixam a coluna girar sem folga; graxa a cada 10.000 km (Shell Gadus S3 V220C2). Folga ou aperto demais aqui mudam a estabilidade.",
+   "funcao": "Deixam a coluna girar leve sem balançar. Graxa a cada revisão, a partir da segunda (manual da UG2). Folga ou aperto demais aqui mudam a estabilidade.",
    "noGrafo": true,
    "codigos": [
     {
@@ -547,7 +601,30 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas (F5)",
-    "nota": "geometria paramétrica a partir dos fatos"
+    "nota": "geometria paramétrica a partir dos fatos",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "pista_mesa",
+      "gaiola_baixo",
+      "esferas_baixo",
+      "pista_quadro_baixo",
+      "pista_porca",
+      "gaiola_cima",
+      "esferas_cima",
+      "pista_quadro_cima"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -2873,7 +2950,7 @@
    "id": "p40a.26",
    "nome": "Parafuso superior da direção (steering top bolt)",
    "sistema": "sis.direcao",
-   "funcao": "Prende a mesa superior na coluna.",
+   "funcao": "Prende a mesa superior na coluna e trava o ajuste da porca.",
    "noGrafo": false,
    "codigos": [
     {
@@ -2892,10 +2969,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "parafuso"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela foto do jogo da UG2 (ChapaMotoParts). O código dele na UG2 não foi achado: o JL151036 é da versão carburada. Tamanho suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4104,7 +4198,7 @@
    "id": "u39.16",
    "nome": "Suporte inferior (conjunto)",
    "sistema": "sis.direcao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "funcao": "A mesa de baixo e a coluna da direção, numa peça só: segura os dois tubos do garfo e gira dentro do tubo do quadro.",
    "noGrafo": false,
    "codigos": [
     {
@@ -4119,9 +4213,31 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha direcao.mesa_inferior, a mesma peça",
+    "nota": "o mesmo desenho da ficha direcao.mesa_inferior. Nada medido",
+    "mesmaDe": "direcao.mesa_inferior",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "mesa_inferior",
+      "mesa_inferior_usinada",
+      "retentor",
+      "coluna"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF121093, ChapaMotoParts); os dois ressaltos do batente aparecem nas fotos, e a altura deles no eixo é aproximada; escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4184,7 +4300,7 @@
    "id": "u39.17",
    "nome": "Parafuso Allen M8",
    "sistema": "sis.direcao",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 39, Garfo dianteiro); a função ainda não foi descrita.",
+   "funcao": "Fecham o rasgo da mesa de baixo em volta de cada tubo do garfo, dois de cada lado.",
    "noGrafo": false,
    "codigos": [
     {
@@ -4199,9 +4315,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "allen_1_e",
+      "allen_1_d",
+      "allen_2_e",
+      "allen_2_d"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Quatro parafusos M8 (prancha 39 da UG2, item 17), dois em cada anel da mesa de baixo; lugar pelas fotos da mesa, comprimento suposto. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],

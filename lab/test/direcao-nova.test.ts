@@ -1,0 +1,62 @@
+// P126: a direção por dentro. Só verificação: confere o desenho contra ele mesmo e contra a conta do E009 (modelos/direcao.ts); não diz que o lugar de uma peça é o da moto.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { esterco } from '../src/modelos/direcao';
+import { geoDirecao, valor } from '../src/parametros';
+import { ABRE, BALANCA, lugarDirecao, naMotoDir, naPilha, NOMES_DIR, PARTES_DIR, PILHA, poseDir, separarDir, TUBO, VAO, type ArquivoDir } from '../src/pecas/direcao-viva';
+import { refDirecao } from '../src/pecas/direcao';
+import { geometriaFreioD, referencias, type V3 } from '../src/pecas/freio-d';
+import { dentro, pecasDoGlb, solido, type Solido } from './glb';
+
+const D_MAX = valor('dir.esterco_max'), RECUO = 0.25, malhas = new Map<string, Float64Array>();
+const caso = (nome: string, o: { delta?: number; u?: number; abre?: number; a?: number } = {}) => { const t = malhas.get(nome)!, r = new Float64Array(t.length); for (let i = 0; i < t.length; i += 3) r.set(poseDir(nome, [t[i], t[i + 1], t[i + 2]], o.delta ?? 0, o.u, o.abre, o.a), i); return r; };
+/** Pontos da casca de uma dentro da outra, nos dois sentidos. */
+const cruza = (A: Solido, B: Solido) => { for (let k = 0; k < 3; k++) if (A.min[k] >= B.max[k] || A.max[k] <= B.min[k]) return 0; let n = 0; for (const [X, Y] of [[A, B], [B, A]]) { const a = X.amostras; for (let i = 0; i < a.length; i += 3) if (a[i] > Y.min[0] && a[i] < Y.max[0] && a[i + 1] > Y.min[1] && a[i + 1] < Y.max[1] && a[i + 2] > Y.min[2] && a[i + 2] < Y.max[2] && dentro(Y, a[i], a[i + 1], a[i + 2])) n++; } return n; };
+const prontos = new Map<string, Solido>(), S = (nome: string, o: Parameters<typeof caso>[1] = {}, recuo = RECUO) => { const g = PARTES_DIR[nome].gira, k = [nome, recuo, g ? o.delta ?? 0 : 0, o.u ?? 0, o.abre ?? 0, g === 1 ? o.a ?? 0 : 0].join(); let s = prontos.get(k); if (!s) prontos.set(k, s = solido(caso(nome, o), recuo, 2)); return s; };
+/** O que é montado uma na outra, com ajuste: a lâmina usinada na mesa, a coluna prensada na mesa e a rosca. */
+const JUNTAS = (a: string, b: string) => [a, b].sort().join() in { 'coluna,porca': 1, 'coluna,parafuso': 1 } || a.replace('_usinada', '') === b.replace('_usinada', '');
+beforeAll(() => { for (const a of ['caixa', 'conjunto', 'guidao'] as ArquivoDir[]) for (const [n, t] of pecasDoGlb(`../public/pecas/detalhado/direcao-${a}.glb`)) { expect(PARTES_DIR[n]?.arquivo, n).toBe(a); malhas.set(n, t); } });
+
+describe('direção por dentro (P126)', () => {
+  it('toda malha dos arquivos está na lista, e a lista não tem peça que falte', () => expect([...malhas.keys()].sort()).toEqual([...NOMES_DIR].sort()));
+  it('o arquivo cai na linha do E009: a origem e o Z dele estão no eixo de direção, e os tubos do garfo passam pelos furos das mesas', () => {
+    const l = lugarDirecao(), r = refDirecao(), d = l.o.map((x, i) => x - r.pontoNoSolo[i]), s = d[0] * r.u[0] + d[2] * r.u[2]; expect(Math.hypot(d[0] - s * r.u[0], d[1], d[2] - s * r.u[2])).toBeLessThan(1e-12);
+    const tubo = geometriaFreioD().find((g) => g.id === 'garfo.tubos')!.formas[1]; if (tubo.tipo !== 'cilindro') throw new Error('tubo');
+    const noFuro = naMotoDir([45, 95, 0]), v = tubo.centro.map((x, i) => x - noFuro[i]) as V3, ao = v[0] * r.u[0] + v[2] * r.u[2]; expect(Math.hypot(v[0] - ao * r.u[0], v[1], v[2] - ao * r.u[2]) * 1000).toBeLessThan(0.1);
+  });
+  it('reto, nenhuma peça entra na outra', () => {
+    const ruins: string[] = []; for (const [i, a] of NOMES_DIR.entries()) for (const b of NOMES_DIR.slice(i + 1)) { if (JUNTAS(a, b)) continue; const n = cruza(S(a), S(b)); if (n > 3) ruins.push(`${a} × ${b}: ${n}`); } expect(ruins).toEqual([]);
+  }, 60000);
+  it('de batente a batente, de 3 em 3 graus, o que gira não entra no que fica parado, nem as esferas nas pistas', () => {
+    const parados = NOMES_DIR.filter((n) => PARTES_DIR[n].gira === 0), ruins: string[] = [];
+    for (let g = -12; g <= 12; g++) { const delta = Math.max(-D_MAX, Math.min(D_MAX, (g * 3 * Math.PI) / 180)); for (const a of NOMES_DIR) for (const b of NOMES_DIR) { const ga = PARTES_DIR[a].gira, gb = PARTES_DIR[b].gira; if (!(ga === 1 && parados.includes(b)) && !(ga === 0.5 && gb !== 0.5)) continue; const n = cruza(S(a, { delta }), S(b, { delta })); if (n > 3) ruins.push(`${(delta * 57.3).toFixed(0)}° ${a} × ${b}: ${n}`); } for (const k of [...prontos.keys()]) if (!k.includes(',0,0,0,0')) prontos.delete(k); }
+    expect(ruins).toEqual([]);
+  }, 120000);
+  it('no ângulo do E009 o chifre encosta no dente do quadro, dos dois lados, com menos de 0,5 mm; meio grau depois, entraria nele', () => {
+    const dente = solido(malhas.get('caixa')!, 0), vao = (s: number, mais = 0) => { const t = caso('mesa_inferior_usinada', { delta: s * (D_MAX + mais) }); let m = Infinity; for (let i = 0; i < t.length; i += 3) { const [x, y, z] = t.subarray(i, i + 3); if (x > -30 || z > -6 || z < -16) continue; const a = Math.atan2(y, -x), r = Math.hypot(x, y); if (r > 32.2 && r < 41.5 && Math.abs(a) < 0.35) m = Math.min(m, r * (Math.abs(a) - 7.611 / 57.2958)); } return m; };
+    for (const s of [1, -1]) { expect(Math.abs(vao(s)), `lado ${s}`).toBeLessThan(0.5); expect(cruza(S('mesa_inferior_usinada', { delta: s * (D_MAX + 0.035) }, 0.05), dente)).toBeGreaterThan(0); }
+  });
+  it('separadas, as peças correm só no eixo da direção, com o mesmo vão entre vizinhas, na ordem da montagem, e a mais externa fica na ponta', () => {
+    for (const [lado, s] of [['cima', 1], ['baixo', -1]] as const) { let ponta = TUBO[s > 0 ? 1 : 0]; for (const { nomes, z } of PILHA[lado]) { const d = separarDir(nomes[0], 1); for (const n of nomes) expect(separarDir(n, 1)).toBe(d); const perto = (s > 0 ? z[0] : z[1]) + d; expect(s * (perto - ponta)).toBeCloseTo(VAO, 9); ponta = (s > 0 ? z[1] : z[0]) + d; } expect(PILHA[lado].at(-1)!.nomes[0]).toBe(s > 0 ? 'parafuso' : 'mesa_inferior'); }
+    for (const { nomes, z } of [...PILHA.cima, ...PILHA.baixo]) if (!/mesa_/.test(nomes[0])) { const c = nomes.map((n) => solido(malhas.get(n)!, 0)), lo = Math.min(...c.map((x) => x.min[2])), hi = Math.max(...c.map((x) => x.max[2])); expect(Math.abs(lo - z[0]), nomes[0]).toBeLessThan(0.6); expect(Math.abs(hi - z[1]), nomes[0]).toBeLessThan(0.6); }
+  });
+  it('nenhuma peça entra na outra no caminho da separação', () => {
+    const N = NOMES_DIR.filter(naPilha), ruins: string[] = []; for (const u of [0.02, 0.06, 0.15, 0.35, 0.6, 1]) for (const [i, a] of N.entries()) for (const b of N.slice(i + 1)) { if (JUNTAS(a, b) || separarDir(a, 1) === separarDir(b, 1)) continue; const n = cruza(S(a, { u }), S(b, { u })); if (n > 3) ruins.push(`${u} ${a} × ${b}: ${n}`); } expect(ruins).toEqual([]);
+  }, 120000);
+  it('com a porca frouxa do desenho, a coluna balança e a pista não entra nas esferas', () => {
+    for (const a of [BALANCA, -BALANCA]) for (const [x, y] of [['pista_porca', 'esferas_cima'], ['pista_mesa', 'esferas_baixo'], ['coluna', 'caixa'], ['mesa_inferior', 'caixa'], ['capa', 'caixa'], ['pista_porca', 'pista_quadro_cima'], ['pista_mesa', 'pista_quadro_baixo']]) expect(cruza(S(x, { abre: ABRE, a }, 0.35), S(y, { abre: ABRE, a }, 0.35)), `${x} × ${y} a ${a}`).toBeLessThanOrEqual(3);
+  });
+  it('a conferência acusa uma colisão posta de propósito: 6 graus além do batente, e a porca 4 mm para baixo', () => {
+    expect(cruza(S('mesa_inferior', { delta: D_MAX + 0.105 }), S('caixa'))).toBeGreaterThan(3); expect(cruza(S('pista_porca', { abre: -1.5 }), S('esferas_cima'))).toBeGreaterThan(3);
+  });
+  it('roda e guidão viram juntos e para o mesmo lado, em volta do eixo inclinado, e o contato do pneu cai onde a conta do E009 diz', () => {
+    const r = referencias(), l = lugarDirecao(), noArquivo = (p: V3) => { const d = p.map((x, i) => x - l.o[i]); return [l.x, l.y, l.z].map((e) => 1000 * (d[0] * e[0] + d[1] * e[1] + d[2] * e[2])); }, gira = (p: V3, delta: number) => naMotoDir(poseDir('coluna', noArquivo(p), delta));
+    for (const delta of [0.3, D_MAX, -D_MAX]) {
+      const A = gira(r.eixoRoda, delta), B = gira([r.eixoRoda[0] + 0.1, 0, r.eixoRoda[2]], delta), frente = Math.atan2(B[1] - A[1], B[0] - A[0]); expect(Math.sign(frente)).toBe(Math.sign(delta));   // para a esquerda, a frente da roda vai para +y
+      const e = naMotoDir(poseDir('manopla_e', [0, 350, 340], delta)), d = naMotoDir(poseDir('manopla_d', [0, -350, 340], delta)); expect(Math.sign(d[0] - e[0])).toBe(Math.sign(delta));   // e a manopla direita vai para a frente
+      // O ponto mais baixo do pneu, pela roda girada aqui, contra `esterco`.
+      const n = sub3(gira([r.eixoRoda[0], 0.1, r.eixoRoda[2]], delta), A).map((x) => x * 10), k = Math.hypot(n[0], n[1]), R = valor('pneu.d.raio'), P = [A[0] + (R * n[2] * n[0]) / k, A[1] + (R * n[2] * n[1]) / k, A[2] - R * k], c = esterco(geoDirecao(), delta);
+      expect(P[2]).toBeCloseTo(c.queda, 9); expect(P[1]).toBeCloseTo(c.contato[1], 9); expect(P[0] - r.eixoRoda[0]).toBeCloseTo(c.contato[0], 9);
+    }
+  });
+});
+const sub3 = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

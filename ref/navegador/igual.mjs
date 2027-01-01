@@ -51,6 +51,15 @@ const ROTEIROS = {
     ],
     enderecos: ['partida', 'dentro', 'mexer', 'desmontar', 'nova', 'nova/dentro'],
   },
+  'F5-DIRECAO': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5]].map((l) => passos(l, [4], 7)), [['p7-meio', passo(6), 5], ['p7-fim', '', 6]], [['p2-corte', passo(1), 6], ['p2-rolamento', '', 7], ['p4-fim', passo(3), 9], ['p5-fim', passo(4), 11]],
+      [['mexer', '__modo(1)', 4], ['direita', `__desl('Guidão',1)`, 2], ['frouxa', `__botao('Porca frouxa')`, 3], ['puxa', `__botao('Empurrar e puxar o garfo')`, 2], ['apertada', `__botao('Porca apertada demais')`, 3], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['pecas', 'trail', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'frente', 'deCima', 'pecas', 'batente', 'chao'])],
+      [['separar', `__modo(2);__sel('Quanto separar',1)`, 6], ['junto', `__sel('Quanto separar',0)`, 4], ['corte', `__marca('Caixa de direção em corte')`, 4]], procedimento('proc.folga_direcao', 7), CHEIA,
+    ],
+    enderecos: [],
+  },
   'F5-FREIOT': {
     partes: [
       ...[[0, 1], [2, 3], [4, 5]].map((l) => passos(l, [4], 7)), [['p3-meio', passo(2), 7], ['p3-fim', '', 4], ['p6-meio', passo(5), 5], ['p6-fim', '', 4]],

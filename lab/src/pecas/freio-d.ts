@@ -118,12 +118,14 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   });
 
   // Garfo invertido: tubo interno fino embaixo, externo grosso em cima, nos dois lados.
-  const tubos: Forma[] = [];
+  // As mesas põem os tubos mais perto do eixo de direção do que o eixo da roda (fotos da UG2, P126): o pé do garfo leva a roda essa diferença à frente.
+  const tubos: Forma[] = [], eps = valor('dir.caster', s), recuo = R * Math.sin(eps) - valor('dir.trail', s) * Math.cos(eps) - valor('direcao.mesa_avanco', s);
   for (const sy of [1, -1]) {
     const y = (sy * dg) / 2;
-    const meio = (a0: number, a1: number) => comY(soma(A, esc(u, (a0 + a1) / 2)), y);
+    const meio = (a0: number, a1: number) => comY(soma(soma(A, esc(u, (a0 + a1) / 2)), esc(atras, recuo)), y);
     tubos.push({ tipo: 'cilindro', centro: meio(-0.03, 0.34), eixo: u, raio: dTubo / 2, comprimento: 0.37 });
-    tubos.push({ tipo: 'cilindro', centro: meio(0.3, Lg), eixo: u, raio: dTubo / 2 + 0.008, comprimento: Lg - 0.3 });
+    tubos.push({ tipo: 'cilindro', centro: meio(0.3, Lg - 0.037), eixo: u, raio: dTubo / 2 + 0.008, comprimento: Lg - 0.337 });
+    tubos.push({ tipo: 'cilindro', centro: meio(Lg - 0.037, Lg), eixo: u, raio: dTubo / 2 + 0.0047, comprimento: 0.037 });   // afina para entrar na mesa de cima
   }
   for (const [b, p] of r.furosGarfo) {                       // orelhas do pé do garfo, do lado do disco: da linha do tubo até o furo do suporte
     const furo = naPinca(r.raioEfetivo + p, b, 0.018), d = sub(comY(furo, 0), comY(A, 0)), ao = d[0] * u[0] + d[2] * u[2];
@@ -259,7 +261,7 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
     id: 'abs.sensor_d', cor: '#2a2a2a', explosao: soma(esc(Yl, -0.05), [0, 0, 0.05]), rotulo: soma(pSensor, [0, 0, 0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), noGarfo(0.1, 0.015, 0.03), noGarfo(0.28, 0.015, 0.03), noGarfo(0.35, 0.04, 0.006), noGarfo(0.42, 0.075, 0.018), noGarfo(0.52, 0.1, 0.002), [1.01, -0.068, 0.752], soma(r.abs, [0.06, -0.062, 0.036]), soma(r.abs, [0.05, 0.03, 0.034]), soma(r.abs, [0.02, 0.064, 0.022]), soma(r.abs, [-0.03, 0.062, 0.004]), ...naBoca(r.abs, 6).slice(1)], raio: 0.0025 },
+      { tipo: 'tubo', pontos: [saida, noDisco(0.11, 0.008, 0.042), noGarfo(0.1, 0, 0.03), noGarfo(0.25, 0, 0.03), noGarfo(0.29, 0.03, 0.012), noGarfo(0.33, 0.05, -0.01), noGarfo(0.42, 0.077, 0.018), noGarfo(0.468, 0.0925, 0.01), noGarfo(0.52, 0.1, 0.002), [1.01, -0.068, 0.752], soma(r.abs, [0.06, -0.062, 0.036]), soma(r.abs, [0.05, 0.03, 0.034]), soma(r.abs, [0.02, 0.064, 0.022]), soma(r.abs, [-0.03, 0.062, 0.004]), ...naBoca(r.abs, 6).slice(1)], raio: 0.0025 },
     ],
   });
 

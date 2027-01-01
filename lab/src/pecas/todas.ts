@@ -20,8 +20,8 @@ import { geometriaDaMalha, NA_MOTO } from './simples-da-malha';
 /** Página 3D de sistema que desenha cada grupo (as peças A dos lotes só aparecem na moto inteira). */
 export function todasGeometrias(): { g: Geometria; pagina: string | null; /** Só na ficha: em #MOTO a peça já faz parte do conjunto dela. */ soFicha?: true }[] {
   return [
-    ...geometriaFreioD().map((g) => ({ g, pagina: 'F5' })),
-    ...geometriaDirecao().map((g) => ({ g, pagina: 'F5' })),
+    ...geometriaFreioD().map((g) => ({ g, pagina: /^(direcao|garfo)\./.test(g.id) ? 'F5-DIRECAO' : 'F5' })),
+    ...geometriaDirecao().map((g) => ({ g, pagina: 'F5-DIRECAO' })),
     ...geometriaTrem().map((g) => ({ g, pagina: 'F5-TREM' })),
     ...geometriaFreioT().map((g) => ({ g, pagina: 'F5-FREIOT' })),
     ...geometriaArref().map((g) => ({ g, pagina: 'F5-ARREF' })),
@@ -39,8 +39,9 @@ export function todasGeometrias(): { g: Geometria; pagina: string | null; /** S�
     ...geometriaDaMalha().map((g) => ({ g, pagina: null, ...(g.id in NA_MOTO ? {} : { soFicha: true as const }) })),
   ];
 }
-/** A balança é contexto (translúcida) nas páginas do freio e do trem de força, e peça como as outras na moto inteira (P107), onde se separa para cá (m). */
-export const CONTEXTO_NA_MOTO: Record<string, V3> = { 'quadro.balanca': [0.0215, 0, -0.0088] };
+/** A balança é contexto (translúcida) nas páginas do freio e do trem de força, e peça como as outras na moto inteira (P107), onde se separa para cá (m). As mesas e a coluna
+ *  da direção saem pelo eixo delas, com os vãos da página da direção (P126); nas outras páginas, seguem com a separação própria. */
+export const CONTEXTO_NA_MOTO: Record<string, V3> = { 'quadro.balanca': [0.0215, 0, -0.0088], 'direcao.coluna': [0.0242, 0, -0.0556], 'direcao.mesa_inferior': [0.0102, 0, -0.039], 'direcao.mesa_superior': [-0.0267, 0, 0.0367] };
 /** A peça aparece em "Peças por dentro" da moto inteira (#MOTO)? */
 export const apareceNaMoto = (x: { g: Geometria; soFicha?: true }) => !x.soFicha && (!x.g.contexto || x.g.id in CONTEXTO_NA_MOTO);
 export const geometriaDe = (id: string) => todasGeometrias().find((x) => x.g.id === id);

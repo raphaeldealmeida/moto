@@ -88,9 +88,10 @@ def mesa_baixo(x, y, z):
     d = np.maximum(d, 24.9 - np.hypot(x - AX, s - AY))                                             # furo do tubo do garfo
     d = np.maximum(d, -np.maximum(faixa(x, s, [(50, 76, .8), (96, 54, .8)]), -60 - z))              # rasgo do aperto
     for h in (-16, -35):                                                                          # parafusos que fecham o rasgo: a cabeça entra pela frente
-        f = np.hypot(s - 78, z - h); d = np.maximum(d, -np.maximum(f - 6.8, 70 - x)); d = np.maximum(d, -np.maximum(f - 4.3, 56 - x))
+        f = np.hypot(s - 74, z - h); d = np.maximum(d, -np.maximum(f - 7, 70 - x)); d = np.maximum(d, -np.maximum(f - 4.3, 63 - x))
     d = np.maximum(d, -np.maximum(q - 16.5, z + 39.5))                                             # fundo rebaixado do cubo, com o pino no meio
     d = np.minimum(d, np.maximum(q - 5.5, np.maximum(z + 38, -41 - z)))
+    d = np.maximum(d, -np.maximum(q - 28.5, -4.75 - z))                                            # rebaixo do anel de borracha e da pista
     return np.maximum(d, np.minimum(14.72 - q, z + 35.6))                                  # assento da coluna
 
 
@@ -129,8 +130,8 @@ def usinada_cima():
 
 
 def coluna():
-    rosca = [(15 - (.45 if k % 2 else 0), 165 + k * .75) for k in range(17)]
-    fora = [(.01, -35.5), (14.7, -35.5), (14.7, 6.6), (13.5, 8), (13.5, 118), (15, 121), (15, 164.6), *rosca, (14.2, 177.6), (14.2, 203.6), (13.2, 204.6), (10, 204.6), (10, 200), (7, 197.5), (7, 164), (.01, 160)]
+    rosca = [(15 - (.45 if k % 2 else 0), 165 + k * .75) for k in range(16)]
+    fora = [(.01, -35.5), (14.7, -35.5), (14.7, 6.6), (13.5, 8), (13.5, 118), (15, 121), (15, 164.6), *rosca, (14.2, 176.7), (14.2, 203.6), (13.2, 204.6), (10, 204.6), (10, 200), (7, 197.5), (7, 164), (.01, 160)]
     return revolve(fora)
 
 
@@ -175,7 +176,7 @@ def esferas(rf, zc, n):
 # ---------- capa, porca, parafuso ----------
 def capa():
     """Anel de borracha com a aba virada para baixo: cobre a boca do tubo e tem um lábio por dentro."""
-    return revolve([(19, 165.3), (19, 166.9), (21.8, 167), (24.4, 166.7), (26.2, 165.4), (27, 163.2), (27, 156.6), (25.9, 156.2), (25.6, 156.8), (25.6, 162.6), (24.2, 165.1), (22.9, 165.3), (22.5, 164.2), (21.9, 164.2), (21.5, 165.3)])
+    return revolve([(19, 165.3), (19, 166.9), (21.8, 167), (25.4, 166.7), (27.3, 165.4), (28.1, 163.2), (28.1, 156.6), (27, 156.2), (26.7, 156.8), (26.7, 162.6), (25.2, 165.1), (23.8, 165.3)])
 
 
 def porca():
@@ -222,7 +223,7 @@ def mesa_cima(x, y, z):
         d = suave(d, cilindro(x, y, z, (cx, cy), 8, 150, 192), 2); d = np.maximum(d, -cilindro(x, y, z, (cx, cy), 2.8, 140, 166))
     aba = caixa_(x, s, z, (40, 57, 160), (47, 69, 186), 2.5); d = suave(d, aba, 1.5); d = np.maximum(d, -np.maximum(np.hypot(s - 63, z - 165.5) - 2.4, np.abs(x - 43) - 9))
     # furos
-    d = np.maximum(d, 21.7 - tubo_); d = np.maximum(d, 14.35 - q); d = np.maximum(d, 16.2 - np.hypot(x - CHAVE[0], y - CHAVE[1]))
+    d = np.maximum(d, 21.7 - tubo_); d = np.maximum(d, 14.6 - q); d = np.maximum(d, -np.maximum(q - 26, z - 177.1)); d = np.maximum(d, 16.2 - np.hypot(x - CHAVE[0], y - CHAVE[1]))
     for cx, cy in M8:                                                                             # roscados e cegos
         d = suave(d, cilindro(x, s, z, (cx, cy), 6.4, 179, 200), 1.5); d = np.maximum(d, -cilindro(x, s, z, (cx, cy), 3.5, 183, 220))
     d = np.maximum(d, -np.maximum(faixa(x, s, [(58, 88, .9), (92, 70, .9)]), 150 - z))                # rasgo do aperto, na frente
@@ -290,7 +291,7 @@ if SO in ("", "conjunto"):
     poe(capa(), "capa"); poe(porca(), "porca", .4, segmentos=2); poe(parafuso(), "parafuso")
     poe(rede(mesa_cima, (-30, -128, 145), (96, 128, 210), .9, False, 34000), "mesa_superior"); poe(usinada_cima(), "mesa_superior_usinada")
     for i, h in enumerate((-16, -35)):                                                             # parafusos Allen M8 da mesa de baixo (JY121011)
-        o = mais(cil(4, 57, 72, (78, h), "x", 32), cil(6.5, 71, 78.5, (78, h), "x", 40)); menos(o, cil(3.4, 74, 90, (78, h), "x", 6)); dois(o, f"allen_{i + 1}", .3, segmentos=1)
+        o = mais(cil(4, 65.5, 72, (74, h), "x", 32), cil(6.5, 71, 78.5, (74, h), "x", 40)); menos(o, cil(3.4, 74, 90, (74, h), "x", 6)); dois(o, f"allen_{i + 1}", .3, segmentos=1)
     grava("direcao-conjunto", ["escala (190 mm entre os tubos)", "esferas: 20 embaixo e 18 em cima, de 6 mm", "perfil das pistas e da gaiola", "coluna maciça", "bolsos e nervuras de baixo só em parte", "altura das mesas"])
 if SO in ("", "guidao"):
     limpar(); dois(rede(suporte, (-2, 40, 200), (80, 172, 352), 1.1, False, 12000), "suporte"); dois(no_eixo([(7.5, 0), (11, 0), (11, 322), (7.5, 322)]), "barra")

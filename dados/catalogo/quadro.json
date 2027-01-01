@@ -550,7 +550,7 @@
    "id": "p27.11",
    "nome": "Porca da direção",
    "sistema": "sis.quadro",
-   "funcao": "Aperta a pré-carga dos rolamentos da coluna.",
+   "funcao": "Aproxima as pistas das esferas dos rolamentos da direção. Frouxa, a coluna balança; apertada demais, o guidão prende.",
    "noGrafo": false,
    "codigos": [
     {
@@ -578,10 +578,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "porca"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela foto do jogo da UG2 (DK181075, ChapaMotoParts): quatro rasgos para a chave e um degrau numa das faces; tamanho suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -11068,7 +11085,7 @@
    "id": "u25.1",
    "nome": "Quadro (conjunto) K14 EURO IV CKD",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "A estrutura que liga a direção, o motor, a balança e o banco. No 3D aparece só o tubo da frente, em que a coluna da direção gira.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11083,9 +11100,26 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-caixa.glb",
+     "partes": [
+      "caixa"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Só o trecho da caixa de direção, com o começo das vigas. Nenhuma foto mostra essa parte sozinha: forma, medidas e o dente do batente são supostos. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -11183,7 +11217,7 @@
    "id": "u25.4",
    "nome": "Kit de cone da direção com graxa",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "As quatro pistas dos rolamentos da direção: duas presas ao tubo do quadro e duas que giram com a coluna. Vem com a graxa.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11198,9 +11232,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "pista_mesa",
+      "pista_quadro_baixo",
+      "pista_porca",
+      "pista_quadro_cima"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido."
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11253,7 +11307,7 @@
    "id": "u25.8",
    "nome": "Capa da pista da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Anel com aba virada para baixo, entre a pista de cima e a porca: cobre a boca do tubo e barra água e poeira nos rolamentos da direção.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11268,9 +11322,27 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "capa"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pela foto do jogo da UG2 (DK181076, ChapaMotoParts); tamanho suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -11533,7 +11605,7 @@
    "id": "u25.17",
    "nome": "Gaiola do rolamento superior da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Segura as esferas do rolamento de cima da direção, separadas umas das outras.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11548,9 +11620,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "gaiola_cima",
+      "esferas_cima"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -11568,7 +11659,7 @@
    "id": "u25.18",
    "nome": "Gaiola do rolamento inferior da direção",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 25, Quadro e acessórios do quadro); a função ainda não foi descrita.",
+   "funcao": "Segura as esferas do rolamento de baixo da direção, separadas umas das outras.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11583,9 +11674,28 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "gaiola_baixo",
+      "esferas_baixo"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Tipo e códigos pela prancha 25 da UG2: esferas em gaiola. Número e tamanho das esferas e o perfil das pistas são supostos; a foto mostra só uma pista, por fora. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [],
    "compra": [],
@@ -19182,7 +19292,7 @@
    "id": "u55.3",
    "nome": "Suporte superior NS 200 JF151067 preto fosco",
    "sistema": "sis.quadro",
-   "funcao": "Peça do catálogo de peças da Bajaj da UG2 (prancha 55, Peças fundidas pintadas); a função ainda não foi descrita.",
+   "funcao": "A mesa de cima da direção: prende o topo dos dois tubos do garfo na coluna.",
    "noGrafo": false,
    "codigos": [
     {
@@ -19197,9 +19307,29 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "o modelo da ficha direcao.mesa_superior, a mesma peça",
+    "nota": "o mesmo desenho da ficha direcao.mesa_superior. Nada medido",
+    "mesmaDe": "direcao.mesa_superior",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/direcao-conjunto.glb",
+     "partes": [
+      "mesa_superior",
+      "mesa_superior_usinada"
+     ],
+     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-DIRECAO",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "Forma pelas fotos da peça da UG2 (JF151067, ChapaMotoParts); escala pela distância entre os tubos do garfo, que é suposta (190 mm, mais ou menos 20). Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {

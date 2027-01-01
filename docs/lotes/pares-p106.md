@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 100 pares: 83 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 102 pares: 85 encaixes, 5 folgas e 12 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (12)
 
@@ -43,17 +43,22 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Filtro de óleo (papel) (`oleo.filtro`) × Alavanca de troca (conjunto do eixo) (`p10.10`): 1,8 mm
 - Filtro de óleo (papel) (`oleo.filtro`) × Trinco do tambor (conjunto) (`p11.17`): 1,4 mm
 
-## Encaixe de montagem (83)
+## Encaixe de montagem (85)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
-- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 12 mm
-- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa superior (`direcao.mesa_superior`): 12 mm
 - Mesa inferior (`direcao.mesa_inferior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 23,4 mm
 - Mesa superior (`direcao.mesa_superior`) × Garfo invertido (dois tubos) (`garfo.tubos`): 22,4 mm
-- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 19,3 mm
-- Mesa superior (`direcao.mesa_superior`) × Chave de ignição (`p39.18`): 6,4 mm
+- Guidão (semiguidões) e mesa (`direcao.guidao`) × Garfo invertido (dois tubos) (`garfo.tubos`): 21,8 mm
 - Garfo invertido (dois tubos) (`garfo.tubos`) × Eixo dianteiro (`roda.d.eixo`): 15,1 mm
+
+**Caixa de direção por dentro (P126): a coluna é uma peça só com a mesa de baixo, a pista assenta no rebaixo dela e na boca do tubo, e a mesa de cima fica entre a porca e o parafuso; o alívio da malha entra poucos décimos.**
+
+- Coluna de direção (eixo que gira dentro do quadro) (`direcao.coluna`) × Mesa inferior (`direcao.mesa_inferior`): 0,5 mm
+- Mesa superior (`direcao.mesa_superior`) × Porca da direção (`p27.11`): 0,5 mm
+- Mesa inferior (`direcao.mesa_inferior`) × Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`): 0,5 mm
+- Mesa superior (`direcao.mesa_superior`) × Parafuso superior da direção (steering top bolt) (`p40a.26`): 0,5 mm
+- Rolamentos da coluna (em cima e embaixo) (`direcao.rolamentos`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 0,5 mm
 
 **O comando abraça o guidão; a forma simples é maciça, sem o furo.**
 

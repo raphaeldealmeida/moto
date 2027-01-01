@@ -16,6 +16,10 @@ export function cruas(arquivo: string): Map<string, Crua> {
 export const erroDe = (diagonal: number) => Math.min(0.0003, Math.max(0.00005, diagonal * 0.004));
 /** O peso da direção da luz no alívio. O meshoptimizer o conta sobre a malha levada ao tamanho 1, e não em metros: um valor de milésimos não faz nada. */
 const PESO_DA_NORMAL = 0.015;
+/** Malhas em que o alívio vai mais longe, e quantas vezes: as da direção (P126) ficam quase todas escondidas dentro do tubo do quadro ou entre o tanque e o painel, e as mesas vêm de uma rede fina.
+ *  Os aros e a caixa do filtro cedem um pouco (até 0,45 mm de desvio) para as peças da direção caberem no limite da tela. */
+const FROUXAS: [RegExp, number][] = [[/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$|^inj-caixa\/(caixa_baixo|tampa)$/, 1.5]];
+export const frouxo = (nome: string) => FROUXAS.find(([re]) => re.test(nome))?.[1] ?? 1;
 /** Até que ângulo entre duas faces vizinhas a superfície é lisa; daí para cima é quina. */
 const QUINA = Math.cos((38 * Math.PI) / 180);
 /** As normais da malha já aliviada, refeitas. As da origem valiam para os chanfros finos que o alívio tira: nos triângulos grandes que sobram, uma face plana ficava com a luz torta, como se estivesse amassada.
@@ -37,15 +41,16 @@ export function sombrear(pos: Float32Array, q: Uint32Array): Crua {
   }
   return { pos: Float32Array.from(P), nor: Float32Array.from(N), ix: Uint32Array.from(ix) };
 }
-function aliviar({ pos, nor, ix }: Crua, vezes: number): { pos: Float32Array; nor: Float32Array; ix: Uint32Array } {
+export function aliviar({ pos, nor, ix }: Crua, vezes: number, f = 1): { pos: Float32Array; nor: Float32Array; ix: Uint32Array } {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], pos[i]); hi[i % 3] = Math.max(hi[i % 3], pos[i]); }
-  const erro = erroDe(Math.hypot(...hi.map((x, k) => x - lo[k]))) * (vezes > 1 ? 1.5 : 1);
-  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [PESO_DA_NORMAL, PESO_DA_NORMAL, PESO_DA_NORMAL], null, 0, erro, ['ErrorAbsolute']);
+  const erro = erroDe(Math.hypot(...hi.map((x, k) => x - lo[k]))) * (vezes > 1 ? 1.5 : 1) * f, peso = PESO_DA_NORMAL / f;
+  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [peso, peso, peso], null, 0, erro, ['ErrorAbsolute']);
   const c = sombrear(pos, q), [mapa, usados] = MeshoptEncoder.reorderMesh(c.ix, true, true), P = new Float32Array(usados * 3), N = new Float32Array(usados * 3);
   mapa.forEach((para: number, de: number) => { if (para === 0xffffffff) return; for (let k = 0; k < 3; k++) { P[para * 3 + k] = c.pos[de * 3 + k]; N[para * 3 + k] = c.nor[de * 3 + k]; } });
   return { pos: P, nor: N, ix: c.ix };
 }
 
+const nomeCurto = (arquivo: string) => arquivo.replace(/^.*\//, '').replace(/\.glb$/, '');
 /** Um GLB com as malhas pedidas. `vezes`: quantos exemplares de cada uma a moto mostra (a que se repete é aliviada um pouco mais). */
 export async function glbAliviado(pedidas: { arquivo: string; malha: string; vezes: number }[]): Promise<{ glb: Uint8Array; triangulos: number; antes: number }> {
   await Promise.all([MeshoptEncoder.ready, MeshoptSimplifier.ready]);
@@ -58,13 +63,13 @@ export async function glbAliviado(pedidas: { arquivo: string; malha: string; vez
   const acc = (x: object) => accessors.push(x) - 1, lidos = new Map<string, Map<string, Crua>>();
   for (const { arquivo, malha, vezes } of pedidas) {
     if (!lidos.has(arquivo)) lidos.set(arquivo, cruas(arquivo)); const c = lidos.get(arquivo)!.get(malha); if (!c) throw new Error(`sem malha: ${arquivo} ${malha}`);
-    const { pos, nor, ix } = aliviar(c, vezes), n = pos.length / 3; triangulos += (ix.length / 3) * vezes; antes += (c.ix.length / 3) * vezes;
+    const { pos, nor, ix } = aliviar(c, vezes, frouxo(`${nomeCurto(arquivo)}/${malha}`)), n = pos.length / 3; triangulos += (ix.length / 3) * vezes; antes += (c.ix.length / 3) * vezes;
     const lo = [0, 1, 2].map((k) => { let m = Infinity; for (let i = k; i < pos.length; i += 3) m = Math.min(m, pos[i]); return m; }), hi = [0, 1, 2].map((k) => { let m = -Infinity; for (let i = k; i < pos.length; i += 3) m = Math.max(m, pos[i]); return m; });
     const meio = lo.map((x, k) => (x + hi[k]) / 2), esc = Math.max(...hi.map((x, k) => x - lo[k])) / 2 || 1, P = new Int16Array(n * 4), N = new Int8Array(n * 4);
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { P[i * 4 + k] = Math.round(((pos[i * 3 + k] - meio[k]) / esc) * 32767); N[i * 4 + k] = Math.round(nor[i * 3 + k] * 127); }
     const min = [0, 1, 2].map((k) => Math.round(((lo[k] - meio[k]) / esc) * 32767)), max = [0, 1, 2].map((k) => Math.round(((hi[k] - meio[k]) / esc) * 32767)), I = n > 65535 ? ix : Uint16Array.from(ix), bytes = (a: ArrayBufferView) => new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
     const vp = guardar(bytes(P), n, 8, 'ATTRIBUTES'), vn = guardar(bytes(N), n, 4, 'ATTRIBUTES'), vi = guardar(bytes(I), I.length, I.BYTES_PER_ELEMENT, 'TRIANGLES');
-    nodes.push({ name: `${arquivo.replace(/^.*\//, '').replace(/\.glb$/, '')}/${malha}`, mesh: meshes.length, translation: meio, scale: [esc, esc, esc] });
+    nodes.push({ name: `${nomeCurto(arquivo)}/${malha}`, mesh: meshes.length, translation: meio, scale: [esc, esc, esc] });
     meshes.push({ primitives: [{ attributes: { POSITION: acc({ bufferView: vp, componentType: 5122, normalized: true, count: n, type: 'VEC3', min, max }), NORMAL: acc({ bufferView: vn, componentType: 5120, normalized: true, count: n, type: 'VEC3' }) }, indices: acc({ bufferView: vi, componentType: n > 65535 ? 5125 : 5123, count: I.length, type: 'SCALAR' }) }] });
   }
   const ext = ['EXT_meshopt_compression', 'KHR_mesh_quantization'], t0 = new TextEncoder().encode(JSON.stringify({ asset: { version: '2.0', generator: 'moto: lab/test/apoio/aliviar.ts' }, extensionsUsed: ext, extensionsRequired: ext, scene: 0, scenes: [{ nodes: nodes.map((_, i) => i) }], nodes, meshes, accessors, bufferViews, buffers: [{ byteLength: fim }, { byteLength: solto, extensions: { EXT_meshopt_compression: { fallback: true } } }] }));
