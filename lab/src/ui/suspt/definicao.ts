@@ -71,6 +71,6 @@ export const DEFINICAO: Definicao<VerS, FocoS> = {
     'p28.2': { nome: 'Parafuso do amortecedor', funcao: 'Prende os olhais do amortecedor ao quadro e à balança.' },
     'p28.10': { nome: 'Guia da corrente', funcao: 'Não deixa a corrente raspar no metal da balança.' },
     'p28.17': { nome: 'Eixo da balança', funcao: 'Atravessa o quadro e a balança: é o pivô em torno do qual ela gira.' },
-    'p27.1': { nome: 'Quadro', funcao: 'A parte da moto que leva você. Aqui aparece só um trecho, com a forma simplificada, para mostrar onde as peças prendem.' },
+    'p27.1': { nome: 'Quadro', funcao: 'A parte da moto que leva você. Aqui aparece só um trecho, com a forma simplificada, para mostrar onde as peças prendem. O quadro inteiro está em <a href="#F5-QUADRO">Quadro</a>.' },
   },
 };

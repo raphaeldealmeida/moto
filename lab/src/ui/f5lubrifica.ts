@@ -61,6 +61,7 @@ export function montarF5Lubrifica(el: HTMLElement, arg = '') {
     const o = olhar(), junto = estado.sepAlvo === 0 && estado.sep < 0.02 && !desmonta(), e = estadoBomba(estado.rpm, estado.T), h_ = historia();
     vis.por({ p: junto && (o === 'valvula' || h_ === 'calor' || (livreDoPasso() && o === 'tudo')) ? e.p : null, T: junto && (o === 'valvula' || h_ === 'calor' || (livreDoPasso() && o === 'tudo')) ? estado.T : null, vao: junto && o === 'bomba' ? vaoMarcado(estado.voltas).ml : null });
     vis.lugar(pg.estreita(), pg.medidas().peTopo); vis.el.classList.toggle('grande', h_ === 'calor');   // no passo do calor, quem responde é o ponteiro
+    pg.margem.quadros = vis.el.hidden ? [] : [{ x: vis.el.offsetLeft, y: vis.el.offsetTop, w: vis.el.offsetWidth, h: vis.el.offsetHeight }];   // os nomes desviam do manômetro (P124)
   }
 
   // ---------- Textos que mudam com o instante ----------

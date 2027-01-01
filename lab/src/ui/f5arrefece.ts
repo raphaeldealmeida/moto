@@ -71,6 +71,7 @@ export function montarF5Arrefece(el: HTMLElement, arg = '') {
   }
   function porCima() {
     const { peTopo } = pg.medidas(); termo.por(desmonta() || estado.sepAlvo > 0 || estado.sep > 0.02 ? null : agora.T, `#${corT(agora.T).getHexString()}`); termo.marca(olhar() === 'radiador' && historia() !== 'vento', ligada(), livreDoPasso() || respondeu()); termo.lugar(pg.estreita(), peTopo);
+    pg.margem.quadros = termo.el.hidden ? [] : [{ x: termo.el.offsetLeft, y: termo.el.offsetTop, w: termo.el.offsetWidth, h: termo.el.offsetHeight }];   // os nomes desviam do termômetro (P124)
   }
 
   // ---------- Textos que mudam com o instante ----------

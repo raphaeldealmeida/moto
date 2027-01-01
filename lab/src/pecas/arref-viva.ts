@@ -97,14 +97,14 @@ export const INDICE_MOLA: number[] = (() => {
 
 // ---------- Por onde o líquido anda (mm, na moto) ----------
 const Rd = (x: number, y: number, z: number) => naMoto('radiador', [x, y, z]), Te = (x: number, y: number, z: number) => naMoto('termostato', [x, y, z]), Bo = (x: number, y: number, z: number) => naMoto('bomba', [x, y, z]);
-const g = Math.PI / 180, RA = T(911.3, -86.3, 383.2), RB = T(943, -75.7, 371.3), T_ALTO = [T(920, -93, 406), T(916, -88, 393.5), T(911, -86.5, 382.5)], T_BAIXO = [T(911, -86.5, 382.5), T(900.5, -87.5, 373), T(887, -89, 370), T(868.4, -89, 370)];
+const g = Math.PI / 180, RA = T(911.3, -86.3, 383.2), RB = T(943, -75.7, 371.3), T_ALTO = [T(929.4, -82.3, 428.4), T(924.8, -81.2, 415.2), T(911, -86.5, 382.5)], T_BAIXO = [T(911, -86.5, 382.5), T(900.5, -87.5, 373), T(887, -89, 370), T(868.4, -89, 370)];
 /** A derivação entre o bico do cabeçote, em cima, que recuou, e o tubo em T, que desceu (caminho suposto). */
 const DERIVACAO: P3[] = [[929, -49, 471], [938, -52, 449], [951, -56, 424], [963, -61, 401], [968, -67, 383], T(959, -71, 374.5)];
 /** Trechos com o raio do líquido (mm) e quem leva o líquido: `motor` sempre; `radiador` só com a válvula aberta; `derivacao` só com ela fechada. */
 export interface Trecho { pts: P3[]; raio: number; quem: 'motor' | 'radiador' | 'derivacao' | 'sobra'; cor: 'motor' | 'radiador' | 'mistura' }
 export const TRECHOS: Record<string, Trecho> = {
   quente: { quem: 'radiador', cor: 'motor', raio: 7.6, pts: [Te(0, 0, 14), Te(0, 0, 42), Te(-2, 3, 52), Te(-7, 13, 58), Te(-12, 27, 59.5), Te(-15, 50, 60), Te(-15, 95, 62), Te(-6, 128, 68), Rd(-60.5, 108, 33.1), Rd(-56, 116, 42), Rd(-46, 134, 62), Rd(-39, 145, 71), Rd(-28, 150, 74), Rd(-14, 150, 74)] },
-  fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -148, -112), Rd(-3, -148, -117), Rd(-2, -144, -128), Rd(1, -134.5, -143), ...T_ALTO] },
+  fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -149, -80), Rd(-3, -149, -97), Rd(-4, -146.5, -104), Rd(-6, -129.5, -126), ...T_ALTO] },
   derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), ...DERIVACAO, RB, RA] },
   /** O que passa pela tampa de pressão e vai, pela mangueira fina, ao reservatório. */
   sobra: { quem: 'sobra', cor: 'motor', raio: 2.8, pts: [Rd(0, -159.4, 102.7), Rd(-29, -159.4, 102.7), Rd(-44, -159.4, 102.7), Rd(-55, -166, 102), Rd(-59, -184, 98), Rd(-59, -200, 88), Rd(-59, -206, 70), Rd(-59, -206, -78), Rd(-62, -206, -92), Rd(-75, -205, -104), Rd(-88, -204, -103), Rd(-92, -204, -96), Rd(-92, -204, -68)] },

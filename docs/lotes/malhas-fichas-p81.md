@@ -289,9 +289,8 @@ Sem ficha: nenhuma.
 
 | Malha | Fichas |
 |---|---|
-| caixa | u25.1 |
 
-Sem ficha: nenhuma.
+Sem ficha: caixa.
 
 ## direcao-conjunto.glb
 
@@ -797,6 +796,43 @@ Sem ficha: rotor, imas, arruela_rotor, parafuso_rotor, virabrequim, carcaca, eix
 | parafuso_embreagem | p23.12 |
 
 Sem ficha: marca_roda, marca_cubo.
+
+## quadro.glb
+
+| Malha | Fichas |
+|---|---|
+| caixa | u25.1 |
+| viga_e | u25.1 |
+| viga_d | u25.1 |
+| chapa_motor_e | u25.1 |
+| chapa_motor_d | u25.1 |
+| travessa_frente | u25.1 |
+| reforco_cima | u25.1 |
+| reforco_baixo | u25.1 |
+| travessa_alta | u25.1 |
+| travessa_baixo | u25.1 |
+| trilho_e | u25.1 |
+| trilho_d | u25.1 |
+| escora_e | u25.1 |
+| escora_d | u25.1 |
+| ampulheta_e | u25.1 |
+| ampulheta_d | u25.1 |
+| raiz_escora_e | u25.1 |
+| raiz_escora_d | u25.1 |
+| travessa_amortecedor | u25.1 |
+| ponte_banco | u25.1 |
+| ponta_e | u25.1 |
+| ponta_d | u25.1 |
+| travessa_rabeta | u25.1 |
+| orelha_tanque_e | u25.1 |
+| orelha_tanque_d | u25.1 |
+| chapa_pedaleira_e | u25.1 |
+| chapa_pedaleira_d | u25.1 |
+| argola | u25.1 |
+| presilhas_e | u25.1 |
+| presilhas_d | u25.1 |
+
+Sem ficha: nenhuma.
 
 ## roda-d.glb
 

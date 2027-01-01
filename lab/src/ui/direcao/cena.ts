@@ -28,7 +28,7 @@ export type ListaDir = 'longe' | 'frente' | 'garfo' | 'pecas' | 'corte' | 'cima'
 /** `parte`: com quem o nome anda; `tubos` e `roda` andam com o guidão. */
 export interface NomeDir { t: string; parte: string; em: P3; l: ListaDir[]; /** só com espaço de sobra. */ largo?: true; /** só com a porca assim. */ so?: Folga }
 /** Ponta da viga esquerda do quadro: de longe, o tubo fica escondido atrás do garfo. */
-const VIGA: P3 = [-50, 46, 88];
+const VIGA: P3 = [-52, 60, 80];
 /** Onde a coluna encosta no tubo quando só o rolamento de cima a segura. */
 const RASPA: P3 = [18.8, 0, 9];
 export const NOMES: NomeDir[] = [

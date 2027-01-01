@@ -902,6 +902,47 @@ O diâmetro, o número de esferas e as medidas das pistas continuam supostos se 
 
 **Resultado (01/01/2027):** os oito passam; nenhuma tela foi aberta. O guidão de dentro é a barra da casca (menos de 1 mm nos seis pontos), e o cilindro mestre fica a menos de 10 mm do da casca. Pista: 4, 4 e 4, na primeira rodada; a de antes, 2,5, 2,5 e 2,5. Porca com rosca: 4, 4 e 4; a de antes, 3, 3 e 2,5. Nenhuma medida de rolamento, batente, trava, cáster ou trail da UG2 foi achada. Laudo em `docs/lotes/conferencia-p132.md`.
 
+## P128: quadro em 3D, sozinho (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: figuras e fotos entram na montagem. Rigidez, tensão e deformação não são calculadas. Fontes, inventário e pontos de fixação em `docs/lotes/referencias-p128.md`.
+
+Passa se:
+1. **forma:** três juízes sem contexto dão média de 3,5 ou mais, de 1 a 5, à forma do quadro contra as figuras do fabricante. A forma simples de antes (trecho da suspensão com a caixa da P126) entra junto, com nome neutro e em ordem trocada. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+2. **só pela tela:** três juízes sem contexto, com imagens da cena e os textos que a tela mostra, respondem: que tipo de quadro é; por que se chama assim; duas vantagens; por onde a força passa ao frear, ao acelerar e num buraco. Gabarito: **perimetral** (*Perimeter Frame*); **duas vigas saem da caixa de direção, passam pelos lados do motor e chegam ao pivô da balança**; duas entre caminho direto, resistência à torção e espaço para o motor entre as vigas; **frear:** chão, roda da frente, garfo, caixa de direção, vigas, massa; **acelerar:** chão, roda de trás, balança, pivô, vigas, massa; **buraco:** na frente, roda, garfo, caixa, vigas; atrás, roda, balança, pivô e amortecedor, quadro. Passa com os três certos em tudo. Uma correção é permitida, com juízes novos;
+3. cada vantagem aparece com a fonte e a versão, a frase do fabricante como frase dele, e o outro lado (largura e acesso ao motor) como explicação geral;
+4. **fixação:** pivô, amortecedor e os dois furos da chapa do motor medidos nas fotos da UG2 ficam a menos de 5 mm do lugar que já está no 3D, lido na malha; o que não puder, com o motivo;
+5. nenhum par novo de peças que se atravessam em "Peças por dentro", fora os que são montados um no outro, listados com o motivo; o teste da página acusa uma colisão posta de propósito;
+6. o caminho da força corre dentro das peças (cada ponto a menos de 15 mm do metal, ou dentro dele) e no sentido da Aula 17;
+7. o quadro inteiro e os nomes cabem na área livre, em todos os passos, em tela larga e em 390 pixels, pela conta da câmera;
+8. o que é suposto aparece como suposto na tela e na ficha;
+9. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
+
+## P135: tampa da embreagem, mecanismo de troca, saída do radiador, balança e tambor (regra escrita antes de mover e de modelar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem; nenhum dado publicado é previsto.
+
+**O que se achou ao procurar a causa, antes de mover:**
+- **A raiz do aperto é a bomba de óleo.** No 3D ela fica 110° abaixo da horizontal do eixo de entrada, para trás ("sem fonte", no código). A foto da p. 6-10 do manual de serviço da carburada mostra juntos o eixo de entrada, a engrenagem do virabrequim e a da bomba: 348 pontos entre a entrada e a bomba para 287 entre a entrada e o virabrequim (1,21; no 3D, 99,3 para 85, 1,17), e a direção dá **70° abaixo, para a frente** (± 6°, pela profundidade diferente das peças). O filtro, na mesma foto, cai uns 96 mm à frente da bomba e na altura dela: o 3D usa 90 e a mesma altura. Logo, bomba e filtro andam juntos, e a tela, que tem lugar próprio (P106), fica.
+- **O pino do trinco**, na p. 9-24 do mesmo manual, fica a 40 mm do tambor e a 70° do eixo de troca (a escala é a distância do tambor ao eixo de troca, 69,6 mm); no 3D, 32 mm e 60°.
+- **O tambor tem uma luva lisa de 24 mm do lado direito, suposta**, que empurra a estrela e a troca para cima da cesta. A foto da p. 90 impressa do manual da FI ABS mostra o topo do tambor baixo, em degraus, sem luva. Sem ela, a estrela, a unha, a chapa e o trinco entram 21 mm.
+- **Saída de baixo do radiador:** nas fotos 1 e 5 do JL601234 (ChapaMotoParts), com o miolo de 266 mm como régua, a ponta fica 29 e 35 mm abaixo do miolo e de 124 a 133 mm do meio; no 3D, 49 e 134,5.
+- **Tampa da embreagem:** face do emblema a 143 ± 7 mm do meio (P112), e o parafuso da frente, a 115 ± 5, põe a junta em 96 ± 5. No 3D, 166 e 123. A casca já usa a peça em 94,5 % do tamanho, o que as fotos dão.
+
+**O que muda:** o plano da primária (`refTrem().yPrimaria`) de 75 para **66 mm**, o máximo que a engrenagem do virabrequim deixa: por dentro dela está a roda da corrente do comando (face em 60 mm). Embreagem, primária e bomba andam juntas, porque leem esse número. A tampa vai a 94,5 % e encosta no que ela cobre, com 1 a 2 mm de folga. **Conta feita antes:** a face do emblema chega a uns 154 mm. Fica uns 4 mm além da faixa, e o resto do caminho pediria refazer a corrente do comando: se for assim, escreve-se o motivo e vira pendência.
+
+Passa se:
+1. **tampa:** face do emblema em 143 ± 7 mm, ou o número e o motivo escritos; ela continua a mais externa ao separar;
+2. **embreagem:** `embreagem-rampas.test.ts` passa sem mudar uma linha; nenhuma forma da embreagem muda; E013 igual;
+3. **troca:** a chapa, a unha e o trinco não entram na cesta nem na bomba; os cinco pares de folga da P121 saem da lista de `pares-por-dentro.ts`, e nenhum par novo entra sem ser encaixe com motivo; `cambio3d.test.ts` passa nas seis marchas e no neutro;
+4. **radiador:** a ponta da saída entre 27 e 37 mm abaixo do miolo, e o meio da abraçadeira do tubo em T a menos de 6 mm do ponto das fotos (926,4; 81,6; 419,9);
+5. **páginas:** embreagem, óleo, arrefecimento, câmbio e suspensão: peça inteira e nomes dentro do quadro, na tela larga e no celular, pela conta da câmera; cortes passando pelo eixo de cada peça; textos com os números novos;
+6. **juízes:** três sem contexto dão nota de 1 a 5 à semelhança foto | modelo de **balança** (três vistas), **tambor e mecanismo de troca** (duas vistas) e **saída do radiador** (uma vista), com a versão de antes junto, letras neutras e ordem trocada, sem dizer qual é a nova. Passa com média de 3,5 ou mais, sem arredondar, e a nova não pior que a de antes. Uma correção é permitida, com três juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+7. moto inteira em até 6 MB e 640 mil triângulos, sem aliviar a embreagem; testes, tipos, build e `unittest` passam.
+
+As fotos julgadas são as mesmas que serviram para montar. Continuam supostos: a largura de cada peça do câmbio, a espessura da embreagem, a altura da tampa (± 5 mm) e o braço direito da balança.
+
+**Resultado (01/01/2027):** a troca saiu da cesta e da bomba, e os cinco pares saíram da lista (81 no total). Saída do radiador a 32 mm do miolo. Balança 3,5 (antes 2,5) e radiador 4,0 (antes 3,17, na segunda rodada). **Não passaram:** a tampa, com a face do emblema a 157 mm (eram 166; a primária só pôde ir a 67 mm, e não 66, pela guia da corrente), e a forma da troca com o tambor, 3,0 nas duas rodadas (antes 1,67). Os motivos estão nas fichas. Nenhuma tela foi aberta. Laudo em `docs/lotes/conferencia-p135.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -994,3 +1035,4 @@ O diâmetro, o número de esferas e as medidas das pistas continuam supostos se 
 | 01/01/2027 | P130 · Cubo e platô da embreagem, acabamento (regra escrita antes, commits aa1b1f3 e 191e5d7; só verificação) | emenda antes de mudar a forma: o cubo passou a ser julgado contra fotos do próprio YJP88009, achadas na busca; nenhum fato mudou | Passou na primeira rodada: cubo 3,67 (dentes 4,0; aba 3,33; anterior 3,33 e 2,5), platô 3,5, no limite (anterior 3,0). Três de três preferem a nova nas quatro vistas. Silhueta do cubo um pouco menor (0,903 contra 0,915) |
 | 01/01/2027 | P113 · Tensor, acabamento (regra escrita antes, commit aa1b1f3; só verificação) | nenhuma | Rodada única. Nova contra P109: boca 4,0 e 3,5, fundo 4,0 e 2,83, de lado 3,67 e 3,33, 3 a 0 nas três. Garras, rebaixo, rasgos e ângulo passaram. **Não passou** o anel de trava: 0 de 3 o dão por limpo. A forma nova ficou, com a falha escrita |
 | 01/01/2027 | P133, rigidez da mola do garfo (sem dado publicado; só verificação) | nenhuma; `garfo.rigidez` fica em 14 N/mm no par de pernas, faixa de 9 a 22, suposto | A Aula 16 usava 28 N/mm, também no par; passa ao fato, com pré-carga suposta de 600 N que mantém o sag em 30 %. Mergulho da aula a 6 m/s²: de 23 para 45 mm. E009, E010 e casos de referência não mudam. Nenhuma fonte dá a constante (`docs/fontes-sites.md`) |
+| 01/01/2027 | P135 · Tampa da embreagem, troca, radiador, balança e tambor (regra escrita antes, commit 9261e85; só verificação) | nenhuma | Troca livre da cesta e da bomba; radiador a 32 mm (29 e 35 nas fotos); balança 3,5, radiador 4,0 na segunda rodada. **Não passaram:** emblema da tampa a 157 mm, para 143 ± 7, e a forma da troca, 3,0 |

@@ -29,8 +29,10 @@ export const EIXO_S: P2 = [0, 0], EIXO_E: P2 = EIXOS.de(DIST, 0), TAMBOR: P2 = E
 export const EIXO_T: P2 = [-115, -29.8], PEDAL: P2 = [EIXO_T[0], EIXO_T[1] - 92];
 /** A chapa e a unha foram desenhadas com 44 mm do eixo da troca ao tambor: esticam, e os dentes guardam a largura. */
 const L_T = d2(TAMBOR, EIXO_T), ALONGA = L_T - 44, APERTA = 33.5 / (33.5 + ALONGA), DO_TAMBOR = ang(TAMBOR, EIXO_T);
-/** Pino do braço do trinco. */
-export const PINO_T: P2 = [TAMBOR[0] + 32.06 * Math.cos(DO_TAMBOR - 60 * RAD), TAMBOR[1] + 32.06 * Math.sin(DO_TAMBOR - 60 * RAD)];
+/** Pino do braço do trinco: foto da p. 9-24 do manual de serviço, com a distância do tambor ao eixo de troca como régua (P135). */
+export const PINO_T: P2 = [TAMBOR[0] + 40 * Math.cos(DO_TAMBOR - 70 * RAD), TAMBOR[1] + 40 * Math.sin(DO_TAMBOR - 70 * RAD)];
+/** Quanto a estrela, a unha, a chapa e o trinco entraram no motor quando a luva suposta do tambor saiu (P135): igual a DENTRO no script Blender. */
+export const DENTRO_TROCA = 21;
 /** Ponta da unha, contada do eixo da troca: raio (mm) e ângulo (rad) para cada lado da linha até o tambor. */
 export const UNHA = { raio: 36.25 + ALONGA, meia: 12.1 * RAD * APERTA, meio: ang(EIXO_T, TAMBOR) };
 /** Ponto no plano dos dois eixos: [x, do eixo de saída para o de entrada, para baixo e para trás]. */
@@ -244,11 +246,11 @@ export function pose(nome: string, e: Estado, ex = 0): Pose {
 }
 
 // ---------- Mola que levanta a garra: encurta quando ela desce para passar pelo próximo pino ----------
-const VOLTAS = 4, FIO = 0.32, NV = 16, NS = 8;
+const VOLTAS = 7, FIO = 0.45, NV = 12, NS = 6;
 /** Pontos (mm) da mola com a garra `desce` mm abaixada, antes do giro do eixo da troca. */
 export function posMola(desce: number, out = new Float32Array((VOLTAS * NV + 1) * NS * 3)): Float32Array {
-  const w = ang(EIXO_T, TAMBOR), c = Math.cos(w), s = Math.sin(w), p0 = 6.55 + FIO, p1 = 13.35 - desce - FIO, n = VOLTAS * NV;
-  for (let i = 0, k = 0; i <= n; i++) { const a = (2 * Math.PI * i) / NV, t = p0 + ((p1 - p0) * i) / n; for (let j = 0; j < NS; j++, k += 3) { const b = (2 * Math.PI * j) / NS, r = 2.1 + FIO * Math.cos(b), u = t + FIO * Math.sin(b), v = r * Math.cos(a); out[k] = -38.6 + r * Math.sin(a); out[k + 1] = EIXO_T[0] + u * c - v * s; out[k + 2] = EIXO_T[1] + u * s + v * c; } }
+  const w = ang(EIXO_T, TAMBOR), c = Math.cos(w), s = Math.sin(w), p0 = 11.8 + FIO, p1 = 27.4 - desce - FIO, n = VOLTAS * NV;
+  for (let i = 0, k = 0; i <= n; i++) { const a = (2 * Math.PI * i) / NV, t = p0 + ((p1 - p0) * i) / n; for (let j = 0; j < NS; j++, k += 3) { const b = (2 * Math.PI * j) / NS, r = 3.3 + FIO * Math.cos(b), u = t + FIO * Math.sin(b), v = r * Math.cos(a); out[k] = DENTRO_TROCA - 35.7 + r * Math.sin(a); out[k + 1] = EIXO_T[0] + u * c - v * s; out[k + 2] = EIXO_T[1] + u * s + v * c; } }
   return out;
 }
 export const INDICE_MOLA: number[] = (() => { const f: number[] = [], n = VOLTAS * NV; for (let i = 0; i < n; i++) for (let j = 0; j < NS; j++) { const k = (j + 1) % NS, a = i * NS + j, b = i * NS + k, c = a + NS, d = b + NS; f.push(a, c, d, a, d, b); } for (let j = 1; j < NS - 1; j++) { f.push(0, j, j + 1); const u = n * NS; f.push(u, u + j + 1, u + j); } return f; })();
@@ -287,7 +289,7 @@ export const COTAS: Cota[] = [
   { o: 'Lugar de um eixo em relação ao outro', valor: 'a entrada à frente e 27° abaixo da saída', origem: 'pela foto', fonte: 'mesma foto, girada pelo fundo do cárter; o lugar na moto vem da corrente, nas fotos do giro' },
   { o: 'Largura das engrenagens, altura das garras e curso', valor: `cada engrenagem anda ${br(CURSO, 0)} mm`, origem: 'suposto', fonte: 'proporções das fotos, sem escala' },
   { o: 'Folga da garra na janela', valor: 'cerca de 10 graus para cada lado', origem: 'suposto', fonte: 'a janela da foto é bem maior que a garra; o ângulo não é publicado' },
-  { o: 'Proporções do tambor, da estrela e da engrenagem dupla', valor: 'comprimento do tambor de 2,35 diâmetros', origem: 'pela foto', fonte: 'medidas em pixels nas fotos do manual, sem escala em milímetros; as luvas lisas que levam o tambor até os mancais são supostas' },
+  { o: 'Proporções do tambor, da estrela e da engrenagem dupla', valor: 'comprimento do tambor de 2,35 diâmetros', origem: 'pela foto', fonte: 'medidas em pixels nas fotos do manual, sem escala em milímetros; os mancais que o seguram, na parede, são supostos' },
   { o: 'Desenho dos sulcos do tambor', valor: '60 graus por marcha', origem: 'suposto', fonte: 'as fotos mostram três sulcos, mas não o caminho inteiro. O desenho dá a sequência certa: 1, neutro, 2, 3, 4, 5, 6' },
   { o: 'Lugar do tambor e do eixo da troca', valor: 'abaixo dos dois eixos, o da troca mais atrás', origem: 'pela foto', fonte: 'p. 89 e 90 do manual da FI ABS; o tambor ficou a 7 mm do ponto lido, para os garfos caberem' },
   { o: 'Lugar dos eixos dos garfos e do trinco', valor: 'aproximado', origem: 'suposto', fonte: 'arranjo das fotos das p. 9-24 a 9-26, sem medidas' },

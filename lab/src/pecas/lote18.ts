@@ -28,7 +28,7 @@ export const COTAS_LOTE18: Record<string, string> = {
   'p05.5': 'espaçador: Ø 22 mm por fora, 15,2 mm por dentro e 12 mm de comprimento: suposição, com o furo pelo eixo de 15 mm',
   'p05.7': 'parafuso flangeado M8 × 1 do comando (rosca pela descrição da UG2, prancha 4, item 7); cabeça de Ø 28 mm e comprimento de 25 mm são suposição',
   'p05.11': 'dois parafusos M6 × 20 (código e descrição do catálogo), no lugar em que prendem o tensor; altura da cabeça e flange são suposição',
-  'p05.14': 'parafuso do pivô da guia móvel: Ø 6,9 mm no corpo, 13,2 mm na cabeça e 26 mm no total: suposição, pela proporção da figura',
+  'p05.14': 'parafuso do pivô da guia móvel: Ø 6,9 mm no corpo, 13,2 mm na cabeça, que é baixa (P135), e 19,5 mm no total: suposição, pela proporção da figura',
   'p05.15': 'guia fixa e guia móvel: linha e largura de 11 mm da vista por dentro, pela proporção da foto da p. 5-18 e da prancha 4 da UG2, sem escala',
   'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
   'p03.6': 'junta do cabeçote: placa de 90 × 110 × 1,5 mm entre o cilindro e o cabeçote: suposição (a de verdade é uma folha de aço com os furos do cilindro e dos prisioneiros)',
@@ -132,7 +132,7 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   g.push({ id: 'p05.11', semEnvelope: true, cor: '#565d69', explosao: esc(f, -0.15), rotulo: M(-106, FT), formas: [FT, -FT].flatMap((y) => [deX(-102.3, -82.2, 2.95, y), deX(-107.3, -102.3, 5.4, y)]) });
   const noMotor = (x: number, y: number, z: number): V3 => comY(soma(soma(K, esc(e, 0.223 + y / 1000)), esc(f, x / 1000)), -z / 1000);
   const pivo = (z0: number, z1: number, raio: number): Forma => cil(noMotor(-47.4, -200.6, (z0 + z1) / 2), Y, raio / 1000, (z1 - z0) / 1000);
-  g.push({ id: 'p05.14', cor: '#565d69', explosao: lateral(60), rotulo: noMotor(-47.4, -200.6, 64), formas: [pivo(38, 59.9, 3.45), pivo(59.9, 64, 6.6)] });
+  g.push({ id: 'p05.14', cor: '#565d69', explosao: lateral(60), rotulo: noMotor(-47.4, -200.6, 64), formas: [pivo(38, 56, 3.45), pivo(56, 57.5, 6.6)] });
   const trilho = (p: [number, number][]): Forma => ({ tipo: 'tubo', pontos: p.map(([x, y]) => noMotor(x, y, 54)), raio: 0.0055 });
   g.push({ id: 'p05.15', cor: '#8a8069', explosao: lateral(40), rotulo: noMotor(-31, -120, 54),
     formas: [trilho([[-47.4, -206], [-37.5, -175.3], [-33.8, -154], [-31.3, -132.7], [-31, -111.4], [-30.5, -90.1], [-29.6, -58.5]]), trilho([[27.5, -189.5], [35.3, -159.6], [38.6, -128], [38.6, -97], [38.6, -76], [37.7, -45.2]])] });

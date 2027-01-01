@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 334 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 335 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,13 +583,12 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117; P121, P111 e P112; P131, P132 e P133; P91, lotes 3 a 6 | 01/01/2027 | |
-| 1 | P128 · quadro em 3D. Pedido do dono; espera o pivô da balança (P121 e P111) e a aula. Fica antes da P76, que apoia peças no quadro | em andamento, no CLI, sem mexer na casca | as que mexem na casca |
-| 2 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | espera a 1 | as que mexem na casca |
+| feitas | P99; P95; P60, P66, P65, P64, P67 e P51; P91, lote 2; P82, P102, P104 e P105; P100; P79; P53; P106 e P107; P109; P110; P92, grupo A; P101 e P103; P119; P116; P94; P120; P122; P114 e P118; P126; P127; P130, P113 e P117; P121, P111 e P112; P131, P132 e P133; P91, lotes 3 a 6; P128, P124 e P135 | 01/01/2027 | |
+| 1 | P123 · caixa de ar, P125 · traseira do tanque interno, e P134 · anel do tensor e aba do cubo. Já pela metade na cópia `cli-p124` | parada: limite do CLI até 01/02/2027 | |
+| 2 | P76 · banco, aba, para-lama e máscara, e P129 · acertos da casca vistos na P122, um agente só: mexem nas mesmas peças | próxima vaga | as que mexem na casca |
 | 3 | P115 e P136 · quatro peças em 3,0, aba do painel, tampa central e moldura da rabeta | espera a 2 | as que mexem na casca |
-| 4 | P91, lote 7 · peças por dentro ainda em formas simples (garfo, farol, painel, cavaletes e outras). Grande: dividir por sistema quando chegar a vez | próxima vaga | P128 |
-| 5 | P124 · dois enquadramentos, P134 · anel do tensor e aba do cubo, P135 · tampa da embreagem e mecanismo de troca, P123 · caixa de ar e P125 · traseira do tanque. Acabamentos que não travam nada | em andamento, no CLI | |
-| 6 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
+| 4 | P91, lote 7 · peças por dentro ainda em formas simples (garfo, farol, painel, cavaletes e outras). Grande: dividir por sistema quando chegar a vez | próxima vaga | |
+| 5 | P108 · comprimir `detalhado/`. Fica por último porque precisa que ninguém esteja regravando arquivos dali | espera todas | todas as de 3D |
 
 ### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
@@ -730,18 +729,18 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P121 · Câmbio, pinhão e embreagem no lugar lido nas fotos (01/01/2027). Só verificação.
 - [x] P122 · Lados da casca na altura das fotos; motor de dentro a 4,6 mm da carcaça (01/01/2027). Só verificação.
 - [ ] P123 · Caixa de ar: o que é suposto e o acabamento da tampa.
-- [ ] P124 · Dois enquadramentos: bomba d'água no arrefecimento e "Pistão" na lubrificação (os três nomes fora do quadro estão feitos).
+- [x] P124 · Peças inteiras na tela em óleo e arrefecimento (01/01/2027). Só verificação.
 - [ ] P125 · Traseira do tanque interno, que entra 5 mm na capa.
 - [x] P126 · Direção por dentro em 3D, em `#F5-DIRECAO` (01/01/2027). Só verificação.
 - [x] P127 · Aula 17, "Quadro e direção" (01/01/2027). Só verificação.
-- [ ] P128 · Quadro em 3D, sozinho: perimetral (*Perimeter Frame*) e por que isso é bom, com os pontos de fixação e o caminho das forças.
+- [x] P128 · Quadro perimetral em 3D, com o caminho da força (`#F5-QUADRO`) (01/01/2027). Só verificação.
 - [ ] P129 · Casca: câmeras novas na comparação com a foto e quatro peças fora do lugar.
 - [x] P130 · Cubo e platô da embreagem na meta, pelas fotos do próprio cubo (01/01/2027). Só verificação.
 - [x] P131 · Esticador da corrente em caracol em todas as telas (01/01/2027). Só verificação.
 - [x] P132 · Guidão no lugar na moto inteira; pista e roscas da direção (01/01/2027). Só verificação.
 - [x] P133 · Mola do garfo: 14 N/mm na Aula 16 e no E009 (01/01/2027). Só verificação.
 - [ ] P134 · Miúdos: anel do tensor e lado da aba do cubo.
-- [ ] P135 · Tampa da embreagem, mecanismo de troca, saída do radiador e acabamento da balança.
+- [x] P135 · Troca livre da cesta, radiador e balança; a tampa da embreagem ainda 7 mm além da faixa (01/01/2027). Só verificação.
 - [ ] P136 · Quatro peças da casca em 3,0.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [x] P82 · Pinhão da página do câmbio com o passo da corrente 520 (01/01/2027). Só verificação.

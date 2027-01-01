@@ -97,7 +97,7 @@ export function medidas(g: Geometria): GrupoDeCotas[] {
   const grupos = new Map<string, GrupoDeCotas>();
   for (const f of g.resumo ?? []) {
     const { assinatura, cotas } = cotasDe(f), k = `total ${assinatura}`, x = grupos.get(k); if (x) { x.n++; continue; }
-    if (f.tipo === 'caixa') { const nomes = ['comprimento', 'largura', 'altura'], ordem = [0, 1, 2].sort((a, b) => f.dims[b] - f.dims[a]); ordem.forEach((i, j) => { cotas[i].rotulo = `${nomes[j]} ${cotas[i].rotulo}`; }); }
+    if (f.tipo === 'caixa') { const nomes = ['comprimento', 'largura', 'altura'], ordem = f.noLugar ? [0, 1, 2] : [0, 1, 2].sort((a, b) => f.dims[b] - f.dims[a]); ordem.forEach((i, j) => { cotas[i].rotulo = `${nomes[j]} ${cotas[i].rotulo}`; }); }
     grupos.set(k, { n: 1, cotas, total: true });
   }
   const ax = eixoDa(g);

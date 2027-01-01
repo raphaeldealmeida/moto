@@ -64,7 +64,7 @@ export const DEFINICAO: Definicao<VerDir, FocoDir> = {
   pecas: new Set(['direcao.guidao', 'direcao.coluna', 'direcao.mesa_superior', 'direcao.mesa_inferior', 'direcao.rolamentos', 'garfo.tubos', 'roda.d', 'quadro.tanque']), mover: () => ({}), sobACarenagem: [],
   vistaDoProc: (proc, feitos) => (!proc ? 'frente' : ['pd4', 'pd5', 'pd6', 'pd7'].includes(feitos.at(-1) ?? '') ? 'cima' : feitos.at(-1) === 'pd3' ? 'garfo' : 'frente'),
   soNoCatalogo: {
-    'u25.1': { nome: 'Quadro (trecho da caixa de direção)', funcao: 'A parte da moto que leva você. Aqui aparece só o tubo em que a coluna gira, com o começo das vigas. A forma é suposta: nenhuma foto mostra essa parte sozinha.' },
+    'u25.1': { nome: 'Quadro (trecho da caixa de direção)', funcao: 'A parte da moto que leva você. Aqui aparece só o tubo em que a coluna gira, com o começo das vigas: a forma vem dos desenhos do fabricante, e o dente do batente é suposto. O quadro inteiro está em <a href="#F5-QUADRO">Quadro</a>.' },
     'u25.8': { nome: 'Capa da direção', funcao: 'Anel com aba virada para baixo: cobre a boca do tubo e barra água e poeira nos rolamentos.' },
     'p27.11': { nome: 'Porca de ajuste da direção', funcao: 'Aproxima as pistas das esferas. Frouxa, a coluna balança; apertada demais, o guidão prende. Tem quatro rasgos para a chave especial.' },
     'p40a.26': { nome: 'Parafuso de cima da direção', funcao: 'Prende a mesa de cima à coluna e trava o ajuste da porca.' },

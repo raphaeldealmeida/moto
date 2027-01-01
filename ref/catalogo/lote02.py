@@ -20,7 +20,7 @@ def p(pr, it, cods, q, nome, funcao, idg=None, troca=False, principal=False):
     L.append(dict(pr=pr, it=it, cods=cods, q=q, nome=nome, funcao=funcao, idg=idg, troca=troca, principal=principal))
 
 # ---- Prancha 27 · Quadro e acessórios do quadro (sis.quadro)
-p(27, "1", [("JL111106", "conjunto completo"), ("JL111201", "Ref. Cir. IB-140"), ("JL111233", "versão EVAP; BS IV Nepal/Bangladesh")], 1, "Quadro (conjunto completo)", "Quadro perimetral de tubos de aço que liga a coluna de direção, o motor e a balança.", principal=True)
+p(27, "1", [("JL111106", "conjunto completo"), ("JL111201", "Ref. Cir. IB-140"), ("JL111233", "versão EVAP; BS IV Nepal/Bangladesh")], 1, "Quadro (conjunto completo)", "Quadro perimetral de aço estampado: duas vigas ligam a coluna de direção à balança, pelos lados do motor.", principal=True)
 p(27, "2", [("JL111103", "")], 2, "Tampa da ponta do tubo", "Tampa de plástico nas pontas dos tubos do quadro.")
 p(27, "3", [("JL111081", "")], 1, "Suporte solto da bobina de ignição 1", "Fixa a bobina de ignição ao quadro.")
 p(27, "4", [("JL111082", "")], 1, "Suporte solto da bobina de ignição 2", "Segunda parte do suporte da bobina de ignição.")

@@ -161,6 +161,19 @@ Nenhuma fonte dá a constante, o diâmetro do arame nem o número de espiras da 
 
 O valor segue suposto: `garfo.rigidez`, 14 N/mm nas duas pernas juntas, faixa de 9 a 22.
 
+## Quadro nu (P128, 01/01/2027)
+
+| Onde | O que tem | Versão |
+|---|---|---|
+| Catálogo de peças da UG2, pranchas 24 e 25 (PDF p. 51 e 52) | quadro inteiro em linha, de frente por baixo e de trás por cima; item 1 `52JL1045` | UG2 |
+| Riot Engine, 02/08/2012 (endereço na ficha `u25.1`) | a maior figura do quadro nu em cores; é do fabricante, a mesma do manual de serviço da FI ABS (PDF p. 24) | 200 NS, carburada |
+| 99rpm, `JL111246` e `JL111233` | as figuras em cores da BS6 e da BS4; as listas da loja pedem prova de que não é robô (não insistido) | BS6 e BS4 |
+| [Bajaj, página sobre o quadro perimetral da NS200](https://www.bajajauto.com/en-lk/blogs/pulsar-ns200-perimeter-frame-engineering) (atualizada em 17/04/2026) | só texto, sem número: "Twin spars run along the engine's sides, cradling the powerplant rather than bridging over it."; o motor "becomes part of the chassis, contributing to overall rigidity" | versão não dita; texto de divulgação |
+| ChapaMotoParts | não vende o quadro; só acabamentos e parafusos | UG2 |
+| Mercado Livre (México, Colômbia) | há anúncios de quadro usado, atrás da verificação de conta (não insistido) | 2014 e outras |
+
+**Não achados:** foto do quadro nu, espessura da chapa, diâmetro dos tubos, peso, rigidez em número.
+
 ## Como usar
 
 1. Procure pelo código Bajaj (catálogo em `dados/catalogo/*.json`) e pelo nome, em português, inglês e espanhol (amortiguador, balancín, horquilla, ventilador).

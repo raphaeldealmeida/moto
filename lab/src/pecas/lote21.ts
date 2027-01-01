@@ -32,9 +32,9 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   g.push({ id: 'p39.11', cor: '#8c6bb1', explosao: [0.06, 0.06, 0], rotulo: perch,
     formas: [cx(perch, [0.06, 0.026, 0.026]), { tipo: 'tubo', pontos: [naFrente(0.184, 0.037, 0), naFrente(0.2, 0.041, 0), naFrente(0.23, 0.044, 0), naFrente(0.3, 0.047, 0), naFrente(0.37, 0.04, 0), naFrente(0.384, 0.039, 0)], raio: 0.006 }] });
   // Cabo: da manete, pela frente da coluna, ao acionador do lado oposto à corrente.
-  const acionador: V3 = [I[0] + 0.004, -lc * 0.17, I[2] + 0.004];   // por fora da tampa da embreagem, no eixo do acionador (P106)
+  const acionador: V3 = [I[0] + 0.004, -lc * 0.1625, I[2] + 0.004];   // por fora da tampa da embreagem, no eixo do acionador (P106)
   g.push({ id: 'p48.2', cor: '#2f343b', explosao: [0.05, -0.05, 0.03], rotulo: [1.18, 0.07, 0.88],
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.02, -0.012, 0]), soma(perch, [0.045, -0.04, -0.004]), [1.1, 0.115, 1.01], [1.16, 0.09, 0.94], [1.19, 0.06, 0.86], [1.195, 0.02, 0.815], [1.188, -0.105, 0.805], [1.14, -0.158, 0.755], [0.98, -0.135, 0.63], [0.84, -lc * 0.15, 0.51], [0.735, -lc * 0.172, 0.43], acionador] }] });
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.02, -0.012, 0]), soma(perch, [0.045, -0.04, -0.004]), [1.1, 0.115, 1.01], [1.16, 0.09, 0.94], [1.19, 0.06, 0.86], [1.195, 0.02, 0.815], [1.188, -0.105, 0.805], [1.14, -0.158, 0.755], [0.98, -0.135, 0.63], [0.84, -lc * 0.15, 0.51], [0.735, -lc * 0.167, 0.43], acionador] }] });
 
   // Tambor e garfos seletores, abaixo e entre os eixos do câmbio.
   const noCambio = ([y, z]: readonly number[], lado = 0): V3 => [O[0] + z / 1000, lado, O[2] + y / 1000], [xT, , zT] = noCambio(TAMBOR);   // os mesmos lugares da página do câmbio (P121)
@@ -60,6 +60,6 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   const perp: V3 = [-u[2], 0, u[0]];                  // para cima, perpendicular à corrente
   const mid = soma(esc(soma(O, A), 0.5), esc(perp, 0.045));
   g.push({ id: 'p49.1', cor: '#6b7480', explosao: [0, lc * 0.1, 0.03], rotulo: comY(mid, lc * 0.12),
-    formas: [cx(comY(mid, r.yCorrente + lc * 0.02), [L * 0.75, 0.03, 0.004], u)] });
+    formas: [cx(comY(soma(mid, esc(u, 0.045 * Math.sign(-u[0]))), r.yCorrente + lc * 0.02), [L * 0.6, 0.03, 0.004], u)] });
   return g;
 }

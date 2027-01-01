@@ -23,6 +23,7 @@ const novas = new Map<string, THREE.BufferGeometry>();
 
 /** Onde a malha fica a mais de 20 mm da forma simples (centro a centro), e por que a página do sistema é que vale. Peça nova nesta lista pede que se olhe qual das duas está certa. */
 const LONGE: Record<string, string> = {
+  'quadro.balanca': 'mesmo pivô e mesmo eixo; a forma simples são só os dois braços, e a malha inclui o suporte do amortecedor, que sobe uns 100 mm, e as orelhas',
   'freio.d.manete': 'a forma simples é uma barra reta; a malha segue o cilindro mestre da página, com a curva da manete',
   'freio.d.cilindro_mestre': 'mesmo ponto de apoio (referencias().mestre); a malha inclui a braçadeira, e o reservatório da simples é mais alto',
   'freio.d.travas': 'a forma simples tem as duas travas; a página desenha uma',

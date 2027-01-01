@@ -18,8 +18,14 @@ export const erroDe = (diagonal: number) => Math.min(0.0003, Math.max(0.00005, d
 const PESO_DA_NORMAL = 0.015;
 /** Malhas em que o alívio vai mais longe, e quantas vezes: as da direção (P126) ficam quase todas escondidas dentro do tubo do quadro ou entre o tanque e o painel, e as mesas vêm de uma rede fina.
  *  Os aros e a caixa do filtro cedem um pouco (até 0,45 mm de desvio) para as peças da direção caberem no limite da tela.
+ *  O quadro (P128) fica quase todo atrás do tanque e da carenagem, e as vigas trazem a face de dentro, que não se vê: o dobro.
+ *  Para o quadro caber, afrouxou também o que já ficava escondido: a caixa de ar entre as vigas e o núcleo do alternador (P128).
  *  Soldas e flange do tanque e a mola da borboleta são miúdos e escondidos: o triplo de um erro de décimos de milímetro. */
-const FROUXAS: [RegExp, number][] = [[/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$|^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3]];
+const FROUXAS: [RegExp, number][] = [[/^quadro\//, 2], [/^inj-caixa\/tubo_ligacao$/, 2], [/^inj-caixa\/(duto|elemento_quadro)$/, 2], [/^elet-alternador\/nucleo_estator$/, 1.5], [/^direcao-.*\/(esferas|gaiola|allen)/, 5], [/^direcao-.*\/(pista|retentor|capa|coluna|porca|parafuso)/, 1.5], [/^direcao-/, 3], [/\/(aro|aro_d)$/, 1.5], [/^inj-caixa\/(caixa_baixo|tampa)$/, 1.5], [/^tanque-interno\/(soldas|flange_solda)$|^inj-corpo\/mola_borboleta$/, 3],
+   // P135: o câmbio mora inteiro atrás da embreagem e das tampas
+   [/^cambio-(troca|seletor)\/(?!pedal|borracha|pino_pedal|tirante|braco_externo)/, 2]];
+/** Malhas escondidas em que o alívio pode juntar pontos de um lado e do outro de uma quina: sem isto ele para cedo. A luz é refeita depois, como nas outras (P128). */
+const SOLTAS = /^inj-caixa\/(tubo_ligacao|caixa_baixo|tampa|duto)$|^elet-alternador\/nucleo_estator$|^quadro\//;
 export const frouxo = (nome: string) => FROUXAS.find(([re]) => re.test(nome))?.[1] ?? 1;
 /** Até que ângulo entre duas faces vizinhas a superfície é lisa; daí para cima é quina. */
 const QUINA = Math.cos((38 * Math.PI) / 180);
@@ -42,10 +48,10 @@ export function sombrear(pos: Float32Array, q: Uint32Array): Crua {
   }
   return { pos: Float32Array.from(P), nor: Float32Array.from(N), ix: Uint32Array.from(ix) };
 }
-export function aliviar({ pos, nor, ix }: Crua, vezes: number, f = 1): { pos: Float32Array; nor: Float32Array; ix: Uint32Array } {
+export function aliviar({ pos, nor, ix }: Crua, vezes: number, f = 1, solta = false): { pos: Float32Array; nor: Float32Array; ix: Uint32Array } {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < pos.length; i++) { lo[i % 3] = Math.min(lo[i % 3], pos[i]); hi[i % 3] = Math.max(hi[i % 3], pos[i]); }
   const erro = erroDe(Math.hypot(...hi.map((x, k) => x - lo[k]))) * (vezes > 1 ? 1.5 : 1) * f, peso = PESO_DA_NORMAL / f;
-  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [peso, peso, peso], null, 0, erro, ['ErrorAbsolute']);
+  const [q] = MeshoptSimplifier.simplifyWithAttributes(ix, pos, 3, nor, 3, [peso, peso, peso], null, 0, erro, solta ? ['ErrorAbsolute', 'Permissive'] : ['ErrorAbsolute']);
   const c = sombrear(pos, q), [mapa, usados] = MeshoptEncoder.reorderMesh(c.ix, true, true), P = new Float32Array(usados * 3), N = new Float32Array(usados * 3);
   mapa.forEach((para: number, de: number) => { if (para === 0xffffffff) return; for (let k = 0; k < 3; k++) { P[para * 3 + k] = c.pos[de * 3 + k]; N[para * 3 + k] = c.nor[de * 3 + k]; } });
   return { pos: P, nor: N, ix: c.ix };
@@ -64,7 +70,7 @@ export async function glbAliviado(pedidas: { arquivo: string; malha: string; vez
   const acc = (x: object) => accessors.push(x) - 1, lidos = new Map<string, Map<string, Crua>>();
   for (const { arquivo, malha, vezes } of pedidas) {
     if (!lidos.has(arquivo)) lidos.set(arquivo, cruas(arquivo)); const c = lidos.get(arquivo)!.get(malha); if (!c) throw new Error(`sem malha: ${arquivo} ${malha}`);
-    const { pos, nor, ix } = aliviar(c, vezes, frouxo(`${nomeCurto(arquivo)}/${malha}`)), n = pos.length / 3; triangulos += (ix.length / 3) * vezes; antes += (c.ix.length / 3) * vezes;
+    const { pos, nor, ix } = aliviar(c, vezes, frouxo(`${nomeCurto(arquivo)}/${malha}`), SOLTAS.test(`${nomeCurto(arquivo)}/${malha}`)), n = pos.length / 3; triangulos += (ix.length / 3) * vezes; antes += (c.ix.length / 3) * vezes;
     const lo = [0, 1, 2].map((k) => { let m = Infinity; for (let i = k; i < pos.length; i += 3) m = Math.min(m, pos[i]); return m; }), hi = [0, 1, 2].map((k) => { let m = -Infinity; for (let i = k; i < pos.length; i += 3) m = Math.max(m, pos[i]); return m; });
     const meio = lo.map((x, k) => (x + hi[k]) / 2), esc = Math.max(...hi.map((x, k) => x - lo[k])) / 2 || 1, P = new Int16Array(n * 4), N = new Int8Array(n * 4);
     for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { P[i * 4 + k] = Math.round(((pos[i * 3 + k] - meio[k]) / esc) * 32767); N[i * 4 + k] = Math.round(nor[i * 3 + k] * 127); }

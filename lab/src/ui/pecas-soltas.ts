@@ -66,11 +66,12 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const COR: Record<string, string> = { alma: '#7b7a68', alma_estreita: '#7b7a68', faixa: '#b98645', faixa_estreita: '#b98645', aco: '#a9b1ba', placa: '#8f918c', parafuso: '#aab0b8', mola: '#7d6653', assento: '#55433f', anel: '#3f3330' };   // cores da foto da prancha 17
     return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], comY(r.eixoEntrada, r.yPrimaria)), cor: (n) => COR[n], copias: (n) => l[n].map((p) => new THREE.Matrix4().makeTranslation(...p)) };
   }],
-  ['tampa-embreagem', async () => {      // face da junta em z = 0, Z para fora, à direita da moto; giro pelos parafusos nas fotos giro-05 e 06 (P92); no eixo da embreagem desenhada, a haste acaba dentro da bucha do meio
+  ['tampa-embreagem', async () => {      // face da junta em z = 0, Z para fora, à direita da moto; giro pelos parafusos nas fotos giro-05 e 06 (P92); no eixo da embreagem desenhada, a haste acaba dentro da bucha do meio. P135: 94,5 % do tamanho, o que as fotos do giro dão e a casca já usava, com a junta a 116,5 mm do meio
     const { refTrem } = await import('../pecas/trem-forca'), r = refTrem();
     const COR: Record<string, string> = { tampa: '#26282c', interior: '#8d9196', chapa: '#d3d0c4', placa: '#2b2d31', retentor: '#1d1e20', injetor: '#b8954e', medalhao: '#1a2233', aro: '#c9ccd0', visor: '#1d1e20', lente: '#8f979f' };
     const g = -18.24 * RAD, c = Math.cos(g), s = Math.sin(g);
-    return { lugar: base([c, 0, s], [-s, 0, c], [0, -r.ladoCorrente, 0], [r.eixoEntrada[0], -r.ladoCorrente * 0.123, r.eixoEntrada[2]]), cor: (n) => COR[n] ?? '#b9bec6' };
+    const e = 0.945;
+    return { lugar: base([c * e, 0, s * e], [-s * e, 0, c * e], [0, -r.ladoCorrente * e, 0], [r.eixoEntrada[0], -r.ladoCorrente * 0.1165, r.eixoEntrada[2]]), cor: (n) => COR[n] ?? '#b9bec6' };
   }],
   ['tanque-interno', async () => {      // X para a frente, Z para cima, origem no centro do gargalo; na moto, pelos quatro parafusos que o prendem à capa, onde ele cabe inteiro por dentro dela (P92)
     const COR: Record<string, string> = { boca: '#a9adb2', sede_bomba: '#b8ab93', buchas_rosca: '#8a5a3c', soldas: '#5c6067', prisioneiros: '#5b6067', prisioneiros_bomba: '#5b6067' };
@@ -108,6 +109,9 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
   ['direcao-', async () => {      // origem no eixo de direção, na boca de baixo do tubo do quadro; Z no eixo (P126)
     const { lugarDirecao, PARTES_DIR } = await import('../pecas/direcao-viva'), l = lugarDirecao(), LISO: Record<string, number> = { fundido: 0.6, plastico: 0.8, escuro: 0.7, aco: 0.35, latao: 0.4 };
     return { lugar: base(l.x, l.y, l.z, l.o), cor: (n) => PARTES_DIR[n].cor, aspereza: (n) => LISO[PARTES_DIR[n].acab] };
+  }],
+  ['quadro', async () => {      // eixos da moto, origem no contato do pneu de trás; a caixa de direção da P126 vem no mesmo arquivo (P128)
+    const { PARTES_Q } = await import('../pecas/quadro-vivo'); return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1]), cor: (n) => PARTES_Q[n].cor };
   }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);

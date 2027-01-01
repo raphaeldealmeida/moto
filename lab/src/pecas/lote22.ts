@@ -38,15 +38,15 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
   const tubo: V3[] = [porta, soma(porta, [0.011, 0.001, -0.015]), [0.9135, 0.012, 0.5], [0.909, 0.016, 0.455], [0.914, 0.016, 0.41], [0.916, 0.014, 0.37], [0.9, 0.01, 0.292], [0.862, 0.004, 0.254], [0.81, -0.002, 0.238], [0.74, -0.006, 0.234], [0.64, -0.01, 0.232], [0.572, -0.012, 0.236]];
   g.push({ id: 'p22.2', cor: '#9c8f7a', explosao: [0.1, -0.08, -0.04], rotulo: tubo[5], formas: [{ tipo: 'tubo', pontos: tubo, raio: 0.019 }] });
   // Caixa de duas metades (contorno de lado em x, z), torre com os coxins no topo e ponteira, nos lugares da casca (ref/blender/casca_ug2_mecanica.py).
-  const caixa: [number, number][] = [[0.343, 0.326], [0.348, 0.29], [0.36, 0.257], [0.384, 0.215], [0.398, 0.21], [0.55, 0.208], [0.564, 0.221], [0.578, 0.253], [0.578, 0.298], [0.556, 0.334], [0.364, 0.338]], torre: [number, number][] = [[0.43, 0.335], [0.545, 0.335], [0.514, 0.375], [0.502, 0.42], [0.492, 0.452], [0.48, 0.467], [0.452, 0.467], [0.442, 0.446]];   // topo 63 mm abaixo do da casca: a caixa de ar inclinada (P101) passa por cima dela
+  const caixa: [number, number][] = [[0.343, 0.326], [0.348, 0.29], [0.36, 0.257], [0.384, 0.215], [0.398, 0.21], [0.55, 0.208], [0.564, 0.221], [0.578, 0.253], [0.578, 0.284], [0.505, 0.286], [0.501, 0.336], [0.364, 0.338]], torre: [number, number][] = [[0.43, 0.335], [0.503, 0.335], [0.52, 0.35], [0.514, 0.375], [0.502, 0.42], [0.492, 0.452], [0.48, 0.467], [0.452, 0.467], [0.442, 0.446]];   // topo 63 mm abaixo do da casca: a caixa de ar inclinada (P101) passa por cima dela
   g.push({ id: 'p22.1', cor: '#6b7480', explosao: [-0.02, -0.06, -0.16], rotulo: [0.465, 0, 0.26],
     formas: [prismaEm([0.465, 0, 0.26], caixa, -0.098, 0.08), prismaEm([0.47, 0, 0.42], torre, -0.05, 0.042), { tipo: 'tubo', pontos: [[0.366, -0.088, 0.276], [0.344, -0.098, 0.272], [0.322, -0.106, 0.262]], raio: 0.014 }, ...[-0.03, 0.022].map((y): Forma => ({ tipo: 'cilindro', centro: [0.465, y, 0.476], eixo: Y, raio: 0.0115, comprimento: 0.018 }))] });
 
   // SAI: unidade sobre a tampa do cabeçote, à esquerda, livre do duto de ar, e o tubo até a saída do escape, na face da frente do cabeçote.
-  const uSai = cab(0.165, 0.005, 0.12);      // mais para a esquerda desde a P101: a boca do duto de ar inclinado chega até 77 mm do meio
+  const uSai = cab(0.165, 0.005, 0.068);      // mais para a esquerda desde a P101: a boca do duto de ar inclinado chega até 77 mm do meio
   g.push({ id: 'p02.5', cor: '#3b6fb6', explosao: [-0.04, 0.04, 0.1], rotulo: uSai, formas: [cx(uSai, [0.05, 0.04, 0.035], f)] });
   g.push({ id: 'p02.1', cor: '#2f343b', explosao: [0.04, 0.04, 0.12], rotulo: cab(0.13, 0.085, 0.06),
-    formas: [{ tipo: 'tubo', raio: 0.005, pontos: [cab(0.165, 0.031, 0.12), cab(0.163, 0.042, 0.118), cab(0.142, 0.055, 0.1), cab(0.095, 0.06, 0.064), cab(0.074, 0.08, 0.045), cab(0.07, 0.085, 0.029)] }] });
+    formas: [{ tipo: 'tubo', raio: 0.005, pontos: [cab(0.165, 0.031, 0.068), cab(0.163, 0.042, 0.068), cab(0.142, 0.055, 0.067), cab(0.095, 0.06, 0.064), cab(0.074, 0.08, 0.045), cab(0.07, 0.085, 0.029)] }] });
 
   // Balanceador: eixo com contrapeso e a engrenagem movida.
   const B: V3 = comY(refArref(s).bomba, 0);   // o mesmo eixo da bomba d'água, que fica na ponta dele: a 68 mm do virabrequim (P112). A engrenagem fica na outra ponta: prancha 12 da UG2

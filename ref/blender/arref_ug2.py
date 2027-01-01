@@ -21,6 +21,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from solidos import *  # noqa: E402,F403
 
 QUAL, SAIDA, REL = sys.argv[sys.argv.index("--") + 1:][:3]
+# Saída de baixo do radiador: desce reta uns 17 mm, dobra 38 graus para o meio e acaba 32 mm abaixo do miolo (29 e 35 nas fotos 1 e 5 do JL601234, com o miolo de 266 mm como régua; P135)
+R_ = lambda p: Vector(p)
+SAI_A, SAI_B, SAI_C, SAI_D = (-3, -149, -81.4), (-3, -149, -97), (-4, -146.5, -104), (-6, -129.5, -126)
 limpar()
 _pronta = pronta
 pronta = lambda ob, nome, bisel=0.0: _pronta(ob, nome, bisel, segmentos=2)
@@ -120,15 +123,15 @@ if QUAL == "radiador":
         for z in zt:
             menos(ch, chato(9.6, ET / 2 + 0.12, -LY - 9, LY + 9, z))
         pronta(ch, f"chapa_{nome}")
-        # Tanque: caixa fundida, mais estreita em cima e embaixo do lado de fora; o de lá (direita da moto) desce mais.
+        # Tanque: caixa fundida, mais estreita em cima e embaixo do lado de fora.
         Y0, Y1 = LY + 3.7, LY + 37
-        t0, t1 = (-100, 93) if s > 0 else (-113, 88)
+        t0, t1 = (-100, 93) if s > 0 else (-85, 88)               # o da direita acaba uns 10 mm acima do fundo do miolo (foto 5 do JL601234, com o miolo como régua; P135)
         cont = [(Y0, t0), (Y1 - 9, t0), (Y1, t0 + 16), (Y1, t1 - 12), (Y1 - 7, t1), (Y0, t1)]
         t = prisma([(s * y, z) for y, z in cont], -16, 16, "x"); mais(t, caixa(-17.5, 17.5, min(s * Y0, s * (Y0 + 5)), max(s * Y0, s * (Y0 + 5)), t0 + 1, t1 - 1))
         if s < 0:                                                 # gargalo inclinado para fora, com o bico do ladrão para trás
             G, D = Vector((0, -156, 86)), Vector((0, -0.2, 0.98)).normalized()
             mais(t, poe(cil(13, -6, 14), G, D), poe(cil(18.5, 12, 25.2), G, D), poe(cone(13, 7, 18.5, 12.5), G, D))
-            mais(t, caixa(-15.5, 5, -186, -165, 41, 63), caixa(-14, -10, -178, -160, -112, -88), ligar(G + D * 17, G + D * 17 + Vector((-44, 0, 0)), 3.4))
+            mais(t, caixa(-15.5, 5, -186, -165, 41, 63), caixa(-18, -14.8, -178, -154, -106, -62), ligar(G + D * 17, G + D * 17 + Vector((-44, 0, 0)), 3.4))
         else:
             mais(t, cil(6.5, 90, 97, (0, 155)), cil(4.6, 96, 101.5, (0, 155), n=6))
             mais(t, prisma([(154, -98), (170, -98), (173, -116), (168.5, -135), (165, -131), (160, -114)], -3, 0, "x"), prisma([(168, -98), (171, -98), (174, -116), (170, -134), (167, -134), (171, -116)], -3, 9, "x"))       # pé de chapa dobrada
@@ -144,7 +147,7 @@ if QUAL == "radiador":
             furo(t, 2.4, -9, 4, (166.5, -110), "x")
         else:
             menos(t, poe(cil(10.6, -12, 13.8), G, D), poe(cil(15.5, 13, 30), G, D), ligar(G + D * 17 + Vector((-10, 0, 0)), G + D * 17 + Vector((-60, 0, 0)), 1.9))
-            P = curva([(-3, -148, -109.4), (-3, -148, -117), (-2, -144, -128), (1, -134.5, -143)], retas="if"); menos(t, cil(10.2, -125, -109.4, (-3, -148))); pronta(cano(P, 9.9, 8), "bico_saida")
+            P = curva([SAI_A, SAI_B, SAI_C, SAI_D], retas="if"); menos(t, cil(10.2, -95, -81.4, (-3, -149))); pronta(cano(P, 9.9, 8), "bico_saida")
             def serrilha(r, h, n=44):                             # borda recartilhada: contorno ondulado
                 return [((r + 0.7 * math.copysign(1, sen(n * a))) * cos(a), (r + 0.7 * math.copysign(1, sen(n * a))) * sen(a)) for a in (2 * PI * (k + 0.5) / (4 * n) for k in range(4 * n))], h
             tp = solido([serrilha(25.6, 21.9), serrilha(25.6, 26.9), serrilha(23.6, 28.8)]); menos(tp, cil(24, 10, 26.4)); mais(tp, cil(10, 2, 27.4), cil(14.8, 14.2, 16.4)); poe(tp, G, D); pronta(tp, "tampa_pressao")
@@ -314,9 +317,10 @@ else:
         C = curva(P, retas="if"); pronta(cano(C, ro, ri), nome)
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
-    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-15, 50, 60), T(-15, 95, 62), T(-6, 128, 68), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
-    u = Vector((0.28, -0.35, 0.89)).normalized(); P0 = W(920, -93, 406); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
-    mang("mangueira_fria", [BF - w * 15, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
+    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-12, 50, 61), T(6, 88, 66), T(30, 124, 80), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
+    # P135: a boca do tubo em T fica onde a abraçadeira aparece nas fotos do giro (926,4; 81,6; 419,9), 9 mm acima dela
+    u = Vector((0.33, -0.08, 0.94)).normalized(); P0 = W(929.4, -82.3, 428.4); BI, BF = R(*SAI_C), R(*SAI_D); w = (BF - BI).normalized()
+    mang("mangueira_fria", [BF - w * 9, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
     # Tubo em T: sobe como nas fotos do giro e na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.
     P = curva([P0, P0 - u * 14, W(910, -86.5, 381), W(900.5, -87.5, 373), W(887, -89, 370), W(868.4, -89, 370)], retas="if")
     RA, RB = W(911.3, -86.3, 383.2), W(943, -75.7, 371.3); X0 = 874.2 + lugar_motor.K[0] - 762.6; OR = ((-100, 385 + DZ), (-78, 355 + DZ))      # as duas orelhas da base
