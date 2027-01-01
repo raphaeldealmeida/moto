@@ -18,7 +18,7 @@ import type { VerA } from './definicao';
 import { agua, deVidro, tuboDeAgua, type Agua, type DeVidro } from './liquido';
 import { NOMES, type Agora, type Lista, type NomeA } from './nomes';
 import { aparencia, COR, corFria, corT, DO_MOTOR, idDe, lugarDe, naCena } from './pecas';
-import { separar } from './separar';
+import { sensorSai, separar } from './separar';
 
 export interface QuadroA extends Agora {
   dt: number; quente: boolean; olhar: VerA; /** qual peça está cortada. */ corte: '' | 'termostato' | 'bomba'; abre: number; mover: Record<string, P3>; selecionada: string; lista: Lista | ''; /** mangueiras transparentes. */ liquido: boolean;
@@ -140,7 +140,7 @@ export function cenaArref(est: Estudio) {
       const pl = arquivo === 'termostato' && kTermo > 0.004 && nome !== 'mola' ? planoT : /^parafuso_bomba/.test(nome) && kBomba > 0.004 ? planoB : null; cortar(mat, pl ? [pl] : null); comCorte(mat, !!pl);
       if (arquivo === 'motor') { const p = poseValv(nome, { f: q.giro / RAD }); v.m.quaternion.setFromAxisAngle(Zc, p.a); c0.set(...p.centro).divideScalar(1000); v.m.position.copy(c0).sub(aux.copy(c0).applyQuaternion(v.m.quaternion)).add(aux.set(...p.o).divideScalar(1000)); continue; }
       const md = v.id in q.mover && nome !== 'bico_derivacao' ? q.mover[v.id] : null; let ag = andaM.get(v.id); if (!ag) andaM.set(v.id, (ag = new THREE.Vector3())); if (vivaPrimeira(v)) ag.lerp(md ? aux.set(...md).divideScalar(1000) : zero, quente ? 1 : Math.min(1, dt * 6));
-      if (arquivo === 'solta') { const m = v.m; m.userData.p0 ??= m.position.clone(); m.position.copy(m.userData.p0 as THREE.Vector3).add(aux.set(-0.09, 0, -0.03).multiplyScalar(suave(Math.min(1, ex * 5)))); continue; }
+      if (arquivo === 'solta') { const m = v.m; m.userData.p0 ??= m.position.clone(); m.position.copy(m.userData.p0 as THREE.Vector3).add(aux.set(...sensorSai(ex))); continue; }
       const d = deslocar(nome, T, 0), s = ex > 0 ? separar(nome, ex) : null; v.m.position.set(d[0] + (s?.[0] ?? 0), d[1] + (s?.[1] ?? 0), d[2] + (s?.[2] ?? 0)).divideScalar(1000); const anda = PARTES[nome].anda;
       if (anda === 'rotor') v.m.rotation.z = q.giro; if (anda === 'pas') { v.m.rotation.x = giroPas; const R = CENTRO_PAS[1] / 1000; v.m.position.y += R * (1 - Math.cos(giroPas)); v.m.position.z -= R * Math.sin(giroPas); }
       if (nome !== 'bico_derivacao' && ag.lengthSq() > 1e-10) v.m.position.add(aux.copy(ag).applyQuaternion(inv.copy(grupos.get(arquivo as Arquivo)!.quaternion).invert()));

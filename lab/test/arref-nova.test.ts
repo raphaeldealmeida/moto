@@ -10,7 +10,7 @@ import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, co
 import { DEFINICAO, PASSOS } from '../src/ui/arref/definicao';
 import { NOMES } from '../src/ui/arref/nomes';
 import { idDe } from '../src/ui/arref/pecas';
-import { separar } from '../src/ui/arref/separar';
+import { sensorSai, separar } from '../src/ui/arref/separar';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const num = (x: number, c: number) => x.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }), W = (x: number) => `${num(x, 0)} W`;
@@ -77,10 +77,10 @@ describe('arrefecimento no molde (P63.6)', () => {
   it('separar: começa montado, acaba na vista explodida de sempre, e nenhuma peça salta', () => {
     for (const n of PECAS) { separar(n, 0).forEach((x) => expect(x).toBeCloseTo(0, 9)); separar(n, 1).forEach((x, i) => expect(x, n).toBeCloseTo(PARTES[n].ex[i], 6)); let a = separar(n, 0); for (let i = 1; i <= 600; i++) { const b = separar(n, i / 600); expect(Math.hypot(...b.map((x, k) => x - a[k])), n).toBeLessThan(12); a = b; } }
   });
-  it('P102: separando, nenhuma peça passa por dentro do sensor de temperatura, que fica parado atrás do cabeçote', () => {
+  it('P102: separando, nenhuma peça passa por dentro do sensor de temperatura, que sai para trás do cabeçote', () => {
     const S = montadas(97), sensor = geometriaArref().find((g) => g.id === 'arref.sensor_temperatura')!.formas.map((f) => { const m = malha(f, new THREE.MeshBasicMaterial()); m.updateMatrixWorld(true); const p = m.geometry.toNonIndexed().applyMatrix4(m.matrixWorld).getAttribute('position'); return solido(Float64Array.from({ length: p.count * 3 }, (_, i) => p.array[i] * 1000), 0.15, 2); }), ruim = new Set<string>();
     expect(sensor.length).toBe(2);
-    for (let u = 0; u <= 1.0001; u += 0.05) for (const n of PECAS) { const a = PARTES[n].arquivo, p = naMoto(a, separar(n, u)), o = naMoto(a, [0, 0, 0]), d = p.map((x, i) => x - o[i]) as P; for (const s of sensor) if (penetra(s, [0, 0, 0], S.get(n)!, d) + penetra(S.get(n)!, d, s, [0, 0, 0]) > LASCAS) ruim.add(`${u.toFixed(2)} ${n}`); }
+    for (let u = 0; u <= 1.0001; u += 0.05) for (const n of PECAS) { const a = PARTES[n].arquivo, p = naMoto(a, separar(n, u)), o = naMoto(a, [0, 0, 0]), d = p.map((x, i) => x - o[i]) as P, k = sensorSai(u).map((x) => x * 1000) as P; for (const s of sensor) if (penetra(s, k, S.get(n)!, d) + penetra(S.get(n)!, d, s, k) > LASCAS) ruim.add(`${u.toFixed(2)} ${n}`); }
     expect([...ruim]).toEqual([]);
   }, 60000);
   it('separar: nada atravessa nada em 40 pontos do caminho, frio e quente; e o teste acusa quando atravessa', () => {
