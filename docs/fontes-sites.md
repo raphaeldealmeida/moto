@@ -37,7 +37,8 @@ Decisão do dono (28/12/2026): loja ou marca que só vende acessório não serve
 | Mercado Livre BR, Walker Motos | abre no Chrome do dono (31/12/2026) | roda traseira nova da NS200 em fundo branco, cinco ângulos (`/up/MLBU3785125562`), indisponível para compra; sem código da Bajaj e com campos errados |
 | Mercado Livre MX | 403 no agente (01/01/2027) | filtro de gasolina `DT171814`: `listado.mercadolibre.com.mx/dt171814`, não lido; abrir no Chrome do dono |
 | eBay, filtro `DT171814` | 403 no agente (01/01/2027) | `ebay.com/itm/286170983795`, `ebay.de/itm/387629369259` e `ebay.de/itm/355326799113`, não lidos; podem ter cota |
-| Mercado Livre CO | pede verificação (CAPTCHA) também no Chrome do dono (31/12/2026) | não lido |
+| Mercado Livre CO | abriu no Chrome do dono em 01/01/2027, sem login e sem verificação (em 31/12/2026 pedia CAPTCHA) | **cubo da embreagem deslizante da NS200 FI UG, `YJP88009`**, quatro fotos das duas faces (`/up/MCOU6038851662`, TUMOTOBOGOTA); sem cota. O platô `YJP88014` não aparece |
+| elgaragedemimoto.com (México) | abre no Chrome do dono (01/01/2027) | platô da Pulsar N250 (`YJR05015`), três fotos nítidas; não é o da NS200 |
 | AliExpress | abre no navegador do app | busca devolve peças universais |
 | Flipkart | abre | busca "pulsar ns200 swing arm" só trouxe acessórios |
 | eBay | 403 no app e no Chrome até o dono abrir o site no navegador dele; depois abriu (busca `/sch/i.html?_nkw=...`) | **alguns anúncios trazem cotas desenhadas na segunda foto**: virabrequim BS3/BS4 com 82, 49, 18, 75 e 17 mm (`/itm/389927448446`, achado do dono, 28/12/2026). NS200 quase só acessórios (alavancas, escapes, protetores). Ficha de item ("Item specifics") não traz cota. Caliper dianteiro dourado de reposição cita JZ151034 e JF151048 (referência, sem medida). Ventoinhas e amortecedores são de KTM Duke 200 (quadro diferente, não valem para a balança nem para o monoshock). Busca por JL122006 trouxe só lixo |

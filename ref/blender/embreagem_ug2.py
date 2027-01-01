@@ -2,12 +2,11 @@
 
 Uso: blender -b --python ref/blender/embreagem_ug2.py -- cubo <saida.glb> <relatorio.json>
 
-Fonte da forma: prancha 17 do catálogo UG2, item 9 (foto de ~85 px), lida por dois agentes sem contexto: 3 janelas de ~50°
-entre 0,36 e 0,68 do raio, braços de ~70°, ressalto de 0,35 R.
-Construção geral (dentes, aba, furo estriado, marcas de punção) das fotos da versão anterior (manual p. 6-10 a 6-13 e DT551401).
+Fonte da forma (P130): quatro fotos da própria peça, YJP88009, num anúncio do Mercado Livre da Colômbia (MCOU6038851662), das duas faces:
+três braços lisos que avançam para o motor, com a parede de fora em degrau; coroa de dentes com os vales fechados rente à aba; aba com um degrau, cuja faixa de dentro é mais funda;
+ressalto com cava cônica; por trás, três copos de fundo liso, o anel usinado em volta das estrias, a borda quebrada e três marcas. Antes dela, só a prancha 17 do catálogo UG2, item 9 (foto de ~85 px).
 Dentes do cubo: 30, os dos discos de aço contados na mesma prancha (P92); o raio deles segue o dos dentes dos discos.
-A foto mostra o lado dos dentes, com os braços lisos e fechados: os copos das molas abrem para fora e os braços avançam para o motor, como no cubo da Pulsar N250 (P114, docs/lotes/conferencia-p114-p118.md).
-Supostos: alturas, ângulo das rampas dos braços (P118), profundidade dos copos (os braços passam 8 mm dos dentes), roscas e raios de canto. Nada foi extrudado de contorno de foto.
+Supostos: alturas, ângulo das rampas dos braços (P118; a foto confirma só o sentido), profundidade dos copos (os braços passam 8 mm dos dentes), funduras do degrau e da cava, estrias e raios de canto. Nada foi extrudado de contorno de foto.
 As medidas são as do modelo simples (lab/src/pecas/embreagem.ts): lab/test/embreagem3d.test.ts confere que o detalhado cabe nele.
 Referencial ISO, origem no eixo e no plano da engrenagem primária; s cresce para fora do motor (y = −s). Trabalha em mm.
 """
@@ -76,30 +75,34 @@ def dentado(baixo, alto, n, topo, flanco, fase=0.0):
     return out
 
 
+def op_anel(fora, dentro, s0, s1):
+    """Anel de `dentro` a `fora`, para tirar uma faixa."""
+    a = prisma(circ(fora), s0, s1); menos(a, prisma(circ(dentro), s0 - 1, s1 + 1)); return a
+
+
 assert QUAL == "cubo", "o platô é de embreagem_plato_ug2.py"
 FUNDO, COPO, TELA = 24, 27, (32, 35)                                                        # fundo dos braços (lado do motor), assento das molas e tela
 ob = prisma(dentado(40.7, 43.4 - E, 30, 0.36, 0.06), TELA[0] + E, S_PACK1 + 0.5)
-mais(ob, cone(R - E, S_PACK1 + E, R - E, S_PACK1 + 4 - E))
+mais(ob, cone(42.2 - E, S_PACK1 - 1.5 + E, 42.2 - E, S_PACK1 + .5))                         # os vales fecham numa soleira, rente à aba
+mais(ob, solido([(circ(R - E), S_PACK1 + E), (circ(R - E), S_PACK1 + 1.6), (circ(R - 3.1), S_PACK1 + 4 - E)]))           # aba, com a borda de trás quebrada
+menos(ob, op_anel(50.0, 43.6, S_PACK1 - 1, S_PACK1 + .7))                                   # degrau: só de 50 mm para fora o último disco encosta
 menos(ob, solido([(circ(38.9 + E), TELA[1] - E), (circ(38.9 + E), S_PACK1 - 2.5), (circ(39.9), S_PACK1 + 4.5)]))     # copo do lado da aba, abrindo na borda
-for k in range(3):                                                                         # três braços lisos do lado do motor, mais altos que os dentes (foto da prancha 17; o quanto é suposto)
+for k in range(3):                                                                         # três braços lisos do lado do motor, mais altos que os dentes (o quanto é suposto)
     em = lambda s: (vao_em(k, s)[1], vao_em(k + 1, s)[0])
-    mais(ob, solido([(setor(15.7, 36.9, *em(FUNDO), 1.2), FUNDO + E), (setor(15.7, 38.3, *em(FUNDO + 1.6), 1.2), FUNDO + 1.6)] + [(setor(15.7, 38.6 - E, *em(s), 1.2), s) for s in range(27, 34)]))
+    mais(ob, solido([(setor(15.7, 36.9, *em(FUNDO), 1.2), FUNDO + E), (setor(15.7, 38.3, *em(FUNDO + 1.6), 1.2), FUNDO + 1.6)] + [(setor(15.7, 38.6 - E, *em(s), 1.2), s) for s in (27, 28, 29, 30, 31, 33)]))
+    for a, b in ((15, 62), (-62, -15)):                                                    # a parede de fora recua nos dois cantos; no meio fica a barriga do copo
+        menos(ob, solido([(setor(35.9, 41, braco(k) + a * G, braco(k) + b * G, .8), FUNDO - 1), (setor(37.9, 41, braco(k) + a * G, braco(k) + b * G, .8), TELA[0] - .4)]))
 mais(ob, cone(18.6, 19.5 + E, 19.3 - E, 24 - E))                                          # ressalto do lado dos dentes
-mais(ob, cone(17.5 - E, 23.5, 17.0, 36.5 - E))                                            # e do lado da aba
+mais(ob, cone(17.5 - E, 23.5, 16.0, 35.0))                                                # e do lado da aba: a alma, e o anel usinado onde a porca encosta
+mais(ob, cone(13.0, 34.5, 12.7, 36.5 - E))
 for k in range(3):
     menos(ob, solido([(setor(20.0, 37.6, vao_em(k, s)[0] + .1 * G, vao_em(k, s)[1] - .1 * G, 1.2), s) for s in (TELA[0] - .1, TELA[0] + 1, TELA[0] + 2, TELA[1] + .5)]))        # a janela, na tela
     c = pol(RCOL, braco(k))
-    menos(ob, cone(10.4 - 2 * E, COPO + E, 10.4 - 2 * E, TELA[1] + 1, c, 64))             # copo fundo da mola, aberto para fora
-    mais(ob, cone(6.0 - E, COPO - 0.5, 5.4, COPO + 2 - E, c, 48))                          # guia da mola
-menos(ob, cone(14.5, 19, 13.5, 22.0))                                                     # copo do ressalto
+    menos(ob, cone(9.9, COPO + E, 10.4 - 2 * E, TELA[1] + 1, c, 64))                      # copo fundo da mola, aberto para fora e de fundo liso
+    menos(ob, cone(.9, S_PACK1 + 3.1, 1.5, S_PACK1 + 4.5, pol(47.5, torre(k)), 20))       # marca na aba, no meio de cada janela
+menos(ob, solido([(circ(16.9), 19), (circ(16.6), 20.4), (circ(10.6), 23.6)]))             # cava cônica do ressalto
 menos(ob, prisma(dentado(9.2 + E, 10.4, 14, 0.47, 0.03), 15, 40))                         # furo estriado
-for k in range(10):                                                                       # furos de óleo no vale dos dentes
-    a = (k * 3 + 0.5) * 2 * math.pi / 30
-    bpy.ops.mesh.primitive_cylinder_add(radius=1.1, depth=8, vertices=12, location=(40 * math.cos(a), -(45 if k % 2 else 51), 40 * math.sin(a)), rotation=(0, math.pi / 2 - a, 0))
-    menos(ob, bpy.context.active_object)
-for a in (1.2, 1.2 + math.pi):                                                            # marcas de punção na aba
-    menos(ob, cone(1.0, S_PACK1 + 3.1, 1.3, S_PACK1 + 4.5, pol(49.5, a), 20))
-bisel, supos = 0.45, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "ângulo das rampas dos braços", "profundidade dos copos e guia das molas", "furos de óleo", "número de estrias (14)"]
+bisel, supos = 0.28, ["alturas", "quanto os braços avançam além dos dentes (8 mm)", "ângulo das rampas dos braços", "profundidade dos copos", "fundura do degrau da aba e da cava do ressalto", "número de estrias (14)"]
 ob.name = QUAL
 aplicar(ob, "WELD", merge_threshold=0.08)      # pontos quase juntos das booleanas: sem soldar, a malha da moto inteira não alivia
 aplicar(ob, "BEVEL", width=bisel, segments=2, limit_method="ANGLE", angle_limit=math.radians(50), use_clamp_overlap=True, harden_normals=False)
@@ -113,10 +116,10 @@ b = mat.node_tree.nodes["Principled BSDF"]
 b.inputs["Base Color"].default_value = (0.62, 0.64, 0.66, 1); b.inputs["Roughness"].default_value = 0.5; b.inputs["Metallic"].default_value = 0.35
 ob.data.materials.clear(); ob.data.materials.append(mat)
 bm = bmesh.new(); bm.from_mesh(ob.data)
-abertas = sum(1 for e in bm.edges if not e.is_manifold); bm.free()
-assert abertas == 0, f"malha aberta: {abertas} arestas"      # o corte da página precisa de sólido fechado
+abertas = [[round(c * 1000, 2) for c in e.verts[0].co] for e in bm.edges if not e.is_manifold]; bm.free()
+assert not abertas, f"malha aberta em {abertas}"      # o corte da página precisa de sólido fechado
 tri = sum(len(p.vertices) - 2 for p in ob.data.polygons)
 bpy.ops.export_scene.gltf(filepath=SAIDA, export_format="GLB", export_apply=True, use_selection=True)
 sys.path.insert(0, __file__.rsplit("/", 1)[0]); from facetas import alisa; alisa(SAIDA)      # sem janela, shade_auto_smooth não chega ao arquivo (P93)
-json.dump({"peca": QUAL, "triangulos": tri, "arestas_abertas": abertas, "dimensoes_mm": [round(d * 1000, 1) for d in ob.dimensions], "suposicoes": supos}, open(REL, "w"), indent=1, ensure_ascii=False)
-print("OK", QUAL, tri, "abertas", abertas, [round(d * 1000, 1) for d in ob.dimensions])
+json.dump({"peca": QUAL, "triangulos": tri, "arestas_abertas": 0, "dimensoes_mm": [round(d * 1000, 1) for d in ob.dimensions], "suposicoes": supos}, open(REL, "w"), indent=1, ensure_ascii=False)
+print("OK", QUAL, tri, [round(d * 1000, 1) for d in ob.dimensions])
