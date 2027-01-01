@@ -86,6 +86,10 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const a = 16 * RAD;
     return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [-0.047, 0, 0.876]), cor: (n) => (n === 'moldura' ? '#2a2c31' : n.startsWith('pino') ? '#17181a' : '#9a9da3') };
   }],
+  ['aba-painel', async () => {      // a chapa do fundo no plano X = 0, Z para cima nela; na moto, deitada 45,6°, em volta do painel (P92)
+    const a = 45.6 * RAD;
+    return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [1.14, 0, 0.978]), cor: (n) => (n === 'corpo' ? '#2a2c31' : '#33363c') };
+  }],
   ...(['e', 'd'] as const).map((l): [string, () => Promise<Sistema>] => [`tampa-lateral-${l}`, async () => {      // eixos da moto, origem no furo da orelha de cima; lugar pela tela na casca (P92)
     const COR: Record<string, string> = { tela: '#17181a', moldura: '#1b1c1f', parafusos: '#5b6067' };
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763]), cor: (n) => COR[n] ?? '#2a2c31' };

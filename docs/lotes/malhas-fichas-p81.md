@@ -40,6 +40,16 @@ Olhadas as pranchas 1, 2, 3, 5, 10, 11, 12, 13, 16, 17, 20, 22, 31, 34, 36, 41, 
 
 <!-- lista gerada por lab/test/fichas-malhas.test.ts (GERAR=1); o que está acima desta linha é escrito à mão -->
 
+## aba-painel.glb
+
+| Malha | Fichas |
+|---|---|
+| corpo | u43.6 |
+| perna_e | u43.6 |
+| perna_d | u43.6 |
+
+Sem ficha: nenhuma.
+
 ## abs-unidade.glb
 
 | Malha | Fichas |

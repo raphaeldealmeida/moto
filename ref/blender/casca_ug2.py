@@ -256,7 +256,7 @@ def mecanica():
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
     tampa_embreagem()
     detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
-    tampas_laterais(); tampa_central()
+    tampas_laterais(); tampa_central(); aba_painel()
 
 
 FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)
@@ -277,6 +277,11 @@ def tampas_laterais():
 def tampa_central():
     """P92: tampa central do tanque (JL171048), atrás da coluna de direção. Lugar pela borda da capa e das abas (erro médio de 4 mm) e pelas fotos giro-02 e giro-03."""
     M = Matrix.Translation((.9551, 0, .9343)) @ Matrix.Rotation(math.radians(-35.1), 4, "Y"); detalhada("tampa-central", M, {"": "fosco"}, .30)
+
+
+def aba_painel():
+    """P92: aba do painel (JL181712), em volta do painel e com as pernas até os parafusos do corpo do farol. Lugar pelo painel da galeria-2; os dois parafusos lidos na giro-05 ficam a uns 8 mm dos furos das pernas."""
+    detalhada("aba-painel", Matrix.Translation((1.140, 0, .978)) @ Matrix.Rotation(math.radians(45.6), 4, "Y"), {"": "fosco"}, {"corpo": .13, "": .08})
 
 
 def tampa_embreagem():
