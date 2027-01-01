@@ -405,6 +405,23 @@ Passa se:
 
 Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
 
+## P99: debaixo do tanque, unidade do ABS, radiador e duto de ar (regra escrita antes de gerar o duto e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: os desenhos da nota de treinamento e as fotos entram na montagem.
+**Fontes:** nota de treinamento da FI USD (versão anterior, painel de antes do TFT), p. 37 e 47 do PDF (moto sem o tanque: radiador, unidade do ABS, duto e mangote na ordem em que ficam), p. 45 e 36 (moto inteira de lado, com escala pelos dois eixos das rodas) e p. 39 (vista de cima); vídeo "How to remove the Bajaj NS 200 fuel tank" (a mesma ordem numa moto de verdade); seis fotos da tampa com o duto (ChapaMotoParts 00515524).
+**Comprimento do duto na foto:** câmera das seis fotos e lugar de onze anéis resolvidos juntos, com a escala da boca da caixa (160 × 175 mm): uns 347 mm no eixo, da parede da frente da tampa até a boca; anéis a uns 29 mm um do outro.
+**Suposto:** o lugar do radiador por trás das capas (o desenho só mostra as capas), a altura por onde o duto passa, o caminho das mangueiras.
+
+Passa se:
+1. `abs.x`, `abs.altura` e os fatos do radiador ficam onde as fontes os põem, cada um com a fonte, e a mudança está escrita no fato;
+2. `inj-vizinhos.test.ts` e `abs3d.test.ts` passam sem exceção, com o radiador e a ventoinha detalhados entre os vizinhos, e acusam uma colisão forçada;
+3. o duto mede de 312 a 382 mm no eixo, fora da tampa (347 mm ± 10 %), e o teste confere isso na malha do caminho;
+4. três juízes sem contexto dão média de 3,5 ou mais à forma da tampa com o duto (foto | modelo), sem arredondar, com a versão atual junto, em ordem trocada e sem dizer qual é a nova;
+5. o sensor de temperatura e os cabos elétricos do modelo simples não atravessam a unidade nem a caixa de ar;
+6. as páginas da injeção, dos dois freios, do arrefecimento e #MOTO abrem em tela larga e em 390 px sem erro no console.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Se a tampa não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
