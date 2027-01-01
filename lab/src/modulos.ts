@@ -12,10 +12,10 @@ export function moduloDaRota(id: string): Modulo | null {
   return null;
 }
 
-/** `#CAT/x` → { id: 'CAT', arg: 'x' }. Sem rota: id vazio (tela de entrada do módulo). */
-export function lerRota(hash: string): { id: string; arg?: string } {
-  const [cab, ...resto] = hash.replace(/^#/, '').split('/');
-  return { id: cab.toUpperCase(), arg: resto.join('/') || undefined };
+/** `#CAT/x` → { id: 'CAT', arg: 'x' }. Sem rota: id vazio (tela de entrada do módulo). O que vem depois do `?` não é rota: é a visão guardada no endereço (`#MOTO/u17.5?cam=…`, ui/moto-visao.ts). */
+export function lerRota(hash: string): { id: string; arg?: string; visao?: string } {
+  const [rota, ...visao] = hash.replace(/^#/, '').split('?'), [cab, ...resto] = rota.split('/');
+  return { id: cab.toUpperCase(), arg: resto.join('/') || undefined, visao: visao.join('?') || undefined };
 }
 
 /** Endereço do módulo a partir da base do build (`/moto/lab/` → `/moto/pecas/`). */
