@@ -203,10 +203,9 @@ export function quadroDe(S) {
     const c = t % 4.2; Object.assign(faixas, { seta: true }); const aperta = onda(t, 0.7, 2, 0.8, 4.2); e.giroD = e.giroT = 0;
     const perna = [[0, 0.095, GEO.raio], naPerna(0.6, 0.095), naPerna(BAIXO, 0.095), noEixo(BAIXO, 0, 0.03)], vig = ESTACOES(1).slice(0, 4).map((s) => s.p), mot = [-0.66, 0.15, 0.42];
     if (S.sit === 'acelerar') { e.giroT = e.giroD = -t * 3;
-      faixas.push({ pts: [[-L, 0.1, 0.0], [-L, 0.12, RT]], g: 't' }, { pts: [[-L, 0.12, RT], [-1.02, 0.12, 0.358], [PIVO[0], 0.12, PIVO[2]]], g: 't' }, { pts: [...ESTACOES(1).slice(2, 6).map((s) => s.p).reverse(), mot], g: 'q' });
+      faixas.push({ pts: [[-L - 0.3, 0.1, 0.012], [-L, 0.1, 0.012], [-L, 0.12, RT]], g: '-' }, { pts: [[-L, 0.12, RT], [-1.02, 0.12, 0.358], [PIVO[0], 0.12, PIVO[2]]], g: 't' }, { pts: [...ESTACOES(1).slice(2, 6).map((s) => s.p).reverse(), mot], g: 'q' });
       titulo = 'Acelerar: de trás para a frente'; rodape = 'Chão → roda → balança → pivô → vigas → massa';
-      rot = [ROT('O chão empurra o pneu', [-L, 0.1, 0.01], 't', 448, 444), ROT('Balança', [-1.1, 0.12, 0.35], 't', 430, 232), ROT('Pivô', mais(PIVO, [0, 0.14, 0]), 'q', 300, 444), ROT('Viga', [-0.58, 0.14, 0.7], 'q', 262, 84), ROT('Corrente', [-0.98, 0.13, 0.41], 't', 440, 196)];
-      rot.splice(4, 1);
+      rot = [ROT('O chão empurra para a frente', [-L - 0.16, 0.1, 0.01], '-', 424, 444), ROT('Balança', [-1.1, 0.12, 0.35], 't', 430, 232), ROT('Pivô', mais(PIVO, [0, 0.14, 0]), 'q', 248, 444), ROT('Viga', [-0.58, 0.14, 0.7], 'q', 262, 84), ROT('Motor: parte da massa', [-0.6, 0.15, 0.3], 'm', 116, 444)];
     } else if (S.sit === 'buraco_t') { const w = 0.075 * onda(c, 0.35, 0.05, 0.5, 4.2); e.bal = Math.asin(w / 0.553) || 0; linhas.push({ pts: lomba(-L + 0.0, Math.max(w, 0)), w: 0, area: true, c: 'risco' });
       faixas.push({ pts: [[-L, 0.1, 0.01], [-L, 0.12, RT]], g: 't' }, { pts: [[-L, 0.12, RT], [-1.02, 0.12, 0.358], [PIVO[0], 0.12, PIVO[2]]], g: 't' }, { pts: [MOLA0, MOLA1, [-0.79, 0.11, 0.57]], g: 'x' }, { pts: ESTACOES(1).slice(0, 6).map((s) => s.p).reverse(), g: 'q' });
       titulo = 'Lombada na roda de trás'; rodape = 'Chão → roda → balança → pivô e amortecedor → quadro';
@@ -216,9 +215,9 @@ export function quadroDe(S) {
       titulo = 'Lombada na roda da frente'; rodape = 'Chão → roda → garfo → caixa de direção → vigas';
       rot = [ROT('Roda sobe', [0.2, 0.05, 0.42], 'b', 62, 196), ROT('Garfo encolhe', naPerna(0.52, 0.12), 'b', 84, 116), ROT('Caixa de direção', CABECA, 'q', 196, 62), ROT('Viga', [-0.58, 0.14, 0.7], 'q', 330, 84)];
     } else { e.comp = 0.06 * aperta; e.arf = Math.asin(e.comp * Math.cos(GEO.caster) / L);
-      faixas.push({ pts: [[0, 0.095, 0.01], [0, 0.095, GEO.raio], naPerna(0.6, 0.095)], g: 'b' }, { pts: perna.slice(1), g: 'g' }, { pts: [...vig, mot], g: 'q' });
+      faixas.push({ pts: [[0.3, 0.095, 0.012], [0, 0.095, 0.012], [0, 0.095, GEO.raio], naPerna(0.6, 0.095)], g: 'b' }, { pts: perna.slice(1), g: 'g' }, { pts: [...vig, mot], g: 'q' });
       titulo = 'Frear: da frente para trás'; rodape = 'Chão → roda → garfo → caixa de direção → vigas → massa';
-      rot = [ROT('O chão segura o pneu', [0, 0.05, 0.01], 'b', 100, 444), ROT('Garfo afunda', naPerna(0.52, 0.12), 'b', 76, 116), ROT('Caixa de direção', CABECA, 'q', 196, 62), ROT('Viga', [-0.58, 0.14, 0.7], 'q', 330, 84), ROT('Motor: parte da massa', [-0.66, 0.15, 0.3], 'm', 312, 444)];
+      rot = [ROT('O chão empurra para trás', [0.16, 0.095, 0.01], 'b', 112, 444), ROT('Garfo afunda', naPerna(0.52, 0.12), 'b', 76, 116), ROT('Caixa de direção', CABECA, 'q', 196, 62), ROT('Viga', [-0.58, 0.14, 0.7], 'q', 330, 84), ROT('Motor: parte da massa', [-0.66, 0.15, 0.3], 'm', 356, 444)];
     }
   } else if (S.step === 4) {
     const d = S.guidao * RAD, E = esterco(d); e.delta = d; e.queda = E.queda; azul = true; const k = suave(Math.abs(d) / 0.25);
@@ -243,7 +242,7 @@ export function quadroDe(S) {
     if (S.rastro?.length > 1) linhas.push({ pts: S.rastro.map(([X, Y]) => loc(X, Y)).filter((p) => p[0] > -2.6), w: 3, c: 'marca' });
     linhas.push({ pts: [[-L, 0, 0], [-L, 0, 1.62]], w: 1.6, c: 'marca', tr: '5 5', cima: true });
     const g = (v) => f0(Math.abs(v / RAD)), lado = (v) => (v > 0 ? 'direita' : 'esquerda'); titulo = S.caiu ? `Caiu para a ${lado(A.phi)}` : Math.abs(A.phi) < 0.6 * RAD ? 'Em pé' : `Inclinada ${g(A.phi)}° para a ${lado(A.phi)}`;
-    rodape = S.caiu ? 'Passou de 45°: a conta para aqui.' : Math.abs(A.delta) < 0.3 * RAD ? 'Roda da frente reta' : `Roda da frente virada ${f1v(Math.abs(A.delta / RAD))}° para a ${lado(A.delta)}`;
+    rodape = S.caiu ? `Passou de 45°: a conta para. Roda virada para a ${lado(A.delta)}.` : Math.abs(A.delta) < 0.3 * RAD ? 'Roda da frente reta' : `Roda da frente virada ${f1v(Math.abs(A.delta / RAD))}° para a ${lado(A.delta)}`;
     // A roda da frente vista de cima, com o giro aumentado: o de verdade tem 1 a 5 graus e quase não se vê por trás.
     const q = clampa(A.delta * 6, 1.1), cx = 486, cy = 392, r = (k) => [cx + Math.sin(q) * k, cy - Math.cos(q) * k], caixa = 'M420 322H552V462H420Z';
     linhas.push({ plano: caixa, area: true, borda: true, w: 1.2, cima: true }, { plano: caminho([[cx, 330], [cx, 454]]), w: 1.6, c: 'marca', tr: '5 5', cima: true }, { plano: caminho([r(34), r(-34)]), w: 24, c: 'pneu', cima: true }, { plano: caminho([r(30), r(-30)]), w: 3, c: 'gira1', cima: true });
@@ -259,7 +258,7 @@ export function quadroDe(S) {
       const o = mover([0, 0, 0], 'b', e), d = [Math.cos(e.torto), Math.sin(e.torto), 0];
       linhas.push({ pts: [[1.3, 0, 0], [-1.95, 0, 0]], w: 5, c: 'marca' }, { pts: [mais([o[0], o[1], 0], d, 1.25), mais([o[0], o[1], 0], d, -0.3)], w: 5, c: 'forca' });
       titulo = s === 'torto' ? 'Torto: as rodas não seguem a mesma linha' : 'Tudo certo: as duas rodas na mesma linha'; rodape = s === 'torto' ? 'Exagerado. Visto de cima e de trás.' : 'Visto de cima e de trás';
-      rot = s === 'torto' ? [ROT('Linha da roda da frente', mais([o[0], o[1], 0], d, 0.95), '-', 438, 92), ROT('Linha da roda de trás', [0.95, 0, 0], '-', 118, 92), ROT('Quadro', [-0.58, 0.13, 0.72], 'q', 92, 232)] : [ROT('As duas linhas, uma sobre a outra', [0.95, 0, 0], '-', 420, 92), ROT('Quadro', [-0.58, 0.13, 0.72], 'q', 92, 232)]; }
+      rot = s === 'torto' ? [ROT('Linha da roda da frente', mais([o[0], o[1], 0], d, 0.95), '-', 438, 92), ROT('Linha da roda de trás', [0.95, 0, 0], '-', 118, 92), ROT('Quadro', [-0.58, 0.13, 0.72], 'q', 92, 232)] : [ROT('As duas linhas juntas', [0.95, 0, 0], '-', 420, 92), ROT('Quadro', [-0.58, 0.13, 0.72], 'q', 92, 232)]; }
   }
   return { cam, e, mostra, azul, rot, linhas, faixas, titulo, rodape, tipo };
 }

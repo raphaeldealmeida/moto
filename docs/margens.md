@@ -660,6 +660,8 @@ Passa se:
 
 Uma correção é permitida, com juízes novos. Nenhuma tela é aberta em navegador: as imagens vêm do mesmo código do desenho, convertido fora do navegador. A conferência nas telas vem depois.
 
+**Resultado (01/01/2027):** seis juízes em duas rodadas, todos com as sete respostas certas. Notas de texto e desenho: 3,5/3, 3,5/3 e 4/3 na primeira; 3,5/3,5, 3,5/3,5 e 4/3 na segunda, depois da correção permitida. Dois juízes compararam com a Aula 16 e não acharam contradição de geometria. Os itens 1 a 5 e 9 passam. O item 6 passa em parte: nenhum número de rigidez é nosso e a torção aparece como exagerada, mas só o perimetral é torcido; a tela diz isso no lugar de "igual nos três". Os itens 7 e 8 passam nos testes e faltam nas telas. A última leva de acertos (sentido do empurrão no chão, um nome cortado, legendas e termos) **não foi vista por juiz**. Laudo em `docs/lotes/conferencia-p127.md`.
+
 ## P126: direção por dentro, em 3D (fontes e regra escritas antes de modelar e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as fotos e os manuais entram na montagem.
@@ -854,6 +856,7 @@ Sem navegador, as imagens saem do Blender com as peças, as posições, as cores
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
 | 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |
 | 01/01/2027 | P126, direção por dentro | regra escrita antes de modelar e de julgar; só verificação | Forma 3,75 (passa); entendimento passa na segunda rodada, com a correção permitida. Cáster e trail continuam os da carburada; o ângulo do batente continua calculado pelo raio de giro |
+| 01/01/2027 | P127, aula Quadro e direção (regra escrita antes, commit a7fdc45; só verificação) | nenhuma; nenhum fato mudou | Seis juízes acertam as sete perguntas; texto 3,67 e desenho 3,33 na segunda rodada. Item 6 em parte: só o perimetral é torcido. Aula 16 passa de 111 para 85 mm de trail, o do manual da carburada |
 
 | 01/01/2027 | P114 · Copos das molas do cubo (regra escrita antes, commits f8ae80f, 6ae5ef2 e 7639931; só verificação) | nenhuma; nenhum fato mudou | Construção confirmada por quatro de cinco leitores; a profundidade (8 mm) é suposta. Juízes abaixo da meta nas duas rodadas: cubo 2,67 e 3,17, platô 2,67 e 2,67 |
 | 01/01/2027 | P118 · Embreagem assistida e deslizante em 3D (regra escrita antes, commits f8ae80f e 7639931; só verificação) | nenhuma; nenhum fato mudou | Sentido das rampas preso ao giro do cubo por teste; três de três juízes explicam acelerar e reduzir só pelas telas. Ângulo, folga e afastamento supostos, sem número na tela |

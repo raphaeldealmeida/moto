@@ -121,14 +121,14 @@ const M0 = mountLesson({
   },
   steps: [
     { title: 'O que o quadro segura', text: () => `
-      <p>O <b>quadro</b> (ou chassi) é o esqueleto da moto. Ele liga as duas pontas que importam: a <b>caixa de direção</b>, o tubo da frente, e o <b>pivô da balança</b>, o eixo de trás.</p>
+      <p>O <b>quadro</b> (ou chassi) é o esqueleto da moto. Ele liga as duas pontas que importam: a <b>caixa de direção</b>, o tubo da frente, e o <b>pivô da balança</b>, um eixo logo atrás do motor.</p>
       <p>Na caixa de direção gira tudo o que vira com o guidão: o <b>garfo</b> (os dois tubos que seguram a roda da frente) e a roda. No pivô gira a <b>balança</b>, o braço que segura a roda de trás.</p>
       <p>No quadro também se prendem o motor, o <b>amortecedor</b> (a mola com óleo da traseira), o tanque e o banco. Os tubos finos de trás são parte do quadro: seguram o banco.</p>
       <p>O trabalho dele é manter as duas rodas <b>na mesma linha</b> enquanto a estrada, o freio e o motor tentam torcer tudo.</p>
       <p class="try">Experimente: veja as peças saírem e voltarem ao lugar. Toque numa delas para ler o que faz.</p>` },
     { title: 'Perimetral: Perimeter Frame', text: (S) => `
       <p>O quadro da sua moto é <b>perimetral</b>; em inglês, <b><i>Perimeter Frame</i></b>. O manual da UG2 diz "Tipo Perimetral" (p. 11 do PDF).</p>
-      <p class="src">As versões desta aula: <b>UG2</b> é a sua, de garfo invertido e painel novo. <b>FI ABS</b> é a anterior, já com injeção. <b>Carburada</b> é a primeira 200 NS, de garfo comum. Quando a UG2 não publica um dado, a aula usa o da anterior e diz de qual veio.</p>
+      <p class="src">As versões desta aula: <b>UG2</b> é a sua, de painel novo e garfo invertido (o tubo grosso fica em cima). <b>FI ABS</b> é a anterior, já com injeção eletrônica de combustível. <b>Carburada</b> é a primeira 200 NS, com carburador e garfo comum (o tubo grosso fica embaixo). Quando a UG2 não publica um dado, a aula usa o da anterior e diz de qual veio.</p>
       <p>O nome vem do desenho. Duas vigas saem da caixa de direção, passam <b>pelos lados do motor</b> e chegam à região do pivô. De lado isso não se vê bem. De cima, sim: elas fazem o contorno, o <b>perímetro</b>, em volta da parte alta do motor.</p>
       <p>Há outros jeitos de fazer a mesma ligação:</p>
       <p><b>Berço duplo:</b> tubos descem na frente do motor e passam por baixo, como um berço. Era o da Pulsar 200 antiga, de antes da NS, segundo o manual de oficina da primeira 200 NS. <b>Treliça:</b> muitos tubos finos, unidos em triângulos.</p>
@@ -144,9 +144,9 @@ const M0 = mountLesson({
       <p><b>Caminho direto:</b> a viga vai da caixa de direção ao pivô pelo lado do motor, sem descer pela frente e passar por baixo dele. <b>Resiste à torção:</b> duas vigas altas e afastadas uma da outra são mais difíceis de torcer. <b>Espaço:</b> o motor fica entre elas.</p>
       <p><b>O que a Bajaj afirma</b> (manual de serviço da FI ABS, versão anterior à UG2, p. 24 do PDF): o quadro "entrega 3 vezes mais rigidez lateral" que o da Pulsar 220, com muito bom manejo em alta velocidade e giros precisos. É frase do fabricante; não foi medido aqui. <b>Rigidez lateral</b> é o quanto ele resiste a entortar para os lados. É parente da torção, mas não é a mesma medida.</p>
       <p>A nota de treinamento da carburada também fala em melhor distribuição de peso. Mas dá o mérito ao conjunto: quadro, balança, escape sob o motor e amortecedor único.</p>
-      <p class="try">Experimente: olhe as marcas vermelhas no chão. Elas mostram onde cada pneu apoia. Depois escolha "O que custa".</p>`) },
+      <p class="try">Experimente: olhe as marcas vermelhas no chão. Elas mostram onde cada pneu apoia. A torção é exagerada, e o desenho não compara este quadro com os outros tipos. Depois escolha "O que custa".</p>`) },
     { title: 'Por onde a força passa', text: (S) => `
-      <p>A faixa vermelha anda <b>por dentro das peças</b>, e as marcas dela apontam o sentido. Ela mostra o caminho da força, não o tamanho dela.</p>
+      <p>A faixa vermelha anda <b>por dentro das peças</b>, e as marcas dela mostram por onde a força segue, não o tamanho dela. ${S.sit === 'frear' ? 'No chão, elas apontam para trás: é para lá que o chão empurra o pneu.' : S.sit === 'acelerar' ? 'No chão, elas apontam para a frente: é para lá que o chão empurra o pneu.' : 'Aqui o chão empurra para cima.'}</p>
       ${SIT[S.sit]}
       <p class="try">Experimente: troque a situação e veja por qual ponta do quadro a força entra. <span class="src">O caminho é explicação geral.</span></p>` },
     { title: 'Caixa de direção, cáster e trail', text: (S, M) => `
@@ -162,7 +162,7 @@ const M0 = mountLesson({
       <p><b>1. O trail.</b> O pneu toca atrás da linha da direção. Com a moto inclinada, o chão e o peso empurram a roda para o lado da queda.<br><b>2. O giro das rodas.</b> Uma roda girando que é inclinada tende a virar para esse mesmo lado. É o efeito do pião, ou giroscópico.<br><b>3. Quem pilota.</b> Corrige no guidão e com o corpo, quase sem perceber.</p>
       <p>Na nossa conta, sem ninguém no guidão, a moto se endireita sozinha de <b>24 a 42 km/h</b>. Sem o trail, só de 18 a 21. Sem o giro das rodas, em nenhuma velocidade testada: a roda ainda vira para o lado da queda, mas atrasada. A moto passa do ponto, balança cada vez mais de um lado para o outro e pode cair até do lado oposto ao do empurrão. Com alguém corrigindo, ela fica em pé nos três casos.</p>
       <p>Isso vale para <b>este modelo</b>: o de Meijaard e outros (2007), com massas estimadas da NS200 e sem a maciez do pneu. Não quer dizer que toda moto precise das três. Abaixo de 24 km/h ela balança e cai; acima de 42, cai tão devagar que qualquer pessoa corrige sem notar.</p>
-      <p class="try">Experimente: a 30 km/h, desligue "Com trail", depois "Com o giro das rodas". Por fim, ligue "Alguém corrige no guidão".</p>` },
+      <p class="try">Experimente: a 30 km/h, desligue "Com trail", depois "Com o giro das rodas". Por fim, ligue "Alguém corrige no guidão". Os traços claros no chão são a faixa da estrada.</p>` },
     { title: 'Cuidados e sinais', text: (S) => `
       ${SINAL[S.sinal]}
       <p><b>Ajuste da folga</b> (manual da carburada; a UG2 não traz o passo a passo): gire a porca da coluna (a que aperta os rolamentos) no máximo <b>1/8 de volta</b> por vez e confira de novo. A página de manutenção tem os passos e os apertos.</p>
