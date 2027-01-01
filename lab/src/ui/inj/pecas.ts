@@ -1,5 +1,5 @@
 // As peças da injeção na página do molde: onde os GLB ficam na moto, que ficha cada um abre, material e as cores do que se move. Nada muda nas formas.
-import { PARTES_INJ, ROTOR, type P3 } from '../../pecas/inj-viva';
+import { doMotor, PARTES_INJ, ROTOR, type P3 } from '../../pecas/inj-viva';
 import { PARTES_CAIXA } from '../../pecas/inj-caixa';
 import { refInjecao } from '../../pecas/injecao';
 import { aoGlb, daGlb } from '../../pecas/inj-tanque';
@@ -19,12 +19,12 @@ export const dirGlb = (p: P3): P3 => { const [x, y, z] = daGlb(p); return [z, y,
 export const paraGlb = ([x, y, z]: P3): P3 => aoGlb([ORIGEM[2] - z, y - ORIGEM[1], x - ORIGEM[0]]);
 
 // ---------- O virabrequim por baixo do pistão (formas simples, desenhadas aqui) ----------
-/** O pino do pistão, com ele no alto (mm, GLB). */
+/** O pino do pistão, com ele no alto (mm, com o cilindro em pé: `doMotor` leva ao lugar). */
 export const PINO: P3 = [135, -42, 0];
 export const MANIVELA = (valor('motor.curso') * 1000) / 2, BIELA = valor('motor.biela') * 1000;
 export const EIXO_VIRA: P3 = [PINO[0], PINO[1] - MANIVELA - BIELA, 0];
 /** O rotor e o sensor de rotação vão para a ponta do virabrequim, do lado esquerdo (na versão anterior ficavam fora do lugar, para caber). */
-export const LEVA_ROTOR: P3 = [EIXO_VIRA[0] - ROTOR[0], EIXO_VIRA[1] - ROTOR[1], -24];
+export const LEVA_ROTOR: P3 = (([x, y]) => [x - ROTOR[0], y - ROTOR[1], -24] as P3)(doMotor(EIXO_VIRA));
 export const NO_VIRA = new Set(['rotor', 'sensor_virabrequim']);
 
 /** Peças dos GLB que a página não desenha: a central do GLB ficava ao lado do cabeçote; aqui ela está no lugar dela na moto (forma simples). */

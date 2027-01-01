@@ -66,7 +66,7 @@ export function refEletrica(s: Subst = {}): RefEletrica {
   const ladoRegulador = valor('eletrica.regulador_lado', s);
   // Lugares lidos nas figuras do chicote da nota de treinamento da FI (p. 28, 29, 31, 33 e 34 impressas), com a mesma escala da bateria. O regulador
   // fica do lado esquerdo, por fora do quadro, à frente da bateria, com as aletas para fora; o relé, do lado direito, na mesma altura.
-  const regulador: V3 = [0.5, ESQUERDA * 0.11, 0.655], rele: V3 = [0.488, DIREITA * 0.108, 0.65];
+  const regulador: V3 = [0.5, ESQUERDA * 0.11, 0.655], rele: V3 = [0.488, DIREITA * 0.114, 0.65];      // 6 mm mais para fora do que o lido, dentro do erro da figura: a caixa de ar recuou com o motor (P116)
   const raioMotor = valor('eletrica.motor_partida_diametro', s) / 2;
   // Motor de partida: em cima da carcaça, atrás do cilindro, eixo paralelo ao virabrequim (prancha 23: engrena na
   // embreagem de partida do rotor pelas engrenagens intermediárias).

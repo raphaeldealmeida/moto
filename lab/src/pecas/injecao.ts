@@ -17,6 +17,7 @@ import { esc, referencias, soma, sub, unit, type Geometria, type V3 } from './fr
 import { DUTO_AR } from './inj-caixa';
 import { CAPA_CABO } from './inj-viva';
 import { BRACO, daGlb, FILTRO, INCLINA, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, noFiltro, noTanque, PIVO_NA_MOTO, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
+import { eixoDaBorboleta, rumos } from './lugar-motor';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -24,10 +25,6 @@ const Y: V3 = [0, 1, 0];
 // Constantes de arranjo (sem fonte; só posicionam o desenho e não entram em conta nenhuma).
 const DIREITA = -1;               // TPS e EVAP: lado direito (o cabo sai da manopla direita e cruza para a polia)
 const ESQUERDA = 1;               // polia do cabo, motor de passo (manual da FI, p. 48 e 57) e boia (desenho): lado esquerdo
-/** Boca da admissão no cabeçote detalhado (ref/blender/valv_ug2.py, ponta do pescoço): a partir do virabrequim, ao longo do cilindro e para trás. */
-const BOCA_CABECOTE = { aoLongo: 0.18, atras: 0.08 };
-/** Da boca do cabeçote ao eixo da borboleta, no eixo da admissão e para baixo dele: sobram 6 mm entre as duas pontas, e a borracha vence os 4 mm de diferença de altura (P101). */
-const DA_BOCA = { vao: 0.05035, abaixo: 0.0043 };
 const COMPRIMENTO_LUVA = 0.0204;  // luva de borracha entre o cabeçote e o corpo de borboleta
 const COMPRIMENTO_CORPO = 0.06;
 const DEPOIS_DO_DISCO = 0.0215;   // o injetor fura o corpo de borboleta esta distância depois do disco (foto da p. 57, escala suposta)
@@ -55,12 +52,9 @@ export function refInjecao(s: Subst = {}): RefInjecao {
   const tr = refTrem(s);
   const fr = referencias(s);
   const K = tr.virabrequim, e = tr.cilindro;
-  const f: V3 = [e[2], 0, -e[0]];                                       // perpendicular ao cilindro, para a frente
+  const { f, d, cima, inc } = rumos(s);                                 // f: perpendicular ao cilindro, para a frente; d: do cabeçote para trás e para cima
   const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.08));      // centro da caixa do cabeçote (trem de força)
-  const inc = valor('injecao.admissao_inclinacao', s), d: V3 = [-Math.cos(inc), 0, Math.sin(inc)];      // do cabeçote para trás e para cima
-  const cima: V3 = [d[2], 0, -d[0]];                                    // perpendicular a d, para cima
-  const boca = soma(soma(K, esc(e, BOCA_CABECOTE.aoLongo)), esc(f, -BOCA_CABECOTE.atras));
-  const corpo = soma(soma(boca, esc(d, DA_BOCA.vao)), esc(cima, -DA_BOCA.abaixo));
+  const corpo = eixoDaBorboleta(s);
   const janela = soma(corpo, esc(d, -(COMPRIMENTO_LUVA + COMPRIMENTO_CORPO / 2)));
   const raioFuro = valor('injecao.borboleta_diametro', s) / 2;
   const pontaInjetor = soma(soma(corpo, esc(d, -DEPOIS_DO_DISCO)), esc(cima, raioFuro));

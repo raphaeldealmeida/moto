@@ -43,10 +43,15 @@ export const AGUAS = ['agua_tubos', 'agua_tanque_e', 'agua_tanque_d'];
 // ---------- Onde cada arquivo fica na moto (colunas x, y, z e origem, mm) ----------
 export interface Quadro { x: P3; y: P3; z: P3; o: P3 }
 const R0 = refArref(), mil = (v: readonly number[]): P3 => [v[0] * 1000, v[1] * 1000, v[2] * 1000];
+/** P116: o termostato anda com o cabeçote (205,5 mm do virabrequim ao longo do cilindro, 79,8 para a frente, e mais 15° tombado que ele); a bomba, o tubo em T e a ponta de baixo das mangueiras, com o
+ *  virabrequim. Os pontos desses três foram escritos com a bomba em (812,6; 336,3), e `T` os leva ao lugar dela. A mesma conta está em ref/blender/arref_ug2.py. */
+const VIRA = mil(R0.bomba).map((x, k) => x - [40, 0, -60][k]) as P3, GT = Math.atan2(R0.e[0], R0.e[2]) + (14.98 * Math.PI) / 180;
+const noCilindro = (e: number, f: number, y: number): P3 => [VIRA[0] + e * R0.e[0] + f * R0.f[0], y, VIRA[2] + e * R0.e[2] + f * R0.f[2]];
+const T = (x: number, y: number, z: number, k = 1): P3 => [x + k * (VIRA[0] - 772.6), y, z + k * (VIRA[2] - 396.3)];
 export const QUADROS: Record<Arquivo, Quadro> = {
   radiador: { x: [...R0.n] as P3, y: [0, 1, 0], z: [...R0.w] as P3, o: mil(R0.radiador) },
-  termostato: { x: [0.819, 0, -0.574], y: [0, 1, 0], z: [0.574, 0, 0.819], o: [918, mil(R0.termostato)[1], 562] },
-  bomba: { x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], o: [812.6, -125, 336.3] },
+  termostato: { x: [Math.cos(GT), 0, -Math.sin(GT)], y: [0, 1, 0], z: [Math.sin(GT), 0, Math.cos(GT)], o: noCilindro(205.5, 79.8, mil(R0.termostato)[1]) },
+  bomba: { x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], o: mil(R0.bomba) },
   mangueiras: { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], o: [0, 0, 0] },
 };
 export const naMoto = (a: Arquivo, v: P3): P3 => { const q = QUADROS[a]; return [0, 1, 2].map((k) => q.o[k] + v[0] * q.x[k] + v[1] * q.y[k] + v[2] * q.z[k]) as P3; };
@@ -92,18 +97,20 @@ export const INDICE_MOLA: number[] = (() => {
 
 // ---------- Por onde o líquido anda (mm, na moto) ----------
 const Rd = (x: number, y: number, z: number) => naMoto('radiador', [x, y, z]), Te = (x: number, y: number, z: number) => naMoto('termostato', [x, y, z]), Bo = (x: number, y: number, z: number) => naMoto('bomba', [x, y, z]);
-const g = Math.PI / 180, RA: P3 = [923, -121.5, 362.6], RB: P3 = [955, -110.7, 350], T_ALTO: P3[] = [[934, -119, 404], [931.3, -119, 386.2], [926, -120, 367], [923, -121.5, 362.6]], T_BAIXO: P3[] = [[923, -121.5, 362.6], [913, -126, 350], [896, -135.5, 340.2], [874, -142, 336.3], [851, -142, 336.3]];
+const g = Math.PI / 180, RA = T(923, -121.5, 362.6), RB = T(955, -110.7, 350), T_ALTO = [T(934, -119, 404), T(931.3, -119, 386.2), T(926, -120, 367), T(923, -121.5, 362.6)], T_BAIXO = [T(923, -121.5, 362.6), T(913, -126, 350), T(896, -135.5, 340.2), T(874, -142, 336.3), T(851, -142, 336.3)];
+/** A derivação entre o bico do cabeçote, em cima, que recuou, e o tubo em T, que desceu (caminho suposto). */
+const DERIVACAO: P3[] = [[929, -49, 471], [938, -56, 449], [955.5, -67, 419], [974, -80, 389], [980, -90, 363], T(973, -100.5, 353)];
 /** Trechos com o raio do líquido (mm) e quem leva o líquido: `motor` sempre; `radiador` só com a válvula aberta; `derivacao` só com ela fechada. */
 export interface Trecho { pts: P3[]; raio: number; quem: 'motor' | 'radiador' | 'derivacao' | 'sobra'; cor: 'motor' | 'radiador' | 'mistura' }
 export const TRECHOS: Record<string, Trecho> = {
   quente: { quem: 'radiador', cor: 'motor', raio: 7.6, pts: [Te(0, 0, 14), Te(0, 0, 42), Te(-2, 3, 52), Te(-7, 13, 58), Te(-12, 27, 59.5), Te(-15, 50, 60), Te(-15, 95, 62), Te(-6, 128, 68), Rd(-60.5, 108, 33.1), Rd(-56, 116, 42), Rd(-46, 134, 62), Rd(-39, 145, 71), Rd(-28, 150, 74), Rd(-14, 150, 74)] },
   fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -148, -112), Rd(-3, -148, -117), Rd(-2, -144, -128), Rd(1, -134.5, -143), ...T_ALTO] },
-  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), [944.5, -49, 464], [950, -56, 445], [964, -67, 419], [979, -80, 395], [982, -90, 375], [973, -100.5, 353], RB, RA] },
+  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), ...DERIVACAO, RB, RA] },
   /** O que passa pela tampa de pressão e vai, pela mangueira fina, ao reservatório. */
   sobra: { quem: 'sobra', cor: 'motor', raio: 2.8, pts: [Rd(0, -159.4, 102.7), Rd(-29, -159.4, 102.7), Rd(-44, -159.4, 102.7), Rd(-55, -166, 102), Rd(-59, -184, 98), Rd(-59, -200, 88), Rd(-59, -206, 70), Rd(-59, -206, -78), Rd(-62, -206, -92), Rd(-75, -205, -104), Rd(-88, -204, -103), Rd(-92, -204, -96), Rd(-92, -204, -68)] },
   volta: { quem: 'motor', cor: 'mistura', raio: 7.6, pts: [...T_BAIXO, Bo(20, 0, 17)] },
   /** Do canal da bomba, por dentro do motor (forma suposta): uma volta na camisa do cilindro, o cabeçote e a câmara do termostato. */
-  motor: { quem: 'motor', cor: 'motor', raio: 6.5, pts: [Bo(20, 40, -5), Bo(19, 57, -4), [830, -100, 402], [838, -64, 428], ...[0, 1, 2, 3, 4, 5, 6].map((i): P3 => { const a = (-100 + 60 * i) * g, s = 98 + 6 * i, c = 50 * Math.cos(a), y = 50 * Math.sin(a); return [772.6 + 0.3429 * s + 0.9394 * c, y, 396.3 + 0.9394 * s - 0.3429 * c]; }), Te(-46, -14, -20), Te(-30, 0, -18), Te(-15, 0, -18)] },
+  motor: { quem: 'motor', cor: 'motor', raio: 6.5, pts: [Bo(20, 40, -5), Bo(19, 57, -4), T(830, -100, 402), noCilindro(52.2, 50.6, -64), ...[0, 1, 2, 3, 4, 5, 6].map((i): P3 => { const a = (-100 + 60 * i) * g, s = 98 + 6 * i, c = 50 * Math.cos(a), y = 50 * Math.sin(a); return noCilindro(s, c, y); }), Te(-46, -14, -20), Te(-30, 0, -18), Te(-15, 0, -18)] },
 };
 /** No rotor: do centro para a borda, no sentido em que ele gira, e pela borda até o canal que sobe. Um caminho para cada saída. */
 export const ESPIRAIS: P3[][] = [165, 245, 325].map((fim, k) => {

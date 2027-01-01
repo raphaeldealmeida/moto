@@ -35,7 +35,7 @@ export const O_QUE_VER: (OQueVer<VerU> & { vista: NomeU; painel?: Painel })[] = 
 ];
 /** Nomes das peças do sistema, para fora do passeio. */
 export const NOMES_U: NomeDePeca[] = [
-  { id: 'eletrica.rotor', t: 'Rotor', em: [46, 36.5, 15], g: true, m: true }, { id: 'eletrica.estator', t: 'Estator', em: [-27, 27, 15] }, { id: 'eletrica.tampa_magneto', t: 'Tampa do magneto', em: [0, 70, 30], g: true }, { id: 'eletrica.fios_estator', t: 'Fios do estator', em: [-46, 173, -10] },
+  { id: 'eletrica.rotor', t: 'Rotor', em: [46, 36.5, 15], g: true, m: true }, { id: 'eletrica.estator', t: 'Estator', em: [-27, 27, 15] }, { id: 'eletrica.tampa_magneto', t: 'Tampa do magneto', em: [0, 70, 30], g: true }, { id: 'eletrica.fios_estator', t: 'Fios do estator', em: FIOS_U.fase_1.p[3] },
   { id: 'eletrica.regulador', t: 'Regulador', em: levar('regulador', [0, -20, 12]), g: true, m: true }, { id: 'eletrica.bateria', t: 'Bateria', em: levar('bateria', [30, -10, -44]), g: true, m: true }, { id: 'eletrica.caixa_bateria', t: 'Caixa da bateria', em: [BAT[0] - 80, BAT[1] - 40, BAT[2]] },
   { id: 'eletrica.rele_partida', t: 'Relé de partida, com o fusível', em: LUGAR_U.rele.o, g: true }, { id: 'eletrica.cabo_carga', t: 'Cabo de carga', em: FIOS_U.rele.p[2] }, { id: 'eletrica.cabo_partida', t: 'Cabo de partida', em: FIOS_U.partida.p[4] }, { id: 'eletrica.cabo_terra', t: 'Cabo de terra', em: FIOS_U.terra.p[7] },
   { id: 'eletrica.motor_partida', t: 'Motor de partida', em: [EIXOS.motor[0], EIXOS.motor[1] + 18, -95], g: true, m: true }, { id: 'eletrica.chicote', t: 'Chicote', em: FIOS_U.cargas.p[2], g: true }, { id: 'eletrica.farol', t: 'Farol', em: levar('farol', [0, 10, 0]), g: true, m: true },

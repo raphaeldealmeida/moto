@@ -6,6 +6,7 @@ import { fato } from '../fatos';
 import { ponto } from '../modelos/consumo';
 import { reducaoTotal } from '../modelos/trem';
 import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../parametros';
+import { DA_BOCA, TOMBO } from './lugar-motor';
 
 export type P3 = [number, number, number];
 export type ArquivoInj = 'injetor' | 'corpo' | 'bomba' | 'motor';
@@ -15,6 +16,15 @@ export type CorGas = 'solta' | 'pressao';
 export interface ParteInj { arquivo: ArquivoInj; anda: AndaInj; cor: string; ex: P3; gas?: CorGas; borracha?: boolean }
 
 const S = Math.SQRT1_2;
+// ---------- O motor simples pende menos que a admissão (P116) ----------
+/** Boca da admissão nas contas do motor simples, feitas com o cilindro em pé (ref/blender/inj_ug2.py, BOCA_M). */
+const BOCA_M = [50.35, 6.3], CT = Math.cos(TOMBO), ST = Math.sin(TOMBO);
+/** Direção do motor com o cilindro em pé para o referencial dos GLB, e o ponto; e a volta do ponto. */
+export const giraMotor = ([x, y, z]: P3): P3 => [CT * x - ST * y, ST * x + CT * y, z];
+export const doMotor = ([x, y, z]: P3): P3 => { const d = giraMotor([x - BOCA_M[0], y - BOCA_M[1], z]); return [d[0] + 1000 * DA_BOCA.vao, d[1] + 1000 * DA_BOCA.abaixo, z]; };
+export const noMotor = ([x, y, z]: P3): P3 => { const a = x - 1000 * DA_BOCA.vao, b = y - 1000 * DA_BOCA.abaixo; return [CT * a + ST * b + BOCA_M[0], CT * b - ST * a + BOCA_M[1], z]; };
+/** As peças que pendem com o cilindro. O rotor, o sensor dele e a central ficam no referencial dos GLB. */
+export const PENDEM = new Set(['cabecote', 'valvula_admissao', 'valvula_escape', 'cilindro', 'pistao', 'tubo_escape', 'sonda', 'sensor_temperatura']);
 /** Injetor: ponta no furo do corpo, eixo que sobe para trás a 45 graus (foto da p. 57) e lado do conector. */
 export const PONTA: P3 = [21.5, 16.5, 0], EIXO: P3 = [-S, S, 0], FRENTE: P3 = [S, S, 0];
 /** Ponto do injetor: `s` mm acima da ponta, `x` mm para o lado do conector, `z` para a direita. */
@@ -55,7 +65,7 @@ export const PARTES_INJ: Record<string, ParteInj> = {
   engate: p('bomba', '#8a5a33', [0, 0, -70]), mangueira: p('bomba', '#2b2e33', [0, 0, -120], 'parada', true),
   // Motor em forma simples, sensores e central
   cabecote: p('motor', MOTOR, [130, 0, 0]), valvula_admissao: p('motor', '#3a86d8', [130, 0, 0], 'admissao'), valvula_escape: p('motor', '#a4683a', [130, 0, 0], 'escape'), cilindro: p('motor', '#9aa2ad', [130, -60, 0]), pistao: p('motor', '#c9ced6', [130, -150, 0], 'pistao'),
-  tubo_escape: p('motor', '#a08a72', [170, 0, 0]), sonda: p('motor', '#7a5aa8', [170, 40, 0]), sensor_temperatura: p('motor', '#2f8f7a', [85, 0, 0]), rotor: p('motor', '#8f97a5', [0, -60, 0], 'rotor'), sensor_virabrequim: p('motor', '#b0563a', [30, -60, 0]), central: p('motor', '#4a5262', [130, 60, 0]),
+  tubo_escape: p('motor', '#a08a72', [170, 0, 0]), sonda: p('motor', '#7a5aa8', [170, 40, 0]), sensor_temperatura: p('motor', '#2f8f7a', [85, -24, 0]), rotor: p('motor', '#8f97a5', [0, -60, 0], 'rotor'), sensor_virabrequim: p('motor', '#b0563a', [30, -60, 0]), central: p('motor', '#4a5262', [130, 60, 0]),
   // Gasolina
   gas_injetor: g('injetor', 'pressao'), gas_adaptador: g('injetor', 'pressao'), gas_mangueira: g('bomba', 'pressao'), gas_coluna: g('bomba', 'pressao'), gas_bomba: g('bomba', 'pressao'), gas_succao: g('bomba', 'solta'),
 };
@@ -98,7 +108,7 @@ export function subida(fase: number, r: Regime): number { const d = volta(fase -
 /** Tempo de voo de uma gota, da ponta do injetor até a válvula de admissão (ms). Suposto. */
 export const VOO = 2.5;
 /** Duto de admissão por dentro: (x, y, raio), da entrada do corpo de borboleta até a sede da válvula (as mesmas medidas do script Blender). */
-export const DUTO: P3[] = [[-34, 0, 18], [-15, 0, 16.5], [44, 0, 16.5], [50.35, 4.3, 16.5], [64, 5.7, 16.3], [80, 6.5, 15.2], [94, 4.5, 13.8], [105, -2, 12.4], [111.5, -12, 11.3], [115, -23, 11], [116, -29.5, 11]];
+export const DUTO: P3[] = [[-34, 0, 18], [-15, 0, 16.5], [44, 0, 16.5], ...([[50.35, 6.3, 16.5], [64, 6.4, 16.3], [80, 6.5, 15.2], [94, 4.5, 13.8], [105, -2, 12.4], [111.5, -12, 11.3], [115, -23, 11], [116, -29.5, 11]] as P3[]).map(doMotor)];
 /** Prende um ponto dentro do duto, com `folga` da parede. */
 export function noDuto([x, y, z]: P3, folga = 1.6): P3 {
   let m = Infinity, c: P3 = DUTO[0];
@@ -109,9 +119,9 @@ export function noDuto([x, y, z]: P3, folga = 1.6): P3 {
   const d = Math.hypot(x - c[0], y - c[1], z), k = d > c[2] - folga ? (c[2] - folga) / d : 1;
   return [c[0] + (x - c[0]) * k, c[1] + (y - c[1]) * k, z * k];
 }
-/** Eixo da válvula de admissão (X). */
+/** Eixo da válvula de admissão (X), com o cilindro em pé. */
 export const VALV_ADM = 116;
-/** Cilindro por dentro: centro em x, raio e altura do teto; o alto do pistão no ponto mais alto. */
+/** Cilindro por dentro, com ele em pé (`doMotor` leva ao lugar): centro em x, raio e altura do teto; o alto do pistão no ponto mais alto. */
 export const CILINDRO = { x: 135, r: 36, teto: -27, pistao: -28.5 } as const;
 const acaso = (i: number, k: number) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
 const mistura = (a: P3, b: P3, u: number): P3 => [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
@@ -125,9 +135,9 @@ export function gota(i: number, n: number, fase: number, r: Regime): { onde: 'vo
   if (agora < chega) return { onde: 'voo', em: voa((agora - sai) / (chega - sai)) };
   if (agora < entra) return { onde: 'espera', em: voa(1) };
   const topo = CILINDRO.pistao - descida(fase) + 1.2, teto = CILINDRO.teto - 1.2, q = Math.PI * (0.05 + 0.9 * acaso(i, 5)), h = acaso(i, 6), y = topo + (Math.max(topo, teto) - topo) * h;
-  const nevoa: P3 = [CILINDRO.x + (CILINDRO.r - 2) * Math.cos(a) * k, y, -0.8 - (CILINDRO.r - 3) * Math.abs(Math.sin(a)) * k];
+  const nevoa = doMotor([CILINDRO.x + (CILINDRO.r - 2) * Math.cos(a) * k, y, -0.8 - (CILINDRO.r - 3) * Math.abs(Math.sin(a)) * k]);
   if (agora >= entra + dura) return { onde: 'cilindro', em: nevoa };
-  const u = (agora - entra) / dura, borda: P3 = [VALV_ADM + 10.4 * Math.cos(q), CILINDRO.teto + 1, -0.8 - 10.4 * Math.sin(q)], fora: P3 = [VALV_ADM + 13.6 * Math.cos(q), Math.max(topo, CILINDRO.pistao), -0.8 - 13.6 * Math.sin(q)];
+  const u = (agora - entra) / dura, borda = doMotor([VALV_ADM + 10.4 * Math.cos(q), CILINDRO.teto + 1, -0.8 - 10.4 * Math.sin(q)]), fora = doMotor([VALV_ADM + 13.6 * Math.cos(q), Math.max(topo, CILINDRO.pistao), -0.8 - 13.6 * Math.sin(q)]);
   return { onde: 'entra', em: u < 0.4 ? noDuto(mistura(voa(1), borda, u / 0.4), 0.6) : u < 0.55 ? mistura(borda, fora, (u - 0.4) / 0.15) : mistura(fora, nevoa, (u - 0.55) / 0.45) };
 }
 function naLinha(L: P3[], u: number): P3 {
@@ -148,7 +158,7 @@ export const movimento = (fase: number, r: Regime): Movimento => ({ fase, agulha
 export interface Pose { a: number; eixo: 'x' | 'z'; centro: P3; o: P3 }
 const RAD = Math.PI / 180;
 export function poseInj(nome: string, m: Movimento, ex = 0, giroBomba = 0): Pose {
-  const { anda, ex: d } = PARTES_INJ[nome], em = (x = 0, y = 0): P3 => [d[0] * ex + x, d[1] * ex + y, d[2] * ex], z = { a: 0, eixo: 'z' as const, centro: [0, 0, 0] as P3 };
+  const { anda, ex: d } = PARTES_INJ[nome], em = (x = 0, y = 0): P3 => { const o: P3 = [d[0] * ex + x, d[1] * ex + y, d[2] * ex]; return PENDEM.has(nome) ? giraMotor(o) : o; }, z = { a: 0, eixo: 'z' as const, centro: [0, 0, 0] as P3 };
   switch (anda) {
     case 'borboleta': return { ...z, a: -m.borboleta * RAD, o: em() };           // o alto do disco vai para a frente
     case 'agulha': { if (nome === 'inj_mola') return { ...z, o: em() }; const k = CURSO * m.agulha; return { ...z, o: em(EIXO[0] * k, EIXO[1] * k) }; }
@@ -199,12 +209,12 @@ export const CAMINHOS: Record<string, P3[]> = {
   injetor: [noInjetor(62), noInjetor(50), noInjetor(38), noInjetor(31), noInjetor(23)],
   entrada: [[-66, 0, 0], [-46, 0, 0], [-26, 0, 0]],
   porCima: [[-25, 9, 0], [-12, 11.5, 0], [12, 11.5, 0], [25, 9, 0]], porBaixo: [[-25, -9, 0], [-12, -11.5, 0], [12, -11.5, 0], [25, -9, 0]],
-  duto: [[30, 0, 0], [44, 1, 0], [58, 5, 0], [76, 6, 0], [92, 4, 0], [104, -3, 0], [112, -13, 0]],
-  cilindro: [[104, -33, 0], [107, -45, 0], [116, -57, 0], [128, -65, 0]],
+  duto: [[30, 0, 0], [44, 0.1, 0], ...([[58, 6.3, 0], [76, 6.4, 0], [92, 4, 0], [104, -3, 0], [112, -13, 0]] as P3[]).map(doMotor)],
+  cilindro: ([[104, -33, 0], [107, -45, 0], [116, -57, 0], [128, -65, 0]] as P3[]).map(doMotor),
   desvio: [[-26, 2, -6], [-20, 7, -9], [-8, 22, -22], [2, 28, -27], [11, 19, -26], [18, 13, -17], [26, 6, -8], [36, 2, -4]],
 };
 /** Jato: sai da ponta no rumo do eixo, abre em leque e é levado pelo ar até a válvula de admissão. */
-export const JATO: P3[] = [noInjetor(-1), noInjetor(-8), noInjetor(-15), [46, -2, 0], [62, 2, 0], [80, 3, 0], [94, 1, 0], [104, -5, 0], [110, -13, 0]];
+export const JATO: P3[] = [noInjetor(-1), noInjetor(-8), noInjetor(-15), [46, -2, 0], ...([[62, 2.9, 0], [80, 3, 0], [94, 1, 0], [104, -5, 0], [110, -13, 0]] as P3[]).map(doMotor)];
 
 const br = (v: number, casas = 1) => v.toLocaleString('pt-BR', { maximumFractionDigits: casas });
 const mm = (id: string) => `${br(fato(id).valor * 1000, 1)} mm`;
@@ -230,9 +240,9 @@ export const COTAS_INJ: CotaInj[] = [
   { o: 'Sensor de nível', valor: 'haste, braço e boia', origem: 'suposto', fonte: 'o lugar é a abertura de cima do tanque; o tamanho do braço é suposto, e perto do vazio a boia para antes do fundo', nova: true },
   { o: 'Elemento do filtro de ar', valor: '160 × 175 × 26 mm', origem: 'publicado', fonte: 'fichas de dois elementos paralelos (BMC FM01021 e K&N BA-3717), vendidos no lugar do DT581062; dá a escala da caixa', nova: true },
   { o: 'Caixa do filtro de ar', valor: 'forma e proporções', origem: 'pela foto', fonte: 'catorze fotos de anúncio de peça usada', nova: true },
-  { o: 'Inclinação da admissão', valor: '26° para a frente', origem: 'pela foto', fonte: 'caixa de ar, corpo de borboleta e injetor pendem juntos. Quatro figuras da nota de treinamento da FI USD (versão anterior, painel de antes do TFT), p. 37, 39, 45 e 47, dão uns 30°, de 26 a 34°; o desenho usa a ponta de baixo, porque o motor dele está uns 36 mm alto', nova: true },
+  { o: 'Inclinação da admissão', valor: '26° para a frente', origem: 'pela foto', fonte: 'caixa de ar, corpo de borboleta e injetor pendem juntos. Quatro figuras da nota de treinamento da FI USD (versão anterior, painel de antes do TFT), p. 37, 39, 45 e 47, dão uns 30°, de 26 a 34°; o desenho usa a ponta de baixo, porque o cabeçote pende só 10° e a luva de borracha entre os dois já dobra 16°', nova: true },
   { o: 'Cabeçote e cilindro', valor: 'forma simples', origem: 'suposto', fonte: 'estão a menos de 15 mm do lugar que têm na moto inteira, com o cilindro uns 6° mais inclinado', nova: true },
-  { o: 'Duto de entrada do ar', valor: 'quanto sobe em relação à tampa', origem: 'suposto', fonte: 'a curva vista de cima e o comprimento são os das fotos, em que ele sobe uns 27°; aqui são 17°, para caber embaixo do tanque e atrás da unidade do ABS desenhados', nova: true },
+  { o: 'Duto de entrada do ar', valor: 'quanto sobe em relação à tampa', origem: 'suposto', fonte: 'a curva vista de cima e o comprimento são os das fotos, em que ele sobe uns 27°; aqui são 25,5°, com a curva 5 % mais curta para caber atrás da unidade do ABS desenhada', nova: true },
   { o: 'Mangueiras da gasolina', valor: 'caminho', origem: 'suposto', fonte: 'a prancha 41 da UG2 mostra um tubo em laço da bomba ao filtro e outro saindo dele; o caminho até o injetor não aparece', nova: true },
   { o: 'Filtro de gasolina em linha', valor: 'corpo de 30 × 61 mm', origem: 'suposto', fonte: 'lugar pela prancha 41 da UG2, sem medida; forma e proporção pela foto do DT171814, da versão anterior; a escala supõe um bico de 6,3 mm', nova: true },
   { o: 'Tamanho do injetor', valor: 'anel de borracha de 14,6 mm', origem: 'suposto', fonte: 'dá a escala; tamanho comum neste tipo de injetor' },

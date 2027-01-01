@@ -4,6 +4,7 @@
 import { fato } from '../fatos';
 import { pressao, type EntradaOleo } from '../modelos/lubrificacao';
 import { entradaOleo, valor } from '../parametros';
+import { refTrem } from './trem-forca';
 
 export type P2 = [number, number];
 export type P3 = [number, number, number];
@@ -22,7 +23,9 @@ const MOD = (2 * 85) / (DENTES.motor + DENTES.embreagem);
 /** Voltas da bomba para cada volta do motor. A engrenagem da embreagem fica no meio e não muda a conta. */
 export const RAZAO_BOMBA = DENTES.motor / DENTES.bomba;
 export const EIXO_EMBREAGEM: P2 = (() => { const d = (MOD * (DENTES.embreagem + DENTES.bomba)) / 2, a = Math.PI - 1.92; return [d * Math.cos(a), d * Math.sin(a)]; })();   // direção da foto do 7-4, a mesma da página antiga
-export const EIXO_MOTOR: P2 = [EIXO_EMBREAGEM[0] + 84.57, EIXO_EMBREAGEM[1] + 8.5];
+/** Do eixo de entrada ao virabrequim, no lugar dos dois na moto (P116). */
+const ATE_O_VIRA: P2 = (({ virabrequim: k, eixoEntrada: i }) => [1000 * (k[0] - i[0]), 1000 * (k[2] - i[2])] as P2)(refTrem());
+export const EIXO_MOTOR: P2 = [EIXO_EMBREAGEM[0] + ATE_O_VIRA[0], EIXO_EMBREAGEM[1] + ATE_O_VIRA[1]];
 export const CENTRO_FORA: P2 = [0, ROTOR.e];
 /** Válvula de alívio: altura e profundidade do eixo, frente do pistão fechado, curso até a parada, arruela, fundo da mola no pistão. */
 export const VALVULA = { y: 27.4, z: 8.2, frente: 7.5, curso: 10, arruela: -25.9, fundo: 2.5 };

@@ -79,7 +79,7 @@ export const DA_BOCA = { abaixo: 0.021, direita: 0.032 };
 /** Altura do eixo da boca da admissão no cabeçote detalhado (ref/blender/valv_ug2.py), a partir do meio dele, ao longo do cilindro (m). */
 const BOCA_ADMISSAO = -0.019;
 /** Fio do sensor, do conector dele à central: ramo do chicote (pecas/eletrica.ts). Sobe pelo lado direito, junto ao quadro (manual de serviço, p. 17-12); o resto é suposto. */
-export const fioDoSensor = (r: RefArref): V3[] => [soma(r.sensor, esc(r.f, -0.033)), [0.718, -0.062, 0.585], [0.712, -0.079, 0.612], [0.7, -0.084, 0.64], [0.685, -0.093, 0.665], [0.62, -0.094, 0.71], [0.54, -0.093, 0.745], [0.487, -0.074, 0.762], [0.467, 0, 0.767], [0.446, 0.05, 0.768], [0.427, 0.06, 0.768]];
+export const fioDoSensor = (r: RefArref): V3[] => [soma(r.sensor, esc(r.f, -0.033)), soma(r.sensor, [-0.041, -0.032, 0.022]), soma(r.sensor, [-0.041, -0.049, 0.052]), [0.672, -0.086, 0.64], [0.66, -0.093, 0.675], [0.62, -0.094, 0.71], [0.54, -0.093, 0.745], [0.487, -0.074, 0.762], [0.467, 0, 0.767], [0.446, 0.05, 0.768], [0.427, 0.06, 0.768]];
 
 /** As peças do arrefecimento (o contexto, cilindro e carcaça, vem do trem de força; a roda dianteira, do freio). */
 export function geometriaArref(s: Subst = {}): Geometria[] {

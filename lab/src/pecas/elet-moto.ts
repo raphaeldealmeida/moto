@@ -41,21 +41,23 @@ const G = Math.PI / 180, pol = (raio: number, g: number, z: number): P3 => [raio
 const BORNE = levar('bateria', [-62.5, 45.5, 30]), FAROL = levar('farol', [0, 0, -46]), FAN = levar('ventoinha', [0, 0, -26]);
 /** Terminal do regulador: `x` é a posição dele na fila, no referencial do arquivo. */
 const terminal = (x: number, y = 62.4) => levar('regulador', [x, y, 4]);
-const EMENDA: P3 = [180, 290, -40], RAMO: P3 = [22, 404, -60];
+/** Os pontos dos fios foram escritos com o virabrequim em (772,6; 396,3): o que passa pelo quadro, e não pelo motor, fica onde estava na moto (P116); `k`, quanto disso vale perto do motor. */
+export const doQuadro = (p: P3, k = 1): P3 => [p[0] + k * (KX * 1000 - 772.6), p[1] + k * (396.3 - KZ * 1000), p[2]];
+const EMENDA = doQuadro([180, 290, -40]), RAMO = doQuadro([22, 404, -60]);
 const soma3 = (a: P3, b: P3): P3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 /** Os três fios sobem do alternador, passam sob o tanque e chegam ao regulador pela frente dele. */
 const fase = (f: number): Fio => { const s = 1 - f, x = -7 + 7 * s, t = terminal(x), antes = (d: number) => terminal(x, 62.4 + d); return { cor: '#e2b714', r: 1.9, p: [
-  pol(80.8, 140 + 2.6 * s, 21.5), pol(88, 139 + 3.6 * s, 21), [-68 - 6 * s, 92 + 4 * s, 14], [-42 - 6 * s, 170 + 3 * s, -10], [10 - 6 * s, 238 + 6 * s, -32],
-  [72 - 2 * s, 248 + 7 * s, -26], antes(58), antes(14), t] }; };
+  pol(80.8, 140 + 2.6 * s, 21.5), pol(88, 139 + 3.6 * s, 21), [-68 - 6 * s, 92 + 4 * s, 14], doQuadro([-42 - 6 * s, 170 + 3 * s, -10], 0.5), doQuadro([10 - 6 * s, 238 + 6 * s, -32]),
+  doQuadro([72 - 2 * s, 248 + 7 * s, -26]), antes(58), antes(14), t] }; };
 const VERM = '#c0342b', T = terminal(9);
 /** Do primeiro ponto ao último é o sentido da corrente positiva (na bateria: entrando nela). */
 export const FIOS_MOTO: Record<FioMoto, Fio> = {
   fase_0: fase(0), fase_1: fase(1), fase_2: fase(2),
-  saida: { cor: VERM, r: 2, p: [T, terminal(9, 74), soma3(terminal(12, 88), [0, 6, -4]), [172, 270, -22], EMENDA] },
-  cargas: { cor: VERM, r: 2, p: [EMENDA, [165, 325, -48], [120, 372, -56], [70, 396, -60], RAMO] },
-  bateria: { cor: VERM, r: 2, p: [EMENDA, [215, 316, -62], [262, 362, -90], [300, 412, -104], [BORNE[0] - 4, BORNE[1] + 12, BORNE[2]], BORNE] },
-  farol: { cor: VERM, r: 1.8, p: [RAMO, [-110, 424, -90], [-200, 440, -118], [-300, 478, -118], [FAROL[0] + 30, FAROL[1] - 2, -118], FAROL] },
-  ventoinha: { cor: VERM, r: 1.8, p: [RAMO, [-50, 398, -72], [-112, 356, -96], [-150, 290, -112], [FAN[0] + 24, FAN[1] + 14, FAN[2]], FAN] },
+  saida: { cor: VERM, r: 2, p: [T, terminal(9, 74), soma3(terminal(12, 88), [0, 6, -4]), doQuadro([172, 270, -22]), EMENDA] },
+  cargas: { cor: VERM, r: 2, p: [EMENDA, doQuadro([165, 325, -48]), doQuadro([120, 372, -56]), doQuadro([70, 396, -60]), RAMO] },
+  bateria: { cor: VERM, r: 2, p: [EMENDA, doQuadro([215, 316, -62]), doQuadro([262, 362, -90]), doQuadro([300, 412, -104]), [BORNE[0] - 4, BORNE[1] + 12, BORNE[2]], BORNE] },
+  farol: { cor: VERM, r: 1.8, p: [RAMO, doQuadro([-110, 424, -90]), doQuadro([-200, 440, -118]), doQuadro([-300, 478, -118]), [FAROL[0] + 30, FAROL[1] - 2, -118], FAROL] },
+  ventoinha: { cor: VERM, r: 1.8, p: [RAMO, doQuadro([-50, 398, -72]), doQuadro([-112, 356, -96]), doQuadro([-150, 290, -112]), [FAN[0] + 24, FAN[1] + 14, FAN[2]], FAN] },
 };
 export const NOMES_FIO = Object.keys(FIOS_MOTO) as FioMoto[];
 export const PERCURSOS = Object.fromEntries(NOMES_FIO.map((n) => [n, percurso(FIOS_MOTO[n].p)])) as Record<FioMoto, Percurso>;

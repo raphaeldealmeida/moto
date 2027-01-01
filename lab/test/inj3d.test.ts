@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { ponto } from '../src/modelos/consumo';
 import { entradaConsumo } from '../src/parametros';
-import { ABERTURA_MAX, CILINDRO, COTAS_INJ, CURSO, CURSO_MANUAL, FIM_JATO, gota, grausPorMs, INDICE_MOLA_INJ, inicioJato, injetando, KMH_MAX, KMH_MIN, movimento, noDuto, NOMES_INJ, PARTES_INJ, posMolaInj, poseInj, regime, subida, TEMPO_MANUAL, VALVULAS, VAZAO_ABERTO, type Movimento } from '../src/pecas/inj-viva';
+import { ABERTURA_MAX, CILINDRO, COTAS_INJ, CURSO, CURSO_MANUAL, FIM_JATO, gota, grausPorMs, INDICE_MOLA_INJ, inicioJato, injetando, KMH_MAX, KMH_MIN, movimento, noDuto, noMotor, NOMES_INJ, PARTES_INJ, posMolaInj, poseInj, regime, subida, TEMPO_MANUAL, VALVULAS, VAZAO_ABERTO, type Movimento } from '../src/pecas/inj-viva';
 import { pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
 
 const bruto = new Map((['injetor', 'corpo', 'bomba', 'motor'] as const).flatMap((a) => [...pecasDoGlb(`../public/pecas/detalhado/inj-${a}.glb`)]));
@@ -57,7 +57,7 @@ describe('injeção que trabalha (P45)', () => {
   });
   it('as gotas ficam dentro do duto e do cilindro, atrás do corte e acima do pistão', () => {
     for (const k of [0, 90, 105]) for (let fase = 0; fase < 720; fase += 5) for (let i = 0; i < 120; i++) {
-      const g = gota(i, 120, fase, regime(k)); if (!g) continue; const [x, y, z] = g.em, topo = CILINDRO.pistao - movimento(fase, regime(k)).pistao;
+      const g = gota(i, 120, fase, regime(k)); if (!g) continue; const [x, y, z] = noMotor(g.em), topo = CILINDRO.pistao - movimento(fase, regime(k)).pistao;
       expect(z).toBeLessThan(0);
       if (g.onde === 'voo' || g.onde === 'espera') noDuto(g.em, 0.5).forEach((v, j) => expect(v).toBeCloseTo(g.em[j], 6));
       if (g.onde === 'cilindro' || y < CILINDRO.teto - 2) { expect(Math.hypot(x - CILINDRO.x, z)).toBeLessThan(CILINDRO.r); expect(y).toBeGreaterThan(topo); }

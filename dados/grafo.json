@@ -413,6 +413,7 @@
       "nivel": "L0",
       "fatos": [
         "motor.diametro",
+        "motor.virabrequim_altura",
         "motor.inclinacao_cilindro"
       ],
       "funcao": "Guia o pistão; inclinado para a frente. 3 velas, 4 válvulas, refrigeração líquida."

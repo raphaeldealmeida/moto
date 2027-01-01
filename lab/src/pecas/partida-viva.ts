@@ -14,12 +14,16 @@ const D = DENTES;
 /** Voltas do motor de partida para uma volta do virabrequim, enquanto a embreagem prende. */
 export const REDUCAO = (D.embreagem / D.interPinhao) * (D.interGrande / D.limPinhao) * (D.limRoda / D.motor);
 const polar = (de: [number, number], r: number, g: number): [number, number] => [de[0] + r * Math.cos((g * Math.PI) / 180), de[1] + r * Math.sin((g * Math.PI) / 180)];
-/** Eixos (mm): virabrequim, intermediária, limitador e motor de partida (as mesmas contas do script). */
-export const EIXOS = (() => { const crank: [number, number] = [0, 0], inter = polar(crank, 74, 65), lim = polar(inter, 41.25, 40), motor = polar(lim, 27.5, 110); return { crank, inter, lim, motor }; })();
+/** Quanto o cilindro está mais em pé do que quando as direções abaixo foram escritas (20,05°): o trem da partida gira junto, em volta do virabrequim (P116). Graus, para trás. */
+const RECUA = 20.05 - (valor('motor.inclinacao_cilindro') * 180) / Math.PI, [D_INTER, D_LIM, D_MOTOR] = [65 - RECUA, 40 - RECUA, 110 - RECUA];
+/** Um ponto escrito com o cilindro a 20,05° levado ao lugar de agora. */
+export const noTrem = (x: number, y: number): [number, number] => polar([0, 0], Math.hypot(x, y), (Math.atan2(y, x) * 180) / Math.PI - RECUA);
+/** Eixos (mm): virabrequim, intermediária, limitador e motor de partida (distâncias e direções supostas). */
+export const EIXOS = (() => { const crank: [number, number] = [0, 0], inter = polar(crank, 74, D_INTER), lim = polar(inter, 41.25, D_LIM), motor = polar(lim, 27.5, D_MOTOR); return { crank, inter, lim, motor }; })();
 
 /** Ângulo da engrenagem B (dentes zb) para engrenar na A (ângulo `a`, dentes za), com B na direção `dir` de A. */
 const engrena = (a: number, za: number, dir: number, zb: number) => { const u = (((dir - a) / (360 / za)) % 1 + 1) % 1; return dir + 180 - (0.5 - u) * (360 / zb); };
-const FI_INTER = engrena(0, D.embreagem, 65, D.interPinhao), FI_LIM = engrena(FI_INTER, D.interGrande, 40, D.limPinhao), FI_MOTOR = engrena(FI_LIM, D.limRoda, 110, D.motor);
+const FI_INTER = engrena(0, D.embreagem, D_INTER, D.interPinhao), FI_LIM = engrena(FI_INTER, D.interGrande, D_LIM, D.limPinhao), FI_MOTOR = engrena(FI_LIM, D.limRoda, D_MOTOR, D.motor);
 
 // ---------- Os momentos da partida ----------
 /** Giro que o motor de partida impõe ao virabrequim (suposto). */

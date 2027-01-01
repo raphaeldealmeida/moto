@@ -112,7 +112,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
 | P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026); grupo A completo (01/01/2027); faltam os grupos B e C |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
-| P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | aberta |
+| P94 | Capa do tanque: refazer os vincos do topo e a peça preta de trás, e conferir onde o tanque encosta nela | 3D | feito (01/01/2027) |
 | P95 | Moto inteira em 3D: trocar as tampas laterais antigas pelas novas (52JL1940 e 52JL2019) e testar o encaixe | 3D | feito (01/01/2027) |
 | P96 | Moto inteira em 3D: ao separar as peças, a tampa da embreagem (u15.1) tem de sair por fora de todas, na ordem de montagem | 3D | feito (31/12/2026) |
 | P97 | Caixa do filtro de ar (DT581064) em 3D detalhado, pelas fotos, com tampa, duto e elemento | 3D | feito (01/01/2027); duto curto, ver P99 |
@@ -134,11 +134,16 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
-| P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | aberta |
+| P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | aberta |
+| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
+| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
+| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
+| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
+| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1095,6 +1100,8 @@ As duas entraram na moto inteira em 31/12/2026 (abaixo).
 
 ## P94: capa do tanque, terceira rodada
 
+**Feito (01/01/2027):** capa refeita em `ref/blender/capa_tanque_ug2.py`: vincos do topo em curva única, painel da frente quase plano, assentos dos parafusos rebaixados, peça preta com encaixe. Juízes às cegas 3,5 e 3,5, na meta, no limite (a antiga, 3,0 e 3,0); silhueta do giro igual (0,9098); casca com 3,78 MB. Os suportes de trás do tanque ainda entram 5 mm na capa: o acerto é no tanque (P125). Só verificação; laudo em `docs/lotes/conferencia-p94.md`.
+
 **Pedido do dono (31/12/2026):** deixar registrado para fazer depois. A capa (`u54.1` a `u54.1d`) está publicada e no lugar certo, mas com 3,2 e 3,1 de 5 dos juízes, abaixo da meta de 3,5.
 **Ler:** `ref/blender/capa_tanque_ug2.py`; a parte "capa do tanque" da P92; `docs/lotes/regua-juizes.md`. Fotos: `56JL222V-…`, `JL171825-capa-tanque-preta-…` e `56JL227T-partonwheels-…` em `lab/public/catalogo/fotos/`.
 **Fazer, nesta ordem:**
@@ -1350,6 +1357,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P116: lugar do motor
 
+**Feito (01/01/2027), menos o câmbio:** motor no lugar lido em sete figuras, por uma origem só (`refTrem`): virabrequim a 377 mm do chão (era 396) e cilindro a 10° (era 20°). Válvulas, admissão, arrefecimento, óleo, elétrica e partida foram juntos; tampa do filtro com o duto em 3,53 (era 2,97), no limite da meta. O câmbio ficou de fora porque a distância entre os eixos dele varia de 36 a 59 mm nas figuras (P121). Só verificação; laudo em `docs/lotes/conferencia-p116.md`.
+
 **Origem (01/01/2027):** P101 e P106. A figura de lado dá o virabrequim a 776 mm e 360 mm de altura, contra 772,6 e 396,3 no 3D, e o cilindro a 9°, contra 20°. O triângulo virabrequim, entrada e saída do câmbio está girado de 30 a 50° (foto da p. 89 do manual de serviço da FI ABS).
 **Ler:** `docs/lotes/conferencia-p101.md` e `ref/blender/medir_admissao.py`; `docs/lotes/pares-p106.md`; P111; notas de treinamento e manual de serviço (motor de lado); fotos do giro, com a carcaça que já está na casca da moto.
 **Fazer:** medir de novo em três figuras ou fotos ou mais, com a faixa, e comparar com a carcaça da casca; listar tudo o que depende do lugar (câmbio, óleo, embreagem, partida, válvulas, injeção, arrefecimento, elétrica, corrente, escape); mover o conjunto de uma vez, por uma origem só; refazer malhas, cortes, câmeras e textos. Depois, subir o teto da tampa do filtro, levar o duto a uns 27° com a curva entre as duas formas julgadas, e julgar de novo a tampa.
@@ -1392,3 +1401,34 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 5. Endereço estragado ou com valor fora do limite abre a tela normal, sem erro.
 **Pronto:** `#MOTO` e `#MOTO/<peça>` de hoje continuam iguais; teste de ida e volta (visão → endereço → visão) com a câmera a menos de 1 mm e tudo o mais igual, montada, separada, com e sem peça; teste de endereço estragado; duas capturas, da tela original e da aberta pelo endereço, iguais na mesma janela; proporção de janela diferente mostra o mesmo ponto no centro; celular, claro e escuro conferidos; `AGENTS.md` diz como abrir e fotografar um endereço desses; testes passam.
 **Não fazer:** guardar qualquer dado da pessoa ou do aparelho no endereço; mudar câmera, limites ou gestos; estender às páginas de sistema (`#F5-…`), que fica para outra pendência se esta agradar.
+
+## P121: triângulo do câmbio
+
+**Origem (01/01/2027):** P116. Nas figuras o pinhão fica a 623–637 mm à frente do contato traseiro e 402 mm do chão; no 3D, a 643 e 346. A distância entre os eixos do câmbio varia de 36 a 59 mm nas figuras, fraca demais para mover.
+**Ler:** `docs/lotes/lugar-motor-p116.md`, `docs/lotes/conferencia-p116.md`; P111; `trans.angulo_balanca` em `dados/fatos.json` (0,06 rad; lido, uns 0,15).
+**Fazer:** achar medida melhor (carcaça aberta de frente, dentes e módulo das engrenagens, anúncio com cota); decidir pela regra da P116; se mover, levar câmbio, seletor, pinhão, corrente e balança juntos, e dizer o que muda em cada experimento que usa o ângulo.
+**Pronto:** lugar com fonte e faixa, ou o motivo de não mover; a distância do pinhão à coroa continua a da corrente de 108 elos; experimentos com a mudança escrita; testes passam.
+**Não fazer:** mudar conta de experimento sem dizer; chamar de medida.
+
+## P122: casca alta em relação às rodas
+
+**Origem (01/01/2027):** P116. Quadro e carcaça da casca estão 14 a 20 mm altos em relação às rodas, e o motor de dentro aparece até uns 20 mm abaixo da carcaça de fora.
+**Fazer:** depois da P94, medir nas fotos do giro e acertar o que for da casca, sem perder a silhueta.
+**Pronto:** motor de dentro e carcaça de fora a menos de 8 mm um do outro, ou o motivo; silhueta por foto igual ou melhor; testes passam.
+
+## P123: caixa de ar, acabamento
+
+**Origem (01/01/2027):** P116. Rebaixo junto ao olhal do amortecedor e tubo 7 mm mais curto são supostos; juízes ainda apontam tampa estreita vista de cima, nervuras da aba quase sumidas, colar liso e anéis rasos (3,53).
+**Fazer e pronto:** tirar o que é suposto com foto ou cota; acertar os quatro pontos; nota dos juízes maior que 3,53, ou o motivo na ficha.
+
+## P124: nomes de peça fora do quadro
+
+**Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
+**Mais dois, vistos nas telas da P116:** em `#F5-ARREF`, passo 1, a bomba d'água passa do fundo da área livre, atrás dos leitores; em `#F5-OLEO`, passo 5, o nome "Pistão: encostado" fica atrás do manômetro (a página pode declarar o manômetro em `pg.margem.quadros`, como a da injeção faz com a lente).
+**Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.
+
+## P125: traseira do tanque interno
+
+**Origem (01/01/2027):** P94. Os suportes de trás do tanque entram 5,0 mm na capa e os prisioneiros 1,1 mm; a escala do tanque pode errar 4 %, uns 15 mm ali atrás.
+**Fazer:** achar foto ou cota que prenda a escala da traseira; acertar suportes e prisioneiros no tanque, e não na capa. Se sobrar tempo, na capa: aresta do lado mais viva, painel preto mais saliente, degrau dos assentos mais nítido.
+**Pronto:** nenhuma parte do tanque entra na capa, ou o motivo; lugar da bomba e da mangueira iguais; testes passam.

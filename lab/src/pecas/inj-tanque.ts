@@ -2,6 +2,7 @@
 // a altura da gasolina para cada quantidade de litros, o sensor de nível e a mangueira. Os números vêm de ref/blender/inj_tanque.py, que mostra as contas;
 // test/inj-tanque.test.ts confere. Puro (sem Three.js). Milímetros; X para a frente, Y para cima, Z para a direita.
 import { valor } from '../parametros';
+import { eixoDaBorboleta } from './lugar-motor';
 export type P3 = [number, number, number];
 
 /** A admissão (caixa de ar, corpo de borboleta e injetor) pende a frente para baixo na moto (P101). Os GLB da injeção foram feitos com ela na horizontal: o referencial deles inteiro
@@ -17,8 +18,10 @@ export const INCLINA = (6.15 * Math.PI) / 180;
 /** A mesma, vista do referencial dos GLB da injeção: a admissão pende mais do que o tanque. */
 export const INCLINA_GLB = INCLINA - ADMISSAO;
 const C = Math.cos(INCLINA_GLB), S = Math.sin(INCLINA_GLB);
-/** Eixo da borboleta na moto (mm, frente e altura): o mesmo de refInjecao, que o tira do lugar da boca do cabeçote (test/injecao3d.test.ts confere). */
-export const CORPO_MOTO = [712, 611] as const;
+/** Eixo da borboleta na moto (mm, frente e altura), tirado do lugar do motor (P116). O tanque, a bomba, o filtro e o nível não andam com o motor: são dados em mm da moto e convertidos aqui. */
+export const CORPO_MOTO = ((c) => [c[0] * 1000, c[2] * 1000] as const)(eixoDaBorboleta());
+/** De mm da moto (frente, altura a partir do chão, direita) para os eixos da moto a partir da borboleta. */
+const naMoto = (x: number, y: number, z: number): P3 => [x - CORPO_MOTO[0], y - CORPO_MOTO[1], z];
 /** Do arquivo do tanque (X para a frente, Y para a esquerda, Z para cima, origem na boca) para os GLB da injeção. */
 export const ORIGEM_TANQUE: P3 = aoGlb([821.8 - CORPO_MOTO[0], 965 - CORPO_MOTO[1], 0]);
 export const noTanque = ([x, y, z]: P3): P3 => [C * x + S * z + ORIGEM_TANQUE[0], -S * x + C * z + ORIGEM_TANQUE[1], -y];
@@ -37,24 +40,24 @@ export const DO_FILTRO = /^(filtro_|engates_filtro|gas_filtro)/;
 /** Centro da sede da bomba, no fundo do tanque. */
 export const SEDE: P3 = noTanque([49.24, -1.46, -213.72]);
 
-/** Altura da gasolina acima do eixo da borboleta, na vertical da moto, a cada meio litro, de 0 a 12, com a moto em pé: volume do oco do tanque desenhado, que dá 13,2 litros até o teto (o manual diz 12). */
-export const NIVEIS = [130.4, 153.9, 164.3, 173.8, 182.8, 191.3, 199.5, 207.3, 214.9, 222.2, 229.4, 236.3, 243.1, 249.9, 256.6, 263.4, 270.2, 277.1, 284.2, 291.4, 298.8, 306.4, 314.2, 322.6, 331.5];
+/** Altura da gasolina acima do eixo da borboleta (escrita em mm do chão), na vertical da moto, a cada meio litro, de 0 a 12, com a moto em pé: volume do oco do tanque desenhado, que dá 13,2 litros até o teto (o manual diz 12). */
+export const NIVEIS = [741.4, 764.9, 775.3, 784.8, 793.8, 802.3, 810.5, 818.3, 825.9, 833.2, 840.4, 847.3, 854.1, 860.9, 867.6, 874.4, 881.2, 888.1, 895.2, 902.4, 909.8, 917.4, 925.2, 933.6, 942.5].map((h) => h - CORPO_MOTO[1]);
 export function nivelDe(litros: number): number { const x = Math.min(NIVEIS.length - 1, Math.max(0, litros * 2)), i = Math.min(NIVEIS.length - 2, Math.floor(x)); return NIVEIS[i] + (NIVEIS[i + 1] - NIVEIS[i]) * (x - i); }
 
 /** Pino do braço do sensor de nível (nos eixos da moto e no referencial dos GLB) e o comprimento do braço até a boia (supostos). O braço do arquivo está na horizontal da moto, para a frente. */
-export const PIVO_NA_MOTO: P3 = [-60.45, 291.29, 11.7], PIVO_SENSOR: P3 = aoGlb(PIVO_NA_MOTO), BRACO = 112, FUNDO_BRACO = -Math.asin(0.94);
+export const PIVO_NA_MOTO: P3 = naMoto(651.55, 902.29, 11.7), PIVO_SENSOR: P3 = aoGlb(PIVO_NA_MOTO), BRACO = 112, FUNDO_BRACO = -Math.asin(0.94);
 /** Giro do braço (rad, positivo para cima): a boia acompanha a gasolina até o fim do curso. */
 export const giroDoSensor = (litros: number) => Math.max(FUNDO_BRACO, Math.asin(Math.min(1, Math.max(-1, (nivelDe(litros) - PIVO_NA_MOTO[1]) / BRACO))));
 
-const no = (x: number, y: number, z: number) => noModulo([x, y, z]), mt = (x: number, y: number, z: number): P3 => aoGlb([x, y, z]), inj = (s: number): P3 => [21.5 - Math.SQRT1_2 * s, 16.5 + Math.SQRT1_2 * s, 0];
-/** Filtro em linha, debaixo do tanque (P103): a ponta do bico da frente (eixos da moto), o comprimento e o raio. Fica ao comprido da moto, à esquerda da flange da bomba, como na prancha 41 da UG2;
+const no = (x: number, y: number, z: number) => noModulo([x, y, z]), mt = (x: number, y: number, z: number): P3 => aoGlb(naMoto(x, y, z)), inj = (s: number): P3 => [21.5 - Math.SQRT1_2 * s, 16.5 + Math.SQRT1_2 * s, 0];
+/** Filtro em linha, debaixo do tanque (P103): a ponta do bico da frente (mm da moto), o comprimento e o raio. Fica ao comprido da moto, à esquerda da flange da bomba, como na prancha 41 da UG2;
  *  tamanho, lugar exato e lado de entrada são supostos. */
-export const FILTRO = { ponta: [122, 97, -50] as P3, comprimento: 96, raio: 15 } as const;
+export const FILTRO = { ponta: [834, 708, -50] as P3, comprimento: 96, raio: 15 } as const;
 /** Ponto do filtro: `s` mm para trás da ponta da frente, e um desvio para cima e para a direita. */
 export const noFiltro = (s: number, sobe = 0, lado = 0): P3 => mt(FILTRO.ponta[0] - s, FILTRO.ponta[1] + sobe, FILTRO.ponta[2] + lado);
 /** Caminho das mangueiras (suposto): da saída da bomba, em laço, à frente do filtro; e de trás do filtro ao injetor. Os mesmos pontos do script. */
-export const MANGUEIRA_FILTRO: P3[] = [no(26, 155.4, -43), no(26, 155.4, -50), mt(115.6, 119.5, -44.2), mt(114.3, 120.1, -51.9), mt(118.4, 118.8, -58.9), mt(125, 116.3, -63), mt(131.7, 113.1, -65), mt(138.8, 109.7, -64.9), mt(143.8, 105.1, -61.9), mt(144.3, 100.5, -56.3), mt(139.6, 97.6, -51.3), mt(132, 97, -50), noFiltro(-6.2)];
-export const MANGUEIRA: P3[] = [noFiltro(102.2), noFiltro(105), mt(12.2, 97.9, -48.8), mt(6.6, 101.3, -44), mt(4, 105.3, -37.7), mt(3.5, 108.3, -30.3), mt(3.7, 109.9, -22.4), mt(3.9, 108.7, -15.1), mt(3.7, 104.3, -9.3), mt(2.7, 98, -4.2), mt(1, 90.9, -0.5), inj(82), inj(75), inj(68)];
+export const MANGUEIRA_FILTRO: P3[] = [no(26, 155.4, -43), no(26, 155.4, -50), mt(827.6, 730.5, -44.2), mt(826.3, 731.1, -51.9), mt(830.4, 729.8, -58.9), mt(837, 727.3, -63), mt(843.7, 724.1, -65), mt(850.8, 720.7, -64.9), mt(855.8, 716.1, -61.9), mt(856.3, 711.5, -56.3), mt(851.6, 708.6, -51.3), mt(844, 708, -50), noFiltro(-6.2)];
+export const MANGUEIRA: P3[] = [noFiltro(102.2), noFiltro(105), mt(721.5, 707.7, -49.6), mt(711, 707.8, -45.2), mt(703.3, 709, -37.7), mt(698.6, 709.6, -30.3), mt(694.6, 708.8, -22.4), mt(690.6, 705.1, -15.1), mt(686.1, 698.3, -9.3), mt(680.9, 689.6, -4.2), mt(675, 680, -0.5), inj(82), inj(75), inj(68)];
 /** Por dentro do filtro: a gasolina entra em volta do papel, atravessa-o e sai pelo meio. */
 export const PELO_FILTRO: P3[] = [noFiltro(2), noFiltro(12), noFiltro(18), noFiltro(21.6, 0.4), noFiltro(23, 4.5), noFiltro(24, 8.6), noFiltro(25.6, 11.2), noFiltro(29, 11.8), noFiltro(34, 11.7), noFiltro(44, 11.5), noFiltro(50, 6), noFiltro(56, 1), noFiltro(70), noFiltro(84), noFiltro(98)];
 /** A mesma curva lisa do script (Catmull-Rom), para o que corre por dentro não sair da mangueira. */

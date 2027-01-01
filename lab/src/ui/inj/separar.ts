@@ -1,6 +1,6 @@
 // O caminho de cada peça ao separar. O lugar final é o da vista explodida de sempre (`ex` em ../../pecas/inj-viva.ts). Milímetros, no referencial dos GLB.
 // Puro: o teste de colisão usa isto.
-import { PARTES_INJ, poseInj, type Movimento, type P3 } from '../../pecas/inj-viva';
+import { giraMotor, PARTES_INJ, PENDEM, poseInj, type Movimento, type P3 } from '../../pecas/inj-viva';
 import { aoGlb, daGlb, dirModulo, giroDoSensor, NO_MODULO, PIVO_SENSOR } from '../../pecas/inj-tanque';
 import { PARTES_CAIXA, separarCaixa } from '../../pecas/inj-caixa';
 import { LEVA_ROTOR, NO_VIRA } from './pecas';
@@ -27,7 +27,7 @@ const TRECHOS: Record<string, Trecho[]> = {
   tmap: [[0, 0.2, [0, 31.2, 25.04]]],
   luva: [[0, 0.2, [N, N, 150]], [0.25, 1, [50, 0, 0]]],
   abracadeira_1: [[0.5, 1, [22, 0, 0]]],
-  abracadeira_2: [[0.2, 0.5, [70, 0, 0]]],
+  abracadeira_2: [[0.2, 0.5, [54, 0, 0]], [0.76, 0.88, [70, 0, 0]]],      // o resto, só depois de o cabeçote, que pende menos (P116), sair da frente
   bomba_flange: [[0, 0.2, [N, N, 320]], [0.25, 1, [0, 140, 0]]],
   bomba_carcaca: [[0, 0.2, [N, N, 150]], [0.7, 1, [-30, 140, 0]]],
   bomba_motor: [[0.33, 0.67, [-88, N, N]], [0.67, 1, [N, 140, N]]],
@@ -46,6 +46,7 @@ const TRECHOS: Record<string, Trecho[]> = {
   filtro_corpo: [[0.26, 0.38, [0, 0, -108]]],
   filtro_papel: [[0.26, 0.38, [0, 0, -108]]],
   engates_filtro: [[0.26, 0.38, [0, 0, -108]]],
+  sensor_temperatura: [[0, 0.5, [20, 0, 0]], [0.5, 1, [85, -24, 0]]],      // primeiro fica para trás, até sair do cabeçote que avança
   pistao: [[0, 0.2, [130, -150, 0]]],
   rotor: [[0, 0.4, [-60, N, N]], [0.45, 1, [0, -60, 0]]],
 };
@@ -62,7 +63,7 @@ export function separar(nome: string, u: number): P3 {
   if (u <= 0) return [0, 0, 0];
   const injetor = PARTES_INJ[nome]?.arquivo === 'injetor', f = lugarFinal(nome), ate: P3 = injetor ? [RAIZ * (f[1] - f[0]), RAIZ * (f[0] + f[1]), f[2]] : f;
   let d: P3 = [0, 0, 0]; for (const [a, b, para] of TRECHOS[nome] ?? [[0, 1, ate] as Trecho]) { const k = entre(u, a, b); d = d.map((x, i) => x + ((para[i] ?? x) - x) * k) as P3; }
-  return injetor ? [RAIZ * (d[1] - d[0]), RAIZ * (d[0] + d[1]), d[2]] : CEDO.has(nome) ? aoGlb(d) : d;
+  return injetor ? [RAIZ * (d[1] - d[0]), RAIZ * (d[0] + d[1]), d[2]] : CEDO.has(nome) ? aoGlb(d) : PENDEM.has(nome) ? giraMotor(d) : d;
 }
 
 /** Quanto a esfera do regulador sobe (mm), e o comprimento da mola dele, que encurta junto. */
