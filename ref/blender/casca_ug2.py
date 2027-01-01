@@ -185,6 +185,8 @@ def casca():
                 continue                                                # pedal do freio: refeito na P70
             if nome in ("Cube.003", "Cylinder.007") and V[:, 0].min() > .480 and V[:, 0].max() < .524 and V[:, 2].min() > .538 and V[:, 2].max() < .572 and np.abs(V[:, 1]).min() > .128:
                 continue                                                # parafuso e presilha da tampa lateral antiga (P95)
+            if nome == "Cube.003" and V[:, 0].min() < .70 and V[:, 0].max() > 1.10 and V[:, 2].min() > .68:
+                continue                                                # caixa dobrada da moto antiga no lugar da tampa central do tanque (P92)
             if nome == "Plane.005":
                 V[:, 2] += .004; V[:, 1] += .002 * np.sign(V[:, 1])     # a aba da frente da tampa lateral entra por baixo desta chapa (P95)
             if 0.19 < V[:, 0].min() and V[:, 0].max() < .48 and V[:, 2].min() > .455 and V[:, 2].max() < .63 and np.abs(V[:, 1]).min() > .11:
@@ -254,7 +256,7 @@ def mecanica():
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
     tampa_embreagem()
     detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
-    tampas_laterais()
+    tampas_laterais(); tampa_central()
 
 
 FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)
@@ -270,6 +272,11 @@ def tampas_laterais():
         detalhada(f"tampa-lateral-{lado}", M, {"moldura": "grafite", "parafusos": "prata", "": "fosco"}, {"casca": .22, "": .15}, ("tela",))
         detalhada(f"tampa-lateral-{lado}", M, {"": "tela"}, 1, so=("tela",), face=(0, s, 0))
         V = [(x, s * y, z) for x, y, z in ATRAS_DA_TELA]; por("sulco", V, [list(t) for t in tessellate_polygon([[Vector(v) for v in V]])])
+
+
+def tampa_central():
+    """P92: tampa central do tanque (JL171048), atrás da coluna de direção. Lugar pela borda da capa e das abas (erro médio de 4 mm) e pelas fotos giro-02 e giro-03."""
+    M = Matrix.Translation((.9551, 0, .9343)) @ Matrix.Rotation(math.radians(-35.1), 4, "Y"); detalhada("tampa-central", M, {"": "fosco"}, .30)
 
 
 def tampa_embreagem():

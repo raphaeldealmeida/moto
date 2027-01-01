@@ -816,6 +816,14 @@ Sem ficha: quadro, parafuso_cima.
 
 Sem ficha: nenhuma.
 
+## tampa-central.glb
+
+| Malha | Fichas |
+|---|---|
+| casca | p43.17 |
+
+Sem ficha: nenhuma.
+
 ## tampa-embreagem.glb
 
 | Malha | Fichas |

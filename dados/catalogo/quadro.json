@@ -4517,10 +4517,27 @@
     "quantidade": 1
    },
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null,
-    "nota": "sem 3D ainda"
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/tampa-central.glb",
+     "partes": [
+      "casca"
+     ],
+     "origem": "ref/blender/tampa_central_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "MOTO/u41.1",
+       "texto": "Ver o tanque que fica atrás dela"
+      }
+     ],
+     "nota": "Peça usada, 2025-2026; os anúncios não mostram o código, mas a forma é a do item 6 da prancha 42 da UG2. Trincas, soldas e textura não são desenhadas. A cor é mais clara que a real, para o relevo aparecer. Aliviada, é também a da moto inteira. Juízes às cegas, segunda rodada: 3,5, 3,5 e 3,0 de 5, abaixo da meta de 3,5. Contorno, rasgos e furos batem com as fotos; na peça, a chapa do meio dobra em vincos vivos, o bolso do parafuso da ponta é fechado e a lingueta nasce da borda em curva. Forma por oito fotos de duas peças usadas, que deram juntas as câmeras. A escala vem do encaixe na borda da capa do tanque e das abas da moto inteira (erro médio de 4 mm) e pode errar uns 3 %. Espessura (2,5 mm), fundo dos relevos, dos rebaixos e do bolso da ponta e nervuras dos ganchos são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -4588,6 +4605,61 @@
      "vendedor": null,
      "data": "2026-12-28",
      "sha256": "ec9e601d0c6f17f14f0adb0682d5fcd5ab0067f2505abba4239459f9ea00108c"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-5.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627280/00515559-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-c-detalhe-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR C/DETALHE DOMINAR NS 200 2025-2026\"; usada, outra unidade (estoque 00515559); a loja a chama de acabamento do radiador, mas a forma é a do item 6 da prancha 42; tem trincas e soldas de conserto; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "24878fb295d42c1a2728ccbeaed38d9479eb875463b9207d93f1046c6ff6bbd3"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-6.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627281/00515559-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-c-detalhe-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR C/DETALHE DOMINAR NS 200 2025-2026\"; usada, outra unidade (estoque 00515559); a loja a chama de acabamento do radiador, mas a forma é a do item 6 da prancha 42; tem trincas e soldas de conserto; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "e88d231083ec506760077922d0d2d7926e407359e4d46de48305da1b3adc4197"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-7.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627285/00515559-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-c-detalhe-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR C/DETALHE DOMINAR NS 200 2025-2026\"; usada, outra unidade (estoque 00515559); a loja a chama de acabamento do radiador, mas a forma é a do item 6 da prancha 42; tem trincas e soldas de conserto; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "8b71014df8319b9a0c9fdf8d372a3e9e10b1783c6315ae56ea066c654b6019be"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-8.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627286/00515559-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-c-detalhe-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR C/DETALHE DOMINAR NS 200 2025-2026\"; usada, outra unidade (estoque 00515559); a loja a chama de acabamento do radiador, mas a forma é a do item 6 da prancha 42; tem trincas e soldas de conserto; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "a7a8b6d7082f00e45a8e7a8e311b75a4155cf96cf3235f603d60c1e6c6c86199"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL171048-tampa-central-tanque-chapamotoparts-9.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627283/00515559-7.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-c-detalhe-dominar-d200-2023-2025-original",
+     "local": "foto 5 do anúncio \"ACABAMENTO RADIADOR C/DETALHE DOMINAR NS 200 2025-2026\"; usada, outra unidade (estoque 00515559); a loja a chama de acabamento do radiador, mas a forma é a do item 6 da prancha 42; tem trincas e soldas de conserto; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "5a73f6e8c79de8ad4af38e832352d339709f0b948aaa5998134e7bd5b30d25d6"
     }
    ],
    "compra": [
@@ -4601,9 +4673,7 @@
     }
    ],
    "trocaObrigatoria": null,
-   "pendencias": [
-    "3D: sem cota publicada para o nível A"
-   ],
+   "pendencias": [],
    "principal": true,
    "catalogoUg2": {
     "prancha": "42",

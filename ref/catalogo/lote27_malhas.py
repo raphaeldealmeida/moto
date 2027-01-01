@@ -167,6 +167,10 @@ CT = "A mesma forma vale para as quatro cores; o desenho está na vermelha. Pint
 a("capa-tanque"); f("u54.1b", "capa capa_dentro faixa traseira_preta presilhas", nota=CT)
 for x in ("u54.1", "u54.1c", "u54.1d"): g(x, "u54.1b", nota=CT + " " + S["capa-tanque"][3])
 
+# ---- 14b. Tampa central do tanque (P92)
+S["tampa-central"] = ("MOTO/u41.1", "Ver o tanque que fica atrás dela", "ref/blender/tampa_central_ug2.py (Blender 4.2), P92", "Forma por oito fotos de duas peças usadas, que deram juntas as câmeras. A escala vem do encaixe na borda da capa do tanque e das abas da moto inteira (erro médio de 4 mm) e pode errar uns 3 %. Espessura (2,5 mm), fundo dos relevos, dos rebaixos e do bolso da ponta e nervuras dos ganchos são supostos. Nada medido.")
+a("tampa-central"); f("p43.17", "casca", nota="Peça usada, 2025-2026; os anúncios não mostram o código, mas a forma é a do item 6 da prancha 42 da UG2. Trincas, soldas e textura não são desenhadas. A cor é mais clara que a real, para o relevo aparecer. Aliviada, é também a da moto inteira. Juízes às cegas, segunda rodada: 3,5, 3,5 e 3,0 de 5, abaixo da meta de 3,5. Contorno, rasgos e furos batem com as fotos; na peça, a chapa do meio dobra em vincos vivos, o bolso do parafuso da ponta é fechado e a lingueta nasce da borda em curva.")
+
 # ---- 15. Unidade do ABS e o que a prende (P89)
 S["abs-"] = ("F5", "Ver no freio dianteiro", "ref/blender/abs_unidade_ug2.py (Blender 4.2), P89: as mesmas peças das páginas dos dois freios", "Forma pelas fotos dos anúncios, que deram juntas as câmeras. A escala vem da cabeça do parafuso banjo, de 14 mm, e pode errar uns 6 %. Nada medido.")
 a("abs-unidade")
