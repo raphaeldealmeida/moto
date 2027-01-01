@@ -2267,22 +2267,42 @@
       "variante": "BR 2026"
     },
     {
-      "id": "motor.inclinacao_cilindro",
-      "nome": "Inclinação do cilindro para a frente, a partir da vertical",
-      "valor": 0.35,
-      "unidade": "rad",
+      "id": "motor.virabrequim_altura",
+      "nome": "Altura do eixo do virabrequim, a partir do chão",
+      "valor": 0.377,
+      "unidade": "m",
       "faixa": [
-        0.2,
-        0.6
+        0.365,
+        0.387
       ],
       "status": "estimado",
-      "confianca": "baixa",
-      "metodo": "suposicao",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Fotos laterais da NS200: cilindro inclinado para a frente"
+        "documento": "https://bajaj.com.br/dominar-ns-200/",
+        "local": "foto do giro da UG2, lado esquerdo (giro-11, dados/fotos-ug2.json): 376,8 ± 5 mm, com a câmera acertada só pelas rodas. Conferida com a versão anterior, painel de antes do TFT: desenho de lado da nota de treinamento da FI, p. 45 do PDF (368 mm pelas rodas, 376 mm pelo quadro), e carcaça do manual de serviço da FI ABS, p. 89 impressa (378 mm)"
       },
-      "variante": "BR 2026"
+      "variante": "BR 2026",
+      "nota": "Só desenha (P116): não entra em conta nenhuma. A posição à frente sai da distância primária (trans.distancia_primaria) a partir do eixo de entrada do câmbio, e cai em 772 mm; as figuras dão 760 ± 12 mm."
+    },
+    {
+      "id": "motor.inclinacao_cilindro",
+      "nome": "Inclinação do cilindro para a frente, a partir da vertical",
+      "valor": 0.1745,
+      "unidade": "rad",
+      "faixa": [
+        0.14,
+        0.21
+      ],
+      "status": "estimado",
+      "confianca": "media",
+      "metodo": "foto-calibrada",
+      "fonte": {
+        "documento": "https://bajaj.com.br/dominar-ns-200/",
+        "local": "foto do giro da UG2, lado direito (giro-05, dados/fotos-ug2.json): 10,3 ± 1,0°. Foto de 2025 do motor no quadro (ChapaMotoParts 52JL1045, levada à giro-11 pelos parafusos da tampa do magneto: 9,6 ± 0,9°)"
+      },
+      "variante": "BR 2026",
+      "nota": "Só desenha (P116): não entra em conta nenhuma. Era 0,35 rad (20°), suposto. Medida em docs/lotes/lugar-motor-p116.md, com ref/blender/medir_motor.py."
     },
     {
       "id": "trans.angulo_balanca",
@@ -4499,7 +4519,7 @@
       "metodo": "foto-calibrada",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "p. 45 e 36 (moto inteira de lado, sem as carenagens; versão anterior, painel de antes do TFT), com a escala pelos centros das duas rodas (moto.entre_eixos): as capas do radiador vão de uns 0,92 a 1,10 m, e o radiador, atrás delas, fica com o centro em uns 0,99 m. A casca da moto (P70), pelas fotos de lado, tem 1,004 m. O valor é o mais perto disso em que a ventoinha não bate no cabeçote nem na tampa do termostato do 3D, cujo motor está 1 cm à frente do desenho"
+        "local": "p. 45 e 36 (moto inteira de lado, sem as carenagens; versão anterior, painel de antes do TFT), com a escala pelos centros das duas rodas (moto.entre_eixos): as capas do radiador vão de uns 0,92 a 1,10 m, e o radiador, atrás delas, fica com o centro em uns 0,99 m. A casca da moto (P70), pelas fotos de lado, tem 1,004 m. O valor é o mais perto disso em que a ventoinha não bate no cabeçote nem na tampa do termostato do 3D de então, com o cilindro a 20°; na P116 o cabeçote recuou uns 4 cm, e o lugar do radiador ficou como estava"
       },
       "variante": "NS200",
       "nota": "Só posiciona o desenho (P10.2). Era 1,04 m, suposto, até a P99."
@@ -5110,12 +5130,12 @@
         "local": "versão anterior, painel de antes do TFT: p. 39 (boca do corpo de borboleta vista de cima, elipse de 93 × 192 pixels: 29°), p. 37 e 47 (o duto corre quase na horizontal, e nas fotos da tampa ele sobe 27° em relação a ela) e p. 45 (moto de lado, com a escala dos eixos das rodas: fundo da caixa 33°, parede de trás da tampa 32 a 34°)"
       },
       "variante": "FI USD (Anexo C)",
-      "nota": "Medido: uns 30°, de 26 a 34°. O desenho usa 26°, a ponta de baixo da faixa: com mais do que isso, a boca do corpo de borboleta não encontra a do cabeçote, porque o motor do 3D está uns 36 mm alto e com o cilindro uns 11° mais inclinado do que nessa figura. Só desenha (P101); não entra em conta nenhuma."
+      "nota": "Medido: uns 30°, de 26 a 34°. O desenho usa 26°, a ponta de baixo da faixa. Na P101 o motivo era o motor alto do 3D; com ele no lugar (P116), a luva de borracha entre o cabeçote, a 10°, e o corpo de borboleta já dobra 16°, e a 30° dobraria 20°. Só desenha (P101); não entra em conta nenhuma."
     },
     {
       "id": "injecao.caixa_filtro_x",
       "nome": "Caixa do filtro de ar: posição do centro à frente do eixo traseiro",
-      "valor": 0.573,
+      "valor": 0.544,
       "unidade": "m",
       "faixa": [
         0.48,
@@ -5129,7 +5149,7 @@
         "local": "cap. 5, \"Ubicación de las Partes\" (p. 46 impressa): vista de cima com o injetor, o TPS e o TMAP entre o tanque e o banco. O lugar é o que encosta o tubo de ligação na boca do corpo de borboleta, com a profundidade da caixa tirada do elemento (injecao.elemento_filtro_comprimento)"
       },
       "variante": "Pulsar 200 NS FI ABS",
-      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575). Na P101 ela pende para a frente com a admissão, e o centro passou de 0,58 para 0,573."
+      "nota": "Só desenha (P10.5). Na P97 a caixa detalhada, encaixada no corpo de borboleta, caiu a 5 mm do valor de antes (0,575). Na P101 ela pende para a frente com a admissão, e o centro passou de 0,58 para 0,573. Na P116 o motor foi para o lugar medido, a admissão recuou com ele, e o centro foi para 0,544."
     },
     {
       "id": "injecao.elemento_filtro_comprimento",

@@ -1,6 +1,7 @@
 """P101: a tampa com o duto, de duas versões, vista pelas câmeras das fotos (cameras_tampa.py), para os juízes.
 
-Uso: blender -b --python ref/blender/juiz_tampa.py -- <cameras.json> <pasta> <nome>=<inj-caixa.glb> ...
+Uso: blender -b --python ref/blender/juiz_tampa.py -- <cameras.json> <pasta> <nome>=<inj-caixa.glb>[@ponta] ...
+ponta: o PONTA_X com que o GLB foi feito (99,3 desde a P116; 106,3 na versão da P101).
 Grava <nome>-<foto>.png, de 1024 x 768, com a mesma câmera da foto. Só a câmera muda de uma foto para outra; a forma, nunca.
 """
 import json
@@ -15,7 +16,7 @@ from mathutils import Matrix, Vector
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); from glb_aberto import aberto  # noqa: E402
 
 a = sys.argv[sys.argv.index("--") + 1:]; CAMS = json.load(open(a[0]))["cameras"]; os.makedirs(a[1], exist_ok=True)
-LOCAL = Matrix(((1, 0, 0, -30.7 - 106.3), (0, 0, 1, 59.0), (0, -1, 0, 0), (0, 0, 0, 1))).inverted()       # LUGAR de caixa_ar_ug2.py, ao contrário
+local = lambda ponta: Matrix(((1, 0, 0, -30.7 - ponta), (0, 0, 1, 59.0), (0, -1, 0, 0), (0, 0, 0, 1))).inverted()       # LUGAR de caixa_ar_ug2.py, ao contrário
 
 
 def rot(w):
@@ -23,7 +24,7 @@ def rot(w):
 
 
 for par in a[2:]:
-    nome, glb = par.split("=")
+    nome, glb = par.split("="); glb, _, ponta = glb.partition("@"); LOCAL = local(float(ponta or 99.3))
     bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=aberto(os.path.abspath(glb)))
     for o in list(bpy.context.scene.objects):
         if o.name not in ("tampa", "duto"):

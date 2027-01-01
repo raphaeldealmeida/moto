@@ -9,6 +9,7 @@ import { geometriaFreioD, referencias } from '../src/pecas/freio-d';
 import { geometriaFreioT } from '../src/pecas/freio-t';
 import { DUTO_AR, PARTES_CAIXA } from '../src/pecas/inj-caixa';
 import { daInjecao, refInjecao } from '../src/pecas/injecao';
+import { doMotor, noMotor } from '../src/pecas/inj-viva';
 import { refTrem } from '../src/pecas/trem-forca';
 import { EIXO_VIRA } from '../src/ui/inj/pecas';
 import { todasGeometrias } from '../src/pecas/todas';
@@ -56,7 +57,7 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
     expect(aoLongo(s, r.f)).toBeLessThan(-60); expect(s[1]).toBeCloseTo(-1000 * DA_BOCA.direita, 6); expect(corpoS.min[0]).toBeLessThan(hex.min[0]);      // atrás, à direita, com o conector para trás
     const [, motor] = (await montada('pecas/detalhado/valv-motor.glb', ['cabecote']).then(daCena))[0];
     expect(penetra(hex, O, motor, O) + penetra(motor, O, hex, O)).toBeLessThanOrEqual(LASCAS); expect(penetra(hex, [6 * r.f[0], 0, 6 * r.f[2]], motor, O)).toBeGreaterThan(LASCAS);   // encosta no cabeçote detalhado: 6 mm para a frente, entra
-    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), c = solido(g.get('cabecote')!, 0.15, 3), t = solido(g.get('sensor_temperatura')!, 0.15, 3), face = 70, boca = 6.3;      // a face de trás do cabeçote simples, e a altura do eixo da boca da admissão nela
+    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), emPe = (v: Float64Array) => { const r = new Float64Array(v.length); for (let i = 0; i < v.length; i += 3) r.set(noMotor([v[i], v[i + 1], v[i + 2]]), i); return r; }, c = solido(emPe(g.get('cabecote')!), 0.15, 3), t = solido(emPe(g.get('sensor_temperatura')!), 0.15, 3), face = 70, boca = 6.3;      // com o cilindro em pé (P116): a face de trás do cabeçote simples, e a altura do eixo da boca da admissão nela
     expect(t.min[0]).toBeLessThan(face - 25); expect(t.max[0]).toBeGreaterThan(face); expect((t.min[2] + t.max[2]) / 2).toBeCloseTo(1000 * DA_BOCA.direita, 0); expect((t.min[1] + t.max[1]) / 2).toBeCloseTo(boca - 1000 * DA_BOCA.abaixo, 0); expect(penetra(t, O, c, O) + penetra(c, O, t, O)).toBe(0);
   }, 60000);
   it('P102: o fio do sensor, do conector à central, não entra em nenhuma vizinha', async () => {
@@ -66,7 +67,8 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
   }, 60000);
   it('o duto tem o comprimento da foto, 347 mm do lado de fora da tampa, com 10 % de folga (P99)', () => {
     const fora = DUTO_AR.filter(([x]) => x > -55); let L = 0; for (let i = 1; i < fora.length; i++) L += Math.hypot(...fora[i].map((v, k) => v - fora[i - 1][k])); expect(Math.abs(L - 347)).toBeLessThan(34.7);
-    const duto = MINHAS.find(([n]) => n === 'duto')![1], ponta = DUTO_AR[0]; expect(duto.max[0]).toBeGreaterThan(1000 * Math.max(...DUTO_AR.map((p) => daInjecao(refInjecao().corpo, p)[0])) + 15); expect(Math.abs(duto.max[1] + ponta[2])).toBeLessThan(2);   // a malha segue o caminho
+    const duto = MINHAS.find(([n]) => n === 'duto')![1], ponta = DUTO_AR[0]; expect(duto.max[0]).toBeGreaterThan(1000 * Math.max(...DUTO_AR.map((p) => daInjecao(refInjecao().corpo, p)[0])) + 15); expect(Math.abs(duto.max[1] + ponta[2])).toBeLessThan(9);      // a boca olha uns 15 graus para a frente, e a beira dela passa do meio
+       // a malha segue o caminho
   });
   it('P101: a admissão pende para a frente o que o fato diz, a saída do corpo encontra a boca do cabeçote detalhado, e o duto corre num plano só', async () => {
     const r = refInjecao(), graus = (Math.atan2(r.d[2], -r.d[0]) * 180) / Math.PI; expect(graus).toBeGreaterThanOrEqual(25.99); expect(graus).toBeLessThanOrEqual(34);
@@ -75,11 +77,11 @@ describe('caixa do filtro, tanque e mangueira de gasolina entre os vizinhos (P97
     const boca = r.e.map((x, i) => 180 * x - 80 * r.f[i]), dif = boca.map((x, i) => x - v[i]), para = r.d.map((x) => -x), vao = ao(dif, para) - 44, lado = Math.abs(ao(dif, r.cima)); expect(vao).toBeGreaterThan(0); expect(vao).toBeLessThan(10); expect(lado).toBeLessThan(6);
     let atras = Infinity; for (let i = 0; i < cab.t.length; i += 3) atras = Math.min(atras, ao([cab.t[i] - K.virabrequim[0] * 1000, cab.t[i + 1], cab.t[i + 2] - K.virabrequim[2] * 1000], r.f)); expect(atras).toBeCloseTo(-80, 0);
     const fora = DUTO_AR.filter(([x]) => x > -45), sobe = (fora[0][1] - fora.at(-1)![1]) / (fora[0][0] - fora.at(-1)![0]); for (let i = 1; i < fora.length; i++) expect(Math.abs(fora[i - 1][1] - fora[i][1] - sobe * (fora[i - 1][0] - fora[i][0]))).toBeLessThan(0.3);
-    expect((Math.atan(sobe) * 180) / Math.PI).toBeGreaterThanOrEqual(14); expect((Math.atan(sobe) * 180) / Math.PI).toBeLessThanOrEqual(22);
+    expect((Math.atan(sobe) * 180) / Math.PI).toBeGreaterThanOrEqual(24); expect((Math.atan(sobe) * 180) / Math.PI).toBeLessThanOrEqual(30);
   }, 60000);
   it('P101: o cabeçote simples e o sensor da página da injeção ficam a menos de 15 mm do lugar do detalhado', () => {
     const r = refInjecao(), K = refTrem(), mm = (p: readonly number[]) => p.map((x) => x * 1000), dist = (a: readonly number[], b: readonly number[]) => Math.hypot(...a.map((x, i) => x - b[i])), no = (u: number) => mm(r.corpo.map((_, i) => K.virabrequim[i] + r.e[i] * u));
-    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), cil = solido(g.get('cilindro')!, 0, 3), sen = solido(g.get('sensor_temperatura')!, 0, 3), na = (p: P) => mm(daInjecao(r.corpo, p));
+    const g = pecasDoGlb('../public/pecas/detalhado/inj-motor.glb'), emPe = (v: Float64Array) => { const q = new Float64Array(v.length); for (let i = 0; i < v.length; i += 3) q.set(noMotor([v[i], v[i + 1], v[i + 2]]), i); return q; }, cil = solido(emPe(g.get('cilindro')!), 0, 3), sen = solido(emPe(g.get('sensor_temperatura')!), 0, 3), na = (p: P) => mm(daInjecao(r.corpo, doMotor(p)));
     expect(dist(na([(cil.min[0] + cil.max[0]) / 2, cil.max[1], 0]), no(K.manivela + K.biela + 0.035))).toBeLessThan(15);      // face do cilindro
     expect(dist(na([EIXO_VIRA[0], EIXO_VIRA[1], 0]), mm(K.virabrequim))).toBeLessThan(15);
     expect(dist(na([70, (sen.min[1] + sen.max[1]) / 2, (sen.min[2] + sen.max[2]) / 2]), mm(refArref().sensor))).toBeLessThan(15);

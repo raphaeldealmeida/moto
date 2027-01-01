@@ -3,10 +3,11 @@
 // As peças dos GLB ficam num grupo no referencial deles (X para a frente, Y para cima, Z para a direita), com o eixo da borboleta no lugar dele na moto e a inclinação da admissão (P101).
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
-import { CAMINHOS, caminhoCabo, CAPA_CABO, CILINDRO, CURSO, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
+import { CAMINHOS, caminhoCabo, CAPA_CABO, CILINDRO, CURSO, doMotor, giraMotor, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, noMotor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
 import { geometriaInjecao, refInjecao } from '../../pecas/injecao';
 import { dentroDaCaixa, DUTO_AR, FICHAS_CAIXA, PARTES_CAIXA } from '../../pecas/inj-caixa';
 import { ADMISSAO, aoGlb, DO_FILTRO, ESCALA_MODULO, INCLINA_GLB, lisa, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE, PELO_FILTRO } from '../../pecas/inj-tanque';
+import { TOMBO } from '../../pecas/lugar-motor';
 import { esmaecer } from '../deslize';
 import { comCorte, clarao, material, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { brilho, luz } from '../fio-aceso';
@@ -17,7 +18,7 @@ import { comBordas, soProfundidade } from '../vidro';
 import { avancoDoAr } from './conta';
 import type { VerI } from './definicao';
 import { NOMES, type Lista, type NomeI } from './nomes';
-import { aparencia, BIELA, COR, dirGlb, doGlb, EIXO_VIRA, FORA, idDe, MANIVELA, ORIGEM, paraGlb, PINO } from './pecas';
+import { aparencia, BIELA, COR, dirGlb, doGlb, EIXO_VIRA, FORA, idDe, LEVA_ROTOR, MANIVELA, ORIGEM, paraGlb, PINO } from './pecas';
 import { COMECO, posta, separar } from './separar';
 
 /** A face cortada: grafite, para se separar das superfícies das peças. */
@@ -97,14 +98,16 @@ export function cenaInjecao(est: Estudio) {
   peca('inj_mola', geoMola);
 
   // ---------- O virabrequim, o pino e a biela (formas simples) ----------
-  const forma = (chave: string, id: string, geo: THREE.BufferGeometry, cor: string, acab: 'aco' | 'fundido' = 'aco') => guardar(chave, new THREE.Mesh(geo), material(cor, acab, -1).mat, 'vira', gG, id, chave);
+  /** O motor simples é contado com o cilindro em pé e pende menos que a admissão (P116). */
+  const gMotor = new THREE.Group(); gMotor.position.copy(V(doMotor([0, 0, 0]))); gMotor.rotation.z = TOMBO; gG.add(gMotor);
+  const forma = (chave: string, id: string, geo: THREE.BufferGeometry, cor: string, acab: 'aco' | 'fundido' = 'aco') => guardar(chave, new THREE.Mesh(geo), material(cor, acab, -1).mat, 'vira', gMotor, id, chave);
   const cil = (r: number, h: number) => new THREE.CylinderGeometry(r / 1000, r / 1000, h / 1000, 40).rotateX(Math.PI / 2);
-  const gVira = new THREE.Group(); gVira.position.copy(V(EIXO_VIRA)); gG.add(gVira);
+  const gVira = new THREE.Group(); gVira.position.copy(V(EIXO_VIRA)); gMotor.add(gVira);
   const disco = forma('vira_disco', 'motor.virabrequim', cil(33, 9), '#7d8694', 'fundido'), eixoVira = forma('vira_eixo', 'motor.virabrequim', cil(9, 46), '#c3cad3'), pinoVira = forma('vira_pino', 'motor.virabrequim', cil(7, 18), '#d5dae2');
   disco.m.position.set(0, 0, -0.012); eixoVira.m.position.set(0, 0, -0.014); gVira.add(disco.m, eixoVira.m, pinoVira.m);
   /** A marca de tinta no disco: aponta para cima quando o ciclo começa. */
   const marca = new THREE.Mesh(new THREE.BoxGeometry(0.0062, 0.031, 0.0012).translate(0, -0.0165, 0), new THREE.MeshBasicMaterial({ color: COR.tinta, transparent: true })); marca.position.z = -0.0068; gVira.add(marca);
-  const riscoFixo = new THREE.Mesh(new THREE.BoxGeometry(0.0034, 0.011, 0.0012), new THREE.MeshBasicMaterial({ color: COR.sentido, transparent: true })); riscoFixo.position.copy(V([EIXO_VIRA[0], EIXO_VIRA[1] - 40, -7])); gG.add(riscoFixo);
+  const riscoFixo = new THREE.Mesh(new THREE.BoxGeometry(0.0034, 0.011, 0.0012), new THREE.MeshBasicMaterial({ color: COR.sentido, transparent: true })); riscoFixo.position.copy(V([EIXO_VIRA[0], EIXO_VIRA[1] - 40, -7])); gMotor.add(riscoFixo);
   const biela = forma('biela', 'motor.biela', new THREE.BoxGeometry(0.011, BIELA / 1000, 0.008), '#a9b0bb'), pinoBiela = forma('biela_pino', 'motor.biela', cil(6, 30), '#e3e7ee');
   const olhal = forma('biela_olhal', 'motor.biela', cil(10.5, 9), '#a9b0bb');
 
@@ -142,10 +145,10 @@ export function cenaInjecao(est: Estudio) {
   const ar = new THREE.InstancedMesh(new THREE.CapsuleGeometry(0.0012, 0.0032, 3, 8), new THREE.MeshBasicMaterial({ color: COR.ar, transparent: true }), AR_LONGO); ar.frustumCulled = false; ar.renderOrder = 6; gG.add(ar);
   const caminhoAr = (lado: number, abre: number): P3[] => {
     const y = Math.min(13.5, 8.5 + 7.5 * Math.cos((abre * Math.PI) / 180)) * lado;
-    return ([[-84, 0.55 * y], [-38, 0.7 * y], [-17, y], [17, y], [36, 0.7 * y], [52, 4 + 0.45 * y], [76, 6 + 0.35 * y], [93, 4 + 0.25 * y], [105, -2 + 0.15 * y], [112, -11], [115, -21]] as [number, number][]).map(([x, h], i): P3 => (i ? noDuto([x, h, -3], 2) : [x, h, -3]))
-      .concat([[116 + 9 * lado, -31, -3], [128 + 10 * lado, -44, -3], [135 + 16 * lado, -47, -3]]);
+    return [...[[-84, 0.55 * y, -3], [-38, 0.7 * y, -3], [-17, y, -3], [17, y, -3], [36, 0.7 * y, -3]] as P3[], ...([[54, 6.3 + 0.45 * y, -3], [76, 6.4 + 0.35 * y, -3], [93, 4 + 0.25 * y, -3], [105, -2 + 0.15 * y, -3], [112, -11, -3], [115, -21, -3]] as P3[]).map(doMotor)].map((p, i): P3 => (i ? noDuto(p, 2) : p))
+      .concat(([[116 + 9 * lado, -31, -3], [128 + 10 * lado, -44, -3], [135 + 16 * lado, -47, -3]] as P3[]).map(doMotor));
   };
-  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, [52, 4, -4], [64, 6, -4], [80, 6, -4], [94, 4, -4], [105, -2, -4], [112, -12, -4], [115, -22, -4], [120, -35, -3], [132, -47, -3]];
+  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, ...([[52, 6, -4], [64, 6.4, -4], [80, 6, -4], [94, 4, -4], [105, -2, -4], [112, -12, -4], [115, -22, -4], [120, -35, -3], [132, -47, -3]] as P3[]).map(doMotor)];
   /** Com a caixa do filtro à vista, o ar vem de longe: pelo duto da tampa, através do papel, até o corpo de borboleta. */
   const ANTES = [1, -1].map((lado) => [...DUTO_AR.map(([x, y, z]): P3 => [x, y + 5 * lado, z]), ...dentroDaCaixa(lado)]);
   const daqui = (pts: P3[], lado: number): P3[] => [...lisa(ANTES[lado]), ...pts.slice(1)];
@@ -165,8 +168,9 @@ export function cenaInjecao(est: Estudio) {
       if (fechada && !peloDesvio && p && p[0] < -4 && !longe) p = n % 3 ? null : p;
       if (fechada && !peloDesvio && longe && p && p[0] > -8 && s > total * 0.7) p = null;
       const fechadaV = q.ar === 'ciclo' ? entra < 0.12 : false;
-      if (p && p[0] > 96 && p[1] < -20 && fechadaV) p = null;   // o ar para antes da cabeça da válvula fechada
-      if (p && p[1] < CILINDRO.teto && p[0] > 90 && (q.ar !== 'ciclo' || p[1] < topo)) p = null;
+      const nm = p && noMotor(p);       // o mesmo ponto, com o cilindro em pé
+      if (nm && nm[0] > 96 && nm[1] < -20 && fechadaV) p = null;   // o ar para antes da cabeça da válvula fechada
+      if (p && nm && nm[1] < CILINDRO.teto && nm[0] > 90 && (q.ar !== 'ciclo' || nm[1] < topo)) p = null;
       if (!p || (!fechada && acaso(i, 9) > passa + 0.25)) { M.compose(ZERO, Q.identity(), ZERO); ar.setMatrixAt(i, M); continue; }
       const d = P.set(t[0] - p[0], t[1] - p[1], t[2] - p[2]); if (d.lengthSq() < 1e-6) d.set(1, 0, 0); Q.setFromUnitVectors(Yc, d.normalize()); const e = maior * Math.min(1, (longe ? 30 : 6) * Math.min(u, 1 - u) + 0.3);
       M.compose(P.set(p[0] / 1000, p[1] / 1000, p[2] / 1000), Q, ESC.set(e, e, e)); ar.setMatrixAt(i, M);
@@ -189,7 +193,7 @@ export function cenaInjecao(est: Estudio) {
 
   // ---------- Setas: o caminho da gasolina, as forças na agulha e no regulador, o cabo, e para que lado gira ----------
   const olho = new THREE.Vector3(), inv = new THREE.Quaternion(), F = { volta: fita(gG, 1), ima: fita(gG, 1), mola: fita(gG, 1), reg: fita(gG, 1), cabo: fita(cena, 1), punho: fita(gG, 1), ar: fita(gG, 1), vira: fita(gG, 1), pistao: fita(gG, 1) };
-  const gArco = new THREE.Group(); gArco.rotation.y = -Math.PI / 2; gArco.position.copy(V(EIXO_VIRA)); gG.add(gArco); const arcoVira = fita(gArco, 1);
+  const gArco = new THREE.Group(); gArco.rotation.y = -Math.PI / 2; gArco.position.copy(V(EIXO_VIRA)); gMotor.add(gArco); const arcoVira = fita(gArco, 1);
   const gPunhoArco = new THREE.Group(); cena.add(gPunhoArco); const arcoPunho = fita(gPunhoArco, 1);
   const seta = (f: Fita, sim: boolean, dt: number, quente: boolean, pts: P3[], cor: number, meia: number, borda: number = COR.claro, ate = 1e5, o = olho) => { if (sim) porForca(f, arredonda(pts, 7), ate, o, [], cor, meia, borda); f.mostra(sim, dt, quente); };
 
@@ -198,7 +202,7 @@ export function cenaInjecao(est: Estudio) {
   const C: P3 = paraGlb([-60, 768, -369]);   // a central, no lugar dela na moto
   const SINAIS: P3[][] = [
     [[0, -34, 44], [-30, -30, 66], [-110, 40, 20], [-230, 90, -40], C], [[-14, 42, 30], [-70, 80, 10], [-220, 110, -40], C],
-    [[37, -14.7, 32], [14, -32, 46], [-60, -14, 52], [-200, 70, 0], C], [[174, -167, -24], [92, -160, -50], [-60, -90, -56], [-230, 40, -60], C], [[195, 37, 0], [184, 118, -24], [60, 122, -40], [-120, 140, -55], C],
+    [doMotor([37, -14.7, 32]), [14, -32, 46], [-60, -14, 52], [-200, 70, 0], C], [[47 + LEVA_ROTOR[0], -89 + LEVA_ROTOR[1], -24], [LEVA_ROTOR[0] - 35, LEVA_ROTOR[1] - 82, -50], [-60, -90, -56], [-230, 40, -60], C], [doMotor([195, 37, 0]), doMotor([184, 118, -24]), [60, 122, -40], [-120, 140, -55], C],
   ];
   const ORDEM: P3[] = [C, [-220, 80, -34], [-90, 70, -12], [-28, 68, -4], noInjetor(33, 21)];
   const mapaLuz = luz('176,86,232');
@@ -223,7 +227,7 @@ export function cenaInjecao(est: Estudio) {
   solto('manopla', cx(19, 112), '#59606c', 'plastico', gPunho); solto('ponta', cx(21, 8), '#aab1bb', 'aco', gPunho).m.position.x = 0.06;
   for (const [k, cor] of [[0, '#e0218a'], [1, '#e8ecf2'], [2, '#e8ecf2']] as const) { const g = new THREE.BoxGeometry(0.108, 0.007, 0.003).translate(0, 0, 0.0197); g.rotateX((-k * 2 * Math.PI) / 3 - 0.9); solto(`risco${k}`, g, cor, 'plastico', gPunho); }
   const caboMat = material('#7c8591', 'plastico'), cabo = new THREE.Mesh(new THREE.BufferGeometry(), caboMat.mat), vCabo = guardar('cabo', cabo, caboMat.mat, 'solta', cena, 'injecao.cabo_acelerador', 'punho_cabo');
-  const ANTES_POLIA: P3[] = ([[322, 862, -1086], [290, 836, -1088], [190, 830, -1085], [60, 812, -1080], [-30, 797, -1075], [-70, 775, -1020], [-80, 745, -930], [-80, 730, -840], [-80, 690, -800]] as P3[]);
+  const ANTES_POLIA: P3[] = ([[322, 862, -1086], [290, 836, -1088], [190, 830, -1085], [60, 812, -1080], [-30, 797, -1075], [-70, 775, -1020], [-80, 745, -930], [-80, 722, -820], [-80, 675, -766]] as P3[]);
   let caboDe = NaN, caboPts: P3[] = [];
   function porCabo(graus: number) {
     if (Math.abs(graus - caboDe) < 0.3) return; caboDe = graus; caboPts = [...ANTES_POLIA, ...[...CAPA_CABO.slice().reverse(), ...caminhoCabo(graus)].map(doGlb)];
@@ -231,11 +235,11 @@ export function cenaInjecao(est: Estudio) {
   }
 
   // ---------- Faísca na queima, e a bobina que liga ----------
-  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V([135, -28, -2])); gG.add(faisca);
+  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V(doMotor([135, -28, -2]))); gG.add(faisca);
 
   // ---------- Luz e sombra: a sombra se ajusta ao que se olha, e um apoio escuro, embaixo, dá o chão nos cortes ----------
   const sol = cena.children.find((o): o is THREE.DirectionalLight => o instanceof THREE.DirectionalLight && o.castShadow)!; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -0.0003; sol.intensity = 2.5;
-  const ALVO: Partial<Record<VerI, [P3, number]>> = { tubo: [[40, 0, 0], 0.11], injetor: [noInjetor(18, 6), 0.045], bomba: [[75, 190, 0], 0.26], ciclo: [[70, -50, 0], 0.18], corpo: [[0, 10, 0], 0.1] };
+  const ALVO: Partial<Record<VerI, [P3, number]>> = { tubo: [[40, 4, 0], 0.11], injetor: [noInjetor(18, 6), 0.045], bomba: [[75, 190, 0], 0.26], ciclo: [doMotor([70, -50, 0]), 0.18], corpo: [[0, 10, 0], 0.1] };
   let solEm = '';
   function porSol(o: VerI) {
     if (o === solEm) return; solEm = o; const [c, r] = ALVO[o] ?? [[0, 40, 0] as P3, 0.4]; sol.target.position.copy(mundo(c)); sol.position.copy(sol.target.position).add(new THREE.Vector3(0.42, 0.55, 0.36)); sol.target.updateMatrixWorld();
@@ -243,7 +247,7 @@ export function cenaInjecao(est: Estudio) {
   }
   const tela = document.createElement('canvas'); tela.width = tela.height = 128; const cx2 = tela.getContext('2d')!, grad = cx2.createRadialGradient(64, 64, 0, 64, 64, 64); grad.addColorStop(0, 'rgba(0,0,0,1)'); grad.addColorStop(0.55, 'rgba(0,0,0,.55)'); grad.addColorStop(1, 'rgba(0,0,0,0)'); cx2.fillStyle = grad; cx2.fillRect(0, 0, 128, 128);
   const mapaSombra = new THREE.CanvasTexture(tela);
-  const apoios = ([['tubo', [60, -112, -4], 230, 90], ['ciclo', [72, -200, -4], 180, 90]] as [VerI, P3, number, number][]).map(([ver, em, l, f]) => {
+  const apoios = ([['tubo', [60, -112, -4], 230, 90], ['ciclo', doMotor([110, -205, -4]), 180, 90]] as [VerI, P3, number, number][]).map(([ver, em, l, f]) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(l / 1000, f / 1000), new THREE.MeshBasicMaterial({ map: mapaSombra, transparent: true, depthWrite: false })); const pai = new THREE.Group(); pai.rotation.y = Math.PI / 2; pai.position.copy(mundo(em)); pai.add(m); m.rotation.x = -Math.PI / 2; m.renderOrder = 1; cena.add(pai); return { ver, m };   // no chão da cena, e não no da admissão
   });
 
@@ -352,7 +356,7 @@ export function cenaInjecao(est: Estudio) {
     // O ar entra: uma seta na boca do corpo.
     seta(F.ar, s && (o === 'tubo' || o === 'corpo') && livreOu(o), dt, quente, o === 'tubo' ? [[-64, -14, 2], [-38, -10, 2]] : [[-86, 0, 0], [-46, 0, 0]], COR.ar, o === 'tubo' ? 1.4 : 1.2 + 2.4 * (q.mov.borboleta / 80), 0x0a2c55);
     const sobe = Math.sin(a) < -0.25 ? 1 : Math.sin(a) > 0.25 ? -1 : 0;
-    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, sobe > 0 ? [[184, -75, 0], [184, -39, 0]] : [[184, -39, 0], [184, -75, 0]], COR.sentido, 1.6);
+    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, (sobe > 0 ? [[184, -75, 0], [184, -39, 0]] as P3[] : [[184, -39, 0], [184, -75, 0]] as P3[]).map(doMotor), COR.sentido, 1.6);
   }
   const livreOu = (o: VerI) => o !== 'tubo' || kCorte > 0.95;
 
@@ -373,7 +377,7 @@ export function cenaInjecao(est: Estudio) {
       const d = spans.get(n)!, s = estado(n); if ((d.dataset.estado ?? '') !== s) { d.dataset.estado = s; d.innerHTML = s ? `${n.t}<i class="ol-estado">: ${s}</i>` : n.t; } d.classList.toggle('sel', !!q.selecionada && idNome(n) === q.selecionada);
       let em = n.em;
       if (!n.p.startsWith('@')) {
-        const v = vivas.get(n.p === 'tanque' ? 'tanque_casco_cima' : n.p); if (!v || v.op < 0.1) continue; const k = ex > 0 ? separar(n.p, quantoSepara(n.p)) : [0, 0, 0]; em = [em[0] + k[0], em[1] + k[1] - (n.p === 'pistao' ? q.mov.pistao : 0), em[2] + k[2]]; if (NO_MODULO.has(n.p)) em = noModulo(em);
+        const v = vivas.get(n.p === 'tanque' ? 'tanque_casco_cima' : n.p); if (!v || v.op < 0.1) continue; const k = ex > 0 ? separar(n.p, quantoSepara(n.p)) : [0, 0, 0]; const ds = n.p === 'pistao' ? giraMotor([0, -q.mov.pistao, 0]) : [0, 0, 0]; em = [em[0] + k[0] + ds[0], em[1] + k[1] + ds[1], em[2] + k[2]]; if (NO_MODULO.has(n.p)) em = noModulo(em);
         const md = q.mover[v.id] ?? (PARTES_CAIXA[n.p] ? q.mover['injecao.caixa_filtro_ar'] : undefined); if (md) { const g = aoGlb([-md[2], md[1], md[0]]); em = [em[0] + g[0], em[1] + g[1], em[2] + g[2]]; }
       } else if (ex > 0.004 || (SEM_GLB.has(n.p) && ![...vivas.values()].some((v) => v.id === SOLTOS[n.p] && v.op > 0.1))) continue;
       out.push(...projeta(d, gG.localToWorld(V(em))));

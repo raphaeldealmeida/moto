@@ -6,7 +6,7 @@ import { ficha } from '../../catalogo';
 import { num } from '../comum';
 import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 import { PRESSAO, type Historia } from './conta';
-import { dirGlb, doGlb } from './pecas';
+import { dirGlb, doGlb, ORIGEM } from './pecas';
 
 export type VerI = 'tudo' | 'ar' | 'gasolina' | 'comando' | 'evap' | 'tubo' | 'corpo' | 'injetor' | 'bomba' | 'ciclo';
 export type NomeVistaI = 'lado' | 'tubo' | 'tanque' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'bomba' | 'evap' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'abertaCaixa' | 'desmonta' | 'direita' | 'esquerda' | 'admissao' | 'porTanque' | 'filtro' | 'cima';
@@ -14,26 +14,28 @@ export type NomeVistaI = 'lado' | 'tubo' | 'tanque' | 'injetor' | 'punho' | 'cen
 const g = (a: P3, d: P3, w: number, h: number, moto = 0, up?: P3): Vista => ({ a: doGlb(a), d: up ? dirGlb(d) : [d[2], d[1], -d[0]], w, h, moto, ...(up ? { up: dirGlb(up) } : {}) });
 /** Vista dada no referencial da cena. */
 const c = (a: P3, d: P3, w: number, h: number, moto = 0): Vista => ({ a, d, w, h, moto });
+/** O mesmo, com o ponto a partir do eixo da borboleta: a vista anda com a admissão (P116). */
+const b = ([x, y, z]: P3, d: P3, w: number, h: number, moto = 0): Vista => c([ORIGEM[0] + x, ORIGEM[1] + y, ORIGEM[2] + z], d, w, h, moto);
 const S = Math.SQRT1_2;
 const VISTAS: Record<NomeVistaI, Vista> = {
   lado: c([0, 500, -680], [1, 0.1, -0.1], 2150, 1240, 1),
-  tubo: c([8, 608, -770], [0.84, 0.3, 0.46], 238, 184),
+  tubo: b([8, -3, -58], [0.84, 0.3, 0.46], 238, 184),
   tanque: c([-8, 756, -839], [0.93, 0.2, -0.3], 370, 300),
   injetor: g(noInjetor(9, 4), [0.25, 0.4, 0.88], 48, 54, 0, [-S, S, 0]),
   punho: c([205, 765, -900], [0.52, 0.68, 0.52], 650, 540, 0.34),
   central: c([0, 614, -606], [0.96, 0.2, 0.18], 580, 420, 0.34),
-  ciclo: c([14, 530, -798], [0.9, 0.2, 0.36], 262, 316),
-  corpo: c([-2, 626, -722], [-0.5, 0.3, 0.75], 190, 150),
+  ciclo: b([14, -81, -86], [0.9, 0.2, 0.36], 262, 316),
+  corpo: b([-2, 15, -10], [-0.5, 0.3, 0.75], 190, 150),
   bomba: g(noModulo([-4, 210, -6]), [0.36, 0.28, 0.89], 210, 130),
   evap: c([0, 820, -590], [0.75, 0.45, 0.5], 860, 480, 0.3),
   aberta: c([-55, 803, -560], [0.93, 0.2, 0.32], 1120, 1120),
-  abertaInj: c([-2, 716, -728], [0.98, 0.14, -0.16], 185, 200),
+  abertaInj: b([-2, 105, -16], [0.98, 0.14, -0.16], 185, 200),
   abertaBomba: g(noModulo([-20, 318, -10]), [0.08, 0.09, 1], 264, 290),
   abertaCaixa: c([8, 764, -370], [0.8, 0.3, -0.5], 600, 580),
   desmonta: c([20, 772, -748], [1, 0.34, -0.55], 560, 470, 0.25),
   direita: c([30, 700, -720], [1, 0.12, -0.15], 900, 740, 0.6),
   esquerda: c([-30, 700, -720], [-1, 0.12, -0.15], 900, 740, 0.6),
-  admissao: c([14, 604, -760], [1, 0.45, 0.22], 330, 250, 0.2),
+  admissao: b([14, -7, -48], [1, 0.45, 0.22], 330, 250, 0.2),
   porTanque: c([0, 858, -790], [1, 0.3, -0.25], 500, 330, 0.3),
   filtro: g(noFiltro(52, 8, 14), [0.3, -0.12, -1], 250, 170, 0.15),
   cima: c([0, 650, -700], [0.05, 1, 0.03], 900, 640, 0.6),
@@ -41,9 +43,9 @@ const VISTAS: Record<NomeVistaI, Vista> = {
 /** Em tela estreita, o que é comprido é visto de outro jeito. */
 const EM_PE: Partial<Record<NomeVistaI, Vista>> = {
   lado: c([0, 500, -780], [1, 0.1, -0.1], 1500, 1150, 1),
-  tubo: c([2, 607, -772], [0.86, 0.3, 0.42], 240, 190),
+  tubo: b([2, -4, -60], [0.86, 0.3, 0.42], 240, 190),
   punho: c([190, 760, -910], [0.3, 0.76, 0.57], 720, 680, 0.34),
-  central: c([0, 628, -606], [0.96, 0.2, 0.18], 590, 420, 0.34),
+  central: c([0, 618, -606], [0.96, 0.2, 0.18], 590, 440, 0.34),
   tanque: c([-8, 764, -790], [0.93, 0.2, -0.3], 310, 380),
   injetor: g(noInjetor(16, 4), [0.25, 0.4, 0.88], 50, 80, 0, [-S, S, 0]),
 };

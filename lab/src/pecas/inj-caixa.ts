@@ -18,10 +18,10 @@ export const NOMES_CAIXA = Object.keys(PARTES_CAIXA);
 /** As fichas que só existem dentro da caixa. */
 export const FICHAS_CAIXA = new Set(Object.values(PARTES_CAIXA).map((p) => p.ficha));
 
-/** O meio do duto, da boca até a tampa. Comprimento e curva vista de cima pelas fotos. Corre num plano só, subindo 17 graus em relação à tampa (nas fotos, uns 27): com o motor e o tanque do 3D onde estão, mais do que isso bate na unidade do ABS (P101). */
-export const DUTO_AR: P3[] = [[123, 145.3, -66], [123, 145.3, -29.6], [123, 145.3, 5.7], [123, 145.3, 41.1], [120, 144.4, 55.7], [111.7, 141.8, 68.1], [99.2, 138, 76.3], [84.6, 133.5, 79.1], [70, 129.1, 76], [34.6, 118.3, 60.8], [-6.7, 105.6, 43.2], [-48, 93, 25.5], [-61, 93, 25]];
+/** O meio do duto, da boca até a tampa. Curva e comprimento pelos anéis das fotos, apertados para caber. Corre num plano só, subindo 25,5 graus em relação à tampa (nas fotos, uns 27), o que na moto é quase a horizontal (P116). */
+export const DUTO_AR: P3[] = [[151.0, 200.9, -65.0], [149.2, 200.0, -48.6], [147.3, 199.1, -32.1], [145.5, 198.2, -15.7], [143.5, 197.3, 0.7], [140.5, 195.9, 16.9], [135.3, 193.4, 32.5], [128.0, 189.9, 46.9], [117.1, 184.7, 58.0], [103.1, 178.0, 63.9], [88.3, 171.0, 66.2], [73.4, 163.9, 66.6], [58.5, 156.8, 66.1], [43.6, 149.6, 64.3], [29.0, 142.7, 60.7], [15.3, 136.1, 54.2], [2.7, 130.1, 45.3], [-10.2, 124.0, 36.8], [-23.4, 117.7, 29.1], [-36.7, 111.3, 21.5], [-50.0, 105.0, 14.0], [-53.2, 103.5, 12.2]];
 /** Do duto à boca do corpo de borboleta: pela tampa, através do elemento (de cima para baixo) e pela boca de dentro do tubo de ligação. */
-export const dentroDaCaixa = (lado: number): P3[] => [[-92, 97, 20 + 16 * lado], [-132, 92, 6 + 38 * lado], [-148, 64, 2 + 44 * lado], [-150, 38, 42 * lado], [-144, 8, 34 * lado], [-130, -28, 22 * lado], [-116, -44, 9 * lado], [-112, -28, 5 * lado], [-104, -10, 5 * lado], [-88, -1, 6 * lado], [-60, 0, 7 * lado]];
+export const dentroDaCaixa = (lado: number): P3[] => [[-92, 92, 20 + 16 * lado], [-132, 95, 6 + 38 * lado], [-148, 64, 2 + 44 * lado], [-150, 38, 42 * lado], [-144, 8, 34 * lado], [-130, -28, 22 * lado], [-116, -44, 9 * lado], [-112, -28, 5 * lado], [-104, -10, 5 * lado], [-88, -1, 6 * lado], [-60, 0, 7 * lado]];
 /** Entre que alturas fica o papel do elemento. */
 export const PAPEL: [number, number] = [40, 64];
 

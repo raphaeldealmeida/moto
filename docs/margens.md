@@ -568,6 +568,27 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Abaixo
 
 **Resultado (01/01/2027):** os itens 1 a 7 passam; **o 8 não passou**. Duto com 317 mm, a 17° da tampa. Primeira rodada: 3,0, 2,6 e 2,7 (média 2,77; a forma da P99, 2,13). Segunda, depois da correção e com juízes novos: 2,8, 3,2 e 2,9 (média 2,97; a da P99, 2,27). Os seis acham a nova mais parecida. Publicada assim, com o motivo na ficha: a tampa é rasa e o duto sobe pouco porque o tanque e o motor do 3D não deixam espaço, e o cotovelo ficou fechado demais. Laudo em `docs/lotes/conferencia-p101.md`.
 
+## P116: lugar do motor no 3D (regra escrita antes de mover qualquer peça e de julgar, 01/01/2027)
+
+**Só verificação.** As figuras entram na montagem; nenhum dado publicado é previsto.
+**Medida** (`ref/blender/medir_motor.py`; tabela, faixas e lista do que depende do lugar em `docs/lotes/lugar-motor-p116.md`): virabrequim em 760 ± 12 mm à frente do contato traseiro e 376 ± 10 mm do chão; cilindro 10 ± 2° para a frente; eixo de entrada do câmbio em 678 ± 9 e 387 ± 7. Fontes: duas fotos do giro da UG2, duas fotos do dono, a foto do motor de 2025 no quadro e, da versão anterior, o desenho de lado da nota de treinamento e a carcaça do manual de serviço. No 3D: 772,6 e 396,3, e 20,05°.
+**Regra de decidir:** só se move se as figuras concordarem dentro da faixa. Concordam.
+**O que muda:** virabrequim em 772 e 377, cilindro a 10°. O eixo de entrada fica, e o triângulo do câmbio fica de fora (distância entre os eixos fraca, de 36 a 59 mm; e o ângulo da corrente entra em experimento).
+
+Passa se:
+1. o lugar tem fonte e faixa em `dados/fatos.json`, e sai de um ponto só do código (`refTrem`);
+2. nenhuma malha de página fica solta: cada malha presa ao motor anda com a forma simples dela, ou o motivo está escrito;
+3. a lista de `pares-por-dentro.ts` tem 104 pares ou menos, 12 ou menos como erro, e nenhum par novo de erro sem motivo medido;
+4. a distância do pinhão à coroa continua 643,8 mm, a da corrente de 108 elos;
+5. nenhuma conta de experimento muda, e `ref/casos` não muda;
+6. a saída do corpo de borboleta encontra a boca do cabeçote: vão de 0 a 10 mm e menos de 6 mm de lado;
+7. nas vistas de cada página de sistema, as peças nomeadas ficam dentro do quadro, em tela larga e em 390 pixels, pela conta da câmera;
+8. testes, tipos, build e `unittest` passam.
+
+**Tampa do filtro com o duto** (só depois de o motor estar no lugar): três juízes sem contexto dão nota de 1 a 5 a pares foto | modelo, com a versão de antes junto (2,97 na P101), em ordem trocada e sem dizer qual é a nova. Passa com média de 3,5 ou mais, sem arredondar. Uma correção é permitida, com três juízes novos. Abaixo disso, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
+
+**Resultado (01/01/2027):** os oito itens passam, pelas contas, pelos testes e por imagens do Blender; nenhuma tela foi aberta. No item 7, três nomes que já saíam do quadro antes da P116 continuam assim (lista no laudo). Virabrequim em 772 e 377 mm, cilindro a 10°. Pares: 101 (eram 104), 12 como erro, os mesmos de antes. **Tampa com o duto:** na primeira rodada, 3,4, 3,5 e 3,5 (média 3,47, não passou); depois da correção permitida, com três juízes novos, 3,5, 3,5 e 3,6 (**média 3,53, passa**, no limite). A forma da P101 teve 2,73 nas duas rodadas. Os seis acham a nova mais parecida. Laudo em `docs/lotes/conferencia-p116.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -648,3 +669,4 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Abaixo
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |
 | 01/01/2027 | P110 · Platô da embreagem (regra escrita antes, commit 3f4f2c6; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada, no limite: face do motor 3,5 (3,33 na primeira; forma anterior, 2,0). Face das torres, sem foto: 2,83 de plausibilidade |
 | 01/01/2027 | P101 · Admissão inclinada (regra escrita antes, commit 68474cb; só verificação) | nenhuma; fato novo `injecao.admissao_inclinacao` | Inclinação medida em quatro figuras: 30° (26 a 34); o desenho usa 26°. Geometria, vizinhos e câmeras passam. **Tampa com o duto não passou:** 2,97 contra 3,5 (forma da P99, 2,27) |
+| 01/01/2027 | P116 · Lugar do motor no 3D (regra escrita antes, commit 005257b; só verificação) | nenhuma; fato novo `motor.virabrequim_altura`; `motor.inclinacao_cilindro` de 0,35 para 0,1745 rad | Virabrequim 20 mm mais baixo e cilindro a 10°, por sete figuras. Pares que se tocam: 104 para 101. Tampa do filtro com o duto passou na segunda rodada, no limite: 3,53 (3,47 na primeira; forma da P101, 2,73) |

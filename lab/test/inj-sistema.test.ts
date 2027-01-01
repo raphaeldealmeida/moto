@@ -5,7 +5,7 @@ import { entradaConsumo } from '../src/parametros';
 import { CILINDRO, INDICE_MOLA_INJ, KMH_MAX, KMH_MIN, movimento, NOMES_INJ, PARTES_INJ, posMolaInj, regime, type Movimento } from '../src/pecas/inj-viva';
 import { A, consumo, DURA, instante, LENTA, PARADA, regimeDe, type Historia } from '../src/ui/inj/conta';
 import { BIELA, EIXO_VIRA, FORA, MANIVELA, PINO } from '../src/ui/inj/pecas';
-import { DO_TANQUE, giroDoSensor, nivelDe, NO_MODULO, noModulo, noTanque, lisa, MANGUEIRA, MANGUEIRA_FILTRO, PELO_FILTRO } from '../src/pecas/inj-tanque';
+import { daGlb, DO_TANQUE, giroDoSensor, nivelDe, NO_MODULO, noModulo, noTanque, lisa, MANGUEIRA, MANGUEIRA_FILTRO, PELO_FILTRO } from '../src/pecas/inj-tanque';
 import { dentroDaCaixa, DUTO_AR, NOMES_CAIXA, PAPEL } from '../src/pecas/inj-caixa';
 import { posta, separar } from '../src/ui/inj/separar';
 import { dentro, pecasDoGlb, penetra, solido, type P, type Solido } from './glb';
@@ -70,7 +70,7 @@ describe('injeção no molde: o que passou a se mexer não atravessa nada', () =
     for (const n of ['tanque_casco_cima', 'tanque_casco_baixo']) { const a = solido(g, 0, 3), b = solido(bruto.get(n)!, 0, 4); expect(cruza(a, b), n).toBe(0); }
     for (let l = 0.5; l <= 12; l += 0.5) expect(nivelDe(l)).toBeGreaterThan(nivelDe(l - 0.5));
     // O volume abaixo de cada nível é o dos litros: pontos de 5 mm no oco.
-    const S = solido(g, 0, 9), ys: number[] = [], min = S.min, max = S.max; for (let x = min[0] + 2.5; x < max[0]; x += 5) for (let y = min[1] + 2.5; y < max[1]; y += 5) for (let z = min[2] + 2.5; z < max[2]; z += 5) if (dentro(S, x, y, z)) ys.push(y);
+    const S = solido(g, 0, 9), ys: number[] = [], min = S.min, max = S.max; for (let x = min[0] + 2.5; x < max[0]; x += 5) for (let y = min[1] + 2.5; y < max[1]; y += 5) for (let z = min[2] + 2.5; z < max[2]; z += 5) if (dentro(S, x, y, z)) ys.push(daGlb([x, y, z])[1]);      // na vertical da moto
     for (const l of [3, 6, 9, 12]) expect((ys.filter((y) => y < nivelDe(l)).length * 125) / 1e6, `${l} L`).toBeCloseTo(l, 0);
   }, 60000);
   it('o tubo de ligação da caixa do filtro veste a boca do corpo de borboleta (P97)', () => {

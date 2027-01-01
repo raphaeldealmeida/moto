@@ -1,5 +1,5 @@
 // A partida por dentro: vistas, passos, textos, nomes e caminho da força. Dados da página da elétrica (f5unica.ts).
-import { DENTES, EIXOS, REDUCAO, type P3 } from '../../pecas/partida-viva';
+import { DENTES, EIXOS, noTrem, REDUCAO, type P3 } from '../../pecas/partida-viva';
 import { EVENTOS, suave, type Falha } from '../../pecas/partida-viva2';
 import { num } from '../comum';
 import type { Acabamento } from '../estudio';
@@ -10,13 +10,13 @@ const E = EVENTOS;
 // ---------- Vistas: para onde olha, de onde, e a largura e a altura (mm) que precisam caber ----------
 export type VistaPart = [P3, P3, number, number, [number, number]?];
 /** Em tela larga, o trem deitado: o motor de partida à esquerda e o virabrequim à direita. */
-export const DEITADO: [number, number] = [0.91, -0.41];
+export const DEITADO: [number, number] = noTrem(0.91, -0.41);
 const L = EIXOS.lim;
 export const VISTAS = {
-  geral: [[10, 42, -38], [0.46, 0.2, 1], 215, 245], caminho: [[20, 44, -40], [0.24, 0.5, 1], 232, 150, DEITADO],
-  trem: [[21, 40, -42], [0.1, 0.22, 1], 222, 172, DEITADO], corte: [[0, 0, -34], [0, 0, 1], 132, 132], travas: [[0, 27, -31], [0, 0, 1], 46, 36],
+  geral: [[...noTrem(10, 42), -38], [0.46, 0.2, 1], 215, 245], caminho: [[...noTrem(20, 44), -40], [0.24, 0.5, 1], 232, 150, DEITADO],
+  trem: [[...noTrem(21, 40), -42], [0.1, 0.22, 1], 222, 172, DEITADO], corte: [[0, 0, -34], [0, 0, 1], 132, 132], travas: [[0, 27, -31], [0, 0, 1], 46, 36],
   limLargo: [[L[0] - 16, L[1] - 14, -40], [0.24, 0.14, 1], 135, 135], limitador: [[L[0], L[1] + 4, -42], [0.3, 0.18, 1], 84, 92],
-  aberta: [[18, 40, 50], [1, 0.3, 0.45], 560, 275],
+  aberta: [[...noTrem(18, 40), 50], [1, 0.3, 0.45], 560, 275],
 } satisfies Record<string, VistaPart>;
 export type NomeVista = keyof typeof VISTAS;
 

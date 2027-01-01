@@ -2,7 +2,7 @@
 // (relé, caixa de fusíveis, painel, cabos de partida e de terra), a que peça do grafo cada malha pertence e para onde cada uma vai ao
 // desmontar. Puro (sem Three.js). Referencial (mm): o de elet-viva.ts e de partida-viva.ts, que têm a mesma origem.
 import { refEletrica, geometriaEletrica } from './eletrica';
-import { conjuntoDe, FIOS_MOTO, levar, MOTO, naCena, NA_MOTO, porEm, type Conjunto, type FioMoto, type Lugar } from './elet-moto';
+import { conjuntoDe, doQuadro, FIOS_MOTO, levar, MOTO, naCena, NA_MOTO, porEm, type Conjunto, type FioMoto, type Lugar } from './elet-moto';
 import { PARTES_ELET, type Fio, type P3 } from './elet-viva';
 import { EIXOS, pose, type Giros, type Pose } from './partida-viva';
 
@@ -48,11 +48,11 @@ const CF = naCena(r.caixaFusiveis), PAINEL = naCena(r.painel), BORNE: P3 = [EIXO
 /** Do primeiro ponto ao último é o sentido da corrente positiva: para dentro da bateria em `rele` e `bateria`; para o motor de partida em `partida`. */
 export const FIOS_U: Record<FioU, Fio> = {
   ...FIOS_MOTO,
-  rele: { cor: VERM, r: 2, p: [E, [212, 316, -88], [236, 322, -165], [276, 312, -218], [274, 286, -237], noRele([12.6, 18.2, 12.5])] },
-  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 12, POLO[1] + 24, POLO[2] + 2], [304, 350, -220], [296, 400, -184], [306, 420, -142], [MAIS[0] - 6, MAIS[1] + 14, MAIS[2] - 8], MAIS] },
-  painel: { cor: VERM, r: 1.6, p: [E, [214, 304, -31], [270, 314, -27], [420, 376, -26], [540, 432, -42], [650, 460, -110], [CF[0] - 30, CF[1] - 6, CF[2]], [CF[0], CF[1] + 5, CF[2]], [CF[0] - 24, CF[1] + 14, CF[2] + 34], [645, 478, -96], [540, 448, -36], [420, 390, -20], [270, 328, -20], [205, 322, -24], [180, 372, -30], [30, 428, -34], [-130, 462, -60], [-236, 520, -96], [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
-  partida: { cor: VERM, r: 2.6, p: [POLO2, [POLO2[0] - 4, POLO2[1] - 16, POLO2[2] - 9], [272, 198, -240], [225, 178, -192], [180, 173, -152], [110, 188, -134], [60, 182, -131], BORNE] },
-  terra: { cor: PRETO, r: 2.4, p: [MENOS, [MENOS[0] + 12, MENOS[1] + 11, MENOS[2] - 6], [474, 462, -150], [470, 438, -198], [410, 362, -207], [346, 280, -208], [318, 214, -206], [286, 178, -196], [230, 128, -140], [165, 92, -90], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
+  rele: { cor: VERM, r: 2, p: [E, doQuadro([212, 316, -88]), doQuadro([236, 322, -165]), doQuadro([276, 312, -218]), doQuadro([274, 286, -237]), noRele([12.6, 18.2, 12.5])] },
+  bateria: { cor: VERM, r: 2.6, p: [POLO, [POLO[0] + 12, POLO[1] + 24, POLO[2] + 2], doQuadro([304, 350, -220]), doQuadro([296, 400, -184]), doQuadro([306, 420, -142]), [MAIS[0] - 6, MAIS[1] + 14, MAIS[2] - 8], MAIS] },
+  painel: { cor: VERM, r: 1.6, p: [E, doQuadro([214, 304, -31]), doQuadro([270, 314, -27]), doQuadro([420, 376, -26]), doQuadro([540, 432, -42]), doQuadro([650, 460, -110]), [CF[0] - 30, CF[1] - 6, CF[2]], [CF[0], CF[1] + 5, CF[2]], [CF[0] - 24, CF[1] + 14, CF[2] + 34], doQuadro([645, 478, -96]), doQuadro([540, 448, -36]), doQuadro([420, 390, -20]), doQuadro([270, 328, -20]), doQuadro([205, 322, -24]), doQuadro([180, 372, -30]), doQuadro([30, 428, -34]), doQuadro([-130, 462, -60]), doQuadro([-236, 520, -96]), [PAINEL[0] + 26, PAINEL[1] - 34, PAINEL[2]]] },
+  partida: { cor: VERM, r: 2.6, p: [POLO2, [POLO2[0] - 4, POLO2[1] - 16, POLO2[2] - 9], doQuadro([272, 198, -240]), doQuadro([225, 178, -192]), doQuadro([180, 173, -152], 0.6), doQuadro([120, 182, -134], 0.3), [80, 172, -131], BORNE] },
+  terra: { cor: PRETO, r: 2.4, p: [MENOS, [MENOS[0] + 12, MENOS[1] + 11, MENOS[2] - 6], doQuadro([474, 462, -150]), doQuadro([470, 438, -198]), doQuadro([410, 362, -207]), doQuadro([346, 280, -208]), doQuadro([318, 214, -206]), doQuadro([286, 178, -196]), doQuadro([230, 128, -140], 0.5), [165, 92, -90], naCena([r.motorPartida[0] - 0.04, 0.05, r.motorPartida[2] - 0.045])] },
 };
 export const NOMES_FIO_U = Object.keys(FIOS_U) as FioU[];
 /** Quanto passa em cada fio (A), com a conta da E012. No fio da emenda para as cargas vai só o que segue para o farol e a ventoinha: o

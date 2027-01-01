@@ -134,11 +134,15 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P113 | Tensor, acabamento: pontas do anel de trava, cantos das garras, rasgos do fundo e a estrela girada 30° | 3D | aberta |
 | P114 | Embreagem: conferir se as molas entram em copos fundos no cubo, o que encurtaria as torres do platô uns 10 mm | 3D | aberta |
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
-| P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | aberta |
+| P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | feito (01/01/2027), menos o câmbio |
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
 | P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P119 | Peças da moto inteira pareciam amassadas perto das fichas (embreagem, tampa, bomba de óleo) | 3D | feito (01/01/2027) |
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | aberta |
+| P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | aberta |
+| P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | aberta |
+| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
+| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1350,6 +1354,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P116: lugar do motor
 
+**Feito (01/01/2027), menos o câmbio:** motor no lugar lido em sete figuras, por uma origem só (`refTrem`): virabrequim a 377 mm do chão (era 396) e cilindro a 10° (era 20°). Válvulas, admissão, arrefecimento, óleo, elétrica e partida foram juntos; tampa do filtro com o duto em 3,53 (era 2,97), no limite da meta. O câmbio ficou de fora porque a distância entre os eixos dele varia de 36 a 59 mm nas figuras (P121). Só verificação; laudo em `docs/lotes/conferencia-p116.md`.
+
 **Origem (01/01/2027):** P101 e P106. A figura de lado dá o virabrequim a 776 mm e 360 mm de altura, contra 772,6 e 396,3 no 3D, e o cilindro a 9°, contra 20°. O triângulo virabrequim, entrada e saída do câmbio está girado de 30 a 50° (foto da p. 89 do manual de serviço da FI ABS).
 **Ler:** `docs/lotes/conferencia-p101.md` e `ref/blender/medir_admissao.py`; `docs/lotes/pares-p106.md`; P111; notas de treinamento e manual de serviço (motor de lado); fotos do giro, com a carcaça que já está na casca da moto.
 **Fazer:** medir de novo em três figuras ou fotos ou mais, com a faixa, e comparar com a carcaça da casca; listar tudo o que depende do lugar (câmbio, óleo, embreagem, partida, válvulas, injeção, arrefecimento, elétrica, corrente, escape); mover o conjunto de uma vez, por uma origem só; refazer malhas, cortes, câmeras e textos. Depois, subir o teto da tampa do filtro, levar o duto a uns 27° com a curva entre as duas formas julgadas, e julgar de novo a tampa.
@@ -1392,3 +1398,27 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 5. Endereço estragado ou com valor fora do limite abre a tela normal, sem erro.
 **Pronto:** `#MOTO` e `#MOTO/<peça>` de hoje continuam iguais; teste de ida e volta (visão → endereço → visão) com a câmera a menos de 1 mm e tudo o mais igual, montada, separada, com e sem peça; teste de endereço estragado; duas capturas, da tela original e da aberta pelo endereço, iguais na mesma janela; proporção de janela diferente mostra o mesmo ponto no centro; celular, claro e escuro conferidos; `AGENTS.md` diz como abrir e fotografar um endereço desses; testes passam.
 **Não fazer:** guardar qualquer dado da pessoa ou do aparelho no endereço; mudar câmera, limites ou gestos; estender às páginas de sistema (`#F5-…`), que fica para outra pendência se esta agradar.
+
+## P121: triângulo do câmbio
+
+**Origem (01/01/2027):** P116. Nas figuras o pinhão fica a 623–637 mm à frente do contato traseiro e 402 mm do chão; no 3D, a 643 e 346. A distância entre os eixos do câmbio varia de 36 a 59 mm nas figuras, fraca demais para mover.
+**Ler:** `docs/lotes/lugar-motor-p116.md`, `docs/lotes/conferencia-p116.md`; P111; `trans.angulo_balanca` em `dados/fatos.json` (0,06 rad; lido, uns 0,15).
+**Fazer:** achar medida melhor (carcaça aberta de frente, dentes e módulo das engrenagens, anúncio com cota); decidir pela regra da P116; se mover, levar câmbio, seletor, pinhão, corrente e balança juntos, e dizer o que muda em cada experimento que usa o ângulo.
+**Pronto:** lugar com fonte e faixa, ou o motivo de não mover; a distância do pinhão à coroa continua a da corrente de 108 elos; experimentos com a mudança escrita; testes passam.
+**Não fazer:** mudar conta de experimento sem dizer; chamar de medida.
+
+## P122: casca alta em relação às rodas
+
+**Origem (01/01/2027):** P116. Quadro e carcaça da casca estão 14 a 20 mm altos em relação às rodas, e o motor de dentro aparece até uns 20 mm abaixo da carcaça de fora.
+**Fazer:** depois da P94, medir nas fotos do giro e acertar o que for da casca, sem perder a silhueta.
+**Pronto:** motor de dentro e carcaça de fora a menos de 8 mm um do outro, ou o motivo; silhueta por foto igual ou melhor; testes passam.
+
+## P123: caixa de ar, acabamento
+
+**Origem (01/01/2027):** P116. Rebaixo junto ao olhal do amortecedor e tubo 7 mm mais curto são supostos; juízes ainda apontam tampa estreita vista de cima, nervuras da aba quase sumidas, colar liso e anéis rasos (3,53).
+**Fazer e pronto:** tirar o que é suposto com foto ou cota; acertar os quatro pontos; nota dos juízes maior que 3,53, ou o motivo na ficha.
+
+## P124: nomes de peça fora do quadro
+
+**Origem (01/01/2027):** teste de câmera da P116. "Embreagem", na vista do câmbio (6 % para fora); "Roda traseira", no semáforo (3 %; 55 % no celular); "Três fios", no alternador de frente (13 %; 35 % no celular). Já era assim antes da P116.
+**Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.

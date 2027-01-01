@@ -16,6 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lugar_motor  # noqa: E402
 import bmesh
 from mathutils import Matrix, Vector
 from solidos import (PECAS, abertas, caixa, circ, cone, exportar, fundido, ligar, limpar, mais, malha, menos, prisma, pronta, tubo, volume)
@@ -49,7 +50,10 @@ def quadro(o, z, x):
     return Matrix(((x[0], y[0], z[0], o[0]), (x[1], y[1], z[1], o[1]), (x[2], y[2], z[2], o[2]), (0, 0, 0, 1)))
 
 
-LB = quadro((50.35, 4.3, 0), (0.99462, 0.1036, 0), (-0.1036, 0.99462, 0))                # boca da admissão no cabeçote detalhado: Z local para dentro dele (valv_ug2.py, com a admissão a 26 graus)
+CT, ST = math.cos(lugar_motor.TOMBO), math.sin(lugar_motor.TOMBO)           # o cabeçote pende menos que a admissão: 10 graus, contra 26 (P116)
+LB = quadro((lugar_motor.VAO, lugar_motor.ABAIXO, 0), (CT, ST, 0), (-ST, CT, 0))         # boca da admissão no cabeçote detalhado: Z local para dentro dele (valv_ug2.py)
+BOCA_M = (50.35, 6.3)                                          # a mesma boca nas contas do motor simples, feitas com o cilindro em pé
+DO_MOTOR = Matrix.Translation((lugar_motor.VAO, lugar_motor.ABAIXO, 0)) @ Matrix.Rotation(lugar_motor.TOMBO, 4, "Z") @ Matrix.Translation((-BOCA_M[0], -BOCA_M[1], 0))      # do cilindro em pé para o lugar dele neste referencial; a mesma conta em lab/src/pecas/inj-viva.ts (doMotor)
 
 
 def em(M, ob):
@@ -77,12 +81,6 @@ def suave(pts, n=10):
         for i in range(n):
             t = i / n; out.append(tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t ** 3) for p, q, r, s in zip(a, b, c, d)))
     return out + [tuple(pts[-1])]
-
-
-def sanfona(pts, n=72):
-    """Tubo maciço por [(x, y, raio), ...], com todas as seções em pé (no plano YZ): serve para desviar pouco em pouco comprimento, sem uma seção entrar na outra."""
-    vs = [(x, y + r * math.cos(2 * math.pi * k / n), r * math.sin(2 * math.pi * k / n)) for x, y, r in pts for k in range(n)]; fs = [list(range(n)), list(range(len(vs) - n, len(vs)))]
-    return virado(malha(vs, fs + [[i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k] for i in range(len(pts) - 1) for k in range(n)]))
 
 
 def duto(pts, n=40, passos=8, da=0):
@@ -246,11 +244,11 @@ def corpo():
     pronta(em(TMAP, m), "tmap", 0.25); pronta(em(TMAP, anel_o(2.95, 0.6, -10.3, 40, 10)), "anel_tmap")
     pronta(em(TMAP @ Matrix.Translation((0, 14, 4.03)), parafuso(1.9, 12)), "parafuso_tmap")
 
-    # Luva de borracha e abraçadeiras. A ponta da frente veste a boca do cabeçote detalhado, que fica 4,3 mm acima do eixo e 6 graus torta em relação a ele: a borracha vence a diferença (P101)
+    # Luva de borracha e abraçadeiras. A ponta da frente veste a boca do cabeçote detalhado, que pende 16 graus menos que a admissão: a borracha faz a curva (P116)
     L = quadro((0, 0, 0), (1, 0, 0), (0, 1, 0))
     lu = em(L, torno([(0, 31), (24, 31), (24.2, 33), (23.3, 33.4), (23.3, 41.6), (24.2, 42), (23.2, 45), (0, 45)], 96))
-    mais(lu, em(Matrix.Rotation(0.013, 4, "X"), sanfona([(43, 0, 23.15), (45, 0.25, 22.9), (47, 1.75, 22.6), (49, 3.6, 22.8), (51.5, 4.42, 23.1)])), em(LB @ TORCE, torno([(0, 0), (23.2, 0), (24.2, 2.2), (23.3, 2.6), (23.3, 10), (24.2, 10.4), (24, 12.3), (0, 12.3)], 96)))
-    menos(lu, em(L, cil(19.56, 20, 44.2, n=96)), em(Matrix.Rotation(0.017, 4, "X"), sanfona([(43, 0, 16.6), (44.5, 0.1, 16.6), (46.5, 1.4, 16.6), (48.5, 3.2, 16.6), (50, 4.2, 16.6), (51.5, 4.42, 16.6)])), em(LB @ TORCE, cil(19.56, 0.1, 30, n=96))); pronta(lu, "luva")
+    mais(lu, em(Matrix.Rotation(0.013, 4, "X"), virado(duto([(43, 0, 23.15), (45.5, .05, 22.9), (47.5, .25, 22.6), (49.5, .55, 22.6), (51.5, .95, 22.9), (54.5, 1.69, 23.1)], 72, 4))), em(LB @ TORCE, torno([(0, 0), (23.2, 0), (24.2, 2.2), (23.3, 2.6), (23.3, 10), (24.2, 10.4), (24, 12.3), (0, 12.3)], 96)))
+    menos(lu, em(L, cil(19.56, 20, 44.2, n=96)), em(Matrix.Rotation(0.017, 4, "X"), virado(duto([(43, 0, 16.6), (45.5, .05, 16.6), (47.5, .25, 16.6), (49.5, .55, 16.6), (51.5, .95, 16.6), (54.5, 1.69, 16.6)], 72, 4))), em(LB @ TORCE, cil(19.56, 0.1, 30, n=96))); pronta(lu, "luva")
     for i, Q in enumerate((L @ Matrix.Translation((0, 0, 37.5)), LB @ Matrix.Translation((0, 0, 6.3)))):        # Z local ao longo do tubo, X local para cima
         a = mais(em(Q, torno([(23.35, -3.6), (24.3, -3.6), (24.3, 3.6), (23.35, 3.6)], 96)), em(Q, caixa(-28.5, -24, -5, 5, -3.4, 3.4)), em(Q, cil(1.8, -11, 9, (0, -26.6), "y", 20)), em(Q, cil(3.3, 9, 12.5, (0, -26.6), "y", 6)))
         menos(a, em(Q, cil(23.34, -20, 20, n=96)), em(Q, caixa(-40, -24.4, -0.8, 0.8, -9, 9))); pronta(a, f"abracadeira_{i + 1}", 0.2)
@@ -258,10 +256,10 @@ def corpo():
 
 
 # ---------- Cabeçote, cilindro, sensores e central: formas simples ----------
-# P101: no lugar do cabeçote detalhado, visto do corpo de borboleta já inclinado: a boca da admissão é a dele, a face de baixo fica a menos de 15 mm da dele, e sobra só a inclinação do cilindro
-# (aqui em pé, lá 6 graus para trás neste referencial). Antes estava 47 mm mais baixo.
+# P116: as contas são feitas com o cilindro em pé e a boca da admissão em BOCA_M; no fim, tudo (menos o rotor, o sensor dele e a central) gira 16 graus com DO_MOTOR, para pender como o
+# cabeçote detalhado, com a boca no mesmo lugar e a face de baixo a menos de 15 mm da dele.
 XA, XE, XC, YF = 116, 154, 135, -27                               # válvulas, cilindro e face do cabeçote
-ADM = [(50.35, 4.3, 16.5), (64, 5.7, 16.3), (80, 6.5, 15.2), (94, 4.5, 13.8), (105, -2, 12.4), (111.5, -12, 11.3), (115, -23, 11), (116, -29.5, 11)]
+ADM = [(50.35, 6.3, 16.5), (64, 6.4, 16.3), (80, 6.5, 15.2), (94, 4.5, 13.8), (105, -2, 12.4), (111.5, -12, 11.3), (115, -23, 11), (116, -29.5, 11)]
 ESC = [(154, -29, 9.4), (154.4, -18, 9.4), (161, -5, 9.6), (172, 0.5, 10), (177, 1, 10)]
 DE_PE = lambda x, y=0: quadro((x, y, 0), (0, 1, 0), (0, 0, 1))      # Z local para cima
 
@@ -281,9 +279,9 @@ def virar(o):
 
 
 def motor():
-    g = duto([(50.4, 4.3, 19.35), (60, 5.3, 19.35), (70, 6.3, 19.3), (84, 6.5, 18), (98, 3, 17)]); virar(g)
+    g = duto([(50.4, 6.3, 19.35), (60, 6.35, 19.35), (70, 6.45, 19.3), (84, 6.5, 18), (98, 3, 17)]); virar(g)
     c = mais(prisma(ret(106, 75.8, 6, (123, 11)), -32, 32), g, em(SENSOR, cil(12, -20, 0))); fundido(c, 0.9, 4, 3600)
-    menos(c, caixa(40, 200, -90, YF, -60, 60), em(LB, caixa(-60, 60, -60, 60, -40, 0.4)), virado(duto([(44, 3.65, 16.5)] + ADM)), virado(duto(ESC)))
+    menos(c, caixa(40, 200, -90, YF, -60, 60), caixa(10, BOCA_M[0] + .4, -60, 60, -60, 60), virado(duto([(44, 6.3, 16.5)] + ADM)), virado(duto(ESC)))
     for x, r in ((XA, 12.2), (XE, 10.6)):
         menos(c, em(DE_PE(x) @ TORCE, cil(2.34, YF - 3, 90)), em(DE_PE(x) @ TORCE, cone(r + 0.05, YF + .65, r - 1.55, YF + 2.25)), em(DE_PE(x), cil(r + 0.06, YF - 1, YF + .7)))
     menos(c, em(SENSOR, mais(cil(4.05, -16, 9), cil(6.05, -9.5, 9)))); pronta(c, "cabecote")
@@ -304,6 +302,9 @@ def motor():
     pronta(mais(caixa(35.5, 52, -92, -80, -7, 7), cx(3.2, 51, 58, (-86, 0)), caixa(38, 46, -101, -91, -4.5, 4.5)), "sensor_virabrequim", 0.6)
     u = prisma(ret(70, 50, 5, (152, 110)), -11, 8); mais(u, prisma(ret(62, 40, 4, (152, 112)), 7, 11), *[prisma(ret(3, 30, 1, (x, 112)), 10.5, 13) for x in range(130, 176, 8)], caixa(122, 182, 80, 88, -8, 6), prisma(ret(9, 9, 2, (113.5, 131)), -11, -5), prisma(ret(9, 9, 2, (190.5, 131)), -11, -5))
     menos(u, caixa(125, 150, 78, 85, -6, 4), caixa(154, 179, 78, 85, -6, 4)); pronta(u, "central", 0.5)
+    for o in PECAS:
+        if o.name.split(".")[0] not in ("rotor", "sensor_virabrequim", "central"):
+            o.data.transform(DO_MOTOR)
     exportar(f"{SAIDA}/inj-motor.glb", RELATORIO.format("motor"), ["cabeçote, válvulas, cilindro e central em forma simples"])
 
 

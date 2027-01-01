@@ -3,7 +3,7 @@ import { P_ABRE, PARTES_OLEO, RAZAO_BOMBA, type P3 } from '../../pecas/oleo-viva
 import { num } from '../comum';
 import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 import { bar, DENTES_TXT, estado, LENTA, LENTA_RPM, T_FRIO, T_QUENTE, type Historia } from './conta';
-import { dirGlb, doGlb, idDe, naCena } from './pecas';
+import { dirGlb, doGlb, idDe, noMotor } from './pecas';
 
 export type VerO = 'tudo' | 'engrenagens' | 'bomba' | 'valvula' | 'linha' | 'filtro';
 export type NomeVistaO = 'lado' | 'engrenagens' | 'bomba' | 'rotores' | 'valvula' | 'linha' | 'filtro' | 'motor' | 'esquerda' | 'baixo' | 'cabecote' | 'aberta' | 'desmonta';
@@ -22,7 +22,7 @@ const VISTAS: Record<NomeVistaO, Vista> = {
   motor: c([30, 456, -712], [0.82, 0.24, -0.55], 260, 385, 0.4),
   esquerda: c([0, 420, -712], [-1, 0.2, -0.2], 340, 400, 0.6),
   baixo: c([-20, 320, -710], [0.4, -1, -0.35], 320, 280, 0.35),
-  cabecote: c(naCena([765, 30, 628]), [-0.75, 0.35, 0.55], 190, 170, 0.35),
+  cabecote: c(noMotor(215, -87, 33), [-0.75, 0.35, 0.55], 190, 170, 0.35),
   aberta: g([20, -18, -52], [-0.74, 0.46, -0.5], 500, 420),
   desmonta: c([60, 310, -700], [1, 0.34, -0.55], 460, 330, 0.25),
 };
