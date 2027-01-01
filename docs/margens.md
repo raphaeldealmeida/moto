@@ -838,6 +838,23 @@ Três juízes novos, sem contexto, numa rodada só, com a P109 e a nova em ordem
 
 Sem rodada de correção. Se o item 1 ou o 2 falhar, a parte que falhou volta à forma da P109 quando der para separar; senão, fica o que dois de três preferirem, com a falha escrita na ficha e no laudo.
 
+## P131: esticador da corrente em caracol, um desenho só (regra escrita antes de modelar e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos entram na montagem e no julgamento; o tamanho vem de proporção de foto de anúncio, não de medida.
+**Lido antes de modelar:**
+- **Forma** (`JL122001-esticador-ml-1.webp` e `-2.webp`): 50 riscos, um por número, com os pares de 2 a 50 escritos perto da borda, de pé para quem olha do furo para fora; borda em ondas, uma por risco, fundas do lado largo e quase lisas do lado estreito; garra que sai da chapa por uma dobra; letra L ou R junto da garra. A razão entre os raios (frente, cima, trás, baixo) é 1 : 1,26 : 1,72 : 2,03 na foto e 1 : 1,34 : 1,72 : 2,00 na casca: o contorno é o mesmo, e a casca não muda.
+- **Montagem** (nota de treinamento da FI, com o painel de antes do TFT, `Training Notes pulsar ns200.pdf`, p. 30 do PDF; fotos 05 e 11 do giro da UG2): o pino sai do braço, à frente do eixo e quase na altura dele, e encosta na borda do caracol, no começo da espiral; a garra fica embaixo; por fora há uma arruela redonda e a porca, sem o losango. O manual da carburada (2-30 impressa) chama o pino de "projection on the swingarm" e manda pôr a mesma marca nos dois lados.
+- **Calço** (`JL122004`): a prancha 26 da UG2 o desenha do lado de dentro do braço, junto da janela da parede de dentro, e as fotos não o mostram por fora. Sai de fora do esticador e vai para essa janela.
+
+**Suposto:** a escala (a da casca), a espessura da chapa (3,5 mm; a foto em perspectiva dá uns 3), a fundura dos riscos e a altura dos números, o lado para onde a garra dobra (para fora: é o lado que a luz da foto da nota sugere), o raio do pino, o tamanho do calço e da janela.
+
+Passa se:
+1. o contorno sai de um módulo só, sem Blender, que repete os números da casca ponto a ponto, e um teste compara a malha publicada da casca com a da balança: acusa diferença acima de 1,2 mm no raio, e é visto falhar com a gota antiga;
+2. os dois são espelho um do outro, com a garra embaixo e o pino à frente nos dois lados; a distância do pino à borda fica entre 0 e 0,3 mm, e a espiral cresce para quem vem de cima: girar empurra o eixo para trás;
+3. nenhum par novo de peças que se atravessam em `#MOTO`, na suspensão (parada e ao separar) e em volta da roda;
+4. três juízes sem contexto, contra as duas fotos do anúncio, com a gota antiga junto, em ordem trocada e sem dizer qual é a nova, dão média de 3,5 ou mais à forma nova; uma correção é permitida, com juízes novos. Abaixo disso, fica publicado com a nota e o motivo na ficha;
+5. a conta do recuo do eixo (`corrente.ts`, `corrente.py`) e a casca não mudam; testes, tipos, build e `unittest` passam.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
