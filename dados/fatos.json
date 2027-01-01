@@ -1120,7 +1120,7 @@
     {
       "id": "trans.primaria",
       "nome": "Redução primária",
-      "valor": 3.272,
+      "valor": 3.2727272727,
       "unidade": "1",
       "faixa": [
         3.272,
@@ -1130,10 +1130,11 @@
       "confianca": "alta",
       "metodo": "documento",
       "fonte": {
-        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "Especificações técnicas, p. 22 (3,272); manual Kawasaki: 3,273 (72/22)"
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train: \"Primary Reduction Ratio 3.273 (72/22)\". O manual de serviço da FI ABS (p. 22 impressa) e a nota de treinamento da 200NS dizem 3.272: é a mesma fração, cortada em vez de arredondada"
       },
-      "variante": "LatAm FI"
+      "variante": "carburada e FI; os documentos da UG2 não trazem a relação",
+      "nota": "P66. O valor é 72 ÷ 22, dos dentes publicados (trans.z_primaria_movida e trans.z_primaria_motora). Até 01/01/2027 era 3,272, o número cortado. A faixa são os dois números publicados."
     },
     {
       "id": "trans.marcha1",

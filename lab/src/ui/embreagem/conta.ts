@@ -12,8 +12,6 @@ export const T = trem(), r = refTrem(), re = refEmbreagem(), GRAUS = Math.PI / 1
 const curva = curvaTorque(), e013 = entradaEmbreagem(), CURSO_PLATO = valor('embreagem.curso_afastamento');
 export const MASSA = valor('moto.massa_ordem_de_marcha') + valor('piloto.massa'), RAIO_RODA = valor('pneu.t.raio') * valor('pneu.fator_raio_dinamico');
 const DA_EMBREAGEM = new Set(PECAS_EMBREAGEM), ate = (x: number, m: number) => ((x % m) + m) % m;
-/** O fato da primária é arredondado (3,272); os dentes dão 72 ÷ 22. Só para o giro desenhado: presos, os dois lados andam exatamente juntos. */
-const EXATA = T.primaria / PRIMARIA;
 /** Capacidade com as molas inteiras (N·m). */
 const CAP = capacidade(e013, e013.x0);
 export const N = (x: number) => `${num(x, 0)} N`, Nm = (x: number) => `${num(x, 1)} N·m`, rpmDe = (w: number) => `${num((w * 30) / Math.PI, 0)} rpm`;
@@ -60,7 +58,7 @@ export class Movimento {
     const w = (this.rpm * Math.PI) / 30, em = this.embreagem(), red = this.marcha ? T.marchas[this.marcha - 1] * T.final : 0, b0 = this.caixa.B; this.theta += (w / this.lenta) * dt;
     this.wCubo = passoCubo(this.wCubo, em.wCesta, { capacidade: em.cap, pedido: em.pedido, inercia: red ? (MASSA * RAIO_RODA ** 2) / red ** 2 : 1, aberta: em.aberta, freio: this.freio(em.wCesta), neutro: this.marcha === 0 }, dt);
     if (this.escorrega && !em.aberta) { this.wCubo = Math.min(this.wCubo, em.wCesta * this.escorrega); this.travado = false; }
-    this.juntos = em.junto ? this.juntos + dt : 0; if (dt > 0) this.caixa.passo(dt, (this.wCubo / this.lenta) * EXATA);
+    this.juntos = em.junto ? this.juntos + dt : 0; if (dt > 0) this.caixa.passo(dt, this.wCubo / this.lenta);
     this.voltas.motor += ((w / this.lenta) * dt) / (2 * Math.PI); this.voltas.roda += (this.caixa.B - b0) / FINAL / (2 * Math.PI);
   }
   /** Com o motor parado: gira os dois lados até `theta` e `A`, com a caixa junto. */

@@ -177,7 +177,7 @@
    "nome": "marcha 1",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -195,11 +195,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 26.483178632000005,
-    "torqueRoda": 443.3284102996802,
-    "forcaPneu": 1489.2134188566079,
-    "omegaRoda": 31.633664963001177,
-    "velocidade": 9.417120623830709
+    "reducao": 26.48906509068835,
+    "torqueRoda": 443.42694961812305,
+    "forcaPneu": 1489.5444287172459,
+    "omegaRoda": 31.626635259939626,
+    "velocidade": 9.415027930437207
    }
   },
   {
@@ -207,7 +207,7 @@
    "nome": "marcha 2",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -225,11 +225,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 19.322530968000002,
-    "torqueRoda": 323.45916840432005,
-    "forcaPneu": 1086.552819194002,
-    "omegaRoda": 43.35663901315063,
-    "velocidade": 12.906967937741848
+    "reducao": 19.326825818020765,
+    "torqueRoda": 323.53106419366765,
+    "forcaPneu": 1086.7943290358446,
+    "omegaRoda": 43.34700420484226,
+    "velocidade": 12.904099722752106
    }
   },
   {
@@ -237,7 +237,7 @@
    "nome": "marcha 3",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -255,11 +255,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 14.545649824,
-    "torqueRoda": 243.49417805376,
-    "forcaPneu": 817.937197225867,
-    "omegaRoda": 57.59522676104264,
-    "velocidade": 17.145695840175065
+    "reducao": 14.54888290896967,
+    "torqueRoda": 243.54829989615232,
+    "forcaPneu": 818.1190014415936,
+    "omegaRoda": 57.58242782224226,
+    "velocidade": 17.141885685686763
    }
   },
   {
@@ -267,7 +267,7 @@
    "nome": "marcha 4",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -285,11 +285,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 11.572952751999999,
-    "torqueRoda": 193.73122906848,
-    "forcaPneu": 650.7752250421743,
-    "omegaRoda": 72.38947725378219,
-    "velocidade": 21.54984065211018
+    "reducao": 11.57552509081263,
+    "torqueRoda": 193.77429002020344,
+    "forcaPneu": 650.9198738976175,
+    "omegaRoda": 72.37339070388445,
+    "velocidade": 21.545051798811475
    }
   },
   {
@@ -297,7 +297,7 @@
    "nome": "marcha 5",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -315,11 +315,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 9.768768679999999,
-    "torqueRoda": 163.5291877032,
-    "forcaPneu": 549.321575257732,
-    "omegaRoda": 85.75901707194484,
-    "velocidade": 25.529859069198473
+    "reducao": 9.770939999918577,
+    "torqueRoda": 163.565535598637,
+    "forcaPneu": 549.4436738473428,
+    "omegaRoda": 85.73995951331,
+    "velocidade": 25.524185767395792
    }
   },
   {
@@ -327,7 +327,7 @@
    "nome": "marcha 6",
    "entrada": {
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -345,11 +345,11 @@
     "omegaMotor": 837.76
    },
    "saida": {
-    "reducao": 8.572211368,
-    "torqueRoda": 143.49881830032,
-    "forcaPneu": 482.0362531208998,
-    "omegaRoda": 97.72974137424467,
-    "velocidade": 29.093459898923015
+    "reducao": 8.574116727201279,
+    "torqueRoda": 143.53071401334944,
+    "forcaPneu": 482.1433960937928,
+    "omegaRoda": 97.70802365475348,
+    "velocidade": 29.086994685854524
    }
   },
   {

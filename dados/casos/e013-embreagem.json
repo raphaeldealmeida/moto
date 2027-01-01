@@ -20,16 +20,16 @@
      "Lmola": 0.0446,
      "Lmola_lim": 0.0436,
      "T_motor": 18.6,
-     "primaria": 3.272
+     "primaria": 3.2727272727
     }
    },
    "saida": {
-    "torqueNecessario": 60.8592,
-    "forcaMinima": 838.5637195222271,
+    "torqueNecessario": 60.872727272220004,
+    "forcaMinima": 838.750108428223,
     "capacidadeNova": 58.06041791044776,
     "capacidadeLimite": 33.89276895522388,
-    "margemNova": 0.9540121774595749,
-    "margemLimite": 0.5569046085920268,
+    "margemNova": 0.9538001747614211,
+    "margemLimite": 0.5567808520169795,
     "fracaoNoLimite": 0.58375,
     "perdaPilha": 0.0023299999999999996,
     "perdaMola": 0.0010000000000000009,
@@ -56,16 +56,16 @@
      "Lmola": 0.0446,
      "Lmola_lim": 0.0436,
      "T_motor": 18.6,
-     "primaria": 3.272
+     "primaria": 3.2727272727
     }
    },
    "saida": {
-    "torqueNecessario": 60.8592,
-    "forcaMinima": 838.5637195222271,
+    "torqueNecessario": 60.872727272220004,
+    "forcaMinima": 838.750108428223,
     "capacidadeNova": 79.83307462686567,
     "capacidadeLimite": 55.66542567164179,
-    "margemNova": 1.3117667440069154,
-    "margemLimite": 0.9146591751393675,
+    "margemNova": 1.3114752402969538,
+    "margemLimite": 0.9144559175525124,
     "fracaoNoLimite": 0.6972727272727274,
     "perdaPilha": 0.0023299999999999996,
     "perdaMola": 0.0010000000000000009,
