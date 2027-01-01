@@ -26,8 +26,8 @@ describe('GLB comprimidos (P100)', () => {
     const aberta = bytesDoGlb(CASCA), c = comparar(aberta, comprimir(aberta)); expect(c.iguais).toBe(true); expect(c.tri).toBeGreaterThan(5e5); expect(abrir(aberta)).toBe(aberta); const b = readFileSync(CASCA); expect(comprimir(b)).toBe(b);
     const boa = bytesDoGlb(new URL('moto/eletrica.glb', PECAS)), outra = Uint8Array.prototype.slice.call(boa); expect(comparar(boa, outra).iguais).toBe(true); outra[28 + boa.readUInt32LE(12)] ^= 4; expect(comparar(boa, outra).iguais).toBe(false);
   });
-  it('peça em ponto flutuante: mesmas malhas, e erro abaixo de 0,01 mm e de 0,06 grau', () => {
-    for (const a of ['arref-mangueiras', 'roda-d', 'valv-comando']) { const b = bytesDoGlb(new URL(`detalhado/${a}.glb`, PECAS)), c = comparar(b, comprimir(b)); expect(c.mesmosNomes, a).toBe(true); expect(c.mm, a).toBeLessThan(0.01); expect(c.graus, a).toBeLessThan(0.06); }
+  it('peça em ponto flutuante: mesmas malhas, posição exata e normal com menos de 0,01 grau de erro', () => {
+    for (const a of ['arref-mangueiras', 'roda-d', 'valv-comando']) { const b = bytesDoGlb(new URL(`detalhado/${a}.glb`, PECAS)), c = comparar(b, comprimir(b)); expect(c.mesmosNomes, a).toBe(true); expect(c.mm, a).toBe(0); expect(c.graus, a).toBeLessThan(0.01); }
   });
   it('o leitor das páginas abre o comprimido igual ao aberto; o do Three.js, sozinho, não', async () => {
     const buf = (b: Uint8Array) => b.buffer.slice(b.byteOffset, b.byteOffset + b.length) as ArrayBuffer, le = async (b: Uint8Array) => { const r: [string, number, number, number][] = []; (await new GLTFLoader().parseAsync(buf(b), '')).scene.traverse((o) => { if (o instanceof THREE.Mesh) { const g = o.geometry as THREE.BufferGeometry, p = g.getAttribute('position'); g.computeBoundingBox(); r.push([(o.material as THREE.Material).name, g.index!.count, p.count, g.boundingBox!.max.length()]); } }); return r; };

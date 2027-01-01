@@ -5,8 +5,11 @@
 //   node lab/ferramentas/glb.mjs abrir <arquivo.glb> <saida.glb>   o mesmo arquivo sem compressão, para programa que não lê o formato (Blender 4.2, Python)
 //   node lab/ferramentas/glb.mjs medir <arquivo.glb>...         tamanhos, com e sem gzip, e o erro, sem gravar nada
 //
+// Depois de comprimir detalhado/, regrave o que sai dele: cd lab && GERAR=1 npx vitest run test/moto-por-dentro.test.ts test/fichas-malhas.test.ts
+//
 // Malhas, nomes, materiais e triângulos são os mesmos; muda só a ordem dos triângulos e dos vértices na lista. O que já é inteiro (a casca: posição em 16 bits
-// e normal em 8) volta bit a bit. Posição em ponto flutuante fica num passo fixo por malha (BITS) e normal também (BITS_N): o erro de cada uma sai em `medir`.
+// e normal em 8) volta bit a bit, e a posição em ponto flutuante também. Só a normal em ponto flutuante é arredondada (BITS_N); o erro sai em `medir`.
+// Arredondar a posição daria arquivos 25 % menores, mas mesmo com erro de 0,009 mm as conferências de colisão entre peças encostadas passam a acusar contato (ensaio da P100).
 import { readFileSync, realpathSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,8 +18,8 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
 const EXT = 'EXT_meshopt_compression', TAM = { 5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4 }, NUM = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 };
-/** Bits de cada número em ponto flutuante. Nos arquivos de detalhado/, em 01/01/2027, deram erro máximo de 0,009 mm na posição e de 0,05 grau na normal. */
-const BITS = 18, BITS_N = 12;
+/** Bits de cada número da normal em ponto flutuante: nos arquivos de detalhado/, em 01/01/2027, erro máximo de 0,006 grau. Com 12, o comprimento da normal já confunde facetas.test.ts. */
+const BITS_N = 15;
 
 const ler = (b) => { if (b.readUInt32LE(0) !== 0x46546c67) throw new Error('não é GLB'); const n = b.readUInt32LE(12); return { j: JSON.parse(b.subarray(20, 20 + n).toString()), bin: b.subarray(28 + n) }; };
 function escrever(j, partes) {
@@ -53,8 +56,8 @@ export function comprimir(b) {
     const [mapa, nv] = MeshoptEncoder.reorderMesh(I, true, true), largo = nv > 65535, attributes = {};
     for (const [nome, i] of Object.entries(p.attributes)) {
       const { a, t, r } = usa(i), s = (t + 3) & ~3, d = new Uint8Array(nv * s); mapa.forEach((para, de) => { if (para !== 0xffffffff) d.set(r.subarray(de * t, de * t + t), para * s); });
-      const bits = a.componentType === 5126 ? { POSITION: BITS, NORMAL: BITS_N }[nome] : 0, novo = { ...a, bufferView: 0, count: nv }; delete novo.byteOffset;
-      if (bits) { const e = MeshoptEncoder.encodeFilterExp(floats(d), nv, s, bits, 'SharedComponent'); novo.bufferView = guardar(e, nv, s, 'ATTRIBUTES', 'EXPONENTIAL'); if (nome === 'POSITION') { const f = e.slice(); decodificar(f, nv, s, MeshoptEncoder.encodeGltfBuffer(e, nv, s, 'ATTRIBUTES'), 'ATTRIBUTES', 'EXPONENTIAL'); Object.assign(novo, limites(floats(f), 3)); } }
+      const novo = { ...a, bufferView: 0, count: nv }; delete novo.byteOffset;
+      if (nome === 'NORMAL' && a.componentType === 5126) novo.bufferView = guardar(MeshoptEncoder.encodeFilterExp(floats(d), nv, s, BITS_N, 'SharedComponent'), nv, s, 'ATTRIBUTES', 'EXPONENTIAL');
       else novo.bufferView = guardar(d, nv, s, 'ATTRIBUTES');
       attributes[nome] = poe(novo);
     }
@@ -65,7 +68,6 @@ export function comprimir(b) {
   const novo = { ...j, meshes, accessors, bufferViews, extensionsUsed: [...semExt(j.extensionsUsed), EXT], extensionsRequired: [...semExt(j.extensionsRequired), EXT], buffers: [{ byteLength: fim }, { byteLength: solto, extensions: { [EXT]: { fallback: true } } }] };
   return escrever(novo, partes);
 }
-const limites = (f, n) => { const min = Array(n).fill(Infinity), max = Array(n).fill(-Infinity); for (let i = 0; i < f.length; i++) { min[i % n] = Math.min(min[i % n], f[i]); max[i % n] = Math.max(max[i % n], f[i]); } return { min, max }; };
 const decodificar = (saida, count, passo, c, mode, filter) => MeshoptDecoder.decodeGltfBuffer(saida, count, passo, c, mode, filter);
 
 /** O contrário: um GLB comum, com um bloco só, que qualquer programa lê. O que não está comprimido volta como veio. */
@@ -109,9 +111,9 @@ if (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.me
     const t = [0, 0, 0, 0];
     for (const a of arqs) {
       const antes = readFileSync(a), depois = comprimir(antes); if (depois === antes) { console.log(`${basename(a)}: já comprimido`); continue; }
-      const c = comparar(antes, depois); if (!c.iguais && !(c.mesmosNomes && c.mm > 0)) throw new Error(`${a}: a conferência não bateu; nada foi gravado`);   // confere antes de gravar
+      const c = comparar(antes, depois); if (!c.iguais && !(c.mesmosNomes && c.mm === 0)) throw new Error(`${a}: a conferência não bateu; nada foi gravado`);   // confere antes de gravar
       if (fazer === 'comprimir') writeFileSync(a, depois); const m = [antes.length, depois.length, gz(antes), gz(depois)]; m.forEach((x, i) => { t[i] += x; });
-      console.log(`${basename(a)}: ${mb(m[0])} -> ${mb(m[1])} MB (na rede, com gzip: ${mb(m[2])} -> ${mb(m[3])}), ${c.tri} triângulos, ${c.iguais ? 'iguais bit a bit' : `erro máximo ${c.mm.toFixed(5)} mm e ${c.graus.toFixed(3)} graus`}`);
+      console.log(`${basename(a)}: ${mb(m[0])} -> ${mb(m[1])} MB (na rede, com gzip: ${mb(m[2])} -> ${mb(m[3])}), ${c.tri} triângulos, ${c.iguais ? 'iguais bit a bit' : `posição igual bit a bit, normal com erro máximo de ${c.graus.toFixed(3)} graus`}`);
     }
     if (arqs.length > 1) console.log(`total: ${mb(t[0])} -> ${mb(t[1])} MB (na rede: ${mb(t[2])} -> ${mb(t[3])})`);
   } else { console.error('uso: glb.mjs comprimir|medir <arquivo.glb>...   ou   glb.mjs abrir <arquivo.glb> <saida.glb>'); process.exit(2); }

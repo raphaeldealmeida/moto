@@ -18,7 +18,10 @@ function facetadas(nome: string): { suaves: number; facetadas: number; nulas: nu
     }
     const face = (t: number) => { const [a, b, c] = [I[3 * t], I[3 * t + 1], I[3 * t + 2]].map((v) => [P[3 * v], P[3 * v + 1], P[3 * v + 2]]), u = b.map((x, k) => x - a[k]), w = c.map((x, k) => x - a[k]); const g = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...g); return l > 1e-14 ? g.map((x) => x / l) : null; };
     const G = Array.from({ length: I.length / 3 }, (_, t) => face(t)), abertas = new Map<number, [number, number]>(), tam = ids.size, ponta = (a: number, b: number) => N[3 * a] * N[3 * b] + N[3 * a + 1] * N[3 * b + 1] + N[3 * a + 2] * N[3 * b + 2];
+    // Só aresta de dois triângulos, como em facetas.py: onde três ou mais se encontram, o par dependeria da ordem dos triângulos no arquivo.
+    const usos = new Map<number, number>(), chave = (c: number) => { const a = ponto[I[c]], b = ponto[I[3 * ((c / 3) | 0) + ((c + 1) % 3)]]; return Math.min(a, b) * tam + Math.max(a, b); }; for (let c = 0; c < I.length; c++) usos.set(chave(c), (usos.get(chave(c)) ?? 0) + 1);
     for (let c = 0; c < I.length; c++) {
+      if (usos.get(chave(c)) !== 2) continue;
       const t = (c / 3) | 0, prox = 3 * t + ((c + 1) % 3), a = ponto[I[c]], b = ponto[I[prox]], par = abertas.get(b * tam + a);          // a mesma aresta, no sentido contrário
       if (!par) { abertas.set(a * tam + b, [t, c]); continue; }
       const [g, h] = [G[t], G[par[0]]]; if (!g || !h) continue;
