@@ -410,6 +410,21 @@ Passa se:
 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar. O assento do tensor no cilindro muda para caber a peça na medida nova; as outras peças ficam idênticas.
 
+## P79: tensor, garras, anel de trava, funil e a haste que não gira (regra escrita antes de modelar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as seis fotos do JC101034 entram na montagem e no julgamento, e não há foto independente.
+**Lido nas fotos ampliadas, antes de modelar** (foto 1: 0,0984 mm por ponto na boca; foto 2: 0,0937, pelos furos a 40,2 mm; foto 3: 0,078 na boca, com a boca em 24,1 mm): garras de 2,2 a 2,8 mm de espessura; janelas de 8 mm, abas da placa de 7,4 mm; o anel de trava corre numa canaleta aberta para fora, rente à luva, com uma folga de uns 15° entre as pontas, a uns 48° da fenda, do lado do gancho da mola; a beirada das garras, na frente do anel, tem 1,2 mm; anel plano do fundo de 6,55 a 9,8 mm de raio. **Suposto:** a fundura da canaleta, o raio do miolo da luva atrás das garras, o raio da fita de mola e a fundura do funil.
+
+Três juízes novos, sem contexto, numa rodada só. Mesma luz, mesma câmera e mesma cor para a forma da P77 e a nova; nomes neutros, ordem trocada entre juízes e entre vistas, e sem dizer qual é a nova. Três vistas: fundo (foto 2), boca (foto 3) e de lado (foto 1). Passa se:
+1. vendo só a imagem do corte, os três respondem que a haste não gira porque os lados retos dela estão presos no furo de lados retos da placa;
+2. forma: média da nova de 3,5 ou mais (1 a 5, três vistas, três juízes) e maior que a da P77 na mesma rodada; nas vistas do fundo e da boca, dois de três preferem a nova;
+3. três perguntas de sim ou não sobre a nova, cada uma com dois sins de três: garras grossas como na foto; anel embutido, sem sobressair; fundo com anel plano largo e furo estreito como na foto;
+4. nada atravessa nada no curso e ao separar (`tensor3d.test.ts`, com os erros forçados), e `tensor-ficha.test.ts` passa;
+5. as outras peças do comando ficam idênticas, ponto a ponto;
+6. a seta de giro, projetada na câmera da página, tem a largura da elipse de 0,4 ou mais da altura, dá mais de meia volta e aponta no anti-horário visto de fora. É conta, não aparência: a tela é conferida depois, por outro agente.
+
+Sem rodada de correção. Se dois de três preferirem a P77 na maioria das vistas, as malhas dela voltam. Nos outros casos a nova fica, com o que falhou escrito. As imagens dos juízes saem do Blender, e não da tela do site. Vale a média sem arredondar.
+
 ## P89: unidade do ABS em 3D detalhado (regra escrita antes de pôr no site e de julgar, 31/12/2026)
 
 **Só verificação.** Nenhum dado publicado é previsto: fotos, prancha e nota de treinamento entram na montagem. O modelo já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada.
