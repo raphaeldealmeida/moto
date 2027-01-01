@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 299 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 300 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -577,7 +577,25 @@ Fora da tabela por não terem experimento, só manutenção: quadro e carenagem 
 
 ## Pendências
 
-### Próximas tarefas (ordem sugerida em 20/12/2026)
+### Fila em execução (decisão do dono, 01/01/2027)
+
+Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um acaba: conferir, juntar no `main`, testar tudo, publicar e começar o próximo, sem perguntar, só avisando. Pendência nova entra na posição que o efeito, o tamanho e a dependência dela pedirem diante de toda a fila, com o motivo escrito aqui. As paradas por falta de dado publicado ficam de fora.
+
+| Ordem | Pendência | Situação | Não roda junto com |
+|---|---|---|---|
+| 1 | P99 · debaixo do tanque | em andamento | |
+| 2 | P95 · tampas laterais | em andamento | as que mexem na casca |
+| 3 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | espera vaga | |
+| 4 | P91, lote 2 · malhas prontas em "Peças por dentro" | espera a P99 | as que mexem em `moto.ts` |
+| 5 | P82 · pinhão com o passo da 520 | espera vaga | P53 |
+| 6 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera vaga | as que mexem na casca |
+| 7 | P94 · capa do tanque | espera a P95 | as que mexem na casca |
+| 8 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P95 | as que mexem na casca |
+| 9 | P53 · embreagem | espera vaga | P82 |
+| 10 | P79 · tensor | espera vaga | |
+| 11 | P76 · banco, aba, para-lama e máscara | espera a 8 | as que mexem na casca |
+
+### Próximas tarefas (lista anterior à fila, ordem sugerida em 20/12/2026)
 
 **P30 feita (21/12/2026)**, o catálogo da UG2 como base do catálogo por prancha. As 478 traduções foram reescritas na P31.
 
