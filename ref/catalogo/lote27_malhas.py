@@ -153,6 +153,18 @@ S["tanque-interno"] = (None, "", "ref/blender/tanque_ug2.py (Blender 4.2), P92",
 a("tanque-interno")
 f("u41.1", "casco_cima casco_baixo flange_solda gargalo boca reforco_sensor colarinho_sensor prisioneiros sede_bomba prisioneiros_bomba reforco_frente grampos buchas_rosca suportes reforcos_lado ponte soldas", nota="Peça usada, 2025-2026; o anúncio não mostra o código. A cor é mais clara que a real, para o relevo aparecer. O volume de dentro dá 13,5 L, contra 12 L no manual: não prova a forma. Juízes às cegas, terceira rodada: 3,5 e 3,6 de 5. Na peça, a ponte de baixo é mais amassada, os rebaixos da frente são mais fundos e o tubo do gargalo tem a parede mais grossa.")
 
+# ---- 13. Tampas laterais (P92)
+S["tampa-lateral-"] = (None, "", "ref/blender/tampas_laterais_ug2.py (Blender 4.2), P92", "Forma pelas cinco fotos do anúncio da tampa esquerda, com ajuda de duas da direita. A escala vem do tamanho da tela nas fotos da moto inteira e pode errar uns 5 %; a espessura da parede (2,5 mm) e os raios são supostos. Nada medido.")
+JL_ = "Juízes às cegas, terceira rodada: 3,1 e 3,1 de 5, abaixo da meta de 3,5. Contorno, orelhas, pinos e parafusos batem com as fotos; na peça, os vincos são mais vivos, o lado de dentro é mais plano e a ponta de trás, mais redonda."
+a("tampa-lateral-e"); f("u54.9", "casca tela moldura parafusos pinos", nota="Peça usada, 2025-2026; o anúncio não mostra o código. O adesivo não é desenhado. A cor é mais clara que a real, para o relevo aparecer. " + JL_)
+a("tampa-lateral-d"); f("u54.10", "casca tela moldura parafusos pinos", nota="É o espelho da esquerda, conferido nas fotos da direita; só a torre do pino da frente muda, uns 17 mm mais alta. O adesivo não é desenhado. A cor é mais clara que a real. " + JL_)
+
+# ---- 14. Capa do tanque (P92)
+S["capa-tanque"] = ("MOTO/u41.1", "Ver o tanque que fica embaixo dela", "ref/blender/capa_tanque_ug2.py (Blender 4.2), P92", "Forma pelas fotos dos anúncios; o lugar na moto, pelas fotos em volta dela. A escala vem do furo da boca, que recebe a tampa do tanque. A espessura (2,5 mm) é suposta. Nada medido.")
+CT = "A mesma forma vale para as quatro cores; o desenho está na vermelha. Pintada por fora, fosca por dentro. O nome em relevo e os adesivos com logo não são desenhados. Juízes às cegas, segunda rodada: 3,2 e 3,1 de 5, abaixo da meta de 3,5. Contorno, furo, parafusos e faixa batem com as fotos; na peça, os dois vincos do topo são retos, a aresta do lado é mais viva e a peça preta de trás tem mais relevo."
+a("capa-tanque"); f("u54.1b", "capa capa_dentro faixa traseira_preta presilhas", nota=CT)
+for x in ("u54.1", "u54.1c", "u54.1d"): g(x, "u54.1b", nota=CT + " " + S["capa-tanque"][3])
+
 # ---- Mesmo código em outro lugar da moto: a forma é a mesma, o link leva a onde o site a mostra
 COD = "O código é o mesmo da ficha {}, e a forma também; o lugar mostrado no link é o de lá. Nada medido."
 def codigo(ficha, de, texto): g(ficha, de, nota=COD.format(de), texto=texto)

@@ -9,6 +9,7 @@ interface Gerada { pontos: ArrayLike<number>; indice: number[]; fita?: true }
 export interface Sistema {
   /** Do referencial do arquivo (m) para a cena. */ lugar: THREE.Matrix4;
   cor: (malha: string) => string;
+  /** 0 = espelho, 1 = fosco; sem isto, 0,6. */ aspereza?: (malha: string) => number;
   /** Onde fica cada exemplar, no referencial do arquivo; sem isto, um só, como veio do Blender. */ copias?: (malha: string) => THREE.Matrix4[] | undefined;
   /** Malhas feitas em código, em mm. */ geradas?: Record<string, () => Gerada>;
   /** Nome na ficha → malhas do arquivo que o formam. */ conjuntos?: Record<string, string[]>;
@@ -59,15 +60,25 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const COR: Record<string, string> = { alma: '#7b7a68', alma_estreita: '#7b7a68', faixa: '#b98645', faixa_estreita: '#b98645', aco: '#a9b1ba', placa: '#8f918c', parafuso: '#aab0b8', mola: '#7d6653', assento: '#55433f', anel: '#3f3330' };   // cores da foto da prancha 17
     return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], comY(r.eixoEntrada, r.yPrimaria)), cor: (n) => COR[n], copias: (n) => l[n].map((p) => new THREE.Matrix4().makeTranslation(...p)) };
   }],
-  ['tampa-embreagem', async () => {      // face da junta em z = 0, Z para fora, à direita da moto
+  ['tampa-embreagem', async () => {      // face da junta em z = 0, Z para fora, à direita da moto; giro pelos parafusos nas fotos giro-05 e 06 (P92); no eixo da embreagem desenhada, a haste acaba dentro da bucha do meio
     const { refTrem } = await import('../pecas/trem-forca'), r = refTrem();
     const COR: Record<string, string> = { tampa: '#26282c', interior: '#8d9196', chapa: '#d3d0c4', placa: '#2b2d31', retentor: '#1d1e20', injetor: '#b8954e', medalhao: '#1a2233', aro: '#c9ccd0', visor: '#1d1e20', lente: '#8f979f' };
-    return { lugar: base([1, 0, 0], [0, 0, 1], [0, -r.ladoCorrente, 0], [r.eixoEntrada[0], r.yPrimaria, r.eixoEntrada[2]]), cor: (n) => COR[n] ?? '#b9bec6' };
+    const g = -18.24 * RAD, c = Math.cos(g), s = Math.sin(g);
+    return { lugar: base([c, 0, s], [-s, 0, c], [0, -r.ladoCorrente, 0], [r.eixoEntrada[0], -r.ladoCorrente * 0.123, r.eixoEntrada[2]]), cor: (n) => COR[n] ?? '#b9bec6' };
   }],
-  ['tanque-interno', async () => {      // X para a frente, Z para cima, origem no centro do gargalo; o lugar na moto é o da tampa do tanque (casca UG2), aproximado
+  ['tanque-interno', async () => {      // X para a frente, Z para cima, origem no centro do gargalo; na moto, pelos quatro parafusos que o prendem à capa, onde ele cabe inteiro por dentro dela (P92)
     const COR: Record<string, string> = { boca: '#a9adb2', sede_bomba: '#b8ab93', buchas_rosca: '#8a5a3c', soldas: '#5c6067', prisioneiros: '#5b6067', prisioneiros_bomba: '#5b6067' };
-    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.862, 0, 0.86]), cor: (n) => COR[n] ?? '#4a4e55' };
+    const a = 6.15 * RAD;
+    return { lugar: base([Math.cos(a), 0, -Math.sin(a)], [0, 1, 0], [Math.sin(a), 0, Math.cos(a)], [0.8218, 0, 0.965]), cor: (n) => COR[n] ?? '#4a4e55' };
   }],
+  ['capa-tanque', async () => {      // eixos da moto, origem no centro do furo da boca, achado nas fotos do giro (P92); pintada por fora, plástico fosco por dentro
+    const COR: Record<string, string> = { capa: '#b3161c', faixa: '#b9bcc0', traseira_preta: '#1d1f22' };
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.8173, 0, 0.9924]), cor: (n) => COR[n] ?? '#26282b', aspereza: (n) => (n === 'capa' ? 0.3 : n === 'faixa' ? 0.45 : 0.9) };
+  }],
+  ...(['e', 'd'] as const).map((l): [string, () => Promise<Sistema>] => [`tampa-lateral-${l}`, async () => {      // eixos da moto, origem no furo da orelha de cima; lugar pela tela na casca (P92)
+    const COR: Record<string, string> = { tela: '#17181a', moldura: '#1b1c1f', parafusos: '#5b6067' };
+    return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], [0.544, l === 'e' ? 0.105 : -0.105, 0.763]), cor: (n) => COR[n] ?? '#2a2c31' };
+  }]),
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };
@@ -114,7 +125,7 @@ export function montarSoltas(s: Sistema, nomes: string[], doArquivo: Map<string,
     const nova = s.geradas?.[n]?.(); let geo = doArquivo.get(n);
     if (nova) { geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(Array.from(nova.pontos, (x) => x / 1000), 3)); geo.setIndex(nova.indice); geo.computeVertexNormals(); }
     if (!geo) throw new Error(`peça sem malha: ${n}`);
-    const mat = new THREE.MeshStandardMaterial({ color: s.cor(n), metalness: 0, roughness: 0.6, side: nova?.fita ? THREE.DoubleSide : THREE.FrontSide });
+    const mat = new THREE.MeshStandardMaterial({ color: s.cor(n), metalness: 0, roughness: s.aspereza?.(n) ?? 0.6, side: nova?.fita ? THREE.DoubleSide : THREE.FrontSide });
     for (const k of (nova ? undefined : s.copias?.(n)) ?? [new THREE.Matrix4()]) { const m = new THREE.Mesh(geo, mat); m.name = n; k.decompose(m.position, m.quaternion, m.scale); g.add(m); }
   }
   s.lugar.decompose(g.position, g.quaternion, g.scale); return g;

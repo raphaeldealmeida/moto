@@ -1,15 +1,18 @@
 // Modelo simples (L1) das peças que só existiam como malha da página de um sistema: cilindros, anéis e caixas do tamanho da malha,
-// gerados por test/fichas-malhas.test.ts (GERAR=1) em dados/simples-da-malha.json. Servem à ficha do catálogo; não entram em #MOTO,
-// porque lá a peça já faz parte do desenho do conjunto dela, nem em conta nenhuma.
+// gerados por test/fichas-malhas.test.ts (GERAR=1) em dados/simples-da-malha.json. Servem à ficha do catálogo e a nenhuma conta. Não entram em #MOTO,
+// porque lá a peça já faz parte do desenho do conjunto dela; as de NA_MOTO, que não fazem parte de conjunto nenhum, entram, com a malha detalhada.
 import dados from '../../../dados/simples-da-malha.json';
 import type { Forma, Geometria, V3 } from './freio-d';
 
 interface Simples { cor: string; soltas?: true; resumo?: Forma[]; formas: Forma[] }
 export const SIMPLES = dados as unknown as Record<string, Simples>;
 
+/** Peças que aparecem em #MOTO com a malha da ficha, e para onde vão ao separar (m). */
+export const NA_MOTO: Record<string, V3> = { 'u15.1': [0, -0.12, 0], 'u41.1': [0, 0, 0.12] };
+
 export function geometriaDaMalha(): Geometria[] {
   return Object.entries(SIMPLES).map(([id, { cor, soltas, resumo, formas }]) => {
     const f = formas[0], rotulo: V3 = 'centro' in f ? f.centro : [0, 0, 0];
-    return { id, cor, formas, explosao: [0, 0, 0], rotulo, semEnvelope: soltas, resumo };
+    return { id, cor, formas, explosao: NA_MOTO[id] ?? [0, 0, 0], rotulo, semEnvelope: soltas, resumo };
   });
 }

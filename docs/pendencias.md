@@ -110,7 +110,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P89 | Unidade do ABS (JR131984) em 3D detalhado, pelas fotos, com o suporte e as quatro ligações das mangueiras | 3D | aberta |
 | P90 | Moto inteira em 3D: ver de perto (zoom no cursor, foco com dois cliques, botões de regiões, esconder o que tapa) | site | feito (31/12/2026) |
 | P91 | Moto inteira em 3D: trocar tudo o que ainda é da moto antiga ou está em forma simples pela peça da UG2 | 3D | aberta |
-| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem e tanque interno feitos (31/12/2026) |
+| P92 | Catálogo: 3D detalhado para as peças que já têm foto (37 fichas com fotos boas), a começar pelo suporte do motor 56JL0601 | 3D | aberta; suportes do motor, embreagem da UG2, tampa da embreagem, tanque interno, tampas laterais e capa do tanque feitos (31/12/2026) |
 | P93 | Peças 3D com superfícies curvas facetadas: gravar o sombreado suave nos GLB já publicados | 3D | feito (31/12/2026) |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
@@ -984,14 +984,14 @@ Nos lotes 3 a 5: fotos da peça solta, inventário por juiz sem contexto, script
 | feito (31/12/2026) | Suportes do motor, esquerdo e direito, com as chapas do radiador | 56JL0601, 56JL0701, JL111092, JL111093 | `p26.1`, `p26.2`, `p26.7`, `p26.8`, `u24.9` | 12 novas |
 | feito (31/12/2026) | Tampa da embreagem | 36JL0227 | `u15.1` | 7 |
 | feito (31/12/2026) | Tanque interno | JL171116 | `u41.1` | 5 |
-| 4 | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; servem ao lote 4 da P91 |
+| feito (31/12/2026) | Tampas laterais, esquerda e direita | 52JL1940 e 52JL2019 | `u54.9`, `u54.10` | 5 de cada; falta pô-las na moto inteira (lote 4 da P91) |
 | 5 | Tampa central do tanque | JL171048 | `p43.17` | 4 |
 | 6 | Moldura interna da rabeta | JL181214 | `p44.10` | 5 |
 | 7 | Aba do painel | JL181712 | `u43.6` | 5 |
 | 8 | Defletores internos do radiador | 56JL244X e 56JL254X | `u55.8`, `u55.13` | nas fotos das tampas do radiador |
 
 **B. A forma já existe na moto inteira: 27 fichas.** Foram feitas na P68 a P75 com estas mesmas fotos, mas só vivem dentro do arquivo da casca. Falta separar cada uma num GLB, fechar as costas quando a foto mostrar, e ligar à ficha:
-- tanque: capa (`u54.1b`, `u54.1d`), abas (`u54.2b`, `u54.3b`) e tampa (`u42.26`);
+- tanque: capa (`u54.1` a `u54.1d`): feita de novo, das fotos, em 31/12/2026; faltam as abas (`u54.2b`, `u54.3b`) e a tampa (`u42.26`);
 - frente: farol, painel, bolha (`u46.1`), moldura (`u46.6`), máscaras laterais (`u54.4b`, `u54.5`), para-lama (`u54.11`), retrovisor (`p39.21`), garfo (`garfo.tubos`);
 - traseira: bancos (`p25.1`, `p25.7`), rabeta (`u54.6b`, `u54.6c`), alça (`u53.4`), lanterna (`p54.1`);
 - meio: grade do radiador (`p15.1`), tampas do radiador (`p41.1`, `p41.8`), quilhas (`u54.7`, `u54.8`), curva do escape (`u20.3`) e silencioso (`u20.6`, JL591342).
@@ -1016,7 +1016,16 @@ Peça que só muda de cor usa a mesma malha. Nas que os juízes reprovaram (para
 
 **Feito em 31/12/2026, tanque interno (`u41.1`, JL171116):** `ref/blender/tanque_ug2.py` → `tanque-interno.glb`, 17 malhas. Escala pelo círculo de furos da tampa do tanque (uns 4 % de erro possível). As cinco fotos entraram no ajuste (IoU de 0,945 a 0,971), então não há foto reservada; a figura da prancha 41 deu 0,918 com a câmera por pontos. Volume interno de 13,5 L contra 12 L do manual, sem ajustar: não valida. Juízes às cegas: 3,25 e 3,25; 3,4 e 3,4; 3,5 e 3,6 na terceira rodada. Restam a ponte lisa demais, os rebaixos da frente rasos e o tubo do gargalo de parede fina.
 
-As duas ainda não estão na moto inteira (P91).
+As duas entraram na moto inteira em 31/12/2026 (abaixo).
+
+**Feito em 31/12/2026, tampas laterais:** `ref/blender/tampas_laterais_ug2.py`, dois GLB (`tampa-lateral-e` e `-d`; casca, tela furada, moldura, cinco parafusos, dois pinos). A direita é o espelho da esquerda, menos a torre do pino da frente. Silhueta de 0,95 a 0,97 (só verificação: são as fotos do ajuste). Juízes às cegas: 3,3 e 2,9; 3,4 e 2,75; na terceira rodada 3,1 e 3,1, **abaixo da meta**: vincos moles, lado de dentro ondulado, ponta de trás aguda. A função das duas fichas foi escrita. **Falta:** trocar as da casca por elas (a aba de cima e a chapa da frente ocupam lugar de outras peças; colisão não testada).
+
+**Feito em 31/12/2026, capa do tanque, e o tanque e a tampa da embreagem na moto inteira** (pedido do dono: posicionar o tanque pela capa e pela boca):
+- **Capa:** `ref/blender/capa_tanque_ug2.py` → `capa-tanque.glb`, pintada por fora e fosca por dentro. Dez fotos da ChapaMotoParts (seis novas, 00515522, em `u54.1d`) e duas da Part On Wheels, que vende a mesma peça para a NS160 e a NS200 de garfo invertido. Os manuais só trazem desenho e código; a NS200 antiga tem outro código. Juízes às cegas: 3,1 e 2,8; na segunda rodada 3,2 e 3,1, **abaixo da meta**: vincos do topo ondulados atrás do furo, aresta lateral mole, peça preta com pouco relevo. Começar por aí numa terceira rodada.
+- **Lugar:** achado nas fotos do giro: furo da boca em x 0,817 e z 0,992 m, inclinado 9,6°. A casca o tinha 45 mm à frente e com 17°. A escala vem do raio do furo.
+- **Tanque (`u41.1`):** preso à capa pelos quatro parafusos, boca 26 mm abaixo do furo, 6° de inclinação. O casco fica a 2,8 mm da capa no ponto mais justo; o flange passa 0,5 mm, os prisioneiros 1,9 e os suportes de trás 4,9: contato de montagem ou erro de forma, não separado. Os parafusos correspondentes são leitura das fotos.
+- **Tampa da embreagem (`u15.1`):** na casca, pelos parafusos em duas fotos (erro médio 0,7 px); as fotos dão a peça 5,5 % menor que a ficha, dentro da incerteza dela. Em "Peças por dentro", no eixo da embreagem desenhada.
+- **Moto inteira:** capa e tampa da embreagem novas na casca; em "Peças por dentro", `#MOTO/u41.1` e `#MOTO/u15.1` abrem a peça em destaque com a malha detalhada. Silhueta com as câmeras paradas: média de 0,908 para 0,909 na moto toda e de 0,936 para 0,942 na região do tanque, melhor em 13 das 14 fotos (só verificação: várias serviram ao ajuste).
 
 **Fazer:** em cada peça, inventário por juiz sem contexto a partir das fotos, script no Blender com escala por furo, parafuso ou medida conhecida, GLB, ficha ligada e conferência com foto que não serviu para modelar. Publicar por grupo: A de duas em duas, depois B, depois C.
 **Pronto:** as 10 do grupo A e as 27 do B abrem na ficha com 3D detalhado e com a nota dos juízes (média ≥ 3,5, ou o motivo escrito); as do grupo C feitas ou com o motivo; `foto_sem_3d.py` só lista o que está em "Fora desta pendência"; as peças do grupo A que aparecem por fora entram também na moto inteira (P91).

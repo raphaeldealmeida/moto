@@ -237,8 +237,8 @@ def painel_instrumentos(P):
 # ---------- tampa do tanque ----------
 def tampa_tanque(P, SAIDA):
     """Item 2 da prancha 41: flange redondo com seis parafusos e a aba da fechadura; lugar pelo furo da capa do tanque (anúncio 56JL227T)."""
-    arv = bvh(SAIDA["pintura"]); q = np.array([tuple(arv.ray_cast(Vector((.862 + .056 * math.cos(g), .056 * math.sin(g), 1.4)), Vector((0, 0, -1)))[0]) for g in np.linspace(0, 2 * math.pi, 16, endpoint=False)])
-    k = np.linalg.lstsq(np.c_[q[:, 0] - .862, np.ones(16)], q[:, 2], rcond=None)[0]; c = R(.862, 0, k[1] + .0018 + float(np.max(q[:, 2] - np.c_[q[:, 0] - .862, np.ones(16)] @ k))); d = R(-k[0], 0, 1); d /= np.linalg.norm(d)          # assenta no tanque
+    arv = bvh(SAIDA["pintura"]); q = np.array([tuple(arv.ray_cast(Vector((.8173 + .056 * math.cos(g), .056 * math.sin(g), 1.4)), Vector((0, 0, -1)))[0]) for g in np.linspace(0, 2 * math.pi, 16, endpoint=False)])
+    k = np.linalg.lstsq(np.c_[q[:, 0] - .8173, np.ones(16)], q[:, 2], rcond=None)[0]; c = R(.8173, 0, k[1] + .0018 + float(np.max(q[:, 2] - np.c_[q[:, 0] - .8173, np.ones(16)] @ k))); d = R(-k[0], 0, 1); d /= np.linalg.norm(d)          # assenta no tanque
     e = np.cross(d, R(0, 1, 0)); e = e if e[0] > 0 else -e; S = lambda a, b: (c + R(0, -a, 0) + e * b, d)          # b: para a frente da moto; a: para a direita
     k_ = .0535 / 362; u = lambda pts: [((x - 403) * k_, (400 - y) * k_) for x, y in pts]          # pontos lidos na foto do anúncio, centrada e na razão certa
     disco = [(.0535 * math.cos(a), max(-.0487, min(.0487, .0535 * math.sin(a)))) for a in np.linspace(0, 2 * math.pi, 96, endpoint=False)]

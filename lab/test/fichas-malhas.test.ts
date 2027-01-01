@@ -20,7 +20,7 @@ describe('fichas com as malhas das páginas (P81)', () => {
     for (const f of comPartes) {
       const d = f.modelo3d.detalhado!, g = await montada(d.arquivo, d.partes!);
       expect(g.children.length, f.id).toBeGreaterThan(0);
-      for (const p of d.porDentro!) expect(p.rota, f.id).toMatch(/^F5/);
+      for (const p of d.porDentro!) expect(p.rota, f.id).toMatch(/^(F5|MOTO\/)/);
       if (proprias.includes(f)) novo[f.id] = simplificar(g);
       if (f.modelo3d.mesmaDe) { expect(ficha(f.modelo3d.mesmaDe)?.modelo3d.detalhado, f.id).toBeTruthy(); }
     }
@@ -37,7 +37,7 @@ describe('fichas com as malhas das páginas (P81)', () => {
     }
   }, 120000);
   it('cada malha dos arquivos tem ficha ou está anotada em docs/lotes/malhas-fichas-p81.md', async () => {
-    const pasta = new URL('public/pecas/detalhado/', new URL('../', import.meta.url)), linhas: string[] = [], arquivos = (readdirSync(pasta) as string[]).filter((x) => /^(valv|cambio|freio|susp|arref|oleo|inj|elet|partida|roda|suporte|emb|tampa|tanque)-.*\.glb$/.test(x)).sort();
+    const pasta = new URL('public/pecas/detalhado/', new URL('../', import.meta.url)), linhas: string[] = [], arquivos = (readdirSync(pasta) as string[]).filter((x) => /^(valv|cambio|freio|susp|arref|oleo|inj|elet|partida|roda|suporte|emb|tampa|tanque|capa)-.*\.glb$/.test(x)).sort();
     for (const a of arquivos) {
       const arq = `pecas/detalhado/${a}`, s = await sistemaDe(arq), donas = new Map<string, string[]>(), nomes = [...lerGlb(arq).keys(), ...Object.keys(s.geradas ?? {})];
       for (const f of comPartes) if (f.modelo3d.detalhado!.arquivo === arq) for (const p of f.modelo3d.detalhado!.partes!.flatMap((x) => s.conjuntos?.[x] ?? [x])) donas.set(p, [...(donas.get(p) ?? []), f.id]);

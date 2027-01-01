@@ -22,10 +22,12 @@ import { geometriaLote20 } from '../pecas/lote20';
 import { geometriaLote21 } from '../pecas/lote21';
 import { geometriaLote22 } from '../pecas/lote22';
 import { geometriaLote24 } from '../pecas/lote24';
+import { geometriaDaMalha, NA_MOTO } from '../pecas/simples-da-malha';
 import { valor } from '../parametros';
 import { h, num } from './comum';
 import { CORES, materialDe, pintar, type Cor } from './moto-cores';
 import { raioX, vestirRaioX } from './moto-fantasma';
+import { pecasSoltas } from './pecas-soltas';
 import { cameraDaFoto, FOTOS } from './moto-foto';
 import { estudioDeFoto } from './moto-luz';
 import { amostrasDe, cobertura, donosEm, obedece, pedacosDe, quemTapa, Sumico, TAPA, vulto, type Cone, type Pedacos } from './moto-pedacos';
@@ -99,7 +101,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
   interface Item { g: Geometria; obj: THREE.Group; base: THREE.Vector3; dir: THREE.Vector3; /** 0: à vista; 1: escondida por tapar o foco. */ some: number; tapa: boolean; am?: Float32Array }
   const itens: Item[] = [];
   const centro = v3([L / 2, 0, 0.5]);
-  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17(), ...geometriaLote18(), ...geometriaLote19(), ...geometriaLote20(), ...geometriaLote21(), ...geometriaLote22(), ...geometriaLote24()]) {
+  for (const g of [...geometriaFreioD(), ...geometriaDirecao(), ...geometriaTrem(), ...geometriaFreioT(), ...geometriaArref(), ...geometriaOleo(), ...geometriaEletrica(), ...geometriaInjecao(), ...geometriaLote01(), ...geometriaLote17(), ...geometriaLote18(), ...geometriaLote19(), ...geometriaLote20(), ...geometriaLote21(), ...geometriaLote22(), ...geometriaLote24(), ...geometriaDaMalha().filter((g) => g.id in NA_MOTO)]) {
     if (g.contexto) continue;
     const obj = new THREE.Group();
     for (const f of g.formas) {
@@ -111,6 +113,20 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     const cx = new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3());
     // Explosão: um pouco para fora do centro da moto e, principalmente, ao longo do eixo da peça (g.explosao), na ordem da prancha.
     itens.push({ g, obj, base: obj.position.clone(), dir: cx.sub(centro).multiplyScalar(0.5).add(v3(g.explosao).multiplyScalar(2.5)), some: 0, tapa: false });
+  }
+
+  /** Peças com malha detalhada: a forma simples segura o lugar até o arquivo chegar, na primeira vez que "Peças por dentro" abre. */
+  let pediu = false;
+  function detalhar() {
+    if (pediu) return; pediu = true;
+    for (const it of itens) {
+      const d = it.g.id in NA_MOTO ? ficha(it.g.id)?.modelo3d.detalhado : undefined; if (!d?.partes) continue;
+      pecasSoltas(d.arquivo, d.partes).then((nova) => {
+        const antiga = (it.obj.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
+        nova.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; m.userData.peca = it.g.id; if (it === destacada) m.material = antiga; else Object.assign(m.material, { transparent: antiga.transparent, opacity: antiga.opacity, depthWrite: antiga.depthWrite }); });
+        it.obj.clear(); it.obj.add(nova); it.am = undefined; if (it.some > 0) { it.some = 0; olhou.set(9, 9, 9); }
+      }).catch((e) => console.warn(`Forma detalhada de ${it.g.id} não abriu; fica a simples:`, e));
+    }
   }
 
   // A casca está no referencial da moto (z para cima); o glTF sai em y para cima, e o laboratório usa v3(x, y, z) = (−y, z, −x).
@@ -138,6 +154,7 @@ export function montarMoto(alvo: HTMLElement, destaque?: string) {
     for (const f of fundo) { f.material = so ? vultoMat : raio.frente; f.visible = !so || !!sumico?.algum; }
     raio.op.value = +k('op').value * 1.6; raio.cor.value.set(escuro ? 0x93a6bb : 0x5b6675);
     cena.environment = sala(modo); ceu.intensity = so ? 0 : 2.2; baixo.intensity = so ? 0.35 : 0; atras.intensity = so ? 0.35 : 0; sol.intensity = so ? 0.9 : 2.4; cena.environmentIntensity = so ? 1 : 0.25; grade.visible = !so; piso.visible = so; renderer.shadowMap.needsUpdate = true;
+    if (!so) detalhar();
     ctl.hidden = so; palco.classList.toggle('so-moto', so); explodir();
     const marca = (raiz: HTMLElement, attr: string, v: string) => raiz.querySelectorAll<HTMLElement>(`[data-${attr}]`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset[attr] === v)));
     marca(modos, 'modo', modo); marca(cores, 'cor', so ? (comparando >= 0 ? 'branca' : cor) : '');

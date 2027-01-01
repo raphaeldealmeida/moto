@@ -253,6 +253,22 @@ def mecanica():
     detalhada("freio-d-pinca", base3(d, d["pinca"]), {"parafuso": "prata", "capa": "borracha", "arruela": "prata", "": "fosco"}, 0.18, ("vedador", "guarda", "pistao", "mola", "trava", "guia"))
     detalhada("freio-t-pinca", base3(t, t["pinca"]), {"": "fosco"}, 0.15, ("vedador", "guarda", "pistao", "mola", "trava", "guia", "chapinha", "sanfona"))
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
+    tampa_embreagem()
+    detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
+
+
+FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)
+
+
+def tampa_embreagem():
+    """P92: tampa da embreagem no lugar em que os parafusos caem nas fotos giro-05 e giro-06 (16 pontos, erro médio de 0,7 pixel). As fotos dão a peça 5,5 % menor
+    do que a escala da ficha, que pode errar 6 %; aqui vale o tamanho das fotos, para casar com o resto do motor."""
+    g, k, y0 = math.radians(-18.24), .945, -.0922
+    M = Matrix.Translation((.6752, y0, .3946)) @ Matrix([[math.cos(g), -math.sin(g), 0, 0], [0, 0, -1, 0], [math.sin(g), math.cos(g), 0, 0], [0, 0, 0, 1]]) @ Matrix.Scale(k, 4)
+    detalhada("tampa-embreagem", M, {"tampa": "motor", "aro": "prata", "medalhao": "brilho", "lente": "placa_clara", "arame": "prata", "": "borracha"}, {"tampa": .17, "": .16}, so=("tampa", "aro", "medalhao", "visor", "lente", "arame"))
+    sys.path.insert(0, str(RAIZ / "ref/blender")); from casca_ug2_mecanica import parafusos; P = lambda acab, *ms: [por(acab, *m) for m in ms]
+    for x, y, h in ((19.6, 83.7, 10.1), (85.2, 67.1, 13), (117.4, 36.2, 12.6), (113.4, -22.9, 13.4), (105.8, -74.1, 14), (70, -127.5, 15.8), (-.8, -152, 8), (-65.3, -117.8, 14), (-75.2, -59.7, 14.5), (-81.3, -3.1, 13.7), (-50.5, 61.6, 14.2)):      # as 11 orelhas, em mm (tampa_embreagem_ug2.py)
+        p = M @ Vector((x / 1000, y / 1000, h / 1000)); parafusos(P, -1, -p.y, [(p.x, p.z)], .0050, .005)
 
 
 GIRO_RODA = {"d": 55.5, "t": 59.0}                                       # graus, da frente para cima: raios na posição da foto giro-05

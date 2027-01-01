@@ -215,6 +215,18 @@ Sem ficha: nenhuma.
 
 Sem ficha: parede_direita, parede_esquerda, rolamentos.
 
+## capa-tanque.glb
+
+| Malha | Fichas |
+|---|---|
+| capa | u54.1, u54.1c, u54.1b, u54.1d |
+| capa_dentro | u54.1, u54.1c, u54.1b, u54.1d |
+| faixa | u54.1, u54.1c, u54.1b, u54.1d |
+| traseira_preta | u54.1, u54.1c, u54.1b, u54.1d |
+| presilhas | u54.1, u54.1c, u54.1b, u54.1d |
+
+Sem ficha: nenhuma.
+
 ## elet-alternador.glb
 
 | Malha | Fichas |
@@ -760,6 +772,30 @@ Sem ficha: nenhuma.
 | visor | u15.1, u15.8 |
 | lente | u15.1, u15.8 |
 | arame | u15.1 |
+
+Sem ficha: nenhuma.
+
+## tampa-lateral-d.glb
+
+| Malha | Fichas |
+|---|---|
+| casca | u54.10 |
+| tela | u54.10 |
+| moldura | u54.10 |
+| parafusos | u54.10 |
+| pinos | u54.10 |
+
+Sem ficha: nenhuma.
+
+## tampa-lateral-e.glb
+
+| Malha | Fichas |
+|---|---|
+| casca | u54.9 |
+| tela | u54.9 |
+| moldura | u54.9 |
+| parafusos | u54.9 |
+| pinos | u54.9 |
 
 Sem ficha: nenhuma.
 

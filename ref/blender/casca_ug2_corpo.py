@@ -69,33 +69,13 @@ def chifre():
 
 
 def tanque(P, dois, SAIDA):
-    n0 = len(SAIDA.get("pintura", []))
-    P("pintura", inflar(*dobra([espelha_linha(l + [tuple(R(*l[-1]) - R(0, .016, .003))]) for l in CAPA], 65, 127, qv=(1, 2, 4, 10, 12, 13)), -.003))
-    # traseira do tanque: fecho pintado e, por cima, a almofada preta em U com as duas pontas que abraçam o canto (giro-09)
-    P("pintura", inflar(*grade([espelha_linha(l) for l in ([(.5595, 0, .931), (.561, .068, .924), (.574, .092, .913)], [(.549, 0, .895), (.551, .070, .893), (.566, .099, .888)], [(.537, 0, .855), (.539, .075, .856), (.548, .105, .858)])], 13, 25), -.002))
-    # a almofada segue a superfície pintada em volta do canto: ângulo em torno de um eixo vertical × altura (giro-05 e anúncio 56JL222V)
-    arv = bvh(SAIDA["pintura"][n0:]); raio = .14
-    A, Z = np.radians(np.arange(-64, 65, 2.0)), np.arange(.845, .9601, .005); D = np.full((len(A), len(Z)), np.nan)
-    for i, a in enumerate(A):
-        d = R(-math.cos(a), math.sin(a), 0)
-        for j, z in enumerate(Z):
-            h = arv.ray_cast(Vector(R(.70, 0, z) + d * .4), Vector(-d))[0]; D[i, j] = np.linalg.norm(R(*h) - R(.70, 0, z)) if h else np.nan
-    D = np.where(np.isnan(D), np.nanmedian(D), D)
-    for _ in range(6):          # alisa a emenda da capa com a traseira
-        E = np.pad(D, 1, mode="edge"); D = (E[1:-1, 1:-1] * 2 + E[:-2, 1:-1] + E[2:, 1:-1] + E[1:-1, :-2] + E[1:-1, 2:]) / 6
-    def toca(a, z):
-        i, j = np.interp(a, A, range(len(A))), np.interp(z, Z, range(len(Z))); i0, j0 = min(int(i), len(A) - 2), min(int(j), len(Z) - 2); u, v = i - i0, j - j0
-        r = (1 - u) * ((1 - v) * D[i0, j0] + v * D[i0, j0 + 1]) + u * ((1 - v) * D[i0 + 1, j0] + v * D[i0 + 1, j0 + 1]); return R(.70 - r * math.cos(a), r * math.sin(a), z)
-    def concha(s, z, e=.05):
-        a = s / raio; q = np.cross(toca(a + e, z) - toca(a - e, z), toca(a, z + .006) - toca(a, z - .006)); q /= np.linalg.norm(q); p = toca(a, z); return p, q if q @ (p - R(.70, 0, z)) > 0 else -q
-    G = lambda l: [(math.radians(a) * raio, z) for a, z in l]; al = G([(0, .919), (15, .918), (25, .931), (37, .9445), (48, .9455), (46.5, .936), (38, .889), (33, .879), (20, .866), (0, .865)]); vao = G([(29, .925), (42, .9365), (33.5, .894), (30, .891)])
-    P("fosco", painel(arredonda(al + [(-a, b) for a, b in al[-2:0:-1]], .003), concha, .0055, .009, .0026, .006, [vao, [(-a, b) for a, b in vao[::-1]]]))
+    # a capa, a faixa dela e a peça preta de trás são a peça detalhada da P92: capa_tanque(), em casca_ug2.py
     V, F = chifre(); P("pintura", *dois((V, F)))
     for s in (1, -1):
         P("pintura", painel(arredonda(ABA, .004), lado(aba_y, s), .0010, .006, .0026, .006, linhas=[VINCO]))
         P("fosco", painel([(1.0 + (x - 1.0) * .955, .725 + (z - .725) * .92) for x, z in ABA], lado(lambda x, z: aba_y(x, z) - .0075, s), 0, .002, .0005, .010, tampa=True))          # avesso escuro
         # chapa preta sob a borda da capa e fundo sob o banco: fecham os vãos que se viam contra a luz
-        yb = lambda x, z: float(np.interp(x, [.58, .645, .757, .878], [.104, .124, .151, .168])) - .022 * min(1, max(0, (z - float(np.interp(x, [.58, .645, .70, .757, .82, .878], [.853, .829, .842, .853, .841, .827])) + .013) / .011)); P("fosco", painel([(.614, .818), (.642, .846), (.757, .868), (.880, .842), (.930, .800), (.880, .750), (.800, .745), (.700, .735), (.650, .760)], lado(yb, s), 0, .010, .002, .010, tampa=True))
+        yb = lambda x, z: float(np.interp(x, [.58, .645, .757, .878], [.104, .124, .151, .168])) - .034; P("fosco", painel([(.614, .818), (.642, .846), (.757, .868), (.880, .842), (.930, .800), (.880, .750), (.800, .745), (.700, .735), (.650, .760)], lado(yb, s), 0, .010, .002, .010, tampa=True))
         P("fosco", painel([(.296, .694), (.302, .754), (.600, .775), (.665, .800), (.700, .735), (.660, .690)], lado(lambda x, z: .122, s), 0, .010, .002, .012, tampa=True))
         # fundo preto entre a aba e o chifre: tela da entrada de ar em cima e fenda que sai dela para a frente
         fundo = [(.800, .752), (.880, .830), (.846, .912), (.886, .902), (.930, .868), (.965, .815), (1.080, .776), (1.074, .758), (.960, .775), (.880, .760)]
