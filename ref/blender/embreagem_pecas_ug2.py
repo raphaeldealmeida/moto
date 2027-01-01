@@ -74,9 +74,9 @@ for i in range(n + 1):
 ob = tubo(pts, fio - E, 14)
 pronta(menos(ob, cil(14, -4, E), cil(14, L - E, L + 4)), "mola")
 
-# Anéis dentro do último disco: o assento é plano; a mola é um prato raso
-pronta(menos(cil(49.5 - E, E, 1.6 - E, n=144), cil(46.5 + E, -1, 3, n=144)), "assento", .2, segmentos=2)
-perfil, N = [(46.5 + E, E), (49.5 - E, .35), (49.5 - E, 1 - E), (46.5 + E, .65)], 144
+# Anéis dentro do último disco: o assento é plano; a mola é um prato raso. Largura de 4,2 mm (±1) pela foto (P53)
+pronta(menos(cil(49.5 - E, E, 1.6 - E, n=144), cil(45.3 + E, -1, 3, n=144)), "assento", .2, segmentos=2)
+perfil, N = [(45.3 + E, E), (49.5 - E, .35), (49.5 - E, 1 - E), (45.3 + E, .65)], 144
 V = [(*pol(r, 2 * math.pi * i / N), h) for i in range(N) for r, h in perfil]
 pronta(malha(V, [[i * 4 + k, i * 4 + (k + 1) % 4, (i + 1) % N * 4 + (k + 1) % 4, (i + 1) % N * 4 + k] for i in range(N) for k in range(4)]), "anel")
 exportar(SAIDA, REL, ["arame e número de voltas da mola", "espessura e relevos da placa", "cabeça e rosca do parafuso", "canal entre as pastilhas", "raios de canto"])

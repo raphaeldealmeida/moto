@@ -482,7 +482,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Passo da corrente 520 (15,875 mm, manual de serviço) com 14 dentes: 71,3 mm de diâmetro no meio dos roletes. Largura, cubo, placa e parafusos supostos. Nada medido.",
+     "nota": "No desenho, o passo dos dentes é de 12,7 mm; o da corrente 520 é de 15,875 mm. Por isso este pinhão sai menor que o da moto (P82). Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -9585,7 +9585,7 @@
      "fotos": [
       "catalogo/fotos/ug2-17-plato.png"
      ],
-     "nota": "Prato com furo de 0,37 do raio, degrau em 0,78, 3 setores altos e largos e 3 recortes entre eles: lidos da prancha 17 por dois agentes sem contexto. Supostos: todas as alturas, as torres sobre os setores, a rampa de um lado delas (função do deslizante), o encosto e a rosca dos parafusos e as nervuras do lado do motor. Nada medido. Os juízes deram 3,17 de 5 a esta peça, abaixo da meta de 3,5: na foto ela parece mais cheia, e a única foto tem uns 85 px.",
+     "nota": "Prato com furo de 0,37 do raio, degrau em 0,78, 3 setores altos e largos e 3 recortes entre eles: lidos da prancha 17 por dois agentes sem contexto. Supostos: todas as alturas, as torres sobre os setores, a rampa de um lado delas (função do deslizante), o encosto e a rosca dos parafusos e as nervuras do lado do motor. Nada medido. Abaixo da meta de 3,5: 3,17 de 5 na P36 e, na P53, com três juízes novos, 2,0 pela face das torres e 2,8 pela face do motor. Na foto não se veem as torres, o colar do meio é mais grosso e fundo, e há cinco ou seis cavidades pequenas; a única foto tem uns 85 px.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-plato.png",
@@ -9672,7 +9672,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "São seis discos com oito abas. A foto da prancha mostra cinco; o sexto, mais estreito, sai da altura do pacote dada no manual (25,4 a 26,4 mm). As 48 pastilhas de cada face são uma leitura fraca da foto. Juízes às cegas: 4,0 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "nota": "São seis discos com oito abas. A foto da prancha mostra cinco; o sexto, mais estreito, sai da altura do pacote dada no manual (25,4 a 26,4 mm). Raios de um disco paralelo da KTM 200 Duke (Newfren): 110 × 91 mm, e 109,5 × 100 mm no sexto. As 48 pastilhas de cada face são uma leitura fraca da foto. Juízes às cegas: 4,0, 4,0 e 4,5 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -9737,7 +9737,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "A contagem na foto deu 30 dentes em cada um dos cinco discos; a largura da coroa foi acertada com discos sintéticos, borrados como a foto. Juízes às cegas: 4,0 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "nota": "A contagem na foto deu 30 dentes em cada um dos cinco discos; a largura da coroa foi acertada com discos sintéticos, borrados como a foto, e conferida de novo na P53: raiz dos dentes em 43,7 mm e ponta em 40,9. Por fora, 110 mm, do disco paralelo da KTM 200 Duke; os dentes daquele disco teriam outro raio (45,25 e 42,75 mm), que não bate com a foto da UG2. Juízes às cegas: 4,0, 4,0 e 3,5 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -9860,7 +9860,7 @@
      "fotos": [
       "catalogo/fotos/ug2-17-cubo.png"
      ],
-     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Os 30 dentes e o raio deles são os que servem nos discos de aço, contados e lidos na mesma prancha (31/12/2026; antes eram 36, supostos). Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de estrias. Nada medido. A versão de 30 dentes teve um só juiz às cegas: 3,0 de 5, abaixo da meta de 3,5 (na foto a aba lisa parece mais estreita e os cantos das janelas, mais redondos); os 3,67 são da versão anterior.",
+     "nota": "3 janelas de 50° entre 0,36 e 0,68 do raio, 3 braços largos sem furo redondo e ressalto central: lidos da prancha 17 por dois agentes sem contexto. Dentes, aba e furo estriado seguem as fotos da versão anterior. Os 30 dentes e o raio deles são os que servem nos discos de aço, contados e lidos na mesma prancha (31/12/2026; antes eram 36, supostos). Supostos: todas as alturas, a tela recuada, os copos das molas, os furos de óleo e o número de estrias. Nada medido. Na P53 os cantos das janelas ficaram mais redondos e saíram os rebaixos dos braços, que a foto não mostra. Três juízes às cegas: 3,5, 3,5 e 3,5 de 5, no limite da meta; a versão anterior teve 3,0 dos três. Na foto a aba lisa sobra menos para fora dos dentes, e o furo do meio parece menor e sem estrias.",
      "conferencia": [
       {
        "foto": "catalogo/fotos/ug2-17-cubo.png",
@@ -10108,7 +10108,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; largura e espessura são supostas. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só, de uns 4,2 mm de largura (±1); a espessura é suposta. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -10173,7 +10173,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só; a largura e o cone raso da mola são supostos. Juízes às cegas: 3,5 e 4,0 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
+     "nota": "Na foto, os itens 15 e 16 aparecem juntos, como um anel fino só, de uns 4,2 mm de largura (±1); o cone raso da mola é suposto. Por fora, o que cabe no furo de 100 mm do sexto disco. Juízes às cegas: 4,5, 4,5 e 4,5 de 5. Forma pela foto da prancha 17 da UG2, em que cada disco tem uns 85 px; espessuras do manual. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

@@ -19,7 +19,7 @@ export const COTAS_EMBREAGEM: { o: string; valor: string; origem: 'manual' | 'an
   { o: 'Raio externo dos discos', valor: '55 mm', origem: 'anúncio', fonte: 'disco paralelo Newfren da KTM 200 Duke (110 mm de diâmetro); as fotos do manual, p. 6-13, dão o mesmo' },
   { o: 'Raio interno da faixa de atrito', valor: '45,5 mm', origem: 'anúncio', fonte: 'mesmo anúncio (91 mm de diâmetro); a foto da prancha 17 da UG2 dá 45,4' },
   { o: 'Sexto disco de fricção, o de fora', valor: '54,75 mm de raio por fora e 50 por dentro', origem: 'anúncio', fonte: 'mesmo anúncio (109,5 × 100 mm). Ele diz 3,7 mm de espessura; o desenho usa os 3,0 do manual, que fecham a altura do pacote' },
-  { o: 'Anéis dentro do sexto disco', valor: '46,5 a 49,5 mm de raio', origem: 'suposta', fonte: 'o que cabe no furo de 50 mm' },
+  { o: 'Anéis dentro do sexto disco', valor: '45,3 a 49,5 mm de raio', origem: 'foto', fonte: 'largura de 4,2 mm (±1) pela foto da prancha 17 da UG2, comparada com anéis sintéticos borrados do mesmo jeito; por fora, o que cabe no furo de 50 mm (suposto)' },
   { o: 'Dentes dos discos de aço e do cubo', valor: '30', origem: 'foto', fonte: 'prancha 17 da UG2: a contagem dá 30 em cada um dos cinco discos de aço; no cubo a foto não deixa contar' },
   { o: 'Dentes dos discos de aço: raio da raiz e da ponta', valor: '43,7 e 40,9 mm', origem: 'foto', fonte: 'mesma foto, comparada com discos sintéticos borrados do mesmo jeito (±0,6 mm), em duas medições. O disco da KTM 200 Duke teria 45,25 e 42,75, que não batem com a foto da UG2' },
   { o: 'Raio externo dos dentes do cubo', valor: '43,4 mm', origem: 'suposta', fonte: 'o que entra nos dentes dos discos de aço com 0,3 mm de folga' },
@@ -60,7 +60,7 @@ export function passoCubo(w: number, wCesta: number, e: { capacidade: number; pe
 const R_COL = 0.028, N_COL = 3, S_TORRE = 0.055, S_FURO = 0.0435;
 export const M = {
   // Publicados (anúncio Newfren, P37 e P53): fricção 110 × 91 mm, o último 109,5 × 100, e aço de 110. `prato` é a borda do platô e do cubo, pela foto.
-  ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0465, 0.0495], prato: 0.0553,
+  ferodo: [0.0455, 0.0550], alma: [0.0455, 0.0550], aba: 0.0604, estreito: [0.0500, 0.05475], anel: [0.0453, 0.0495], prato: 0.0553,
   aco: [0.0437, 0.0550], acoDente: 0.0409, cuboDente: 0.0434, cuboVale: 0.0407, cuboFuro: 0.0389,
   cestaInt: 0.0572, cestaExt: 0.0606,
   sFundo: [0.006, 0.008], sPlato: [0.0185, 0.0235], sAlma: 0.024, sAlmaFim: 0.027, sTela: [0.029, 0.032], espAba: 0.004, sDedo: 0.051,
