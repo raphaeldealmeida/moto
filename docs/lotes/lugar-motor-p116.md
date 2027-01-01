@@ -82,6 +82,8 @@ Levantado de dois jeitos: pela leitura do código, e movendo o motor num rascunh
 | Fios do alternador, cabos da partida, chicote | `elet-moto.ts`, `FIOS_MOTO`; `eletrica.ts`, emenda e chicote; `elet-unica.ts` |
 | Câmeras das páginas, com a mira em número | `ui/f5oleo.ts`, `ui/f5arref.ts`, `ui/arref/definicao.ts`, `ui/inj/definicao.ts` e as outras `definicao.ts` |
 | Textos e notas dos fatos | `dados/fatos.json` (admissão, radiador, caixa do filtro) |
+| Engrenagens da partida e a carcaça delas (achadas só ao mover) | `partida-viva.ts`, `EIXOS`; `ref/blender/partida_ug2.py` |
+| Etiquetas do virabrequim, do pistão e das galerias (achadas só ao mover) | `ui/oleo/nomes.ts`, `ui/oleo/definicao.ts`, `ui/embreagem/nomes.ts` |
 | Malhas aliviadas da moto inteira | `lab/public/pecas/moto/*.glb` (GERAR=1) |
 
 **3. Não dependem** (ficam onde estão): eixo de entrada, embreagem e tampa dela, bomba de óleo, filtro, tela, câmbio, pinhão, corrente, coroa, balança, amortecedor, rodas, freios, radiador, tanque, bateria, regulador, escape (o cano e o silencioso têm pontos próprios: conferir a flange no cabeçote).
