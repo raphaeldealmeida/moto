@@ -1,7 +1,7 @@
 // P77: o tensor por dentro. Nada atravessa nada, no curso todo e ao separar; o sentido é o dos manuais; a fita não muda de comprimento.
 import { describe, expect, it } from 'vitest';
 import { PARTES_VALV, COTAS_VALV } from '../src/pecas/valv-viva';
-import { COMPRIMENTO, CURSO_T, emCenaT, estadoEm, faseEm, FITA, giroDoParafuso, INDICE_FITA, linhaDaFita, noLugarT, PARTES_T, PASSO_T, poseT, posFita, PRONTO, raioDaFita, separarT, T, type EstadoT, type PoseT } from '../src/pecas/tensor-vivo';
+import { arcoDoGiro, COMPRIMENTO, CURSO_T, EIXO_T, emCenaT, estadoEm, faseEm, FITA, giroDoParafuso, INDICE_FITA, linhaDaFita, noLugarT, PARTES_T, PASSO_T, poseT, posFita, PRONTO, raioDaFita, separarT, T, type EstadoT, type PoseT, X_PLACA } from '../src/pecas/tensor-vivo';
 import { pecasDoGlb, penetra, solido, type P } from './glb';
 
 const bruto = new Map([...pecasDoGlb('../public/pecas/detalhado/valv-comando.glb'), ...pecasDoGlb('../public/pecas/detalhado/valv-motor.glb')]);
@@ -39,6 +39,26 @@ describe('tensor da corrente do comando por dentro (P77)', () => {
   it('o tempo: a chave só sai com a haste parada, o tampão só entra depois, e nada salta', () => {
     let a = estadoEm(0); for (let t = 0; t < T.volta - 0.01; t += 0.02) { const b = estadoEm(t); if (b.d > 0) expect(b.chave).toBe(1); if (b.tampa > 0) expect(b.d).toBe(CURSO_T); expect(b.d - a.d).toBeGreaterThanOrEqual(0); expect(b.d - a.d).toBeLessThan(0.08); a = b; } expect(a).toEqual(PRONTO); expect([0, 3, 6, 9, 14].map(faseEm)).toEqual(['chave', 'saindo', 'avanca', 'segura', 'pronto']);
     for (const n of PARTES_T) { const s = separarT(n, 0), p = poseT(n); expect(s.x).toBeCloseTo(p.x, 9); expect(s.giro).toBeCloseTo(p.giro, 9); expect(PARTES_VALV[n], n).toBeDefined(); }
+  });
+  it('P79: a seta do giro parece curva de onde a página olha, e aponta no anti-horário visto de fora, de qualquer lado', () => {
+    const un = (v: P): P => { const l = Math.hypot(...v); return v.map((x) => x / l) as P; }, cruz = (a: P, b: P): P => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], esc = (a: P, b: P) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+    for (const de of [[-0.38, 0.24, 1], [-1, 0.2, 0.3], [-0.8, 0.25, 0.7], [0.62, 0.2, 0.9], [0.05, 0.07, 1], [0.25, 1, 0.35], [1, 0, 0.1], [-0.4, 0.3, -0.9]] as P[]) {
+      const d = un(de), olho = d.map((x) => -x) as P, p = arcoDoGiro(olho), r = un(cruz([0, 1, 0], d)), u = cruz(d, r), tela = p.map((q) => [esc(q as P, r), esc(q as P, u)]), faixa = (k: number) => Math.max(...tela.map((q) => q[k])) - Math.min(...tela.map((q) => q[k]));
+      let giro = 0; for (let i = 1; i < p.length; i++) { const a = Math.atan2(p[i - 1][2] - EIXO_T[2], p[i - 1][1] - EIXO_T[1]), b = Math.atan2(p[i][2] - EIXO_T[2], p[i][1] - EIXO_T[1]); giro += ((b - a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI; }
+      const menor = Math.min(faixa(0), faixa(1)) / Math.max(faixa(0), faixa(1)); expect(menor, `${de}`).toBeGreaterThan(0.4); expect(giro, `${de}`).toBeLessThan(-Math.PI); expect(Math.sign(giro)).toBe(Math.sign(giroDoParafuso(1)));
+      for (const q of p) expect(q[0]).toBeLessThan(EIXO_T[0] - 10.5);   // atrás do flange, sem entrar nele
+    }
+  });
+  it('P79: no corte da lente, o furo da placa e a haste têm os mesmos dois lados retos, e a haste não cabe girada', () => {
+    /** Raio da seção em X = X_PLACA em 72 direções em volta do eixo: o contorno mais de fora, ou o mais de dentro. */
+    const secao = (nome: string, fora: boolean) => {
+      const t = bruto.get(nome)!, seg: [number, number][][] = []; for (let i = 0; i < t.length; i += 9) { const c: [number, number][] = []; for (const [a, b] of [[0, 3], [3, 6], [6, 0]]) { const xa = t[i + a] - X_PLACA, xb = t[i + b] - X_PLACA; if (xa * xb < 0) { const k = xa / (xa - xb); c.push([t[i + a + 1] + k * (t[i + b + 1] - t[i + a + 1]) - EIXO_T[1], t[i + a + 2] + k * (t[i + b + 2] - t[i + a + 2]) - EIXO_T[2]]); } } if (c.length === 2) seg.push(c); }
+      return Array.from({ length: 72 }, (_, j) => { const q = ((j + 0.37) * Math.PI) / 36, c = Math.cos(q), s = Math.sin(q), rs: number[] = []; for (const [[y0, z0], [y1, z1]] of seg) { const d0 = c * z0 - s * y0, d1 = c * z1 - s * y1; if (d0 * d1 > 0 || d0 === d1) continue; const k = d0 / (d0 - d1), r = c * (y0 + k * (y1 - y0)) + s * (z0 + k * (z1 - z0)); if (r > 0) rs.push(r); } return fora ? Math.max(...rs) : Math.min(...rs); });
+    };
+    const furo = secao('placa_tensor', false), haste = secao('haste_tensor', true); expect(furo.every(Number.isFinite)).toBe(true); expect(Math.min(...haste)).toBeGreaterThan(0);
+    for (let j = 0; j < 72; j++) expect(furo[j] - haste[j], `${j * 5}°`).toBeGreaterThan(0.02);                                                    // no lugar, cabe
+    for (const passo of [4, 9, 18]) expect(furo.some((r, j) => r < haste[(j + passo) % 72] - 0.1), `girada ${passo * 5}°`).toBe(true);            // girada 20, 45 ou 90 graus, não cabe
+    expect(Math.max(...furo) - Math.min(...furo)).toBeGreaterThan(0.6);
   });
   it('as cotas do manual estão na chave, e o que não tem fonte aparece como suposto', () => {
     const t = bruto.get('chave_tensor')!, faixa = (k: number) => { let a = Infinity, b = -Infinity; for (let i = k; i < t.length; i += 3) { a = Math.min(a, t[i]); b = Math.max(b, t[i]); } return b - a; }; expect(faixa(0)).toBeCloseTo(18, 1); expect(faixa(2)).toBeCloseTo(8.5, 1);
