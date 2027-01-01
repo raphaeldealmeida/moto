@@ -412,7 +412,7 @@ html[data-tema="escuro"] { --cor-vai: #ff9a4d; --cor-volta: #ff9a4d; --cor-receb
 .sis-cab { display: flex; gap: 8px; align-items: center; justify-content: space-between; }
 .sis-painel .passeio { border: 0; padding: 0; margin: 0; background: none; } .sis-painel .passeio-nav { margin: 0; } .sis-painel .passeio-n { display: none; } .sis-painel .passeio-nav button { padding: 7px 12px; }
 .passeio-numeros { display: flex; gap: 6px; } .passeio-numeros button { width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; font-size: 0.92rem; cursor: pointer; }
-.passeio-numeros:has(button:nth-child(9)) { gap: 4px; } .passeio-numeros:has(button:nth-child(9)) button { flex: 0 1 32px; min-width: 0; height: auto; aspect-ratio: 1; }   /* nove ou dez passos: encolhem juntos, para não vazar do painel */
+.passeio-numeros:has(button:nth-child(9)) { gap: 4px; min-width: 0; max-width: 100%; } .passeio-numeros:has(button:nth-child(9)) button { flex: 0 1 32px; min-width: 0; height: auto; aspect-ratio: 1; }   /* nove ou dez passos: encolhem juntos, para não vazar do painel */
 .passeio-numeros [aria-current] { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
 .sis-miolo { display: contents; } .sis-painel .passeio-nav { order: 1; } .alt-graficos, .sis-frase, .sis-mais { order: 2; }
 .sis-painel .alt-grafico { padding: 0; font-size: 0.84rem; } .sis-frase { margin: 0; font-size: 0.9rem; } .sis-mais { font-size: 0.92rem; } .sis-mais p { margin: 6px 0 0; } .sis-mais summary { cursor: pointer; }
