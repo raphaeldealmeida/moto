@@ -19235,9 +19235,22 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/defletor-lh.glb",
+     "partes": [
+      "defletor"
+     ],
+     "origem": "ref/blender/defletor_radiador_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "O nome engana: a peça LH, com essas letras gravadas no verso, vai no lado direito da moto. A prancha 55 a desenha com a forma que a prancha 40 monta na tampa direita, e as fotos do giro mostram o mesmo. Tira preta com a fenda, entre o radiador e a tampa; prende-se a ela por três orelhas. Aliviada, é também a da moto inteira. Não são desenhadas as letras, a tabela de datas e as marcas do verso. Juízes às cegas, segunda rodada: 4,0, 3,5 e 3,5 de 5 (média 3,67; meta 3,5). O que ainda difere: o degrau em volta da fenda e as quinas são mais moles do que na peça, e o vinco da ponta para antes da borda. Em duas fotos que não serviram para modelar, a silhueta bate em 0,90 (IoU). Forma por sete fotos de três anúncios, que deram juntas as câmeras; a RH é o espelho da LH. A escala vem da distância entre os dois parafusos na foto do giro (116 mm) e pode errar uns 8 %. Espessura (2,2 mm), raio das quinas e altura da saia são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -19294,6 +19307,50 @@
      "vendedor": null,
      "data": "2026-12-28",
      "sha256": "e1bd81fce64c20dc25e057b374708f7d512357c587695b04d4a3f2a0e6d315de"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181018-defletor-radiador-lh-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627524/00515551-1.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L/E DOMINAR NS 200 2025-2026\"; usada, só o defletor (estoque 00515551); letras LH gravadas no verso; a forma é a do item 8 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "4c808679a38d5fc8f0e201e79c67eb29b39a488ae27fbaa412300d05d9913619"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181018-defletor-radiador-lh-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627526/00515551-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L/E DOMINAR NS 200 2025-2026\"; usada, só o defletor (estoque 00515551); letras LH gravadas no verso; a forma é a do item 8 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "97bcb344caead9bbecb3595ac036d3009c58f338c292b67ff9231011c11a5fe9"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181018-defletor-radiador-lh-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627525/00515551-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L/E DOMINAR NS 200 2025-2026\"; usada, só o defletor (estoque 00515551); letras LH gravadas no verso; a forma é a do item 8 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "779e17b993b86da6f3201cf116f7238b91fa56dd9fe54fb9d1135cc1b163adf9"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181018-defletor-radiador-lh-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627527/00515551-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-e-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L/E DOMINAR NS 200 2025-2026\"; usada, só o defletor (estoque 00515551); letras LH gravadas no verso; a forma é a do item 8 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "9b45742d33f3545c48967556f0f4b6352a2992ff8e5bf4585a461bd9f0555296"
     }
    ],
    "compra": [],
@@ -19326,9 +19383,22 @@
    ],
    "catalogo": null,
    "modelo3d": {
-    "nivel": null,
-    "detalhe": null,
-    "origem": null
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
+    "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha detalhada; medidas supostas. Nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/defletor-rh.glb",
+     "partes": [
+      "defletor"
+     ],
+     "origem": "ref/blender/defletor_radiador_ug2.py (Blender 4.2), P92",
+     "fotos": [],
+     "porDentro": [],
+     "nota": "O nome engana: a peça RH, com essas letras gravadas no verso, vai no lado esquerdo da moto. A prancha 55 a desenha com a forma que a prancha 40 monta na tampa esquerda, e as fotos do giro mostram o mesmo. Tira preta com a fenda, entre o radiador e a tampa; prende-se a ela por três orelhas. Aliviada, é também a da moto inteira. Não são desenhadas as letras, a tabela de datas e as marcas do verso. Juízes às cegas, segunda rodada: 4,0, 3,5 e 3,5 de 5 (média 3,67; meta 3,5). O que ainda difere: o degrau em volta da fenda e as quinas são mais moles do que na peça, e o vinco da ponta para antes da borda. Em duas fotos que não serviram para modelar, a silhueta bate em 0,90 (IoU). Forma por sete fotos de três anúncios, que deram juntas as câmeras; a RH é o espelho da LH. A escala vem da distância entre os dois parafusos na foto do giro (116 mm) e pode errar uns 8 %. Espessura (2,2 mm), raio das quinas e altura da saia são supostos. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
    },
    "fotos": [
     {
@@ -19374,6 +19444,61 @@
      "vendedor": null,
      "data": "2026-12-28",
      "sha256": "206b4fe2d33c8d362745968908aa6cb184200727ea52e186d0e2a2acf2720c4e"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181020-defletor-radiador-rh-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627413/00515552-2.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-dominar-d200-2023-2025-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L/D DOMINAR NS 200 2025-2026\"; usada, defletor ao lado da tampa direita (estoque 00515552); letras RH gravadas no verso; a forma é a do item 13 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "bd2299fc88666fa7ab1b0fc1e871a53b1e36835fd61ce3657a5f69e330ab49a8"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181020-defletor-radiador-rh-chapamotoparts-2.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627411/00515552-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-dominar-d200-2023-2025-original",
+     "local": "foto 2 do anúncio \"ACABAMENTO RADIADOR L/D DOMINAR NS 200 2025-2026\"; usada, defletor ao lado da tampa direita (estoque 00515552); letras RH gravadas no verso; a forma é a do item 13 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "f58f3485893f441a5af7abe91971a8b089757be0cb279404c6b33b2484c9bd14"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181020-defletor-radiador-rh-chapamotoparts-3.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627409/00515552-4.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-dominar-d200-2023-2025-original",
+     "local": "foto 3 do anúncio \"ACABAMENTO RADIADOR L/D DOMINAR NS 200 2025-2026\"; usada, defletor ao lado da tampa direita (estoque 00515552); letras RH gravadas no verso; a forma é a do item 13 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "83ae050d42a6cdc993c9e9944630828cee6152e80bd735e95b34ea37560a4e69"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181020-defletor-radiador-rh-chapamotoparts-4.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/10/produto/3627410/00515552-5.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-dominar-d200-2023-2025-original",
+     "local": "foto 4 do anúncio \"ACABAMENTO RADIADOR L/D DOMINAR NS 200 2025-2026\"; usada, defletor ao lado da tampa direita (estoque 00515552); letras RH gravadas no verso; a forma é a do item 13 da prancha 55; o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "d5e51faa5389e87aaa2241c9cc8eecd73369182f6edb8934dddacf66d33754db"
+    },
+    {
+     "arquivo": "catalogo/fotos/JL181020-defletor-radiador-rh-perto-chapamotoparts-1.webp",
+     "tipo": "anuncio",
+     "url": "https://chapamoto.cdn.magazord.com.br/img/2026/11/produto/3711462/00531710-3.JPG",
+     "documento": "https://www.chapamotoparts.com.br/acabamento-radiador-l-d-c-detalhe-dominar-ns-200-2025-2026-original",
+     "local": "foto 1 do anúncio \"ACABAMENTO RADIADOR L/D C/DETALHE DOMINAR NS 200 2025-2026\"; usada, com riscos, de perto (estoque 00531710); o anúncio não mostra o código da peça",
+     "loja": "ChapaMotoParts",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "5d2a8702713b783a008a0b32f98720ca9a62dc6a923d19a3cd6b96a409eec25d"
     }
    ],
    "compra": [],

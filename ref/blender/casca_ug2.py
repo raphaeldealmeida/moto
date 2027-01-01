@@ -256,7 +256,7 @@ def mecanica():
     b = ENC["balanca"]; detalhada("susp-t-balanca", base3(b, b["o"]), {"parafuso": "prata", "eixo": "prata", "porca": "prata", "": "fosco"}, 0.3, ("rolamento", "luva", "espacador_central", "esticador", "calco", "protetor_corrente"))
     tampa_embreagem()
     detalhada("capa-tanque", Matrix.Translation(FURO_TANQUE), {"capa_dentro": "fosco", "traseira": "fosco", "faixa": "faixa_tanque", "": "pintura"}, {"capa_dentro": .13, "capa": .30, "": .25}, ("presilhas",))          # P92: lugar achado nas fotos do giro
-    tampas_laterais(); tampa_central(); aba_painel()
+    tampas_laterais(); tampa_central(); aba_painel(); defletores()
 
 
 FURO_TANQUE = (.8173, 0, .9924)                                         # centro do furo da boca (P92, capa_tanque_ug2.py)
@@ -282,6 +282,13 @@ def tampa_central():
 def aba_painel():
     """P92: aba do painel (JL181712), em volta do painel e com as pernas até os parafusos do corpo do farol. Lugar pelo painel da galeria-2; os dois parafusos lidos na giro-05 ficam a uns 8 mm dos furos das pernas."""
     detalhada("aba-painel", Matrix.Translation((1.140, 0, .978)) @ Matrix.Rotation(math.radians(45.6), 4, "Y"), {"": "fosco"}, {"corpo": .13, "": .08})
+
+
+def defletores():
+    """P92: defletores internos do radiador, pelos dois parafusos lidos na giro-05 (e na giro-12, do outro lado). A peça LH (56JL244X) vai no lado direito e a RH no esquerdo, como nas pranchas 40 e 55 e nas fotos."""
+    A, B, g = Vector((.938, 0, .511)), Vector((.991, 0, .614)), math.atan2(1.57, 115.65); d = A - B; g = math.atan2(-d.x, -d.z) - g
+    for nome, s in (("lh", -1), ("rh", 1)):
+        x, z = Vector((-math.sin(g), 0, -math.cos(g))), Vector((0, s, 0)); M = Matrix.Translation((A.x, s * .175, A.z)) @ Matrix((x, z.cross(x), z)).transposed().to_4x4(); detalhada(f"defletor-{nome}", M, {"": "fosco"}, .13)
 
 
 def tampa_embreagem():

@@ -269,6 +269,22 @@ Sem ficha: parede_direita, parede_esquerda, rolamentos.
 
 Sem ficha: nenhuma.
 
+## defletor-lh.glb
+
+| Malha | Fichas |
+|---|---|
+| defletor | u55.8 |
+
+Sem ficha: nenhuma.
+
+## defletor-rh.glb
+
+| Malha | Fichas |
+|---|---|
+| defletor | u55.13 |
+
+Sem ficha: nenhuma.
+
 ## elet-alternador.glb
 
 | Malha | Fichas |

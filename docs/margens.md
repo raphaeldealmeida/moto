@@ -476,6 +476,18 @@ Passa, peça por peça, se:
 
 Uma correção é permitida por peça, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar; onde sobrar foto que não serviu, a silhueta dela é dita à parte.
 
+**Resultado (01/01/2027):** só os defletores passam em tudo; nas outras três o item 2 falhou, e elas entram com a nota e o motivo na ficha. Notas da primeira rodada e da segunda, com juízes novos, depois da única correção:
+
+| Peça | 1ª rodada | 2ª rodada | Média | Meta 3,5 |
+|---|---|---|---|---|
+| Tampa central do tanque (JL171048) | 3; 3,5; 3 | 3,5; 3,5; 3 | 3,33 | não |
+| Moldura interna da rabeta (JL181214) | 2,5; 3; 3 | 3; 3; 3 | 3,0 | não |
+| Aba do painel (JL181712) | 2,5; 2,5; 2,5 | 3 (o juiz escreveu 2,8); 2,5; 2,5 | 2,67 | não |
+| Defletores do radiador (56JL244X e 56JL254X) | 3,5; 3,5; 3 | 4; 3,5; 3,5 | 3,67 | **sim** |
+
+Os itens 1, 3, 4 e 5 passam nas quatro. A moldura fica escondida e não entra na moto inteira. Silhueta média das 14 fotos do giro: 0,90986 antes, 0,90981 depois; casca com 3,66 MB. Fotos que não serviram para modelar: só nos defletores sobraram (00515552-3 e -5; nelas só a câmera foi resolvida, pelos furos, pela fenda e, numa delas, pela dobra), com IoU de 0,90 nas duas, contra 0,87 a 0,95 nas usadas. Os defletores cruzavam a parede que a casca dava às tampas do radiador, funda demais; ela foi afinada onde as orelhas passam por trás.
+**Lado dos defletores:** a peça que a prancha 55 chama de LH, com LH gravado no verso, vai no lado direito da moto, e a RH no esquerdo. As pranchas 40 e 55, a gravação e as fotos do giro concordam.
+
 ## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
 
 **Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
@@ -569,4 +581,5 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a
 | 01/01/2027 | P105 · Detalhes do passo da ventoinha (regra escrita antes de julgar, no mesmo commit; só verificação) | nenhuma | **Passou na primeira rodada**, três de três (tela larga clara, larga escura e celular): liga a 98 °C, pela marca do termômetro (certeza de 88 a 93 %); riscos brancos são o vento da moto andando (65 a 88 %) e flechas verde-água o ar que a ventoinha puxa (85 a 92 %). O vento no celular foi o menos certo. Críticas que ficaram: os riscos não mostram bem o sentido, não há marca de quando ela desliga, e a tira mostra vento com o sinal já vermelho, porque a moto ainda freia |
 | 01/01/2027 | P79 · Tensor: garras, anel de trava, fundo e haste que não gira (regra escrita antes, em commit próprio; só verificação) | nenhuma | Rodada única. Três de três explicam por que a haste não gira; média 3,61 contra 3,33 da P77; fundo 3 a 0. **Não passou** na boca: preferência 1 a 2, garras grossas 0 de 3 e anel embutido 0 de 3. A forma nova ficou, como a regra previa, com a falha escrita |
 
+| 01/01/2027 | P92, grupo A · Tampa central, moldura da rabeta, aba do painel e defletores (regra escrita antes, commit f8283ee; só verificação) | nenhuma | Só os defletores chegaram à meta (3,67); tampa central 3,33, moldura 3,0 e aba 2,67 entram com o motivo na ficha |
 | 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |

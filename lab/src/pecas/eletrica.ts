@@ -53,7 +53,7 @@ const FAROL_UG2: Forma[] = [
   prismaEm([1.27, 0, 0.86], [[1.238, 0.93], [1.29, 0.915], [1.322, 0.875], [1.332, 0.855], [1.326, 0.8108], [1.322, 0.7928], [1.25, 0.7919], [1.238, 0.86]], -0.043, 0.043),
   ...[1, -1].map((s): Forma => ({ tipo: 'tubo', pontos: luzDiurna(s), raio: 0.004, fechado: true })),
 ];
-const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.113, 0, 0.993], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
+const PAINEL_UG2: Forma[] = [{ tipo: 'caixa', centro: [1.123, 0, 0.989], ex: [0.714, 0, 0.7], dims: [0.074, 0.2, 0.026] }];
 
 export function refEletrica(s: Subst = {}): RefEletrica {
   const tr = refTrem(s);
