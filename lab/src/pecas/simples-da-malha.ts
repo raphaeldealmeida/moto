@@ -17,7 +17,10 @@ export function pontaDaEmbreagem(): number {
 const FOLGA_TAMPA = 0.043;
 /** Peças sem outro modelo simples que aparecem em #MOTO (as malhas de todas vêm de ./por-dentro.ts), e para onde vão ao separar (m). */
 export const NA_MOTO: Record<string, V3> = { 'u15.1': [0, -(pontaDaEmbreagem() + FOLGA_TAMPA), 0], 'u41.1': [0, 0, 0.12], 'injecao.caixa_filtro_ar': [-0.2, 0, 0.04],
-  'abs.unidade': [0, 0, 0], 'u37.6': [0, 0, 0.02], 'u37.4': [0, 0, 0.06], 'u37.5': [0, 0, 0.04], 'u37.13': [0, 0, -0.04], 'p15.3': [0, 0, -0.05], 'p15.4': [0, 0, -0.06], 'u37.11': [0, 0, -0.07], 'u37.12': [0, 0, -0.08] };
+  'abs.unidade': [0, 0, 0], 'u37.6': [0, 0, 0.02], 'u37.4': [0, 0, 0.06], 'u37.5': [0, 0, 0.04], 'u37.13': [0, 0, -0.04], 'p15.3': [0, 0, -0.05], 'p15.4': [0, 0, -0.06], 'u37.11': [0, 0, -0.07], 'u37.12': [0, 0, -0.08],
+  // A balança com o eixo do pivô e as pontas, e o amortecedor (P107). Ao separar, a balança desce um pouco, o que entra no pivô sai em fila por baixo dele, o amortecedor recua para o vão da roda e cada
+  // espaçador fica na fila do eixo da roda; a ordem está em test/moto-por-dentro.test.ts.
+  'p28.4': [-0.0333, 0.0, -0.0602], 'p28.14': [-0.0333, 0.0, -0.0602], 'p28.19': [-0.0333, 0.0058, -0.0802], 'p28.18': [-0.0333, 0.0, -0.0982], 'p28.7': [0.0607, 0.0, 0.0073], 'p28.8': [0.073, -0.0052, 0.0054], 'p28.9': [0.073, 0.0052, 0.0054], 'p28.13': [0.0751, 0.0, -0.0462], 'p28.10': [-0.0187, 0.0215, -0.0134], 'p28.1': [-0.1107, 0.0054, -0.0202], 'p28.2': [-0.0625, 0.0003, -0.0156], 'p36.15': [-0.0009, 0.2721, 0.007], 'p36.21': [-0.0009, -0.2205, 0.007], 'p36.20': [-0.0009, -0.2337, 0.007] };
 
 export function geometriaDaMalha(): Geometria[] {
   return Object.entries(SIMPLES).map(([id, { cor, soltas, resumo, formas }]) => {

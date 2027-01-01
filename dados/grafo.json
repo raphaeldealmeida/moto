@@ -643,7 +643,7 @@
     },
     {
       "id": "quadro.balanca",
-      "nome": "Balança (contexto)",
+      "nome": "Balança",
       "sistema": "sis.roda_t",
       "nivel": "L0",
       "fatos": [

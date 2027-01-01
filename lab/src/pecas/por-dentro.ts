@@ -1,7 +1,7 @@
 // P91, lote 2: que malhas detalhadas cada peça de "Peças por dentro" (#MOTO) mostra. Sai das fichas (`modelo3d.detalhado`), e não de uma lista à mão.
 // Uma malha que está em duas fichas que aparecem juntas (o rolamento, sozinho e na roda) fica só com a de menos malhas, a mais específica. Puro (sem Three.js).
 import { ficha } from '../catalogo';
-import { todasGeometrias } from './todas';
+import { apareceNaMoto, CONTEXTO_NA_MOTO, todasGeometrias } from './todas';
 import type { Geometria } from './freio-d';
 
 export interface Fonte { arquivo: string; partes: string[] }
@@ -13,7 +13,7 @@ export const nomeDoArquivo = (arquivo: string) => arquivo.replace(/^.*\//, '').r
 export const regiaoDe = (arquivo: string) => REGIOES_DENTRO.find(([, re]) => re.test(nomeDoArquivo(arquivo)))![0];
 
 /** Peças que aparecem em #MOTO (sem as de contexto e as que só existem na ficha). */
-export const pecasDeDentro = (): Geometria[] => todasGeometrias().filter((x) => !x.soFicha && !x.g.contexto).map((x) => x.g);
+export const pecasDeDentro = (): Geometria[] => todasGeometrias().filter(apareceNaMoto).map(({ g }) => (g.id in CONTEXTO_NA_MOTO ? { ...g, contexto: undefined, explosao: CONTEXTO_NA_MOTO[g.id] } : g));
 
 const D = 'pecas/detalhado/';
 /** Malhas que existem nas páginas e a ficha da peça não liga: a dos discos está na ficha do jogo (u17.6), e estas três são arquivos de uma malha só. */
@@ -21,10 +21,9 @@ const MAIS: Record<string, Fonte> = {
   'embreagem.discos': { arquivo: `${D}emb-pecas.glb`, partes: ['alma', 'faixa', 'alma_estreita', 'faixa_estreita'] },
   'u17.5': { arquivo: `${D}embreagem-plato.glb`, partes: ['plato'] }, 'u17.9': { arquivo: `${D}embreagem-cubo.glb`, partes: ['cubo'] }, 'p36.6': { arquivo: `${D}p36.6-borracha.glb`, partes: ['borracha_JL131232'] },
 };
-/** Coroa e pinhão da página do trem de força, que os faz em código (ui/embreagem/pecas.ts), com os vales onde os roletes da corrente assentam. O pinhão da página do câmbio
- *  era pequeno para a corrente 520 até a P82; agora tem o passo certo, e a troca por ele está na P107. */
+/** Coroa da página do trem de força, que a faz em código (ui/embreagem/pecas.ts), com os vales onde os roletes da corrente assentam. O pinhão é o da página do câmbio, que desde a P82 tem o passo da 520. */
 export const DO_TREM = 'trem-rodas';
-for (const p of ['pinhao', 'coroa']) MAIS[`trans.${p}`] = { arquivo: DO_TREM, partes: [p] };
+MAIS['trans.coroa'] = { arquivo: DO_TREM, partes: ['coroa'] };
 /** O que a malha não traz e a página do sistema desenha com a forma simples: o cabo do sensor e a mangueira do reservatório. */
 export const FICA_O_TUBO = new Set(['abs.sensor_d', 'abs.sensor_t', 'freio.t.reservatorio']);
 /** Peças com malha que continuam na forma simples, com o motivo. O teste acusa qualquer outra. */

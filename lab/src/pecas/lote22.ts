@@ -61,8 +61,8 @@ export function geometriaLote22(s: Subst = {}): Geometria[] {
 
   // Pivô da balança: eixo e dois rolamentos de agulhas.
   const P = r.pivo;
-  g.push({ id: 'p28.17', cor: '#9aa3ad', explosao: [0, 0, -0.1], rotulo: soma(P, [0, 0.14, 0]), formas: [{ tipo: 'cilindro', centro: P, eixo: Y, raio: 0.009, comprimento: 0.26 }] });
-  g.push({ id: 'p28.5', cor: '#c0c4ca', explosao: [0, 0, -0.1], rotulo: comY(P, 0.1),
+  g.push({ id: 'p28.17', cor: '#9aa3ad', explosao: [-0.0333, 0.0, -0.0802], rotulo: soma(P, [0, 0.14, 0]), formas: [{ tipo: 'cilindro', centro: P, eixo: Y, raio: 0.009, comprimento: 0.26 }] });
+  g.push({ id: 'p28.5', cor: '#c0c4ca', explosao: [-0.0333, 0.0, -0.0402], rotulo: comY(P, 0.1),
     formas: [0.1, -0.1].map((y): Forma => ({ tipo: 'anel', centro: comY(P, y), eixo: Y, raioExt: 0.011, raioInt: 0.008, espessura: 0.016 })) });
   return g;
 }
