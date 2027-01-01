@@ -16,7 +16,7 @@ import { valor, type Subst } from '../parametros';
 import { esc, referencias, soma, sub, unit, type Geometria, type V3 } from './freio-d';
 import { DUTO_AR } from './inj-caixa';
 import { CAPA_CABO } from './inj-viva';
-import { BRACO, daGlb, INCLINA, MANGUEIRA, nivelDe, noTanque, PIVO_NA_MOTO, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
+import { BRACO, daGlb, FILTRO, INCLINA, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, noFiltro, noTanque, PIVO_NA_MOTO, PIVO_SENSOR, SEDE, type P3 } from './inj-tanque';
 import { refTrem } from './trem-forca';
 
 const Y: V3 = [0, 1, 0];
@@ -186,11 +186,17 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
       { tipo: 'caixa', centro: pontaBraco, ex: [1, 0, 0], dims: [0.027, 0.024, 0.017] },
     ],
   });
-  // Mangueira de alta pressão: saída do módulo → por baixo do tanque → topo do injetor (presilha de engate rápido).
-  const linha = MANGUEIRA.map((p) => daInjecao(corpo, p));
+  // Mangueira de alta pressão: saída do módulo → filtro em linha → por baixo do tanque → topo do injetor (presilha de engate rápido).
+  const linha = MANGUEIRA.map((p) => daInjecao(corpo, p)), ateFiltro = MANGUEIRA_FILTRO.map((p) => daInjecao(corpo, p));
   g.push({
-    id: 'injecao.mangueira_combustivel', cor: '#24272c', explosao: [0, ESQUERDA * 0.16, 0.04], rotulo: soma(linha[7], [0, ESQUERDA * 0.03, 0]),
-    formas: [{ tipo: 'tubo', raio: 0.004, pontos: linha }],
+    id: 'injecao.mangueira_combustivel', cor: '#24272c', explosao: [0, ESQUERDA * 0.16, 0.04], rotulo: soma(linha[5], [0, ESQUERDA * 0.03, 0]),
+    formas: [{ tipo: 'tubo', raio: 0.004, pontos: linha }, { tipo: 'tubo', raio: 0.004, pontos: ateFiltro }],
+  });
+  // Filtro em linha (P103): lugar da prancha 41 da UG2, forma da foto do DT171814 da versão anterior; tamanho suposto.
+  const filtro = (s: number) => daInjecao(corpo, noFiltro(s)), bico = (a: number, b: number): Geometria['formas'][number] => ({ tipo: 'cilindro', centro: filtro((a + b) / 2), eixo: [1, 0, 0], raio: 0.0062, comprimento: (b - a) / 1000 });
+  g.push({
+    id: 'injecao.filtro_gasolina', cor: '#d9dce0', explosao: [0, ESQUERDA * 0.16, 0], rotulo: soma(filtro(48), [0, ESQUERDA * 0.04, 0]),
+    formas: [{ tipo: 'cilindro', centro: filtro(48), eixo: [1, 0, 0], raio: FILTRO.raio / 1000, comprimento: 0.061 }, bico(0, 17.6), bico(79, 96)],
   });
   // Injetor: solenoide com filtro na entrada; preso no corpo de borboleta, depois do disco; o bico aponta para o cabeçote.
   const ei = r.eixoInjetor;
@@ -247,5 +253,5 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
 }
 
 /** Trechos do caminho do ar e da gasolina (a página anima por eles). */
-export const CAMINHO_GASOLINA = ['injecao.mangueira_combustivel'];
+export const CAMINHO_GASOLINA = ['injecao.mangueira_combustivel', 'injecao.filtro_gasolina'];
 export { DIREITA as LADO_ACELERADOR, ESQUERDA as LADO_BOIA, COMPRIMENTO_LUVA, COMPRIMENTO_CORPO };

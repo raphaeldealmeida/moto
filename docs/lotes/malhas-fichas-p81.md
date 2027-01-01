@@ -603,11 +603,15 @@ Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_es
 |---|---|
 | sensor_base | p42.6, injecao.boia |
 | sensor_braco | p42.6, injecao.boia |
-| mangueira | injecao.mangueira_combustivel, u18.3 |
+| filtro_corpo | injecao.filtro_gasolina |
+| filtro_papel | injecao.filtro_gasolina |
+| mangueira | u18.3, injecao.mangueira_combustivel |
+| mangueira_filtro | injecao.mangueira_combustivel |
+| engates_filtro | injecao.mangueira_combustivel |
 | parafusos_bomba | u41.8 |
 | placa_bomba | u41.7 |
 
-Sem ficha: gasolina, gas_mangueira.
+Sem ficha: gasolina, gas_filtro, gas_mangueira.
 
 ## oleo-bomba.glb
 

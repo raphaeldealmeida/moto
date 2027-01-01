@@ -6,7 +6,7 @@ import { GLTFLoader } from '../leitor-glb';
 import { CAMINHOS, caminhoCabo, CAPA_CABO, CILINDRO, CURSO, gota, INDICE_MOLA_INJ, JATO, noDuto, noInjetor, NOMES_INJ, PARTES_INJ, PONTA, posMolaInj, VALVULAS, type Movimento, type P3, type Regime } from '../../pecas/inj-viva';
 import { geometriaInjecao, refInjecao } from '../../pecas/injecao';
 import { dentroDaCaixa, DUTO_AR, FICHAS_CAIXA, PARTES_CAIXA } from '../../pecas/inj-caixa';
-import { ADMISSAO, aoGlb, ESCALA_MODULO, INCLINA_GLB, lisa, MANGUEIRA, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE } from '../../pecas/inj-tanque';
+import { ADMISSAO, aoGlb, DO_FILTRO, ESCALA_MODULO, INCLINA_GLB, lisa, MANGUEIRA, MANGUEIRA_FILTRO, nivelDe, NO_MODULO, noModulo, ORIGEM_TANQUE, PELO_FILTRO } from '../../pecas/inj-tanque';
 import { esmaecer } from '../deslize';
 import { comCorte, clarao, material, type Estudio, type MaterialDeEstudio } from '../estudio';
 import { brilho, luz } from '../fio-aceso';
@@ -84,7 +84,7 @@ export function cenaInjecao(est: Estudio) {
   for (const a of ['injetor', 'corpo', 'bomba', 'motor'] as const) carregar(`inj-${a}`, (o, geo) => { if (PARTES_INJ[o.name] && !FORA.has(o.name) && !DA_ANTERIOR.has(o.name)) peca(o.name, geo, NO_MODULO.has(o.name) ? gModulo : gG); });
   carregar('inj-tanque', (o, geo) => {
     if (o.name === 'gasolina') poeGas(geo);
-    else if (/^sensor_/.test(o.name)) { const { cor, acab } = aparencia(o.name); guardar(o.name, new THREE.Mesh(geo), material(cor, acab).mat, 'glb', gG); }
+    else if (/^sensor_|^mangueira_filtro/.test(o.name) || DO_FILTRO.test(o.name)) { const { cor, acab } = aparencia(o.name); guardar(o.name, new THREE.Mesh(geo), material(cor, acab).mat, 'glb', gG); }
     else peca(o.name, geo);
   });
   carregar('tanque-interno', (o, geo) => { TANQUE.push(deVidro('tanque', geo, COR_TANQUE[o.name] ?? '#5b6f8a', o.name === 'boca' ? 'aco' : 'escuro', idDe('tanque'), gTanque, `tanque_${o.name}`)); });
@@ -176,7 +176,7 @@ export function cenaInjecao(est: Estudio) {
 
   // ---------- A gasolina nas linhas: contas que correm, e a sobra que cai no tanque ----------
   const bola = (cor: number, r: number, n: number) => { const im = new THREE.InstancedMesh(new THREE.SphereGeometry(r / 1000, 10, 8), new THREE.MeshBasicMaterial({ color: cor, transparent: true, depthTest: false }), n); im.frustumCulled = false; im.renderOrder = 8; gG.add(im); return im; };
-  const IDA: P3[] = [...[...CAMINHOS.tela, ...CAMINHOS.bomba, ...CAMINHOS.desce].map(noModulo), ...lisa(MANGUEIRA), ...CAMINHOS.injetor], idaL = medir(IDA), IDA_FIM = idaL[idaL.length - 1], contasIda = bola(0x7a4600, 1.9, 64);
+  const IDA: P3[] = [...[...CAMINHOS.tela, ...CAMINHOS.bomba, ...CAMINHOS.desce].map(noModulo), ...lisa(MANGUEIRA_FILTRO), ...lisa(PELO_FILTRO), ...lisa(MANGUEIRA), ...CAMINHOS.injetor], idaL = medir(IDA), IDA_FIM = idaL[idaL.length - 1], contasIda = bola(0x7a4600, 1.9, 64);
   const contorno = bola(COR.gas, 2.7, 26), contas = bola(0x7a4600, 1.2, 26);
   const VOLTA: P3[] = ([[26, 216, 0], ...CAMINHOS.regula.slice(1), ...CAMINHOS.volta, [80, 210, 0], [83, 192, 0]] as P3[]).map(noModulo);
   let andou = 0;
@@ -253,27 +253,30 @@ export function cenaInjecao(est: Estudio) {
   const quantoSepara = (nome: string) => { const f = q.foco, c = f === 'bomba' || f === 'injetor' ? COMECO[f] : 0; return c && ex > 0 && PARTES_INJ[nome]?.arquivo === f ? c + (1 - c) * ex : ex; };
   const mexido = () => Object.keys(q.mover).length > 0;
   const AR_IDS = new Set([...FICHAS_CAIXA, 'injecao.corpo_borboleta', 'injecao.borboleta', 'injecao.coletor', 'injecao.motor_passo', 'motor.cilindro', 'motor.pistao']);
-  const GAS_IDS = new Set(['injecao.bomba', 'injecao.tela_bomba', 'injecao.mangueira_combustivel', 'injecao.injetor', 'injecao.boia', 'u41.1']);
+  const GAS_IDS = new Set(['injecao.bomba', 'injecao.tela_bomba', 'injecao.mangueira_combustivel', 'injecao.filtro_gasolina', 'injecao.injetor', 'injecao.boia', 'u41.1']);
   const EVAP_IDS = new Set(['injecao.canister', 'injecao.valvula_purga', 'u41.1', 'injecao.corpo_borboleta']);
   const SENSORES = /^(tps|tmap|sensor_temperatura|sensor_virabrequim|sonda|rotor|ecu)$/;
   function opacidade(v: Viva): number {
-    const { nome, id, onde } = v, o = q.olhar, p = PARTES_INJ[nome], arq = p?.arquivo ?? (/^sensor_(base|braco)$/.test(nome) ? 'bomba' : undefined), separado = ex > 0.004 || q.abre > 0, gas = !!p?.gas, doPunho = v.m.parent === gPunho || /^(guidao|caixa|cabo)$/.test(nome), motorSimples = arq === 'motor' && !/^(sonda|sensor|rotor)/.test(nome);
+    const { nome, id, onde } = v, o = q.olhar, p = PARTES_INJ[nome], arq = p?.arquivo ?? (/^sensor_(base|braco)$|^mangueira_filtro$/.test(nome) || DO_FILTRO.test(nome) ? 'bomba' : undefined), separado = ex > 0.004 || q.abre > 0, gas = !!p?.gas, doPunho = v.m.parent === gPunho || /^(guidao|caixa|cabo)$/.test(nome), motorSimples = arq === 'motor' && !/^(sonda|sensor|rotor)/.test(nome);
     const daCaixa = PARTES_CAIXA[nome];
+    // O corpo do filtro é de plástico claro, que deixa ver o papel; a gasolina de dentro dele só aparece com tudo no lugar.
+    if (nome === 'gas_filtro') return !separado && !mexido() && q.lista !== 'desmonta' && ['tudo', 'gasolina', 'bomba'].includes(o) ? 0.24 : 0;
+    if (nome === 'filtro_corpo' && (separado ? q.foco === 'tudo' || q.foco === 'bomba' : mexido() || q.lista === 'desmonta' || ['tudo', 'gasolina', 'bomba'].includes(o))) return 0.34;
     if (separado && daCaixa) return +(q.foco === 'tudo' || q.foco === 'caixa'); if (separado && q.foco === 'caixa') return 0;
     if (separado) return onde !== 'glb' || gas ? 0 : q.foco === 'injetor' ? +(arq === 'injetor') : q.foco === 'bomba' ? +(arq === 'bomba' && nome !== 'tanque' && !/^sensor_/.test(nome)) : 1;
     if (daCaixa) { const sai = q.mover['injecao.caixa_filtro_ar']; if (mexido() || q.lista === 'desmonta') return sai ? 1 : daCaixa.vidro ? 0.2 : 0.35; return o === 'tudo' || o === 'ar' ? (!daCaixa.vidro ? (o === 'ar' ? 1 : 0.8) : nome === 'tubo_ligacao' ? 0.35 : 0.16) : 0; }
     if (mexido() || q.lista === 'desmonta') return onde === 'vira' || gas || doPunho && nome !== 'cabo' ? 0 : nome === 'tanque' ? 0.25 : motorSimples ? 0.3 : 1;
     if (kCorte > 0.3 && /^tanque_(suportes|reforcos_lado)$/.test(v.m.name)) return 0;   // por dentro, no corte, só apareceriam as pontas soldadas deles
     switch (o) {
-      case 'tudo': return doPunho ? 1 : nome === 'tanque' ? 0.2 : nome === 'cabecote' || nome === 'cilindro' ? 0.4 : nome === 'mangueira' ? 0.55 : onde === 'vira' ? 0 : 1;
+      case 'tudo': return doPunho ? 1 : nome === 'tanque' ? 0.2 : nome === 'cabecote' || nome === 'cilindro' ? 0.4 : /^mangueira/.test(nome) ? 0.55 : onde === 'vira' ? 0 : 1;
       case 'ar': return AR_IDS.has(id) && onde !== 'vira' ? (nome === 'cabecote' || nome === 'cilindro' || nome === 'corpo_borboleta' || onde === 'solta' ? 0.35 : 1) : 0.06 * +(onde === 'glb');
-      case 'gasolina': return GAS_IDS.has(id) ? (nome === 'tanque' ? 0.2 : nome === 'mangueira' ? 0.4 : 1) : 0.06 * +(onde === 'glb' && !gas);
+      case 'gasolina': return GAS_IDS.has(id) ? (nome === 'tanque' ? 0.2 : /^mangueira/.test(nome) ? 0.4 : 1) : 0.06 * +(onde === 'glb' && !gas);
       case 'evap': return EVAP_IDS.has(id) && !doPunho && !gas ? (nome === 'tanque' ? 0.4 : 1) : 0;
       case 'comando': return SENSORES.test(nome) || nome === 'ecu' ? 1 : arq === 'injetor' ? 1 : arq === 'bomba' || doPunho || onde === 'solta' ? 0 : motorSimples || onde === 'vira' ? (/valvula/.test(nome) ? 0.6 : 0.26) : /luva|abracadeira/.test(nome) ? 0.2 : nome === 'corpo_borboleta' ? 0.5 : 1;
-      case 'corpo': return arq === 'injetor' ? +(nome !== 'presilha') : nome === 'mangueira' || nome === 'gas_mangueira' || nome === 'engate' ? 1 : doPunho ? 1 : arq === 'corpo' ? (nome === 'corpo_borboleta' ? 0.75 : /luva|abracadeira/.test(nome) ? 0.12 : /passo/.test(nome) ? 0.35 : /tmap|tps/.test(nome) ? 0.3 : 1) : 0;
+      case 'corpo': return arq === 'injetor' ? +(nome !== 'presilha') : /^(mangueira|gas_mangueira|engate|filtro_)/.test(nome) ? 1 : doPunho ? 1 : arq === 'corpo' ? (nome === 'corpo_borboleta' ? 0.75 : /luva|abracadeira/.test(nome) ? 0.12 : /passo/.test(nome) ? 0.35 : /tmap|tps/.test(nome) ? 0.3 : 1) : 0;
       case 'tubo': return arq === 'injetor' ? 1 : motorSimples ? +!/tubo_escape/.test(nome) : arq === 'corpo' ? +/^(corpo_borboleta|disco|eixo|luva|abracadeira|motor_passo|pino_passo|porca_eixo)/.test(nome) : 0;
       case 'injetor': return +(arq === 'injetor' && nome !== 'presilha');
-      case 'bomba': return arq === 'bomba' ? (nome === 'mangueira' ? 0.45 : 1) : arq === 'injetor' ? 1 : 0;
+      case 'bomba': return arq === 'bomba' ? (/^mangueira/.test(nome) ? 0.45 : 1) : arq === 'injetor' ? 1 : 0;
       case 'ciclo': return arq === 'injetor' ? 1 : onde === 'vira' || motorSimples || nome === 'rotor' || nome === 'sensor_virabrequim' ? 1 : arq === 'corpo' ? +/^(corpo_borboleta|disco|eixo|luva|abracadeira|porca_eixo)/.test(nome) : 0;
     }
   }

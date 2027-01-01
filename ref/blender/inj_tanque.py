@@ -1,12 +1,12 @@
 """P98: o que liga a injeção ao tanque detalhado da UG2 (tanque-interno.glb): a gasolina com a forma de dentro dele, o sensor de nível na abertura de
-cima, a placa e os parafusos da bomba nos furos da sede, e a mangueira da bomba ao injetor.
+cima, a placa e os parafusos da bomba nos furos da sede, o filtro em linha e as duas mangueiras.
 
 Uso: blender -b --python-exit-code 1 --python ref/blender/inj_tanque.py -- <saida.glb> <relatorio.json>
 O tanque não é refeito aqui: as contas da forma dele são lidas de tanque_ug2.py, e o arquivo dele é usado na página como está.
 Referencial: o dos GLB da injeção (mm; origem no eixo da borboleta; X para a frente, Y para cima, Z para a direita, inclinado com a admissão), com as peças já no lugar.
 As contas são feitas nos mesmos eixos sem a inclinação (o Y é a vertical da moto), e só no fim tudo gira para o referencial do arquivo (P101).
 Fontes: abertura, furos da sede e prisioneiros, do tanque (fotos do JL171116). Placa JR171820, parafusos e sensor JL402602, da prancha 41 da UG2, que não tem
-medida: a forma do sensor, o comprimento do braço dele e o caminho da mangueira são supostos. O módulo da bomba é o de inj-bomba.glb, na escala em que o
+medida: a forma do sensor, o comprimento do braço dele e o caminho das mangueiras são supostos. O módulo da bomba é o de inj-bomba.glb, na escala em que o
 gargalo dele passa na boca de Ø55 da sede (injecao.bomba_flange_diametro).
 """
 import json
@@ -83,12 +83,35 @@ br = tubo([tuple(PIVO + Vector(q)) for q in [(0, 0, 0)] + [tuple(q) for q in cur
 mais(br, cil(4.6, PIVO.z - 1.1, PIVO.z + 1.1, (PIVO.x, PIVO.y), n=32)); menos(br, cil(2.25, PIVO.z - 5, PIVO.z + 5, (PIVO.x, PIVO.y), n=32))
 bo = prisma(casco([(PIVO.x + L - 5, PIVO.y, 8.5), (PIVO.x + L + 5, PIVO.y, 8.5)], 40), PIVO.z + 1.5, PIVO.z + 25); pronta(mais(bo, br), "sensor_braco", .8)
 
-# ---------- mangueira: da saída da bomba, por baixo do tanque, até o injetor ----------
-sai = lambda z: tuple(MODULO @ Vector((26, 155.4, z)))
-PTS = [sai(-43), sai(-50), (122, 115, -53), (114, 110, -62), (94, 107.5, -67), (73, 108, -60), (54, 112, -48), (38, 117, -34), (24, 117, -19), (11, 109, -6), no_inj(86), no_inj(77), no_inj(68), no_inj(57)]
-C = curva(PTS, 9); s_ = lambda q: float((np.array(q) - PONTA) @ EIXO)
-h = tubo([sai(-42.1)] + [tuple(q) for q in C], 5.2, 20); menos(h, tubo([sai(-41)] + [tuple(q) for q in C] + [no_inj(52)], 2.3, 20), ligar(no_inj(50), no_inj(69), 4.2, 32), ligar(no_inj(40), no_inj(56.5), 9)); pronta(h, "mangueira")
-pronta(tubo([sai(-40.1)] + [tuple(q) for q in C if s_(q) > 68.1 or q[2] < -12], 2.1, 20), "gas_mangueira")
+# ---------- filtro em linha, debaixo do tanque (P103): a gasolina entra pela frente e sai por trás ----------
+# A prancha 41 da UG2 o desenha ali, ao comprido da moto e à esquerda da flange da bomba, com um tubo de cada lado, sem número nem medida. A forma vem da foto do DT171814, da versão anterior:
+# corpo de plástico claro, com uma tampa de aba de um lado e o fundo abaulado do outro. A escala é suposta: bico de 6,3 mm. Na foto a tampa tem um T com uma terceira boca, para o regulador que
+# lá fica fora da bomba; aqui ela não é desenhada, porque a prancha 41 não deixa ver se existe.
+FX, FY, FZ, FL = 122.0, 97.0, -50.0, 96.0                                  # ponta do bico da frente (eixos da moto, mm, a partir da borboleta) e o comprimento
+fil = lambda perfil, n=64: torno(perfil, (FX, FY, FZ), (-1, 0, 0), n)
+pronta(fil([(3.15, 0), (3.15, 12), (4.6, 12.6), (4.6, 14.4), (3.7, 15), (3.7, 17.6), (14.6, 17.6), (16.6, 18.4), (16.6, 23.4), (15, 24), (14.4, 58), (14, 67), (12, 73.5), (8, 77.6), (3.7, 79), (3.7, 81), (4.6, 81.6), (4.6, 83.4), (3.15, 84), (3.15, FL),
+  (1.9, FL), (1.9, 76.2), (7.4, 75.6), (10.8, 72), (12.5, 66.4), (12.9, 58), (13.3, 20), (1.9, 19.4), (1.9, 0)]), "filtro_corpo")
+NP = 36; est = [((11.4 if i % 2 else 8.6) * math.cos(math.pi * i / NP), (11.4 if i % 2 else 8.6) * math.sin(math.pi * i / NP)) for i in range(2 * NP)]
+pa = menos(prisma(est, 27, 66), cil(5.4, 20, 72, (0, 0), n=48)); pa = mais(pa, cil(11.8, 25.5, 27.6, (0, 0), n=48), menos(cil(12.2, 65.4, 67.2, (0, 0), n=48), cil(5.4, 60, 72, (0, 0), n=48)))      # o papel dobrado, entre a tampa cega e o anel: só há passagem de fora para dentro
+pa.data.transform(Matrix(((0, 0, -1, FX), (0, 1, 0, FY), (1, 0, 0, FZ), (0, 0, 0, 1)))); pronta(pa, "filtro_papel")
+def luva_engate(s0, s1, boca):
+    """Engate rápido: veste o bico do lado de `boca` e recebe a mangueira do outro."""
+    e = fil([(6.2, s0), (6.2, s0 + 5), (5.6, s0 + 5.6), (5.6, s1 - 5.6), (6.2, s1 - 5), (6.2, s1), (2.35, s1), (2.35, s0)], 48); d = (boca, s1 + 1) if s1 < 50 else (s0 - 1, boca)
+    return menos(e, fil([(3.3, d[0]), (3.3, d[1]), (.01, d[1]), (.01, d[0])], 40))
+
+
+en = [luva_engate(-6, 11.6, -.4), luva_engate(FL - 11.6, FL + 6, FL + .4)]
+pronta(junta(en), "engates_filtro")
+# A gasolina dentro do corpo, com o papel encharcado.
+g1 = fil([(.01, -6), (1.7, -6), (1.7, 19.8), (12.7, 20.6), (12.3, 58), (11.9, 66), (10.2, 71.6), (7.2, 75), (1.7, 75.8), (1.7, FL + 6), (.01, FL + 6)], 48); pronta(g1, "gas_filtro")
+
+# ---------- mangueiras: da saída da bomba, em laço, à frente do filtro; e de trás dele ao injetor ----------
+sai = lambda z: tuple(MODULO @ Vector((26, 155.4, z))); s_ = lambda q: float((np.array(q) - PONTA) @ EIXO)
+C1 = curva([sai(-43), sai(-50), (115.6, 119.5, -44.2), (114.3, 120.1, -51.9), (118.4, 118.8, -58.9), (125, 116.3, -63), (131.7, 113.1, -65), (138.8, 109.7, -64.9), (143.8, 105.1, -61.9), (144.3, 100.5, -56.3), (139.6, 97.6, -51.3), (132, 97, -50), (FX + 6.2, FY, FZ)], 5)          # achado por conta de folga: 5 mm ou mais até as peças, menos na saída da bomba
+h1 = tubo([sai(-42.3)] + [tuple(q) for q in C1], 5.2, 20); menos(h1, tubo([sai(-41)] + [tuple(q) for q in C1] + [(FX - 2, FY, FZ)], 2.3, 20)); pronta(h1, "mangueira_filtro")
+C = curva([(FX - FL - 6.2, FY, FZ), (FX - FL - 9, FY, FZ), (12.2, 97.9, -48.8), (6.6, 101.3, -44), (4, 105.3, -37.7), (3.5, 108.3, -30.3), (3.7, 109.9, -22.4), (3.9, 108.7, -15.1), (3.7, 104.3, -9.3), (2.7, 98, -4.2), (1, 90.9, -0.5), no_inj(82), no_inj(75), no_inj(68), no_inj(57)], 5)
+h = tubo([tuple(q) for q in C], 5.2, 20); menos(h, tubo([(FX - FL - 2, FY, FZ)] + [tuple(q) for q in C] + [no_inj(52)], 2.3, 20), ligar(no_inj(50), no_inj(69), 4.2, 32), ligar(no_inj(40), no_inj(56.5), 9)); pronta(h, "mangueira")
+pronta(junta([tubo([sai(-40.1)] + [tuple(q) for q in C1], 2.1, 20), tubo([tuple(q) for q in C if s_(q) > 67.9 or q[2] < -12], 2.1, 20)]), "gas_mangueira")
 
 # ---------- folgas ----------
 def bvh(arquivo, tirar=(), m=None):
@@ -104,11 +127,13 @@ def bvh(arquivo, tirar=(), m=None):
 bpy.context.scene.render.fps = 24
 IMP = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))      # o importador põe Z para cima; volta aos eixos do arquivo
 viz = {**bvh("tanque-interno.glb", m=T @ IMP), **bvh("inj-corpo.glb", m=DO_GLB @ IMP), **bvh("inj-motor.glb", ("central",), m=DO_GLB @ IMP), **bvh("inj-injetor.glb", ("adaptador", "gas_adaptador", "presilha"), m=DO_GLB @ IMP), **bvh("inj-caixa.glb", m=DO_GLB @ IMP)}
-meio = [Vector(q) for q in C if s_(q) > 70 or q[2] < -12]; folga = sorted((round(min((t.find_nearest(q)[3] for q in meio)) - 5.2, 1), n) for n, t in viz.items())[:8]
+meio = [Vector(q) for q in [*C1[6:], *C] if s_(q) > 70 or q[2] < -12]; folga = sorted((round(min((t.find_nearest(q)[3] for q in meio)) - 5.2, 1), n) for n, t in viz.items())[:8]
 raio = min((np.linalg.norm(a - b) * np.linalg.norm(b - c) * np.linalg.norm(c - a) / max(2 * np.linalg.norm(np.cross(b - a, c - a)), 1e-9), tuple(b.round())) for a, b, c in zip(C[:-6:3], C[3:-3:3], C[6::3]))
-print("FOLGA DA MANGUEIRA", folga, "RAIO MENOR", raio)
+raio1 = min((np.linalg.norm(a - b) * np.linalg.norm(b - c) * np.linalg.norm(c - a) / max(2 * np.linalg.norm(np.cross(b - a, c - a)), 1e-9), tuple(b.round())) for a, b, c in zip(C1[:-6:3], C1[3:-3:3], C1[6::3]))
+ff = sorted((round(min(t.find_nearest(Vector((FX - s, FY, FZ)))[3] - (16.6 if s < 24 else 15) for s in range(18, 79, 3)), 1), n) for n, t in viz.items())[:6]
+print("FOLGA DAS MANGUEIRAS", folga, "RAIO MENOR", raio1, raio, "FOLGA DO FILTRO", ff)
 print("MODULO", [[round(v, 5) for v in r] for r in MODULO], "PIVO", tuple(round(v, 2) for v in PIVO), "L", L)
 for o in PECAS:
     o.data.transform(DO_GLB.inverted())
-exportar(SAIDA, REL, ["comprimento da haste e do braço do sensor", "caminho da mangueira", "folga de 0,9 mm entre a gasolina e a chapa", "espessura da placa da bomba"])
+exportar(SAIDA, REL, ["comprimento da haste e do braço do sensor", "caminho das mangueiras", "tamanho, lugar exato e lado de entrada do filtro", "folga de 0,9 mm entre a gasolina e a chapa", "espessura da placa da bomba"])
 d = json.load(open(REL)); d.update(litros_ate_o_teto=round(TOTAL, 2), nivel_por_meio_litro=NIVEL, folga_mangueira_mm=folga[:4]); json.dump(d, open(REL, "w"), indent=1, ensure_ascii=False)

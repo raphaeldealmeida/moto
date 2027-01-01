@@ -316,9 +316,9 @@
   },
   {
    "id": "injecao.mangueira_combustivel",
-   "nome": "Mangueira de alta pressão (bomba → injetor)",
+   "nome": "Mangueiras de alta pressão (bomba → filtro → injetor)",
    "sistema": "sis.injecao",
-   "funcao": "Leva a gasolina pressurizada da saída do módulo ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado.",
+   "funcao": "Levam a gasolina pressurizada da saída do módulo ao filtro e do filtro ao injetor, com engate rápido nas pontas. A linha fica pressurizada mesmo com o motor desligado.",
    "noGrafo": true,
    "codigos": [
     {
@@ -337,13 +337,15 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Da saída da bomba, por baixo do tanque, ao injetor; Ø8 mm no desenho simples e Ø10,4 mm no detalhado. Caminho suposto: o que se sabe são as duas pontas e que ela cabe entre o tanque e o corpo de borboleta. O filtro de gasolina em linha existe no plano da UG2 (trocar a cada 15.000 km, manual do usuário, PDF p. 49, item 6), mas a tabela do catálogo da UG2 não o lista. A figura da prancha 41 (PDF p. 85 e 86, quadro \"Bottom Side\") mostra, por baixo do tanque e junto da flange da bomba, um cilindro claro com engates rápidos, sem número. No catálogo da versão anterior (Euro III/IV, prancha 45, item 6) uma peça igual é o filtro fino DT171814, entre a bomba e o regulador. É a melhor pista do lugar, não uma confirmação. O desenho 3D não o mostra. Forma L1 (tubo), nada medido",
+    "nota": "Duas: da saída da bomba, em laço, ao filtro em linha; e do filtro, por baixo do tanque, ao injetor. Ø8 mm no desenho simples e Ø10,4 mm no detalhado. A prancha 41 da UG2 mostra a primeira e o começo da segunda, sem número; o caminho é suposto. O filtro tem ficha própria (injecao.filtro_gasolina). Forma L1 (tubo), nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
-      "mangueira"
+      "mangueira",
+      "mangueira_filtro",
+      "engates_filtro"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98 e P103: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -351,7 +353,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "Engates rápidos pela prancha 45 da versão anterior (Euro III/IV), que mostra os mesmos da prancha 41 da UG2 mais de perto; tamanho suposto. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -360,7 +362,71 @@
    "compra": [],
    "trocaObrigatoria": null,
    "pendencias": [
-    "confirmar o código e o lugar do filtro de gasolina em linha da UG2 (P65: a figura da prancha 41 o mostra sem número)"
+    "códigos: os tubos do filtro da UG2 não têm número na prancha 41; na versão anterior (Euro III/IV, prancha 45) são DT171087 (bomba ao filtro) e DT171089 (filtro ao regulador)"
+   ]
+  },
+  {
+   "id": "injecao.filtro_gasolina",
+   "nome": "Filtro de gasolina em linha",
+   "sistema": "sis.injecao",
+   "funcao": "Cilindro com papel por dentro, entre a bomba e o injetor: segura a sujeira fina que passa pela tela da bomba, antes que ela entupa os furinhos do injetor. Não se limpa: troca-se, a cada 15.000 km pelo plano da UG2.",
+   "noGrafo": true,
+   "codigos": [
+    {
+     "codigo": "DT171814",
+     "variante": "Pulsar NS200 Euro III/IV (FI), versão anterior",
+     "status": "a confirmar",
+     "fonte": {
+      "documento": "manuais/bajaj-pulsar-ns200-euro3-4-parts-catalogue-2019.pdf",
+      "local": "prancha 45, item 6: Fine fuel Filter; não é código da UG2, cujo catálogo não dá número para o filtro"
+     }
+    }
+   ],
+   "catalogo": null,
+   "principal": false,
+   "modelo3d": {
+    "nivel": "L1",
+    "detalhe": "L1",
+    "origem": "lab/src/pecas/injecao.ts (P103)",
+    "nota": "Cilindro com dois bicos. O filtro de gasolina em linha: o plano da UG2 manda trocá-lo a cada 15.000 km e verificar as mangueiras dele aos 20.000 (manual do usuário, PDF p. 49, itens 6 e 7), e a prancha 41 do catálogo da UG2 (PDF p. 85, quadro \"Bottom Side\") o desenha por baixo do tanque, à esquerda da flange da bomba, com um tubo de cada lado. As linhas de chamada dele saem sem número, e a tabela não o lista. Contra: a tabela brasileira (PDF p. 67, itens 8 e 8a) só o traz para a Dominar 250 e a 400. Tamanho suposto. Forma L1, nada medido",
+    "detalhado": {
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
+     "partes": [
+      "filtro_corpo",
+      "filtro_papel"
+     ],
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P103: as mesmas peças da página da injeção",
+     "fotos": [],
+     "porDentro": [
+      {
+       "rota": "F5-INJ",
+       "texto": "Ver funcionando"
+      }
+     ],
+     "nota": "O desenho segue o que a prancha 41 mostra. A forma vem da foto do DT171814, o filtro da versão anterior (catálogo Euro III/IV, prancha 45, item 6), igual ao da prancha; não é código da UG2. Nessa peça a tampa tem um T com uma terceira boca, que vai ao regulador fora da bomba; não dá para ver se o da UG2 tem, e ela não foi desenhada. São supostos o tamanho (corpo de 30 mm, pelo bico de 6,3), o lugar exato, o lado por onde a gasolina entra e o caminho das mangueiras. O papel dobrado de dentro é suposto. Nada medido.",
+     "centrar": true
+    },
+    "vista": "moto"
+   },
+   "fotos": [
+    {
+     "arquivo": "catalogo/fotos/DT171814-filtro-gasolina-bajajmatriz-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://bajajmatriz.com/wp-content/uploads/2019/01/DT171814-1.jpg",
+     "documento": "https://bajajmatriz.com/?s=DT171814&post_type=product",
+     "local": "foto 1 do anúncio \"Filtro de Gasolina Pulsar Rs 200 / Ns 200 FI / Dominar 400 / 250 / Touring / QUTE / Bajaj\"; filtro de gasolina em linha da versão anterior da NS200 FI (Euro III/IV, prancha 45, item 6), igual ao cilindro sem número da prancha 41 da UG2; a loja não diz o ano nem cita a UG2; o anúncio não mostra o código da peça",
+     "loja": "Bajaj Matriz (México)",
+     "vendedor": null,
+     "data": "2027-01-01",
+     "sha256": "5244b9eae552333758d2d5b0afe4707faa6f9538b449a650a5b95738516f977e"
+    }
+   ],
+   "compra": [],
+   "trocaObrigatoria": null,
+   "pendencias": [
+    "código: o da UG2 não foi achado; DT171814 é da versão anterior (catálogo Euro III/IV e loja Bajaj Matriz, \"Ns 200 FI\", sem ano)",
+    "3D: sem cota publicada",
+    "dúvida: a moto do Brasil tem o filtro? O manual BR (PDF p. 67, itens 8 e 8a) só o lista para a Dominar 250 e a 400"
    ]
   },
   {

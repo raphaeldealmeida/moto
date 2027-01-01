@@ -125,6 +125,7 @@ export function valorDaPeca(id: string, x: Agora): string | null {
   switch (id) {
     case 'injecao.injetor': return `abre ${num(a.ciclos, 1)} vezes por segundo e solta ${mm3(a.porCiclo)} de gasolina por ciclo (${mlmin(a.vazao)}); a ECU faz isso abrindo a agulha de 1,5 a 10 ms por ciclo`;
     case 'injecao.bomba': return `entrega até ${mlmin(VAZAO_BOMBA)} livre (teste de 10 s) a ${num(PRESSAO / 1e5, 1)} bar; o motor queima ${mlmin(a.vazao)}, ${num(VAZAO_BOMBA / a.vazao, 0)} vezes menos. O regulador do módulo devolve o resto ao tanque`;
+    case 'injecao.filtro_gasolina': return `${mlmin(a.vazao)} passam pelo papel (com o filtro limpo)`;
     case 'injecao.mangueira_combustivel': return `${mlmin(a.vazao)} a ${num(PRESSAO / 1e5, 1)} bar (linha pressurizada mesmo com o motor desligado)`;
     case 'injecao.tela_bomba': return x.litros < 3 ? 'menos de 3 L no tanque: o manual pede para não rodar assim (a bomba é arrefecida pela gasolina)' : 'submersa: a bomba está arrefecida pela gasolina';
     case 'injecao.boia': return `${num(x.litros, 1)} L de ${num(TANQUE_L, 0)} L: autonomia de ~${num(a.autonomia / 1000, 0)} km a ${num(k, 0)} km/h (E019)`;

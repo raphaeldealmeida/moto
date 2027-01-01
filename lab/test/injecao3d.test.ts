@@ -23,7 +23,7 @@ const dist = (a: V3, b: V3) => norma(sub(a, b));
 describe('injeção em 3D (P10.5)', () => {
   it('cada peça do sistema tem geometria na página F5-INJ e ficha L1 no catálogo, com a fonte das cotas', () => {
     const doSistema = grafo.pecas.filter((p) => p.sistema === 'sis.injecao');
-    expect(doSistema.length).toBe(16);
+    expect(doSistema.length).toBe(17);
     expect(grafo.sistemas.find((s) => s.id === 'sis.injecao')).toMatchObject({ pagina: 'F5-INJ', experimentos: ['E019'] });
     for (const p of doSistema) {
       expect(geometriaDe(p.id)?.pagina, p.id).toBe('F5-INJ');
@@ -95,7 +95,9 @@ describe('injeção em 3D (P10.5)', () => {
     const corpoBomba = centro(geo('injecao.bomba').formas[1]);
     expect(corpoBomba[2]).toBeGreaterThan(r.flange[2]);                  // a bomba fica para dentro do tanque
     const mg = tubo('injecao.mangueira_combustivel');
-    expect(dist(mg[0], r.flange)).toBeLessThan(0.04);
+    // Duas mangueiras e o filtro em linha entre elas (P103): a primeira sai da bomba, e as pontas das duas ficam nos bicos do filtro.
+    const ate = tubo('injecao.mangueira_combustivel', 1), filtro = geo('injecao.filtro_gasolina').formas as Extract<Forma, { tipo: 'cilindro' }>[], bico = (k: number, s: number): V3 => [filtro[k].centro[0] + (s * filtro[k].comprimento) / 2, filtro[k].centro[1], filtro[k].centro[2]];
+    expect(dist(ate[0], r.flange)).toBeLessThan(0.04); expect(dist(ate.at(-1)!, bico(1, 1))).toBeLessThan(0.008); expect(dist(mg[0], bico(2, -1))).toBeLessThan(0.008);
     expect(dist(mg.at(-1)!, r.injetor)).toBeLessThan(0.05);
     // A ECU fica sob o banco, atrás da caixa do filtro; o cabo vai da manopla direita à polia.
     expect(r.ecu[0]).toBeLessThan(r.caixaFiltro[0] - r.dimsCaixa[0] / 2);

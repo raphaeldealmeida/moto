@@ -40,7 +40,12 @@ const TRECHOS: Record<string, Trecho[]> = {
   placa_bomba: [[0.3, 1, daGlb(dirModulo([0, 95, 0]))]],
   parafusos_bomba: [[0.3, 1, daGlb(dirModulo([0, 65, 0]))]],
   engate: [[0, 0.2, [0, 0, -70]]],
-  mangueira: [[0.26, 0.38, [0, 0, -120]]],
+  // O filtro em linha e os tubos dele saem juntos para a esquerda e se afastam ao comprido (P103). O corpo do filtro é soldado: o papel fica dentro.
+  mangueira: [[0.26, 0.38, [0, 0, -108]], [0.4, 0.7, [-45, N, N]]],
+  mangueira_filtro: [[0.26, 0.38, [0, 0, -108]], [0.4, 0.7, [45, N, N]]],
+  filtro_corpo: [[0.26, 0.38, [0, 0, -108]]],
+  filtro_papel: [[0.26, 0.38, [0, 0, -108]]],
+  engates_filtro: [[0.26, 0.38, [0, 0, -108]]],
   pistao: [[0, 0.2, [130, -150, 0]]],
   rotor: [[0, 0.4, [-60, N, N]], [0.45, 1, [0, -60, 0]]],
 };
@@ -49,7 +54,7 @@ export const lugarFinal = (nome: string): P3 => (nome.startsWith('abracadeira') 
 /** Quem espera o quê: o módulo da bomba, o tanque sair de cima; as peças do corpo de borboleta e do injetor, a caixa do filtro sair de trás. */
 export const COMECO = { bomba: 0.3, injetor: 0.5 } as const;
 /** As do tanque não pendem com a admissão: sobem na vertical da moto. */
-const CEDO = new Set(['tanque', 'sensor_base', 'sensor_braco', 'placa_bomba', 'parafusos_bomba', 'mangueira']);
+const CEDO = new Set(['tanque', 'sensor_base', 'sensor_braco', 'placa_bomba', 'parafusos_bomba', 'mangueira', 'mangueira_filtro', 'filtro_corpo', 'filtro_papel', 'engates_filtro']);
 /** Quanto a peça já andou ao separar. As do módulo da bomba (NO_MODULO) andam no referencial dele, menor e deitado com o tanque. */
 export function separar(nome: string, u: number): P3 {
   if (PARTES_CAIXA[nome]) return separarCaixa(nome, u);

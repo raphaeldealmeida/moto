@@ -1,7 +1,7 @@
 // P101: com a admissão inclinada, as câmeras da página da injeção foram refeitas. Pela conta da câmera do molde (sistema/pagina.ts, `doVista`), o que cada vista nomeia cabe no quadro dela,
 // em tela larga e em tela estreita. Só confere o enquadramento: quem está na frente de quem se vê na tela.
 import { describe, expect, it } from 'vitest';
-import { NO_MODULO, noModulo } from '../src/pecas/inj-tanque';
+import { MANGUEIRA, MANGUEIRA_FILTRO, NO_MODULO, noFiltro, noModulo } from '../src/pecas/inj-tanque';
 import { DEFINICAO, PASSOS, type NomeVistaI } from '../src/ui/inj/definicao';
 import { NOMES, type Lista } from '../src/ui/inj/nomes';
 import { doGlb } from '../src/ui/inj/pecas';
@@ -27,5 +27,8 @@ describe('câmeras da página da injeção (P101)', () => {
     expect(fora(vista, v === 'bomba' ? 'sobra' : (v as Lista)).filter((x) => !/^(Tanque|Sensor de nível|Mangueira)/.test(x))).toEqual([]);      // de perto, da bomba só: o tanque passa dos quatro lados
   });
   it.each([['tudo', 'aberta', 'aberta'], ['injetor', 'abertaInj', 'abertaInj'], ['bomba', 'abertaBomba', 'abertaBomba'], ['caixa', 'abertaCaixa', 'abertaCaixa']] as [string, string, Lista][])('separar "%s"', (_, vista, lista) => { expect(fora(vista, lista, 1)).toEqual([]); });
+  it('a vista do filtro de gasolina: as duas pontas dele, a saída da bomba e a chegada ao injetor cabem no quadro (P103)', () => {
+    for (const e of [false, true]) for (const p of [noFiltro(0), noFiltro(96), MANGUEIRA_FILTRO[0], MANGUEIRA.at(-1)!]) expect(Math.max(...noQuadro('filtro', e, doGlb(p)))).toBeLessThan(1);
+  });
   it('o teste acusa: um nome 400 mm fora do lugar', () => { const p = em(NOMES[0], 0); expect(Math.max(...noQuadro('tubo', false, [p[0], p[1] + 400, p[2]]))).toBeGreaterThan(1); });
 });

@@ -42,7 +42,8 @@ export function idDe(nome: string): string {
   if (/passo/.test(nome)) return 'injecao.motor_passo';
   if (nome === 'bomba_tela' || nome === 'gas_succao') return 'injecao.tela_bomba';
   if (nome === 'boia' || /^sensor_(base|braco)$/.test(nome)) return 'injecao.boia';
-  if (nome === 'mangueira' || nome === 'engate' || nome === 'gas_mangueira') return 'injecao.mangueira_combustivel';
+  if (nome === 'mangueira' || nome === 'engate' || nome === 'gas_mangueira' || nome === 'mangueira_filtro' || nome === 'engates_filtro') return 'injecao.mangueira_combustivel';
+  if (/^filtro_|^gas_filtro/.test(nome)) return 'injecao.filtro_gasolina';
   if (nome === 'tanque') return 'u41.1';
   if (/^bomba|^regulador|^fio_|^placa_bomba|^parafusos_bomba|^gas_bomba|^gas_coluna/.test(nome)) return 'injecao.bomba';
   if (nome === 'sensor_temperatura') return 'arref.sensor_temperatura';
@@ -57,7 +58,8 @@ export function aparencia(nome: string): { cor: string; acab: Acabamento; risco:
   const x = (cor: string, acab: Acabamento, risco: 1 | -1 = 1) => ({ cor, acab, risco }) as const, p = PARTES_INJ[nome], da = PARTES_CAIXA[nome];
   if (da) return x(da.cor, da.acab);
   if (nome === 'sensor_base') return x('#aab1bb', 'aco'); if (nome === 'sensor_braco') return x('#8a5a3c', 'plastico'); if (nome === 'gasolina') return x(HEX(COR.solta), 'plastico');
-  if (p.borracha) return x('#2b2f36', 'plastico');
+  if (nome === 'filtro_corpo') return x('#e9e6da', 'plastico'); if (nome === 'filtro_papel') return x('#c9a36a', 'plastico'); if (nome === 'engates_filtro') return x('#8a3b2a', 'plastico'); if (nome === 'gas_filtro') return x('#f2a200', 'plastico');
+  if (nome === 'mangueira_filtro' || p.borracha) return x('#2b2f36', 'plastico');
   if (/mola/.test(nome)) return x(HEX(COR.forca), 'escuro');
   if (/^parafuso|^porca|^presilha|^abracadeira/.test(nome)) return x('#b4bbc5', 'aco');
   switch (nome) {

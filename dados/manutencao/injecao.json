@@ -9,6 +9,8 @@
   "injecao.tps",
   "injecao.injetor",
   "injecao.bomba",
+  "injecao.filtro_gasolina",
+  "injecao.mangueira_combustivel",
   "injecao.cabo_acelerador",
   "injecao.coletor"
  ],
@@ -78,7 +80,7 @@
   {
    "operacao": "Filtro de gasolina em linha: trocar",
    "intervalo": 15000000,
-   "texto": "a cada 15.000 km (4ª revisão), pelo manual da UG2; mangueiras de náilon de engate rápido: verificar aos 20.000 km. A tabela brasileira só traz filtro em linha para a Dominar 250 e a 400. O filtro de gasolina em linha existe no plano da UG2 (trocar a cada 15.000 km, manual do usuário, PDF p. 49, item 6), mas a tabela do catálogo da UG2 não o lista. A figura da prancha 41 (PDF p. 85 e 86, quadro \"Bottom Side\") mostra, por baixo do tanque e junto da flange da bomba, um cilindro claro com engates rápidos, sem número. No catálogo da versão anterior (Euro III/IV, prancha 45, item 6) uma peça igual é o filtro fino DT171814, entre a bomba e o regulador. É a melhor pista do lugar, não uma confirmação. O desenho 3D não o mostra",
+   "texto": "a cada 15.000 km (4ª revisão), pelo manual da UG2; mangueiras de náilon de engate rápido: verificar aos 20.000 km. A tabela brasileira só traz filtro em linha para a Dominar 250 e a 400. No catálogo da UG2, a prancha 41 (PDF p. 85, quadro \"Bottom Side\") o desenha por baixo do tanque, à esquerda da flange da bomba, sem número. Uma peça igual é o DT171814 da versão anterior (Euro III/IV, prancha 45, item 6): confirme na concessionária, pelo chassi, se a sua tem o filtro e qual é o código. Veja onde ele fica na página da injeção, passo 2",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "Anexo B, plano de manutenção do manual da UG2 (p. 49–53), itens 6 e 7"

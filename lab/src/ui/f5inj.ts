@@ -107,7 +107,7 @@ export function montarF5Inj(el: HTMLElement, arg = '') {
       cena.add(m); pulsos.push({ m, curva, fase: k / n, trecho: id, tipo });
     }
   };
-  pulsar('injecao.mangueira_combustivel', 0, 'gasolina', 0xffb020, 10, 0.0055);
+  for (const trecho of [1, 0]) pulsar('injecao.mangueira_combustivel', trecho, 'gasolina', 0xffb020, 6, 0.0055);   // da bomba ao filtro, e dele ao injetor
   pulsar('injecao.caixa_filtro_ar', 2, 'ar', 0x9fd8ff, 8, 0.009);
   // Jato: gotas do bico do injetor até a janela de admissão.
   const bico = soma(r.injetor, esc(r.eixoInjetor, 0.036));
@@ -201,7 +201,7 @@ export function montarF5Inj(el: HTMLElement, arg = '') {
     + '</div>';
   visual.append(refs);
 
-  const GASOLINA = new Set(['injecao.tela_bomba', 'injecao.bomba', 'injecao.mangueira_combustivel', 'injecao.injetor', 'injecao.boia']);
+  const GASOLINA = new Set(['injecao.tela_bomba', 'injecao.bomba', 'injecao.mangueira_combustivel', 'injecao.filtro_gasolina', 'injecao.injetor', 'injecao.boia']);
   const AR = new Set(['injecao.caixa_filtro_ar', 'injecao.corpo_borboleta', 'injecao.borboleta', 'injecao.motor_passo', 'injecao.coletor', 'injecao.injetor']);
   const COMANDO = new Set(['injecao.ecu', 'injecao.tps', 'injecao.tmap', 'injecao.injetor', 'injecao.motor_passo', 'injecao.borboleta', 'injecao.cabo_acelerador', 'injecao.bomba']);
   const EVAP = new Set(['injecao.canister', 'injecao.valvula_purga', 'injecao.corpo_borboleta']);

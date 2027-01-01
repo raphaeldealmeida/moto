@@ -1,5 +1,5 @@
 // Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm); nas peças do módulo da bomba, no do módulo. `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
-import { MANGUEIRA, noModulo, noTanque } from '../../pecas/inj-tanque';
+import { MANGUEIRA, noFiltro, noModulo, noTanque } from '../../pecas/inj-tanque';
 import { noInjetor, type P3 } from '../../pecas/inj-viva';
 import { paraGlb } from './pecas';
 
@@ -19,7 +19,8 @@ export const NOMES: NomeI[] = [
   { t: 'Tela', p: 'bomba_tela', em: [-84, 192, -24], l: ['sobra'] },
   { t: 'Regulador de pressão', p: 'regulador', em: [30, 250, 0], l: ['sobra', 'abertaBomba'] },
   { t: 'Sobra, de volta ao tanque', p: '@volta', em: noModulo([82, 200, 0]), l: ['sobra'] },
-  { t: 'Mangueira', p: 'mangueira', em: MANGUEIRA[7], l: ['sobra', 'tudo', 'aberta'] },
+  { t: 'Mangueira', p: 'mangueira', em: MANGUEIRA[6], l: ['sobra', 'tudo', 'aberta'] },
+  { t: 'Filtro de gasolina', p: 'filtro_corpo', em: noFiltro(52, -8), l: ['sobra', 'tudo', 'aberta', 'abertaBomba'] },
   { t: 'Sensor de nível', p: 'sensor_base', em: noTanque([-163, 10, -62]), l: ['sobra', 'tudo', 'aberta'], largo: true },
   { t: 'Agulha', p: 'inj_agulha', em: J(9, -0.5), l: ['injetor', 'abertaInj'] }, { t: 'Mola', p: 'inj_mola', em: J(26, -1), l: ['injetor', 'abertaInj'] },
   { t: 'Bobina', p: 'inj_bobina', em: J(19, -5), l: ['injetor', 'abertaInj'] }, { t: 'Sede', p: 'inj_sede', em: J(3, 2.4), l: ['injetor', 'abertaInj'] },
