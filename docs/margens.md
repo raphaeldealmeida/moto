@@ -867,7 +867,7 @@ Passa se:
 3. **ligados:** a ponta de cada cabo e da mangueira fica a menos de 3 mm da peça em que entra;
 4. **nada novo se atravessa:** a lista de pares que se cruzam na moto inteira só ganha par que é encaixe de verdade (o comando abraça a barra), com o motivo escrito;
 5. **telas:** em `#F5/pinca`, na página da direção, na da injeção (vista do punho), na do freio antiga, no E009 e no E011, o que a vista promete cabe na área livre, em tela larga e em 390 pixels, pela conta da câmera; o corte do cilindro continua passando pelo eixo do pistão;
-6. **pista do rolamento:** três juízes sem contexto dão média de 3,5 ou mais à forma contra a foto do manual de serviço, com a de hoje (nota 3,33 na P126) e a nova em ordem trocada e sem dizer qual é qual. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
+6. **pista do rolamento:** três juízes sem contexto dão média de 3,5 ou mais à forma contra as três fotos do anúncio da ChapaMotoParts (as mesmas da P126; a primeira versão desta regra dizia, por engano, "foto do manual de serviço", e foi acertada antes de qualquer juiz), com a de hoje (nota 3,33 na P126) e a nova em ordem trocada e sem dizer qual é qual. Uma correção é permitida, com juízes novos. Abaixo disso, publica com a nota e o motivo na ficha;
 7. **fontes:** o que for achado entra com endereço, data e versão; o que não for, entra como busca feita, com as palavras usadas. Desenho sem escala não vira medida;
 8. testes, tipos, build e `unittest` passam; a moto inteira fica em até 6 MB e 640 mil triângulos.
 
