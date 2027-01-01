@@ -957,7 +957,7 @@ Passa se:
 - **Quem entra são três detalhes:** só a ponta do gancho de trás (e não os dois suportes, que têm folga), o prisioneiro de trás do sensor e as beiras das duas orelhas da ponte.
 - **O gancho está comprido demais.** Na foto 1 do JL171116 ele acaba uns 17 mm antes da beira do flange e sobe em vez de descer; no desenho, chega à beira e desce.
 
-**O que muda, só no tanque:** gancho mais curto e virado para cima, dentro do espaço que a capa deixa; prisioneiros do sensor 1,5 mm mais curtos; orelhas da ponte 1,5 mm para a frente. Escala, lugar, bomba, boca e mangueira ficam.
+**O que muda, só no tanque:** gancho mais curto e virado para cima, dentro do espaço que a capa deixa; prisioneiros do sensor 1,5 mm mais curtos; orelhas da ponte 1,5 mm mais estreitas de cada lado (emenda antes de publicar: o texto dizia "1,5 mm para a frente", mas o toque é pelos lados). Escala, lugar, bomba, boca e mangueira ficam.
 
 Passa se:
 1. nenhuma parte do tanque entra na capa, na peça preta nem nas presilhas, pelo mesmo programa, e nenhuma folga que já existia fica negativa;
@@ -965,6 +965,23 @@ Passa se:
 3. o volume até a boca continua entre 11,7 e 12,6 L;
 4. nenhum juiz: a mudança tem de 1 a 10 mm em três detalhes, e a nota da peça é a da P92. O gancho de antes e de agora aparece ao lado da foto no laudo;
 5. testes, tipos, build e `unittest` passam.
+
+## P134: anel de trava do tensor e lado da aba do cubo (regra escrita antes de mudar a forma e de julgar, 01/01/2027)
+
+**Só verificação.** As fotos são as da P113 (JC101034) e da P130 (YJP88009), pelas mesmas câmeras.
+
+**O que muda:**
+- **Anel:** a abertura entre as pontas cai no meio da garra esquerda, com 5°, e a luz faz dela um degrau. Passa a ter 1,5° e fica junto da borda da janela, na mesma garra, onde a linha da peça já quebra. As fotos mostram de que lado ela está, não a largura: suposta.
+- **Cubo, lado da aba:** na foto 4, cada copo tem uma parede que nasce rente ao ressalto do meio, sobe para fora e se junta à parede da coroa, abrindo para os lados. No desenho o copo é um furo raso na tela. A parede sobe uns 10 mm acima da tela (suposto: a foto não dá a altura).
+- **Cubo, dentes:** mais largos e em trapézio, como na foto 2: a ponta com uns 0,42 do passo e a raiz com 0,55 (eram 0,36 e 0,48). Cabem nos vãos dos discos de aço (0,58).
+
+O modelo simples acompanha, porque o detalhado tem de caber nele. Raios, rampas, braços, aba e cotas dos discos não mudam.
+
+Passa se:
+1. **anel:** três juízes sem contexto veem a boca e o lado, de perto, antes e agora, sem saber qual é qual, e dizem se há degrau ou emenda estranha no anel que a foto não mostra. Aprovado com pelo menos dois "não" na nova;
+2. **lado da aba:** os mesmos juízes dão nota de 1 a 5 à semelhança com a foto 4: média de 3,5 ou mais, sem arredondar, e não pior que a de antes na mesma rodada; o lado dos dentes também recebe nota, e não pode cair abaixo da de antes. Uma correção é permitida, com três juízes novos; abaixo de 3,5, publica com a nota e o motivo na ficha;
+3. `embreagem-rampas.test.ts` e `tensor3d.test.ts` passam sem mudar uma linha; `embreagem3d.test.ts` e `atravessam.test.ts` passam sem exceção nova;
+4. moto inteira em até 6 MB e 640 mil triângulos, sem aliviar a embreagem; testes, tipos, build e `unittest` passam.
 
 ## Histórico
 
