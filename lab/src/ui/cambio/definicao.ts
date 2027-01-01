@@ -13,7 +13,7 @@ const TRAS = naVista(0, 0.34, -1), dir = (x: number, y: number, z: number): P3 =
 const VISTAS: Record<NomeVistaC, Vista> = {
   lado: { a: [0, 470, -620], d: [-1, 0.12, 0.1], w: 2150, h: 1240, moto: 1 }, esquerda: v([60, -30, -15], dir(1, 0.35, -0.25), 520, 330, 0.4),
   moto: v(noEixos(40, 24, 0), dir(0.55, 0.5, -0.67), 620, 400, 0.8),
-  cima: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 310, 190), soltas: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 310, 190),
+  cima: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 330, 272), soltas: v(noEixos(36, 20, 0), dir(0.42, TRAS[1], TRAS[2]), 330, 272),
   par4: v(noEixos(50, 20, 0), dir(-1, 0.12, -0.1), 142, 104), garras: v([100, 3, 0], dir(0.5, 0.42, -0.8), 88, 84), dentes: v(noEixos(88, 20, 0), dir(0.12, TRAS[1], TRAS[2]), 128, 112),
   pedal: v([84, -72, -42], dir(-0.55, -0.27, 0.9), 300, 210), seletor: v([62, -66, -36], dir(-0.12, -0.58, 0.8), 330, 240), sulco: v([80, -30, 0], dir(0, -0.8, -0.62), 128, 112), sulcoCorte: v([84, -50, -3], dir(0, -0.84, -0.54), 92, 80),
   trinco: v([-26, TAMBOR[0] - 16, TAMBOR[1] - 8], dir(-1, 0.12, 0.2), 112, 92), voltas: v(noEixos(8, 17, 0), dir(-1, 0.14, 0.1), 152, 116),
