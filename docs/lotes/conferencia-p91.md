@@ -122,3 +122,37 @@ As correções dos suportes não subiram a silhueta: a direita guardada tinha 0,
 **Encontros.** Nada cruza roda, pneu, disco ou corrente. Menores folgas: corrente, 52,9 mm; pneu, 96,2; aro, 124,4; disco, 181,1.
 
 **Suposto:** espessuras, fundo dos bolsos, face de dentro e o cilindro mestre quase todo.
+
+## Lote 6: miúdos
+
+Cada pedaço antigo que sobrava foi procurado nas fotos do giro. Imagem: `conferencia-p91-miudos.jpg` (foto, depois, antes).
+
+| Pedaço antigo | Na foto | O que se fez |
+|---|---|---|
+| Disco na base da viga do quadro, dos dois lados | aparece: ponta redonda de eixo ao lado do parafuso (giro-05 e 11) | refeito em `casca_ug2_mecanica.py` |
+| Peça sob a rabeta | aparece outra coisa no lugar: a cunha preta entre a rabeta e a tampa lateral, com a fechadura do banco à esquerda (giro-05, 11, 12 e 14) | refeita em `casca_ug2_traseira.py`, `fundo_rabeta` |
+| Dois parafusos de trás da quilha | os novos já existiam; os antigos estavam repetidos ao lado deles | saem |
+| Parafusos de baixo da frente da quilha | não | saem |
+| Duas peças na frente do motor | não | saem |
+| Peça dentro da balança | não | sai |
+
+A peça sob a rabeta quase saiu sem substituto. A silhueta mostrou que ela cobria um lugar em que a foto tem moto, e por isso foi refeita.
+
+**Mapa:** `mapa_antigas.py` imprime "ANTIGOS 0" (eram 168 pedaços no começo da P91). O script já não abre o arquivo da artista. O crédito continua, porque a casca partiu dele.
+
+**Silhueta nas 14 fotos do giro**, contra o lote 5:
+
+| Como se mede | 14 fotos | Quatro guardadas | Passa? |
+|---|---|---|---|
+| Rotina de sempre, a da regra: a câmera é reajustada | 0,9186 para 0,9177 | 0,9281 para 0,9264 | **não**, nas guardadas |
+| A mesma câmera para as duas cascas | 0,9186 para 0,9188 | 0,9281 para 0,9283 | sim |
+
+A diferença é do reajuste, que parou num ponto pior: a própria casca nova dá mais com a câmera anterior do que com a que o ajuste achou (a giro-11 sozinha caiu 0,015 no reajuste). Fica escrito que, pela regra ao pé da letra, não passa.
+
+**Da P91 inteira** (lotes 3 a 6), com a rotina: 14 fotos, de 0,9168 para 0,9177; guardadas, de 0,9269 para 0,9264 (**não passa, por 0,0005**). Com as câmeras do começo, paradas: de 0,9168 para 0,9180 e de 0,9269 para 0,9276.
+
+**Encontros:** nada novo perto de roda, pneu, disco ou corrente; a cunha fica a 141 mm do pneu. Arquivo: 4,41 MB.
+
+**Não teve juízes:** a regra não pede neste lote.
+
+**Suposto:** a cunha por dentro e acima da borda da rabeta; o lado direito com a mesma largura do esquerdo.

@@ -213,5 +213,24 @@ CH_ALTO = [(-.2600, .5740), (-.2067, .5440), (-.0957, .4775), (.0178, .4045), (.
 CH_BAIXO = [(-.2640, .4950), (-.1747, .4395), (-.0930, .3880), (-.0500, .3965), (-.0440, .4050)]                       # a beira de baixo do vão
 
 
+# ---------- fundo preto sob a rabeta (lote 6), com a fechadura do banco à esquerda ----------
+# (x, z) lidos nas giro-05 (direita) e giro-11 (esquerda). A largura y vem do cruzamento das giro-11, 12 e 14: 97,5 mm na ponta da cunha (até 1,9 pixel) e 108,8 no
+# meio da fechadura (até 1,1 pixel); o lado direito é tomado igual.
+FUNDO_Y = lambda x: float(np.interp(x, [.1751, .2530], [.0975, .1088]))
+FECHADURA = (.2530, .1088, .6884)
+FUNDO_D = [(.1772, .7085), (.2316, .6722), (.2981, .6413), (.3003, .6325), (.3181, .6148), (.345, .625), (.345, .735), (.182, .735)]
+FUNDO_E = [(.1772, .7090), (.2218, .6860), (.2288, .6710), (.2530, .6595), (.2681, .6621), (.2992, .6403), (.3106, .6210), (.345, .625), (.345, .735), (.182, .735)]
+
+
+def fundo_rabeta(P):
+    """Cunha preta entre a rabeta e as tampas laterais. Supostos: a largura por dentro e o que fica acima da borda da rabeta, escondido."""
+    meio = [(.1775, .7095), (.2316, .6735), (.2981, .6500), (.345, .6500), (.345, .735), (.182, .735)]
+    P("fosco", loft([[(x, s * (FUNDO_Y(x) - .002), z) for x, z in meio] for s in (-1, 1)]))
+    for s, pol in ((-1, FUNDO_D), (1, FUNDO_E)):
+        P("fosco", painel(arredonda(pol, .004), lambda x, z, s=s: ((x, s * FUNDO_Y(x), z), R(0, s, 0)), 0, .004, .0012, .006, tampa=True))
+    x, y, z = FECHADURA; anel = [(.0095, -.003), (.0140, -.003), (.0140, .0016), (.0130, .0028), (.0108, .0028), (.0095, .0012)]
+    P("prata", revolucao(anel, (x, y, z), n=40)); P("prata", tubo([(x, y - .003, z), (x, y + .0006, z), (x, y + .0012, z)], [.0096, .0096, .0088], 32))
+
+
 def tudo(P):
-    capa_corrente(P); acabamento(P); para_lama_tras(P)
+    capa_corrente(P); acabamento(P); para_lama_tras(P); fundo_rabeta(P)

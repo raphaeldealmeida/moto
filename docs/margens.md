@@ -791,6 +791,15 @@ Passa, lote por lote (3, 4 e 5), se:
 
 Lote 6: cada pedaço é conferido nas fotos. Existe na UG2: é refeito no lugar. Não aparece em foto nenhuma e fica escondido: sai. Nos quatro lotes, o mapa tem de imprimir "ANTIGOS 0", ou o que sobrar fica escrito com o motivo.
 
+**Resultado (01/01/2027; só verificação): passa em parte.**
+1. Inventário: nos pés, antes do script; na traseira e na chapa do meio, **depois** dele. Não passa nesses dois.
+2. Notas: passam o acabamento da balança (4,0), a chapa sob o tanque (4,0), os suportes do piloto (3,67), as pedaleiras (4,0) e o câmbio (4,0). Não passam, com 3,0 cada: capa da corrente, para-lama de trás, suporte do garupa e cilindro mestre de trás. Em todas as peças, todos os juízes preferiram a nova.
+3. Silhueta do giro, com a rotina de sempre: a média das 14 sobe de 0,9168 para 0,9177 (passa) e a das quatro guardadas cai de 0,9269 para 0,9264 (não passa, por 0,0005). Com as câmeras paradas nas do começo, as duas sobem: 0,9180 e 0,9276.
+4. Nada entra em roda nem pneu.
+5. 4,41 MB, sem logo nem contorno extrudado. O mapa imprime "ANTIGOS 0".
+
+Laudo: `docs/lotes/conferencia-p91.md`.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |

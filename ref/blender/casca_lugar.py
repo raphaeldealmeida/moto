@@ -27,7 +27,6 @@ CORPOS = {                                                              # corpo 
     "escape": lambda x, z: (0, ESCAPE + (QUADRO - ESCAPE) * rampa(z, .30, .50)),
     "abas": lambda x, z: (0, QUADRO),                                     # o chifre, que se prende também à capa, tem regra própria (`chifre`)
     "faixa do bico": lambda x, z: (0, QUADRO * (1 - .5 * rampa(z, .765, .805))),     # pintada no chifre: em cima anda a metade
-    "sob a capa": lambda x, z: (0, QUADRO * (1 - rampa(z, .77, .85))),    # chapa preta entre a capa, que fica, e a aba, que desce
 }
 _em_uso = [None]
 
@@ -66,16 +65,3 @@ def saia_banco(linhas):
     desce = (0, 0, .15, .6, 1)                                          # do meio do assento à borda de baixo
     return [[(x, y, float(z + k * QUADRO * rampa(linha[0][0], .20, .31))) for k, (x, y, z) in zip(desce, linha)] for linha in linhas]
 
-
-# Pedaços da casca da artista que ainda estão nela: os que não aparecem aqui ficam parados.
-def corpo_antigo(nome, lo, hi):
-    """Corpo de um pedaço da casca da artista, pelo objeto e pela caixa dele (já no lugar da UG2)."""
-    if nome == "Plane.005":                                             # o parafuso dela (Plane.002) fica: na foto ele está até mais alto
-        return "sob a capa"
-    if nome in ("Cylinder.076", "Cube.060"):
-        return "quadro"                                                 # parafusos do motor
-    if nome == "Cube.003" and lo[0] > .60:
-        return "quadro"                                                 # suportes do radiador e do alto do quadro
-    if nome == "Cylinder.084" and lo[0] > .54 and hi[2] < .30:
-        return "quadro"                                                 # parafusos da quilha e eixo do cavalete
-    return None
