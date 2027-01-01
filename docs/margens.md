@@ -623,6 +623,8 @@ Passa se:
 
 **Conferência da medida, antes de usá-la:** (a) sobra média dos pontos de até 1,5 pixel; (b) as pontas dos eixos das rodas, que não entram no ajuste, caem a até 3 pixels do lugar nas duas fotos de lado, com a profundidade da P116; (c) a distância do virabrequim ao eixo de entrada fica entre 80 e 90 mm em x (a primária do 3D tem 85).
 
+*Resultado das conferências e emenda, antes de mexer em malha:* (a) e (c) passam (0,8 a 1,1 pixel; 84,9 mm). **(b) não passou** (até 8 pixels). Por isso as pontas dos eixos entraram no ajuste, com o raio dos pneus livre, e deixaram de ser conferência. O raio saiu uns 3,6 mm maior que o do fato, e daí há duas alturas possíveis: do chão e dos eixos. Vale a do chão, a do resto do projeto; a outra fica escrita no laudo. Tabela e decisão: `docs/lotes/altura-casca-p122.md`. Ficam o tanque, o banco e a rabeta (0 a 3 mm, dentro da faixa); descem o quadro com o que se prende a ele (10,5 mm), a carcaça do motor e o escape. Assim, no item 4 de "Passa se", as peças com ficha não andam todas juntas: cada uma segue o corpo em que se prende, por uma origem só para cada corpo.
+
 **Regra de decidir, parte por parte** (quadro, carcaça do motor, tanque e abas, banco, rabeta, tampas laterais, quilha, escape, radiador e defletores, frente):
 1. o desvio de uma parte é a mediana (casca menos foto, em z e em x) dos pontos dela; a faixa é a de dois desvios do sorteio, somada em quadratura com a dispersão entre os pontos da parte. Parte sem ponto é medida pelo contorno nas duas fotos de lado, e a média dos dois lados é o valor;
 2. a parte está fora do lugar se o desvio passa da faixa e de 4 mm;
