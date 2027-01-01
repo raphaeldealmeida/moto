@@ -411,6 +411,21 @@ Passa se:
 
 Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar. O assento do tensor no cilindro muda para caber a peça na medida nova; as outras peças ficam idênticas.
 
+## P79: tensor, garras, anel de trava, funil e a haste que não gira (regra escrita antes de modelar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as seis fotos do JC101034 entram na montagem e no julgamento, e não há foto independente.
+**Lido nas fotos ampliadas, antes de modelar** (foto 1: 0,0984 mm por ponto na boca; foto 2: 0,0937, pelos furos a 40,2 mm; foto 3: 0,078 na boca, com a boca em 24,1 mm): garras de 2,2 a 2,8 mm de espessura; janelas de 8 mm, abas da placa de 7,4 mm; o anel de trava corre numa canaleta aberta para fora, rente à luva, com uma folga de uns 15° entre as pontas, a uns 48° da fenda, do lado do gancho da mola; a beirada das garras, na frente do anel, tem 1,2 mm; anel plano do fundo de 6,55 a 9,8 mm de raio. **Suposto:** a fundura da canaleta, o raio do miolo da luva atrás das garras, o raio da fita de mola e a fundura do funil.
+
+Três juízes novos, sem contexto, numa rodada só. Mesma luz, mesma câmera e mesma cor para a forma da P77 e a nova; nomes neutros, ordem trocada entre juízes e entre vistas, e sem dizer qual é a nova. Três vistas: fundo (foto 2), boca (foto 3) e de lado (foto 1). Passa se:
+1. vendo só a imagem do corte, os três respondem que a haste não gira porque os lados retos dela estão presos no furo de lados retos da placa;
+2. forma: média da nova de 3,5 ou mais (1 a 5, três vistas, três juízes) e maior que a da P77 na mesma rodada; nas vistas do fundo e da boca, dois de três preferem a nova;
+3. três perguntas de sim ou não sobre a nova, cada uma com dois sins de três: garras grossas como na foto; anel embutido, sem sobressair; fundo com anel plano largo e furo estreito como na foto;
+4. nada atravessa nada no curso e ao separar (`tensor3d.test.ts`, com os erros forçados), e `tensor-ficha.test.ts` passa;
+5. as outras peças do comando ficam idênticas, ponto a ponto;
+6. a seta de giro, projetada na câmera da página, tem a largura da elipse de 0,4 ou mais da altura, dá mais de meia volta e aponta no anti-horário visto de fora. É conta, não aparência: a tela é conferida depois, por outro agente.
+
+Sem rodada de correção. Se dois de três preferirem a P77 na maioria das vistas, as malhas dela voltam. Nos outros casos a nova fica, com o que falhou escrito. As imagens dos juízes saem do Blender, e não da tela do site. Vale a média sem arredondar.
+
 ## P89: unidade do ABS em 3D detalhado (regra escrita antes de pôr no site e de julgar, 31/12/2026)
 
 **Só verificação.** Nenhum dado publicado é previsto: fotos, prancha e nota de treinamento entram na montagem. O modelo já estava em rascunho quando esta regra foi escrita; nenhuma nota tinha sido dada.
@@ -445,6 +460,24 @@ Passa se:
 Uma correção é permitida depois da primeira rodada, com juízes novos. Se a tampa não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
 
 **Resultado (01/01/2027):** passam 1, 2, 3, 5 e 6; **o item 4 falhou**. Duto de 322 mm fora da tampa (93 % da foto). Notas da tampa com o duto: 1ª rodada 3,4, 3,5 e 3,3 (média 3,4); depois da correção permitida, com juízes novos, 3,4, 3,2 e 3,4 (média 3,3). A versão da P97, nas mesmas rodadas, teve 2,8, 2,9 e 2,8, e 2,8, 2,7 e 2,8; os seis preferiram a nova. O X da tampa e as nervuras, refeitos na correção, seguiram rasos para os juízes. Publicada assim, com o motivo na ficha.
+
+## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
+**O que já estava feito:** a P92 passou a faixa de atrito de 48 para 45,5 mm e refez o cubo e os discos de aço com 30 dentes.
+**Cotas publicadas** (anúncio Newfren F1453R, KTM 200 Duke, lido na P37; não foi possível reabri-lo agora): cinco discos de fricção de 110 × 91 mm, um de 109,5 × 100 mm e cinco de aço de 110 mm. Em raio: 55 e 45,5; 54,75 e 50; 55. O sexto disco tem 3,7 mm no anúncio, mas fica com os 3,0 mm do manual: com 3,7 o pacote daria 26,7 mm, fora dos 25,4 a 26,4 mm da tabela de serviço.
+**Dentes do aço, duas fontes que discordam:** a pendência fala em 42,75 a 45,25 mm de raio, da peça da KTM; a foto da prancha 17 da UG2 deu 40,9 a 43,7 na P92. Medição nova, com outro programa: o raio médio do furo dá 0,769 do externo em quatro discos (0,761 a 0,778); discos sintéticos na mesma elipse e com o mesmo borrão dão 0,768 com 40,9/43,7 e 0,796 com 42,75/45,25. Nos discos de fricção, de cota conhecida, o programa lê 0,01 a menos. **Vale a foto da UG2** (ordem das fontes do dono), e o cubo continua com 43,4 mm.
+
+Passa se:
+1. um teste compara o desenho com as cotas: faixa de atrito igual aos dois fatos da E013, aço com 55 mm, sexto disco com 54,75 e 50 mm; nenhum fato muda e a E013 dá os mesmos números;
+2. os dentes do cubo passam por dentro da faixa de atrito e entram nos do aço sem encostar;
+3. nenhuma peça atravessa outra com a manete solta, no meio, puxada e ao separar, agora sem a exceção que o teste tinha para o sexto disco; as malhas do Blender de discos, anéis e placa cabem no modelo simples, como já se exigia do cubo e do platô; e o teste acusa uma colisão forçada;
+4. a tampa continua a mais externa em #MOTO, com o mesmo espaço entre as peças (`moto-separar.test.ts`, sem mudar o teste);
+5. três juízes sem contexto dão média de 3,5 ou mais à forma de cada peça mudada (disco de fricção, disco de aço, anéis, cubo), contra a foto da prancha 17, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova. O platô recebe nota, mas não muda de forma.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Peça abaixo de 3,5 fica publicada com a nota e o motivo na ficha: a única foto tem uns 85 px por peça e é a mesma que serviu para modelar.
+
+**Resultado (01/01/2027):** os cinco itens passam, com uma correção. Primeira rodada: fricção 4, 4 e 4,5 (média 4,17); aço 4, 4 e 3,5 (3,83); anéis 3,5, 3,5 e 3,5; cubo 3, 3 e 3, não passou. Nos anéis os três preferiram a versão antiga, mais larga: a largura foi medida na foto (4,2 mm, ±1) e corrigida. No cubo saíram os rebaixos dos braços, que eram supostos. Segunda rodada, com juízes novos: cubo 3,5, 3,5 e 3,5 (versão antiga: 3, 3 e 3); anéis 4,5, 4,5 e 4,5 (antiga: 4, 4 e 4). O platô, que não mudou, teve 2, 2 e 2 pela face das torres e 3, 2,5 e 3 pela face do motor: fica abaixo da meta. A foto do cubo não serviu para conferir o raio nem o número dos dentes dele.
 
 ## Histórico
 
@@ -519,3 +552,6 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Se a t
 | 01/01/2027 | Forma (P99, tampa com duto) | regra escrita antes de gerar e de julgar; margem de 3,5 inalterada | Não passou: 3,4 e, depois da correção, 3,3 (versão anterior: 2,8). O duto foi de 25 % mais curto para 7 % mais curto do que na foto |
 | 01/01/2027 | P51 · Fontes da manutenção contra os PDFs (conferência, sem modelo) | nenhuma | Quatro juízes sem contexto conferiram 251 itens: 56 tinham divergência (página errada, trecho sem apoio, outra variante), nenhum torque estava errado, e três instruções estavam: o pino das pastilhas traseiras, os parafusos da tampa do filtro de ar e o óleo atribuído ao manual BR. Um quinto juiz releu os 61 itens mudados e achou mais 9 ajustes, feitos |
 | 01/01/2027 | P105 · Detalhes do passo da ventoinha (regra escrita antes de julgar, no mesmo commit; só verificação) | nenhuma | **Passou na primeira rodada**, três de três (tela larga clara, larga escura e celular): liga a 98 °C, pela marca do termômetro (certeza de 88 a 93 %); riscos brancos são o vento da moto andando (65 a 88 %) e flechas verde-água o ar que a ventoinha puxa (85 a 92 %). O vento no celular foi o menos certo. Críticas que ficaram: os riscos não mostram bem o sentido, não há marca de quando ela desliga, e a tira mostra vento com o sinal já vermelho, porque a moto ainda freia |
+| 01/01/2027 | P79 · Tensor: garras, anel de trava, fundo e haste que não gira (regra escrita antes, em commit próprio; só verificação) | nenhuma | Rodada única. Três de três explicam por que a haste não gira; média 3,61 contra 3,33 da P77; fundo 3 a 0. **Não passou** na boca: preferência 1 a 2, garras grossas 0 de 3 e anel embutido 0 de 3. A forma nova ficou, como a regra previa, com a falha escrita |
+
+| 01/01/2027 | P53 · Embreagem com as cotas publicadas dos discos (regra escrita antes, commit b206089; só verificação) | nenhuma; nenhum fato mudou | Passou na segunda rodada: fricção 4,17 e aço 3,83 (na primeira), cubo 3,5 e anéis 4,5. Os dentes do aço ficam nos 40,9 a 43,7 mm da foto da UG2, e não nos 42,75 a 45,25 da peça da KTM. Platô abaixo da meta: 2,0 e 2,83 |

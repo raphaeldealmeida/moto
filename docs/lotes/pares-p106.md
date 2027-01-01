@@ -2,7 +2,7 @@
 
 Gerado por `GERAR=1 npx vitest run test/atravessam.test.ts`, de `lab/test/apoio/pares-por-dentro.ts`. Só verificação: confere o desenho contra ele mesmo.
 
-Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 103 pares: 82 encaixes, 7 folgas e 14 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
+Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5 pontos da casca de uma peça, recuados 0,6 mm, caem dentro da outra. São 104 pares: 83 encaixes, 7 folgas e 14 erros que esperam outra pendência. Cada par conta uma vez (os "254" da P91 contavam os dois sentidos: eram 142 pares).
 
 ## Erro que espera outra pendência (14)
 
@@ -14,7 +14,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 - Luva de borracha da admissão (`injecao.coletor`) × Junta da tampa do cabeçote (borracha) (`p01.2`): 0,6 mm
 
-**A linha da corrente (105 mm do meio) e a largura da balança são supostas e não combinam.** Espera: P109 (linha da corrente, largura da balança e lugar do pivô).
+**A linha da corrente (105 mm do meio) e a largura da balança são supostas e não combinam.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
 
 - Balança (`quadro.balanca`) × Coroa (40 dentes) (`trans.coroa`): 14,7 mm
 - Balança (`quadro.balanca`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 7,4 mm
@@ -22,22 +22,22 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Tampa do tubo da balança (`p28.7`) × Coroa (40 dentes) (`trans.coroa`): 4,4 mm
 - Cubo da coroa (acoplamento) (`p36.7`) × Balança (`quadro.balanca`): 2,4 mm
 
-**A corrente passa na altura do pivô, por cima da ponta do eixo dele: falta o lugar certo do pivô e da corrente.** Espera: P109 (linha da corrente, largura da balança e lugar do pivô).
+**A corrente passa na altura do pivô, por cima da ponta do eixo dele: falta o lugar certo do pivô e da corrente.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
 
 - Eixo do pivô da balança (`p28.17`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 7,2 mm
 - Luva (`p28.4`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 3,6 mm
 - Rolamento de agulhas (`p28.5`) × Corrente 520 com retentores (O-ring) (`trans.corrente`): 2,9 mm
 
-**A torre do silencioso e a mangueira do freio cruzam a balança, cuja altura e largura são supostas.** Espera: P109 (linha da corrente, largura da balança e lugar do pivô).
+**A torre do silencioso e a mangueira do freio cruzam a balança, cuja altura e largura são supostas.** Espera: P111 (linha da corrente, largura da balança e lugar do pivô).
 
 - Silencioso (conjunto) (`p22.1`) × Balança (`quadro.balanca`): 10,7 mm
 - Mangueira: unidade ABS → pinça traseira (`freio.t.mangueira_abs_pinca`) × Balança (`quadro.balanca`): 2,5 mm
 
-**Tampa da bomba de água sobre a tampa da embreagem: a malha da tampa não tem o recorte onde a bomba é aparafusada.** Espera: P110 (tampa da bomba de água e cilindro mestre dianteiro).
+**Tampa da bomba de água sobre a tampa da embreagem: a malha da tampa não tem o recorte onde a bomba é aparafusada.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
 
 - Bomba d'água (rotor e tampa) (`arref.bomba`) × Kit da tampa da embreagem (conjunto) preto fosco (`u15.1`): 6,7 mm
 
-**O corpo do cilindro mestre encosta no tubo direito do garfo: está perto demais do meio da moto.** Espera: P110 (tampa da bomba de água e cilindro mestre dianteiro).
+**O corpo do cilindro mestre encosta no tubo direito do garfo: está perto demais do meio da moto.** Espera: P112 (tampa da bomba de água e cilindro mestre dianteiro).
 
 - Cilindro mestre dianteiro (com reservatório) (`freio.d.cilindro_mestre`) × Garfo invertido (dois tubos) (`garfo.tubos`): 11,7 mm
 
@@ -56,7 +56,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Tampa do magneto (`eletrica.tampa_magneto`): 3,4 mm
 - Tampa do magneto (`eletrica.tampa_magneto`) × Passagem ao câmbio (carcaça esquerda) (`oleo.galeria_cambio`): 2,3 mm
 
-## Encaixe de montagem (82)
+## Encaixe de montagem (83)
 
 **A peça de dentro é presa na de fora: a forma simples é maciça, sem o furo.**
 
@@ -135,6 +135,7 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Cubo central da embreagem (`u17.9`): 1,3 mm
 - Eixo de entrada do câmbio com 6 engrenagens (`cambio.eixo_entrada`) × Porca do cubo (`p18.13`): 1,7 mm
+- Discos de aço (5) (`u17.7`) × Cubo central da embreagem (`u17.9`): 0,3 mm
 - Molas da embreagem (3) (`u17.10`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Mola anti-trepidação e assento (`u17.16`) × Cubo central da embreagem (`u17.9`): 0,2 mm
 - Rolamento do acionador (`p18.14`) × Placa levantadora (`u17.8`): 0,1 mm

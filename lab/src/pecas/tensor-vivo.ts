@@ -2,6 +2,8 @@
 // Referencial do motor (./valv-viva.ts). O eixo do tensor é o X: a haste avança para +X, até a guia. As peças saem de ref/blender/valv_ug2.py com a haste recolhida.
 export type P3 = [number, number, number];
 export const EIXO_T: P3 = [-92.7, -106, 54];
+/** Onde a lente corta: o meio da espessura da placa (X, mm). */
+export const X_PLACA = EIXO_T[0] + 15.75;
 /** Passo da rosca e quanto a haste anda, da chave até a guia (supostos). */
 export const PASSO_T = 2.5, CURSO_T = 6;
 const DOIS = 2 * Math.PI;
@@ -21,7 +23,7 @@ export const faseEm = (t: number): FaseT => { const s = ((t % T.volta) + T.volta
 
 // ---------- A fita da mola ----------
 /** Espessura e largura da fita, raio de dentro e de fora do rolo, passo do rolo apertado, e voltas com a haste recolhida (supostos; a largura, pela foto). */
-export const FITA = { grossa: 0.28, de: 0.7, ate: 4.9, ri: 3.72, ro: 9.72, junto: 0.45, voltas: 8.5 } as const;
+export const FITA = { grossa: 0.28, de: 0.7, ate: 4.9, ri: 3.72, ro: 9.05, junto: 0.38, voltas: 8.5 } as const;
 const FIO = Math.asin(1.35 / FITA.ro), NE = 40, voltasEm = (d: number) => FITA.voltas - FIO / DOIS - d / PASSO_T;
 /** Raio ao longo do rolo, de fora (0) para dentro (n voltas): um pedaço apertado junto do miolo ou junto da luva, e o resto solto. */
 function rolo(n: number, k: number, dentro: boolean) {
@@ -63,6 +65,19 @@ export const INDICE_FITA: number[] = (() => {
   const u = (ESTACOES - 1) * 8; f.push(0, 4, 2, 0, 6, 4, u, u + 2, u + 4, u, u + 4, u + 6); return f;
 })();
 
+// ---------- A seta do giro ----------
+/** O arco da seta: raio, quanto fica atrás do flange (mm) e quanto dá de volta (rad). */
+export const SETA_G = { raio: 8.5, atras: 17, volta: 4.9, passos: 40 } as const;
+/** Por onde corre a seta que diz para que lado o parafuso gira, do rabo à ponta. O arco fica em volta do eixo, mas inclinado para quem olha (`olho`: para onde a câmera olha):
+ *  de perfil, um arco em volta do X vira uma reta. O sentido é sempre o do parafuso: anti-horário visto de fora, por trás. */
+export function arcoDoGiro(olho: P3): P3[] {
+  const { raio, atras, volta, passos } = SETA_G, nu = (v: P3): P3 => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l]; }, cruz = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  // `f`: o lado do X que olha para a câmera; a normal do arco fica entre ele e a câmera, e por isso o sentido nunca se inverte.
+  const para = nu([-olho[0], -olho[1], -olho[2]]), f = para[0] < 0 ? -1 : 1, m = nu([f + 0.9 * para[0], 0.9 * para[1], 0.9 * para[2]]), w = Math.abs(para[1]) < 0.95 ? nu(cruz(m, [0, 1, 0])) : nu(cruz(m, [0, 0, 1])), v = cruz(w, m);   // v: o alto do arco; w: o lado
+  const c: P3 = [EIXO_T[0] - atras, EIXO_T[1], EIXO_T[2]], s = f;   // de `w` para `v` o ângulo cresce no negativo da normal; com ela para +X, é o negativo do X
+  return Array.from({ length: passos + 1 }, (_, i): P3 => { const a = s * (-volta / 2 + (volta * i) / passos) - Math.PI / 2, x = Math.cos(a) * raio, y = Math.sin(a) * raio; return [c[0] + w[0] * x + v[0] * y, c[1] + w[1] * x + v[1] * y, c[2] + w[2] * x + v[2] * y]; });
+}
+
 // ---------- Onde cada peça está ----------
 export const PARTES_T = ['tensor', 'placa_tensor', 'anel_tensor', 'parafuso_tensor', 'haste_tensor', 'ponta_tensor', 'chave_tensor', 'tampa_tensor', 'anelo_tensor', 'junta_tensor', 'parafusos_tensor', 'mola_tensor'] as const;
 export const doTensor = (nome: string) => (PARTES_T as readonly string[]).includes(nome);
@@ -84,7 +99,7 @@ export function separarT(nome: string, u: number): PoseT {
   switch (nome) {
     case 'parafusos_tensor': p.x = SAI * k(0, 0.2) - 18 * k(0.2, 0.3); break;
     case 'tampa_tensor': p.x -= 38 * k(0.3, 0.4); break; case 'anelo_tensor': p.x -= 27 * k(0.32, 0.42); break; case 'junta_tensor': p.x += 22 * k(0.3, 0.38); break;
-    case 'anel_tensor': p.abre = 1 + 0.1 * (k(0.38, 0.42) - entre(p.x - conj + 107 * k(0.42, 0.5), 2.6, 5)); p.x += 107 * k(0.42, 0.5); break;
+    case 'anel_tensor': p.abre = 1 + 0.12 * (k(0.38, 0.42) - entre(p.x - conj + 107 * k(0.42, 0.5), 2.6, 5)); p.x += 107 * k(0.42, 0.5); break;
     case 'placa_tensor': p.x += 5 * k(0.5, 0.53) + R + 35 * k(0.76, 0.84); break; case 'haste_tensor': p.x += R; break; case 'ponta_tensor': p.x += R + 24 * k(0.72, 0.8); break;
     case 'parafuso_tensor': p.x += 44 * k(0.76, 0.88); break; case 'mola_tensor': p.x += 30 * k(0.88, 0.97); break;
   }
@@ -97,7 +112,7 @@ export function noLugarT(p: P3, { x, giro, abre }: PoseT): P3 { const y = (p[1] 
 export const fraseT: Record<FaseT, string> = {
   chave: 'O tensor mantém esticada a corrente que move as válvulas. Ele é montado com a haste recolhida: gira-se o parafuso de dentro no sentido horário, visto por trás, e uma chave chata o trava, com a mola enrolada. A chave só sai depois de o tensor estar preso no motor.',
   saindo: 'Com o tensor já preso no motor pelos dois parafusos de fora, a chave é puxada. Agora nada trava o parafuso de dentro.',
-  avanca: 'Sem a chave, a fita de mola, enrolada como corda de relógio, gira o parafuso de dentro. A haste é a porca dele: tem rosca por dentro e dois lados retos por fora, justos no furo da placa. Como não pode girar, ela avança.',
+  avanca: 'Sem a chave, a fita de mola, enrolada como corda de relógio, gira o parafuso de dentro. A haste é a porca dele: tem rosca por dentro e dois lados retos por fora, justos no furo da placa, como mostra o quadro ao lado. Como não pode girar, ela avança.',
   segura: 'A haste encostou na guia, e a corrente empurra a guia contra ela. A haste não volta: para recuar, teria de fazer o parafuso girar, e o atrito na rosca não deixa. É como um parafuso comum, que não se solta por ser empurrado.',
   pronto: 'O tampão fecha o furo de trás, por onde a chave entrou. Com o uso, a corrente fica um pouco mais comprida. A mola gira o parafuso mais um pouco, e a haste avança sozinha.',
 };
