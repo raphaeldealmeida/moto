@@ -466,10 +466,8 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 
 | Malha | Fichas |
 |---|---|
-| boia | p42.6, injecao.boia |
+| boia | p42.6 |
 | bomba_tela | injecao.tela_bomba |
-| mangueira | injecao.mangueira_combustivel, u18.3 |
-| engate | injecao.mangueira_combustivel, u18.3 |
 | bomba_flange | injecao.bomba |
 | bomba_carcaca | injecao.bomba |
 | bomba_motor | injecao.bomba |
@@ -483,10 +481,8 @@ Sem ficha: fluido_reserva, bracadeira_reserva.
 | fio_vermelho | injecao.bomba |
 | fio_preto | injecao.bomba |
 | fio_branco | injecao.bomba |
-| parafusos_bomba | u41.8 |
-| placa_bomba | u41.7 |
 
-Sem ficha: tanque, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
+Sem ficha: placa_bomba, parafusos_bomba, tanque, engate, mangueira, gas_mangueira, gas_succao, gas_bomba, gas_coluna.
 
 ## inj-corpo.glb
 
@@ -546,6 +542,18 @@ Sem ficha: adaptador, gas_injetor, gas_adaptador.
 | sonda | u20.14 |
 
 Sem ficha: cabecote, valvula_admissao, valvula_escape, cilindro, pistao, tubo_escape, rotor, sensor_virabrequim, central.
+
+## inj-tanque.glb
+
+| Malha | Fichas |
+|---|---|
+| mangueira | injecao.mangueira_combustivel, u18.3 |
+| sensor_base | injecao.boia |
+| sensor_braco | injecao.boia |
+| parafusos_bomba | u41.8 |
+| placa_bomba | u41.7 |
+
+Sem ficha: gasolina, gas_mangueira.
 
 ## oleo-bomba.glb
 

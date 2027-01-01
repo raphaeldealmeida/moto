@@ -1,6 +1,7 @@
 // O caminho de cada peça ao separar. O lugar final é o da vista explodida de sempre (`ex` em ../../pecas/inj-viva.ts). Milímetros, no referencial dos GLB.
 // Puro: o teste de colisão usa isto.
 import { PARTES_INJ, poseInj, type Movimento, type P3 } from '../../pecas/inj-viva';
+import { dirModulo, giroDoSensor, NO_MODULO, PIVO_SENSOR } from '../../pecas/inj-tanque';
 import { LEVA_ROTOR, NO_VIRA } from './pecas';
 
 const entre = (x: number, a: number, b: number) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
@@ -32,18 +33,23 @@ const TRECHOS: Record<string, Trecho[]> = {
   regulador: [[0, 0.34, [0, 162, 0]]],
   regulador_esfera: [[0, 0.5, [0, 190, 0]]],
   regulador_mola: [[0, 0.2, [0, 200, 0]]],
-  parafusos_bomba: [[0, 0.2, [150, N, N]], [0.25, 1, [0, 65, 0]]],
-  tanque: [[0, 0.2, [0, 270, 0]]],
+  tanque: [[0, 0.3, [0, 250, 0]]],
+  sensor_base: [[0, 0.3, [0, 500, 0]], [0.32, 1, [-190, 300, 0]]],
+  sensor_braco: [[0, 0.3, [0, 500, 0]], [0.32, 1, [-190, 300, 0]]],
+  placa_bomba: [[0.3, 1, dirModulo([0, 95, 0])]],
+  parafusos_bomba: [[0.3, 1, dirModulo([0, 65, 0])]],
   engate: [[0, 0.2, [0, 0, -70]]],
   mangueira: [[0, 0.2, [0, 0, -120]]],
   pistao: [[0, 0.2, [130, -150, 0]]],
   rotor: [[0, 0.4, [-60, N, N]], [0.45, 1, [0, -60, 0]]],
 };
 /** Onde a peça para. É o lugar da vista explodida de sempre; as braçadeiras, que são anéis apertados na luva, vão com ela. */
-export const lugarFinal = (nome: string): P3 => (nome.startsWith('abracadeira') ? PARTES_INJ.luva.ex : PARTES_INJ[nome].ex);
+export const lugarFinal = (nome: string): P3 => (nome.startsWith('abracadeira') ? PARTES_INJ.luva.ex : PARTES_INJ[nome]?.ex ?? [0, 0, 0]);
+/** Quanto a peça já andou ao separar. As do módulo da bomba (NO_MODULO) andam no referencial dele, menor e deitado com o tanque. */
 export function separar(nome: string, u: number): P3 {
+  if (NO_MODULO.has(nome)) u = (u - 0.3) / 0.7;   // espera o tanque sair de cima
   if (u <= 0) return [0, 0, 0];
-  const injetor = PARTES_INJ[nome].arquivo === 'injetor', f = lugarFinal(nome), ate: P3 = injetor ? [RAIZ * (f[1] - f[0]), RAIZ * (f[0] + f[1]), f[2]] : f;
+  const injetor = PARTES_INJ[nome]?.arquivo === 'injetor', f = lugarFinal(nome), ate: P3 = injetor ? [RAIZ * (f[1] - f[0]), RAIZ * (f[0] + f[1]), f[2]] : f;
   let d: P3 = [0, 0, 0]; for (const [a, b, para] of TRECHOS[nome] ?? [[0, 1, ate] as Trecho]) { const k = entre(u, a, b); d = d.map((x, i) => x + ((para[i] ?? x) - x) * k) as P3; }
   return injetor ? [RAIZ * (d[1] - d[0]), RAIZ * (d[0] + d[1]), d[2]] : d;
 }
@@ -51,14 +57,10 @@ export function separar(nome: string, u: number): P3 {
 /** Quanto a esfera do regulador sobe (mm), e o comprimento da mola dele, que encurta junto. */
 export const CURSO_REGULADOR = 2.8;
 const MOLA_REG = { alto: 249, comprimento: 8 };
-/** O braço da boia gira no pino (x, y) conforme o nível: 1 é o tanque cheio, a posição do desenho. */
-export const PIVO_BOIA: [number, number] = [-72, 187], giroDaBoia = (cheio: number) => (1 - cheio) * 0.2;
-/** O que, na malha única da boia, é braço e flutuador (o resto é a base, parada). */
-export const ehBraco = (x: number, y: number) => y > 189.5 || x < -76;
-
-/** Onde está cada peça: a pose de sempre, mais o que esta página move (o rotor na ponta do virabrequim, o regulador) e o quanto se separou.
+/** Onde está cada peça, no referencial dela (o dos GLB ou, para NO_MODULO, o do módulo da bomba): a pose de sempre, mais o que esta página move (o rotor na ponta do virabrequim, o regulador) e o quanto se separou.
  *  Um ponto p vai para: centro + R(a)·(E·(p − centro)) + o, com E a escala em Y (só a mola do regulador). */
-export function posta(nome: string, m: Movimento, u: number, giroBomba: number, regulador = 0): { a: number; eixo: 'x' | 'z'; centro: P3; o: P3; escala: number } {
+export function posta(nome: string, m: Movimento, u: number, giroBomba: number, regulador = 0, litros = 12): { a: number; eixo: 'x' | 'z'; centro: P3; o: P3; escala: number } {
+  if (!PARTES_INJ[nome] || nome === 'tanque') return { a: nome === 'sensor_braco' ? giroDoSensor(litros) : 0, eixo: 'z', centro: nome === 'sensor_braco' ? PIVO_SENSOR : [0, 0, 0], o: separar(nome, u), escala: 1 };
   const p = poseInj(nome, m, 0, giroBomba), d = separar(nome, u), leva = NO_VIRA.has(nome) ? LEVA_ROTOR : [0, 0, 0], o: P3 = [p.o[0] + d[0] + leva[0], p.o[1] + d[1] + leva[1], p.o[2] + d[2] + leva[2]];
   let escala = 1; const centro: P3 = [...p.centro] as P3;
   if (nome === 'regulador_esfera') o[1] += CURSO_REGULADOR * regulador;

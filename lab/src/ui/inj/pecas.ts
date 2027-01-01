@@ -38,9 +38,9 @@ export function idDe(nome: string): string {
   if (/tmap/.test(nome)) return 'injecao.tmap';
   if (/passo/.test(nome)) return 'injecao.motor_passo';
   if (nome === 'bomba_tela' || nome === 'gas_succao') return 'injecao.tela_bomba';
-  if (nome === 'boia') return 'injecao.boia';
+  if (nome === 'boia' || /^sensor_(base|braco)$/.test(nome)) return 'injecao.boia';
   if (nome === 'mangueira' || nome === 'engate' || nome === 'gas_mangueira') return 'injecao.mangueira_combustivel';
-  if (nome === 'tanque') return 'quadro.tanque';
+  if (nome === 'tanque') return 'u41.1';
   if (/^bomba|^regulador|^fio_|^placa_bomba|^parafusos_bomba|^gas_bomba|^gas_coluna/.test(nome)) return 'injecao.bomba';
   if (nome === 'sensor_temperatura') return 'arref.sensor_temperatura';
   if (nome === 'rotor') return 'eletrica.rotor';
@@ -52,6 +52,7 @@ export function idDe(nome: string): string {
 /** Cor e acabamento de cada peça. As cores de função (ar, gasolina, sinal, força) ficam só para o que se move e as molas. */
 export function aparencia(nome: string): { cor: string; acab: Acabamento; risco: 1 | -1 } {
   const x = (cor: string, acab: Acabamento, risco: 1 | -1 = 1) => ({ cor, acab, risco }) as const, p = PARTES_INJ[nome];
+  if (nome === 'sensor_base') return x('#aab1bb', 'aco'); if (nome === 'sensor_braco') return x('#8a5a3c', 'plastico'); if (nome === 'gasolina') return x(HEX(COR.solta), 'plastico');
   if (p.borracha) return x('#2b2f36', 'plastico');
   if (/mola/.test(nome)) return x(HEX(COR.forca), 'escuro');
   if (/^parafuso|^porca|^presilha|^abracadeira/.test(nome)) return x('#b4bbc5', 'aco');

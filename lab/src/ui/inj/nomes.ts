@@ -1,4 +1,5 @@
-// Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm). `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
+// Os nomes na cena da injeção, uma lista para cada vista. `em`: ponto no referencial dos GLB (mm); nas peças do módulo da bomba, no do módulo. `p`: a peça que anda com o nome (some se ela não se vê) e que a ficha abre.
+import { noModulo, noTanque } from '../../pecas/inj-tanque';
 import { noInjetor, type P3 } from '../../pecas/inj-viva';
 
 export type Lista = 'tubo' | 'sobra' | 'injetor' | 'punho' | 'central' | 'ciclo' | 'corpo' | 'aberta' | 'abertaInj' | 'abertaBomba' | 'tudo' | 'evap' | 'desmonta';
@@ -10,14 +11,15 @@ export const NOMES: NomeI[] = [
   { t: 'Ar', p: '@ar', em: [-58, 12, -3], l: ['tubo'] },
   { t: 'Jato de gasolina', p: '@jato', em: [42, -3, -2], l: ['tubo'] },
   { t: 'Válvula de admissão', p: 'valvula_admissao', em: [124, -8, 0], l: ['tubo', 'ciclo', 'tudo'] },
-  { t: 'Pistão', p: 'pistao', em: [166, -56, 0], l: ['ciclo'] },
+  { t: 'Pistão', p: 'pistao', em: [166, -56, 0], l: ['ciclo', 'aberta'] },
   { t: 'Virabrequim', p: '@vira', em: [130, -192, 0], l: ['ciclo'] },
-  { t: 'Tanque', p: 'tanque', em: [-96, 256, -30], l: ['sobra', 'tudo'] },
-  { t: 'Bomba', p: 'bomba_motor', em: [-22, 222, 0], l: ['sobra', 'tudo'] },
+  { t: 'Tanque', p: 'tanque', em: noTanque([-120, -20, -4]), l: ['sobra', 'tudo', 'aberta'] },
+  { t: 'Bomba', p: 'bomba_motor', em: [-22, 222, 0], l: ['sobra', 'tudo', 'aberta'] },
   { t: 'Tela', p: 'bomba_tela', em: [-84, 192, -24], l: ['sobra'] },
   { t: 'Regulador de pressão', p: 'regulador', em: [30, 250, 0], l: ['sobra', 'abertaBomba'] },
-  { t: 'Sobra, de volta ao tanque', p: '@volta', em: [76, 212, 0], l: ['sobra'] },
-  { t: 'Mangueira', p: 'mangueira', em: [-44, 100, -20], l: ['sobra', 'tudo'] },
+  { t: 'Sobra, de volta ao tanque', p: '@volta', em: noModulo([82, 200, 0]), l: ['sobra'] },
+  { t: 'Mangueira', p: 'mangueira', em: [-44, 97, -24], l: ['sobra', 'tudo', 'aberta'] },
+  { t: 'Sensor de nível', p: 'sensor_base', em: noTanque([-163, 10, -62]), l: ['sobra', 'tudo', 'aberta'], largo: true },
   { t: 'Agulha', p: 'inj_agulha', em: J(9, -0.5), l: ['injetor', 'abertaInj'] }, { t: 'Mola', p: 'inj_mola', em: J(26, -1), l: ['injetor', 'abertaInj'] },
   { t: 'Bobina', p: 'inj_bobina', em: J(19, -5), l: ['injetor', 'abertaInj'] }, { t: 'Sede', p: 'inj_sede', em: J(3, 2.4), l: ['injetor', 'abertaInj'] },
   { t: 'Filtro', p: 'inj_filtro', em: J(44, 1.6), l: ['abertaInj'] }, { t: 'Conector elétrico', p: 'inj_capa', em: J(32, 21), l: ['injetor', 'abertaInj'] },
@@ -35,6 +37,6 @@ export const NOMES: NomeI[] = [
   { t: 'Caixa do filtro de ar', p: '@caixa', em: [-142, 110, 0], l: ['tudo'] },
   { t: 'Cânister', p: '@canister', em: [-532, 215, 0], l: ['evap'] },
   { t: 'Válvula de purga', p: '@purga', em: [-30, -50, 70], l: ['evap'] },
-  { t: 'Tanque', p: 'tanque', em: [-20, 262, 0], l: ['evap'] },
-  { t: 'Bomba de combustível', p: 'bomba_flange', em: [40, 160, 50], l: ['desmonta'] }, { t: 'Corpo de borboleta', p: 'corpo_borboleta', em: [0, 24, -20], l: ['desmonta', 'evap'] }, { t: 'Injetor', p: 'inj_capa', em: J(48, 8), l: ['desmonta'] },
+  { t: 'Tanque', p: 'tanque', em: noTanque([-90, -40, 0]), l: ['evap'] },
+  { t: 'Bomba de combustível', p: 'bomba_flange', em: [40, 160, 50], l: ['desmonta'] }, { t: 'Corpo de borboleta', p: 'corpo_borboleta', em: [0, 24, -20], l: ['desmonta', 'evap', 'aberta'] }, { t: 'Injetor', p: 'inj_capa', em: J(48, 8), l: ['desmonta', 'aberta'] },
 ];

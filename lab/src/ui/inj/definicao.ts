@@ -1,6 +1,8 @@
 // O que a página da injeção declara para o molde (../sistema/pagina.ts): as 6 perguntas, as vistas, os cortes, os procedimentos e o que ver. Milímetros, na cena.
 import { CURSO, CURSO_MANUAL, KMH_MAX, KMH_MIN, noInjetor, regime, VAZAO_ABERTO, type P3 } from '../../pecas/inj-viva';
 import { geometriaInjecao } from '../../pecas/injecao';
+import { noModulo } from '../../pecas/inj-tanque';
+import { ficha } from '../../catalogo';
 import { num } from '../comum';
 import type { Definicao, Pergunta, Vista } from '../sistema/definicao';
 import { PRESSAO, type Historia } from './conta';
@@ -16,22 +18,22 @@ const S = Math.SQRT1_2;
 const VISTAS: Record<NomeVistaI, Vista> = {
   lado: c([0, 500, -680], [1, 0.1, -0.1], 2150, 1240, 1),
   tubo: g([32, -2, 0], [-0.46, 0.3, 0.84], 198, 160),
-  tanque: g([-8, 128, -8], [0.38, 0.22, 0.9], 236, 282),
+  tanque: g([122, 104, -8], [0.3, 0.2, 0.93], 370, 300),
   injetor: g(noInjetor(9, 4), [0.25, 0.4, 0.88], 48, 54, 0, [-S, S, 0]),
   punho: c([205, 770, -900], [0.52, 0.68, 0.52], 590, 540, 0.34),
   central: g([-92, 0, 0], [-0.18, 0.2, 0.96], 580, 310, 0.34),
   ciclo: g([74, -68, 0], [-0.36, 0.2, 0.9], 262, 292),
   corpo: g([6, 6, -4], [-0.75, 0.3, -0.5], 190, 150),
-  bomba: g([-6, 208, -6], [0.4, 0.3, 0.87], 214, 120),
-  evap: c([0, 800, -560], [0.75, 0.45, 0.5], 620, 400, 0.3),
-  aberta: g([40, 190, -20], [-0.32, 0.2, 0.93], 760, 800),
+  bomba: g(noModulo([-4, 210, -6]), [0.36, 0.28, 0.89], 210, 130),
+  evap: c([0, 820, -590], [0.75, 0.45, 0.5], 720, 480, 0.3),
+  aberta: g([20, 200, -20], [-0.32, 0.2, 0.93], 860, 900),
   abertaInj: g([-24, 88, 0], [0.16, 0.14, 0.98], 185, 200),
-  abertaBomba: g([-20, 340, -10], [0.08, 0.09, 1], 330, 300),
+  abertaBomba: g(noModulo([-20, 340, -10]), [0.08, 0.09, 1], 264, 240),
   desmonta: c([60, 720, -700], [1, 0.34, -0.55], 560, 430, 0.25),
-  direita: c([30, 620, -700], [1, 0.1, -0.15], 900, 640, 0.6),
-  esquerda: c([-30, 620, -700], [-1, 0.1, -0.15], 900, 640, 0.6),
+  direita: c([30, 700, -720], [1, 0.12, -0.15], 900, 740, 0.6),
+  esquerda: c([-30, 700, -720], [-1, 0.12, -0.15], 900, 740, 0.6),
   admissao: g([20, 10, 0], [-0.22, 0.45, 1], 330, 250, 0.2),
-  porTanque: g([-5, 190, 0], [0.25, 0.3, 1], 330, 250, 0.3),
+  porTanque: g([85, 210, 0], [0.25, 0.3, 1], 500, 330, 0.3),
   cima: c([0, 650, -700], [0.05, 1, 0.03], 900, 640, 0.6),
 };
 /** Em tela estreita, o que é comprido é visto de outro jeito. */
@@ -40,7 +42,7 @@ const EM_PE: Partial<Record<NomeVistaI, Vista>> = {
   tubo: g([42, 8, 0], [-0.42, 0.3, 0.86], 186, 170),
   punho: c([190, 760, -910], [0.3, 0.76, 0.57], 720, 680, 0.34),
   central: g([-82, 16, 0], [-0.18, 0.2, 0.96], 580, 420, 0.34),
-  tanque: g([-8, 130, -8], [0.34, 0.2, 0.92], 236, 340),
+  tanque: g([66, 112, -8], [0.3, 0.2, 0.93], 300, 380),
   injetor: g(noInjetor(16, 4), [0.25, 0.4, 0.88], 50, 80, 0, [-S, S, 0]),
 };
 
@@ -68,6 +70,8 @@ export const PASSOS: PassoI[] = [
 const IDS = ['bomba', 'tela_bomba', 'boia', 'mangueira_combustivel', 'injetor', 'corpo_borboleta', 'borboleta', 'tps', 'tmap', 'motor_passo', 'coletor', 'caixa_filtro_ar', 'ecu', 'cabo_acelerador', 'canister', 'valvula_purga'].map((x) => `injecao.${x}`);
 /** De que lado da moto está cada peça (o mesmo da versão anterior): por onde ela sai num passo "lateral". */
 const LADO: Record<string, number> = Object.fromEntries(geometriaInjecao().map((q) => { const f = q.formas[0]; return [q.id, Math.sign(f.tipo === 'tubo' ? f.pontos[0][1] : f.centro[1]) || -1]; }));
+/** Quanto o tanque sobe (mm) ao sair, no procedimento da bomba. */
+const SOBE_TANQUE = 260;
 export const DEFINICAO: Definicao<VerI, 'tudo' | 'injetor' | 'bomba'> = {
   titulo: 'Injeção por dentro', linha: 'Momento do ciclo', perguntas: PASSOS, vistas: (x, estreita) => (estreita && EM_PE[x as NomeVistaI]) || VISTAS[x as NomeVistaI], moto: { origem: [0, 0, 0], giro: Math.PI / 2 },
   paraQue: { entender: 'Seis perguntas, de onde o ar encontra a gasolina a quantos jatos há por ciclo.', mexer: 'Mude a velocidade, a marcha e os litros do tanque. Clique numa peça para abrir a ficha.', desmontar: 'Siga os procedimentos do manual (corpo de borboleta, injetor, tanque e bomba), separe as peças ou veja os cortes.' },
@@ -77,7 +81,13 @@ export const DEFINICAO: Definicao<VerI, 'tudo' | 'injetor' | 'bomba'> = {
   separar: [{ v: 'tudo', t: 'todas as peças', vista: 'aberta' }, { v: 'injetor', t: 'o injetor', vista: 'abertaInj' }, { v: 'bomba', t: 'a bomba', vista: 'abertaBomba' }],
   cortes: [{ v: 'tubo', t: 'Tubo de admissão e motor ao meio', vista: 'tubo' }, { v: 'injetor', t: 'Injetor ao meio', vista: 'injetor' }, { v: 'bomba', t: 'Tanque e bomba ao meio', vista: 'bomba' }],
   nomes: [],   // os nomes mudam com o que se vê: estão em ./nomes.ts
-  pecas: new Set([...IDS, 'motor.cilindro', 'motor.pistao', 'motor.biela', 'motor.virabrequim', 'quadro.tanque', 'eletrica.rotor', 'eletrica.estator', 'arref.sensor_temperatura']),
+  pecas: new Set([...IDS, 'motor.cilindro', 'motor.pistao', 'motor.biela', 'motor.virabrequim', 'u41.1', 'eletrica.rotor', 'eletrica.estator', 'arref.sensor_temperatura']),
+  soNoCatalogo: { 'u41.1': { nome: ficha('u41.1')!.nome, funcao: ficha('u41.1')!.funcao } },
   sobACarenagem: [], vistaDoProc: () => 'desmonta',
-  mover: ({ pecas, movimento: { direcao, distancia } }) => Object.fromEntries(pecas.map((id): [string, P3] => [id, (direcao === 'cima' ? [0, 1, 0] : direcao === 'radial' ? [0, 0, -1] : [-(LADO[id] ?? -1), 0, 0] as P3).map((x) => x * distancia * 1000) as P3])),
+  mover: ({ id: passo, pecas, movimento: { direcao, distancia } }) => {
+    const anda: Record<string, P3> = Object.fromEntries(pecas.map((id): [string, P3] => [id, (direcao === 'cima' ? [0, 1, 0] : direcao === 'radial' ? [0, 0, -1] : [-(LADO[id] ?? -1), 0, 0] as P3).map((x) => x * distancia * 1000) as P3]));
+    // O tanque sai com a bomba e o sensor dentro; depois o módulo desce pela boca do fundo, com a tela.
+    if (passo === 'bb3') Object.assign(anda, { 'u41.1': [0, SOBE_TANQUE, 0], 'injecao.boia': [0, SOBE_TANQUE, 0], 'injecao.bomba': [0, SOBE_TANQUE - 140, 0], 'injecao.tela_bomba': [0, SOBE_TANQUE - 140, 0] });
+    return anda;
+  },
 };

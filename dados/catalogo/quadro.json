@@ -13581,11 +13581,11 @@
     "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
     "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
       "placa_bomba"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -13593,7 +13593,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "As seis orelhas caem nos furos da sede do tanque JL171116, lidos nas fotos dele. O anel e a espessura são supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -13634,11 +13634,11 @@
     "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
     "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
       "parafusos_bomba"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -13646,7 +13646,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "São M6 pela prancha 41 (KACG0610), nos furos da sede do tanque JL171116; cabeça e comprimento supostos. Nada medido.",
      "centrar": true
     },
     "vista": "moto"

@@ -81,7 +81,7 @@ export function montarF5Injeta(el: HTMLElement, arg = '') {
       dt, quente: estado.quente, olhar: noProc ? 'tudo' : o, abre: estado.sepAlvo, foco: estado.foco, mover: noProc ? estado.mover : {}, selecionada: estado.selecionada, lista, regime: r, mov,
       fase: x.fase, entupido: h_ === 'agulha' && estado.eSe, agulha: x.agulha, comando: x.comando, bobina: x.bobina, jato: h_ === 'agulha' && estado.eSe ? 'nao' : h_ === 'punho' ? 'nao' : h_ === 'agulha' || h_ === 'sobra' || h_ === 'central' ? 'solto' : 'ciclo',
       ar: h_ === 'encontro' || h_ === 'ciclo' || (lv && (o === 'ciclo' || o === 'tubo')) ? 'ciclo' : 'continuo', enche: x.enche, regulador: x.regulador, retorno: x.retorno, sinais: x.sinais, muda: x.muda, ordem: x.ordem, semSobra: (h_ === 'encontro' || h_ === 'ciclo') && x.fase < inicioJato(r), zero: h_ === 'ciclo' ? inicioJato(r) - ANTES_DO_JATO : 0, punho: x.punho, gira: x.gira && estado.tocando && !indo,
-      litros: h_ === 'sobra' ? Math.min(estado.litros, 6) : estado.litros, setas: !indo && vista !== 'lado', relogio: estado.corre,
+      litros: h_ === 'sobra' ? Math.min(estado.litros, 4) : estado.litros, setas: !indo && vista !== 'lado', relogio: estado.corre,
     });
   }
   function porCima({ indo, vista }: QuadroDaVista) {

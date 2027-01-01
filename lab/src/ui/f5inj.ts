@@ -13,6 +13,7 @@ import { configTeste, entradaAceleracao, entradaConsumo, valor } from '../parame
 import { geometriaEletrica } from '../pecas/eletrica';
 import { esc, geometriaFreioD, soma, sub, unit, type Geometria, type V3 } from '../pecas/freio-d';
 import { anguloBoia, geometriaInjecao, refInjecao } from '../pecas/injecao';
+import { geometriaDaMalha } from '../pecas/simples-da-malha';
 import { bielaEm, geometriaTrem, refTrem } from '../pecas/trem-forca';
 import { peca } from '../pecas/grafo';
 import { ABERTURA_MAX as GRAUS_MAX, CAMINHOS, caminhoCabo, COR_GAS, COTAS_INJ, CURSO, gota, grausPorMs, INDICE_MOLA_INJ, inicioJato, KMH_MAX, KMH_MIN, movimento, noInjetor, PARTES_INJ, posMolaInj, poseInj, regime, tempoDoCiclo, VALVULAS, VAZAO_ABERTO, type ArquivoInj, type P3, type Regime } from '../pecas/inj-viva';
@@ -25,7 +26,7 @@ const PERGUNTAS = [
   'A bomba entrega 110 ml em 10 s. Quantas vezes isso é o que o motor queima em estrada? Para onde vai o resto?',
   'Em cruzeiro a 80 km/h, o cilindro enche quanto do seu volume de ar? A borboleta está mais perto de fechada ou de aberta?',
 ];
-const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'quadro.tanque', 'eletrica.bateria', 'eletrica.rotor']);
+const CONTEXTO = new Set(['motor.carcaca', 'motor.cilindro', 'motor.virabrequim', 'motor.pistao', 'motor.biela', 'eletrica.bateria', 'eletrica.rotor']);
 const ABERTURA_MAX = (80 * Math.PI) / 180;           // borboleta toda aberta (desenho)
 
 export function montarF5Inj(el: HTMLElement, arg = '') {
@@ -75,6 +76,7 @@ export function montarF5Inj(el: HTMLElement, arg = '') {
   const ctx = (g: Geometria): Geometria => ({ ...g, contexto: true, explosao: [0, 0, 0] });
   const geos: Geometria[] = [
     ...[...geometriaTrem(), ...geometriaFreioD(), ...geometriaEletrica()].filter((g) => CONTEXTO.has(g.id)).map(ctx),
+    ...geometriaDaMalha().filter((g) => g.id === 'u41.1').map((g) => ctx({ ...g, id: 'quadro.tanque' })),   // as formas simples do tanque da UG2, onde a bomba fica
     ...geometriaInjecao(),
   ];
   for (const g of geos) {

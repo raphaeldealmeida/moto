@@ -69,7 +69,7 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Flange de Ø90 mm (injecao.bomba_flange_diametro, suposição) no fundo do tanque (injecao.bomba_x, suposição); corpo da bomba Ø38 × 90 mm e regulador são desenho. Forma pela foto do módulo Aisan da nota de treinamento da FI (sem escala). Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): módulo Aisan inteiro (flange, corpo, conector, chicote, placa de 6 parafusos), pela foto do AA201375 e pela prancha 41; interior da bomba e lugar do regulador supostos. Nada medido",
+    "nota": "Flange de Ø72 mm (injecao.bomba_flange_diametro, tirada da boca do tanque e da proporção na foto) na sede do fundo do tanque (injecao.bomba_x); corpo da bomba e regulador são desenho. Forma pela foto do módulo Aisan da nota de treinamento da FI (sem escala). Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): módulo Aisan inteiro (flange, corpo, conector, chicote, placa de 6 parafusos), pela foto do AA201375 e pela prancha 41; interior da bomba e lugar do regulador supostos. Nada medido",
     "detalhado": {
      "arquivo": "pecas/detalhado/inj-bomba.glb",
      "partes": [
@@ -95,7 +95,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS e do AA201375; as escalas são supostas. Este arquivo tem a flange com 90 mm; na página da injeção ele é reduzido a 72 mm, o tamanho que passa na boca do tanque (P98). Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -201,7 +201,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "Forma pelas fotos do manual da FI ABS; na página da injeção vai na escala da bomba. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -266,13 +266,14 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Base, braço de 140 mm e boia desenhados; posição no tanque suposta (o manual só diz que o conector do medidor sai por baixo do tanque). A página gira o braço com o nível. Forma L1, nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): forma simples, lugar suposto. Nada medido",
+    "nota": "Haste, braço de 112 mm e boia em forma simples, pendurados na abertura de cima do tanque JL171116; comprimentos supostos. A página gira o braço com o nível. Forma L1, nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
-      "boia"
+      "sensor_base",
+      "sensor_braco"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -280,7 +281,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "A placa redonda tem os furos dos cinco prisioneiros do tanque e as quatro porcas da prancha 41. A haste, a caixa do contato, o braço e a boia são supostos: a prancha não deixa medir e não há foto da peça solta. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -336,14 +337,13 @@
     "nivel": "L1",
     "detalhe": "L1",
     "origem": "lab/src/pecas/injecao.ts (P10.5)",
-    "nota": "Caminho desenhado da saída do módulo ao topo do injetor, no corpo de borboleta, Ø8 mm. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido. Na vista por dentro (#F5-INJ/dentro, P45, ref/blender/inj_ug2.py): mangueira com engate rápido, percurso suposto. Nada medido",
+    "nota": "Da saída da bomba, por baixo do tanque, ao injetor; Ø8 mm no desenho simples e Ø10,4 mm no detalhado. Caminho suposto: o que se sabe são as duas pontas e que ela cabe entre o tanque e o corpo de borboleta. O manual de 2014 cita um filtro na linha (teste de pressão com junta T entre a mangueira e o filtro); a nota de 2023 mede a pressão direto na saída da bomba. O desenho não põe filtro de linha. Forma L1 (tubo), nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
-      "mangueira",
-      "engate"
+      "mangueira"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -351,7 +351,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "Caminho suposto entre a bomba e o injetor, conferido para não encostar no tanque nem no motor. O engate rápido aparece na página da injeção. Nada medido.",
      "centrar": true
     },
     "vista": "moto"
@@ -4725,12 +4725,11 @@
     "origem": "o modelo da ficha injecao.mangueira_combustivel, a mesma peça em outra versão",
     "nota": "o mesmo desenho da ficha injecao.mangueira_combustivel; as diferenças entre as duas versões não são desenhadas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/inj-bomba.glb",
+     "arquivo": "pecas/detalhado/inj-tanque.glb",
      "partes": [
-      "mangueira",
-      "engate"
+      "mangueira"
      ],
-     "origem": "ref/blender/inj_ug2.py (Blender 4.2), P45: as mesmas peças da página da injeção",
+     "origem": "ref/blender/inj_tanque.py (Blender 4.2), P98: as mesmas peças da página da injeção",
      "fotos": [],
      "porDentro": [
       {
@@ -4738,7 +4737,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "O copo que cobre o injetor também faz parte da peça; ele aparece na página da injeção. Forma pelas fotos do manual da FI ABS; as escalas são supostas. Nada medido.",
+     "nota": "O copo que cobre o injetor também faz parte da peça; ele aparece na página da injeção. Caminho suposto entre a bomba e o injetor, conferido para não encostar no tanque nem no motor. O engate rápido aparece na página da injeção. Nada medido.",
      "centrar": true
     },
     "vista": "moto",
