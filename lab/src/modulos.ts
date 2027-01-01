@@ -74,6 +74,7 @@ export const GRUPOS_PECAS: Grupo[] = [
     { rota: 'F5', titulo: 'Freio dianteiro', texto: 'Da manete à pinça, com ABS.' },
     { rota: 'F5-FREIOT', titulo: 'Freio traseiro', texto: 'Do pedal à pinça.' },
     { rota: 'F5-DIRECAO', titulo: 'Direção', texto: 'O que gira com o guidão, os rolamentos, a folga e os batentes.' },
+    { rota: 'F5-QUADRO', titulo: 'Quadro', texto: 'Por que é perimetral, o que prende nele e por onde a força passa.' },
     { rota: 'F5-SUSPT', titulo: 'Suspensão traseira', texto: 'A balança, a mola e o amortecedor.' },
     { rota: 'F5-TREM', titulo: 'Trem de força', texto: 'Do pistão ao pneu.' },
     { rota: 'F5-ARREF', titulo: 'Arrefecimento', texto: 'Radiador, ventoinha e o caminho do líquido.' },

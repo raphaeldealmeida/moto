@@ -7,7 +7,7 @@ import type { Geometria } from './freio-d';
 export interface Fonte { arquivo: string; partes: string[] }
 /** Arquivos aliviados (test/moto-por-dentro.test.ts com GERAR=1), cada um de uma região da moto, na ordem em que são pedidos. */
 export const REGIOES_DENTRO: [string, RegExp][] = [
-  ['motor', /^(valv|oleo|tampa-embreagem)/], ['cambio', /^(cambio|emb|p36|trem)/], ['rodas', /^(roda|susp|freio)/], ['frente', /^(arref|abs|direcao)/], ['tanque', /^(inj|tanque)/], ['eletrica', /^(elet|partida)/],
+  ['motor', /^(valv|oleo|tampa-embreagem)/], ['cambio', /^(cambio|emb|p36|trem)/], ['rodas', /^(roda|susp|freio)/], ['frente', /^(arref|abs|direcao|quadro)/], ['tanque', /^(inj|tanque)/], ['eletrica', /^(elet|partida)/],
 ];
 export const nomeDoArquivo = (arquivo: string) => arquivo.replace(/^.*\//, '').replace(/\.glb$/, '');
 export const regiaoDe = (arquivo: string) => REGIOES_DENTRO.find(([, re]) => re.test(nomeDoArquivo(arquivo)))![0];

@@ -26,7 +26,7 @@ const IMAGENS: [string, string, string][] = [
 ];
 export function apoioDirecao(): HTMLElement[] {
   const base = import.meta.env.BASE_URL, det = (html: string, classe = 'fatos') => { const d = h('details', { class: classe }); d.innerHTML = html; return d; }, liga = h('p', { class: 'nota' });
-  liga.innerHTML = 'Veja também a conta do esterço e do trail, no <a href="#E009">E009</a>, os prazos, em <a href="#MAN/suspensao">Suspensão e direção</a>, e o <a href="#F5">freio dianteiro</a>, que vira junto com o garfo.';
+  liga.innerHTML = 'Veja também a conta do esterço e do trail, no <a href="#E009">E009</a>, os prazos, em <a href="#MAN/suspensao">Suspensão e direção</a>, o <a href="#F5-QUADRO">quadro</a>, em que ela gira, e o <a href="#F5">freio dianteiro</a>, que vira junto com o garfo.';
   return [
     det(`<summary>Três perguntas para tentar antes</summary><ol>${PERGUNTAS.map((p) => `<li>${p}</li>`).join('')}</ol>`),
     det(`<summary>Aperto, graxa e trava: o que cada manual diz</summary><table><tbody>${APERTOS.map(([a, b, c]) => `<tr><td>${a}<br><small>${c}</small></td><td>${b}</td></tr>`).join('')}</tbody></table><p class="nota">Direção é segurança: o ajuste pede a chave certa e torquímetro. Na dúvida, leve à oficina.</p>`),

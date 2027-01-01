@@ -60,6 +60,15 @@ const ROTEIROS = {
     ],
     enderecos: [],
   },
+  'F5-QUADRO': {
+    partes: [
+      ...[[0, 1], [2, 3], [4, 5], [6, 7]].map((l) => passos(l, [4], 9)),
+      [['mexer', '__modo(1)', 4], ['frear', `__botao('Frear')`, 5], ['acelerar', `__botao('Acelerar')`, 5], ['lombada-d', `__botao('Lombada, na frente')`, 5], ['lombada-t', `__botao('Lombada, atrás')`, 5], ['contorno', `__botao('O contorno')`, 5], ['ficha', '__clicar(0.5,0.5)', 1]],
+      [['mexer-ver', '__modo(1)', 3], ...ver(['quadro', 'fixa', 'tudo'])], [['mexer-onde', '__modo(1)', 3], ...onde(['lado', 'direita', 'cima', 'alto', 'fixa', 'joelho'])],
+      [['separar', `__modo(2);__sel('Quanto separar',1)`, 6], ['junto', `__sel('Quanto separar',0)`, 4], ['corte', `__marca('As duas vigas em corte')`, 4]], CHEIA,
+    ],
+    enderecos: [],
+  },
   'F5-FREIOT': {
     partes: [
       ...[[0, 1], [2, 3], [4, 5]].map((l) => passos(l, [4], 7)), [['p3-meio', passo(2), 7], ['p3-fim', '', 4], ['p6-meio', passo(5), 5], ['p6-fim', '', 4]],

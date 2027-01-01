@@ -71,7 +71,6 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 
 **Os dois fios se juntam na emenda ou no mesmo conector.**
 
-- Cabo de carga (regulador → fusível → bateria +) (`eletrica.cabo_carga`) × Chicote principal e caixa de fusíveis (`eletrica.chicote`): 5,5 mm
 - Cabo de carga (regulador → fusível → bateria +) (`eletrica.cabo_carga`) × Fios do estator (3 fases, amarelos) (`eletrica.fios_estator`): 2,7 mm
 
 **A mangueira entra no terminal, no cotovelo ou na presilha.**
@@ -161,6 +160,10 @@ Medida: a tela de #MOTO montada com as malhas dela. Conta o par em que mais de 5
 **No eixo da roda: o eixo passa por dentro; a folga é de décimos.**
 
 - Espaçador I (`p36.20`) × Eixo da roda traseira (`roda.t.eixo`): 0,2 mm
+
+**O eixo do pivô é preso nas duas vigas do quadro, no furo do lugar que a P121 deu; aqui o eixo simples é mais comprido que o furo e a malha das vigas está aliviada (P128).**
+
+- Eixo do pivô da balança (`p28.17`) × Quadro (conjunto) K14 EURO IV CKD (`u25.1`): 9 mm
 
 **Parafuso do amortecedor montado na balança.**
 

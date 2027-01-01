@@ -79,7 +79,7 @@ def viga(x, y, z, tubo=28.45):
     p = poli(x, z, LISO); yo, yi = y_fora(x, z), lisa(x, DENTRO); lado = poli(x, z, [(493, 462), (509, 462), (550, 338), (560, 322), (575, 315), (575, 240), (480, 240), (480, 440)])
     yo = yo - 24.5 * (1 - rampa(z, 300, 380))                                                                                          # o pé recolhe: os pedais passam por fora dele (suposto)
     yo = yo + 4.2 * (1 - rampa(lado, -1.6, .8))                                                                                    # chapa de baixo da perna, em degrau
-    vao = np.interp(x, [900, 930, 974, 1000, 1012], [0, 74, 74, 58.5, 0]); yi = np.maximum(yi, yi + (vao - yi) * (1 - rampa(z, 727, 741)) * (vao > yi))            # vão da unidade do ABS e do suporte dela (suposto)
+    vao = np.interp(x, [880, 908, 974, 1000, 1012], [0, 76, 74, 58.5, 0]); yi = np.maximum(yi, yi + (vao - yi) * (1 - rampa(z, 727, 741)) * (vao > yi))            # vão da unidade do ABS e do suporte dela (suposto)
     d = forte(forte(p, y - yo, 8), yi - y, 5)
     h = 8 * rampa(x, 640, 690) * (1 - rampa(x, 850, 905)); aba = np.maximum(np.maximum(np.abs(y - (yi + 9)) - 2.2, p - h), np.maximum(640 - x, x - 905)); d = suave(d, aba, 4)              # aba da costura, embaixo
     for a, b, r in (((700, 622), (800, 672), 15), ((655, 592), (600, 560), 13), ((532, 470), (520, 330), 11)):                       # rebaixos da face de dentro

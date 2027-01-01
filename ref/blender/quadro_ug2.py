@@ -1,7 +1,7 @@
 """P128 · Quadro perimetral da NS200 UG2 (52JL1045) com o subchassi, em peças fechadas.
 
-Uso: blender -b --python ref/blender/quadro_ug2.py -- <saida.glb> <relatorio.json> [trecho.glb]
-O terceiro caminho, se vier, recebe o trecho de trás do quadro para a página da suspensão (peça `quadro` de susp-t-quadro.glb), cortado desta mesma malha.
+Uso: blender -b --python ref/blender/quadro_ug2.py -- <saida.glb> <relatorio.json> <direcao-caixa.glb>
+A caixa de direção da P126 entra no arquivo, no lugar dela na moto: é parte do quadro, e assim a ficha e a moto inteira usam um arquivo só. Rode antes ref/blender/direcao_ug2.py.
 
 **Referencial (mm): o da moto.** x para a frente a partir do contato do pneu de trás, y para a esquerda, z para cima. A caixa de direção é a da P126 (direcao-caixa.glb), e a viga começa onde a dela acaba.
 Forma da viga: viga_quadro.py. Lugares dos tubos e das chapas: três figuras do fabricante do quadro nu (medir_quadro.py; 2012, BS4 e BS6; a prancha 25 da UG2 traz a mesma vista da BS6), com as câmeras ajustadas.
@@ -19,7 +19,7 @@ from solidos import *  # noqa: E402,F401,F403
 from rede_sdf import curva, encosta, rede, uma_rede  # noqa: E402,F401
 import viga_quadro as vq  # noqa: E402
 
-ARGS = sys.argv[sys.argv.index("--") + 1:]; SAIDA, REL = ARGS[:2]; TRECHO = ARGS[2] if len(ARGS) > 2 else ""
+ARGS = sys.argv[sys.argv.index("--") + 1:]; SAIDA, REL, CAIXA = ARGS[:3]
 U = (499.3, 694.5)                                                                    # olhal de cima do amortecedor (monoshock.*)
 T = (462, 716)                                                                        # travessa dele. As figuras a põem em (522; 717): ali fica a caixa de ar do 3D, e ela foi para trás do olhal (pendência no laudo)
 MOTOR = [(844.6, 596), (873.4, 624.2), (909, 632.5)]                                  # chapa da frente
@@ -126,7 +126,7 @@ def tras():
     b = mais(b, menos(solido(saia, "y"), solido([([(a - (2 if i < 6 else 0), b_) for i, (a, b_) in enumerate(c)], y) for c, y in s2], "y"))); dz = lambda x, y, r: cil(r, 740, 860, (x, y), "z", 28); pronta(menos(b, dz(186, 0, 9), *[dz(186, s * 87, 5) for s in LADOS], *[dz(x, s * 38, 4) for s in LADOS for x in (176, 196)]), "ponte_banco", .7, segmentos=2)
     # tampas em U na ponta dos trilhos, com dois furos, e a travessa da ponta
     u = prisma([(50, 838), (50, 874), (90, 874), (90, 838), (87, 838), (87, 871), (53, 871), (53, 838)], -27, 28, "x"); u.data.transform(Matrix.Translation((0, 0, 846)) @ Matrix.Rotation(.30, 4, "Y") @ Matrix.Translation((0, 0, -846)))
-    bico = prisma([(-40, 820), (-40, 858), (-14, 836), (-14, 820)], 40, 100, "y") if False else prisma([(820, -40), (862, -40), (838, -8), (820, -8)], 40, 100, "y"); dois(menos(u, bico, *[cil(3.4, 820, 900, (x, 70), "z", 24) for x in (-12, 14)]), "ponta", .6, segmentos=1)
+    bico = prisma([(820, -40), (862, -40), (838, -8), (820, -8)], 40, 100, "y"); dois(menos(u, bico, *[cil(3.4, 820, 900, (x, 70), "z", 24) for x in (-12, 14)]), "ponta", .6, segmentos=1)
     pronta(cil(8, -58, 58, (843, 8), "y", 28), "travessa_rabeta", .5, segmentos=1)
     # orelha do tanque, na ponta da frente do trilho
     o = prisma([(x, y) for x, y in vq.chaikin([(736, 88), (736, 122), (772, 122), (786, 114), (786, 96), (772, 88)])], 717, 720.5); o = mais(o, prisma([(89, 695), (89, 719), (92.5, 719), (92.5, 695)], 738, 764, "x")); o = menos(o, cil(8, 700, 740, (763, 104), "z", 32))
@@ -149,8 +149,11 @@ def juntas(a, b):
     bpy.ops.object.select_all(action="DESELECT"); b.select_set(True); a.select_set(True); bpy.context.view_layer.objects.active = a; bpy.ops.object.join(); return a
 
 
-limpar(); vigas(); frente(); motor(); tras()
+def caixa_de_direcao():
+    """A malha de direcao-caixa.glb, sem mudança, do referencial do eixo de direção para o da moto."""
+    antes = set(bpy.context.scene.objects); bpy.ops.import_scene.gltf(filepath=CAIXA); o, = [x for x in bpy.context.scene.objects if x not in antes]
+    o.data.transform(NO_TUBO @ Matrix.Scale(1000, 4) @ Matrix.Rotation(-math.pi / 2, 4, "X") @ o.matrix_world); o.matrix_world = Matrix(); pronta(o, "caixa")
+
+
+limpar(); caixa_de_direcao(); vigas(); frente(); motor(); tras()
 exportar(SAIDA, REL, ["seção fechada das vigas, com chapa de 2,5 mm (faixa de 1,5 a 4) e sem nervura de dentro", "lado direito: espelho do esquerdo", "diâmetro do trilho (27 mm) e da escora (20 mm)", "distância do meio das orelhas do motor", "espessura das chapas e presilhas", "soldas não desenhadas"])
-if TRECHO:
-    nome = pathlib.Path(TRECHO)
-    limpar(); bpy.ops.import_scene.gltf(filepath=SAIDA); print("trecho:", nome.name, "fica com", [o.name for o in bpy.context.scene.objects][:3])

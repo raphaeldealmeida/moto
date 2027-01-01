@@ -92,7 +92,7 @@
    "id": "p27.1",
    "nome": "Quadro (conjunto completo)",
    "sistema": "sis.quadro",
-   "funcao": "Quadro perimetral de tubos de aço que liga a coluna de direção, o motor e a balança.",
+   "funcao": "Quadro perimetral de aço estampado: duas vigas ligam a coluna de direção à balança, pelos lados do motor.",
    "noGrafo": false,
    "codigos": [
     {
@@ -132,7 +132,7 @@
     "nivel": null,
     "detalhe": null,
     "origem": null,
-    "nota": "sem 3D ainda"
+    "nota": "sem 3D próprio: o da UG2 está na ficha u25.1. Nenhuma fonte diz se os dois são iguais"
    },
    "fotos": [
     {
@@ -11127,7 +11127,7 @@
    "id": "u25.1",
    "nome": "Quadro (conjunto) K14 EURO IV CKD",
    "sistema": "sis.quadro",
-   "funcao": "A estrutura que liga a direção, o motor, a balança e o banco. No 3D aparece só o tubo da frente, em que a coluna da direção gira.",
+   "funcao": "Quadro perimetral (Perimeter Frame): liga a caixa de direção ao pivô da balança, com uma viga de cada lado do motor. Segura o motor, o amortecedor, o tanque e o banco.",
    "noGrafo": false,
    "codigos": [
     {
@@ -11147,19 +11147,48 @@
     "origem": "lab/src/pecas/simples-da-malha.ts (P81)",
     "nota": "modelo simples (cilindros, anéis e caixas) tirado do tamanho da malha da página do sistema; medidas supostas. Nada medido",
     "detalhado": {
-     "arquivo": "pecas/detalhado/direcao-caixa.glb",
+     "arquivo": "pecas/detalhado/quadro.glb",
      "partes": [
-      "caixa"
+      "caixa",
+      "viga_e",
+      "viga_d",
+      "chapa_motor_e",
+      "chapa_motor_d",
+      "travessa_frente",
+      "reforco_cima",
+      "reforco_baixo",
+      "travessa_alta",
+      "travessa_baixo",
+      "trilho_e",
+      "trilho_d",
+      "escora_e",
+      "escora_d",
+      "ampulheta_e",
+      "ampulheta_d",
+      "raiz_escora_e",
+      "raiz_escora_d",
+      "travessa_amortecedor",
+      "ponte_banco",
+      "ponta_e",
+      "ponta_d",
+      "travessa_rabeta",
+      "orelha_tanque_e",
+      "orelha_tanque_d",
+      "chapa_pedaleira_e",
+      "chapa_pedaleira_d",
+      "argola",
+      "presilhas_e",
+      "presilhas_d"
      ],
-     "origem": "ref/blender/direcao_ug2.py (Blender 4.2), P126",
+     "origem": "ref/blender/quadro_ug2.py (Blender 4.2), P128; a caixa de direção é a de ref/blender/direcao_ug2.py (P126)",
      "fotos": [],
      "porDentro": [
       {
-       "rota": "F5-DIRECAO",
-       "texto": "Ver funcionando"
+       "rota": "F5-QUADRO",
+       "texto": "Ver por onde a força passa"
       }
      ],
-     "nota": "Só o trecho da caixa de direção, com o começo das vigas. Nenhuma foto mostra essa parte sozinha: forma, medidas e o dente do batente são supostos. Nada medido."
+     "nota": "Nenhuma foto do quadro nu foi achada. Forma por três desenhos do fabricante, de versões anteriores (2012, 2017 e 2021); a prancha 25 da UG2 mostra a mesma vista. Face de fora da viga e chapa do motor, por fotos da UG2. Juízes às cegas, segunda rodada: 3,5, 3,5 e 3,5 de 5 (na primeira, 3,5, 3 e 3); a forma simples de antes teve 1 em todas. Ainda apontam: a viga afina demais perto da caixa de direção, a perna é arredondada onde a peça tem cantos vivos, faltam os vincos longos da face de fora, e os suportes do meio são mais simples que os da peça. São supostos: as vigas ocas e a espessura da chapa (2,5 mm, de 1,5 a 4), o diâmetro dos tubos, o lado direito (espelho do esquerdo), o dente do batente, as presilhas e o lugar da travessa do amortecedor, que a figura põe 6 cm mais à frente, onde está a caixa de ar do modelo. Soldas não são desenhadas. Nada medido."
     },
     "vista": "moto"
    },

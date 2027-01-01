@@ -67,7 +67,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
   const cCdi: V3 = naBateria(el, 0, 0, el.dimsBateria[2] / 2 + 0.036);
   g.push({ id: 'p24.3', cor: '#6b7480', explosao: [0, 0, 0.12], rotulo: cCdi, formas: [{ tipo: 'caixa', centro: cCdi, ex: el.frenteBat, dims: [0.08, 0.052, 0.025] }] });
   for (const [id, sy] of [['p24.7', L], ['p24.8', R]] as [string, number][]) {
-    const c: V3 = [0.953, sy * 0.0225, 0.79];   // entre as vigas do quadro (P128)
+    const c: V3 = [0.966, sy * 0.0215, 0.771];   // entre as vigas do quadro (P128)
     g.push({ id, cor: '#3b6fb6', explosao: [0, sy * 0.1, 0.02], rotulo: c, formas: [{ tipo: 'cilindro', centro: c, eixo: fr.u, raio: 0.02, comprimento: 0.07 }] });
   }
   const cLat: V3 = [0.72, 0.11, 0.24];

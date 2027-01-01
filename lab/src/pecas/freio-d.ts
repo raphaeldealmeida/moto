@@ -306,14 +306,14 @@ export function geometriaFreioD(s: Subst = {}): Geometria[] {
   const noABS = ponta(r.abs, 'mestreD'), aPinca = ponta(r.abs, 'pincaD');   // a do guidão sai do bocal do cilindro, desce por fora do tubo do garfo e entra embaixo do tanque (caminho suposto)
   g.push({
     id: 'freio.d.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: [1.034, -0.138, 0.94],
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [doMestre_(0, 51, -19), doMestre_(4, 51, -33), [1.037, -0.133, 0.98], [1.04, -0.14, 0.935], [1.02, -0.136, 0.89], [1.01, -0.118, 0.86], [0.99, -0.095, 0.838], ...noABS.caminho.reverse()] }, noABS.olhal],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [doMestre_(0, 51, -19), doMestre_(4, 51, -33), [1.037, -0.133, 0.98], [1.04, -0.14, 0.935], [1.0325, -0.1245, 0.862], [1.028, -0.1155, 0.8485], ...noABS.caminho.reverse()] }, noABS.olhal],
   });
   const fimBanjo: V3 = soma(banjo, esc(t, -0.0045));
   g.push({
     id: 'freio.d.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(A, soma(esc(u, 0.42), esc(atras, 0.05))), (lado * dg) / 2 + lado * 0.05),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
-        ...aPinca.caminho, [1.012, -0.128, 0.77], [1.03, -0.142, 0.75], [1.065, -0.146, 0.725], [1.11, -0.142, 0.68],
+        ...aPinca.caminho, [1.095, -0.143, 0.686], [1.11, -0.142, 0.68],
         comY(soma(A, soma(esc(u, 0.4), esc(atras, 0.045))), (lado * dg) / 2 + lado * 0.02),
         presilha,
         naPinca(r.raioEfetivo + 0.075, 0.05, 0.02), naPinca(r.raioEfetivo + 0.07, -0.02, 0.01), naPinca(r.raioEfetivo + 0.045, -0.06, 0.006), fimBanjo,
