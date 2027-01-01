@@ -47,8 +47,10 @@ export function refArref(s: Subst = {}): RefArref {
   // Mesmo centro do cabeçote que o trem de força desenha (caixa de 0,15 × 0,2 × 0,09 m).
   const cabecote = soma(K, esc(e, tr.manivela + tr.biela + 0.08));
   const topo = soma(cabecote, esc(e, 0.045));
-  const termostato = soma(soma(topo, esc(f, 0.035)), esc(e, -0.012));   // embutido no alto do cabeçote, do lado da frente (prancha 3)
-  const saidaTermostato = soma(soma(topo, esc(e, 0.02)), esc(f, 0.075));
+  // Embutido no alto do cabeçote, do lado da frente e à direita da saída do escape (P106): manual de serviço da carburada, p. 4-15 e 7-4, e pranchas 2 e 20 da UG2. A distância do meio é suposição.
+  const yTermostato = lado * 0.044;
+  const termostato = comY(soma(soma(topo, esc(f, 0.035)), esc(e, -0.012)), yTermostato);
+  const saidaTermostato = comY(soma(soma(topo, esc(e, 0.02)), esc(f, 0.075)), yTermostato);
   const yTanque = largura / 2 + 0.015;
   const meiaAltura = altura / 2 - 0.03;
   const bomba: V3 = comY(soma(K, [0.04, 0, -0.06]), lado * 0.125);
@@ -58,7 +60,7 @@ export function refArref(s: Subst = {}): RefArref {
     lado, radiador, n, w: wTopo, largura, altura, espessura,
     ventoinha: soma(radiador, esc(n, -(espessura / 2 + 0.028))), raioVentoinha,
     cabecote, e, f, termostato, saidaTermostato,
-    derivacao: comY(soma(soma(cabecote, esc(f, 0.075)), esc(e, 0.01)), lado * 0.035),
+    derivacao: comY(soma(soma(cabecote, esc(f, 0.075)), esc(e, 0.01)), lado * 0.044),
     // Face de trás do cabeçote, ao lado direito da boca da admissão e um pouco abaixo dela (P102). A face está a 66 mm do meio, como no cabeçote detalhado.
     sensor: comY(soma(soma(cabecote, esc(f, -0.0663)), esc(e, BOCA_ADMISSAO - DA_BOCA.abaixo)), lado * DA_BOCA.direita),
     entradaRadiador: comY(soma(soma(radiador, esc(wTopo, meiaAltura)), esc(n, -(espessura / 2 + 0.02))), -lado * yTanque),

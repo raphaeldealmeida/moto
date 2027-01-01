@@ -45,7 +45,7 @@ export interface Quadro { x: P3; y: P3; z: P3; o: P3 }
 const R0 = refArref(), mil = (v: readonly number[]): P3 => [v[0] * 1000, v[1] * 1000, v[2] * 1000];
 export const QUADROS: Record<Arquivo, Quadro> = {
   radiador: { x: [...R0.n] as P3, y: [0, 1, 0], z: [...R0.w] as P3, o: mil(R0.radiador) },
-  termostato: { x: [0.819, 0, -0.574], y: [0, 1, 0], z: [0.574, 0, 0.819], o: [918, 0, 562] },
+  termostato: { x: [0.819, 0, -0.574], y: [0, 1, 0], z: [0.574, 0, 0.819], o: [918, mil(R0.termostato)[1], 562] },
   bomba: { x: [1, 0, 0], y: [0, 0, 1], z: [0, -1, 0], o: [812.6, -125, 336.3] },
   mangueiras: { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], o: [0, 0, 0] },
 };
@@ -96,9 +96,9 @@ const g = Math.PI / 180, RA: P3 = [923, -121.5, 362.6], RB: P3 = [955, -110.7, 3
 /** Trechos com o raio do líquido (mm) e quem leva o líquido: `motor` sempre; `radiador` só com a válvula aberta; `derivacao` só com ela fechada. */
 export interface Trecho { pts: P3[]; raio: number; quem: 'motor' | 'radiador' | 'derivacao' | 'sobra'; cor: 'motor' | 'radiador' | 'mistura' }
 export const TRECHOS: Record<string, Trecho> = {
-  quente: { quem: 'radiador', cor: 'motor', raio: 7.6, pts: [Te(0, 0, 14), Te(0, 0, 42), Te(0, 3, 52), Te(0, 13, 58), Te(1, 27, 59.5), Te(3, 70, 62), Te(4.5, 84, 64), Rd(-60.5, 108, 33.1), Rd(-56, 116, 42), Rd(-46, 134, 62), Rd(-39, 145, 71), Rd(-28, 150, 74), Rd(-14, 150, 74)] },
+  quente: { quem: 'radiador', cor: 'motor', raio: 7.6, pts: [Te(0, 0, 14), Te(0, 0, 42), Te(-2, 3, 52), Te(-7, 13, 58), Te(-12, 27, 59.5), Te(-15, 50, 60), Te(-15, 95, 62), Te(-6, 128, 68), Rd(-60.5, 108, 33.1), Rd(-56, 116, 42), Rd(-46, 134, 62), Rd(-39, 145, 71), Rd(-28, 150, 74), Rd(-14, 150, 74)] },
   fria: { quem: 'radiador', cor: 'radiador', raio: 7.6, pts: [Rd(-3, -148, -112), Rd(-3, -148, -117), Rd(-2, -144, -128), Rd(1, -134.5, -143), ...T_ALTO] },
-  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), [944.5, -12, 464], [950, -27, 445], [964, -48, 419], [979, -70, 395], [982, -87, 375], [973, -100.5, 353], RB, RA] },
+  derivacao: { quem: 'derivacao', cor: 'motor', raio: 6.2, pts: [Te(0, 0, -52), Te(20, 0, -52), Te(40, 0, -52), Te(66, 0, -52), [944.5, -49, 464], [950, -56, 445], [964, -67, 419], [979, -80, 395], [982, -90, 375], [973, -100.5, 353], RB, RA] },
   /** O que passa pela tampa de pressão e vai, pela mangueira fina, ao reservatório. */
   sobra: { quem: 'sobra', cor: 'motor', raio: 2.8, pts: [Rd(0, -159.4, 102.7), Rd(-29, -159.4, 102.7), Rd(-44, -159.4, 102.7), Rd(-55, -166, 102), Rd(-59, -184, 98), Rd(-59, -200, 88), Rd(-59, -206, 70), Rd(-59, -206, -78), Rd(-62, -206, -92), Rd(-75, -205, -104), Rd(-88, -204, -103), Rd(-92, -204, -96), Rd(-92, -204, -68)] },
   volta: { quem: 'motor', cor: 'mistura', raio: 7.6, pts: [...T_BAIXO, Bo(20, 0, 17)] },
@@ -143,6 +143,7 @@ export const COTAS_ARREF: Cota[] = [
   { o: 'Mangueiras: por fora', valor: '24 mm e 20 mm', origem: 'pela foto', fonte: 'pelas abraçadeiras de 23 e 19 mm da prancha 14 da UG2' },
   { o: 'Radiador: largura', valor: mm('arrefecimento.radiador_largura'), origem: 'suposto', fonte: 'nenhum manual dá a medida; daqui sai a escala das outras peças do radiador' },
   { o: 'O segundo prato do termostato fecha a derivação', valor: 'na mesma medida em que o outro abre', origem: 'suposto', fonte: 'a foto do manual mostra o prato na ponta; o manual não diz o que ele faz. É o arranjo comum deste tipo' },
+  { o: 'Termostato: lugar na frente do cabeçote', valor: 'à direita, ao lado da saída do escape', origem: 'pela foto', fonte: 'manual de serviço da carburada, p. 4-15 e 7-4, e pranchas 2 e 20 da UG2; a distância do meio da moto (44 mm) é suposta, pela distância entre o termostato e o escape na foto (43 a 58 mm)' },
   { o: 'Canais dentro do motor e câmara do termostato', valor: 'aproximados', origem: 'suposto', fonte: 'o manual mostra só o sentido: bomba, cilindro, cabeçote, termostato' },
   { o: 'Rotor de 42 mm, medidas da bomba e do termostato', valor: 'aproximadas', origem: 'suposto', fonte: 'proporções das fotos, sem escala' },
   { o: 'Percurso das mangueiras e reservatório', valor: 'aproximados', origem: 'suposto', fonte: 'pontas no lugar certo; o caminho entre elas segue as pranchas a olho' },

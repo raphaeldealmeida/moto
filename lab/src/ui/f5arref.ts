@@ -485,7 +485,7 @@ function montarDentro(el: HTMLElement) {
   // ---------- Vistas ----------
   const VISTAS: Record<string, [V3, V3, number]> = {           // alvo, de onde, largura mínima que precisa caber (em alturas)
     tudo: [[0.925, -0.02, 0.5], [-0.66, -0.88, 0.42], 1.05], aberta: [[1.05, -0.06, 0.525], [0.39, -1.41, 0.46], 0.9],
-    bomba: [[0.826, -0.13, 0.352], [0.09, -0.33, 0.04], 0.95], termostato: [[0.93, 0, 0.549], [0.0, -0.33, 0.0], 0.95],
+    bomba: [[0.826, -0.13, 0.352], [0.09, -0.33, 0.04], 0.95], termostato: [[0.93, QUADROS.termostato.o[1] / 1000, 0.549], [0.0, -0.33, 0.0], 0.95],
     tampaDia: [[1.0, -0.13, 0.505], [-0.66, -0.66, 0.32], 1.0], radiador: [[1.0, -0.02, 0.468], [-0.78, -0.44, 0.58], 1.0], radiadorSo: [[1.0, -0.02, 0.57], [-0.66, -0.37, 0.49], 1.0], tampa: [[0.99, -0.17, 0.6], [-0.6, -0.55, 0.28], 0.85],
   };
   let camAlvo: { alvo: THREE.Vector3; pos: THREE.Vector3 } | null = null;
@@ -497,7 +497,7 @@ function montarDentro(el: HTMLElement) {
   renderer.domElement.addEventListener('pointerdown', () => { camAlvo = null; estado.alterna = false; }); renderer.domElement.addEventListener('wheel', () => { camAlvo = null; estado.alterna = false; }, { passive: true });
 
   // ---------- Aparência ----------
-  const planoT = new THREE.Plane(v3([0, 1, 0]), 0);                      // corte do termostato: some a metade da direita da moto
+  const planoT = new THREE.Plane(v3([0, 1, 0]), -QUADROS.termostato.o[1] / 1000);                      // corte do termostato: some a metade da direita da moto
   const VIDRO = new Set(['mangueira_quente', 'mangueira_fria', 'mangueira_derivacao', 'tubo_t', 'bico_entrada', 'bico_saida', 'bico_derivacao', 'tampa_bomba', 'mangueira_ladrao', 'trecho_cabecote', 'tampa_termostato']);
   function aplicarVisual() {
     const corte = estado.ver === 'termostato' && estado.ex === 0;

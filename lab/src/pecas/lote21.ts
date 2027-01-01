@@ -10,7 +10,7 @@ const SUP = 'suposição de tamanho típico';
 
 export const COTAS_LOTE21: Record<string, string> = {
   'p39.11': `manete da embreagem com suporte: suporte 40 × 30 × 25 mm e alavanca de Ø 9 mm e 110 mm (${SUP}) na extremidade esquerda do semiguidão do modelo, mais para dentro que os comandos (suposição de posição)`,
-  'p48.2': 'cabo da embreagem: tubo Ø 6 mm da manete esquerda, pela frente da coluna de direção, ao acionador no lado direito do motor; o caminho (3 pontos intermediários) é suposição, o comprimento e a bainha não são publicados',
+  'p48.2': 'cabo da embreagem: tubo Ø 6 mm da manete esquerda, pela frente do garfo, ao acionador no lado direito do motor, por fora da tampa da embreagem; o caminho é suposição, o comprimento e a bainha não são publicados',
   'p09.1': `tambor seletor: cilindro Ø 40 × 100 mm (${SUP}) abaixo e entre os eixos do câmbio (suposição de posição); as ranhuras dos garfos não foram desenhadas`,
   'p09.7': `garfo seletor da entrada: placa 50 × 6 × 30 mm (${SUP}) no pacote de engrenagens do eixo primário (suposição de posição)`,
   'p09.8': `garfos seletores da saída (2 peças): duas placas 50 × 6 × 30 mm (${SUP}) no pacote do eixo secundário (suposição de posição)`,
@@ -33,9 +33,9 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   g.push({ id: 'p39.11', cor: '#8c6bb1', explosao: [0.06, 0.06, 0], rotulo: perch,
     formas: [cx(perch, [0.04, 0.03, 0.025]), { tipo: 'tubo', pontos: [soma(perch, [0.015, 0, -0.005]), soma(perch, [0.075, 0.008, -0.02]), soma(perch, [0.12, 0.012, -0.035])], raio: 0.0045 }] });
   // Cabo: da manete, pela frente da coluna, ao acionador do lado oposto à corrente.
-  const acionador: V3 = [I[0] + 0.03, -lc * 0.11, I[2] + 0.01];
+  const acionador: V3 = [I[0] + 0.004, -lc * 0.17, I[2] + 0.004];   // por fora da tampa da embreagem, no eixo do acionador (P106)
   g.push({ id: 'p48.2', cor: '#2f343b', explosao: [0.05, -0.05, 0.03], rotulo: soma(perch, [0.1, 0, -0.25]),
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.12, 0.012, -0.035]), [fr.topoGarfo[0] + 0.02, 0.05, fr.topoGarfo[2] - 0.06], [0.95, -0.07, 0.62], [0.78, -lc * 0.1, 0.46], acionador] }] });
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [soma(perch, [0.12, 0.012, -0.035]), [1.19, 0.2, 0.84], [1.195, 0.02, 0.815], [1.188, -0.105, 0.805], [1.14, -0.158, 0.755], [0.98, -0.135, 0.63], [0.84, -lc * 0.15, 0.51], [0.735, -lc * 0.172, 0.43], acionador] }] });
 
   // Tambor e garfos seletores, abaixo e entre os eixos do câmbio.
   const zT = Math.min(I[2], O[2]) - 0.065, xT = (I[0] + O[0]) / 2;

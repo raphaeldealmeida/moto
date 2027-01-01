@@ -2,7 +2,7 @@
 // e de ./conta.ts; aqui só se desenha. Metros na cena: X para a direita da moto, Y para cima, Z para trás. As peças ficam num grupo no referencial dos GLB (LUGAR_GLB).
 import * as THREE from 'three';
 import { GLTFLoader } from '../leitor-glb';
-import { CAMINHOS, giroOleo, INDICE_MOLA_OLEO, PARTES_OLEO, PONTOS_VAO, posMolaOleo, poseOleo, RASGOS, ROTOR, VALVULA, vaos, type ArquivoOleo, type P3, type Vao } from '../../pecas/oleo-viva';
+import { CAMINHOS, giroOleo, INDICE_MOLA_OLEO, PARTES_OLEO, PONTOS_VAO, posMolaOleo, poseOleo, RASGOS, ROTOR, TELA, VALVULA, vaos, type ArquivoOleo, type P3, type Vao } from '../../pecas/oleo-viva';
 import { geometriaOleo, refOleo } from '../../pecas/lubrificacao';
 import { PARTES_VALV, poseValv } from '../../pecas/valv-viva';
 import { LUGAR_MOTOR } from '../cambio-no-lugar';
@@ -27,14 +27,15 @@ interface Viva { nome: string; id: string; m: THREE.Mesh; mat: THREE.MeshStandar
 const REALCE = new THREE.Color(0x4a2c10), APAGA = new THREE.Color(0);
 const MOTOR = ['cilindro', 'cabecote', 'tampa', 'pistao', 'pino_pistao', 'biela', 'virabrequim'].filter((n) => PARTES_VALV[n]);
 const CASCA_MOTOR: Record<string, number> = { cilindro: 0.14, cabecote: 0.1, tampa: 0.08, pistao: 0.45, pino_pistao: 0.45, biela: 0.6, virabrequim: 0.6 };
-const PLANO: Record<'bomba' | 'linha', THREE.Plane> = { bomba: new THREE.Plane(new THREE.Vector3(-1, 0, 0), doGlb([0, 0, VALVULA.z])[0] / 1000), linha: new THREE.Plane(new THREE.Vector3(0, -1, 0), doGlb([0, 0.05, 0])[1] / 1000) };
+/** A tela fica mais baixa que a bomba e o filtro: o corte desce um degrau para passar pelo meio dela. */
+const PLANO: Record<'bomba' | 'linha' | 'degrau', THREE.Plane> = { degrau: new THREE.Plane(new THREE.Vector3(0, -1, 0), doGlb([0, TELA[1] + 0.05, 0])[1] / 1000), bomba: new THREE.Plane(new THREE.Vector3(-1, 0, 0), doGlb([0, 0, VALVULA.z])[0] / 1000), linha: new THREE.Plane(new THREE.Vector3(0, -1, 0), doGlb([0, 0.05, 0])[1] / 1000) };
 /** Que volumes de óleo são do filtro, depois do papel. */
 const LIMPO = new Set(['oleo_filtro_dentro', 'oleo_boca', 'oleo_saida']);
 const F = 90;   // eixo do filtro (mm, X dos GLB)
 
 /** O lugar de cada ponto do óleo na régua, por volume. */
 const REGUA: Record<string, (x: number, y: number, z: number) => number> = {
-  oleo_entrada: (x) => S.tela + Math.max(0, x - 18), oleo_tela: (_x, _y, z) => 8 + Math.max(0, Math.min(1, (z + 168) / 116)) * 115, oleo_tela_saida: () => S.puxa - 6,
+  oleo_entrada: (x) => S.tela + Math.max(0, x - (TELA[0] - 27)), oleo_tela: (_x, _y, z) => 8 + Math.max(0, Math.min(1, (z + 168) / 116)) * 115, oleo_tela_saida: () => S.puxa - 6,
   oleo_succao: peloCaminho(PUXA, S.puxa), oleo_rasgo_succao: () => S.bomba, oleo_rasgo_recalque: () => S.bomba + 14, oleo_retorno: () => S.bomba, oleo_alivio: () => S.empurra - 4,
   oleo_recalque: peloCaminho(EMPURRA, S.empurra), oleo_filtro_fora: (_x, _y, z) => S.fora + Math.max(0, Math.min(1, (z + 9) / 70)) * (S.pregas - S.fora),
   oleo_pregas: (x, y) => S.pregas + Math.max(0, Math.min(1, (20 - Math.hypot(x - F, y)) / 10)) * (S.dentro - S.pregas), oleo_filtro_dentro: (_x, _y, z) => S.dentro + Math.max(0, Math.min(1, (58 - z) / 65)) * 25,
@@ -115,7 +116,7 @@ export function cenaOleo(est: Estudio) {
   const F_ = {
     entrada: { f: fita(gG, 1), p: caminho([[-27, -20, 11], [-20, -16, 11], [-12, -9, 11], [-9.6, 0, 11]]), m: 1.15 }, saida: { f: fita(gG, 1), p: caminho([[10.5, 12, 11], [17, 9, 11], [22, 8, 11], [27, 8, 11]]), m: 1.15 },
     retorno: { f: fita(gG, 1), p: caminho([[2.8, 27.4, 11], [0.2, 26.5, 11], [-0.5, 22, 11], [-6, 17, 11], [-9.6, 10, 11], [-10.4, 2, 11]]), m: 1.25 },
-    puxa: { f: fita(gG, 1), p: caminho(CAMINHOS.puxa.p.map(([x, y, z]) => [x, y + 0.5, z] as P3)), m: 1.3 }, empurra: { f: fita(gG, 1), p: caminho(CAMINHOS.empurra.p.map(([x, y, z]) => [x, y + 0.5, z] as P3)), m: 1.3 }, tela: { f: fita(gG, 1), p: caminho([[45, 0.5, -132], [45, 0.5, -110], [36, 0.5, -101], [30, 0.5, -90]]), m: 1.3 }, sai: { f: fita(gG, 1), p: caminho([[90, 0.5, 40], [90, 0.5, 22], [90, 0.5, 4], [90, 0.5, -12]]), m: 1.3 },
+    puxa: { f: fita(gG, 1), p: caminho(CAMINHOS.puxa.p.map(([x, y, z]) => [x, y + 4, z] as P3)), m: 1.3 }, empurra: { f: fita(gG, 1), p: caminho(CAMINHOS.empurra.p.map(([x, y, z]) => [x, y + 3.2, z] as P3)), m: 1.3 }, tela: { f: fita(gG, 1), p: caminho(([[0, 0.5, -132], [0, 0.5, -110], [-9, 0.5, -101], [-15, 0.5, -90]] as P3[]).map(([x, y, z]) => [x + TELA[0], y + TELA[1], z] as P3)), m: 1.3 }, sai: { f: fita(gG, 1), p: caminho([[90, 0.5, 40], [90, 0.5, 22], [90, 0.5, 4], [90, 0.5, -12]]), m: 1.3 },
   };
   const cruza = [[1, 18], [1, 44], [-1, 18], [-1, 44]].map(([s, z]) => ({ f: fita(gG, 1), p: caminho([[90 + 23.5 * s, 0.6, z], [90 + 16 * s, 0.6, z], [90 + 7 * s, 0.6, z]]) }));
   const fPistao = fita(gG, 1), fMola = fita(gG, 1);
@@ -181,7 +182,7 @@ export function cenaOleo(est: Estudio) {
     ex = passo(ex, q.abre, q.abre > ex ? 6 : 3); ate.value = q.ate; porMola(q.recuo);
     const solto = ex > 0.004, corte = solto ? '' : perto(o) ? 'bomba' : aoLongo(o) ? 'linha' : ''; kBomba = passo(kBomba, +(corte === 'bomba'), 0.9); kLinha = passo(kLinha, +(corte === 'linha'), 0.9);
     // O corte avança: o plano vem de fora até o lugar dele.
-    const P = { bomba: PLANO.bomba, linha: PLANO.linha }; P.bomba.constant = doGlb([0, 0, VALVULA.z + 40 * (1 - kBomba)])[0] / 1000; P.linha.constant = doGlb([0, 0.05 + 45 * (1 - kLinha), 0])[1] / 1000;
+    const P = PLANO; P.bomba.constant = doGlb([0, 0, VALVULA.z + 40 * (1 - kBomba)])[0] / 1000; P.linha.constant = doGlb([0, 0.05 + 45 * (1 - kLinha), 0])[1] / 1000; P.degrau.constant = P.linha.constant + TELA[1] / 1000;
     const g = giroOleo(q.voltas), ab = q.recuo;
     for (const v of vivas.values()) {
       const quer = opacidade(v); v.op = quente ? quer : quer > v.op ? Math.min(quer, esmaecer(v.op, true, dt)) : Math.max(quer, esmaecer(v.op, false, dt)); v.m.visible = v.op > 0.02; if (!v.m.visible) continue;
@@ -189,7 +190,7 @@ export function cenaOleo(est: Estudio) {
       if (onde === 'motor') { const p = poseValv(nome, { f: q.voltas * 360 }); v.m.quaternion.setFromAxisAngle(Zc, p.a); c0.set(...p.centro).divideScalar(1000); v.m.position.copy(c0).sub(aux.copy(c0).applyQuaternion(v.m.quaternion)).add(aux.set(...p.o).divideScalar(1000)); v.m.castShadow = false; continue; }
       const md = q.mover[v.id]; let ag = andaM.get(nome); if (!ag) andaM.set(nome, (ag = new THREE.Vector3())); ag.lerp(md && !/^alojamento|^face/.test(nome) ? aux.set(...md).divideScalar(1000) : zero, quente ? 1 : Math.min(1, dt * 6));
       if (onde === 'solta') continue;
-      const planos = nome === 'malha_tela' ? null : kBomba > 0.001 && PARTES_OLEO[nome].arquivo === 'bomba' && !/^parafuso/.test(nome) ? [P.bomba] : kLinha > 0.001 && PARTES_OLEO[nome].arquivo !== 'motor' ? [P.linha] : null; cortar(mat, planos); comCorte(mat, !!planos || nome.startsWith('oleo'));
+      const planos = nome === 'malha_tela' ? null : kBomba > 0.001 && PARTES_OLEO[nome].arquivo === 'bomba' && !/^parafuso/.test(nome) ? [P.bomba] : kLinha > 0.001 && PARTES_OLEO[nome].arquivo !== 'motor' ? [PARTES_OLEO[nome].arquivo === 'tela' ? P.degrau : P.linha] : null; cortar(mat, planos); comCorte(mat, !!planos || nome.startsWith('oleo'));
       const pose = poseOleo(nome, g, ab, 0), d = ex > 0 ? separar(nome, ex) : null; v.m.rotation.z = pose.a; v.m.position.set((pose.o[0] + (d?.[0] ?? 0)) / 1000, (pose.o[1] + (d?.[1] ?? 0)) / 1000, (pose.o[2] + (d?.[2] ?? 0)) / 1000);
       if (ag.lengthSq() > 1e-10) v.m.position.add(aux.copy(ag).applyQuaternion(inv.copy(gG.quaternion).invert()));
     }

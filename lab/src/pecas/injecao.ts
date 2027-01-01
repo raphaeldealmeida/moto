@@ -199,11 +199,11 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
   });
 
   // ---------- Comando ----------
-  // Cabo do acelerador: manopla direita → por cima do motor, cruzando para a esquerda → polia do corpo de borboleta.
+  // Cabo do acelerador: manopla direita → pela frente da coluna de direção, cruzando para a esquerda, e por baixo do tanque → polia do corpo de borboleta.
   const polia: V3 = [corpo[0], ESQUERDA * (R + 0.033), corpo[2] + 0.016];
   g.push({
     id: 'injecao.cabo_acelerador', cor: '#5c6370', explosao: [0.05, ESQUERDA * 0.1, 0.05], rotulo: [0.95, ESQUERDA * 0.03, 0.82],
-    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, soma(polia, [0.05, ESQUERDA * 0.004, 0.02]), [0.9, ESQUERDA * 0.03, 0.8], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
+    formas: [{ tipo: 'tubo', raio: 0.003, pontos: [polia, soma(polia, [0.05, ESQUERDA * 0.02, 0.03]), [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.075, ESQUERDA * 0.03, 0.797], [1.085, DIREITA * 0.012, 0.803], [1.06, DIREITA * 0.055, 0.818], [1.015, DIREITA * 0.13, 0.848], soma(r.manopla, [-0.05, 0.03, -0.03]), r.manopla] }],
   });
   // ECU: caixa chata, em pé, com a mesma inclinação da caixa da bateria.
   const incEcu = valor('eletrica.bateria_inclinacao', s), exEcu: V3 = [Math.cos(incEcu), 0, -Math.sin(incEcu)];
@@ -234,7 +234,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.valvula_purga', cor: '#5b4a8a', explosao: [0, DIREITA * 0.14, 0.04], rotulo: soma(Pu, [0, DIREITA * 0.03, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: Pu, eixo: [1, 0, 0], raio: 0.009, comprimento: 0.03 },
-      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), [0.36, DIREITA * 0.085, 0.82], [0.45, DIREITA * 0.103, 0.72], [0.6, DIREITA * 0.103, 0.615], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
+      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), [0.36, DIREITA * 0.085, 0.82], [0.45, DIREITA * 0.117, 0.725], [0.59, DIREITA * 0.118, 0.617], [0.632, DIREITA * 0.109, 0.596], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
       { tipo: 'tubo', raio: 0.003, pontos: [soma(Pu, [0.015, 0, 0]), soma(Pu, [0.03, 0, 0.01]), soma(tomada, [0, DIREITA * 0.01, -0.01]), tomada] },
     ],
   });

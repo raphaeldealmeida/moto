@@ -211,7 +211,8 @@ export function geometriaTrem(s: Subst = {}): Geometria[] {
   });
   g.push({
     id: 'motor.carcaca', cor: '#8a919b', contexto: true, explosao: [0, 0, 0], rotulo: soma(K, [0.02, 0, -0.12]),
-    formas: [{ tipo: 'caixa', centro: soma(esc(soma(K, O), 0.5), [0.01, 0, 0.0]), ex: unit(sub(K, O)), dims: [norma(sub(K, O)) + 0.16, 0.22, 0.17] }],
+    formas: [{ tipo: 'caixa', centro: soma(esc(soma(K, O), 0.5), [0.01, 0, 0.0]), ex: unit(sub(K, O)), dims: [norma(sub(K, O)) + 0.16, 0.22, 0.17] },
+      { tipo: 'caixa', centro: [K[0] - 0.02, 0, K[2] - 0.12], ex: [1, 0, 0], dims: [0.12, 0.22, 0.05] }],   // o fundo, onde ficam o filtro e a tela do óleo (P106); tamanho suposto
   });
   return g;
 }

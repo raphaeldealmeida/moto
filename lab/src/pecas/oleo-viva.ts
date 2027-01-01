@@ -147,12 +147,15 @@ export function poseOleo(nome: string, g: Giro, abertura: number, ex: number): P
   }
 }
 
-/** Caminho do óleo pelos canais (mm). `mapa`: o da vista de cima, no plano do corte. */
+/** Eixo da tela (mm, no referencial dos GLB): à frente e abaixo do tambor seletor do câmbio, no fundo do motor (P106). É LUGAR_TELA em ref/blender/oleo_ug2.py. */
+export const TELA: P2 = [112, -22];
+const naTela = (l: P3[]): P3[] => l.map(([x, y, z]) => [x + TELA[0], y + TELA[1], z]);
+/** Caminho do óleo pelos canais (mm). */
 export const CAMINHOS: Record<'entra' | 'tela' | 'puxa' | 'empurra' | 'filtro' | 'filtro2' | 'sai', { cor: CorOleo; p: P3[] }> = {
-  entra: { cor: 'puxado', p: [[10, 0, -165.5], [28, 0, -165.5], [41, 0, -164], [45, 0, -150], [45, 0, -128]] },
-  tela: { cor: 'puxado', p: [[45, 0, -128], [45, 0, -112], [38, 0, -104], [28.9, 0, -98], [28.9, 0, -72], [30, 0, -57], [44, 0, -52]] },
-  puxa: { cor: 'puxado', p: [[45, 0, -50], [32, 0, -38], [4, 0, -30], [-10, 0, -15], [-10.3, 0, -3]] },
-  empurra: { cor: 'empurrado', p: [[10, 0, -5], [18, 0, -15.5], [45, 0, -16.5], [62, 0, -15.5], [67.4, 0, -8]] },
+  entra: { cor: 'puxado', p: naTela([[-35, 0, -165.5], [-17, 0, -165.5], [-4, 0, -164], [0, 0, -150], [0, 0, -128]]) },
+  tela: { cor: 'puxado', p: naTela([[0, 0, -128], [0, 0, -112], [-7, 0, -104], [-16.1, 0, -98], [-16.1, 0, -72], [-15, 0, -57], [-1, 0, -52]]) },
+  puxa: { cor: 'puxado', p: [[112, -22, -50], [110.5, -22, -42], [101, -20.5, -34], [80, -16, -27], [52, -11.2, -24], [20, -6.5, -23], [0, -5, -21], [-10.5, -4.5, -12.5], [-10.3, 0, -3]] },
+  empurra: { cor: 'empurrado', p: [[10, 0, -5], [16, -3, -12.6], [35, -5, -13], [50, -5, -13.3], [59, -7, -16.4], [66, -1.4, -15.4], [67.4, 0, -8]] },
   filtro: { cor: 'empurrado', p: [[67.4, 0, -8], [67.3, 0, 10], [67.3, 0, 30], [72, 0, 40], [80, 0, 41]] },
   filtro2: { cor: 'empurrado', p: [[67.4, 0, -8], [90, 0, -4], [112.6, 0, -2], [112.7, 0, 14], [108, 0, 24], [100, 0, 25]] },
   sai: { cor: 'limpo', p: [[90, 0, 44], [90, 0, 25], [90, 0, 6], [90, 0, -12], [90.6, 2, -18.5], [94, 14, -22.5], [102, 40, -22.5], [108, 62, -22.5]] },
@@ -177,5 +180,5 @@ export const COTAS_OLEO: CotaOleo[] = [
   { o: 'Mola, curso do pistão e furos por dentro da válvula', valor: 'aproximados', origem: 'suposto', fonte: 'as fotos mostram o pistão, a mola, a arruela e os dois furos na face, mas não o interior montado' },
   { o: 'Tela', valor: `${mm('oleo.tela_diametro')} × ${mm('oleo.tela_comprimento')}`, origem: 'suposto', fonte: 'forma da prancha 12; o tamanho não é publicado' },
   { o: 'Sentido do óleo na malha da tela', valor: 'de dentro para fora', origem: 'suposto', fonte: 'deduzido da gola aberta do lado da tampa e da ponta fechada do outro lado' },
-  { o: 'Lugar da tela e do filtro, alojamentos e canais', valor: 'aproximados', origem: 'suposto', fonte: 'arranjo das p. 7-4 e 7-5; os três foram postos na mesma altura para caberem num corte só' },
+  { o: 'Lugar da tela e do filtro, alojamentos e canais', valor: 'aproximados', origem: 'suposto', fonte: 'arranjo das p. 7-4 e 7-5. A tela fica no fundo do motor, à frente e abaixo do tambor do câmbio: foto de lado do motor no manual de serviço da FI ABS (p. 89) e prancha 11 da UG2; o ponto exato é suposto (±25 mm). O corte desce um degrau para passar por ela' },
 ];
