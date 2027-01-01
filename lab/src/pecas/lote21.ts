@@ -60,6 +60,6 @@ export function geometriaLote21(s: Subst = {}): Geometria[] {
   const perp: V3 = [-u[2], 0, u[0]];                  // para cima, perpendicular à corrente
   const mid = soma(esc(soma(O, A), 0.5), esc(perp, 0.045));
   g.push({ id: 'p49.1', cor: '#6b7480', explosao: [0, lc * 0.1, 0.03], rotulo: comY(mid, lc * 0.12),
-    formas: [cx(comY(mid, r.yCorrente + lc * 0.02), [L * 0.75, 0.03, 0.004], u)] });
+    formas: [cx(comY(soma(mid, esc(u, 0.045 * Math.sign(-u[0]))), r.yCorrente + lc * 0.02), [L * 0.6, 0.03, 0.004], u)] });
   return g;
 }

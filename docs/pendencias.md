@@ -141,19 +141,19 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P120 | Moto inteira: o endereço guarda a visão (câmera, modo, separação), para compartilhar e relatar erro | página | feito (01/01/2027) |
 | P121 | Triângulo do câmbio: o pinhão do 3D está uns 57 mm baixo; achar medida melhor | 3D | feito (01/01/2027) |
 | P122 | Casca da moto: quadro e carcaça 14 a 20 mm altos em relação às rodas | 3D | feito (01/01/2027) |
-| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | aberta |
-| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | os três nomes feitos (01/01/2027); faltam dois enquadramentos |
-| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | aberta |
+| P123 | Caixa de ar: rebaixo suposto junto ao amortecedor e acabamento da tampa | 3D | pela metade (01/01/2027), parada |
+| P124 | Três nomes de peça que saem do quadro (câmbio, semáforo, alternador) | página | feito (01/01/2027) |
+| P125 | Traseira do tanque interno: suportes entram 5 mm na capa | 3D | pela metade (01/01/2027), parada |
 | P126 | Página 3D "Direção por dentro": caixa de direção em corte, folga e trail | 3D | feito (01/01/2027) |
 | P127 | Aula "Quadro e direção" | aula | feito (01/01/2027) |
-| P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | aberta |
+| P128 | Quadro em 3D, sozinho, com os pontos de fixação e as forças | 3D | feito (01/01/2027) |
 | P129 | Casca: câmeras novas na comparação com a foto, e quatro peças fora do lugar | 3D | aberta |
 | P130 | Cubo e platô da embreagem: aba larga demais e cavidades rasas, abaixo da meta | 3D | feito (01/01/2027) |
 | P131 | Esticador da corrente em caracol também por dentro, nas fichas, na suspensão e no trem de força | 3D | feito (01/01/2027) |
 | P132 | Direção: altura do guidão na moto inteira, pista do rolamento, roscas e fontes que faltam | 3D | feito (01/01/2027) |
 | P133 | Rigidez da mola do garfo: a Aula 16 usa 28 N/mm e o E009 usa 14; ficar com um valor só | conta | feito (01/01/2027) |
-| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | aberta |
-| P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | aberta |
+| P134 | Miúdos: degrau do anel de trava do tensor e lado da aba do cubo | 3D | pela metade (01/01/2027), parada |
+| P135 | Tampa da embreagem 20 mm para fora, mecanismo de troca rente à cesta, saída do radiador, acabamento da balança | 3D | feito (01/01/2027); tampa 7 mm além da faixa e troca em 3,0 |
 | P136 | Casca: para-lama de trás, capa da corrente, suporte do garupa e cilindro mestre de trás, em 3,0 | 3D | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
@@ -1450,10 +1450,14 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P123: caixa de ar, acabamento
 
+**Pela metade (01/01/2027):** tampa da caixa de ar refeita e julgada uma vez (sem correção fechada). O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
+
 **Origem (01/01/2027):** P116. Rebaixo junto ao olhal do amortecedor e tubo 7 mm mais curto são supostos; juízes ainda apontam tampa estreita vista de cima, nervuras da aba quase sumidas, colar liso e anéis rasos (3,53).
 **Fazer e pronto:** tirar o que é suposto com foto ou cota; acertar os quatro pontos; nota dos juízes maior que 3,53, ou o motivo na ficha.
 
 ## P124: nomes de peça fora do quadro
+
+**Feito (01/01/2027):** bomba d'água, vista por cima e radiador inteiros na tela, com teste da peça inteira (`vistas-inteiras.test.ts`).
 
 **Feito (01/01/2027):** os três nomes ("Embreagem", "Roda traseira", "Três fios") cabem no quadro e saíram das exceções. **Falta:** os dois enquadramentos vistos depois (bomba d'água em `#F5-ARREF` e "Pistão" em `#F5-OLEO`).
 
@@ -1462,6 +1466,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer e pronto:** o ponto de cada nome dentro do quadro, na tela larga e no celular, e as três exceções fora de `lab/test/vistas-motor.test.ts`.
 
 ## P125: traseira do tanque interno
+
+**Pela metade (01/01/2027):** regra e medidor prontos, tanque em mudança. O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
 
 **Origem (01/01/2027):** P94. Os suportes de trás do tanque entram 5,0 mm na capa e os prisioneiros 1,1 mm; a escala do tanque pode errar 4 %, uns 15 mm ali atrás.
 **Fazer:** achar foto ou cota que prenda a escala da traseira; acertar suportes e prisioneiros no tanque, e não na capa. Se sobrar tempo, na capa: aresta do lado mais viva, painel preto mais saliente, degrau dos assentos mais nítido.
@@ -1493,6 +1499,8 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Não fazer:** dar rigidez em número (o manual da versão anterior só diz "3 vezes mais rigidez lateral" que outro quadro: citar como frase do fabricante); setas soltas sobre o desenho sem peça que as explique.
 
 ## P128: quadro em 3D, sozinho
+
+**Feito (01/01/2027):** página `#F5-QUADRO` com o contorno perimetral, oito perguntas, as situações (frear, acelerar, lombada na frente e atrás), vantagens com fonte e o preço; quadro na ficha `u25.1` e na moto inteira. Forma: 3,5 de três juízes às cegas. Só pela tela: três juízes acertaram tudo; depois disso só etiquetas e legenda mudaram, sem juízes novos. **Nenhuma foto do quadro nu foi achada:** a forma vem de desenhos do fabricante e das fotos da UG2 com o motor montado. Espessura, interior das vigas e lado direito são supostos. Só verificação; `docs/lotes/referencias-p128.md` e `docs/margens.md`.
 
 **Pedido do dono (01/01/2027):** terceira das três. Espera a P122 (altura do quadro na casca), a P121 com a P111 (pivô da balança) e a P127 (as forças que ele vai mostrar).
 **Tipo do quadro (pedido do dono, 01/01/2027): perimetral (*Perimeter Frame*).** A página diz o nome nos dois idiomas, mostra por que se chama assim (duas vigas saem da caixa de direção, passam pelos lados do motor e chegam à região do pivô da balança) e explica as vantagens.
@@ -1566,11 +1574,15 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 
 ## P134: degrau do anel do tensor e lado da aba do cubo
 
+**Pela metade (01/01/2027):** regra pronta, forma começada. O trabalho está só na cópia local `~/tmp/cli/p124` (branch `cli-p124`), com mudanças sem commit. O CLI parou no limite de uso da chave, que volta em 01/02/2027.
+
 **Origem (01/01/2027):** P113 e P130.
 **Fazer:** tirar o degrau do anel de trava sobre a garra esquerda; no cubo, paredes dos copos e dentes em trapézio do lado da aba (3,33).
 **Pronto:** anel aprovado por maioria de três juízes; lado da aba em 3,5 ou mais, ou o motivo na ficha; rampas, pares que se atravessam e testes iguais.
 
 ## P135: o que ficou da P121, da P111 e da P112
+
+**Feito (01/01/2027), com dois itens abaixo da regra:** a causa do aperto era a bomba de óleo no lugar errado; a troca saiu da cesta e da bomba (cinco pares a menos). Saída do radiador a 32 mm do miolo (fotos: 29 e 35), nota 4,0; balança 3,5. **Não passam:** face do emblema da tampa a 157 mm (eram 166; fotos, 143 ± 7), porque a corrente do comando não deixa entrar mais; troca e tambor, 3,0 (eram 1,67). Só verificação; `docs/lotes/conferencia-p135.md`.
 
 **Origem (01/01/2027):** relatório das três; laudos `cambio-corrente-p121.md` e `bomba-mestre-p112.md`.
 **Fazer:** tampa da embreagem (face do emblema a 143 ± 7 mm do meio nas fotos, 164 a 167 no 3D); mecanismo de troca (a chapa entra 5,9 mm na cesta da embreagem; trinco a 0,9 mm da cesta e a 2,0 da bomba de óleo); saída de baixo do radiador (15 a 20 mm abaixo da foto); reforços e curva da balança, e topo do tambor em degraus, apontados pelos juízes.

@@ -63,6 +63,7 @@ R_VS, R_VE = 43.5, 36.5                                                    # dos
 VA_S, VA_E = encontro(O, R_VS, D, R_VARAO, 1), encontro(I, R_VE, D, R_VARAO, -1)    # eixos dos garfos: o da saída (dois garfos) e o da entrada (um)
 if dist(VA_S, I) < dist(encontro(O, R_VS, D, R_VARAO, -1), I): VA_S = encontro(O, R_VS, D, R_VARAO, -1)
 if dist(VA_E, O) < dist(encontro(I, R_VE, D, R_VARAO, 1), O): VA_E = encontro(I, R_VE, D, R_VARAO, 1)
+FORA = 20.0                                                               # o braço, a haste e o pedal passam por fora do pé do quadro (P128): antes o cubo do pedal ficava dentro dele
 T = (-115.0, -29.8)                                                        # eixo da alavanca de troca, lido na carcaça da p. 89 impressa (606; 291 na moto)
 L_T = dist(D, T); SDIR = ((T[0] - D[0]) / L_T, (T[1] - D[1]) / L_T); ALONGA = L_T - 44.0; APERTA = 33.5 / (33.5 + ALONGA)      # a chapa e a garra foram desenhadas para 44 mm: esticam, e os dentes guardam a largura
 girado = lambda g, r: (D[0] + r * (SDIR[0] * math.cos(g) - SDIR[1] * math.sin(g)), D[1] + r * (SDIR[0] * math.sin(g) + SDIR[1] * math.cos(g)))      # a partir do tambor, contado do eixo de troca
@@ -376,6 +377,10 @@ def seletor():
 
 
 # ---------- Trinco, eixo da troca, garra e pedal. Garra: referencial local com o eixo da troca na origem e +p virado para o tambor ----------
+def para_fora(ob):
+    ob.data.transform(Matrix.Translation((FORA, 0, 0))); return ob
+
+
 def tr(ob):
     ob.data.transform(Matrix.Rotation(angulo(T, D), 4, "X")); return desloca(ob, T)
 
@@ -401,8 +406,8 @@ def troca():
     voltas = [(-23.6 + 6.2 * i / (nv * k), PT[0] + 8.4 * math.cos(2 * math.pi * i / k + f0), PT[1] + 8.4 * math.sin(2 * math.pi * i / k + f0)) for i in range(nv * k + 1)]
     entra(pronta(tubo([(-24.1, *ga), (-23.8, ga[0] * 0.8 + PT[0] * 0.2, ga[1] * 0.8 + PT[1] * 0.2)] + voltas + [(-17.4, PT[0] + 8.4 * math.cos(f0) - 8 * math.sin(f0), PT[1] + 8.4 * math.sin(f0) + 8 * math.cos(f0))], 0.65, 10), "mola_trinco"))
     # Eixo com a chapa principal soldada: duas pontas viradas (batentes), aba da mola de retorno e janela da mola da garra
-    e = solido([(circ(5.6, (0, 0), 56), DENTRO - 44), (circ(6.5, (0, 0), 56), DENTRO - 43), (circ(6.5, (0, 0), 56), 167)], "x"); ser = [(r * math.cos(2 * math.pi * i / 80), r * math.sin(2 * math.pi * i / 80)) for i in range(80) for r in ((6.45 if i % 4 < 2 else 5.8),)]
-    menos(e, menos(cx(9, 152, 180, O), px(ser, 150, 181)), menos(cx(9, 161, 163.4, O), cx(5.2, 160, 164.4, O))); pronta(tr(e), "eixo_troca")
+    e = solido([(circ(5.6, (0, 0), 56), DENTRO - 44), (circ(6.5, (0, 0), 56), DENTRO - 43), (circ(6.5, (0, 0), 56), 167 + FORA)], "x"); ser = [(r * math.cos(2 * math.pi * i / 80), r * math.sin(2 * math.pi * i / 80)) for i in range(80) for r in ((6.45 if i % 4 < 2 else 5.8),)]
+    menos(e, menos(cx(9, 152 + FORA, 180 + FORA, O), px(ser, 150 + FORA, 181 + FORA)), menos(cx(9, 161 + FORA, 163.4 + FORA, O), cx(5.2, 160 + FORA, 164.4 + FORA, O))); pronta(tr(e), "eixo_troca")
     # Chapa pela foto da p. 9-24 (P135), medida em (p, q) com os 69,6 mm do eixo de troca ao tambor como régua: um chifre alto e virado atrás, bico curto na frente,
     # cava em volta da estrela, janela comprida da mola da unha e, embaixo, a aba com o rasgo do pino de retorno
     L = ALONGA; y = lambda p, q, r: (p, TRAS * q, r); faixa = lambda *C: [px(casco([c0, c1], 36), -36, -33) for c0, c1 in zip(C, C[1:])]
@@ -424,15 +429,15 @@ def troca():
     # Braço de fora, tirante e pedal (as três peças formam um paralelogramo)
     lig = lambda a, bb, r: ligar(a, bb, r, 28)
     y0, z0 = T; b2 = mais(cx(10, 153, 160, T, 48), px(casco([(y0, z0, 7.5), (y0 - 34, z0, 5.5)], 48), 153.6, 159.4), cx(3, 158, 171, (y0 - 34, z0), 28)); menos(b2, px([(y0 - 0, z0 - 0.8), (y0 + 14, z0 - 0.8), (y0 + 14, z0 + 0.8), (y0, z0 + 0.8)], 150, 164), cx(6.62, 150, 164, T, 48))
-    pronta(b2, "braco_externo", 0.5)
-    Q = PED; h = mais(lig((167.5, y0 - 34, z0 - 5), (167.5, Q[0] - 34, Q[1] + 5), 2.7), *[mais(cx(6.4, 163.8, 170.6, c, 40)) for c in ((y0 - 34, z0), (Q[0] - 34, Q[1]))]); menos(h, *[cx(3.15, 160, 175, c, 28) for c in ((y0 - 34, z0), (Q[0] - 34, Q[1]))]); pronta(h, "tirante", 0.4)
+    para_fora(b2); pronta(b2, "braco_externo", 0.5)
+    Q = PED; h = mais(lig((167.5, y0 - 34, z0 - 5), (167.5, Q[0] - 34, Q[1] + 5), 2.7), *[mais(cx(6.4, 163.8, 170.6, c, 40)) for c in ((y0 - 34, z0), (Q[0] - 34, Q[1]))]); menos(h, *[cx(3.15, 160, 175, c, 28) for c in ((y0 - 34, z0), (Q[0] - 34, Q[1]))]); para_fora(h); pronta(h, "tirante", 0.4)
     ALV = 172.5
     # Alavanca de pé: braço chato que afina e sobe de leve para a frente, com a ponteira de borracha atravessada, onde o pé encosta
     C = [(0, 0, 10.0), (3, 26, 6.6), (9, 58, 5.4), (15, 92, 5.0), (12, 128, 7.4)]; C = [(Q[0] + y, Q[1] + z, rr) for y, z, rr in C]; pe = C[-1][:2]
     p = mais(cx(10.5, 163, 183, Q, 48), px(casco([(Q[0], Q[1], 9), (Q[0] - 34, Q[1], 5)], 40), ALV, 178.5), cx(3, 161.5, 175, (Q[0] - 34, Q[1]), 28), *[px(casco([c0, c1], 40), ALV + 0.5, 179.5) for c0, c1 in zip(C, C[1:])], cx(5, 174, 224, pe, 32))
-    fundido(p, 0.9, 4, 5000); menos(p, cx(6.1, 150, 200, Q, 40)); pronta(p, "pedal")
-    bo = mais(cx(8.4, 182, 222.6, pe, 40), cx(11.4, 219.6, 223.4, pe, 40), cx(10.6, 181.6, 184.4, pe, 40), *[cx(9.8, 186.2 + 3.7 * k, 188.4 + 3.7 * k, pe, 40) for k in range(9)]); menos(bo, cx(5.4, 170, 230, pe, 40)); pronta(bo, "borracha_pedal", 0.3)
-    pronta(mais(cx(6, 156, 184, Q, 40), px(circ(9, Q, 6), 183.4, 188)), "pino_pedal", 0.3)
+    fundido(p, 0.9, 4, 5000); menos(p, cx(6.1, 150, 200, Q, 40)); para_fora(p); pronta(p, "pedal")
+    bo = mais(cx(8.4, 182, 222.6, pe, 40), cx(11.4, 219.6, 223.4, pe, 40), cx(10.6, 181.6, 184.4, pe, 40), *[cx(9.8, 186.2 + 3.7 * k, 188.4 + 3.7 * k, pe, 40) for k in range(9)]); menos(bo, cx(5.4, 170, 230, pe, 40)); para_fora(bo); pronta(bo, "borracha_pedal", 0.3)
+    pronta(mais(cx(6, 181.3, 204, Q, 40), px(circ(9, Q, 6), 203.4, 208)), "pino_pedal", 0.3)
     # Paredes da carcaça e rolamentos, em forma simples
     fora = casco([(*O, 60 * E), (*I, 48 * E), (*D, 32), (*T, 22), (*PT, 14), (T[0] - 24, T[1] - 11, 8)], 72)
     furos = lambda a, bb, l: [cx(r, a, bb, c, 56) for c, r in l]

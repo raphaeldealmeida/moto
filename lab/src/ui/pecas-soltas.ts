@@ -110,6 +110,9 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     const { lugarDirecao, PARTES_DIR } = await import('../pecas/direcao-viva'), l = lugarDirecao(), LISO: Record<string, number> = { fundido: 0.6, plastico: 0.8, escuro: 0.7, aco: 0.35, latao: 0.4 };
     return { lugar: base(l.x, l.y, l.z, l.o), cor: (n) => PARTES_DIR[n].cor, aspereza: (n) => LISO[PARTES_DIR[n].acab] };
   }],
+  ['quadro', async () => {      // eixos da moto, origem no contato do pneu de trás; a caixa de direção da P126 vem no mesmo arquivo (P128)
+    const { PARTES_Q } = await import('../pecas/quadro-vivo'); return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1]), cor: (n) => PARTES_Q[n].cor };
+  }],
   ['roda-d', async () => {
     const [{ referencias }, { corRoda }] = await Promise.all([import('../pecas/freio-d'), import('./freiod/roda')]);
     return { lugar: base([1, 0, 0], [0, 1, 0], [0, 0, 1], referencias().eixoRoda), cor: corRoda };

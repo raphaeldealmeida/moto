@@ -317,7 +317,7 @@ else:
         C = curva(P, retas="if"); pronta(cano(C, ro, ri), nome)
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
-    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-15, 50, 60), T(-15, 95, 62), T(-6, 128, 68), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
+    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-12, 50, 61), T(6, 88, 66), T(30, 124, 80), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
     # P135: a boca do tubo em T fica onde a abraçadeira aparece nas fotos do giro (926,4; 81,6; 419,9), 9 mm acima dela
     u = Vector((0.33, -0.08, 0.94)).normalized(); P0 = W(929.4, -82.3, 428.4); BI, BF = R(*SAI_C), R(*SAI_D); w = (BF - BI).normalized()
     mang("mangueira_fria", [BF - w * 9, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)

@@ -40,6 +40,7 @@ const MONTAR: Record<string, (el: HTMLElement, arg?: string, visao?: string) => 
   'F5-FREIOT': (el) => { void import('./ui/f5freiot').then((m) => m.montarF5FreioT(el)); },   // `pinca` e `nova`, endereços de antes, abrem a mesma página
   'F5-SUSPT': (el) => { void import('./ui/f5susptras').then((m) => m.montarF5SuspTras(el)); },   // `passeio` abre a mesma página, que já começa no passeio
   'F5-DIRECAO': (el) => { void import('./ui/f5direcao').then((m) => m.montarF5Direcao(el)); },
+  'F5-QUADRO': (el) => { void import('./ui/f5quadro').then((m) => m.montarF5Quadro(el)); },
   'F5-ARREF': (el, arg) => { void import('./ui/f5arrefece').then((m) => m.montarF5Arrefece(el, arg)); },   // `dentro` começa na bomba aberta
   'F5-OLEO': (el, arg) => { void import('./ui/f5lubrifica').then((m) => m.montarF5Lubrifica(el, arg)); },   // `dentro` começa na bomba aberta
   'F5-ELET': (el, arg) => { void import('./ui/f5unica').then((m) => m.montarF5Unica(el, arg)); },   // `partida`, `dentro`, `mexer` e `desmontar` abrem no ponto certo da mesma página

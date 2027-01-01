@@ -8,7 +8,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
 const sv = http.createServer((q, r) => { let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p.endsWith('/')) p += 'index.html'; const a = path.join(D, p.replace('/moto/', '')); if (!fs.existsSync(a) || !fs.statSync(a).isFile()) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[path.extname(a)] ?? 'application/octet-stream' }); fs.createReadStream(a).pipe(r); });
 await new Promise((r) => sv.listen(0, '127.0.0.1', r)); const B = `http://127.0.0.1:${sv.address().port}/moto/`;
 let falhas = 0, n = 0; const ok = (b, t) => { n++; if (!b) { falhas++; console.log('✗', t); } };
-const ROTAS = ['CAT/roda.t', 'CAT/ug2/prancha-30', 'F5', 'F5-FREIOT', 'F5-DIRECAO', 'F5-SUSPT', 'F5-TREM', 'F5-TREM/cambio', 'F5-TREM/valvulas', 'F5-ARREF', 'F5-OLEO', 'F5-INJ', 'F5-ELET', 'F5-OLEO/legada', 'F5/legada'];
+const ROTAS = ['CAT/roda.t', 'CAT/ug2/prancha-30', 'F5', 'F5-FREIOT', 'F5-DIRECAO', 'F5-QUADRO', 'F5-SUSPT', 'F5-TREM', 'F5-TREM/cambio', 'F5-TREM/valvulas', 'F5-ARREF', 'F5-OLEO', 'F5-INJ', 'F5-ELET', 'F5-OLEO/legada', 'F5/legada'];
 
 async function sessao(nome, rotas, [w, h], tema) {
   const c = await abrirChrome(`galeria-${nome}`); await c.tamanho(w, h); const js = (x) => c.rodar(`(async()=>{const espera=async(f,ms=15000)=>{const t=Date.now();while(Date.now()-t<ms){const v=f();if(v)return v;await new Promise(r=>setTimeout(r,60))}return null};${x}})()`);
