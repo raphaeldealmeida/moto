@@ -136,6 +136,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P115 | Tampa central do tanque, moldura da rabeta e aba do painel: subir à meta dos juízes | 3D | aberta |
 | P116 | Lugar do motor no 3D: uns 36 mm alto, com o cilindro 11° deitado demais e o triângulo do câmbio girado | 3D | aberta |
 | P117 | Filtro de gasolina em linha: código e cotas da UG2, pelos anúncios que só abrem no navegador | catálogo | aberta |
+| P118 | Embreagem assistida e deslizante (A&S) funcionando em 3D, e acertar a Aula 7 com a página do trem de força | 3D e aula | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -1358,3 +1359,16 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Origem (01/01/2027):** P103. Os anúncios do Mercado Livre México e do eBay recusaram o acesso sem navegador; os endereços estão em `docs/fontes-sites.md`.
 **Fazer:** abrir os anúncios no navegador de verdade, sem contornar CAPTCHA; registrar código, versão e cotas; acertar a ficha e o tamanho do desenho.
 **Pronto:** código da UG2 confirmado, ou a dúvida mantida com o que se achou.
+
+## P118: embreagem assistida e deslizante em 3D
+
+**Pedido do dono (01/01/2027):** nenhuma tela mostra o mecanismo funcionando. Hoje só a Aula 7 o explica, em texto ("Embreagem deslizante (slipper)"); `#F5-TREM/embreagem` e a E013 apenas o citam e dizem que as rampas não foram desenhadas.
+**Divergência a resolver primeiro:** a Aula 7 diz que o manual da UG2 só cita a deslizante e que a assistida é da versão indiana de 2026. A página do trem de força e a P52 dizem que a UG2 tem as duas. Fontes: ficha da UG2 (`MU Pulsar 200 NS FI ABS UG2 2025.pdf`, "Slipper Clutch"); manual do proprietário de outubro de 2026 (`Pulsar_NS200_JL31.pdf`, p. 38 do PDF: "Assist & Slipper", manete leve, sem tranco ao reduzir, leve pulsação na manete é normal); prancha 17 da UG2 (3 molas). Conferir de que versão é cada um e deixar as telas iguais, dizendo o que é da moto do dono e o que não se sabe.
+**Ler:** P52, P53, P110 e P114; `docs/lotes/conferencia-p110.md` (cubo da N250 e conjunto da Dominar 400, da mesma família); `lab/src/pecas/embreagem.ts`, `lab/src/ui/embreagem/`; skills `mecanismo-vivo` e `referencias`.
+**Fazer, no mesmo trabalho da P114 e depois dela** (o cubo e as molas certos vêm antes das rampas):
+1. Procurar foto das rampas no cubo e no platô (NS200 UG2; senão, a mesma família, rotulada).
+2. Desenhar as rampas dos dois lados e pôr três situações na página da embreagem: acelerando (a força do motor sobe a rampa e aperta os discos), reduzindo de uma vez (a roda empurra, a outra rampa afasta o platô e os discos patinam) e manete puxada. Um controle do sentido e do tamanho do torque, com o afastamento ampliado e dito.
+3. Pelo menos uma pergunta no roteiro, com vista de perto das rampas, e o que o piloto sente: manete leve, sem tranco, leve pulsação.
+4. Ligar com a Aula 7 (`comum/assuntos.js`), corrigir o texto dela e a nota da página, e pôr os termos no glossário.
+**Pronto:** a divergência resolvida com a fonte; três juízes sem contexto explicam, só pela tela, o que acontece ao acelerar e ao reduzir de uma vez (regra escrita antes, maioria para passar); nada se atravessa nas três situações nem ao separar; celular, claro e escuro conferidos; testes passam.
+**Não fazer:** inventar ângulo, força ou torque de escape: sem fonte, é desenho rotulado como suposto e sem número; mudar a conta da E013; passar peça da N250 ou da Dominar 400 por peça da NS200.
