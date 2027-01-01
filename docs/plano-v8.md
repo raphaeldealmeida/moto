@@ -1,4 +1,4 @@
-<!-- Plano v8, rev. 301 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
+<!-- Plano v8, rev. 302 (01/01/2027). Este arquivo é o plano do projeto e a fonte da verdade: edite-o direto.
      Até a rev. 150 o original era um documento no Claude Docs (https://claude.ai/artifact/Kn4ADjwaYupbUjML3x8x12), que não é mais usado.
      As duas figuras (arquitetura e roteiro de fases) foram redesenhadas em Mermaid na rev. 152, a partir do texto do plano e do histórico do Git:
      não são cópia das originais. -->
@@ -583,12 +583,12 @@ Em subagentes, **até dois de cada vez**, cada um na sua worktree. Quando um aca
 
 | Ordem | Pendência | Situação | Não roda junto com |
 |---|---|---|---|
-| 1 | P99 · debaixo do tanque | em andamento | |
-| feita | P95 · tampas laterais | 01/01/2027 | |
-| 2 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | em andamento | |
-| 3 | P91, lote 2 · malhas prontas em "Peças por dentro" | espera a P99 | as que mexem em `moto.ts` |
-| 4 | P100 · espaço no arquivo da casca. Entrou aqui porque o arquivo está cheio e trava a 6, a 7, a 8 e a 11 | espera vaga | as que mexem na casca ou em `moto.ts` |
-| 5 | P82 · pinhão com o passo da 520 | espera vaga | P53 |
+| feitas | P99 · debaixo do tanque; P95 · tampas laterais | 01/01/2027 | |
+| 1 | Correções rápidas, um agente só: P60, P66, P65, P64, P67, P51 | em andamento | |
+| 2 | P91, lote 2 · malhas prontas em "Peças por dentro" | em andamento | as que mexem em `moto.ts` |
+| 3 | P82 · pinhão com o passo da 520, e P102 · sensor de temperatura. A P102 entrou aqui por ser pequena e caber no mesmo agente | espera vaga | P53 |
+| 4 | P100 · espaço no arquivo da casca. Trava a 6, a 7, a 8 e a 11 | espera a 2 | as que mexem na casca ou em `moto.ts` |
+| 5 | P101 · inclinar a admissão. Entrou aqui porque muda uma página em uso e não mexe na casca: roda junto com as de baixo | espera vaga | |
 | 6 | P92, grupo A · tampa central do tanque, moldura da rabeta, aba do painel, defletores do radiador | espera a P100 | as que mexem na casca |
 | 7 | P94 · capa do tanque | espera a P100 | as que mexem na casca |
 | 8 | P91, lotes 3 a 6 · o que ainda é da moto antiga | espera a P100 | as que mexem na casca |
@@ -711,8 +711,10 @@ Cada pendência tem um código (P01 a P28). O escopo executável, os arquivos a 
 - [x] P96 · Moto inteira em 3D: ao separar as peças, a tampa da embreagem sai por fora de todas, com o mesmo espaço que há entre as outras, e a câmera acompanha a peça em destaque (31/12/2026). Só verificação.
 - [x] P97 · Caixa do filtro de ar (DT581064) em 3D detalhado na injeção, na moto inteira e nas fichas, com vista explodida (01/01/2027). Forma 3,6; a tampa com duto ficou em 3,0, com o duto encurtado (P99). Só verificação.
 - [x] P98 · Injeção: tanque detalhado da UG2 em todas as vistas, com bomba, sensor e gasolina no lugar (01/01/2027). Só verificação.
-- [ ] P99 · Debaixo do tanque: acertar juntos o lugar da unidade do ABS, da bomba e do duto de ar; a bomba entra até 7 mm nos parafusos das mangueiras, e o duto está curto.
+- [x] P99 · Debaixo do tanque: unidade do ABS, radiador e duto de ar acertados juntos pela nota de treinamento; nada mais se atravessa (01/01/2027). Tampa com o duto em 3,3, abaixo da meta (P101). Só verificação.
 - [ ] P100 · Arquivo da moto inteira no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças.
+- [ ] P101 · Injeção: inclinar juntos corpo de borboleta, injetor, tubo e caixa de ar, e devolver ao duto a forma da peça solta.
+- [ ] P102 · Arrefecimento: sensor de temperatura na face de trás do cabeçote, como na prancha 2 da UG2.
 - [x] P89 · Unidade do ABS (JR131984) em 3D detalhado, com suporte, guia e as quatro mangueiras nas ligações, nos dois freios, na ficha e na moto inteira (31/12/2026). Forma 3,83; lugar e caminho das mangueiras supostos; folga com o quadro não conferida. Só verificação; laudo `docs/lotes/conferencia-p89.md`.
 - [ ] P82 · Câmbio: refazer o pinhão da corrente com o passo da 520 (15,875 mm); hoje está com 12,7 mm.
 - [x] P87 · Peças em volta das rodas (31/12/2026): rodas fônicas, sensores, disco traseiro, eixos de 15 mm e rolamentos de norma no lugar que as fotos e as pranchas mostram, sem colisão com a roda girando. Sensor e parafusos abaixo da meta dos juízes. Só verificação; laudo `docs/lotes/conferencia-p87.md`.

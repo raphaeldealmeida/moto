@@ -1071,7 +1071,7 @@
        "texto": "Ver funcionando"
       }
      ],
-     "nota": "Forma pelas fotos dos anúncios 00515515 e 00531750 (caixa) e 00515524 (tampa com duto) da ChapaMotoParts, pelo inventário de um juiz sem contexto e pela prancha 19 da UG2. Os anúncios não citam o DT581064; a caixa é a da prancha 19, e a foto da tampa mostra um código moldado que começa por DT58100, só em parte legível. A escala vem do elemento (160 × 175 mm do BMC FM01021 e 26 mm do K&N BA-3717, paralelos). Conferência independente: nessa escala o furo do tubo de ligação dá uns 43 mm, e a boca do corpo de borboleta tem 44,8 mm por fora. Adaptado para caber na moto em 3D: o duto é uns 25 % mais curto do que na foto e faz um S, porque a unidade do ABS, de lugar estimado, ocupa o lugar da curva; a parede de trás fica uns 5 mm mais para dentro e o degrau dela, uns 15 mm mais alto, por causa do olhal do amortecedor. Supostos: a altura do duto, o papel do elemento, a parte de dentro do tubo de ligação e o respiro. Três juízes sem contexto: 3,6, 3,5 e 3,7 no geral; caixa de baixo de 3,7 a 4,2, elemento de 3,6 a 4,0, tampa com duto de 3,0 a 3,1. A tampa fica abaixo da meta de 3,5 pelo duto encurtado; com o comprimento da foto, que atravessa a unidade do ABS, três outros juízes deram a ela de 3,4 a 4,0. Só verificação; nada foi medido",
+     "nota": "Forma pelas fotos dos anúncios 00515515 e 00531750 (caixa) e 00515524 (tampa com duto) da ChapaMotoParts, pelo inventário de um juiz sem contexto e pela prancha 19 da UG2. Os anúncios não citam o DT581064; a caixa é a da prancha 19, e a foto da tampa mostra um código moldado que começa por DT58100, só em parte legível. A escala vem do elemento (160 × 175 mm do BMC FM01021 e 26 mm do K&N BA-3717, paralelos). Conferência independente: nessa escala o furo do tubo de ligação dá uns 43 mm, e a boca do corpo de borboleta tem 44,8 mm por fora. Duto (P99): 322 mm no eixo, fora da tampa, contra uns 347 mm nas seis fotos (93 %), com onze anéis; passa por cima do cabeçote e atrás da unidade do ABS, como na nota de treinamento da FI USD (p. 37 e 47, versão anterior) e num vídeo da moto sem o tanque. Nas fotos ele sobe uns 27° em relação à tampa; aqui sai deitado, porque na moto a caixa pende para a frente e no 3D ela está na horizontal. Adaptado para caber na moto em 3D: a parede de trás fica uns 5 mm mais para dentro e o degrau dela, uns 15 mm mais alto, por causa do olhal do amortecedor. Supostos: a altura do duto, o papel do elemento, a parte de dentro do tubo de ligação e o respiro. Juízes sem contexto: na P97, 3,6, 3,5 e 3,7 no geral, caixa de baixo de 3,7 a 4,2 e elemento de 3,6 a 4,0; na P99, só a tampa com o duto, 3,4, 3,2 e 3,4 (média 3,3; a versão anterior, na mesma rodada, 2,8). Fica abaixo da meta de 3,5: o duto faz um S na saída da caixa e a curva é mais redonda que a real, as orelhas ficam mais perto da boca, e o X e os degraus da tampa são rasos. Só verificação; nada foi medido",
      "centrar": true
     },
     "vista": "moto"
@@ -1252,6 +1252,17 @@
      "vendedor": "Chapamotoparts",
      "data": "2026-12-31",
      "sha256": "36fe04048bff45a2f23fac3c34ce378d8b68bd23f4c7c78c2fd3b5dd906b3b03"
+    },
+    {
+     "arquivo": "catalogo/fotos/DT581064-tanque-fora-duto-yt-1.jpg",
+     "tipo": "anuncio",
+     "url": "https://i.ytimg.com/vi/FiQcm-Ry5bM/maxresdefault.jpg",
+     "documento": "https://www.youtube.com/watch?v=FiQcm-Ry5bM",
+     "local": "foto 1 do anúncio \"Como remover o tanque da Bajaj Ns 200.\"; quadro do vídeo (01/05/2026), moto sem o tanque, vista de cima: a unidade do ABS atrás da coluna de direção e, logo atrás dela, a curva do duto de ar que sai da tampa do filtro; o anúncio não mostra o código da peça",
+     "loja": "YouTube",
+     "vendedor": "BetinhoRj",
+     "data": "2027-01-01",
+     "sha256": "76edea2b87aeb6a865cd552662aa4ea692162444de6639fe5f4d3d3258724f34"
     }
    ],
    "compra": [

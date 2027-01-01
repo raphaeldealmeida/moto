@@ -143,7 +143,7 @@ export function cenaInjecao(est: Estudio) {
     return ([[-84, 0.55 * y], [-38, 0.7 * y], [-17, y], [17, y], [36, 0.7 * y], [72, 0.35 * y], [93, -2 + 0.25 * y], [108, -9 + 0.2 * y], [119, -21], [122, -36]] as [number, number][]).map(([x, h], i): P3 => (i ? noDuto([x, h, -3], 2) : [x, h, -3]))
       .concat([[124 + 9 * lado, -45, -3], [136 + 10 * lado, -58, -3], [143 + 16 * lado, -61, -3]]);
   };
-  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, [52, 0, -4], [75, 0, -4], [93, -2, -4], [108, -9, -4], [119, -21, -4], [122, -36, -4], [128, -48, -3], [140, -60, -3]];
+  const desvio: P3[] = [[-84, 4, -5], [-44, 4, -5], ...CAMINHOS.desvio, [52, 0, -4], [72, -1, -4], [88, -8, -4], [102, -21, -4], [114, -41, -4], [121, -60, -4], [128, -82, -3], [140, -94, -3]];
   /** Com a caixa do filtro à vista, o ar vem de longe: pelo duto da tampa, através do papel, até o corpo de borboleta. */
   const ANTES = [1, -1].map((lado) => [...DUTO_AR.map(([x, y, z]): P3 => [x, y + 5 * lado, z]), ...dentroDaCaixa(lado)]);
   const daqui = (pts: P3[], lado: number): P3[] => [...lisa(ANTES[lado]), ...pts.slice(1)];
@@ -196,7 +196,7 @@ export function cenaInjecao(est: Estudio) {
   const C: P3 = [-348, 116, -60];
   const SINAIS: P3[][] = [
     [[0, -34, 44], [-30, -30, 66], [-110, 40, 20], [-230, 90, -40], C], [[-14, 42, 30], [-70, 80, 10], [-220, 110, -40], C],
-    [[144, 57, 0], [110, 92, -10], [0, 100, -30], [-180, 128, -50], C], [[182, -180, -24], [100, -168, -50], [-60, -90, -56], [-230, 40, -60], C], [[203, 24, 0], [190, 100, -20], [40, 128, -40], [-180, 142, -55], C],
+    [[110, 23, 0], [104, 88, -12], [0, 100, -30], [-180, 128, -50], C], [[182, -214, -24], [100, -196, -50], [-60, -90, -56], [-230, 40, -60], C], [[203, -10, 0], [196, 96, -24], [40, 128, -40], [-180, 142, -55], C],
   ];
   const ORDEM: P3[] = [C, [-220, 80, -34], [-90, 70, -12], [-28, 68, -4], noInjetor(33, 21)];
   const mapaLuz = luz('176,86,232');
@@ -229,7 +229,7 @@ export function cenaInjecao(est: Estudio) {
   }
 
   // ---------- Faísca na queima, e a bobina que liga ----------
-  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V([143, -41, -2])); gG.add(faisca);
+  const faisca = clarao('#ffb020', 0.02); faisca.position.copy(V([143, -75, -2])); gG.add(faisca);
 
   // ---------- Luz e sombra: a sombra se ajusta ao que se olha, e um apoio escuro, embaixo, dá o chão nos cortes ----------
   const sol = cena.children.find((o): o is THREE.DirectionalLight => o instanceof THREE.DirectionalLight && o.castShadow)!; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 4; sol.shadow.bias = -0.0003; sol.intensity = 2.5;
@@ -347,7 +347,7 @@ export function cenaInjecao(est: Estudio) {
     // O ar entra: uma seta na boca do corpo.
     seta(F.ar, s && (o === 'tubo' || o === 'corpo') && livreOu(o), dt, quente, o === 'tubo' ? [[-64, -14, 2], [-38, -10, 2]] : [[-86, 0, 0], [-46, 0, 0]], COR.ar, o === 'tubo' ? 1.4 : 1.2 + 2.4 * (q.mov.borboleta / 80), 0x0a2c55);
     const sobe = Math.sin(a) < -0.25 ? 1 : Math.sin(a) > 0.25 ? -1 : 0;
-    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, sobe > 0 ? [[192, -88, 0], [192, -52, 0]] : [[192, -52, 0], [192, -88, 0]], COR.sentido, 1.6);
+    seta(F.pistao, s && o === 'ciclo' && livre && q.gira && sobe !== 0, dt, quente, sobe > 0 ? [[192, -122, 0], [192, -86, 0]] : [[192, -86, 0], [192, -122, 0]], COR.sentido, 1.6);
   }
   const livreOu = (o: VerI) => o !== 'tubo' || kCorte > 0.95;
 

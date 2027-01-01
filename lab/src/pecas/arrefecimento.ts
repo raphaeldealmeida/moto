@@ -34,9 +34,9 @@ export function refArref(s: Subst = {}): RefArref {
   const tr = refTrem(s);
   const lado = LADO_BOMBA;
   const a = valor('arrefecimento.radiador_inclinacao', s);
-  // O topo do núcleo pende para trás (acompanha o garfo): a face olha para a frente e um pouco para cima.
+  // Negativa: o topo do núcleo pende para a frente, e a face olha para a frente e para baixo (nota de treinamento da FI USD, p. 45; P99).
   const n: V3 = [Math.cos(a), 0, Math.sin(a)];              // normal do núcleo, para a frente
-  const wTopo: V3 = [-Math.sin(a), 0, Math.cos(a)];         // no plano do núcleo, para cima (e um pouco para trás)
+  const wTopo: V3 = [-Math.sin(a), 0, Math.cos(a)];         // no plano do núcleo, para cima (e para a frente)
   const radiador: V3 = [valor('arrefecimento.radiador_x', s), 0, valor('arrefecimento.radiador_z', s)];
   const largura = valor('arrefecimento.radiador_largura', s);
   const altura = valor('arrefecimento.radiador_altura', s);
@@ -166,8 +166,8 @@ export function geometriaArref(s: Subst = {}): Geometria[] {
     id: 'arref.mangueira_radiador_t', cor: '#1d1f22', explosao: [0.1, lado * 0.06, -0.06], rotulo: soma(esc(soma(r.saidaRadiador, r.juncaoT), 0.5), [0.04, lado * 0.03, 0]),
     formas: [{
       tipo: 'tubo', raio: rm, pontos: [
-        soma(r.saidaRadiador, esc(n, -0.007)), soma(r.saidaRadiador, esc(n, -0.04)), soma(r.saidaRadiador, [-0.06, 0, -0.08]),
-        soma(r.juncaoT, [0.03, 0, 0.06]), soma(r.juncaoT, [0, 0, 0.025]),
+        soma(r.saidaRadiador, esc(n, -0.007)), soma(r.saidaRadiador, esc(n, -0.03)),
+        soma(r.juncaoT, [0.01, 0, 0.05]), soma(r.juncaoT, [0, 0, 0.025]),
       ],
     }],
   });

@@ -1761,7 +1761,7 @@
     {
       "id": "abs.x",
       "nome": "Posição da unidade ABS à frente do contato traseiro",
-      "valor": 0.89,
+      "valor": 0.94,
       "unidade": "m",
       "faixa": [
         0.88,
@@ -1769,12 +1769,13 @@
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "p. 126, figuras 3 e 4 (ABS hose routine SOP; versão anterior, painel de antes do TFT): os dois desenhos, lidos pela unidade, pelo garfo e pela viga do quadro, dão uns 0,94 m (0,90 a 0,97). O valor é o mais perto disso em que o suporte não bate no radiador do 3D, que tem lugar suposto"
+        "local": "p. 126, figuras 3 e 4 (ABS hose routine SOP; versão anterior, painel de antes do TFT): os dois desenhos, lidos pela unidade, pelo garfo e pela viga do quadro, dão uns 0,94 m (0,90 a 0,97). Na p. 37, com o tanque fora, a unidade fica atrás da coluna de direção, acima do radiador e à frente da boca do duto de ar; a mesma ordem aparece numa moto de verdade (youtube.com/watch?v=FiQcm-Ry5bM)"
       },
-      "variante": "FI USD (Anexo C)"
+      "variante": "FI USD (Anexo C)",
+      "nota": "Era 0,89 m até a P99 (01/01/2027), porque o radiador do 3D, com o topo pendendo para trás, ocupava o lugar do suporte."
     },
     {
       "id": "abs.altura",
@@ -4487,7 +4488,7 @@
     {
       "id": "arrefecimento.radiador_x",
       "nome": "Radiador: centro do núcleo, à frente do contato traseiro",
-      "valor": 1.04,
+      "valor": 1.022,
       "unidade": "m",
       "faixa": [
         0.98,
@@ -4495,18 +4496,18 @@
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Arranjo do fluxograma do líquido do manual de serviço (cap. 4, p. 4-4: radiador à frente do cabeçote, atrás da roda dianteira, ventoinha entre o núcleo e o motor) e da vista explodida (p. 4-2). Sem escala na figura: valor escolhido para caber entre o cabeçote (desenhado pelo trem de força) e o pneu dianteiro"
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "p. 45 e 36 (moto inteira de lado, sem as carenagens; versão anterior, painel de antes do TFT), com a escala pelos centros das duas rodas (moto.entre_eixos): as capas do radiador vão de uns 0,92 a 1,10 m, e o radiador, atrás delas, fica com o centro em uns 0,99 m. A casca da moto (P70), pelas fotos de lado, tem 1,004 m. O valor é o mais perto disso em que a ventoinha não bate no cabeçote nem na tampa do termostato do 3D, cujo motor está 1 cm à frente do desenho"
       },
       "variante": "NS200",
-      "nota": "Só posiciona o desenho (P10.2)."
+      "nota": "Só posiciona o desenho (P10.2). Era 1,04 m, suposto, até a P99."
     },
     {
       "id": "arrefecimento.radiador_z",
       "nome": "Radiador: altura do centro do núcleo",
-      "valor": 0.6,
+      "valor": 0.5675,
       "unidade": "m",
       "faixa": [
         0.55,
@@ -4514,32 +4515,32 @@
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Arranjo do fluxograma do líquido do manual de serviço (cap. 4, p. 4-4: radiador à frente do cabeçote, atrás da roda dianteira, ventoinha entre o núcleo e o motor) e da vista explodida (p. 4-2). Sem escala na figura: valor escolhido para caber entre o cabeçote (desenhado pelo trem de força) e o pneu dianteiro"
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "p. 45 e 36 (moto inteira de lado, sem as carenagens; versão anterior, painel de antes do TFT), com a escala pelos centros das duas rodas (moto.entre_eixos): centro do radiador em uns 0,55 m, atrás das capas. Vale a altura da casca da moto (P70), lida nas fotos de lado: 0,5675 m"
       },
       "variante": "NS200",
-      "nota": "Só posiciona o desenho (P10.2)."
+      "nota": "Só posiciona o desenho (P10.2). Era 0,60 m, suposto, até a P99."
     },
     {
       "id": "arrefecimento.radiador_inclinacao",
-      "nome": "Radiador: inclinação do núcleo (topo para trás)",
-      "valor": 0.3,
+      "nome": "Radiador: inclinação do núcleo (negativa: topo para a frente)",
+      "valor": -0.594,
       "unidade": "rad",
       "faixa": [
-        0.15,
-        0.45
+        -0.65,
+        -0.2
       ],
       "status": "estimado",
       "confianca": "baixa",
-      "metodo": "suposicao",
+      "metodo": "foto-calibrada",
       "fonte": {
-        "documento": null,
-        "local": "Fluxograma do líquido (manual de serviço, p. 4-4) e fotos de remoção (p. 4-11): o núcleo pende para trás, menos que o garfo"
+        "documento": "manuais/Training Notes pulsar ns200.pdf",
+        "local": "p. 45 e 36 (moto inteira de lado, sem as carenagens; versão anterior, painel de antes do TFT), com a escala pelos centros das duas rodas (moto.entre_eixos): a borda da frente das capas sobe para a frente, a uns 36° da vertical, e as peças atrás delas, a 13 a 26° (p. 48 e 50); o radiador em si não aparece. Vale o ângulo da casca da moto (P70), lido nas fotos de lado: 34°"
       },
       "variante": "NS200",
-      "nota": "Só posiciona o desenho (P10.2)."
+      "nota": "Só posiciona o desenho (P10.2). Era 0,30, com o topo para trás, suposto pelo fluxograma do manual; o desenho da nota mostra o contrário (P99)."
     },
     {
       "id": "arrefecimento.ventoinha_diametro",

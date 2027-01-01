@@ -14,10 +14,10 @@ export const LIGACOES = {
 export type Ligacao = keyof typeof LIGACOES;
 /** Da ligação para fora; o resto de cada caminho está em freio-d.ts e freio-t.ts. */
 const SAIDA: Record<Ligacao, P3[]> = {
-  mestreD: [[-34, 10, OLHAL.z], [-45, -3, 23], [-56, -19, 18], [-61.5, -40, 17.5], [-58.5, -58, 23.5], [-47, -71, 31], [-28, -80, 35], [22, -97, 40], [60, -103, 54]],
-  pincaD: [[-26, -12, OLHAL.z], [-44, -29, 22.5], [-53, -55, 13], [-42, -81, 8], [-10, -102, 10], [32, -113, 22], [72, -118, 42]],
-  pincaT: [[-5, -46, OLHAL.z], [-12, -66, OLHAL.z], [-35, -84, 24], [-68, -98, 15]],
-  mestreT: [[-28.5, -60, OLHAL.z - 0.5], [-43, -76, 21], [-75, -86, 9]],
+  mestreD: [[-34, 10, OLHAL.z], [-44, -3, 23], [-49.5, -19, 15.5], [-54.5, -40, 20], [-54, -58, 27], [-43, -71, 31], [-28, -80, 35], [8, -95, 43], [36, -99, 61]],
+  pincaD: [[-26, -12, OLHAL.z], [-41, -29, 22.5], [-46, -55, 11], [-40, -81, 6], [-10, -102, 10], [24, -113, 22], [52, -121, 40]],
+  pincaT: [[-5, -46, OLHAL.z], [-12, -66, OLHAL.z], [-35, -87, 25.5], [-68, -109, 20]],
+  mestreT: [[-28.5, -60, OLHAL.z - 0.5], [-43, -80, 21], [-75, -97, 12]],
 };
 const naMoto = (abs: V3, p: readonly number[]): V3 => [abs[0] + p[0] / 1000, abs[1] + p[1] / 1000, abs[2] + p[2] / 1000];
 /** A ponta da mangueira, da borda do olhal para fora (o meio dele é do parafuso), e o olhal. */
@@ -27,7 +27,7 @@ export function ponta(abs: V3, l: Ligacao): { caminho: V3[]; olhal: Forma } {
 }
 /** Boca do conector do chicote, virada para trás: aqui chegam os cabos dos dois sensores (o conector do chicote não é desenhado). */
 export const BOCA: P3 = [-7, 43.8, -7.9];
-export const naBoca = (abs: V3, dz: number): V3[] => [[-45, 50, dz - 10], [-22, 44.5, dz - 8], BOCA.map((x, i) => (i === 2 ? x + dz : x))].map((p) => naMoto(abs, p));
+export const naBoca = (abs: V3, dz: number): V3[] => [[-30, 60, dz - 9], [-19, 46.5, dz - 8], BOCA.map((x, i) => (i === 2 ? x + dz : x))].map((p) => naMoto(abs, p));
 
 // ---------- Malhas do arquivo ----------
 export type QuemAbs = 'abs.unidade' | 'u37.4' | 'u37.5' | 'u37.6' | 'u37.11' | 'u37.12' | 'u37.13' | 'p15.3' | 'p15.4' | 'u3.8' | 'freio.d.mangueira_mestre_abs' | 'freio.d.mangueira_abs_pinca' | 'freio.t.mangueira_mestre_abs' | 'freio.t.mangueira_abs_pinca';

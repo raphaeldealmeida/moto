@@ -421,6 +421,25 @@ Passa se:
 
 Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não há foto independente. Uma correção é permitida depois da primeira rodada, com juízes novos. Se não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha.
 
+## P99: debaixo do tanque, unidade do ABS, radiador e duto de ar (regra escrita antes de gerar o duto e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: os desenhos da nota de treinamento e as fotos entram na montagem.
+**Fontes:** nota de treinamento da FI USD (versão anterior, painel de antes do TFT), p. 37 e 47 do PDF (moto sem o tanque: radiador, unidade do ABS, duto e mangote na ordem em que ficam), p. 45 e 36 (moto inteira de lado, com escala pelos dois eixos das rodas) e p. 39 (vista de cima); vídeo "How to remove the Bajaj NS 200 fuel tank" (a mesma ordem numa moto de verdade); seis fotos da tampa com o duto (ChapaMotoParts 00515524).
+**Comprimento do duto na foto:** câmera das seis fotos e lugar de onze anéis resolvidos juntos, com a escala da boca da caixa (160 × 175 mm): uns 347 mm no eixo, da parede da frente da tampa até a boca; anéis a uns 29 mm um do outro.
+**Suposto:** o lugar do radiador por trás das capas (o desenho só mostra as capas), a altura por onde o duto passa, o caminho das mangueiras.
+
+Passa se:
+1. `abs.x`, `abs.altura` e os fatos do radiador ficam onde as fontes os põem, cada um com a fonte, e a mudança está escrita no fato;
+2. `inj-vizinhos.test.ts` e `abs3d.test.ts` passam sem exceção, com o radiador e a ventoinha detalhados entre os vizinhos, e acusam uma colisão forçada;
+3. o duto mede de 312 a 382 mm no eixo, fora da tampa (347 mm ± 10 %), e o teste confere isso na malha do caminho;
+4. três juízes sem contexto dão média de 3,5 ou mais à forma da tampa com o duto (foto | modelo), sem arredondar, com a versão atual junto, em ordem trocada e sem dizer qual é a nova;
+5. o sensor de temperatura e os cabos elétricos do modelo simples não atravessam a unidade nem a caixa de ar;
+6. as páginas da injeção, dos dois freios, do arrefecimento e #MOTO abrem em tela larga e em 390 px sem erro no console.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Se a tampa não chegar a 3,5, publica assim mesmo, com a nota e o motivo na ficha. As fotos julgadas são as mesmas que serviram para modelar.
+
+**Resultado (01/01/2027):** passam 1, 2, 3, 5 e 6; **o item 4 falhou**. Duto de 322 mm fora da tampa (93 % da foto). Notas da tampa com o duto: 1ª rodada 3,4, 3,5 e 3,3 (média 3,4); depois da correção permitida, com juízes novos, 3,4, 3,2 e 3,4 (média 3,3). A versão da P97, nas mesmas rodadas, teve 2,8, 2,9 e 2,8, e 2,8, 2,7 e 2,8; os seis preferiram a nova. O X da tampa e as nervuras, refeitos na correção, seguiram rasos para os juízes. Publicada assim, com o motivo na ficha.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
@@ -491,3 +510,4 @@ Para a forma, as fotos julgadas são as mesmas que serviram para modelar; não h
 | 01/01/2027 | P60 · Marcha lenta da UG2 (regra escrita antes, no mesmo commit; só verificação) | `motor.rot_marcha_lenta`: 1400 ± 50 → 1500 ± 100 rpm (manual do usuário UG2, PDF p. 11) | Com a H4 a marcha lenta ainda descarrega (3,0 → 2,1 A); com LED de 24 W (suposto) passa de descarregar 0,9 A a **empate** (+0,1 A): a conclusão muda. E018: 11,2 → 12,0 kPa, alerta igual. Injeção: ciclo de 86 → 80 ms, 9,6 → 8,9 mm³. Vereditos da E012 e da E018 iguais. A expectativa acertou |
 | 01/01/2027 | P66 · Redução primária pelos dentes (regra escrita antes, no mesmo commit; só verificação) | `trans.primaria`: 3,272 → 72/22 (3,2727…) | Saídas mudam até 0,03 %: E004 1489,2 → 1489,5 N; E005 11,248 → 11,247 s; E010 −9,202 → −9,205 mm; E013 0,5569 → 0,5568; E017 igual; E019 31,683 → 31,681 km/l. Nenhum veredito mudou. A expectativa acertou |
 | 01/01/2027 | P67 · Ventoinha com a moto parada (regra escrita antes de julgar, no mesmo commit; só verificação) | nenhuma | **Passou na primeira rodada**: três de três juízes dizem que ela gira com a moto parada e o líquido quente (perto de 98 °C), e para que serve. Só a Q5 e só com os passos 6 e 7. Críticas que ficaram: a temperatura de ligar não está marcada no desenho, as setas do vento e as da ventoinha são iguais, e o rosa marca roda, pá e giro |
+| 01/01/2027 | Forma (P99, tampa com duto) | regra escrita antes de gerar e de julgar; margem de 3,5 inalterada | Não passou: 3,4 e, depois da correção, 3,3 (versão anterior: 2,8). O duto foi de 25 % mais curto para 7 % mais curto do que na foto |
