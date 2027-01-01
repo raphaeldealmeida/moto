@@ -11,7 +11,7 @@ export const LENTA = 100;
 export const E = entradaOleo();
 export const DENTES_TXT = DENTES;
 /** Temperaturas das histórias (°C) e rotações (voltas por minuto). */
-export const T_FRIO = 20, T_USO = 80, T_QUENTE = 110, LENTA_RPM = 1400, ALTO = 5000, ACELERA = 7000;
+export const T_FRIO = 20, T_USO = 80, T_QUENTE = 110, LENTA_RPM = Math.round((E.wLenta * 30) / Math.PI), ALTO = 5000, ACELERA = 7000;
 /** Voltas do motor em que o vão acompanhado volta a ser o mesmo: uma volta inteira do rotor de fora. */
 export const CICLO_VAO = 1 / (RAZAO_BOMBA * (ROTOR.N / (ROTOR.N + 1)));
 export const bar = (p: number) => `${num(p / 1e5, p < 1e6 ? 2 : 1)} bar`;

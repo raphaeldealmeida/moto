@@ -161,9 +161,9 @@
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Fluido de freio e reparo dos cilindros mestre e pinças: trocar",
+   "operacao": "Fluido de freio: trocar",
    "intervalo": 30000000,
-   "texto": "a cada 30.000 km",
+   "texto": "a cada 30.000 km; as vedações do mestre e das pinças também, pelo manual da UG2 (item 34, p. 52): o manual BR só fala do fluido",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 15 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -171,9 +171,9 @@
    "variante": "Dominar NS200 BR 2026"
   },
   {
-   "operacao": "Folga do pedal do freio traseiro e interruptor da luz de freio: verificar e ajustar",
+   "operacao": "Folga do pedal do freio traseiro: verificar e ajustar",
    "intervalo": 5000000,
-   "texto": "em toda revisão",
+   "texto": "em toda revisão; depois de ajustar, ver se a luz de freio acende na hora certa (o manual da carburada pede, p. 12-8)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
     "local": "tabela de manutenção do manual BR, item 17 (manuais/manual-dominar-ns200.pdf, p. 66–72)"
@@ -186,16 +186,16 @@
    "titulo": "Trocar as pastilhas traseiras",
    "passos": [
     "Moto no cavalete, roda traseira livre.",
-    "Tirar o contrapino e o pino das pastilhas (item 14 e 16 da prancha 37) e as pastilhas da pinça.",
+    "Na pinça, tirar as travas e o pino das pastilhas, e depois as pastilhas (item 13 da prancha 37). O pino com contrapino dos itens 14 a 16 é outro: liga a haste do cilindro mestre ao pedal, e não se mexe nele.",
     "Empurrar o pistão de volta com cuidado (o nível do reservatório sobe).",
-    "Montar o par novo de pastilhas (item 13) e o pino com contrapino novo; conferir o nível do reservatório.",
+    "Montar o par novo de pastilhas (item 13), o pino e as travas; conferir o nível do reservatório.",
     "Pisar o pedal várias vezes até firmar antes de rodar, e testar o freio em baixa velocidade."
    ],
    "fonte": {
-    "documento": "manuais/bajaj-pulsar-ns200-parts-manual.pdf",
-    "local": "prancha 37 (itens 13, 14 e 16, ordem das peças); passos resumidos pelo projeto, sem o texto do manual de serviço da FI"
+    "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+    "local": "cap. 12, Rear Brake Pad Removal e Installation, p. 12-14 (PDF p. 258); peças: manuais/bajaj-pulsar-ns200-parts-manual.pdf, prancha 37 (PDF p. 51). O nível do reservatório e o teste em baixa velocidade são do projeto"
    },
-   "variante": "Pulsar 200 NS/AS BS IV (carburada), pinça de 1 pistão"
+   "variante": "Pulsar 200 NS carburada, pinça de 1 pistão"
   }
  ],
  "sintomas": [

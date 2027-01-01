@@ -179,7 +179,7 @@ describe('trem de força: dentes, corrente e biela, a partir dos fatos', () => {
 
   it('as relações oficiais batem com os dentes oficiais (até o arredondamento do manual)', () => {
     for (let i = 1; i <= 6; i++) expect(Math.abs(v(`trans.marcha${i}_z_saida`) / v(`trans.marcha${i}_z_entrada`) - v(`trans.marcha${i}`))).toBeLessThan(1e-3);
-    expect(Math.abs(v('trans.z_primaria_movida') / v('trans.z_primaria_motora') - v('trans.primaria'))).toBeLessThan(1e-3);
+    expect(Math.abs(v('trans.z_primaria_movida') / v('trans.z_primaria_motora') - v('trans.primaria'))).toBeLessThan(1e-9);   // P66: o fato é a fração dos dentes
     expect(Math.abs(v('trans.z_coroa') / v('trans.z_pinhao') - v('trans.final'))).toBeLessThan(1e-3);
   });
 

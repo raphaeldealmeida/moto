@@ -84,7 +84,7 @@
     "omegaLimite": 1099.56,
     "omegaLargada": 628.32,
     "trem": {
-     "primaria": 3.272,
+     "primaria": 3.2727272727,
      "marchas": [
       2.833,
       2.067,
@@ -428,7 +428,7 @@
     "farol": 55.0,
     "posicao": 10.0,
     "ventoinha": 4.0,
-    "w_lenta": 146.6077,
+    "w_lenta": 157.0796,
     "consumoChave": 1.5,
     "cargaBateria": 28800.0,
     "fracUtil": 0.5,
@@ -447,7 +447,7 @@
     "farol": 24.0,
     "posicao": 10.0,
     "ventoinha": 4.0,
-    "w_lenta": 146.6077,
+    "w_lenta": 157.0796,
     "consumoChave": 1.5,
     "cargaBateria": 28800.0,
     "fracUtil": 0.5,
@@ -473,7 +473,7 @@
     "Lmola": 0.0446,
     "Lmola_lim": 0.0436,
     "T_motor": 18.6,
-    "primaria": 3.272
+    "primaria": 3.2727272727
    }
   },
   {
@@ -639,7 +639,7 @@
     ],
     "omegaLimite": 1099.56,
     "raio": 0.297693,
-    "reducao6": 8.572211368,
+    "reducao6": 8.574116727201279,
     "eta": 0.9,
     "massa": 238.0,
     "g": 9.80665,
@@ -657,7 +657,7 @@
     "nu40": 0.00016,
     "nu100": 1.85e-05,
     "tQuente": 383.15,
-    "wLenta": 146.6077,
+    "wLenta": 157.0796,
     "pAlerta": 90000.0,
     "tAlertaMin": 323.15,
     "tAlertaMax": 333.15,
@@ -672,7 +672,7 @@
     "g": 9.80665,
     "crr": 0.015,
     "rho": 1.2,
-    "cda": 0.56495331852387,
+    "cda": 0.5650122178887722,
     "eta": 0.9,
     "bsfc": 1.055556e-07,
     "rhoComb": 745.0,

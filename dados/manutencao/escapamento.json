@@ -47,7 +47,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "tabela de manutenção do manual BR, itens 1 e 12; o modo de achar o furo foi resumido pelo projeto"
+    "local": "tabela de manutenção do manual BR, itens 1 e 12; o modo de achar o furo e o cuidado de esperar esfriar são do projeto"
    },
    "variante": "Dominar NS200 BR 2026"
   }
@@ -66,14 +66,14 @@
    }
   },
   {
-   "sintoma": "Códigos P0130 a P0134: controle pela sonda desligado, consumo e emissões piores",
+   "sintoma": "Códigos P0130 a P0134: controle pela sonda desligado, dirigibilidade e emissões piores",
    "causas": [
     "conexões da sonda lambda",
     "sonda em curto, aberta ou sem atividade: trocar"
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "lista de códigos de falha (DTC) da ECU Bosch, p. 59–63: P0130 a P0134"
+    "local": "lista de códigos de falha (DTC) da ECU Bosch, PDF p. 59–63 (52–56 impressas): P0130 a P0134"
    }
   },
   {

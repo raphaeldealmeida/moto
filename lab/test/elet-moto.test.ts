@@ -32,7 +32,7 @@ describe('o alternador no lugar dele na moto (P56)', () => {
   });
   it('o clarão para quando a corrente é zero e anda no sentido dela', () => {
     for (const f of [0, 1, 2]) for (let i = 0; i < 40; i++) { const teta = i * 0.031, d = 1e-5, v = (balanco({ teta: teta + d, pares: ALT.pares }, f) - balanco({ teta: teta - d, pares: ALT.pares }, f)) / (2 * d); expect(v / (42 * ALT.pares)).toBeCloseTo(onda(f, teta), 4); }
-    expect(2 * 42).toBeLessThan(ENTRE_CLAROES / 2); expect(estadoElet(1400, true, true).saldo).toBeLessThan(0);
+    expect(2 * 42).toBeLessThan(ENTRE_CLAROES / 2); expect(estadoElet(1500, true, true).saldo).toBeLessThan(0);
   });
   it('nenhum fio atravessa peça nem outro fio', () => {
     const P = pecas(), F = fios(); expect(cruzam(P, F)).toEqual([]);

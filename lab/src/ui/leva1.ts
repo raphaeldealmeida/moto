@@ -9,6 +9,9 @@ import { cabecalho, caixa, doFato, h, layout, leituras, num, painel, tabelaFatos
 import { grafico } from './grafico';
 
 const RPM = 30 / Math.PI;
+/** Menos de 0,5 A é empate: a faixa da marcha lenta (1400 a 1600 rpm) mexe mais do que isso (docs/margens.md, P60). */
+export const EMPATE = 0.5;
+export const saldoTxt = (i: number) => (Math.abs(i) < EMPATE ? `empate (${i < 0 ? 'faltam' : 'sobram'} ${num(Math.abs(i), 1)} A)` : `${i > 0 ? 'carrega' : 'descarrega'} ${num(Math.abs(i), 1)} A`);
 
 function selo(alvo: HTMLElement, texto: string, classe: 'ok' | 'erro' | 'peq') {
   const p = h('p', { class: `selo-validacao ${classe}` }, texto);
@@ -17,7 +20,7 @@ function selo(alvo: HTMLElement, texto: string, classe: 'ok' | 'erro' | 'peq') {
 
 export function montarE012(alvo: HTMLElement) {
   cabecalho(alvo, 'E012', 'Elétrica: a partir de que rotação a bateria carrega', [
-    'Em marcha lenta (1400 rpm), com farol e ventoinha ligados, a bateria carrega ou descarrega?',
+    'Em marcha lenta (1500 rpm), com farol e ventoinha ligados, a bateria carrega ou descarrega?',
     'A partir de que rotação o alternador dá conta de tudo ligado?',
     'O que pesa mais: o farol ou a ventoinha?',
   ]);
@@ -52,14 +55,14 @@ export function montarE012(alvo: HTMLElement) {
         { nome: 'alternador', cor: 'var(--tinta)', pontos: c.rpm.map((r, i) => [r, c.corrente[i]]) },
         { nome: 'consumo', cor: 'var(--erro)', tracejado: true, pontos: [[0, carga], [10000, carga]] },
       ],
-      marcadores: [{ x: lenta, rotulo: 'marcha lenta' }, { x: 1500, rotulo: 'manual: 14,4 V' }, ...(Number.isFinite(w0) ? [{ x: w0 * RPM, rotulo: 'começa a carregar' }] : [])],
+      marcadores: [...(Math.abs(lenta - 1500) < 1 ? [{ x: lenta, rotulo: 'marcha lenta; manual: 14,4 V' }] : [{ x: lenta, rotulo: 'marcha lenta' }, { x: 1500, rotulo: 'manual: 14,4 V' }]), ...(Number.isFinite(w0) ? [{ x: w0 * RPM, rotulo: 'começa a carregar' }] : [])],
       pontos: [{ x: 4000, y: valor('eletrica.corrente_4000'), cor: 'var(--ok)', rotulo: '17,2 A (nota de treinamento)' }],
     });
     const sobra = EL.corrente(e, valor('motor.rot_marcha_lenta'), e.Vreg) - carga;
     leituras(dl, [
       ['Consumo', `${num(carga, 1)} A (${num(carga * e.Vreg, 0)} W)`],
       ['Começa a carregar em', Number.isFinite(w0) ? `${num(w0 * RPM, 0)} rpm` : 'nunca'],
-      ['Em marcha lenta', `${sobra >= 0 ? 'carrega' : 'descarrega'} ${num(Math.abs(sobra), 1)} A`],
+      ['Em marcha lenta', saldoTxt(sobra)],
       ['Bateria de 8 Ah, só descarregando nesse ritmo', sobra < 0 ? `~${num(8 / Math.abs(sobra), 1)} h até zerar` : '—'],
       ['Chave ligada, motor parado (outra pergunta)', `${num(EL.bateriaParada(e).horas, 1)} h até a bateria não dar mais partida (${num(e.fracUtil * 100, 0)} % de 8 Ah a ${num(e.consumoChave, 1)} A)`],
     ]);
@@ -70,7 +73,7 @@ export function montarE012(alvo: HTMLElement) {
     const f = fato('eletrica.farol_led'), s = p.subst();
     const linha = (nome: string, e: EL.EntradaEletrica) => {
       const r = EL.resumo(e), rot = (w: number) => (Number.isFinite(w) ? `${num(w * RPM, 0)} rpm` : 'nunca');
-      return `<tr><td>${nome}</td><td>${num((e.farol + e.posicao) / e.Vreg, 1)} A</td><td>${rot(r.rotInicioFarol)}</td><td>${rot(r.rotInicioTudo)}</td><td>${r.sobraLentaTudo >= 0 ? 'carrega' : 'descarrega'} ${num(Math.abs(r.sobraLentaTudo), 1)} A</td></tr>`;
+      return `<tr><td>${nome}</td><td>${num((e.farol + e.posicao) / e.Vreg, 1)} A</td><td>${rot(r.rotInicioFarol)}</td><td>${rot(r.rotInicioTudo)}</td><td>${saldoTxt(r.sobraLentaTudo)}</td></tr>`;
     };
     led.querySelector('div')!.innerHTML = '<table><thead><tr><th>Farol</th><th>Farol e luzes de posição</th><th>Começa a carregar, só farol</th><th>Com ventoinha</th><th>Marcha lenta com tudo</th></tr></thead><tbody>'
       + linha('H4 de 55 W (FI anterior, base)', entradaEletrica(s))

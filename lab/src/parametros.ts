@@ -366,7 +366,7 @@ export function entradaVento(s: Subst = {}): EntradaVento {
   };
 }
 
-/** E018: calibração do manual (50 °C, ~1400 rpm), viscosidades do 20W-50 e o cenário quente em marcha lenta. */
+/** E018: calibração do manual (50 °C, 1400 rpm, o meio dos 1300 a 1500 do teste; não é a marcha lenta), viscosidades do 20W-50 e o cenário quente em marcha lenta. */
 export function entradaOleo(s: Subst = {}): EntradaOleo {
   return {
     pCal: valor('oleo.pressao_50c', s), tCal: 323.15, wCal: (1400 * Math.PI) / 30,

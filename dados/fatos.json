@@ -1120,7 +1120,7 @@
     {
       "id": "trans.primaria",
       "nome": "Redução primária",
-      "valor": 3.272,
+      "valor": 3.2727272727,
       "unidade": "1",
       "faixa": [
         3.272,
@@ -1130,10 +1130,11 @@
       "confianca": "alta",
       "metodo": "documento",
       "fonte": {
-        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "Especificações técnicas, p. 22 (3,272); manual Kawasaki: 3,273 (72/22)"
+        "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
+        "local": "General Specifications, Drive Train: \"Primary Reduction Ratio 3.273 (72/22)\". O manual de serviço da FI ABS (p. 22 impressa) e a nota de treinamento da 200NS dizem 3.272: é a mesma fração, cortada em vez de arredondada"
       },
-      "variante": "LatAm FI"
+      "variante": "carburada e FI; os documentos da UG2 não trazem a relação",
+      "nota": "P66. O valor é 72 ÷ 22, dos dentes publicados (trans.z_primaria_movida e trans.z_primaria_motora). Até 01/01/2027 era 3,272, o número cortado. A faixa são os dois números publicados."
     },
     {
       "id": "trans.marcha1",
@@ -2818,7 +2819,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/bajaj_pulsar_200_nsServiceManual.pdf",
-        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\". É do estator da carburada (0,8 Ω); nenhum manual da FI publica a tensão em vazio (P47): com os 17,2 A da FI, abaixo de ~51 V a E012 deixaria de carregar em marcha lenta só com o farol"
+        "local": "cap. 16 Electrical System, Specifications: \"Alternator Output Voltage 55 V or more at 4 000 r/min\". É do estator da carburada (0,8 Ω); nenhum manual da FI publica a tensão em vazio (P47): com os 17,2 A da FI, abaixo de ~48 V a E012 deixaria de carregar em marcha lenta só com o farol"
       },
       "variante": "Pulsar 200NS carburada (Kawasaki)",
       "nota": "\"55 V ou mais\": a faixa vai de 55 a 70 V. É de outra variante: o estator da carburada tem 0,8 Ω e o da FI, 0,4 a 0,6 Ω. Calibra o alternador da E012, mas varia na sensibilidade: a incerteza dele entra na faixa da previsão."
@@ -3012,20 +3013,21 @@
     {
       "id": "motor.rot_marcha_lenta",
       "nome": "Rotação de marcha lenta",
-      "valor": 146.6077,
+      "valor": 157.0796,
       "unidade": "rad/s",
       "faixa": [
-        141.3717,
-        151.8436
+        146.6077,
+        167.5516
       ],
       "status": "oficial",
       "confianca": "alta",
       "metodo": "documento",
       "fonte": {
-        "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "Especificaciones: \"Velocidad de Ralentí: 1400 ± 50 rpm\""
+        "documento": "manuais/MU Pulsar 200 NS FI ABS UG2 2025.pdf",
+        "local": "PDF p. 11, especificações: \"Ralentí 1500 ± 100 rpm\"; o manual BR (manuais/manual-dominar-ns200.pdf, p. 6) diz \"1500 + 100 RPM\""
       },
-      "variante": "Pulsar 200 NS FI ABS (LatAm)"
+      "variante": "UG2 (Pulsar 200 NS FI ABS UG2 2025; Dominar NS200 BR)",
+      "nota": "P60. Até 01/01/2027 o fato usava 1400 ± 50 rpm, do manual de serviço da FI ABS anterior. O mesmo manual BR, na p. 93 (emissões), diz 1.400 ± 150 rpm."
     },
     {
       "id": "embreagem.molas",
@@ -5010,7 +5012,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf",
-        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67 impressa): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\". A nota de treinamento da FI USD (p. 50) se contradiz na própria tabela: \"3.5 Bar\" e \"2.5 Kg/cm2\" (2,45 bar); fica o manual, que concorda com a segunda linha (P47)"
+        "local": "cap. 5, SOPs, \"Revisión de la Presión de la Bomba de Combustible\" (p. 67–68 impressas; PDF p. 71–72): \"2.5 a 2.9 bar, 36 a 42 PSI, 2.4 a 2.8 kg/cm2\". A nota de treinamento da FI USD (p. 50) se contradiz na própria tabela: \"3.5 Bar\" e \"2.5 Kg/cm2\" (2,45 bar); fica o manual, que concorda com a segunda linha (P47)"
       },
       "variante": "Pulsar 200 NS FI ABS (2014, 1 canal)",
       "nota": "Pressão relativa. A nota de treinamento da FI USD 2023 (Training Notes, p. 49–50, \"Fuel Pump Pressure Inspection\") dá \"3.5 Bar\" e \"2.5 Kg/cm2\" na mesma tabela, incoerentes entre si; a faixa cobre as duas. Só aparece na página F5-INJ (P10.5); não entra em conta."
@@ -5029,7 +5031,7 @@
       "metodo": "documento",
       "fonte": {
         "documento": "manuais/Training Notes pulsar ns200.pdf",
-        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 48): bomba ligada por 10 s numa bateria externa, \"110 mililiters\". O manual de serviço de 2014 (p. 67) dá 180 ml; fica a nota, da geração da moto (P47)"
+        "local": "cap. 3 Fuel System, SOP \"Fuel Pump Delivery Inspection\" (p. 49 impressa; PDF p. 56): bomba ligada por 10 s numa bateria externa, \"110 mililiters\". O manual de serviço de 2014 (p. 67) dá 180 ml; fica a nota, da geração da moto (P47)"
       },
       "variante": "Pulsar NS200 FI ABS USD (2023, a geração da BR)",
       "nota": "O manual de serviço da FI 2014 (cap. 5, vazão da bomba) dá 180 ml em 10 s: a faixa vai de um ao outro. Mede a bomba sozinha, livre, não o que o motor consome. Só aparece na página F5-INJ (P10.5)."

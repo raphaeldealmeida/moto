@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ficha } from '../src/catalogo';
 import * as AR from '../src/modelos/arrefecimento';
 import { ABRE, AR_QUENTE, COTAS_ARREF, CURSO, curso, deslocar, DESLIGA, DIAS, ENTRADA, INDICE_MOLA, K0, LIGA, naMoto, NOMES as PECAS, PARTES, parteRadiador, PLENO, posMola } from '../src/pecas/arref-viva';
-import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, T_FRIO, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
+import { calores, cartoes, cera, CERA, chegouEm, CICLO, CLARAO, colunaDeCera, comprimentoDa, COMPRIMENTO, DURA, frase, instante, leituras, naReserva, naSerie, QUENTE, SEM_VENTOINHA, simulacao, sinal, velocidade, T_FRIO, tempoDe, valorDaPeca, VOLTAS, type Historia } from '../src/ui/arref/conta';
 import { DEFINICAO, PASSOS } from '../src/ui/arref/definicao';
 import { NOMES } from '../src/ui/arref/nomes';
 import { idDe } from '../src/ui/arref/pecas';
@@ -55,6 +55,10 @@ describe('arrefecimento no molde (P63.6)', () => {
   it('moto andando e moto parada: a mesma câmera nos dois passos, parada ao menos metade do tempo, e a ventoinha só liga depois de a câmera chegar', () => {
     const [a, b] = ['vento', 'ventoinha'].map((h) => PASSOS.find((p) => p.historia === h)!); expect(a.cam).toEqual(b.cam); expect(a.dura).toBe(b.dura); for (const p of [a, b]) expect(p.dura! / DURA(p.historia)).toBeLessThan(0.5);
     let liga = 0; while (!instante('ventoinha', liga).ligada) liga += 0.05; expect(liga).toBeGreaterThan(b.dura! + 2); expect((DURA('ventoinha') - liga) / DURA('ventoinha')).toBeGreaterThan(0.5);
+  });
+  it('P67: no passo da ventoinha a moto chega, o sinal fecha, ela para, e só depois o líquido esquenta e a ventoinha liga', () => {
+    const D = DURA('ventoinha'); let parou = 0; while (velocidade(parou) > 0 || parou < 1) parou += 0.02; for (let t = 0; t < 2 * D; t += 0.02) { const i = instante('ventoinha', t); expect(i.vel).toBeCloseTo(velocidade(t), 9); if (i.ligada) { expect(i.vel).toBe(0); if (t % D < D - 1) expect(sinal(t).cor).toBe('vermelho'); } if (i.vel > 0) { expect(i.ligada).toBe(false); expect(i.T).toBeCloseTo(instante('ventoinha', 0).T, 9); } }
+    expect(parou).toBeLessThan(5); expect(sinal(parou + 0.1)).toEqual({ cor: 'vermelho', falta: 0 }); expect(sinal(1).cor).toBe('verde'); expect(sinal(1).falta).toBeGreaterThan(1); expect(sinal(0.5).falta).toBeLessThan(0); expect(instante('ventoinha', 1, true).vel).toBe(0); expect(instante('vento', 5).vel).toBe(1); for (const h of ['volta', 'bomba', 'cera'] as const) expect(instante(h, 5).vel).toBe(0);
   });
   it('a causa vem antes: a cera acende antes de a válvula andar, e cresce exatamente o que a válvula anda', () => {
     expect(cera(ABRE - 1)).toBe(1); expect(curso(ABRE - 0.01)).toBe(0); expect(cera(70)).toBe(0); expect(colunaDeCera(PLENO) - colunaDeCera(T_FRIO)).toBeCloseTo(CURSO, 9); expect(colunaDeCera(T_FRIO)).toBeCloseTo(CERA.pino - CERA.fundo, 9);

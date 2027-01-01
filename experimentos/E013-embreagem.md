@@ -12,7 +12,7 @@ Página: aba **E013**. Modelo: [`ref/modelos/embreagem.py`](../ref/modelos/embre
 - **Suposições:** compressão (8 mm) e rigidez (25 N/mm) das molas e atrito no óleo (0,12).
 - **Qual embreagem:** a de 4 molas (BS IV). A da UG2 (a da moto) tem 3 molas, uma mola prato e rampas assistida e deslizante, e **não é modelada** (P52): não achei força, rigidez nem altura montada publicada das molas, nem o ângulo das rampas. Na assistida, o próprio torque aumenta o aperto; com o ângulo livre, a conta daria a capacidade que se quisesse.
 - **O que vale para as duas, sem supor mola:** para segurar os 60,9 N·m, o aperto total precisa ser de pelo menos **840 N** com atrito 0,12 (de 670 a 1120 N para atrito de 0,15 a 0,09). Supõe na UG2 os mesmos discos (6 + 5, mesmos raios).
-- **Torque a transmitir:** 18,6 N·m do motor × redução primária de 3,272 = **60,9 N·m** na embreagem.
+- **Torque a transmitir:** 18,6 N·m do motor × redução primária de 72/22 (3,273) = **60,9 N·m** na embreagem.
 
 **Só verificação:** não há dado publicado que o modelo preveja, como o torque em que a embreagem patina.
 

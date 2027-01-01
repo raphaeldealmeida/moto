@@ -21,10 +21,10 @@
     0.0009
    ],
    "unidade": "m",
-   "texto": "0,8–0,9 mm; vela RG6HC (3 velas, sistema Triple Spark)",
+   "texto": "0,8–0,9 mm; 3 velas (sistema Triple Spark). As Training Notes não dão o modelo; no catálogo da carburada BS IV duas são RG6HC e a terceira é outra peça",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Technical Specifications, Engine: \"Spark plug gap 0.8 ~ 0.9 mm\"; vela na prancha 24, item 1 do catálogo de peças"
+    "local": "Technical Specifications, Engine: \"Spark plug gap 0.8 ~ 0.9 mm\" (PDF p. 19); modelo na prancha 24, itens 1 e 2, do catálogo de peças da carburada BS IV"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -39,7 +39,7 @@
    "texto": "1,3–1,5 kgf·m (13–15 N·m); rosquear à mão antes de usar a chave",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Tightening Torque - Engine, linha \"Spark Plug\""
+    "local": "Tightening Torque - Engine, linha \"Spark Plug\" (PDF p. 72); rosquear à mão: manuais/Manual de Servicio Pulsar 200 NS FI ABS.pdf · versión 1.pdf, p. 37 impressa (PDF p. 41)"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -176,7 +176,7 @@
    ],
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "Anexo D, Velas (manual de serviço de 2014, p. 41 e 74), e Anexo A, §15 (manual BR, p. 57)"
+    "local": "Anexo D, Velas (manual de serviço de 2014, PDF p. 41 e 74; torque no PDF p. 102), e Anexo A, §15 (manual BR, p. 57); motor frio é cuidado do projeto"
    },
    "variante": "Dominar NS200 BR 2026 (folga); Pulsar 200 NS FI ABS (manual de serviço LatAm 2014) (torque)"
   },

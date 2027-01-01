@@ -170,20 +170,20 @@
   {
    "operacao": "Pressão e cortes dos pneus: verificar",
    "intervalo": 0,
-   "texto": "verificação diária, com os pneus frios",
+   "texto": "verificação diária; medir com os pneus frios (manual da carburada, p. 2-27)",
    "fonte": {
     "documento": "manuais/NS200-manual-consolidado.md",
-    "local": "verificações diárias do manual BR (pressão e cortes nos pneus)"
+    "local": "verificações diárias do manual BR, p. 36 (pressão, sulco e cortes)"
    },
    "variante": "Dominar NS200 BR 2026"
   },
   {
    "operacao": "Sulco dos pneus e empeno das rodas: verificar",
    "intervalo": 5000000,
-   "texto": "em toda revisão",
+   "texto": "em toda revisão, por recomendação do projeto: o quadro das revisões só pede a pressão (item 44). O manual BR manda olhar o sulco todo dia (p. 36)",
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Periodic Service Chart (pneus e rodas); Service Limits - Frame, linhas 5, 6 e 11"
+    "local": "Service Limits - Frame, linhas 5, 6 e 11 (PDF p. 100): limites; Periodic Service Chart, item 44 (PDF p. 27): só a pressão"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   },
@@ -202,13 +202,13 @@
   {
    "titulo": "Ajustar a pressão dos pneus",
    "passos": [
-    "Medir com os pneus frios (a moto não rodou mais que um quilômetro).",
+    "Medir com os pneus frios (a moto não rodou mais que 1,6 km nas últimas 3 horas).",
     "Dianteiro: 25 psi (1,75 kgf/cm²). Traseiro: 28 psi (2,00 kgf/cm²) só com o piloto, 32 psi (2,25 kgf/cm²) com garupa.",
     "Conferir o sulco: trocar ao chegar na marca de desgaste e olhar cortes e bolhas nas laterais."
    ],
    "fonte": {
     "documento": "manuais/Training Notes pulsar ns200.pdf",
-    "local": "Technical Specifications, Chassis, e Pre-Delivery Inspection, Tyre Pressure"
+    "local": "Technical Specifications, Chassis, e Pre-Delivery Inspection, Tyre Pressure (PDF p. 19 e 21); marca de desgaste: Service Limits - Frame, linha 11 (PDF p. 100); pneu frio, cortes e bolhas: manuais/bajaj_pulsar_200_nsServiceManual.pdf, p. 2-27 (PDF p. 47), da carburada"
    },
    "variante": "Pulsar NS200 FI ABS USD (Training Notes 2023)"
   }

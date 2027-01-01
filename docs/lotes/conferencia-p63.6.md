@@ -104,3 +104,7 @@ Como antes: tamanho do radiador, caminho das mangueiras, canais dentro do motor 
 **Como foi julgado.** Nove juízes sem contexto por rodada, nenhum repetido. Legenda, textos, estado e nomes que respondem escondidos nas duas páginas; a temperatura fica.
 
 **Críticas que ficaram:** a entrada do líquido no centro do rotor não se vê bem; o corte do termostato tem peças demais juntas, e a dilatação da cera se lê mais pela seta que pelo volume; no passo 5 aberto, as setas para o radiador parecem ambíguas; no passo 7, algumas setas de ar passam sobre a mangueira e o miolo; no passo 8 não se vê a tampa abrindo; o motor translúcido fica leitoso, sem sombra de contato.
+
+## P67: a moto parada no desenho (01/01/2027)
+
+O passo 7 mudou: a moto vem andando, um sinal de trânsito fecha, ela freia e para na faixa; o vento some, o líquido esquenta e a ventoinha liga. A conta, a câmera e os outros passos não mudaram. A chegada, o sinal e a faixa são ilustração, dito na página. Três juízes novos, sem contexto, com as tiras dos passos 6 e 7 sem textos nem nomes (fica o termômetro), responderam a Q5: **três de três** citam a moto parada e o líquido quente, e que ela puxa ar pelo radiador.

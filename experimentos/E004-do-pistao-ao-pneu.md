@@ -25,7 +25,7 @@ Modelo: `trem` ([TypeScript](../lab/src/modelos/trem.ts), [referência Python](.
 <details><summary>Abrir</summary>
 
 1. O braço efetivo é r·sen θ·(1 + r·cos θ / √(l² − r² sen² θ)). Com r = 24,5 mm e l = 95 mm: 15,0 mm a 30°, **25,3 mm a 75°** (o máximo fica perto de 77°) e 18,4 mm a 120°. O máximo vem **antes** de 90° por causa da inclinação da biela: entre 0° e 90° ela "ajuda", depois "atrapalha". Por isso o pico de pressão da combustão logo depois do PMS (≈ 10° a 20°) é ruim para torque, mas inevitável; o avanço de ignição posiciona esse pico.
-2. Redução total em 1ª: 3,272 × 2,833 × 2,857 = 26,48. Torque na roda: 18,6 × 26,48 × 0,90 = 443 N·m. Força: 443 / 0,298 = **≈ 1.490 N** (0,64 g para 238 kg, se o pneu e o empinar deixarem).
+2. Redução total em 1ª: 3,273 × 2,833 × 2,857 = 26,49. Torque na roda: 18,6 × 26,49 × 0,90 = 443 N·m. Força: 443 / 0,298 = **≈ 1.490 N** (0,64 g para 238 kg, se o pneu e o empinar deixarem).
 3. As outras reduções são iguais; só muda a marcha: 2,833 / 0,917 = **3,09**. A potência na roda é a mesma em qualquer marcha para a mesma rotação; o câmbio troca torque por velocidade.
 
 **Fora do modelo:** inércia do pistão e da biela (que domina em alta rotação), atrito, a pressão real dentro do cilindro ao longo do ciclo (um diagrama p × V da aula 2 entraria aqui).

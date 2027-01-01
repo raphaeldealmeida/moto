@@ -165,11 +165,11 @@ export function montarE018(alvo: HTMLElement) {
         { nome: 'limite do painel (0,9 bar)', cor: 'var(--erro)', tracejado: true, pontos: [[20, e.pAlerta / 1000], [130, e.pAlerta / 1000]] },
         { nome: 'janela do ícone (50 a 60 °C)', cor: 'var(--erro)', pontos: [[C(e.tAlertaMin), e.pAlerta / 1000], [C(e.tAlertaMax), e.pAlerta / 1000]] },
       ],
-      pontos: [{ x: 50, y: e.pCal / 1000, cor: 'var(--ok)', rotulo: 'manual: 60–100 kPa a 50 °C' }, { x: C(e.tAlertaMax), y: r.pressaoJanela / 1000, cor: 'var(--tinta)', rotulo: `${num(r.pressaoJanela / 1000, 0)} kPa a 60 °C e 3500 rpm` }],
+      pontos: [{ x: 50, y: e.pCal / 1000, cor: 'var(--ok)', rotulo: 'manual: 60–100 kPa a 50 °C, 1300–1500 rpm' }, { x: C(e.tAlertaMax), y: r.pressaoJanela / 1000, cor: 'var(--tinta)', rotulo: `${num(r.pressaoJanela / 1000, 0)} kPa a 60 °C e 3500 rpm` }],
     });
     leituras(dl, [
       ['A 50 °C (manual)', `${num(e.pCal / 1000, 0)} kPa; viscosidade ${num(r.nu50 * 1e6, 0)} cSt`],
-      [`A ${num(C(e.tQuente), 0)} °C`, `${num(r.pressaoQuente / 1000, 1)} kPa (${num(r.razao * 100, 0)} % da fria); viscosidade ${num(r.nuQuente * 1e6, 1)} cSt`],
+      [`A ${num(C(e.tQuente), 0)} °C`, `${num(r.pressaoQuente / 1000, 1)} kPa (${num(r.razao * 100, 0)} % da do teste do manual, a 50 °C e 1400 rpm); viscosidade ${num(r.nuQuente * 1e6, 1)} cSt`],
       ['O interruptor indicaria pressão baixa?', r.interruptorBaixo ? `sim: ${num(r.pressaoQuente / 1000, 0)} kPa, abaixo dos ${num(e.pAlerta / 1000, 0)} kPa` : 'não'],
       ['O alerta acenderia?', r.alerta ? 'sim' : `não: o painel só confere a pressão acima de ${num((e.wAlerta * 30) / Math.PI, 0)} rpm com o líquido entre ${num(C(e.tAlertaMin), 0)} e ${num(C(e.tAlertaMax), 0)} °C`],
       ['Na janela do ícone (60 °C, 3500 rpm)', `${num(r.pressaoJanela / 1000, 0)} kPa, ${num(r.margemJanela, 2)} vezes o limite: um motor saudável não pisca`],

@@ -89,5 +89,5 @@ export const COTAS = [
   { o: 'Sentido em que a engrenagem prende', valor: 'gira livre num só', origem: 'manual de serviço, p. 9-18' },
   { o: 'Interior do limitador (anel de atrito)', valor: '—', origem: 'suposto: as fontes dão só o nome e a forma de fora' },
   { o: 'Giro na partida e ao pegar', valor: `${RPM_PARTIDA} e ${RPM_PEGOU} voltas/min`, origem: 'suposto' },
-  { o: 'Marcha lenta', valor: '1.400 voltas/min', origem: 'manual' },
+  { o: 'Marcha lenta', valor: '1.500 voltas/min', origem: 'manual', fonte: 'manual do usuário da UG2 (2025), p. 11: 1500 ± 100' },
 ] as const;

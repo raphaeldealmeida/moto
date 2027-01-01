@@ -69,7 +69,7 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P48 | Câmbio como mecanismo vivo: engrenagens, garras, garfos e tambor, em paralelo com a P49 | 3D | feito (24/12/2026) |
 | P49 | Comando de válvulas como mecanismo vivo, em paralelo com a P48 | 3D | feito (24/12/2026) |
 | P50 | Divergências achadas no câmbio e nas válvulas: entre-eixos, ordem dos pares, corrente do comando | dados | feito |
-| P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | aberta |
+| P51 | Conferir as fontes das páginas de manutenção contra os PDFs | dado | feito (01/01/2027) |
 | P52 | E013 com a embreagem da UG2 e força de mola com fonte | dado | feito (25/12/2026) |
 | P53 | Embreagem em 3D com o raio interno da cota e o cubo que cabe nele | 3D | aberta |
 | P54 | Partida elétrica como mecanismo vivo, pela skill, por um agente sem o histórico | 3D | feito (25/12/2026) |
@@ -78,14 +78,14 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P57 | Alternador por dentro: painel do passo ao lado da cena e tela cheia com o assunto no centro | página | feito (25/12/2026) |
 | P58 | Uma página só para a elétrica: Entender, Mexer e Desmontar no lugar das três de hoje | página | feito (25/12/2026): `#F5-ELET` é a página única; as três antigas saíram e estão no git (`76bce91`) |
 | P59 | Farol da UG2 é de LED: E012, peça 3D e ficha ainda usam a lâmpada H4 de 55/60 W | dado | feito (25/12/2026): potência não publicada; base segue em 55 W e a E012 compara com LED suposto de 15 a 36 W |
-| P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | aberta |
+| P60 | Marcha lenta da UG2 é 1500 ± 100 rpm; o fato usa 1400 ± 50 da FI anterior | dado | feito (01/01/2027) |
 | P61 | A bateria no lugar dela: sob o banco do piloto, inclinada, à frente do cânister | 3D | feito (25/12/2026): lugar lido nas figuras do chicote e conferido com a foto do dono; só verificação |
 | P62 | Molde das páginas de Peças, tirado da elétrica, com o freio traseiro de piloto | página | feito (25/12/2026): molde em `lab/src/ui/sistema/`, usado pela elétrica e pelo freio traseiro; guia em `docs/molde-pecas.md`, laudo em `docs/lotes/conferencia-p62.md`. O dono escolheu a página nova: ela é a `#F5-FREIOT`; a antiga saiu e está no git (`7f24ded`) |
 | P63 | Migrar as outras páginas de Peças para o molde, uma por vez (P63.1 a P63.8); a antiga fica em `<rota>/legada` | página | feito (26/12/2026): oito páginas no molde (freio dianteiro, suspensão traseira, trem de força, câmbio, válvulas, arrefecimento, lubrificação, injeção), laudos em `docs/lotes/conferencia-p63.1.md` a `p63.8.md`; só verificação |
-| P64 | Para onde vai o óleo que a válvula de alívio desvia: o grafo, o catálogo e o caderno dizem cárter; a página supõe a entrada da bomba | dado | aberta |
-| P65 | Injeção: filtro de gasolina em linha não desenhado; código da bomba no grafo difere do catálogo da UG2 | dado | aberta |
-| P66 | Redução primária: o fato diz 3,272 e os dentes dão 72/22 = 3,273 | dado | aberta |
-| P67 | Arrefecimento: um juiz em três não viu que a ventoinha também liga com a moto parada | página | aberta |
+| P64 | Para onde vai o óleo que a válvula de alívio desvia: o grafo, o catálogo e o caderno dizem cárter; a página supõe a entrada da bomba | dado | feito (01/01/2027) |
+| P65 | Injeção: filtro de gasolina em linha não desenhado; código da bomba no grafo difere do catálogo da UG2 | dado | feito (01/01/2027) |
+| P66 | Redução primária: o fato diz 3,272 e os dentes dão 72/22 = 3,273 | dado | feito (01/01/2027) |
+| P67 | Arrefecimento: um juiz em três não viu que a ventoinha também liga com a moto parada | página | feito (01/01/2027) |
 | P68 | Casca da moto como a UG2, quatro cores e comparação com a foto em `#MOTO` | 3D | feito (27/12/2026): `ns200-ug2.glb` no lugar da casca da Pulsar antiga, cores em `lab/src/ui/moto-cores.ts`; passou na 2ª rodada de juízes, no limite (3,50); laudo em `docs/lotes/conferencia-p68.md`; só verificação |
 | P69 | Casca UG2: pedidos do dono (farol, tampa do tanque, setas, tampas laterais, escape, esticador, amortecedor), raio X e tela cheia | 3D | feito (27/12/2026): peças novas em `ref/blender/casca_ug2_detalhe.py`, tela cheia em `#MOTO`; os sete pedidos passaram, mas a nota de forma ficou em 3,50 nas três rodadas e a regra pedia mais (**não cumprido**); laudo em `docs/lotes/conferencia-p69.md`; o resto é a P70 |
 | P70 | Casca UG2: viga do quadro, motor, quilha e aba do tanque ainda são a malha da artista | 3D | feito (28/12/2026): mecânica nova em `ref/blender/casca_ug2_mecanica.py`, 74 fotos de anúncio nas fichas; os três juízes preferiram a nova, mas a nota de forma ficou em 3,50 e dois de sete itens reprovaram (**não cumprido**); laudo em `docs/lotes/conferencia-p70.md`; o resto é a P71 |
@@ -121,6 +121,9 @@ Status: `aberta`, `bloqueada por Pxx`, `feito (data)`.
 | P100 | Arquivo da moto inteira (`ns200-ug2.glb`) no limite de 9,5 MB: comprimir a malha para abrir espaço às próximas peças | site | aberta |
 | P101 | Injeção: inclinar juntos o corpo de borboleta, o injetor, o tubo e a caixa de ar, como nos desenhos da nota, e devolver ao duto a forma da peça solta | 3D | aberta |
 | P102 | Arrefecimento: o sensor de temperatura fica na face de trás do cabeçote (prancha 2 da UG2), e o modelo simples o põe na frente | 3D | aberta |
+| P103 | Injeção: desenhar o filtro de gasolina em linha, com os tubos da bomba até ele, e confirmar código e lugar na UG2 | 3D | aberta |
+| P104 | Freio traseiro: o pino das pastilhas em 3D cita os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre | 3D | aberta |
+| P105 | Arrefecimento, passo da ventoinha: marcar no termômetro a temperatura de ligar e diferenciar as setas do vento das da ventoinha | página | aberta |
 | P73.1 | Casca UG2: costas do espelho | 3D | feito (28/12/2026): braço trapezoidal numa cava com sulco (`ref/blender/casca_ug2_espelho.py`). Três sins em três e os três juízes preferem a nova; no site. Laudo em `docs/lotes/conferencia-p73-1.md` |
 
 ---
@@ -566,6 +569,8 @@ Ler: "Divergências encontradas" em `docs/lotes/conferencia-p48-p49.md`. Fazer: 
 
 ## P51: conferir as fontes da manutenção
 
+**Feito (01/01/2027):** 251 itens das 17 páginas conferidos contra os PDFs por quatro juízes sem contexto, e os 61 alterados por um quinto: 56 divergências corrigidas ou escritas na página. Nenhum torque errado, mas havia instruções erradas: o pino das pastilhas traseiras, os parafusos da tampa do filtro de ar, o óleo do manual BR (20W50, e não 10W50), o intervalo do dreno da caixa de ar e os passos da corrente e do garfo. **Sem conferir:** os ajustes depois do quinto juiz e cinco itens cuja fonte é foto, anúncio, cálculo ou livro; se as coberturas laterais têm 2 parafusos por lado ou no total.
+
 Ler: `dados/manutencao/`, `manuais/`. Fazer: um juiz sem o contexto da sessão abre, para cada intervalo, valor e torque, o documento e o local citados e diz se o número está lá e é da variante dita. Pronto: cada divergência corrigida ou escrita no texto da página. Não fazer: inventar intervalo ou torque.
 
 ## P52: E013 com a embreagem da UG2
@@ -669,6 +674,8 @@ Achado em 25/12/2026, ao corrigir a aula 13. O manual do usuário da UG2 (`manua
 
 ## P60: a marcha lenta da UG2 é 1500 rpm
 
+**Feito (01/01/2027):** `motor.rot_marcha_lenta` em 1500 ± 100 rpm (manual do usuário da UG2, PDF p. 11). E012 com tudo ligado: a H4 ainda descarrega (−2,1 A) e o LED suposto de 24 W passa de −0,9 A a um empate (+0,1 A), que depende da potência real do farol. E018: 11,2 para 12,0 kPa. Só verificação; nenhum veredito de validação mudou.
+
 Achado em 25/12/2026, na P59. `motor.rot_marcha_lenta` é 1400 ± 50 rpm, do manual de serviço da FI ABS anterior. O manual do usuário da UG2 e o manual BR dizem 1500 ± 100 rpm, e pela ordem das fontes a UG2 vem primeiro.
 **Fazer:** escrever a regra em `docs/margens.md`; trocar o fato (1500, faixa 1400 a 1600, com a fonte da UG2); rodar `ref/gerar_casos.py` e reexecutar o que usa o fato (E012, E017, E018 e as páginas 3D; procure por `rot_marcha_lenta`), com antes e depois nos cadernos. Procurar também "1400" escrito à mão em páginas, aulas e manutenção.
 **Pronto:** fato com fonte da UG2, testes passando e cadernos com antes e depois.
@@ -699,12 +706,16 @@ Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem per
 
 ## P64: destino do óleo aliviado
 
+**Feito (01/01/2027):** nenhum manual diz onde o óleo da válvula de alívio acaba. Grafo, ficha, caderno E018, página, aula 5 e glossário dizem isso com o mesmo texto; a página supõe a entrada da bomba. Decidiria: uma foto do corpo da bomba aberto, com os dois furos.
+
 **Ler:** `docs/lotes/conferencia-p63.7.md` ("Decisões antes de construir"). A nota de treinamento (p. 63) mostra a válvula na saída da bomba sem desenhar o destino; o manual de serviço (p. 7-10) só diz que ela é embutida na bomba.
 **Fazer:** procurar o destino nos manuais (ordem das fontes) e em anúncios da bomba aberta; alinhar `dados/grafo.json`, o catálogo, o caderno e a página `#F5-OLEO`.
 **Pronto:** os quatro dizem a mesma coisa, com a fonte, ou dizem que é suposto.
 **Não fazer:** afirmar destino sem fonte.
 
 ## P65: filtro em linha e código da bomba
+
+**Feito (01/01/2027):** a bomba da UG2 é a AA201375 (prancha 41, item 6), no grafo e na ficha. O filtro em linha tem um texto só: o plano da UG2 manda trocá-lo a cada 15.000 km, e a prancha 41 desenha sob o tanque um cilindro com engates, sem número; o desenho em 3D ficou na P103.
 
 **Ler:** `docs/lotes/conferencia-p63.8.md` ("Decisões antes de construir"), manual da UG2 (PDF p. 49) e catálogo da UG2, seções 18 e 41.
 **Fazer:** achar onde fica o filtro de gasolina em linha (ou registrar que as fontes não mostram); trocar o código `JL171856` do `grafo.json` pelo `AA201375` se o catálogo confirmar.
@@ -713,10 +724,14 @@ Pedido do dono (26/12/2026): migrar todas em sequência, com subagentes, sem per
 
 ## P66: redução primária
 
+**Feito (01/01/2027):** `trans.primaria` é 72/22, dos dentes (manual de serviço, PDF p. 18). As saídas mudam até 0,03 % e nenhum veredito muda.
+
 **Fazer:** acertar o fato para 72/22 (ou dizer por que o publicado difere), regenerar os casos se o modelo usar o fato e rodar Python e TypeScript.
 **Pronto:** fato e dentes concordam dentro do arredondamento publicado.
 
 ## P67: ventoinha com a moto parada
+
+**Feito (01/01/2027):** no passo da ventoinha a moto chega, o sinal fecha e ela para; só então o líquido esquenta e a ventoinha liga. Três de três juízes sem contexto entendem. Só verificação. Os detalhes que eles criticaram ficaram na P105.
 
 **Ler:** `docs/lotes/conferencia-p63.6.md` (resultado das duas rodadas).
 **Fazer:** no passo da ventoinha de `#F5-ARREF`, tornar "moto parada" visível no desenho, sem texto que responda; julgar de novo com três juízes sem contexto.
@@ -1189,3 +1204,26 @@ As imagens seguintes de cada anúncio são de outros produtos. Falta foto do ele
 **Fazer:** confirmar na prancha e no manual de serviço; pôr no lugar em todas as telas, com o fio; conferir textos e etiquetas que dizem onde ele fica.
 **Pronto:** mesma posição em todas as telas, com a fonte na ficha; nada atravessa nada; testes passam.
 **Não fazer:** mudar a conta do arrefecimento (E017).
+
+## P103: filtro de gasolina em linha
+
+**Origem (01/01/2027):** P65. O plano de manutenção da UG2 manda trocar o filtro a cada 15.000 km, e a prancha 41 desenha sob o tanque um cilindro com engates, sem número na lista. O 3D vai direto da bomba ao injetor.
+**Ler:** P65 e P98; prancha 41 da UG2 (PDF p. 85 e 86); o texto do filtro no grafo e na ficha; `lab/src/pecas/inj-viva.ts` e `ref/blender/inj_tanque.py`. Pista da versão anterior: filtro DT171814.
+**Dúvida a resolver primeiro:** o manual BR (PDF p. 67, itens 8 e 8a) lista o filtro em linha só para a Dominar 250 e a 400, e não para a NS200; o plano da UG2 o lista. Se a moto do dono não tiver o filtro, a pendência vira só acertar os textos.
+**Fazer:** procurar foto e código (skill `referencias`); desenhar o filtro e os tubos no lugar que a prancha mostra; pôr em "O caminho da gasolina", em "Separar" e na ficha; ligar à página de manutenção.
+**Pronto:** a gasolina passa pelo filtro no desenho; nada atravessa nada (`inj-vizinhos.test.ts`); código confirmado ou a dúvida escrita.
+**Não fazer:** dar como da UG2 o código da versão anterior sem fonte.
+
+## P104: pino das pastilhas traseiras
+
+**Origem (01/01/2027):** P51. Em `lab/src/pecas/freio-t.ts`, o comentário e a fonte do `freio.t.pino` citam os itens 14 e 16 da prancha 37, que são o pino do garfo do cilindro mestre e a trava dele.
+**Fazer:** conferir a peça na prancha 37 e no manual de serviço (PDF p. 258); corrigir código, ficha, nome e fonte; ver se a peça desenhada na pinça está no lugar certo, na página e na moto inteira; criar a ficha do outro pino, se faltar.
+**Pronto:** cada pino com o seu código, lugar e fonte; testes passam.
+**Não fazer:** mudar a conta do freio (E016).
+
+## P105: detalhes do passo da ventoinha
+
+**Origem (01/01/2027):** críticas dos juízes da P67: a temperatura de ligar não está marcada no termômetro; as setas do vento e as da ventoinha são iguais; o rosa marca roda, pá e giro ao mesmo tempo.
+**Fazer:** marca da temperatura de ligar no termômetro, tirada do fato; vento e ventoinha com aspecto diferente; uma cor para cada coisa.
+**Pronto:** juízes sem contexto dizem a que temperatura ela liga e o que é vento e o que é ventoinha; claro, escuro e celular conferidos.
+**Não fazer:** setas sobre fios; texto que responda à pergunta do passo.
