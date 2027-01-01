@@ -131,7 +131,7 @@ for (const [arquivo, id] of Object.entries(AVULSAS)) SISTEMAS.push([arquivo, asy
 
 /** Coroa e pinhão do trem de força, feitos em código por aquela página. */
 SISTEMAS.push(['trem-rodas', async () => {
-  const { CENTRO, partesSimples } = await import('./embreagem/pecas'), partes = partesSimples().filter((p) => p.nome === 'coroa' || p.nome === 'pinhao');
+  const { CENTRO, rodasDaCorrente } = await import('./embreagem/pecas'), partes = rodasDaCorrente();
   return { lugar: new THREE.Matrix4(), cor: (n) => `#${new THREE.Color(partes.find((p) => p.nome === n)!.cor).getHexString()}`, geradas: Object.fromEntries(partes.map((p) => [p.nome, () => {
     const a = p.geo.getAttribute('position'), c = v3(CENTRO[p.anda]), pontos = Float32Array.from({ length: a.count * 3 }, (_, i) => (a.array[i] + c.getComponent(i % 3)) * 1000); return { pontos, indice: Array.from({ length: a.count }, (_, i) => i) };
   }])) };

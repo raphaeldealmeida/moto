@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { Geometria } from '../pecas/freio-d';
 import { FICA_O_TUBO, fontesDeDentro, nomeDoArquivo, regiaoDe, REGIOES_DENTRO } from '../pecas/por-dentro';
 import { NA_MOTO } from '../pecas/simples-da-malha';
-import { montarSoltas, sistemaDe } from './pecas-soltas';
+import { montarSoltas, sistemaDe, type Sistema } from './pecas-soltas';
 import { malha } from './tres';
 
 const B = new THREE.Color(), hsl = { h: 0, s: 0, l: 0 };
@@ -30,9 +30,12 @@ export function fundir(partes: { geo: THREE.BufferGeometry; m: THREE.Matrix4; co
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); g.setAttribute('color', new THREE.BufferAttribute(C, 4, true)); g.setIndex(new THREE.BufferAttribute(I, 1)); return g;
 }
 
+/** O sistema de cada arquivo, aberto uma vez só: várias peças vêm do mesmo. */
+const abertos = new Map<string, Promise<Sistema>>(), sistema = (arquivo: string) => { let s = abertos.get(arquivo); if (!s) abertos.set(arquivo, s = sistemaDe(arquivo)); return s; };
+
 /** A malha de uma peça, no lugar dela na moto, com o que a página do sistema ainda desenha por fora do arquivo (cabo do sensor, mangueira do reservatório). */
 export async function pecaDeDentro(g: Geometria, doArquivo: Map<string, THREE.BufferGeometry>): Promise<{ geo: THREE.BufferGeometry; doisLados: boolean }> {
-  const f = fontesDeDentro().get(g.id)!, grupo = montarSoltas(await sistemaDe(f.arquivo), f.partes, doArquivo, true), partes: Parameters<typeof fundir>[0] = []; let doisLados = false; grupo.updateMatrixWorld(true);
+  const f = fontesDeDentro().get(g.id)!, grupo = montarSoltas(await sistema(f.arquivo), f.partes, doArquivo, true), partes: Parameters<typeof fundir>[0] = []; let doisLados = false; grupo.updateMatrixWorld(true);
   for (const o of grupo.children as THREE.Mesh[]) { const mat = o.material as THREE.MeshStandardMaterial, no = o.geometry.userData.no as THREE.Matrix4 | undefined; doisLados ||= mat.side === THREE.DoubleSide; partes.push({ geo: o.geometry, m: no ? o.matrixWorld.clone().multiply(no) : o.matrixWorld, cor: g.id in NA_MOTO ? mat.color : corNaMoto(mat.color, g.cor) }); }
   if (FICA_O_TUBO.has(g.id)) for (const t of g.formas) if (t.tipo === 'tubo') { const m = malha(t, new THREE.MeshBasicMaterial()); m.updateMatrix(); partes.push({ geo: m.geometry, m: m.matrix, cor: new THREE.Color(0x24272c) }); }
   return { geo: fundir(partes), doisLados };
