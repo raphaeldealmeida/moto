@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Aula 17 — Quadro e direção</title>
+  <link rel="stylesheet" href="aula.css" />
+  <script src="tema.js"></script>
+</head>
+<body>
+  <script src="../comum/barra.js" data-modulo="aulas"></script>
+<script type="module">
+import { mountLesson, fmt, clamp } from './lesson.js';
+import { aplicar, cena, compor, cssCores, grade } from './quadro-desenho.js';
+import { BATENTE, chaveEq, empurrao, esterco, FAIXAS, RAD } from './direcao-conta.js';
+
+// ---- Dos manuais: quadro perimetral (UG2, FI ABS e carburada); aço estampado, cáster de 26° e trail de 85 mm (só a carburada publica).
+// ---- Conta: esterço e trail de lab/src/modelos/direcao.ts (E009); equilíbrio de lab/src/modelos/whipple.ts (E008).
+// ---- Suposto: largura e altura das vigas, motor, tanque e banco do desenho. Exagerado de propósito: torção, folga e quadro torto.
+document.head.appendChild(Object.assign(document.createElement('style'), { textContent: `${cssCores()}
+/* letras grandes: no celular o desenho cabe inteiro, sem rolar para o lado como nas outras aulas */
+@media (max-width: 900px) { #stage:has(> svg#sys) { height: auto; max-height: none; overflow: hidden; } #stage > svg#sys { width: 100%; } }` }));
+
+const DO_PASSO = { tipo: 1, lado: 2, sit: 3, guidao: 4, vel: 5, trail: 5, giro: 5, piloto: 5, sinal: 6 }, GRAFICO = { t: 4, q: 5 };
+const kmh = (v) => fmt(v * 3.6, 0), faixa = (k) => (FAIXAS[k] ? `${kmh(FAIXAS[k][0])} a ${kmh(FAIXAS[k][1])} km/h` : 'nenhuma');
+const opEq = (S) => ({ v: S.vel / 3.6, trail: S.trail, giro: S.giro, piloto: S.piloto });
+let t0 = 0, antes = '', chave = '', api = null;
+const el = {};
+
+const SIT = {
+  frear: `<p><b>Ao frear</b>, o chão segura o pneu da frente. A força sobe pela roda e pelo garfo e chega à <b>caixa de direção</b>. Dali as <b>vigas</b> a levam até o que tem massa: o motor, a moto e quem pilota. É o quadro que segura essa massa, que quer continuar andando.</p>
+    <p>O peso também passa para a frente, e o garfo afunda. É outra coisa: a força do chão empurra para trás, e por isso a carga vai para a roda da frente. Na conta do experimento E001, numa freada que tira uns 25 km/h a cada segundo, cerca de 83% do peso fica na roda da frente. É conta nossa, com piloto de 80 kg, não medida.</p>`,
+  acelerar: `<p><b>Ao acelerar</b>, a corrente gira a roda de trás, e o pneu empurra o chão para trás. O chão empurra a roda para a frente. A força passa pela <b>balança</b> (o braço que segura a roda de trás), chega ao <b>pivô</b> (o eixo em que esse braço gira) e entra nas vigas.</p>
+    <p>A suspensão ficou parada aqui de propósito. Se a traseira abaixa ou levanta depende da altura do pivô e do pinhão (a roda dentada do motor que puxa a corrente), e o experimento E010 mostra essa dúvida.</p>`,
+  buraco_d: `<p><b>Numa lombada, na frente</b>, o chão empurra a roda para cima. No buraco é parecido: o golpe vem da borda dele. O garfo encolhe e gasta parte do golpe. O resto chega à caixa de direção. Como o garfo é comprido, ele age como alavanca: por isso há um rolamento em cima e outro embaixo, longe um do outro.</p>`,
+  buraco_t: `<p><b>Numa lombada ou na borda de um buraco, atrás</b>, a roda sobe e a balança gira no pivô. O golpe entra no quadro por dois lugares: o pivô e o parafuso de cima do <b>amortecedor</b>.</p>`,
+};
+const SINAL = {
+  certo: '<p><b>Tudo certo:</b> o guidão vai de um batente ao outro sem prender, o garfo não bate para a frente e para trás, e as duas rodas seguem a mesma linha. Batente é o ponto em que o guidão para de girar.</p>',
+  folga: `<p><b>Direção com folga:</b> os rolamentos têm espaço demais. Você sente uma <b>batida</b> na frente ao frear ou ao passar num degrau. Para conferir, com a roda da frente no ar, empurre e puxe o garfo para a frente e para trás: se ele se mexer antes de o resto da moto ir junto, há folga. Apoie a moto com firmeza, como manda a página de manutenção, e peça ajuda para segurá-la.</p>`,
+  presa: `<p><b>Direção presa:</b> os rolamentos foram apertados demais ou estão secos. O guidão fica pesado. Com a roda da frente no ar, um toque leve na ponta do guidão deve levar a roda sozinha até o batente. Se ela para antes, está presa.</p>`,
+  torto: `<p><b>Quadro torto:</b> as rodas não seguem a mesma linha, e a moto <b>puxa para um lado</b>. Mas o quadro é só uma das causas. O manual da carburada lista também roda desalinhada, balança torta, eixo do pivô torto, direção mal regulada, garfo torto e óleo desigual nas pernas do garfo.</p>
+    <p>Comece pelo mais simples: pressão dos pneus e alinhamento da roda de trás. Depois de batida ou queda forte, peça a medição do quadro numa oficina.</p>`,
+};
+
+const M0 = mountLesson({
+  num: 17, title: 'Quadro e direção', prev: '16-suspensao.html', kit: true, viewBox: '0 0 560 524',
+  aria: 'Moto em três dimensões com o quadro em destaque: o que ele segura, o caminho das forças, o trail no chão e o equilíbrio',
+  state: { eq: null, rastro: null, caiu: false },
+  inputsTitle: 'Mexa e veja o que acontece',
+  inputs: [
+    { id: 'guidao', label: 'Guidão', min: -36, max: 36, step: 1, val: 0, show: (v) => (v ? `${Math.abs(v)}° para a ${v > 0 ? 'esquerda' : 'direita'}` : 'reto') },
+    { id: 'vel', label: 'Velocidade', min: 10, max: 90, step: 2, val: 30, unit: 'km/h' },
+  ],
+  selects: [
+    { id: 'tipo', label: 'Tipo de quadro', options: [['perimetral', 'Perimetral (o da sua moto)'], ['berco', 'Berço duplo'], ['trelica', 'Treliça'], ['tres', 'Os três, lado a lado']] },
+    { id: 'lado', label: 'O que ver', options: [['ajuda', 'A torção'], ['custo', 'O que custa']] },
+    { id: 'sit', label: 'Situação', options: [['frear', 'Frear'], ['acelerar', 'Acelerar'], ['buraco_d', 'Lombada ou buraco, na frente'], ['buraco_t', 'Lombada ou buraco, atrás']] },
+    { id: 'sinal', label: 'Como ela está', options: [['certo', 'Tudo certo'], ['folga', 'Direção com folga'], ['presa', 'Direção presa'], ['torto', 'Quadro torto']] },
+  ],
+  toggles: [{ id: 'trail', label: 'Com trail', val: true }, { id: 'giro', label: 'Com o giro das rodas', val: true }, { id: 'piloto', label: 'Alguém corrige no guidão', val: false }],
+  scene: () => `${cena()}<g id="grade17" style="display:none">${grade()}</g>`,
+  init: (S, svg) => { svg.querySelectorAll('[id]').forEach((e) => { el[e.id] = e; }); },
+  parts: {
+    quadro: { name: 'Quadro perimetral (Perimeter Frame)', desc: 'As duas vigas que ligam a caixa de direção à região do pivô da balança, uma de cada lado do motor. Na versão carburada o manual diz que são de aço estampado (chapa dobrada na prensa). Nos manuais da UG2 e da FI ABS só aparece "perimetral".' },
+    caixa: { name: 'Caixa de direção', desc: 'O tubo da ponta do quadro. Dentro dele gira a coluna de direção, apoiada em dois rolamentos de esferas: um em cima e outro embaixo.' },
+    pivo: { name: 'Pivô da balança', desc: 'O eixo em que a balança gira. É por ele que a força da roda de trás entra no quadro.' },
+    rabeta: { name: 'Parte de trás do quadro', desc: 'Tubos mais finos que seguram o banco, a lanterna e quem vai na garupa. Não fazem parte do contorno perimetral.' },
+    motor: { name: 'Motor', desc: 'Fica entre as vigas, preso ao quadro. O desenho é simplificado.' },
+    balanca: { name: 'Balança', desc: 'O braço que segura a roda de trás. Gira no pivô, para a roda subir e descer.' },
+    garfo: { name: 'Garfo', desc: 'Os dois tubos que seguram a roda da frente. Encolhem para absorver buracos. Na UG2 é invertido, de 33 mm (Aula 16).' },
+    mesas: { name: 'Mesas do garfo', desc: 'As duas peças que prendem os tubos do garfo à coluna de direção, uma em cima e outra embaixo.' },
+    coluna: { name: 'Coluna de direção', desc: 'O eixo que gira dentro da caixa de direção quando você vira o guidão.' },
+    guidao: { name: 'Guidão', desc: 'Gira junto com as mesas, o garfo e a roda da frente, tudo em volta da mesma linha inclinada.' },
+    roda_d: { name: 'Roda da frente', desc: 'Pneu 100/80-17. Ela toca o chão um pouco atrás do ponto em que a linha da direção chega: é o trail.' },
+    roda_t: { name: 'Roda de trás', desc: 'Pneu 130/70-17. O quadro tem de mantê-la na mesma linha da roda da frente.' },
+    tanque: { name: 'Tanque', desc: 'Apoia em cima das vigas. O desenho é simplificado.' },
+    banco: { name: 'Banco', desc: 'Apoia na parte de trás do quadro.' },
+    amortecedor: { name: 'Amortecedor', desc: 'Um só, atrás do motor. Embaixo prende na balança; em cima, no quadro.' },
+    corrente: { name: 'Corrente', desc: 'Leva a força do motor à roda de trás (Aula 8).' },
+    maos: { name: 'Mãos no guidão', desc: 'Ligadas quando "Alguém corrige no guidão" está marcado. O corretor é inventado para a aula, só para mostrar o efeito.' },
+    soltas: { name: 'Mãos fora do guidão', desc: 'Só no desenho, para mostrar a moto sem correção. Na rua, as duas mãos ficam no guidão.' },
+    piloto: { name: 'Quem pilota', desc: 'Conta muito: o corpo é boa parte do peso, e as mãos corrigem a direção o tempo todo.' },
+    pernas: { name: 'Pernas de quem pilota', desc: 'Os joelhos ficam do lado de fora das vigas.' },
+  },
+  model: (S) => {
+    const E = esterco(S.guidao * RAD), k = chaveEq(S.trail, S.giro), c = JSON.stringify(opEq(S));
+    if (c !== chave) { chave = c; S.sim = empurrao(opEq(S)); t0 = S.t; }
+    return { E, k, sim: S.sim };
+  },
+  tiles: (S, M) => [
+    [['Nome', 'Perimetral'], ['Em inglês', 'Perimeter Frame'], ['Liga', 'direção e pivô']],
+    { perimetral: [['Este tipo', 'Perimetral'], ['Passa', 'pelos lados do motor'], ['Por baixo', 'aberto']], berco: [['Este tipo', 'Berço duplo'], ['Passa', 'pela frente e por baixo'], ['O da sua moto', 'Perimetral']], trelica: [['Este tipo', 'Treliça'], ['Passa', 'pelos lados, em triângulos'], ['O da sua moto', 'Perimetral']], tres: [['O da sua moto', 'Perimetral'], ['Por baixo', 'Berço'], ['Triângulos', 'Treliça']] }[S.tipo],
+    [['Ajuda', 'contra a torção'], ['Custa', 'largura'], ['Números nossos', 'nenhum']],
+    [['A força entra', { frear: 'pela frente', acelerar: 'por trás', buraco_d: 'pela frente', buraco_t: 'por trás' }[S.sit]], ['Chega ao quadro', { frear: 'na caixa de direção', acelerar: 'no pivô', buraco_d: 'na caixa de direção', buraco_t: 'no pivô e no amortecedor' }[S.sit]], ['E segue', 'pelas vigas']],
+    [['Cáster', '26°'], ['Trail agora', `${fmt(M.E.trail * 1000, 0)} mm`], ['Roda reta', '85 mm']],
+    [['Endireita sozinha', faixa(M.k)], ['Velocidade', `${S.vel} km/h`], ['Neste empurrão', S.piloto ? (M.sim.endireitou ? 'corrigida' : 'caiu') : M.sim.caiu ? 'cai' : M.sim.endireitou ? 'endireita' : 'não endireita']],
+    [['Folga', 'batida ao frear'], ['Presa', 'guidão pesado'], ['Torto', 'puxa para um lado']],
+  ][S.step],
+  status: (S, M) => (S.step === 4 ? 'Cáster e trail são do manual da <b>carburada</b> (garfo convencional). A UG2 e a FI ABS não publicam esses números.'
+    : S.step === 5 ? `<span class="pill ${M.sim.caiu ? 'bad' : M.sim.endireitou ? 'ok' : 'warn'}">${M.sim.caiu ? 'Cai' : M.sim.endireitou ? 'Volta a ficar em pé' : 'Não cai logo, mas não se endireita'}</span><br>A moto leva um empurrão que a inclina 5° para a direita. Conta do E008, com massas estimadas: compare os casos, não guarde o número.` : ''),
+  charts: [
+    { id: 't', title: 'Trail × guidão', cap: 'Conta do E009. O maior trail é com a roda reta; virando para qualquer lado, ele diminui. As pontas (36°) são o batente, calculado pelo raio de giro, não medido.',
+      draw: (S, M) => {
+        const X = (g) => 172 + g / 36 * 136, Y = (v) => 108 - (v - 50) / 40 * 96; let d = ''; for (let g = -36; g <= 36; g += 2) d += `${d ? 'L' : 'M'}${X(g).toFixed(1)} ${Y(esterco(Math.min(BATENTE, Math.abs(g) * RAD) * Math.sign(g)).trail * 1000).toFixed(1)}`;
+        return `<rect x="36" y="10" width="272" height="98" style="fill:var(--tile);stroke:var(--line)"/><path d="${d}" fill="none" style="stroke:var(--q-trail)" stroke-width="2.6"/><circle cx="${X(S.guidao)}" cy="${Y(M.E.trail * 1000)}" r="5" style="fill:var(--q-trail);stroke:var(--card)" stroke-width="2"/>`
+          + [60, 70, 80].map((v) => `<text x="32" y="${Y(v) + 3}" text-anchor="end">${v}</text>`).join('') + [[-36, '36° à direita'], [0, 'reto'], [36, '36° à esquerda']].map(([g, t]) => `<text x="${X(g)}" y="121" text-anchor="${g < 0 ? 'start' : g ? 'end' : 'middle'}">${t}</text>`).join('') + '<text x="40" y="20">mm</text>';
+      } },
+    { id: 'q', title: 'Inclinação depois do empurrão', cap: 'Linha no meio: moto em pé. Para cima: direita. Linha grossa: o que está ligado agora. Finas: completa (verde), sem trail (azul) e sem o giro das rodas (vermelha), todas sem ninguém no guidão.',
+      draw: (S, M) => {
+        const X = (t) => 36 + t / 6 * 272, Y = (a) => 59 - clamp(a / RAD, -12, 12) / 12 * 48, L = (r, c, w) => `<path d="${r.s.filter((_, i) => i % 5 === 0).map((a, i) => `${i ? 'L' : 'M'}${X(a.t).toFixed(1)} ${Y(a.phi).toFixed(1)}`).join('')}" fill="none" style="stroke:${c}" stroke-width="${w}"/>`, v = S.vel / 3.6;
+        return `<rect x="36" y="10" width="272" height="98" style="fill:var(--tile);stroke:var(--line)"/><line x1="36" x2="308" y1="59" y2="59" style="stroke:var(--mut)" stroke-dasharray="3 3"/>${L(empurrao({ v }), 'var(--q-trail)', 1.4)}${L(empurrao({ v, trail: false }), 'var(--acc)', 1.4)}${L(empurrao({ v, giro: false }), 'var(--q-forca)', 1.4)}${L(M.sim, 'var(--txt)', 3)}`
+          + [10, 0, -10].map((a) => `<text x="32" y="${Y(a * RAD) + 3}" text-anchor="end">${a}°</text>`).join('') + [0, 2, 4, 6].map((t) => `<text x="${X(t)}" y="121" text-anchor="middle">${t} s</text>`).join('');
+      } },
+  ],
+  onStep: (S) => {
+    t0 = S.t;
+    const $ = (id) => document.getElementById(id); let algum = false;
+    for (const [id, p] of Object.entries(DO_PASSO)) { const c = $(`in_${id}`) ?? $(`se_${id}`) ?? $(`tg_${id}`), on = p === S.step; c.closest('label').style.display = on ? '' : 'none'; if (on && !c.id.startsWith('tg_')) algum = true; }
+    $('in_guidao').closest('.card').style.display = algum ? '' : 'none';
+    for (const [id, p] of Object.entries(GRAFICO)) $(`ch_${id}`).closest('.card').style.display = p === S.step ? '' : 'none';
+    if (api) api.paint();
+  },
+  steps: [
+    { title: 'O que o quadro segura', text: () => `
+      <p>O <b>quadro</b> (ou chassi) é o esqueleto da moto. Ele liga as duas pontas que importam: a <b>caixa de direção</b>, o tubo da frente, e o <b>pivô da balança</b>, um eixo logo atrás do motor.</p>
+      <p>Na caixa de direção gira tudo o que vira com o guidão: o <b>garfo</b> (os dois tubos que seguram a roda da frente) e a roda. No pivô gira a <b>balança</b>, o braço que segura a roda de trás.</p>
+      <p>No quadro também se prendem o motor, o <b>amortecedor</b> (a mola com óleo da traseira), o tanque e o banco. Os tubos finos de trás são parte do quadro: seguram o banco.</p>
+      <p>O trabalho dele é manter as duas rodas <b>na mesma linha</b> enquanto a estrada, o freio e o motor tentam torcer tudo.</p>
+      <p class="try">Experimente: veja as peças saírem e voltarem ao lugar. Toque numa delas para ler o que faz.</p>` },
+    { title: 'Perimetral: Perimeter Frame', text: (S) => `
+      <p>O quadro da sua moto é <b>perimetral</b>; em inglês, <b><i>Perimeter Frame</i></b>. O manual da UG2 diz "Tipo Perimetral" (p. 11 do PDF).</p>
+      <p class="src">As versões desta aula: <b>UG2</b> é a sua, de painel novo e garfo invertido (o tubo grosso fica em cima). <b>FI ABS</b> é a anterior, já com injeção eletrônica de combustível. <b>Carburada</b> é a primeira 200 NS, com carburador e garfo comum (o tubo grosso fica embaixo). Quando a UG2 não publica um dado, a aula usa o da anterior e diz de qual veio.</p>
+      <p>O nome vem do desenho. Duas vigas saem da caixa de direção, passam <b>pelos lados do motor</b> e chegam à região do pivô. De lado isso não se vê bem. De cima, sim: elas fazem o contorno, o <b>perímetro</b>, em volta da parte alta do motor.</p>
+      <p>Há outros jeitos de fazer a mesma ligação:</p>
+      <p><b>Berço duplo:</b> tubos descem na frente do motor e passam por baixo, como um berço. Era o da Pulsar 200 antiga, de antes da NS, segundo o manual de oficina da primeira 200 NS. <b>Treliça:</b> muitos tubos finos, unidos em triângulos.</p>
+      <p class="src">Berço e treliça aparecem aqui em forma geral, não copiados de uma moto.</p>
+      <p class="try">Experimente: ${S.tipo === 'tres' ? 'compare de cima: em qual deles as vigas contornam o motor?' : 'escolha "Os três, lado a lado" e siga a linha vermelha em cada um.'}</p>` },
+    { title: 'Por que ajuda, e o que custa', text: (S) => (S.lado === 'custo' ? `
+      <p>Todo desenho de quadro é uma troca. O perimetral também tem o seu preço. <b>Explicação geral</b>, sem número da NS200:</p>
+      <p><b>Largura:</b> as vigas passam entre o motor e os joelhos de quem pilota, e ocupam esse espaço.</p>
+      <p><b>Acesso ao motor:</b> com uma viga de cada lado, sobra menos lugar para a mão e a ferramenta.</p>
+      <p class="try">Experimente: volte para "A torção" e compare.</p>` : `
+      <p>Numa curva ou num buraco, a roda da frente tenta inclinar para um lado enquanto a de trás fica. Isso é <b>torcer</b> o quadro. O apoio do pneu também sai para o lado. Se o quadro cede muito, as rodas deixam de apontar juntas, e a moto fica imprecisa.</p>
+      <p><b>As vantagens do perimetral:</b></p>
+      <p><b>Caminho direto:</b> a viga vai da caixa de direção ao pivô pelo lado do motor, sem descer pela frente e passar por baixo dele. <b>Resiste à torção:</b> duas vigas altas e afastadas uma da outra são mais difíceis de torcer. <b>Espaço:</b> o motor fica entre elas.</p>
+      <p class="src">Os dois primeiros pontos estão numa página da Bajaj sobre a Pulsar NS125, que também é perimetral: o quadro liga a caixa de direção ao pivô de modo mais direto e rígido, e não dobra nem torce na curva. É texto de divulgação. O do espaço é explicação geral.</p>
+      <p><b>O que a Bajaj afirma</b> (manual de serviço da FI ABS, versão anterior à UG2, p. 24 do PDF): o quadro "entrega 3 vezes mais rigidez lateral" que o da Pulsar 220, com muito bom manejo em alta velocidade e giros precisos. É frase do fabricante; não foi medido aqui. <b>Rigidez lateral</b> é o quanto ele resiste a entortar para os lados. É parente da torção, mas não é a mesma medida.</p>
+      <p>A nota de treinamento da carburada também fala em melhor distribuição de peso. Mas dá o mérito ao conjunto: quadro, balança, escape sob o motor e amortecedor único.</p>
+      <p class="try">Experimente: olhe as marcas vermelhas no chão. Elas mostram onde cada pneu apoia. A torção é exagerada, e o desenho não compara este quadro com os outros tipos. Depois escolha "O que custa".</p>`) },
+    { title: 'Por onde a força passa', text: (S) => `
+      <p>A faixa vermelha anda <b>por dentro das peças</b>, e as marcas dela mostram por onde a força segue, não o tamanho dela. ${S.sit === 'frear' ? 'No chão, elas apontam para trás: é para lá que o chão empurra o pneu.' : S.sit === 'acelerar' ? 'No chão, elas apontam para a frente: é para lá que o chão empurra o pneu.' : 'Aqui o chão empurra para cima.'}</p>
+      ${SIT[S.sit]}
+      <p class="try">Experimente: troque a situação e veja por qual ponta do quadro a força entra. <span class="src">O caminho é explicação geral.</span></p>` },
+    { title: 'Caixa de direção, cáster e trail', text: (S, M) => `
+      <p>A <b>coluna de direção</b> é o eixo preso ao garfo. Ela gira dentro da caixa, apoiada em dois <b>rolamentos</b> (anéis com esferas, que deixam girar leve). A caixa é <b>inclinada</b>. Essa inclinação é o <b>cáster</b>: 26° em relação à linha em pé.</p>
+      <p>Siga a linha da coluna até o chão. Ela chega <b>à frente</b> do ponto em que o pneu toca. A distância entre os dois pontos é o <b>trail</b>: 85 mm com a roda reta. É como o rodízio de um carrinho de mercado: a roda vem atrás do eixo e por isso se alinha sozinha quando o carrinho anda.</p>
+      <p>Ao virar o guidão, o trail <b>diminui</b>: como o eixo é inclinado, a roda deita um pouco, e o ponto em que ela toca chega mais perto da linha. ${Math.abs(S.guidao) < 1 ? 'No fim do giro (36°) sobram uns 60 mm.' : `Agora, a ${Math.abs(S.guidao)}°, são <code>${fmt(M.E.trail * 1000, 0)} mm</code>.`}</p>
+      <p>Os 26° e os 85 mm são do manual da <b>carburada</b>, que tem outro garfo. Nem a UG2 nem a FI ABS publicam esses números. As fotos da UG2 não contradizem os valores, mas também não os confirmam ao milímetro.</p>
+      <p>Mais trail deixa a moto mais firme na reta; menos trail, mais ágil. Ao frear ele também diminui: o garfo afunda, a frente abaixa, e o próprio cáster fica um pouco menor. A <a href="16-suspensao.html" style="color:var(--acc)">Aula 16</a> mostra isso e deixa mudar o ângulo.</p>
+      <p class="try">Experimente: leve o guidão de um lado ao outro e olhe a barra verde no quadro do chão.</p>` },
+    { title: 'Por que ela se equilibra andando', text: () => `
+      <p>Parada, a moto cai. Andando, ela tende a voltar para cima, e quem pilota faz o resto. O truque é sempre o mesmo: quando ela inclina, a roda da frente <b>vira para o lado da queda</b>. A moto faz uma pequena curva para esse lado, e as rodas voltam para baixo do peso.</p>
+      <p>O que faz a roda virar? <b>Não é uma coisa só.</b> Estas três ajudam:</p>
+      <p><b>1. O trail.</b> O pneu toca atrás da linha da direção. Com a moto inclinada, o chão e o peso empurram a roda para o lado da queda.<br><b>2. O giro das rodas.</b> Uma roda girando que é inclinada tende a virar para esse mesmo lado. É o efeito do pião, ou giroscópico.<br><b>3. Quem pilota.</b> Corrige no guidão e com o corpo, quase sem perceber.</p>
+      <p>Na nossa conta, sem ninguém no guidão, a moto se endireita sozinha de <b>24 a 42 km/h</b>. Sem o trail, só de 18 a 21. Sem o giro das rodas, em nenhuma velocidade testada: a roda ainda vira para o lado da queda, mas atrasada. A moto passa do ponto, balança cada vez mais de um lado para o outro e pode cair até do lado oposto ao do empurrão. Com alguém corrigindo, ela fica em pé nos três casos.</p>
+      <p>Isso vale para <b>este modelo</b>: o de Meijaard e outros (2007), com massas estimadas da NS200 e sem a maciez do pneu. Não quer dizer que toda moto precise das três: em 2011, pesquisadores de Delft montaram uma bicicleta sem trail e sem efeito de giro que se equilibra sozinha. Os dois <b>ajudam, mas não são indispensáveis</b>. Abaixo de 24 km/h ela balança e cai; acima de 42, cai tão devagar que qualquer pessoa corrige sem notar.</p>
+      <p class="try">Experimente: a 30 km/h, desligue "Com trail", depois "Com o giro das rodas". Por fim, ligue "Alguém corrige no guidão". Os traços claros no chão são a faixa da estrada.</p>` },
+    { title: 'Cuidados e sinais', text: (S) => `
+      ${SINAL[S.sinal]}
+      <p><b>Ajuste da folga</b> (manual da carburada; a UG2 não traz o passo a passo): gire a porca da coluna (a que aperta os rolamentos) no máximo <b>1/8 de volta</b> por vez e confira de novo. A página de manutenção tem os passos e os apertos.</p>
+      <p><b>Revisão:</b> o manual brasileiro, da Dominar NS200, manda verificar a folga em todas as revisões. Ele pede para limpar e engraxar os rolamentos aos 10.000, 20.000 e 30.000 km.</p>
+      <p><b>Segurança:</b> com folga, direção presa ou suspeita de quadro torto, não ande rápido. Não solde nem desentorte o quadro em casa.</p>
+      <p class="try">Experimente: troque "Como ela está" e veja o que cada defeito faz.</p>` },
+  ],
+  quiz: { questions: [
+    { q: 'Por que o quadro da NS200 se chama perimetral?', opts: [['As duas vigas contornam o motor pelos lados, da caixa de direção ao pivô', 1], ['Os tubos passam por baixo do motor e o abraçam', 0], ['O quadro é feito de muitos tubos finos em triângulos', 0]],
+      why: 'Visto de cima, as vigas fazem o perímetro em volta do motor. Tubos por baixo são do berço; triângulos, da treliça.' },
+    { q: '"Três vezes mais rigidez lateral que a Pulsar 220." O que é essa frase?', opts: [['Uma afirmação da Bajaj, no manual da FI ABS', 1], ['Uma medida feita neste site', 0], ['Uma conta que vale para todo quadro perimetral', 0]],
+      why: 'É frase do fabricante, de uma versão anterior à UG2, e compara com uma moto só. Aqui nada de rigidez foi medido nem calculado.' },
+    { q: 'Você freia forte com o freio da frente. Por onde a força entra no quadro?', opts: [['Pela caixa de direção, vinda do garfo', 1], ['Pelo pivô da balança', 0], ['Pelos apoios do banco', 0]],
+      why: 'Chão, pneu, roda, garfo, caixa de direção e vigas. O pivô recebe a força da roda de trás, como ao acelerar.' },
+    { q: 'Com a roda reta o trail é de 85 mm. Você vira o guidão para a esquerda. O que acontece com ele?', opts: [['Diminui', 1], ['Aumenta', 0], ['Aumenta para a esquerda e diminui para a direita', 0]],
+      why: 'Diminui para os dois lados do mesmo jeito: perto de 60 mm no fim do giro. Os 85 mm são do manual da carburada.' },
+    { q: 'A 30 km/h a moto inclina um pouco para a direita. O que ajuda a deixá-la em pé de novo?', opts: [['A roda da frente vira para a direita, e a moto volta para cima das rodas', 1], ['A roda da frente vira para a esquerda, para fugir da queda', 0], ['Só o efeito de pião das rodas, que a segura parada no ar', 0]],
+      why: 'A roda vira para o lado da queda. O trail, o giro das rodas e quem pilota fazem isso juntos.' },
+    { q: 'Ao frear, você sente uma batida seca na frente. O que conferir primeiro?', opts: [['A folga da direção, empurrando e puxando o garfo com a roda no ar', 1], ['Se o banco está solto', 0], ['Se o motor está sem óleo', 0]],
+      why: 'Batida ao frear é o sinal comum de folga nos rolamentos da direção. Parafusos frouxos nas mesas do garfo também fazem isso.' },
+  ] },
+  notes: `<b>Dos manuais:</b> quadro perimetral (UG2 Colômbia 2025, PDF p. 11; FI ABS, PDF p. 22, 24 e 28; carburada, PDF p. 18); aço estampado, cáster de 26° e trail de 85 mm (só a carburada, PDF p. 18); berço duplo na Pulsar 200 antiga (manual de oficina da primeira 200 NS, PDF p. 34); causas de a moto puxar para um lado (carburada, PDF p. 410); conferência e ajuste da folga (carburada, PDF p. 61 e 62); revisões (Dominar BR).<br>
+    <b>Frases da Bajaj, não medidas:</b> 3 vezes mais rigidez lateral que a Pulsar 220 (FI ABS, PDF p. 24); melhor distribuição de peso, pelo conjunto (carburada, nota de treinamento, PDF p. 4).<br>
+    <b>De páginas da internet (abertas em 01/01/2027):</b> caminho direto e torção (Bajaj, página sobre o quadro da Pulsar NS125); vigas em volta do motor, berço e treliça (Wikipédia em inglês, "Motorcycle frame"); bicicleta que se equilibra sem trail e sem giro (TU Delft, sobre o artigo de Kooijman e outros, Science, 2011).<br>
+    <b>Explicação geral, sem fonte aberta:</b> largura nos joelhos, acesso ao motor e o caminho das forças.<br>
+    <b>Contas do projeto:</b> trail ao virar (E009), equilíbrio (E008, modelo de Meijaard, Papadopoulos, Ruina e Schwab, 2007) e peso na frente ao frear (E001). Só verificação.<br>
+    <b>Suposto ou exagerado:</b> medidas das vigas, do motor, do tanque e do banco no desenho; torção, folga e quadro torto; quem corrige no guidão.`,
+  frame: (S, M, dts, svg, $) => {
+    const t = S.t - t0, tres = S.step === 1 && S.tipo === 'tres', k = [S.step, t, S.tipo, S.lado, S.sit, S.sinal, S.guidao, chave].join('|');
+    if (k === antes) return false; antes = k;
+    for (const id of ['chao17', 'pecas17', 'forca17', 'cima17', 'nomes17']) el[id].style.display = tres ? 'none' : '';
+    el.grade17.style.display = tres ? '' : 'none'; if (tres) return false;
+    if (S.step === 5) { const s = S.sim.s, i = Math.min(s.length - 1, Math.floor((t % 7.5) / 0.02)); S.eq = s[i]; S.caiu = S.sim.caiu && i === s.length - 1; S.rastro = s.slice(0, i + 1).map((a) => [a.x, a.y]); }
+    aplicar(compor({ ...S, t }), (id, a) => {
+      const e = el[id], v = (e.v17 ??= {});
+      for (const [n, x] of Object.entries(a)) { if (v[n] === x) continue; v[n] = x; if (n === 'texto') e.textContent = x; else if (n === 'cor') e.style.fill = x; else if (n === 'tinta') e.style.stroke = x; else if (n === 'vis') e.style.display = x ? '' : 'none'; else if (n === 'op') e.style.opacity = x; else e.setAttribute(n, x); }
+    }, (ids) => { const o = ids.join(); if (o !== el.ordem) { el.ordem = o; const f = document.activeElement; for (const id of ids) el.pecas17.appendChild(el[id]); if (f?.dataset?.part && f !== document.activeElement) f.focus({ preventScroll: true }); } });
+    return false;
+  },
+});
+api = M0;
+</script>
+</body>
+</html>

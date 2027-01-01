@@ -108,16 +108,18 @@ Todas abrem num desenho técnico em SVG (tema creme ou escuro). As aulas 1 a 3 t
 | 14 | [Escape](aulas/14-escape.html) | Onda de pressão e comprimento do coletor, silenciador e contrapressão, sonda lambda, catalisador (só quente) e índices de CO, HC e NOx; as curvas são estimativas. |
 | 15 | [Freios e ABS](aulas/15-freios-e-abs.html) | Hidráulica, discos de 300/230 mm, pastilhas (9,35 mm, limite ~4,5 mm), DOT 3/4, ciclo do ABS e distância de parada; atrito e pressões são estimativas. |
 | 16 | [Suspensão e geometria](aulas/16-suspensao.html) | Garfo invertido Ø33 mm e monoamortecedor com Nitrox: sag, pré-carga, amortecimento, resposta a uma lomba (chega primeiro na roda da frente e, entre-eixos ÷ velocidade depois, na de trás; a moto arfa e o pneu pode ficar sem carga, inclusive freando antes da lomba), mergulho na frenagem e trail; molas, amortecimento e geometria são estimativas. |
+| 17 | [Quadro e direção](aulas/17-quadro-e-direcao.html) | Quadro perimetral (Perimeter Frame) comparado com berço e treliça, caminho das forças, cáster e trail no chão, equilíbrio andando e sinais de folga e de quadro torto |
 
 ### Estrutura
 
 - `aulas/comum.js`: medidas do motor (diâmetro, curso, biela, taxa de compressão), 12 modelos prontos e o cartão "Motor" (aulas 1 a 3, 9 a 11).
-- `aulas/lesson.js`: montagem comum das aulas 5 a 11 e 13 a 16 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
+- `aulas/lesson.js`: montagem comum das aulas 5 a 11 e 13 a 17 (cena SVG, etapas, leituras, gráficos, peças, teste e calibração).
 - `aulas/glossario.html`: glossário com busca. `aulas/contexto.js`: bloco "Antes / Nesta aula / Depois" no topo de cada aula e o quadro recolhível "Como o cálculo funciona" (fórmulas e origem de cada número).
 - `aulas/quiz.js`: teste de várias perguntas, usado por todas as aulas.
 - `aulas/aula.css`: estilo compartilhado. `aulas/index.html`: visão geral.
 - `aulas/tema.js`: tema **creme** (padrão, fundo de prancha) ou **escuro**, no botão do cabeçalho; a escolha fica salva no navegador.
 - `aulas/desenho.js`: kit de desenho técnico para os esquemas SVG (traço de nanquim, gradientes de aço, alumínio, ferro, latão e cerâmica, hachura de corte, água e óleo, molas, parafusos, cotas e rótulos numerados com linha-guia).
+- `aulas/quadro-desenho.js` e `aulas/direcao-conta.js`: a moto em três dimensões projetada em SVG e as contas da aula 17 (conferidas contra o lab em `lab/test/aula-quadro.test.ts`). `node ref/navegador/aula17-svg.mjs <pasta>` grava os quadros do desenho sem navegador.
 - `aulas/corte-motor.js`: corte técnico animado do motor (cabeçote com comando e balancins, válvulas, vela, injetor, borboleta, pistão com anéis, biela, virabrequim, cárter, cotas de curso e diâmetro). É a vista padrão da aula 2; a cena 3D continua no botão **3D**.
 - `aulas/corte-cilindro.js`: corte técnico animado da aula 1 (cabeçote, cilindro com camisa e água, pistão com canaletas, anéis, pino, biela e virabrequim com contrapeso), volume em cc e cotas de diâmetro e curso, mais o **Detalhe B** ampliado dos anéis.
 - `aulas/corte-valvulas.js`: corte técnico animado do cabeçote da aula 3 (comando com perfil dos cames tirado dos tempos de válvula, balancins com a razão da aula, molas e válvulas com levantamento em mm), com o **Detalhe A** da folga de válvula e o **Detalhe B** da corrente 2 : 1.

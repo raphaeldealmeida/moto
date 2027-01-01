@@ -112,6 +112,24 @@ Fonte: 99rpm.com, páginas "Pulsar NS200 (USD Fork, 2023)" lidas em 21/12/2026 p
 
 Buscas por código em motores de busca (JG611007, JF122134, JL521200, JL121032) não acharam vazão, curso, peso nem cotas. Falta ainda no 99rpm: tampa do pinhão, mesas do garfo (categoria Handle Bar/Steering) e fotos de peça isolada.
 
+## Quadro perimetral e equilíbrio (P127, 01/01/2027)
+
+| Onde | O que traz | Versão |
+|---|---|---|
+| `service station manual pulsar ns200.pdf`, PDF p. 34 e 38 | tabela "Double cradle" (Pulsar 200 antiga) contra "Perimeter" (200 NS); "What is a perimeter frame?": aço estampado, "over three times the lateral stiffness of a P220 frame" | primeira 200 NS, carburada |
+| manual de serviço da FI ABS, PDF p. 24 e 26 | "3 veces más rigidez lateral", manejo, resistência estrutural | FI ABS, antes da UG2 |
+| `bajaj_pulsar_200_nsServiceManual.pdf`, PDF p. 410 | guia de defeitos: guidão que puxa para um lado, pesado ou vibrando | carburada |
+
+**Páginas abertas em 01/01/2027 (com `curl`):**
+
+| Página | O que traz |
+|---|---|
+| bajajauto.com/en-ec/blogs/why-the-pulsar-ns125-perimeter-frame-makes-every-ride-more-stable | da Bajaj, sobre a NS125, divulgação: liga a caixa de direção ao pivô de modo mais direto e rígido; não dobra nem torce na curva; leva a força da frente para trás em linha reta |
+| en.wikipedia.org/wiki/Motorcycle_frame | perimetral (*beam*, *twin spar*): duas vigas em volta do motor, na menor distância; geralmente de chapa prensada; berço e treliça |
+| eurekalert.org/news-releases/908183 | nota da TU Delft sobre Kooijman e outros, *Science*, 2011: giro e trail ajudam, mas não são essenciais. O artigo não foi lido |
+
+**Ainda sem fonte:** largura junto aos joelhos e acesso ao motor. revzilla.com e repository.tudelft.nl recusam o `curl` (403). Livros a procurar: Cossalter, *Motorcycle Dynamics*; Foale, *Motorcycle Handling and Chassis Design*.
+
 ## Como usar
 
 1. Procure pelo código Bajaj (catálogo em `dados/catalogo/*.json`) e pelo nome, em português, inglês e espanhol (amortiguador, balancín, horquilla, ventilador).
