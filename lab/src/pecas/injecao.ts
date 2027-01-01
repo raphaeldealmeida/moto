@@ -49,7 +49,7 @@ export interface RefInjecao {
 export const daInjecao = (corpo: V3, p: P3): V3 => { const [x, y, z] = daGlb(p); return [corpo[0] + x / 1000, corpo[1] - z / 1000, corpo[2] + y / 1000]; };
 
 /** O cabo do acelerador de debaixo do tanque até o comando do punho, que fica na barra do guidão (caminho suposto). A página da injeção desenha o mesmo. */
-export const caboAoPunho = (s: Subst = {}): V3[] => [[0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.08, 0.73], [0.93, ESQUERDA * 0.08, 0.745], [1.02, ESQUERDA * 0.07, 0.775], [1.084, ESQUERDA * 0.032, 0.797], [1.096, DIREITA * 0.012, 0.803], [1.068, DIREITA * 0.057, 0.818], [1.02, DIREITA * 0.082, 0.858], [0.982, DIREITA * 0.118, 0.925], [0.967, DIREITA * 0.165, 0.985], soma(naBarra(DIREITA * 0.205, s), [0.004, 0, -0.026])];
+export const caboAoPunho = (s: Subst = {}): V3[] => [[0.8, ESQUERDA * 0.08, 0.69], [0.84, ESQUERDA * 0.07, 0.726], [0.895, ESQUERDA * 0.062, 0.737], [0.911, ESQUERDA * 0.056, 0.764], [0.93, ESQUERDA * 0.053, 0.776], [0.94, ESQUERDA * 0.053, 0.798], [0.962, ESQUERDA * 0.053, 0.828], [0.992, ESQUERDA * 0.056, 0.85], [1.03, ESQUERDA * 0.056, 0.855], [1.078, ESQUERDA * 0.043, 0.815], [1.096, DIREITA * 0.012, 0.803], [1.068, DIREITA * 0.057, 0.818], [1.02, DIREITA * 0.082, 0.858], [0.982, DIREITA * 0.118, 0.925], [0.967, DIREITA * 0.165, 0.985], soma(naBarra(DIREITA * 0.205, s), [0.004, 0, -0.026])];
 
 export function refInjecao(s: Subst = {}): RefInjecao {
   const tr = refTrem(s);
@@ -76,7 +76,7 @@ export function refInjecao(s: Subst = {}): RefInjecao {
     // ECU em pé, presa no lado esquerdo da caixa da bateria; cânister deitado, atravessado na moto, logo atrás da bateria (figuras do chicote da nota
     // de treinamento da FI, p. 31 e 33 impressas; foto do dono).
     ecu: [0.365, 0.06, 0.768],
-    canister: [0.185, 0, 0.822],
+    canister: [0.185, 0, 0.738],
     purga: soma(corpo, [-0.037, DIREITA * 0.072, -0.013]),
     manopla: naBarra(DIREITA * 0.3115, s),
     cabecote, e, f,
@@ -231,7 +231,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.canister', cor: '#2c2f33', explosao: [-0.14, 0, 0.1], rotulo: soma(Ca, [0, 0, 0.09]),
     formas: [
       { tipo: 'cilindro', centro: Ca, eixo: [0, 1, 0], raio: 0.045, comprimento: 0.12 },
-      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [-0.02, DIREITA * 0.014, -0.02]), [0.48, DIREITA * 0.09, 0.84], soma(Ca, [0.05, DIREITA * 0.09, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
+      { tipo: 'tubo', raio: 0.003, pontos: [respiro, soma(respiro, [-0.02, DIREITA * 0.014, -0.02]), [0.48, DIREITA * 0.09, 0.84], soma(Ca, [0.05, DIREITA * 0.07, 0.02]), soma(Ca, [0, DIREITA * 0.06, 0.02])] },   // tanque → Y → cânister
       { tipo: 'cilindro', centro: soma(respiro, [0, DIREITA * 0.002, 0]), eixo: [-0.35, DIREITA * 0.85, -0.35], raio: 0.006, comprimento: 0.022 },   // bico no tanque (suposto)
     ],
   });
@@ -242,7 +242,7 @@ export function geometriaInjecao(s: Subst = {}): Geometria[] {
     id: 'injecao.valvula_purga', cor: '#5b4a8a', explosao: [0, DIREITA * 0.14, 0.04], rotulo: soma(Pu, [0, DIREITA * 0.03, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: Pu, eixo: [1, 0, 0], raio: 0.009, comprimento: 0.03 },
-      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.06]), soma(Ca, [0.03, 0.01, 0.08]), [0.36, DIREITA * 0.085, 0.82], [0.45, DIREITA * 0.117, 0.725], [0.58, DIREITA * 0.118, 0.63], [0.625, DIREITA * 0.109, 0.606], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
+      { tipo: 'tubo', raio: 0.003, pontos: [soma(Ca, [0, 0, 0.0485]), soma(Ca, [0.036, 0.01, 0.0415]), [0.36, DIREITA * 0.085, 0.82], [0.46, DIREITA * 0.106, 0.752], [0.53, DIREITA * 0.123, 0.735], [0.56, DIREITA * 0.123, 0.67], [0.61, DIREITA * 0.118, 0.65], [0.628, DIREITA * 0.098, 0.635], soma(Pu, [-0.02, 0, 0]), soma(Pu, [-0.015, 0, 0])] },
       { tipo: 'tubo', raio: 0.003, pontos: [soma(Pu, [0.015, 0, 0]), soma(Pu, [0.026, 0.02, -0.024]), soma(tomada, esc(cima, -0.024)), soma(tomada, esc(cima, -0.012)), tomada] },
     ],
   });

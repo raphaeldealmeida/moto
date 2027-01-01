@@ -67,7 +67,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
   const cCdi: V3 = naBateria(el, 0, 0, el.dimsBateria[2] / 2 + 0.036);
   g.push({ id: 'p24.3', cor: '#6b7480', explosao: [0, 0, 0.12], rotulo: cCdi, formas: [{ tipo: 'caixa', centro: cCdi, ex: el.frenteBat, dims: [0.08, 0.052, 0.025] }] });
   for (const [id, sy] of [['p24.7', L], ['p24.8', R]] as [string, number][]) {
-    const c: V3 = [0.975, sy * 0.042, 0.79];
+    const c: V3 = [0.953, sy * 0.0225, 0.79];   // entre as vigas do quadro (P128)
     g.push({ id, cor: '#3b6fb6', explosao: [0, sy * 0.1, 0.02], rotulo: c, formas: [{ tipo: 'cilindro', centro: c, eixo: fr.u, raio: 0.02, comprimento: 0.07 }] });
   }
   const cLat: V3 = [0.72, 0.11, 0.24];
@@ -78,7 +78,7 @@ export function geometriaLote19(s: Subst = {}): Geometria[] {
   const pedal = (id: string, x: number, z: number, sy: number, comp: number): Geometria => {
     const c: V3 = [x, sy * 0.2, z];
     return { id, cor: '#9aa3ad', explosao: [0, sy * 0.15, -0.05], rotulo: c,
-      formas: [cx(soma(c, [0, -sy * 0.03, 0.015]), [0.04, 0.06, 0.02]), { tipo: 'cilindro', centro: soma(c, [0, sy * (comp / 2 - 0.02), 0]), eixo: Y, raio: 0.009, comprimento: comp }] };
+      formas: [cx(soma(c, [0, -sy * 0.0175, 0.015]), [0.04, 0.035, 0.02]), { tipo: 'cilindro', centro: soma(c, [0, sy * (comp / 2 - 0.02), 0]), eixo: Y, raio: 0.009, comprimento: comp }] };
   };
   g.push(pedal('p29.2', 0.5845, 0.36, R, 0.07), pedal('p29.14', 0.5845, 0.36, L, 0.07));
   g.push(pedal('p29.10', 0.20, 0.42, R, 0.06), pedal('p29.17', 0.20, 0.42, L, 0.06));

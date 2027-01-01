@@ -14,10 +14,10 @@ export const LIGACOES = {
 export type Ligacao = keyof typeof LIGACOES;
 /** Da ligação para fora; o resto de cada caminho está em freio-d.ts e freio-t.ts. */
 const SAIDA: Record<Ligacao, P3[]> = {
-  mestreD: [[-34, 10, OLHAL.z], [-44, -3, 23], [-49.5, -19, 15.5], [-54.5, -40, 20], [-54, -58, 27], [-43, -71, 31], [-28, -80, 35], [1, -95, 43], [20, -99, 61]],
-  pincaD: [[-26, -12, OLHAL.z], [-41, -29, 22.5], [-46, -55, 11], [-40, -81, 6], [-10, -102, 10], [16, -111, 20], [38, -122, 37]],
-  pincaT: [[-5, -46, OLHAL.z], [-12, -66, OLHAL.z], [-35, -87, 25.5], [-68, -109, 20]],
-  mestreT: [[-28.5, -60, OLHAL.z - 0.5], [-43, -80, 21], [-75, -97, 12]],
+  mestreD: [[-34, 10, OLHAL.z], [-44, -3, 23], [-49.5, -19, 15.5], [-54.5, -40, 20], [-38, -52, 27], [-17, -52, 42], [-9, -53, 70], [-3, -57, 100], [6, -74, 124]],
+  pincaD: [[-26, -12, OLHAL.z], [-41, -29, 22.5], [-36, -50, 11], [-12, -58, 25], [0, -51.5, 42], [1, -52, 72], [10, -47.5, 100], [17, -54, 119], [26, -84, 126], [34, -106, 105]],
+  pincaT: [[-5, -46, OLHAL.z], [-12, -66, OLHAL.z], [-35, -61, 20], [-68, -71, 2]],
+  mestreT: [[-28.5, -60, OLHAL.z - 0.5], [-43, -62, 30], [-75, -71, 18]],
 };
 const naMoto = (abs: V3, p: readonly number[]): V3 => [abs[0] + p[0] / 1000, abs[1] + p[1] / 1000, abs[2] + p[2] / 1000];
 /** A ponta da mangueira, da borda do olhal para fora (o meio dele é do parafuso), e o olhal. */

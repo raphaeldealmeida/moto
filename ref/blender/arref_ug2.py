@@ -314,7 +314,7 @@ else:
         C = curva(P, retas="if"); pronta(cano(C, ro, ri), nome)
         for k, (j, gi) in enumerate(((2, g0), (len(C) - 3, g1))):
             pronta(bracadeira(ro, C[j], C[j + 1] - C[j - 1], gi), f"abracadeira_{nome}_{k + 1}")
-    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-15, 50, 60), T(-15, 95, 62), T(-6, 128, 68), R(-60.5, 108, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
+    mang("mangueira_quente", [T(0, 0, 18), T(0, 0, 42), T(-2, 3, 52), T(-7, 13, 58), T(-12, 27, 59.5), T(-12, 50, 61), T(6, 88, 66), T(30, 124, 80), R(-55, 112, 33.1), R(-49.5, 127.7, 55)], 12.4, 10.05, 1.2, 2.4)
     u = Vector((0.28, -0.35, 0.89)).normalized(); P0 = W(920, -93, 406); BI, BF = R(-2, -144, -128), R(1, -134.5, -143); w = (BF - BI).normalized()
     mang("mangueira_fria", [BF - w * 15, BF + w * 5, P0 + u * 5, P0 - u * 15], 12.4, 10.05, 0.4, 2.2)
     # Tubo em T: sobe como nas fotos do giro e na prancha 14, da base com duas orelhas até a mangueira que desce do radiador; o ramo da derivação sai para a frente.

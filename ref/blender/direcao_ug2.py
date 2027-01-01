@@ -21,6 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from solidos import *  # noqa: E402,F401,F403
+import viga_quadro  # noqa: E402
 from rede_sdf import cilindro, faixa, forte, poligono, rampa, rede, suave  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index("--") + 1:]; PASTA, REL = ARGS[:2]; SO = ARGS[2] if len(ARGS) > 2 else ""
@@ -278,10 +279,9 @@ def caixa_direcao():
     # dente que desce atrás da mesa de baixo, entre os dois chifres: a largura é o ângulo que sobra do esterço máximo
     m = BATE - ESTERCO; dente = prisma(arco((0, 0), 41.5, 180 - m, 180 + m, 6) + arco((0, 0), 32.2, 180 + m, 180 - m, 6), -19, 14)
     raiz = prisma([(9, -26.5), (9, -44), (20, -44), (62, -30), (62, -26.5)], -7.5, 7.5, "y"); e = mais(raiz, dente)
-    def vigas(x, y, z):
-        s = np.abs(y); eixo = [(-16, 20, 11), (-40, 38, 10), (-62, 52, 9)]; d = forte(faixa(x, s, eixo), np.maximum(z - 142 - .18 * x, 62 - .5 * x - z), 4); miolo = np.maximum(faixa(x, s, [(a, b, r - 3) for a, b, r in eixo]), np.maximum(z - 136 - .18 * x, 68 - .5 * x - z))
-        d = np.maximum(d, -np.maximum(miolo, x + 32)); return np.maximum(np.maximum(d, -58 - x), 25 - np.hypot(x, y))
-    v = rede(vigas, (-62, 4, 55), (0, 62, 148), 1.1, False, 9000); w = copia(v); w.data.transform(Matrix.Scale(-1, 4, (0, 1, 0))); w.data.flip_normals()
+    def vigas(x, y, z):                                            # o começo das vigas do quadro (P128): a mesma forma, cortada no plano em que o arquivo dele começa; de trás se vê a caixa oca
+        d = viga_quadro.viga(*viga_quadro.na_moto(x, y, z - BOCA), tubo=25); return np.maximum(np.maximum(d, -viga_quadro.CHAPA - np.maximum(d, x + 33)), viga_quadro.EMENDA - 5 - x)
+    v = menos(rede(vigas, (-67, 2, 8), (6, 108, 138), 1.1, False, 9000), prisma([(-90, -5), (viga_quadro.EMENDA, -5), (viga_quadro.EMENDA, 130), (-90, 130)], -20, 170)); w = copia(v); w.data.transform(Matrix.Scale(-1, 4, (0, 1, 0))); w.data.flip_normals()
     return mais(t, e, v, w)
 
 
@@ -313,7 +313,7 @@ def grava(nome, suposicoes):
 
 
 if SO in ("", "caixa"):
-    limpar(); poe(caixa_direcao(), "caixa"); grava("direcao-caixa", ["tudo no tubo: diâmetro, parede, assentos e comprimento (saem das pistas e da altura da rosca da porca)", "encosto do batente: largura calculada do esterço máximo do E009", "começo das vigas"])
+    limpar(); poe(caixa_direcao(), "caixa"); grava("direcao-caixa", ["tudo no tubo: diâmetro, parede, assentos e comprimento (saem das pistas e da altura da rosca da porca)", "encosto do batente: largura calculada do esterço máximo do E009", "começo das vigas: a forma é a do quadro (viga_quadro.py)"])
 if SO in ("", "conjunto"):
     limpar()
     poe(menos(rede(mesa_baixo, (-50, -130, -48), (82, 130, 20), .9, False, 30000), *[cil(3, -6, 30, (43, s * 55.5), n=32) for s in (1, -1)]), "mesa_inferior"); poe(usinada_baixo(), "mesa_inferior_usinada"); poe(coluna(), "coluna", .3, segmentos=1); poe(rosca_coluna(), "rosca_coluna")

@@ -83,7 +83,7 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
     id: 'abs.sensor_t', cor: '#2a2a2a', explosao: soma(esc(Yl, 0.1), [0.04, 0, -0.06]), rotulo: soma(pSensor, [0.03, 0, -0.04]),
     formas: [
       { tipo: 'cilindro', centro: pSensor, eixo: Y, raio: 0.0045, comprimento: 0.02 },
-      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), [0.6, -0.1, 0.53], [0.7, -0.088, 0.612], [0.757, -0.09, 0.655], [0.78, -0.08, 0.659], [0.8, -0.045, 0.668], [0.817, 0, 0.679], [0.825, 0.05, 0.681], [0.838, 0.089, 0.685], [0.87, 0.09, 0.688], [0.905, 0.089, 0.69], ...naBoca(r.abs, -6)] },
+      { tipo: 'tubo', raio: 0.0025, pontos: [saida, naBalanca(0.2, 0.05, 0.1), naBalanca(0.6, 0.045, 0.085), naBalanca(0.95, 0.05, 0.08), [0.515, -0.1, 0.5], [0.56, -0.1, 0.54], [0.6, -0.1, 0.55], [0.7, -0.087, 0.6], [0.735, -0.078, 0.635], [0.765, -0.055, 0.664], [0.775, 0, 0.674], [0.785, 0.055, 0.684], [0.81, 0.083, 0.692], [0.87, 0.077, 0.692], [0.905, 0.07, 0.69], ...naBoca(r.abs, -6)] },
     ],
   });
 
@@ -171,13 +171,13 @@ export function geometriaFreioT(s: Subst = {}): Geometria[] {
   const doPedal = ponta(r.abs, 'mestreT'), aPinca = ponta(r.abs, 'pincaT');
   g.push({
     id: 'freio.t.mangueira_mestre_abs', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: comY(soma(M, [0.15, 0, 0.25]), lado * 0.08),
-    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, soma(r.saidaMestre, [0.035, -r.lado * 0.008, 0.03]), [0.5725, -0.1, 0.563], [0.6, -0.1, 0.6], [0.69, -0.102, 0.655], [0.76, -0.107, 0.692], ...doPedal.caminho.reverse()] }, doPedal.olhal],
+    formas: [{ tipo: 'tubo', raio: 0.0045, pontos: [r.saidaMestre, [0.474, -0.13, 0.43], [0.472, -0.112, 0.475], [0.5, -0.1, 0.525], [0.56, -0.099, 0.553], [0.6, -0.099, 0.572], [0.69, -0.09, 0.645], [0.76, -0.0845, 0.682], [0.83, -0.0825, 0.705], ...doPedal.caminho.reverse()] }, doPedal.olhal],
   });
   g.push({
     id: 'freio.t.mangueira_abs_pinca', cor: '#1d1f22', explosao: [0, 0, SOBE_MANGUEIRA / 1000], rotulo: naBalanca(0.5, 0.07, 0.11),
     formas: [{
       tipo: 'tubo', raio: 0.0045, pontos: [
-        ...aPinca.caminho, [0.76, -0.119, 0.68], [0.68, -0.115, 0.635], [0.6, -0.113, 0.555], naBalanca(1.0, 0.1, 0.1),
+        ...aPinca.caminho, [0.83, -0.082, 0.685], [0.76, -0.0855, 0.659], [0.69, -0.091, 0.62], [0.6, -0.101, 0.56], [0.55, -0.1, 0.53], [0.49, -0.102, 0.49], [0.468, -0.116, 0.44],
         naBalanca(0.75, 0.05, 0.11), naBalanca(0.4, 0.045, 0.11), soma(banjo, [0.035, lado * 0.02, -0.012]), banjo,
       ],
     }, aPinca.olhal],
