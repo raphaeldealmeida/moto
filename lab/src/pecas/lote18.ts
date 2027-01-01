@@ -33,7 +33,7 @@ export const COTAS_LOTE18: Record<string, string> = {
   'p06.2': `kit de anéis: compressão e segundo anel com espessura de 0,97 a 0,99 mm (${MS}; fato motor.anel_espessura); anel de óleo de 2,5 mm e profundidade radial de 3,5 mm são suposição; Ø externo 72 mm (fato motor.diametro); folgas de ponta de 0,015 a 0,05 mm (anéis 1 e 2, valores do manual) não aparecem no desenho`,
   'p03.6': 'junta do cabeçote: placa de 90 × 110 × 1,5 mm entre o cilindro e o cabeçote: suposição (a de verdade é uma folha de aço com os furos do cilindro e dos prisioneiros)',
   'p01.1': 'tampa do cabeçote: caixa de 135 × 185 × 30 mm sobre o comando: suposição de layout (a caixa do cabeçote da moto L1 tem 150 × 200 mm)',
-  'p01.2': 'junta da tampa do cabeçote (borracha): moldura de 135 × 185 mm com 3 mm de altura: suposição de layout',
+  'p01.2': 'junta da tampa do cabeçote (borracha): moldura de 132 × 116 mm, no pé da tampa da página das válvulas, com 6 mm de largura e 3 mm de altura: suposição de layout',
 };
 
 /** Fecho convexo (cadeia monótona) de pontos 2D. */
@@ -145,9 +145,10 @@ export function geometriaLote18(s: Subst = {}): Geometria[] {
   g.push({ id: 'p06.2', cor: '#2f343b', explosao: esc(e, 0.26), rotulo: soma(topoPistao, esc(e, -0.01)),
     formas: [anel(0.0045, eAnel, 0.0035), anel(0.0095, eAnel, 0.0035), anel(0.0165, 0.0025, 0.0035)] });
 
-  // Junta do cabeçote e tampa.
-  g.push({ id: 'p03.6', cor: '#d9d3c2', explosao: esc(e, 0.1), rotulo: P(0.0345, 0, 0), formas: [caixa(P(0.0345), [0.09, 0.11, 0.0015])] });
-  g.push({ id: 'p01.2', cor: '#2f343b', explosao: esc(e, 0.3), rotulo: P(0.133, 0, 0.09), formas: [caixa(P(0.1335), [0.135, 0.185, 0.003])] });
+  // Junta do cabeçote e tampa. As juntas ficam onde a página das válvulas põe o pé do cabeçote e o da tampa: 148,5 e 223 mm acima do virabrequim, no eixo do cilindro.
+  const PE_CABECOTE = 0.1485 - deck, PE_TAMPA = 0.2225 - deck;
+  g.push({ id: 'p03.6', cor: '#d9d3c2', explosao: esc(e, 0.1), rotulo: P(PE_CABECOTE, 0, 0), formas: [caixa(P(PE_CABECOTE), [0.09, 0.11, 0.0015])] });
+  g.push({ id: 'p01.2', cor: '#2f343b', explosao: esc(e, 0.3), rotulo: P(PE_TAMPA, 0, 0.044), formas: [-0.063, 0.063].map((x) => caixa(P(PE_TAMPA, x, -0.014), [0.006, 0.116, 0.003])).concat([-0.069, 0.041].map((y) => caixa(P(PE_TAMPA, 0, y), [0.12, 0.006, 0.003]))) });
   g.push({ id: 'p01.1', cor: '#8a919b', explosao: esc(e, 0.36), rotulo: P(0.15, 0, 0.1), formas: [caixa(P(0.1495), [0.135, 0.185, 0.03])] });
   return g;
 }

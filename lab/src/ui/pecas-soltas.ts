@@ -12,6 +12,7 @@ export interface Sistema {
   /** 0 = espelho, 1 = fosco; sem isto, 0,6. */ aspereza?: (malha: string) => number;
   /** Onde fica cada exemplar, no referencial do arquivo; sem isto, um só, como veio do Blender. */ copias?: (malha: string) => THREE.Matrix4[] | undefined;
   /** Malhas feitas em código, em mm. */ geradas?: Record<string, () => Gerada>;
+  /** Onde a malha fica em #MOTO, quando `lugar` só serve à ficha (peça centrada, suspensão esticada): o lugar em que a página do sistema a desenha. */ naMoto?: (malha: string) => THREE.Matrix4 | undefined;
   /** Nome na ficha → malhas do arquivo que o formam. */ conjuntos?: Record<string, string[]>;
 }
 
@@ -21,6 +22,8 @@ const giroZ = (a: number, o: readonly number[]) => new THREE.Matrix4().makeRotat
 const RAD = Math.PI / 180;
 /** Moto vista do lado esquerdo: X para trás, Y para cima, Z para a esquerda (alternador e partida). */
 const DA_ESQUERDA = base([-1, 0, 0], [0, 0, 1], [0, 1, 0]);
+/** O mesmo, com a origem no virabrequim, onde a página da elétrica inteira a põe. `moto`: a origem da moto naquele desenho (mm). */
+const noVirabrequim = (moto: readonly number[]) => base([-1, 0, 0], [0, 0, 1], [0, 1, 0], [moto[0] / 1000, -moto[2] / 1000, -moto[1] / 1000]);
 
 /** Por começo do nome do arquivo. Cada sistema só é carregado quando uma ficha dele abre. */
 const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
@@ -48,8 +51,8 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     return { cor: (n) => PARTES_T[n]?.cor ?? (n === 'presilha' ? '#b9bec6' : '#8f86a8'), lugar: parte === 'pinca' ? base(frente, r.c, Y, r.centroPinca) : parte === 'disco' ? base(frente, r.c, Y, [r.eixo[0], r.yDisco, r.eixo[2]]) : base([1, 0, 0], [0, 1, 0], [0, 0, 1], parte === 'reserva' ? r.reservatorio : r.fimBraco) };
   }],
   ['susp-t-', async (parte) => {
-    const s = await import('../pecas/susp-viva'), q = s.quadroDe(parte as 'balanca', s.estadoSusp(0));
-    return { lugar: base(q.x, q.y, q.z, emMetros(q.o)), cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
+    const s = await import('../pecas/susp-viva'), em = (curso: number) => { const q = s.quadroDe(parte as 'balanca', s.estadoSusp(curso)); return base(q.x, q.y, q.z, emMetros(q.o)); }, parada = em(s.CURSO_PARADA);
+    return { lugar: em(0), naMoto: () => parada, cor: (n) => (n === 'pneu' ? '#24272c' : n === 'aro' ? '#6b727c' : s.PARTES[n].cor), geradas: { mola: () => ({ pontos: s.posMola(s.DESENHO), indice: s.INDICE_MOLA }) } };
   }],
   ['suporte-motor-', async (parte) => {      // X do arquivo sobe da ponta do motor para as do quadro; Z sai da moto; os 10° para a frente são supostos (prancha 24)
     const a = 10 * RAD, X: V3 = [Math.sin(a), 0, Math.cos(a)], frente: V3 = [Math.cos(a), 0, -Math.sin(a)], tras = frente.map((x) => -x) as V3;
@@ -96,17 +99,21 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     return { lugar: LUGAR_GLB, cor: (n) => aparencia(n).cor, copias: (n) => { const p = o.poseOleo(n, o.giroOleo(0), 0, 0); return [giroZ(p.a, p.o)]; }, geradas: { mola_alivio: () => ({ pontos: o.posMolaOleo(0), indice: o.INDICE_MOLA_OLEO }) } };
   }],
   ['inj-', async () => {
-    const [{ aparencia, ORIGEM }, i] = await Promise.all([import('./inj/pecas'), import('../pecas/inj-viva')]);
-    return { lugar: new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)).setPosition(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000), cor: (n) => aparencia(n).cor, geradas: { inj_mola: () => ({ pontos: i.posMolaInj(0), indice: i.INDICE_MOLA_INJ }) } };
+    const [{ aparencia, ORIGEM }, i, t, { refArref }] = await Promise.all([import('./inj/pecas'), import('../pecas/inj-viva'), import('../pecas/inj-tanque'), import('../pecas/arrefecimento')]);
+    const lugar = new THREE.Matrix4().makeBasis(new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, 1, 0), new THREE.Vector3(1, 0, 0)).setPosition(ORIGEM[0] / 1000, ORIGEM[1] / 1000, ORIGEM[2] / 1000), k = t.ESCALA_MODULO, o = t.noModulo([0, 0, 0]);
+    const modulo = lugar.clone().multiply(new THREE.Matrix4().makeTranslation(o[0] / 1000, o[1] / 1000, o[2] / 1000)).multiply(new THREE.Matrix4().makeRotationZ(-t.INCLINA)).multiply(new THREE.Matrix4().makeScale(k, k, k));   // o módulo da bomba, encaixado na sede do tanque (P98)
+    const a = refArref(), sensor = base(a.e.map((x) => -x) as V3, a.f, [0, -1, 0], a.sensor).multiply(new THREE.Matrix4().makeTranslation(-0.11, 0, 0));   // no arquivo ele está de pé, em x = 110 mm; na moto, deitado na frente do cabeçote, como na página do arrefecimento
+    return { lugar, naMoto: (n) => (n === 'sensor_temperatura' ? sensor : t.NO_MODULO.has(n) ? modulo : undefined), cor: (n) => aparencia(n).cor, geradas: { inj_mola: () => ({ pontos: i.posMolaInj(0), indice: i.INDICE_MOLA_INJ }) } };
   }],
   ['elet-', async () => {
-    const e = await import('../pecas/elet-viva');
-    return { lugar: DA_ESQUERDA, cor: (n) => e.PARTES_ELET[n].cor, copias: (n) => Array.from({ length: e.PARTES_ELET[n].vezes ?? 1 }, (_, k) => { const p = e.poseElet(n, k, 0, 0); return giroZ(p.a, p.o); }) };
+    // Bateria, regulador e relé vêm em volta da própria origem: `copias` os põe na bancada, e `naMoto` desfaz essa volta antes de os pôr no lugar.
+    const [e, u] = await Promise.all([import('../pecas/elet-viva'), import('../pecas/elet-unica')]), motor = noVirabrequim(u.ORIGEM_MOTO);
+    return { lugar: DA_ESQUERDA, naMoto: (n) => { const c = u.conjuntoU(n), l = c && u.LUGAR_U[c]; return l ? motor.clone().multiply(new THREE.Matrix4().makeTranslation(...emMetros(l.o))).multiply(new THREE.Matrix4().makeRotationZ((l.inclina ?? 0) * RAD)).multiply(new THREE.Matrix4().makeRotationY(l.giro * RAD)).multiply(new THREE.Matrix4().makeTranslation(...emMetros(e.PARTES_ELET[n].em ?? [0, 0, 0])).invert()) : motor; }, cor: (n) => e.PARTES_ELET[n].cor, copias: (n) => Array.from({ length: e.PARTES_ELET[n].vezes ?? 1 }, (_, k) => { const p = e.poseElet(n, k, 0, 0); return giroZ(p.a, p.o); }) };
   }],
   ['partida-', async () => {
-    const p = await import('../pecas/partida-viva');
+    const [p, u] = await Promise.all([import('../pecas/partida-viva'), import('../pecas/elet-unica')]), motor = noVirabrequim(u.ORIGEM_MOTO);
     return {
-      lugar: DA_ESQUERDA, cor: (n) => p.PARTES[n].cor,
+      lugar: DA_ESQUERDA, naMoto: () => motor, cor: (n) => p.PARTES[n].cor,
       copias: (n) => Array.from({ length: p.PARTES[n].n ?? 1 }, (_, i) => {   // o vértice v vai para o + Rz(a)·(fora + pivo + Rz(tau)·(v − pivo))
         const q = p.pose(n, i, { eng: 0, rotor: 0, escorrega: 0, inclina: p.PRESA }), T = (x: number, y: number) => new THREE.Matrix4().makeTranslation(x / 1000, y / 1000, 0);
         return giroZ(q.a * RAD, q.o).multiply(T(q.fora[0] + q.pivo[0], q.fora[1] + q.pivo[1])).multiply(new THREE.Matrix4().makeRotationZ(q.tau * RAD)).multiply(T(-q.pivo[0], -q.pivo[1]));
@@ -114,6 +121,21 @@ const SISTEMAS: [string, (parte: string) => Promise<Sistema>][] = [
     };
   }],
 ];
+
+/** Cubo, platô e borracha da coroa: um arquivo por peça, com a origem no eixo dela. */
+const AVULSAS: Record<string, string> = { 'embreagem-cubo': 'u17.9', 'embreagem-plato': 'u17.5', 'p36.6-borracha': 'p36.6' };
+for (const [arquivo, id] of Object.entries(AVULSAS)) SISTEMAS.push([arquivo, async () => {
+  const [{ geometriaDe }, { eixoDa }] = await Promise.all([import('../pecas/todas'), import('../pecas/medidas')]);
+  return { lugar: new THREE.Matrix4().makeRotationY(Math.PI / 2).setPosition(v3(eixoDa(geometriaDe(id)!.g)!.centro)), cor: () => (id === 'p36.6' ? '#24272c' : '#a2a7ad') };
+}]);
+
+/** Coroa e pinhão do trem de força, feitos em código por aquela página. */
+SISTEMAS.push(['trem-rodas', async () => {
+  const { CENTRO, partesSimples } = await import('./embreagem/pecas'), partes = partesSimples().filter((p) => p.nome === 'coroa' || p.nome === 'pinhao');
+  return { lugar: new THREE.Matrix4(), cor: (n) => `#${new THREE.Color(partes.find((p) => p.nome === n)!.cor).getHexString()}`, geradas: Object.fromEntries(partes.map((p) => [p.nome, () => {
+    const a = p.geo.getAttribute('position'), c = v3(CENTRO[p.anda]), pontos = Float32Array.from({ length: a.count * 3 }, (_, i) => (a.array[i] + c.getComponent(i % 3)) * 1000); return { pontos, indice: Array.from({ length: a.count }, (_, i) => i) };
+  }])) };
+}]);
 
 /** O sistema de um arquivo de `pecas/detalhado/`. */
 export function sistemaDe(arquivo: string): Promise<Sistema> {
@@ -123,14 +145,14 @@ export function sistemaDe(arquivo: string): Promise<Sistema> {
 }
 
 /** Monta as malhas pedidas, no lugar. Falha se faltar alguma. */
-export function montarSoltas(s: Sistema, nomes: string[], doArquivo: Map<string, THREE.BufferGeometry>): THREE.Group {
-  const g = new THREE.Group();
+export function montarSoltas(s: Sistema, nomes: string[], doArquivo: Map<string, THREE.BufferGeometry>, naMoto = false): THREE.Group {
+  const g = new THREE.Group(), volta = s.lugar.clone().invert();
   for (const n of nomes.flatMap((x) => s.conjuntos?.[x] ?? [x])) {
     const nova = s.geradas?.[n]?.(); let geo = doArquivo.get(n);
     if (nova) { geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(Array.from(nova.pontos, (x) => x / 1000), 3)); geo.setIndex(nova.indice); geo.computeVertexNormals(); }
     if (!geo) throw new Error(`peça sem malha: ${n}`);
     const mat = new THREE.MeshStandardMaterial({ color: s.cor(n), metalness: 0, roughness: s.aspereza?.(n) ?? 0.6, side: nova?.fita ? THREE.DoubleSide : THREE.FrontSide });
-    for (const k of (nova ? undefined : s.copias?.(n)) ?? [new THREE.Matrix4()]) { const m = new THREE.Mesh(geo, mat); m.name = n; k.decompose(m.position, m.quaternion, m.scale); g.add(m); }
+    for (const k of (nova ? undefined : s.copias?.(n)) ?? [new THREE.Matrix4()]) { const m = new THREE.Mesh(geo, mat); m.name = n; (naMoto && s.naMoto?.(n) ? volta.clone().multiply(s.naMoto(n)!).multiply(k) : k).decompose(m.position, m.quaternion, m.scale); g.add(m); }
   }
   s.lugar.decompose(g.position, g.quaternion, g.scale); return g;
 }
