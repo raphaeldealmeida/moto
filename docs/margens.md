@@ -445,6 +445,22 @@ Uma correção é permitida depois da primeira rodada, com juízes novos. Se a t
 
 **Resultado (01/01/2027):** passam 1, 2, 3, 5 e 6; **o item 4 falhou**. Duto de 322 mm fora da tampa (93 % da foto). Notas da tampa com o duto: 1ª rodada 3,4, 3,5 e 3,3 (média 3,4); depois da correção permitida, com juízes novos, 3,4, 3,2 e 3,4 (média 3,3). A versão da P97, nas mesmas rodadas, teve 2,8, 2,9 e 2,8, e 2,8, 2,7 e 2,8; os seis preferiram a nova. O X da tampa e as nervuras, refeitos na correção, seguiram rasos para os juízes. Publicada assim, com o motivo na ficha.
 
+## P53: embreagem com as cotas publicadas dos discos (regra escrita antes de mudar o desenho e de julgar, 01/01/2027)
+
+**Só verificação.** Nenhum dado publicado é previsto: as cotas e as fotos entram na montagem.
+**O que já estava feito:** a P92 passou a faixa de atrito de 48 para 45,5 mm e refez o cubo e os discos de aço com 30 dentes.
+**Cotas publicadas** (anúncio Newfren F1453R, KTM 200 Duke, lido na P37; não foi possível reabri-lo agora): cinco discos de fricção de 110 × 91 mm, um de 109,5 × 100 mm e cinco de aço de 110 mm. Em raio: 55 e 45,5; 54,75 e 50; 55. O sexto disco tem 3,7 mm no anúncio, mas fica com os 3,0 mm do manual: com 3,7 o pacote daria 26,7 mm, fora dos 25,4 a 26,4 mm da tabela de serviço.
+**Dentes do aço, duas fontes que discordam:** a pendência fala em 42,75 a 45,25 mm de raio, da peça da KTM; a foto da prancha 17 da UG2 deu 40,9 a 43,7 na P92. Medição nova, com outro programa: o raio médio do furo dá 0,769 do externo em quatro discos (0,761 a 0,778); discos sintéticos na mesma elipse e com o mesmo borrão dão 0,768 com 40,9/43,7 e 0,796 com 42,75/45,25. Nos discos de fricção, de cota conhecida, o programa lê 0,01 a menos. **Vale a foto da UG2** (ordem das fontes do dono), e o cubo continua com 43,4 mm.
+
+Passa se:
+1. um teste compara o desenho com as cotas: faixa de atrito igual aos dois fatos da E013, aço com 55 mm, sexto disco com 54,75 e 50 mm; nenhum fato muda e a E013 dá os mesmos números;
+2. os dentes do cubo passam por dentro da faixa de atrito e entram nos do aço sem encostar;
+3. nenhuma peça atravessa outra com a manete solta, no meio, puxada e ao separar, agora sem a exceção que o teste tinha para o sexto disco; as malhas do Blender de discos, anéis e placa cabem no modelo simples, como já se exigia do cubo e do platô; e o teste acusa uma colisão forçada;
+4. a tampa continua a mais externa em #MOTO, com o mesmo espaço entre as peças (`moto-separar.test.ts`, sem mudar o teste);
+5. três juízes sem contexto dão média de 3,5 ou mais à forma de cada peça mudada (disco de fricção, disco de aço, anéis, cubo), contra a foto da prancha 17, com a versão anterior junto, em ordem trocada e sem dizer qual é a nova. O platô recebe nota, mas não muda de forma.
+
+Uma correção é permitida depois da primeira rodada, com juízes novos. Vale a média da rodada, sem arredondar e sem escolher juiz. Peça abaixo de 3,5 fica publicada com a nota e o motivo na ficha: a única foto tem uns 85 px por peça e é a mesma que serviu para modelar.
+
 ## Histórico
 
 | Data | Margem | Mudança | Motivo |
